@@ -237,3 +237,9 @@ Enterprise routing (JFrog Artifactory, internal mirrors) is **runtime-driven** v
 Repo-wide pointers:
 - **`_bmad-output/PROJECTS.md`** — BMAD multi-project index.
 - **Auto-memory** — `~/.claude/projects/-home-rxm7706-UserLocal-Projects-Github-rxm7706-local-recipes/memory/MEMORY.md` indexes accumulated feedback (skill disambiguation, recipe pin-loosening, .bat shim rules, BMAD multi-project pattern) and project context.
+
+## Team Memory
+
+Checked-in team memory scaffolded by an earlier story — decisions, project state, and reference material relevant to every contributor (human or agent), captured via the `scribe` CLI (`src/shared/packages/pyforge-scribe/`). Visible to every Claude Code session through the import below.
+
+@.claude/memory/MEMORY.md
