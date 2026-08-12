@@ -1,6 +1,6 @@
 ---
 deferred_work_file: '{implementation_artifacts}/deferred-work.md'
-spec_file: '' # set at runtime for both routes before leaving this step
+spec_file: '{implementation_artifacts}/spec-9-2-an-unauthorized-page-is-absent-not-hidden.md'
 ---
 
 # Step 1: Clarify and Route
