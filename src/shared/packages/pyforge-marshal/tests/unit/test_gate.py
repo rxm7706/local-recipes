@@ -451,3 +451,120 @@ def test_check_spec_binding_never_classifies_warn():
     for finding in (*missing_binding, *narrowed):
         assert classify(finding.code) is not Verdict.WARN
         assert classify(finding.code) is not Verdict.CLEAN
+
+
+# --- Story 2.8: classify_review_tier (I/O matrix truth table) ---------------
+
+
+def test_classify_review_tier_declared_and_small_diff_is_low():
+    """Declared low-risk, small diff (2 files, under the 3-file ceiling):
+    the AND-gate's only "low" combination -- both signals agree."""
+    report = gate.classify_review_tier(
+        declared_low_risk=True, changed_files=("a.py", "b.py")
+    )
+    assert report == {
+        "declared_low_risk": True,
+        "changed_file_count": 2,
+        "tier": "low",
+    }
+
+
+def test_classify_review_tier_declared_and_wide_diff_is_standard():
+    """Declared low-risk, wide diff (10 files): a self-report alone is not
+    enough -- declaration with no diff-shape evidence does not earn 'low'."""
+    report = gate.classify_review_tier(
+        declared_low_risk=True, changed_files=tuple(f"f{i}.py" for i in range(10))
+    )
+    assert report == {
+        "declared_low_risk": True,
+        "changed_file_count": 10,
+        "tier": "standard",
+    }
+
+
+def test_classify_review_tier_undeclared_and_small_diff_is_standard():
+    """Undeclared, small diff (1 file): an accidentally small diff is not
+    auto-tiered down -- it was never declared intentional."""
+    report = gate.classify_review_tier(
+        declared_low_risk=False, changed_files=("only.py",)
+    )
+    assert report == {
+        "declared_low_risk": False,
+        "changed_file_count": 1,
+        "tier": "standard",
+    }
+
+
+def test_classify_review_tier_undeclared_and_wide_diff_is_standard():
+    """Undeclared, wide diff (10 files): neither signal supports 'low'."""
+    report = gate.classify_review_tier(
+        declared_low_risk=False, changed_files=tuple(f"f{i}.py" for i in range(10))
+    )
+    assert report == {
+        "declared_low_risk": False,
+        "changed_file_count": 10,
+        "tier": "standard",
+    }
+
+
+def test_classify_review_tier_exactly_at_the_file_ceiling_is_low():
+    """Boundary: exactly 3 changed files (the ceiling itself, `<=` not `<`)
+    with a declaration still classifies 'low'."""
+    report = gate.classify_review_tier(
+        declared_low_risk=True, changed_files=("a.py", "b.py", "c.py")
+    )
+    assert report["tier"] == "low"
+
+
+def test_classify_review_tier_one_file_over_the_ceiling_is_standard():
+    """Boundary: 4 changed files (one past the ceiling) with a declaration
+    tips over to 'standard'."""
+    report = gate.classify_review_tier(
+        declared_low_risk=True, changed_files=("a.py", "b.py", "c.py", "d.py")
+    )
+    assert report["tier"] == "standard"
+
+
+def test_classify_review_tier_rejects_a_non_tuple_changed_files():
+    """Mirrors `check_scope`'s own identical type guard for its
+    `changed_files` parameter."""
+    with pytest.raises(TypeError):
+        gate.classify_review_tier(declared_low_risk=True, changed_files=["a.py"])
+
+
+def test_classify_review_tier_rejects_a_non_str_item_in_changed_files():
+    with pytest.raises(TypeError):
+        gate.classify_review_tier(declared_low_risk=True, changed_files=("a.py", 1))
+
+
+# --- Story 2.8: resolve_review_cycles (I/O matrix truth table) --------------
+
+
+def test_resolve_review_cycles_low_tier_is_capped_at_one():
+    assert gate.resolve_review_cycles("low", default_max_review_cycles=3) == 1
+
+
+def test_resolve_review_cycles_standard_tier_is_unchanged():
+    """AC3: a higher-risk or unclassified story is never granted a smaller
+    allowance than today's flat ceiling -- 'standard' passes the caller's
+    own value through unchanged."""
+    assert gate.resolve_review_cycles("standard", default_max_review_cycles=3) == 3
+
+
+def test_resolve_review_cycles_floor_property_holds_for_zero_on_both_tiers():
+    """AC2's unconditional floor: the independent reviewer is never
+    skipped, even against a pathological default of 0."""
+    assert gate.resolve_review_cycles("low", default_max_review_cycles=0) >= 1
+    assert gate.resolve_review_cycles("standard", default_max_review_cycles=0) >= 1
+
+
+def test_resolve_review_cycles_floor_property_holds_for_a_negative_default_on_both_tiers():
+    assert gate.resolve_review_cycles("low", default_max_review_cycles=-5) >= 1
+    assert gate.resolve_review_cycles("standard", default_max_review_cycles=-5) >= 1
+
+
+def test_resolve_review_cycles_rejects_out_of_vocabulary_tier():
+    """Mirrors `test_describe_gate_mode_rejects_out_of_vocabulary_mode`'s
+    exact style: `ValueError` naming the invalid value, never a `Finding`."""
+    with pytest.raises(ValueError, match="bogus"):
+        gate.resolve_review_cycles("bogus", default_max_review_cycles=3)

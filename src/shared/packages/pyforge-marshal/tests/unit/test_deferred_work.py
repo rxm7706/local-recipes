@@ -284,3 +284,69 @@ def test_deferrals_to_promote_dedupes_two_candidates_for_the_same_story_in_one_b
     result = deferrals_to_promote((first, second), landing_keys, tracked_text="")
 
     assert result == (first,)
+
+
+# --- Story 2.8 AC4 regression: capture is tier-blind -------------------------
+#
+# `classify_review_tier`/`resolve_review_cycles` (core/gate.py) never touch
+# `max_followup_reviews`, `parse_followup_deferrals`, or `deferrals_to_
+# promote` at all -- the AC4 guarantee ("the follow-up is captured with the
+# same completeness guarantee every tier already gets") holds BY
+# CONSTRUCTION, since nothing in this module's code path branches on tier.
+# These two tests are a defense-in-depth PROOF of that by-construction
+# guarantee: a `review-budget-followup` block reproducing the `DW-AD23-3`
+# incident shape, whose own `reason:` text happens to name a review that ran
+# under EACH defined tier's own cycle cap, is captured and promoted
+# identically either way.
+
+_LOW_TIER_FOLLOWUP_BLOCK = """\
+### DW-20: Follow-up review still recommended for 2-8-a-low-risk-storys-review-runs-lighter-never-absent after the damping cap was spent
+origin: review-budget-followup
+source_spec: `spec-2-8-a-low-risk-storys-review-runs-lighter-never-absent.md`
+severity: low
+reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass -- run under the story's own classified cycle cap (tier=low, max_review_cycles=1) -- still recommended an independent follow-up; this entry preserves the lingering recommendation for a deliberate later review.
+status: open
+"""
+
+_STANDARD_TIER_FOLLOWUP_BLOCK = """\
+### DW-21: Follow-up review still recommended for 6-1-some-standard-tier-story after the damping cap was spent
+origin: review-budget-followup
+source_spec: `spec-6-1-some-standard-tier-story.md`
+severity: low
+reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass -- run under the story's own classified cycle cap (tier=standard, max_review_cycles=3) -- still recommended an independent follow-up; this entry preserves the lingering recommendation for a deliberate later review.
+status: open
+"""
+
+
+def test_parse_and_promote_capture_a_low_tier_followup_identically_to_any_other():
+    """A `review-budget-followup` block whose `reason:` names it as having
+    run under the LOW tier's own tightened cap (`tier=low,
+    max_review_cycles=1`) parses and promotes exactly like any other block --
+    `core/deferred_work.py` has no tier concept to special-case."""
+    candidates = parse_followup_deferrals(_LOW_TIER_FOLLOWUP_BLOCK)
+    assert len(candidates) == 1
+    candidate = candidates[0]
+    assert candidate.tier3_id == "DW-20"
+    assert candidate.story_key == StoryKey(2, 8)
+    assert candidate.status == "open"
+    assert "tier=low, max_review_cycles=1" in candidate.reason
+
+    landing_keys = frozenset({StoryKey(2, 8)})
+    result = deferrals_to_promote(candidates, landing_keys, tracked_text="")
+    assert result == candidates
+
+
+def test_parse_and_promote_capture_a_standard_tier_followup_identically():
+    """The same proof for the STANDARD tier -- captured and promoted with
+    the same completeness guarantee, never dropped for either tier."""
+    candidates = parse_followup_deferrals(_STANDARD_TIER_FOLLOWUP_BLOCK)
+    assert len(candidates) == 1
+    candidate = candidates[0]
+    assert candidate.tier3_id == "DW-21"
+    assert candidate.story_key == StoryKey(6, 1)
+    assert candidate.status == "open"
+    assert "tier=standard, max_review_cycles=3" in candidate.reason
+
+    landing_keys = frozenset({StoryKey(6, 1)})
+    result = deferrals_to_promote(candidates, landing_keys, tracked_text="")
+    assert result == candidates

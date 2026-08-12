@@ -91,6 +91,32 @@ parse_success_signal``'s already-parsed ``declared_commands`` tuple and the
 caller's own ``policy_commands`` -- this module performs no spec-file read
 itself, matching every other function in this module's "caller already
 gathered the fact" shape).
+
+Story 2.8's ``classify_review_tier``/``resolve_review_cycles`` (FR-185) add
+NO new codes -- the first story in this module's history where BOTH new
+functions register nothing at all, not even one shared code between them.
+``classify_review_tier`` classifies a story's own ``declared_low_risk``
+declaration against its observed ``changed_files`` diff shape into a closed
+``{"low", "standard"}`` tier via an AND-gate -- the deliberate OPPOSITE of
+``classify_doc_only_declaration``'s own OR-gate, because the two mechanisms
+protect opposite risk profiles: doc-only's leniency costs nothing but a
+green result on nothing to check, while review-tier leniency grants LESS
+scrutiny to something that might deserve more (see the function's own
+docstring for the full reasoning). ``resolve_review_cycles`` maps that tier
+plus the caller's already-composed ``max_review_cycles`` ceiling to the
+cycle allowance the tier gets, floored at ``1`` unconditionally on BOTH
+branches so the independent reviewer is never granted zero cycles, i.e.
+never skipped. Neither function can fail in a way worth a ``Finding`` --
+``classify_review_tier`` accepts every input combination and produces a
+valid tier every time, and ``resolve_review_cycles`` only raises
+``ValueError`` for a programmer bug (an out-of-vocabulary tier), the same
+``describe_gate_mode`` precedent this module already sets for "not every
+function here needs a registered code". And like ``classify_doc_only_
+declaration`` remained after Story 2.4, neither function is reachable from a
+real caller yet: nothing in the codebase supplies a real ``declared_low_
+risk`` or ``changed_files`` today -- no CLI flag, no spec-frontmatter field,
+no ``VcsPort`` call -- so this residual risk is tracked in
+``deferred-work.md``, not closed by this module's own tests.
 """
 
 from __future__ import annotations
@@ -488,3 +514,113 @@ def check_spec_binding(
         for command in dict.fromkeys(declared_commands)
         if " ".join(command.split()) not in normalized_policy
     )
+
+
+# --- Story 2.8: review-tier classification (FR-185) -------------------------
+
+_LOW_RISK_MAX_CHANGED_FILES = 3
+_LOW_TIER_MAX_REVIEW_CYCLES = 1
+_REVIEW_TIERS: frozenset[str] = frozenset({"standard", "low"})
+
+
+def classify_review_tier(
+    *, declared_low_risk: bool, changed_files: tuple[str, ...]
+) -> dict[str, object]:
+    """Classify a story into a review-cost tier from two already-gathered
+    facts (Story 2.8, FR-185): its own ``declared_low_risk`` declaration and
+    its observed ``changed_files`` diff shape. Pure, no I/O, no VCS call, no
+    spec-file read -- both inputs are facts a (future) caller already
+    gathered, exactly like ``classify_doc_only_declaration`` takes an
+    already-established ``has_uncommitted_changes``.
+
+    ``changed_files`` is type-checked exactly like ``check_scope``'s own
+    identically-shaped parameter: ``TypeError`` on a non-tuple-of-str.
+
+    Tier is ``"low"`` ONLY when BOTH ``declared_low_risk`` is ``True`` AND
+    ``len(changed_files) <= _LOW_RISK_MAX_CHANGED_FILES`` (``3``) -- an
+    AND-gate, deliberately the OPPOSITE shape from ``classify_doc_only_
+    declaration``'s own OR-gate. Doc-only's risk in being lenient is a
+    wrongly-passing no-diff story -- being lenient there costs nothing but a
+    green result on nothing to check. Review-tier classification's risk is
+    the opposite: being lenient grants LESS scrutiny to something that might
+    deserve more. Trusting either signal alone -- a self-report with no
+    diff-shape evidence, or an accidentally small diff with no explicit
+    declaration -- would let a story earn cheaper review it never
+    demonstrated it deserved. Requiring both to agree is the conservative
+    choice a cost-reduction mechanism owes the safety property `DW-AD23-3`
+    is explicit about protecting. Every other combination (declared but
+    wide, undeclared but small, undeclared and wide) is ``"standard"``.
+
+    The returned report always carries all three facts
+    (``declared_low_risk``, ``changed_file_count``, ``tier``), regardless of
+    which branch produced the tier, so a future caller has something to fold
+    into its own output/record either way -- mirroring
+    ``classify_doc_only_declaration``'s own report shape.
+
+    This function never emits a ``Finding`` and registers no new
+    ``MRS-GATE-*`` code. Unlike every other function in this module that
+    does, it cannot FAIL -- every input combination produces a valid tier,
+    never an error condition. This is a pure SCHEDULING decision, not a
+    pass/fail check -- the same "not every function here needs a registered
+    code" precedent ``describe_gate_mode`` (Story 2.5) already sets.
+    """
+    if not isinstance(changed_files, tuple) or not all(
+        isinstance(item, str) for item in changed_files
+    ):
+        raise TypeError(f"changed_files must be a tuple of str, got {changed_files!r}")
+
+    tier = (
+        "low"
+        if declared_low_risk and len(changed_files) <= _LOW_RISK_MAX_CHANGED_FILES
+        else "standard"
+    )
+    return {
+        "declared_low_risk": declared_low_risk,
+        "changed_file_count": len(changed_files),
+        "tier": tier,
+    }
+
+
+def resolve_review_cycles(tier: str, *, default_max_review_cycles: int) -> int:
+    """Map a story's already-classified ``tier`` (``classify_review_tier``'s
+    own output) plus the caller's already-composed policy ceiling
+    (``EffectivePolicy``'s ``max_review_cycles``) to the review-cycle
+    allowance that tier gets (Story 2.8, FR-185). Pure, no I/O, no
+    ``core/policy.py`` import (AD-4) -- ``default_max_review_cycles`` is a
+    fact the caller already composed, exactly like ``describe_gate_mode``
+    takes an already-selected ``gate_mode``.
+
+    ``tier == "low"`` returns ``max(1, min(default_max_review_cycles,
+    _LOW_TIER_MAX_REVIEW_CYCLES))`` -- the low tier's own fixed ceiling
+    (``1``, the cheapest non-zero cycle count), never more than the
+    caller's own ceiling even if that ceiling happens to already be
+    smaller. ``tier == "standard"`` (which also stands in for
+    "unclassified" -- no real caller invokes ``classify_review_tier`` yet,
+    so a story nobody classifies never has its ``default_max_review_cycles``
+    touched by either new function, and silently keeps today's flat
+    ceiling) returns ``max(1, default_max_review_cycles)``, UNCHANGED from
+    the caller's own value except for the same floor.
+
+    The ``max(1, ...)`` floor applies UNCONDITIONALLY to BOTH branches --
+    it exists solely so the independent reviewer is never granted zero
+    cycles, i.e. never skipped, even against a pathological
+    ``default_max_review_cycles <= 0``, never to grant ``"low"`` a SMALLER
+    value than intended. In every value ``DEFAULT_POLICY`` or any real
+    project's policy actually composes today (``>= 1``, per the harness's
+    own hard floor), this is a no-op.
+
+    ``tier`` must be one of the two closed ``_REVIEW_TIERS`` values. An
+    out-of-vocabulary ``tier`` is an internal-consistency violation, not a
+    real-world outcome an operator needs a machine-readable ``Finding`` for,
+    so this raises ``ValueError`` naming the invalid value -- mirroring
+    ``describe_gate_mode``'s own precedent (Story 2.5) for a closed-
+    vocabulary input, never a silent default and never a new ``MRS-GATE-*``
+    code.
+    """
+    if tier not in _REVIEW_TIERS:
+        raise ValueError(
+            f"tier {tier!r} is not one of the known review tiers {sorted(_REVIEW_TIERS)}"
+        )
+    if tier == "low":
+        return max(1, min(default_max_review_cycles, _LOW_TIER_MAX_REVIEW_CYCLES))
+    return max(1, default_max_review_cycles)
