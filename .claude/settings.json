@@ -55,7 +55,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.bmad-loop/bmad_loop_hook.py SessionStart"
+            "command": "python3 /home/rxm7706/.bmad-loops/pyforge-mason/.bmad-loop/bmad_loop_hook.py SessionStart"
           }
         ]
       }
@@ -65,7 +65,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.bmad-loop/bmad_loop_hook.py Stop"
+            "command": "python3 /home/rxm7706/.bmad-loops/pyforge-mason/.bmad-loop/bmad_loop_hook.py Stop"
           }
         ]
       }
@@ -75,7 +75,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.bmad-loop/bmad_loop_hook.py SessionEnd"
+            "command": "python3 /home/rxm7706/.bmad-loops/pyforge-mason/.bmad-loop/bmad_loop_hook.py SessionEnd"
           }
         ]
       }
@@ -85,7 +85,7 @@
         "hooks": [
           {
             "type": "command",
-            "command": "python3 \"$CLAUDE_PROJECT_DIR\"/.bmad-loop/bmad_loop_hook.py PreCompact"
+            "command": "python3 /home/rxm7706/.bmad-loops/pyforge-mason/.bmad-loop/bmad_loop_hook.py PreCompact"
           }
         ]
       }
