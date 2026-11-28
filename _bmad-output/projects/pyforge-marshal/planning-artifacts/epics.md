@@ -12134,6 +12134,29 @@ So that the text and the code say what is true.
 **And** each finding is recorded fixed in the story spec with its sample id
 **Status:** done
 
+
+## Epic 131: Marshal's skill citations are checked at their lines (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28 ("Yes, one PR"): the stricter skill-citation test of EGM sample finding S59 (PR #2453) reaches marshal.
+**HARD boundaries:**
+- No test is weakened; the [MANUAL] blocks and Carry-noted hand edits survive any rebuild. No flag (a chore).
+
+### Story 131.1: Marshal's skill citations are checked at their lines
+
+As an agent reading the marshal station skill,
+I want its test to check each citation at its line, and the skill rebuilt where it drifted,
+So that a cited line is the line the skill means.
+
+**Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-marshal/**`, `src/shared/packages/pyforge-marshal/tests/meta/**`, the files that pin the skill's versioned path, `.claude/skills/.export-manifest.json`, the SKF block of `AGENTS.md`, `docs/reference/skills-catalog.md`, `docs/reference/bmad-estate-llms-full.md`
+**Spec:** `planning-artifacts/specs/spec-131-1-marshal-s-skill-citations-are-checked-at-their-lines.md`
+**Given** the skill test checks only that a provenance line is in range
+**When** it also checks each export name at its `source_line` and each `[AST:…]` anchor on a `def` or `class`, and the skill is rebuilt with `skf-update-skill` where that check finds drift
+**Then** the stricter test passes on the live skill
+**And** the station's suites, scribe's instruction-surface parity test and `bmad-estate-check` pass
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 
 *Chain-currency cascade (arch -> epics).* 2026-11-26: Epic 123 / Story 123.1 minted under `spec-one-chain-per-station` (its capability 9, realized with no text change); no AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** the Epic, this section and `updated:`.

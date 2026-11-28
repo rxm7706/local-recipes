@@ -314,8 +314,8 @@ pages:
     sources:
       - .claude/skills
     stamp:
-      derived_at: '2026-11-28T10:02:55-06:00'
-      tree: 1064901bfe6abed6247cd0410841e9f46430835e-dirty
+      derived_at: '2026-11-28T10:44:06-06:00'
+      tree: c41c199d2b3886bf05e2a1ad7b556dc6d74585d2-dirty
   - path: reference/station-cheat-sheet.md
     quadrant: reference
     owner: fleet
