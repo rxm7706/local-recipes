@@ -8863,3 +8863,17 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
   steward:** this entry decomposes as Epic 150, one chore story (150.1); no capability text moves. **Constraints:** no
   flag (fixes and chores). Owner `spec-pyforge-steward`.
+- **2026-11-28 (nic comes from conda-forge) — Found and ruled:** `nebari-infrastructure-core`, the `nic` CLI that
+  `deploy nic` shells, now has its own feedstock (`conda-forge/nebari-infrastructure-core-feedstock`, created
+  2026-11-25 from the local recipe), and conda-forge serves 0.18.0 for linux-64, osx-64 and win-64. The estate still
+  takes it from the SelfExplainML channel at a `>=0.14.0` floor, held there by a channel row in
+  `docs/governance/pin-policy.yaml` whose review condition (0.17.0 published) has passed. No other dependency moves
+  off SelfExplainML, so the workspace channel list stays. **Ruled** (operator, 2026-11-28: "nic is available on
+  conda-forge now", then "Do this task here"). **For steward:** this entry binds `spec-pyforge-steward` CAP-176
+  (realized; its success text names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row,
+  so a memlog decision records the new source and the next `bmad-spec` render carries it) and decomposes as Epic 151,
+  one chore story (151.1): `pixi.toml` takes `nic` from conda-forge at `>=0.18.0`, the lock moves only that record,
+  the pin-policy row retires, and the docs that name the channel follow. **Constraints:** the dependency stays in the
+  linux-64 target table (conda-forge has no osx-arm64 build, and `pyforge-foundry-full` solves osx-arm64); no other
+  lock record moves; `recipes/nebari-infrastructure-core` stays the local mirror of the feedstock. No flag (chore).
+  Owner `spec-pyforge-steward`.

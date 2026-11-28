@@ -81,11 +81,11 @@ extra:
   cfe-source-kind: github-release-source-tarball
   cfe-noarch: compiled
   cfe-pip-check: "false:not-a-python-package"
-  cfe-on-conda-forge-status: pending-submission-to-conda-forge
-  cfe-on-conda-forge-feedstock: none
+  cfe-on-conda-forge-status: confirmed-on-conda-forge
+  cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nebari-infrastructure-core-feedstock
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-10-31T08:00:00Z
+  cfe-last-checked: 2026-11-28T17:00:00Z
   cfe-generated-by-version: 8.86.4
   cfe-generated-at-datetime: 2026-09-07T00:00:00Z
   cfe-local-build-status: success
@@ -103,6 +103,14 @@ extra:
 #    # deliberately NOT used as the conda package name -- it is a 3-letter generic
 #    # token with high collision risk (CFEP-26). The package name mirrors the
 #    # upstream project; the command it installs is `nic`.
+#    # 2026-11-28: conda-forge/nebari-infrastructure-core-feedstock exists (created
+#    # 2026-11-25 from this recipe; maintainers rxm7706, killua156, pb01ka) and
+#    # serves 0.18.0 for linux-64, osx-64 and win-64; the estate pins it from there
+#    # (steward Story 151.1). This directory stays the feedstock's local mirror. It
+#    # trails the feedstock: 0.17.0 here vs 0.18.0, the feedstock's two added
+#    # maintainers (G53), and its build.script env/content shape. Re-mirror with
+#    # refresh-wave --apply --build in the local-recipes env, so the
+#    # cfe-local-build-* record comes from a build (G124).
 # source:
 #    # The release-asset source tarball is used in preference to the
 #    # archive/refs/tags GitHub-generated archive: it is an UPLOADED asset

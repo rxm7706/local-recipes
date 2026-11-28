@@ -651,7 +651,7 @@ kubernetes-helm = ">=4.3.0"       # Story 118.7: the pack step's `helm pull` cha
 bmad-eval-quality = ">=4.3.0"     # DW-OPS-2026-09-20-1 (2026-09-20): steward WIELDS eval-quality (suite.py's adoption-register live probe, Story 45.1) but the CLI was pinned only in local-recipes + pyforge-guild, so under `-e pyforge-steward` shutil.which never saw it and suite.py fell back to <repo>/.pixi/envs/local-recipes/bin -- present on the primary checkout, absent in every fresh worktree (test_wired_column_agrees_with_live_pipeline_truth failed there, 2026-09-20). Same floor as the Guild/local-recipes pins; keep the three in step.
 
 [feature.pyforge-steward.target.linux-64.dependencies]
-nebari-infrastructure-core = { version = ">=0.14.0", channel = "SelfExplainML" }  # Story 118.1 (CAP-176): `nic` from the estate SelfExplainML channel (linux-64 only today); floor tracks publish until 0.17.0 lands beside recipes/nebari-infrastructure-core; the <0.18 cap dropped 2026-11-01 (operator ruling: no hold, latest-up)
+nebari-infrastructure-core = ">=0.18.0"  # Story 118.1 (CAP-176): `nic`, the binary `deploy nic` shells. Story 151.1: from conda-forge (nebari-infrastructure-core-feedstock), where 0.18.0 is published for linux-64, osx-64 and win-64 (2026-11-28); the SelfExplainML channel pin is gone. Target stays linux-64: conda-forge has no osx-arm64 build, and pyforge-foundry-full solves osx-arm64. No upper cap (operator ruling 2026-11-01: no hold, latest-up)
 
 [feature.pyforge-steward.tasks.pyforge-steward-build-conda]
 description = "Build the pyforge-steward conda package via pixi-build-python."
