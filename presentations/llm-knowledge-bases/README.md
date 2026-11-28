@@ -7,17 +7,18 @@ actually renders standalone). Like `six-quarter-roadmap`, this is not one
 of the fourteen `pyforge-*` station decks and is not built through the
 React + Vite deck-family pipeline.
 
-**Scope note.** This Design project also carries a large amount of content
-unrelated to `local-recipes` or the PyForge Guild: a `Sentinel-Build-Spec-
-vlatest.md` build spec (and its dated `archive/`), two `Sentinel-*-Deck-
-*.html` decks, `scripts/`, `tokens/`, and `screenshots/` for that same
-separate effort, plus `COMMIT_MSG.txt`/`PR_BODY.md` for an unrelated repo's
-pull request — none of it carries a `github.md` bridge record tying it to
-this repo (only `agentic-sdlc` and `six-quarter-roadmap` carry one at all;
-most twins have none). Only the one file matching the Design project's own
-name is mirrored here; the rest is left in Design, untouched. (One further
-file, `uploads/Gemini-Infographic-Sentinel-Knowledge.png`, is a ~6.4 MiB
-binary `read_file` cannot return at all regardless of scope.)
+**Scope note.** This Design project also carried the material of the Sentinel
+effort, the ancestor Dream PyForge absorbed ([`archive/docs/dreams/sentinel.md`](../../archive/docs/dreams/sentinel.md)):
+a `Sentinel-Build-Spec-vlatest.md` build spec (and its dated `archive/`), two
+`Sentinel-*-Deck-*.html` decks, `scripts/`, `tokens/` and `screenshots/`. Its 23
+text files are repatriated byte for byte under
+[`archive/docs/intake/sentinel/`](../../archive/docs/intake/sentinel/README.md), beside
+the `COMMIT_MSG.txt`/`PR_BODY.md` of the pull request that never landed; the 26 PNG
+images are not. None of it is a twin of this poster or carries a `github.md` bridge
+record (only `agentic-sdlc` and `six-quarter-roadmap` carry one at all; most twins
+have none), so only the one file matching the Design project's own name is mirrored
+here. (One further file, `uploads/Gemini-Infographic-Sentinel-Knowledge.png`, is a
+~6.4 MiB binary `read_file` cannot return at all regardless of scope.)
 
 ## Design project (the bridge's far end)
 Prototype lives in Claude Design project **"LLM Knowledge Bases"** (`fca0375d-4244-41e5-afae-fb59992ce346`):

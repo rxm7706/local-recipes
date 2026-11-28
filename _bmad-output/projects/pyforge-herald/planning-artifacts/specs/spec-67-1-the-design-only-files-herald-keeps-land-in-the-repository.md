@@ -2,7 +2,7 @@
 title: '67.1: The Design-only files herald keeps land in the repository'
 type: 'chore'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-1-the-design-only-files-herald-keeps-land-in-the-repository
 spec: spec-pyforge-herald
 difficulty: 'medium'
@@ -63,7 +63,9 @@ Ledger key: `67-1-the-design-only-files-herald-keeps-land-in-the-repository`. Ty
 ## Verification
 
 **Commands:**
-- `pixi run -e pyforge-steward pyforge steward keys audit --secrets` -- expected: exit 0
+- `pixi run -e pyforge-steward pyforge steward keys audit --secrets "presentations/pyforge-warden/project/Warden Deck.dc.html"` -- expected: exit 0
+- `pixi run -e pyforge-steward pyforge steward keys audit --secrets presentations/_design-systems` -- expected: exit 0
+- `pixi run -e pyforge-steward pyforge steward keys audit --secrets presentations/agentic-sdlc/UPDATE-PLAN.md` -- expected: exit 0 (the audit takes one path per run)
 - `git ls-files 'presentations/_design-systems/*/assets/*' 'presentations/agentic-sdlc/UPDATE-PLAN.md'` -- expected: exit 0
 
 ## Binding

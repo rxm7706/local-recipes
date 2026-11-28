@@ -2,7 +2,7 @@
 title: '40.1: The Sentinel text lands in the intake archive'
 type: 'chore'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 difficulty: 'medium'
 story: 40-1-the-sentinel-text-lands-in-the-intake-archive
 spec: spec-pyforge-scribe
@@ -103,3 +103,4 @@ Ledger key: `40-1-the-sentinel-text-lands-in-the-intake-archive`. Type / Effort 
 ## Spec Change Log
 
 - 2026-11-28: minted with Epic 40. The harvest holds 23 text files, not the 22 the Dream entry counts: the build spec (1), the two decks (2), `archive/` (9: six under `archive/2026-04-19/`, three beside it), `scripts/` (6), `tokens/` (5); all 23 are in the manifest.
+- 2026-11-28: implemented. The 23 files were copied byte for byte from the harvest (`cmp` clean); the privacy scan of the landed text found no home-directory path, e-mail-like string or credential, so no landed file was edited and nothing was removed. The three `rxm7706/unity-data-stack` mentions are public repository URLs and stay. The intake `README.md` and `presentations/llm-knowledge-bases/README.md` are rewritten; `tests/meta/test_sentinel_intake.py` is new (14 cases); `steward keys audit --secrets archive/docs/intake/sentinel` exits 0 (clean).

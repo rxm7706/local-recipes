@@ -1,0 +1,349 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentinel — Stakeholder Deck · v2.1</title>
+<script src="deck-stage.js"></script>
+<style>
+  /* Defaults — overridden at runtime by <deck-stage tokens="tokens/tokens.json">.
+     Any token the external file omits falls back to these values, so the
+     deck renders identically when no tokens file is supplied. */
+  :root {
+    --ink: #0E1116;
+    --ink2: #2A2F3A;
+    --muted: #6B7380;
+    --line: #D9DDE3;
+    --line2: #EAEDF1;
+    --bg: #FAFAF7;
+    --paper: #FFFFFF;
+    --accent: #D97757;
+    --accent-soft: #F4E3D9;
+    --green: #3F7D5B;
+    --red: #B14A3C;
+    --amber: #C88A2C;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --font-serif: "Fraunces", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html, body { margin:0; padding:0; background:#000; }
+  deck-stage section {
+    font-family: var(--font-sans);
+    color: var(--ink); background: var(--bg);
+    padding: 96px 120px; box-sizing: border-box;
+    display: flex; flex-direction: column; gap: 32px;
+  }
+  .eyebrow {
+    font-size: 18px; letter-spacing: 0.22em; text-transform: uppercase;
+    color: var(--accent); font-weight: 600;
+  }
+  h1 { font-family: var(--font-serif); font-weight: 400;
+       font-size: 104px; line-height: 1.02; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-family: var(--font-serif); font-weight: 400;
+       font-size: 72px; line-height: 1.04; margin: 0; letter-spacing: -0.015em; }
+  h3 { font-size: 32px; line-height: 1.2; margin: 0; font-weight: 600; letter-spacing: -0.01em; }
+  p, li { font-size: 26px; line-height: 1.45; color: var(--ink2); }
+  .lede { font-size: 34px; line-height: 1.35; color: var(--ink2); max-width: 1400px; }
+  .footer { position:absolute; bottom: 44px; left: 120px; right: 120px;
+            display:flex; justify-content:space-between; font-size:16px; color: var(--muted);
+            letter-spacing: 0.04em; text-transform: uppercase; }
+  .footer .num { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 4px;
+           padding: 36px 40px; }
+  .grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+  .grid-3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 28px; }
+  .grid-4 { display:grid; grid-template-columns: repeat(4, 1fr); gap: 22px; }
+  .metric { font-family: var(--font-serif); font-weight: 400;
+            font-size: 116px; line-height: 1; letter-spacing: -0.03em; }
+  .metric-label { font-size: 22px; color: var(--muted); margin-top: 12px; }
+  .kv { display:grid; grid-template-columns: 280px 1fr; gap: 20px 40px; font-size: 24px; }
+  .kv dt { color: var(--muted); font-weight: 500; }
+  .kv dd { margin: 0; color: var(--ink); }
+  .tag { display:inline-block; padding: 6px 14px; border-radius: 999px;
+         font-size: 16px; letter-spacing: 0.04em; text-transform: uppercase; font-weight: 600; }
+  .tag.green  { background:#E6F0EA; color: var(--green); }
+  .tag.amber  { background:#F7ECD7; color: var(--amber); }
+  .tag.red    { background:#F3DAD4; color: var(--red); }
+  .tag.accent { background: var(--accent-soft); color: var(--accent); }
+  .rule { border:0; border-top: 1px solid var(--line); margin: 0; }
+  table.clean { width: 100%; border-collapse: collapse; font-size: 22px; }
+  table.clean th, table.clean td { text-align:left; padding: 14px 18px;
+    border-bottom: 1px solid var(--line2); }
+  table.clean th { color: var(--muted); font-weight: 500; font-size: 18px;
+    text-transform: uppercase; letter-spacing: 0.06em; }
+  table.clean tr:last-child td { border-bottom: 0; }
+  .callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 28px;
+             font-size: 26px; color: var(--ink); }
+  .slide-cover { background: var(--ink); color: #F4EFE7; padding: 140px 120px; }
+  .slide-cover .eyebrow { color: var(--accent); }
+  .slide-cover h1 { color: #F4EFE7; font-size: 140px; }
+  .slide-cover .sub { font-size: 30px; color: #B5B0A6; margin-top: 28px; max-width: 1400px; }
+  .slide-cover .footer { color: rgba(255,255,255,0.5); }
+  .slide-cover .rule { border-top-color: rgba(255,255,255,0.15); }
+  .qcode { font-family: var(--mono);
+           background: #F1EDE5; padding: 2px 8px; border-radius: 3px; font-size: 22px; color: var(--ink); }
+  .badge { display:inline-flex; align-items:center; gap:8px; font-size: 20px; color: var(--muted); }
+  .dot { width:10px; height:10px; border-radius: 50%; background: var(--accent); display:inline-block; }
+  .dot.green { background: var(--green); } .dot.amber { background: var(--amber); } .dot.red { background: var(--red); }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080" tokens="tokens/tokens.json">
+
+<!-- 1. Cover -->
+<section class="slide-cover" data-label="Cover">
+  <div class="eyebrow">Sentinel · Build Spec v2.1</div>
+  <h1>The AI<br>software factory.</h1>
+  <div class="sub">A consolidated build spec covering the license + airgap audit and a new WASM parallel branch. Implementation-ready. Apache-2.0.</div>
+  <hr class="rule" style="margin-top:120px;">
+  <div class="footer">
+    <span>Stakeholder briefing · 2026-04-19</span>
+    <span>Revision <b>v2026-04-19-2</b></span>
+  </div>
+</section>
+
+<!-- 2. The one line -->
+<section data-label="Thesis">
+  <div class="eyebrow">Thesis</div>
+  <div class="lede" style="font-size:56px; line-height:1.2; font-family:var(--font-serif);">
+    Sentinel turns your org's tool exhaust into a graph, routes work through five specialist agents, and produces <em>auditable</em> artifacts on a clock.
+  </div>
+  <div style="display:flex; gap: 20px; margin-top:40px;">
+    <span class="tag accent">The graph is the product</span>
+    <span class="tag accent">Five agents, not a chatbot</span>
+    <span class="tag accent">Audit is the contract</span>
+    <span class="tag accent">Spec is executable</span>
+  </div>
+  <div class="footer"><span>§2 The Thesis</span><span class="num">02 / 12</span></div>
+</section>
+
+<!-- 3. What changed in v2.1 -->
+<section data-label="What changed">
+  <div class="eyebrow">What changed in v2.1</div>
+  <h2>Two big folds. Zero scope changes.</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div class="paper">
+      <h3>License + airgap audit</h3>
+      <p style="margin-top:16px;">Eight ADR deltas to clear the Apache-2.0 / MIT / BSD bar, with <b>one</b> documented AGPL exception (Impress, isolated).</p>
+      <p><span class="tag green">Drops</span> LiteLLM · Langfuse · MinIO · Kùzu · Grafana-stack</p>
+      <p><span class="tag accent">Adds</span> in-house gateway · SeaweedFS · pg_duckdb · Perses/Jaeger/VictoriaLogs</p>
+    </div>
+    <div class="paper">
+      <h3>WASM parallel branch</h3>
+      <p style="margin-top:16px;">All-local, airgap-capable build of the same contracts. Three ADRs; runs in a browser; sneakernet installable.</p>
+      <p><span class="tag accent">Same</span> personas · skills · specs · eval gates</p>
+      <p><span class="tag amber">Different</span> adapters only (OPFS, pglite, web-llm)</p>
+    </div>
+  </div>
+  <div class="footer"><span>§E Changelog</span><span class="num">03 / 12</span></div>
+</section>
+
+<!-- 4. Why it matters -->
+<section data-label="Why it matters">
+  <div class="eyebrow">Why it matters</div>
+  <h2>The same factory, with no license landmines and a fully-offline mode.</h2>
+  <div class="grid-3" style="margin-top: 20px;">
+    <div>
+      <div class="metric" style="color: var(--green)">1</div>
+      <div class="metric-label">Documented AGPL component. Down from implicit four.</div>
+    </div>
+    <div>
+      <div class="metric" style="color: var(--accent)">10</div>
+      <div class="metric-label">Deployments on the runtime topology. Same headcount as v2.0.</div>
+    </div>
+    <div>
+      <div class="metric" style="color: var(--ink2)">0</div>
+      <div class="metric-label">Changes to the five agents, the eight epics, or the four-phase rollout.</div>
+    </div>
+  </div>
+  <div class="callout">EU public-sector prospects on the audit shortlist go from blocker-heavy to <b>one signed exception</b>.</div>
+  <div class="footer"><span>Audit impact</span><span class="num">04 / 12</span></div>
+</section>
+
+<!-- 5. ADR deltas table -->
+<section data-label="ADR deltas">
+  <div class="eyebrow">Decisions on record</div>
+  <h2>Eight audit deltas. Three new WASM ADRs.</h2>
+  <div class="paper" style="padding: 20px 28px;">
+    <table class="clean">
+      <tr><th style="width:90px">#</th><th>Was</th><th>Now</th><th style="width:180px">Reason</th></tr>
+      <tr><td>005b</td><td>LiteLLM gateway</td><td>In-house <span class="qcode">sentinel.llm.gateway</span> + SDKs + vLLM</td><td>vendor dep, airgap</td></tr>
+      <tr><td>006b</td><td>MinIO</td><td>SeaweedFS</td><td>archived Feb 2026</td></tr>
+      <tr><td>008b</td><td>Kùzu analytical graph</td><td>Retired — absorbed into PG via <span class="qcode">pg_duckdb</span></td><td>archived 2025-10</td></tr>
+      <tr><td>009b</td><td>Langfuse</td><td>OTel GenAI semantic conventions</td><td>stack dedup</td></tr>
+      <tr><td>023b</td><td>Impress (AGPL)</td><td>Unmodified · isolated · behind <span class="qcode">KnowledgeSurface</span></td><td>documented exception</td></tr>
+      <tr><td>034–036</td><td>—</td><td>pg_duckdb · asyncpg · Perses/Jaeger/VictoriaLogs/VictoriaMetrics</td><td>audit cleanup</td></tr>
+      <tr><td>037–039</td><td>—</td><td>WASM parallel branch · all-local airgap · split bundle + <span class="qcode">models.lock.json</span></td><td>new flavor</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>§4 Decisions on Record</span><span class="num">05 / 12</span></div>
+</section>
+
+<!-- 6. License bar -->
+<section data-label="License bar">
+  <div class="eyebrow">The license bar</div>
+  <h2>Apache-2.0 · MIT · BSD · PostgreSQL-license. One exception.</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <h3 style="color: var(--green);">Clean</h3>
+      <ul>
+        <li>Django · FastAPI · Kedro · Dagster · PostgreSQL · pgvector · pg_duckdb</li>
+        <li>SeaweedFS · OpenTelemetry · OpenLineage · Marquez</li>
+        <li>Jaeger · VictoriaLogs · VictoriaMetrics · Perses</li>
+        <li>CrewAI · LangGraph · PydanticAI · Inspect AI</li>
+        <li>vLLM · Anthropic/OpenAI SDKs · BSL</li>
+        <li>WASM: pglite · duckdb-wasm · web-llm · transformers.js · LangGraphJS · TipTap · yjs</li>
+      </ul>
+    </div>
+    <div>
+      <h3 style="color: var(--amber);">Exception · one · documented</h3>
+      <div class="paper">
+        <p><b>La Suite Docs (Impress)</b> — AGPL-v3</p>
+        <p>Kept as the human docs host. <b>Never modified.</b> Runs in its own k8s namespace with a NetworkPolicy denying all egress except to Sentinel PG and auth.</p>
+        <p>Swap-out is a 1–2 day lift to <span class="qcode">MkDocs Material + git markdown</span> behind the same <span class="qcode">KnowledgeSurface</span> interface.</p>
+        <p style="margin-top:28px"><span class="tag amber">ADR-023b</span></p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>§25 · ADR-023b</span><span class="num">06 / 12</span></div>
+</section>
+
+<!-- 7. WASM in one slide -->
+<section data-label="WASM in one slide">
+  <div class="eyebrow">WASM parallel branch</div>
+  <h2>Five agents. In a browser. No backend. No internet.</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <div class="kv">
+        <dt>Compute</dt><dd>web-llm · transformers.js · WASM SIMD</dd>
+        <dt>Storage</dt><dd>OPFS · pglite · duckdb-wasm</dd>
+        <dt>Agents</dt><dd>LangGraphJS + mini-PydanticAI (Zod)</dd>
+        <dt>Docs</dt><dd>TipTap + yjs (CRDT, local-first)</dd>
+        <dt>Tracing</dt><dd>OTel-JS → IndexedDB + in-page viewer</dd>
+        <dt>Auth</dt><dd>PKCE per source · local-only</dd>
+      </div>
+    </div>
+    <div class="paper">
+      <h3>Why bother</h3>
+      <p>Pharma, defense, public-sector, classified networks — the buyers who cannot touch a hosted LLM. The same Sentinel contracts + personas + eval gates run on their side of the airgap.</p>
+      <p><b>Model tier honesty.</b> A 7–14B local model is 60–80% of Sonnet/Opus on novel work; near-parity on mechanical refactors. QA turns up, draft-then-refine, BMAD slices smaller.</p>
+      <p><span class="tag green">Same</span> contracts · <span class="tag green">Same</span> personas · <span class="tag amber">Adapters</span> differ</p>
+    </div>
+  </div>
+  <div class="footer"><span>Part VI · §36–§41</span><span class="num">07 / 12</span></div>
+</section>
+
+<!-- 8. Airgap install flow -->
+<section data-label="Airgap install">
+  <div class="eyebrow">Airgap install</div>
+  <h2>Two bundles. One USB. Four commands.</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <div class="paper">
+        <h3>App bundle · ~50 MB</h3>
+        <p>Built from <span class="qcode">pixi.lock</span> + <span class="qcode">package-lock.json</span>. Refreshed every release.</p>
+      </div>
+      <div class="paper" style="margin-top: 20px;">
+        <h3>Models bundle · 3–25 GB</h3>
+        <p>Pinned by <span class="qcode">models.lock.json</span>. cosign-signed. Internal mirror. Refreshed only when pins change.</p>
+        <p><span class="tag accent">slim 3 GB</span> <span class="tag accent">standard 14 GB</span> <span class="tag accent">heavy 25 GB</span></p>
+      </div>
+    </div>
+    <div class="paper">
+      <h3>On the airgap host</h3>
+      <ol style="font-size: 24px;">
+        <li>Plug USB. Copy files + <span class="qcode">cosign.pub</span>.</li>
+        <li>Run <span class="qcode">./sentinel-airgap-verify</span>.</li>
+        <li>Extract bundles to <span class="qcode">~/sentinel/{app,models}/</span>.</li>
+        <li><span class="qcode">python -m http.server 8787 --directory ~/sentinel/app</span></li>
+      </ol>
+      <p>Browse <span class="qcode">localhost:8787</span>. Roles light up against <span class="qcode">models.lock.json</span>. Done.</p>
+      <p><b>Airgap host never runs pixi, npm, or Docker.</b> Install is a static file copy.</p>
+    </div>
+  </div>
+  <div class="footer"><span>§40 · ADR-039</span><span class="num">08 / 12</span></div>
+</section>
+
+<!-- 9. Rollout -->
+<section data-label="Rollout">
+  <div class="eyebrow">Rollout</div>
+  <h2>Four phases · one quarter each · unchanged.</h2>
+  <div class="paper">
+    <table class="clean">
+      <tr><th>Phase</th><th>Exit criteria</th><th>Headcount</th></tr>
+      <tr><td><b>Q1 — Foundation</b></td><td><span class="qcode">pixi run doctor</span> green; GH+Jira+Slack ingestion; PG + pg_duckdb + SeaweedFS + in-house gateway + OTel pipeline up; first Inspect AI eval on Analyst green; Factory Floor shows five agents at rest; <span class="qcode">registry verify</span> passes.</td><td>1 staff · or 2-person squad</td></tr>
+      <tr><td><b>Q2 — Graph &amp; Agents</b></td><td>Confluence + GDocs + Impress ingestion; graph build in PG; first weekly digest in Impress; Analyst + Architect in prod; <span class="qcode">columnLineage</span> on every primary dataset; per-persona eval gates in CI.</td><td>same</td></tr>
+      <tr><td><b>Q3 — Factory Loop</b></td><td>Developer + QA + PO shipping real PRs from real BMAD stories; <span class="qcode">/context/pr</span> &lt;2s p95; BSL via <span class="qcode">semantic.call</span> + MCP; LangGraph override for <span class="qcode">story-impl</span>; quarterly chaos drill passed.</td><td>same</td></tr>
+      <tr><td><b>Q4 — Hardening &amp; Airgap</b></td><td>SBOM + cosign on every release; SLOs met on 28-day window; DR drill successful; airgap build verified on isolated host with vLLM; threat model signed off by security.</td><td>same</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>§35 Rollout</span><span class="num">09 / 12</span></div>
+</section>
+
+<!-- 10. Risks -->
+<section data-label="Risks">
+  <div class="eyebrow">Risks we are tracking</div>
+  <h2>Known unknowns, numbered.</h2>
+  <div class="grid-2" style="margin-top: 20px;">
+    <div>
+      <div class="paper">
+        <h3><span class="dot amber"></span> Model quality on WASM</h3>
+        <p>7–14B local models trail frontier on novel design work. Mitigation: smaller BMAD slices, more QA turns, draft-then-refine.</p>
+      </div>
+      <div class="paper" style="margin-top:20px">
+        <h3><span class="dot amber"></span> Perses maturity (CNCF Sandbox)</h3>
+        <p>Dashboards tool is younger than the rest of the stack. Fallback: pinned Apache-2.0 Grafana v7.x. ADR-036 tracks.</p>
+      </div>
+    </div>
+    <div>
+      <div class="paper">
+        <h3><span class="dot green"></span> pg_duckdb coverage</h3>
+        <p>Absorbs 100% of Kùzu's analytical queries via recursive CTEs + DuckDB-in-PG. Typed helpers keep agents off raw SQL.</p>
+      </div>
+      <div class="paper" style="margin-top:20px">
+        <h3><span class="dot green"></span> Cosign key rotation (airgap)</h3>
+        <p>Multi-year overlap plan. Next ADR. Rotation does not require re-issuing the bundle — only the signature.</p>
+      </div>
+    </div>
+  </div>
+  <div class="footer"><span>§B Open Questions</span><span class="num">10 / 12</span></div>
+</section>
+
+<!-- 11. The ask -->
+<section data-label="The ask">
+  <div class="eyebrow">The ask</div>
+  <h2>Three decisions.</h2>
+  <div style="display:flex; flex-direction: column; gap: 28px; margin-top: 20px;">
+    <div class="paper">
+      <h3>1 · Approve the license bar &amp; Impress exception</h3>
+      <p>Apache-2.0 / MIT / BSD / PostgreSQL-license; one documented AGPL exception (Impress, ADR-023b). Required for the EU public-sector pipeline.</p>
+    </div>
+    <div class="paper">
+      <h3>2 · Approve the WASM branch as opt-in experimental</h3>
+      <p>Part VI ships in Q3. Server build remains primary; WASM is a parallel adapter set. Same contracts, same eval gates.</p>
+    </div>
+    <div class="paper">
+      <h3>3 · Fill the two open numbers at Phase-1 exit</h3>
+      <p>LLM cost ceiling per agent/day (soft/hard). On-call ownership for eval regression &amp; lineage gate breaks.</p>
+    </div>
+  </div>
+  <div class="footer"><span>Decisions requested</span><span class="num">11 / 12</span></div>
+</section>
+
+<!-- 12. Ship it -->
+<section class="slide-cover" data-label="Ship it">
+  <div class="eyebrow">Next</div>
+  <h1>Ship it.</h1>
+  <div class="sub">
+    The spec is in <span class="qcode" style="background:rgba(255,255,255,0.08); color:#F4EFE7">Sentinel-Build-Spec-vlatest.md</span> (v2.1).
+    Four audit documents plus one WASM analysis, one WASM all-local addendum, and one WASM airgap-install plan are archived under <span class="qcode" style="background:rgba(255,255,255,0.08); color:#F4EFE7">archive/2026-04-19/</span>.
+  </div>
+  <hr class="rule" style="margin-top: 120px;">
+  <div class="footer">
+    <span>Sentinel · v2026-04-19-2</span>
+    <span class="num">12 / 12</span>
+  </div>
+</section>
+
+</deck-stage>
+</body>
+</html>
