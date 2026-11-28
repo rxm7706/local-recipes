@@ -514,7 +514,7 @@
    "docs/explanation/herald-four-moments.md": "57fc18e6f2c07f63d170407d61556402f33b494e",
    "docs/explanation/mcp-server-architecture.md": "f663daa9adfcf14996f1737e5c5a17e91983e453",
    "docs/explanation/one-chain-lock-and-mop.md": "01f29814901293ba395e8ac4e0dc950bc3b0183b",
-   "docs/explanation/platform-deployment-architecture.md": "092a0ee6dcf54be794a6266453029004802d1fc3",
+   "docs/explanation/platform-deployment-architecture.md": "748d477c14216478df13d939da871c142891d5f0",
    "docs/explanation/platform-requirements.md": "412580c56fb34087ae60e24eb5bd6b1a2266cf6a",
    "docs/explanation/pyforge-ecosystem-architecture.md": "378caf4aad355e87334b55517fad596942ede0d2",
    "docs/explanation/pyforge-estate-overview.md": "8c406e3186d3417dd7013ea9ab91bd0c8c8efc26",
@@ -543,7 +543,7 @@
    "docs/how-to/move-vendor-extracts-through-the-corridor.md": "edee35852d71fe2127de92c1ae9ad15f7a14e753",
    "docs/how-to/ocp-cluster-bringup.md": "ed140ac98329bb4a8d268acc2dad42dd8673c30b",
    "docs/how-to/one-chain-station-ops.md": "f470398cd1c81545867b699d811b992f63595bbe",
-   "docs/how-to/pause-ci.md": "dc449db0a466164eca353e2efb8a3e48a6b6c2b1",
+   "docs/how-to/pause-ci.md": "8e94d91de2ceb12662608478618529eff5a4f828",
    "docs/how-to/pixi-tasks.md": "e54ab74e01e673f1962da8718c17cb98f7f774a0",
    "docs/how-to/presentation-deck.md": "deb8f952650591c95b6023ff39f3dce702904960",
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
@@ -569,7 +569,7 @@
    "docs/how-to/upgrade-bmad-core.md": "85867f96bf62a12b010563b9097b76605d224aec",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "2484207e364bd8541633d411046e236c0a7ae0e3",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "ab3bdeff26ea5e82b0a074910509ec93e4ec7e49",
-   "docs/map.yaml": "0bb4069d47f3f77d58c53524fd2a7dc9809bafc0",
+   "docs/map.yaml": "56071b4e07c6b6ea997e5d6f5afe7c3dd3fd70da",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "7d7091167fbad82364dab78dbfdaeb4d6d9be1e4",
    "docs/tutorials/local-platform-development.md": "419365ac3d9c1a5245c78c0a5c83119732dca3db",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "bcefa5cb7a31ae5d794f0be8b3678d73feb085c2"
+  "memlog": "1c5d65b973e81a90f708f8e932d586205081d639"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -4121,7 +4121,7 @@
    "docs/foundry/upstream-drafts/staged-recipes-lfx-bundles-superseded.md": "13f01aad093a1d8e3ae282785f679225289cac51",
    "docs/foundry/upstream-todos.yaml": "5f9d1b0af2b84639baae7c6d1810d4603ee976d7",
    "docs/governance/ci-surfaces.schema.json": "f5739b053157098b48ebf81527e7fd4e65383c93",
-   "docs/governance/ci-surfaces.yaml": "6f1d458c3d74920d2eb8c2599fce223d7c6906d6",
+   "docs/governance/ci-surfaces.yaml": "f87d3792d8182d9a9cba626536077220f8784c82",
    "docs/governance/pin-policy.schema.json": "83074dd072cd25ed665ec7b7e73178414a207186",
    "docs/governance/pin-policy.yaml": "4510f26a9d76839629d50411223fa23ccf6a74be",
    "docs/governance/realization-register.schema.json": "24d9758de8984c2ce6bc39da1d71f3d449f25be1",
@@ -4543,7 +4543,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "91192a6d8e22a0c91dd20e2a05bd316cd4044e2f"
+  "memlog": "6fac0de4f63aa81ad682207962d522f03e2a137b"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

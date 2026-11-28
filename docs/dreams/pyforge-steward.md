@@ -8880,3 +8880,20 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   because of where `nic` installs; `recipes/nebari-infrastructure-core` stays the local mirror of the feedstock. No
   flag (chore).
   Owner `spec-pyforge-steward`.
+- **2026-11-28 (a push to `main` waits on the golden-path promotion's chain) — Found and ruled:** measured on the push
+  of `b6572a4655` (Platform CI run 46146997140, 713 s). `golden-path-promotion` declares `needs: container`, so it
+  started at +320 s, when `container (podman)` ended (316 s), and its three docker builds then ran one after another
+  for 359 s (283 s on the push of `9e877bf7f5`). Every other Platform CI job had ended by +318 s. The dependency is a
+  gate, not an input: the promotion builds its own images, and only its record, the `golden-path-promotion` artifact
+  the operator's `platform-deploy` run reads, should wait for the smokes to pass. The effort's totals, measured the same
+  day against a pull request of 2026-10-27 that ran every workflow: such a pull request now ends in 146 to 178 s (764 s
+  before) on 49 to 56 runner-minutes (127), and the full local preflight's median is 334 s (670 s); a push to `main`
+  was 646 s then and 713 s now. **Ruled** (operator, 2026-11-28: "Yes, fix it", on fixing the golden-path chain that
+  bounds a push to `main`). **For steward:** this entry binds `spec-pyforge-steward` CAP-175 (realized, no text change)
+  and decomposes as Stories 117.46 and 117.47 on Epic 117: the promotion builds, scans and records beside the
+  `container` smokes and uploads its record as a candidate, and a `golden-path-gate` job that needs both publishes it
+  as `golden-path-promotion` once the smokes pass (117.46); the promotion builds its three images at once (117.47).
+  **Constraints:** the deploy still reads a record only from a run whose `container` smokes passed;
+  `PAUSE_PLATFORM_CONTAINER_BUILDS` still stops the promotion's builds; the images, their IDs and the record do not
+  change; with `PLATFORM_CI_PUSH_REGISTRY` on (off today), the images are pushed before the smokes end, but nothing
+  deploys them without the gated record. No flag (chore). Owner `spec-pyforge-steward`.

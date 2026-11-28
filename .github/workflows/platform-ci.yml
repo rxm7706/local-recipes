@@ -854,18 +854,21 @@ jobs:
           ${{ matrix.engine }} network rm platform-ci-net-${{ matrix.engine }} || true
           ${{ matrix.engine }} rmi platform-ci-${{ matrix.engine }} || true
 
-  # Story 43.4 ("Golden Path CD by digest"): after the docker container leg
-  # is green, record immutable image digests + the Warden verdict as ONE
-  # artifact for the deploy workflow. Uses docker only (not podman) for
-  # digest capture; rebuilds all three chart images here so sidecar digests
-  # exist even though the `container` job builds only the platform image.
+  # Story 43.4 ("Golden Path CD by digest"): record immutable image digests
+  # + the Warden verdict as ONE artifact for the deploy workflow. Uses docker
+  # only (not podman) for digest capture; rebuilds all three chart images here
+  # so sidecar digests exist even though the `container` job builds only the
+  # platform image. Steward Story 117.46 (spec-pyforge-steward CAP-175): it runs
+  # beside `container`, not after it (it waited 320 s for both legs on the push
+  # of b6572a4655), and uploads its record as a candidate; `golden-path-gate`
+  # below publishes it as `golden-path-promotion` only once both legs pass.
   golden-path-promotion:
     # ci-surfaces: platform-ci.golden-path-promotion
     # render: python scripts/ci_surface_gates.py --render
     # Story 117.6 (CAP-175, ruling D1): with its container builds off the pull_request path, the promotion that
     # needs them runs on push-to-main (and workflow_dispatch); registry row platform-ci.golden-path-promotion, trigger: main.
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all'))) }}
-    needs: container
+    # Story 117.46: no `needs: container`, so it honours the container builds' pause itself, as container-dbgpt does.
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true') || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all'))) }}
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -874,11 +877,26 @@ jobs:
       - name: Verify src/platform exists on this ref
         run: test -d src/platform || { echo "::error::src/platform does not exist on this ref"; exit 1; }
 
+      # Steward Story 117.47 (spec-pyforge-steward CAP-175): the three builds run at once (283 to 359 s one after
+      # another on the pushes of 9e877bf7f5 and b6572a4655). Each writes its own log, printed below in its own group,
+      # and any failed build reds the step. What is built, and its name, are unchanged.
       - name: Build platform + sidecar images (docker; image ID source)
         run: |
-          docker build -f src/platform/Containerfile -t "${{ env.PLATFORM_CI_IMAGE_REF }}" .
-          docker build -f src/platform/compose/dbgpt/Containerfile -t "${{ env.PLATFORM_CI_SIDECAR_REF }}" .
-          docker build -f src/platform/compose/mcp-host/Containerfile -t "${{ env.PLATFORM_CI_MCP_HOST_REF }}" .
+          set -uo pipefail
+          docker build -f src/platform/Containerfile -t "${{ env.PLATFORM_CI_IMAGE_REF }}" . > build-platform.log 2>&1 &
+          platform=$!
+          docker build -f src/platform/compose/dbgpt/Containerfile -t "${{ env.PLATFORM_CI_SIDECAR_REF }}" . > build-sidecar.log 2>&1 &
+          sidecar=$!
+          docker build -f src/platform/compose/mcp-host/Containerfile -t "${{ env.PLATFORM_CI_MCP_HOST_REF }}" . > build-mcp-host.log 2>&1 &
+          mcp_host=$!
+          failed=0
+          for name in platform sidecar mcp_host; do
+            if wait "${!name}"; then status=ok; else status=failed; failed=1; fi
+            echo "::group::docker build ${name} (${status})"
+            cat "build-${name//_/-}.log"
+            echo "::endgroup::"
+          done
+          exit "$failed"
 
       # activate-environment puts the env's bin on PATH for the steps below;
       # scripts/platform-golden-path-promotion.sh calls `warden` bare and
@@ -964,6 +982,29 @@ jobs:
           OUT: golden-path-promotion.json
         run: bash scripts/platform-golden-path-promotion.sh
 
+      # Story 117.46: a candidate, kept a day. platform-deploy reads `golden-path-promotion`, which only
+      # golden-path-gate uploads, once both `container` legs have passed.
+      - uses: actions/upload-artifact@v7
+        with:
+          name: golden-path-promotion-candidate
+          path: golden-path-promotion.json
+          retention-days: 1
+          if-no-files-found: error
+
+  # Steward Story 117.46 (spec-pyforge-steward CAP-175): the gate the promotion's old `needs: container` was. It needs
+  # both `container` legs and the promotion, so `golden-path-promotion`, the artifact platform-deploy downloads by
+  # run id, exists only on a run whose smokes passed.
+  golden-path-gate:
+    # ci-surfaces: platform-ci.golden-path-gate
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_PLATFORM_CI != 'true' && ((github.event_name == 'push' && vars.PAUSE_PLATFORM_CONTAINER_BUILDS != 'true') || (github.event_name == 'workflow_dispatch' && inputs.jobs == 'all'))) }}
+    needs: [container, golden-path-promotion]
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: golden-path-promotion-candidate
       - uses: actions/upload-artifact@v7
         with:
           name: golden-path-promotion
