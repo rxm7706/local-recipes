@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: c908ec3bdc77ddd5
-story_count: 559
+source_fingerprint: 4c72e156b2648127
+story_count: 560
 test_file_count: 307
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 559
-- **Epics parsed:** 125
+- **Stories parsed:** 560
+- **Epics parsed:** 126
 - **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c908ec3bdc77ddd5`
+- **Source fingerprint:** `4c72e156b2648127`
 
 ## Risk Assessment
 
@@ -146,6 +146,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 125: Marshal's loop-runner plugin is registered under marshal's name (spec-pyforge-unifying-strategy:CAP-18)
 - Epic 126: Three open rows close (spec-pyforge-marshal CAP-13, CAP-305)
 - Epic 127: The TEA generator links stories to tests without a pattern per pair (spec-pyforge-testing-charter:CAP-2)
+- Epic 128: A landing unions appended team-memory hub lines (spec-pyforge-marshal CAP-283)
 
 ### Low-risk epics
 
@@ -1037,6 +1038,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 125.1 | Marshal's loop-runner plugin is registered under marshal's name | none observed |
 | 126.1 | Three open rows close: classify is total, the live-path guard holds no dead e... | none observed |
 | 127.1 | The TEA generator links a story to a test file by whole name parts | none observed |
+| 128.1 | The landing heal unions appended team-memory hub lines | none observed |
 
 ## Quality Gates
 

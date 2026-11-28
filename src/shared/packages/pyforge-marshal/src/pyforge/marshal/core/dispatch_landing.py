@@ -154,6 +154,8 @@ def three_way_ledger_statuses(
 MEMLOG_BASENAME = ".memlog.md"
 DEFERRED_WORK_BASENAME = "deferred-work-ledger.md"
 TEAM_MEMORY_INDEX_REL = ".claude/memory/MEMORY.md"
+#: Story 128.1: the hubs the index lists, one level under this directory, each an index of the same shape.
+TEAM_MEMORY_HUBS_DIR_REL = ".claude/memory/hubs"
 SPEC_SURFACE_BASELINE_REL = "scripts/.spec-surface-baseline.json"
 
 # Story 22.19: the four tracked files every flag story registers its key in, always by appending at the
@@ -188,8 +190,13 @@ def is_deferred_work_path(path: str) -> bool:
 
 
 def is_team_memory_index_path(path: str) -> bool:
-    """True when ``path`` is the checked-in team-memory index (Story 83.11)."""
-    return path.replace("\\", "/") == TEAM_MEMORY_INDEX_REL
+    """True when ``path`` is the checked-in team-memory index (Story 83.11) or one of its hubs,
+    ``.claude/memory/hubs/<name>.md`` one level down (Story 128.1): both only ever gain appended lines."""
+    normalized = path.replace("\\", "/")
+    if normalized == TEAM_MEMORY_INDEX_REL:
+        return True
+    parent, _, name = normalized.rpartition("/")
+    return parent == TEAM_MEMORY_HUBS_DIR_REL and name.endswith(".md") and len(name) > len(".md")
 
 
 def is_flag_registry_path(path: str) -> bool:
@@ -223,7 +230,7 @@ def is_mechanical_conflict_path(
 ) -> bool:
     """True when ``path`` is a known mechanical-only merge conflict: a Spec memlog (Story 78.1;
     the heal still escalates one that is not append-only), a sprint ledger, a deferred-work
-    ledger (Story 83.3), ``.claude/memory/MEMORY.md`` (Story 83.11), the spec-surface baseline
+    ledger (Story 83.3), ``.claude/memory/MEMORY.md`` (Story 83.11) or one of its hubs (Story 128.1), the spec-surface baseline
     (Story 22.18) or one of the four flag-registry files (Story 22.19). Given ``ledger_rel``
     (the landing project's own ledger), only that exact path is a mechanical ledger -- another
     project's ledger is not this landing's to resolve (Story 59.1). Similarly for
@@ -456,7 +463,8 @@ def _reconstruct_team_memory_index_from_main(
 
 
 def union_team_memory_index_texts(base: str, main: str, branch: str) -> str | None:
-    """Story 83.11: union two append-only edits of ``.claude/memory/MEMORY.md``, or ``None`` when
+    """Story 83.11: union two append-only edits of ``.claude/memory/MEMORY.md`` (or, Story 128.1, of one
+    of its hubs under ``.claude/memory/hubs/``), or ``None`` when
     either side edited, removed, or reordered an existing line or section.
 
     Each ``## `` section is unioned like a memlog body: base lines survive byte-for-byte, then

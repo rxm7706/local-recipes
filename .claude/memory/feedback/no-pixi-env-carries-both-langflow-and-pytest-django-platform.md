@@ -1,6 +1,6 @@
 ---
 name: "no-pixi-env-carries-both-langflow-and-pytest-django-platform"
-description: "No pixi env carries both langflow and pytest-django: platform-ci-test has pytest-django but no langflow (so tests/test_…"
+description: "Test Langflow changes by hand under platform-dev; no pixi env carries both langflow and pytest-django"
 metadata:
   type: feedback
 ---

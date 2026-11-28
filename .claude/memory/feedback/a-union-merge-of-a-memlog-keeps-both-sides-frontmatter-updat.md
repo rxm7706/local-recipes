@@ -1,6 +1,6 @@
 ---
 name: "a-union-merge-of-a-memlog-keeps-both-sides-frontmatter-updat"
-description: "A union merge of a memlog keeps both sides' frontmatter updated: lines, and a memlog with two updated: keys is malforme…"
+description: "After a union merge of a memlog keep one updated: key, the later stamp"
 metadata:
   type: feedback
 ---

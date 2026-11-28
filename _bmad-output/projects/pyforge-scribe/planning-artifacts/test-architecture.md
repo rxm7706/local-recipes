@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: 07a21cdade42ac9c
-story_count: 69
+source_fingerprint: a1cf0b4560f930a3
+story_count: 73
 test_file_count: 32
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-scribe`
-- **Stories parsed:** 69
-- **Epics parsed:** 36
+- **Stories parsed:** 73
+- **Epics parsed:** 37
 - **Test files inventoried:** 32 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `07a21cdade42ac9c`
+- **Source fingerprint:** `a1cf0b4560f930a3`
 
 ## Risk Assessment
 
@@ -73,6 +73,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 14: Named docs extras, never the docs tree
 - Epic 19: The session contract reaches every harness
 - Epic 33: Scribe's suite is an oracle a second root can run (spec-pyforge-scribe CAP-28, CAP-31; relay of spec-pyforge-steward:CAP-175)
+- Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe CAP-36, CAP-1)
 
 ## Test Inventory
 
@@ -184,6 +185,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 34.1 | The src/platform import guard reads code, not text | none observed |
 | 35.1 | The stale guard fires on every store, and refresh, the DSN and the CLI's erro... | none observed |
 | 36.1 | Scribe's exit codes are held to their declared domain | none observed |
+| 37.1 | Team memory moves into hubs, and what a check or a doc already holds is archived | none observed |
+| 37.2 | The index test holds the two-tier shape | none observed |
+| 37.3 | `scribe capture` files each record's line under a hub | none observed |
+| 37.4 | `scribe capture --description` states the rule in the hub line | none observed |
 
 ## Quality Gates
 

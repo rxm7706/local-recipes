@@ -282,7 +282,7 @@ def _classify_one(
     rewritten_text = rewrite_team_voice(body)
     rewritten_description = _truncate(rewrite_team_voice(description or body), _DESCRIPTION_MAX_LEN)
     target_path = type_dir / f"{slug}.md"
-    memory_index_line = f"- [{slug}]({capture_type}/{slug}.md) — {rewritten_description}"
+    memory_index_line = f"- [{slug}](../{capture_type}/{slug}.md) — {rewritten_description}"
 
     return ClassifiedEntry(
         source_path=path,

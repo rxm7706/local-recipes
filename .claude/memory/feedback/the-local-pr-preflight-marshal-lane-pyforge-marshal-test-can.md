@@ -1,6 +1,6 @@
 ---
 name: "the-local-pr-preflight-marshal-lane-pyforge-marshal-test-can"
-description: "A test that passes everywhere but the local pr-preflight lane is usually reading the lane: preflight names each lane'…"
+description: "A test red only under pr-preflight reads the lane: reproduce with its basetemp and the Guild PATH first"
 metadata:
   type: feedback
 ---
@@ -23,3 +23,5 @@ load; make fakes match argv tokens exactly, never substrings of the joined comma
 that is not what the test claims to measure. Until such a fix lands, push with `PYFORGE_PREFLIGHT_SKIP=1` and a
 `PYFORGE_PREFLIGHT_SKIP_REASON` naming the tests and the proof (journaled to `.steward/preflight-skips.log`), after
 running every lane the red one cancelled.
+
+Seen again: archive/.claude/memory/feedback/traps-met-closing-fifteen-named-blocker-rows-in-one-change-2.md item (3) (2026-11-25, no PR): pr-preflight hands each lane a --basetemp through PYTEST_ADDOPTS, so a test that starts a child pytest inside tmp_path must drop PYTEST_ADDOPTS from the child's environment or pytest exits 4.

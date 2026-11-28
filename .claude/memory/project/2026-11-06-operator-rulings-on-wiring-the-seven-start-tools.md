@@ -1,6 +1,6 @@
 ---
 name: "2026-11-06-operator-rulings-on-wiring-the-seven-start-tools"
-description: "2026-11-06 operator rulings on wiring the seven start tools (N1 second half, spec-pyforge-unifying-strategy CAP-20, ste…"
+description: "Start tools: all seven run one fixed verb per face; start_loop dispatches only for pyforge:admin with its flag on"
 metadata:
   type: project
 ---

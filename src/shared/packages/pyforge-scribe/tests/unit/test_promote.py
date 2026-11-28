@@ -44,6 +44,9 @@ def memory_root(repo_root: Path) -> Path:
     root = repo_root / ".claude" / "memory"
     root.mkdir(parents=True)
     (root / "MEMORY.md").write_text(_MEMORY_MD_STARTER, encoding="utf-8")
+    (root / "hubs").mkdir()
+    for hub in ("feedback", "project", "reference"):
+        (root / "hubs" / f"{hub}.md").write_text(f"# {hub.title()}\n\n## Entries\n", encoding="utf-8")
     return root
 
 
@@ -84,7 +87,7 @@ def test_classify_team_relevant_flat_frontmatter(source_root: Path, memory_root:
     assert entry.slug == "run-tests-first"
     assert entry.target_path == memory_root / "feedback" / "run-tests-first.md"
     assert "Always run the full test suite" in entry.rewritten_text
-    assert entry.memory_index_line.startswith("- [run-tests-first](feedback/run-tests-first.md)")
+    assert entry.memory_index_line.startswith("- [run-tests-first](../feedback/run-tests-first.md)")
 
 
 def test_classify_team_relevant_nested_metadata_frontmatter(
@@ -380,8 +383,9 @@ def test_apply_promotion_writes_via_capture_and_stubs_the_source(
     assert "31eb4e6bba" not in content
     assert "run the full test suite" in content
 
-    memory_md = (memory_root / "MEMORY.md").read_text(encoding="utf-8")
-    assert memory_md.count(results[0].memory_index_line) == 1
+    hub = (memory_root / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert hub.count(results[0].memory_index_line) == 1
+    assert "run-tests-first" not in (memory_root / "MEMORY.md").read_text(encoding="utf-8")
 
     # Source is rewritten to a pointer stub (Story 1.4, FR-5) -- the
     # original body is gone, not preserved anywhere in user-local memory.

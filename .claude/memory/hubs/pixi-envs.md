@@ -1,0 +1,17 @@
+# pixi environments and the lock
+
+Read when: editing pixi.toml, pixi.lock or a package's dependencies, or moving pixi, Python or nodejs.
+
+## Entries
+
+- [a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc](../feedback/a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc.md) — After editing a path package's dependencies, prove the lock with pixi install --locked in a clean git clone --shared
+- [write-pixi-lock-only-with-the-pixi-version-the-workspace-pin](../feedback/write-pixi-lock-only-with-the-pixi-version-the-workspace-pin.md) — Write pixi.lock only with the pixi version the workspace pins, and prove it in a clean clone
+- [diff-the-lock-per-environment-after-every-solve](../feedback/diff-the-lock-per-environment-after-every-solve.md) — Diff pixi.lock per environment and platform after every solve; hold unrelated movers at their locked versions
+- [declare-each-runtime-once-in-every-env-that-locks-it](../feedback/declare-each-runtime-once-in-every-env-that-locks-it.md) — Declare Python or nodejs once and give its feature to every environment that locks it, found from the lock
+- [move-pixi-with-bump-pixi-version-under-pixi-exec](../feedback/move-pixi-with-bump-pixi-version-under-pixi-exec.md) — Move pixi with scripts/bump_pixi_version.py under pixi exec, then run tasks and pushes under the new pixi
+- [split-a-feature-instead-of-dropping-a-shared-package](../feedback/split-a-feature-instead-of-dropping-a-shared-package.md) — When dropping a package from a shared feature, give the environments that keep it a feature of their own
+- [a-dependency-removal-lock-only-removes-records](../feedback/a-dependency-removal-lock-only-removes-records.md) — After removing dependencies, lock with the pinned pixi and check the lock diff adds no line
+- [pin-the-host-python-exactly-in-path-packages](../feedback/pin-the-host-python-exactly-in-path-packages.md) — Pin python exactly in each path package's [package.host-dependencies]; pixi lock keeps stale pixi-build host records
+- [pixi-build-caches-live-in-pixi-bld](../feedback/pixi-build-caches-live-in-pixi-bld.md) — The pixi-build cache is .pixi/bld plus .pixi/artifacts-v0 and .pixi/meta-v0; old conda-bld work dirs can go
+- [start-a-fresh-worktrees-first-pixi-run-early](../feedback/start-a-fresh-worktrees-first-pixi-run-early.md) — Start a fresh worktree's first pixi run -e pyforge-guild early; it builds every path package for over ten minutes
+- [create-tmpdir-before-pixi-run-in-a-fresh-worktree](../feedback/create-tmpdir-before-pixi-run-in-a-fresh-worktree.md) — Create the folder TMPDIR names before pixi run; a missing TMPDIR fails environment activation

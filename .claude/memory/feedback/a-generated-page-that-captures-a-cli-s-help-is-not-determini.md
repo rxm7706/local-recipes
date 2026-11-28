@@ -1,6 +1,6 @@
 ---
 name: "a-generated-page-that-captures-a-cli-s-help-is-not-determini"
-description: "A generated page that captures a CLI's --help is not deterministic under harness environment variables: typer forces ri…"
+description: "Build the child env of a --help capture: scrub colour and CI variables, pin COLUMNS and NO_COLOR"
 metadata:
   type: feedback
 ---

@@ -1,6 +1,6 @@
 ---
 name: "bmad-runs-cfe-retro"
-description: "Always-on rule — at closeout of any BMAD-driven conda-forge effort, run bmad-retrospective focused on conda-forge-exper…"
+description: "Close every conda-forge effort with a conda-forge-expert retro and a CHANGELOG entry, even with no findings"
 metadata:
   type: feedback
 ---

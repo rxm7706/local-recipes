@@ -1,6 +1,6 @@
 ---
 name: "a-ci-lane-paused-while-a-pr-touches-its-paths-runs-again-onl"
-description: "A CI lane paused while a PR touches its paths runs again only on the next PR that touches them, so its red lands on an…"
+description: "Before merging a PR that touches a CI-paused lane's paths, run that lane's local twin"
 metadata:
   type: feedback
 ---

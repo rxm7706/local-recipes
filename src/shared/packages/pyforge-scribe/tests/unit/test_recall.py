@@ -318,6 +318,9 @@ def test_compile_then_recall_nested_transcript_citation(tmp_path: Path) -> None:
         "# Team Memory Index\n\n## Feedback\n\n## Project\n\n## Reference\n",
         encoding="utf-8",
     )
+    (memory_root / "hubs").mkdir()
+    for hub in ("feedback", "project", "reference"):
+        (memory_root / "hubs" / f"{hub}.md").write_text(f"# {hub.title()}\n\n## Entries\n", encoding="utf-8")
     transcript_root = tmp_path / "transcripts"
     transcript_root.mkdir()
     nested = transcript_root / "dir-a" / "session-x.jsonl"
@@ -876,6 +879,9 @@ def test_recall_withholds_source_committed_after_compiled_at(tmp_path: Path) -> 
         "# Team Memory Index\n\n## Feedback\n\n## Project\n\n## Reference\n",
         encoding="utf-8",
     )
+    (memory_root / "hubs").mkdir()
+    for hub in ("feedback", "project", "reference"):
+        (memory_root / "hubs" / f"{hub}.md").write_text(f"# {hub.title()}\n\n## Entries\n", encoding="utf-8")
     capture(
         memory_root,
         "project",
@@ -1083,6 +1089,9 @@ def _kuzu_repo(tmp_path: Path) -> tuple[Path, object]:
     (memory_root / "MEMORY.md").write_text(
         "# Team Memory Index\n\n## Feedback\n\n## Project\n\n## Reference\n", encoding="utf-8"
     )
+    (memory_root / "hubs").mkdir()
+    for hub in ("feedback", "project", "reference"):
+        (memory_root / "hubs" / f"{hub}.md").write_text(f"# {hub.title()}\n\n## Entries\n", encoding="utf-8")
     capture(
         memory_root,
         "project",

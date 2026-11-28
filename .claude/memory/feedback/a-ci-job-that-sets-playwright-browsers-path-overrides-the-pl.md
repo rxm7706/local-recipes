@@ -1,6 +1,6 @@
 ---
 name: "a-ci-job-that-sets-playwright-browsers-path-overrides-the-pl"
-description: "A CI job that sets PLAYWRIGHT_BROWSERS_PATH overrides the playwright-browsers-base activation hook, which deliberately…"
+description: "Never set PLAYWRIGHT_BROWSERS_PATH or run playwright install in CI or tests; the browsers come from the lock"
 metadata:
   type: feedback
 ---
