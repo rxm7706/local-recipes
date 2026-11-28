@@ -3980,7 +3980,7 @@
  },
  "pyforge-scribe/spec-pyforge-scribe": {
   "files": {
-   ".claude/memory/README.md": "ca640073e0a6fc812c9ccb4f9b10f761bc54ac1d",
+   ".claude/memory/README.md": "232b1e382c041384df346f451aad0a4661d7fbe5",
    ".claude/settings.json": "28057ca42431d57eafed0c1fca109d097a124951",
    ".cursor/rules/scribe-recall.mdc": "1e4a5b170a908e09cfa0fab8bde2bcc33cc5f023",
    ".cursor/rules/specs.mdc": "4eca2f5c1aea5a1c007031b971488f6551729aaa",
@@ -4062,7 +4062,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "10549ee3ee1c05b40009776686e899cc0bfa7ea8"
+  "memlog": "5b70761053b0decbd39f287ce317463e01f8fafa"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
