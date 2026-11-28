@@ -561,7 +561,7 @@
    "docs/how-to/run-herald-live-backend-locally.md": "c118f1df71a7e3a4a698ccbabab449bb6de50f1d",
    "docs/how-to/scan-for-compliance-with-warden.md": "ad6e3e879b943d5ae79a00211265fbed47f188de",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "56db7842260ba4ce748450680b21e1f3bfa9545c",
-   "docs/how-to/station-cli-operations.md": "718d5b8a78bb35afc0b146a7f14f2e3decdfe9a8",
+   "docs/how-to/station-cli-operations.md": "8faaa862f15065b6eea9ef29bcf9722e7282908f",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "0da58cf0e133444e687f5eb61c2be6e828abc30b",
    "docs/how-to/troubleshoot-herald-moments.md": "b191bcd9a8add4360860be823261cfa74c2c98e6",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "06085188835f59b78cf0df727b3b3bf47f13819b"
+  "memlog": "aacf3c2d8febaa8287bd7f08ceb1f42b2e1e6687"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -3980,7 +3980,7 @@
  },
  "pyforge-scribe/spec-pyforge-scribe": {
   "files": {
-   ".claude/memory/README.md": "6227b60f89fe894cdc2bcc4aaf4366959acf314a",
+   ".claude/memory/README.md": "b64cf813e2eaaec75c758a5662ac7421898a57cf",
    ".claude/settings.json": "28057ca42431d57eafed0c1fca109d097a124951",
    ".cursor/rules/scribe-recall.mdc": "1e4a5b170a908e09cfa0fab8bde2bcc33cc5f023",
    ".cursor/rules/specs.mdc": "4eca2f5c1aea5a1c007031b971488f6551729aaa",
@@ -3989,7 +3989,7 @@
    ".gemini/settings.json": "0e37d00cae3c091c91cd7a53792762eb300fa527",
    ".github/copilot-instructions.md": "9b6735392a0561c1b34d4c8c025998ff179bb71f",
    ".vscode/settings.json": "b489a6993f70a8edcb16b3f664602c758f96e357",
-   "AGENTS.md": "98b1a3daad8dc458dfe8a7b02501cb94f5d48875",
+   "AGENTS.md": "24bb2bb33118e1ab84fdcd68060a709a1913fc52",
    "CLAUDE.md": "f18108b3661701ec2abeccae4b0d98a933bc46ff",
    "GEMINI.md": "c4766a51e9cadecf25618732601e4374c27bf1b3",
    "docs/reference/agent-instruction-notes.md": "3ce93cabdf8ba00bc0d0963609c59bd29140afdb",
@@ -4062,7 +4062,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "a34322eadfa33f14c7b4c22acb9a195b2a09683c"
+  "memlog": "6c7f64c58f2fa5afbdced90d88d59b238512712f"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
