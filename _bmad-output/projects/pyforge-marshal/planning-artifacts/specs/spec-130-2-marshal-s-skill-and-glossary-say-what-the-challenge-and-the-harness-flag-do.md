@@ -2,7 +2,7 @@
 title: "130.2: Marshal's skill and glossary say what the challenge and the harness flag do"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do
 spec: spec-pyforge-marshal

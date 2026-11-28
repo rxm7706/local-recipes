@@ -4623,5 +4623,5 @@ So that the text and the code say what is true.
 **When** the Quick Start runs through `pixi run -e pyforge-guild`, a [MANUAL] note names the credentials, and the test checks each export name at its line
 **Then** mason's suites pass
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 

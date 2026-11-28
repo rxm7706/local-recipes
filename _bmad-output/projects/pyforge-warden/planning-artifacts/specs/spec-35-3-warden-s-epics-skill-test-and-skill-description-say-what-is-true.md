@@ -2,7 +2,7 @@
 title: "35.3: Warden's epics, skill test and skill description say what is true"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-true
 spec: spec-pyforge-warden

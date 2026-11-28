@@ -149,7 +149,7 @@ development_status:
   46-3-the-mason-station-skill-documents-mason-self-check: done
   47-1-mason-s-types-are-checked-whole: done
   48-1-the-recipe-audits-read-each-recipe-once-and-the-meta-suite-runs-under-xdist: done
-  49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-commands-need-and-its-test-checks-each-citation-s-line: in-progress
+  49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-commands-need-and-its-test-checks-each-citation-s-line: done
   5-1-cfe-independence-test: done
   5-2-governance-test: done
   5-3-delegation-fidelity-test: done
@@ -250,7 +250,7 @@ development_status:
   epic-47-retrospective: optional
   epic-48: done
   epic-48-retrospective: optional
-  epic-49: in-progress
+  epic-49: done
   epic-49-retrospective: optional
   epic-5: done
   epic-5-retrospective: optional

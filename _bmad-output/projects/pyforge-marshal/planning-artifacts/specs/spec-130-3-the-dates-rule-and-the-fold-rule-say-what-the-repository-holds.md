@@ -2,7 +2,7 @@
 title: "130.3: The dates rule and the fold rule say what the repository holds"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds
 spec: spec-pyforge-marshal

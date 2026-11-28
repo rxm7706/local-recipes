@@ -2,7 +2,7 @@
 title: "49.1: Mason's skill shows the environment and the credentials its commands need, and its test checks each citation's line"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-commands-need-and-its-test-checks-each-citation-s-line
 spec: spec-pyforge-mason

@@ -10513,7 +10513,7 @@ So that the text and the code say what is true.
 **When** the test checks the export name at its line and the description says the persona consults the skill
 **Then** steward's suites pass
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

@@ -2,7 +2,7 @@
 title: "72.1: Doctor's skill description says the persona consults it"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 72-1-doctor-s-skill-description-says-the-persona-consults-it
 spec: spec-pyforge-doctor

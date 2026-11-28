@@ -2,7 +2,7 @@
 title: "35.2: A vanished or renamed repository goes inactive in the fleet inventory"
 type: 'fix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory
 spec: spec-pyforge-warden

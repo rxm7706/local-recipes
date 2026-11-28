@@ -158,9 +158,9 @@ development_status:
   13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for: done
   13-6-the-presumed-set-is-worked-down-by-measurement: done
   13-7-the-producer-reconciles-the-surface-it-drifts: done
-  130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity: in-progress
-  130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do: in-progress
-  130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds: in-progress
+  130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity: done
+  130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do: done
+  130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds: done
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
   14-3-one-lattice-one-envelope-one-exception-root: done
@@ -649,7 +649,7 @@ development_status:
   epic-129-retrospective: optional
   epic-13: done
   epic-13-retrospective: optional
-  epic-130: in-progress
+  epic-130: done
   epic-130-retrospective: optional
   epic-14: done
   epic-14-retrospective: optional

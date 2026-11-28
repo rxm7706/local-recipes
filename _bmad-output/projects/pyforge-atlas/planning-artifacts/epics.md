@@ -3911,5 +3911,5 @@ So that the text and the code say what is true.
 **When** it says the skill is not for authoring personas and the persona consults it
 **Then** atlas's suites pass
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 

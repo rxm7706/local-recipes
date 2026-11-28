@@ -2,7 +2,7 @@
 title: "39.1: Scribe's epics cite the steward AD they mean, and its skill test and description are corrected"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-test-and-description-are-corrected
 spec: spec-pyforge-scribe

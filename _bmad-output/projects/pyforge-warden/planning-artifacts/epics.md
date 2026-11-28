@@ -1956,7 +1956,7 @@ So that the text and the code say what is true.
 **When** the clone runs with hooks, submodules and LFS off and a credential only where git needs it, the solver runs with credentials scrubbed, and CAP-29 and `contract.md` name the boundary and both clocks
 **Then** offline tests fail when a clone or solver gets the full environment or a clone runs hooks
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ### Story 35.2: A vanished or renamed repository goes inactive in the fleet inventory
 
@@ -1972,7 +1972,7 @@ So that the text and the code say what is true.
 **When** a complete listing marks absent rows inactive, the run skips them, and a row that reappears is reactivated
 **Then** tests cover a vanished row, a rename, an incomplete listing and a reappearance
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ### Story 35.3: Warden's epics, skill test and skill description say what is true
 
@@ -1988,7 +1988,7 @@ So that the text and the code say what is true.
 **When** the preamble, the test and the description are corrected
 **Then** the strengthened test fails when an export name is not at its source line
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

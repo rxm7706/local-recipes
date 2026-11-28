@@ -74,7 +74,7 @@ development_status:
   37-3-scribe-capture-files-each-record-s-line-under-a-hub: done
   37-4-scribe-capture-description-states-the-rule-in-the-hub-line: done
   38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill: done
-  39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-test-and-description-are-corrected: in-progress
+  39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-test-and-description-are-corrected: done
   4-1-register-graphstore-as-cap-18-plugins: done
   5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done
   5-2-first-portal-slice-one-recall-query: done
@@ -153,7 +153,7 @@ development_status:
   epic-37-retrospective: optional
   epic-38: done
   epic-38-retrospective: optional
-  epic-39: in-progress
+  epic-39: done
   epic-39-retrospective: optional
   epic-4: done
   epic-4-retrospective: optional

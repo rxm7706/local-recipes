@@ -177,7 +177,7 @@ development_status:
   53-2-the-lineage-producer-is-a-layout-free-identifier: done
   53-3-atlas-s-comments-cite-the-test-layout-and-the-specs-that-exist: done
   54-1-atlas-s-exit-codes-are-held-to-their-declared-domain-and-its-status-page-reads-the-tracked-ledger: done
-  55-1-atlas-s-skill-description-says-the-persona-consults-it: in-progress
+  55-1-atlas-s-skill-description-says-the-persona-consults-it: done
   6-1-implement-the-a2a-communication-interfaces: done
   6-2-integrate-openlineage-opentelemetry: done
   7-1-complete-the-duckdb-consolidation-prove-the-cold-start-claim: done
@@ -289,7 +289,7 @@ development_status:
   epic-53-retrospective: optional
   epic-54: done
   epic-54-retrospective: optional
-  epic-55: in-progress
+  epic-55: done
   epic-55-retrospective: optional
   epic-6: done
   epic-6-retrospective: done

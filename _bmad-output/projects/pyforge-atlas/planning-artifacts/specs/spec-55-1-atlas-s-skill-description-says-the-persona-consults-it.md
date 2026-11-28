@@ -2,7 +2,7 @@
 title: "55.1: Atlas's skill description says the persona consults it"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 55-1-atlas-s-skill-description-says-the-persona-consults-it
 spec: spec-pyforge-atlas

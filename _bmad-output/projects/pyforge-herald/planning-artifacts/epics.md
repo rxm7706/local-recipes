@@ -3118,7 +3118,7 @@ So that the text and the code say what is true.
 **When** pointer lines and the id mapping are added
 **Then** herald's suites pass
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the dossier states the present)
 

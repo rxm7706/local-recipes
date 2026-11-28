@@ -12100,7 +12100,7 @@ So that the text and the code say what is true.
 **When** `render_prompt` states the map, and CAP-298's report shape names it
 **Then** a test fails when the rendered prompt omits the map
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ### Story 130.2: Marshal's skill and glossary say what the challenge and the harness flag do
 
@@ -12116,7 +12116,7 @@ So that the text and the code say what is true.
 **When** the [MANUAL] notes, the description (and the brief that keeps it) and the glossary are corrected by hand
 **Then** the marshal skill's meta-tests pass and no compiled section moves
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ### Story 130.3: The dates rule and the fold rule say what the repository holds
 
@@ -12132,7 +12132,7 @@ So that the text and the code say what is true.
 **When** both rules are scoped to what the repository holds
 **Then** the instruction-surface parity test and governance-currency pass
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

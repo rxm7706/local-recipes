@@ -1579,5 +1579,5 @@ So that the text and the code say what is true.
 **When** the citation is qualified, the test checks each export name at its line, and the description says the persona consults the skill
 **Then** scribe's suites pass
 **And** each finding is recorded fixed in the story spec with its sample id
-**Status:** in-progress
+**Status:** done
 

@@ -2,7 +2,7 @@
 title: "130.1: The challenge prompt maps a persona's Blocker, Major and Nit to a severity"
 type: 'fix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity
 spec: spec-pyforge-marshal

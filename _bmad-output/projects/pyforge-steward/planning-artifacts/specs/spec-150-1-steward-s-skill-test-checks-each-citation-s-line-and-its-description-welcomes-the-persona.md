@@ -2,7 +2,7 @@
 title: "150.1: Steward's skill test checks each citation's line, and its description welcomes the persona"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona
 spec: spec-pyforge-steward
