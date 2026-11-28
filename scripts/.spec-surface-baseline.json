@@ -543,7 +543,7 @@
    "docs/how-to/move-vendor-extracts-through-the-corridor.md": "2adf32f3d78333340399642fd067733e67297a68",
    "docs/how-to/ocp-cluster-bringup.md": "ed140ac98329bb4a8d268acc2dad42dd8673c30b",
    "docs/how-to/one-chain-station-ops.md": "105f9e960f67e4f8fd13fc81eb8350a12041bf0a",
-   "docs/how-to/pause-ci.md": "dc449db0a466164eca353e2efb8a3e48a6b6c2b1",
+   "docs/how-to/pause-ci.md": "8e94d91de2ceb12662608478618529eff5a4f828",
    "docs/how-to/pixi-tasks.md": "e54ab74e01e673f1962da8718c17cb98f7f774a0",
    "docs/how-to/presentation-deck.md": "deb8f952650591c95b6023ff39f3dce702904960",
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "6002942e0f800253c5547e4b6d6d8f10e8c3b0ff"
+  "memlog": "1f3fc8d2b28836fded8995f9d9c52aa811aa7a61"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
