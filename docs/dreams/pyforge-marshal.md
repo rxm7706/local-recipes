@@ -14057,6 +14057,19 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   operator's `--push-reviewed` run pushes them through the content gate. **Constraints:** no finding is fixed here (the
   18 accepts wait on the operator's ruling, except the two the scribe skill rebuild carries); no tag is pushed by an
   agent. No flag (chores). Owner `spec-pyforge-marshal`.
+- **2026-11-28 (the sample's accepted marshal findings are fixed) — Found:** the 2026-11-28 sample of the 2026-11-05
+  audit accepted five marshal findings and two against the rules marshal's audit reads: the challenge prompt never
+  maps a persona's Blocker/Major/Nit to high/medium/low (S20); the station skill omits that drift refuses a
+  spin-session model (S25) and what `challenge resolve` records (S29), and its description names verbs the body does
+  not centre on (S30); the glossary never glosses `--harness` (S28); AGENTS.md and CHAIN-STANDARD say versions are
+  CalVer where packages are 0.1.x and skills semver (S26); CHAIN-STANDARD says "never a new file" where it permits
+  record files (S34). **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on the EGM sample
+  of the same day, `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` §
+  Sample). **For marshal:** this entry binds `spec-pyforge-marshal` CAP-298 (amended: the severity map joins the
+  report shape) and `spec-one-chain-per-station` (realized, no text change), and decomposes as Epic 130: 130.1 the
+  prompt carries the map (S20); 130.2 the skill and glossary say what the code does (S25, S28, S29, S30); 130.3 the
+  dates rule and the fold rule say what the repository holds (S26, S34). **Constraints:** no flag (fixes and chores).
+  Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 

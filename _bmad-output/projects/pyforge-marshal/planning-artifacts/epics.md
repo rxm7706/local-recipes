@@ -12079,6 +12079,61 @@ So that the content gate pushes only rows someone has checked.
 **And** the 2 tags outside the manifest are named as the legacy lightweight tags whose annotated twins are among the 27, so they are not pushed
 **Status:** done
 
+
+## Epic 130: The sample's accepted marshal findings are fixed (spec-pyforge-marshal CAP-298)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 130.1: The challenge prompt maps a persona's Blocker, Major and Nit to a severity
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S20 fixed,
+So that the text and the code say what is true.
+
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal CAP-298 (amended 2026-11-28); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_challenge_core.py`
+**Spec:** `planning-artifacts/specs/spec-130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity.md`
+**Given** the challenge prompt never states how a reviewer persona's Blocker, Major and Nit map to the report's high, medium and low, so the orchestrator guesses
+**When** `render_prompt` states the map, and CAP-298's report shape names it
+**Then** a test fails when the rendered prompt omits the map
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+
+### Story 130.2: Marshal's skill and glossary say what the challenge and the harness flag do
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S25, S28, S29, S30 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal CAP-298 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-marshal/**`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/glossary.md`
+**Spec:** `planning-artifacts/specs/spec-130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do.md`
+**Given** the skill omits that drift refuses a spin-session model and what `challenge resolve` records, its description names verbs the body does not centre on, and the glossary never glosses `--harness`
+**When** the [MANUAL] notes, the description (and the brief that keeps it) and the glossary are corrected by hand
+**Then** the marshal skill's meta-tests pass and no compiled section moves
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+
+### Story 130.3: The dates rule and the fold rule say what the repository holds
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S26, S34 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-one-chain-per-station (realized, no text change); spec-pyforge-scribe:CAP-27 (AGENTS.md); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `AGENTS.md`, `docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md`
+**Spec:** `planning-artifacts/specs/spec-130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds.md`
+**Given** AGENTS.md and CHAIN-STANDARD say versions are CalVer in pyproject.toml, package metadata and git tags where packages declare 0.1.x and skills are semver, and CHAIN-STANDARD says a fold writes "never a new file" where it permits the rekey map, `addendum.md` and companions
+**When** both rules are scoped to what the repository holds
+**Then** the instruction-surface parity test and governance-currency pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 
 *Chain-currency cascade (arch -> epics).* 2026-11-26: Epic 123 / Story 123.1 minted under `spec-one-chain-per-station` (its capability 9, realized with no text change); no AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** the Epic, this section and `updated:`.

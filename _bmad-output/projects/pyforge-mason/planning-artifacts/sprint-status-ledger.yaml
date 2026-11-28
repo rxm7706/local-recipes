@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: mason
-# stories: 245
+# stories: 248
 development_status:
   1-1-workspace-member-scaffold-and-dual-artifact-build: done
   1-10-configuration-surface-logging-and-child-output-streaming: done
@@ -149,6 +149,7 @@ development_status:
   46-3-the-mason-station-skill-documents-mason-self-check: done
   47-1-mason-s-types-are-checked-whole: done
   48-1-the-recipe-audits-read-each-recipe-once-and-the-meta-suite-runs-under-xdist: done
+  49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-commands-need-and-its-test-checks-each-citation-s-line: in-progress
   5-1-cfe-independence-test: done
   5-2-governance-test: done
   5-3-delegation-fidelity-test: done
@@ -249,6 +250,8 @@ development_status:
   epic-47-retrospective: optional
   epic-48: done
   epic-48-retrospective: optional
+  epic-49: in-progress
+  epic-49-retrospective: optional
   epic-5: done
   epic-5-retrospective: optional
   epic-6: done

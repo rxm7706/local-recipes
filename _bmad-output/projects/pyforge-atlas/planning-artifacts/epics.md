@@ -3890,3 +3890,26 @@ So that the page shows the same rows in CI and on a new machine as on an operato
 **Then** the test fails when `EXIT_USAGE` differs from the `atlas` domain; `_default_paths()` names `planning-artifacts/sprint-status-ledger.yaml`; a row's `source` is the name of the file read
 **And** no exit number changes, an injected path still wins, and a missing file still contributes no rows
 **Status:** done
+
+## Epic 55: The sample's skill-description finding reaches atlas (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 55.1: Atlas's skill description says the persona consults it
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-atlas/**`
+**Spec:** `planning-artifacts/specs/spec-55-1-atlas-s-skill-description-says-the-persona-consults-it.md`
+**Given** the description reads as telling the persona not to use the skill
+**When** it says the skill is not for authoring personas and the persona consults it
+**Then** atlas's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+

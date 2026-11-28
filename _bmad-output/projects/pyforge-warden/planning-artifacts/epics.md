@@ -1172,8 +1172,9 @@ always forbids the configured organisation's name. That name appears in 31 opera
 predate warden, so with the operator's real configuration present the guard fails on each of them it scans. The
 organisation is public; what stays private is that warden inventories it, and which of its repositories and projects.
 A defect against `spec-pyforge-warden` CAP-26 (FR-43), so no CAP is minted. It is a new epic rather than a sixth
-Epic 16 story: Epic 16 holds the fleet features and closes when Story 16.5 lands, and this fix builds on 16.5's
-changed-files scan. **HARD boundaries:** test and config reader only, in `src/platform/tests/test_warden_fleet_inventory.py`
+Epic 16 story: Epic 16 holds the fleet features and their fixes (Stories 16.1 to 16.10), and this fix is separate
+because it builds on 16.5's changed-files scan. (Reworded 2026-11-28, EGM sample finding S55: the mint-time text said
+Epic 16 closes when Story 16.5 lands.) **HARD boundaries:** test and config reader only, in `src/platform/tests/test_warden_fleet_inventory.py`
 and `load_leak_guard_terms`; the inventory, the project-items reader, the exports and `.gitignore` do not change; no
 tracked file, test, fixture, commit message or PR body names the target (fixtures are `example-org`,
 `example-repo`, `example-project`); nothing under `.warden/` is read by a test; a failure prints paths, never a term;
@@ -1933,6 +1934,61 @@ So that the solver does not refuse the pixi CI and the workspace run.
 **Then** 0.85.0 is in range, and 0.84.2 and 0.86.0 are not
 **And** the floor still equals `requires-pixi`'s, and warden's suites pass
 **Status:** done
+
+
+## Epic 35: The sample's accepted warden findings are fixed (spec-pyforge-warden CAP-29)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 35.1: The fleet clone and solver run inside a stated trust boundary
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S56, S58 fixed,
+So that the text and the code say what is true.
+
+**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden CAP-29 (amended 2026-11-28); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/**`, `src/shared/packages/pyforge-warden/tests/**`, `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md`
+**Spec:** `planning-artifacts/specs/spec-35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary.md`
+**Given** warden clones other repositories with the whole environment and no hook, submodule or LFS limit, runs a solver on their manifests with every credential inherited, and measures one expiry setting as two unnamed clocks
+**When** the clone runs with hooks, submodules and LFS off and a credential only where git needs it, the solver runs with credentials scrubbed, and CAP-29 and `contract.md` name the boundary and both clocks
+**Then** offline tests fail when a clone or solver gets the full environment or a clone runs hooks
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+
+### Story 35.2: A vanished or renamed repository goes inactive in the fleet inventory
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S54 fixed,
+So that the text and the code say what is true.
+
+**Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden CAP-26 (realized, no text change); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/**`, `src/shared/packages/pyforge-warden/tests/**`, `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-16-2-*.md`
+**Spec:** `planning-artifacts/specs/spec-35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory.md`
+**Given** `persist_fleet_repos` only upserts and `run_fleet_run` scans every row, so a vanished or renamed repository lingers and is scanned every run
+**When** a complete listing marks absent rows inactive, the run skips them, and a row that reappears is reactivated
+**Then** tests cover a vanished row, a rename, an incomplete listing and a reappearance
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+
+### Story 35.3: Warden's epics, skill test and skill description say what is true
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S55, S59, S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `_bmad-output/projects/pyforge-warden/planning-artifacts/epics.md`, `.claude/skills/pyforge-warden/**`, `src/shared/packages/pyforge-warden/tests/**`
+**Spec:** `planning-artifacts/specs/spec-35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-true.md`
+**Given** Epic 16's preamble says it closes when Story 16.5 lands, the skill test checks only that a provenance line is in range, and the skill description reads as telling the persona not to use it
+**When** the preamble, the test and the description are corrected
+**Then** the strengthened test fails when an export name is not at its source line
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

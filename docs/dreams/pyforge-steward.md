@@ -8856,3 +8856,10 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   Story 117.45 under Epic 117: scribe's live paths name the `.claude/memory` directory. **Constraints:** no other job's
   paths move; the `on.pull_request.paths` globs already cover `.claude/**`. No flag (a fix). Owner
   `spec-pyforge-steward`.
+- **2026-11-28 (the sample's skill findings reach steward's skill) — Found:** the 2026-11-28 sample accepted two
+  findings whose fix the warden findings name for steward too: the skill test checks only that a provenance line is in
+  range (S59), and the skill's description reads as telling the persona not to use it (S60). **Ruled** (operator,
+  2026-11-28: "accept all 18 and fix them in a single pr", on the EGM sample of the same day,
+  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  steward:** this entry decomposes as Epic 150, one chore story (150.1); no capability text moves. **Constraints:** no
+  flag (fixes and chores). Owner `spec-pyforge-steward`.

@@ -924,6 +924,13 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   findings; the parse audit itself still reads every recipe with `yaml.safe_load` and fails when the shared parse
   disagrees with it; the full net (`test-ci`) is not moved; the `conda-forge-expert` skill's retro and CHANGELOG entry close the
   story. No flag (a chore). Owner `spec-pyforge-mason`.
+- **2026-11-28 (the sample's skill findings reach mason's skill) — Found:** the 2026-11-28 sample accepted mason's S40
+  (the skill's Quick Start runs bare `pyforge mason` with no environment, and nothing names the credentials `ship` and
+  `submit` need) and S59's strengthening of the skill test. **Ruled** (operator, 2026-11-28: "accept all 18 and fix
+  them in a single pr", on the EGM sample of the same day,
+  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  mason:** this entry decomposes as Epic 49, one chore story (49.1); no capability text moves. **Constraints:** no
+  flag (fixes and chores). Owner `spec-pyforge-mason`.
 
 ## One-chain fold — 2026-09-17
 

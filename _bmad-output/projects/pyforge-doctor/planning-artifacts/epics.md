@@ -4466,6 +4466,29 @@ So that a dispatched run is red only for a real failure.
 **And** a dispatched run's `doctor-live-test` passes, and the pull request and push paths are unchanged
 **Status:** done
 
+
+## Epic 72: The sample's skill-description finding reaches doctor (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 72.1: Doctor's skill description says the persona consults it
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-doctor/**`
+**Spec:** `planning-artifacts/specs/spec-72-1-doctor-s-skill-description-says-the-persona-consults-it.md`
+**Given** the description reads as telling the persona not to use the skill
+**When** it says the skill is not for authoring personas and the persona consults it
+**Then** doctor's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 
 *Chain-currency cascade (arch -> epics).* 2026-11-26: Epic 64 / Story 64.1 minted under `spec-one-chain-per-station` (its capability 9, realized with no text change); no AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** the Epic, this section and `updated:`.
