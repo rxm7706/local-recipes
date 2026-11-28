@@ -49,7 +49,7 @@ A profile is a kind of work. Each one includes the profiles it requires, so `--p
 | `container` | Build and run the platform image and its compose stack | `desktop` | docker or podman with a running daemon, a compose front end, the compose secret |
 | `pod` | The platform chart on a kind cluster | `container` | kind, kubectl and helm, a chart that renders |
 | `ocp` | OpenShift Local | `container` | crc, oc, the pull secret |
-| `nkp` | `steward deploy nic` on kind | `container` | linux-64 only: nic, Docker, the inotify limit |
+| `nkp` | `steward deploy nic` on kind | `container` | linux-64 only (the kind bring-up is proven on Linux): nic, Docker, the inotify limit |
 
 The checks are rows of `docs/governance/machine-readiness.yaml`, in four classes: `software` (a tool on `PATH`, at the floor the repository declares), `configuration` (a sign-in, an identity, a hook, a variable), `environment` (a pixi environment is in the lock for this platform and installed) and `usable` (a cheap smoke that the thing answers). To see every row without running anything:
 
@@ -266,7 +266,7 @@ ocp - OpenShift Local (crc and oc)
 steward init: ocp NOT READY (not ok: env-preflight-lanes, engine, engine-daemon, compose, compose-langflow-secret, crc, oc, crc-pull-secret)
 ```
 
-The nkp profile runs on linux-64 only, because `nic` is in the `pyforge-steward` environment on that platform alone. On any other machine it reports `unsupported`, with no remedy, and its checks read `n/a`:
+The nkp profile runs on linux-64 only, because its kind bring-up is proven only on Linux with rootless Docker and its inotify check reads a Linux sysctl; `nic` itself installs in the `pyforge-steward` environment on every platform it solves. On any other machine it reports `unsupported`, with no remedy, and its checks read `n/a`:
 
 ```text
 nkp - `steward deploy nic` on kind

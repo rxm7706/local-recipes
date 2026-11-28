@@ -10518,8 +10518,9 @@ So that the text and the code say what is true.
 ## Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
 
 Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28: "nic is available on conda-forge now", then "Do this task here".
+**Amended 2026-11-28:** after review round 1, on the operator's ruling "Widen to all platforms" (the feedstock published linux-aarch64, osx-arm64 and win-arm64 builds the same day), `nic` moves from the linux-64 target table into the feature's own dependencies, and `recipes/nebari-infrastructure-core` is re-mirrored to the feedstock.
 **HARD boundaries:**
-- `nebari-infrastructure-core` stays in `[feature.pyforge-steward.target.linux-64.dependencies]`; no other lock record moves, and the workspace channel list stays while other dependencies need SelfExplainML.
+- `nebari-infrastructure-core` sits in `[feature.pyforge-steward.dependencies]`, so every platform the feature solves carries it; no lock record other than its own moves, and the workspace channel list stays while other dependencies need SelfExplainML.
 - No flag (chore).
 
 ### Story 151.1: nic comes from conda-forge
@@ -10530,11 +10531,11 @@ So that the estate takes it from the channel every other conda-forge package com
 
 **Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-176 (realized; its nic-source text moves through a memlog decision); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml` (regenerated), `docs/governance/pin-policy.yaml` (the `nebari-infrastructure-core` channel row retires), `docs/reference/library-llms-full.md`, `recipes/nebari-infrastructure-core/recipe.yaml` (marked as the feedstock's local mirror), `.claude/skills/conda-forge-expert/**` (the closing retro)
+**Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml` (regenerated), `docs/governance/pin-policy.yaml` (the `nebari-infrastructure-core` channel row retires), `docs/reference/library-llms-full.md`, `docs/how-to/host-nebari.md`, `docs/tutorials/onboard-a-machine.md` and `docs/governance/machine-readiness.yaml` (the nkp profile's stated reason), `docs/dreams/pyforge-unifying-strategy.md` (the measured environment matrix), `recipes/nebari-infrastructure-core/recipe.yaml` and `conda-forge.yml` (re-mirrored to the feedstock), `.claude/skills/conda-forge-expert/**` (the closing retro)
 **Spec:** `planning-artifacts/specs/spec-151-1-nic-comes-from-conda-forge.md`
 **Given** `pixi.toml` takes `nebari-infrastructure-core` from the SelfExplainML channel at `>=0.14.0`, and the lock holds SelfExplainML 0.14.0 in four environments
-**When** the pin drops the channel and raises the floor to `>=0.18.0`, and the lock is re-solved with the pinned pixi
-**Then** the four environments lock conda-forge's 0.18.0 and no other record moves
+**When** the pin drops the channel, raises the floor to `>=0.18.0` and moves into the feature's own dependencies, and the lock is re-solved with the pinned pixi
+**Then** the four environments lock conda-forge's 0.18.0 on linux-64, the environments that also solve osx-arm64 and win-64 lock it there, and no other record moves
 **And** `pixi run -e pyforge-steward nic version` prints 0.18.0 or later, and `pin-policy-check` stays green with the channel row gone
 **Status:** in-progress
 
