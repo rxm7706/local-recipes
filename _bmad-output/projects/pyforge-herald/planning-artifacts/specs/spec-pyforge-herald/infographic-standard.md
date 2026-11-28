@@ -1,11 +1,16 @@
 # The infographic standard — what every PyForge poster must carry
 
-Companion to `SPEC.md` (CAP-1). This file is the standard's single home;
+Companion to `SPEC.md` (CAP-14). This file is the standard's single home;
 `docs/how-to/presentation-deck.md` points here. **Unifying Strategy**
 (`presentations/pyforge-unifying-strategy/project/PyForge Unifying Strategy Infographic
 standalone.html`) is the structure, acts and length reference. **Warden**
 (`presentations/pyforge-warden/project/Warden Infographic standalone.html`) is the density and
 visual-form reference. Both are byte-exact on disk; measured 2026-09-13.
+
+> **Standing:** amended 2026-11-28 (spec-pyforge-herald CAP-8, CAP-14, CAP-20, CAP-55 and CAP-65 as amended or
+> minted that day; Epic 67). A poster states the present: content floors replace the byte floor, Act VI is now /
+> next / later and the creed, the README ledger is one current row with no Design etag column, and fonts are bundled.
+> The measured references below are a record of 2026-09-13; their byte column is no longer a floor.
 
 ## Measured references
 
@@ -31,12 +36,12 @@ content. The eight station posters rebuilt on 2026-09-13 (Stories 20.3–20.10) 
 | Act bands | exactly six, `ACT I` … `ACT VI`, full-bleed dark bands in arc order | count of distinct `ACT <roman>` labels |
 | Numbered sections | ≥ 18, numbered `01`… continuously, each under one act | `<section` count minus act bands |
 | Inline diagrams | ≥ 3 `<svg>` blocks in Modernist tokens, no raster images | `<svg` count |
-| Length class | ≥ 90,000 bytes | `stat -c %s` |
 | Tables | ≥ 3 (`<table>` or a grid-rendered table equivalent) | `<table` count, grids by eye |
 | Cast cards | every station a full card — role paragraph, CLI verbs, status chip — never a motto-only stub | review |
 | Facts | every count, version, status, date resolves to a `facts.yaml` row (`facts-ledger.md`) | the `deck-facts --check` advisory |
 | Render | headless full-page PNG at 1240 px wide, no clipped or blank region | reviewer looks at the PNG |
-| Offline | renders from disk; only the Google Fonts `<link>` is remote and falls back to system fonts | open the file with the network off |
+| Present tense | no Story, Epic or pull-request id and no dated narrative in running text; a count or date shown is a marked fact under the one generated "as of" stamp (CAP-65) | `tests/unit/test_deck_history.py` and the `deck-currency` check |
+| Offline | renders from disk with the bundled fonts (Archivo, Source Serif 4, Inter and one monospace face); no remote reference, fonts included (CAP-55) | open the file with the network off |
 
 ## Three hazards `--refresh` cannot save you from
 
@@ -55,9 +60,9 @@ content. The eight station posters rebuilt on 2026-09-13 (Stories 20.3–20.10) 
 | I | the problem and the model | friction → insight | 01 the problem · 02 the pipeline / tiers / topology · the contract at a glance |
 | II | the cast | the actors | the station and its neighbours as full cards · the sub-agent team · the persona/skills map |
 | III | running the line | mechanics, in time | one unit's journey · the ways work flows · the autonomy gradient · phase × persona × skills · the relay |
-| IV | the product | what shipped | the shipped CLI / surface · the doctrine band · the stack table · which tool when · escalation and ledger |
+| IV | the product | what it is today | the CLI and surface · the doctrine band · the stack table · which tool when · escalation and ledger |
 | V | who it serves, where it runs | value, by leader | per-leader value · enterprise and air-gap · integration seams |
-| VI | proof and road | receipts, then the map | programs shipped · the seed · now / next / later · the creed (closing band) |
+| VI | the road ahead | what comes next | now / next / later · the creed (closing band) |
 
 Reorder sections to serve the arc; renumber mechanically. The masthead precedes Act I: kicker
 line (chain · owner · spec id), display-brand `<h1>`, one-line spec slug, a one-paragraph
@@ -67,8 +72,8 @@ thesis, tag chips, and a five-cell stat strip — every stat a ledger row.
 
 problem · pipeline or tiers · cast · journey · flows · autonomy gradient · phase × persona ×
 skills · relay · shipped product · doctrine band · stack table · which-tool-when · escalation
-and ledger · per-leader value · enterprise and air-gap · integration seams · proof · seed ·
-now / next / later · creed. Drop a section only when the subject genuinely has no content for
+and ledger · per-leader value · enterprise and air-gap · integration seams · now / next /
+later · creed. A seed, programs-shipped or receipts section tells history and has no place (CAP-8, CAP-65). Drop a section only when the subject genuinely has no content for
 it, and say so in the README ledger.
 
 ## Diagram set (three minimum)
@@ -79,16 +84,18 @@ gradient (gates, autonomy, or the roadmap). `viewBox` 1128 wide; `<text>` in Arc
 
 ## Authoring template
 
-Copy the `<head>` token block, masthead, act band and numbered-section markup from the
-Unifying Strategy poster; keep the section header shape (accent number + `<h2>` on a 2 px ink
+Copy the `<head>` token block (with the bundled fonts in place of any remote font link), masthead,
+act band and numbered-section markup from the Unifying Strategy poster; keep the section header shape (accent number + `<h2>` on a 2 px ink
 rule) and the act band shape (`ACT n` in accent-400 tracking, band title, phase caption on a
 dark full-bleed `margin:40px -56px 0` band). Page frame `width:1240px; padding:56px 56px 0`.
-Close with the creed band on the accent colour. No `<x-dc>` wrapper, no `support.js` — that
-wrapper belongs to the trio head, re-derived in the lockstep slice.
+Close with the creed band on the accent colour. No `<x-dc>` wrapper and no `support.js`: the
+Design-wrapped head that carried them retired on 2026-11-28 (CAP-20).
 
-## The README ledger entry a rebuilt poster must carry
+## The README ledger row a poster carries
+
+One current row, rewritten at each refresh; its earlier values are git's history, never more rows.
 
 ```
-| Artifact | Measured | Design etag | Notes |
-| `<Name> Infographic standalone.html` | <bytes> B · <n> sections · 6 acts · <n> SVG · <n> tables · facts <n>/<n> | `<etag>` | rendered <date>, page <h> px; head + Infographic Deck: standalone ahead |
+| Artifact | Measured | Notes |
+| `<Name> Infographic standalone.html` | <n> sections · 6 acts · <n> SVG · <n> tables · facts <n>/<n> | as of <the generated stamp>; page <h> px; Infographic Deck derived from it |
 ```

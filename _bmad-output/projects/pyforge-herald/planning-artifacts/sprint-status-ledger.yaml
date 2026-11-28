@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: herald
-# stories: 308
+# stories: 330
 development_status:
   1-1-package-scaffold-for-pyforge-herald: done
   1-2-transport-port-primary-mcp-client-adapter-the-transport-spike: done
@@ -179,6 +179,26 @@ development_status:
   64-1-herald-s-site-builds-write-pagefind-s-files-whole-under-load: done
   65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream: done
   66-1-herald-s-skill-citations-are-checked-at-their-lines: done
+  67-1-the-design-only-files-herald-keeps-land-in-the-repository: backlog
+  67-10-the-atlas-deck-states-the-present: backlog
+  67-11-the-doctor-deck-states-the-present: backlog
+  67-12-the-genesis-deck-states-the-present: backlog
+  67-13-the-herald-deck-states-the-present: backlog
+  67-14-the-marshal-deck-states-the-present: backlog
+  67-15-the-mason-deck-states-the-present: backlog
+  67-16-the-scribe-deck-states-the-present: backlog
+  67-17-the-steward-deck-states-the-present: backlog
+  67-18-the-unifying-strategy-deck-states-the-present: backlog
+  67-19-the-warden-deck-states-the-present: backlog
+  67-2-five-decks-retire-to-archive-presentations: backlog
+  67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names: backlog
+  67-3-the-design-bridge-retires-with-every-consumer: backlog
+  67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-clean-clone: backlog
+  67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge: backlog
+  67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker: backlog
+  67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires: backlog
+  67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data: backlog
+  67-9-herald-s-docs-pages-state-the-present: backlog
   7-1-design-implement-web-layout-header-tabs-sidebar-responsive: done
   7-2-implement-web-tooltips-inline-help: done
   8-1-implement-progress-data-model-database-schema: done
@@ -316,6 +336,8 @@ development_status:
   epic-65-retrospective: optional
   epic-66: done
   epic-66-retrospective: optional
+  epic-67: backlog
+  epic-67-retrospective: optional
   epic-7: done
   epic-7-retrospective: optional
   epic-8: done

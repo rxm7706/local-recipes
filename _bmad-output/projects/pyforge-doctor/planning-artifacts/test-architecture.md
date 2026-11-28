@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: c07d095c1706a6c1
-story_count: 209
+source_fingerprint: 4f1b0fe92649ef09
+story_count: 211
 test_file_count: 132
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 209
-- **Epics parsed:** 72
+- **Stories parsed:** 211
+- **Epics parsed:** 73
 - **Test files inventoried:** 132 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c07d095c1706a6c1`
+- **Source fingerprint:** `4f1b0fe92649ef09`
 
 ## Risk Assessment
 
@@ -108,6 +108,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 71: The live writer-lock proof runs on a dispatched branch run (spec-pyforge-doctor CAP-100)
 - Epic 72: The sample's skill-description finding reaches doctor (no capability text moves)
 - Epic 73: Doctor's skill citations are checked at their lines (no capability text moves)
+- Epic 74: Doctor judges whether herald's outputs are current (spec-pyforge-doctor CAP-101; CAP-84 amended)
 
 ## Test Inventory
 
@@ -459,6 +460,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 71.1 | The live writer-lock proof runs on a dispatched branch run | none observed |
 | 72.1 | Doctor's skill description says the persona consults it | none observed |
 | 73.1 | Doctor's skill citations are checked at their lines | none observed |
+| 74.1 | Doctor judges whether herald outputs are current and names drift in fleet-pic... | none observed |
+| 74.2 | docs-currency covers the herald pages and the roadmap, and the Design-bridge ... | none observed |
 
 ## Quality Gates
 

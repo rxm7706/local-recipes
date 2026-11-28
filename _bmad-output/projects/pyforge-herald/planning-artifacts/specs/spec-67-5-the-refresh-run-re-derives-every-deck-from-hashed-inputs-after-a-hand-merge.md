@@ -1,0 +1,96 @@
+---
+title: '67.5: The refresh run re-derives every deck from hashed inputs after a hand merge'
+type: 'feature'
+created: '2026-11-28'
+status: 'ready-for-dev'
+story: 67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge
+spec: spec-pyforge-herald
+difficulty: 'hard'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+flag:
+  key: pyforge.herald.deck_refresh
+  provider: openfeature-file
+  default: {production: on, staging: on, dev: on}
+  scope: global
+  fallback: 'herald deck sync-all re-derives every step on every run, as before'
+  cleanup: '90 days after the flag is on in every environment, by 2027-03-01; herald files the removal story'
+surface:
+  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py'
+  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/stamps.py'
+  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py'
+  - 'src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py'
+  - 'src/shared/packages/pyforge-herald/tests/**'
+  - 'scripts/deck_export.py'
+  - 'scripts/deck_trio.py'
+  - 'scripts/deck_facts.py'
+  - 'presentations/*/published.json'
+  - 'presentations/_design-systems/*/fonts/**'
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md'
+  - 'src/platform/config/flags.json'
+  - 'src/platform/config/flag-overlays.json'
+  - 'docs/governance/flag-inventory/pyforge-herald.md'
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge.md'
+context:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/epics.md
+  - docs/dreams/pyforge-herald.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/facts-ledger.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** A refresh today re-derives every file on every run, stamps change with every commit, pptx files churn the repository, and nothing records what was last published, so edits made on a published artifact have no way back.
+
+**Approach:** Record each published artifact's url and version id, merge its edits by hand first, then re-derive only where input hashes moved, with a pinned browser and bundled fonts.
+
+Ledger key: `67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge`. Type / Effort / Deps: feature / L / S-67.3, S-67.4, S-67.6. Flag: `pyforge.herald.deck_refresh` (global; on in every environment from landing; fallback: `sync-all` re-derives every step on every run, as before; cleanup by 2027-03-01).
+
+### Living CAP citations
+
+- spec-pyforge-herald CAP-66 (minted), CAP-9, CAP-21, CAP-22, CAP-32, CAP-33, CAP-36, CAP-55 (amended 2026-11-28).
+- FR-16.4 ← CAP-66.
+- pyforge-herald:AD-2, AD-3, AD-4 (amended).
+
+## Boundaries & Constraints
+
+**Always:**
+- Gate each step on its inputs' hash.
+- Track each published artifact's url and version id in `presentations/<slug>/published.json`.
+- Read every verdict from its exit code, never through a pipe.
+
+**Never:**
+- Never publish to claude.ai from the run.
+- Never force a publish over an unmerged artifact edit.
+- Never run `pixi add` or `pixi update`; the headless shell and fonts come from the lock and the tree.
+- Never publish to the operator's claude.ai account; publishing is the operator's act (CAP-47's rule).
+
+## Acceptance Criteria
+
+**Given** `sync-all` re-derives every step on every run, stamps name a commit and an etag, and nothing records which artifact version was last published
+**When** the run starts with the hand merge from `presentations/<slug>/published.json`, and `herald deck sync-all` re-derives facts, the Infographic Deck and the exports only where an input hash moved, with the pinned Playwright headless shell and the bundled fonts
+**Then** a second run on unchanged inputs writes nothing, a pptx is re-exported only when its inputs changed, and each stamp names its input hash and tool versions
+**And** publishing to claude.ai stays the operator's act, and a publish the artifact refuses over an unmerged edit stops the run
+
+</intent-contract>
+
+## Verification
+
+**Commands:**
+- `pixi run -e pyforge-herald pyforge-herald-test` -- expected: exit 0
+- `pixi run -e pyforge-herald pytest src/shared/packages/pyforge-herald/tests/unit/test_sync_all.py -q` -- expected: exit 0
+- `pixi run -e pyforge-guild pytest tests/scripts/test_deck_facts.py tests/scripts/test_deck_trio.py -q` -- expected: exit 0
+
+## Binding
+
+- Dream: `docs/dreams/pyforge-herald.md`, the 2026-11-28 entry (herald's outputs state the present and stay current).
+- Epic: Epic 67, Story 67.5. Ledger key `67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge`, minted `backlog`; one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic 132.
+
+## Spec Change Log
+
+- 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.

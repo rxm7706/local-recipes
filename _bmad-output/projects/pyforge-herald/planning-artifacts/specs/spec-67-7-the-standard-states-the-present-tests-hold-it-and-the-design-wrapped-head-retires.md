@@ -1,0 +1,81 @@
+---
+title: '67.7: The standard states the present, tests hold it, and the Design-wrapped head retires'
+type: 'chore'
+created: '2026-11-28'
+status: 'ready-for-dev'
+story: 67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires
+spec: spec-pyforge-herald
+difficulty: 'hard'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/infographic-standard.md'
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/six-act-framework.md'
+  - 'src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py'
+  - 'src/shared/packages/pyforge-herald/tests/**'
+  - 'scripts/deck_trio.py'
+  - 'tests/scripts/test_deck_trio.py'
+  - 'presentations/pyforge-*/project/* - Infographic.dc.html'
+  - '.stamp.json'
+  - 'presentations/pyforge-*/README.md'
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires.md'
+context:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/epics.md
+  - docs/dreams/pyforge-herald.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/infographic-standard.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** The standard asks posters for history (a seed, programs shipped, receipts) and a byte floor, nothing refuses a Story id or a dated narrative on a deck, and `deck-trio` still writes a Design-wrapped head.
+
+**Approach:** Write the present-tense rule and content floors into the standard, hold them with a history test over every deck surface and herald docs page, and retire the head.
+
+Ledger key: `67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires`. Type / Effort / Deps: chore / L / S-67.2 (cross-station: marshal Story 132.1, same PR: `_PITCH_CHECK` stops requiring the head). Flag: none (`type: chore`, `spec-feature-flag-governance` Q1).
+
+### Living CAP citations
+
+- spec-pyforge-herald CAP-65 (minted 2026-11-28), CAP-8, CAP-14, CAP-20 (amended).
+- FR-16.1 ← CAP-65.
+- pyforge-herald:AD-3 (amended).
+
+## Boundaries & Constraints
+
+**Always:**
+- Make every `xfail` strict and name its Story.
+- Read every verdict from its exit code, never through a pipe.
+
+**Never:**
+- Never exempt anything but the roadmap's progression.
+- Never weaken an existing test.
+- Never publish to the operator's claude.ai account; publishing is the operator's act (CAP-47's rule).
+
+## Acceptance Criteria
+
+**Given** the standard asks for a seed, programs shipped and a byte floor, no test refuses a Story id or a dated narrative, and `deck-trio` writes a Design-wrapped head nothing needs
+**When** the standard takes content floors and the present-tense rule, `tests/unit/test_deck_history.py` checks every station deck surface and herald docs page, and the heads leave the tree
+**Then** the tests fail by name on a Story, Epic or pull-request id, an unmarked date in running text, a seed, programs-shipped or receipts section, or a retired capability shown live, with the roadmap exempt
+**And** a deck not yet refreshed is a strict `xfail` naming its Story (67.10–67.19), so the mark must leave when the deck is refreshed and none remains at the end
+
+</intent-contract>
+
+## Verification
+
+**Commands:**
+- `pixi run -e pyforge-herald pyforge-herald-live-test` -- expected: exit 0
+- `pixi run -e pyforge-guild pytest tests/scripts/test_deck_trio.py -q` -- expected: exit 0
+
+## Binding
+
+- Dream: `docs/dreams/pyforge-herald.md`, the 2026-11-28 entry (herald's outputs state the present and stay current).
+- Epic: Epic 67, Story 67.7. Ledger key `67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires`, minted `backlog`; one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic 132.
+
+## Spec Change Log
+
+- 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.

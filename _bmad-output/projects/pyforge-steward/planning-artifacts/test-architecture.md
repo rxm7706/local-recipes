@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 938f2eed3dc016b1
-story_count: 568
+source_fingerprint: a47ae77407566ddb
+story_count: 570
 test_file_count: 176
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 568
-- **Epics parsed:** 151
+- **Stories parsed:** 570
+- **Epics parsed:** 152
 - **Test files inventoried:** 176 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `938f2eed3dc016b1`
+- **Source fingerprint:** `a47ae77407566ddb`
 
 ## Risk Assessment
 
@@ -172,6 +172,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 149: The platform runs one pixi, one Python and one nodejs (spec-pyforge-steward CAP-153)
 - Epic 150: The sample's skill findings reach steward's skill (no capability text moves)
 - Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
+- Epic 152: The Design tier leaves the estate (spec-pyforge-steward CAP-135, amended; spec-python-foundry-cutover deck-carriage, amended)
 
 ### Low-risk epics
 
@@ -941,6 +942,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 149.3 | Every environment that carries pixi locks the requires-pixi version | none observed |
 | 150.1 | Steward's skill test checks each citation's line, and its description welcome... | none observed |
 | 151.1 | nic comes from conda-forge | none observed |
+| 152.1 | The deck-drift duty retires with the Design bridge | none observed |
+| 152.2 | The herald portal's home stops asking for a deck status | none observed |
 
 ## Quality Gates
 

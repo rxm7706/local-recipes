@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: 17de7e516989497e
-story_count: 176
+source_fingerprint: 036695af50378e88
+story_count: 196
 test_file_count: 106
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 176
-- **Epics parsed:** 66
+- **Stories parsed:** 196
+- **Epics parsed:** 67
 - **Test files inventoried:** 106 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `17de7e516989497e`
+- **Source fingerprint:** `036695af50378e88`
 
 ## Risk Assessment
 
@@ -102,6 +102,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 50: The herald Spec says what is true (cutover readiness; spec-pyforge-herald CAP-62)
 - Epic 59: Herald's site builds run side by side, each worker in its own copy of docs-site (spec-pyforge-steward:CAP-175)
 - Epic 61: Herald's test builds keep the docs pages they already rendered (spec-pyforge-steward:CAP-175)
+- Epic 67: Herald's outputs state the present and stay current (spec-pyforge-herald CAP-65, CAP-66; CAP-1, CAP-8, CAP-9, CAP-14, CAP-15, CAP-20..CAP-23, CAP-30, CAP-32, CAP-33, CAP-35, CAP-36, CAP-51, CAP-55 amended; CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48, CAP-50 retired)
 
 ## Test Inventory
 
@@ -394,6 +395,26 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 64.1 | Herald's site builds write Pagefind's files whole under load | none observed |
 | 65.1 | Herald's glossary names M3, the design twin, the dev overlay and the token st... | none observed |
 | 66.1 | Herald's skill citations are checked at their lines | none observed |
+| 67.1 | The Design-only files herald keeps land in the repository | none observed |
+| 67.2 | Five decks retire to archive/presentations/ | none observed |
+| 67.3 | The Design bridge retires with every consumer | none observed |
+| 67.4 | A currency check judges each deck's structural drift from a clean clone | none observed |
+| 67.5 | The refresh run re-derives every deck from hashed inputs after a hand merge | none observed |
+| 67.6 | Each deck's facts record its station's roster, verbs and capabilities by marker | none observed |
+| 67.7 | The standard states the present, tests hold it, and the Design-wrapped head r... | none observed |
+| 67.8 | The roadmap shows shipped capabilities by quarter and what is next, from repo... | none observed |
+| 67.9 | Herald's docs pages state the present | none observed |
+| 67.10 | The Atlas deck states the present | none observed |
+| 67.11 | The Doctor deck states the present | none observed |
+| 67.12 | The Genesis deck states the present | none observed |
+| 67.13 | The Herald deck states the present | none observed |
+| 67.14 | The Marshal deck states the present | none observed |
+| 67.15 | The Mason deck states the present | none observed |
+| 67.16 | The Scribe deck states the present | none observed |
+| 67.17 | The Steward deck states the present | none observed |
+| 67.18 | The Unifying Strategy deck states the present | none observed |
+| 67.19 | The Warden deck states the present | none observed |
+| 67.20 | The agentic-sdlc deck uses the fleet's current names | none observed |
 
 ## Quality Gates
 

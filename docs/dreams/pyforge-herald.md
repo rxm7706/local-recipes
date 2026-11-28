@@ -1081,8 +1081,8 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   account stays an operator act (CAP-47's rule); nothing in the repository installs a schedule; the check is advisory
   and doctor, not herald, judges (Charter §5); deck sources stay tracked so B can regenerate them; the infographic
   pptx and marp pair stay; a pptx is re-exported only when its inputs change; no `pixi add` or `pixi update`.
-  **Non-goals:** byte-identical derivation across machines; migrating the Design deck projects into Claude; a roadmap
-  page apart from `/status/` and the dossier. Owner `spec-pyforge-herald`.
+  **Non-goals:** byte-identical derivation across machines; migrating the Design deck projects into Claude; a
+  hand-kept roadmap. Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 

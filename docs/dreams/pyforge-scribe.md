@@ -387,7 +387,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   on 2026-12-14. The archived Sentinel Dream lists its v2.1 build spec, two decks, superseded drafts and design-token
   tools as "deliberately left at the source (pull on activation)" in the Design project "LLM Knowledge Bases"; they
   were fetched on 2026-11-28 and are in no repository. **Ruled** (operator, 2026-11-28: "repatriate the sentinel
-  material into the repo", then "Land the text"): the 22 text files land in `archive/docs/intake/sentinel/` beside
+  material into the repo", then "Land the text"): the 23 text files land in `archive/docs/intake/sentinel/` beside
   `COMMIT_MSG.txt` and `PR_BODY.md`, and the 26 images do not. This is an operator exception to CHAIN-STANDARD §11,
   whose archive otherwise takes only a `git mv` of a tracked path. Herald's entry of the same date also retires
   herald's Design verbs, so AGENTS.md's herald skill line and its Read-on-trigger row for the `claude-design` MCP
