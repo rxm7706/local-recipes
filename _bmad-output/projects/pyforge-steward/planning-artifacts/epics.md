@@ -10537,7 +10537,7 @@ So that the estate takes it from the channel every other conda-forge package com
 **When** the pin drops the channel, raises the floor to `>=0.18.0` and moves into the feature's own dependencies, and the lock is re-solved with the pinned pixi
 **Then** the four environments lock conda-forge's 0.18.0 on linux-64, the environments that also solve osx-arm64 and win-64 lock it there, and no other record moves
 **And** `pixi run -e pyforge-steward nic version` prints 0.18.0 or later, and `pin-policy-check` stays green with the channel row gone
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

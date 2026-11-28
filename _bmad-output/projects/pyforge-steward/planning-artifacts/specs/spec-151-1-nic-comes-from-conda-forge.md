@@ -2,7 +2,7 @@
 title: "151.1: nic comes from conda-forge"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 151-1-nic-comes-from-conda-forge
 spec: spec-pyforge-steward
