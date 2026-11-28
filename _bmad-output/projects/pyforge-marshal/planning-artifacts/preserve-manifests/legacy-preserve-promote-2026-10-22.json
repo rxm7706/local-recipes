@@ -30,7 +30,7 @@
    "commit_sha": "256d32610a3395e1ac0e9b4ada072b943e3c8288",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-256d3261",
    "twin_evidence": "dirty ref '20260717-075506-4f16-0173f3b1-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -41,7 +41,7 @@
    "commit_sha": "1f8fcc01cbaaadc496b6618937e60a17865ee5f5",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-1f8fcc01",
    "twin_evidence": "dirty ref '20260718-084510-0154-c13a0fa2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -52,7 +52,7 @@
    "commit_sha": "91d3571f108f00140be62257b8b76453df538f3a",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-91d3571f",
    "twin_evidence": "dirty ref '20260730-192247-d8f7-491f3ec4-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -63,7 +63,7 @@
    "commit_sha": "55716fa1aaca5463b8dda1c5c935f469044437e7",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-55716fa1",
    "twin_evidence": "dirty ref '20260730-192247-d8f7-e868b607-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -74,7 +74,7 @@
    "commit_sha": "7da05f8d537c3a30596893209bb6e0dc73c18c59",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-7da05f8d",
    "twin_evidence": "dirty ref '20260809-195207-7471-181db8e0-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -85,7 +85,7 @@
    "commit_sha": "376785f91b8c3bcf0677dcf5d0cd2faddc417ee3",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-376785f9",
    "twin_evidence": "dirty ref '20260811-190409-5c73-2cd08f7e-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -96,7 +96,7 @@
    "commit_sha": "03a779c7fb7de75f30765cb349589208633e14a3",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-03a779c7",
    "twin_evidence": "dirty ref '20260811-190409-5c73-f6b3e8f2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -107,7 +107,7 @@
    "commit_sha": "bfba8d1b1c73204d6e8ca090422233872aa2bc66",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-bfba8d1b",
    "twin_evidence": "dirty ref '20260811-190426-c76f-f6b3e8f2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -118,7 +118,7 @@
    "commit_sha": "c82a78e5aab7cf7c1d1989a224e5c24bc317aa2c",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-c82a78e5",
    "twin_evidence": "dirty ref '20260811-190427-dc18-f6b3e8f2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -129,7 +129,7 @@
    "commit_sha": "4af8e69f22de7a9e24ae76aedb7709f0cff465d8",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-4af8e69f",
    "twin_evidence": "dirty ref '20260811-190428-3b5f-f6b3e8f2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -140,7 +140,7 @@
    "commit_sha": "44dd7821f7bdcd0e733905e5105836acf9ccf6f5",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-44dd7821",
    "twin_evidence": "dirty ref '20260811-191742-ef77-f6b3e8f2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -151,7 +151,7 @@
    "commit_sha": "4720769a64f65655c7927965565239af0896fde7",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-4720769a",
    "twin_evidence": "dirty ref '20260910-100021-1dbc-57c001c9-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -162,7 +162,7 @@
    "commit_sha": "8b914542a62f8c803170421daa3d2f2ff3f03a7f",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-8b914542",
    "twin_evidence": "dirty ref '20260910-100021-1dbc-57c001c9-1-r2'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -173,7 +173,7 @@
    "commit_sha": "2ece08fe84366757bdb4a8adaa91c4da5e0a63f7",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-2ece08fe",
    "twin_evidence": "dirty ref '20260910-100021-1dbc-57c001c9-1-r3'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -184,7 +184,7 @@
    "commit_sha": "47f5fb6f976c0b1396886d6a2a64ac7937df0a96",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-47f5fb6f",
    "twin_evidence": "dirty ref '20260914-201759-bd47-a407cd03-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -195,7 +195,7 @@
    "commit_sha": "90c09cbe066be361457fae7f9986cf4380389dbd",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-90c09cbe",
    "twin_evidence": "dirty ref '20260914-201759-bd47-a407cd03-1-r2'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -206,7 +206,7 @@
    "commit_sha": "5c16628c5f860455135d97e2a73926134eb947d4",
    "twin_ref": "refs/tags/preserve/unbound/bmad-loop-5c16628c",
    "twin_evidence": "dirty ref '20260918-011855-dc48-907c1cc2-1'; story inferred None/None",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -217,7 +217,7 @@
    "commit_sha": "26b32591f0f8586f8d24afd27dc4cb44c951429c",
    "twin_ref": "refs/tags/preserve/unbound/hand-26b32591",
    "twin_evidence": "custom ref 'refs/backup/pre-split-1787762347' \u2192 preserve/unbound/hand-*",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -228,7 +228,7 @@
    "commit_sha": "5b6a54047765db607c1021e328efb64f2d36004e",
    "twin_ref": "refs/tags/preserve/unbound/hand-5b6a5404",
    "twin_evidence": "custom ref 'refs/bundle/pyforge-pages' \u2192 preserve/unbound/hand-*",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -239,7 +239,7 @@
    "commit_sha": "e9c80a0cc9b55f06fdde70f6944b5f82fcb4691c",
    "twin_ref": "refs/tags/archive/heads/archive/crewai-toolkit-wip-2026",
    "twin_evidence": "legacy branch \u2192 archive/heads twin",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -250,7 +250,7 @@
    "commit_sha": "6069fa463adffd9890efbe2cfce30ce2f963627f",
    "twin_ref": "refs/tags/preserve/unbound/hand-6069fa46",
    "twin_evidence": "legacy branch name carries a date the grammar bars \u2192 preserve/unbound/hand-*",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -261,7 +261,7 @@
    "commit_sha": "c2605ff18723c3b6df64fbc55d615301fa62dcc2",
    "twin_ref": "refs/tags/preserve/unbound/hand-c2605ff1",
    "twin_evidence": "kept origin branch per Story 87.1 ruling: 'attempt-preserve/20260712-125315-0aaa-c2605ff1'",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -272,7 +272,7 @@
    "commit_sha": "6f595bd99199f3ac36a7380a258896b82b0f20fe",
    "twin_ref": "refs/tags/preserve/pyforge-mason/6.3/hand-6f595bd9",
    "twin_evidence": "kept origin branch per Story 87.1 ruling: 'attempt-preserve/20260821-082415-mason-6-3-github-version-checker-gap'",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -283,7 +283,7 @@
    "commit_sha": "80e85c579806a8c617f0cfcf82e6682004633069",
    "twin_ref": "refs/tags/preserve/pyforge-marshal/47.1/hand-80e85c57",
    "twin_evidence": "kept origin branch per Story 87.1 ruling: 'attempt-preserve/47.1-dispatch-20260920-80e85c57'",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -294,7 +294,7 @@
    "commit_sha": "70673665d7d78aafef7101d9a6052beadad71237",
    "twin_ref": "refs/tags/archive/tags/recover-scribe-1-3",
    "twin_evidence": "legacy local tag 'archive/recover-scribe-1-3' \u2192 grammar twin",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -305,7 +305,7 @@
    "commit_sha": "91d3571f108f00140be62257b8b76453df538f3a",
    "twin_ref": "refs/tags/archive/tags/scribe-1-3-dangling-91d3571f",
    "twin_evidence": "legacy local tag 'archive/scribe-1-3-dangling-91d3571f' \u2192 grammar twin",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []
@@ -316,7 +316,7 @@
    "commit_sha": "77bb757a42af473ae113f8b296d25bdd17f37bfc",
    "twin_ref": "refs/tags/preserve/pyforge-marshal/5.9/hand-77bb757a",
    "twin_evidence": "legacy local tag 'bmad-loop-preserve/5-9-intent-gap-2026-08-12' \u2192 grammar twin",
-   "reviewed": false,
+   "reviewed": true,
    "classification": null,
    "action": "write_twin",
    "push_findings": []

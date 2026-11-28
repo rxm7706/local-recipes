@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: 4c72e156b2648127
-story_count: 560
+source_fingerprint: 9039793d21ee5cb9
+story_count: 562
 test_file_count: 307
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 560
-- **Epics parsed:** 126
+- **Stories parsed:** 562
+- **Epics parsed:** 127
 - **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4c72e156b2648127`
+- **Source fingerprint:** `9039793d21ee5cb9`
 
 ## Risk Assessment
 
@@ -147,6 +147,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 126: Three open rows close (spec-pyforge-marshal CAP-13, CAP-305)
 - Epic 127: The TEA generator links stories to tests without a pattern per pair (spec-pyforge-testing-charter:CAP-2)
 - Epic 128: A landing unions appended team-memory hub lines (spec-pyforge-marshal CAP-283)
+- Epic 129: The untriaged audit findings are sampled, and the legacy twins reviewed (spec-pyforge-marshal CAP-302, CAP-287)
 
 ### Low-risk epics
 
@@ -1039,6 +1040,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 126.1 | Three open rows close: classify is total, the live-path guard holds no dead e... | none observed |
 | 127.1 | The TEA generator links a story to a test file by whole name parts | none observed |
 | 128.1 | The landing heal unions appended team-memory hub lines | none observed |
+| 129.1 | A sample of the 2026-11-05 audit's untriaged findings is triaged and recorded | none observed |
+| 129.2 | The 27 reviewed legacy twins are marked in the promote manifest | none observed |
 
 ## Quality Gates
 

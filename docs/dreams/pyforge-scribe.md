@@ -367,6 +367,16 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   with exit 2 past 120 characters) and decomposes as Story 37.4 under Epic 37, in the same PR. **Constraints:** a
   capture without `--description` keeps today's derived description; `--promote` and `--transcripts` keep theirs; a
   description is never cut, it is refused. No flag (a fix). Owner `spec-pyforge-scribe`.
+- **2026-11-28 (the compiled skill describes the hub write path) — Found:** the compiled station skill still says
+  `scribe capture` writes an index line on `MEMORY.md` (DW-scribe-37-3-1, held by Story 37.3 on the named blocker that
+  an SKF-compiled skill is rebuilt by its own tool), and lists neither `--hub` nor `--description`. The EGM sample of
+  the same day accepted two more findings against it: it never says `scribe` and `pyforge scribe` are one command tree
+  (S45), and it says the BMAD-estate catalog lists every `.claude/skills/*/SKILL.md` where the code lists only
+  git-listed, not-ignored skill directories and leaves identical bytes untouched (S47). **Ruled** (operator,
+  2026-11-28: "run skf-update-skill on pyforge-scribe", "as a single pr"). **For scribe:** this entry binds
+  `spec-pyforge-scribe` CAP-1 and CAP-32 (realized, no text change) and decomposes as Epic 38, one story: 38.1 rebuilds
+  the skill with `skf-update-skill` and exports it. **Constraints:** the preserved [MANUAL] blocks survive; every pin of
+  the versioned path moves with it. No flag (a chore). Owner `spec-pyforge-scribe`.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 
