@@ -539,7 +539,7 @@ checks:
       note: "then `oc login` with the credentials `crc console --credentials` prints"
       doc: docs/how-to/ocp-cluster-bringup.md
 
-  # ── nkp (linux-64 only: nic is in pyforge-steward on linux-64) ─────────────────────────────────────────────
+  # ── nkp (linux-64 only: the kind bring-up is proven on Linux; nic installs everywhere) ───────────────────────
   - id: nic
     profile: nkp
     class: usable

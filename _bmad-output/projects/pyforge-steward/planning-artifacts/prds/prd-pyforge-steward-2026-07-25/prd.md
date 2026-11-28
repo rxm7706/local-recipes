@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
+updated: "2026-11-28"   # AMENDED 2026-11-28, later (steward Story 151.1 review round 1, spec->PRD after CAP-176's second amendment of the day, the operator ruling "Widen to all platforms"): FR-50's nic clause adds "on every platform the feature solves"; no FR added or renumbered, no arrow moves. Earlier the same day: AMENDED 2026-11-28 (steward Story 151.1, spec->PRD after CAP-176's amendment of the same day): FR-50 names conda-forge and the floor >=0.18.0 for nic; no FR added or renumbered, no arrow moves. Prior "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
 # 2026-11-13  # RE-STAMPED 2026-11-13 (steward Story 122.5, the chain close): chain-currency cascade (spec -> PRD) for the re-derive of spec-pyforge-steward that flips the markers of CAP-153, CAP-166, CAP-179, CAP-181 and CAP-182 to shipped; no FR registered, renumbered, removed or amended. See § Currency reconciliation — 2026-11-13 (Story 122.5). Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (steward Story 122.1): chain-currency cascade (spec -> PRD) for this PR's one re-derive of spec-pyforge-steward and the 2026-11-11 re-derives of spec-python-foundry-cutover, spec-foundry-regenerate-not-fold and spec-foundry-capability-ledger; FR delta FR-53..FR-56 (registered at mint); pointers on the UJ-2, FR-8..FR-11, In Scope, SM-2, D6 and 2026-08-26 lines; FR-49's driver line corrected; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-11 (Story 122.1). Prior "2026-11-11"   # AMENDED 2026-11-11 (fix pass of the cutover-readiness mint): FR-54's Consequence follows CAP-180's corrected success (exit 1, never 70, the host command's own error; no message names --python); no FR registered, renumbered or removed. Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover-readiness mint, steward-station unit): FR-53 <- CAP-179, FR-54 <- CAP-180, FR-55 <- CAP-181 and FR-56 <- CAP-182 registered, each traced from its capability; no FR renumbered or removed. See § Currency reconciliation — 2026-11-10 (CAP-179..CAP-182). Story 122.1 writes the rest of the cascade (pointers, the driver line). Prior "2026-11-06"   # RE-STAMPED 2026-11-06 (CAP-20, Epic 119): chain-currency cascade (spec -> PRD); canopy:FR-51 registered, no other FR moves.
 # 2026-11-05  # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-04"   # RE-STAMPED 2026-11-04: chain-currency cascade (spec -> PRD) (the Surface reconcile of Stories 118.7 and 118.8 on spec-pyforge-steward and spec-pyforge-unifying-strategy); no CAP, FR, AD, epic or story moved. See § Currency reconciliation — 2026-11-04.
 # 2026-11-01  # RE-STAMPED 2026-11-01 (steward Stories 118.7 and 118.8): chain-currency cascade (spec -> PRD) for spec-pyforge-steward's amendments of CAP-176, CAP-177 and CAP-178; FR-50, FR-51 and FR-52 amended in place; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-01 (Stories 118.7 and 118.8). Prior "2026-11-01"
@@ -3074,7 +3074,7 @@ stay unused (reserved by draft PR #2274's range), so these take the next ids aft
 `steward deploy nic validate|up|kubeconfig|outputs|down` wraps the five `nic` verbs by subprocess over
 `src/platform/deploy/nic/<project_name>.yaml` (`down` passes `--auto-approve`), reads each secret the config names in an `env:`
 field through `keys` (the age identity is needed only then), takes `nic`, `kubectl` and `helm` from the `pyforge-steward` pixi
-environment (`nic` from SelfExplainML, floor `>=0.14.0`, no version cap) and `opentofu` from conda-forge through `NIC_TOFU_PATH`
+environment (`nic` from conda-forge, floor `>=0.18.0`, no version cap, on every platform the feature solves; Story 151.1) and `opentofu` from conda-forge through `NIC_TOFU_PATH`
 for cloud providers, supports local kind first and Hetzner second, refuses with usage code 2 a missing or malformed config, a
 named secret it cannot map, find or decrypt, a missing age identity and a missing `nic`, runs a non-local `up` only under the
 operator's `--yes` (an agent's `deploy nic up --yes` is a session denial), journals each run and returns a `DutyResult`. Behind
@@ -3134,7 +3134,7 @@ accepted, 5 rejected, 0 deferred), and the `spec→prd` edge: `spec-pyforge-stew
 
 - **FR-50 ← CAP-176, amended in place above.** Re-derived from the amended intent and success (STW-M-Z5, STW-M-C3,
   STW-D-R5, STW-D-C4, STW-M-Z3): `down` passes `--auto-approve`; `.env` and the age identity are needed only when the
-  config names an `env:` secret; `nic` comes from SelfExplainML at the floor `>=0.14.0` with no version cap; the refusals
+  config names an `env:` secret; `nic` comes from conda-forge at the floor `>=0.18.0` with no version cap; the refusals
   are the ones the verb enforces, each with usage code 2; the consequence names the rootless host's inotify limit and
   loopback port-forward instead of a port override, each verb's exit 0, and an attended, operator-gated Hetzner run.
 - **FR-51 ← CAP-177, amended in place above.** Re-derived from the amended intent and success (STW-M-Z1, STW-D-R2,
@@ -3336,3 +3336,17 @@ A caller can ask any station verb that prints JSON for it with either `--json` o
 *Trigger: the chain-currency `spec→prd` edge. `spec-pyforge-unifying-strategy` amended CAP-18's success on 2026-11-26 from the Dream entry of that date (a plugin's registration name says whose it is). canopy:FR-43, traced from CAP-18, gains one testable consequence: a registered name starts with its package's token and is registered once.*
 
 **Content changed:** one consequence under canopy:FR-43 and this section; no FR added, renumbered or removed.
+
+## Currency reconciliation — 2026-11-28 (nic comes from conda-forge)
+
+*`spec→prd` edge: CAP-176 was amended on 2026-11-28 (Story 151.1) after `nic` reached conda-forge
+(feedstock `conda-forge/nebari-infrastructure-core-feedstock`).*
+
+**FR delta.** FR-50 (← CAP-176) names conda-forge and the floor `>=0.18.0` for `nic` in place of the SelfExplainML
+channel and `>=0.14.0`; its meaning, arrow and testable consequences are otherwise unchanged. No FR is added, renumbered
+or removed.
+
+**FR delta, review round 1 (same day).** CAP-176 was amended again on the operator's ruling "Widen to all platforms": `nic`
+sits in the `pyforge-steward` feature's own dependencies, not its linux-64 target table. FR-50 adds "on every platform the
+feature solves" to its `nic` clause; its arrow and testable consequences are otherwise unchanged. No FR is added,
+renumbered or removed.

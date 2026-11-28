@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 697ac6ecc86fb034
-story_count: 565
+source_fingerprint: 22d6310b24b4399e
+story_count: 566
 test_file_count: 176
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 565
-- **Epics parsed:** 150
+- **Stories parsed:** 566
+- **Epics parsed:** 151
 - **Test files inventoried:** 176 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `697ac6ecc86fb034`
+- **Source fingerprint:** `22d6310b24b4399e`
 
 ## Risk Assessment
 
@@ -171,6 +171,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 148: The estate's Python and pixi are declared once and used everywhere (spec-pyforge-steward CAP-153)
 - Epic 149: The platform runs one pixi, one Python and one nodejs (spec-pyforge-steward CAP-153)
 - Epic 150: The sample's skill findings reach steward's skill (no capability text moves)
+- Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
 
 ### Low-risk epics
 
@@ -937,6 +938,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 149.2 | nodejs is declared once, and every environment that carries it locks that ver... | none observed |
 | 149.3 | Every environment that carries pixi locks the requires-pixi version | none observed |
 | 150.1 | Steward's skill test checks each citation's line, and its description welcome... | none observed |
+| 151.1 | nic comes from conda-forge | none observed |
 
 ## Quality Gates
 

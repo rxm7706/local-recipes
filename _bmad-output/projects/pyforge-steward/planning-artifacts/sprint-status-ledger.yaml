@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 865
+# stories: 868
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -251,6 +251,7 @@ development_status:
   15-3-five-modules-wire-through-the-provisioning-verb: done
   15-4-the-upgrade-gate-spot-checks-one-native-path-per-class: done
   150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona: done
+  151-1-nic-comes-from-conda-forge: done
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done
@@ -695,6 +696,8 @@ development_status:
   epic-15-retrospective: optional
   epic-150: done
   epic-150-retrospective: optional
+  epic-151: done
+  epic-151-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional
   epic-17: done

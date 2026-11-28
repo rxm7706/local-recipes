@@ -465,7 +465,7 @@ Station APIs live at ``/stations/<name>/api/v<N>/`` (not bare ``/api/v1``). Exam
 
 ## Pixi environment matrix (measured)
 
-<!-- pixi-env-matrix:begin lock-sha256=1c9e4581b3a6d656 -->
+<!-- pixi-env-matrix:begin lock-sha256=55e7f3dbf2ce7e38 -->
 
 Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate with ``python scripts/pixi_env_matrix.py --update --dream docs/dreams/pyforge-unifying-strategy.md`` after lock changes.
 
@@ -502,7 +502,7 @@ Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate wit
 | ``pyforge-scribe-pg`` | ``3.14.*`` | 135 | ``linux-64``, ``osx-arm64-min`` |
 | ``pyforge-steward`` | ``3.14.*`` | 129 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-testing-kit`` | ``3.14.*`` | 67 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-warden`` | ``3.14.*`` | 174 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-warden`` | ``3.14.*`` | 175 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``python-agent-platform`` | ``3.14.*`` | 583 | ``linux-64``, ``osx-arm64-min`` |
 | ``site`` | ``3.14.*`` | 123 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``vuln-db`` | ``3.14.*`` | 258 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |

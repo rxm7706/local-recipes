@@ -7,7 +7,7 @@ description: |
 
   USE THIS SKILL WHEN: creating or updating conda recipes, fixing conda-forge
   build failures, or performing any task related to conda packaging.
-version: 8.106.3
+version: 8.106.5
 allowed-tools: [conda_forge_server]
 ---
 
@@ -4732,6 +4732,8 @@ To run an off-cycle audit locally: `.claude/skills/conda-forge-expert/automation
 
 ## Version History
 
+- **v8.106.5** (Nov 28, 2026) — **Re-mirror retro: `nebari-infrastructure-core` mirrors its feedstock at 0.18.0 build 1 and builds green on linux-64; the estate takes `nic` from conda-forge on every platform (PATCH; no script, test or gotcha change).** See `CHANGELOG.md`.
+- **v8.106.4** (Nov 28, 2026) — **Feedstock-exists retro: `nebari-infrastructure-core` now comes from conda-forge; its local recipe stays as the feedstock's mirror, marked `confirmed-on-conda-forge` (PATCH; no script, test or gotcha change).** See `CHANGELOG.md`.
 - **v8.106.3** (Nov 28, 2026) — **Channel-build retro: `nebari-infrastructure-core` 0.17.0 built for linux-64, the one platform `SelfExplainML` serves for it (PATCH; no script, test, recipe or gotcha change).** See `CHANGELOG.md`.
 - **v8.106.2** (Nov 26, 2026) — **mason Story 48.1 retro: the recipe audits read each recipe once through `tests/_recipe_trees.py`, and `test-ci-meta` runs under xdist: 80 s to 22 s (PATCH; tests only, no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.1** (Nov 25, 2026) — **steward Story 134.2 retro: the provenance hook no harness registered, and its unit test, retire (PATCH; no script change, no new gotcha).** See `CHANGELOG.md`.
