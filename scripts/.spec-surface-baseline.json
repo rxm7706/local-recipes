@@ -2359,7 +2359,7 @@
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/watch.py": "34669afa147aa6f82bc8c85f8afa45cc6de90a95",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/__init__.py": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/chain_regen.py": "a441685b1146e950fee047217b60fae66a9cb826",
-   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py": "695092dbf7b83b1945414d4cc92a5f665de469b2",
+   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/challenge.py": "72f10a863fd001e8887a07ae94297446c1986020",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/commit_vcs.py": "9ff3cd49896d1eab3d100bdf0f284ea71e3e2d23",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py": "2301fd4dcefa3e3b9e103202ff0e79fd883e4dbe",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/context.py": "f2c1127e38d0fa5b529f6522c92d5c87ebe5e0a6",
@@ -2685,7 +2685,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py": "dcd3753ead8fafaadd5166e4b5eaf12736ac7b00",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility.py": "a84ac95c61c7047dc78b4309601befb303ef011f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility_sbom.py": "31a87380f1a5a3391c815de2082ea131369a78cd",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "466f2556b8f49c8e41037c4bfe0cb8830e28743c",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "11193daa33c0c5ec6668e43889ab2f3e47357da6",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/__init__.py": "12fcc8e22296e9430e418381a788553caea71e97",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/_identity.py": "fb014340307a8a79093225927429f456bfcabf5c",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/environment_yml.py": "a4db13565466e43e449bec207222103249a4d9e7",
@@ -2721,7 +2721,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "54ec0552a484419d4863400e192a9183ce6a9f3a"
+  "memlog": "6168e86d8e6f16ac81ad8dd462d7cad56dba0328"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
