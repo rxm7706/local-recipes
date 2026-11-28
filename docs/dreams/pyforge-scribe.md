@@ -329,6 +329,32 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
 - **2026-11-26 (the exit codes are held to their declared domain) — Found and ruled:** scribe's exit codes are `typer.Exit` literals across `cli.py`, tabled in its `contract.md` and declared nowhere outside scribe. The same read found two docstrings that no longer match the code: the package's `__init__` calls `graph compile` and `recall` stubs, and `compile.py` says it reads seven surfaces where it reads more. **Ruled** (operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the dossier listed: "rederive the open convention gaps and fix them all", then, on the list of those that need no further ruling, "Yes, start them"). Steward's Dream entry of
   the same date declares the `scribe` exit-code domain (spec-pyforge-steward:CAP-184, amended). **For scribe:**
   this entry binds `spec-pyforge-scribe` (the public contract's exit-code table, realized with no text change) and decomposes as Epic 36, one story: a meta-test holds every `typer.Exit` code in the package to the `scribe` domain, and the two docstrings say what the code does without a count. **Constraints:** no exit number changes; `cli.py` is not edited; no flag. Owner `spec-pyforge-scribe`.
+- **2026-11-28 (every session loads the hubs, not every record) — Found:** `.claude/memory/MEMORY.md`, which every
+  session imports, held 171 lines and about 36 KB (roughly 9,000 tokens) for 147 records on 2026-11-28, and had grown
+  52 lines in five days; `test_team_memory_index.py` fails at 200. It is the third rise in seven weeks: 208 lines were
+  pruned to 79 on 2026-10-12, and 141 to 108 on 2026-11-13. Each landing PR of that week captured two records, a
+  "Traps met …" episode and a "… LANDED" receipt, though no instruction asks for either. `scribe capture` can only add
+  a record and an index line; the line repeats the slug as link text and path, and 142 of the 147 descriptions are the
+  body's first 120 characters cut off with "…". A read of all 147 records the same day found that feedback's 316 items
+  reduce to 215 distinct rules in 38 duplicate clusters, 87 of them already held by a check or written in a doc, 6
+  false on main and 5 contradicting another item; and that 68 of the 83 project and reference records are landing
+  receipts, superseded session-closes or rulings with a durable home, with 5 operator asks recorded nowhere else. The
+  claim in `.claude/memory/README.md` and in the test's comment that Claude Code truncates an imported file past 200
+  lines does not hold: the documented cut applies to auto memory's own `MEMORY.md` (200 lines or 25 KB); an `@`
+  import loads whole, with a warning past 200 lines. The cost that grows is the tokens every session pays.
+  **Ruled** (operator, 2026-11-28, answering four questions: "Two-tier hub index", "Archive them" for the 87 rules a
+  check or a doc already holds, "Stop writing them" for landing records, "One PR, two stories"; then "Start build",
+  and approval of an anchored script render of `SPEC.md` for this PR). **For scribe:** this entry binds
+  `spec-pyforge-scribe` — CAP-1 amended (capture files each record's index line under a hub, the type's own hub
+  unless `--hub` names a topic hub) and CAP-36 minted (the imported index lists hubs only, every record is linked
+  from exactly one hub, and no record is a landing receipt or a trap episode) — and decomposes as Epic 37, three
+  stories: 37.1 moves the records (archived with `git mv`, the false items corrected, the trap episodes split into
+  one record per distinct rule, the hubs written, the 5 operator asks folded into the operator inbox first); 37.2
+  rewrites the index test to hold CAP-36; 37.3 makes `scribe capture` and `--promote` write under a hub and corrects
+  the truncation claim. Three stories rather than two, because the test is a gate (`spec-feature-flag-governance`
+  Q2) and the write path follows CAP-1. Marshal's entry of the same date carries the landing heal for hub files.
+  **Constraints:** nothing is deleted (CHAIN-STANDARD § 11); every record another file cites keeps its path;
+  `scribe recall` and `scribe graph compile` read the same record files; no flag. Owner `spec-pyforge-scribe`.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 

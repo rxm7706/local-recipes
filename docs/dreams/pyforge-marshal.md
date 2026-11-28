@@ -14032,6 +14032,16 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   story: a story's token matches whole `_`-separated parts of the stem, the same rule the bounded regex held,
   without compiling a pattern. **Constraints:** every station's generated document stays byte-identical; no test
   is weakened. No flag (a chore). Owner `spec-pyforge-testing-charter`.
+- **2026-11-28 (a landing unions appended team-memory hub lines) — Found:** scribe's Dream entry of the same date
+  splits the team-memory index in two: `.claude/memory/MEMORY.md` lists hubs, and each hub under
+  `.claude/memory/hubs/` lists its records, so `scribe capture` now appends its line to a hub. The landing heal knows
+  `MEMORY.md` as a mechanical conflict path (Story 83.11) and no hub file, so two landings that each capture under
+  the same hub would be refused and fixed by hand, as `MEMORY.md` conflicts were before 2026-10-03. **Ruled**
+  (operator, 2026-11-28: "Two-tier hub index", "One PR", "Start build"). **For marshal:** this entry binds
+  `spec-pyforge-marshal` CAP-283 (realized, no text change) and decomposes as Epic 128, one story: a hub file joins
+  the heal's mechanical set and is unioned exactly as `MEMORY.md` is, base lines first, then main's appended lines,
+  then the branch's. **Constraints:** an edit, a removal or a reordering in a hub still escalates; no other path
+  joins the set. No flag (a fix). Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 

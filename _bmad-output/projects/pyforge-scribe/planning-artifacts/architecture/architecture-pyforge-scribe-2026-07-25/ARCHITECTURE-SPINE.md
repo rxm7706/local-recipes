@@ -7,7 +7,7 @@ paradigm: 'event-sourced capture with a derived, rebuildable read-model (CQRS-li
 scope: 'Scribe capture/promotion (Wave 1, FR-1..FR-8) + graph compile/recall (Wave 2, FR-9..FR-13) + package/CLI surface (FR-14/FR-15)'
 status: final
 created: '2026-07-25'
-updated: "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): prd->arch cascade after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time, in its existing schema); no AD names the stamp or the stores' schema, so no AD moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (cutover readiness); AD-3's rule and AD-9's input contract state the nested metadata.type schema as the Spec's AD-3 and AD-9 do; the Stack row reads python >=3.14; the Naming convention names the five command groups; sources re-point the legacy spec to archive/; no AD added, removed or renumbered. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (CAP-27 and CAP-29..32 re-derived; fix stories 19.4, 22.2, 23.2, 25.2); checked against every AD, no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 29): prd->arch cascade; no decision changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 27.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 27.1) (the instruction surface; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 27.1). Prior "2026-10-15"   # RE-STAMPED 2026-10-15: prd->arch cascade after the 2026-10-15 PRD re-stamp (a stale surface glob re-pointed); no AD amended. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 26, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28: chain-currency cascade (prd -> spine) after the 2026-09-28 PRD re-stamp; no AD change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
+updated: "2026-11-28"   # RE-STAMPED 2026-11-28 (two-tier team memory, operator rulings 2026-11-28; Epic 37): prd->arch cascade after FR-55 (<- CAP-36) and CAP-1's amendment; the structural seed gains .claude/memory/hubs/; no AD added or amended. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): prd->arch cascade after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time, in its existing schema); no AD names the stamp or the stores' schema, so no AD moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (cutover readiness); AD-3's rule and AD-9's input contract state the nested metadata.type schema as the Spec's AD-3 and AD-9 do; the Stack row reads python >=3.14; the Naming convention names the five command groups; sources re-point the legacy spec to archive/; no AD added, removed or renumbered. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (CAP-27 and CAP-29..32 re-derived; fix stories 19.4, 22.2, 23.2, 25.2); checked against every AD, no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (CAP-7 retrofit, Epic 29): prd->arch cascade; no decision changes. Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 27.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 27.1) (the instruction surface; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 27.1). Prior "2026-10-15"   # RE-STAMPED 2026-10-15: prd->arch cascade after the 2026-10-15 PRD re-stamp (a stale surface glob re-pointed); no AD amended. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 26, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28: chain-currency cascade (prd -> spine) after the 2026-09-28 PRD re-stamp; no AD change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
 currency_review: "Reviewed 2026-09-17 — one-chain scribe fold remint; no AD added or changed."
 binds: [FR-1, FR-2, FR-3, FR-4, FR-5, FR-6, FR-7, FR-8, FR-9, FR-10, FR-11, FR-12, FR-13, FR-14, FR-15]
 sources:
@@ -183,7 +183,8 @@ root pixi.toml additions (mirroring pyforge-warden's blocks):
   [feature.pyforge-scribe.tasks.*]        # pyforge-scribe-test, pyforge-scribe-build-conda, pyforge-scribe-build-dist
 
 .claude/memory/                           # Wave 1 team-memory tree (legacy spec Story 1) — Scribe's capture-layer foundation
-  MEMORY.md
+  MEMORY.md                               # lists hubs only (CAP-36, 2026-11-28)
+  hubs/                                   # one file per hub; each lists its records under ## Entries
   feedback/  project/  reference/
 
 CLAUDE.md                                 # human-edited: @.claude/memory/MEMORY.md import (legacy spec Story 5)
@@ -428,3 +429,20 @@ Each change upstream was checked against every AD:
 No port, adapter, store or package boundary moves, and no scribe module imports `src/platform/`. **Content
 changed:** AD-3's rule and AD-9's rule (wording), the Naming row, the Stack row, `sources:` (the legacy spec
 re-pointed to `archive/docs/specs/claude-team-memory.md`) and this section. No AD added, removed or renumbered.
+
+## Currency reconciliation — 2026-11-28 (two-tier team memory)
+
+*`prd→arch` edge: the PRD registered FR-55 (← CAP-36) on 2026-11-28, and CAP-1 was amended the same day (Dream §
+Realization log, the 2026-11-28 entry).*
+
+- *FR-55 (CAP-36).* The team-memory tree gains `.claude/memory/hubs/`: `MEMORY.md` lists hubs, each hub lists its
+  records. Records stay under `feedback/`, `project/` and `reference/`, so `compile.py`'s memory surface reads the
+  same files and AD-5's port is untouched; hubs are an index, not a graph surface. The index test
+  (`tests/meta/test_team_memory_index.py`) stays a meta-test inside the package boundary.
+- *CAP-1 (amended).* `capture.py` appends the index line to a hub instead of `MEMORY.md`. AD-1 holds as written:
+  capture still only appends, and a superseded or archived record moves with `git mv`, never deleted. AD-2 holds:
+  promotion writes through the same `capture()` path. AD-3 holds: the frontmatter schema does not change.
+- The FR-2 row's "convention-only, no gate" has been stale since Story 32.2's test; CAP-36's test is its gate.
+
+No port, adapter, store or package boundary moves. **Content changed:** the structural seed (one line) and this
+section. No AD added, removed or renumbered.
