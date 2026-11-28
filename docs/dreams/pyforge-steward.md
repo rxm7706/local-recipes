@@ -8871,7 +8871,7 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   `docs/governance/pin-policy.yaml` whose review condition (0.17.0 published) has passed. No other dependency moves
   off SelfExplainML, so the workspace channel list stays. **Ruled** (operator, 2026-11-28: "nic is available on
   conda-forge now", then "Do this task here"; after review round 1, "Widen to all platforms"). **For steward:** this entry binds `spec-pyforge-steward` CAP-176
-  (realized; its success text names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row,
+  (realized; its intent names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row,
   so a memlog decision records the new source and the next `bmad-spec` render carries it) and decomposes as Epic 151,
   one chore story (151.1): `pixi.toml` takes `nic` from conda-forge at `>=0.18.0` in the `pyforge-steward` feature's
   own dependencies, so every platform the feature solves carries it; the lock moves only `nic` records, the pin-policy

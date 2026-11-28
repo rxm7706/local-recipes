@@ -16,11 +16,19 @@ surface:
   - docs/tutorials/onboard-a-machine.md
   - docs/governance/machine-readiness.yaml
   - docs/dreams/pyforge-unifying-strategy.md
+  - docs/how-to/ai-engine-operations.md
+  - docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md
+  - docs/how-to/refresh-the-estate.md
+  - docs/how-to/run-and-read-pr-preflight.md
+  - docs/how-to/troubleshooting-recipe-builds.md
+  - docs/reference/agent-instruction-notes.md
+  - docs/tutorials/getting-started.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/glossary.md
   - recipes/nebari-infrastructure-core/recipe.yaml
   - recipes/nebari-infrastructure-core/conda-forge.yml
   - .claude/skills/conda-forge-expert/**
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-151-1-nic-comes-from-conda-forge.md
-review_loop_iteration: 1
+review_loop_iteration: 2
 followup_review_recommended: false
 context:
   - docs/dreams/pyforge-steward.md
@@ -42,7 +50,7 @@ Ledger key: `151-1-nic-comes-from-conda-forge`. Type / Effort / Deps: chore / S 
 
 ### Living CAP citations
 
-- `spec-pyforge-steward` CAP-176 (realized; its success text names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row, so a memlog decision records the new source and the next `bmad-spec` render carries it).
+- `spec-pyforge-steward` CAP-176 (realized; its intent names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row, so a memlog decision records the new source and the next `bmad-spec` render carries it).
 
 ## Boundaries & Constraints
 
@@ -63,6 +71,12 @@ Ledger key: `151-1-nic-comes-from-conda-forge`. Type / Effort / Deps: chore / S 
 
 - **No attended `deploy nic up` has run on `nic` 0.18.0.** The attended runs that `docs/how-to/host-nebari.md` records (2026-10-31, rootless Docker on kind) used `nic` 0.14.0; Story 151.1 proves only that 0.18.0 installs, prints its version and passes `deploy nic validate` on the tracked kind config. The next attended `deploy nic up` on kind (or Story 118.3's Hetzner run) is the first proof on 0.18.0, and the operator reads it as such.
 - **The nkp readiness profile stays linux-64.** `nic` now installs on osx-arm64 and win-64 too, but the kind bring-up and its inotify check are proven only on Linux, so `steward init --profile nkp` still reports other platforms `unsupported`.
+- **linux-64 locks build 0.** conda-forge serves 0.18.0 build 1 on every platform, but `pixi lock` keeps the satisfying linux-64 build 0 record (`hfc2019e_0`), which builds from the same source and differs only in the recipe's script layout. Moving it needs `pixi update`, which is operator-only; the next estate refresh picks up build 1.
+
+## Review findings
+
+- **Round 1 (2026-11-28): sent back.** The story kept `nic` in the feature's linux-64 target table and claimed conda-forge had no osx-arm64 build, which feedstock PR #1 had just made false; the local recipe still trailed the feedstock (0.17.0, one maintainer, the old script shape); the docs and the nkp profile gave `nic` as the reason the profile is linux-64; and no section named the unproven 0.18.0 bring-up. All fixed after the operator's "Widen to all platforms": the dependency moves into the feature, the recipe re-mirrors the feedstock and builds on linux-64 (CFE 8.106.5), the profile reason now names the Linux-only kind proof, and the residual risk is written above.
+- **Round 2 (2026-11-28): pass.** Minors fixed: the glossary no longer points at the retired pin-policy row; this spec and the Dream entry say CAP-176's *intent*, not its success, named the channel; `docs/how-to/host-nebari.md` marks its NIC 0.14.0 behaviours as not yet re-checked on 0.18.0; the surface lists the seven re-verified pages and the glossary; the linux-64 build-0 record is named above; operator inbox (13) closes once PR #2454 lands.
 
 ## Binding
 

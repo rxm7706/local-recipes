@@ -22,7 +22,7 @@ Bring up a local Nebari Kubernetes Platform cluster with the steward `deploy nic
 
 - Docker. Rootless Docker works, with two host settings the attended run of 2026-10-31 needed (both `sudo`, both persist under `/etc/sysctl.d/`):
   - `fs.inotify.max_user_instances=1024` — rootless Docker charges every container's inotify instances to your uid; at the default 128 the cloudnative-pg, envoy-gateway and metallb controllers crash-loop with `too many open files`.
-  - `net.ipv4.ip_unprivileged_port_start=0` only when the NIC config publishes ports 80/443 on the host. NIC 0.14.0's local provider publishes 6443 alone and hands the gateway a MetalLB address on the kind Docker network (`192.168.1.100`), which rootless Docker does not route to the host — reach it with `kubectl port-forward -n envoy-gateway-system svc/<envoy-gateway-service> 443:443 80:80` and `curl --resolve nebari.local:443:127.0.0.1`, or `/etc/hosts` entries for `nebari.local` and `keycloak.nebari.local` pointing at `127.0.0.1`.
+  - `net.ipv4.ip_unprivileged_port_start=0` only when the NIC config publishes ports 80/443 on the host. NIC 0.14.0's local provider publishes 6443 alone and hands the gateway a MetalLB address on the kind Docker network (`192.168.1.100`), which rootless Docker does not route to the host (both NIC 0.14.0 behaviours, met on the 2026-10-31 run; the estate now installs NIC 0.18.0 and no attended run has re-checked them on it) — reach it with `kubectl port-forward -n envoy-gateway-system svc/<envoy-gateway-service> 443:443 80:80` and `curl --resolve nebari.local:443:127.0.0.1`, or `/etc/hosts` entries for `nebari.local` and `keycloak.nebari.local` pointing at `127.0.0.1`.
 - The `pyforge-steward` pixi environment on a linux-64 host: it provides `nic`, `kubectl` and `helm` on every platform it solves (`[feature.pyforge-steward.dependencies]` in `pixi.toml`, `nic` from conda-forge), but the kind bring-up on this page is proven only on Linux with rootless Docker, so the steps assume a linux-64 host. Run every `deploy nic` verb through it (`pixi run -e pyforge-steward pyforge steward deploy nic …`); without `kubectl` or `helm` on `PATH`, `up` on a config with packs refuses by name before `nic` starts.
 - An age identity (`SOPS_AGE_KEY_FILE` or an issued row in `.steward/keys-inventory.yaml`) when the config declares provider credentials.
 
@@ -68,7 +68,7 @@ cluster, and the pack step commits the new Applications and waits again (62–10
 
 Keycloak-on-kind (NIC issue #613), answered on the attended run of 2026-10-31: direct OAuth does not
 work on kind because pods cannot resolve `*.nebari.local` (NIC 0.14.0 adds no CoreDNS entry for the
-domain); it works with split-horizon OIDC, which the kind profile carries — the data-science pack's
+domain; not yet re-checked on the 0.18.0 the estate now installs); it works with split-horizon OIDC, which the kind profile carries — the data-science pack's
 `keycloak.backchannelURL` (the hub's token and userinfo legs) and `KC_REALM_API_URL` (its role-gated
 `/shared` lookups), nebi-pack's `auth.oidc.discoveryURL` (its token verifier), all pointing at
 `http://keycloak-keycloakx-http.keycloak.svc.cluster.local:8080`. NIC's operator already does the
