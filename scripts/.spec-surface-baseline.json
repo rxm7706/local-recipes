@@ -544,11 +544,11 @@
    "docs/how-to/ocp-cluster-bringup.md": "ed140ac98329bb4a8d268acc2dad42dd8673c30b",
    "docs/how-to/one-chain-station-ops.md": "f470398cd1c81545867b699d811b992f63595bbe",
    "docs/how-to/pause-ci.md": "8e94d91de2ceb12662608478618529eff5a4f828",
-   "docs/how-to/pixi-tasks.md": "e54ab74e01e673f1962da8718c17cb98f7f774a0",
-   "docs/how-to/presentation-deck.md": "deb8f952650591c95b6023ff39f3dce702904960",
+   "docs/how-to/pixi-tasks.md": "743264a744da135dfb177807b53fbfe428b0785a",
+   "docs/how-to/presentation-deck.md": "077400ea3883039eaca22d9fed7aa4faf1a97093",
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "1366daf1c2c9b20c5cc7e1889f8257ba47cf3397",
-   "docs/how-to/read-steward-registers.md": "5c5395a8e0db130dfdd9f9260bdd7f0752f1168e",
+   "docs/how-to/read-steward-registers.md": "6398877754578f1fda02a9f0ebe91e5e0ea10474",
    "docs/how-to/recipe-testing-and-builds.md": "d563ca6b8c31d217701ee0051ee72ed01cddd807",
    "docs/how-to/reconcile-spec-surface.md": "d1b9d7ef67b3f52a8eecd2dc7345b1d054be27ae",
    "docs/how-to/record-progress-claims-and-notices-with-herald.md": "c1fc8473d51b63e8de75d669db8762bd5e3a777f",
@@ -569,7 +569,7 @@
    "docs/how-to/upgrade-bmad-core.md": "85867f96bf62a12b010563b9097b76605d224aec",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "2484207e364bd8541633d411046e236c0a7ae0e3",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "ab3bdeff26ea5e82b0a074910509ec93e4ec7e49",
-   "docs/map.yaml": "56071b4e07c6b6ea997e5d6f5afe7c3dd3fd70da",
+   "docs/map.yaml": "b80cf3f195364ba34f036de632e72dffa6853769",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "7d7091167fbad82364dab78dbfdaeb4d6d9be1e4",
    "docs/tutorials/local-platform-development.md": "419365ac3d9c1a5245c78c0a5c83119732dca3db",
@@ -730,7 +730,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_feed_status.py": "094dac0662d294e45384eae53eebba86894c121a",
    "src/shared/packages/pyforge-doctor/tests/unit/test_flag_kill_switch.py": "0d94ec34ae97ed4d09976afc32c28cf9a936ad5c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_currency_feeds.py": "e1e83c585b19488706d9b10be02acb7f47c8a69c",
-   "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py": "66b0eaf43460afd85299dfefe61b8c2b1a005966",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_scan_pitch_roster.py": "d639ccc44abb8b53bfdeaffcae4a020825e29402",
    "src/shared/packages/pyforge-doctor/tests/unit/test_fleet_surface.py": "a9fe9729ad9f737614aeef0726afe130bc870d43",
    "src/shared/packages/pyforge-doctor/tests/unit/test_hooks_plugins.py": "94dbf8a921b2b48d81d3eb9e69ceb94b298e55f2",
    "src/shared/packages/pyforge-doctor/tests/unit/test_hygiene_definitions.py": "b8156b9539cd86c4f33ae83ee4922793784e7e5e",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "1c5d65b973e81a90f708f8e932d586205081d639"
+  "memlog": "5f1d9de38fcb3200f26233a36397bf7b847b1985"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
