@@ -195,12 +195,15 @@ and `proposals.py` calls it directly; the portal views evaluate the same compose
 
 Each row is one variable in one unit and one role. The kernel's roles: `read` (the scan and the actuator read it) and
 `set for engine` (the kernel sets it in an engine subprocess's environment). `django-warden`'s roles: `read`,
-`pass-through` (credentials the fleet `git clone` inherits through `os.environ`, never put in argv or a URL; the
-clone's `rev-parse` runs without them), `set` (set for the actuator, the in-process scan or a fleet `git` call) and
-`setting` (a Django setting the host's settings module may define). The kernel reads exactly seven variables and sets
-exactly four for engines; its `pixi lock` (the fix-target solver's probe and a fix's re-solve) runs with
-`--no-install`, so it builds no source distribution, and with the parent environment minus every variable that
-carries a credential (`engines.scrubbed_environment`; CAP-29's trust boundary).
+`pass-through` (credentials the fleet `git clone` inherits from `os.environ`, never put in argv or a URL; the clone
+sees only those and the allowlist `fleet._GIT_CLONE_NAMES` / `_GIT_CLONE_PREFIXES` names, and the clone's `rev-parse`
+runs without them), `set` (set for the actuator, the in-process scan or a fleet `git` call) and `setting` (a Django
+setting the host's settings module may define). The kernel reads exactly seven variables and sets exactly four for
+engines; its `pixi lock` (the fix-target solver's probe and a fix's re-solve) runs with `--no-install`, so it builds
+no PyPI sdist, and with the parent environment minus every variable that carries a credential
+(`engines.scrubbed_environment`), and it never runs on a copy whose manifest uses pixi-build (a `[package]` section,
+the `pixi-build` preview, or a conda `path`, `git` or non-archive `url` dependency): `engines.pixi_build_refusal`
+names the reason and `PixiSourceBuildRefusedError` carries it into the run's failed record (CAP-29's trust boundary).
 
 | Variable | Unit | Role | Where | CAP |
 |---|---|---|---|---|

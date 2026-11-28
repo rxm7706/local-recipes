@@ -619,6 +619,24 @@ def test_an_incomplete_listing_retires_nothing(
 
 
 @pytest.mark.django_db
+def test_an_empty_listing_retires_nothing_and_says_why(
+    inventory_paths: tuple[Path, Path],
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """No repo listed while rows are active (a credential that lost sight of the
+    organisation lists none) is not every repo gone: no row is retired."""
+    _config, export = inventory_paths
+    _sync(export, _fixture_repos())
+    caplog.set_level(logging.WARNING, logger="django_warden_fabric.fleet_inventory")
+    _sync(export, ())
+    assert _active_names() == _full_names("alpha", "beta", "archived-one")
+    assert (
+        f"lists no repo while {_FIXTURE_REPO_COUNT} rows are active: no row retired"
+        in caplog.text
+    )
+
+
+@pytest.mark.django_db
 def test_a_repo_skipped_by_name_is_not_retired(
     inventory_paths: tuple[Path, Path],
 ) -> None:

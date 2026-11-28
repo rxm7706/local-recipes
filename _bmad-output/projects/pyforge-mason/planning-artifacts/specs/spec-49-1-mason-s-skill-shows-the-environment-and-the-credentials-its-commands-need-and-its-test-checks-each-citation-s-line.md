@@ -1,5 +1,5 @@
 ---
-title: '49.1: Masons skill shows the environment and the credentials its commands need, and its test checks each citations line'
+title: "49.1: Mason's skill shows the environment and the credentials its commands need, and its test checks each citation's line"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'
@@ -52,3 +52,8 @@ Ledger key: `49-1-mason-s-skill-shows-the-environment-and-the-credentials-its-co
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the Quick Start runs through `pixi run -e pyforge-mason`, not `-e pyforge-guild` as the finding's fix said: under `pyforge-guild`, `pyforge mason self-check` lists `recipe` among its unavailable verbs (the guild env lacks `conda_forge_metadata`). The [MANUAL] credentials note and the Quick Start are hand edits; the brief's Carry note keeps the Quick Start through a rebuild.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Minor.** The `-e pyforge-mason` choice was not recorded, and the title lost its apostrophes. Both fixed (Spec Change Log above; frontmatter title).

@@ -1,5 +1,5 @@
 ---
-title: '130.3: The dates rule and the fold rule say what the repository holds'
+title: "130.3: The dates rule and the fold rule say what the repository holds"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'

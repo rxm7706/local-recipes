@@ -1,5 +1,5 @@
 ---
-title: '55.1: Atlass skill description says the persona consults it'
+title: "55.1: Atlas's skill description says the persona consults it"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'
@@ -51,3 +51,4 @@ Ledger key: `55-1-atlas-s-skill-description-says-the-persona-consults-it`. Type 
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the compiled skill was edited by hand, not rebuilt: the frontmatter `description` (and, where named, the [MANUAL] notes), with a Carry note in the skill's `skill-brief.yaml` so the next `skf-update-skill` run keeps the change. No compiled section moved, so every citation still holds.

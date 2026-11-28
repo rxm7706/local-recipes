@@ -34,6 +34,39 @@ _SECRET_IN_URL = re.compile(r"(https?://)[^/@]+@")
 # the clone also never recurses into a submodule.
 _GIT_HOOKS_OFF = ("-c", "core.hooksPath=/dev/null")
 
+# EGM S56: the only worker variables a fleet clone sees -- what ``git`` and the
+# credential helper ``gh auth setup-git`` configures (``gh auth git-credential``) read:
+# the login and locale, the temp dir, ``XDG_*`` and ``GH_*`` (gh's config and its
+# keyring over D-Bus), ``GIT_*`` settings, the SSH agent, the proxies and CA bundles,
+# plus ``_GIT_CREDENTIAL_ENV_KEYS``. ``DJANGO_SECRET_KEY``, ``DATABASE_URL``, cloud
+# keys and every other worker variable stay out.
+_GIT_CLONE_NAMES = frozenset(
+    {
+        "PATH",
+        "HOME",
+        "USER",
+        "LOGNAME",
+        "LANG",
+        "TMPDIR",
+        "SSH_AUTH_SOCK",
+        "DBUS_SESSION_BUS_ADDRESS",
+        "HTTP_PROXY",
+        "HTTPS_PROXY",
+        "ALL_PROXY",
+        "NO_PROXY",
+        "http_proxy",
+        "https_proxy",
+        "all_proxy",
+        "no_proxy",
+        "SSL_CERT_FILE",
+        "SSL_CERT_DIR",
+        "CURL_CA_BUNDLE",
+    }
+)
+_GIT_CLONE_PREFIXES = ("LC_", "XDG_", "GH_", "GIT_")
+# The channels a helper hands a credential through; only the clone gets them.
+_GIT_CREDENTIAL_CHANNELS = frozenset({"SSH_AUTH_SOCK", "DBUS_SESSION_BUS_ADDRESS", "GIT_ASKPASS"})
+
 # Story 16.7: each ``git`` call a fleet clone makes is bounded, well inside the
 # repo tasks' soft limit (240 s, ``FLEET_INVENTORY_SOFT_TIME_LIMIT_SECONDS``), so a
 # hung clone fails as that repo's typed error and the scan still has time to run.
@@ -64,9 +97,14 @@ def git_clone_env() -> dict[str, str]:
 
     The clone authenticates the way the worker's own ``git`` does: through the
     credential helper its git config names (``gh auth setup-git`` writes one that
-    reads ``_GIT_CREDENTIAL_ENV_KEYS``, else gh's stored token), so the worker's
-    environment passes through whole. EGM S56 adds ``GIT_LFS_SKIP_SMUDGE``."""
-    env = os.environ.copy()
+    reads ``_GIT_CREDENTIAL_ENV_KEYS``, else gh's stored token, from its config or
+    the keyring). EGM S56: only the variables ``_GIT_CLONE_NAMES`` and
+    ``_GIT_CLONE_PREFIXES`` allow pass, and ``GIT_LFS_SKIP_SMUDGE`` is set."""
+    env = {
+        name: value
+        for name, value in os.environ.items()
+        if name in _GIT_CLONE_NAMES or name in _GIT_CREDENTIAL_ENV_KEYS or name.startswith(_GIT_CLONE_PREFIXES)
+    }
     env["GIT_LFS_SKIP_SMUDGE"] = "1"
     return env
 
@@ -74,9 +112,14 @@ def git_clone_env() -> dict[str, str]:
 def git_local_env() -> dict[str, str]:
     """Environment for a ``git`` call that never leaves the clone (EGM S56).
 
-    The clone's environment without ``_GIT_CREDENTIAL_ENV_KEYS``: only the clone
-    talks to the forge, so only the clone carries its credentials."""
-    return {name: value for name, value in git_clone_env().items() if name not in _GIT_CREDENTIAL_ENV_KEYS}
+    The clone's environment without ``_GIT_CREDENTIAL_ENV_KEYS`` or
+    ``_GIT_CREDENTIAL_CHANNELS``: only the clone talks to the forge, so only the
+    clone carries its credentials."""
+    return {
+        name: value
+        for name, value in git_clone_env().items()
+        if name not in _GIT_CREDENTIAL_ENV_KEYS and name not in _GIT_CREDENTIAL_CHANNELS
+    }
 
 
 def shallow_clone(

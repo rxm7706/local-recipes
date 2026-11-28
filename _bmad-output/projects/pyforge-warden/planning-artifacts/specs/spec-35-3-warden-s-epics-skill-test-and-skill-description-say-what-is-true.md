@@ -1,5 +1,5 @@
 ---
-title: '35.3: Wardens epics, skill test and skill description say what is true'
+title: "35.3: Warden's epics, skill test and skill description say what is true"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'
@@ -53,3 +53,4 @@ Ledger key: `35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-tr
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the compiled skill was edited by hand, not rebuilt: the frontmatter `description` (and, where named, the [MANUAL] notes), with a Carry note in the skill's `skill-brief.yaml` so the next `skf-update-skill` run keeps the change. No compiled section moved, so every citation still holds.

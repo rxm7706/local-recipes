@@ -1,5 +1,5 @@
 ---
-title: '35.2: A vanished or renamed repository goes inactive in the fleet inventory'
+title: "35.2: A vanished or renamed repository goes inactive in the fleet inventory"
 type: 'fix'
 created: '2026-11-28'
 status: 'in-progress'
@@ -61,3 +61,7 @@ Ledger key: `35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-in
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+
+## Review findings (round 1, 2026-11-28)
+
+- **Minor, an empty listing retired every row.** A complete listing with no repositories (a token that lost sight of the organisation) marked every active row inactive. Fixed: an empty listing retires nothing while active rows exist and logs why; `test_an_empty_listing_retires_nothing_and_says_why`; a spec-16-2 matrix row.

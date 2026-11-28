@@ -1,5 +1,5 @@
 ---
-title: '130.1: The challenge prompt maps a personas Blocker, Major and Nit to a severity'
+title: "130.1: The challenge prompt maps a persona's Blocker, Major and Nit to a severity"
 type: 'fix'
 created: '2026-11-28'
 status: 'in-progress'

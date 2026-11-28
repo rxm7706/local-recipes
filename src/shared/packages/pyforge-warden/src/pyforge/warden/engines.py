@@ -97,6 +97,7 @@ from pathlib import Path
 
 from packaging.specifiers import SpecifierSet
 from packaging.version import InvalidVersion, Version
+from pyforge.core.errors import PyforgeError
 
 from . import feeds
 from .currency import currency_findings, currency_stale_finding
@@ -212,6 +213,89 @@ def scrubbed_environment(environ: Mapping[str, str]) -> dict[str, str]:
         for name, value in environ.items()
         if not (_CREDENTIAL_NAME.search(name) or name in _CREDENTIAL_CHANNELS or _URL_USERINFO.search(value))
     }
+
+
+# EGM S56: the manifests ``pixi lock --manifest-path <dir>`` may read at the copy's root,
+# the conda dependency tables a scope may carry, and the archive suffixes a binary
+# conda ``url`` dependency ends in. A ``path`` or ``git`` dependency, or a ``url`` to
+# anything else, is a source package pixi-build would build.
+_PIXI_MANIFEST_NAMES = ("pixi.toml", "pyproject.toml", "mojoproject.toml")
+_CONDA_DEPENDENCY_TABLES = ("dependencies", "host-dependencies", "build-dependencies", "run-dependencies")
+_CONDA_ARCHIVE_SUFFIXES = (".conda", ".tar.bz2")
+
+
+class PixiSourceBuildRefusedError(PyforgeError, RuntimeError):
+    """``run_pixi_lock`` refused a copy whose manifest makes pixi build a source package (EGM S56)."""
+
+
+def _tables(value: object) -> list[tuple[str, dict[str, object]]]:
+    if not isinstance(value, dict):
+        return []
+    return [(str(key), item) for key, item in value.items() if isinstance(item, dict)]
+
+
+def _conda_source_dependency(manifest: dict[str, object]) -> str | None:
+    """The first conda source dependency in any scope of ``manifest``, named, or ``None``."""
+    scopes: list[tuple[str, dict[str, object]]] = [("", manifest)]
+    scopes += [(f"feature.{name}.", feature) for name, feature in _tables(manifest.get("feature"))]
+    scopes += [
+        (f"{prefix}target.{name}.", target)
+        for prefix, scope in list(scopes)
+        for name, target in _tables(scope.get("target"))
+    ]
+    for prefix, scope in scopes:
+        for table in _CONDA_DEPENDENCY_TABLES:
+            for name, spec in _tables(scope.get(table)):
+                url = spec.get("url")
+                is_source_url = isinstance(url, str) and not url.split("?")[0].split("#")[0].lower().endswith(
+                    _CONDA_ARCHIVE_SUFFIXES
+                )
+                if "path" in spec or "git" in spec or is_source_url:
+                    return f"conda source dependency {name!r} in [{prefix}{table}]"
+    return None
+
+
+def _pixi_build_shape(manifest: dict[str, object]) -> str | None:
+    if "package" in manifest:
+        return "a [package] section"
+    for key in ("workspace", "project"):
+        table = manifest.get(key)
+        preview = table.get("preview") if isinstance(table, dict) else None
+        if preview is True or (isinstance(preview, list) and "pixi-build" in preview):
+            return "the pixi-build preview"
+    return _conda_source_dependency(manifest)
+
+
+def pixi_build_refusal(root: Path) -> str | None:
+    """Why ``pixi lock`` must not run on the copy at ``root``, or ``None`` (EGM S56).
+
+    ``pixi lock --no-install`` builds no PyPI sdist, but a manifest that uses
+    pixi-build makes the lock fetch and start a build backend the manifest names
+    (and from a channel it names). A copy whose ``pixi.toml``, ``pyproject.toml``
+    ``[tool.pixi]`` or ``mojoproject.toml`` has a ``[package]`` section, enables
+    the ``pixi-build`` preview or declares a conda source dependency (``path``,
+    ``git``, or a ``url`` that is not a ``.conda`` / ``.tar.bz2`` archive) in any
+    scope, or that is not readable TOML, is refused with the reason named."""
+    for file_name in _PIXI_MANIFEST_NAMES:
+        path = root / file_name
+        if not path.is_file():
+            continue
+        try:
+            document: dict[str, object] = tomllib.loads(path.read_text(encoding="utf-8"))
+        except OSError, UnicodeDecodeError, tomllib.TOMLDecodeError:
+            return f"{file_name} is not readable TOML"
+        if file_name == "pyproject.toml":
+            tool = dict(_tables(document.get("tool")))
+            manifest = tool.get("pixi")
+            if manifest is None:
+                continue
+            prefix = "[tool.pixi] "
+        else:
+            manifest, prefix = document, ""
+        shape = _pixi_build_shape(manifest)
+        if shape is not None:
+            return f"{file_name} {prefix}declares {shape}"
+    return None
 
 
 # Story 11.3: ``tea-test-review`` advisory spawn budget — mirrors the CLI's
@@ -431,18 +515,31 @@ def run_pixi_lock(*, cwd: Path, timeout: float = PIXI_LOCK_TIMEOUT_SECONDS) -> t
 
     EGM S56: both callers (the fix-target solver's probe and a fix's re-solve)
     lock a copy of a manifest warden did not write, a fleet clone's included, so
-    both pixi calls run with ``scrubbed_environment`` and the solve never builds
-    a source distribution. ``--no-install`` keeps pixi from installing the
-    copy's conda environment, and without one pixi 0.85 refuses to build a PyPI
-    sdist, path or git dependency for its metadata ("installation of conda
-    environment is required to solve PyPI source dependencies but
-    `--no-install` flag has been set"), so no ``setup.py`` or build backend
-    from the copy runs; a dependency only an sdist provides fails the solve,
-    which the solver reads as a rejection. A path dependency with static
-    metadata still locks. ``[pypi-options] no-build`` is not used: it would be
-    written into the copied manifest, which a fix ships as its diff, and the
-    workspace-level key does not reach an environment with
-    ``no-default-feature``."""
+    the copy is checked before pixi runs and both pixi calls run with
+    ``scrubbed_environment``. Two source-build paths are closed:
+
+    * PyPI: ``--no-install`` keeps pixi from installing the copy's conda
+      environment, and without one pixi 0.85 refuses to build a PyPI sdist,
+      path or git dependency for its metadata ("installation of conda
+      environment is required to solve PyPI source dependencies but
+      `--no-install` flag has been set"), so no ``setup.py`` or PEP 517
+      backend from the copy runs; a dependency only an sdist provides fails
+      the solve, which the solver reads as a rejection. A path dependency
+      with static metadata still locks. ``[pypi-options] no-build`` is not
+      used: it would be written into the copied manifest, which a fix ships
+      as its diff, and the workspace-level key does not reach an environment
+      with ``no-default-feature``.
+    * conda (pixi-build): ``--no-install`` does not stop the lock fetching and
+      starting a pixi-build backend for a ``[package]`` section or a conda
+      source dependency, so ``pixi_build_refusal`` refuses such a copy and
+      this raises ``PixiSourceBuildRefusedError`` naming the reason before any
+      pixi process starts. The solver lets it propagate, so the actuator
+      records the run as failed with that reason, and a fix's re-solve records
+      its proposal as failed with it; nothing locks and nothing opens."""
+    refusal = pixi_build_refusal(cwd)
+    if refusal is not None:
+        msg = f"refused before pixi lock: {refusal}, which would build a source package"
+        raise PixiSourceBuildRefusedError(msg)
     version_error = _check_engine_version(
         owner="pixi",
         argv=["pixi", "--version"],

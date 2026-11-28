@@ -1,5 +1,5 @@
 ---
-title: '130.2: Marshals skill and glossary say what the challenge and the harness flag do'
+title: "130.2: Marshal's skill and glossary say what the challenge and the harness flag do"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'
@@ -52,3 +52,4 @@ Ledger key: `130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-h
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the compiled skill was edited by hand, not rebuilt: the frontmatter `description` (and, where named, the [MANUAL] notes), with a Carry note in the skill's `skill-brief.yaml` so the next `skf-update-skill` run keeps the change. No compiled section moved, so every citation still holds.

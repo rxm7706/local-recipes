@@ -16,8 +16,15 @@ from pathlib import Path
 import pytest
 
 from pyforge.warden import engines
-from pyforge.warden.engines import run_pixi_lock, scrubbed_environment
+from pyforge.warden.actuator import run_actuator
+from pyforge.warden.engines import (
+    PixiSourceBuildRefusedError,
+    pixi_build_refusal,
+    run_pixi_lock,
+    scrubbed_environment,
+)
 from pyforge.warden.fix_solver import default_pixi_lock_solver
+from pyforge.warden.models import Finding, Severity, SeverityTier
 
 _CREDENTIALS = {
     "GITHUB_TOKEN": "ghp-fixture",
@@ -129,3 +136,139 @@ def test_an_engine_that_is_not_pixi_keeps_the_parent_environment(monkeypatch: py
 
     (env,) = seen
     assert env["GITHUB_TOKEN"] == _CREDENTIALS["GITHUB_TOKEN"]
+
+
+# --- pixi-build: a copy whose manifest would build a source package never locks ---
+
+_WORKSPACE = '[workspace]\nname = "fixture"\nchannels = ["conda-forge"]\nplatforms = ["linux-64"]\n'
+_PYPROJECT = (
+    '[project]\nname = "fixture"\nversion = "0.1.0"\n\n'
+    '[tool.pixi.workspace]\nchannels = ["conda-forge"]\nplatforms = ["linux-64"]\n'
+)
+
+_REFUSED = {
+    "package-section": ("pixi.toml", _WORKSPACE + '\n[package]\nname = "bar"\nversion = "0.1.0"\n', "[package]"),
+    "pyproject-package": ("pyproject.toml", _PYPROJECT + '\n[tool.pixi.package]\nname = "bar"\n', "[package]"),
+    "path-dependency": ("pixi.toml", _WORKSPACE + '\n[dependencies]\nbar = { path = "bar" }\n', "'bar'"),
+    "git-dependency": (
+        "pixi.toml",
+        _WORKSPACE + '\n[dependencies]\nbar = { git = "https://example.invalid/bar.git" }\n',
+        "'bar'",
+    ),
+    "source-url-dependency": (
+        "pixi.toml",
+        _WORKSPACE + '\n[dependencies]\nbar = { url = "https://example.invalid/bar-1.0.tar.gz" }\n',
+        "'bar'",
+    ),
+    "feature-source-dependency": (
+        "pixi.toml",
+        _WORKSPACE + '\n[feature.extra.dependencies]\nbar = { path = "bar" }\n',
+        "[feature.extra.dependencies]",
+    ),
+    "target-source-dependency": (
+        "pixi.toml",
+        _WORKSPACE + '\n[target.linux-64.host-dependencies]\nbar = { git = "https://example.invalid/bar.git" }\n',
+        "[target.linux-64.host-dependencies]",
+    ),
+    "feature-target-source-dependency": (
+        "pixi.toml",
+        _WORKSPACE + '\n[feature.extra.target.linux-64.dependencies]\nbar = { path = "bar" }\n',
+        "[feature.extra.target.linux-64.dependencies]",
+    ),
+    "pyproject-source-dependency": (
+        "pyproject.toml",
+        _PYPROJECT + '\n[tool.pixi.dependencies]\nbar = { path = "bar" }\n',
+        "[tool.pixi]",
+    ),
+    "pixi-build-preview": (
+        "pixi.toml",
+        _WORKSPACE.replace("[workspace]\n", '[workspace]\npreview = ["pixi-build"]\n'),
+        "preview",
+    ),
+    "pyproject-pixi-build-preview": (
+        "pyproject.toml",
+        _PYPROJECT.replace("[tool.pixi.workspace]\n", '[tool.pixi.workspace]\npreview = ["pixi-build"]\n'),
+        "preview",
+    ),
+    "unreadable-manifest": ("pixi.toml", "[workspace\n", "not readable TOML"),
+}
+
+_LOCKED = {
+    "plain": ("pixi.toml", _WORKSPACE + '\n[dependencies]\nleftpad = ">=1.0"\n'),
+    "binary-url": (
+        "pixi.toml",
+        _WORKSPACE + '\n[dependencies]\nbar = { url = "https://example.invalid/bar-1.0-0.conda?x=1" }\n',
+    ),
+    "pypi-path": ("pixi.toml", _WORKSPACE + '\n[pypi-dependencies]\nlocal = { path = "./local", editable = true }\n'),
+    "pyproject-without-pixi": ("pyproject.toml", '[project]\nname = "fixture"\nversion = "0.1.0"\n'),
+    "other-preview": ("pixi.toml", _WORKSPACE.replace("[workspace]\n", '[workspace]\npreview = ["other"]\n')),
+}
+
+
+@pytest.mark.parametrize(("file_name", "text", "named"), _REFUSED.values(), ids=list(_REFUSED))
+def test_run_pixi_lock_refuses_a_pixi_build_manifest_before_any_pixi_call(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, file_name: str, text: str, named: str
+):
+    (tmp_path / file_name).write_text(text, encoding="utf-8")
+    calls: list[tuple[list[str], dict[str, str]]] = []
+    monkeypatch.setattr(subprocess, "run", _recording_pixi(calls))
+
+    with pytest.raises(PixiSourceBuildRefusedError) as refused:
+        run_pixi_lock(cwd=tmp_path)
+
+    assert calls == []
+    assert file_name in str(refused.value)
+    assert named in str(refused.value)
+    assert pixi_build_refusal(tmp_path) is not None
+
+
+@pytest.mark.parametrize(("file_name", "text"), _LOCKED.values(), ids=list(_LOCKED))
+def test_run_pixi_lock_still_locks_a_manifest_that_builds_nothing(
+    monkeypatch: pytest.MonkeyPatch, tmp_path: Path, file_name: str, text: str
+):
+    (tmp_path / file_name).write_text(text, encoding="utf-8")
+    calls: list[tuple[list[str], dict[str, str]]] = []
+    monkeypatch.setattr(subprocess, "run", _recording_pixi(calls))
+
+    assert pixi_build_refusal(tmp_path) is None
+    assert run_pixi_lock(cwd=tmp_path) == (None, 0)
+    assert [argv[:2] for argv, _env in calls] == [["pixi", "--version"], ["pixi", "lock"]]
+
+
+def test_a_refused_solve_is_the_run_record_s_named_failure(monkeypatch: pytest.MonkeyPatch, tmp_path: Path):
+    """The default solver lets the refusal propagate: the actuator records one failed
+    outcome naming it, no pixi process starts and no proposal is tried."""
+    (tmp_path / "pixi.toml").write_text(
+        _WORKSPACE + '\n[dependencies]\nleftpad = ">=1.0"\nbar = { path = "bar" }\n', encoding="utf-8"
+    )
+    calls: list[tuple[list[str], dict[str, str]]] = []
+    monkeypatch.setattr(subprocess, "run", _recording_pixi(calls))
+    finding = Finding(
+        id="vuln:PDOS-FIXTURE-0001:leftpad@1.0.0",
+        axis="vulnerability",
+        message="leftpad: PDOS-FIXTURE-0001",
+        subject="leftpad",
+        severity=Severity(tier=SeverityTier.CRITICAL, raw="fixture"),
+    )
+
+    class _NoForge:
+        def existing_open_pr(self, finding_id: str) -> str | None:
+            raise AssertionError(finding_id)
+
+        def open_pull_request(self, proposal: object, **_kwargs: object) -> str:
+            raise AssertionError(proposal)
+
+    actuation = run_actuator(
+        [finding],
+        dry_run=False,
+        client=_NoForge(),
+        fixed_version_candidates={finding.id: ("1.3.0",)},
+        scan_target=tmp_path,
+        fix_target_resolution_enabled=True,
+    )
+
+    (outcome,) = actuation.outcomes
+    assert (outcome.status, outcome.finding_id) == ("failed", "")
+    assert "PixiSourceBuildRefusedError" in (outcome.detail or "")
+    assert "conda source dependency 'bar' in [dependencies]" in (outcome.detail or "")
+    assert calls == []

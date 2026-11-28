@@ -1,5 +1,5 @@
 ---
-title: '39.1: Scribes epics cite the steward AD they mean, and its skill test and description are corrected'
+title: "39.1: Scribe's epics cite the steward AD they mean, and its skill test and description are corrected"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'
@@ -53,3 +53,4 @@ Ledger key: `39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-tes
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the compiled skill was edited by hand, not rebuilt: the frontmatter `description` (and, where named, the [MANUAL] notes), with a Carry note in the skill's `skill-brief.yaml` so the next `skf-update-skill` run keeps the change. No compiled section moved, so every citation still holds.

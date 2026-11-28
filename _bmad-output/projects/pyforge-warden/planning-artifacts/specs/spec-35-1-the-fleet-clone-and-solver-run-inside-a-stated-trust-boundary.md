@@ -1,5 +1,5 @@
 ---
-title: '35.1: The fleet clone and solver run inside a stated trust boundary'
+title: "35.1: The fleet clone and solver run inside a stated trust boundary"
 type: 'fix'
 created: '2026-11-28'
 status: 'in-progress'
@@ -57,3 +57,8 @@ Ledger key: `35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary`
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
 - 2026-11-28 (build): the clone keeps the worker's environment, because private clones authenticate through `gh auth git-credential`, which reads the token variables; every other fleet `git` call (`rev-parse`) runs without them. `pixi lock --no-install` refuses a manifest whose PyPI source dependencies need an sdist build, so such a repository gets no fix proposal; that is the boundary working, not a regression. An authenticated `*_PROXY` is scrubbed from the solver's environment, so a solve behind such a proxy fails; noted, not fixed.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Major, the solver still ran a build backend the manifest chose.** `--no-install` stopped sdist builds, but a `[package]` section, the `pixi-build` preview or a conda source dependency made pixi fetch and start a pixi-build backend during the lock. Fixed: `engines.pixi_build_refusal` refuses each shape before any pixi process starts (`PixiSourceBuildRefusedError`, recorded as a failed outcome with its reason), with a test per shape and five plain manifests that still lock. The fleet's dry-run scan never solves, so such a proposal still queues; its approve records `failed` and opens no PR.
+- **Major, AC1 against the code.** The clone received the whole environment. Fixed: the clone runs on an allowlist (PATH, HOME, USER, LOGNAME, LANG, TMPDIR, SSH_AUTH_SOCK, DBUS_SESSION_BUS_ADDRESS for gh's keyring, proxy and CA-bundle variables, the `LC_`, `XDG_`, `GH_`, `GIT_` prefixes and the four token variables); a test asserts a secret-shaped variable is absent and a token present. CAP-29 is amended again to state both.

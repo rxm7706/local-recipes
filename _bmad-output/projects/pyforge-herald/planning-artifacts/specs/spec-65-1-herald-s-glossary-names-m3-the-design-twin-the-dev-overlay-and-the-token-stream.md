@@ -1,5 +1,5 @@
 ---
-title: '65.1: Heralds glossary names M3, the design twin, the dev overlay and the token stream'
+title: "65.1: Herald's glossary names M3, the design twin, the dev overlay and the token stream"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'

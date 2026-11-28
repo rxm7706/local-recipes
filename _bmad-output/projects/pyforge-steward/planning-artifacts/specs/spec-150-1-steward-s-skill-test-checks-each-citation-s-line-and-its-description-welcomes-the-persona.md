@@ -1,5 +1,5 @@
 ---
-title: '150.1: Stewards skill test checks each citations line, and its description welcomes the persona'
+title: "150.1: Steward's skill test checks each citation's line, and its description welcomes the persona"
 type: 'chore'
 created: '2026-11-28'
 status: 'in-progress'

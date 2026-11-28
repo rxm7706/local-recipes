@@ -2,10 +2,11 @@
 
 A fleet clone runs no code the cloned repo controls. Every fleet ``git`` call runs
 with hooks off (``-c core.hooksPath=/dev/null``) and ``GIT_LFS_SKIP_SMUDGE=1``; the
-clone passes ``--no-recurse-submodules``; only the clone carries the forge
-credentials (``_GIT_CREDENTIAL_ENV_KEYS``), never in argv, and the ``rev-parse``
-that reads the clone's tip runs without them. Offline: the argv and environment
-tests fake ``subprocess.run``; the hook test clones a local bare repository.
+clone passes ``--no-recurse-submodules``; the clone sees only an allowlist of the
+worker's environment plus the forge credentials (``_GIT_CREDENTIAL_ENV_KEYS``), never
+in argv, and the ``rev-parse`` that reads the clone's tip runs without them. Offline:
+the argv and environment tests fake ``subprocess.run``; the hook test clones a local
+bare repository.
 """
 
 from __future__ import annotations
@@ -31,6 +32,14 @@ _CREDENTIALS = {
     "GH_ENTERPRISE_TOKEN": "ghe-fixture",
     "GITHUB_ENTERPRISE_TOKEN": "ghe-fixture-2",
 }
+# Secret-shaped worker variables no fleet ``git`` call needs.
+_WORKER_SECRETS = {
+    "DJANGO_SECRET_KEY": "django-fixture",
+    "DATABASE_URL": "postgres://platform:fixture-password@db:5432/platform",
+    "AWS_SECRET_ACCESS_KEY": "aws-fixture",
+    "AWS_ACCESS_KEY_ID": "aws-id-fixture",
+    "CELERY_BROKER_URL": "redis://:fixture-password@redis:6379/0",
+}
 _HOOKS_OFF = ["-c", "core.hooksPath=/dev/null"]
 _URL = "https://github.com/example-org/repo.git"
 _SHA = "0123456789abcdef0123456789abcdef01234567"
@@ -46,8 +55,9 @@ def _recording_git(calls: Calls) -> Any:
 
 @pytest.fixture
 def git_calls(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> Calls:
-    for name, value in _CREDENTIALS.items():
+    for name, value in {**_CREDENTIALS, **_WORKER_SECRETS}.items():
         monkeypatch.setenv(name, value)
+    monkeypatch.setenv("SSH_AUTH_SOCK", "fixture-agent-socket")
     calls: Calls = []
     monkeypatch.setattr(subprocess, "run", _recording_git(calls))
     sha = fleet.shallow_clone(clone_url=_URL, branch="main", dest=tmp_path / "clone")
@@ -76,22 +86,33 @@ def test_only_the_clone_carries_the_forge_credentials(git_calls: Calls) -> None:
     (clone_argv, clone_env), (rev_argv, rev_env) = git_calls
     assert {name: clone_env.get(name) for name in _CREDENTIALS} == _CREDENTIALS
     assert not set(_CREDENTIALS) & set(rev_env)
+    assert clone_env["SSH_AUTH_SOCK"] == "fixture-agent-socket"
+    assert "SSH_AUTH_SOCK" not in rev_env
     assert rev_argv[-2:] == ["rev-parse", "HEAD"]
     for value in _CREDENTIALS.values():
         assert value not in " ".join(clone_argv + rev_argv)
 
 
-def test_the_clone_keeps_the_environment_its_credential_helper_reads(
-    git_calls: Calls,
-) -> None:
+def test_no_fleet_git_call_sees_a_worker_secret(git_calls: Calls) -> None:
+    """The clone gets an allowlist, not the worker's environment (EGM S56)."""
+    (_argv, clone_env), (_rev_argv, rev_env) = git_calls
+    for env in (clone_env, rev_env):
+        assert not set(_WORKER_SECRETS) & set(env)
+        for value in _WORKER_SECRETS.values():
+            assert value not in env.values()
+    assert clone_env["GITHUB_TOKEN"] == _CREDENTIALS["GITHUB_TOKEN"]
+
+
+def test_the_clone_keeps_what_its_credential_helper_reads(git_calls: Calls) -> None:
     """A private clone authenticates through the worker's git config.
 
     Its credential helper (``gh auth git-credential``) is found through ``HOME``
-    and reads the tokens above, so the clone keeps the worker's environment.
+    on ``PATH`` and reads the token variables or gh's keyring, so those pass.
     """
     (_argv, clone_env), _rev = git_calls
     assert clone_env["HOME"] == os.environ["HOME"]
     assert clone_env["PATH"] == os.environ["PATH"]
+    assert {name: clone_env[name] for name in _CREDENTIALS} == _CREDENTIALS
 
 
 def _git(*args: str, cwd: Path) -> None:
