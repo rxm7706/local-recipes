@@ -440,7 +440,7 @@ version string cannot be mistaken for a date, and vice versa.
 | It is a… | Format | Where |
 |---|---|---|
 | **date** | `YYYY-MM-DD` — hyphenated ISO, zero-padded | filenames (`…-research-2026-07-25.md`), directory names (`prd-<chain>-2026-07-25/`), frontmatter (`created:`, `updated:`, `date:`), changelog date lines |
-| **version** | `YYYY.MM.DD` CalVer, declared **unpadded** (`2026.7.30`) | `pyproject.toml`, package metadata, git tags |
+| **version** | `YYYY.MM.DD` CalVer, declared **unpadded** (`2026.7.30`) | the estate's own recipes that version by date today (`recipes/bmad-suite`, `recipes/pyforge-estate-catalog`), and any `pyproject.toml`, package metadata or git tag that adopts CalVer; none does yet. Not CalVer: the `src/shared/packages/` packages declare `0.1.x`, and skills are semver |
 
 **Dates are zero-padded** and therefore sort correctly as plain text — that property belongs
 to the date format only, and several tools here rely on it.

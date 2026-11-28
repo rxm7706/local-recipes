@@ -11,7 +11,7 @@
   "confidence_tier": "Forge",
   "spec_version": "1.3",
   "generation_date": "2026-11-25T22:27:03Z",
-  "description": "Deterministic BMAD-loop supervisor CLI: fleet status, loop homes, detector check, Genesis seed, factory dispatch / spin / challenge, and the context layer (advisory, retrieve). Use when working in src/shared/packages/pyforge-marshal/. Do not import pyforge.marshal internals.",
+  "description": "Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory spin (a bmad-loop run), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop homes, detector check and Genesis seed. Use when running marshal factory / context / status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read the station contract, _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/contract.md. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or to author station personas; the persona (bmad-agent-marshal) consults this skill.",
   "language": "python",
   "exports": [
     "AuditRun",

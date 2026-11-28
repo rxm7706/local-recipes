@@ -6,7 +6,8 @@ description: >
   writing or retrieving team memory, running scribe capture / graph compile /
   recall, or working in src/shared/packages/pyforge-scribe/. Do not import
   pyforge.scribe internals; the CLI is the public contract. Do not use for
-  conda-forge recipe authoring (conda-forge-expert) or station personas.
+  conda-forge recipe authoring (conda-forge-expert). Do not use to author
+  station personas; the persona (bmad-agent-scribe) consults this skill.
 ---
 
 # pyforge-scribe

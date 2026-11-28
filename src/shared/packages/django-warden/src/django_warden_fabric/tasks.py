@@ -308,11 +308,13 @@ def finalize_fleet_run(self, scan_results: list[object], fleet_run_id: str) -> s
 
 @shared_task(bind=True, name="warden_fabric.run_fleet_run")
 def run_fleet_run(self, fleet_run_id: str) -> str:
-    """Fan out one sub-task per inventoried repo — message carries ids only."""
+    """Fan out one sub-task per inventoried repo — message carries ids only.
+
+    An inactive row (a repo the inventory no longer lists) is not part of the run."""
     run = FleetRun.objects.get(pk=fleet_run_id)
     run.status = JobStatus.RUNNING
     run.save(update_fields=["status", "updated_at"])
-    repos = FleetRepo.objects.filter(organisation=run.organisation).order_by("full_name")
+    repos = FleetRepo.objects.filter(organisation=run.organisation, active=True).order_by("full_name")
     try:
         signatures = []
         for repo in repos:

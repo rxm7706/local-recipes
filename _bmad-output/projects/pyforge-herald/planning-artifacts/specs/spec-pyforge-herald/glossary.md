@@ -10,6 +10,8 @@ Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/archi
 
 ## The Pages site
 
+- **M3** — the "one Astro generator" configuration the operator chose on 2026-10-13 (beside M1 and M2; M4 rejected), which CAP-61 realizes: design-thinking (§ *The record*) § *Generated Ideas* and § *Top Concepts*, row 3.
+- **Dev overlay** — the `dev` values of `src/platform/config/flag-overlays.json`, which `.github/workflows/pages.yml` resolves because it sets no `PYFORGE_ENVIRONMENT` (`dev` when unset, `pyforge.core.flags`): that workflow's step *Resolve build env (flags)*; CAP-60.
 - **herald:AD-21** — one Pages artifact, one owner per path prefix, one deploy caller: spine § *AD-21*, with its 2026-10-14 amendment.
 - **The placement rule** — which surfaces live on Pages and which on Lane 1: spine § *AD-21*, amendment of 2026-10-14.
 - **AD-21 rule 5 (vendored)** — upstream files kept byte-identical and exempt from the origin check: spine § *AD-21* rule 5; the files are `docs-site/scripts/pages.mts`'s `VENDORED`.
@@ -28,6 +30,7 @@ Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/archi
 
 - **The artifact build** — `herald/artifact/dossier.html`, the body-only dossier for the Claude Artifact tool: CAP-47; `docs-site/README.md` § *The artifact build*.
 - **Block type** — the `type:` of a dossier block, drawn by `renderBlock`: CAP-61; `docs-site/src/lib/dossier-blocks.ts`.
+- **Token stream** — a rendered block read as its start-tag names and non-blank text runs, in order, which the golden test compares with the frozen `tests/fixtures/dossier-block-goldens-2026-10-15.json`: CAP-61; `_TokenParser` in herald's `tests/meta/test_dossier_golden.py`.
 - **The measurer** — `docs-site/scripts/verify_claims.py`: CAP-46.
 - **`check:` stat** (as `check: src_lines`) — a dossier stat the measurer computes at build: CAP-46, CAP-61; `docs-site/src/content/dossier/dossier.yml`.
 
@@ -35,6 +38,7 @@ Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/archi
 
 - **The ten families** — the deck families the gallery shows, one per `site.yml` `infographics` include: CAP-35, CAP-61.
 - **HTML twin** — a deck's self-contained browser copy: CAP-55. **Local twin** — a presentation's copy of its Design project: CAP-30. Neither is CHAIN-STANDARD § 0's *Twin*.
+- **Design twin** — an HTML page exported from a Design project and kept under `presentations/<slug>/project/` (a poster `site.yml` `infographics` includes, or a deck family's Infographic Deck or Executive Summary), published unmodified but for its font links at `/herald/twins/…`: CAP-61; `docs-site/scripts/populate-public.mts`, `docs-site/README.md` § *Adding or removing an infographic*.
 - **Poster, fact ledger** — `infographic-standard.md` and `facts-ledger.md` beside this file; **the trio**, CAP-20; the six acts, `six-act-framework.md`; the Design bridge and etags, `bridge-protocol.md`.
 
 ## The record
@@ -42,3 +46,4 @@ Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/archi
 - **This memlog** — `.memlog.md` beside this file, the canonical record `SPEC.md` is derived from.
 - **Design-thinking § *Target information architecture*** — `_bmad-output/projects/pyforge-herald/planning-artifacts/design-thinking-pyforge-herald-pages-redesign-2026-10-13.md`.
 - **The reconcile, the scoped stamp** — `AGENTS.md` § *Pre-PR Pre-flight Checklist* item 5.
+- **HER-M-\*, HER-D-\*** — finding ids of the EGM audit of 2026-11-01 (`M` a mint-stage finding on CAP-58..CAP-61, `D` a decompose-stage one on Epics 39-43), each a row with its decision and reason in `research/egm-audit-2026-11-01.md` § *Findings*.

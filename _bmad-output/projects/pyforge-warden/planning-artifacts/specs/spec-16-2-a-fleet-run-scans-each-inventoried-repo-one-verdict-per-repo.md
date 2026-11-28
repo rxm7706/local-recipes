@@ -84,6 +84,7 @@ Type / Effort / Deps: feature / L / S-16.1.
 | scan exits 2 | engine error | the report and exit 2 stored as that repo's verdict | — |
 | forced failure | exception mid-scan | clone removed | row `failed` |
 | archived repo | inventory flag | skipped, recorded as skipped | — |
+| vanished or renamed repo | a complete inventory listing no longer names it | its row goes inactive (kept with its scans, never deleted) and the run leaves it out; a renamed repo's new name is a new active row; a repo listed again is active again | a listing with an unnamed skipped entry retires nothing |
 | flag OFF | key off | action disabled | refuses, exit 2 |
 
 </intent-contract>
@@ -126,3 +127,4 @@ Verification: `pixi run --frozen -e pyforge-warden pyforge-warden-test` passed; 
 ## Spec Change Log
 
 - 2026-11-01: amended in place (append-only, EGM audit 2026-11-01, marshal Story 113.7): in `epics.md`, a **Spec:** line links this file (EGM audit WAR-D-R2). No AC, status, heading or key moved; residue `_bmad-output/projects/pyforge-warden/planning-artifacts/research/egm-audit-2026-11-01.md`.
+- 2026-11-28: amended in place (append-only, warden Story 35.2, EGM sample finding S54): the I/O & Edge-Case Matrix gains the vanished or renamed repo row. `persist_fleet_repos` retires the rows a complete listing no longer names (`FleetRepo.active`, migration `0005_fleetrepo_active`, changeset `python-agent-platform:25`) and `run_fleet_run` scans active rows only. No AC, status, heading or key moved; residue `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md`.

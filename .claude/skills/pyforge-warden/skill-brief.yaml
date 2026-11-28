@@ -48,6 +48,10 @@ scope:
     generated text cites canopy:FR-13, canopy:FR-11,
     spec-pyforge-unifying-strategy:CAP-15 and
     spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
+    Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
+    the description says "Do not use to author station personas; the persona
+    (bmad-agent-warden) consults this skill", never "Do not use for station
+    personas": the persona loads this skill.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

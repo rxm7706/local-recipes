@@ -185,6 +185,35 @@ PIXI_VERSION_PATTERN = re.compile(r"pixi (\d+\.\d+\.\d+)")
 # remaining total solve budget (Story 14.4).
 PIXI_LOCK_TIMEOUT_SECONDS = 600.0
 
+# EGM S56 (spec-pyforge-warden:CAP-29's trust boundary): ``pixi lock`` runs on a copy
+# of a manifest warden did not write -- a fleet clone's, under CAP-29 -- so it gets the
+# parent environment minus every variable that carries a credential: a name matching
+# ``_CREDENTIAL_NAME``, one of ``_CREDENTIAL_CHANNELS`` (a live agent or prompt that
+# hands a credential out), or a value holding a URL with userinfo
+# (``scheme://user:password@host``).
+_CREDENTIAL_NAME = re.compile(
+    r"TOKEN|SECRET|PASSW|PASSPHRASE|CREDENTIAL|API_?KEY|ACCESS_?KEY|PRIVATE_?KEY",
+    re.IGNORECASE,
+)
+_CREDENTIAL_CHANNELS = frozenset({"SSH_AUTH_SOCK", "GIT_ASKPASS", "SSH_ASKPASS"})
+_URL_USERINFO = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^/\s@]+@")
+
+
+def scrubbed_environment(environ: Mapping[str, str]) -> dict[str, str]:
+    """A copy of ``environ`` without the variables that carry a credential (EGM S56).
+
+    Dropped: a name matching ``_CREDENTIAL_NAME`` (``GITHUB_TOKEN``,
+    ``AWS_SECRET_ACCESS_KEY``, ``DJANGO_SECRET_KEY``, ...), a name in
+    ``_CREDENTIAL_CHANNELS``, and a variable whose value holds a URL with userinfo
+    (a ``DATABASE_URL`` or a proxy with a password in it). Everything else -- ``PATH``,
+    ``HOME``, the pixi and TLS settings -- passes unchanged."""
+    return {
+        name: value
+        for name, value in environ.items()
+        if not (_CREDENTIAL_NAME.search(name) or name in _CREDENTIAL_CHANNELS or _URL_USERINFO.search(value))
+    }
+
+
 # Story 11.3: ``tea-test-review`` advisory spawn budget — mirrors the CLI's
 # own ``--timeout-ms`` default (1800 s). Not in {1, 2, 130}, same sole-
 # ownership exit-literal guard rationale as ``DEPTRY_TIMEOUT_SECONDS``.
@@ -247,6 +276,7 @@ def _engine_env(
     cwd: Path,
     timeout: float = DEPTRY_TIMEOUT_SECONDS,
     extra_env: dict[str, str] | None = None,
+    scrub_credentials: bool = False,
 ) -> tuple[str | None, ErrorRecord | None, int | None]:
     """Run one engine subprocess under a normalized environment.
 
@@ -256,7 +286,8 @@ def _engine_env(
     SYSTEM temp — never the scanned tree (NFR-S4). The child runs with
     ``NO_COLOR=1`` merged with an optional ``extra_env`` (Story 1.5: e.g.
     ``OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY``) over a COPY of the parent
-    environment, ``stdin=DEVNULL``, and its own stdout/stderr routed to
+    environment -- with ``scrub_credentials``, the copy
+    ``scrubbed_environment`` returns (EGM S56) --, ``stdin=DEVNULL``, and its own stdout/stderr routed to
     ``DEVNULL`` — an engine's human chatter never reaches our contract
     streams, and only the output file is read.
 
@@ -290,7 +321,7 @@ def _engine_env(
         os.close(handle)  # the child reopens the path for writing — inside the
         #                    try so the finally's unlink runs even if close
         #                    raises (Gemini PR #54: no temp-file leak).
-        env = dict(os.environ)
+        env = scrubbed_environment(os.environ) if scrub_credentials else dict(os.environ)
         env["NO_COLOR"] = "1"
         if extra_env:
             env.update(extra_env)
@@ -396,21 +427,38 @@ def run_pixi_lock(*, cwd: Path, timeout: float = PIXI_LOCK_TIMEOUT_SECONDS) -> t
     a copy holding no ``pixi.toml``/``pyproject.toml`` falls back to the
     ``PIXI_PROJECT_MANIFEST`` a ``pixi run`` parent exports, and ``pixi lock``
     re-solves the host workspace's own lock. ``timeout`` bounds the solve
-    (default ``PIXI_LOCK_TIMEOUT_SECONDS``)."""
+    (default ``PIXI_LOCK_TIMEOUT_SECONDS``).
+
+    EGM S56: both callers (the fix-target solver's probe and a fix's re-solve)
+    lock a copy of a manifest warden did not write, a fleet clone's included, so
+    both pixi calls run with ``scrubbed_environment`` and the solve never builds
+    a source distribution. ``--no-install`` keeps pixi from installing the
+    copy's conda environment, and without one pixi 0.85 refuses to build a PyPI
+    sdist, path or git dependency for its metadata ("installation of conda
+    environment is required to solve PyPI source dependencies but
+    `--no-install` flag has been set"), so no ``setup.py`` or build backend
+    from the copy runs; a dependency only an sdist provides fails the solve,
+    which the solver reads as a rejection. A path dependency with static
+    metadata still locks. ``[pypi-options] no-build`` is not used: it would be
+    written into the copied manifest, which a fix ships as its diff, and the
+    workspace-level key does not reach an environment with
+    ``no-default-feature``."""
     version_error = _check_engine_version(
         owner="pixi",
         argv=["pixi", "--version"],
         version_pattern=PIXI_VERSION_PATTERN,
         expected=PIXI_VERSION_RANGE,
         cwd=cwd,
+        scrub_credentials=True,
     )
     if version_error is not None:
         return version_error, None
     _text, error, exit_code = _engine_env(
-        lambda _output_path: ["pixi", "lock", "--manifest-path", str(cwd)],
+        lambda _output_path: ["pixi", "lock", "--no-install", "--manifest-path", str(cwd)],
         owner="pixi",
         cwd=cwd,
         timeout=timeout,
+        scrub_credentials=True,
     )
     if error is not None:
         return error, None
@@ -527,6 +575,7 @@ def _check_engine_version(
     version_pattern: re.Pattern[str],
     expected: SpecifierSet,
     cwd: Path,
+    scrub_credentials: bool = False,
 ) -> ErrorRecord | None:
     """Story 6.6 (FR21): a ``--version`` pre-flight gate run BEFORE either
     real engine subprocess trusts its output. A second, narrowly-scoped
@@ -549,12 +598,14 @@ def _check_engine_version(
     member; FR21's "unavailable/incompatible" is one typed kind,
     schema-frozen since Story 6.1). Returns ``None`` on a passing check —
     the caller's real engine subprocess should proceed exactly as before
-    this story."""
+    this story. ``scrub_credentials`` runs it with ``scrubbed_environment``,
+    as ``_engine_env`` does (EGM S56)."""
+    parent: Mapping[str, str] = scrubbed_environment(os.environ) if scrub_credentials else os.environ
     try:
         completed = subprocess.run(  # noqa: S603 — argv list, no shell
             argv,
             cwd=str(cwd),
-            env={**os.environ, "NO_COLOR": "1"},
+            env={**parent, "NO_COLOR": "1"},
             stdin=subprocess.DEVNULL,
             capture_output=True,
             timeout=ENGINE_VERSION_CHECK_TIMEOUT_SECONDS,

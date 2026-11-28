@@ -7,8 +7,16 @@ difficulty: 'medium'
 story: 35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory
 spec: spec-pyforge-warden
 surface:
-  - src/shared/packages/pyforge-warden/src/pyforge/warden/**
-  - src/shared/packages/pyforge-warden/tests/**
+  - src/shared/packages/django-warden/src/django_warden_fabric/models.py
+  - src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py
+  - src/shared/packages/django-warden/src/django_warden_fabric/tasks.py
+  - src/shared/packages/django-warden/src/django_warden_fabric/migrations/0005_fleetrepo_active.py
+  - src/platform/db/changelog/db.changelog-master.yaml
+  - src/platform/db/changelog/changes/python-agent-platform-25-warden-fabric-0005-fleetrepo-active.sql
+  - src/platform/db/sqlmigrate-map.yaml
+  - src/platform/tests/test_warden_fleet_inventory.py
+  - src/platform/tests/test_warden_fleet_run.py
+  - _bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-16-2-*.md
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory.md
 review_loop_iteration: 0

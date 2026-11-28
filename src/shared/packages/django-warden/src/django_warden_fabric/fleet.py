@@ -27,6 +27,13 @@ _GIT_CREDENTIAL_ENV_KEYS = (
 
 _SECRET_IN_URL = re.compile(r"(https?://)[^/@]+@")
 
+# EGM S56 (spec-pyforge-warden:CAP-29's trust boundary): a fleet clone runs no code the
+# cloned repo controls. Every fleet ``git`` call runs with hooks off -- ``core.hooksPath``
+# is ``/dev/null``, so neither the worker's git config nor a template installs one --
+# and with ``GIT_LFS_SKIP_SMUDGE``, so Git LFS leaves its pointer files as they are;
+# the clone also never recurses into a submodule.
+_GIT_HOOKS_OFF = ("-c", "core.hooksPath=/dev/null")
+
 # Story 16.7: each ``git`` call a fleet clone makes is bounded, well inside the
 # repo tasks' soft limit (240 s, ``FLEET_INVENTORY_SOFT_TIME_LIMIT_SECONDS``), so a
 # hung clone fails as that repo's typed error and the scan still has time to run.
@@ -53,8 +60,23 @@ def scrub_url_for_log(url: str) -> str:
 
 
 def git_clone_env() -> dict[str, str]:
-    """Environment for ``git clone`` — credentials from Steward, never in argv."""
-    return os.environ.copy()
+    """Environment for ``git clone`` — credentials from Steward, never in argv.
+
+    The clone authenticates the way the worker's own ``git`` does: through the
+    credential helper its git config names (``gh auth setup-git`` writes one that
+    reads ``_GIT_CREDENTIAL_ENV_KEYS``, else gh's stored token), so the worker's
+    environment passes through whole. EGM S56 adds ``GIT_LFS_SKIP_SMUDGE``."""
+    env = os.environ.copy()
+    env["GIT_LFS_SKIP_SMUDGE"] = "1"
+    return env
+
+
+def git_local_env() -> dict[str, str]:
+    """Environment for a ``git`` call that never leaves the clone (EGM S56).
+
+    The clone's environment without ``_GIT_CREDENTIAL_ENV_KEYS``: only the clone
+    talks to the forge, so only the clone carries its credentials."""
+    return {name: value for name, value in git_clone_env().items() if name not in _GIT_CREDENTIAL_ENV_KEYS}
 
 
 def shallow_clone(
@@ -71,15 +93,22 @@ def shallow_clone(
     ``FleetCloneTimeoutError`` naming the bound (Story 16.7). A ``git`` failure is
     re-raised as ``FleetCloneError`` with no chained ``subprocess`` exception: a
     logged traceback renders frame locals, and ``subprocess.run``'s hold the
-    credential-bearing environment."""
+    credential-bearing environment.
+
+    EGM S56: both ``git`` calls run with hooks off (``_GIT_HOOKS_OFF``) and LFS
+    smudge skipped; the clone recurses into no submodule, and only the clone gets
+    the forge credentials (``git_clone_env``); ``rev-parse`` gets
+    ``git_local_env``."""
     bound = FLEET_CLONE_TIMEOUT_SECONDS if timeout is None else timeout
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.mkdir(mode=0o700, exist_ok=True)
     argv = [
         "git",
+        *_GIT_HOOKS_OFF,
         "clone",
         "--depth",
         "1",
+        "--no-recurse-submodules",
         "--branch",
         branch,
         clone_url,
@@ -101,11 +130,11 @@ def shallow_clone(
             timeout=bound,
         )
         rev = subprocess.run(  # noqa: S603
-            ["git", "-C", str(dest), "rev-parse", "HEAD"],
+            ["git", *_GIT_HOOKS_OFF, "-C", str(dest), "rev-parse", "HEAD"],
             check=True,
             capture_output=True,
             text=True,
-            env=git_clone_env(),
+            env=git_local_env(),
             timeout=bound,
         )
     except subprocess.TimeoutExpired:

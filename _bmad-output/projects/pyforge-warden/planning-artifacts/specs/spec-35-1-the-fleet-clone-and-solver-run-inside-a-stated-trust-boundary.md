@@ -7,8 +7,11 @@ difficulty: 'medium'
 story: 35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary
 spec: spec-pyforge-warden
 surface:
-  - src/shared/packages/pyforge-warden/src/pyforge/warden/**
-  - src/shared/packages/pyforge-warden/tests/**
+  - src/shared/packages/django-warden/src/django_warden_fabric/fleet.py
+  - src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py
+  - src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py
+  - src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py
+  - src/platform/tests/test_warden_fleet_clone_boundary.py
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary.md
 review_loop_iteration: 0
@@ -53,3 +56,4 @@ Ledger key: `35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary`
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the clone keeps the worker's environment, because private clones authenticate through `gh auth git-credential`, which reads the token variables; every other fleet `git` call (`rev-parse`) runs without them. `pixi lock --no-install` refuses a manifest whose PyPI source dependencies need an sdist build, so such a repository gets no fix proposal; that is the boundary working, not a regression. An authenticated `*_PROXY` is scrubbed from the solver's environment, so a solve behind such a proxy fails; noted, not fixed.

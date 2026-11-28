@@ -46,6 +46,11 @@ scope:
     report fields and the ship payload (MAS-R-F5); every exit code from
     exit_codes.py, 130 included (MAS-R-F6); the eight MASON_ variables; the
     factory-island build; recipe update writes by default.
+    Quick Start edited by hand 2026-11-28 (EGM sample S40). Carry: every Quick
+    Start command runs as `pixi run -e pyforge-mason pyforge mason ...`, since
+    pyforge-guild lacks CFE's import floor and its self-check lists recipe under
+    unavailable_verbs; the credentials note for ship and submit lives in the
+    preserved MANUAL:additional-notes section.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

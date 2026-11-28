@@ -1950,7 +1950,7 @@ So that the text and the code say what is true.
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden CAP-29 (amended 2026-11-28); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/**`, `src/shared/packages/pyforge-warden/tests/**`, `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md`
+**Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/fleet.py`, `src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py`, `src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py`, `src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py`, `src/platform/tests/test_warden_fleet_clone_boundary.py`, `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md`
 **Spec:** `planning-artifacts/specs/spec-35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary.md`
 **Given** warden clones other repositories with the whole environment and no hook, submodule or LFS limit, runs a solver on their manifests with every credential inherited, and measures one expiry setting as two unnamed clocks
 **When** the clone runs with hooks, submodules and LFS off and a credential only where git needs it, the solver runs with credentials scrubbed, and CAP-29 and `contract.md` name the boundary and both clocks
@@ -1966,7 +1966,7 @@ So that the text and the code say what is true.
 
 **Type:** fix • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-warden CAP-26 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `src/shared/packages/pyforge-warden/src/pyforge/warden/**`, `src/shared/packages/pyforge-warden/tests/**`, `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-16-2-*.md`
+**Surface:** `src/shared/packages/django-warden/src/django_warden_fabric/{models.py,fleet_inventory.py,tasks.py}`, `src/shared/packages/django-warden/src/django_warden_fabric/migrations/0005_fleetrepo_active.py`, `src/platform/db/changelog/**`, `src/platform/db/sqlmigrate-map.yaml`, `src/platform/tests/test_warden_fleet_inventory.py`, `src/platform/tests/test_warden_fleet_run.py`, `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-16-2-*.md`, `_bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md` (DW-warden-16-1)
 **Spec:** `planning-artifacts/specs/spec-35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory.md`
 **Given** `persist_fleet_repos` only upserts and `run_fleet_run` scans every row, so a vanished or renamed repository lingers and is scanned every run
 **When** a complete listing marks absent rows inactive, the run skips them, and a row that reappears is reactivated

@@ -74,14 +74,18 @@ verb [SRC:README.md:L22-L25]. The argparse program name is `mason`, so help and
 usage text print `mason …` [SRC:src/pyforge/mason/cli.py:L575-L580]. Run from the
 repository root: CFE auto-discovery and manifest discovery start at the current
 directory [SRC:src/pyforge/mason/cli.py:L1184-L1189] [SRC:src/pyforge/mason/cli.py:L1594-L1597].
+Run it in Mason's own environment, `-e pyforge-mason`: the session default
+`pyforge-guild` carries the Mason CLI but not CFE's import floor
+(`conda-forge-metadata`), so there `self-check` lists `recipe` under
+`unavailable_verbs` [SRC:src/pyforge/mason/doctor.py:L128].
 `POST /stations/mason/mcp` is not a second route to the grammar: it runs one
 supervised `recipe build` and nothing else (§ *Station MCP runner*).
 
 ```bash
-pyforge mason self-check --format json
-pyforge mason recipe validate RECIPE_PATH
-pyforge mason package build PROJECT_PATH --target library
-pyforge mason environment check [MANIFEST_PATH ...] --lockfile PATH
+pixi run -e pyforge-mason pyforge mason self-check --format json
+pixi run -e pyforge-mason pyforge mason recipe validate RECIPE_PATH
+pixi run -e pyforge-mason pyforge mason package build PROJECT_PATH --target library
+pixi run -e pyforge-mason pyforge mason environment check [MANIFEST_PATH ...] --lockfile PATH
 ```
 
 **self-check** [SRC:src/pyforge/mason/cli.py:L1171-L1191] — diagnoses the
@@ -112,6 +116,21 @@ dry run; run `--yes` only on the operator's explicit ask. The rule is
 `docs/governance/guild-roster.json` `session_denials`. The session hook
 enforces it on Claude Code and Cursor only; on any other harness this note is
 the guard.
+
+**Credentials for `ship` and `submit`.** Mason stores no credential and adds
+none; each tool reads its own from the environment Mason passes through
+(`contract.md` § *Environment variables*). A `package ship` dry run needs none.
+With `--yes`, `package ship` to `pypi` or `pypi-test` needs `TWINE_USERNAME` and
+`TWINE_PASSWORD` (the same two names for both; twine reads them), and to
+`channel:<name>` needs `PREFIX_API_KEY` (`pixi upload` reads it). Mason checks
+only that each is present and non-empty, before it builds anything; a missing one
+fails that target (`ship:credential-missing` or
+`ship:channel-credential-missing`, exit 1). `recipe submit` and the
+`conda-forge` target read no credential in Mason: CFE pushes to your fork and
+opens the pull request with `gh`, which uses its own login (`gh auth login`, or
+`GH_TOKEN` / `GITHUB_TOKEN` in its environment); even the dry run asks `gh` who
+is logged in, to name the fork, and fails without a login. Credentials are the
+operator's; an agent never sets one.
 
 **`--json` and `--version`.** `--json` is another spelling of `--format json`, taken wherever `--format` is (the
 global flags and every noun and verb), not a seventh global flag: `pyforge.core.cli_output.align_json_options` adds it

@@ -195,9 +195,12 @@ and `proposals.py` calls it directly; the portal views evaluate the same compose
 
 Each row is one variable in one unit and one role. The kernel's roles: `read` (the scan and the actuator read it) and
 `set for engine` (the kernel sets it in an engine subprocess's environment). `django-warden`'s roles: `read`,
-`pass-through` (credentials a fleet `git` call inherits through `os.environ`, never put in argv or a URL), `set` (set
-for the actuator or the in-process scan) and `setting` (a Django setting the host's settings module may define). The
-kernel reads exactly seven variables and sets exactly four for engines.
+`pass-through` (credentials the fleet `git clone` inherits through `os.environ`, never put in argv or a URL; the
+clone's `rev-parse` runs without them), `set` (set for the actuator, the in-process scan or a fleet `git` call) and
+`setting` (a Django setting the host's settings module may define). The kernel reads exactly seven variables and sets
+exactly four for engines; its `pixi lock` (the fix-target solver's probe and a fix's re-solve) runs with
+`--no-install`, so it builds no source distribution, and with the parent environment minus every variable that
+carries a credential (`engines.scrubbed_environment`; CAP-29's trust boundary).
 
 | Variable | Unit | Role | Where | CAP |
 |---|---|---|---|---|
@@ -220,10 +223,11 @@ kernel reads exactly seven variables and sets exactly four for engines.
 | `GH_TOKEN` | django-warden | pass-through | `django_warden_fabric/fleet.py` | CAP-29 |
 | `GH_ENTERPRISE_TOKEN` | django-warden | pass-through | `django_warden_fabric/fleet.py` | CAP-29 |
 | `GITHUB_ENTERPRISE_TOKEN` | django-warden | pass-through | `django_warden_fabric/fleet.py` | CAP-29 |
+| `GIT_LFS_SKIP_SMUDGE` | django-warden | set | `django_warden_fabric/fleet.py` | CAP-29: `1` for every fleet `git` call, so a clone leaves Git LFS pointer files unsmudged |
 | `GITHUB_REPOSITORY` | django-warden | set | `django_warden_fabric/tasks.py` | CAP-29: the approved proposal's repo, in the environment handed to the actuator |
 | `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` | django-warden | set | `django_warden_fabric/tasks.py` | CAP-29: the fleet scan's offline databases, for the in-process scan only |
 | `WARDEN_OSV_DB_CACHE_DIRECTORY` | django-warden | setting | `django_warden_fabric/tasks.py` | CAP-29: the per-ecosystem offline databases the fleet worker scans against |
-| `WARDEN_FLEET_APPROVAL_EXPIRY_SECONDS` | django-warden | setting | `django_warden_fabric/fleet.py`, `django_warden_fabric/proposals.py`, `django_warden_fabric/tasks.py` | CAP-29: the approval expiry, default 604800 (seven days); a proposal still approved after it may be dismissed, and never approved again |
+| `WARDEN_FLEET_APPROVAL_EXPIRY_SECONDS` | django-warden | setting | `django_warden_fabric/fleet.py`, `django_warden_fabric/proposals.py`, `django_warden_fabric/tasks.py` | CAP-29: the approval expiry, default 604800 (seven days), measured on two clocks: the open task refuses an approval of a proposal that was queued longer than it before it was approved (`created_at` to `approved_at`), and a proposal still approved longer than it after its approval (`approved_at` to now) may be dismissed, never approved again |
 | `COMPLIANCE_FACE_BLOB_ROOT` | django-warden | setting | `django_warden_fabric/tasks.py`, `django_warden_fabric/views.py` | CAP-16: where uploaded manifests are kept, default the system temp directory |
 | `COMPLIANCE_FACE_MAX_UPLOAD_BYTES` | django-warden | setting | `django_warden_fabric/views.py` | CAP-16: the largest manifest the upload accepts, default 20 MiB; a larger file is refused with 413 and never reaches the blob root |
 
