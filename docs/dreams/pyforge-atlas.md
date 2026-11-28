@@ -922,6 +922,12 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
 - **2026-11-26 (the exit codes are held to their declared domain, and the status page reads the tracked ledger) — Found and ruled:** atlas's exit codes are Kedro's, with one constant in `__main__.py`, and declared nowhere outside atlas. The same read found the dashboard's factory-status page reading `implementation-artifacts/sprint-status.yaml`, the gitignored Tier-3 feed, which a fresh clone and CI do not have, so the page's status rows are empty everywhere but an operator's checkout; and `admission.py` counting seven MCP `run_*` tools where the server registers more. **Ruled** (operator ruling of 2026-11-26, on the convention gaps the removed cross-fleet section of the dossier listed: "rederive the open convention gaps and fix them all", then, on the list of those that need no further ruling, "Yes, start them"). Steward's Dream entry of
   the same date declares the `atlas` exit-code domain (spec-pyforge-steward:CAP-184, amended). **For atlas:**
   this entry binds `spec-pyforge-atlas` (the Vizro boards, CAP-69, realized with no text change) and decomposes as Epic 54, one story: a meta-test holds `__main__.EXIT_USAGE` to the `atlas` domain; the factory-status page reads the tracked `planning-artifacts/sprint-status-ledger.yaml`, the same shape, and labels its rows with the file it read; and `admission.py` names the tools without a count. **Constraints:** no exit number changes; no flag. Owner `spec-pyforge-atlas`.
+- **2026-11-28 (the sample's skill-description finding reaches atlas) — Found:** the 2026-11-28 sample accepted S60:
+  atlas's skill description reads as telling the persona not to use it, though the persona must consult it. **Ruled**
+  (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on the EGM sample of the same day,
+  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  atlas:** this entry decomposes as Epic 55, one chore story (55.1); no capability text moves. **Constraints:** no
+  flag (fixes and chores). Owner `spec-pyforge-atlas`.
 
 ## 2026-09-17 — One-chain fold (atlas, CAP-3)
 

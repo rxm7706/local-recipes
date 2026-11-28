@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: warden
-source_fingerprint: 2b89f3d5177065b1
-story_count: 94
-test_file_count: 91
+source_fingerprint: 23385b031f8d1059
+story_count: 97
+test_file_count: 92
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-warden`
-- **Stories parsed:** 94
-- **Epics parsed:** 33
-- **Test files inventoried:** 91 under `src/shared/packages/pyforge-warden/tests/`
+- **Stories parsed:** 97
+- **Epics parsed:** 34
+- **Test files inventoried:** 92 under `src/shared/packages/pyforge-warden/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `2b89f3d5177065b1`
+- **Source fingerprint:** `23385b031f8d1059`
 
 ## Risk Assessment
 
@@ -65,6 +65,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 31: A tag of another spine is written qualified (spec-one-chain-per-station:CAP-9)
 - Epic 32: Warden's verbs take both spellings for JSON (spec-pyforge-steward:CAP-185)
 - Epic 34: The fix-PR solver's pixi range follows the estate to 0.85 (spec-pyforge-warden CAP-12)
+- Epic 35: The sample's accepted warden findings are fixed (spec-pyforge-warden CAP-29)
 
 ### Low-risk epics
 
@@ -151,6 +152,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_osv_engine_exit_codes.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_pixi_extractor.py` | unit | none observed |
+| `src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_recipe_v1_extractor.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_refresh_endoflife_feed.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_refresh_epss_feed.py` | unit | none observed |
@@ -264,6 +266,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 33.3 | The warden station skill documents --self-check | none observed |
 | 33.4 | The warden station skill cites the schema's urn and the parser's prog | none observed |
 | 34.1 | The fix-PR solver admits pixi 0.85 | none observed |
+| 35.1 | The fleet clone and solver run inside a stated trust boundary | none observed |
+| 35.2 | A vanished or renamed repository goes inactive in the fleet inventory | none observed |
+| 35.3 | Warden's epics, skill test and skill description say what is true | none observed |
 
 ## Quality Gates
 

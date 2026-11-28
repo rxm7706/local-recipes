@@ -1,6 +1,6 @@
 ---
 name: "2026-09-29-operator-ruling-a-test-only-cfe-fix-that-was-alre"
-description: "2026-09-29 operator ruling: a test-only CFE fix that was already implemented still took the full chain before merging,…"
+description: "A test-only CFE fix that is already written still takes the full Dream, Spec and Story chain before it merges"
 metadata:
   type: project
 ---

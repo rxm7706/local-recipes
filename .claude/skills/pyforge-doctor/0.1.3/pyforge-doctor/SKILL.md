@@ -6,8 +6,9 @@ description: >
   grammar, POST /stations/doctor/mcp, or working in
   src/shared/packages/pyforge-doctor/. Findings stay advisory or Warden
   inputs — not a second PR gate. Do not import pyforge.doctor internals.
-  Do not use for conda-forge recipe authoring (conda-forge-expert) or
-  station personas.
+  Do not use for conda-forge recipe authoring (conda-forge-expert). Do not
+  use to author station personas; the persona (bmad-agent-doctor) consults
+  this skill.
 ---
 
 # pyforge-doctor

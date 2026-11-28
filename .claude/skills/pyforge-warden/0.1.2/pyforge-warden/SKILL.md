@@ -6,7 +6,8 @@ description: >
   checking the scanner environment, or working in src/shared/packages/pyforge-warden/.
   Do not import pyforge.warden internals; the CLI is the public contract.
   Do not invent a second PR-gate verdict. Do not use for conda-forge recipe
-  authoring (conda-forge-expert) or station personas.
+  authoring (conda-forge-expert). Do not use to author station personas; the
+  persona (bmad-agent-warden) consults this skill.
 ---
 
 # pyforge-warden

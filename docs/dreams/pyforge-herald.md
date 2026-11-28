@@ -1027,6 +1027,22 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   1.5.2 to 1.6.0, inside Starlight's ranges (`^1.5.2`, `^1.3.0`), with nothing else in the lock moving.
   **Constraints:** no test changes; the site builds and checks as before. No flag (a chore). Owner
   `spec-pyforge-herald`.
+- **2026-11-28 (herald's glossary names the audit's vocabulary) — Found:** the 2026-11-28 sample accepted S15:
+  herald's glossary lacks M3, design twin, dev overlay and token stream, and nothing maps the HER-M-*/HER-D-* ids to
+  the 2026-11-01 audit research file. **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on
+  the EGM sample of the same day,
+  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  herald:** this entry decomposes as Epic 65, one chore story (65.1); no capability text moves. **Constraints:** no
+  flag (fixes and chores). Owner `spec-pyforge-herald`.
+- **2026-11-28 (herald's skill citations are checked at their lines) — Found:** the EGM sample's S59 fix (PR #2453)
+  made the warden, steward, mason and scribe skill tests check each provenance export name at its source line and each
+  `[AST:…]` anchor on a `def` or `class`; the stricter test found 48 stale citations in the steward skill. Herald's
+  skill test still checks only that a line is in range, so its skill may carry the same drift unseen. **Ruled**
+  (operator, 2026-11-28: "Yes, one PR", on rebuilding the doctor, herald and marshal skills with the stricter citation
+  test). **For herald:** this entry decomposes as one chore story: the skill test gets the stricter check, and the
+  skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
+  **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
+  rebuild. No flag (a chore). Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 

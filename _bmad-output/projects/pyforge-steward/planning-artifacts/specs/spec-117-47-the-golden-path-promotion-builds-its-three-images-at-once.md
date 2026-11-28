@@ -1,9 +1,9 @@
 ---
-title: '117.46: The golden-path promotion builds its three images at once'
+title: '117.47: The golden-path promotion builds its three images at once'
 type: 'chore'
 created: '2026-11-28'
 status: 'done'
-story: 117-46-the-golden-path-promotion-builds-its-three-images-at-once
+story: 117-47-the-golden-path-promotion-builds-its-three-images-at-once
 spec: spec-pyforge-steward
 difficulty: 'easy'
 review_loop_iteration: 0
@@ -26,7 +26,7 @@ deferred: []
 
 **Approach:** start the three builds at once, each writing its own log, then wait for each. Print every log in its own group, and exit non-zero if any build failed. The images are built from the same Containerfiles, under the same names, exactly as before, so their IDs and the record are unchanged; BuildKit runs concurrent builds side by side.
 
-Ledger key: `117-46-the-golden-path-promotion-builds-its-three-images-at-once`.
+Ledger key: `117-47-the-golden-path-promotion-builds-its-three-images-at-once`.
 
 ### Living CAP citations
 

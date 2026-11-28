@@ -8379,7 +8379,23 @@ So that docker stops spending minutes compressing layers no registry will receiv
 **And** podman's legs, the golden-path promotion's builds (whose image IDs it records and may push) and `build-platform-image` are unchanged
 **Status:** done
 
-### Story 117.45: The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass
+### Story 117.45: Scribe's live half runs on every team-memory edit
+
+As the owner of the team-memory index test,
+I want scribe's live half to run whenever any file under `.claude/memory/` changes,
+So that a capture that writes only a record and a hub line is still judged in CI.
+
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); spec-pyforge-scribe:CAP-36; no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix: a lane that a changed input should fire did not)
+**Surface:** `.github/workflows/pyforge-station-tests.yml` (the `changes` step's `scribe_live_paths`), `docs/reference/github-workflows.md` (regenerated if it moves)
+**Spec:** `planning-artifacts/specs/spec-117-45-scribe-s-live-half-runs-on-every-team-memory-edit.md`
+**Given** scribe's live paths list `.claude/memory/MEMORY.md` and `.claude/memory/feedback`, and since scribe Story 37.3 a capture writes a record and a hub line and never `MEMORY.md`
+**When** the two entries become the one directory `.claude/memory`
+**Then** a change to any record, hub or `MEMORY.md` fires scribe's live half
+**And** no other job's paths move, and `test_station_tests_trigger_map.py` passes
+**Status:** done
+
+### Story 117.46: The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass
 
 As the operator waiting for `main` to go green after a merge,
 I want the golden-path promotion to build and scan while the `container` smokes run, not after them,
@@ -8388,23 +8404,23 @@ So that a push to `main` stops waiting 320 s before the promotion starts.
 **Type:** chore • **Effort:** S • **Deps:** 117.44 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/platform-ci.yml` (`golden-path-promotion` loses `needs: container` and uploads a candidate; new `golden-path-gate`), `docs/governance/ci-surfaces.yaml` (the gate's row; `container`'s transitive dependent), `docs/reference/github-workflows.md` and the authored docs that cite the workflow (re-verified)
-**Spec:** `planning-artifacts/specs/spec-117-45-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass.md`
+**Spec:** `planning-artifacts/specs/spec-117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass.md`
 **Given** `golden-path-promotion` needs `container`, so on the push of `b6572a4655` it started at +320 s and ended the 713 s run, though it builds its own images and only its record should wait for the smokes
 **When** it runs beside `container`, honours `PAUSE_PLATFORM_CONTAINER_BUILDS` itself, and uploads its record as `golden-path-promotion-candidate`, and a new `golden-path-gate` job (needs `container` and `golden-path-promotion`) downloads it and uploads it as `golden-path-promotion`
 **Then** the deploy's artifact still exists only on a run whose smokes passed, and the promotion's builds overlap the smokes
 **And** `ci_surface_gates.py --check` exits 0, the registry carries the gate's row, and every test of the promotion job still passes
 **Status:** done
 
-### Story 117.46: The golden-path promotion builds its three images at once
+### Story 117.47: The golden-path promotion builds its three images at once
 
 As the operator waiting for `main` to go green after a merge,
 I want the promotion's three docker builds to run side by side,
 So that its 283 to 359 s of serial builds take about as long as the longest one.
 
-**Type:** chore • **Effort:** S • **Deps:** 117.45 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Type:** chore • **Effort:** S • **Deps:** 117.46 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `.github/workflows/platform-ci.yml` (`golden-path-promotion`'s build step)
-**Spec:** `planning-artifacts/specs/spec-117-46-the-golden-path-promotion-builds-its-three-images-at-once.md`
+**Spec:** `planning-artifacts/specs/spec-117-47-the-golden-path-promotion-builds-its-three-images-at-once.md`
 **Given** the step builds the platform, DB-GPT sidecar and MCP-host images one after another, 283 s and 359 s on the last two pushes
 **When** it starts the three `docker build`s at once, waits for each, prints each build's log, and fails if any failed
 **Then** the images, their names and their IDs are built exactly as before, and the step ends when the longest build ends
@@ -10507,6 +10523,53 @@ So that the platform runs one pixi, in CI, in the containers and inside its envi
 ## Currency reconciliation — 2026-11-26 (CAP-185)
 
 *Chain-currency cascade (arch -> epics), CAP-185 minted.* 2026-11-26: Epic 144 and Story 144.1 are minted under `spec-pyforge-steward` CAP-185 (FR-59); no AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 144 and this section.
+
+
+## Epic 150: The sample's skill findings reach steward's skill (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 150.1: Steward's skill test checks each citation's line, and its description welcomes the persona
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S59, S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-steward/**`, `src/shared/packages/pyforge-steward/tests/**`
+**Spec:** `planning-artifacts/specs/spec-150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona.md`
+**Given** the skill test checks only that a provenance line is in range, and the description reads as telling the persona not to use the skill
+**When** the test checks the export name at its line and the description says the persona consults the skill
+**Then** steward's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** done
+
+## Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28: "nic is available on conda-forge now", then "Do this task here".
+**Amended 2026-11-28:** after review round 1, on the operator's ruling "Widen to all platforms" (the feedstock published linux-aarch64, osx-arm64 and win-arm64 builds the same day), `nic` moves from the linux-64 target table into the feature's own dependencies, and `recipes/nebari-infrastructure-core` is re-mirrored to the feedstock.
+**HARD boundaries:**
+- `nebari-infrastructure-core` sits in `[feature.pyforge-steward.dependencies]`, so every platform the feature solves carries it; no lock record other than its own moves, and the workspace channel list stays while other dependencies need SelfExplainML.
+- No flag (chore).
+
+### Story 151.1: nic comes from conda-forge
+
+As the operator of the estate,
+I want `nic` to resolve from conda-forge, where its feedstock now publishes it,
+So that the estate takes it from the channel every other conda-forge package comes from, at the version that channel serves.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-176 (realized; its nic-source text moves through a memlog decision); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `pixi.toml`, `pixi.lock`, `environment.yaml` (regenerated), `docs/governance/pin-policy.yaml` (the `nebari-infrastructure-core` channel row retires), `docs/reference/library-llms-full.md`, `docs/how-to/host-nebari.md`, `docs/tutorials/onboard-a-machine.md` and `docs/governance/machine-readiness.yaml` (the nkp profile's stated reason), `docs/dreams/pyforge-unifying-strategy.md` (the measured environment matrix), `recipes/nebari-infrastructure-core/recipe.yaml` and `conda-forge.yml` (re-mirrored to the feedstock), `.claude/skills/conda-forge-expert/**` (the closing retro)
+**Spec:** `planning-artifacts/specs/spec-151-1-nic-comes-from-conda-forge.md`
+**Given** `pixi.toml` takes `nebari-infrastructure-core` from the SelfExplainML channel at `>=0.14.0`, and the lock holds SelfExplainML 0.14.0 in four environments
+**When** the pin drops the channel, raises the floor to `>=0.18.0` and moves into the feature's own dependencies, and the lock is re-solved with the pinned pixi
+**Then** the four environments lock conda-forge's 0.18.0 on linux-64, the environments that also solve osx-arm64 and win-64 lock it there, and no other record moves
+**And** `pixi run -e pyforge-steward nic version` prints 0.18.0 or later, and `pin-policy-check` stays green with the channel row gone
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

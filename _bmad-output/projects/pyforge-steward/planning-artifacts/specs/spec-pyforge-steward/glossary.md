@@ -13,7 +13,7 @@ Hetzner, with the data-science pack*.
 ## Hosted Nebari (CAP-176..CAP-178)
 
 - **NKP** — the Nebari Kubernetes Platform: the cluster `nic` brings up plus the components its ArgoCD installs; the Dream's NKP section, *The Dream* and *What is real*.
-- **NIC, `nic`** — `nebari-dev/nebari-infrastructure-core` (the successor to nebari-classic) and its CLI; the Dream's NKP section, *What is real*; the package is `recipes/nebari-infrastructure-core/` and its channel row is in `docs/governance/pin-policy.yaml`.
+- **NIC, `nic`** — `nebari-dev/nebari-infrastructure-core` (the successor to nebari-classic) and its CLI; the Dream's NKP section, *What is real*; the package is `nebari-infrastructure-core`, which the estate takes from conda-forge (`conda-forge/nebari-infrastructure-core-feedstock`, Story 151.1); `recipes/nebari-infrastructure-core/` is its local mirror.
 - **ArgoCD** — the GitOps controller `nic` installs on the cluster; upstream's component there, not steward's reconciler (`SPEC.md` § Non-goals, the 2026-10-31 clarification).
 - **Keycloak** — the identity provider ArgoCD installs (`keycloakx`, realm `nebari`); on kind it is reached by split-horizon OIDC, `docs/how-to/host-nebari.md` § *Commands* (the Keycloak-on-kind paragraph).
 - **nebi-pack** — the Helm chart `nebari-nebi-pack` (the nebi server, PostgreSQL, Keycloak SSO), installed first in namespace `nebi`; version and values in `src/platform/deploy/nic/my-nebari-local.yaml`.

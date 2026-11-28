@@ -12257,7 +12257,6 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/git-pkgs-0.21.0-h1fb1ff7_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/nebari-infrastructure-core-0.14.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/opengrep-1.30.2-he562398_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
@@ -12431,6 +12430,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/msgpack-python-1.2.2-py314h5383ef5_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/msgspec-0.21.1-py314h89acca1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/nebari-infrastructure-core-0.18.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nh3-0.3.7-py310h300b7de_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nlohmann_json-3.12.0-h54a6638_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h5bd7f29_0.conda
@@ -13443,6 +13443,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/msgpack-python-1.2.2-py314hb1acb19_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/msgspec-0.21.1-py314h61c6340_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nebari-infrastructure-core-0.18.0-h2ef8fd1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nh3-0.3.7-py310h3639a8a_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nlohmann_json-3.12.0-h784d473_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nodejs-24.22.3-h2ac5512_0.conda
@@ -14050,6 +14051,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/mkl-2026.1.0-hac47afa_235.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgpack-python-1.2.2-py314hf309875_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgspec-0.21.1-py314h5a2d7ad_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/nebari-infrastructure-core-0.18.0-h11686cb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nh3-0.3.7-py310ha413424_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nlohmann_json-3.12.0-h5112557_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
@@ -14681,7 +14683,6 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/git-pkgs-0.21.0-h1fb1ff7_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/nebari-infrastructure-core-0.14.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/opengrep-1.30.2-he562398_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
@@ -14884,6 +14885,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/msgspec-0.21.1-py314h89acca1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/mypy-2.4.0-py314hfe1a184_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/nebari-infrastructure-core-0.18.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nh3-0.3.7-py310h300b7de_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nlohmann_json-3.12.0-h54a6638_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h5bd7f29_0.conda
@@ -16005,6 +16007,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/msgspec-0.21.1-py314h61c6340_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/mypy-2.4.0-py314hd98292b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nebari-infrastructure-core-0.18.0-h2ef8fd1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nh3-0.3.7-py310h3639a8a_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nlohmann_json-3.12.0-h784d473_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nodejs-24.22.3-h2ac5512_0.conda
@@ -16767,6 +16770,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgpack-python-1.2.2-py314hf309875_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgspec-0.21.1-py314h5a2d7ad_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/mypy-2.4.0-py314hc5dbbe4_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/nebari-infrastructure-core-0.18.0-h11686cb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nh3-0.3.7-py310ha413424_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nlohmann_json-3.12.0-h5112557_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
@@ -16906,7 +16910,6 @@ environments:
     packages:
       linux-64:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/git-pkgs-0.21.0-h1fb1ff7_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/nebari-infrastructure-core-0.14.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/opengrep-1.30.2-he562398_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
@@ -17110,6 +17113,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/msgspec-0.21.1-py314h89acca1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/mypy-2.4.0-py314hfe1a184_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/nebari-infrastructure-core-0.18.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nh3-0.3.7-py310h300b7de_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nlohmann_json-3.12.0-h54a6638_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h5bd7f29_0.conda
@@ -20758,7 +20762,6 @@ environments:
     - url: https://conda.anaconda.org/SelfExplainML/
     packages:
       linux-64:
-      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/nebari-infrastructure-core-0.14.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-eval-quality-4.3.0-h98f672e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
@@ -20809,6 +20812,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/mmh3-5.3.1-py314hc75f4c6_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/msgpack-python-1.2.2-py314h5383ef5_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ncurses-6.6-hdb14827_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/nebari-infrastructure-core-0.18.0-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/nodejs-24.22.3-h92b65de_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/openssl-3.6.4-h781a0a9_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pcre2-10.47-h8b3dc9c_1.conda
@@ -20995,6 +20999,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/mmh3-5.3.1-py314ha630e2e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/msgpack-python-1.2.2-py314hb1acb19_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nebari-infrastructure-core-0.18.0-h2ef8fd1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nodejs-24.22.3-h11431d1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.4-h55eecbc_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pcre2-10.47-he63d830_1.conda
@@ -21103,6 +21108,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-hfd05255_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/mmh3-5.3.1-py314h13fbf68_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/msgpack-python-1.2.2-py314hf309875_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/nebari-infrastructure-core-0.18.0-h11686cb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/nodejs-24.22.3-h80d1838_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py314h88ed4fb_3.conda
@@ -24485,12 +24491,6 @@ packages:
   license: MIT
   size: 48114883
   timestamp: 1789340529872
-- conda: https://conda.anaconda.org/SelfExplainML/linux-64/nebari-infrastructure-core-0.14.0-hfc2019e_0.conda
-  sha256: 97958025253ab818cd0baaf342cdf03ea51a3b32f177479e18682e5758d0691c
-  md5: 72171e472801b9fe9af9578dbf07fc25
-  license: Apache-2.0
-  size: 32832765
-  timestamp: 1788777816418
 - conda: https://conda.anaconda.org/SelfExplainML/linux-64/opengrep-1.30.2-he562398_0.conda
   sha256: 814fad4bcf8c64a2a71460b1580f69d560a637c222c1902722df3e45c7bc99cc
   md5: 8948c2f84eb6962c7115851a9da750c2
@@ -30938,6 +30938,15 @@ packages:
     - ncurses >=6.6,<7.0a0
   size: 911196
   timestamp: 1786355078102
+- conda: https://conda.anaconda.org/conda-forge/linux-64/nebari-infrastructure-core-0.18.0-hfc2019e_0.conda
+  sha256: b681fb72547ac18a1e97a0dbe7ffbad4690ad93e33b0f5fac63f60f98c703320
+  md5: de99d5d6a337771d66f91b839535a8ec
+  license: Apache-2.0
+  license_family: APACHE
+  purls: []
+  run_exports: {}
+  size: 33711204
+  timestamp: 1795617602355
 - conda: https://conda.anaconda.org/conda-forge/linux-64/nebi-cli-0.15-hfc2019e_0.conda
   sha256: 453c3c11d2f3a68f65733ec7eb76ba72ff062bdeef0ee66d6fab6b70dc3da473
   md5: e42d18f3faaf5bb4d4d186cc3eaab156
@@ -59719,6 +59728,16 @@ packages:
     - ncurses >=6.6,<7.0a0
   size: 804298
   timestamp: 1786355189145
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/nebari-infrastructure-core-0.18.0-h2ef8fd1_1.conda
+  sha256: 3204d0b05151396b0997b18b1114e14377d36d56f983f35fecbf192d8d73e2c4
+  md5: 8631fb64a267aaaa766190975d0f6c60
+  depends:
+  - __osx >=13.0
+  license: Apache-2.0
+  purls: []
+  run_exports: {}
+  size: 30486186
+  timestamp: 1795886153680
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/nebi-cli-0.14-h89545e0_0.conda
   sha256: 0578daeb654c612e36795d869a78cebd6df029735dc3e894398f4c4650a4386e
   md5: 33ab21201fe1de00654b5a0665ce33f4
@@ -67720,6 +67739,14 @@ packages:
   run_exports: {}
   size: 11096141
   timestamp: 1790965616614
+- conda: https://conda.anaconda.org/conda-forge/win-64/nebari-infrastructure-core-0.18.0-h11686cb_1.conda
+  sha256: 5487700c4278b031c868255f19c8031bc7846baefbe3ec5937390a2635f040b3
+  md5: ded511fba9a94c0d090a6d8c932fc4be
+  license: Apache-2.0
+  purls: []
+  run_exports: {}
+  size: 31697054
+  timestamp: 1795886131146
 - conda: https://conda.anaconda.org/conda-forge/win-64/nebi-cli-0.15-h11686cb_0.conda
   sha256: 4f218339ef0c42ece9d2d2c82a56dfde00fa3d260bebdd6cf0a79a3fe2aee17e
   md5: 1825c0d2e4bf6dd59a158d817daeb28b

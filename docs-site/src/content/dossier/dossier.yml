@@ -1311,7 +1311,7 @@ sections:
     text: State
   - type: prose
     body:
-    - 'Team memory is tracked: one file per entry under `.claude/memory/<type>/`, and one line in `MEMORY.md`. The
+    - 'Team memory is tracked: one file per entry under `.claude/memory/<type>/`, one line in the hub that lists it, and one line per hub in `MEMORY.md`. The
       compiled graph is derived and ignored by git. Where the graph is stored is chosen by `PYFORGE_GRAPHSTORE_OWNER`:
       a flat JSON file by default (owner `scribe`), PostgreSQL with pgvector (owner `steward`), or Atlas''s DuckDB
       file (owner `atlas`). A superseded record is marked ended, never deleted.'

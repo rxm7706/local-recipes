@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: f763ada2542a8f52
-story_count: 565
+source_fingerprint: 938f2eed3dc016b1
+story_count: 568
 test_file_count: 176
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 565
-- **Epics parsed:** 149
+- **Stories parsed:** 568
+- **Epics parsed:** 151
 - **Test files inventoried:** 176 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f763ada2542a8f52`
+- **Source fingerprint:** `938f2eed3dc016b1`
 
 ## Risk Assessment
 
@@ -170,6 +170,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 147: CAP-183 and CAP-185 read shipped (spec-pyforge-steward CAP-183, CAP-185)
 - Epic 148: The estate's Python and pixi are declared once and used everywhere (spec-pyforge-steward CAP-153)
 - Epic 149: The platform runs one pixi, one Python and one nodejs (spec-pyforge-steward CAP-153)
+- Epic 150: The sample's skill findings reach steward's skill (no capability text moves)
+- Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
 
 ### Low-risk epics
 
@@ -837,8 +839,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.42 | The kedro catalog check runs once, on atlas's shorter live shard | none observed |
 | 117.43 | Platform CI's test job restores the warden environment from the pixi cache | none observed |
 | 117.44 | The docker builds whose images are never pushed keep their layers uncompressed | none observed |
-| 117.45 | The golden-path promotion runs beside the container smokes, and a gate publis... | none observed |
-| 117.46 | The golden-path promotion builds its three images at once | none observed |
+| 117.45 | Scribe's live half runs on every team-memory edit | none observed |
+| 117.46 | The golden-path promotion runs beside the container smokes, and a gate publis... | none observed |
+| 117.47 | The golden-path promotion builds its three images at once | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |
@@ -936,6 +939,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 149.1 | The station packages build on the declared Python, and the lock holds no other | none observed |
 | 149.2 | nodejs is declared once, and every environment that carries it locks that ver... | none observed |
 | 149.3 | Every environment that carries pixi locks the requires-pixi version | none observed |
+| 150.1 | Steward's skill test checks each citation's line, and its description welcome... | none observed |
+| 151.1 | nic comes from conda-forge | none observed |
 
 ## Quality Gates
 

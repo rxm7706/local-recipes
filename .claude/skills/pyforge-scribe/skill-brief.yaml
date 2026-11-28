@@ -1,5 +1,5 @@
 name: pyforge-scribe
-version: 0.1.2
+version: 0.1.3
 target_version: 0.1.0
 source_type: source
 source_repo: src/shared/packages/pyforge-scribe
@@ -56,6 +56,18 @@ scope:
     generated text cites canopy:FR-13, canopy:FR-11,
     spec-pyforge-unifying-strategy:CAP-15 and
     spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
+    Updated 2026-11-28 (scribe Story 38.1; DW-scribe-37-3-1, EGM sample S45 and
+    S47, after scribe Stories 37.3 and 37.4).
+    Carry: capture appends each record's index line under `## Entries` in a hub
+    under .claude/memory/hubs/ (--hub, default the type's own hub) and never
+    writes MEMORY.md; --description is refused blank or past 120 characters;
+    scribe and pyforge scribe are one command tree through pyforge-core's
+    dispatcher (contract.md); catalog bmad-estate reads only the .claude/skills/
+    directories git lists, and --write leaves identical bytes untouched.
+    Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
+    the description says "Do not use to author station personas; the persona
+    (bmad-agent-scribe) consults this skill", never "Do not use for station
+    personas": the persona loads this skill.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

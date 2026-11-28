@@ -869,14 +869,15 @@ HTTP & APIs:
   own transitive pin. Check which env you are in before assuming which one resolves.
 - **gql** (>=4.0.0) — GraphQL client (v4+ drops the websockets dep).
 
-Kubernetes hosting (steward, linux-64 only):
-- **nebari-infrastructure-core** (>=0.14.0) — `nic` CLI: Nebari's infrastructure core
+Kubernetes hosting (steward):
+- **nebari-infrastructure-core** (>=0.18.0) — `nic` CLI: Nebari's infrastructure core
   (validate / up / kubeconfig / outputs / down against a kind or cloud cluster). Declared in
-  `[feature.pyforge-steward.target.linux-64.dependencies]` ONLY, from the estate
-  `SelfExplainML` channel (steward Story 118.1, `spec-pyforge-steward` CAP-176: `pyforge steward
-  deploy nic` wraps it with a keys-backed `.env`). Latest-up, no hold (operator ruling
-  2026-11-01); the floor rises once 0.17.0 publishes beside `recipes/nebari-infrastructure-core`.
-  Never import it; drive it through the steward verb.
+  `[feature.pyforge-steward.dependencies]`, from conda-forge, on every platform the feature solves
+  (`nebari-infrastructure-core-feedstock` publishes linux-64, linux-aarch64, osx-64, osx-arm64, win-64
+  and win-arm64; steward Story 118.1, `spec-pyforge-steward` CAP-176: `pyforge steward deploy nic`
+  wraps it with a keys-backed `.env`; Story 151.1 moved it off the SelfExplainML channel and out of
+  the linux-64 target table). The kind bring-up itself is proven only on Linux (`docs/how-to/host-nebari.md`).
+  Latest-up, no hold (operator ruling 2026-11-01). Never import it; drive it through the steward verb.
 
 ---
 

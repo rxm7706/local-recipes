@@ -6,7 +6,8 @@ description: >
   the station MCP surface. Invoke via `pyforge atlas …` (canopy:FR-13) — do not
   import pyforge.atlas internals. Do not use for conda-forge recipe
   authoring (conda-forge-expert) or the legacy orchestrator skill
-  (cf-atlas-legacy). Do not use for station personas (bmad-agent-atlas).
+  (cf-atlas-legacy). Do not use to author station personas; the persona
+  (bmad-agent-atlas) consults this skill.
 ---
 
 # pyforge-atlas

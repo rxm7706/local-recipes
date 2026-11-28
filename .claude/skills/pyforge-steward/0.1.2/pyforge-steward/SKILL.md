@@ -6,7 +6,8 @@ description: >
   steward duties, pyforge steward grammar, or working in
   src/shared/packages/pyforge-steward/. Do not import pyforge.steward
   internals; the CLI is the public contract. Do not use for conda-forge
-  recipe authoring (conda-forge-expert) or station personas.
+  recipe authoring (conda-forge-expert). Do not use to author station
+  personas; the persona (bmad-agent-steward) consults this skill.
 ---
 
 # pyforge-steward

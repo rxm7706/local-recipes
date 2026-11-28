@@ -97,7 +97,7 @@ the commit and, for each of the three chart images (`images.platform`,
 (Story 134.1). The job runs beside the `container` smokes and uploads the
 record as `golden-path-promotion-candidate`; the `golden-path-gate` job
 uploads it as the `golden-path-promotion` artifact that `platform-deploy`
-downloads, and only once both `container` legs pass (steward Story 117.45).
+downloads, and only once both `container` legs pass (steward Story 117.46).
 The record's two keys:
 
 - `image_id` is the engine's local image ID. It is always recorded. It names

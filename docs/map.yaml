@@ -279,8 +279,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-11-28T07:02:19-06:00'
-      tree: 0c691b9f4b22ff1fbe176f5261bda667c60fd11c-dirty
+      derived_at: '2026-11-28T07:33:27-06:00'
+      tree: e5a0849d1417ccd7249d739ce79cc749d14e97a5-dirty
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -314,8 +314,8 @@ pages:
     sources:
       - .claude/skills
     stamp:
-      derived_at: '2026-11-26T11:17:19-06:00'
-      tree: 4c72fc94de16c164a787a908b2f868075042f12a-dirty
+      derived_at: '2026-11-28T10:44:06-06:00'
+      tree: c41c199d2b3886bf05e2a1ad7b556dc6d74585d2-dirty
   - path: reference/station-cheat-sheet.md
     quadrant: reference
     owner: fleet
@@ -325,8 +325,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-11-26T11:53:51-06:00'
-      tree: 3ff167b249f683e5c1aae5273721b8f8f2019c6b-dirty
+      derived_at: '2026-11-28T07:54:31-06:00'
+      tree: 69cd1c59b726aa7b6856842c98e788e39e8c5f8f-dirty
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet

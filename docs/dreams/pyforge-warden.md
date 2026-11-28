@@ -354,6 +354,20 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
   `requires-pixi` by `test_pixi_range_floor_matches_workspace.py`; with the floor at 0.85.0 the range moves to
   `>=0.85.0,<0.86` (Story 34.1), still closing before the next untested minor. This entry binds `spec-pyforge-warden`
   CAP-12 (realized, no text change). No flag. Owner `spec-pyforge-warden`.
+- **2026-11-28 (the sample's accepted warden findings are fixed) — Found:** the 2026-11-28 sample accepted six warden
+  findings: the fleet path clones other repositories and runs a solver on their manifests with no stated trust
+  boundary, git gets the whole environment and no hook, submodule or LFS limit, and the solver inherits every
+  credential (S56, medium); one expiry setting is measured as two clocks (S58); a repository that vanishes or is
+  renamed lingers in the inventory and is scanned every run (S54); Epic 16's preamble says it closes when Story 16.5
+  lands (S55); the skill test checks only that a provenance line is in range (S59); the skill's description reads as
+  telling the persona not to use it (S60). **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single
+  pr", on the EGM sample of the same day,
+  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  warden:** this entry binds `spec-pyforge-warden` CAP-29 (amended: the trust boundary and the two clocks) and CAP-26
+  (realized, no text change), and decomposes as Epic 35: 35.1 the fleet clone and solver run inside a stated trust
+  boundary (S56, S58); 35.2 a vanished or renamed repository goes inactive (S54); 35.3 the epics, skill test and skill
+  description say what is true (S55, S59, S60). **Constraints:** no flag (fixes and chores). Owner
+  `spec-pyforge-warden`.
 
 ## 2026-10-26 — A web face for the compliance factory — upload a manifest, watch warden and atlas analyze it (folded from compliance-factory-web-face)
 

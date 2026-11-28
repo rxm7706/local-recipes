@@ -11,7 +11,7 @@ inputDocuments:
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/briefs/brief-pyforge-scribe-2026-07-25/brief.md
   - archive/docs/specs/claude-team-memory.md
 mode: headless-express — no interactive elicitation; epic/story structure drafted directly from the PRD's Wave 1/Wave 2 split and the architecture spine's module breakdown
-updated: "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): arch->epics validation after the Spec amendment and the spine re-stamp of the same day; Epic 35 and Story 35.1 minted, no other epic or story moved. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): arch->epics validation after the spine re-stamp of the same day; Epic 4's two canopy requirement cites read canopy:FR-45 (and Story 31.3's own Given and Then name them that way); inputDocuments re-points the legacy spec to archive/docs/specs/claude-team-memory.md; the Requirements Inventory line D follows FR-14 (five command groups); no story, AC, Status line or ledger key moved. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover-readiness mint): Epics 31 to 33 minted under spec-pyforge-scribe (CAP-33 and CAP-34 minted, CAP-34 retired, CAP-35 minted; CAP-1, CAP-4, CAP-27, CAP-28 and CAP-31 amended), nine stories: 31.1 to 31.4, 32.1 to 32.3, 33.1 and 33.2, each with a tracked spec, all backlog except 31.2 and 31.4, which are blocked (forward dependency: their Deps name Epics 32 and 33; unblocked only with operator confirmation); every Deps field in the S-<epic>.<num> grammar forward-dependency-check reads (the mint fix pass also rewrote the older Deps of 4.1, 20.1, 21.2 and 29.2 into it, cross-station ones as trailing `<station>:S-<E>.<S>` context; no status of theirs moved); keys epic-31, epic-32 and epic-33 (backlog) with their epic-<n>-retrospective keys (optional) through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved; Story 31.3 re-stamps the chain. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (arch -> epics); no CAP, FR or AD is minted. Prior "2026-11-01"   # AMENDED 2026-11-01 (EGM fleet audit, marshal Story 113.7): Stories 19.4, 22.2, 23.2 and 25.2 minted (fixes, no CAP, no flag; in-PR: 19.4, 22.2, 23.2, 25.2; backlog: none) under spec-pyforge-scribe CAP-28, CAP-31, CAP-27/CAP-29/CAP-30 and CAP-32, each into the epic it fixes (operator ruling 2026-10-04: a fix story joins its done epic; the epic-19, epic-22, epic-23 and epic-25 roll-ups follow the sync); the "One story." intros of Epics 22, 23 and 25 carry a dated append; append-only notes on Story 19.3 (its Surface line corrected for the flag inventory, EGM audit SCR-D-C5); keys through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved. RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): arch->epics validation after the spine re-stamp of the same day; the four fix stories are done and build inside the spine's boundaries; no story, AC or ledger key moved. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-27"   # AMENDED 2026-10-27 (absorbed Spec folders to the archive home): Epic 30 / Story 30.1 minted in-progress under spec-one-chain-per-station:CAP-11 (chore; no CAP, no FR, no flag): the station's 16 absorbed Spec folders move to archive/<original path>; keys 30-1, epic-30 (in-progress) and epic-30-retrospective (optional) through the Tier-3 feed and sprint-ledger-sync. Prior "2026-10-26"   # AMENDED 2026-10-26 (one archive home): Epic 28 / Story 28.1 minted done under spec-one-chain-per-station:CAP-11 (chore; no CAP, no FR, no flag): the station's 16 archived satellite Dreams left docs/dreams/ for archive/docs/dreams/, their bodies verbatim in the station Dream; keys 28-1, epic-28 (done) and epic-28-retrospective (optional) through the Tier-3 feed and sprint-ledger-sync. Prior "2026-10-26"   # AMENDED 2026-10-26 (CAP-7 retrofit): Epic 29 / Stories 29.1–29.2 minted; keys through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved. Prior "2026-10-26"   # AMENDED 2026-10-26 (every requirement derives from a capability): Epic 27 / Story 27.1 minted (chore under spec-pyforge-scribe CAP-27 and CAP-29, spec-one-chain-per-station CAP-5 as amended; no CAP, no flag): AGENTS.md items 6 and 7 carry the requirement-arrow and multi-station-PR bullets, the block the CHAIN-STANDARD pointer and the shared-Postgres pitfall, the notes file the incident, team memory two captures; keys 27-1 (in-progress), epic-27 (in-progress) and epic-27-retrospective (optional) added; no other epic or story moved. Prior "2026-10-15"   # RE-STAMPED 2026-10-15: arch->epics cascade after the 2026-10-15 spine re-stamp (a stale surface glob re-pointed); no story, AC or ledger key moved. See § Currency reconciliation — 2026-10-15. Prior: AMENDED 2026-10-03 (Phase 4+5 landing): Story 26.1's four follow-up-review rows withdrawn by operator ruling (they run as review batches); it closes 5 rows. Prior: RE-STAMPED 2026-10-03 (Phase 4+5): Epic 26 / Story 26.1 minted (fix, no CAP): nine of scribe's 14 open medium and low deferrals, operator rulings of 2026-10-03. Prior: RE-STAMPED 2026-09-29: Epic 24 minted (24.1–24.3, spec-pyforge-scribe CAP-32) from the station Dream entry of 2026-09-29. Prior 2026-09-28:  chain-currency cascade (arch -> epics) after the 2026-09-28 spine re-stamp; no story change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (arch -> epics); Epic 21 minted (21.1, spec-python-foundry-cutover fnd:CAP-15). Prior 2026-09-20
+updated: "2026-11-28"   # AMENDED 2026-11-28 (latest): Epic 38 / Story 38.1 minted in-progress (a chore under CAP-1 and CAP-32, realized with no text change; no flag); keys 38-1, epic-38 and epic-38-retrospective (optional) through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved. Earlier   # AMENDED 2026-11-28 (later): Story 37.4 added to Epic 37 (a fix under CAP-1 as amended again; no flag); key 37-4 through the Tier-3 feed and sprint-ledger-sync; epic-37 reopens to in-progress; no other epic or story moved. Earlier   # RE-STAMPED 2026-11-28 (two-tier team memory, operator rulings 2026-11-28): Epic 37 / Stories 37.1 (chore), 37.2 (feature, flag-exempt detector-or-gate) and 37.3 (fix) minted in-progress under spec-pyforge-scribe CAP-36 (minted) and CAP-1 (amended), FR-55; arch->epics validation after the spine re-stamp of the same day (no AD moves); keys 37-1, 37-2, 37-3, epic-37 (in-progress) and epic-37-retrospective (optional) through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): arch->epics validation after the Spec amendment and the spine re-stamp of the same day; Epic 35 and Story 35.1 minted, no other epic or story moved. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): arch->epics validation after the spine re-stamp of the same day; Epic 4's two canopy requirement cites read canopy:FR-45 (and Story 31.3's own Given and Then name them that way); inputDocuments re-points the legacy spec to archive/docs/specs/claude-team-memory.md; the Requirements Inventory line D follows FR-14 (five command groups); no story, AC, Status line or ledger key moved. See § Currency reconciliation — 2026-11-11 (cutover readiness). Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover-readiness mint): Epics 31 to 33 minted under spec-pyforge-scribe (CAP-33 and CAP-34 minted, CAP-34 retired, CAP-35 minted; CAP-1, CAP-4, CAP-27, CAP-28 and CAP-31 amended), nine stories: 31.1 to 31.4, 32.1 to 32.3, 33.1 and 33.2, each with a tracked spec, all backlog except 31.2 and 31.4, which are blocked (forward dependency: their Deps name Epics 32 and 33; unblocked only with operator confirmation); every Deps field in the S-<epic>.<num> grammar forward-dependency-check reads (the mint fix pass also rewrote the older Deps of 4.1, 20.1, 21.2 and 29.2 into it, cross-station ones as trailing `<station>:S-<E>.<S>` context; no status of theirs moved); keys epic-31, epic-32 and epic-33 (backlog) with their epic-<n>-retrospective keys (optional) through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved; Story 31.3 re-stamps the chain. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (arch -> epics); no CAP, FR or AD is minted. Prior "2026-11-01"   # AMENDED 2026-11-01 (EGM fleet audit, marshal Story 113.7): Stories 19.4, 22.2, 23.2 and 25.2 minted (fixes, no CAP, no flag; in-PR: 19.4, 22.2, 23.2, 25.2; backlog: none) under spec-pyforge-scribe CAP-28, CAP-31, CAP-27/CAP-29/CAP-30 and CAP-32, each into the epic it fixes (operator ruling 2026-10-04: a fix story joins its done epic; the epic-19, epic-22, epic-23 and epic-25 roll-ups follow the sync); the "One story." intros of Epics 22, 23 and 25 carry a dated append; append-only notes on Story 19.3 (its Surface line corrected for the flag inventory, EGM audit SCR-D-C5); keys through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved. RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): arch->epics validation after the spine re-stamp of the same day; the four fix stories are done and build inside the spine's boundaries; no story, AC or ledger key moved. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-27"   # AMENDED 2026-10-27 (absorbed Spec folders to the archive home): Epic 30 / Story 30.1 minted in-progress under spec-one-chain-per-station:CAP-11 (chore; no CAP, no FR, no flag): the station's 16 absorbed Spec folders move to archive/<original path>; keys 30-1, epic-30 (in-progress) and epic-30-retrospective (optional) through the Tier-3 feed and sprint-ledger-sync. Prior "2026-10-26"   # AMENDED 2026-10-26 (one archive home): Epic 28 / Story 28.1 minted done under spec-one-chain-per-station:CAP-11 (chore; no CAP, no FR, no flag): the station's 16 archived satellite Dreams left docs/dreams/ for archive/docs/dreams/, their bodies verbatim in the station Dream; keys 28-1, epic-28 (done) and epic-28-retrospective (optional) through the Tier-3 feed and sprint-ledger-sync. Prior "2026-10-26"   # AMENDED 2026-10-26 (CAP-7 retrofit): Epic 29 / Stories 29.1–29.2 minted; keys through the Tier-3 feed and sprint-ledger-sync; no other epic or story moved. Prior "2026-10-26"   # AMENDED 2026-10-26 (every requirement derives from a capability): Epic 27 / Story 27.1 minted (chore under spec-pyforge-scribe CAP-27 and CAP-29, spec-one-chain-per-station CAP-5 as amended; no CAP, no flag): AGENTS.md items 6 and 7 carry the requirement-arrow and multi-station-PR bullets, the block the CHAIN-STANDARD pointer and the shared-Postgres pitfall, the notes file the incident, team memory two captures; keys 27-1 (in-progress), epic-27 (in-progress) and epic-27-retrospective (optional) added; no other epic or story moved. Prior "2026-10-15"   # RE-STAMPED 2026-10-15: arch->epics cascade after the 2026-10-15 spine re-stamp (a stale surface glob re-pointed); no story, AC or ledger key moved. See § Currency reconciliation — 2026-10-15. Prior: AMENDED 2026-10-03 (Phase 4+5 landing): Story 26.1's four follow-up-review rows withdrawn by operator ruling (they run as review batches); it closes 5 rows. Prior: RE-STAMPED 2026-10-03 (Phase 4+5): Epic 26 / Story 26.1 minted (fix, no CAP): nine of scribe's 14 open medium and low deferrals, operator rulings of 2026-10-03. Prior: RE-STAMPED 2026-09-29: Epic 24 minted (24.1–24.3, spec-pyforge-scribe CAP-32) from the station Dream entry of 2026-09-29. Prior 2026-09-28:  chain-currency cascade (arch -> epics) after the 2026-09-28 spine re-stamp; no story change. Prior 2026-09-25   # RE-STAMPED 2026-09-25: chain-currency cascade (arch -> epics); Epic 21 minted (21.1, spec-python-foundry-cutover fnd:CAP-15). Prior 2026-09-20
 currency_review: "Reviewed 2026-09-17 (one-chain scribe fold) — INV-A window cites spec-pyforge-scribe CAP-1..26; epic numbers unchanged. No blocked keys flipped."
 # The single canonical story source for this station: every `### Story` heading
 # here maps 1:1 to a sprint-status-ledger.yaml story key. Exactly one per station (marshal:AD-72).
@@ -894,7 +894,7 @@ Minted 2026-09-29 from the station Dream's entry of the same date (research pass
 `_bmad-output/projects/pyforge-steward/planning-artifacts/research/technical-bmad-suite-lifecycle-agent-knowledge-surface-research-2026-09-12.md`).
 A new epic because Epic 23 carries CAP-27 and Epic 22 CAP-31. Three stories, in order. **HARD
 boundaries:** the catalog is generated, never hand-edited; it reads steward's adoption register and
-never restates or re-decides a wiring verdict (AD-2); no `pyforge.<station>` internals are imported
+never restates or re-decides a wiring verdict (suite:AD-2); no `pyforge.<station>` internals are imported
 to read a constant; `AGENTS.md`'s `bmad:context` block changes only through `bmad-project-context`;
 the library catalog and `llms-full-check` are untouched.
 
@@ -1461,3 +1461,123 @@ So that scribe's numbers are declared beside the fleet's others, and a reader is
 **Then** the test fails when the set of codes scribe's `typer.Exit` calls carry differs from the `scribe` domain, or one carries a code that is not a literal
 **And** no exit number changes and no code path moves
 **Status:** done
+
+## Epic 37: Every session loads the hubs, not every record (spec-pyforge-scribe CAP-36, CAP-1)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 ("Two-tier hub index", "Archive them", "Stop writing them", "One PR, two stories", then "Start build"). The imported `.claude/memory/MEMORY.md` had reached 171 lines and about 36 KB for 147 records, its third rise toward the 200-line test in seven weeks, because each landing captured a trap episode and a landing receipt. The index becomes two-tier: `MEMORY.md` lists hubs, each hub lists its records. Three stories, not the two the ruling named, because the index test is a gate (`spec-feature-flag-governance` Q2) and the capture path follows CAP-1; marshal Story 128.1 carries the landing heal for hub files.
+**HARD boundaries:**
+- Nothing is deleted: a record leaves the live tree only by `git mv` to `archive/.claude/memory/<type>/` (CHAIN-STANDARD § 11).
+- Every record a live surface cites keeps its path (a dated record that cites one, a memlog, a done story spec or a research file, is not rewritten; `archive/<original path>` resolves it): the records `AGENTS.md` names, `reference/fleet-landing-pass-liveness.md` (a CFE meta-test, `scripts/fleet_picture.py`, marshal `status.py`, three how-tos), `reference/bmad-loop-escalation-and-landing-traps.md` (a docs-currency source) and the ruling mason's spec-42-1 lists.
+- An operator ask recorded only in a record that moves is folded into the operator inbox record first.
+- `scribe recall` and `scribe graph compile` read the same record files; no flag.
+
+### Story 37.1: Team memory moves into hubs, and what a check or a doc already holds is archived
+
+As a session starting in this repository,
+I want the imported team-memory index to list a few hubs that each say when to read them,
+So that every session stops paying for 147 records it will not use, and a lesson is found by its topic.
+
+**Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** FR-55 (CAP-36); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a chore: checked-in records are moved and indexed; no runtime branch)
+**Surface:** `.claude/memory/MEMORY.md`, `.claude/memory/README.md`, `.claude/memory/hubs/*.md`, `.claude/memory/feedback/*.md`, `.claude/memory/project/*.md`, `.claude/memory/reference/*.md`, `archive/.claude/memory/**`, `AGENTS.md`, `CLAUDE.md`, `docs/reference/agent-memory-lifecycle.md`, `docs/how-to/station-cli-operations.md`, `docs-site/src/content/dossier/dossier.yml` (the team-memory sentence), `_bmad-output/projects/pyforge-scribe/planning-artifacts/research/team-memory-read-2026-11-28.md`
+**Spec:** `planning-artifacts/specs/spec-37-1-team-memory-moves-into-hubs.md`
+**Given** 147 records indexed one line each in `MEMORY.md`, 29 of them trap episodes and 35 landing receipts, with 87 rules a check or a doc already holds, 6 items false on main and 5 contradicting another
+**When** the read of 2026-11-28 is applied
+**Then** `MEMORY.md` lists only hubs under its three type headings, each hub line saying when to read it, and every live record is linked from exactly one hub
+**And** each trap episode and each landing receipt is archived with `git mv`, the episode's reusable rules becoming one record each, duplicates merged
+**And** a record whose rule a check enforces or a governed document states is archived unless a live surface cites it; the false items are corrected and each contradiction is settled against the code
+**And** every operator ask recorded only in a record that moves is in the operator inbox record first (the read found five, its review three more), and `README.md`, `AGENTS.md` and `CLAUDE.md` describe the two tiers and the measure (tokens every session pays, not a truncation)
+**Status:** done
+
+### Story 37.2: The index test holds the two-tier shape
+
+As the owner of team memory,
+I want a test that fails when the imported index lists anything but hubs, grows past its budget, or indexes a landing receipt,
+So that the index cannot drift back to one line per record.
+
+**Type:** feature • **Effort:** S • **Deps:** S-37.1 • **FR/AD:** FR-55 (CAP-36); no AD moves
+**Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2: a meta-test that judges; a gated gate reports a silent green)
+**Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`
+**Spec:** `planning-artifacts/specs/spec-37-2-the-index-test-holds-the-two-tier-shape.md`
+**Given** a test that requires `MEMORY.md` to link every record and to stay under 200 lines, on the stated ground that Claude Code truncates an import past 200 lines
+**When** the test is rewritten for the two tiers
+**Then** it exits 1 naming the file for each case CAP-36's success lists, each planted in a fixture tree beside its clean twin, and exits 0 on the live tree
+**And** its stated ground is the tokens every session pays and Claude Code's 200-line warning, not a truncation
+**Status:** done
+
+### Story 37.3: `scribe capture` files each record's line under a hub
+
+As an agent closing a session,
+I want `scribe capture` to append my record's line to the hub it belongs to,
+So that capturing never grows the imported index.
+
+**Type:** fix • **Effort:** M • **Deps:** S-37.1 • **FR/AD:** CAP-1 (amended 2026-11-28); FR-1; AD-1, AD-2, AD-3 hold as written
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix: after Story 37.1 a capture that appends to `MEMORY.md` breaks CAP-1 as amended and CAP-36's test)
+**Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_recall.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py` (docstring), `src/shared/packages/pyforge-scribe/README.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md` (DW-scribe-37-3-1)
+**Spec:** `planning-artifacts/specs/spec-37-3-scribe-capture-files-each-record-s-line-under-a-hub.md`
+**Given** `scribe capture` appends every record's line under a type heading of `MEMORY.md`
+**When** capture and promotion are changed to write under a hub
+**Then** a capture writes the record and exactly one line under the `## Entries` heading of its type's hub, or of the hub `--hub` names, and never writes `MEMORY.md`
+**And** an unknown `--hub` exits 2, names the hubs that exist and writes nothing; `--promote` files each promoted line under its type's hub; `contract.md` lists `--hub`
+**Status:** done
+
+### Story 37.4: `scribe capture --description` states the rule in the hub line
+
+As an agent capturing a rule,
+I want to name the one-line description the hub shows,
+So that the hub line states the rule instead of the first 120 characters of my text cut off mid-sentence.
+
+**Type:** fix • **Effort:** S • **Deps:** S-37.3 • **FR/AD:** CAP-1 (amended again 2026-11-28); FR-1; AD-7 holds as written
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix: a hub line that does not state its rule defeats CAP-36's index)
+**Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md`, `AGENTS.md`, `.claude/memory/README.md`, `.claude/memory/MEMORY.md` (its preamble), `docs/reference/agent-memory-lifecycle.md`, `docs/how-to/station-cli-operations.md`
+**Spec:** `planning-artifacts/specs/spec-37-4-scribe-capture-description-states-the-rule-in-the-hub-line.md`
+**Given** `scribe capture` derives a record's description from the first 120 characters of `--text`, cut off with "…"
+**When** `--description <text>` is given
+**Then** the frontmatter description and the hub line carry exactly that text, whitespace collapsed
+**And** a blank description or one longer than 120 characters exits 2, says why and writes nothing; `--description` is exclusive with `--promote` and `--transcripts`; a capture without it keeps the derived description
+**Status:** done
+
+## Epic 38: The compiled skill describes the hub write path (spec-pyforge-scribe CAP-1, CAP-32)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 ("run skf-update-skill on pyforge-scribe", "as a single pr"). Closes DW-scribe-37-3-1 and the EGM sample's S45 and S47.
+**HARD boundaries:**
+- The preserved [MANUAL] blocks survive; every pin of the versioned skill path moves with it. No flag (a chore).
+
+### Story 38.1: The scribe station skill is rebuilt with skf-update-skill
+
+As an agent reading the scribe station skill,
+I want it to describe capture's hub write path, `--hub` and `--description`, the dispatcher alias and the catalog's real scope,
+So that the skill does not send me to write `MEMORY.md` or misread what the catalog lists.
+
+**Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe CAP-1 and CAP-32 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-scribe/**`, the files that pin the skill's versioned path (`.github/workflows/pyforge-station-tests.yml`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/marshal-policy.toml`), the SKF block of `AGENTS.md`, `.claude/skills/.export-manifest.json`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py` (its docstring said the catalog reads every skill directory), `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md` (DW-scribe-37-3-1)
+**Spec:** `planning-artifacts/specs/spec-38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill.md`
+**Given** the compiled skill says capture writes an index line on `MEMORY.md`, lists neither `--hub` nor `--description`, never names `pyforge scribe` as the same tree, and says the catalog lists every `.claude/skills/*/SKILL.md`
+**When** the skill is rebuilt with `skf-update-skill` from the module copy and exported
+**Then** it describes the hub write path, both flags, the dispatcher alias and the catalog's git-listed, not-ignored scope, against the live `--help` and the source
+**And** scribe's package, live-tree and meta suites pass, and DW-scribe-37-3-1 reads resolved
+**Status:** done
+
+## Epic 39: The sample's remaining scribe findings are fixed (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 39.1: Scribe's epics cite the steward AD they mean, and its skill test and description are corrected
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S42, S59, S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `_bmad-output/projects/pyforge-scribe/planning-artifacts/epics.md`, `.claude/skills/pyforge-scribe/**`, `src/shared/packages/pyforge-scribe/tests/**`
+**Spec:** `planning-artifacts/specs/spec-39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-test-and-description-are-corrected.md`
+**Given** Epic 24's boundary cites a bare AD-2 that means steward's `suite:AD-2`, the skill test checks only that a provenance line is in range, and the description reads as telling the persona not to use the skill
+**When** the citation is qualified, the test checks each export name at its line, and the description says the persona consults the skill
+**Then** scribe's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** done
+

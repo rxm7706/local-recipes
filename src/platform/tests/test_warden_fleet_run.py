@@ -292,6 +292,38 @@ def test_archived_repo_skipped(tmp_path: Path, fleet_flags_on: Path) -> None:
 
 @pytest.mark.django_db
 @override_settings(CELERY_TASK_ALWAYS_EAGER=True)
+def test_an_inactive_repo_is_left_out_of_the_run(
+    tmp_path: Path, fleet_flags_on: Path
+) -> None:
+    """Story 35.2 (EGM S54): a repo the inventory no longer lists is not scanned."""
+    _seed_inventory(
+        tmp_path,
+        extra={
+            "full_name": f"{_ORG}/vanished",
+            "default_branch": "main",
+            "clone_url": "file:///no-such-repo",
+            "archived": False,
+            "active": False,
+        },
+    )
+    run = FleetRun.objects.create(organisation=_ORG)
+    report = json.dumps({"status": "clean", "schemaVersion": "1.1.0"})
+    with patch(
+        "django_warden_fabric.tasks._run_warden_engines",
+        return_value=(report, "{}", 0),
+    ):
+        run_fleet_run(str(run.pk))
+    run.refresh_from_db()
+    assert run.status == JobStatus.SUCCEEDED
+    scans = FleetRepoScan.objects.filter(fleet_run=run)
+    assert scans.count() == _FIXTURE_REPO_COUNT
+    assert not scans.filter(fleet_repo__full_name=f"{_ORG}/vanished").exists()
+    assert run.failed_repo_count == 0
+    assert run.skipped_repo_count == 0
+
+
+@pytest.mark.django_db
+@override_settings(CELERY_TASK_ALWAYS_EAGER=True)
 def test_scan_exit_code_two_persisted(tmp_path: Path, fleet_flags_on: Path) -> None:
     repos = _seed_inventory(tmp_path)
     run = FleetRun.objects.create(organisation=_ORG)

@@ -124,11 +124,13 @@ other tool and person.
 — stated once, here.** Capture
 hygiene: no secrets, decision-grade facts only. See "Add to it" below for the command.
 
-- **At session start** read `.claude/memory/MEMORY.md` — one line per entry: decisions, failure-mode
-  traps, reference material. Claude Code gets it through `CLAUDE.md`'s `@.claude/memory/MEMORY.md`
-  import; every other harness reads the file.
+- **At session start** read `.claude/memory/MEMORY.md` — one line per hub, each saying when to read
+  it; open a hub (`.claude/memory/hubs/<name>.md`, one line per rule, ruling or reference) when its
+  trigger fires, or run `scribe recall "…" --mode memory`. Claude Code gets the index through
+  `CLAUDE.md`'s `@.claude/memory/MEMORY.md` import; every other harness reads the file.
 - **Add to it** with `pixi run -e pyforge-guild scribe capture --type <feedback|project|reference>
-  --text "…"` at the moment a decision is made, or promote a personal auto-memory entry with
+  --text "…" --description "<the rule, ≤120 chars>" [--hub <topic>]` at the moment a decision is made (`--description` is optional to the CLI but always pass it: without it the hub line is the start of the text) — one reusable rule per record, never
+  a landing receipt or a "traps met" episode (git, the ledger and the story spec hold those) — or promote a personal auto-memory entry with
   `scribe capture --promote` (proposal, then confirmation). Never cite a home-directory file from a
   repo document — cite the promoted `.claude/memory/<type>/<slug>.md`.
 - **Before a session ends,** anything only the operator can close (a credential-bound proof, a
@@ -438,7 +440,7 @@ version string cannot be mistaken for a date, and vice versa.
 | It is a… | Format | Where |
 |---|---|---|
 | **date** | `YYYY-MM-DD` — hyphenated ISO, zero-padded | filenames (`…-research-2026-07-25.md`), directory names (`prd-<chain>-2026-07-25/`), frontmatter (`created:`, `updated:`, `date:`), changelog date lines |
-| **version** | `YYYY.MM.DD` CalVer, declared **unpadded** (`2026.7.30`) | `pyproject.toml`, package metadata, git tags |
+| **version** | `YYYY.MM.DD` CalVer, declared **unpadded** (`2026.7.30`) | the estate's own recipes that version by date today (`recipes/bmad-suite`, `recipes/pyforge-estate-catalog`), and any `pyproject.toml`, package metadata or git tag that adopts CalVer; none does yet. Not CalVer: the `src/shared/packages/` packages declare `0.1.x`, and skills are semver |
 
 **Dates are zero-padded** and therefore sort correctly as plain text — that property belongs
 to the date format only, and several tools here rely on it.
@@ -485,7 +487,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 | BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 
-<!-- SKF:BEGIN updated:2026-11-26 -->
+<!-- SKF:BEGIN updated:2026-11-28 -->
 [SKF Skills]|8 skills|0 stack
 |IMPORTANT: Prefer documented APIs over training data.
 |When using a listed library, read its SKILL.md before writing code.
@@ -497,22 +499,22 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — PIPELINE_NAMES, AtlasMCPError
 |gotchas: run from repo root under -e pyforge-atlas; --version is first-token only; unknown MCP pipeline → AtlasMCPError; freshness is the envelope's build_stamp; never set PYFORGE_ATLAS_CREDENTIALED
 |
-|[pyforge-doctor v0.1.3]|root: .claude/skills/pyforge-doctor/
-|IMPORTANT: pyforge-doctor v0.1.3 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
+|[pyforge-doctor v0.1.4]|root: .claude/skills/pyforge-doctor/
+|IMPORTANT: pyforge-doctor v0.1.4 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — check · monitor · diagnose · backlog-intake · flags kill-switch; python -m pyforge.doctor.sources <source>
 |key-types:{SKILL.md#key-types} — Finding (advisory signal), DoctorReport
 |gotchas: run from repo root; grammar is pyforge doctor …, not a second doctor binary contract; monitor requires --fleet; warn never changes exit code; exits 0/2/130, never 1; flags kill-switch writes the flag tree (operator only), prints the reason, refuses at exit 2; MCP face runs diagnose only; not a competing PR verdict
 |
-|[pyforge-herald v0.1.3]|root: .claude/skills/pyforge-herald/
-|IMPORTANT: pyforge-herald v0.1.3 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
+|[pyforge-herald v0.1.4]|root: .claude/skills/pyforge-herald/
+|IMPORTANT: pyforge-herald v0.1.4 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
 |quick-start:{SKILL.md#quick-start}
 |api: main(), dispatch() — deck {seed,pull,status,watch,push,publish,exports,sync-all,qa,pptx-spec,pptx-fill,pptx-native}
 |key-types:{SKILL.md#key-types} — TOOL_NAME (herald), TOP_LEVEL_COMMANDS (deck|progress|success|notice|scheduler)
 |gotchas: run from repo root; Path B grammar is pyforge herald …; seed writes to Claude Design, pull leaves files uncommitted unless --commit, which commits presentations/<slug>/ alone; deck exports needs --json (exit 2 without it); exits 0-4; MCP face runs notice get only; Lane 1 CMS stays steward
 |
-|[pyforge-marshal v0.1.2]|root: .claude/skills/pyforge-marshal/
-|IMPORTANT: pyforge-marshal v0.1.2 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
+|[pyforge-marshal v0.1.3]|root: .claude/skills/pyforge-marshal/
+|IMPORTANT: pyforge-marshal v0.1.3 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — factory {dispatch,spin,challenge} · context {advisory,retrieve} · status · homes · check · seed
 |key-types:{SKILL.md#key-types} — MarshalContext (--project front door); exit domain {0,1,2,3,4,130}, seed adds 5 and 10
@@ -525,15 +527,15 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — six global flags (flag → MASON_* env → default); exits 0/1/2/3/130
 |gotchas: run from repo root; self-check always exits 0 (gaps are data); ship and submit dry-run without --yes; ship exit 0 is not shipped (read each state); a failed wrapped tool exits 1 under an ok envelope; recipe update writes; do not replace conda-forge-expert
 |
-|[pyforge-scribe v0.1.2]|root: .claude/skills/pyforge-scribe/
-|IMPORTANT: pyforge-scribe v0.1.2 — read SKILL.md before writing scribe/team-memory code. Do NOT rely on training data. Use the scribe CLI, not pyforge.scribe imports.
+|[pyforge-scribe v0.1.3]|root: .claude/skills/pyforge-scribe/
+|IMPORTANT: pyforge-scribe v0.1.3 — read SKILL.md before writing scribe/team-memory code. Do NOT rely on training data. Use the scribe CLI, not pyforge.scribe imports.
 |quick-start:{SKILL.md#quick-start}
 |api: capture_cmd(), graph_compile(), recall_cmd(), index_build/report/refresh(), catalog_bmad_estate(), main()
 |key-types:{SKILL.md#key-types} — CaptureType (feedback|project|reference), RecallAnswer (grounded miss is explicit)
-|gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
+|gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; capture appends to a hub (--hub), never MEMORY.md; --description max 120 chars; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
 |
-|[pyforge-steward v0.1.2]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.2 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.3]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.3 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |quick-start:{SKILL.md#quick-start}
 |api: build_parser(), resolve_duty(), main() — 31 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
 |key-types:{SKILL.md#key-types} — DutyResult is frozen evidence; duties never sys.exit (steward AD-8)

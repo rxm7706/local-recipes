@@ -26,6 +26,7 @@ from pyforge.core.hooks import PluginError
 
 from pyforge.scribe import __version__
 from pyforge.scribe import catalog as estate_catalog
+from pyforge.scribe.capture import _DESCRIPTION_MAX_LEN
 from pyforge.scribe.capture import capture as capture_write
 from pyforge.scribe.compile import (
     CompileInProgressError,
@@ -131,6 +132,16 @@ def capture_cmd(
             "(Story 3.1)."
         ),
     ),
+    hub: str | None = typer.Option(
+        None,
+        "--hub",
+        help="Hub under .claude/memory/hubs/ that lists the record (default: the type's own hub).",
+    ),
+    description: str | None = typer.Option(
+        None,
+        "--description",
+        help=f"The rule the hub line states, at most {_DESCRIPTION_MAX_LEN} characters (default: the start of --text).",
+    ),
     source: Path | None = typer.Option(
         None,
         "--source",
@@ -140,7 +151,8 @@ def capture_cmd(
         ),
     ),
 ) -> None:
-    """Append a new record directly into `.claude/memory/<type>/` (AD-1), or
+    """Append a new record directly into `.claude/memory/<type>/` (AD-1), its index line
+    under a hub (`--hub`, default the type's own), or
     with `--promote`, scan user-local auto-memory and propose promotions, or
     with `--transcripts`, scan raw session transcripts and propose captures."""
     if promote and transcripts:
@@ -148,15 +160,15 @@ def capture_cmd(
         raise typer.Exit(code=2)
 
     if transcripts:
-        if capture_type is not None or text is not None:
-            typer.echo("--transcripts is mutually exclusive with --type/--text", err=True)
+        if capture_type is not None or text is not None or hub is not None or description is not None:
+            typer.echo("--transcripts is mutually exclusive with --type/--text/--hub/--description", err=True)
             raise typer.Exit(code=2)
         _run_transcripts(source)
         return
 
     if promote:
-        if capture_type is not None or text is not None:
-            typer.echo("--promote is mutually exclusive with --type/--text", err=True)
+        if capture_type is not None or text is not None or hub is not None or description is not None:
+            typer.echo("--promote is mutually exclusive with --type/--text/--hub/--description", err=True)
             raise typer.Exit(code=2)
         _run_promote(source)
         return
@@ -169,7 +181,16 @@ def capture_cmd(
         raise typer.Exit(code=2)
 
     try:
-        result = capture_write(_MEMORY_ROOT, capture_type, text)
+        if description is not None:
+            description = " ".join(description.split())
+            if not description:
+                raise ValueError("--description must not be blank")
+            if len(description) > _DESCRIPTION_MAX_LEN:
+                raise ValueError(
+                    f"--description is {len(description)} characters; the hub line holds at most "
+                    f"{_DESCRIPTION_MAX_LEN}, and a description is never cut"
+                )
+        result = capture_write(_MEMORY_ROOT, capture_type, text, hub=hub, description=description)
     except (ValueError, TimeoutError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc
@@ -213,7 +234,7 @@ def _run_promote(source: Path | None) -> None:
 def _render_proposal(proposal: PromotionProposal) -> str:
     """Plain-text rendering of a `PromotionProposal` for the confirm prompt:
     every entry's classification + reason, and for `team-relevant` entries,
-    the target path, full rewritten content, and `MEMORY.md` index line."""
+    the target path, full rewritten content, and the line its type's hub gains."""
     lines = [f"Scanned {proposal.source_root}:"]
     counts: dict[str, int] = {}
     for entry in proposal.entries:
@@ -221,7 +242,7 @@ def _render_proposal(proposal: PromotionProposal) -> str:
         lines.append(f"  [{entry.classification}] {entry.source_path.name} -- {entry.reason}")
         if entry.classification == "team-relevant":
             lines.append(f"      -> {entry.target_path}")
-            lines.append(f"      MEMORY.md line: {entry.memory_index_line}")
+            lines.append(f"      hubs/{entry.capture_type}.md line: {entry.memory_index_line}")
             lines.append("      --- rewritten content ---")
             for content_line in (entry.rewritten_text or "").splitlines():
                 lines.append(f"      {content_line}")
@@ -699,7 +720,7 @@ def catalog_bmad_estate(
 ) -> None:
     """Render (or check) the derived BMAD-estate catalog (Story 24.1, CAP-32).
 
-    Reads the installed manifests, every `.claude/skills/*/SKILL.md`, `bmad-help.csv`,
+    Reads the installed manifests, each git-listed skill's `SKILL.md`, `bmad-help.csv`,
     `suite-members.yaml` joined with steward's adoption register, the `bmad-*` pins in
     `pixi.toml`, the marshal harness range and the release-cadence steps — offline, no
     station internals. Without `--write` or `--check` the rendered catalog is printed.

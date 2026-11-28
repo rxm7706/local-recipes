@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-11-26"
-source_sha: "725eb78ee455ee1d0da08f4b060e186445e3b02e"
+updated: "2026-11-28"
+source_sha: "69cd1c59b726aa7b6856842c98e788e39e8c5f8f"
 extract: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -4415,6 +4415,14 @@ capabilities:
     path: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
     mode: rebuild
     state: planned
+  - id: pyforge-scribe:CAP-36
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: The imported team-memory index lists hubs, and no record is a landing receipt
+    path: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-28"
   - id: fcl:CAP-1
     spec: foundry-capability-ledger
     station: pyforge-steward

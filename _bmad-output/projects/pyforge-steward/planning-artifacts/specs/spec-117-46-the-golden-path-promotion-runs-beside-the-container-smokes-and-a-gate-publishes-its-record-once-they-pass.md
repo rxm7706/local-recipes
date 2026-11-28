@@ -1,9 +1,9 @@
 ---
-title: '117.45: The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass'
+title: '117.46: The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass'
 type: 'chore'
 created: '2026-11-28'
 status: 'done'
-story: 117-45-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass
+story: 117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass
 spec: spec-pyforge-steward
 difficulty: 'easy'
 review_loop_iteration: 0
@@ -32,7 +32,7 @@ deferred: []
 - A new `golden-path-gate` job needs `container` and `golden-path-promotion`. It downloads the candidate and uploads it as `golden-path-promotion`, kept 30 days, the name `platform-deploy` reads. It has its own registry row (`trigger: main`), and `container`'s row names it as its transitive dependent.
 - With `PLATFORM_CI_PUSH_REGISTRY` on (off today), the images are pushed before the smokes end. Nothing deploys them without the gated record, and `platform-deploy` refuses a digest the record does not name.
 
-Ledger key: `117-45-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass`.
+Ledger key: `117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass`.
 
 ### Living CAP citations
 

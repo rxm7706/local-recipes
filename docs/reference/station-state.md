@@ -17,7 +17,7 @@ sources:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plugins.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/feeds.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py
-verified: 2026-11-26
+verified: 2026-11-28
 ---
 
 # Where each station keeps state

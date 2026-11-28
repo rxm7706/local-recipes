@@ -1,6 +1,6 @@
 ---
 name: "bmad-skill-customization-mechanics-verified-live-2026-09-10"
-description: "BMAD skill customization mechanics (verified live 2026-09-10 against docs.bmad-method.org/customize/customize-bmad, doc…"
+description: "No BMAD mechanism patches an installed skill's step prose; edit in place under a spec surface and reapply after updates"
 metadata:
   type: reference
 ---

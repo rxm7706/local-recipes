@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: atlas
-source_fingerprint: 13b71d0a969ae3d3
-story_count: 176
+source_fingerprint: 48cc9d861638401e
+story_count: 177
 test_file_count: 190
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-atlas`
-- **Stories parsed:** 176
-- **Epics parsed:** 53
+- **Stories parsed:** 177
+- **Epics parsed:** 54
 - **Test files inventoried:** 190 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `13b71d0a969ae3d3`
+- **Source fingerprint:** `48cc9d861638401e`
 
 ## Risk Assessment
 
@@ -85,6 +85,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 52: The review's atlas defects are reproduced, then fixed (spec-pyforge-atlas CAP-13, CAP-55, CAP-65, CAP-66, CAP-73)
 - Epic 53: Atlas's rows a lapsed blocker held close (spec-pyforge-atlas CAP-43, CAP-54, CAP-55, CAP-73)
 - Epic 54: Atlas's exit codes are held to their declared domain, and its status page reads the tracked ledger (spec-pyforge-steward:CAP-184; spec-pyforge-atlas CAP-69)
+- Epic 55: The sample's skill-description finding reaches atlas (no capability text moves)
 
 ### Low-risk epics
 
@@ -465,6 +466,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 53.2 | The lineage producer is a layout-free identifier | none observed |
 | 53.3 | Atlas's comments cite the test layout and the specs that exist | none observed |
 | 54.1 | Atlas's exit codes are held to their declared domain, and its status page rea... | none observed |
+| 55.1 | Atlas's skill description says the persona consults it | none observed |
 
 ## Quality Gates
 

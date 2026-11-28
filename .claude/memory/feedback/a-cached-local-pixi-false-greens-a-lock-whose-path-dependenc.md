@@ -1,6 +1,6 @@
 ---
 name: "a-cached-local-pixi-false-greens-a-lock-whose-path-dependenc"
-description: "A cached local pixi false-greens a lock whose path-dependency run-dependency string drifted: 'pixi lock --dry-run --che…"
+description: "After editing a path package's dependencies, prove the lock with pixi install --locked in a clean git clone --shared"
 metadata:
   type: feedback
 ---

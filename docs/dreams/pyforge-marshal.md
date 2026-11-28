@@ -14032,6 +14032,53 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   story: a story's token matches whole `_`-separated parts of the stem, the same rule the bounded regex held,
   without compiling a pattern. **Constraints:** every station's generated document stays byte-identical; no test
   is weakened. No flag (a chore). Owner `spec-pyforge-testing-charter`.
+- **2026-11-28 (a landing unions appended team-memory hub lines) — Found:** scribe's Dream entry of the same date
+  splits the team-memory index in two: `.claude/memory/MEMORY.md` lists hubs, and each hub under
+  `.claude/memory/hubs/` lists its records, so `scribe capture` now appends its line to a hub. The landing heal knows
+  `MEMORY.md` as a mechanical conflict path (Story 83.11) and no hub file, so two landings that each capture under
+  the same hub would be refused and fixed by hand, as `MEMORY.md` conflicts were before 2026-10-03. **Ruled**
+  (operator, 2026-11-28: "Two-tier hub index", "One PR", "Start build"). **For marshal:** this entry binds
+  `spec-pyforge-marshal` CAP-283 (realized, no text change) and decomposes as Epic 128, one story: a hub file joins
+  the heal's mechanical set and is unioned exactly as `MEMORY.md` is, base lines first, then main's appended lines,
+  then the branch's. **Constraints:** an edit, a removal or a reordering in a hub still escalates; no other path
+  joins the set. No flag (a fix). Owner `spec-pyforge-marshal`.
+- **2026-11-28 (the untriaged audit findings are sampled, and the legacy twins reviewed) — Found and ruled:** the
+  operator inbox's item (14) asked whether to sample 60 of the 918 medium and low findings the 2026-11-05 EGM audit left
+  untriaged, and item (12) asked for the row-by-row review of the 27 legacy twin tags that exist only locally before
+  they are pushed through the content gate. **Ruled** (operator, 2026-11-28: "Run the 60 sample"; "Confirm: no gate"
+  for STW-D-F1; "Prepare, I run them" for the outward acts; "as a single pr"). The sample (60 findings, stratified,
+  checked by six Sonnet agents against `479b25f3a6`) accepts 18, rejects 38 and defers 4; after triage one is medium
+  and the rest low, and none of the 14 low findings is accepted, so a full pass over the remaining 858 would buy
+  mostly low-severity wording fixes. The 29 local-only tags carry no secret shape in the commits they would publish;
+  27 are manifest rows, and the other 2 are the legacy lightweight tags whose annotated twins are among the 27.
+  **For marshal:** this entry binds `spec-pyforge-marshal` CAP-302 and CAP-287 (both realized, no text change) and
+  decomposes as Epic 129: Story 129.1 records the sample and its recommendation in
+  `research/egm-audit-2026-11-05.md`; Story 129.2 marks the 27 reviewed rows in the legacy promote manifest, so the
+  operator's `--push-reviewed` run pushes them through the content gate. **Constraints:** no finding is fixed here (the
+  18 accepts wait on the operator's ruling, except the two the scribe skill rebuild carries); no tag is pushed by an
+  agent. No flag (chores). Owner `spec-pyforge-marshal`.
+- **2026-11-28 (the sample's accepted marshal findings are fixed) — Found:** the 2026-11-28 sample of the 2026-11-05
+  audit accepted five marshal findings and two against the rules marshal's audit reads: the challenge prompt never
+  maps a persona's Blocker/Major/Nit to high/medium/low (S20); the station skill omits that drift refuses a
+  spin-session model (S25) and what `challenge resolve` records (S29), and its description names verbs the body does
+  not centre on (S30); the glossary never glosses `--harness` (S28); AGENTS.md and CHAIN-STANDARD say versions are
+  CalVer where packages are 0.1.x and skills semver (S26); CHAIN-STANDARD says "never a new file" where it permits
+  record files (S34). **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on the EGM sample
+  of the same day, `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` §
+  Sample). **For marshal:** this entry binds `spec-pyforge-marshal` CAP-298 (amended: the severity map joins the
+  report shape) and `spec-one-chain-per-station` (realized, no text change), and decomposes as Epic 130: 130.1 the
+  prompt carries the map (S20); 130.2 the skill and glossary say what the code does (S25, S28, S29, S30); 130.3 the
+  dates rule and the fold rule say what the repository holds (S26, S34). **Constraints:** no flag (fixes and chores).
+  Owner `spec-pyforge-marshal`.
+- **2026-11-28 (marshal's skill citations are checked at their lines) — Found:** the EGM sample's S59 fix (PR #2453)
+  made the warden, steward, mason and scribe skill tests check each provenance export name at its source line and each
+  `[AST:…]` anchor on a `def` or `class`; the stricter test found 48 stale citations in the steward skill. Marshal's
+  skill test still checks only that a line is in range, so its skill may carry the same drift unseen. **Ruled**
+  (operator, 2026-11-28: "Yes, one PR", on rebuilding the doctor, herald and marshal skills with the stricter citation
+  test). **For marshal:** this entry decomposes as one chore story: the skill test gets the stricter check, and the
+  skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
+  **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
+  rebuild. No flag (a chore). Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 

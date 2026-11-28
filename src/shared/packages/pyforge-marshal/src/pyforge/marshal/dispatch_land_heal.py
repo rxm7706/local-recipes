@@ -20,11 +20,11 @@ from .core.dispatch_landing import (
     DEFERRED_WORK_BASENAME,
     FLAG_REGISTRY_JSON_REL_PATHS,
     SPEC_SURFACE_BASELINE_REL,
-    TEAM_MEMORY_INDEX_REL,
     is_deferred_work_path,
     is_flag_registry_path,
     is_mechanical_conflict_path,
     is_memlog_path,
+    is_team_memory_index_path,
     specs_whose_baseline_entries_differ,
     sprint_ledger_rel_path,
     three_way_ledger_statuses,
@@ -162,7 +162,7 @@ def try_heal_dispatch_land_merge(
         unknown = tuple(sorted({*unknown, *flag_registry_paths}))
     memlog_paths = tuple(sorted(p for p in conflict_paths if is_memlog_path(p)))
     deferred_work_paths = tuple(sorted(p for p in conflict_paths if is_deferred_work_path(p)))
-    team_memory_in_conflict = TEAM_MEMORY_INDEX_REL in conflict_paths
+    team_memory_in_conflict = any(is_team_memory_index_path(p) for p in conflict_paths)
     branch_stamp_specs: frozenset[str] = frozenset()
     if baseline_in_conflict and reconcile_spec_surface is not None:
         try:
@@ -225,7 +225,7 @@ def try_heal_dispatch_land_merge(
             has_ledger=ledger_rel in resolutions,
             has_memlogs=bool(memlog_paths),
             has_deferred_work=bool(deferred_work_paths and any(p in resolutions for p in deferred_work_paths)),
-            has_team_memory=TEAM_MEMORY_INDEX_REL in resolutions,
+            has_team_memory=any(is_team_memory_index_path(p) for p in resolutions),
             has_baseline=SPEC_SURFACE_BASELINE_REL in resolutions,
             has_flag_registry=any(is_flag_registry_path(p) for p in resolutions),
             vcs=vcs,
@@ -282,7 +282,7 @@ def _resolve_mechanical_conflicts(
     sides changed. A memlog is resolved by ``union_memlog_texts``: both sides only appended, or it
     is unresolved -- never merged line by line, so no entry is ever dropped. A deferred-work ledger
     is resolved by ``union_deferred_work_texts``: both sides only appended whole DW entries, or it
-    is unresolved. ``MEMORY.md`` is resolved by ``union_team_memory_index_texts`` (Story 83.11).
+    is unresolved. ``MEMORY.md`` and its hubs are resolved by ``union_team_memory_index_texts`` (Stories 83.11, 128.1).
 
     Story 22.19: each of ``flag_registry_paths`` resolves through its pure function -- the JSON files by
     ``union_flag_registry_json_texts`` over the three texts, the Python registries by
@@ -331,12 +331,12 @@ def _resolve_mechanical_conflicts(
             else:
                 resolutions[rel] = union
 
-        if TEAM_MEMORY_INDEX_REL in conflict_paths:
-            union = union_team_memory_index_texts(*texts(TEAM_MEMORY_INDEX_REL))
+        for rel in sorted(p for p in conflict_paths if is_team_memory_index_path(p)):
+            union = union_team_memory_index_texts(*texts(rel))
             if union is None:
-                unresolved.append(TEAM_MEMORY_INDEX_REL)
+                unresolved.append(rel)
             else:
-                resolutions[TEAM_MEMORY_INDEX_REL] = union
+                resolutions[rel] = union
 
         if SPEC_SURFACE_BASELINE_REL in conflict_paths:
             _base_text, main_text, _branch_text = texts(SPEC_SURFACE_BASELINE_REL)

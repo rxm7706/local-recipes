@@ -3097,6 +3097,52 @@ headings still map to 160 ledger keys. **Content changed:** this section and `up
 header) joined the same day on the operator's ask; 163 Story headings map to 163 ledger keys.
 **Content changed:** Epic 53, this section and `updated:`.
 
+
+## Epic 65: Herald's glossary names the audit's vocabulary (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 65.1: Herald's glossary names M3, the design twin, the dev overlay and the token stream
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S15 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/glossary.md`
+**Spec:** `planning-artifacts/specs/spec-65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream.md`
+**Given** the glossary lacks M3, design twin, dev overlay and token stream, and nothing maps the HER-M-*/HER-D-* ids to the 2026-11-01 audit research file
+**When** pointer lines and the id mapping are added
+**Then** herald's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** done
+
+
+## Epic 66: Herald's skill citations are checked at their lines (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28 ("Yes, one PR"): the stricter skill-citation test of EGM sample finding S59 (PR #2453) reaches herald.
+**HARD boundaries:**
+- No test is weakened; the [MANUAL] blocks and Carry-noted hand edits survive any rebuild. No flag (a chore).
+
+### Story 66.1: Herald's skill citations are checked at their lines
+
+As an agent reading the herald station skill,
+I want its test to check each citation at its line, and the skill rebuilt where it drifted,
+So that a cited line is the line the skill means.
+
+**Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-herald/**`, `src/shared/packages/pyforge-herald/tests/meta/**`, the files that pin the skill's versioned path, `.claude/skills/.export-manifest.json`, the SKF block of `AGENTS.md`, `docs/reference/skills-catalog.md`, `docs/reference/bmad-estate-llms-full.md`
+**Spec:** `planning-artifacts/specs/spec-66-1-herald-s-skill-citations-are-checked-at-their-lines.md`
+**Given** the skill test checks only that a provenance line is in range
+**When** it also checks each export name at its `source_line` and each `[AST:…]` anchor on a `def` or `class`, and the skill is rebuilt with `skf-update-skill` where that check finds drift
+**Then** the stricter test passes on the live skill
+**And** the station's suites, scribe's instruction-surface parity test and `bmad-estate-check` pass
+**Status:** done
+
 ## Currency reconciliation — 2026-11-26 (the dossier states the present)
 
 *Chain-currency cascade (arch -> epics), CAP-64 mint.* 2026-11-26: Epic 55 and Story 55.1 are minted under

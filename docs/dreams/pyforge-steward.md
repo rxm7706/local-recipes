@@ -8846,6 +8846,40 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   golden-path promotion's builds, whose image IDs it records and may push. **Constraints:** every test still runs,
   once; a run that fits keeps today's shard counts; no image that is pushed or recorded changes form. No flag (chore).
   Owner `spec-pyforge-steward`.
+- **2026-11-28 (scribe's live half runs on every team-memory edit) — Found:** the independent review of scribe Epic 37
+  (the two-tier team-memory index, scribe's Dream entry of the same date) found that `pyforge-station-tests.yml`'s
+  `changes` step fires scribe's live half only for `.claude/memory/MEMORY.md` and `.claude/memory/feedback`. A capture
+  now writes a record and a hub line and never `MEMORY.md`, so a project or reference capture, or a hub-only edit,
+  would fire no lane, and the index test (spec-pyforge-scribe:CAP-36) would first run on the next PR that touches a
+  listed path. **Ruled** (operator, 2026-11-28: "One PR", "Start build"; the review's findings are fixed in the same
+  PR). **For steward:** this entry binds `spec-pyforge-steward` CAP-175 (realized, no text change) and decomposes as
+  Story 117.45 under Epic 117: scribe's live paths name the `.claude/memory` directory. **Constraints:** no other job's
+  paths move; the `on.pull_request.paths` globs already cover `.claude/**`. No flag (a fix). Owner
+  `spec-pyforge-steward`.
+- **2026-11-28 (the sample's skill findings reach steward's skill) — Found:** the 2026-11-28 sample accepted two
+  findings whose fix the warden findings name for steward too: the skill test checks only that a provenance line is in
+  range (S59), and the skill's description reads as telling the persona not to use it (S60). **Ruled** (operator,
+  2026-11-28: "accept all 18 and fix them in a single pr", on the EGM sample of the same day,
+  `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample). **For
+  steward:** this entry decomposes as Epic 150, one chore story (150.1); no capability text moves. **Constraints:** no
+  flag (fixes and chores). Owner `spec-pyforge-steward`.
+- **2026-11-28 (nic comes from conda-forge) — Found and ruled:** `nebari-infrastructure-core`, the `nic` CLI that
+  `deploy nic` shells, now has its own feedstock (`conda-forge/nebari-infrastructure-core-feedstock`, created
+  2026-11-25 from the local recipe), and conda-forge serves 0.18.0 for linux-64, osx-64 and win-64, and since
+  2026-11-28 (feedstock PR #1) for linux-aarch64, osx-arm64 and win-arm64 too. The estate still
+  takes it from the SelfExplainML channel at a `>=0.14.0` floor, held there by a channel row in
+  `docs/governance/pin-policy.yaml` whose review condition (0.17.0 published) has passed. No other dependency moves
+  off SelfExplainML, so the workspace channel list stays. **Ruled** (operator, 2026-11-28: "nic is available on
+  conda-forge now", then "Do this task here"; after review round 1, "Widen to all platforms"). **For steward:** this entry binds `spec-pyforge-steward` CAP-176
+  (realized; its intent names the SelfExplainML channel, the `>=0.14.0` floor and the pin-policy channel row,
+  so a memlog decision records the new source and the next `bmad-spec` render carries it) and decomposes as Epic 151,
+  one chore story (151.1): `pixi.toml` takes `nic` from conda-forge at `>=0.18.0` in the `pyforge-steward` feature's
+  own dependencies, so every platform the feature solves carries it; the lock moves only `nic` records, the pin-policy
+  row retires, and the docs that name the channel follow. **Constraints:** no lock record other than `nic`'s moves;
+  the nkp readiness profile stays linux-64, because its kind bring-up is proven only on rootless Docker on Linux, not
+  because of where `nic` installs; `recipes/nebari-infrastructure-core` stays the local mirror of the feedstock. No
+  flag (chore).
+  Owner `spec-pyforge-steward`.
 - **2026-11-28 (a push to `main` waits on the golden-path promotion's chain) — Found and ruled:** measured on the push
   of `b6572a4655` (Platform CI run 46146997140, 713 s). `golden-path-promotion` declares `needs: container`, so it
   started at +320 s, when `container (podman)` ended (316 s), and its three docker builds then ran one after another
@@ -8856,9 +8890,9 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   before) on 49 to 56 runner-minutes (127), and the full local preflight's median is 334 s (670 s); a push to `main`
   was 646 s then and 713 s now. **Ruled** (operator, 2026-11-28: "Yes, fix it", on fixing the golden-path chain that
   bounds a push to `main`). **For steward:** this entry binds `spec-pyforge-steward` CAP-175 (realized, no text change)
-  and decomposes as Stories 117.45 and 117.46 on Epic 117: the promotion builds, scans and records beside the
+  and decomposes as Stories 117.46 and 117.47 on Epic 117: the promotion builds, scans and records beside the
   `container` smokes and uploads its record as a candidate, and a `golden-path-gate` job that needs both publishes it
-  as `golden-path-promotion` once the smokes pass (117.45); the promotion builds its three images at once (117.46).
+  as `golden-path-promotion` once the smokes pass (117.46); the promotion builds its three images at once (117.47).
   **Constraints:** the deploy still reads a record only from a run whose `container` smokes passed;
   `PAUSE_PLATFORM_CONTAINER_BUILDS` still stops the promotion's builds; the images, their IDs and the record do not
   change; with `PLATFORM_CI_PUSH_REGISTRY` on (off today), the images are pushed before the smokes end, but nothing

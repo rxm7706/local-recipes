@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: c908ec3bdc77ddd5
-story_count: 559
+source_fingerprint: ed168a0feb19b7ae
+story_count: 566
 test_file_count: 307
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 559
-- **Epics parsed:** 125
+- **Stories parsed:** 566
+- **Epics parsed:** 129
 - **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c908ec3bdc77ddd5`
+- **Source fingerprint:** `ed168a0feb19b7ae`
 
 ## Risk Assessment
 
@@ -146,6 +146,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 125: Marshal's loop-runner plugin is registered under marshal's name (spec-pyforge-unifying-strategy:CAP-18)
 - Epic 126: Three open rows close (spec-pyforge-marshal CAP-13, CAP-305)
 - Epic 127: The TEA generator links stories to tests without a pattern per pair (spec-pyforge-testing-charter:CAP-2)
+- Epic 128: A landing unions appended team-memory hub lines (spec-pyforge-marshal CAP-283)
+- Epic 129: The untriaged audit findings are sampled, and the legacy twins reviewed (spec-pyforge-marshal CAP-302, CAP-287)
+- Epic 130: The sample's accepted marshal findings are fixed (spec-pyforge-marshal CAP-298)
+- Epic 131: Marshal's skill citations are checked at their lines (no capability text moves)
 
 ### Low-risk epics
 
@@ -1037,6 +1041,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 125.1 | Marshal's loop-runner plugin is registered under marshal's name | none observed |
 | 126.1 | Three open rows close: classify is total, the live-path guard holds no dead e... | none observed |
 | 127.1 | The TEA generator links a story to a test file by whole name parts | none observed |
+| 128.1 | The landing heal unions appended team-memory hub lines | none observed |
+| 129.1 | A sample of the 2026-11-05 audit's untriaged findings is triaged and recorded | none observed |
+| 129.2 | The 27 reviewed legacy twins are marked in the promote manifest | none observed |
+| 130.1 | The challenge prompt maps a persona's Blocker, Major and Nit to a severity | none observed |
+| 130.2 | Marshal's skill and glossary say what the challenge and the harness flag do | none observed |
+| 130.3 | The dates rule and the fold rule say what the repository holds | none observed |
+| 131.1 | Marshal's skill citations are checked at their lines | none observed |
 
 ## Quality Gates
 

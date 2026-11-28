@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: 5159a89e2e927a75
-story_count: 207
+source_fingerprint: c07d095c1706a6c1
+story_count: 209
 test_file_count: 132
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 207
-- **Epics parsed:** 70
+- **Stories parsed:** 209
+- **Epics parsed:** 72
 - **Test files inventoried:** 132 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `5159a89e2e927a75`
+- **Source fingerprint:** `c07d095c1706a6c1`
 
 ## Risk Assessment
 
@@ -106,6 +106,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 65: Doctor's verbs take both spellings for JSON (spec-pyforge-steward:CAP-185)
 - Epic 66: The detector run measures the doctor sources beside the script detectors (spec-pyforge-steward:CAP-175)
 - Epic 71: The live writer-lock proof runs on a dispatched branch run (spec-pyforge-doctor CAP-100)
+- Epic 72: The sample's skill-description finding reaches doctor (no capability text moves)
+- Epic 73: Doctor's skill citations are checked at their lines (no capability text moves)
 
 ## Test Inventory
 
@@ -455,6 +457,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 69.1 | The chain-currency sweep scans the fleet once | none observed |
 | 70.1 | The flag scripts read each story spec once and each path without walking its ... | none observed |
 | 71.1 | The live writer-lock proof runs on a dispatched branch run | none observed |
+| 72.1 | Doctor's skill description says the persona consults it | none observed |
+| 73.1 | Doctor's skill citations are checked at their lines | none observed |
 
 ## Quality Gates
 

@@ -108,6 +108,9 @@ def _scaffold_memory(repo_root: Path) -> Path:
     root = repo_root / ".claude" / "memory"
     (root / "feedback").mkdir(parents=True)
     (root / "MEMORY.md").write_text(_MEMORY_MD_STARTER, encoding="utf-8")
+    (root / "hubs").mkdir()
+    for hub in ("feedback", "project", "reference"):
+        (root / "hubs" / f"{hub}.md").write_text(f"# {hub.title()}\n\n## Entries\n", encoding="utf-8")
     return root
 
 

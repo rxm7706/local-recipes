@@ -4,7 +4,7 @@ Renders ``docs/reference/bmad-estate-llms-full.md`` from live in-tree sources so
 that a session reads ONE current picture of the BMAD Method this repo runs on:
 
   installed core / modules   `_bmad/_config/manifest.yaml`, `_bmad/_config/skf-manifest.yaml`
-  skills by family           every `.claude/skills/*/SKILL.md` frontmatter (`name`, `description`)
+  skills by family           `SKILL.md` frontmatter of each skill dir git lists under `.claude/skills/`
   phases and sequence        `_bmad/_config/bmad-help.csv`
   the bmad-suite roster      `recipes/bmad-suite/suite-members.yaml` joined with steward's
                              adoption register (§ 1 members, § 2 skill routing)

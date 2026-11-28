@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 863
+# stories: 870
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -117,8 +117,9 @@ development_status:
   117-42-the-kedro-catalog-check-runs-once-on-atlas-s-shorter-live-shard: done
   117-43-platform-ci-s-test-job-restores-the-warden-environment-from-the-pixi-cache: done
   117-44-the-docker-builds-whose-images-are-never-pushed-keep-their-layers-uncompressed: done
-  117-45-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass: done
-  117-46-the-golden-path-promotion-builds-its-three-images-at-once: done
+  117-45-scribe-s-live-half-runs-on-every-team-memory-edit: done
+  117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass: done
+  117-47-the-golden-path-promotion-builds-its-three-images-at-once: done
   117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget: done
   117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary: done
   117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors: done
@@ -251,6 +252,8 @@ development_status:
   15-2-one-command-advances-a-stale-package-end-to-end: done
   15-3-five-modules-wire-through-the-provisioning-verb: done
   15-4-the-upgrade-gate-spot-checks-one-native-path-per-class: done
+  150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona: done
+  151-1-nic-comes-from-conda-forge: done
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done
@@ -693,6 +696,10 @@ development_status:
   epic-149-retrospective: optional
   epic-15: done
   epic-15-retrospective: optional
+  epic-150: done
+  epic-150-retrospective: optional
+  epic-151: done
+  epic-151-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional
   epic-17: done
