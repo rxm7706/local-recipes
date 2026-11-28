@@ -1467,7 +1467,7 @@ So that scribe's numbers are declared beside the fleet's others, and a reader is
 Minted 2026-11-28 from the station Dream's entry of the same date on the operator's rulings of 2026-11-28 ("Two-tier hub index", "Archive them", "Stop writing them", "One PR, two stories", then "Start build"). The imported `.claude/memory/MEMORY.md` had reached 171 lines and about 36 KB for 147 records, its third rise toward the 200-line test in seven weeks, because each landing captured a trap episode and a landing receipt. The index becomes two-tier: `MEMORY.md` lists hubs, each hub lists its records. Three stories, not the two the ruling named, because the index test is a gate (`spec-feature-flag-governance` Q2) and the capture path follows CAP-1; marshal Story 128.1 carries the landing heal for hub files.
 **HARD boundaries:**
 - Nothing is deleted: a record leaves the live tree only by `git mv` to `archive/.claude/memory/<type>/` (CHAIN-STANDARD § 11).
-- Every record another file cites keeps its path: the records `AGENTS.md` names, `reference/fleet-landing-pass-liveness.md` (a CFE meta-test, `scripts/fleet_picture.py`, marshal `status.py`, three how-tos), `reference/bmad-loop-escalation-and-landing-traps.md` (a docs-currency source) and the ruling mason's spec-42-1 lists.
+- Every record a live surface cites keeps its path (a dated record that cites one, a memlog, a done story spec or a research file, is not rewritten; `archive/<original path>` resolves it): the records `AGENTS.md` names, `reference/fleet-landing-pass-liveness.md` (a CFE meta-test, `scripts/fleet_picture.py`, marshal `status.py`, three how-tos), `reference/bmad-loop-escalation-and-landing-traps.md` (a docs-currency source) and the ruling mason's spec-42-1 lists.
 - An operator ask recorded only in a record that moves is folded into the operator inbox record first.
 - `scribe recall` and `scribe graph compile` read the same record files; no flag.
 
@@ -1479,7 +1479,7 @@ So that every session stops paying for 147 records it will not use, and a lesson
 
 **Type:** chore • **Effort:** L • **Deps:** — • **FR/AD:** FR-55 (CAP-36); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a chore: checked-in records are moved and indexed; no runtime branch)
-**Surface:** `.claude/memory/MEMORY.md`, `.claude/memory/README.md`, `.claude/memory/hubs/*.md`, `.claude/memory/feedback/*.md`, `.claude/memory/project/*.md`, `.claude/memory/reference/*.md`, `archive/.claude/memory/**`, `AGENTS.md`, `CLAUDE.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/research/team-memory-read-2026-11-28.md`
+**Surface:** `.claude/memory/MEMORY.md`, `.claude/memory/README.md`, `.claude/memory/hubs/*.md`, `.claude/memory/feedback/*.md`, `.claude/memory/project/*.md`, `.claude/memory/reference/*.md`, `archive/.claude/memory/**`, `AGENTS.md`, `CLAUDE.md`, `docs/reference/agent-memory-lifecycle.md`, `docs/how-to/station-cli-operations.md`, `docs-site/src/content/dossier/dossier.yml` (the team-memory sentence), `_bmad-output/projects/pyforge-scribe/planning-artifacts/research/team-memory-read-2026-11-28.md`
 **Spec:** `planning-artifacts/specs/spec-37-1-team-memory-moves-into-hubs.md`
 **Given** 147 records indexed one line each in `MEMORY.md`, 29 of them trap episodes and 35 landing receipts, with 87 rules a check or a doc already holds, 6 items false on main and 5 contradicting another
 **When** the read of 2026-11-28 is applied
@@ -1495,7 +1495,7 @@ As the owner of team memory,
 I want a test that fails when the imported index lists anything but hubs, grows past its budget, or indexes a landing receipt,
 So that the index cannot drift back to one line per record.
 
-**Type:** feature • **Effort:** S • **Deps:** 37.1 • **FR/AD:** FR-55 (CAP-36); no AD moves
+**Type:** feature • **Effort:** S • **Deps:** S-37.1 • **FR/AD:** FR-55 (CAP-36); no AD moves
 **Flag:** none — `flag-exempt: detector-or-gate` (`spec-feature-flag-governance` Q2: a meta-test that judges; a gated gate reports a silent green)
 **Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_index.py`
 **Spec:** `planning-artifacts/specs/spec-37-2-the-index-test-holds-the-two-tier-shape.md`
@@ -1511,9 +1511,9 @@ As an agent closing a session,
 I want `scribe capture` to append my record's line to the hub it belongs to,
 So that capturing never grows the imported index.
 
-**Type:** fix • **Effort:** M • **Deps:** 37.1 • **FR/AD:** CAP-1 (amended 2026-11-28); FR-1; AD-1, AD-2, AD-3 hold as written
+**Type:** fix • **Effort:** M • **Deps:** S-37.1 • **FR/AD:** CAP-1 (amended 2026-11-28); FR-1; AD-1, AD-2, AD-3 hold as written
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix: after Story 37.1 a capture that appends to `MEMORY.md` breaks CAP-1 as amended and CAP-36's test)
-**Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md`
+**Surface:** `src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/promote.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_capture.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_promote.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_cli.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_compile.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_recall.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py`, `src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py` (docstring), `src/shared/packages/pyforge-scribe/README.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md` (DW-scribe-37-3-1)
 **Spec:** `planning-artifacts/specs/spec-37-3-scribe-capture-files-each-record-s-line-under-a-hub.md`
 **Given** `scribe capture` appends every record's line under a type heading of `MEMORY.md`
 **When** capture and promotion are changed to write under a hub

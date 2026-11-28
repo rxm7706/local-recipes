@@ -353,7 +353,9 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   rewrites the index test to hold CAP-36; 37.3 makes `scribe capture` and `--promote` write under a hub and corrects
   the truncation claim. Three stories rather than two, because the test is a gate (`spec-feature-flag-governance`
   Q2) and the write path follows CAP-1. Marshal's entry of the same date carries the landing heal for hub files.
-  **Constraints:** nothing is deleted (CHAIN-STANDARD § 11); every record another file cites keeps its path;
+  **Constraints:** nothing is deleted (CHAIN-STANDARD § 11); every record a live surface cites (an instruction
+  file, a test, a script, a docs page, a live Spec's surface list) keeps its path, while a dated record that cites
+  one (a memlog, a done story spec, a research file) is not rewritten and resolves at `archive/<original path>`;
   `scribe recall` and `scribe graph compile` read the same record files; no flag. Owner `spec-pyforge-scribe`.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)

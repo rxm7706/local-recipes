@@ -38,7 +38,7 @@ from pyforge.scribe.models import CAPTURE_TYPES, CaptureRecord, CaptureType
 
 HUBS_DIR = "hubs"
 ENTRIES_HEADING = "## Entries"
-_HUB_NAME = re.compile(r"^[a-z0-9][a-z0-9-]*$")
+_HUB_NAME = re.compile(r"[a-z0-9][a-z0-9-]*")
 
 _SLUG_MAX_LEN = 60
 _DESCRIPTION_MAX_LEN = 120
@@ -192,7 +192,7 @@ def hub_names(memory_root: Path) -> list[str]:
 def _require_hub(memory_root: Path, name: str) -> Path:
     """The hub's path; fail before writing anything if it is unknown or has no `## Entries` heading."""
     path = memory_root / HUBS_DIR / f"{name}.md"
-    if not _HUB_NAME.match(name) or not path.is_file():
+    if not _HUB_NAME.fullmatch(name) or not path.is_file():
         known = ", ".join(hub_names(memory_root)) or "none"
         raise ValueError(f"unknown hub {name!r}; the hubs under {memory_root / HUBS_DIR} are: {known}")
     if ENTRIES_HEADING not in path.read_text(encoding="utf-8").splitlines():
@@ -233,9 +233,15 @@ def _append_hub_line(hub_path: Path, index_line: str) -> None:
             body_end = i
             break
 
-    body = [line for line in lines[heading_idx + 1 : body_end] if line.strip()]
+    # Every existing line stays byte for byte (blank lines that group entries included), so the
+    # landing heal reads the change as an append (marshal Story 128.1); only trailing blanks move.
+    body = lines[heading_idx + 1 : body_end]
+    while body and not body[-1].strip():
+        body.pop()
+    if not body:
+        body = [""]
     body.append(index_line)
 
     tail = [""] + lines[body_end:] if body_end < len(lines) else []
-    new_lines = lines[: heading_idx + 1] + [""] + body + tail
+    new_lines = lines[: heading_idx + 1] + body + tail
     hub_path.write_text("\n".join(new_lines).rstrip("\n") + "\n", encoding="utf-8")

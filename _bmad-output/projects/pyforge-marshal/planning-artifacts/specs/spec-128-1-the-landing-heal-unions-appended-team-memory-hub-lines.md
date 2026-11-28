@@ -67,3 +67,7 @@ Ledger key: `128-1-the-landing-heal-unions-appended-team-memory-hub-lines`. Type
 ## Spec Change Log
 
 - 2026-11-28: minted with Epic 128.
+
+## Review findings (round 1, 2026-11-28)
+
+- None against this story: the predicate and the union were read clean. The review's m1 (scribe capture dropped blank lines inside `## Entries`, which would have made a grouped hub's capture a rewrite this heal escalates) is fixed in scribe Story 37.3.

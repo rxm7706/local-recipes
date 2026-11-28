@@ -16,6 +16,14 @@ surface:
   - archive/.claude/memory/**
   - AGENTS.md
   - CLAUDE.md
+  - docs/reference/agent-memory-lifecycle.md
+  - docs/how-to/station-cli-operations.md
+  - docs/how-to/configure-your-coding-agent.md
+  - docs/how-to/launch-a-cost-saving-interactive-session.md
+  - docs/reference/station-cheat-sheet.md
+  - docs/map.yaml
+  - docs-site/src/content/dossier/dossier.yml
+  - docs/foundry/capability-ledger.yaml
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/research/team-memory-read-2026-11-28.md
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-37-1-team-memory-moves-into-hubs.md
 review_loop_iteration: 0
@@ -59,7 +67,7 @@ writing them").
   written.
 - Archive with `git mv` to `archive/.claude/memory/<type>/`: every trap episode (`feedback/traps-met-*.md`), every
   landing receipt and superseded session close, every ruling whose durable home the manifest names, and every
-  feedback record whose rules a check or a governed document already holds. A record another file cites stays.
+  feedback record whose rules a check or a governed document already holds. A record a live surface cites stays.
 - Write one record per distinct reusable rule that is not already held elsewhere, duplicates merged into one, each
   record naming the archived episodes it came from (`archive/.claude/memory/feedback/<file>.md`, item number).
   Correct the false items; settle each contradiction against the code and say which side held.
@@ -86,7 +94,8 @@ Ledger key: `37-1-team-memory-moves-into-hubs`. Type / Effort / Deps: chore / L 
 
 **Always:**
 - Move with `git mv`; read every record's body before moving it; re-verify a claim before writing it into a record.
-- Keep the path of every record another file cites: the records `AGENTS.md` names,
+- Keep the path of every record a live surface cites (an instruction file, a test, a script, a docs page, a live
+  Spec's surface list): the records `AGENTS.md` names,
   `project/2026-09-29-operator-ruling-a-test-only-cfe-fix-that-was-alre.md`,
   `project/2026-11-06-operator-rulings-on-wiring-the-seven-start-tools.md` (mason spec-42-1's surface),
   `reference/fleet-landing-pass-liveness.md` and `reference/bmad-loop-escalation-and-landing-traps.md`.
@@ -128,3 +137,12 @@ Ledger key: `37-1-team-memory-moves-into-hubs`. Type / Effort / Deps: chore / L 
 ## Spec Change Log
 
 - 2026-11-28: minted with Epic 37.
+- 2026-11-28 (review round 1): the cited-path rule is narrowed to live surfaces (an instruction file, a test, a script, a docs page, a live Spec's surface list); a dated record that cites a moved one is not rewritten and resolves at `archive/<original path>`. Surface gains the pages docs-currency re-verified and the capability-ledger row `pyforge steward cutover plan --append` wrote for CAP-36.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Major, three operator asks lost.** The pixi trampoline upstream report, archiving `OpenTeams-WFT-CDO/auto-recipe` and the Nebari upstream filings lived only in records this story archived. Fixed: re-verified open on 2026-11-28 and added as inbox items (15) to (17).
+- **Major, two new records false on main.** The nodejs pin advice (target-version-check fails any feature but `node` that declares nodejs) and a bare `dispatch_land_finalize` with no arguments. Fixed in place.
+- **Major, the cited-path wording.** 15 moved records are still cited by done story specs, research files and memlogs. Fixed by narrowing the rule (Spec Change Log above, the Dream entry and the Epic's boundary).
+- **Minor, content.** The pytest-split record contradicted itself; the pre-run record widened the ROOT_HANDOFF_INPUTS rule; the durations-path record left the remaining space-form sites unexplained; the inbox description called closed items open and missed a seventh merged branch. Fixed. The reviewer's note that a memlog record cites missing item numbers did not reproduce: every `**Source:**` item number resolves in its archived file.
+- **Minor, CFE liveness test.** `test_memory_index_links_fleet_landing_pass_liveness` now passes on the reference hub line's mention, not a link; the record is linked from `hubs/reference.md`. Accepted: the test's intent, the index naming the liveness record, holds.

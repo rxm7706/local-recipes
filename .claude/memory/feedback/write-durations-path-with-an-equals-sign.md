@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-pytest reads a bare option value that names an existing path as a test path when it finds the rootdir: `--durations-path ../../tests/durations/platform.json` moved the rootdir to the repository root and dropped src/platform's addopts (15 AppRegistryNotReady errors). Write `--durations-path=<path>` in PYTEST_ADDOPTS.
+pytest reads a bare option value that names an existing path as a test path when it finds the rootdir: `--durations-path ../../tests/durations/platform.json` moved the rootdir to the repository root and dropped src/platform's addopts (15 AppRegistryNotReady errors). Write `--durations-path=<path>` in PYTEST_ADDOPTS. The space form still stands at other sites in the workflows (`grep -n -- '--durations-path ' .github/workflows/*.yml`); it is harmless only where the job already runs from the repository root, so pytest's rootdir cannot move, and the `=` form is the one to copy.
 
 **Why:** PR #2409 (2026-11-26) and PR #2419 (2026-11-27).
 

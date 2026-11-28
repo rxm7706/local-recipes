@@ -1,6 +1,6 @@
 ---
 name: "operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl"
-description: "The operator's open asks no session can close itself; close each by editing its DW row or this record"
+description: "Asks only the operator can close, numbered; read each item's own state, as several earlier ones are closed"
 metadata:
   type: project
 ---
@@ -9,7 +9,7 @@ Operator inbox as of 2026-09-19 (the asks a session cannot close itself; tracked
 
 **2026-11-28: asks folded in from records archived by scribe Story 37.1, each re-verified that day.**
 
-(10) Delete six merged branches on `origin`; the session hook refuses an agent's delete of an already-merged branch: `cfe-net-paths-2026-10-14`, `dispatch/pyforge-steward/102.2`, `docs-bodies-and-fleet-test-2026-10-14`, `pages-redesign-complete-2026-10-15`, `pages-redesign-dreams-2026-10-13`, `pages-redesign-lane-b-2026-10-15`. All six are listed by `git ls-remote --heads origin`. From `archive/.claude/memory/project/2026-10-18-addendum-to-the-2026-10-17-session-close-main-488.md`.
+(10) Delete six merged branches on `origin`; the session hook refuses an agent's delete of an already-merged branch: `cfe-net-paths-2026-10-14`, `dispatch/pyforge-steward/102.2`, `docs-bodies-and-fleet-test-2026-10-14`, `pages-redesign-complete-2026-10-15`, `pages-redesign-dreams-2026-10-13`, `pages-redesign-lane-b-2026-10-15`. All six are listed by `git ls-remote --heads origin`. From `archive/.claude/memory/project/2026-10-18-addendum-to-the-2026-10-17-session-close-main-488.md`. Re-checked 2026-11-28: a seventh merged branch, `live-shard-durations-2026-11-26`, is also still on `origin` (`git merge-base --is-ancestor` reads it merged).
 
 (11) Delete `~/.local/share/pyforge/stray-patches-2026-10-16/`, the two bmad-drift stray patches moved out of the tree on 2026-10-16 (`pyforge-marshal/implementation-artifacts/parked-diffs/28.2-2026-08-31.patch` and `pyforge-marshal/implementation-artifacts/saved-patches/73-1-intent-gap-attempt-2026-10-01.patch`). Both are still there. From `archive/.claude/memory/project/2026-10-17-session-close-main-ff13960509-landed-since-the-20.md`.
 
@@ -18,3 +18,9 @@ Operator inbox as of 2026-09-19 (the asks a session cannot close itself; tracked
 (13) Publish `nebari-infrastructure-core` 0.17.0 to the SelfExplainML channel. `recipes/nebari-infrastructure-core` is at 0.17.0, the channel serves only 0.14.0 (api.anaconda.org), `pixi.lock` resolves 0.14.0, and `pixi.toml`'s floor comment waits on the publish. From `archive/.claude/memory/project/2026-10-31-session-close-main-b9cc03bcc2-nebari-hosting-stew.md`.
 
 (14) Two EGM decisions. First, whether to sample 60 of the 918 medium and low findings the 2026-11-05 audit left untriaged (about $11; a first pass over all of them is about $175): `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md`. Second, STW-D-F1, gating `deploy nic down --auto-approve` on a cloud config: the triage rejected it on the operator's 2026-11-01 ruling that the `--yes` consent covers `deploy nic up` only (`_bmad-output/projects/pyforge-steward/planning-artifacts/research/egm-audit-2026-11-05.md`, row STW-D-F1); confirm that before Story 118.3's first cloud run, or overturn it. From `archive/.claude/memory/project/2026-11-10-session-close-main-e694e9911a-zero-open-prs-the-e.md`.
+
+(15) File the pixi global-trampoline non-UTF-8 panic upstream (prefix-dev/pixi) from the operator's own terminal; agents never write to other repositories. No such issue was found on 2026-11-28 (`gh search issues --repo prefix-dev/pixi "trampoline UTF-8"`). From `archive/.claude/memory/project/2026-11-21-operator-ruling-on-dw-steward-126-3-1-steward-s-c.md`.
+
+(16) Archive the `OpenTeams-WFT-CDO/auto-recipe` repository on GitHub, retired by the operator's ruling of 2026-09-29 (Mason and conda-forge-expert cover it); `gh api repos/OpenTeams-WFT-CDO/auto-recipe --jq .archived` read `false` on 2026-11-28. From `archive/.claude/memory/project/2026-09-29-operator-ruling-openteams-wft-cdo-auto-recipe-is.md`.
+
+(17) File the Nebari upstream findings from the attended NKP runs of 2026-10-31: the data-science-pack `backchannelURL` does not cover the hub admin API (`KC_REALM_API_URL` is the workaround); `landingPage.iconLight`/`iconDark` exist in chart 0.1.7 but not in the operator 0.1.0-alpha.20 CRD; Keycloak's heap sizing on rootless kind. From `archive/.claude/memory/project/2026-10-31-session-close-main-b9cc03bcc2-nebari-hosting-stew.md`; `docs/how-to/host-nebari.md` holds the workarounds.

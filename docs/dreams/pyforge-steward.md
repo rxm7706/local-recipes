@@ -8846,3 +8846,13 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   golden-path promotion's builds, whose image IDs it records and may push. **Constraints:** every test still runs,
   once; a run that fits keeps today's shard counts; no image that is pushed or recorded changes form. No flag (chore).
   Owner `spec-pyforge-steward`.
+- **2026-11-28 (scribe's live half runs on every team-memory edit) — Found:** the independent review of scribe Epic 37
+  (the two-tier team-memory index, scribe's Dream entry of the same date) found that `pyforge-station-tests.yml`'s
+  `changes` step fires scribe's live half only for `.claude/memory/MEMORY.md` and `.claude/memory/feedback`. A capture
+  now writes a record and a hub line and never `MEMORY.md`, so a project or reference capture, or a hub-only edit,
+  would fire no lane, and the index test (spec-pyforge-scribe:CAP-36) would first run on the next PR that touches a
+  listed path. **Ruled** (operator, 2026-11-28: "One PR", "Start build"; the review's findings are fixed in the same
+  PR). **For steward:** this entry binds `spec-pyforge-steward` CAP-175 (realized, no text change) and decomposes as
+  Story 117.45 under Epic 117: scribe's live paths name the `.claude/memory` directory. **Constraints:** no other job's
+  paths move; the `on.pull_request.paths` globs already cover `.claude/**`. No flag (a fix). Owner
+  `spec-pyforge-steward`.

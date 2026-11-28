@@ -217,7 +217,7 @@ def test_the_line_lands_inside_entries_when_a_section_follows(memory_root: Path)
     assert notes == "\n\nKept.\n"
 
 
-@pytest.mark.parametrize("name", ["no-such-hub", "../project", "Hubs", ""])
+@pytest.mark.parametrize("name", ["no-such-hub", "../project", "Hubs", "", "feedback\n", "a/../feedback"])
 def test_an_unknown_hub_is_refused_before_any_write(memory_root: Path, name: str) -> None:
     before = sorted(p.relative_to(memory_root) for p in memory_root.rglob("*"))
     with pytest.raises(ValueError, match="unknown hub") as excinfo:
@@ -231,3 +231,13 @@ def test_a_hub_without_entries_is_refused_before_any_write(memory_root: Path) ->
     with pytest.raises(ValueError, match="## Entries"):
         capture(memory_root, "reference", "a fact")
     assert list((memory_root / "reference").glob("*.md")) == []
+
+
+def test_a_grouped_hub_keeps_every_line_and_gains_one_at_the_end(memory_root: Path) -> None:
+    """Review m1: blank lines that group entries stay, so the landing heal reads the change as an append."""
+    hub_path = memory_root / "hubs" / "feedback.md"
+    before = "# Feedback\n\n## Entries\n\n- [a](../feedback/a.md) — A.\n\n- [b](../feedback/b.md) — B.\n\n"
+    hub_path.write_text(before, encoding="utf-8")
+    result = capture(memory_root, "feedback", "A third rule.")
+    after = hub_path.read_text(encoding="utf-8")
+    assert after == before.rstrip("\n") + "\n" + result.memory_index_line + "\n"

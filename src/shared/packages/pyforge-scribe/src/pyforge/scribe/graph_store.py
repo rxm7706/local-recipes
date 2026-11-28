@@ -7,7 +7,7 @@ import a specific graph-database engine's client library directly (AD-5) --
 the KuzuDB-archival lesson the domain research flagged (an embedded-graph
 engine can itself go unmaintained). `FlatFileGraphStore` is the v1 concrete
 adapter the architecture's Deferred note resolves to: one JSON index file,
-extending `.claude/memory/MEMORY.md`'s existing flat-index pattern rather
+extending the team-memory index's existing flat-file pattern rather
 than pulling in an embedded graph-database dependency before it's justified.
 
 Nodes ARE the facts here (there is no separate edge object in a flat-file

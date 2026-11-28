@@ -12,6 +12,15 @@ surface:
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_capture.py
   - src/shared/packages/pyforge-scribe/tests/unit/test_promote.py
+  - src/shared/packages/pyforge-scribe/tests/unit/test_cli.py
+  - src/shared/packages/pyforge-scribe/tests/unit/test_compile.py
+  - src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_plugins.py
+  - src/shared/packages/pyforge-scribe/tests/unit/test_recall.py
+  - src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py
+  - src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py
+  - src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store.py
+  - src/shared/packages/pyforge-scribe/README.md
+  - _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/contract.md
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-37-3-scribe-capture-files-each-record-s-line-under-a-hub.md
 review_loop_iteration: 0
@@ -61,7 +70,7 @@ Ledger key: `37-3-scribe-capture-files-each-record-s-line-under-a-hub`. Type / E
 ## Acceptance Criteria
 
 - **AC1 — Capture and promotion tests pass.**
-  `PYTHONPATH=src/shared/packages/pyforge-scribe/src:scripts pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/unit/test_capture.py src/shared/packages/pyforge-scribe/tests/unit/test_promote.py -q` exits 0, with cases for: the type hub by default; a named hub; an unknown hub refused before any write; `MEMORY.md` byte-identical after a capture; the CLI's `--hub` and its exit 2.
+  `PYTHONPATH=src/shared/packages/pyforge-scribe/src:scripts pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/unit/test_capture.py src/shared/packages/pyforge-scribe/tests/unit/test_promote.py src/shared/packages/pyforge-scribe/tests/unit/test_cli.py -q` exits 0, with cases for: the type hub by default; a named hub; an unknown hub refused before any write; `MEMORY.md` byte-identical after a capture; the CLI's `--hub` and its exit 2.
 - **AC2 — The contract lists the flag.**
   `PYTHONPATH=src/shared/packages/pyforge-scribe/src:scripts pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta -q -k contract` exits 0.
 - **AC3 — Scribe's suites pass.** `pixi run -e pyforge-scribe pyforge-scribe-test` and
@@ -78,3 +87,11 @@ Ledger key: `37-3-scribe-capture-files-each-record-s-line-under-a-hub`. Type / E
 ## Spec Change Log
 
 - 2026-11-28: minted with Epic 37.
+- 2026-11-28 (review round 1): Surface and AC1 gain `test_cli.py` (the `--hub` CLI cases) and the five fixture files that now seed the type hubs, the package README and `graph_store.py`'s docstring; the compiled skill's two stale lines go to DW-scribe-37-3-1.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Minor, `capture.py` `_append_hub_line`.** Blank lines that group entries were dropped, so a grouped hub was rewritten, not appended, and marshal's 128.1 union would escalate. Fixed: every existing line stays; only trailing blanks move; `test_a_grouped_hub_keeps_every_line_and_gains_one_at_the_end`.
+- **Minor, `_HUB_NAME.match` with `$`.** A trailing newline matched. Fixed: `fullmatch`; the refusal test adds `"feedback\n"` and `"a/../feedback"`.
+- **Minor, Surface and AC1.** They omitted `test_cli.py` and five other changed test files. Fixed above.
+- **Minor, stale text.** The package README, `graph_store.py` and herald's dossier said capture appends to `MEMORY.md`; fixed. The compiled skill (`SKILL.md:229`, `:330`) is DW-scribe-37-3-1 (named blocker: SKF-compiled, operator-attended).

@@ -49,8 +49,7 @@ detector-or-gate) / S / 37.1.
 
 ## Boundaries & Constraints
 
-**Always:** keep `pytestmark = pytest.mark.live_tree` on the live-tree test and the fixture tests in the package
-half; keep the schema check through `parse_capture_file`.
+**Always:** keep the module-level `pytestmark = pytest.mark.live_tree`; keep the schema check through `parse_capture_file`.
 
 **Never:** do not read records outside `memory_root`; do not import from `pyforge.scribe.capture`.
 
@@ -76,3 +75,8 @@ half; keep the schema check through `parse_capture_file`.
 ## Spec Change Log
 
 - 2026-11-28: minted with Epic 37.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Minor, fixtures.** No fixture planted a hub linked twice or a hub line to a missing record, though the code caught both. Fixed: `hub-linked-twice` and `hub-links-a-missing-record` join `test_index_guard_names`.
+- **Major (CI, carried by steward Story 117.45).** `pyforge-station-tests.yml` fired scribe's live half only for `MEMORY.md` and `feedback/`, so a capture under a project or reference hub would not run this test. Fixed in the same PR under steward's story.

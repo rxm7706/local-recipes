@@ -42,7 +42,9 @@ scribe capture --type <feedback|project|reference> --text "<raw text>"
 Writes a new file under `.claude/memory/<type>/` (frontmatter
 `name`/`description`/`metadata.type`, matching the CURRENT live
 auto-memory schema — see `.claude/memory/README.md`) and appends one
-index line to `.claude/memory/MEMORY.md`. A slug collision appends a
+index line under `## Entries` in a hub, `.claude/memory/hubs/<name>.md`
+(`--hub <name>`, default the record type's own hub); `.claude/memory/MEMORY.md`,
+which lists the hubs, is never written. A slug collision appends a
 numeric suffix rather than overwriting the original. No network calls;
 no file outside `.claude/memory/` is ever touched.
 

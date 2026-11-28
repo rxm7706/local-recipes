@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-Python is declared once in `[feature.interpreter.dependencies]` and target-version-check holds it. nodejs follows the same rule: an environment can carry nodejs only because a package pulls it in, with no feature naming it (six did), so find the environments from `pixi.lock`, not the manifest, and give each the declaring feature. The single nodejs is on the 24 line because marp-cli 4.2.3 requires nodejs <25 (a 26.x declaration fails to solve in pyforge-guild on osx-arm64); give an unpinned nodejs puller the LTS pin `>=24.19.0,<27.0,!=25.*`. Tests that compare an environment's whole feature list (bmad-suite-full, pyforge-marshal) red when a runtime feature is added; update them in the change.
+Python is declared once in `[feature.interpreter.dependencies]` and target-version-check holds it. nodejs follows the same rule: an environment can carry nodejs only because a package pulls it in, with no feature naming it (six did), so find the environments from `pixi.lock`, not the manifest, and give each the declaring feature. The single nodejs is on the 24 line because marp-cli 4.2.3 requires nodejs <25 (a 26.x declaration fails to solve in pyforge-guild on osx-arm64); give an environment whose package pulls in an unpinned nodejs the `node` feature, whose `[feature.node.dependencies]` is the only place pixi.toml may declare nodejs (`scripts/target_version_check.py` fails any other feature that declares it). Tests that compare an environment's whole feature list (bmad-suite-full, pyforge-marshal) red when a runtime feature is added; update them in the change.
 
 **Why:** PR #2415 and PR #2417 (2026-11-27, steward Epics 148 and 149).
 

@@ -193,6 +193,16 @@ def _plant_unlinked_hub(memory: Path) -> str:
     return f"{HUBS}/loose.md is linked 0 times from {INDEX}; it must be linked exactly once"
 
 
+def _plant_hub_linked_twice(memory: Path) -> str:
+    _append_line(memory / INDEX, f"- [Feedback again]({HUBS}/feedback.md) — read twice.")
+    return f"{HUBS}/feedback.md is linked 2 times from {INDEX}; it must be linked exactly once"
+
+
+def _plant_hub_links_a_missing_record(memory: Path) -> str:
+    number = _append_line(memory / HUBS / "project.md", "- [gone](../project/gone.md) — A record that left.")
+    return f"{HUBS}/project.md line {number} links ../project/gone.md, which does not exist"
+
+
 def _plant_missing_type_hub(memory: Path) -> str:
     (memory / HUBS / "reference.md").rename(memory / HUBS / "facts.md")
     text = (memory / INDEX).read_text(encoding="utf-8").replace(f"{HUBS}/reference.md", f"{HUBS}/facts.md")
@@ -273,6 +283,8 @@ def test_a_topic_hub_beside_the_type_hubs_is_clean(tmp_path: Path) -> None:
         _plant_dangling_hub_link,
         _plant_long_index,
         _plant_unlinked_hub,
+        _plant_hub_linked_twice,
+        _plant_hub_links_a_missing_record,
         _plant_missing_type_hub,
         _plant_hub_without_entries,
         _plant_long_hub,
@@ -288,6 +300,8 @@ def test_a_topic_hub_beside_the_type_hubs_is_clean(tmp_path: Path) -> None:
         "dangling-hub-link",
         "long-index",
         "unlinked-hub",
+        "hub-linked-twice",
+        "hub-links-a-missing-record",
         "missing-type-hub",
         "hub-without-entries",
         "long-hub",
