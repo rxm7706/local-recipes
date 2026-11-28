@@ -14070,6 +14070,15 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   prompt carries the map (S20); 130.2 the skill and glossary say what the code does (S25, S28, S29, S30); 130.3 the
   dates rule and the fold rule say what the repository holds (S26, S34). **Constraints:** no flag (fixes and chores).
   Owner `spec-pyforge-marshal`.
+- **2026-11-28 (marshal's skill citations are checked at their lines) — Found:** the EGM sample's S59 fix (PR #2453)
+  made the warden, steward, mason and scribe skill tests check each provenance export name at its source line and each
+  `[AST:…]` anchor on a `def` or `class`; the stricter test found 48 stale citations in the steward skill. Marshal's
+  skill test still checks only that a line is in range, so its skill may carry the same drift unseen. **Ruled**
+  (operator, 2026-11-28: "Yes, one PR", on rebuilding the doctor, herald and marshal skills with the stricter citation
+  test). **For marshal:** this entry decomposes as one chore story: the skill test gets the stricter check, and the
+  skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
+  **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
+  rebuild. No flag (a chore). Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
