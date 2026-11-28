@@ -76,3 +76,4 @@ Ledger key: `67-1-the-design-only-files-herald-keeps-land-in-the-repository`. Ty
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: scope widened on the operator's ruling of the same day ("Land them"): the three Design System artifacts' published project/ trees land under presentations/_design-systems/<name>/artifact/ (text only; photos stay in assets/), because the generator alone rebuilds only part of each artifact (Modernist 9/33, Broadsheet 7/39, Nocturne 21/41).

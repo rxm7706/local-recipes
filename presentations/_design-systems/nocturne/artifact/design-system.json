@@ -1,0 +1,136 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T20:55:05Z"
+  },
+  "title": "Nocturne",
+  "namespace": "Nocturne",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Imagery",
+    "Icons"
+  ],
+  "assetGroups": {
+    "Imagery": {
+      "name": "Imagery",
+      "tile": "l",
+      "order": [
+        "photo.jpg"
+      ],
+      "files": {
+        "photo.jpg": {
+          "name": "photo.jpg",
+          "blob": "68800d3ee1c9c46829cd2bc79a63ac4e",
+          "size": 145593,
+          "type": "image/jpeg"
+        }
+      }
+    },
+    "Icons": {
+      "name": "Icons",
+      "tile": "s",
+      "order": [
+        "sparkle.svg",
+        "layers.svg",
+        "circle.svg",
+        "arrow.svg",
+        "search.svg",
+        "settings.svg",
+        "user.svg",
+        "heart.svg",
+        "bell.svg",
+        "calendar.svg",
+        "image.svg",
+        "folder.svg"
+      ],
+      "files": {
+        "sparkle.svg": {
+          "name": "sparkle.svg",
+          "blob": "b5d9f9d2f0c25160b40b6ba3faf11559",
+          "size": 690,
+          "type": "image/svg+xml"
+        },
+        "layers.svg": {
+          "name": "layers.svg",
+          "blob": "11284d5bb2ac2e6046d4c754a2469bd3",
+          "size": 507,
+          "type": "image/svg+xml"
+        },
+        "circle.svg": {
+          "name": "circle.svg",
+          "blob": "d192ff92ef49d7c9adc742a7ac50b514",
+          "size": 230,
+          "type": "image/svg+xml"
+        },
+        "arrow.svg": {
+          "name": "arrow.svg",
+          "blob": "71209e6a8d7c6f444dd2914734a5c714",
+          "size": 269,
+          "type": "image/svg+xml"
+        },
+        "search.svg": {
+          "name": "search.svg",
+          "blob": "2d9b314eeab8515a0a0eb60a2abfb222",
+          "size": 267,
+          "type": "image/svg+xml"
+        },
+        "settings.svg": {
+          "name": "settings.svg",
+          "blob": "0dac0106d164942814f57acf80fbfa7b",
+          "size": 2001,
+          "type": "image/svg+xml"
+        },
+        "user.svg": {
+          "name": "user.svg",
+          "blob": "4e1e085b9f46d38b9708221ba082475f",
+          "size": 364,
+          "type": "image/svg+xml"
+        },
+        "heart.svg": {
+          "name": "heart.svg",
+          "blob": "083698e79b5c016d0d1c0a36687e0de2",
+          "size": 513,
+          "type": "image/svg+xml"
+        },
+        "bell.svg": {
+          "name": "bell.svg",
+          "blob": "31b0bd7a7f110d53e4c84e268706624b",
+          "size": 424,
+          "type": "image/svg+xml"
+        },
+        "calendar.svg": {
+          "name": "calendar.svg",
+          "blob": "261916e38bd68cdeedb067622bac8daa",
+          "size": 604,
+          "type": "image/svg+xml"
+        },
+        "image.svg": {
+          "name": "image.svg",
+          "blob": "1dbb4edbc2ee3b93ccbf8a0acd6b9675",
+          "size": 424,
+          "type": "image/svg+xml"
+        },
+        "folder.svg": {
+          "name": "folder.svg",
+          "blob": "e04e4f6c60bbd0a1e29403f8ddeecc80",
+          "size": 329,
+          "type": "image/svg+xml"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "readme": "project/README.md",
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-11-28T20:55:05Z",
+    "via": "Claude Code",
+    "note": "Rebuilt from the repo mirror presentations/_design-systems/nocturne/ when standalone Claude Design closed"
+  }
+}

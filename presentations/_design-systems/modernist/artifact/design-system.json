@@ -1,0 +1,42 @@
+{
+  "v": 3,
+  "layout": "files",
+  "createdOnFiles": {
+    "v": 1,
+    "at": "2026-11-28T20:56:28Z"
+  },
+  "title": "Modernist",
+  "namespace": "Modernist_modern",
+  "libraries": [],
+  "sections": {},
+  "groups": [
+    "Imagery"
+  ],
+  "assetGroups": {
+    "Imagery": {
+      "name": "Imagery",
+      "tile": "l",
+      "order": [
+        "photo.jpg"
+      ],
+      "files": {
+        "photo.jpg": {
+          "name": "photo.jpg",
+          "blob": "363d2b2a33ebc831b0da90d5af0572d4",
+          "size": 127681,
+          "type": "image/jpeg"
+        }
+      }
+    }
+  },
+  "blobs": {},
+  "docs": {
+    "sections": []
+  },
+  "lastChange": {
+    "by": "Claude",
+    "at": "2026-11-28T20:56:28Z",
+    "via": "Claude Code",
+    "note": "Rebuilt from the repo mirror presentations/_design-systems/modernist/ when standalone Claude Design closed"
+  }
+}

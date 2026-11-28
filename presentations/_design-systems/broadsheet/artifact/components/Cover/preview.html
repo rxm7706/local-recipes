@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Broadsheet</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,wght@0,400;0,600;1,400&display=swap" />
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden; }
+  .cover { position:relative; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:640px; height:288px; }
+  .c { fill:var(--color-accent); }
+  .m { fill:var(--color-accent-2); mix-blend-mode:multiply; }
+  .y { fill:var(--color-process-yellow); }
+  .k { fill:var(--color-text); }
+  .dot { fill:var(--color-text); }
+  .blk { rx:var(--radius-md); }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .words { position:absolute; left:var(--space-6); right:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-heading); font-size:80px; line-height:.95; font-weight:var(--font-heading-weight); letter-spacing:-.015em; color:var(--color-text); }
+  .tag { margin:var(--space-2) 0 0 4px; font-size:14px; line-height:20px; color:var(--color-neutral-700); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 640 288" width="640" height="288">
+<!--
+  blocks      color-accent 100×250 slab bled off the top (cyan, the primary) · color-accent-2 240×90 slab crossing it (magenta, multiplied — the overlap prints as ink) · color-process-yellow 200×110 bled off the top and right · color-text 370×80 bled off the bottom and right — ≈33% of 960×288
+  arrangement a registration cross (cyan upright, magenta across) at the left of the box, yellow and ink as satellites at the right edge; gutters space-4 and space-8, edges on space-1 multiples
+  pattern     a halftone dot screen, from the system's own image treatment ("Images print as their own misregistered process plates … the simpler halftone dot screen"): color-text dots, 3 rows × 9 columns at a space-4 pitch, radius thinning from 8 to 2 left to right
+  scales      sides in space-1 multiples; pitch space-4; corners radius-md (2px, square for a square system); the dot radii are radius-lg × 2 down to radius-md
+-->
+<rect class="c blk" x="40" y="-20" width="100" height="250" rx="2"/>
+<rect class="m blk" x="10" y="90" width="240" height="90" rx="2"/>
+<rect class="y blk" x="340" y="-10" width="200" height="120" rx="2"/>
+<rect class="k blk" x="180" y="210" width="460" height="80" rx="2"/>
+<circle class="dot" cx="300" cy="130" r="8"/><circle class="dot" cx="320" cy="130" r="7.5"/><circle class="dot" cx="340" cy="130" r="7"/><circle class="dot" cx="360" cy="130" r="6"/><circle class="dot" cx="380" cy="130" r="5"/><circle class="dot" cx="400" cy="130" r="4"/><circle class="dot" cx="420" cy="130" r="3.5"/><circle class="dot" cx="440" cy="130" r="3"/><circle class="dot" cx="460" cy="130" r="2"/>
+<circle class="dot" cx="300" cy="150" r="7"/><circle class="dot" cx="320" cy="150" r="6.5"/><circle class="dot" cx="340" cy="150" r="6"/><circle class="dot" cx="360" cy="150" r="5"/><circle class="dot" cx="380" cy="150" r="4"/><circle class="dot" cx="400" cy="150" r="3.5"/><circle class="dot" cx="420" cy="150" r="3"/><circle class="dot" cx="440" cy="150" r="2.5"/><circle class="dot" cx="460" cy="150" r="2"/>
+<circle class="dot" cx="300" cy="170" r="6"/><circle class="dot" cx="320" cy="170" r="5.5"/><circle class="dot" cx="340" cy="170" r="5"/><circle class="dot" cx="360" cy="170" r="4"/><circle class="dot" cx="380" cy="170" r="3.5"/><circle class="dot" cx="400" cy="170" r="3"/><circle class="dot" cx="420" cy="170" r="2.5"/><circle class="dot" cx="440" cy="170" r="2"/><circle class="dot" cx="460" cy="170" r="2"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Broadsheet</h1>
+<p class="tag">Newsprint set for the web.</p>
+</div>
+</div>
+</body>
+</html>
