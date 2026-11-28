@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: b9c494c91f090942
-story_count: 72
+source_fingerprint: 5899a62160ee3eba
+story_count: 73
 test_file_count: 32
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-scribe`
-- **Stories parsed:** 72
+- **Stories parsed:** 73
 - **Epics parsed:** 37
 - **Test files inventoried:** 32 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b9c494c91f090942`
+- **Source fingerprint:** `5899a62160ee3eba`
 
 ## Risk Assessment
 
@@ -188,6 +188,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 37.1 | Team memory moves into hubs, and what a check or a doc already holds is archived | none observed |
 | 37.2 | The index test holds the two-tier shape | none observed |
 | 37.3 | `scribe capture` files each record's line under a hub | none observed |
+| 37.4 | `scribe capture --description` states the rule in the hub line | none observed |
 
 ## Quality Gates
 
