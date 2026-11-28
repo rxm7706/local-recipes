@@ -2,7 +2,7 @@
 title: "Product Brief: pyforge-scribe"
 status: "complete"
 created: "2026-07-25"
-updated: "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): spec->brief read after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time); the brief names no store for it, so no text moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): research->brief edge (research/cutover-readiness-audit-2026-11-10.md); § Currency reconciliation — 2026-11-11 (cutover readiness) appended; problem, users and scope unchanged; the inputs list re-points six paths that moved (five to archive/, one Dream renamed) and gains the audit; no CAP, FR or AD is minted. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): research→brief edge (research/egm-audit-2026-11-01.md); § Currency reconciliation — 2026-11-01 appended; problem, users and scope unchanged. Prior "2026-09-19"   # RE-STAMPED 2026-09-19: research→brief edge (multi-harness-instruction-surface-2026-09-19.md); § Currency reconciliation — 2026-09-19 appended, scope folded in.
+updated: "2026-11-28"   # RE-STAMPED 2026-11-28 (two-tier team memory, Epic 37): research->brief read of research/team-memory-read-2026-11-28.md and the Spec amendment of the same day (CAP-1 amended, CAP-36 minted); problem, users, scope and success criteria unchanged. Prior "2026-11-25"   # RE-STAMPED 2026-11-25 (scribe Story 35.1, operator ruling 2026-11-25): spec->brief read after the Spec amendment of the same day (CAP-26: every shipped store keeps the compile time); the brief names no store for it, so no text moves. Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (cutover readiness, Story 31.3): research->brief edge (research/cutover-readiness-audit-2026-11-10.md); § Currency reconciliation — 2026-11-11 (cutover readiness) appended; problem, users and scope unchanged; the inputs list re-points six paths that moved (five to archive/, one Dream renamed) and gains the audit; no CAP, FR or AD is minted. Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): research→brief edge (research/egm-audit-2026-11-01.md); § Currency reconciliation — 2026-11-01 appended; problem, users and scope unchanged. Prior "2026-09-19"   # RE-STAMPED 2026-09-19: research→brief edge (multi-harness-instruction-surface-2026-09-19.md); § Currency reconciliation — 2026-09-19 appended, scope folded in.
 inputs:
   - "docs/dreams/pyforge-scribe.md"
   - "archive/docs/dreams/team-memory.md"
@@ -229,3 +229,16 @@ behaviour was added.
 operator's ruling; the ask is held as a deferred-work row (DW-scribe-cutover-2026-11-10-1) for a later Dream
 entry. The inputs list re-points the paths that moved since 2026-07-25: five now live under `archive/`, and
 `ecosystem-crew.md` is `docs/dreams/pyforge-charter.md` since the 2026-07-25 rename.
+
+## Currency reconciliation — 2026-11-28 (two-tier team memory)
+
+*`research→brief` edge: `research/team-memory-read-2026-11-28.md` was added on 2026-11-28 (the read of all 147
+team-memory records), and the Spec was amended the same day (Dream § Realization log, the 2026-11-28 entry).*
+
+**What moved upstream.** The read found the imported index at 171 lines for 147 records, rising for the third
+time in seven weeks because each landing captured a trap episode and a landing receipt. The operator ruled a
+two-tier index: `MEMORY.md` lists hubs, each hub lists its records, and landing receipts and trap episodes are not
+records (CAP-36, minted); capture files each line under a hub (CAP-1, amended).
+
+**Scope, users and success criteria are unchanged.** "Every session starts already knowing what the team knows"
+still holds: the session knows which hub to open, and `scribe recall --mode memory` still searches every record.

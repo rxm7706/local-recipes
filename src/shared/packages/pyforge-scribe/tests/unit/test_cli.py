@@ -91,6 +91,9 @@ def _scaffold_memory_root(cwd: Path) -> Path:
     for capture_type in ("feedback", "project", "reference"):
         (root / capture_type).mkdir(parents=True)
     (root / "MEMORY.md").write_text(_MEMORY_MD_STARTER, encoding="utf-8")
+    (root / "hubs").mkdir()
+    for hub in ("feedback", "project", "reference"):
+        (root / "hubs" / f"{hub}.md").write_text(f"# {hub.title()}\n\n## Entries\n", encoding="utf-8")
     return root
 
 
@@ -133,6 +136,49 @@ def test_capture_happy_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     written = list(project_dir.glob("*.md"))
     assert len(written) == 1
     assert "ADR-005b" in written[0].read_text(encoding="utf-8")
+
+
+def test_capture_hub_files_the_line_under_that_hub(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 37.3: `--hub` names the hub that lists the record; MEMORY.md never moves."""
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    memory = tmp_path / ".claude" / "memory"
+    (memory / "hubs" / "ci-workflows.md").write_text("# CI workflows\n\n## Entries\n", encoding="utf-8")
+    before = (memory / "MEMORY.md").read_bytes()
+
+    result = runner.invoke(
+        app, ["capture", "--type", "feedback", "--text", "Pin the runner image.", "--hub", "ci-workflows"]
+    )
+
+    assert result.exit_code == 0, result.output
+    assert "pin-the-runner-image" in (memory / "hubs" / "ci-workflows.md").read_text(encoding="utf-8")
+    assert "- [" not in (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert (memory / "MEMORY.md").read_bytes() == before
+
+
+def test_capture_unknown_hub_writes_nothing_and_exits_2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+
+    result = runner.invoke(app, ["capture", "--type", "feedback", "--text", "some text", "--hub", "nowhere"])
+
+    assert result.exit_code == 2
+    assert "unknown hub 'nowhere'" in result.output
+    assert "feedback, project, reference" in result.output
+    assert list((tmp_path / ".claude" / "memory" / "feedback").glob("*.md")) == []
+
+
+@pytest.mark.parametrize("mode", ["--promote", "--transcripts"])
+def test_capture_hub_is_exclusive_with_promote_and_transcripts(
+    mode: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+
+    result = runner.invoke(app, ["capture", mode, "--hub", "feedback"])
+
+    assert result.exit_code == 2
+    assert "--hub" in result.output
 
 
 def test_capture_invalid_type_writes_nothing_and_exits_2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -218,8 +264,9 @@ def test_capture_promote_confirm_yes_writes_file_and_prints_proposal(
     assert "run-tests-first" in output
     assert "pointer-stub:" in output
 
-    memory_md = (tmp_path / ".claude" / "memory" / "MEMORY.md").read_text(encoding="utf-8")
-    assert "run-tests-first" in memory_md
+    hub = (tmp_path / ".claude" / "memory" / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert "run-tests-first" in hub
+    assert "hubs/feedback.md line:" in output
 
     # Source is rewritten to a pointer stub (Story 1.4, FR-5), not left untouched.
     source_content = (source_root / "feedback_run_tests_first.md").read_text(encoding="utf-8")
@@ -405,8 +452,8 @@ def test_capture_transcripts_confirm_yes_writes_file_and_prints_proposal(
     assert "session-a.jsonl:L1" in output
     assert "captured:" in output
 
-    memory_md = (tmp_path / ".claude" / "memory" / "MEMORY.md").read_text(encoding="utf-8")
-    assert "SQLite" in memory_md
+    hubs = (tmp_path / ".claude" / "memory" / "hubs").glob("*.md")
+    assert any("SQLite" in hub.read_text(encoding="utf-8") for hub in hubs)
 
     # No pointer-stub write-back (unlike --promote): the source transcript
     # is left byte-for-byte unmodified -- it's a historical log, not a

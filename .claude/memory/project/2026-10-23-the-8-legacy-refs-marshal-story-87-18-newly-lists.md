@@ -1,6 +1,6 @@
 ---
 name: "2026-10-23-the-8-legacy-refs-marshal-story-87-18-newly-lists"
-description: "2026-10-23: the 8 legacy refs marshal Story 87.18 newly lists now have LOCAL twins (operator go-ahead 'keep moving, be…"
+description: "The legacy-ref twin tags written 2026-10-23 exist only locally; pushing them to origin is the operator's act"
 metadata:
   type: project
 ---

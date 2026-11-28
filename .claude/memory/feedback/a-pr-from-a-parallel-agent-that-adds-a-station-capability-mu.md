@@ -1,6 +1,6 @@
 ---
 name: "a-pr-from-a-parallel-agent-that-adds-a-station-capability-mu"
-description: "A PR from a parallel agent that adds a station capability must carry the whole Dream-to-code chain before it merges: a…"
+description: "A PR that adds a station capability carries the whole Dream-to-code chain before it merges"
 metadata:
   type: feedback
 ---

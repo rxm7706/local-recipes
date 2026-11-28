@@ -1,6 +1,6 @@
 ---
 name: "running-skf-update-skill-skill-forge-3-0-0-on-a-station-skil"
-description: "Running skf-update-skill (skill-forge 3.0.0) on a station skill, learned 2026-11-18 (steward Story 126.5, four skills r…"
+description: "Rebuild a station skill with skf-update-skill from the module copy, with sidecar, forge data and PATH set first"
 metadata:
   type: feedback
 ---

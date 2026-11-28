@@ -1,0 +1,16 @@
+# Measuring and speeding up code
+
+Read when: profiling, benchmarking or rewriting code or a test suite for speed.
+
+## Entries
+
+- [profile-before-sharding-or-tuning](../feedback/profile-before-sharding-or-tuning.md) — Profile and find the floor before sharding, tuning or caching; confirm a cProfile gain with wall time
+- [prove-a-rewrite-against-origin-main-in-place](../feedback/prove-a-rewrite-against-origin-main-in-place.md) — Prove a rewrite equivalent against origin/main's file, in place, comparing every output or finding
+- [cache-pure-parses-by-text-and-hand-out-copies](../feedback/cache-pure-parses-by-text-and-hand-out-copies.md) — Cache a pure parse by its input text, cache refusals too, and hand each caller a deep copy
+- [benchmark-by-alternating-runs-and-reading-cpu-time](../feedback/benchmark-by-alternating-runs-and-reading-cpu-time.md) — Benchmark by alternating settings, two runs each, reading CPU beside wall time; never compare a first run to a later one
+- [measure-a-detectors-gain-inside-detectors-ci](../feedback/measure-a-detectors-gain-inside-detectors-ci.md) — Measure a detector's speed-up inside detectors-ci, not alone; serial git greps contend with the other detectors
+- [run-a-script-in-process-in-call-heavy-tests](../feedback/run-a-script-in-process-in-call-heavy-tests.md) — Run a script in-process in call-heavy tests, swapping cwd, env, argv, stdin and sys.path, with a subprocess parity test
+- [keep-measurement-instrumentation-cheap-and-restorable](../feedback/keep-measurement-instrumentation-cheap-and-restorable.md) — Keep measurement instrumentation cheap, and copy a file before instrumenting it so you restore it before commit
+- [generate-cpu-load-with-subprocess-on-python-314](../feedback/generate-cpu-load-with-subprocess-on-python-314.md) — Generate CPU load with subprocess.Popen of python -c 'while 1: pass', not multiprocessing, and kill by handle
+- [compare-path-prefixes-directly-in-python-314-hot-loops](../feedback/compare-path-prefixes-directly-in-python-314-hot-loops.md) — In Python 3.14 hot loops compare a with_segments prefix instead of PurePath.relative_to or is_relative_to
+- [never-put-an-expensive-fallback-in-a-candidate-tuple](../feedback/never-put-an-expensive-fallback-in-a-candidate-tuple.md) — Never build an expensive fallback (resolve()) inside a candidate tuple; a tuple evaluates every element eagerly

@@ -1,0 +1,13 @@
+# Docs pages and the docs site
+
+Read when: a change touches a file a docs page lists under sources:, a generated page, or herald's Astro build.
+
+## Entries
+
+- [a-generated-page-that-captures-a-cli-s-help-is-not-determini](../feedback/a-generated-page-that-captures-a-cli-s-help-is-not-determini.md) — Build the child env of a --help capture: scrub colour and CI variables, pin COLUMNS and NO_COLOR
+- [re-verify-every-page-that-lists-a-changed-source](../feedback/re-verify-every-page-that-lists-a-changed-source.md) — After committing a file a docs page lists under sources:, re-read the page, move its verified: date, reconcile doctor
+- [regenerate-github-workflows-doc-only-for-trigger-changes](../feedback/regenerate-github-workflows-doc-only-for-trigger-changes.md) — Run docs-github-workflows when a workflow's path triggers change; revert its stamp-only rewrites when they do not
+- [custom-astro-loaders-digest-entries-and-delete-gone-ids](../feedback/custom-astro-loaders-digest-entries-and-delete-gone-ids.md) — A custom Astro content loader must digest entries to skip work and delete ids it no longer sees
+- [key-astro-cachedir-by-build-input-config](../feedback/key-astro-cachedir-by-build-input-config.md) — Give each Astro config variant its own cacheDir; Astro empties its content store whenever the config hash changes
+- [reuse-rendered-pages-only-when-render-reads-only-the-page](../feedback/reuse-rendered-pages-only-when-render-reads-only-the-page.md) — Reuse a rendered docs page only when its render reads nothing but the page; PAGES_REUSE_RENDERED_DOCS stays opt-in
+- [write-herald-env-reads-as-literal-names](../feedback/write-herald-env-reads-as-literal-names.md) — Write herald env reads as literal names (envFlagOn('X')); a constant argument escapes the public-contract test

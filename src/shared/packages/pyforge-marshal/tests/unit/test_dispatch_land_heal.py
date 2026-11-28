@@ -1682,6 +1682,100 @@ def test_heal_unions_team_memory_index_conflict_and_retries_merge(tmp_path: Path
     assert _BRANCH_INDEX_LINE in written
 
 
+# --- Story 128.1: a team-memory hub unions like MEMORY.md ------------------------------------------
+
+_HUB_REL = "/".join((".claude", "memory", "hubs", "ci-workflows.md"))
+_HUB_MAIN_LINE = "- [main-128-1](../feedback/main-128-1.md) — appended on main"
+_HUB_BRANCH_LINE = "- [branch-128-1](../feedback/branch-128-1.md) — appended on branch"
+
+
+def _hub_text(*extra: str) -> str:
+    entries = "\n".join(["- [base-rule](../feedback/base-rule.md) — base line", *extra])
+    return f"# CI workflows\n\nRead when: editing a workflow.\n\n## Entries\n\n{entries}\n"
+
+
+@pytest.mark.parametrize(
+    ("path", "expected"),
+    [
+        (_HUB_REL, True),
+        (".claude\\memory\\hubs\\ci-workflows.md", True),
+        ("/".join((".claude", "memory", "hubs", "sub", "x.md")), False),
+        ("/".join((".claude", "memory", "hubs", "x.txt")), False),
+        ("/".join((".claude", "memory", "hubs", ".md")), False),
+        ("/".join((".claude", "memory", "feedback", "x.md")), False),
+        ("/".join(("other", ".claude", "memory", "hubs", "x.md")), False),
+    ],
+)
+def test_is_team_memory_index_path_recognizes_only_hub_files(path: str, expected: bool) -> None:
+    assert is_team_memory_index_path(path) is expected
+
+
+def test_union_team_memory_index_texts_unions_hub_appends_and_refuses_an_edit() -> None:
+    base = _hub_text()
+    result = union_team_memory_index_texts(base, _hub_text(_HUB_MAIN_LINE), _hub_text(_HUB_BRANCH_LINE))
+    assert result is not None
+    assert result.index("base line") < result.index(_HUB_MAIN_LINE) < result.index(_HUB_BRANCH_LINE)
+    assert union_team_memory_index_texts(base, _hub_text(), base.replace("base line", "edited")) is None
+
+
+class FakeVcsHealWithHub(FakeVcsHeal):
+    def __init__(self, *, texts: dict[str, str], **kwargs) -> None:
+        super().__init__(**kwargs)
+        self.texts = texts
+
+    def file_text_at_ref(self, repo_root: Path, ref: str, path: str) -> str | None:
+        if path == _HUB_REL:
+            if ref == "base000":
+                return self.texts["base"]
+            if ref == "refs/heads/main":
+                return self.texts["main"]
+            return self.texts["branch"]
+        return super().file_text_at_ref(repo_root, ref, path)
+
+
+def _heal_hub(tmp_path: Path, texts: dict[str, str]) -> tuple[DispatchLandHealResult, Path, FakeForgeHeal]:
+    vcs = FakeVcsHealWithHub(conflict_paths=(_HUB_REL,), texts=texts)
+    forge = FakeForgeHeal()
+    worktree = tmp_path / "wt"
+    worktree.mkdir()
+    result = try_heal_dispatch_land_merge(
+        project_slug="pyforge-marshal",
+        git_repo_root=tmp_path,
+        worktree=worktree,
+        base="main",
+        head_branch="dispatch/pyforge-marshal/128.1",
+        head_sha="abc123",
+        subject="Merge 128.1 into main",
+        merge_strategy="merge",
+        delete_branch=True,
+        repo_ref=type("R", (), {"value": "rxm7706/local-recipes"})(),
+        pr=PrInfo(number=1281, url="https://example/pr/1281", state="open", base="main"),
+        fs=FakeFsHeal(),
+        vcs=vcs,
+        forge=forge,
+    )
+    return result, worktree, forge
+
+
+def test_heal_unions_a_hub_conflict_and_retries_merge(tmp_path: Path) -> None:
+    texts = {"base": _hub_text(), "main": _hub_text(_HUB_MAIN_LINE), "branch": _hub_text(_HUB_BRANCH_LINE)}
+    result, worktree, forge = _heal_hub(tmp_path, texts)
+    assert result == DispatchLandHealResult(healed=True, retried_forge_merge=True)
+    assert forge.merge_calls == 1
+    written = (worktree / _HUB_REL).read_text(encoding="utf-8")
+    assert _HUB_MAIN_LINE in written
+    assert _HUB_BRANCH_LINE in written
+
+
+def test_heal_escalates_a_hub_whose_line_was_edited(tmp_path: Path) -> None:
+    base = _hub_text()
+    texts = {"base": base, "main": _hub_text(_HUB_MAIN_LINE), "branch": base.replace("base line", "edited")}
+    result, worktree, forge = _heal_hub(tmp_path, texts)
+    assert result.healed is False
+    assert forge.merge_calls == 0
+    assert not (worktree / _HUB_REL).exists()
+
+
 # --- Story 22.18: spec-surface baseline heal -------------------------------------------------------
 
 _SPEC_A = "pyforge-marshal/spec-pyforge-marshal"

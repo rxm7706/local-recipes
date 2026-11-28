@@ -1,0 +1,10 @@
+# Station contracts and their meta-tests
+
+Read when: adding or renaming a station's CLI command, exit code, feature flag or output stream.
+
+## Entries
+
+- [a-new-feature-flag-in-src-platform-config-flags-json-must-jo](../feedback/a-new-feature-flag-in-src-platform-config-flags-json-must-jo.md) — Add a new flags.json key to core test_flags.py and platform _SHIPPED_BOOLEANS; only Platform CI checks the second
+- [bind-station-exit-constants-with-a-meta-test](../feedback/bind-station-exit-constants-with-a-meta-test.md) — Keep station exit constants as integer literals and bind them to pyforge.core with a meta-test
+- [renaming-a-station-command-sweeps-readiness-and-docs](../feedback/renaming-a-station-command-sweeps-readiness-and-docs.md) — Renaming a station command updates machine-readiness.yaml's argv and the docs, skills, Frames and transcripts naming it
+- [guard-a-missing-stderr-in-cli-output](../feedback/guard-a-missing-stderr-in-cli-output.md) — Guard sys.stderr is None and swallow OSError/ValueError; print(file=sys.stderr) lands on stdout when fd 2 is closed

@@ -1,6 +1,6 @@
 ---
 name: "check-origin-main-s-highest-epic-number-on-the-owning-statio"
-description: "Check origin/main's highest epic number on the owning station right before minting an Epic and again before every merge…"
+description: "Check origin/main's highest epic number on the station before minting an Epic and before each merge of main"
 metadata:
   type: feedback
 ---

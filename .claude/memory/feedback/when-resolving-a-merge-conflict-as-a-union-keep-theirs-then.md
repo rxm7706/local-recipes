@@ -1,6 +1,6 @@
 ---
 name: "when-resolving-a-merge-conflict-as-a-union-keep-theirs-then"
-description: "When resolving a merge conflict as a union, keep theirs then ours with no de-duplication: a union that drops 'our' line…"
+description: "Resolve union conflicts theirs-then-ours without de-duplication, then parse every resolved TOML/YAML"
 metadata:
   type: feedback
 ---

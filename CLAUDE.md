@@ -44,7 +44,7 @@ Config layers: `_bmad-output/PROJECTS.md`; the marker-and-symlink mechanism: the
 
 ## Team Memory
 
-This repo carries a checked-in team-memory index at `.claude/memory/MEMORY.md` — one-line entries capturing team-relevant decisions, feedback, and reference material as reviewable prose (see `.claude/memory/README.md` for the schema and promotion workflow). It is imported below so the index is in context for every session. The import line must stay bare — a backticked `@path` is an inert code span, not an import.
+This repo carries a checked-in team-memory index at `.claude/memory/MEMORY.md` — one line per hub, each saying when to open `.claude/memory/hubs/<name>.md`, which lists the team-relevant rules, rulings and reference material on its topic as reviewable prose (see `.claude/memory/README.md` for the two tiers, the schema and the promotion workflow). It is imported below so the index is in context for every session; the hubs are read on demand. The import line must stay bare — a backticked `@path` is an inert code span, not an import.
 
 The session-close ritual is `scribe capture`, stated once, in `AGENTS.md` § *Team memory — read at
 session start, every harness* (imported above via `@AGENTS.md`) — not restated here.

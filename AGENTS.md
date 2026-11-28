@@ -124,11 +124,13 @@ other tool and person.
 — stated once, here.** Capture
 hygiene: no secrets, decision-grade facts only. See "Add to it" below for the command.
 
-- **At session start** read `.claude/memory/MEMORY.md` — one line per entry: decisions, failure-mode
-  traps, reference material. Claude Code gets it through `CLAUDE.md`'s `@.claude/memory/MEMORY.md`
-  import; every other harness reads the file.
+- **At session start** read `.claude/memory/MEMORY.md` — one line per hub, each saying when to read
+  it; open a hub (`.claude/memory/hubs/<name>.md`, one line per rule, ruling or reference) when its
+  trigger fires, or run `scribe recall "…" --mode memory`. Claude Code gets the index through
+  `CLAUDE.md`'s `@.claude/memory/MEMORY.md` import; every other harness reads the file.
 - **Add to it** with `pixi run -e pyforge-guild scribe capture --type <feedback|project|reference>
-  --text "…"` at the moment a decision is made, or promote a personal auto-memory entry with
+  --text "…" [--hub <topic>]` at the moment a decision is made — one reusable rule per record, never
+  a landing receipt or a "traps met" episode (git, the ledger and the story spec hold those) — or promote a personal auto-memory entry with
   `scribe capture --promote` (proposal, then confirmation). Never cite a home-directory file from a
   repo document — cite the promoted `.claude/memory/<type>/<slug>.md`.
 - **Before a session ends,** anything only the operator can close (a credential-bound proof, a

@@ -1,6 +1,6 @@
 ---
 name: "pre-existing-findings-fix-now-is-the-default"
-description: "Pre-existing findings: fix-now is the default. \"Pre-existing\" explains why a finding is not yours — never why it stays.…"
+description: "Fix a pre-existing finding now unless it is Dream-sized or blocked on a named thing; a DW row is never closure"
 metadata:
   type: feedback
 ---
