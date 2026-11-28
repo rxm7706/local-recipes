@@ -1,17 +1,15 @@
 """Shared SQLite storage for ``progress.py``/``claims.py``/``notices.py``
 (Story 13.3, closing Epic 13's LB-1). One database file --
-``.herald/herald.db`` -- carries all three schemas; ``state.py`` keeps its
-own ``.herald/bridge-state.json`` + ``locking.py`` unchanged (out of this
-story's Surface).
+``.herald/herald.db`` -- carries all three schemas.
 
-This module owns everything storage-adjacent that used to be
-``locking.py``'s job for these three modules: opening a connection (WAL
+This module owns everything storage-adjacent that used to be an OS advisory
+file lock's job for these three modules: opening a connection (WAL
 journal mode, a generous ``busy_timeout`` so concurrent writers
 block-and-serialize instead of raising "database is locked"), a
 version-tracked migration runner (embedded SQL, not separate ``.sql``
 files -- avoids a hatchling packaging-data risk with no in-repo precedent),
 a one-time legacy-JSON import, and the ``transaction``/``connection``
-context managers that replace ``locking.locked`` as the concurrency
+context managers that replace that file lock as the concurrency
 primitive.
 
 **Reentrant, ambient transactions.** ``progress.py``/``claims.py``/
@@ -77,10 +75,9 @@ _local = threading.local()
 
 
 def _stack() -> list[tuple[str, sqlite3.Connection]]:
-    # Not `getattr(_local, "stack", None)`: bridge-core (this module
-    # included, per test_bridge.py's AST sweep) may never name dynamic
-    # attribute-access machinery at all, since a static check cannot see
-    # what it reaches at runtime -- `try`/`except AttributeError` is the
+    # Not `getattr(_local, "stack", None)`: this module names no dynamic
+    # attribute-access machinery, since a static check cannot see what it
+    # reaches at runtime -- `try`/`except AttributeError` is the
     # equivalent lazy-init idiom without naming `getattr`.
     try:
         return _local.stack

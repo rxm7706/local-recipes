@@ -1269,23 +1269,6 @@ def test_deck_pptx_fill_cli_handles_a_shapes_bearing_plan(tmp_path: Path, capsys
     assert "wrote" in capsys.readouterr().out
 
 
-def test_deck_pptx_subcommands_never_construct_an_mcp_transport(monkeypatch, tmp_path: Path):
-    """Mirrors ``test_cli_deck_qa.py``'s regression: these subcommands are
-    fully local/offline and must never reach Claude Design."""
-
-    class _ExplodingTransport:
-        def __init__(self, *args, **kwargs):
-            raise AssertionError("pptx-spec/pptx-fill must never construct McpTransport")
-
-    monkeypatch.setattr(cli, "McpTransport", _ExplodingTransport)
-
-    assert cli.main(["deck", "pptx-spec"]) == 0
-
-    plan_path = _write_content_plan(tmp_path, {"slides": [{"layout": 0, "placeholders": {"0": "Hi"}}]})
-    out_path = tmp_path / "out.pptx"
-    assert cli.main(["deck", "pptx-fill", str(plan_path), "-o", str(out_path)]) == 0
-
-
 # === the flagship round-trip proof ============================================
 
 

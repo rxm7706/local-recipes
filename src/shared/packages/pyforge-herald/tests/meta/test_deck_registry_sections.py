@@ -1,13 +1,12 @@
-"""Story 21.10: every real deck README's § *Design project* section stays
-``registry.read()``-parseable.
+"""No deck README carries a ``## Design project`` section (spec-pyforge-herald
+CAP-30, as amended 2026-11-28).
 
-A hand-edit that reintroduces a multi-line body under the ``## Design
-project (the bridge's far end)`` heading breaks the fresh-clone bootstrap
-recipe in ``docs/how-to/presentation-deck.md`` silently -- this has already
-happened once live (``unity-data-stack``'s own ``### Provenance`` note).
-``test_registry.py`` only exercises synthetic ``tmp_path`` fixtures per its
-own docstring, so nothing previously covered the real ``presentations/``
-tree.
+Every presentation lives in the repository, with no Design twin and no
+registry section that points at a Design project: the Claude Design bridge
+(CAP-4) retired on 2026-11-28, and with it the README section and its parser
+(herald Story 67.3). This test reads the real ``presentations/`` tree and
+fails by name on any deck README that still carries a ``## Design project``
+heading, whatever its wording after those two words.
 """
 
 from __future__ import annotations
@@ -16,19 +15,11 @@ from pathlib import Path
 
 import pytest
 
-from pyforge.herald import registry
-from pyforge.herald.errors import HeraldError
-
 # Story 52.1 (spec-pyforge-steward:CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
 pytestmark = pytest.mark.live_tree
 
-DELIBERATELY_UNREGISTERED: frozenset[str] = frozenset()
-"""Story 23.2 registered ``agentic-sdlc`` (its Design project had a twin
-but no § *Design project* section) -- every real deck README now either
-parses or does not exist yet at all, so this set is empty rather than
-removed outright: the next deck seeded by hand before it is ever pulled is
-this test's next legitimate tenant."""
+_RETIRED_HEADING = "## Design project"
 
 
 def _repo_root() -> Path:
@@ -39,22 +30,32 @@ def _repo_root() -> Path:
     raise AssertionError("could not locate repo root (pixi.toml + presentations/)")
 
 
-def test_every_deck_readme_parses_or_is_deliberately_unregistered():
+def design_project_headings(text: str) -> list[int]:
+    """The 1-based line numbers of every ``## Design project`` heading in ``text``."""
+    return [number for number, line in enumerate(text.splitlines(), 1) if line.startswith(_RETIRED_HEADING)]
+
+
+def test_no_deck_readme_carries_a_design_project_section():
     root = _repo_root()
     readmes = sorted((root / "presentations").glob("*/README.md"))
     assert readmes, "expected at least one presentations/*/README.md"
 
-    failures: list[str] = []
-    for readme in readmes:
-        slug = readme.parent.name
-        try:
-            project = registry.read(readme)
-        except HeraldError as exc:
-            failures.append(f"{slug}: registry.read() raised {exc!r}")
-            continue
-        if project is None and slug not in DELIBERATELY_UNREGISTERED:
-            failures.append(f"{slug}: no § Design project section (expected one)")
-        if project is not None and slug in DELIBERATELY_UNREGISTERED:
-            failures.append(f"{slug}: unexpectedly registered -- update DELIBERATELY_UNREGISTERED")
-
+    failures = [
+        f"{readme.relative_to(root)}:{line}: a `## Design project` section (retired with spec-pyforge-herald CAP-4)"
+        for readme in readmes
+        for line in design_project_headings(readme.read_text(encoding="utf-8"))
+    ]
     assert not failures, "\n".join(failures)
+
+
+@pytest.mark.parametrize(
+    ("text", "lines"),
+    [
+        ("# Deck\n\n## Design project (the bridge's far end)\nPrototype lives in ...\n", [3]),
+        ("# Deck\n## Design project\n", [2]),
+        ("# Deck\n\n## Ledger\n### Design project notes\n", []),
+        ("# Deck\n\nThe Design project is gone.\n", []),
+    ],
+)
+def test_planted_a_design_project_heading_is_found_by_line(text: str, lines: list[int]):
+    assert design_project_headings(text) == lines

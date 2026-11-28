@@ -46,10 +46,6 @@ Display brand **Mason** on the slides; distribution slug `pyforge-mason` in path
 Engine files must stay **byte-identical** across every deck — apply any engine fix
 to all decks in the same change (`diff -q` to prove it).
 
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"PyForge Mason deck"** (`a7a2c3b1-5718-49fa-8c90-71d44d57eae9`):
-https://claude.ai/design/p/a7a2c3b1-5718-49fa-8c90-71d44d57eae9?file=PyForge%20Mason.dc.html
-
 ## Ledger — 2026-09-13 standard rebuild (Story 20.7)
 
 Rebuilt repo-side to `infographic-standard.md` (spec-deck-family-currency CAP-3) from

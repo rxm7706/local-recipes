@@ -80,7 +80,6 @@ _UNREPARENTED_ROOTS = frozenset(
         "pyforge-steward/src/pyforge/steward/dashboard/export.py::ExportUnauthorizedError",
         "pyforge-steward/src/pyforge/steward/dashboard/export.py::WebhookSecretMissingError",
         "pyforge-steward/src/pyforge/steward/dashboard/middleware.py::UntrustedIngressError",
-        "pyforge-steward/src/pyforge/steward/deck_integrity.py::DeckIntegrityError",
         "pyforge-steward/src/pyforge/steward/deploy.py::UnshareableStateError",
         "pyforge-steward/src/pyforge/steward/estate.py::_RefreshRefused",
         "pyforge-steward/src/pyforge/steward/fresh_clone.py::FreshCloneError",

@@ -5,7 +5,7 @@ requires = ["hatchling"]
 [project]
 name = "pyforge-herald"
 version = "0.1.0"
-description = "Dream-to-deck bridge CLI — seeds, pulls, and syncs Claude Design decks via the herald deck subcommands."
+description = "Herald's CLI — derives, checks, publishes and exports the decks tracked under presentations/, and keeps the progress, success and notice records."
 readme = "README.md"
 requires-python = ">=3.14"
 license = { text = "MIT" }
@@ -86,25 +86,17 @@ packages = ["src/pyforge"]
 "src/pyforge/herald/node/pptx_native.mjs" = "pyforge/herald/node/pptx_native.mjs"
 
 [tool.pytest.ini_options]
-# Story 1.2: the FR-21 transport spike (test_live_design_spike.py) is the
-# one test that reaches the real claude-design endpoint. The marker both
-# carves it out of tests/conftest.py's egress-deny fixture and keeps it
-# greppable; its own skipif on HERALD_LIVE_DESIGN is what keeps the default
-# pyforge-herald-test gate offline.
-#
-# Story 13.6: `live_webhook` is the analogous carve-out for
-# test_webhook_live_smoke.py -- a genuinely different kind of "live" (a
-# real daphne subprocess bound to a real LOOPBACK socket, never reaching
-# claude-design or any external host), kept as its own marker rather than
-# reusing `live` so each marker's docstring stays literally true. Its own
-# skipif on HERALD_LIVE_WEBHOOK is what keeps it out of the default
-# pyforge-herald-test gate.
+# Story 13.6: `live_webhook` carves test_webhook_live_smoke.py out of
+# tests/conftest.py's egress-deny fixture -- a real daphne subprocess bound
+# to a real LOOPBACK socket, never reaching an external host. Its own skipif
+# on HERALD_LIVE_WEBHOOK is what keeps it out of the default
+# pyforge-herald-test gate. (The `live` marker for the claude-design
+# transport spike retired with the transport, herald Story 67.3.)
 #
 # Story 52.1 (spec-pyforge-steward:CAP-175, the convention of steward Story 117.4): a module that reads the live
 # tree outside this package carries `pytestmark = pytest.mark.live_tree`; once steward's task halves land,
 # pyforge-herald-test collects the rest and pyforge-herald-live-test these.
 markers = [
-    "live: reaches the real claude-design MCP endpoint (opt in with HERALD_LIVE_DESIGN=1)",
     "live_webhook: starts a real daphne subprocess and connects to it over a real loopback socket (opt in with HERALD_LIVE_WEBHOOK=1)",
     "live_tree: the module reads the repository outside its own package (planning artifacts, docs, pixi.toml, the workflows, other stations); it runs in the station's live-tree half and fires on what it reads",
 ]
@@ -155,10 +147,6 @@ module = "pyforge.herald.db"
 disable_error_code = ["attr-defined"]
 
 [[tool.mypy.overrides]]
-module = "pyforge.herald.deck_pipeline"
-disable_error_code = ["union-attr"]
-
-[[tool.mypy.overrides]]
 module = "pyforge.herald.deck_qa"
 disable_error_code = ["arg-type"]
 
@@ -171,17 +159,5 @@ module = "pyforge.herald.pptx_pipeline"
 disable_error_code = ["arg-type", "misc", "return-value"]
 
 [[tool.mypy.overrides]]
-module = "pyforge.herald.state"
-disable_error_code = ["arg-type"]
-
-[[tool.mypy.overrides]]
 module = "pyforge.herald.station_api"
 disable_error_code = ["assignment", "misc"]
-
-[[tool.mypy.overrides]]
-module = "pyforge.herald.sync_all"
-disable_error_code = ["attr-defined"]
-
-[[tool.mypy.overrides]]
-module = "pyforge.herald.transport.mcp_transport"
-disable_error_code = ["union-attr"]

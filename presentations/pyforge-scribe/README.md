@@ -9,10 +9,6 @@ Workflow: `docs/how-to/presentation-deck.md` (prototype contract, § Standard
 export set, § The MCP bridge). `npm install && npm run extract && npm run dev`.
 Engine files stay byte-identical across every deck.
 
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"PyForge Scribe deck"** (`a1e42dac-7cee-438b-9acc-2523985b5253`):
-https://claude.ai/design/p/a1e42dac-7cee-438b-9acc-2523985b5253?file=PyForge%20Scribe.dc.html
-
 ## Ledger — 2026-09-13 standard rebuild (Story 20.8)
 
 Rebuilt repo-side to `infographic-standard.md` (spec-deck-family-currency CAP-3) from

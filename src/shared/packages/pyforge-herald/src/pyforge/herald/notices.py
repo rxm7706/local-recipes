@@ -108,8 +108,7 @@ NOTICE_STATUSES: tuple[str, ...] = ("draft", "published", "closed")
 
 DEFAULT_NOTICES_DIR = Path("notices")
 """Root of the markdown archive tree, relative to a repo root the caller
-resolves (mirrors ``state.py``'s ``DEFAULT_STATE_PATH`` convention: this
-module never assumes a cwd)."""
+resolves (this module never assumes a cwd)."""
 
 DEFAULT_INDEX_PATH = db.DEFAULT_DB_PATH
 """Redefined to ``db.DEFAULT_DB_PATH`` (Story 13.3) rather than removed, so

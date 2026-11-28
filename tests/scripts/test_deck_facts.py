@@ -51,7 +51,7 @@ POSTER = """<html><head><title>Alpha 7.7.7</title>
 <div><span class="k">01 · The Proclaimer</span><span class="tag">4/27</span></div>
 <p>bmad-loop v0.11.1 &middot; herald 2026-07-31 &middot; ruled 2026-02-02</p>
 <p>fleet <b>4</b>/6 stories &middot; epics <span data-fact="fleet_epics_done_total">2 / 4</span></p>
-<p>stories 2/3 done<br>verbs <b data-fact="cli_verbs"><i>1</i></b>
+<p>stories 2/3 done<br>verbs <b data-fact="alpha_verbs"><i>2</i></b>
 &middot; skill <em data-fact="cfe_skill_version">v8.90.5</em>
 &middot; <span data-fact="no_such_row">42</span></p>
 </body></html>
@@ -65,6 +65,19 @@ ALPHA_LEDGER = (
 BETA_LEDGER = "development_status:\n  1-1-only: done\n  epic-1: done\n  epic-1-retrospective: done\n"
 GAMMA_LEDGER = "development_status:\n  1-1-g: done\n  1-2-g: backlog\n  epic-1: backlog\n"
 # fleet over alpha (2/3, 1/2) + beta (1/1, 1/1) + gamma (1/2, 0/1) = 4/6 stories, 2/4 epics
+
+# What each station's own top-level --help prints (the `station_help` seam): alpha is an
+# argparse CLI with a braced choices line, gamma a click group; beta has no package.
+ALPHA_HELP = (
+    "usage: alpha [-h] [--version] {scan,run} ...\n\nAlpha.\n\npositional arguments:\n"
+    "  {scan,run}\n    scan      scan a thing\n    run       run a thing\n\n"
+    "options:\n  -h, --help  show this help message and exit\n"
+)
+GAMMA_HELP = (
+    "Usage: gamma [OPTIONS] COMMAND [ARGS]...\n\nOptions:\n  --help  Show this message and exit.\n\n"
+    "Commands:\n  run   Run it.\n  show  Show it.\n"
+)
+HELP = {"alpha": ALPHA_HELP, "gamma": GAMMA_HELP}
 
 
 def _write(path: Path, text: str) -> None:
@@ -132,6 +145,7 @@ def root(tmp_path, monkeypatch) -> Path:
     monkeypatch.setattr(deck_facts, "tracked_recipe_dirs", lambda root: ["r1", "r2"])  # git ls-files seam (the synthetic root is not a git repo)
     monkeypatch.setattr(deck_facts, "groundtruth",
                         lambda root: {"mcp_tools": 46, "atlas_phases": 22, "schema_version": None})
+    monkeypatch.setattr(deck_facts, "station_help", lambda root, station, entry: HELP.get(station))
     return tmp_path
 
 
@@ -207,13 +221,15 @@ def test_counts_come_from_the_real_parser_and_tracked_sources(root):
     assert rows["dream_status"]["value"] == "dreamt"
     assert rows["package_version"]["value"] == "0.1.0"
     assert rows["console_entry"]["value"] == "alpha"
-    assert rows["cli_verbs"]["value"] == "1"  # literal "scan" only; dynamic add_parser(n) not counted
-    assert "scan" in rows["cli_verbs"]["shown_as"]
+    # structural rows (CAP-15 as amended, Story 67.6): the station's own --help, the roster
+    assert rows["alpha_verbs"]["value"] == "scan, run"  # --help order, never a static scan
+    assert rows["alpha_verbs"]["shown_as"] == ["scan, run", "2"]
+    assert rows["alpha_verbs"]["source"] == "pixi run --frozen -e pyforge-alpha alpha --help"
+    assert "cli_verbs" not in rows  # the static add_parser scan is gone
+    assert rows["guild_stations"]["value"] == "beta, alpha, gamma"  # roster order, not sorted
     # the date class
     assert rows["tree_commit_date"]["value"] == "2026-01-01"
     assert rows["poster_last_commit_date"]["value"] == POSTER_DATE
-    assert {k for k in rows if k.startswith("dream_log_")} == {"dream_log_2026-02-02", "dream_log_2026-03-03"}
-    assert rows["dream_log_2026-02-02"]["method"] == "Realization log entry date"
     assert "tests_collected" not in rows  # only under --with-tests
 
 
@@ -229,12 +245,11 @@ def test_her_scheme_and_heading_ranges_count_as_definitions(root):
     assert row["shown_as"] == ["13", "HER-1..13", "HER-1..HER-13"]
 
 
-def test_sub_package_cli_scan_covers_only_the_entry_module_package(root):
+def test_a_click_station_records_its_commands_section(root):
     deck_facts.main(["pyforge-gamma"])
-    row = _rows(root, "pyforge-gamma")["cli_verbs"]
-    assert row["value"] == "2"  # cli/main.py + cli/extra.py; the stray tools.py is outside cli/
-    assert row["source"].endswith("/cli")
-    assert "run, show" in row["shown_as"]
+    row = _rows(root, "pyforge-gamma")["gamma_verbs"]
+    assert row["value"] == "run, show"  # the stray add_parser("stray") in tools.py is never read
+    assert row["source"] == "pixi run --frozen -e pyforge-gamma gamma --help"
 
 
 def test_ledger_proxy_annotates_the_stations_pair_and_adds_no_package_rows(root, monkeypatch):
@@ -254,14 +269,16 @@ def test_genesis_rows_and_omissions_for_a_non_station_deck(root, capsys):
     deck_facts.main(["pyforge-genesis", "--with-tests"])
     err = capsys.readouterr().err
     rows = _rows(root, "pyforge-genesis")
-    assert rows["guild_stations"]["value"] == "3"
+    assert rows["guild_stations"]["value"] == "beta, alpha, gamma"
+    assert rows["guild_stations"]["shown_as"] == ["beta, alpha, gamma", "3"]
     assert rows["dreams_total"]["value"] == "1"  # README.md has no frontmatter
     assert rows["dreams_dreamt"]["value"] == "1"
     assert rows["dreams_total"]["source"] == deck_facts.GENESIS_DREAMS_SOURCE
     assert rows["dreams_dreamt"]["source"] == deck_facts.GENESIS_DREAMS_SOURCE
-    assert "omitted spec_status, spec_capabilities: 0 SPEC.md match" in err  # spec_hits != 1
+    # spec_hits != 1
+    assert "omitted spec_status, spec_capabilities, caps_shipped, caps_ready, caps_retired: 0 SPEC.md match" in err
     assert "omitted tests_collected: pyforge-genesis is not a station" in err
-    assert "omitted dream_log_*" in err
+    assert "dream_log" not in err  # no dated-history rows to omit (CAP-65)
     # two SPEC.md matches are just as unusable as none
     for project in ("p1", "p2"):
         _write(root / "_bmad-output/projects" / project / "planning-artifacts/specs/spec-pyforge-genesis/SPEC.md",
@@ -539,24 +556,25 @@ def test_check_reports_planted_mismatch_unmarked_and_unshown(root, capsys):
     assert any("no_such_row" in l and "no such row" in l for l in mismatch)
 
     unmarked = {l.split()[1] for l in _kind(out, "unmarked")}
-    assert unmarked == {"128/333", "5/18", "4/27", "2026-07-31"}  # sibling chips never fuse
+    # sibling chips never fuse; a dated ruling is dated history, which no row backs (CAP-65)
+    assert unmarked == {"128/333", "5/18", "4/27", "2026-07-31", "2026-02-02"}
     # <title>/style/script are not visible; v0.11.1 resolves to 0.11.1; <b>4</b>/6 is one
-    # token; adjacent <td>s never fuse; the Dream's Realization-log date resolves
-    for tok in ("7.7.7", "9.9.9", "1/1", "0.11.1", "4/6", "2/3", "2026-02-02"):
+    # token; adjacent <td>s never fuse
+    for tok in ("7.7.7", "9.9.9", "1/1", "0.11.1", "4/6", "2/3"):
         assert tok not in unmarked, tok
     assert not any("128/3334" in l for l in out)
 
     unshown = {l.split()[1] for l in _kind(out, "unshown")}
     assert "package_version" in unshown  # 0.1.0 appears nowhere
     for shown_or_marked in ("stories_done_total", "fleet_stories_done_total", "fleet_epics_done_total",
-                            "bmad_loop_version", "cfe_skill_version", "dream_log_2026-02-02",
-                            "bmad_core_version", "cli_verbs"):
+                            "bmad_loop_version", "cfe_skill_version",
+                            "bmad_core_version", "alpha_verbs"):
         assert shown_or_marked not in unshown, shown_or_marked
 
     assert not _kind(out, "drifted") and not _kind(out, "unsourced")
     summary = _kind(out, "summary")
     assert len(summary) == 1 and out[-1] == summary[0]
-    assert "2 mismatch" in summary[0] and "4 unmarked" in summary[0] and "0 unsourced" in summary[0]
+    assert "2 mismatch" in summary[0] and "5 unmarked" in summary[0] and "0 unsourced" in summary[0]
 
 
 def test_check_reports_drift_when_a_source_moved(root, capsys):
@@ -578,10 +596,12 @@ def test_check_tells_unsourced_from_drifted_on_one_sided_rows(root, monkeypatch,
     assert not _kind(out, "drifted")
     assert "1 unsourced" in out[-1]
     # a row new in the fresh derivation is `drifted … ledger absent`
-    (root / "docs/dreams/pyforge-alpha.md").write_text(
-        (root / "docs/dreams/pyforge-alpha.md").read_text() + "- **2026-05-05** — new ruling\n")
+    spec = root / "_bmad-output/projects/pyforge-alpha/planning-artifacts/specs/spec-pyforge-alpha/SPEC.md"
+    spec.write_text(spec.read_text().replace("- **CAP-1**", "- **CAP-1** (shipped 2026-05-05)"))
     drifted = _kind(_check_lines(capsys, "pyforge-alpha"), "drifted")
-    assert drifted == ['drifted   dream_log_2026-05-05  ledger absent, fresh "2026-05-05"']
+    assert drifted == ['drifted   caps_ready  ledger absent, fresh "0"',
+                       'drifted   caps_retired  ledger absent, fresh "0"',
+                       'drifted   caps_shipped  ledger absent, fresh "1"']
 
 
 def test_check_without_a_poster_says_so_and_exits_zero(root, capsys):
@@ -651,7 +671,7 @@ REFRESH_POSTER = (
     '<span class="k" data-fact="fleet_epics_done_total">2 of 4</span></p>\r\n'
     '<p>loop <em data-fact="bmad_loop_version">v0.11.1</em> · '
     'core <span data-fact="bmad_core_version">6.12.0</span></p>\r\n'
-    '<p>verbs <b data-fact="cli_verbs"><i>1</i></b> · '
+    '<p>verbs <b data-fact="alpha_verbs"><i>2</i></b> · '
     'tests <span data-fact="tests_collected">2132</span></p>\r\n'
     '<p>prose keeps 4/6 and v0.11.1; gamma <span data-fact="gamma_stories_done_total"> 1 / 2 </span></p>\r\n'
     "</body></html>\r\n"
@@ -702,7 +722,7 @@ def test_refresh_rewrites_stale_marks_by_the_old_literals_shape(root, stale, cap
         'refreshed  bmad_loop_version  "v0.11.1" -> "v0.11.2"',           # the stripped v restored
         'refreshed  gamma_stories_done_total  "1/2" -> "2/2"',            # `1 / 2` normalised like --check
     ]
-    assert _kind(out, "skipped") == ["skipped  cli_verbs  nested mark", "skipped  tests_collected  no row"]
+    assert _kind(out, "skipped") == ["skipped  alpha_verbs  nested mark", "skipped  tests_collected  no row"]
     assert not any("bmad_core_version" in l for l in out)  # already resolves: untouched, unprinted
     assert out[-1] == "summary   pyforge-alpha: 4 refreshed, 2 skipped"
     assert _rows(root, "pyforge-alpha")["fleet_stories_done_total"]["value"] == "5/6"
@@ -721,7 +741,7 @@ def test_refresh_is_idempotent_and_leaves_check_clean(root, stale, monkeypatch, 
     # a row the previous ledger lacked (tests_collected on a plain run) still refreshes
     assert 'refreshed  tests_collected  "2132" -> "2140"' in out
     summary = _kind(out, "summary")
-    assert summary[0] == "summary   pyforge-alpha: 5 refreshed, 1 skipped"  # nested cli_verbs only
+    assert summary[0] == "summary   pyforge-alpha: 5 refreshed, 1 skipped"  # nested alpha_verbs only
     # --refresh --check: the check runs after the refresh, against the ledger just written
     assert out.index(summary[0]) < out.index(summary[1])
     assert not _kind(out, "mismatch") and not _kind(out, "drifted")
@@ -830,7 +850,7 @@ def test_marks_the_check_never_reads_are_skipped_not_rewritten(root, capsys):
         '<style>/* <span data-fact="fleet_stories_done_total">4/6</span> */</style>\n'
         '<script>var s = "<span data-fact=\'fleet_stories_done_total\'>4/6</span>";</script></head>\n'
         '<body><!-- <span data-fact="fleet_stories_done_total">4/6</span> -->\n'
-        '<p><b data-fact="cli_verbs"><i data-fact="fleet_stories_done_total">4/6</i></b></p>\n'
+        '<p><b data-fact="alpha_verbs"><i data-fact="fleet_stories_done_total">4/6</i></b></p>\n'
         "</body>\n")
     poster = _stale_poster(root, body)
     out = _refresh_lines(capsys)
@@ -839,7 +859,7 @@ def test_marks_the_check_never_reads_are_skipped_not_rewritten(root, capsys):
         "skipped  fleet_stories_done_total  inside <style>",
         "skipped  fleet_stories_done_total  inside <script>",
         "skipped  fleet_stories_done_total  inside <comment>",
-        "skipped  cli_verbs  nested mark",
+        "skipped  alpha_verbs  nested mark",
         "skipped  fleet_stories_done_total  inside nested mark",
     ]
     assert not _kind(out, "refreshed")
@@ -1139,10 +1159,10 @@ def test_refresh_skip_reasons_apply_on_a_non_poster_surface(root, stale, capsys)
     they "apply per surface"."""
     project = root / "presentations/pyforge-alpha/project"
     _write(project / "Alpha - Infographic.dc.html",
-           '<p><b data-fact="cli_verbs"><i>1</i></b> · '
+           '<p><b data-fact="alpha_verbs"><i>2</i></b> · '
            '<span data-fact="fleet_stories_done_total">4/6</span></p>')
     out = _refresh_lines(capsys)
-    assert "skipped  cli_verbs  nested mark" in _kind(out, "skipped")
+    assert "skipped  alpha_verbs  nested mark" in _kind(out, "skipped")
     assert 'refreshed  fleet_stories_done_total  "4/6" -> "5/6"' in _kind(out, "refreshed")
 
 
@@ -1251,3 +1271,192 @@ def test_collected_scan_is_reversed_so_a_later_summary_wins(tmp_path):
     )
     assert summary_idx > 0, f"summary was the first line; fixture too small:\n{out}"
     assert deck_facts._PYTEST_COLLECTED.search(lines[summary_idx]).group(1) == "2"
+
+
+# --- Story 67.6 (spec-pyforge-herald CAP-15 as amended 2026-11-28): structural rows ----
+#
+# Every deck's ledger carries the roster, a station deck its verb or duty list from the
+# station's own --help, a deck with its own Spec the capability counts by marker; no
+# ledger carries a `dream_log_<date>` row, and a date row never moves a verdict.
+
+MARKED_SPEC = (
+    "---\nstatus: ready\n---\n## Capabilities\n"
+    "- **CAP-1 — a** (shipped 2026-01-02)\n  - intent: x (ready 2026-01-01 in prose, not a heading)\n"
+    "- **CAP-2 — b** ← spec-other CAP-9 (ready 2026-03-03; amended 2026-03-04)\n"
+    "- **CAP-3 — c** (retired 2026-04-04: never built)\n"
+    "- **CAP-4 — d** (shipped 2026-05-05; not met: a clause, DW-x-1)\n"
+    "- **CAP-5 — an unmarked heading**\n"
+    "### CAP-6..CAP-9 — a folded range (shipped 2026-06-06)\n"
+    "## Constraints\n- **CAP-1 keeps its rule** *(2026-07-07)*: a second line for an id never recounts it\n"
+)
+
+
+def test_every_deck_ledger_carries_guild_stations(root):
+    for slug in ("pyforge-alpha", "pyforge-beta", "pyforge-genesis"):
+        deck_facts.main([slug])
+        row = _rows(root, slug).get("guild_stations")
+        assert row is not None, f"{slug}'s ledger lacks guild_stations"
+        assert row["value"] == "beta, alpha, gamma"
+        assert row["source"] == "docs/governance/guild-roster.json"
+
+
+def test_a_station_deck_ledger_carries_its_verb_list_from_its_own_help(root, monkeypatch):
+    calls: list[tuple[str, str]] = []
+
+    def fake(root_, station, entry):
+        calls.append((station, entry))
+        return HELP.get(station)
+
+    monkeypatch.setattr(deck_facts, "station_help", fake)
+    deck_facts.main(["pyforge-alpha"])
+    assert calls == [("alpha", "alpha")]  # the deck's own station, by its console entry
+    assert "alpha_verbs" in _rows(root, "pyforge-alpha"), "pyforge-alpha's ledger lacks its verb list"
+    deck_facts.main(["pyforge-genesis"])
+    assert not [k for k in _rows(root, "pyforge-genesis") if k.endswith("_verbs")]  # not a station
+
+
+def test_a_help_that_fails_or_lists_nothing_omits_the_verb_row_by_name(root, monkeypatch, capsys):
+    monkeypatch.setattr(deck_facts, "station_help", lambda r, st, e: None)
+    deck_facts.main(["pyforge-alpha"])
+    err = capsys.readouterr().err
+    assert "omitted alpha_verbs: `pixi run --frozen -e pyforge-alpha alpha --help` did not run cleanly" in err
+    assert "alpha_verbs" not in _rows(root, "pyforge-alpha")
+    monkeypatch.setattr(deck_facts, "station_help", lambda r, st, e: "usage: alpha [-h]\n")
+    deck_facts.main(["pyforge-alpha"])
+    assert "lists no subcommands this script can read" in capsys.readouterr().err
+
+
+def test_no_ledger_carries_a_dream_log_row(root):
+    """The fixture Dream has a dated Realization log; no row is derived from it (CAP-65)."""
+    assert "- **2026-02-02** — first" in (root / "docs/dreams/pyforge-alpha.md").read_text()
+    for slug in ("pyforge-alpha", "pyforge-genesis"):
+        deck_facts.main([slug])
+        assert not [k for k in _rows(root, slug) if k.startswith("dream_log_")], f"{slug} carries dream_log_"
+    assert not hasattr(deck_facts, "_DREAM_LOG")
+
+
+def test_capabilities_are_counted_by_marker_once_per_id(root):
+    spec = root / "_bmad-output/projects/pyforge-alpha/planning-artifacts/specs/spec-pyforge-alpha/SPEC.md"
+    spec.write_text(MARKED_SPEC)
+    deck_facts.main(["pyforge-alpha"])
+    rows = _rows(root, "pyforge-alpha")
+    # CAP-1, CAP-4 shipped; CAP-2 ready (its first marker); CAP-3 retired; CAP-5 has no
+    # marker; the CAP-6..CAP-9 range heading and the Constraints restatement never count
+    assert (rows["caps_shipped"]["value"], rows["caps_ready"]["value"], rows["caps_retired"]["value"]) == (
+        "2", "1", "1")
+    assert rows["caps_shipped"]["source"].endswith("spec-pyforge-alpha/SPEC.md")
+
+
+def test_a_spec_with_no_markers_omits_the_marker_rows_by_name(root, capsys):
+    deck_facts.main(["pyforge-alpha"])  # the fixture Spec's headings carry no marker
+    assert "omitted caps_shipped, caps_ready, caps_retired: no `(shipped|ready|retired <date>`" in (
+        capsys.readouterr().err)
+    assert not [k for k in _rows(root, "pyforge-alpha") if k.startswith("caps_")]
+
+
+def test_a_date_row_move_is_reported_dated_and_never_counted_as_drift(root, monkeypatch, capsys):
+    deck_facts.main(["pyforge-alpha"])
+    monkeypatch.setattr(deck_facts, "head_info", lambda r: dict(HEAD, short_date="2026-02-01"))
+    monkeypatch.setattr(deck_facts, "poster_commit_date", lambda r, p: "2026-01-31")
+    out = _check_lines(capsys, "pyforge-alpha")
+    assert _kind(out, "dated") == [
+        'dated     poster_last_commit_date  ledger "2025-12-31", fresh "2026-01-31" -- a date: never a verdict',
+        'dated     tree_commit_date  ledger "2026-01-01", fresh "2026-02-01" -- a date: never a verdict',
+    ]
+    assert not _kind(out, "drifted")
+    assert "0 drifted" in out[-1]
+
+
+def test_rederiving_with_structural_rows_on_an_unchanged_tree_is_byte_identical(root):
+    spec = root / "_bmad-output/projects/pyforge-alpha/planning-artifacts/specs/spec-pyforge-alpha/SPEC.md"
+    spec.write_text(MARKED_SPEC)
+    for slug in ("pyforge-alpha", "pyforge-gamma", "pyforge-genesis"):
+        deck_facts.main([slug])
+        first = (root / "presentations" / slug / "facts.yaml").read_bytes()
+        deck_facts.main([slug])
+        assert (root / "presentations" / slug / "facts.yaml").read_bytes() == first, slug
+
+
+def test_help_command_runs_the_entry_in_the_stations_own_env(monkeypatch, tmp_path):
+    seen: dict = {}
+
+    def fake_run(argv, **kwargs):
+        seen.update(argv=list(argv), **kwargs)
+        return SimpleNamespace(returncode=0, stdout=ALPHA_HELP)
+
+    monkeypatch.setattr(deck_facts.subprocess, "run", fake_run)
+    assert deck_facts.station_help(tmp_path, "atlas", "pyforge-atlas") == ALPHA_HELP
+    assert seen["argv"] == ["pixi", "run", "--frozen", "-e", "pyforge-atlas", "pyforge-atlas", "--help"]
+    assert seen["cwd"] == tmp_path and seen["env"]["NO_COLOR"] == "1" and seen["timeout"]
+    monkeypatch.setattr(deck_facts.subprocess, "run",
+                        lambda *a, **k: SimpleNamespace(returncode=1, stdout=ALPHA_HELP))
+    assert deck_facts.station_help(tmp_path, "atlas", "pyforge-atlas") is None
+
+    def timeout(*a, **k):
+        raise deck_facts.subprocess.TimeoutExpired(cmd="pixi", timeout=1)
+
+    monkeypatch.setattr(deck_facts.subprocess, "run", timeout)
+    assert deck_facts.station_help(tmp_path, "atlas", "pyforge-atlas") is None
+
+
+def _real_argparse_help(metavar: str | None) -> str:
+    import argparse
+
+    p = argparse.ArgumentParser(prog="tool")
+    sub = p.add_subparsers(metavar=metavar) if metavar else p.add_subparsers()
+    for name in ("keys", "deploy", "shell-init"):
+        sub.add_parser(name, help=f"{name} help that runs long enough to wrap onto a second line "
+                                  "of the argparse help output")
+    sub.add_parser("hidden-from-list")  # no help: absent from the indented list, present in braces
+    return p.format_help()
+
+
+def test_parse_help_verbs_reads_real_argparse_braces_in_order():
+    assert deck_facts.parse_help_verbs(_real_argparse_help(None)) == [
+        "keys", "deploy", "shell-init", "hidden-from-list"]
+
+
+def test_parse_help_verbs_reads_real_argparse_metavar_listing():
+    # herald's form: a metavar hides the braces, so the four-space names are the list
+    assert deck_facts.parse_help_verbs(_real_argparse_help("command")) == ["keys", "deploy", "shell-init"]
+
+
+def test_parse_help_verbs_reads_real_click_commands():
+    click = pytest.importorskip("click")
+
+    @click.group()
+    def cli() -> None:
+        """A group."""
+
+    for name in ("run", "package", "ipython"):
+        cli.command(name, help=f"{name} it.")(lambda: None)
+    text = cli.get_help(click.Context(cli, info_name="pyforge-atlas"))
+    assert deck_facts.parse_help_verbs(text) == ["ipython", "package", "run"]  # click sorts
+
+
+def test_parse_help_verbs_reads_a_typer_rich_commands_box():
+    text = (
+        " Usage: scribe [OPTIONS] COMMAND [ARGS]...\n\n"
+        "╭─ Options ──────────────────────────╮\n"
+        "│ --version   Show the version.       │\n"
+        "╰────────────────────────────────────╯\n"
+        "╭─ Commands ─────────────────────────╮\n"
+        "│ capture  Append a record, its index │\n"
+        "│          line under a hub.          │\n"
+        "│ recall   Answer from the graph.     │\n"
+        "│ graph    Graph commands.            │\n"
+        "╰────────────────────────────────────╯\n"
+    )
+    assert deck_facts.parse_help_verbs(text) == ["capture", "recall", "graph"]
+
+
+def test_parse_help_verbs_on_a_help_with_no_subcommands_is_empty():
+    assert deck_facts.parse_help_verbs("usage: x [-h]\n\noptions:\n  -h, --help  show\n") == []
+
+
+def test_deck_facts_imports_no_station_package():
+    """Story 67.6 Never-boundary: the verb list comes from a subprocess, never an import."""
+    tree = ast.parse((REPO_ROOT / "scripts/deck_facts.py").read_text(encoding="utf-8"))
+    names = [a.name for n in ast.walk(tree) if isinstance(n, ast.Import) for a in n.names]
+    names += [n.module or "" for n in ast.walk(tree) if isinstance(n, ast.ImportFrom)]
+    assert not [n for n in names if n == "pyforge" or n.startswith("pyforge.")]

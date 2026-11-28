@@ -2,7 +2,7 @@
 title: '67.4: A currency check judges each deck''s structural drift from a clean clone'
 type: 'feature'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-clean-clone
 spec: spec-pyforge-herald
 difficulty: 'hard'

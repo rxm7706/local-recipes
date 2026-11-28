@@ -3,53 +3,33 @@
 One test per mapped family plus the unmapped fallback -- the I/O matrix's
 dispatch rows exercise the same map through ``cli.dispatch``
 (``test_cli_dispatch.py``); this file asserts the projection in isolation.
+The transport branch and the seed/pull/export conflict errors (exit codes 4
+and 3) retired with the Claude Design bridge (spec-pyforge-herald CAP-4;
+herald Story 67.3).
 """
 
 from __future__ import annotations
 
 import pytest
 
+from pyforge.herald import errors
 from pyforge.herald.errors import (
-    AuthError,
+    ClaimNotFoundError,
+    ClaimStateError,
+    DeckPublishError,
+    DeckUsageError,
     EvidenceLinkError,
-    ExportConflictError,
     HeraldError,
+    InvalidContentPlanError,
     InvalidDateRangeError,
     OperatorAuthorizationError,
-    PullConflictError,
-    SeedConflictError,
-    TransportCallError,
-    TransportError,
-    TransportUnreachableError,
-    UnconditionalWriteError,
+    PptxTemplateError,
     exit_code_for,
 )
 
 
-@pytest.mark.parametrize(
-    "error",
-    [
-        SeedConflictError("edits exist"),
-        PullConflictError("edits exist"),
-        ExportConflictError("edits exist"),
-    ],
-)
-def test_conflict_errors_map_to_3(error: HeraldError):
-    assert exit_code_for(error) == 3
-
-
-@pytest.mark.parametrize(
-    "error",
-    [
-        TransportError("generic transport failure"),
-        AuthError("no credential"),
-        TransportUnreachableError("no route"),
-        TransportCallError("tool failed"),
-        UnconditionalWriteError("no etag"),
-    ],
-)
-def test_transport_errors_and_every_subclass_map_to_4(error: HeraldError):
-    assert exit_code_for(error) == 4
+def test_deck_usage_error_maps_to_2():
+    assert exit_code_for(DeckUsageError("unknown slug")) == 2
 
 
 def test_a_bare_herald_error_falls_back_to_1():
@@ -69,24 +49,34 @@ def test_a_future_unmapped_subclass_also_falls_back_to_1():
         OperatorAuthorizationError("unauthorized: operator role required"),
         InvalidDateRangeError("Invalid date format"),
         EvidenceLinkError("Evidence link broken: https://example.invalid"),
+        ClaimNotFoundError("no such claim"),
+        ClaimStateError("not draft"),
+        DeckPublishError("store unreachable"),
+        PptxTemplateError("no template"),
+        InvalidContentPlanError("bad plan"),
     ],
 )
-def test_epic_6_error_types_fall_back_to_1(error: HeraldError):
-    """Story 6.3/6.2/6.4's new error types are deliberately unmapped --
-    each AC calls for exit code 1, which is exactly what the safety-net
-    fallback already gives them without a new map entry."""
+def test_every_other_error_type_falls_back_to_1(error: HeraldError):
+    """Each AC calls for exit code 1, which is exactly what the safety-net
+    fallback already gives them without a map entry."""
     assert exit_code_for(error) == 1
 
 
 @pytest.mark.parametrize(
-    "conflict_error",
-    [SeedConflictError, PullConflictError, ExportConflictError],
+    "name",
+    [
+        "TransportError",
+        "AuthError",
+        "TransportUnreachableError",
+        "TransportCallError",
+        "UnconditionalWriteError",
+        "SeedConflictError",
+        "PullConflictError",
+        "ExportConflictError",
+        "ReadBackMismatchError",
+        "PaginationStalledError",
+    ],
 )
-def test_conflict_errors_are_not_transport_errors(conflict_error: type[HeraldError]):
-    """The module docstring calls this distinction load-bearing: a conflict
-    is bridge-core's own interpretation, never a transport failure. Pinned
-    here so a future edit can't accidentally re-parent one under
-    ``TransportError`` (which would silently change its exit code from 3 to
-    4 via ``exit_code_for``'s most-specific-first ``isinstance`` scan)."""
-    assert not issubclass(conflict_error, TransportError)
-    assert issubclass(conflict_error, HeraldError)
+def test_the_design_bridge_errors_are_gone(name: str):
+    """spec-pyforge-herald CAP-4, CAP-34 and CAP-48 retired 2026-11-28."""
+    assert not hasattr(errors, name)

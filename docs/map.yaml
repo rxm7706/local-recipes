@@ -314,8 +314,8 @@ pages:
     sources:
       - .claude/skills
     stamp:
-      derived_at: '2026-11-28T10:44:06-06:00'
-      tree: c41c199d2b3886bf05e2a1ad7b556dc6d74585d2-dirty
+      derived_at: '2026-11-28T16:15:12-06:00'
+      tree: 2c98ba60c14a6d8bd7e5e7490182a8e3b5d11054-dirty
   - path: reference/station-cheat-sheet.md
     quadrant: reference
     owner: fleet
@@ -325,8 +325,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-11-28T07:54:31-06:00'
-      tree: 69cd1c59b726aa7b6856842c98e788e39e8c5f8f-dirty
+      derived_at: '2026-11-28T16:15:12-06:00'
+      tree: 2c98ba60c14a6d8bd7e5e7490182a8e3b5d11054-dirty
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet

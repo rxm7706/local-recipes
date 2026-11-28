@@ -3,11 +3,18 @@
 One folder per deck (`pyforge-<slug>/`), each mirroring a Claude Design project
 ("PyForge <Name> deck") and carrying the same artifact family: deck prototype,
 built React deck, exec summary, infographic trio, marp sources, pptx exports.
-Three presentation twins outside that `pyforge-*` naming — `agentic-sdlc/`,
-`six-quarter-roadmap/`, `llm-knowledge-bases/` — each still resolves through
-`registry.py`'s `read()` (their own `README.md`'s § *Design project* section)
-but do not follow the deck-family build pipeline; see each one's own
-`README.md` for what it actually contains.
+Two presentation twins outside that `pyforge-*` naming — `agentic-sdlc/` and
+`llm-knowledge-bases/` — each still resolves through `registry.py`'s `read()`
+(their own `README.md`'s § *Design project* section) but do not follow the
+deck-family build pipeline; see each one's own `README.md` for what it actually
+contains.
+
+Five decks that belong to no station — `deckcraft`, `presenton-pixi-image`,
+`unity-data-stack`, `wasm-analytics-stack` and `six-quarter-roadmap` — are not
+kept current and live under `archive/presentations/<slug>/`, moved whole by
+`git mv` (`docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md` § 11;
+herald Story 67.2). The deck pipeline, the fleet scan and herald's tests read
+`presentations/` only, so they never see them.
 
 **Before editing anything here, read
 [`docs/how-to/presentation-deck.md`](../docs/how-to/presentation-deck.md)

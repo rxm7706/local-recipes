@@ -171,10 +171,6 @@ extending `--check`/`--refresh` to walk the head, Infographic Deck and exec summ
 21.3); the display-brand line above (still "The Canopy") against the pulled content's own
 "Foundry Platform" masthead.
 
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"PyForge Unifying Strategy deck"** (`1e4020bc-7f7f-43b2-9219-0904d4863df6`):
-https://claude.ai/design/p/1e4020bc-7f7f-43b2-9219-0904d4863df6?file=Unifying%20Strategy%20Deck.dc.html
-
 ## Ledger — 2026-09-14 currency sweep (spec-deck-family-currency CAP-6)
 
 `deck-facts pyforge-unifying-strategy --refresh --check` at tree `168bbedb13` re-derived `facts.yaml`

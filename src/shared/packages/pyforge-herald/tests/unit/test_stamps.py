@@ -15,7 +15,6 @@ from pathlib import Path
 
 import pytest
 
-from pyforge.herald import deck_pipeline, stamps, state
 from pyforge.herald.errors import HeraldError
 from pyforge.herald.stamps import Stamp, read_stamp, write_stamp
 
@@ -62,8 +61,14 @@ def test_stamp_path_appends_stamp_json_to_the_full_filename(tmp_path: Path):
     assert (tmp_path / "out.pptx.stamp.json").is_file()
 
 
-def test_etag_is_none_when_the_deck_was_never_seeded(tmp_path: Path):
+def test_etag_is_always_none_since_the_design_bridge_retired(tmp_path: Path):
+    """spec-pyforge-herald CAP-4 retired 2026-11-28: there is no Design
+    prototype etag to record, so every new stamp writes ``etag: null``, even
+    with a leftover ``.herald/bridge-state.json`` on disk."""
     _init_git_repo(tmp_path)
+    leftover = tmp_path / ".herald" / "bridge-state.json"
+    leftover.parent.mkdir()
+    leftover.write_text('{"pyforge-demo": {"project_id": "p-1", "etags": {"prototype": "E9"}}}', encoding="utf-8")
     artifact = tmp_path / "out.pptx"
     artifact.write_bytes(b"binary")
 
@@ -72,19 +77,13 @@ def test_etag_is_none_when_the_deck_was_never_seeded(tmp_path: Path):
     assert read_stamp(artifact).etag is None
 
 
-def test_etag_is_the_deck_s_current_registered_prototype_etag(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    state.write(
-        tmp_path / state.DEFAULT_STATE_PATH,
-        "pyforge-demo",
-        state.DeckState(project_id="p-1", etags={"prototype": "E9"}, last_pull=None),
-    )
+def test_read_stamp_still_reads_a_tracked_stamp_that_carries_a_string_etag(tmp_path: Path):
     artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
+    (tmp_path / "out.pptx.stamp.json").write_text(
+        '{"tree": "abc", "etag": "E9", "derived_at": "2026-01-01T00:00:00+00:00"}', encoding="utf-8"
+    )
 
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-    assert read_stamp(artifact).etag == "E9"
+    assert read_stamp(artifact) == Stamp(tree="abc", etag="E9", derived_at="2026-01-01T00:00:00+00:00")
 
 
 def test_tree_has_no_dirty_suffix_when_only_untracked_files_exist(tmp_path: Path):
@@ -124,18 +123,6 @@ def test_write_stamp_against_a_non_git_directory_raises_herald_error(tmp_path: P
     assert not (tmp_path / "out.pptx.stamp.json").exists()
 
 
-def test_write_stamp_propagates_a_corrupt_state_file_as_herald_error(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    state_path = tmp_path / state.DEFAULT_STATE_PATH
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text("not json", encoding="utf-8")
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    with pytest.raises(HeraldError):
-        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-
 def test_read_stamp_of_non_json_sidecar_raises_herald_error(tmp_path: Path):
     artifact = tmp_path / "out.pptx"
     (tmp_path / "out.pptx.stamp.json").write_text("not json", encoding="utf-8")
@@ -163,7 +150,7 @@ def test_read_stamp_of_a_sidecar_missing_a_field_raises_herald_error(tmp_path: P
 def test_read_stamp_of_a_sidecar_with_an_unknown_field_raises_herald_error(
     tmp_path: Path,
 ):
-    """Mirrors ``state.py``'s own unknown-field discipline: an unrecognized
+    """An unrecognized
     field is corruption to flag, not to silently ignore (a rename of one
     of the three known fields without updating ``read_stamp`` would
     otherwise pass every value straight through as "unknown", never
@@ -214,16 +201,6 @@ def test_write_stamp_writes_atomically_leaving_no_temp_file(tmp_path: Path):
         p.name for p in tmp_path.iterdir() if p.name not in {"README.md", "out.pptx", "out.pptx.stamp.json", ".git"}
     ]
     assert leftovers == []
-
-
-def test_prototype_artifact_key_mirrors_deck_pipelines_constant():
-    """``stamps._PROTOTYPE_ARTIFACT_KEY`` is a second, independently
-    hardcoded copy of ``deck_pipeline.PROTOTYPE_ARTIFACT_KEY`` (duplicated
-    rather than imported, to avoid a cycle -- see the module docstring). A
-    future rename of one without the other would make ``_current_etag``
-    silently look up the wrong key and every future stamp would record
-    ``etag: null`` with no failing test to catch it."""
-    assert stamps._PROTOTYPE_ARTIFACT_KEY == deck_pipeline.PROTOTYPE_ARTIFACT_KEY
 
 
 def test_write_stamp_wraps_a_hung_git_call_as_herald_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):

@@ -2,12 +2,13 @@
 
 General documentation (architecture, operations, how-tos): docs/MAP.md at the repository root.
 
-Dream-to-deck bridge CLI (`herald`) that seeds, pulls, and syncs [Claude
-Design](https://claude.ai/design) decks against this repo's `docs/dreams/`
-and `presentations/` trees via the `herald deck` subcommands.
+Herald's CLI (`herald`): the `herald deck` subcommands derive, check,
+publish and export the decks tracked under this repo's `presentations/`
+tree, each from its own sources; `herald progress`, `success` and `notice`
+keep the records an operator updates as work ships.
 
-**Status:** live — transport, bridge core, state, error hierarchy,
-registry, the deck pipeline and the Four Moments dashboard. Story and epic
+**Status:** live — the deck pipeline, the error hierarchy, the README
+registry, the Moments 2-4 records and the Four Moments dashboard. Story and epic
 status live in the ledger,
 [`sprint-status-ledger.yaml`](../../../../_bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml);
 the work is specified in
@@ -24,8 +25,8 @@ pixi run -e pyforge-herald pyforge-herald-live-test  # the live-tree half
 ```
 
 The `pyforge-herald` environment is lean by design (`no-default-feature`): it
-carries only the built package plus its conda run-dependencies (`mcp`,
-`playwright`, `python-pptx` and the rest of the package's own `pixi.toml` list),
+carries only the built package plus its conda run-dependencies
+(`playwright`, `python-pptx` and the rest of the package's own `pixi.toml` list),
 the build tooling that produces it (`hatchling`, `python-build`), and a test
 runner (`pytest`).
 

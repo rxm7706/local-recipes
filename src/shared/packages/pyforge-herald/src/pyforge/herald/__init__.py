@@ -1,12 +1,9 @@
-"""pyforge.herald — Dream-to-deck bridge CLI.
+"""pyforge.herald — the herald station's CLI.
 
-Seeds, pulls, and syncs Claude Design decks against this repo's
-`docs/dreams/` and `presentations/` trees via the `herald deck` subcommands.
-
-This module is the Story 1.1 build-wiring skeleton; the transport/
-bridge-core/state/error-hierarchy/registry implementation is delivered by
-later stories against
-``_bmad-output/projects/pyforge-herald/planning-artifacts/``.
+Derives, checks, publishes and exports the decks tracked under
+`presentations/` via the `herald deck` subcommands, and keeps the progress,
+success and notice records (`herald progress`, `success`, `notice`). The CLI
+is the public contract; this module exports only ``__version__``.
 """
 
 __version__ = "0.1.0"

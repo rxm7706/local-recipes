@@ -1,18 +1,17 @@
 name: pyforge-herald
-version: 0.1.4
+version: 0.1.5
 target_version: 0.1.0
 source_type: source
 source_repo: src/shared/packages/pyforge-herald
 source_authority: internal
 language: python
 description: >
-  Dream-to-deck bridge CLI. Agents use the herald CLI (deck seed / pull /
-  status) rather than importing pyforge.herald internals.
+  Herald station CLI: derives, checks, publishes and exports the decks tracked
+  under presentations/. Agents use the herald CLI (deck sync-all / qa /
+  publish) rather than importing pyforge.herald internals.
 doc_urls:
   - url: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
     label: herald public contract (verbs, MCP tools, flags, error classes, exit codes)
-  - url: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/bridge-protocol.md
-    label: herald bridge protocol (the claude-design tool-call loop)
 forge_tier: Forge
 created: '2026-08-25'
 created_by: skf-create-skill
@@ -27,7 +26,7 @@ scope:
     - src/pyforge/herald/__init__.py
     - src/pyforge/herald/errors.py
     - src/pyforge/herald/deck_pipeline.py
-    - src/pyforge/herald/transport/mcp_transport.py
+    - src/pyforge/herald/sync_all.py
     - README.md
   exclude:
     - tests/**
@@ -59,6 +58,20 @@ scope:
     --format {text,json}, and --format json is --json (pyforge-core's
     align_json_options, Story 144.1); deck exports accepts either spelling for
     the JSON it requires.
+    Updated 2026-11-28 as 0.1.5 (herald Story 67.3): the Claude Design bridge
+    retired (spec-pyforge-herald CAP-4), with bridge.py, watch.py, state.py,
+    locking.py and the transport/ package, the deck seed, pull, status, watch
+    and push verbs, sync-all's pull, push, prove and publish legs, the transport
+    and conflict error classes, and exit codes 3 and 4. transport/mcp_transport.py
+    leaves the scope and sync_all.py joins it; bridge-protocol.md leaves the doc
+    sources, now only the record of the retired loop. Carry: the seven deck verbs
+    (publish, exports, sync-all, qa, pptx-spec, pptx-fill, pptx-native) with
+    their arguments; sync-all runs refresh then derive per deck, reports one
+    deck's failure on its own line and exits 0 for the fleet, and only an unknown
+    --slug exits 1; the closed exit set 0/1/2, with 130 on an interrupt; every
+    deck's sources are tracked under presentations/<slug>/ and the repository is
+    the only source of every deck; what the station MCP runner runs (notice get
+    only) and does not run.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

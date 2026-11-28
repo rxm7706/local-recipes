@@ -1,14 +1,13 @@
 """Provenance sidecars for every derived deck artifact (Story 23.3).
 
 Neither the trio derive path (``scripts/deck_trio.py``) nor the export
-derive path (``scripts/deck_export.py``/``deck_pipeline.py``'s ``pull_*``
-functions) records which git tree or Design prototype revision a derived
-artifact was produced at -- so a stale derived file is invisible without
-manual inspection (the story's own Problem statement). This module is the
-one shared primitive that closes that gap: ``write_stamp`` writes a
-``<artifact-path>.stamp.json`` sidecar next to a just-derived artifact,
-naming the source tree ref and the deck's current Design prototype etag;
-``read_stamp`` reads one back.
+derive path (``scripts/deck_export.py``/``deck_pipeline.py``'s exporters)
+records which git tree a derived artifact was produced at -- so a stale
+derived file is invisible without manual inspection (the story's own
+Problem statement). This module is the one shared primitive that closes
+that gap: ``write_stamp`` writes a ``<artifact-path>.stamp.json`` sidecar
+next to a just-derived artifact, naming the source tree ref; ``read_stamp``
+reads one back.
 
 **Tree.** ``git rev-parse HEAD`` plus ``git status --porcelain
 --untracked-files=no`` (a ``-dirty`` suffix when tracked files are
@@ -17,19 +16,14 @@ field exactly, duplicated here rather than imported: this is a package
 module, and importing a ``scripts/`` module from it would be a
 package -> scripts dependency this codebase does not otherwise have.
 
-**Etag.** The deck's current registered Design prototype etag
-(``state.read(...).etags.get("prototype")``), ``None`` when the deck has
-never been seeded or has no state file at all -- a single "which Design
-revision was live when this was last derived" signal, not a per-artifact
-provenance chain (Design Notes: "Etag semantics"). The string literal
-``"prototype"`` mirrors ``deck_pipeline.PROTOTYPE_ARTIFACT_KEY`` -- not
-imported, to avoid a cycle, since ``deck_pipeline.py`` itself imports this
-module.
+**Etag.** The stamp keeps its ``etag`` field, always ``null`` since
+2026-11-28: it named the deck's Claude Design prototype etag, and the Design
+bridge retired that day with spec-pyforge-herald CAP-4 (herald Story 67.3).
+``read_stamp`` still reads a tracked stamp that carries a string etag.
 
-Every failure (git not runnable, not a git repository, a corrupt bridge
-state file) raises ``errors.HeraldError`` naming what failed, mirroring
-this package's AD-6 discipline -- never a raw ``subprocess`` or ``OSError``
-leak.
+Every failure (git not runnable, not a git repository, a refused write)
+raises ``errors.HeraldError`` naming what failed, mirroring this package's
+AD-6 discipline -- never a raw ``subprocess`` or ``OSError`` leak.
 """
 
 from __future__ import annotations
@@ -42,11 +36,7 @@ from pathlib import Path
 
 from pyforge.core.atomic_write import atomic_write_text
 
-from . import errors, state
-
-_PROTOTYPE_ARTIFACT_KEY = "prototype"
-"""Mirrors ``deck_pipeline.PROTOTYPE_ARTIFACT_KEY`` -- duplicated, not
-imported (see module docstring)."""
+from . import errors
 
 _GIT_TIMEOUT_SECONDS = 30.0
 """Bounds ``_git`` the same way ``deck_pipeline._PixiPartialDeckExporter``
@@ -56,9 +46,9 @@ network-mounted ``.git``) must not block a stamp write forever."""
 
 @dataclass(frozen=True)
 class Stamp:
-    """One artifact's provenance record: the source tree ref, the deck's
-    current Design prototype etag (``None`` when unseeded), and when this
-    stamp was written (UTC ISO-8601)."""
+    """One artifact's provenance record: the source tree ref, the retired
+    Design prototype etag (``None`` in every stamp written since 2026-11-28;
+    module docstring), and when this stamp was written (UTC ISO-8601)."""
 
     tree: str
     etag: str | None
@@ -101,32 +91,21 @@ def _tree_ref(repo_root: Path) -> str:
     return f"{sha}-dirty" if dirty else sha
 
 
-def _current_etag(repo_root: Path, slug: str) -> str | None:
-    """The deck's current registered prototype etag, or ``None`` when the
-    deck has never been seeded (no state entry) or the state file does not
-    exist at all -- both read as "no etag to record", never an error."""
-    deck_state = state.read(repo_root / state.DEFAULT_STATE_PATH, slug)
-    if deck_state is None:
-        return None
-    return deck_state.etags.get(_PROTOTYPE_ARTIFACT_KEY)
-
-
 def write_stamp(artifact_path: Path, *, repo_root: Path, slug: str) -> None:
     """Write ``<artifact_path>.stamp.json`` next to a just-derived
-    artifact, naming the current source tree ref and the deck's current
-    Design prototype etag (``None`` when unseeded). Writes atomically
-    (``pyforge.core.atomic_write_text``), mirroring every other write in
-    this package.
+    artifact, naming the current source tree ref, with ``etag`` ``null``
+    (module docstring). ``slug`` names the deck the artifact belongs to.
+    Writes atomically (``pyforge.core.atomic_write_text``), mirroring every
+    other write in this package.
 
     Raises ``errors.HeraldError`` naming what failed when the source tree
     ref cannot be determined (git not runnable, ``repo_root`` is not a git
-    repository), when the bridge state file is corrupt, or when the
-    filesystem otherwise refuses the write."""
+    repository), or when the filesystem otherwise refuses the write."""
     artifact_path = Path(artifact_path)
     repo_root = Path(repo_root)
     stamp = Stamp(
         tree=_tree_ref(repo_root),
-        etag=_current_etag(repo_root, slug),
+        etag=None,
         derived_at=datetime.now(timezone.utc).isoformat(),
     )
     payload = {"tree": stamp.tree, "etag": stamp.etag, "derived_at": stamp.derived_at}
@@ -142,8 +121,8 @@ def read_stamp(artifact_path: Path) -> Stamp | None:
 
     Raises ``errors.HeraldError`` naming the stamp path when it exists but
     is not valid JSON, does not hold a JSON object, is missing or carries
-    an extra field beyond ``tree``/``etag``/``derived_at`` (mirrors
-    ``state.py``'s own unknown-field discipline), or carries the wrong
+    an extra field beyond ``tree``/``etag``/``derived_at`` (an unknown
+    field is a typo or a newer schema, never silently ignored), or carries the wrong
     type for one of them (``tree``/``derived_at`` must be a string,
     ``etag`` a string or null) -- a present-but-corrupt stamp is
     corruption, not "no stamp

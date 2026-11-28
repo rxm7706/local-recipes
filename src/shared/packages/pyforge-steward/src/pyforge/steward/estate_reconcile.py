@@ -147,10 +147,6 @@ GATING_CHECKS: tuple[tuple[str, list[str]], ...] = (
 
 WARN_CHECKS: tuple[tuple[str, list[str]], ...] = (
     ("pixi-currency-staleness-check", _guild_python("-m", "pyforge.doctor.sources", "pixi-currency-ledger")),
-    (
-        "steward-deck-drift",
-        _guild_python("-m", "pyforge.steward.cli", "deck-drift", "--slug", "pyforge-steward", "--path", "deck.dc.html"),
-    ),
 )
 
 

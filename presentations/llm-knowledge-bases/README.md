@@ -19,7 +19,3 @@ record (only `agentic-sdlc` and `six-quarter-roadmap` carry one at all; most twi
 have none), so only the one file matching the Design project's own name is mirrored
 here. (One further file, `uploads/Gemini-Infographic-Sentinel-Knowledge.png`, is a
 ~6.4 MiB binary `read_file` cannot return at all regardless of scope.)
-
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"LLM Knowledge Bases"** (`fca0375d-4244-41e5-afae-fb59992ce346`):
-https://claude.ai/design/p/fca0375d-4244-41e5-afae-fb59992ce346

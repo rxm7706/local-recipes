@@ -37,9 +37,9 @@ Spine below means `_bmad-output/projects/pyforge-herald/planning-artifacts/archi
 ## The decks
 
 - **The ten families** — the deck families the gallery shows, one per `site.yml` `infographics` include: CAP-35, CAP-61.
-- **HTML twin** — a deck's self-contained browser copy: CAP-55. **Local twin** — a presentation's copy of its Design project: CAP-30. Neither is CHAIN-STANDARD § 0's *Twin*.
+- **HTML twin** — a deck's self-contained browser copy: CAP-55. It is not CHAIN-STANDARD § 0's *Twin*.
 - **Design twin** — an HTML page exported from a Design project and kept under `presentations/<slug>/project/` (a poster `site.yml` `infographics` includes, or a deck family's Infographic Deck or Executive Summary), published unmodified but for its font links at `/herald/twins/…`: CAP-61; `docs-site/scripts/populate-public.mts`, `docs-site/README.md` § *Adding or removing an infographic*.
-- **Poster, fact ledger** — `infographic-standard.md` and `facts-ledger.md` beside this file; **the trio**, CAP-20; the six acts, `six-act-framework.md`; the Design bridge and etags, `bridge-protocol.md`.
+- **Poster, fact ledger** — `infographic-standard.md` and `facts-ledger.md` beside this file; **the trio**, CAP-20; the six acts, `six-act-framework.md`; the retired Design bridge (CAP-4), `bridge-protocol.md`, kept as its record.
 
 ## The record
 

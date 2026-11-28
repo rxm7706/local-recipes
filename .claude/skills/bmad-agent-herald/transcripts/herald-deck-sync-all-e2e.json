@@ -6,7 +6,7 @@
   },
   {
     "kind": "grammar",
-    "argv": ["pyforge", "herald", "deck", "status", "pyforge-warden"]
+    "argv": ["pyforge", "herald", "deck", "sync-all", "--slug", "pyforge-warden", "--dry-run"]
   },
   {
     "kind": "mcp",

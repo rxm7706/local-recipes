@@ -2,7 +2,7 @@
 title: "152.1: The deck-drift duty retires with the Design bridge"
 type: 'chore'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-progress'
 difficulty: 'medium'
 story: 152-1-the-deck-drift-duty-retires-with-the-design-bridge
 spec: spec-pyforge-steward

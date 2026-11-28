@@ -69,7 +69,6 @@ def test_there_are_exactly_thirty_one_duties():
         "glass",
         "quarantine",
         "session",
-        "deck-drift",
         "estate",
         "ci",
         "pages",
@@ -139,7 +138,6 @@ def test_setup_initrepo_validate_fast_are_wired_into_help():
             "glass",
             "quarantine",
             "session",
-            "deck-drift",
             "estate",
             "ci",
             "preflight",
@@ -245,8 +243,8 @@ def test_a_bad_flag_overlay_projects_to_the_usage_code(monkeypatch, tmp_path, ca
 
 
 def test_keys_exec_is_a_verb_of_keys_not_a_new_duty(capsys):
-    """`exec` joins `keys` (Story 75.1): it is a verb, not a duty (31 with Story 102.3's `pages`); the verb list grows to seven."""
-    assert len(DUTIES) == 31  # noqa: PLR2004
+    """`exec` joins `keys` (Story 75.1): it is a verb, not a duty (30 since Story 152.1 retired the Design-bridge duty); the verb list grows to seven."""
+    assert len(DUTIES) == 30  # noqa: PLR2004
     assert "exec" not in DUTIES
     with pytest.raises(SystemExit):
         build_parser().parse_args(["keys", "--help"])
@@ -257,7 +255,7 @@ def test_keys_exec_is_a_verb_of_keys_not_a_new_duty(capsys):
 
 # --------------------------------------------------------------------------- Story 126.3
 # ``steward shell-init`` completes every duty the parser registers. The bash completion carried its own duty
-# list, written when the parser had 13 duties; the parser grew to 31 and the list did not. The completion now
+# list, written when the parser had 13 duties; the parser grew past it (31 at its peak, 30 now) and the list did not. The completion now
 # derives its words from the parser, and these tests fail when the two disagree.
 
 _COMPGEN_RE = re.compile(r'compgen -W "([^"]*)"')

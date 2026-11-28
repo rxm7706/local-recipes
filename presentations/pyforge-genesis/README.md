@@ -28,10 +28,6 @@ Keymap: `→`/`Space` next · `←` prev · `O` overview · `S` presenter · `F`
 Display brand **PyForge · Dream to Code** on the slides; slug `pyforge-genesis`
 in paths. Engine files stay **byte-identical** across every deck.
 
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"PyForge Genesis deck"** (`6af4c28d-d510-4e9b-b788-6c0e5d651183`):
-https://claude.ai/design/p/6af4c28d-d510-4e9b-b788-6c0e5d651183?file=PyForge%20Genesis.dc.html
-
 ## Artifact family (2026-07-24 sweep)
 
 Full warden-style set on disk: derived Marp deck + authored Executive Summary

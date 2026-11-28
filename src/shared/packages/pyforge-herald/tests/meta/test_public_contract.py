@@ -608,8 +608,23 @@ def test_deck_help_lists_its_verbs_from_the_parser() -> None:
     parser = cli._build_parser()
     helps = {path: listed for path, _, listed in walk_parser(parser)}
     deck_verbs = [path.split()[-1] for path in helps if path.startswith("herald deck ")]
-    assert len(deck_verbs) == 12
-    assert helps["herald deck"] == f"manage Claude Design decks ({'/'.join(deck_verbs)})"
+    assert deck_verbs
+    assert helps["herald deck"] == f"manage decks ({'/'.join(deck_verbs)})"
+
+
+RETIRED_DECK_VERBS = ("seed", "pull", "push", "watch", "status")
+"""The Claude Design verbs that retired on 2026-11-28 with spec-pyforge-herald CAP-4 (herald Story 67.3)."""
+
+
+@pytest.mark.parametrize("verb", RETIRED_DECK_VERBS)
+def test_neither_the_parser_nor_the_contract_has_a_retired_design_verb(tree: Tree, verb: str) -> None:
+    """spec-pyforge-herald CAP-1's oracle: ``contract.md`` lists no ``deck seed``, ``pull``, ``push``, ``watch`` or
+    ``status`` verb, and this test fails by name while the CLI still has one."""
+    path = f"herald deck {verb}"
+    in_parser = path in cli_verbs(cli._build_parser())
+    listed, _ = contract_verbs(tree.tables["CLI verbs"])
+    assert not in_parser, f"`{path}` is still a CLI verb; it retired with spec-pyforge-herald CAP-4"
+    assert path not in listed, f"contract.md still lists `{path}`; it retired with spec-pyforge-herald CAP-4"
 
 
 def test_mcp_tools_match_the_face(tree: Tree) -> None:
@@ -678,7 +693,7 @@ _PLANTED_CONTRACT = """\
 |---|---|---|
 | `herald` | — | — |
 | `herald deck` | — | — |
-| `herald deck seed` | `<slug>` `--repo-root` | CAP-1, CAP-4 |
+| `herald deck derive` | `<slug>` `--repo-root` | CAP-1, CAP-4 |
 | `herald deck qa` | `<slug>` | CAP-26..CAP-28 |
 
 ## MCP tools
@@ -707,7 +722,7 @@ _PLANTED_CONTRACT = """\
 | Class | Parent | Exit code |
 |---|---|---|
 | `HeraldError` | `PyforgeError` | 1 |
-| `TransportError` | `HeraldError` | 4 |
+| `DeckUsageError` | `HeraldError` | 2 |
 """
 
 _PLANTED_MCP = """\
@@ -739,9 +754,9 @@ def _planted_parser() -> argparse.ArgumentParser:
     commands = parser.add_subparsers(dest="command")
     deck = commands.add_parser("deck", help="decks")
     verbs = deck.add_subparsers(dest="deck_command", required=True)
-    seed = verbs.add_parser("seed", help="seed a deck (CAP-1, CAP-4)")
-    seed.add_argument("slug")
-    seed.add_argument("--repo-root")
+    derive = verbs.add_parser("derive", help="derive a deck (CAP-1, CAP-4)")
+    derive.add_argument("slug")
+    derive.add_argument("--repo-root")
     qa = verbs.add_parser("qa", help="visual QA (CAP-27)")
     qa.add_argument("slug")
     return parser
@@ -785,8 +800,8 @@ def test_planted_extra_verb_is_named() -> None:
 
 def test_planted_extra_option_is_named() -> None:
     parser = _planted_parser()
-    _deck_verbs(parser).choices["seed"].add_argument("--frobnicate", action="store_true")
-    assert _named(_planted_verb_problems(parser), "herald deck seed", "--frobnicate")
+    _deck_verbs(parser).choices["derive"].add_argument("--frobnicate", action="store_true")
+    assert _named(_planted_verb_problems(parser), "herald deck derive", "--frobnicate")
 
 
 def test_planted_extra_mcp_tool_is_named() -> None:
@@ -910,16 +925,16 @@ def test_planted_extra_error_class_is_named() -> None:
     class PlantedError(errors.HeraldError):
         """An error class the contract does not list."""
 
-    classes = [errors.HeraldError, errors.TransportError, PlantedError]
+    classes = [errors.HeraldError, errors.DeckUsageError, PlantedError]
     code = error_surface(classes, errors.exit_code_for)
     problems = error_problems(code, contract_errors(_planted_tables()["Error classes"]))
     assert _named(problems, "PlantedError", "missing from contract.md")
 
 
 def test_planted_changed_exit_code_is_named() -> None:
-    code = error_surface([errors.HeraldError, errors.TransportError], lambda error: 7)
+    code = error_surface([errors.HeraldError, errors.DeckUsageError], lambda error: 7)
     problems = error_problems(code, contract_errors(_planted_tables()["Error classes"]))
-    assert _named(problems, "TransportError", "HeraldError 7")
+    assert _named(problems, "DeckUsageError", "HeraldError 7")
 
 
 @pytest.mark.parametrize(
@@ -942,17 +957,17 @@ def test_planted_contract_verb_row_the_parser_lacks_is_named() -> None:
     parser = argparse.ArgumentParser(prog="herald")
     commands = parser.add_subparsers(dest="command")
     deck = commands.add_parser("deck")
-    seed = deck.add_subparsers(dest="deck_command").add_parser("seed")
-    seed.add_argument("slug")
+    derive = deck.add_subparsers(dest="deck_command").add_parser("derive")
+    derive.add_argument("slug")
     problems = _planted_verb_problems(parser)
     assert _named(problems, "contract.md lists verb `herald deck qa`", "the code lacks")
-    assert _named(problems, "contract.md lists `--repo-root` on `herald deck seed`", "the parser lacks")
+    assert _named(problems, "contract.md lists `--repo-root` on `herald deck derive`", "the parser lacks")
 
 
 def test_planted_contract_error_row_the_code_lacks_is_named() -> None:
     code = error_surface([errors.HeraldError], errors.exit_code_for)
     problems = error_problems(code, contract_errors(_planted_tables()["Error classes"]))
-    assert _named(problems, "contract.md lists error class `TransportError`", "the code lacks")
+    assert _named(problems, "contract.md lists error class `DeckUsageError`", "the code lacks")
 
 
 def test_planted_cutover_import_without_a_roots_this_row_is_named() -> None:
@@ -979,9 +994,9 @@ def test_planted_cli_cites_a_capability_its_row_lacks() -> None:
     _, capabilities = contract_verbs(_planted_tables()["CLI verbs"])
     texts = verb_help_texts(_planted_parser())
     assert cite_problems(capabilities, texts, "CAP-1 CAP-4 CAP-27") == []
-    texts["herald deck seed"] += '\n    """``herald deck seed`` (Story 1.6, CAP-2)."""'
+    texts["herald deck derive"] += '\n    """``herald deck derive`` (Story 1.6, CAP-2)."""'
     problems = cite_problems(capabilities, texts, "CAP-1 CAP-4 CAP-27 CAP-99")
-    assert _named(problems, "`herald deck seed` cites CAP-2", "does not name")
+    assert _named(problems, "`herald deck derive` cites CAP-2", "does not name")
     assert _named(problems, "cli.py cites CAP-99", "no contract row names")
 
 

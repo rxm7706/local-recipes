@@ -785,12 +785,12 @@ sections:
   mark: H
   accent: --st-herald
   title: Herald
-  role: The Dream-to-deck bridge, and the fleet's comms desk
+  role: The fleet's decks, and its comms desk
   measured: '2026-11-26'
   blocks:
   - type: quote
-    md: '"Dream-to-deck bridge CLI — seeds, pulls, and syncs Claude Design decks via the herald deck subcommands."
-      — the package''s own `pyproject.toml`'
+    md: '"Herald''s CLI — derives, checks, publishes and exports the decks tracked under presentations/, and keeps
+      the progress, success and notice records." — the package''s own `pyproject.toml`'
   - type: stats
     stats:
     - value: —
@@ -806,9 +806,9 @@ sections:
       label: Stories open / blocked
       check: stories_open
   - type: lede
-    md: 'Herald is how the fleet explains itself. It turns a written Dream into a slide deck through Claude Design
-      (Anthropic''s design tool) and keeps the designed deck and the repository''s copy in step. It also keeps the
-      records an operator updates as work ships: progress per station, success claims (a stated result with its
+    md: 'Herald is how the fleet explains itself. Each station''s deck lives in the repository as tracked sources,
+      and Herald derives the poster, the slides and the PowerPoint exports from them and keeps them current. It also
+      keeps the records an operator updates as work ships: progress per station, success claims (a stated result with its
       evidence) and notices. Herald also owns the tests and the feature flags behind this Pages site, though the
       site itself is the separate `docs-site/` tree.'
   - type: h3
@@ -827,11 +827,6 @@ sections:
       disabled, and exits 2.
   - type: chips
     chips:
-    - seed
-    - pull
-    - status
-    - watch
-    - push
     - publish
     - exports
     - sync-all
@@ -846,7 +841,7 @@ sections:
       spec and fill it through python-pptx's object model. `pptx-native` writes an editable deck through a Node
       driver.
     - 'Exit codes: 0 on success, 1 for an unmapped error or no command, 2 for a usage error or a verb whose flag
-      is off, 3 for a seed, pull or export conflict, 4 for a transport failure and 130 when interrupted.'
+      is off, and 130 when interrupted.'
   - type: h3
     num: H.2
     text: MCP face
@@ -854,17 +849,16 @@ sections:
     body:
     - The MCP face lives in `django-herald`, at `POST /stations/herald/mcp`, with the tools `start_notice` and `get_notice`.
       They start and read one command, `herald notice get <target>`, and nothing else. The base package holds no
-      MCP server; it is an MCP client of Claude Design's endpoint.
+      MCP server and is not an MCP client.
   - type: h3
     num: H.3
     text: State
   - type: prose
     body:
     - Progress, success claims and the notice index share one SQLite file, `.herald/herald.db`, local to the operator
-      and ignored by git; notice bodies are Markdown files under `notices/`. The deck bridge keeps its own JSON
-      file, `.herald/bridge-state.json`, recording each deck's Design project and what was last pulled. Published
-      decks go to an object store behind a `DeckStore` interface with an S3 implementation and an in-memory one.
-      The transport to Claude Design and the export formats are both pluggable.
+      and ignored by git; notice bodies are Markdown files under `notices/`. A deck's sources and its derived
+      exports are tracked files under `presentations/<slug>/`. Published decks go to an object store behind a
+      `DeckStore` interface with an S3 implementation and an in-memory one. The export formats are pluggable.
   - type: h3
     num: H.4
     text: Relationships
@@ -891,8 +885,7 @@ sections:
     text: Held by tests
   - type: prose
     body:
-    - 'The bridge core names no concrete transport, no inference SDK and no dynamic-import machinery, and importing
-      it does not load the transport package (`tests/unit/test_bridge.py`). The base package never imports Django,
+    - 'The base package never imports Django,
       and the portal''s URL module does not import Herald at load. The command line, MCP tools, flag keys, environment
       variables and exit codes are compared with the Spec''s `contract.md` in both directions. For the site: exactly
       one generator exists, and no page reaches a third-party origin for fonts.'
@@ -905,8 +898,7 @@ sections:
       checkout and refuse in production.
     - The operator role that guards `progress --update`, `success publish` and the notice write verbs is a self-declared
       string (an environment variable or a local config file), not a checked credential. The `deck` verbs have no
-      role check at all, although `seed` and `push` write to the operator's Claude Design account and `pull` overwrites
-      tracked files.
+      role check at all, although `sync-all` rewrites tracked deck files and `publish` writes to the object store.
     - The refusal message tells the operator to run `herald auth login`. No such command exists.
     - 'Some writes arrive outside the command line: signature-checked webhooks for a ship and for a closed pull
       request (`/stations/herald/api/v1/webhooks/on-ship` and `on-pr-close`), and `herald-ship-local`, a pixi task.'
@@ -1543,8 +1535,7 @@ sections:
     - glyph: →
       md: '**Scribe** — by command line: a capture when CI is paused or resumed, and the estate catalog render.'
     - glyph: →
-      md: '**Herald** — by file: Steward reads the deck bridge''s state file to check deck integrity, and writes
-        the fleet-status file the Pages board reads.'
+      md: '**Herald** — by file: Steward writes the fleet-status file the Pages board reads.'
     - glyph: →
       md: '**conda-forge-expert** — `keys` and `sync` load that skill''s HTTP helper, and `deploy`, `suite advance`
         and `estate reconcile` run its scripts.'

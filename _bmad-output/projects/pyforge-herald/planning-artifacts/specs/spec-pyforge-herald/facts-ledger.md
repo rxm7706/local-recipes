@@ -41,15 +41,14 @@ not guessed.
 | Station package version | `src/shared/packages/pyforge-<station>/pyproject.toml` | `version =` |
 | BMAD core / bmad-loop versions | `_bmad/_config/manifest.yaml`; `pixi.lock` | manifest `installation.version`; the single locked `bmad-loop` conda package version (omitted when the lock holds more than one) |
 | conda-forge-expert skill version | `.claude/skills/conda-forge-expert/SKILL.md` frontmatter | `version:` |
-| MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e local-recipes bmad-groundtruth` (the literal `scripts/deck_facts.py` writes as this row's `source:` in every `facts.yaml`; the task runs under `-e pyforge-guild`, and moving the script's strings is `DW-herald-50-2-1`) | JSON keys |
+| MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e pyforge-guild bmad-groundtruth` | JSON keys |
 | Capability counts and status | `_bmad-output/projects/<slug>/planning-artifacts/specs/spec-<x>/SPEC.md` | capability *definition* lines in the spec's own id scheme (`- **CAP-N**` or `- **HER-N**`), never prose mentions; frontmatter `status` |
 | Dream status | `docs/dreams/<slug>.md` frontmatter | `status:` |
-| CLI verbs | the module named by the station's `[project.scripts]` console entry, or its whole `cli/` sub-package | distinct literal `add_parser("<verb>")` first arguments (static scan) |
 | Test counts | `pixi run -e pyforge-<station> pytest --collect-only -q` in the station's own env | last line `N tests collected` |
 | Dates | the poster's own `git log -1` and HEAD's commit date | `poster_last_commit_date`, `tree_commit_date`; shown only as a marked fact under the "as of" stamp, never a verdict (no `dream_log_<date>` row: a deck tells no dated history, CAP-65) |
-| Guild roster (structural) | `docs/governance/guild-roster.json` `stations` | `guild_stations`, the station names in roster order, on every deck |
-| Station verbs or duties (structural) | the station's own `--help`, run at the refresh (never on the check's clone) | the verb (or duty) names its top-level `--help` lists, in order, as `<station>_verbs` |
-| Capability counts by marker (structural) | the station Spec's `SPEC.md` | definition lines counted by marker: `caps_shipped`, `caps_ready`, `caps_retired` |
+| Guild roster (structural) | `docs/governance/guild-roster.json` `stations` | `guild_stations`, the station names in roster order, on every deck (its count a `shown_as` literal) |
+| Station verbs or duties (structural) | the station's own `--help` (`pixi run --frozen -e pyforge-<station> <console entry> --help`), run at the refresh (never on the check's clone) | the verb (or duty) names its top-level `--help` lists, in order, as `<station>_verbs` on the station's deck (argparse choices, click `Commands:`, typer's Commands box); never a static `add_parser` scan, which miscounts verbs registered dynamically |
+| Capability counts by marker (structural) | the deck's own Spec's `SPEC.md` | distinct capability ids by the first `(shipped`, `(ready` or `(retired <date>` marker on their definition line: `caps_shipped`, `caps_ready`, `caps_retired` (a range heading and an unmarked line count under none) |
 | Feedstock / recipe counts (Mason) | `recipes/` directory and the atlas `my_feedstocks` surface | count; name the surface used |
 
 ## Structural and volatile rows
@@ -82,7 +81,8 @@ always has, byte-for-byte.
 surface's visible text, checks every `data-fact="<id>"` mark on it, and reports per surface,
 headed by which file it is (a fully clean surface prints no block at all): `unmarked` (a swept
 token with no row), `mismatch` (a mark whose text is not the row's value or a `shown_as` literal).
-`drifted` (a row whose live re-derivation differs) and `unsourced` (a row the current run could
+`drifted` (a row whose live re-derivation differs), `dated` (a date row whose re-derivation differs:
+reported, never counted as drift, since a date never moves a verdict) and `unsourced` (a row the current run could
 not derive) are ledger-wide, not surface-scoped, and print once. `unshown` (a row neither marked
 nor shown anywhere) is deck-wide: it asks whether the value appears on ANY walked surface, not the
 poster alone. Bare integers and status words are not swept — mark them. Exit code is always 0

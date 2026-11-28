@@ -53,10 +53,11 @@ infographics:
   # file is published as its own page and listed in the gallery.
   #
   # These are the ten PyForge posters refreshed in the 2026-10-14 currency
-  # sweep. Four more infographics exist under presentations/ for unrelated
-  # projects (deckcraft, presenton-pixi-image, unity-data-stack,
-  # wasm-analytics-stack) — to publish those too, replace this whole list with
-  # the single line:
+  # sweep. Four more infographics belonged to decks that no station owns
+  # (deckcraft, presenton-pixi-image, unity-data-stack, wasm-analytics-stack);
+  # those decks retired to archive/presentations/ (herald Story 67.2) and are
+  # never published. To publish every live deck's poster, replace this whole
+  # list with the single line:
   #
   #     - "presentations/*/project/*Infographic standalone.html"
   #

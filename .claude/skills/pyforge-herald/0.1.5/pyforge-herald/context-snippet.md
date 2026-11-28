@@ -1,0 +1,6 @@
+[pyforge-herald v0.1.5]|root: .claude/skills/pyforge-herald/
+|IMPORTANT: pyforge-herald v0.1.5 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
+|quick-start:{SKILL.md#quick-start}
+|api: main(), dispatch(), sync_all() — deck {publish,exports,sync-all,qa,pptx-spec,pptx-fill,pptx-native}
+|key-types:{SKILL.md#key-types} — TOOL_NAME (herald), TOP_LEVEL_COMMANDS (deck|progress|success|notice|scheduler)
+|gotchas: run from repo root; Path B grammar is pyforge herald …; no Claude Design verbs, decks derive from presentations/<slug>/; sync-all exits 0 with a failed deck on its line; deck exports needs --json; exits 0/1/2; MCP face runs notice get only; Lane 1 CMS stays steward

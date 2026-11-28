@@ -1,7 +1,6 @@
 """``notices.py``'s storage, authoring, and lifecycle (Epic 10, Stories
 10.1/10.2/10.3/10.6). Every test uses an explicit ``tmp_path`` as
-``repo_root`` -- ``notices.py`` never assumes a cwd, mirroring
-``state.py``'s own convention (``test_state.py``'s own docstring)."""
+``repo_root`` -- ``notices.py`` never assumes a cwd."""
 
 from __future__ import annotations
 

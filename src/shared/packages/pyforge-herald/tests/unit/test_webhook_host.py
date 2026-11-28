@@ -96,8 +96,7 @@ def _reset_application_cache():
 
 def test_plain_import_never_touches_the_environment_or_constructs_anything():
     """The whole point of the PEP 562 ``__getattr__`` design (module
-    docstring): merely importing this module -- which
-    ``tests/test_bridge.py``'s bridge-core sweep does, with no
+    docstring): merely importing this module -- with no
     ``HERALD_WEBHOOK_SECRET``/``HERALD_REPO_ROOT`` configured anywhere in
     this suite -- must never raise. Collecting this very test file already
     proved the import half; this asserts the cache is still empty, i.e.

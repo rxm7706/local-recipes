@@ -2,7 +2,7 @@
 title: '67.3: The Design bridge retires with every consumer'
 type: 'chore'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-3-the-design-bridge-retires-with-every-consumer
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -104,3 +104,4 @@ Ledger key: `67-3-the-design-bridge-retires-with-every-consumer`. Type / Effort 
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: implemented; `pyforge-herald-test`, `pyforge-herald-live-test` (with `TMPDIR` off the host's tmpfs `/tmp`, so the built-site tests run), `lint-types` and `governance-currency` exit 0. Left to the integration session: the `deck-sync-proof` task and the `mcp` pins in the root and package `pixi.toml` and `pyproject.toml` (then `pixi lock` and `estate reconcile`), the regenerated `docs/how-to/pixi-tasks.md`, and the AGENTS.md `[pyforge-herald v0.1.5]` block (scribe Epic 40). Status `in-review`.

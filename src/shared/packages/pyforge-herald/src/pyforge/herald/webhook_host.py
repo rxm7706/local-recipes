@@ -28,9 +28,8 @@ import time.** ``webhook.resolve_webhook_secret()`` raises
 the fail-fast behavior a real deployment wants (daphne dies loudly at
 startup rather than quietly answering every request with a 500), but
 exactly the behavior a plain ``import pyforge.herald.webhook_host`` must
-NOT have: ``tests/test_bridge.py``'s bridge-core determinism sweep (Story
-13.4/13.5 precedent) imports every bridge-core module by name to enumerate
-the package, and this repo's own test suite must stay green with no
+NOT have: a test that imports every module of the package by name must not
+trip it, and this repo's own test suite must stay green with no
 ``HERALD_WEBHOOK_SECRET``/``HERALD_REPO_ROOT`` configured anywhere. A
 module-level ``__getattr__`` (PEP 562) resolves the tension: ``import
 pyforge.herald.webhook_host`` alone never touches the environment or

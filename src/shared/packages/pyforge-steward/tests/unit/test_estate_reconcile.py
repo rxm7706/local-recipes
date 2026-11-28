@@ -187,7 +187,7 @@ def test_ac3_checks_journaled_and_gating_red(tmp_path: Path) -> None:
     assert "bmad-estate-check" in names
     assert "pixi-lock-check" in names
     warn = [c for c in checks if c.get("warn_only")]
-    assert len(warn) == 2  # noqa: PLR2004
+    assert [c["name"] for c in warn] == ["pixi-currency-staleness-check"]
     assert all(c["exit"] == 0 or True for c in warn)
 
 

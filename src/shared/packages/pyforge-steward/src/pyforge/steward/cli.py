@@ -67,8 +67,6 @@ _ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 # `glass` (Epic 61, Story 61.3 — as-of glass over the inbound corridor, standup/shipped + flag-gated export),
 # `quarantine` (Epic 61, Story 61.5 — missing-passport mint-then-reject shelf),
 # `session` (Epic 63, Story 63.4 — one verdict for the session preconditions, run from every entry point).
-# `deck-drift` (Story 59.4 / spec-pyforge-steward CAP-135 — flags silent
-#   size/etag drift on a pulled Design deck artifact; Herald owns the pull itself).
 # `preflight` (Epic 103, Story 103.6 / CAP-159 — verify-deferred, the catch-up for a touched-scope preflight).
 # `pages` (Epic 102, Story 102.3 / CAP-168 — build/deploy/status of the one Pages workflow; replaced
 #   `deploy dashboard` and `deploy status`).
@@ -99,7 +97,6 @@ DUTIES: tuple[str, ...] = (
     "glass",
     "quarantine",
     "session",
-    "deck-drift",
     "estate",
     "ci",
     "pages",
@@ -107,11 +104,6 @@ DUTIES: tuple[str, ...] = (
 )
 
 _HELP = {
-    "deck-drift": (
-        "flags silent size/etag drift on a pulled Design deck artifact -- Herald owns the "
-        "pull, this owns the recurrence check against a steward-owned baseline sidecar "
-        "(Story 59.4)"
-    ),
     "glass": (
         "as-of glass -- standup/shipped freshness over the inbound corridor "
         "(cites a waybill; empty on-time file fails; late drop leaves yesterday stale; "
@@ -390,8 +382,6 @@ def build_parser() -> argparse.ArgumentParser:
             _add_quarantine_subparsers(duty_parser)
         elif name == "session":
             _add_session_subparsers(duty_parser)
-        elif name == "deck-drift":
-            _add_deck_drift_arguments(duty_parser)
         elif name == "estate":
             _add_estate_subparsers(duty_parser)
         elif name == "ci":
@@ -622,47 +612,6 @@ def _add_revoke_arguments(revoke_parser: argparse.ArgumentParser) -> None:
         default=None,
         metavar="BIN",
         help=("interpreter that can import the platform's Django (default: the one running steward)"),
-    )
-
-
-def _add_deck_drift_arguments(deck_drift_parser: argparse.ArgumentParser) -> None:
-    """Story 59.4: flags directly on the duty, mirroring `revoke`.
-
-    `--slug`/`--path` name which pulled deck artifact to check (never
-    hardcoded: `presentations/agentic-sdlc/project/` alone holds three
-    `.dc.html` files, and Herald's `PyForge {persona}.dc.html` naming
-    convention does not match the live prototype filename here, so this
-    duty does not guess).
-    """
-    deck_drift_parser.add_argument(
-        "--slug",
-        required=True,
-        metavar="SLUG",
-        help="the deck slug recorded in .herald/bridge-state.json",
-    )
-    deck_drift_parser.add_argument(
-        "--path",
-        required=True,
-        metavar="PATH",
-        help="path to the pulled deck artifact on disk (relative to the repo root, or absolute)",
-    )
-    deck_drift_parser.add_argument(
-        "--artifact-key",
-        default=None,
-        metavar="KEY",
-        help="the etags key within the deck's bridge-state entry (default: prototype)",
-    )
-    deck_drift_parser.add_argument(
-        "--bridge-state",
-        default=None,
-        metavar="PATH",
-        help="override .herald/bridge-state.json (default: <repo root>/.herald/bridge-state.json)",
-    )
-    deck_drift_parser.add_argument(
-        "--baseline",
-        default=None,
-        metavar="PATH",
-        help="override the steward baseline sidecar (default: <repo root>/.steward/deck-integrity-baseline.json)",
     )
 
 
@@ -2013,10 +1962,6 @@ def resolve_duty(name: str) -> Duty:
         from .session import SessionDuty
 
         return SessionDuty()
-    if name == "deck-drift":
-        from .deck_integrity import DeckDriftDuty
-
-        return DeckDriftDuty()
     if name == "estate":
         from .estate import EstateDuty
 

@@ -30,7 +30,7 @@ failure.
 dict key in ``DeckQaReport.gates`` -- a ``gate_id`` field on ``GateResult``
 too would let a hand-edited or buggy report disagree with itself (the key
 says one id, the field says another) with no way to say which is right.
-Mirrors ``state.py``'s AD-6 discipline: ``to_dict``/``parse_report`` round-
+AD-6 discipline: ``to_dict``/``parse_report`` round-
 trip the schema exactly, and ``parse_report`` rejects any missing/
 unrecognized field or bad ``status`` value by raising ``errors.HeraldError``
 rather than silently dropping or coercing it.
@@ -528,8 +528,7 @@ def run(slug: str, repo_root: Path, gates: Mapping[str, GateFn] | None = None) -
 
 def to_dict(report: DeckQaReport) -> dict[str, Any]:
     """``report`` as a JSON-serializable dict -- the exact shape
-    ``parse_report`` inverts. Delegates to ``dataclasses.asdict`` (mirrors
-    ``state.py``'s own idiom): every field here is itself a dataclass,
+    ``parse_report`` inverts. Delegates to ``dataclasses.asdict``: every field here is itself a dataclass,
     primitive, or a plain ``list``/``dict`` of those, so the recursive
     default handles the whole tree with no manual field-by-field walk."""
     return asdict(report)
@@ -594,7 +593,7 @@ def _gate_result_from_dict(gate_id: str, entry: object) -> GateResult:
 
 
 def parse_report(data: object) -> DeckQaReport:
-    """The strict inverse of ``to_dict`` (AD-6, mirroring ``state.py``):
+    """The strict inverse of ``to_dict`` (AD-6):
     raises ``errors.HeraldError`` naming the problem on any missing or
     unrecognized top-level/gate-level/finding-level field, a wrong field
     type, or a ``status`` value other than ``"ok"``/``"error"`` -- a typoed

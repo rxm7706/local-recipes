@@ -1,4 +1,11 @@
-"""Story 17.2: /stations/herald/ renders one slug via PortalClient only."""
+"""Story 17.2: the herald portal reaches herald through ``PortalClient`` only.
+
+The portal's home used to invoke ``herald deck status pyforge-herald``; that verb retired with the Claude Design
+bridge on 2026-11-28 (spec-pyforge-herald CAP-4, herald Story 67.3), and steward Story 152.2 takes the call and its
+``herald-deck-status`` section off the home. What stays true here before and after that story: the portal imports no
+``pyforge.*`` and no raw HTTP client outside its deck-export projection, the deck-export refresh reaches herald through
+``PortalClient``, the home is a chrome projection, and no herald portal test under ``src/platform`` imports ``pyforge``.
+"""
 
 from __future__ import annotations
 
@@ -12,7 +19,6 @@ import pytest
 pytestmark = pytest.mark.live_tree
 
 STATION = "herald"
-PORTAL_SLUG = "pyforge-herald"
 _HTTP_TOPLEVEL = frozenset({"httpx", "requests", "http.client"})
 
 
@@ -88,11 +94,6 @@ _PORTAL_PYFORGE_IMPORT_ALLOWED = frozenset(
 
 def test_portal_uses_portal_client_invoke_only() -> None:
     root = _repo_root()
-    views = (_portal_root(root) / "views.py").read_text(encoding="utf-8")
-    assert "from django_pyforge.assertion.client import PortalClient" in views
-    assert "PortalClient().invoke(" in views
-    assert PORTAL_SLUG in views
-    assert "deck" in views and "status" in views
     refresh = (_portal_root(root) / "management" / "commands" / "refresh_deck_exports.py").read_text(encoding="utf-8")
     assert "client.invoke(" in refresh
     assert "PortalClient()" in refresh
@@ -111,14 +112,24 @@ def test_home_template_is_chrome_projection() -> None:
     root = _repo_root()
     html = (_portal_root(root) / "templates" / "herald_portal" / "home.html").read_text(encoding="utf-8")
     assert '{% extends "django_pyforge/base.html" %}' in html
-    assert "herald-deck-status" in html
-    assert "herald deck status" in html
-    assert "deck_status.slug" in html
+    assert 'id="herald-body"' in html
     assert "<html" not in html.lower()
 
 
-def test_this_story_platform_delta_does_not_import_pyforge() -> None:
+def test_the_portal_home_offers_no_retired_design_verb() -> None:
+    """spec-pyforge-herald CAP-4: no portal view or template asks for a Design verb (``deck seed``, ``pull``,
+    ``push`` or ``watch``); steward Story 152.2 takes ``deck status`` off the home."""
     root = _repo_root()
-    path = root / "src" / "platform" / "tests" / "test_herald_portal_deck_status.py"
-    tree = ast.parse(path.read_text(encoding="utf-8"))
-    assert _pyforge_imports(tree) == []
+    portal = _portal_root(root)
+    texts = [path.read_text(encoding="utf-8") for path in [*_iter_py(portal), *sorted(portal.rglob("*.html"))]]
+    for verb in ("seed", "pull", "push", "watch"):
+        assert not any(f'"deck", "{verb}"' in text or f"herald deck {verb}" in text for text in texts), verb
+
+
+def test_the_herald_portal_platform_tests_do_not_import_pyforge() -> None:
+    root = _repo_root()
+    paths = sorted((root / "src" / "platform" / "tests").glob("test_herald_portal*.py"))
+    assert paths, "expected at least one src/platform/tests/test_herald_portal*.py"
+    for path in paths:
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        assert _pyforge_imports(tree) == [], path.name

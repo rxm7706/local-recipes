@@ -2,7 +2,7 @@
 title: '67.6: Each deck''s facts record its station''s roster, verbs and capabilities by marker'
 type: 'feature'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker
 spec: spec-pyforge-herald
 difficulty: 'medium'

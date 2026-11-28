@@ -2,8 +2,7 @@
 (Story 1.1).
 
 Only the build-wiring shape is asserted here: version exposure, a clean
-``deck --help`` exit, and a bare-invocation usage error. The real
-``seed``/``pull``/``status``/``watch`` subcommands land in later stories.
+``deck --help`` exit, and a bare-invocation usage error.
 
 ``test_bare_invocation_is_a_usage_error``'s exit code changed under Story
 6.1: the top-level ``command`` subparsers group is deliberately no longer

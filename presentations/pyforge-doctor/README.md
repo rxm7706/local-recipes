@@ -46,10 +46,6 @@ Display brand **Doctor** on the slides; distribution slug `pyforge-doctor` in pa
 Engine files must stay **byte-identical** across every deck — apply any engine fix
 to all decks in the same change (`diff -q` to prove it).
 
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"PyForge Doctor deck"** (`46dbbdea-6f8d-45c6-9309-15d1f297beeb`):
-https://claude.ai/design/p/46dbbdea-6f8d-45c6-9309-15d1f297beeb?file=PyForge%20Doctor.dc.html
-
 ## Ledger — 2026-09-13 standard rebuild (Story 20.4)
 
 Rebuilt repo-side to `infographic-standard.md` (spec-deck-family-currency CAP-3) from

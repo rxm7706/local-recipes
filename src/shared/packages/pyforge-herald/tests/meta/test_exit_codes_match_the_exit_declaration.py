@@ -4,7 +4,10 @@
 ``pyforge.core.exit_domains`` carries the declaration in process (pyforge-core's own live-tree test
 holds it equal to ``docs/governance/guild-roster.json``), so this test reads no repository file.
 Herald has no verdict module and spells its own numbers; this test fails when one of them
-differs from the declaration, and pins the numbers herald always exited with.
+differs from the declaration, and pins the numbers herald always exited with. Since the Claude
+Design bridge retired (spec-pyforge-herald CAP-4, herald Story 67.3, 2026-11-28) herald raises no
+conflict or transport error, so it emits neither the declaration's ``conflict`` (3) nor its
+``transport`` (4) code.
 """
 
 from __future__ import annotations
@@ -19,9 +22,6 @@ from pyforge.herald import cli, errors
 
 def test_each_mapped_error_exits_with_its_declared_code() -> None:
     assert errors.exit_code_for(errors.DeckUsageError("probe")) == exit_code("herald", "usage")
-    for conflict in (errors.SeedConflictError, errors.PullConflictError, errors.ExportConflictError):
-        assert errors.exit_code_for(conflict("probe")) == exit_code("herald", "conflict"), conflict.__name__
-    assert errors.exit_code_for(errors.TransportError("probe")) == exit_code("herald", "transport")
 
 
 def test_an_unmapped_error_exits_with_the_declared_failed_code() -> None:
@@ -31,7 +31,13 @@ def test_an_unmapped_error_exits_with_the_declared_failed_code() -> None:
 def test_the_error_map_stays_inside_the_declared_domain() -> None:
     mapped = {code for _, code in errors._EXIT_BY_ERROR}  # noqa: SLF001 -- the map is the surface under test
     assert mapped | {exit_code("herald", "failed")} <= domain_codes("herald")
-    assert mapped == {exit_code("herald", member) for member in ("usage", "conflict", "transport")}
+    assert mapped == {exit_code("herald", "usage")}
+
+
+def test_no_error_exits_with_the_retired_conflict_or_transport_code() -> None:
+    retired = {exit_code("herald", "conflict"), exit_code("herald", "transport")}
+    mapped = {code for _, code in errors._EXIT_BY_ERROR}  # noqa: SLF001 -- the map is the surface under test
+    assert not (mapped & retired)
 
 
 def test_the_numbers_are_the_ones_herald_always_used() -> None:

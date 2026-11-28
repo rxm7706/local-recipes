@@ -6,7 +6,6 @@ sources:
   - scripts/deck_trio.py
   - scripts/deck_facts.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/registry.py
-  - src/shared/packages/pyforge-herald/src/pyforge/herald/state.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/pptx_pipeline.py
   - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/infographic-standard.md

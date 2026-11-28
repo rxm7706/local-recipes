@@ -15,7 +15,7 @@
 > its derived facts move, prose is exempt).
 
 <!-- bmad-estate-digest: installed=2a8aac8d7467 -->
-<!-- bmad-estate-digest: skills=8144241a88f6 -->
+<!-- bmad-estate-digest: skills=55d975cd372d -->
 <!-- bmad-estate-digest: phases=b74a30513e46 -->
 <!-- bmad-estate-digest: suite=dbc85dd78eb2 -->
 <!-- bmad-estate-digest: pins=a16daebabc88 -->
@@ -191,7 +191,7 @@ core/bmm split comes from `_bmad/_config/bmad-help.csv`. 133 skills.
 |---|---|
 | `pyforge-atlas` | Kedro/Dagster/DuckDB factory intelligence for conda-forge (pyforge.atlas). Use when running atlas pipelines, listing catalog datasets, or reading the station MCP surface. Invoke via `pyforge atlas …` (canopy:FR-13) — do |
 | `pyforge-doctor` | Pre-flight and fleet-watch diagnostics via the doctor CLI (check, monitor, diagnose, backlog-intake). Use when running pyforge doctor grammar, POST /stations/doctor/mcp, or working in src/shared/packages/pyforge-doctor/. |
-| `pyforge-herald` | Seeds, pulls, and reports Claude Design deck bridge state via the herald CLI. Use when running herald deck seed / pull / status, or working in src/shared/packages/pyforge-herald/. Do not import pyforge.herald internals; |
+| `pyforge-herald` | Derives, checks, publishes and exports the decks tracked under presentations/ via the herald CLI. Use when running herald deck sync-all, qa or publish, or working in src/shared/packages/pyforge-herald/. Do not import pyf |
 | `pyforge-marshal` | Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory spin (a bmad-loop run), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop ho |
 | `pyforge-mason` | Mason station CLI grammar for the recipe, package and environment crafts plus self-check, reached as pyforge mason or POST /stations/mason/mcp. Use when running pyforge mason recipe, package, environment or self-check co |
 | `pyforge-scribe` | Captures team-memory decisions into .claude/memory, compiles the scribe knowledge graph, and recalls cited answers via the scribe CLI. Use when writing or retrieving team memory, running scribe capture / graph compile / |
