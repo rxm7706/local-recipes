@@ -91,10 +91,14 @@ pixi run -e platform-dev helm install platform src/platform/deploy/charts/platfo
 ```
 
 **Golden-path CD (Story 43.4):** Platform CI's `golden-path-promotion` job
-uploads one artifact (`golden-path-promotion.json`) with the Warden verdict for
+writes one record (`golden-path-promotion.json`) with the Warden verdict for
 the commit and, for each of the three chart images (`images.platform`,
 `images.sidecar`, `images.mcpHost`), two different values under two keys
-(Story 134.1):
+(Story 134.1). The job runs beside the `container` smokes and uploads the
+record as `golden-path-promotion-candidate`; the `golden-path-gate` job
+uploads it as the `golden-path-promotion` artifact that `platform-deploy`
+downloads, and only once both `container` legs pass (steward Story 117.45).
+The record's two keys:
 
 - `image_id` is the engine's local image ID. It is always recorded. It names
   nothing a registry serves, so it is never put after `@`.

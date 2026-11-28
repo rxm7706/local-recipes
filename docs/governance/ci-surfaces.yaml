@@ -270,7 +270,7 @@ surfaces:
   local_twin: platform-ci-local --images --container
   canary: ci-canary.platform-ci.container
   transitive:
-  - platform-ci.golden-path-promotion
+  - platform-ci.golden-path-gate  # Story 117.45: the promotion runs beside container; its gate needs container
 - id: platform-ci.container-dbgpt
   workflow: .github/workflows/platform-ci.yml
   job: container-dbgpt
@@ -389,6 +389,17 @@ surfaces:
   state: live
   owner: pyforge-steward
   trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
+- id: platform-ci.golden-path-gate
+  workflow: .github/workflows/platform-ci.yml
+  job: golden-path-gate
+  kind: ci-job
+  cost: low
+  gate: false
+  switch: null
+  switch_class: pause
+  state: live
+  owner: pyforge-steward
+  trigger: main  # Story 117.45 (CAP-175): publishes the promotion's record once both container legs pass
 - id: cfe-regression-net.cfe-regression-net
   workflow: .github/workflows/cfe-regression-net.yml
   job: cfe-regression-net

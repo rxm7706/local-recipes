@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 30ed0f5f024a9ebe
-story_count: 563
+source_fingerprint: 27c12d83a683dfee
+story_count: 565
 test_file_count: 176
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 563
+- **Stories parsed:** 565
 - **Epics parsed:** 149
 - **Test files inventoried:** 176 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `30ed0f5f024a9ebe`
+- **Source fingerprint:** `27c12d83a683dfee`
 
 ## Risk Assessment
 
@@ -837,6 +837,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.42 | The kedro catalog check runs once, on atlas's shorter live shard | none observed |
 | 117.43 | Platform CI's test job restores the warden environment from the pixi cache | none observed |
 | 117.44 | The docker builds whose images are never pushed keep their layers uncompressed | none observed |
+| 117.45 | The golden-path promotion runs beside the container smokes, and a gate publis... | none observed |
+| 117.46 | The golden-path promotion builds its three images at once | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |

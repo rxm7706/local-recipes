@@ -8379,6 +8379,38 @@ So that docker stops spending minutes compressing layers no registry will receiv
 **And** podman's legs, the golden-path promotion's builds (whose image IDs it records and may push) and `build-platform-image` are unchanged
 **Status:** done
 
+### Story 117.45: The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass
+
+As the operator waiting for `main` to go green after a merge,
+I want the golden-path promotion to build and scan while the `container` smokes run, not after them,
+So that a push to `main` stops waiting 320 s before the promotion starts.
+
+**Type:** chore • **Effort:** S • **Deps:** 117.44 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.github/workflows/platform-ci.yml` (`golden-path-promotion` loses `needs: container` and uploads a candidate; new `golden-path-gate`), `docs/governance/ci-surfaces.yaml` (the gate's row; `container`'s transitive dependent), `docs/reference/github-workflows.md` and the authored docs that cite the workflow (re-verified)
+**Spec:** `planning-artifacts/specs/spec-117-45-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass.md`
+**Given** `golden-path-promotion` needs `container`, so on the push of `b6572a4655` it started at +320 s and ended the 713 s run, though it builds its own images and only its record should wait for the smokes
+**When** it runs beside `container`, honours `PAUSE_PLATFORM_CONTAINER_BUILDS` itself, and uploads its record as `golden-path-promotion-candidate`, and a new `golden-path-gate` job (needs `container` and `golden-path-promotion`) downloads it and uploads it as `golden-path-promotion`
+**Then** the deploy's artifact still exists only on a run whose smokes passed, and the promotion's builds overlap the smokes
+**And** `ci_surface_gates.py --check` exits 0, the registry carries the gate's row, and every test of the promotion job still passes
+**Status:** in-progress
+
+### Story 117.46: The golden-path promotion builds its three images at once
+
+As the operator waiting for `main` to go green after a merge,
+I want the promotion's three docker builds to run side by side,
+So that its 283 to 359 s of serial builds take about as long as the longest one.
+
+**Type:** chore • **Effort:** S • **Deps:** 117.45 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.github/workflows/platform-ci.yml` (`golden-path-promotion`'s build step)
+**Spec:** `planning-artifacts/specs/spec-117-46-the-golden-path-promotion-builds-its-three-images-at-once.md`
+**Given** the step builds the platform, DB-GPT sidecar and MCP-host images one after another, 283 s and 359 s on the last two pushes
+**When** it starts the three `docker build`s at once, waits for each, prints each build's log, and fails if any failed
+**Then** the images, their names and their IDs are built exactly as before, and the step ends when the longest build ends
+**And** a failed build still reds the step, with its log
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
