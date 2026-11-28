@@ -2,7 +2,7 @@
 title: '117.45: The golden-path promotion runs beside the container smokes, and a gate publishes its record once they pass'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 story: 117-45-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass
 spec: spec-pyforge-steward
 difficulty: 'easy'

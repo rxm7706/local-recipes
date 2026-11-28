@@ -2,7 +2,7 @@
 title: '117.46: The golden-path promotion builds its three images at once'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 story: 117-46-the-golden-path-promotion-builds-its-three-images-at-once
 spec: spec-pyforge-steward
 difficulty: 'easy'

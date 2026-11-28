@@ -8393,7 +8393,7 @@ So that a push to `main` stops waiting 320 s before the promotion starts.
 **When** it runs beside `container`, honours `PAUSE_PLATFORM_CONTAINER_BUILDS` itself, and uploads its record as `golden-path-promotion-candidate`, and a new `golden-path-gate` job (needs `container` and `golden-path-promotion`) downloads it and uploads it as `golden-path-promotion`
 **Then** the deploy's artifact still exists only on a run whose smokes passed, and the promotion's builds overlap the smokes
 **And** `ci_surface_gates.py --check` exits 0, the registry carries the gate's row, and every test of the promotion job still passes
-**Status:** in-progress
+**Status:** done
 
 ### Story 117.46: The golden-path promotion builds its three images at once
 
@@ -8409,7 +8409,7 @@ So that its 283 to 359 s of serial builds take about as long as the longest one.
 **When** it starts the three `docker build`s at once, waits for each, prints each build's log, and fails if any failed
 **Then** the images, their names and their IDs are built exactly as before, and the step ends when the longest build ends
 **And** a failed build still reds the step, with its log
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
