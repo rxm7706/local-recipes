@@ -2,7 +2,7 @@
 title: '37.4: `scribe capture --description` states the rule in the hub line'
 type: 'fix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'in-review'
 difficulty: 'small'
 story: 37-4-scribe-capture-description-states-the-rule-in-the-hub-line
 spec: spec-pyforge-scribe
@@ -75,3 +75,10 @@ of `--promote` and `--transcripts`.
 ## Spec Change Log
 
 - 2026-11-28: minted from the operator's "Do this task here", in PR #2451.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Major, CAP-1's oracle.** The amended success's unit-test command ran `test_capture.py` and `test_promote.py` only, while every `--description` check and test lives in `cli.py` and `test_cli.py`, so deleting the check left the oracle green. Fixed: a memlog amendment adds `test_cli.py` to the command, and SPEC.md is re-rendered.
+- **Minor, render wording.** SPEC.md read "the hub line, and one that is blank" where the memlog read "the hub line; one that is blank". Fixed by the same render; the memlog entry states the final wording.
+- **Minor, synopses.** AGENTS.md, MEMORY.md, the memory README and station-cli-operations.md wrote `--description` unbracketed beside `[--hub]`, reading as required. Fixed: each says the flag is optional to the CLI and to pass it every time.
+- **Minor, status ladder.** The spec read `in-progress` under review. Fixed: `in-review`, then `done` once the fixes are verified.

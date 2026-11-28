@@ -74,8 +74,9 @@ Read when: editing .github/workflows/ or a job's triggers.
 - [slug](../feedback/slug.md) — the rule, at most 120 characters
 ```
 
-The line's text is the record's `--description`; without one, capture uses the start
-of `--text`, which rarely states the rule.
+The line's text is the record's `--description`. The flag is optional to the CLI, but
+pass it every time: without it capture uses the start of `--text`, which rarely states
+the rule.
 
 Every record is linked from exactly one hub. Each type has its own hub
 (`hubs/feedback.md`, `hubs/project.md`, `hubs/reference.md`), which a capture

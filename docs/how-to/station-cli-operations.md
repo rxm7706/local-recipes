@@ -62,6 +62,8 @@ To record a decision:
 pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "..." --description "<the rule>" [--hub <name>]
 ```
 
+`--description` is optional, but without it the hub line is the start of `--text`; pass it every time.
+
 ## Adding New CLI Duties
 
 If you are a developer adding a new capability to a station:
