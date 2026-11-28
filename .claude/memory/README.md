@@ -74,6 +74,9 @@ Read when: editing .github/workflows/ or a job's triggers.
 - [slug](../feedback/slug.md) — the rule, at most 120 characters
 ```
 
+The line's text is the record's `--description`; without one, capture uses the start
+of `--text`, which rarely states the rule.
+
 Every record is linked from exactly one hub. Each type has its own hub
 (`hubs/feedback.md`, `hubs/project.md`, `hubs/reference.md`), which a capture
 uses unless `--hub` names a topic hub. A new hub is a deliberate hand edit:
@@ -107,7 +110,7 @@ states, is not captured again; the check or the document is its home.
 
 ## Promotion workflow (Story 1.3)
 
-`scribe capture --type <type> --text "<text>" [--hub <name>]` (Story 1.1; `--hub`, Story 37.3) is a **direct**
+`scribe capture --type <type> --text "<text>" --description "<rule>" [--hub <name>]` (Story 1.1; `--hub`, Story 37.3; `--description`, Story 37.4) is a **direct**
 capture — verbatim, at the moment a decision is made, with no scan of
 existing memory.
 

@@ -358,6 +358,15 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   file, a test, a script, a docs page, a live Spec's surface list) keeps its path, while a dated record that cites
   one (a memlog, a done story spec, a research file) is not rewritten and resolves at `archive/<original path>`;
   `scribe recall` and `scribe graph compile` read the same record files; no flag. Owner `spec-pyforge-scribe`.
+- **2026-11-28 (a capture states its rule in its hub line) — Found:** the first capture through `scribe capture --hub`,
+  the same day, wrote a hub line cut off mid-sentence: the CLI derives a record's description from the first 120
+  characters of `--text` and has no way to name it, though `capture()` has taken `description=` since Story 1.3. A
+  hub line that does not state its rule is the defect the two-tier index was built to end. **Ruled** (operator,
+  2026-11-28: "Do this task here: Add scribe capture --description for hub hooks"). **For scribe:** this entry binds
+  `spec-pyforge-scribe` CAP-1 (amended: `--description` names the hub line and the frontmatter description, refused
+  with exit 2 past 120 characters) and decomposes as Story 37.4 under Epic 37, in the same PR. **Constraints:** a
+  capture without `--description` keeps today's derived description; `--promote` and `--transcripts` keep theirs; a
+  description is never cut, it is refused. No flag (a fix). Owner `spec-pyforge-scribe`.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 

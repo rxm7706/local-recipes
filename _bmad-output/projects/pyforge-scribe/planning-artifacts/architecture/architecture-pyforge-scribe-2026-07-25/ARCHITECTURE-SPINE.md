@@ -443,6 +443,8 @@ Realization log, the 2026-11-28 entry).*
   capture still only appends, and a superseded or archived record moves with `git mv`, never deleted. AD-2 holds:
   promotion writes through the same `capture()` path. AD-3 holds: the frontmatter schema does not change.
 - The FR-2 row's "convention-only, no gate" has been stale since Story 32.2's test; CAP-36's test is its gate.
+- *CAP-1 (amended again, Story 37.4).* `--description` is a CLI door to the `description=` argument `capture()`
+  already takes; AD-7 holds (the CLI is the public contract, and `contract.md` lists the flag).
 
 No port, adapter, store or package boundary moves. **Content changed:** the structural seed (one line) and this
 section. No AD added, removed or renumbered.

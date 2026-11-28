@@ -3,7 +3,7 @@
 Checked-in team memory (`.claude/memory/`), written with the `scribe` CLI. This index lists hubs: open
 `hubs/<name>.md` when its trigger fires; it lists the rules, rulings and reference on its topic, one line
 each. `pixi run -e pyforge-guild scribe recall "…" --mode memory` searches every record. Capture one
-reusable rule per record, under its topic's hub (`scribe capture --type … --text … --hub <name>`); a landing
+reusable rule per record, under its topic's hub (`scribe capture --type … --text … --description "<rule>" --hub <name>`); a landing
 receipt or a "traps met" episode is not a record. Schema, the two tiers and pruning: `README.md`.
 
 ## Feedback

@@ -31,10 +31,10 @@ Each entry is one markdown file at `.claude/memory/<type>/<slug>.md` with YAML f
 When an agent learns a team-relevant fact or a decision is made, record it through the Scribe station rather than editing the index by hand. `scribe` runs from the `pyforge-guild` session default (scribe Story 19.2):
 
 ```bash
-pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "Your fact here" [--hub <name>]
+pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "Your fact here" --description "<the rule, at most 120 characters>" [--hub <name>]
 ```
 
-The record's index line goes to the hub `--hub` names, or to its type's own hub (`hubs/feedback.md`, `hubs/project.md`, `hubs/reference.md`); an unknown hub exits 2 and writes nothing. Capture never writes `MEMORY.md`; a new hub is a hand edit with its `MEMORY.md` line.
+The record's index line goes to the hub `--hub` names, or to its type's own hub (`hubs/feedback.md`, `hubs/project.md`, `hubs/reference.md`); an unknown hub exits 2 and writes nothing. `--description` is the line the hub shows; without it capture uses the start of `--text`, and a blank or over-long one exits 2. Capture never writes `MEMORY.md`; a new hub is a hand edit with its `MEMORY.md` line.
 
 ### Promoting Auto-Memory
 If a useful fact is trapped in a user's local auto-memory, propose its promotion to the team layer:

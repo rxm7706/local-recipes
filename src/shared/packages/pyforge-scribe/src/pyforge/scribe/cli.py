@@ -26,6 +26,7 @@ from pyforge.core.hooks import PluginError
 
 from pyforge.scribe import __version__
 from pyforge.scribe import catalog as estate_catalog
+from pyforge.scribe.capture import _DESCRIPTION_MAX_LEN
 from pyforge.scribe.capture import capture as capture_write
 from pyforge.scribe.compile import (
     CompileInProgressError,
@@ -136,6 +137,11 @@ def capture_cmd(
         "--hub",
         help="Hub under .claude/memory/hubs/ that lists the record (default: the type's own hub).",
     ),
+    description: str | None = typer.Option(
+        None,
+        "--description",
+        help=f"The rule the hub line states, at most {_DESCRIPTION_MAX_LEN} characters (default: the start of --text).",
+    ),
     source: Path | None = typer.Option(
         None,
         "--source",
@@ -154,15 +160,15 @@ def capture_cmd(
         raise typer.Exit(code=2)
 
     if transcripts:
-        if capture_type is not None or text is not None or hub is not None:
-            typer.echo("--transcripts is mutually exclusive with --type/--text/--hub", err=True)
+        if capture_type is not None or text is not None or hub is not None or description is not None:
+            typer.echo("--transcripts is mutually exclusive with --type/--text/--hub/--description", err=True)
             raise typer.Exit(code=2)
         _run_transcripts(source)
         return
 
     if promote:
-        if capture_type is not None or text is not None or hub is not None:
-            typer.echo("--promote is mutually exclusive with --type/--text/--hub", err=True)
+        if capture_type is not None or text is not None or hub is not None or description is not None:
+            typer.echo("--promote is mutually exclusive with --type/--text/--hub/--description", err=True)
             raise typer.Exit(code=2)
         _run_promote(source)
         return
@@ -175,7 +181,16 @@ def capture_cmd(
         raise typer.Exit(code=2)
 
     try:
-        result = capture_write(_MEMORY_ROOT, capture_type, text, hub=hub)
+        if description is not None:
+            description = " ".join(description.split())
+            if not description:
+                raise ValueError("--description must not be blank")
+            if len(description) > _DESCRIPTION_MAX_LEN:
+                raise ValueError(
+                    f"--description is {len(description)} characters; the hub line holds at most "
+                    f"{_DESCRIPTION_MAX_LEN}, and a description is never cut"
+                )
+        result = capture_write(_MEMORY_ROOT, capture_type, text, hub=hub, description=description)
     except (ValueError, TimeoutError) as exc:
         typer.echo(str(exc), err=True)
         raise typer.Exit(code=2) from exc

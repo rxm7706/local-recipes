@@ -59,7 +59,7 @@ pixi run -e pyforge-guild scribe recall "<query>" --mode planning
 
 To record a decision:
 ```bash
-pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "..." [--hub <name>]
+pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "..." --description "<the rule>" [--hub <name>]
 ```
 
 ## Adding New CLI Duties

@@ -181,6 +181,73 @@ def test_capture_hub_is_exclusive_with_promote_and_transcripts(
     assert "--hub" in result.output
 
 
+def test_capture_description_names_the_frontmatter_and_the_hub_line(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Story 37.4: `--description` is written as given, whitespace collapsed, never derived from --text."""
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    memory = tmp_path / ".claude" / "memory"
+    text = "A long body whose first 120 characters would never make a rule. " * 4
+
+    result = runner.invoke(
+        app,
+        ["capture", "--type", "feedback", "--text", text, "--description", "  Pin  the runner\nimage. "],
+    )
+
+    assert result.exit_code == 0, result.output
+    (record,) = (memory / "feedback").glob("*.md")
+    assert 'description: "Pin the runner image."' in record.read_text(encoding="utf-8")
+    hub = (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert hub.rstrip("\n").endswith(f"({'../feedback/' + record.name}) — Pin the runner image.")
+
+
+def test_capture_description_at_the_limit_is_kept_whole(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    description = "x" * 120
+
+    result = runner.invoke(app, ["capture", "--type", "project", "--text", "body", "--description", description])
+
+    assert result.exit_code == 0, result.output
+    hub = (tmp_path / ".claude" / "memory" / "hubs" / "project.md").read_text(encoding="utf-8")
+    assert hub.rstrip("\n").endswith(" — " + description)
+
+
+@pytest.mark.parametrize(
+    ("description", "message"),
+    [("x" * 121, "--description is 121 characters"), ("  \n ", "--description must not be blank")],
+    ids=["over-the-limit", "blank"],
+)
+def test_capture_description_refused_writes_nothing_and_exits_2(
+    description: str, message: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+    memory = tmp_path / ".claude" / "memory"
+    hub_before = (memory / "hubs" / "feedback.md").read_bytes()
+
+    result = runner.invoke(app, ["capture", "--type", "feedback", "--text", "body", "--description", description])
+
+    assert result.exit_code == 2
+    assert message in result.output
+    assert list((memory / "feedback").glob("*.md")) == []
+    assert (memory / "hubs" / "feedback.md").read_bytes() == hub_before
+
+
+@pytest.mark.parametrize("mode", ["--promote", "--transcripts"])
+def test_capture_description_is_exclusive_with_promote_and_transcripts(
+    mode: str, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.chdir(tmp_path)
+    _scaffold_memory_root(tmp_path)
+
+    result = runner.invoke(app, ["capture", mode, "--description", "A rule."])
+
+    assert result.exit_code == 2
+    assert "--description" in result.output
+
+
 def test_capture_invalid_type_writes_nothing_and_exits_2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.chdir(tmp_path)
     _scaffold_memory_root(tmp_path)

@@ -608,3 +608,6 @@ line under a hub, and the index clause of its success moves to CAP-36.
 session pays) and success (the index test). FR-1 (← CAP-1) still reads true: its testable consequence, the schema
 check in `tests/meta/test_team_memory_index.py`, is part of CAP-36's test. No other FR, NFR, success metric or arrow
 moves. The PRD now traces requirements to 10 of the Spec's 36 capabilities.
+
+Later the same day CAP-1 was amended again (Story 37.4): `scribe capture --description` names a record's
+description and is refused past 120 characters. FR-1 (← CAP-1) still reads true; no FR moves.
