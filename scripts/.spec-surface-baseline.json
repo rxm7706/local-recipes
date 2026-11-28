@@ -526,7 +526,7 @@
    "docs/how-to/air-gapped-mirror-setup.md": "fe9649a7ec9b71d200dc99dea05237ff8c42192b",
    "docs/how-to/antigravity-developer-startup.md": "c2ed5b4fd1a9acc9600f49af1ab11ce37867ee3a",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "1beee8bc2369685c2d5b82c4ed7356631a720709",
-   "docs/how-to/configure-your-coding-agent.md": "03d2af1c6ed41f4cdeb384269bbca5d4eb47d802",
+   "docs/how-to/configure-your-coding-agent.md": "f4a6f123f0162b269898521529faaabd1dcdaf27",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "87b786e9d7ca41fba3fb8ab8a795b0f95481b029",
    "docs/how-to/detect-concurrent-agent-activity.md": "51859a70732adb7a5cc7f13112861e7b05434655",
    "docs/how-to/diagnose-with-doctor.md": "9cec11230f8d8819e44abbd612e894a96b69a505",
@@ -536,7 +536,7 @@
    "docs/how-to/feedstock-platform-expansion.md": "274cfab707b0cc81b62db04bd7491cc75f0097e4",
    "docs/how-to/github-actions-recipe-ci.md": "9672bea9afdd08addc9a6f9f6c9f7ac809ce82b2",
    "docs/how-to/host-nebari.md": "98f5a395579860f98338716d5c5e6e02335d0fc2",
-   "docs/how-to/launch-a-cost-saving-interactive-session.md": "1f97afadac12b6574f61e05f45316da90e7e743d",
+   "docs/how-to/launch-a-cost-saving-interactive-session.md": "58b8edebdb2d3488a60d95acec64c0966f89a673",
    "docs/how-to/manage-worktrees-with-bmad.md": "a30ff6f5caf51c81cabde6820a23904b84f9200f",
    "docs/how-to/manticore-studio.md": "d408d51caa66bec638f2a428ce1fbb0caa174cf2",
    "docs/how-to/monitor-the-fleet.md": "ee0243225ebb87f8c5e6500f30093829e3c09ac2",
@@ -561,7 +561,7 @@
    "docs/how-to/run-herald-live-backend-locally.md": "c118f1df71a7e3a4a698ccbabab449bb6de50f1d",
    "docs/how-to/scan-for-compliance-with-warden.md": "ad6e3e879b943d5ae79a00211265fbed47f188de",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "56db7842260ba4ce748450680b21e1f3bfa9545c",
-   "docs/how-to/station-cli-operations.md": "796507df6377a9dcc810288582d1ee7888bc480e",
+   "docs/how-to/station-cli-operations.md": "ffb75e5bcfbbe7955d535c8445d236ebf7f2467a",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "0da58cf0e133444e687f5eb61c2be6e828abc30b",
    "docs/how-to/troubleshoot-herald-moments.md": "b191bcd9a8add4360860be823261cfa74c2c98e6",
@@ -569,7 +569,7 @@
    "docs/how-to/upgrade-bmad-core.md": "85867f96bf62a12b010563b9097b76605d224aec",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "2484207e364bd8541633d411046e236c0a7ae0e3",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "ab3bdeff26ea5e82b0a074910509ec93e4ec7e49",
-   "docs/map.yaml": "0c77d2dd9caac4a5d87aa6f03744b0d01d53e1d8",
+   "docs/map.yaml": "a4079a9126d93105d7a9278694e4ab8e41b52524",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "a4ab92d5ae89343b1b6d24f53da4c2a761569192",
    "docs/tutorials/local-platform-development.md": "419365ac3d9c1a5245c78c0a5c83119732dca3db",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "7d128cefe70e3fb64258fbc877604d7760803eb3"
+  "memlog": "eb274e20a9804599a8643be80b0b56280e5b1d75"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
