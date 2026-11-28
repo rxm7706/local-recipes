@@ -68,6 +68,7 @@ from . import (
     __version__,
     auth,
     claims,
+    currency,
     deck_publish,
     deck_qa,
     deck_store,
@@ -76,6 +77,8 @@ from . import (
     pptx_native,
     pptx_pipeline,
     progress,
+    published,
+    refresh,
     scheduler,
     sync_all,
 )
@@ -263,7 +266,10 @@ def _build_parser() -> _HeraldArgumentParser:
     )
     sync_all_parser = deck_subparsers.add_parser(
         "sync-all",
-        help=("refresh -> derive, in order, for every deck under presentations/ or one --slug (Story 23.6, CAP-36)"),
+        help=(
+            "refresh -> derive, in order, for every deck under presentations/ or one --slug, "
+            "only where an input hash moved (CAP-36, CAP-66)"
+        ),
     )
     sync_all_parser.add_argument(
         "--slug",
@@ -291,6 +297,69 @@ def _build_parser() -> _HeraldArgumentParser:
         type=Path,
         default=None,
         help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    _hand_merge_help = disabled_help(
+        "list what changed on each published artifact since its recorded version, given the "
+        "files an operator session fetched; the refresh run's first step (CAP-66)",
+        refresh.DECK_REFRESH_FLAG,
+    )
+    hand_merge = deck_subparsers.add_parser("hand-merge", help=_hand_merge_help, description=_hand_merge_help)
+    hand_merge.add_argument("slug", help="deck slug, e.g. pyforge-herald")
+    hand_merge.add_argument(
+        "--fetched",
+        type=Path,
+        default=None,
+        help="directory holding each fetched artifact as <name><source suffix>, and <name>.version",
+    )
+    hand_merge.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    hand_merge.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
+    _record_publish_help = disabled_help(
+        "record a deck source the operator published as a Claude artifact: its url and version id, "
+        "in presentations/<slug>/published.json (CAP-66)",
+        refresh.DECK_REFRESH_FLAG,
+    )
+    record_publish = deck_subparsers.add_parser(
+        "record-publish", help=_record_publish_help, description=_record_publish_help
+    )
+    record_publish.add_argument("slug", help="deck slug, e.g. pyforge-herald")
+    record_publish.add_argument("--artifact", required=True, help="the artifact's name in the deck, e.g. poster")
+    record_publish.add_argument("--source", type=Path, required=True, help="the deck source that was published")
+    record_publish.add_argument("--url", required=True, help="the artifact's url")
+    record_publish.add_argument("--version", required=True, help="the version id the publish created")
+    record_publish.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    currency_help = (
+        "judge every deck and herald docs page for structural drift; runs scripts/deck_currency.py "
+        "and exits with its code (CAP-66)"
+    )
+    currency_parser = deck_subparsers.add_parser("currency", help=currency_help, description=currency_help)
+    currency_parser.add_argument(
+        "--deck",
+        action="append",
+        default=None,
+        metavar="SLUG",
+        help="judge only this deck (repeatable; herald-docs names herald's docs pages)",
+    )
+    currency_parser.add_argument(
+        "--root",
+        type=Path,
+        default=None,
+        help="the tree to judge (default: the checkout at or above the working directory)",
+    )
+    currency_parser.add_argument(
+        "--json",
+        "-j",
+        action="store_true",
+        help="print the check's one JSON report",
     )
     pptx_spec = deck_subparsers.add_parser(
         "pptx-spec",
@@ -692,6 +761,12 @@ def _route(args: argparse.Namespace) -> int:
         return _run_deck_sync_all(args)
     if args.command == "deck" and args.deck_command == "qa":
         return _run_deck_qa(args)
+    if args.command == "deck" and args.deck_command == "currency":
+        return _run_deck_currency(args)
+    if args.command == "deck" and args.deck_command == "hand-merge":
+        return _run_deck_hand_merge(args)
+    if args.command == "deck" and args.deck_command == "record-publish":
+        return _run_deck_record_publish(args)
     if args.command == "deck" and args.deck_command == "pptx-spec":
         return _run_deck_pptx_spec(args)
     if args.command == "deck" and args.deck_command == "pptx-fill":
@@ -819,9 +894,10 @@ def _run_deck_exports(args: argparse.Namespace) -> int:
 
 def _run_deck_sync_all(args: argparse.Namespace) -> int:
     """``herald deck sync-all [--slug SLUG] [--dry-run]`` (Story 23.6,
-    CAP-36 as amended 2026-11-28): refresh -> derive, in order, for every
-    deck under ``presentations/`` (or just ``--slug``), printing one report
-    line per deck.
+    CAP-36 as amended 2026-11-28, CAP-66): refresh -> derive, in order, for
+    every deck under ``presentations/`` (or just ``--slug``), deriving only
+    where an input hash moved, printing one report line per deck and one
+    ``published:`` line per artifact its ``published.json`` records.
 
     A single deck's own failure (a broken subprocess call, an unreadable
     export) is isolated into that deck's own report line rather than
@@ -838,8 +914,65 @@ def _run_deck_sync_all(args: argparse.Namespace) -> int:
             return
         for deck in report.decks:
             print(f"{deck.slug}: {', '.join(deck.labels())}")
+            for artifact in deck.published:
+                print(f"  published: {artifact.name} version {artifact.version} {artifact.url}")
             if deck.error is not None:
                 print(f"  error: {deck.error}")
+
+    return dispatch(operation)
+
+
+def _refresh_flag_or_exit() -> int | None:
+    try:
+        require(refresh.DECK_REFRESH_FLAG)
+    except FlagOff as exc:
+        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
+        return 2
+    return None
+
+
+def _run_deck_hand_merge(args: argparse.Namespace) -> int:
+    """``herald deck hand-merge <slug> [--fetched DIR] [--json]`` (CAP-66): the
+    refresh run's first step. Lists each artifact ``published.json`` records --
+    ``unchanged`` since its recorded version, ``edited`` (with a diff from the
+    repository source to the fetched copy) or ``not-fetched``. It reads only the
+    files an operator session saved; herald never calls claude.ai."""
+    blocked = _refresh_flag_or_exit()
+    if blocked is not None:
+        return blocked
+    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
+
+    def operation() -> None:
+        changes = published.changes_since(repo_root, args.slug, args.fetched)
+        if args.json:
+            print(json.dumps({"slug": args.slug, "artifacts": [c.to_dict() for c in changes]}, indent=2))
+            return
+        if not changes:
+            print(f"{args.slug}: no published artifact recorded")
+            return
+        for change in changes:
+            seen = f", fetched at version {change.fetched_version}" if change.fetched_version else ""
+            print(f"{args.slug}: {change.name} {change.state} since version {change.version}{seen} ({change.url})")
+            if change.diff:
+                print(change.diff)
+
+    return dispatch(operation, json_output=args.json)
+
+
+def _run_deck_record_publish(args: argparse.Namespace) -> int:
+    """``herald deck record-publish <slug> --artifact NAME --source PATH --url URL
+    --version ID`` (CAP-66): after the operator publishes a deck source, record its
+    url, version id and published hash in ``presentations/<slug>/published.json``."""
+    blocked = _refresh_flag_or_exit()
+    if blocked is not None:
+        return blocked
+    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
+
+    def operation() -> None:
+        row = published.record_publish(
+            repo_root, args.slug, name=args.artifact, source=args.source, url=args.url, version=args.version
+        )
+        print(f"{args.slug}: recorded {row.name} version {row.version} ({row.url}) from {row.source}")
 
     return dispatch(operation)
 
@@ -857,6 +990,27 @@ def _run_deck_qa(args: argparse.Namespace) -> int:
         print(json.dumps(deck_qa.to_dict(report)))
 
     return dispatch(operation)
+
+
+def _run_deck_currency(args: argparse.Namespace) -> int:
+    """``herald deck currency [--deck SLUG ...] [--root PATH] [--json]``
+    (CAP-66, AD-24): the author's thin wrapper over
+    ``scripts/deck_currency.py``. The script prints its own report; this
+    returns its exit code (``0`` on a ``current`` or ``drifted`` verdict,
+    ``2`` when the check cannot run), and a script that cannot be found or
+    exits outside those two is a ``HeraldError`` through ``dispatch``."""
+    outcome: dict[str, int] = {}
+
+    def operation() -> None:
+        outcome["code"] = currency.run(
+            args.root,
+            cwd=Path.cwd(),
+            json_output=args.json,
+            decks=args.deck or (),
+        )
+
+    code = dispatch(operation, json_output=args.json)
+    return code if code != 0 else outcome.get("code", 0)
 
 
 def _run_deck_pptx_spec(args: argparse.Namespace) -> int:

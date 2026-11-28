@@ -2,7 +2,7 @@
 title: '67.9: Herald''s docs pages state the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-9-herald-s-docs-pages-state-the-present
 spec: spec-pyforge-herald
 difficulty: 'medium'

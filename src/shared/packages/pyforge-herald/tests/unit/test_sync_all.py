@@ -5,6 +5,14 @@ for both injected seams (no real ``pixi``/``npm``/``git`` subprocess for the
 orchestration tests). The pull, push, prove and publish legs and the
 ``proof_dir`` seam retired with the Claude Design bridge (CAP-4, CAP-31,
 CAP-34, CAP-50; herald Story 67.3).
+
+Herald Story 67.5 (CAP-66, CAP-36, CAP-33): behind ``pyforge.herald.deck_refresh``
+the derive runs only where an input hash moved. ``test_a_second_run_on_unchanged_inputs_writes_no_file``
+and ``test_a_pptx_re_exports_only_when_its_input_moved`` prove it over real files (a
+deriver that writes real derived files and stamps): they fail by name when a second
+run on unchanged inputs writes a file or re-exports a pptx. Every test pins the flag:
+the orchestration tests above the hashed-input section run with it off (the
+fallback, every step every run), the section with it on.
 """
 
 from __future__ import annotations
@@ -12,12 +20,15 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
+from pyforge.testing_kit.flags import flagd_tree
 
+from pyforge.herald import refresh, stamps
 from pyforge.herald import sync_all as sync_all_module
 from pyforge.herald.errors import HeraldError
 from pyforge.herald.sync_all import (
     DeckDeriver,
     DeckSyncReport,
+    DeriveResult,
     FactsRefresher,
     PixiDeckDeriver,
     PixiFactsRefresher,
@@ -25,6 +36,22 @@ from pyforge.herald.sync_all import (
     deck_slugs,
     sync_all,
 )
+
+# --- the refresh flag ----------------------------------------------------------
+
+
+@pytest.fixture(autouse=True)
+def refresh_flag_off(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Every test reads a pinned flag tree; the hashed-input section turns it on."""
+    tree = flagd_tree(tmp_path, {refresh.DECK_REFRESH_FLAG: "off"}, name="flags-off.json")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
+
+@pytest.fixture
+def refresh_flag_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    tree = flagd_tree(tmp_path, {refresh.DECK_REFRESH_FLAG: "on"}, name="flags-on.json")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+
 
 # --- fakes -----------------------------------------------------------------
 
@@ -50,8 +77,9 @@ class FakeDeriver:
         self._fails = fails
         self._log = log
 
-    def derive(self, *, slug: str, repo_root: Path) -> bool:
+    def derive(self, *, slug: str, repo_root: Path, steps: frozenset[str] | None = None) -> bool:
         self.calls.append((slug, repo_root))
+        self.steps = steps
         if self._log is not None:
             self._log.append(("derive", slug))
         if self._fails is not None:
@@ -404,11 +432,11 @@ def test_pixi_deck_deriver_skips_deck_trio_when_no_poster_is_present(monkeypatch
 
     monkeypatch.setattr(sync_all_module.subprocess, "run", fake_run)
 
-    changed = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
+    result = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
         slug="pyforge-warden", repo_root=tmp_path
     )
 
-    assert changed is False
+    assert result == DeriveResult()
     assert all("deck-trio" not in c for c in calls)
 
 
@@ -424,12 +452,69 @@ def test_pixi_deck_deriver_calls_deck_trio_in_the_guild_env_when_a_poster_is_pre
 
     monkeypatch.setattr(sync_all_module.subprocess, "run", fake_run)
 
-    changed = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
+    result = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
         slug="pyforge-warden", repo_root=tmp_path
     )
 
-    assert changed is True
-    assert calls == [["pixi", "run", "-e", "pyforge-guild", "deck-trio", "pyforge-warden", "--head", "--deck"]]
+    assert result.derived is True
+    # The Design-wrapped head retired (CAP-20 as amended; herald Story 67.7): no --head.
+    assert calls == [["pixi", "run", "-e", "pyforge-guild", "deck-trio", "pyforge-warden", "--deck"]]
+
+
+def test_pixi_deck_deriver_forces_every_step_when_the_refresh_flag_is_off(monkeypatch, tmp_path: Path):
+    project_dir = tmp_path / "presentations" / "pyforge-warden" / "project"
+    project_dir.mkdir(parents=True)
+    (project_dir / "PyForge Warden Infographic standalone.html").write_text("x", encoding="utf-8")
+    calls: list[list[str]] = []
+    monkeypatch.setattr(
+        sync_all_module.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or _FakeCompleted(stdout="")
+    )
+    PixiDeckDeriver(force=True, exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
+        slug="pyforge-warden", repo_root=tmp_path
+    )
+    assert calls == [["pixi", "run", "-e", "pyforge-guild", "deck-trio", "pyforge-warden", "--deck", "--force"]]
+
+
+def test_pixi_deck_deriver_runs_only_the_named_steps(monkeypatch, tmp_path: Path):
+    project_dir = tmp_path / "presentations" / "pyforge-warden" / "project"
+    project_dir.mkdir(parents=True)
+    (project_dir / "PyForge Warden Infographic standalone.html").write_text("x", encoding="utf-8")
+    calls: list[list[str]] = []
+    exported: list[str] = []
+
+    class _Recording:
+        skipped = ("deck-pptx",)
+
+        def export(self, *, slug: str, repo_root: Path) -> None:
+            exported.append(slug)
+
+    monkeypatch.setattr(
+        sync_all_module.subprocess, "run", lambda cmd, **kw: calls.append(cmd) or _FakeCompleted(stdout="")
+    )
+    deriver = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _Recording())
+    result = deriver.derive(slug="pyforge-warden", repo_root=tmp_path, steps=frozenset({"deck-pptx"}))
+    assert calls == [] and exported == ["pyforge-warden"]
+    assert result.skipped == ("deck-pptx",)
+    calls.clear()
+    exported.clear()
+    deriver.derive(slug="pyforge-warden", repo_root=tmp_path, steps=frozenset({"trio"}))
+    assert len(calls) == 1 and exported == []
+
+
+def test_pixi_deck_deriver_reports_a_trio_skipped_for_want_of_the_pinned_shell(monkeypatch, tmp_path: Path):
+    project_dir = tmp_path / "presentations" / "pyforge-warden" / "project"
+    project_dir.mkdir(parents=True)
+    (project_dir / "PyForge Warden Infographic standalone.html").write_text("x", encoding="utf-8")
+    monkeypatch.setattr(
+        sync_all_module.subprocess,
+        "run",
+        lambda cmd, **kw: _FakeCompleted(stdout="pyforge-warden: derive-skipped: no chrome (deck): absent\n"),
+    )
+    result = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
+        slug="pyforge-warden", repo_root=tmp_path, steps=frozenset({"trio"})
+    )
+    assert result.skipped == ("trio",)
+    assert DeckSyncReport(slug="x", skipped=result.skipped).labels() == ("skipped: no chrome (trio)",)
 
 
 def test_pixi_deck_deriver_reports_unchanged_when_deck_trio_wrote_nothing(monkeypatch, tmp_path: Path):
@@ -442,11 +527,11 @@ def test_pixi_deck_deriver_reports_unchanged_when_deck_trio_wrote_nothing(monkey
         lambda cmd, **kw: _FakeCompleted(stdout="pyforge-warden: unchanged project/foo.dc.html\n"),
     )
 
-    changed = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
+    result = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _NoopExporter()).derive(
         slug="pyforge-warden", repo_root=tmp_path
     )
 
-    assert changed is False
+    assert result == DeriveResult()
 
 
 def test_pixi_deck_deriver_detects_a_changed_export_fingerprint(tmp_path: Path):
@@ -460,11 +545,11 @@ def test_pixi_deck_deriver_detects_a_changed_export_fingerprint(tmp_path: Path):
             # Simulate `deck-export` rewriting the export file.
             export_path.write_text("<html>v2</html>", encoding="utf-8")
 
-    changed = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _RewritingExporter()).derive(
+    result = PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _RewritingExporter()).derive(
         slug="pyforge-warden", repo_root=tmp_path
     )
 
-    assert changed is True
+    assert result.exported is True and result.derived is False
 
 
 def test_pixi_deck_deriver_propagates_an_exporter_failure(tmp_path: Path):
@@ -476,3 +561,170 @@ def test_pixi_deck_deriver_propagates_an_exporter_failure(tmp_path: Path):
         PixiDeckDeriver(exporter_factory=lambda slug, repo_root: _FailingExporter()).derive(
             slug="pyforge-warden", repo_root=tmp_path
         )
+
+
+# --- hashed inputs (herald Story 67.5; CAP-66, CAP-36, CAP-33) ----------------------
+
+
+class RealFilesDeriver:
+    """A deriver that writes real derived files and real stamps, the way
+    ``deck-trio`` and ``deck-export`` do: the Infographic Deck from the poster, the
+    standalone HTML and the two pptx from their Marp sources. It records every file
+    it writes, so a test sees exactly what a run re-derived."""
+
+    def __init__(self) -> None:
+        self.written: list[str] = []
+        self.steps: list[frozenset[str] | None] = []
+
+    def derive(self, *, slug: str, repo_root: Path, steps: frozenset[str] | None = None) -> DeriveResult:
+        self.steps.append(steps)
+        derived = exported = False
+        trio = refresh.trio_target(repo_root, slug)
+        if trio is not None and (steps is None or "trio" in steps):
+            trio.output.write_bytes(b"deck:" + trio.inputs[0].read_bytes())
+            stamps.write_stamp(
+                trio.output, repo_root=repo_root, slug=slug, inputs=trio.inputs, tools=refresh.trio_tools(repo_root)
+            )
+            self.written.append(trio.output.name)
+            derived = True
+        for target in refresh.export_targets(repo_root, slug):
+            if steps is not None and target.name not in steps:
+                continue
+            target.output.parent.mkdir(parents=True, exist_ok=True)
+            target.output.write_bytes(b"export:" + target.inputs[0].read_bytes())
+            stamps.write_stamp(
+                target.output,
+                repo_root=repo_root,
+                slug=slug,
+                inputs=target.inputs,
+                tools=refresh.export_tools(repo_root),
+            )
+            self.written.append(target.output.name)
+            exported = True
+        return DeriveResult(derived=derived, exported=exported)
+
+
+def _real_deck(tmp_path: Path, slug: str = "pyforge-warden") -> Path:
+    deck = _make_deck_dir(tmp_path, slug)
+    (deck / "project").mkdir()
+    (deck / "project" / "PyForge Warden Infographic standalone.html").write_text("<p>poster</p>", encoding="utf-8")
+    marp = deck / "src" / "marp"
+    marp.mkdir(parents=True)
+    (marp / f"{slug}-deck-2026-09-15.md").write_text("# deck\n", encoding="utf-8")
+    (marp / f"{slug}-infographic-2026-09-15.md").write_text("# infographic\n", encoding="utf-8")
+    return deck
+
+
+def _snapshot(root: Path) -> dict[Path, tuple[bytes, int]]:
+    return {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in (root / "presentations").rglob("*") if p.is_file()}
+
+
+def test_a_second_run_on_unchanged_inputs_writes_no_file(tmp_path: Path, refresh_flag_on: None) -> None:
+    _real_deck(tmp_path)
+    deriver = RealFilesDeriver()
+    first = sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    assert first.decks[0].labels() == ("derived", "exported")
+    assert sorted(deriver.written) == [
+        "PyForge Warden - Infographic Deck.dc.html",
+        "pyforge-warden-deck-2026-09-15.pptx",
+        "pyforge-warden-infographic-standalone-2026-09-15.html",
+        "pyforge-warden_infographic_deck-2026-09-15.pptx",
+    ]
+    before = _snapshot(tmp_path)
+    deriver.written.clear()
+
+    second = sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+
+    assert second.decks[0].labels() == ("unchanged",)
+    assert deriver.written == []
+    assert deriver.steps == [frozenset({"trio", "html", "infographic-pptx", "deck-pptx"})]  # the first run only
+    assert _snapshot(tmp_path) == before
+
+
+def test_a_pptx_re_exports_only_when_its_input_moved(tmp_path: Path, refresh_flag_on: None) -> None:
+    deck = _real_deck(tmp_path)
+    deriver = RealFilesDeriver()
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    deriver.written.clear()
+    (deck / "src" / "marp" / "pyforge-warden-deck-2026-09-15.md").write_text("# deck, edited\n", encoding="utf-8")
+
+    report = sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+
+    assert deriver.steps[-1] == frozenset({"deck-pptx"})
+    assert deriver.written == ["pyforge-warden-deck-2026-09-15.pptx"]
+    assert report.decks[0].labels() == ("exported",)
+
+
+def test_a_poster_edit_re_derives_the_infographic_deck_alone(tmp_path: Path, refresh_flag_on: None) -> None:
+    deck = _real_deck(tmp_path)
+    deriver = RealFilesDeriver()
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    deriver.written.clear()
+    (deck / "project" / "PyForge Warden Infographic standalone.html").write_text("<p>edited</p>", encoding="utf-8")
+
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+
+    assert deriver.steps[-1] == frozenset({"trio"})
+    assert deriver.written == ["PyForge Warden - Infographic Deck.dc.html"]
+
+
+def test_a_legacy_tree_and_etag_stamp_re_derives(tmp_path: Path, refresh_flag_on: None) -> None:
+    deck = _real_deck(tmp_path)
+    deriver = RealFilesDeriver()
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    sidecar = deck / "project" / "PyForge Warden - Infographic Deck.dc.html.stamp.json"
+    sidecar.write_text('{"tree": "abc", "etag": null, "derived_at": "2026-09-15"}', encoding="utf-8")
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    assert deriver.steps[-1] == frozenset({"trio"})
+
+
+def test_the_flag_off_fallback_derives_every_step_every_run(tmp_path: Path) -> None:
+    _real_deck(tmp_path)
+    deriver = RealFilesDeriver()
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    deriver.written.clear()
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=deriver)
+    assert deriver.steps == [None, None]
+    assert len(deriver.written) == 4
+
+
+def test_the_default_deriver_forces_only_when_the_flag_is_off(tmp_path: Path, monkeypatch, refresh_flag_on) -> None:
+    _make_deck_dir(tmp_path, "pyforge-warden")
+    built: list[bool] = []
+    monkeypatch.setattr(sync_all_module, "PixiDeckDeriver", lambda *, force: built.append(force) or FakeDeriver())
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher())
+    assert built == [False]
+    monkeypatch.setenv(
+        "PYFORGE_FLAGS_PATH", str(flagd_tree(tmp_path, {refresh.DECK_REFRESH_FLAG: "off"}, name="flags-off-2.json"))
+    )
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher())
+    assert built == [False, True]
+
+
+def test_a_dry_run_reports_unchanged_for_a_current_deck(tmp_path: Path, refresh_flag_on: None) -> None:
+    _real_deck(tmp_path)
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=RealFilesDeriver())
+    report = sync_all(repo_root=tmp_path, dry_run=True, facts_refresher=FakeFactsRefresher(), deriver=FakeDeriver())
+    assert report.decks[0].labels() == ("unchanged",)
+
+
+def test_the_report_names_each_published_artifact(tmp_path: Path, refresh_flag_on: None) -> None:
+    """The run starts with the hand merge of what ``published.json`` records."""
+    deck = _real_deck(tmp_path)
+    (deck / "published.json").write_text(
+        '{"artifacts": [{"name": "poster", "source": "presentations/pyforge-warden/project/'
+        'PyForge Warden Infographic standalone.html", "url": "https://claude.ai/artifact/x", "version": "v7"}]}',
+        encoding="utf-8",
+    )
+    report = sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=RealFilesDeriver())
+    assert [(a.name, a.version) for a in report.decks[0].published] == [("poster", "v7")]
+
+
+def test_a_published_record_without_a_version_fails_that_deck_by_name(tmp_path: Path, refresh_flag_on) -> None:
+    deck = _real_deck(tmp_path)
+    (deck / "published.json").write_text(
+        '{"artifacts": [{"name": "poster", "source": "x", "url": "https://claude.ai/artifact/x"}]}', encoding="utf-8"
+    )
+    report = sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=RealFilesDeriver())
+    assert report.decks[0].labels() == ("failed",)
+    assert "lacks a version" in report.decks[0].error

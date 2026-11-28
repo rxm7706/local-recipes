@@ -2,7 +2,7 @@
 title: '74.2: docs-currency covers the herald pages and the roadmap, and the Design-bridge proofs retire'
 type: 'chore'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 difficulty: 'medium'
 story: 74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire
 spec: spec-pyforge-doctor

@@ -2,7 +2,7 @@
 title: '67.5: The refresh run re-derives every deck from hashed inputs after a hand merge'
 type: 'feature'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -15,7 +15,7 @@ flag:
   default: {production: on, staging: on, dev: on}
   scope: global
   fallback: 'herald deck sync-all re-derives every step on every run, as before'
-  cleanup: '90 days after the flag is on in every environment, by 2027-03-01; herald files the removal story'
+  cleanup: '90 days after the flag is on in every environment, by 2027-02-26 (on_everywhere 2026-11-28 + 90 days); herald files the removal story'
 surface:
   - 'src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py'
   - 'src/shared/packages/pyforge-herald/src/pyforge/herald/stamps.py'
@@ -49,7 +49,7 @@ deferred: []
 
 **Approach:** Record each published artifact's url and version id, merge its edits by hand first, then re-derive only where input hashes moved, with a pinned browser and bundled fonts.
 
-Ledger key: `67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge`. Type / Effort / Deps: feature / L / S-67.3, S-67.4, S-67.6. Flag: `pyforge.herald.deck_refresh` (global; on in every environment from landing; fallback: `sync-all` re-derives every step on every run, as before; cleanup by 2027-03-01).
+Ledger key: `67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge`. Type / Effort / Deps: feature / L / S-67.3, S-67.4, S-67.6. Flag: `pyforge.herald.deck_refresh` (global; on in every environment from landing; fallback: `sync-all` re-derives every step on every run, as before; cleanup by 2027-02-26).
 
 ### Living CAP citations
 
@@ -94,3 +94,4 @@ Ledger key: `67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: implemented (wave 3, lane L1): hashed-input stamps (`stamps.py`), the derive plan (`refresh.py`: targets, tool versions from the Guild env's conda-meta, the pinned headless shell, the bundled-font manifest), `published.py` with `herald deck hand-merge` / `record-publish`, `sync-all` gated on stale steps behind the flag (`--force` to the scripts when it is off), `deck-trio` / `deck-export` gated on their stamps, `deck-facts` writing nothing for a header-only change. The flag's cleanup date reads 2027-02-26: `pyforge.core.flags` requires `on_everywhere` + 90 days. Not in the tree: the flag's `flags.json` / `flag-overlays.json` rows (src/platform, another lane), the bundled font files (a download needs the operator), and `playwright-chromium-headless-shell` in the Guild env (a `pixi.toml` edit and a lock) -- until then every pptx and Infographic Deck derive reports `derive-skipped: no chrome`.

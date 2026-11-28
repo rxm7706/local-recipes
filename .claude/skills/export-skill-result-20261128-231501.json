@@ -1,0 +1,50 @@
+{
+  "skill": "skf-export-skill",
+  "status": "success",
+  "outputs": [
+    {
+      "type": "skill",
+      "path": ".claude/skills/pyforge-steward/0.1.4/pyforge-steward/context-snippet.md"
+    },
+    {
+      "type": "skill",
+      "path": ".claude/skills/pyforge-herald/0.1.5/pyforge-herald/context-snippet.md"
+    },
+    {
+      "type": "config",
+      "path": "AGENTS.md"
+    },
+    {
+      "type": "manifest",
+      "path": ".claude/skills/.export-manifest.json"
+    }
+  ],
+  "summary": {
+    "skills": [
+      "pyforge-steward",
+      "pyforge-herald"
+    ],
+    "always_on_tokens": 1651,
+    "on_trigger_tokens": {
+      "pyforge-steward": 10587,
+      "pyforge-herald": 5218
+    }
+  },
+  "timestamp": "2026-11-28T23:15:01Z",
+  "run_id": "FHPFey5t",
+  "headless_decisions": [
+    {
+      "gate": "load-skill.confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-continue past skill confirmation"
+    },
+    {
+      "gate": "update-context.write-confirmation",
+      "default_action": "C",
+      "taken_action": "C",
+      "reason": "headless: auto-approve context file update"
+    }
+  ],
+  "warnings": []
+}

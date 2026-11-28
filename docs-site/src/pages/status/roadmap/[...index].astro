@@ -1,0 +1,107 @@
+---
+/**
+ * `/status/roadmap/` -- the roadmap deck (herald Story 67.8, spec-pyforge-herald CAP-65, FR-16.2): one slide per part
+ * of the roadmap, generated at build from the data `docs/reference/roadmap.md` is generated from
+ * (`scripts/docs_roadmap.py --emit`, the `roadmap` collection `src/loaders/roadmap-loader.ts` fills, read by
+ * `src/lib/agent-data.ts`'s `roadmap()` and shaped by `src/lib/status.ts`).
+ * No figure is typed here: every count is the data's. Emitted only with `pyforge.herald.status_pages` on, beside the
+ * fleet board that links it.
+ */
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+
+import { roadmap } from '../../../lib/agent-data.ts';
+import { statusPages } from '../../../lib/flags.ts';
+import { progression } from '../../../lib/status.ts';
+
+export function getStaticPaths() {
+  return statusPages() ? [{ params: { index: undefined } }] : [];
+}
+
+const plan = await roadmap();
+const rows = progression(plan);
+const all = rows[rows.length - 1];
+const peak = Math.max(1, ...rows.slice(0, -1).flatMap((r) => r.counts));
+const readyBy = Object.entries(
+  plan.ready.reduce<Record<string, number>>((acc, r) => {
+    const station = String(r.station);
+    acc[station] = (acc[station] ?? 0) + 1;
+    return acc;
+  }, {}),
+);
+const deferred = Object.entries(plan.deferred_open);
+const deferredAll = deferred.reduce((a, [, n]) => a + n, 0);
+---
+
+<StarlightPage
+  frontmatter={{
+    title: 'Roadmap deck',
+    description: 'What the fleet shipped by quarter, and what it builds now and next, one slide each; counted at build.',
+  }}
+>
+  <p class="runs-intro">
+    Counted from the Specs' capability markers and the station ledgers when this site was built.
+    <a href="../">Fleet board</a> &middot; <a href="../../reference/roadmap/">Roadmap page</a>
+  </p>
+
+  <section class="roadmap-slide" id="slide-shipped" aria-labelledby="h-shipped">
+    <h2 id="h-shipped">Shipped by quarter</h2>
+    <p>{all.total} capabilities marked shipped across {plan.quarters.length} quarter{plan.quarters.length === 1 ? '' : 's'}.</p>
+    {
+      plan.quarters.map((q, i) => (
+        <div class="roadmap-quarter">
+          <h3>{q}: {all.counts[i]}</h3>
+          <ul class="roadmap-bars">
+            {rows.slice(0, -1).filter((r) => r.counts[i] > 0).map((r) => (
+              <li>
+                <span class="roadmap-bar-label">{r.name}</span>{' '}
+                <progress max={peak} value={r.counts[i]} aria-label={`${r.name}: ${r.counts[i]}`} /> {r.counts[i]}
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))
+    }
+  </section>
+
+  <section class="roadmap-slide" id="slide-now" aria-labelledby="h-now">
+    <h2 id="h-now">Now</h2>
+    <p>Epics with an open story where work has started.</p>
+    {plan.now.length ? (
+      <ul>{plan.now.map((e) => <li><b>{e.station}</b> epic {e.epic}{e.title && ` — ${e.title}`}</li>)}</ul>
+    ) : (
+      <p>None.</p>
+    )}
+  </section>
+
+  <section class="roadmap-slide" id="slide-next" aria-labelledby="h-next">
+    <h2 id="h-next">Next</h2>
+    <p>Epics whose every open story is backlog.</p>
+    {plan.next.length ? (
+      <ul>{plan.next.map((e) => <li><b>{e.station}</b> epic {e.epic}{e.title && ` — ${e.title}`}</li>)}</ul>
+    ) : (
+      <p>None.</p>
+    )}
+  </section>
+
+  <section class="roadmap-slide" id="slide-blocked" aria-labelledby="h-blocked">
+    <h2 id="h-blocked">Blocked</h2>
+    <p>Stories whose ledger row reads blocked; only the operator moves one.</p>
+    {plan.blocked.length ? (
+      <ul>{plan.blocked.map((b) => <li><b>{b.station}</b> {b.story} — {b.title}</li>)}</ul>
+    ) : (
+      <p>No story is blocked.</p>
+    )}
+  </section>
+
+  <section class="roadmap-slide" id="slide-ready" aria-labelledby="h-ready">
+    <h2 id="h-ready">Ready capabilities</h2>
+    <p>{plan.ready.length} capabilities contracted and not yet met, by station.</p>
+    <ul>{readyBy.map(([station, n]) => <li><b>{station}</b> {n}</li>)}</ul>
+  </section>
+
+  <section class="roadmap-slide" id="slide-deferred" aria-labelledby="h-deferred">
+    <h2 id="h-deferred">Open deferred work</h2>
+    <p>{deferredAll} open entries in the stations' deferred-work ledgers.</p>
+    <ul>{deferred.map(([station, n]) => <li><b>{station}</b> {n}</li>)}</ul>
+  </section>
+</StarlightPage>

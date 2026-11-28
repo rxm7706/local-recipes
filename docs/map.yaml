@@ -306,6 +306,17 @@ pages:
     quadrant: reference
     owner: fleet
     kind: pointer
+  - path: reference/roadmap.md
+    quadrant: reference
+    owner: herald
+    kind: generated
+    generator: scripts/docs_roadmap.py
+    sources:
+      - _bmad-output/projects
+      - docs/governance
+    stamp:
+      derived_at: '2026-11-28T17:02:55-06:00'
+      tree: fc2c3a45a62e564446115d796ef67f2e2c7c1c8f-dirty
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward

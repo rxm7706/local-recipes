@@ -11,9 +11,22 @@ implementation shells the same pixi task an operator would run by hand
   ``PixiFactsRefresher``), which reads only tracked repository sources and
   re-applies the ledger over every marked surface (CAP-15, CAP-21, CAP-32); a
   deck with no ``facts.yaml`` has no ledger to re-apply and skips this step;
-* **derive** -- ``deck-trio <slug> --head --deck`` when the deck has a poster,
-  then ``select_exporter(...).export(...)`` (``DeckDeriver``,
-  ``PixiDeckDeriver``; CAP-20, CAP-22).
+* **derive** -- ``deck-trio <slug> --deck`` when the deck has a poster, then
+  ``select_exporter(...).export(...)`` (``DeckDeriver``, ``PixiDeckDeriver``;
+  CAP-20, CAP-22).
+
+**Hashed inputs (CAP-66, CAP-33; herald Story 67.5).** Behind the flag
+``pyforge.herald.deck_refresh`` (``refresh.DECK_REFRESH_FLAG``), the derive step
+runs only for a deck with a stale target (``refresh.stale_steps``: a derived
+file whose stamp no longer records its inputs' hashes and the tool versions),
+and passes the derive only those steps; a deck whose every target is current
+is not derived at all, so a second run on unchanged inputs writes nothing and
+re-exports no pptx. The facts step always runs: ``deck-facts --refresh``
+compares its fresh rows with the ledger and writes nothing when none moved.
+With the flag off, every step runs on every run, as before (the scripts get
+``--force``). Each deck's ``presentations/<slug>/published.json`` (``published``)
+is read and its artifacts named on the report: the run's hand merge of their
+edits comes first, and publishing the result is the operator's act.
 
 The command has no pull, push or publish leg: the Design bridge (CAP-4) and
 everything built only on it -- the pull sweep (CAP-31), the push-and-prove
@@ -30,8 +43,8 @@ through ``dispatch`` (AD-6).
 
 **``--dry-run`` writes nothing.** Neither script behind the two steps has a
 dry-run mode of its own, so ``--dry-run`` calls neither: it reports each
-targeted deck as ``would-sync``, since a live run re-derives every step on
-every run.
+targeted deck as ``would-sync`` (with the flag on, a deck whose every target
+is current reports ``unchanged``).
 """
 
 from __future__ import annotations
@@ -43,7 +56,9 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
-from . import errors
+from pyforge.core.flags import read_boolean
+
+from . import errors, published, refresh
 from .deck_pipeline import DeckExporter, _discover_export_files, select_exporter
 
 _POSTER_SUFFIX = " Infographic standalone.html"
@@ -61,6 +76,9 @@ _WROTE_MARKER = ": wrote "
 """Matches ``scripts/deck_trio.py``'s own ``_write_if_changed`` convention
 (``f"{slug}: wrote {path}"`` vs. ``f"{slug}: unchanged {path}"``)."""
 
+_SKIPPED_MARKER = "derive-skipped: no chrome"
+"""Matches ``scripts/deck_trio.py``'s line when the pinned headless shell is absent."""
+
 _SUBPROCESS_TIMEOUT = 300.0
 
 
@@ -68,13 +86,26 @@ _SUBPROCESS_TIMEOUT = 300.0
 
 
 @dataclass(frozen=True)
+class DeriveResult:
+    """What one deck's derive changed: the Infographic Deck (``derived``), an
+    export (``exported``), and the steps skipped for want of the pinned headless
+    shell (``skipped``)."""
+
+    derived: bool = False
+    exported: bool = False
+    skipped: tuple[str, ...] = ()
+
+
+@dataclass(frozen=True)
 class DeckSyncReport:
     """One deck's sync-all outcome. ``labels()`` is the human-readable
-    vocabulary: ``overrode`` / ``derived`` / ``unchanged`` -- additive labels
-    describing what happened this run, not a single mutually-exclusive status
-    (a deck can be ``overrode, derived`` at once); ``unchanged`` appears alone,
-    only when nothing else applies. A dry run reports ``would-sync``; a deck
-    whose run failed reports ``failed``."""
+    vocabulary: ``overrode`` / ``derived`` / ``exported`` / ``unchanged`` --
+    additive labels describing what happened this run, not a single
+    mutually-exclusive status (a deck can be ``overrode, derived, exported`` at
+    once), plus ``skipped: no chrome (<steps>)`` when a step had no pinned
+    headless shell; ``unchanged`` appears alone, only when nothing else applies.
+    A dry run reports ``would-sync``; a deck whose run failed reports ``failed``.
+    ``published`` lists the artifacts ``published.json`` records for the deck."""
 
     slug: str
     dry_run: bool = False
@@ -82,6 +113,9 @@ class DeckSyncReport:
     derived: bool = False
     would_sync: bool = False
     error: str | None = None
+    exported: bool = False
+    skipped: tuple[str, ...] = ()
+    published: tuple[published.PublishedArtifact, ...] = ()
 
     @property
     def unchanged(self) -> bool:
@@ -89,7 +123,7 @@ class DeckSyncReport:
             return False
         if self.dry_run:
             return not self.would_sync
-        return not (self.overrode or self.derived)
+        return not (self.overrode or self.derived or self.exported or self.skipped)
 
     def labels(self) -> tuple[str, ...]:
         if self.error is not None:
@@ -101,6 +135,10 @@ class DeckSyncReport:
             out.append("overrode")
         if self.derived:
             out.append("derived")
+        if self.exported:
+            out.append("exported")
+        if self.skipped:
+            out.append(f"skipped: no chrome ({', '.join(self.skipped)})")
         return tuple(out) if out else ("unchanged",)
 
 
@@ -125,11 +163,12 @@ class FactsRefresher(Protocol):
 
 @runtime_checkable
 class DeckDeriver(Protocol):
-    def derive(self, *, slug: str, repo_root: Path) -> bool:
+    def derive(self, *, slug: str, repo_root: Path, steps: frozenset[str] | None = None) -> DeriveResult | bool:
         """Regenerate the deck's derived artifact set (``deck-trio`` +
-        ``deck-export``/``pptx-fill``); return whether any derived artifact's
-        bytes actually changed. Raise ``errors.HeraldError`` naming what
-        failed."""
+        ``deck-export``/``pptx-fill``) -- every step when ``steps`` is ``None``,
+        else only those named (``trio`` and the export target names); return
+        what changed (a bare ``bool`` reads as ``derived``). Raise
+        ``errors.HeraldError`` naming what failed."""
         ...
 
 
@@ -175,45 +214,64 @@ class PixiFactsRefresher:
 
 
 class PixiDeckDeriver:
-    """The real ``DeckDeriver``: ``deck-trio --head --deck`` (only when the
-    deck has a poster at ``project/*Infographic standalone.html`` --
-    ``deck-trio`` itself refuses on a missing poster, so this is skipped
-    rather than treated as a failure for a deck that has not adopted one
-    yet) followed by ``select_exporter(...).export(...)``. ``changed`` is
-    true when ``deck-trio`` reported writing a file (its own ``": wrote "``
-    convention) or the discovered export set's filename/hash fingerprint
-    moved. Never invoked by this package's own tests (every ``sync_all``
-    test injects a fake, including for ``exporter_factory`` -- a bare
-    monkeypatch of this module's own ``subprocess`` would not reach
-    ``select_exporter(...).export(...)``'s OWN subprocess call, which lives
-    in ``deck_pipeline``'s module namespace, not this one)."""
+    """The real ``DeckDeriver``: ``deck-trio --deck`` (only when the deck has a
+    poster at ``project/*Infographic standalone.html`` -- ``deck-trio`` itself
+    refuses on a missing poster, so this is skipped rather than treated as a
+    failure for a deck that has not adopted one yet) followed by
+    ``select_exporter(...).export(...)``, each run only when ``steps`` names it
+    (``None``: both). ``derived`` is true when ``deck-trio`` reported writing a
+    file (its own ``": wrote "`` convention), ``exported`` when the discovered
+    export set's filename/hash fingerprint moved, and ``skipped`` names a step
+    that had no pinned headless shell. ``force`` passes ``--force`` (the refresh
+    flag's fallback). Never invoked by this package's own tests (every
+    ``sync_all`` test injects a fake, including for ``exporter_factory`` -- a
+    bare monkeypatch of this module's own ``subprocess`` would not reach
+    ``select_exporter(...).export(...)``'s OWN subprocess call, which lives in
+    ``deck_pipeline``'s module namespace, not this one)."""
 
     def __init__(
         self,
         *,
         timeout: float = _SUBPROCESS_TIMEOUT,
         exporter_factory: Callable[[str, Path], DeckExporter] | None = None,
+        force: bool = False,
     ) -> None:
         self._timeout = timeout
-        self._exporter_factory = exporter_factory or select_exporter
+        self._force = force
+        self._exporter_factory = exporter_factory or (lambda slug, root: select_exporter(slug, root, force=force))
 
-    def derive(self, *, slug: str, repo_root: Path) -> bool:
+    def derive(self, *, slug: str, repo_root: Path, steps: frozenset[str] | None = None) -> DeriveResult:
         deck_dir = repo_root / "presentations" / slug
         before = self._export_fingerprint(deck_dir, slug)
         trio_changed = False
+        skipped: list[str] = []
         project_dir = deck_dir / "project"
         has_poster = project_dir.is_dir() and any(project_dir.glob(f"*{_POSTER_SUFFIX}"))
-        if has_poster:
+        if has_poster and (steps is None or "trio" in steps):
             completed = _run_bounded(
-                ["pixi", "run", "-e", "pyforge-guild", "deck-trio", slug, "--head", "--deck"],
+                [
+                    "pixi",
+                    "run",
+                    "-e",
+                    "pyforge-guild",
+                    "deck-trio",
+                    slug,
+                    "--deck",
+                    *(["--force"] if self._force else []),
+                ],
                 cwd=repo_root,
                 timeout=self._timeout,
                 what="deck-trio",
             )
             trio_changed = _WROTE_MARKER in completed.stdout
-        self._exporter_factory(slug, repo_root).export(slug=slug, repo_root=repo_root)
+            if _SKIPPED_MARKER in completed.stdout:
+                skipped.append("trio")
+        if steps is None or steps - {"trio"}:
+            exporter = self._exporter_factory(slug, repo_root)
+            exporter.export(slug=slug, repo_root=repo_root)
+            skipped.extend(getattr(exporter, "skipped", ()))
         after = self._export_fingerprint(deck_dir, slug)
-        return trio_changed or before != after
+        return DeriveResult(derived=trio_changed, exported=before != after, skipped=tuple(skipped))
 
     @staticmethod
     def _export_fingerprint(deck_dir: Path, slug: str) -> tuple[tuple[str, str], ...]:
@@ -246,20 +304,39 @@ def _sync_one_deck(
     slug: str,
     repo_root: Path,
     dry_run: bool,
+    gated: bool,
     facts_refresher: FactsRefresher,
     deriver: DeckDeriver,
 ) -> DeckSyncReport:
+    record = published.read_record(repo_root, slug) or () if gated else ()
     if dry_run:
-        return DeckSyncReport(slug=slug, dry_run=True, would_sync=True)
+        would = not gated or bool(refresh.stale_steps(repo_root, slug))
+        return DeckSyncReport(slug=slug, dry_run=True, would_sync=would, published=record)
     overrode = facts_refresher.refresh(slug=slug, repo_root=repo_root)
     try:
-        derived = deriver.derive(slug=slug, repo_root=repo_root)
+        if gated:
+            # Judged after the facts step: a refresh that rewrote the poster or a
+            # Marp source makes its derived files stale in this same run.
+            stale = refresh.stale_steps(repo_root, slug)
+            outcome: DeriveResult | bool = (
+                deriver.derive(slug=slug, repo_root=repo_root, steps=stale) if stale else DeriveResult()
+            )
+        else:
+            outcome = deriver.derive(slug=slug, repo_root=repo_root)
     except errors.HeraldError as exc:
         # A derive failure must not discard the refresh fact already
         # gathered above -- the outer per-deck catch in `sync_all` would
         # otherwise replace the whole report with a bare error.
-        return DeckSyncReport(slug=slug, overrode=overrode, error=str(exc))
-    return DeckSyncReport(slug=slug, overrode=overrode, derived=derived)
+        return DeckSyncReport(slug=slug, overrode=overrode, error=str(exc), published=record)
+    result = outcome if isinstance(outcome, DeriveResult) else DeriveResult(derived=bool(outcome))
+    return DeckSyncReport(
+        slug=slug,
+        overrode=overrode,
+        derived=result.derived,
+        exported=result.exported,
+        skipped=result.skipped,
+        published=record,
+    )
 
 
 def sync_all(
@@ -271,15 +348,17 @@ def sync_all(
     deriver: DeckDeriver | None = None,
 ) -> SyncAllReport:
     """CAP-36: refresh -> derive, in order, for every deck (``slug is None``,
-    ``deck_slugs``) or just ``slug``.
+    ``deck_slugs``) or just ``slug``; behind ``pyforge.herald.deck_refresh`` the
+    derive runs only the stale steps (module docstring).
 
     A ``slug`` naming no directory under ``presentations/`` is a
     ``HeraldError`` (a usage problem, mirroring ``deck_facts.py``'s own
     ``presentations/<slug> not found`` refusal) -- there is nothing to report
     for it. Any other ``HeraldError`` is one deck's own failure, recorded on
     its report while every other deck still runs."""
+    gated = read_boolean(refresh.DECK_REFRESH_FLAG, default=False)
     resolved_facts_refresher = facts_refresher or PixiFactsRefresher()
-    resolved_deriver = deriver or PixiDeckDeriver()
+    resolved_deriver = deriver or PixiDeckDeriver(force=not gated)
 
     if slug is not None:
         if not (repo_root / "presentations" / slug).is_dir():
@@ -296,6 +375,7 @@ def sync_all(
                     slug=one,
                     repo_root=repo_root,
                     dry_run=dry_run,
+                    gated=gated,
                     facts_refresher=resolved_facts_refresher,
                     deriver=resolved_deriver,
                 )

@@ -58,6 +58,7 @@ from . import (
     capability_ledger,
     chain,
     ci_pause_drift,
+    deck_currency,
     deps,
     docs_currency,
     docs_map_hygiene,
@@ -118,6 +119,10 @@ DISPATCH: dict[str, Callable[[Path], tuple[Finding, ...]]] = {
     # Story 48.2 (Epic 48 / CAP-91) -- the Pages root's last-modified against
     # the latest published-input commit; fleet-picture ATTENTION probes this name.
     Source.PAGES_LIVENESS.value: pages_liveness.gather,
+    # Story 74.1 (spec-pyforge-doctor CAP-101) -- herald's outputs against the
+    # tree, judged by Doctor's checkout copy of scripts/deck_currency.py;
+    # fleet-picture ATTENTION probes this name. Not in detectors-ci.
+    Source.DECK_CURRENCY.value: deck_currency.gather,
     # Retro action item 3 (retro-pyforge-steward-2026-09-04.md, 2026-09-05)
     # -- another genuinely NEW (non-ported) DISPATCH member, same shape as
     # DUE_FOR_VERIFICATION/SIBLING_DREAMS_DRIFT above.

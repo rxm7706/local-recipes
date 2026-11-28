@@ -2,7 +2,7 @@
 title: "152.2: The herald portal's home stops asking for a deck status"
 type: 'chore'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-progress'
 difficulty: 'small'
 story: 152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status
 spec: spec-pyforge-unifying-strategy
@@ -12,6 +12,9 @@ surface:
   - src/shared/packages/django-herald/pyproject.toml
   - src/platform/tests/test_herald_portal_deck_status.py
   - src/platform/pyproject.toml
+  - src/platform/tests/test_herald_portal_home.py
+  - src/platform/tests/test_herald_portal_deck_viewer.py
+  - tests/durations/platform.json
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status.md
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -80,3 +83,4 @@ Ledger key: `152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status`. Typ
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's rulings "Repo-first" and "Everything in one PR".
+- 2026-11-28: implemented (wave 3). `chrome_home` renders `deck_viewer_enabled` alone; `PortalClient`, `CLAIM_SUB`, `claims_from_request`, `roles_from_request`, `_portal_sub`, `PORTAL_DECK_SLUG` and `DECK_STATUS_ARGV` leave `views.py`; `home.html` drops the section; the description reads "chrome shell + published-deck viewer". Three paths outside the first surface, each forced by the change: `test_herald_portal_deck_viewer.py::test_home_unchanged_when_flag_off` monkeypatched `django_herald_portal.views.PortalClient.invoke`, a name the view no longer imports, so the monkeypatch goes; `tests/durations/platform.json` moves the two kept tests' keys to the new module (the dropped two lose theirs); and the renamed test asserts the absence by the retired ids' prefix (`id="herald-deck-`) and `herald-stale-mirror`, so AC2's grep finds nothing in `src/platform`. `platform-ci-local -- --test` exits 0 (1585 passed, 23 skipped).

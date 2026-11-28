@@ -86,3 +86,4 @@ Ledger key: `67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-cl
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: the wrapper lands (wave 3, lane L1): `herald deck currency [--deck SLUG ...] [--root PATH] [--json/-j/--format json]` runs `scripts/deck_currency.py` with herald's interpreter from the checkout at or above the working directory (`--root` defaulting to it) and exits with the script's own 0 or 2; a missing script or any other exit is a `HeraldError` (1), inside herald's closed set; `contract.md` carries the row.

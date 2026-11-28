@@ -195,6 +195,43 @@ def test_dirty_tree_is_named_in_the_header(root, monkeypatch):
     assert isinstance(doc["tree"], str)
 
 
+def test_a_new_commit_alone_does_not_rewrite_the_ledger(root, monkeypatch, capsys):
+    """Herald Story 67.5 (CAP-21, CAP-36): ``tree`` and ``derived_at`` move with every
+    commit; a re-derive whose rows did not move writes nothing, keeping the recorded
+    header, so a refresh on unchanged inputs adds nothing to git."""
+    deck_facts.main(["pyforge-alpha"])
+    ledger = root / "presentations/pyforge-alpha/facts.yaml"
+    before = (ledger.read_bytes(), ledger.stat().st_mtime_ns)
+    monkeypatch.setattr(
+        deck_facts, "head_info", lambda root: dict(HEAD, sha="0" * 40, date="2026-01-01T09:00:00+00:00", dirty=True)
+    )
+    capsys.readouterr()
+    assert deck_facts.main(["pyforge-alpha"]) == 0
+    assert "unchanged presentations/pyforge-alpha/facts.yaml" in capsys.readouterr().out
+    assert (ledger.read_bytes(), ledger.stat().st_mtime_ns) == before
+
+
+def test_a_moved_row_rewrites_the_ledger_with_the_current_header(root, monkeypatch):
+    deck_facts.main(["pyforge-alpha"])
+    monkeypatch.setattr(deck_facts, "head_info", lambda root: dict(HEAD, sha="1" * 40, short_date="2026-02-02"))
+    deck_facts.main(["pyforge-alpha"])
+    doc = yaml.safe_load((root / "presentations/pyforge-alpha/facts.yaml").read_text())
+    assert doc["tree"] == "1" * 40
+    assert _rows(root, "pyforge-alpha")["tree_commit_date"]["value"] == "2026-02-02"
+
+
+def test_a_second_refresh_on_unchanged_inputs_rewrites_no_file(root, capsys):
+    """CAP-21's success clause (as amended 2026-11-28): after one ``--refresh``, a
+    second on unchanged inputs rewrites no file of the deck."""
+    deck_facts.main(["pyforge-alpha", "--refresh"])
+    deck_dir = root / "presentations/pyforge-alpha"
+    before = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in deck_dir.rglob("*") if p.is_file()}
+    capsys.readouterr()
+    assert deck_facts.main(["pyforge-alpha", "--refresh"]) == 0
+    after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in deck_dir.rglob("*") if p.is_file()}
+    assert after == before
+
+
 def test_counts_come_from_the_real_parser_and_tracked_sources(root):
     deck_facts.main(["pyforge-alpha"])
     rows = _rows(root, "pyforge-alpha")
@@ -966,7 +1003,7 @@ def test_refresh_with_no_previous_ledger_rewrites_by_shape(root, capsys):
 
 
 # --- Story 21.3 (spec-deck-family-lockstep CAP-2): both verbs now walk every
-# MARKED surface of the deck -- poster, head, Infographic Deck, exec summary,
+# MARKED surface of the deck -- poster, Infographic Deck, exec summary,
 # and the three marp sources -- not the poster alone. A surface only enters the
 # walk once it exists AND already carries at least one `data-fact` occurrence;
 # a deck where nothing but the poster is marked (the whole fleet, as of this
@@ -976,11 +1013,22 @@ def test_refresh_with_no_previous_ledger_rewrites_by_shape(root, capsys):
 
 def test_discover_surfaces_gates_optional_surfaces_on_marks(root):
     project = root / "presentations/pyforge-alpha/project"
-    _write(project / "Alpha - Infographic.dc.html", "<p>82/94 no marks at all here</p>")
+    _write(project / "Alpha - Executive Summary.dc.html", "<p>82/94 no marks at all here</p>")
     _write(project / "Alpha - Infographic Deck.dc.html", '<p data-fact="stories_done_total">2/3</p>')
     notes: list[str] = []
     names = [n for n, _ in deck_facts.discover_surfaces(root, "pyforge-alpha", notes)]
-    assert names == ["poster", "infographic-deck"]  # head unmarked -> excluded; poster always present
+    assert names == ["poster", "infographic-deck"]  # exec summary unmarked -> excluded; poster always present
+
+
+def test_the_retired_head_is_never_a_surface(root):
+    """spec-pyforge-herald CAP-20 as amended (herald Story 67.7): the Design-wrapped
+    ``- Infographic.dc.html`` head retired, so even a marked one is never walked."""
+    project = root / "presentations/pyforge-alpha/project"
+    _write(project / "Alpha - Infographic.dc.html", '<p data-fact="stories_done_total">2/3</p>')
+    notes: list[str] = []
+    names = [n for n, _ in deck_facts.discover_surfaces(root, "pyforge-alpha", notes)]
+    assert names == ["poster"]
+    assert not hasattr(deck_facts, "HEAD_SUFFIX")
     assert notes == []
 
 
@@ -1038,13 +1086,13 @@ def test_check_alone_prints_ambiguous_surface_discovery_notes_to_stderr(root, ca
 def test_check_names_the_surface_and_a_clean_surface_is_silent(root, capsys):
     project = root / "presentations/pyforge-alpha/project"
     # fleet_epics_done_total resolves cleanly on the poster already ("2 / 4");
-    # planting a stale mark on head isolates a mismatch to that surface alone.
-    _write(project / "Alpha - Infographic.dc.html",
+    # planting a stale mark on the exec summary isolates a mismatch to that surface alone.
+    _write(project / "Alpha - Executive Summary.dc.html",
            '<p>epics <span data-fact="fleet_epics_done_total">9 / 9</span></p>')
     _write(project / "Alpha - Infographic Deck.dc.html", "<p>no marks here, just 1/2 prose</p>")
     deck_facts.main(["pyforge-alpha"])
     out = _check_lines(capsys, "pyforge-alpha")
-    assert "head: presentations/pyforge-alpha/project/Alpha - Infographic.dc.html" in out
+    assert "exec-summary: presentations/pyforge-alpha/project/Alpha - Executive Summary.dc.html" in out
     assert not any(l.startswith("infographic-deck:") for l in out)  # unmarked: never walked
     head_mismatch = [l for l in _kind(out, "mismatch") if "fleet_epics_done_total" in l and '"9/9"' in l]
     assert len(head_mismatch) == 1
@@ -1081,7 +1129,6 @@ def test_extra_surfaces_with_no_marks_behave_exactly_as_today(root, capsys):
     project = root / "presentations/pyforge-alpha/project"
     marp = root / "presentations/pyforge-alpha/src/marp"
     extras = {
-        project / "Alpha - Infographic.dc.html": "<p>82/94 completely unmarked prose</p>",
         project / "Alpha - Infographic Deck.dc.html": "<p>more unmarked prose, 2026-01-01</p>",
         project / "Alpha - Executive Summary.dc.html": "<p>yet more, v1.2.3</p>",
         marp / "pyforge-alpha-deck-2026-07-24.md": "# unmarked deck\n",
@@ -1098,14 +1145,14 @@ def test_extra_surfaces_with_no_marks_behave_exactly_as_today(root, capsys):
 
 def test_refresh_rewrites_every_marked_surface_and_sums_the_summary(root, stale, capsys):
     project = root / "presentations/pyforge-alpha/project"
-    _write(project / "Alpha - Infographic.dc.html",
+    _write(project / "Alpha - Infographic Deck.dc.html",
            '<p>fleet <span data-fact="fleet_stories_done_total">4/6</span></p>')
     out = _refresh_lines(capsys)
-    assert "head: presentations/pyforge-alpha/project/Alpha - Infographic.dc.html" in out
+    assert "infographic-deck: presentations/pyforge-alpha/project/Alpha - Infographic Deck.dc.html" in out
     assert 'refreshed  fleet_stories_done_total  "4/6" -> "5/6"' in _kind(out, "refreshed")
-    # 4 refreshed + 2 skipped from the poster (base fixture) + 1 refreshed from head
+    # 4 refreshed + 2 skipped from the poster (base fixture) + 1 refreshed from the Infographic Deck
     assert out[-1] == "summary   pyforge-alpha: 5 refreshed, 2 skipped"
-    assert (project / "Alpha - Infographic.dc.html").read_text(encoding="utf-8") == (
+    assert (project / "Alpha - Infographic Deck.dc.html").read_text(encoding="utf-8") == (
         '<p>fleet <span data-fact="fleet_stories_done_total">5/6</span></p>')
 
 
@@ -1125,11 +1172,11 @@ def test_refresh_reads_every_marked_surface_before_it_advances_the_ledger(root, 
     """The poster-only invariant (`test_refresh_reads_the_poster_before_it_advances_the_ledger`),
     generalized: an unreadable NON-poster marked surface must equally abort
     before the ledger is written, leaving nothing stale with no comparison left."""
-    ghost = root / "presentations/pyforge-alpha/project/Ghost - Infographic.dc.html"
+    ghost = root / "presentations/pyforge-alpha/project/Ghost - Infographic Deck.dc.html"
     real_suffix_hit = deck_facts._suffix_hit
     monkeypatch.setattr(
         deck_facts, "_suffix_hit",
-        lambda project, suffix, notes: ghost if suffix == deck_facts.HEAD_SUFFIX
+        lambda project, suffix, notes: ghost if suffix == deck_facts.DECK_SUFFIX
         else real_suffix_hit(project, suffix, notes))
     monkeypatch.setattr(deck_facts, "_has_marks", lambda path: True)
     with pytest.raises(OSError):
@@ -1140,14 +1187,14 @@ def test_refresh_reads_every_marked_surface_before_it_advances_the_ledger(root, 
 def test_check_reports_non_utf8_on_a_non_poster_surface_instead_of_crashing(root, capsys):
     """`_check_surface` reads with the same undefended `encoding="utf-8"` the
     poster always has, but --check now walks MORE files than just the poster --
-    a marked non-UTF-8 head must be reported and skipped, not raise out of an
+    a marked non-UTF-8 Infographic Deck must be reported and skipped, not raise out of an
     advisory tool that promises exit 0 always."""
     project = root / "presentations/pyforge-alpha/project"
-    (project / "Alpha - Infographic.dc.html").write_bytes(
+    (project / "Alpha - Infographic Deck.dc.html").write_bytes(
         b'<p><span data-fact="fleet_epics_done_total">9 / 9 \xff\xfe</span></p>\n')
     deck_facts.main(["pyforge-alpha"])
     out = _check_lines(capsys, "pyforge-alpha")
-    assert "skipped head: not UTF-8" in out
+    assert "skipped infographic-deck: not UTF-8" in out
     assert not any("fleet_epics_done_total" in l for l in _kind(out, "mismatch"))
     assert out[-1].startswith("summary")  # advisory: reaches the end, never raises
 
@@ -1158,7 +1205,7 @@ def test_refresh_skip_reasons_apply_on_a_non_poster_surface(root, stale, capsys)
     surface is something other than the poster, since Story 21.3's own AC says
     they "apply per surface"."""
     project = root / "presentations/pyforge-alpha/project"
-    _write(project / "Alpha - Infographic.dc.html",
+    _write(project / "Alpha - Infographic Deck.dc.html",
            '<p><b data-fact="alpha_verbs"><i>2</i></b> · '
            '<span data-fact="fleet_stories_done_total">4/6</span></p>')
     out = _refresh_lines(capsys)
@@ -1168,7 +1215,7 @@ def test_refresh_skip_reasons_apply_on_a_non_poster_surface(root, stale, capsys)
 
 def test_unvisited_cross_check_applies_on_a_non_poster_surface(root, monkeypatch, capsys):
     project = root / "presentations/pyforge-alpha/project"
-    _write(project / "Alpha - Infographic.dc.html",
+    _write(project / "Alpha - Infographic Deck.dc.html",
            '<p><span data-fact="fleet_stories_done_total">4/6</span> · '
            '<span data-fact="fleet_epics_done_total">2 of 4</span></p>')
     deck_facts.main(["pyforge-alpha"])

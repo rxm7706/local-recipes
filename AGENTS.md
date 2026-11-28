@@ -483,7 +483,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 | Scoping or planning a conda-forge story (`bmad-prd`, `bmad-create-epics-and-stories`, persona planning) | `docs/reference/agent-instruction-notes.md` § *BMAD ↔ conda-forge-expert integration* (Rule 3, planner constraints) |
 | Choosing a skill for a request | `docs/reference/agent-instruction-notes.md` § *Skill Reference* |
 | Archived legacy intake specs (pre–Tier 2) | `docs/reference/agent-instruction-notes.md` § *Intake specs* |
-| Decks and prototypes, or a session with the `claude-design` MCP server connected — round-trip by its tools, never ask for a manual export | `docs/how-to/presentation-deck.md` § *The MCP bridge* |
+| Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; no Claude Design round trip remains, and publishing one as an artifact is the operator's act | `docs/how-to/presentation-deck.md` |
 | BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 
@@ -506,12 +506,12 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — Finding (advisory signal), DoctorReport
 |gotchas: run from repo root; grammar is pyforge doctor …, not a second doctor binary contract; monitor requires --fleet; warn never changes exit code; exits 0/2/130, never 1; flags kill-switch writes the flag tree (operator only), prints the reason, refuses at exit 2; MCP face runs diagnose only; not a competing PR verdict
 |
-|[pyforge-herald v0.1.4]|root: .claude/skills/pyforge-herald/
-|IMPORTANT: pyforge-herald v0.1.4 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
+|[pyforge-herald v0.1.5]|root: .claude/skills/pyforge-herald/
+|IMPORTANT: pyforge-herald v0.1.5 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
 |quick-start:{SKILL.md#quick-start}
-|api: main(), dispatch() — deck {seed,pull,status,watch,push,publish,exports,sync-all,qa,pptx-spec,pptx-fill,pptx-native}
+|api: main(), dispatch(), sync_all() — deck {publish,exports,sync-all,qa,pptx-spec,pptx-fill,pptx-native}
 |key-types:{SKILL.md#key-types} — TOOL_NAME (herald), TOP_LEVEL_COMMANDS (deck|progress|success|notice|scheduler)
-|gotchas: run from repo root; Path B grammar is pyforge herald …; seed writes to Claude Design, pull leaves files uncommitted unless --commit, which commits presentations/<slug>/ alone; deck exports needs --json (exit 2 without it); exits 0-4; MCP face runs notice get only; Lane 1 CMS stays steward
+|gotchas: run from repo root; Path B grammar is pyforge herald …; no Claude Design verbs, decks derive from presentations/<slug>/; sync-all exits 0 with a failed deck on its line; deck exports needs --json; exits 0/1/2; MCP face runs notice get only; Lane 1 CMS stays steward
 |
 |[pyforge-marshal v0.1.3]|root: .claude/skills/pyforge-marshal/
 |IMPORTANT: pyforge-marshal v0.1.3 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
@@ -534,10 +534,10 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — CaptureType (feedback|project|reference), RecallAnswer (grounded miss is explicit)
 |gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; capture appends to a hub (--hub), never MEMORY.md; --description max 120 chars; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
 |
-|[pyforge-steward v0.1.3]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.3 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.4]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.4 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |quick-start:{SKILL.md#quick-start}
-|api: build_parser(), resolve_duty(), main() — 31 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
+|api: build_parser(), resolve_duty(), main() — 30 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
 |key-types:{SKILL.md#key-types} — DutyResult is frozen evidence; duties never sys.exit (steward AD-8)
 |gotchas: run from repo root under -e pyforge-guild; init is read-only, one verdict per profile (--profile, --class, --deep, --list, --repo); crash is exit 70 not 1; exit 3 is a documented refusal; cutover has plan and flip only; MCP runs 3 read-only targets; contract.md lists flags, exit codes; do not replace conda-forge-expert
 |

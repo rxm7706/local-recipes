@@ -14,7 +14,9 @@ therefore carries ``check:`` and shows what this script counts, never a typed va
 table block carrying ``check: src_lines``, one entry per row's ``section:`` (a station id, or ``core``). The keys are
 closed and structural, and every read is a static one under ``--root`` (no git call, no pattern a rename could zero).
 An unknown key, a section with no package or sprint ledger, or a checked table row with no ``section:`` exits 2
-naming it, so a number the measurer cannot produce never reaches the page. Story 43.7 retired the typed-value compare
+naming it, so a number the measurer cannot produce never reaches the page. The roadmap keys (``ROADMAP_CHECKS``, herald
+Story 67.8, CAP-65) may sit in any section, the cutover's campaign verbs among them: each is counted from what
+``scripts/docs_roadmap.py`` reads (``roadmap_data``), the data ``docs/reference/roadmap.md`` is generated from. Story 43.7 retired the typed-value compare
 and its ``site-verify`` advisory with the second generator: with every figure measured, there is nothing left to drift.
 """
 
@@ -38,6 +40,8 @@ CORE = "core"
 SECTION_CHECKS = ("src_lines", "test_lines", "python_floor", "stories_epics", "stories_open")
 FLEET_CHECKS = ("fleet_src_lines", "fleet_test_lines", "fleet_stories_epics", "stations")
 TABLE_CHECK = "src_lines"
+#: fleet-wide figures any section's stats may carry, from the roadmap's data (Story 67.8)
+ROADMAP_CHECKS = ("roadmap_shipped_latest", "roadmap_ready", "roadmap_epics", "roadmap_blocked")
 LEDGER = Path("planning-artifacts") / "sprint-status-ledger.yaml"
 #: a ledger's story keys (``<E>-<S>-...``) and epic keys (``epic-<n>``); ``epic-<n>-retrospective`` is neither
 STORY, EPIC = re.compile(r"\d+-\d+-.+"), re.compile(r"epic-\d+")
@@ -77,11 +81,28 @@ def open_blocked(ledger: Path) -> tuple[int, int]:
     return sum(1 for v in stories if v not in ("done", "blocked")), sum(1 for v in stories if v == "blocked")
 
 
+def roadmap(root: Path) -> dict[str, dict]:
+    """The ``ROADMAP_CHECKS`` values, counted by ``scripts/docs_roadmap.py`` (this checkout's) from ``root``."""
+    sys.path.insert(0, str(ROOT / "scripts"))
+    from docs_roadmap import roadmap_data
+
+    data = roadmap_data(root)
+    latest = data["quarters"][-1] if data["quarters"] else None
+    shipped = sum(1 for row in data["shipped"] if row["quarter"] == latest)
+    return {
+        "roadmap_shipped_latest": {"value": f"{shipped:,} ({latest})" if latest else "0"},
+        "roadmap_ready": {"value": f"{len(data['ready']):,}"},
+        "roadmap_epics": {"value": f"{len(data['now']):,} / {len(data['next']):,}"},
+        "roadmap_blocked": {"value": f"{len(data['blocked']):,}"},
+    }
+
+
 def emit(doc: dict, packages: Path, projects: Path) -> dict[str, dict[str, dict]]:
     """The measured value of every ``check:`` figure, shaped as the dossier shows it: ``{check key: {section id:
     {"value": ..., "files": ...}}}`` (``fleet`` for the hero's; ``rows`` keyed by a checked table row's ``section:``).
     Raises ``ValueError`` naming an unknown key, a section whose package or ledger is missing, or an unnamed row."""
     memo: dict[str, dict] = {}
+    roadmap_memo: dict[str, dict] = {}
 
     def facts(section_id: str, where: str, known: tuple[str, ...] = STATIONS) -> dict:
         pkg_dir = packages / f"pyforge-{section_id}"
@@ -115,6 +136,10 @@ def emit(doc: dict, packages: Path, projects: Path) -> dict[str, dict[str, dict]
         for block in section.get("blocks", []):
             if block.get("type") == "stats":
                 for kind in [s["check"] for s in block.get("stats", []) if s.get("check")]:
+                    if kind in ROADMAP_CHECKS:
+                        roadmap_memo = roadmap_memo or roadmap(projects.parent.parent)
+                        out.setdefault(kind, {})[sid] = roadmap_memo[kind]
+                        continue
                     if kind not in SECTION_CHECKS:
                         raise ValueError(f"unknown check {kind!r} in section {sid!r}")
                     out.setdefault(kind, {})[sid] = shown(kind, sid)

@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import hashlib
 import json
 import os
 import re
@@ -15,7 +16,7 @@ from typing import Any
 
 from pyforge.core.flags import read_boolean
 
-from . import deck_versions, stamps
+from . import deck_versions, refresh, stamps
 from .deck_pipeline import _newest_dated_match
 from .errors import HeraldError
 
@@ -696,6 +697,12 @@ def export_native_pptx(
     finally:
         model_path.unlink(missing_ok=True)
 
-    stamps.write_stamp(out_path, repo_root=repo_root, slug=slug)
+    prefix = os.environ.get("CONDA_PREFIX")
+    tools = refresh.tool_versions(
+        repo_root, script=None, packages=("nodejs", "pptxgenjs-plus"), prefix=Path(prefix) if prefix else None
+    )
+    driver = driver_script_path()
+    tools[driver.name] = hashlib.sha256(driver.read_bytes()).hexdigest()[:16] if driver.is_file() else "absent"
+    stamps.write_stamp(out_path, repo_root=repo_root, slug=slug, inputs=(marp_path,), tools=tools)
     deck_versions.retire_superseded(out_path)
     return DeckNativeExportResult(output_path=out_path, marp_source=marp_path, slide_count=len(slides))

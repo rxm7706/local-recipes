@@ -567,6 +567,30 @@ def pages_liveness_findings(
     return [f for f in findings if f.get("status") == "warn"]
 
 
+def deck_currency_findings(
+    repo: pathlib.Path = REPO, timeout: int = 150
+) -> list[dict]:
+    """WARN Findings from ``pyforge.doctor``'s deck-currency source (Story
+    74.1, spec-pyforge-doctor CAP-101): whether herald's outputs still match
+    the tree, judged by Doctor's checkout copy of ``scripts/deck_currency.py``
+    (one ``deck-currency-drift`` WARN, or one ``deck-currency-unavailable``
+    WARN when the script cannot run). Same subprocess discipline as
+    ``pages_liveness_findings``; the 150 s bound stays above the source's own
+    120 s (``_CHECK_TIMEOUT``), so a hung script reaches ATTENTION as the
+    source's timeout WARN. Raises on failure so ATTENTION can degrade.
+    """
+    result = subprocess.run(
+        [sys.executable, "-m", "pyforge.doctor.sources", "deck-currency", "--json"],
+        cwd=repo,
+        capture_output=True,
+        text=True,
+        timeout=timeout,
+        check=True,
+    )
+    findings = json.loads(result.stdout)
+    return [f for f in findings if f.get("status") == "warn"]
+
+
 def sibling_dreams_drift_findings(
     repo: pathlib.Path = REPO, timeout: int = 20
 ) -> list[dict]:
@@ -1324,6 +1348,14 @@ def main() -> int:
             watch.append(f"{check}: {message}")
     except Exception:  # noqa: BLE001 -- same ATTENTION degrade idiom
         watch.append("could not check Pages liveness")
+
+    try:
+        for finding in deck_currency_findings():
+            check = finding.get("check", "deck-currency")
+            message = finding.get("message", "deck currency").split(chr(10))[0][:110]
+            watch.append(f"{check}: {message}")
+    except Exception:  # noqa: BLE001 -- same ATTENTION degrade idiom
+        watch.append("could not check deck currency")
 
     try:
         for finding in sibling_dreams_drift_findings():

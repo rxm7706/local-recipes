@@ -24,6 +24,7 @@ source of every deck (herald Story 67.3).
 from __future__ import annotations
 
 import hashlib
+import re
 import subprocess
 from collections.abc import Callable
 from dataclasses import dataclass
@@ -31,9 +32,19 @@ from datetime import date, datetime, timezone
 from pathlib import Path
 from typing import Protocol, runtime_checkable
 
-from . import deck_versions, errors, pptx_pipeline, registry, stamps
+from . import deck_versions, errors, pptx_pipeline, refresh, registry, stamps
 
 _DEFAULT_EXPORT_TIMEOUT = 300.0
+
+_SKIPPED_RE = re.compile(r"derive-skipped: no chrome \(([a-z-]+)\)")
+"""Matches ``scripts/deck_export.py``'s own skip line
+(``f"{slug}: derive-skipped: no chrome ({target})"``)."""
+
+
+def skipped_targets(output: str) -> tuple[str, ...]:
+    """The export targets a ``deck-export`` run skipped for want of the pinned headless
+    shell, in the order it reported them."""
+    return tuple(_SKIPPED_RE.findall(output or ""))
 
 
 @runtime_checkable
@@ -50,16 +61,20 @@ class DeckExporter(Protocol):
 
 class PixiDeckExporter:
     """The real ``DeckExporter``: ``pixi run -e pyforge-guild deck-export
-    <slug>`` in ``repo_root``, one bounded subprocess call. Never invoked by
-    this package's own tests (every test injects a fake)."""
+    <slug>`` in ``repo_root``, one bounded subprocess call; ``--force`` when
+    ``force`` (the refresh flag's fallback re-exports every target). After a run,
+    ``skipped`` names the targets it skipped for want of the pinned headless
+    shell. Never invoked by this package's own tests (every test injects a fake)."""
 
-    def __init__(self, *, timeout: float = _DEFAULT_EXPORT_TIMEOUT) -> None:
+    def __init__(self, *, timeout: float = _DEFAULT_EXPORT_TIMEOUT, force: bool = False) -> None:
         self._timeout = timeout
+        self._force = force
+        self.skipped: tuple[str, ...] = ()
 
     def export(self, *, slug: str, repo_root: Path) -> None:
         try:
             completed = subprocess.run(
-                ["pixi", "run", "-e", "pyforge-guild", "deck-export", slug],
+                ["pixi", "run", "-e", "pyforge-guild", "deck-export", slug, *(["--force"] if self._force else [])],
                 cwd=repo_root,
                 capture_output=True,
                 text=True,
@@ -82,6 +97,7 @@ class PixiDeckExporter:
                 f"deck-export failed: 'pixi run -e pyforge-guild deck-export "
                 f"{slug}' in {repo_root} exited {completed.returncode}: {tail}"
             )
+        self.skipped = skipped_targets(completed.stdout)
 
 
 class _PixiPartialDeckExporter:
@@ -96,8 +112,10 @@ class _PixiPartialDeckExporter:
     itself (and every existing caller/test of it) stays untouched. Never
     invoked by this package's own tests (every test injects a fake)."""
 
-    def __init__(self, *, timeout: float = _DEFAULT_EXPORT_TIMEOUT) -> None:
+    def __init__(self, *, timeout: float = _DEFAULT_EXPORT_TIMEOUT, force: bool = False) -> None:
         self._timeout = timeout
+        self._force = force
+        self.skipped: tuple[str, ...] = ()
 
     def export(self, *, slug: str, repo_root: Path) -> None:
         cmd = [
@@ -109,6 +127,7 @@ class _PixiPartialDeckExporter:
             slug,
             "html",
             "infographic-pptx",
+            *(["--force"] if self._force else []),
         ]
         try:
             completed = subprocess.run(
@@ -132,6 +151,7 @@ class _PixiPartialDeckExporter:
             raise errors.HeraldError(
                 f"deck-export failed: {' '.join(cmd)!r} in {repo_root} exited {completed.returncode}: {tail}"
             )
+        self.skipped = skipped_targets(completed.stdout)
 
 
 class PptxTemplateExporter:
@@ -152,9 +172,12 @@ class PptxTemplateExporter:
         *,
         html_exporter: DeckExporter | None = None,
         now: Callable[[], datetime] | None = None,
+        force: bool = False,
     ) -> None:
-        self._html_exporter = html_exporter or _PixiPartialDeckExporter()
+        self._html_exporter = html_exporter or _PixiPartialDeckExporter(force=force)
         self._now = now or _default_now
+        self._force = force
+        self.skipped: tuple[str, ...] = ()
 
     def export(self, *, slug: str, repo_root: Path) -> None:
         deck_dir = repo_root / "presentations" / slug
@@ -172,26 +195,42 @@ class PptxTemplateExporter:
                 f"convention -- never auto-generated)"
             )
         template_path = repo_root / template_rel
+        tools = refresh.export_tools(repo_root)
+        # The refresh run's gate (CAP-22, CAP-33): the filled pptx is re-filled only
+        # when its template or content plan moved, or a tool version did.
+        current = [t for t in refresh.export_targets(repo_root, slug) if t.name == "deck-pptx"]
+        if not self._force and current and refresh.target_current(repo_root, current[0], tools):
+            self._html_exporter.export(slug=slug, repo_root=repo_root)
+            self.skipped = tuple(getattr(self._html_exporter, "skipped", ()))
+            return
         date_str = self._now().strftime("%Y-%m-%d")
         out_path = deck_dir / "src" / "pptx" / f"{slug}-deck-{date_str}.pptx"
 
         pptx_pipeline.run_fill(template_path, content_plan_path, out_path)
         self._html_exporter.export(slug=slug, repo_root=repo_root)
-        stamps.write_stamp(out_path, repo_root=repo_root, slug=slug)
+        self.skipped = tuple(getattr(self._html_exporter, "skipped", ()))
+        stamps.write_stamp(
+            out_path,
+            repo_root=repo_root,
+            slug=slug,
+            inputs=(template_path, content_plan_path),
+            tools=tools,
+        )
         deck_versions.retire_superseded(out_path)
 
 
-def select_exporter(slug: str, repo_root: Path) -> DeckExporter:
+def select_exporter(slug: str, repo_root: Path, *, force: bool = False) -> DeckExporter:
     """Routes a deck's derive path (Story 23.3): ``PptxTemplateExporter``
     when the deck's README declares a ``.potx`` template
     (``registry.read_potx_template``), else the existing
     ``PixiDeckExporter`` -- routing strictly on that one declaration
     (Boundaries & Constraints: "no other deck's output changes").
-    ``sync_all.PixiDeckDeriver`` uses it as its default exporter factory."""
+    ``sync_all.PixiDeckDeriver`` uses it as its default exporter factory;
+    ``force`` re-exports every target whatever its stamp says."""
     readme_path = repo_root / "presentations" / slug / "README.md"
     if registry.read_potx_template(readme_path) is not None:
-        return PptxTemplateExporter()
-    return PixiDeckExporter()
+        return PptxTemplateExporter(force=force)
+    return PixiDeckExporter(force=force)
 
 
 def _default_now() -> datetime:

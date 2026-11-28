@@ -33,6 +33,7 @@ surface:
   - archive/docs/intake/sentinel/README.md
   - presentations/llm-knowledge-bases/README.md    # herald-governed: herald's memlog carries its Surface reconcile
   - src/shared/packages/pyforge-scribe/tests/meta/test_sentinel_intake.py
+  - .github/workflows/pyforge-station-tests.yml    # scribe_live_paths gains archive/docs/intake/sentinel (the guard's reads fire its job)
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-40-1-the-sentinel-text-lands-in-the-intake-archive.md
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -104,3 +105,4 @@ Ledger key: `40-1-the-sentinel-text-lands-in-the-intake-archive`. Type / Effort 
 
 - 2026-11-28: minted with Epic 40. The harvest holds 23 text files, not the 22 the Dream entry counts: the build spec (1), the two decks (2), `archive/` (9: six under `archive/2026-04-19/`, three beside it), `scripts/` (6), `tokens/` (5); all 23 are in the manifest.
 - 2026-11-28: implemented. The 23 files were copied byte for byte from the harvest (`cmp` clean); the privacy scan of the landed text found no home-directory path, e-mail-like string or credential, so no landed file was edited and nothing was removed. The three `rxm7706/unity-data-stack` mentions are public repository URLs and stay. The intake `README.md` and `presentations/llm-knowledge-bases/README.md` are rewritten; `tests/meta/test_sentinel_intake.py` is new (14 cases); `steward keys audit --secrets archive/docs/intake/sentinel` exits 0 (clean).
+- 2026-11-28: review follow-up (wave 3). The new live-tree guard reads `archive/docs/intake/sentinel/`, which no `scribe_live` trigger declared, so steward's `test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_its_job` went red (25 reads firing no job). `.github/workflows/pyforge-station-tests.yml`'s `scribe_live_paths` array gains `archive/docs/intake/sentinel` (`on.pull_request.paths` already carries `archive/**`); the trigger-map module passes (64 tests). This is the one line outside the story's first surface, a steward-owned workflow, taken because the story's own test made the read; the surface list names it.

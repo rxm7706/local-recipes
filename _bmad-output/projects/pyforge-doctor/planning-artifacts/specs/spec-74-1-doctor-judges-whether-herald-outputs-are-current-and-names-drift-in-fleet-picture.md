@@ -25,6 +25,8 @@ surface:
   - '.claude/skills/conda-forge-expert/tests/meta/test_fleet_picture_main_attention.py'
   - '.claude/skills/conda-forge-expert/CHANGELOG.md'
   - '.claude/skills/conda-forge-expert/SKILL.md'
+  - '.claude/skills/conda-forge-expert/MANIFEST.yaml'
+  - '.claude/skills/conda-forge-expert/config/skill-config.yaml'
   - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture.md'
 context:
   - _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md

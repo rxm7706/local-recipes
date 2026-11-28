@@ -2,7 +2,7 @@
 title: '67.8: The roadmap shows shipped capabilities by quarter and what is next, from repository data'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data
 spec: spec-pyforge-herald
 difficulty: 'hard'

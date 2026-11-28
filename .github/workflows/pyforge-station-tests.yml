@@ -450,6 +450,7 @@ jobs:
             _bmad-output/projects/pyforge-warden
             _bmad/scripts/resolve_customization.py
             _bmad/skf/config.yaml
+            archive/docs/intake/sentinel
             docs/dreams/README.md
             docs/governance
             docs/how-to/README.md

@@ -25,8 +25,11 @@ First compiled from `865b95dc951` (Story 29.1); recompiled in place at 0.1.0 on
 Updated to 0.1.5 on 2026-11-28 (herald Story 67.3) by `skf-update-skill` at the same
 tier: the Claude Design bridge retired (spec-pyforge-herald:CAP-4), and with it 32 of
 the 49 exports 0.1.4 documented, the `transport/` package, five deck verbs and exit
-codes `3` and `4`; `sync_all.py` joins the scope.
-25 exports documented (6 functions, 19 classes; all T1): `main` and `dispatch` in
+codes `3` and `4`; `sync_all.py` joins the scope. Updated in place within the same
+change for herald Stories 67.4, 67.5 and 67.7: `deck currency`, `deck hand-merge` and
+`deck record-publish` join the deck verbs, `sync-all` derives only where an input hash
+moved behind `pyforge.herald.deck_refresh`, and `deck-trio` writes no Design-wrapped head.
+26 exports documented (6 functions, 20 classes; all T1): `main` and `dispatch` in
 `cli.py`, the rest in `deck_pipeline.py`, `errors.py` and `sync_all.py`.
 The package `__init__.py` exports only `__version__` — other components integrate
 via the CLI, never by importing internal modules [SRC:src/pyforge/herald/__init__.py:L1-L9].
@@ -36,7 +39,7 @@ via the CLI, never by importing internal modules [SRC:src/pyforge/herald/__init_
 Herald's CLI derives, checks, publishes and exports the decks tracked under
 `presentations/` through the `herald deck` subcommands [SRC:pyproject.toml:L8]; it is
 also the Herald Moments 2-4 CLI (`progress`, `success`, `notice`) and the `scheduler`
-[SRC:src/pyforge/herald/cli.py:L206-L224].
+[SRC:src/pyforge/herald/cli.py:L209-L227].
 
 **The repository is the only source of every deck.** Each deck's sources are tracked
 under `presentations/<slug>/`, and every derived file derives from them in the
@@ -45,7 +48,7 @@ The Claude Design round trip (the `seed`, `pull`, `status`, `watch` and `push` v
 the `claude-design` MCP transport and the bridge state) retired on 2026-11-28 with
 spec-pyforge-herald:CAP-4: standalone Claude Design closes on 2026-12-14
 [SRC:src/pyforge/herald/cli.py:L6-L10]. Herald has no verb that publishes to
-claude.ai; that is the operator's act [SRC:src/pyforge/herald/sync_all.py:L18-L21].
+claude.ai; that is the operator's act [SRC:src/pyforge/herald/sync_all.py:L31-L34].
 
 **The public contract** is
 `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md`
@@ -59,7 +62,7 @@ Design loop.
 ## Quick Start
 
 Run from the repository root (never a hardcoded absolute path)
-[SRC:src/pyforge/herald/cli.py:L264-L294]:
+[SRC:src/pyforge/herald/cli.py:L267-L363]:
 
 ```bash
 pixi run -e pyforge-herald herald deck sync-all --dry-run
@@ -70,30 +73,53 @@ pixi run -e pyforge-herald herald deck qa <slug>
 Unified grammar for Path B is `pyforge herald …` (same argv after `pyforge`).
 
 **Sync-all** (`herald deck sync-all [--slug SLUG] [--repo-root PATH] [--dry-run]`)
-[SRC:src/pyforge/herald/cli.py:L264-L283]: refresh then derive, in order, for every
+[SRC:src/pyforge/herald/cli.py:L267-L289]: refresh then derive, in order, for every
 deck under `presentations/` or one `--slug` (spec-pyforge-herald:CAP-36). Without
 `--slug` it runs over each `presentations/<slug>/` directory that carries a
-`README.md`, except a name starting with `_` or `.` [AST:src/pyforge/herald/sync_all.py:L228].
+`README.md`, except a name starting with `_` or `.` [AST:src/pyforge/herald/sync_all.py:L286].
 Per deck, **refresh** runs `pixi run -e pyforge-guild deck-facts <slug> --refresh`,
-skipped for a deck with no `facts.yaml` [AST:src/pyforge/herald/sync_all.py:L153], and
-**derive** runs `deck-trio <slug> --head --deck` when the deck has a poster under
-`project/`, then the deck's exporter [AST:src/pyforge/herald/sync_all.py:L177]. It
-prints one line per deck, `<slug>: <labels>`, the labels `overrode`, `derived` or
-`unchanged`, or `failed` followed by an indented `error:` line; `--dry-run` runs
-neither step, writes nothing and prints `would-sync` for each deck
-[SRC:src/pyforge/herald/cli.py:L820-L844] [AST:src/pyforge/herald/sync_all.py:L71].
-It has no pull, push or publish leg [SRC:src/pyforge/herald/sync_all.py:L18-L21]. One
+skipped for a deck with no `facts.yaml` [AST:src/pyforge/herald/sync_all.py:L192], and
+**derive** runs `deck-trio <slug> --deck` when the deck has a poster under
+`project/`, then the deck's exporter [AST:src/pyforge/herald/sync_all.py:L216]. With
+`pyforge.herald.deck_refresh` on (spec-pyforge-herald:CAP-66), derive runs only the
+stale steps -- a derived file whose `<file>.stamp.json` no longer records its inputs'
+hashes and the tool versions -- so a second run on unchanged inputs writes nothing and
+re-exports no pptx; off, every step runs on every run (`--force`). It prints one line
+per deck, `<slug>: <labels>`, the labels `overrode`, `derived`, `exported`,
+`skipped: no chrome (<steps>)` or `unchanged`, or `failed` followed by an indented
+`error:` line, and one `published:` line per artifact the deck's `published.json`
+records; `--dry-run` runs neither step, writes nothing and prints `would-sync` for each
+deck (or `unchanged` for a current one with the flag on)
+[SRC:src/pyforge/herald/cli.py:L895-L923] [AST:src/pyforge/herald/sync_all.py:L100].
+It has no pull, push or publish leg [SRC:src/pyforge/herald/sync_all.py:L31-L34]. One
 deck's failure is recorded on that deck's line and the run still exits `0`: the
 command reports the fleet, it does not gate it. Only an unknown `--slug` (no
-`presentations/<slug>/`) is an error, exit `1` [SRC:src/pyforge/herald/sync_all.py:L23-L34].
+`presentations/<slug>/`) is an error, exit `1` [SRC:src/pyforge/herald/sync_all.py:L36-L47].
 
-**QA** (`herald deck qa <slug> [--repo-root PATH]`) [SRC:src/pyforge/herald/cli.py:L284-L294]:
+**QA** (`herald deck qa <slug> [--repo-root PATH]`) [SRC:src/pyforge/herald/cli.py:L290-L300]:
 runs the visual-QA gates against a deck already on disk and prints the report as one
 JSON object (spec-pyforge-herald:CAP-26..CAP-28); a gate's findings and errors are in
-the report, not in the exit code [SRC:src/pyforge/herald/cli.py:L847-L859].
+the report, not in the exit code [SRC:src/pyforge/herald/cli.py:L980-L992].
+
+**Currency** (`herald deck currency [--deck SLUG ...] [--root PATH] [--json] [--format {text,json}]`)
+[SRC:src/pyforge/herald/cli.py:L340-L363]: runs `scripts/deck_currency.py` once with this
+interpreter -- from the checkout at or above the working directory, `--root` defaulting
+to it -- and exits with its code: `0` on a `current` or `drifted` verdict, `2` when the
+check cannot run; a script that cannot be found or exits otherwise is exit `1`
+(spec-pyforge-herald:CAP-66) [SRC:src/pyforge/herald/cli.py:L995-L1013]. The check
+judges structural drift only and is never a pull-request gate; doctor judges it.
+
+**The hand merge** (`herald deck hand-merge <slug> [--fetched DIR] [--json]` and
+`herald deck record-publish <slug> --artifact NAME --source PATH --url URL --version ID`)
+[SRC:src/pyforge/herald/cli.py:L301-L339]: behind `pyforge.herald.deck_refresh`, they read
+and write `presentations/<slug>/published.json`, the url and last-published version id
+of each artifact the operator published, and never call claude.ai. `hand-merge` names
+each artifact `unchanged`, `edited` (with a diff from the repository source to the
+fetched copy) or `not-fetched`, given the files an operator session saved as
+`<DIR>/<name><source suffix>` (and `<name>.version`) [SRC:src/pyforge/herald/cli.py:L934-L977].
 
 **Publish** (`herald deck publish <slug> [--repo-root PATH] [--dry-run]`)
-[SRC:src/pyforge/herald/cli.py:L229-L245]: uploads each current export of a deck to
+[SRC:src/pyforge/herald/cli.py:L232-L248]: uploads each current export of a deck to
 object storage (spec-pyforge-herald:CAP-54, CAP-55, behind `pyforge.herald.deck_publish`),
 and the HTML twins too when `pyforge.herald.deck_viewer` is on; `--dry-run` prints what
 would upload and writes nothing to the store. It prints
@@ -101,30 +127,31 @@ would upload and writes nothing to the store. It prints
 under `--dry-run`). An unknown slug is a `DeckUsageError` (exit `2`); object storage
 that is not configured (`OBJECT_STORAGE_*`) or cannot be reached is a
 `DeckPublishError` (exit `1`), and `deck exports` shares both
-[SRC:src/pyforge/herald/cli.py:L743-L789].
+[SRC:src/pyforge/herald/cli.py:L818-L864].
 
 **Exports** (`herald deck exports <slug> [--repo-root PATH] [--json] [--format {text,json}]`)
-[SRC:src/pyforge/herald/cli.py:L246-L263]: reads a deck's published export records from
+[SRC:src/pyforge/herald/cli.py:L249-L266]: reads a deck's published export records from
 the store and prints them as JSON (spec-pyforge-herald:CAP-54, behind
 `pyforge.herald.deck_publish`). `--json` (or `--format json`) is bracketed in `--help`
 but required today: without it (`--format text` included) the verb exits `2`, and so
-does an unknown slug once the store is reachable [SRC:src/pyforge/herald/cli.py:L792-L817].
+does an unknown slug once the store is reachable [SRC:src/pyforge/herald/cli.py:L867-L892].
 
 **The PowerPoint verbs**: `pptx-spec [--template PATH] [-o PATH]` parses a
 `.pptx`/`.potx` template into `spec.json` (its layouts and placeholders), printed to
-stdout or written with `-o` [SRC:src/pyforge/herald/cli.py:L295-L312]
-[SRC:src/pyforge/herald/cli.py:L862-L876]; `pptx-fill <content_plan> [--template PATH] -o PATH`
+stdout or written with `-o` [SRC:src/pyforge/herald/cli.py:L364-L381]
+[SRC:src/pyforge/herald/cli.py:L1016-L1030]; `pptx-fill <content_plan> [--template PATH] -o PATH`
 fills a `content_plan.json` into a template, producing an editable `.pptx`
-(spec-pyforge-herald:CAP-40, CAP-41) [SRC:src/pyforge/herald/cli.py:L313-L334]
-[SRC:src/pyforge/herald/cli.py:L879-L891]. Both default to PyForge's bundled template.
+(spec-pyforge-herald:CAP-40, CAP-41) [SRC:src/pyforge/herald/cli.py:L382-L403]
+[SRC:src/pyforge/herald/cli.py:L1033-L1045]. Both default to PyForge's bundled template.
 `pptx-native <slug> [--repo-root PATH]` exports the deck's current Marp source as a
 native editable `.pptx` (spec-pyforge-herald:CAP-57, behind
-`pyforge.herald.deck_export_native`) [SRC:src/pyforge/herald/cli.py:L335-L350]
-[SRC:src/pyforge/herald/cli.py:L903-L913].
+`pyforge.herald.deck_export_native`) [SRC:src/pyforge/herald/cli.py:L404-L419]
+[SRC:src/pyforge/herald/cli.py:L1057-L1067].
 
-A verb whose flag is off (`publish`, `exports`, `pptx-native`) stays listed in
-`--help`, marked disabled, and exits `2` [SRC:src/pyforge/herald/cli.py:L734-L740]
-[SRC:src/pyforge/herald/cli.py:L894-L900].
+A verb whose flag is off (`publish`, `exports`, `pptx-native`, `hand-merge`,
+`record-publish`) stays listed in
+`--help`, marked disabled, and exits `2` [SRC:src/pyforge/herald/cli.py:L809-L815]
+[SRC:src/pyforge/herald/cli.py:L1048-L1054].
 
 <!-- [MANUAL:additional-notes] -->
 <!-- Add custom notes here. This section is preserved during skill updates. -->
@@ -148,9 +175,17 @@ one name. It runs that read and nothing else: no `deck` verb, no `success`,
 
 ## Common Workflows
 
-**Refresh every deck:** `herald deck sync-all --dry-run` to list the decks, then
-`herald deck sync-all`; read each deck's line, review the regenerated files under
-`presentations/`, and commit them yourself.
+**Refresh every deck (the refresh run):** first the hand merge -- an operator session
+reads each artifact `published.json` records and its comments, saves each artifact's
+file into one directory, and `herald deck hand-merge <slug> --fetched <dir>` lists what
+changed since the recorded version; re-apply each wanted edit to the repository source
+by hand. Then `herald deck sync-all --dry-run` to list the decks, `herald deck
+sync-all`; read each deck's line, review the regenerated files under `presentations/`,
+and commit them yourself. Publishing is the operator's act; after it, `herald deck
+record-publish` records the new version id. A publish the artifact refuses over a newer,
+unmerged version stops there: merge that version first, never force over it.
+
+**Check currency:** `herald deck currency --json`, and read `verdict` and `findings`.
 
 **Check one deck:** `herald deck sync-all --slug <slug>`, then `herald deck qa <slug>`
 and read the JSON report.
@@ -165,21 +200,21 @@ and read the JSON report.
 
 | Function | Purpose | Key params |
 |---|---|---|
-| `main` | Argparse entry (`herald` console script) [AST:src/pyforge/herald/cli.py:L653] | `argv` |
-| `dispatch` | Sole `HeraldError` catch point (AD-6) [AST:src/pyforge/herald/cli.py:L1549] | `operation`, `json_output` |
-| `sync_all` | Refresh then derive every deck, or one; per-deck failures are reported, not raised [AST:src/pyforge/herald/sync_all.py:L265] | `slug`, `repo_root`, `dry_run`, `facts_refresher`, `deriver` |
-| `deck_slugs` | The decks `sync-all` runs over without `--slug` [AST:src/pyforge/herald/sync_all.py:L228] | `repo_root` |
-| `select_exporter` | Pick a deck's derive path (`.potx` template fill or `deck-export`) [AST:src/pyforge/herald/deck_pipeline.py:L184] | `slug`, `repo_root` |
+| `main` | Argparse entry (`herald` console script) [AST:src/pyforge/herald/cli.py:L722] | `argv` |
+| `dispatch` | Sole `HeraldError` catch point (AD-6) [AST:src/pyforge/herald/cli.py:L1703] | `operation`, `json_output` |
+| `sync_all` | Refresh then derive every deck, or one; per-deck failures are reported, not raised [AST:src/pyforge/herald/sync_all.py:L342] | `slug`, `repo_root`, `dry_run`, `facts_refresher`, `deriver` |
+| `deck_slugs` | The decks `sync-all` runs over without `--slug` [AST:src/pyforge/herald/sync_all.py:L286] | `repo_root` |
+| `select_exporter` | Pick a deck's derive path (`.potx` template fill or `deck-export`) [AST:src/pyforge/herald/deck_pipeline.py:L222] | `slug`, `repo_root` |
 | `exit_code_for` | Project a `HeraldError` to its exit code; sole owner of the map [AST:src/pyforge/herald/errors.py:L114] | `error` |
 
 ## Key Exports
 
-Public SKF extract (`skf-extract-public-api`, ast-grep): `main` [AST:src/pyforge/herald/cli.py:L653]
-and `dispatch` [AST:src/pyforge/herald/cli.py:L1549] in `cli.py`; the other 23 exports are in
+Public SKF extract (`skf-extract-public-api`, ast-grep): `main` [AST:src/pyforge/herald/cli.py:L722]
+and `dispatch` [AST:src/pyforge/herald/cli.py:L1703] in `cli.py`; the other 24 exports are in
 § *Full API Reference* and § *Full Type Definitions*. Console script:
 `herald = pyforge.herald.cli:main` [SRC:pyproject.toml:L73-L74].
 Top-level commands: `deck`, `progress`, `success`, `notice`, `scheduler`
-[SRC:src/pyforge/herald/cli.py:L86].
+[SRC:src/pyforge/herald/cli.py:L89].
 
 ## Usage
 
@@ -199,31 +234,33 @@ a verb whose flag is off; `deck exports` without `--json` (or `--format json`) o
 an unknown slug; `progress --update` without a station). That is the closed set: exit
 codes `3` and `4` retired with the Design bridge [SRC:src/pyforge/herald/errors.py:L10-L15].
 A `KeyboardInterrupt` returns `130`, outside the closed set
-[SRC:src/pyforge/herald/cli.py:L680-L683]. `dispatch` writes one line to stderr (one
-JSON object with `--json`) and returns the code [AST:src/pyforge/herald/cli.py:L1549].
+[SRC:src/pyforge/herald/cli.py:L749-L752]. `dispatch` writes one line to stderr (one
+JSON object with `--json`) and returns the code [AST:src/pyforge/herald/cli.py:L1703].
 
 ## Key Types
 
-**`TOOL_NAME`** [SRC:src/pyforge/herald/cli.py:L84] — `"herald"`.
+**`TOOL_NAME`** [SRC:src/pyforge/herald/cli.py:L87] — `"herald"`.
 
-**`TOP_LEVEL_COMMANDS`** [SRC:src/pyforge/herald/cli.py:L86] —
+**`TOP_LEVEL_COMMANDS`** [SRC:src/pyforge/herald/cli.py:L89] —
 `deck`, `progress`, `success`, `notice`, `scheduler`.
 
-**`DeckSyncReport`** [AST:src/pyforge/herald/sync_all.py:L71] — one deck's `sync-all`
-outcome: `slug`, `dry_run`, `overrode`, `derived`, `would_sync`, `error`; `labels()`
-gives `overrode` and `derived` (either or both), `unchanged` alone, `would-sync` on a
-dry run, or `failed`.
+**`DeckSyncReport`** [AST:src/pyforge/herald/sync_all.py:L100] — one deck's `sync-all`
+outcome: `slug`, `dry_run`, `overrode`, `derived`, `exported`, `skipped`, `would_sync`,
+`error`, `published`; `labels()` gives `overrode`, `derived`, `exported` and
+`skipped: no chrome (...)` (any together), `unchanged` alone, `would-sync` on a dry run,
+or `failed`.
 
 ## Architecture at a Glance
 
-- **Deck** — seven verbs, none of them reaching Claude Design: publish / exports /
-  sync-all / qa / pptx-spec / pptx-fill / pptx-native
-  [SRC:src/pyforge/herald/cli.py:L227-L355].
+- **Deck** — ten verbs, none of them reaching Claude Design or claude.ai: publish /
+  exports / sync-all / qa / hand-merge / record-publish / currency / pptx-spec /
+  pptx-fill / pptx-native
+  [SRC:src/pyforge/herald/cli.py:L230-L424].
 - **Refresh run** — `sync_all`: refresh, then derive, per deck, each through an
   injectable seam whose real implementation shells a pixi task in `pyforge-guild`
   (spec-pyforge-herald:CAP-51) [SRC:src/pyforge/herald/sync_all.py:L1-L16].
 - **Derive path** — `select_exporter` routes a deck to its `.potx` template fill or to
-  `deck-export` [AST:src/pyforge/herald/deck_pipeline.py:L184].
+  `deck-export` [AST:src/pyforge/herald/deck_pipeline.py:L222].
 - **CLI** — sole public contract; `__init__` exports `__version__` only
   [SRC:src/pyforge/herald/__init__.py:L1-L9].
 
@@ -235,19 +272,22 @@ herald deck publish <slug> [--repo-root PATH] [--dry-run]
 herald deck exports <slug> [--repo-root PATH] [--json] [--format {text,json}]   # --json (or --format json): bracketed in --help, required today (exit 2 without it)
 herald deck sync-all [--slug SLUG] [--repo-root PATH] [--dry-run]
 herald deck qa <slug> [--repo-root PATH]
+herald deck hand-merge <slug> [--fetched DIR] [--repo-root PATH] [--json] [--format {text,json}]
+herald deck record-publish <slug> --artifact NAME --source PATH --url URL --version ID [--repo-root PATH]
+herald deck currency [--deck SLUG ...] [--root PATH] [--json] [--format {text,json}]
 herald deck pptx-spec [--template PATH] [-o PATH]
 herald deck pptx-fill <content_plan> [--template PATH] -o PATH
 herald deck pptx-native <slug> [--repo-root PATH]
 herald progress|success|notice|scheduler …
 ```
 
-Parser `prog` is `herald` [SRC:src/pyforge/herald/cli.py:L208]. The deck group's help
-lists its verbs from the parser, `manage decks (publish/exports/sync-all/qa/pptx-spec/pptx-fill/pptx-native)`
-[SRC:src/pyforge/herald/cli.py:L351-L355].
+Parser `prog` is `herald` [SRC:src/pyforge/herald/cli.py:L211]. The deck group's help
+lists its verbs from the parser, `manage decks (publish/exports/sync-all/qa/hand-merge/record-publish/currency/pptx-spec/pptx-fill/pptx-native)`
+[SRC:src/pyforge/herald/cli.py:L420-L424].
 
 Every verb that takes `--json` also takes `--format {text,json}`, and `--format json`
 is `--json`: the parser gains the twin spelling once it is built (pyforge-core's
-`align_json_options`, Story 144.1) [SRC:src/pyforge/herald/cli.py:L649].
+`align_json_options`, Story 144.1) [SRC:src/pyforge/herald/cli.py:L718].
 
 <!-- [MANUAL:api-notes] -->
 <!-- Add custom notes here. This section is preserved during skill updates. -->
@@ -263,17 +303,18 @@ and `src/platform/` do not import them: the CLI is the contract (§ *Usage*).
 - `main(argv: list[str] | None = None) -> int` — the `herald` console-script entry;
   returns the exit code: argparse's own (`0` for `--help`/`--version`, `2` for a usage
   error), `1` when no command is given, `130` on a `KeyboardInterrupt`, else the verb's.
-  [AST:src/pyforge/herald/cli.py:L653]
+  [AST:src/pyforge/herald/cli.py:L722]
 - `dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int` — runs
   `operation`; on a `HeraldError` writes one line to stderr (one JSON object when
   `json_output`) and returns `exit_code_for`'s code, else `0`.
-  [AST:src/pyforge/herald/cli.py:L1549]
+  [AST:src/pyforge/herald/cli.py:L1703]
 
 ### `deck_pipeline.py`
 
-- `select_exporter(slug: str, repo_root: Path) -> DeckExporter` — `PptxTemplateExporter`
-  when the deck README declares a `.potx` template, else `PixiDeckExporter`.
-  [AST:src/pyforge/herald/deck_pipeline.py:L184]
+- `select_exporter(slug: str, repo_root: Path, *, force: bool = False) -> DeckExporter` —
+  `PptxTemplateExporter` when the deck README declares a `.potx` template, else
+  `PixiDeckExporter`; `force` re-exports every target whatever its stamp says.
+  [AST:src/pyforge/herald/deck_pipeline.py:L222]
 
 ### `errors.py`
 
@@ -285,29 +326,29 @@ and `src/platform/` do not import them: the CLI is the contract (§ *Usage*).
 - `deck_slugs(repo_root: Path) -> list[str]` — every deck `sync-all` runs over without
   `--slug`, sorted: each `presentations/<slug>/` directory carrying a `README.md`,
   except a name starting with `_` or `.`; `[]` when `presentations/` is absent.
-  [AST:src/pyforge/herald/sync_all.py:L228]
+  [AST:src/pyforge/herald/sync_all.py:L286]
 - `sync_all(*, slug: str | None = None, repo_root: Path, dry_run: bool = False, facts_refresher: FactsRefresher | None = None, deriver: DeckDeriver | None = None) -> SyncAllReport`
   — refresh then derive for every deck, or just `slug`; a `slug` naming no directory
   under `presentations/` raises `HeraldError`, and any other `HeraldError` is recorded
   on that deck's report while every other deck still runs. `dry_run` calls neither
-  seam. [AST:src/pyforge/herald/sync_all.py:L265]
+  seam. [AST:src/pyforge/herald/sync_all.py:L342]
 
 ## Full Type Definitions
 
-The 19 classes. A dataclass line lists its fields; a Protocol or class line its one
+The 20 classes. A dataclass line lists its fields; a Protocol or class line its one
 method or what it runs.
 
 ### `deck_pipeline.py`
 
 - `@runtime_checkable class DeckExporter(Protocol)` — the `deck-export` seam:
   `export(self, *, slug: str, repo_root: Path) -> None`.
-  [AST:src/pyforge/herald/deck_pipeline.py:L40]
+  [AST:src/pyforge/herald/deck_pipeline.py:L51]
 - `class PixiDeckExporter` — the real `DeckExporter`:
   `pixi run -e pyforge-guild deck-export <slug>` in `repo_root`, one bounded subprocess.
-  [AST:src/pyforge/herald/deck_pipeline.py:L51]
+  [AST:src/pyforge/herald/deck_pipeline.py:L62]
 - `class PptxTemplateExporter` — fills the deck's `.potx` template for the deck PPTX
   target only; the HTML and infographic PPTX targets still derive through `deck-export`.
-  [AST:src/pyforge/herald/deck_pipeline.py:L137]
+  [AST:src/pyforge/herald/deck_pipeline.py:L157]
 
 ### `errors.py`
 
@@ -320,8 +361,8 @@ unless a line says otherwise.
   role (`progress --update`; `success publish`; `notice author`, `publish`, `close`
   and `archive`) ran without a verified `operator` role, or with no auth context.
   [AST:src/pyforge/herald/errors.py:L33]
-  [SRC:src/pyforge/herald/cli.py:L997] [SRC:src/pyforge/herald/cli.py:L1188]
-  [SRC:src/pyforge/herald/cli.py:L1337-L1449]
+  [SRC:src/pyforge/herald/cli.py:L1151] [SRC:src/pyforge/herald/cli.py:L1342]
+  [SRC:src/pyforge/herald/cli.py:L1491-L1603]
 - `class InvalidDateRangeError(HeraldError)` — `--date-range` did not parse as
   `<start>..<end>`. [AST:src/pyforge/herald/errors.py:L45]
 - `class EvidenceLinkError(HeraldError)` — a publish-time evidence link is unreachable
@@ -346,24 +387,31 @@ unless a line says otherwise.
 
 ### `sync_all.py`
 
+- `@dataclass(frozen=True) class DeriveResult` — what one deck's derive changed:
+  `derived: bool = False` (the Infographic Deck), `exported: bool = False` (an export),
+  `skipped: tuple[str, ...] = ()` (steps with no pinned headless shell).
+  [AST:src/pyforge/herald/sync_all.py:L89]
 - `@dataclass(frozen=True) class DeckSyncReport` — one deck's outcome: `slug: str`,
   `dry_run: bool = False`, `overrode: int = 0` (literals the refresh overrode),
-  `derived: bool = False` (a derived file's bytes changed), `would_sync: bool = False`,
-  `error: str | None = None`; `unchanged` property and `labels() -> tuple[str, ...]`.
-  [AST:src/pyforge/herald/sync_all.py:L71]
+  `derived: bool = False`, `would_sync: bool = False`, `error: str | None = None`,
+  `exported: bool = False`, `skipped: tuple[str, ...] = ()`, `published` (the artifacts
+  `published.json` records); `unchanged` property and `labels() -> tuple[str, ...]`.
+  [AST:src/pyforge/herald/sync_all.py:L100]
 - `@dataclass(frozen=True) class SyncAllReport` — the whole run:
   `decks: tuple[DeckSyncReport, ...]`, in slug order.
-  [AST:src/pyforge/herald/sync_all.py:L108]
+  [AST:src/pyforge/herald/sync_all.py:L146]
 - `@runtime_checkable class FactsRefresher(Protocol)` — the refresh seam:
   `refresh(self, *, slug: str, repo_root: Path) -> int`, the count of literals
-  overridden. [AST:src/pyforge/herald/sync_all.py:L118]
+  overridden. [AST:src/pyforge/herald/sync_all.py:L156]
 - `@runtime_checkable class DeckDeriver(Protocol)` — the derive seam:
-  `derive(self, *, slug: str, repo_root: Path) -> bool`, whether a derived file's bytes
-  changed. [AST:src/pyforge/herald/sync_all.py:L127]
+  `derive(self, *, slug: str, repo_root: Path, steps: frozenset[str] | None = None) -> DeriveResult | bool`,
+  every step or only the named stale ones (`trio`, `html`, `infographic-pptx`,
+  `deck-pptx`); a bare `bool` reads as `derived`. [AST:src/pyforge/herald/sync_all.py:L165]
 - `class PixiFactsRefresher` — the real `FactsRefresher`:
   `pixi run -e pyforge-guild deck-facts <slug> --refresh`, skipped (`0`) for a deck
-  with no `facts.yaml`. [AST:src/pyforge/herald/sync_all.py:L153]
-- `class PixiDeckDeriver` — the real `DeckDeriver`: `deck-trio <slug> --head --deck`
-  when the deck has a poster, then `select_exporter(...).export(...)`; changed when
-  `deck-trio` wrote a file or the export set's fingerprint moved.
-  [AST:src/pyforge/herald/sync_all.py:L177]
+  with no `facts.yaml`. [AST:src/pyforge/herald/sync_all.py:L192]
+- `class PixiDeckDeriver` — the real `DeckDeriver`: `deck-trio <slug> --deck` when the
+  deck has a poster, then `select_exporter(...).export(...)`, each only when `steps`
+  names it; `derived` when `deck-trio` wrote a file, `exported` when the export set's
+  fingerprint moved; `force` passes `--force` (the flag-off fallback).
+  [AST:src/pyforge/herald/sync_all.py:L216]

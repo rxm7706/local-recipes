@@ -12,10 +12,13 @@ never guessed.
 
 Deterministic on purpose: facts are sorted by ``id``, ``tree`` is the HEAD sha
 (suffixed ``-dirty`` when tracked files were uncommitted) and ``derived_at`` the
-HEAD commit date, so a re-run on an unchanged tree writes identical bytes.
+HEAD commit date. The ledger is rewritten only when a row (or the deck or persona)
+moved: a re-derive whose only change would be ``tree`` / ``derived_at`` writes
+nothing, so a refresh on unchanged inputs adds nothing to git (herald Story 67.5,
+spec-pyforge-herald CAP-21, CAP-36), and a dirty tree is recorded, never refused.
 
 Both verbs walk every MARKED surface of the deck (Story 21.3, CAP-2) -- the
-poster (always, whether marked or not, as before), plus the head, the
+poster (always, whether marked or not, as before), plus the
 Infographic Deck, the exec summary and the three marp sources, each included
 only when it exists AND already carries at least one ``data-fact`` occurrence
 (``discover_surfaces``). A surface with no marks is invisible to both verbs, so
@@ -122,10 +125,10 @@ from fleet_scan import parse_sprint_status
 
 POSTER_SUFFIX = " Infographic standalone.html"
 # The other surfaces Story 21.3 walks (spec-deck-family-lockstep CAP-2), mirroring
-# scripts/deck_trio.py's own HEAD/DECK suffix literals -- kept as separate
-# constants here rather than imported, matching this script's existing
-# no-cross-import-between-scripts convention.
-HEAD_SUFFIX = " - Infographic.dc.html"
+# scripts/deck_trio.py's own DECK suffix literal -- kept as a separate constant here
+# rather than imported, matching this script's existing no-cross-import-between-scripts
+# convention. The Design-wrapped head retired (spec-pyforge-herald CAP-20 as amended;
+# herald Story 67.7) and is no surface.
 DECK_SUFFIX = " - Infographic Deck.dc.html"
 EXEC_SUMMARY_SUFFIX = " - Executive Summary.dc.html"
 # The three Standard-export-set marp sources (docs/how-to/presentation-deck.md
@@ -468,7 +471,7 @@ def _marp_source(marp_dir: Path, slug: str, kind: str) -> Path | None:
 def discover_surfaces(root: Path, slug: str, notes: list[str]) -> list[tuple[str, Path | None]]:
     """``[(surface name, path)]`` in a fixed report order: ``poster`` first
     (``None`` when missing -- the one surface always reported on), then
-    ``head``, ``infographic-deck``, ``exec-summary``, ``marp-deck``,
+    ``infographic-deck``, ``exec-summary``, ``marp-deck``,
     ``marp-executive-summary`` and ``marp-infographic`` -- each included only
     when it exists AND is marked (see ``_has_marks``). Ambiguous multi-hit
     globs are named in ``notes`` (the caller prints them to stderr).
@@ -477,8 +480,7 @@ def discover_surfaces(root: Path, slug: str, notes: list[str]) -> list[tuple[str
     marp_dir = root / "presentations" / slug / "src" / "marp"
     hits = poster_hits(root, slug)
     surfaces: list[tuple[str, Path | None]] = [("poster", hits[0] if hits else None)]
-    for name, suffix in (("head", HEAD_SUFFIX), ("infographic-deck", DECK_SUFFIX),
-                          ("exec-summary", EXEC_SUMMARY_SUFFIX)):
+    for name, suffix in (("infographic-deck", DECK_SUFFIX), ("exec-summary", EXEC_SUMMARY_SUFFIX)):
         path = _suffix_hit(project, suffix, notes)
         if path is not None and _has_marks(path):
             surfaces.append((name, path))
@@ -766,6 +768,21 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
     return doc, notes, omitted
 
 
+def _ledger_rows_moved(current_text: str, fresh: dict) -> bool:
+    """Whether the ledger on disk differs from ``fresh`` in anything but ``tree`` and
+    ``derived_at`` -- those two move with every commit, and a rewrite for them alone
+    would churn the ledger on unchanged inputs (herald Story 67.5). An unparseable
+    ledger has moved."""
+    try:
+        loaded = yaml.safe_load(current_text)
+    except yaml.YAMLError:
+        return True
+    if not isinstance(loaded, dict):
+        return True
+    same_header = {**fresh, "tree": loaded.get("tree"), "derived_at": loaded.get("derived_at")}
+    return render_yaml(same_header) != current_text
+
+
 def render_yaml(doc: dict) -> str:
     q = lambda s: json.dumps(s, ensure_ascii=False)
     out = [
@@ -873,7 +890,7 @@ def _check_surface(path: Path, rows: dict, literals: dict,
                     by_literal: dict) -> tuple[list[str], set[str], str, int, int, int, int]:
     """(lines, marked ids, visible text, resolved, shown, n_mismatch, n_unmarked)
     for one surface -- the mismatch check plus the unmarked-token sweep, reused
-    per marked surface (poster, head, Infographic Deck, exec summary, a marp
+    per marked surface (poster, Infographic Deck, exec summary, a marp
     source). Identical to the poster-only logic this replaces."""
     lines: list[str] = []
     marked_ids: set[str] = set()
@@ -1159,7 +1176,7 @@ def _replacement(old: str, previous: dict | None, row: dict) -> str:
 
 def refresh(previous: dict, fresh: dict, surface_text: str) -> tuple[str, list[str], int, int]:
     """(rewritten surface text, report lines, n_refreshed, n_skipped) -- CAP-6,
-    reusable for any marked surface (poster, head, Infographic Deck, exec
+    reusable for any marked surface (poster, Infographic Deck, exec
     summary, a marp source) -- the caller names the surface and prints the
     aggregate summary; this is the per-surface splice.
 
@@ -1283,8 +1300,10 @@ def main(argv: list[str] | None = None) -> int:
                 raw_by_name[name] = path.read_bytes()
 
     text = render_yaml(fresh)
-    changed = not ledger_file.is_file() or ledger_file.read_text(encoding="utf-8") != text
-    ledger_file.write_text(text, encoding="utf-8")
+    current = ledger_file.read_text(encoding="utf-8") if ledger_file.is_file() else None
+    changed = current is None or _ledger_rows_moved(current, fresh)
+    if changed and current != text:
+        ledger_file.write_text(text, encoding="utf-8")
     print(f"{args.slug}: {'wrote' if changed else 'unchanged'} "
           f"presentations/{args.slug}/facts.yaml ({len(fresh['facts'])} facts)")
     if not args.refresh:

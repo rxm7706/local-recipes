@@ -149,6 +149,16 @@ def test_every_registry_entry_has_valid_subject_owner_and_scope():
         assert registration.scope in {"repo", "runtime"}
 
 
+def test_deck_currency_judges_herald_from_doctor_at_repo_scope():
+    # Story 74.1 (CAP-101): Doctor owns the gather, herald's outputs are its subject (Charter §5).
+    (registration,) = [r for r in REGISTRY if r.source is Source.DECK_CURRENCY]
+    assert (registration.scope, registration.subject_station, registration.owning_station) == (
+        "repo",
+        "herald",
+        "doctor",
+    )
+
+
 def test_list_sources_returns_the_registry():
     assert list_sources() == REGISTRY
 
@@ -326,6 +336,7 @@ _DEGRADE_CALL_SITES = {
     "pages_liveness": 1,
     "status_body_consistency": 1,
     "writer_lock": 1,
+    "deck_currency": 1,
 }
 
 

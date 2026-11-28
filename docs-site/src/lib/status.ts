@@ -12,6 +12,12 @@
  * - `ci-status.json` (committed, `docs-site/src/content/`; the stdout of `pyforge steward ci status --json`, CAP-59).
  *   Required: `fetched_at` and `rows`, a list whose rows carry `id` and `verdict`.
  *
+ * A third input is the roadmap's data (herald Story 67.8, CAP-65), the data `docs/reference/roadmap.md` is generated
+ * from: the `roadmap` collection, which `src/loaders/roadmap-loader.ts` fills from `scripts/docs_roadmap.py --emit` at
+ * build. `/status/` shows its progression and its now / next / blocked figures, and `/status/roadmap/` is the roadmap
+ * deck. Required: `quarters`, `ready`, `now`, `next` and `blocked` (lists), `shipped_by_quarter` and `deferred_open`
+ * (objects). This module shapes it and runs nothing.
+ *
  * A missing or malformed input fails the build naming the file (`StatusInputShapeError`); with
  * `pyforge.herald.status_pages` off neither page renders and `fleet-status.json` is never opened. Node builtins only:
  * the herald tests import this module with node's type stripping and no `node_modules`.
@@ -371,4 +377,61 @@ export function tileBlock(snapshot: CiStatus): { type: 'ci_surfaces'; fetched_at
     lines: notLive.length ? notLive.map(tileLine) : ['All CI surfaces reported **live** at capture.'],
     all_live: notLive.length === 0,
   };
+}
+
+// ------------------------------------------------------------------------------------------------ the roadmap
+
+export interface RoadmapEpic {
+  station: string;
+  epic: number;
+  title: string;
+}
+
+export interface RoadmapStory {
+  station: string;
+  story: string;
+  title: string;
+}
+
+export interface Roadmap {
+  quarters: string[];
+  shipped_by_quarter: Record<string, Record<string, number>>;
+  ready: Json[];
+  now: RoadmapEpic[];
+  next: RoadmapEpic[];
+  blocked: RoadmapStory[];
+  deferred_open: Record<string, number>;
+}
+
+/** The roadmap data's shape check; throws `StatusInputShapeError` naming `file` and the first defect. */
+export function validateRoadmap(data: unknown, file: string): asserts data is Roadmap {
+  if (!isObject(data)) {
+    throw new StatusInputShapeError(`${file}: envelope is not a JSON object`);
+  }
+  for (const key of ['quarters', 'ready', 'now', 'next', 'blocked']) {
+    if (!Array.isArray(data[key])) {
+      throw new StatusInputShapeError(`${file}: ${key} is ${key in data ? 'not a list' : 'missing'}`);
+    }
+  }
+  for (const key of ['shipped_by_quarter', 'deferred_open']) {
+    if (!isObject(data[key])) {
+      throw new StatusInputShapeError(`${file}: ${key} is ${key in data ? 'not an object' : 'missing'}`);
+    }
+  }
+}
+
+export interface ProgressionRow {
+  name: string;
+  counts: number[];
+  total: number;
+}
+
+/** The progression table: one row per station that shipped anything, then the sum of every row as `all`. */
+export function progression(data: Roadmap): ProgressionRow[] {
+  const rows = Object.entries(data.shipped_by_quarter).map(([name, byQuarter]) => {
+    const counts = data.quarters.map((q) => (isCount(byQuarter[q]) ? byQuarter[q] : 0));
+    return { name, counts, total: counts.reduce((a, b) => a + b, 0) };
+  });
+  const sums = data.quarters.map((_, i) => rows.reduce((a, row) => a + row.counts[i], 0));
+  return [...rows, { name: 'all', counts: sums, total: sums.reduce((a, b) => a + b, 0) }];
 }

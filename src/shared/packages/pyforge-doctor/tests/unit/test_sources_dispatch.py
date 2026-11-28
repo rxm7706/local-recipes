@@ -34,6 +34,7 @@ from pyforge.doctor.sources import (
     capability_ledger,
     chain,
     ci_pause_drift,
+    deck_currency,
     deps,
     docs_currency,
     docs_map_hygiene,
@@ -75,6 +76,8 @@ _EXPECTED_DISPATCH = {
     "ci-pause-drift": ci_pause_drift.gather,
     # Story 48.2 (CAP-91) -- the Pages root against its published inputs.
     "pages-liveness": pages_liveness.gather,
+    # Story 74.1 (CAP-101) -- herald's outputs judged by the checkout's deck_currency.py.
+    "deck-currency": deck_currency.gather,
     "platform-policy-suite": platform_policy.gather,
     "bmad-render-config-ambiguity": bmad_config.gather,
     "frozen-path-changed": frozen_path.gather,

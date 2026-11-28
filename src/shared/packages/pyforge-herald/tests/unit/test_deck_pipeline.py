@@ -314,7 +314,71 @@ def test_pptx_template_exporter_fills_the_template_and_stamps_the_pptx(tmp_path:
     # The filled PPTX is stamped; deck-export's own subprocess is
     # responsible for stamping html/infographic-pptx (out of this class's
     # scope).
-    assert stamps.read_stamp(out_path) is not None
+    stamp = stamps.read_stamp(out_path)
+    assert stamp is not None and not stamp.legacy
+    # Herald Story 67.5 (CAP-33): the stamp names the template's and the content
+    # plan's hashes, never a commit.
+    assert sorted(stamp.inputs) == [
+        "presentations/pyforge-warden/project/deck.pptx",
+        "presentations/pyforge-warden/src/content_plan.json",
+    ]
+
+
+def test_pptx_template_exporter_re_fills_only_when_an_input_moved(tmp_path: Path):
+    """Herald Story 67.5 (CAP-22, CAP-66): a second export on an unchanged template
+    and content plan fills nothing (the html exporter still runs; ``deck-export``
+    gates its own targets); ``force`` fills again; a moved content plan re-fills."""
+    deck_dir = _make_potx_deck(
+        tmp_path, "pyforge-warden", template_rel="presentations/pyforge-warden/project/deck.pptx"
+    )
+    out_path = deck_dir / "src" / "pptx" / "pyforge-warden-deck-2026-09-16.pptx"
+    first = PptxTemplateExporter(html_exporter=FakeExporter(), now=lambda: datetime(2026, 9, 16, tzinfo=timezone.utc))
+    first.export(slug="pyforge-warden", repo_root=tmp_path)
+    before = out_path.stat().st_mtime_ns
+
+    html_exporter = FakeExporter()
+    html_exporter.skipped = ("infographic-pptx",)  # type: ignore[attr-defined]
+    later = PptxTemplateExporter(html_exporter=html_exporter, now=lambda: datetime(2026, 9, 20, tzinfo=timezone.utc))
+    later.export(slug="pyforge-warden", repo_root=tmp_path)
+    assert html_exporter.calls == [("pyforge-warden", tmp_path)]
+    assert later.skipped == ("infographic-pptx",)
+    assert out_path.stat().st_mtime_ns == before
+    assert not (deck_dir / "src" / "pptx" / "pyforge-warden-deck-2026-09-20.pptx").exists()
+
+    forced = PptxTemplateExporter(
+        html_exporter=FakeExporter(), now=lambda: datetime(2026, 9, 21, tzinfo=timezone.utc), force=True
+    )
+    forced.export(slug="pyforge-warden", repo_root=tmp_path)
+    assert (deck_dir / "src" / "pptx" / "pyforge-warden-deck-2026-09-21.pptx").is_file()
+
+    (deck_dir / "src" / "content_plan.json").write_text(
+        json.dumps({"slides": [{"layout": 0, "placeholders": {}}, {"layout": 0, "placeholders": {}}]}),
+        encoding="utf-8",
+    )
+    PptxTemplateExporter(html_exporter=FakeExporter(), now=lambda: datetime(2026, 9, 22, tzinfo=timezone.utc)).export(
+        slug="pyforge-warden", repo_root=tmp_path
+    )
+    assert (deck_dir / "src" / "pptx" / "pyforge-warden-deck-2026-09-22.pptx").is_file()
+
+
+def test_the_pixi_exporters_pass_force_and_read_the_skipped_targets(monkeypatch, tmp_path: Path):
+    calls: list[list[str]] = []
+
+    def _run(cmd, **kwargs):
+        calls.append(cmd)
+        return _Completed(
+            stdout="x: derive-skipped: no chrome (infographic-pptx)\nx: derive-skipped: no chrome (deck-pptx)\n"
+        )
+
+    monkeypatch.setattr(subprocess, "run", _run)
+    full = PixiDeckExporter(force=True)
+    full.export(slug="pyforge-warden", repo_root=tmp_path)
+    partial = _PixiPartialDeckExporter(force=True)
+    partial.export(slug="pyforge-warden", repo_root=tmp_path)
+    assert calls[0][-1] == "--force" and calls[1][-1] == "--force"
+    assert full.skipped == ("infographic-pptx", "deck-pptx")
+    assert partial.skipped == ("infographic-pptx", "deck-pptx")
+    assert isinstance(select_exporter("pyforge-warden", tmp_path, force=True), PixiDeckExporter)
 
 
 def test_pptx_template_exporter_raises_when_no_potx_registered(tmp_path: Path):

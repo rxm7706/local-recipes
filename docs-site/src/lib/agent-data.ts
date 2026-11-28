@@ -8,7 +8,8 @@
  *   overview, the dossier's prose for the dossier (Story 43.1's collection), a pointer for the gallery and decks.
  * - `/facts.json` is every `presentations/<slug>/facts.yaml`, keyed by its deck.
  * - The status pages (Story 42.1, ported by Story 43.7) read `fleet-status.json` (a Guild-step input, beside the
- *   other three) and the committed `ci-status.json` snapshot, both shaped by `status.ts`.
+ *   other three) and the committed `ci-status.json` snapshot, both shaped by `status.ts`; `/status/` and the roadmap
+ *   deck also read the roadmap's data, the `roadmap` collection (`scripts/docs_roadmap.py --emit`, Story 67.8).
  */
 
 import fs from 'node:fs';
@@ -44,7 +45,16 @@ import {
   shelfRoute,
   statusPages,
 } from './agent-surface.ts';
-import { CI_STATUS_SNAPSHOT, type CiStatus, FLEET_STATUS_INPUT, loadCiStatus, loadFleetStatus } from './status.ts';
+import {
+  CI_STATUS_SNAPSHOT,
+  type CiStatus,
+  FLEET_STATUS_INPUT,
+  loadCiStatus,
+  loadFleetStatus,
+  type Roadmap,
+  StatusInputShapeError,
+  validateRoadmap,
+} from './status.ts';
 import { loadHeraldPages, SITE_YML } from '../loaders/herald-pages-loader.ts';
 
 interface MapPage {
@@ -74,6 +84,17 @@ export function siteYml(): SiteYml {
 /** The fleet board's input, validated: a missing or malformed one fails the build naming the file. */
 export function fleetStatus(): Record<string, unknown> {
   return loadFleetStatus(path.join(inputsDir(repoRoot()), FLEET_STATUS_INPUT));
+}
+
+/** The roadmap's data (herald Story 67.8): the `roadmap` collection `src/loaders/roadmap-loader.ts` fills at build. */
+export async function roadmap(): Promise<Roadmap> {
+  const entry = await getEntry('roadmap', 'roadmap');
+  if (!entry) {
+    throw new StatusInputShapeError('roadmap collection: no entry (src/loaders/roadmap-loader.ts did not run)');
+  }
+  const data: unknown = entry.data;
+  validateRoadmap(data, 'roadmap collection');
+  return data;
 }
 
 /** The committed CI surfaces snapshot, validated. */

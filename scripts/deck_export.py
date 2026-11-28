@@ -14,16 +14,27 @@ Story 21.5 (spec-deck-family-lockstep CAP-3) also stamps the exec summary and
 the three marp sources with a small marked-fact band from ``facts.yaml``, then
 dates the marp sources to the rebuild day so the Standard export set is current.
 
+Every export is gated on its inputs' hash (herald Story 67.5, spec-pyforge-herald
+CAP-22, CAP-33, CAP-66): its ``<artifact>.stamp.json`` records the Marp source's hash
+and the tool versions (``pyforge.herald.refresh``), and an export whose stamp still
+matches is not re-exported -- so a pptx re-exports only when its source moved, and a
+second run on unchanged inputs writes nothing. A Marp source or the exec summary is
+rewritten only when its ledger band moved, never re-dated to the same bytes.
+
 Usage (run inside the pyforge-guild pixi env, the session default; it carries
-``marp`` since steward Story 63.8, and Chrome is read from the host)::
+``marp`` since steward Story 63.8)::
 
     pixi run -e pyforge-guild deck-export <slug> [html|deck-pptx|infographic-pptx ...]
     pixi run -e pyforge-guild deck-export <slug> --format all|pptx|summary|html
+    pixi run -e pyforge-guild deck-export <slug> --force    # re-export even current targets
 
-With no targets and no ``--format`` it regenerates all three marp exports after
-stamping. ``--pptx`` needs Chrome at ``/usr/bin/google-chrome`` (auto-wired
-here); ``html`` is pure Node. ``DECK_EXPORT_DATE=YYYY-MM-DD`` pins the rebuild
-day (tests).
+With no targets and no ``--format`` it regenerates every stale marp export.
+The two pptx targets render in the pinned Playwright headless shell the pixi lock
+installs into the Guild environment (``CHROME_PATH`` is set to it, never to a system
+Chrome); without it they report ``derive-skipped: no chrome`` and the run exits 0.
+``html`` is pure Node. A source that imports a remote font renders from an offline
+copy (the import dropped, the bundled fonts inlined). ``DECK_EXPORT_DATE=YYYY-MM-DD``
+pins the rebuild day (tests).
 """
 from __future__ import annotations
 
@@ -38,12 +49,11 @@ import sys
 from datetime import date
 from pathlib import Path
 
-from pyforge.herald import deck_versions, stamps, twins
+from pyforge.herald import deck_versions, refresh, stamps, twins
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 VALID_TARGETS = {"html", "deck-pptx", "infographic-pptx"}
 FORMATS = {"all", "pptx", "summary", "html"}
-CHROME = "/usr/bin/google-chrome"
 LEDGER_FACT_IDS = (
     "tree_commit_date",
     "cfe_skill_version",
@@ -77,28 +87,44 @@ def find_source(marp_dir: str, slug: str, kind: str):
     return src, day
 
 
-def chrome_available() -> bool:
-    """Whether a Chrome/Chromium binary the ``--pptx`` targets need
-    (``marp --pptx`` shells a headless render) can actually be found --
-    checked before those targets run so a missing browser skips them
-    instead of crashing mid-``marp`` (Story 23.3).
+def chrome_path() -> str | None:
+    """The pinned Playwright headless shell in the Guild environment, or ``None``.
+    Never a system Chrome and never a host ``CHROME_PATH`` (herald Story 67.5)."""
+    shell = refresh.headless_shell(refresh.guild_prefix(Path(ROOT)))
+    return str(shell) if shell is not None else None
 
-    Checks the hardcoded ``CHROME`` path, a handful of common binary names
-    on ``PATH``, and an already-set ``CHROME_PATH`` env var (``marp``'s own
-    override, per its docs) -- a machine with a real but differently
-    named/located Chrome must not silently report "no chrome". A stale or
-    mistyped ``CHROME_PATH`` must not report "available" either (Story
-    23.5 follow-up review) -- it is only trusted when it actually points
-    at a file."""
-    chrome_path_env = os.environ.get("CHROME_PATH")
-    return bool(
-        os.path.exists(CHROME)
-        or shutil.which("chromium")
-        or shutil.which("chromium-browser")
-        or shutil.which("google-chrome")
-        or shutil.which("google-chrome-stable")
-        or (chrome_path_env and os.path.exists(chrome_path_env))
-    )
+
+def chrome_available() -> bool:
+    """Whether the ``--pptx`` targets can render: the pinned shell is installed."""
+    return chrome_path() is not None
+
+
+_REMOTE_FONT = re.compile(
+    r"@import\s+url\(\s*['\"]?https?://fonts\.(?:googleapis|gstatic)\.com/[^)]*\)\s*;?"
+    r"|<link\b[^>]*\bhref=['\"]https?://fonts\.(?:googleapis|gstatic)\.com/[^'\"]*['\"][^>]*>",
+    re.IGNORECASE,
+)
+
+
+def offline_source(md: str) -> tuple[str, Path | None]:
+    """The Marp source to render: ``md`` itself, or -- when it imports a remote font
+    -- an offline copy beside it (so relative images still resolve) with the import
+    dropped and the bundled fonts inlined. Returns the path and the copy to delete."""
+    text = Path(md).read_text(encoding="utf-8")
+    offline = _REMOTE_FONT.sub("", text)
+    if offline == text:
+        return md, None
+    css = refresh.bundled_font_css(Path(ROOT))
+    if css:
+        block = f"\n<style>\n{css}\n</style>\n"
+        if offline.startswith("---\n") and "\n---\n" in offline[4:]:
+            end = offline.index("\n---\n", 4) + len("\n---\n")
+            offline = offline[:end] + block + offline[end:]
+        else:
+            offline = block + offline
+    copy = Path(md).with_name(Path(md).stem + ".deck-export-offline.md")
+    copy.write_text(offline, encoding="utf-8")
+    return str(copy), copy
 
 
 def run_marp(extra: list[str]) -> None:
@@ -170,7 +196,8 @@ def stamp_exec_summary(path: Path, facts: dict[str, str]) -> None:
                 break
         else:
             text = text.rstrip() + "\n" + band + "\n"
-    path.write_text(text, encoding="utf-8")
+    if text != path.read_text(encoding="utf-8"):
+        path.write_text(text, encoding="utf-8")
 
 
 def marp_ledger_slide(facts: dict[str, str]) -> str:
@@ -182,12 +209,17 @@ def marp_ledger_slide(facts: dict[str, str]) -> str:
 
 
 def stamp_marp_source(src: Path, dest: Path, facts: dict[str, str]) -> None:
-    text = src.read_text(encoding="utf-8")
+    """Write ``src`` with a current ledger band to ``dest`` (the rebuild day's dated
+    name), retiring the older dated source -- unless the band is already current, in
+    which case nothing is written and ``src`` keeps its date (no re-dated copy)."""
+    original = src.read_text(encoding="utf-8")
     slide = marp_ledger_slide(facts)
-    if MARP_BAND in text:
-        text = text.split(MARP_BAND, 1)[0].rstrip() + slide
+    if MARP_BAND in original:
+        text = original.split(MARP_BAND, 1)[0].rstrip() + slide
     else:
-        text = text.rstrip() + slide
+        text = original.rstrip() + slide
+    if text == original:
+        return
     dest.parent.mkdir(parents=True, exist_ok=True)
     dest.write_text(text, encoding="utf-8")
     deck_versions.retire_superseded(dest)
@@ -233,6 +265,12 @@ def main() -> None:
         choices=sorted(FORMATS),
         help="Story 21.5: summary stamps the exec; pptx/html/all also stamp marp then export",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="re-export even a target whose stamp records the current inputs and tools "
+        "(herald deck sync-all passes it when pyforge.herald.deck_refresh is off)",
+    )
     args = ap.parse_args()
 
     if args.targets and args.fmt:
@@ -275,47 +313,70 @@ def main() -> None:
     deck_md, deck_date = find_source(str(marp_dir), args.slug, "deck")
     info_md, info_date = find_source(str(marp_dir), args.slug, "infographic")
 
-    if os.path.exists(CHROME):
-        os.environ.setdefault("CHROME_PATH", CHROME)
-
+    # The pinned headless shell, never a system Chrome (herald Story 67.5).
+    chrome = chrome_path()
+    if chrome is not None:
+        os.environ["CHROME_PATH"] = chrome
+    else:
+        os.environ.pop("CHROME_PATH", None)
     chrome_ok = chrome_available()
+    root = Path(ROOT)
+    tools = refresh.export_tools(root)
+    plan = {target.name: target for target in refresh.export_targets(root, args.slug)}
     produced: list[str] = []
+
+    def current(name: str) -> bool:
+        target = plan.get(name)
+        if args.force or target is None or not refresh.target_current(root, target, tools):
+            return False
+        print(f"{args.slug}: unchanged {target.output.relative_to(root).as_posix()} (inputs and tools unchanged)")
+        return True
+
+    def render(extra_before: list[str], md: str, out: str) -> None:
+        source, copy = offline_source(md)
+        try:
+            run_marp([*extra_before, source, "-o", out])
+        finally:
+            if copy is not None:
+                copy.unlink(missing_ok=True)
+
     if "html" in targets:
         if not info_md:
             sys.exit("error: no infographic .md source for the 'html' target")
-        out = os.path.join(
-            str(marp_dir), f"{args.slug}-infographic-standalone-{info_date}.html"
-        )
-        run_marp([info_md, "-o", out])
-        produced.append(out)
-        out_path = Path(out)
-        twins.vendor_standalone_html(out_path)
-        stamps.write_stamp(out_path, repo_root=Path(ROOT), slug=args.slug)
-        deck_versions.retire_superseded(out_path)
+        if not current("html"):
+            out = os.path.join(str(marp_dir), f"{args.slug}-infographic-standalone-{info_date}.html")
+            render([], info_md, out)
+            produced.append(out)
+            out_path = Path(out)
+            twins.vendor_standalone_html(out_path)
+            stamps.write_stamp(out_path, repo_root=root, slug=args.slug, inputs=(Path(info_md),), tools=tools)
+            deck_versions.retire_superseded(out_path)
     if "infographic-pptx" in targets:
         if not info_md:
             sys.exit("error: no infographic .md source for 'infographic-pptx'")
-        if not chrome_ok:
-            print(f"{args.slug}: derive-skipped: no chrome (infographic-pptx)")
-        else:
-            out = os.path.join(pptx_dir, f"{args.slug}_infographic_deck-{info_date}.pptx")
-            run_marp(["--pptx", info_md, "-o", out])
-            produced.append(out)
-            out_path = Path(out)
-            stamps.write_stamp(out_path, repo_root=Path(ROOT), slug=args.slug)
-            deck_versions.retire_superseded(out_path)
+        if not current("infographic-pptx"):
+            if not chrome_ok:
+                print(f"{args.slug}: derive-skipped: no chrome (infographic-pptx)")
+            else:
+                out = os.path.join(pptx_dir, f"{args.slug}_infographic_deck-{info_date}.pptx")
+                render(["--pptx"], info_md, out)
+                produced.append(out)
+                out_path = Path(out)
+                stamps.write_stamp(out_path, repo_root=root, slug=args.slug, inputs=(Path(info_md),), tools=tools)
+                deck_versions.retire_superseded(out_path)
     if "deck-pptx" in targets:
         if not deck_md:
             sys.exit("error: no deck .md source for the 'deck-pptx' target")
-        if not chrome_ok:
-            print(f"{args.slug}: derive-skipped: no chrome (deck-pptx)")
-        else:
-            out = os.path.join(pptx_dir, f"{args.slug}-deck-{deck_date}.pptx")
-            run_marp(["--pptx", deck_md, "-o", out])
-            produced.append(out)
-            out_path = Path(out)
-            stamps.write_stamp(out_path, repo_root=Path(ROOT), slug=args.slug)
-            deck_versions.retire_superseded(out_path)
+        if not current("deck-pptx"):
+            if not chrome_ok:
+                print(f"{args.slug}: derive-skipped: no chrome (deck-pptx)")
+            else:
+                out = os.path.join(pptx_dir, f"{args.slug}-deck-{deck_date}.pptx")
+                render(["--pptx"], deck_md, out)
+                produced.append(out)
+                out_path = Path(out)
+                stamps.write_stamp(out_path, repo_root=root, slug=args.slug, inputs=(Path(deck_md),), tools=tools)
+                deck_versions.retire_superseded(out_path)
 
     print(f"\n{args.slug}: regenerated {len(produced)} artifact(s):")
     for p in produced:
