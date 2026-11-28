@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: 3a8d6a1de0c794f9
-story_count: 74
+source_fingerprint: 5dfe5b1b7e07d6c9
+story_count: 75
 test_file_count: 32
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-scribe`
-- **Stories parsed:** 74
-- **Epics parsed:** 38
+- **Stories parsed:** 75
+- **Epics parsed:** 39
 - **Test files inventoried:** 32 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `3a8d6a1de0c794f9`
+- **Source fingerprint:** `5dfe5b1b7e07d6c9`
 
 ## Risk Assessment
 
@@ -67,6 +67,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 35: The stale guard fires on every store, and refresh, the DSN and the CLI's errors follow the contract (spec-pyforge-scribe CAP-26, CAP-33, CAP-9, CAP-3, CAP-4)
 - Epic 36: Scribe's exit codes are held to their declared domain (spec-pyforge-steward:CAP-184)
 - Epic 38: The compiled skill describes the hub write path (spec-pyforge-scribe CAP-1, CAP-32)
+- Epic 39: The sample's remaining scribe findings are fixed (no capability text moves)
 
 ### Low-risk epics
 
@@ -191,6 +192,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 37.3 | `scribe capture` files each record's line under a hub | none observed |
 | 37.4 | `scribe capture --description` states the rule in the hub line | none observed |
 | 38.1 | The scribe station skill is rebuilt with skf-update-skill | none observed |
+| 39.1 | Scribe's epics cite the steward AD they mean, and its skill test and descript... | none observed |
 
 ## Quality Gates
 

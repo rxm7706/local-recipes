@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: mason
-source_fingerprint: 0a2147bc108a93e1
-story_count: 149
+source_fingerprint: 42a5cbb4dd15d983
+story_count: 150
 test_file_count: 48
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,18 +19,19 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-mason`
-- **Stories parsed:** 149
-- **Epics parsed:** 48
+- **Stories parsed:** 150
+- **Epics parsed:** 49
 - **Test files inventoried:** 48 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `0a2147bc108a93e1`
+- **Source fingerprint:** `42a5cbb4dd15d983`
 
 ## Risk Assessment
 
 ### High-risk epics
 
 - Epic 2: Author, build, and submit recipes
+- Epic 49: The sample's skill findings reach mason's skill (no capability text moves)
 
 ### Medium-risk epics
 
@@ -291,6 +292,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 46.3 | The mason station skill documents mason self-check | none observed |
 | 47.1 | Mason's types are checked whole | none observed |
 | 48.1 | The recipe audits read each recipe once, and the meta suite runs under xdist | none observed |
+| 49.1 | Mason's skill shows the environment and the credentials its commands need, an... | none observed |
 
 ## Quality Gates
 
