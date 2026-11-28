@@ -8,6 +8,9 @@ story: 150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-descriptio
 spec: spec-pyforge-steward
 surface:
   - .claude/skills/pyforge-steward/**
+  - .claude/skills/.export-manifest.json
+  - .claude/skills/export-skill-result-latest.json
+  - AGENTS.md
   - src/shared/packages/pyforge-steward/tests/**
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona.md
 review_loop_iteration: 0
@@ -52,3 +55,4 @@ Ledger key: `150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-desc
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "accept all 18 and fix them in a single pr".
+- 2026-11-28 (build): the strengthened test (S59) failed on the live skill, built at `2e2ceaba98`: 21 provenance exports and 27 anchors in `cli.py`, `machine.py` and `preflight_verify.py` sat on wrong lines. The skill was rebuilt with `skf-update-skill` and exported as pyforge-steward 0.1.3 (0 of 86 entries and 0 of 101 anchors off), keeping the S60 description through a Carry note in the brief. Surface gains the AGENTS.md SKF block and the export files.
