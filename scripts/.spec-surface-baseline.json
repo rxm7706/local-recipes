@@ -5909,7 +5909,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py": "dcd3753ead8fafaadd5166e4b5eaf12736ac7b00",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility.py": "a84ac95c61c7047dc78b4309601befb303ef011f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility_sbom.py": "31a87380f1a5a3391c815de2082ea131369a78cd",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "11193daa33c0c5ec6668e43889ab2f3e47357da6",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "7e2ccf6d1b3e9bec64391bf9efc90c7c31db5947",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/_identity.py": "fb014340307a8a79093225927429f456bfcabf5c",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/environment_yml.py": "a4db13565466e43e449bec207222103249a4d9e7",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/meta_v0.py": "045a6eb32eaf54d63c9f7ab62f86b36ab27e03c2",
@@ -8141,7 +8141,7 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_non_python_lockfiles.py": "a4f614a250d7641cb7de82cd44a1d8dcacd16055",
    "src/shared/packages/pyforge-warden/tests/unit/test_osv_engine_exit_codes.py": "35a03e4aac77f0f52ded863921e893a12056321e",
    "src/shared/packages/pyforge-warden/tests/unit/test_pixi_extractor.py": "be575d5c77570e522572ba0f15a5ce350fa79ba6",
-   "src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py": "5320966ce204677d36d667b4d14f343abf65be52",
+   "src/shared/packages/pyforge-warden/tests/unit/test_pixi_lock_trust_boundary.py": "0630f93e1d10e4b68ebaf9b4dd7d1776c3729541",
    "src/shared/packages/pyforge-warden/tests/unit/test_recipe_v1_extractor.py": "0957969de0c16eaefad5d92fd0f4391fe63a85f7",
    "src/shared/packages/pyforge-warden/tests/unit/test_refresh_endoflife_feed.py": "68d54f4939be0604f7ef3d52ce179d729663e0fe",
    "src/shared/packages/pyforge-warden/tests/unit/test_refresh_epss_feed.py": "bacb5140076ddfd85af95206fd3e6e0c70e192ce",
@@ -8157,6 +8157,6 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_vuln.py": "b538f20c90b16709694b0dd8391c87f6d80ce7d8",
    "src/shared/packages/pyforge-warden/tests/unit/test_waiver.py": "7fe1a886458dd61ba73fb6c41c51b1eb99df09bd"
   },
-  "memlog": "15751f816145074aa5894b5ab7c88a9e2efb1b3d"
+  "memlog": "5fe6326064259626ffa2b6b93710300da4b20fc8"
  }
 }
