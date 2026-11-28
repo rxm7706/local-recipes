@@ -2685,7 +2685,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py": "dcd3753ead8fafaadd5166e4b5eaf12736ac7b00",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility.py": "a84ac95c61c7047dc78b4309601befb303ef011f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility_sbom.py": "31a87380f1a5a3391c815de2082ea131369a78cd",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "11193daa33c0c5ec6668e43889ab2f3e47357da6",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "7e2ccf6d1b3e9bec64391bf9efc90c7c31db5947",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/__init__.py": "12fcc8e22296e9430e418381a788553caea71e97",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/_identity.py": "fb014340307a8a79093225927429f456bfcabf5c",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/environment_yml.py": "a4db13565466e43e449bec207222103249a4d9e7",
@@ -2721,7 +2721,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "6168e86d8e6f16ac81ad8dd462d7cad56dba0328"
+  "memlog": "8d1ec7819de0f40dd3a957fca02486e7b24436d2"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
