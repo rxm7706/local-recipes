@@ -1043,6 +1043,46 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
   **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
   rebuild. No flag (a chore). Owner `spec-pyforge-herald`.
+- **2026-11-28 (herald's outputs state the present and stay current) — Found:** a read of every herald output against
+  main `34cec70dd2`. The ten station decks' fact ledgers were last derived 2026-10-14, and `deck-facts --check`
+  reports 27 to 61 drifted facts per deck. The prose states things the tree no longer does: steward's deck names four
+  duties where `steward --help` lists 31; genesis says Mason has no station skill; warden's renamed `--doctor` flag
+  appears 75 times across `presentations/`; a copied relay block teaches four commands that do not exist; capabilities
+  retired on 2026-11-10 are shown as running; and one deck says A is copied and then archived. Posters carry up to 30
+  dated literals and 33 story ids. All 50 stamp sidecars and nine of ten station fact ledgers were derived from a
+  dirty tree. Standalone Claude Design, herald's editing surface, closes on 2026-12-14; its 512 files were backed up
+  and diffed by blob hash, and the 77 that exist nowhere in git are kept for this change. Six independent adversarial
+  reviews of the plan, the same day, found it bound one station where five change, retired capabilities it still uses,
+  and proposed a check that could not run on a clean clone and would flag every deck every week. **Ruled** (operator,
+  2026-11-28): "we want to update all the inforgraphics and powerpoint decks to match the latest code - you can remove
+  historical referances make it current state"; "all of heralds work needs refresh = and this should became a
+  repeatable task"; "include the herald docs pages too"; the repository is the source ("Repo-first"); "retire the four
+  never-built decks" and, of deckcraft, "Retire it too"; "a raoadmap is needed to show progression and plan", built
+  from "repo data only"; "laptop plus cloud routine for check"; Claude Artifacts are viewed, commented on and edited,
+  "merge by hand - most flexibility"; one review per refresh run; and "Everything in one PR". Herald's outputs say
+  what the tree is on the day they are refreshed and nothing about earlier states; the roadmap's shipped-by-quarter
+  progression is the one stated exception. Claude Design retires: the repository holds every deck source, and
+  published Claude Artifacts are where people view, comment and edit, each edit merged into the repository by hand at
+  the start of the next refresh. The Design-wrapped infographic head (`- Infographic.dc.html`) retires with it. Five
+  decks move to `archive/presentations/`: presenton-pixi-image, unity-data-stack, wasm-analytics-stack,
+  six-quarter-roadmap and deckcraft. A check script that needs only the standard library and PyYAML judges structural
+  drift (commands, flags and paths a page cites; station rosters and verb lists; retired capabilities shown live;
+  history markers; derived files whose inputs changed) and never a count that moves with every merge; an
+  operator-owned routine runs it weekly and keeps its verdict in a private status artifact. A refresh run, on the
+  operator's laptop, merges artifact edits, re-derives the facts and every derived file from hashed inputs with a
+  pinned browser and bundled fonts, rewrites the prose the check flags, and lands as one reviewed change. **For
+  herald:** this entry binds `spec-pyforge-herald`: two new capabilities (herald's outputs state the present; the
+  currency check and refresh run), nine retired with the Design bridge (CAP-4, 17, 24, 25, 29, 31, 34, 48, 50),
+  sixteen amended (CAP-1, 8, 9, 14, 15, 20, 21, 22, 23, 30, 32, 33, 35, 36, 51, 55), with the spine's AD-1 to AD-4 and
+  the Spec's Design-first constraints, non-goals and assumptions; it decomposes as Epic 67. Through each station's own
+  entry of the same date it also binds `spec-pyforge-steward` (CAP-135 and the cutover Spec's deck carriage),
+  `spec-pyforge-doctor` (CAP-84 and a deck-currency source), `spec-pyforge-scribe` (the Sentinel text and AGENTS.md)
+  and `spec-pyforge-marshal` (`fleet_scan`'s deck checks). **Constraints:** publishing to the operator's claude.ai
+  account stays an operator act (CAP-47's rule); nothing in the repository installs a schedule; the check is advisory
+  and doctor, not herald, judges (Charter §5); deck sources stay tracked so B can regenerate them; the infographic
+  pptx and marp pair stay; a pptx is re-exported only when its inputs change; no `pixi add` or `pixi update`.
+  **Non-goals:** byte-identical derivation across machines; migrating the Design deck projects into Claude; a roadmap
+  page apart from `/status/` and the dossier. Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 

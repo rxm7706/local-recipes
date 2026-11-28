@@ -14079,6 +14079,16 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
   **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
   rebuild. No flag (a chore). Owner `spec-pyforge-marshal`.
+- **2026-11-28 (fleet_scan reads the deck family as it now is) — Ruled:** herald's Dream entry of the same date
+  retires five decks to `archive/presentations/` and the Design-wrapped infographic head (operator, 2026-11-28:
+  "retire the four never-built decks", "Retire it too", "Everything in one PR"). `scripts/fleet_scan.py` maps
+  presenton-pixi-image, unity-data-stack and wasm-analytics-stack to the projects that absorbed them, names
+  six-quarter-roadmap a non-deck twin (`_NOT_A_DECK`), and scores a deck complete only with a `- Infographic.dc.html`
+  head (`_PITCH_CHECK`); doctor's roster test and conda-forge-expert's project-resolution test read those. **For
+  marshal:** this entry binds `spec-pyforge-marshal` (the capability that owns `fleet_scan`'s deck scan, amended: the
+  retired decks leave the scan and the pitch check stops requiring the Design-wrapped head) and decomposes as Epic
+  132. **Constraints:** the project-resolution answers the conda-forge-expert test relies on stay; one PR with
+  herald's Epic 67. Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 

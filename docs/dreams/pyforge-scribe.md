@@ -383,6 +383,19 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   sample of the same day, `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md`
   § Sample). **For scribe:** this entry decomposes as Epic 39, one chore story (39.1); no capability text moves.
   **Constraints:** no flag (fixes and chores). Owner `spec-pyforge-scribe`.
+- **2026-11-28 (the Sentinel text comes home before Claude Design closes) — Ruled:** standalone Claude Design closes
+  on 2026-12-14. The archived Sentinel Dream lists its v2.1 build spec, two decks, superseded drafts and design-token
+  tools as "deliberately left at the source (pull on activation)" in the Design project "LLM Knowledge Bases"; they
+  were fetched on 2026-11-28 and are in no repository. **Ruled** (operator, 2026-11-28: "repatriate the sentinel
+  material into the repo", then "Land the text"): the 22 text files land in `archive/docs/intake/sentinel/` beside
+  `COMMIT_MSG.txt` and `PR_BODY.md`, and the 26 images do not. This is an operator exception to CHAIN-STANDARD §11,
+  whose archive otherwise takes only a `git mv` of a tracked path. Herald's entry of the same date also retires
+  herald's Design verbs, so AGENTS.md's herald skill line and its Read-on-trigger row for the `claude-design` MCP
+  change. **For scribe:** this entry binds `spec-pyforge-scribe` (a new capability: the Sentinel evidence is
+  repatriated and the intake README's table moves those rows to "repatriated"; CAP-27, the instruction surface,
+  realized for the AGENTS.md lines) and decomposes as Epic 40. **Constraints:** a staged-diff secret audit and removal
+  of local user names before commit, since the repository is public; no image lands; one PR with herald's Epic 67.
+  Owner `spec-pyforge-scribe`.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 
