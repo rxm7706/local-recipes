@@ -2,7 +2,7 @@
 title: '37.2: The index test holds the two-tier shape'
 type: 'feature'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 37-2-the-index-test-holds-the-two-tier-shape
 spec: spec-pyforge-scribe

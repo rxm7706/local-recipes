@@ -2,7 +2,7 @@
 title: '128.1: The landing heal unions appended team-memory hub lines'
 type: 'fix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 128-1-the-landing-heal-unions-appended-team-memory-hub-lines
 spec: spec-pyforge-marshal

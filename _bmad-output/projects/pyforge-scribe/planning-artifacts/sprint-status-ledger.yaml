@@ -69,9 +69,9 @@ development_status:
   34-1-the-src-platform-import-guard-reads-code-not-text: done
   35-1-the-stale-guard-fires-on-every-store-and-refresh-the-dsn-and-the-cli-s-errors-follow-the-contract: done
   36-1-scribe-s-exit-codes-are-held-to-their-declared-domain: done
-  37-1-team-memory-moves-into-hubs: in-progress
-  37-2-the-index-test-holds-the-two-tier-shape: in-progress
-  37-3-scribe-capture-files-each-record-s-line-under-a-hub: in-progress
+  37-1-team-memory-moves-into-hubs: done
+  37-2-the-index-test-holds-the-two-tier-shape: done
+  37-3-scribe-capture-files-each-record-s-line-under-a-hub: done
   4-1-register-graphstore-as-cap-18-plugins: done
   5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done
   5-2-first-portal-slice-one-recall-query: done
@@ -146,7 +146,7 @@ development_status:
   epic-35-retrospective: optional
   epic-36: done
   epic-36-retrospective: optional
-  epic-37: in-progress
+  epic-37: done
   epic-37-retrospective: optional
   epic-4: done
   epic-4-retrospective: optional

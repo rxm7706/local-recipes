@@ -8393,7 +8393,7 @@ So that a capture that writes only a record and a hub line is still judged in CI
 **When** the two entries become the one directory `.claude/memory`
 **Then** a change to any record, hub or `MEMORY.md` fires scribe's live half
 **And** no other job's paths move, and `test_station_tests_trigger_map.py` passes
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 

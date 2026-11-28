@@ -146,4 +146,6 @@ Humans decide. When a rule becomes obsolete (a skill changes, a project
 ships or gets retired, a check starts enforcing it), move the record with
 `git mv` to `archive/.claude/memory/<type>/` and remove its line from its
 hub — standard git workflow, no tooling required. Nothing is deleted
-(CHAIN-STANDARD § 11); a record another file cites keeps its path.
+(CHAIN-STANDARD § 11); a record a live surface cites (an instruction file,
+a test, a script, a docs page) keeps its path, and a dated record that
+cites a moved one resolves at `archive/<original path>`.

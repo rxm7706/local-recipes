@@ -2,7 +2,7 @@
 title: "117.45: Scribe's live half runs on every team-memory edit"
 type: 'fix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 117-45-scribe-s-live-half-runs-on-every-team-memory-edit
 spec: spec-pyforge-steward

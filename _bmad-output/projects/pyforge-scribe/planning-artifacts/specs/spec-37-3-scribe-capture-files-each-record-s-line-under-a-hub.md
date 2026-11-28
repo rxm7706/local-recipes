@@ -2,7 +2,7 @@
 title: "37.3: `scribe capture` files each record's line under a hub"
 type: 'fix'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 37-3-scribe-capture-files-each-record-s-line-under-a-hub
 spec: spec-pyforge-scribe

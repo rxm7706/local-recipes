@@ -1485,9 +1485,9 @@ So that every session stops paying for 147 records it will not use, and a lesson
 **When** the read of 2026-11-28 is applied
 **Then** `MEMORY.md` lists only hubs under its three type headings, each hub line saying when to read it, and every live record is linked from exactly one hub
 **And** each trap episode and each landing receipt is archived with `git mv`, the episode's reusable rules becoming one record each, duplicates merged
-**And** a record whose rule a check enforces or a governed document states is archived unless another file cites it; the false items are corrected and each contradiction is settled against the code
-**And** the five operator asks recorded only in records that move are in the operator inbox record, and `README.md`, `AGENTS.md` and `CLAUDE.md` describe the two tiers and the measure (tokens every session pays, not a truncation)
-**Status:** in-progress
+**And** a record whose rule a check enforces or a governed document states is archived unless a live surface cites it; the false items are corrected and each contradiction is settled against the code
+**And** every operator ask recorded only in a record that moves is in the operator inbox record first (the read found five, its review three more), and `README.md`, `AGENTS.md` and `CLAUDE.md` describe the two tiers and the measure (tokens every session pays, not a truncation)
+**Status:** done
 
 ### Story 37.2: The index test holds the two-tier shape
 
@@ -1503,7 +1503,7 @@ So that the index cannot drift back to one line per record.
 **When** the test is rewritten for the two tiers
 **Then** it exits 1 naming the file for each case CAP-36's success lists, each planted in a fixture tree beside its clean twin, and exits 0 on the live tree
 **And** its stated ground is the tokens every session pays and Claude Code's 200-line warning, not a truncation
-**Status:** in-progress
+**Status:** done
 
 ### Story 37.3: `scribe capture` files each record's line under a hub
 
@@ -1519,4 +1519,4 @@ So that capturing never grows the imported index.
 **When** capture and promotion are changed to write under a hub
 **Then** a capture writes the record and exactly one line under the `## Entries` heading of its type's hub, or of the hub `--hub` names, and never writes `MEMORY.md`
 **And** an unknown `--hub` exits 2, names the hubs that exist and writes nothing; `--promote` files each promoted line under its type's hub; `contract.md` lists `--hub`
-**Status:** in-progress
+**Status:** done

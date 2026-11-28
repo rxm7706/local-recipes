@@ -338,7 +338,8 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   body's first 120 characters cut off with "…". A read of all 147 records the same day found that feedback's 316 items
   reduce to 215 distinct rules in 38 duplicate clusters, 87 of them already held by a check or written in a doc, 6
   false on main and 5 contradicting another item; and that 68 of the 83 project and reference records are landing
-  receipts, superseded session-closes or rulings with a durable home, with 5 operator asks recorded nowhere else. The
+  receipts, superseded session-closes or rulings with a durable home, with 5 operator asks recorded nowhere else (the
+  review of Epic 37 found three more). The
   claim in `.claude/memory/README.md` and in the test's comment that Claude Code truncates an imported file past 200
   lines does not hold: the documented cut applies to auto memory's own `MEMORY.md` (200 lines or 25 KB); an `@`
   import loads whole, with a warning past 200 lines. The cost that grows is the tokens every session pays.
@@ -349,7 +350,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   unless `--hub` names a topic hub) and CAP-36 minted (the imported index lists hubs only, every record is linked
   from exactly one hub, and no record is a landing receipt or a trap episode) — and decomposes as Epic 37, three
   stories: 37.1 moves the records (archived with `git mv`, the false items corrected, the trap episodes split into
-  one record per distinct rule, the hubs written, the 5 operator asks folded into the operator inbox first); 37.2
+  one record per distinct rule, the hubs written, every operator ask those records alone carry (eight) folded into the operator inbox first); 37.2
   rewrites the index test to hold CAP-36; 37.3 makes `scribe capture` and `--promote` write under a hub and corrects
   the truncation claim. Three stories rather than two, because the test is a gate (`spec-feature-flag-governance`
   Q2) and the write path follows CAP-1. Marshal's entry of the same date carries the landing heal for hub files.

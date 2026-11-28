@@ -2,7 +2,7 @@
 title: '37.1: Team memory moves into hubs, and what a check or a doc already holds is archived'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'large'
 story: 37-1-team-memory-moves-into-hubs
 spec: spec-pyforge-scribe
@@ -51,7 +51,7 @@ episode and a "… LANDED" receipt. A read of all 147 records the same day (the 
 316 items reduce to 215 distinct rules in 38 duplicate clusters; 87 rules are already enforced by a check or stated
 in a governed document; 6 items are false on main and 5 contradict another; 68 of the 83 project and reference
 records are landing receipts, superseded session closes or rulings with a durable home; 5 operator asks are
-recorded only in records that would move.
+recorded only in records that would move (the story's review found three more).
 
 **Approach:** Apply the read, as the operator ruled on 2026-11-28 ("Two-tier hub index", "Archive them", "Stop
 writing them").
@@ -60,7 +60,8 @@ writing them").
   of feedback (id, source, topic, class, duplicate cluster, enforcing check, documenting file, distilled rule), the
   per-record table of project and reference (kind, still true, evidence, durable home, recommendation), and the
   external citations. That file is this story's manifest.
-- Fold first: the five operator asks recorded only in records that move go into
+- Fold first: the operator asks recorded only in records that move (five found by the read, three more by its
+  review) go into
   `project/operator-inbox-as-of-2026-09-19-the-asks-a-session-cannot-cl.md` (delete the six merged branches on
   origin; delete `~/.local/share/pyforge/stray-patches-2026-10-16/`; push the 29 local-only twin tags through the
   content gate; publish nic 0.17.0; decide the EGM 60-of-918 sample and STW-D-F1), each re-verified before it is

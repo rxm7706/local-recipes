@@ -12039,7 +12039,7 @@ So that a hub conflict is not refused and fixed by hand, as `MEMORY.md` conflict
 **When** the landing heal meets the conflict
 **Then** the hub resolves to the base lines, then main's appended lines, then the branch's, as `MEMORY.md` does
 **And** a hub that either side edited, removed from or reordered still escalates, and a path outside `.claude/memory/hubs/*.md` is not made mechanical
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 
