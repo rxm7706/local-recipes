@@ -5092,8 +5092,8 @@
    "src/platform/tests/test_validation_errors_render_inline.py": "c9b431b0bdade1feb379e2bfdc57f7d4bd1db155",
    "src/platform/tests/test_warden_fabric_phases.py": "c25b384d4432c0b102b83a5ccd7e62f4494244dc",
    "src/platform/tests/test_warden_fabric_rename.py": "a72ac8033b408bba94c8130ea1b85a0f6e2929f7",
-   "src/platform/tests/test_warden_fleet_clone_boundary.py": "f1d9fb2188cf1182a685305c3d9acd85b98ab49a",
-   "src/platform/tests/test_warden_fleet_inventory.py": "792db5b1482721f2d6c0833abf172e9c93a0a0b2",
+   "src/platform/tests/test_warden_fleet_clone_boundary.py": "f78eab55d51a8407c193938a17450f97406b58d7",
+   "src/platform/tests/test_warden_fleet_inventory.py": "35d4543a941ace874e127d9a2fdbf25c3fb1901c",
    "src/platform/tests/test_warden_fleet_project_items.py": "2a1d94403d0e7a410c4e6da32eb194e980902d9e",
    "src/platform/tests/test_warden_fleet_proposal_recovery.py": "efd61c098d6f2d1fac9a3ce70af5cf4f1c5ceb3b",
    "src/platform/tests/test_warden_fleet_proposal_stale_portal.py": "ba7d48a37d71ebc805eee82f96fd4c5e468c2746",
@@ -5274,8 +5274,8 @@
    "src/shared/packages/django-warden/pyproject.toml": "bb175126b5bf669b9534a104825ee538c040115b",
    "src/shared/packages/django-warden/src/django_warden_fabric/__init__.py": "b4d8df297364ffaa5f678441ed467d816372161d",
    "src/shared/packages/django-warden/src/django_warden_fabric/apps.py": "9ffa60cfdee748ff567aef297baeda025566edbe",
-   "src/shared/packages/django-warden/src/django_warden_fabric/fleet.py": "a91ad193c48987b69c1d0425fdda2315f09e4bee",
-   "src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py": "c4cd8220bdd2ed733a87c39ae117b5336c706b43",
+   "src/shared/packages/django-warden/src/django_warden_fabric/fleet.py": "d9816a0b2a745821d6776346941bdc046138fceb",
+   "src/shared/packages/django-warden/src/django_warden_fabric/fleet_inventory.py": "dfaa38bdb7e7c391a421e18b113b941fb2ab62c7",
    "src/shared/packages/django-warden/src/django_warden_fabric/fleet_project_items.py": "6fd01c29b3b7500ea10944d57c8e8d337de38d2f",
    "src/shared/packages/django-warden/src/django_warden_fabric/management/__init__.py": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/shared/packages/django-warden/src/django_warden_fabric/management/commands/__init__.py": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
@@ -5876,7 +5876,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "bf2f1d9163fea5ffe18b12087d5ba9c9a1dbd59d"
+  "memlog": "abae18b37f3be907d68a3476696c705437a3b7b8"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
