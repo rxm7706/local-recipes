@@ -5,7 +5,7 @@ sources:
   - src/shared/packages/pyforge-steward/tests/unit/test_cli.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/cli.py
   - src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py
-verified: 2026-11-27
+verified: 2026-11-28
 ---
 
 # Station CLI Operations
@@ -59,7 +59,7 @@ pixi run -e pyforge-guild scribe recall "<query>" --mode planning
 
 To record a decision:
 ```bash
-pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "..."
+pixi run -e pyforge-guild scribe capture --type <feedback|project|reference> --text "..." [--hub <name>]
 ```
 
 ## Adding New CLI Duties
