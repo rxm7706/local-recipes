@@ -440,7 +440,7 @@ version string cannot be mistaken for a date, and vice versa.
 | It is a… | Format | Where |
 |---|---|---|
 | **date** | `YYYY-MM-DD` — hyphenated ISO, zero-padded | filenames (`…-research-2026-07-25.md`), directory names (`prd-<chain>-2026-07-25/`), frontmatter (`created:`, `updated:`, `date:`), changelog date lines |
-| **version** | `YYYY.MM.DD` CalVer, declared **unpadded** (`2026.7.30`) | `pyproject.toml`, package metadata, git tags |
+| **version** | `YYYY.MM.DD` CalVer, declared **unpadded** (`2026.7.30`) | the estate's own recipes that version by date today (`recipes/bmad-suite`, `recipes/pyforge-estate-catalog`), and any `pyproject.toml`, package metadata or git tag that adopts CalVer; none does yet. Not CalVer: the `src/shared/packages/` packages declare `0.1.x`, and skills are semver |
 
 **Dates are zero-padded** and therefore sort correctly as plain text — that property belongs
 to the date format only, and several tools here rely on it.
@@ -534,8 +534,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — CaptureType (feedback|project|reference), RecallAnswer (grounded miss is explicit)
 |gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; capture appends to a hub (--hub), never MEMORY.md; --description max 120 chars; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
 |
-|[pyforge-steward v0.1.2]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.2 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.3]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.3 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |quick-start:{SKILL.md#quick-start}
 |api: build_parser(), resolve_duty(), main() — 31 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
 |key-types:{SKILL.md#key-types} — DutyResult is frozen evidence; duties never sys.exit (steward AD-8)

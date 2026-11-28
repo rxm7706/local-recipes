@@ -81,6 +81,9 @@ READ_ONLY_TOOLS: frozenset[str] = frozenset({"Read", "Grep", "Glob"})
 _EGM_DOCUMENT_STANDARDS_SEGMENT = "document_standards"
 
 SEVERITIES: tuple[str, ...] = ("high", "medium", "low")
+# The plugin's personas rate a finding Blocker, Major or Nit (``agents/<file>.md``); the report's severity is one of
+# SEVERITIES. The task prompt states this one map, so the orchestrator never guesses it (CAP-298; EGM sample S20).
+PERSONA_SEVERITY: Mapping[str, str] = {"Blocker": "high", "Major": "medium", "Nit": "low"}
 
 CHALLENGE_BLOCK_KEYS: frozenset[str] = frozenset(
     {"enabled", "stages", "reviewers", "model", "standards", "artifact_dir", "plugin_version", "timeout_s"}
@@ -417,11 +420,12 @@ _REPORT_SCHEMA_HINT = (
 def render_prompt(*, stage: str, personas: Sequence[str], context: ChallengeContext, report_path: str) -> str:
     """The one task prompt a harness session receives. It names the reviewer
     agents, hands each the target and its context paths and nothing else, and asks for
-    one JSON report at ``report_path``."""
+    one JSON report at ``report_path``, its severities written with ``PERSONA_SEVERITY``."""
     agents = ", ".join(f"`{agent_type(p)}`" for p in personas)
     standards = "\n".join(f"  - {path}" for path in context.standards)
     glossary = f"  - glossary: {context.glossary}\n" if context.glossary else ""
     dream = f"  - Dream (read the dated entry the target cites): {context.dream}\n" if context.dream else ""
+    severity_map = ", ".join(f"{persona} -> {severity}" for persona, severity in PERSONA_SEVERITY.items())
     return (
         f"EGM challenge, stage `{stage}`. You are the orchestrator; you do not review.\n\n"
         f"Spawn one fresh agent per reviewer, in parallel, with the Agent tool: {agents}. "
@@ -436,6 +440,7 @@ def render_prompt(*, stage: str, personas: Sequence[str], context: ChallengeCont
         "what is promised but never tested in the target, judged against the standard(s).\n\n"
         f"When every reviewer has answered, write ONE JSON file to {report_path} with this shape "
         f"and nothing else in it:\n{_REPORT_SCHEMA_HINT}\n"
+        f"Write each reviewer's severity with this map and no other: {severity_map}.\n"
         "Number findings F1, F2, ... across all reviewers; drop exact duplicates. Write no other "
         "file and edit nothing in the repository."
     )

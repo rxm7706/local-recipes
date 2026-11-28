@@ -1000,8 +1000,9 @@ def test_run_pixi_lock_success_returns_exit_code(monkeypatch, tmp_path):
     assert error is None
     assert exit_code == 0
     # Story 14.4: the solve is pinned to ``cwd`` -- a pixi run parent's
-    # PIXI_PROJECT_MANIFEST never redirects it to the host workspace.
-    assert ["pixi", "lock", "--manifest-path", str(tmp_path)] in calls
+    # PIXI_PROJECT_MANIFEST never redirects it to the host workspace. EGM S56:
+    # --no-install, so the solve never builds a source distribution.
+    assert ["pixi", "lock", "--no-install", "--manifest-path", str(tmp_path)] in calls
 
 
 def test_run_pixi_lock_passes_its_timeout_to_the_engine_seam(monkeypatch, tmp_path):

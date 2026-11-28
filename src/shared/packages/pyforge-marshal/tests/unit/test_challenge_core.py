@@ -214,6 +214,14 @@ def test_prompt_names_agents_and_paths_and_no_skill_tool() -> None:
     assert "AGENTS.md" not in prompt
 
 
+def test_prompt_states_the_persona_to_severity_map() -> None:
+    """EGM sample S20 (CAP-298): the personas rate Blocker, Major or Nit; the prompt maps each to a report severity."""
+    prompt = core.render_prompt(stage="mint", personas=("zoom-out",), context=_context(), report_path="/out/r.json")
+    assert core.PERSONA_SEVERITY == {"Blocker": "high", "Major": "medium", "Nit": "low"}
+    assert set(core.PERSONA_SEVERITY.values()) == set(core.SEVERITIES)
+    assert "Blocker -> high, Major -> medium, Nit -> low" in prompt
+
+
 def _report(findings: list[dict[str, object]] | None = None) -> str:
     return json.dumps(
         {

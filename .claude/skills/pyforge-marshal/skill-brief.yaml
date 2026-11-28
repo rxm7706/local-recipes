@@ -6,9 +6,17 @@ source_repo: src/shared/packages/pyforge-marshal
 source_authority: internal
 language: python
 description: >
-  Deterministic BMAD-loop supervisor CLI. Agents use the marshal CLI
-  (status, homes, check, seed, factory dispatch / spin / challenge, context
-  advisory / retrieve) rather than importing pyforge.marshal internals.
+  Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch
+  (one story), factory spin (a bmad-loop run), factory challenge (an EGM chain
+  review), the context layer (advisory, retrieve), fleet status, loop homes,
+  detector check and Genesis seed. Use when running marshal factory / context /
+  status / homes / check / seed, or working in
+  src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read
+  the station contract,
+  _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/contract.md.
+  Do not import pyforge.marshal internals; the CLI is the public contract. Do
+  not use for conda-forge recipe authoring (conda-forge-expert) or to author
+  station personas; the persona (bmad-agent-marshal) consults this skill.
 doc_urls:
   - url: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/contract.md
     label: marshal public contract (verbs, MCP tools, flags, exit codes)
@@ -65,6 +73,12 @@ scope:
     generated text cites canopy:FR-13, canopy:FR-11,
     spec-pyforge-unifying-strategy:CAP-15 and
     spec-pyforge-unifying-strategy:CAP-16 in qualified form, as the personas do.
+    Hand-edited 2026-11-28 (EGM sample S25, S29, S30). Carry: the description
+    above, verbatim, as the frontmatter description; MANUAL:additional-notes
+    keeps the challenger-model rule (no station session model; drift also
+    refuses a spin-session model) and the resolve rule (accepted gets a memlog
+    line, rejected stays in the report, then bmad-spec re-derives the Spec in
+    the same change).
   rationale:
     recommended: specific-modules
     chosen: specific-modules

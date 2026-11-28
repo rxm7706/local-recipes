@@ -82,6 +82,11 @@ and are declared as **Marshal's own documented tiering** — not an industry sta
   3. **A port's adapter** — the one impure implementation behind a port
      (Constraint *Pure decision core, impure edge*), such as the modules under
      `pyforge.marshal.adapters` (`adapters/challenge_harness.py`).
+- **`--harness`, `harness_preference`** — despite the name, the `marshal factory
+  dispatch` flag and the policy key name Adapter profiles (sense 1 above) in preference
+  order, never the *Harness* of § *The governance triad*. Likewise "every harness" in
+  `AGENTS.md` means every coding-agent tool that reads it (added 2026-11-28, EGM
+  sample S28).
 - **Skill tree** — the directory an adapter reads skills from. Divergent by adapter:
   `.claude/skills` (claude, opencode) versus `.agents/skills` (codex, gemini, copilot,
   antigravity). `.agents/` does not exist in this repository — that gap is the whole of

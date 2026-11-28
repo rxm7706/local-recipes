@@ -88,7 +88,10 @@ contract the PRD's own § 0 decomposes across five stations, not a chain PRD: no
 `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`, and never moved into
 `prds/` (marshal's planning README § *Deliberate asymmetries*).
 
-**Everything else is a section, a CAP, or a Story** — never a new file.
+**Everything else is a section, a CAP, or a Story** — never a new Dream or Spec folder.
+Record files are not new chain artifacts and stay permitted: the fold's re-key map
+(`planning-artifacts/rekey-<date>.md`, §7 item 1), a PRD's `addendum.md` (§2), and a
+Spec folder's companions (§7 item 3).
 A new `docs/dreams/*.md` or `spec-*/` folder needs `fold-exemption:` from
 `{different-owner, different-lifecycle, cross-station-seam, governance}`
 (Spec CAP-1); `chain-sprawl-check` refuses the rest (CAP-2).
@@ -206,7 +209,7 @@ and story-level facts (Spec CAP-6).
 | Detector task | `<noun>-check` (pixi task), finding `check=` is a kebab code, never a package name | vocabulary CAP-8 |
 | Memlog entry type | `event · decision · note · capability · constraint · change · question · assumption · direction · non-goal · correction · provenance · success` | live enum, 13 (the 19 malformed `(non` entries are repaired at the rebase) |
 | Commit subject | Capitalized sentence, no trailing period; `type(scope):` only under `recipes/` and the CFE changelog | vocabulary CAP-7 |
-| Dates vs versions | `YYYY-MM-DD` in names/frontmatter; `YYYY.M.D` CalVer in versions/tags | AGENTS.md § Dates |
+| Dates vs versions | `YYYY-MM-DD` in names/frontmatter; `YYYY.M.D` CalVer where a version is by date (today the estate's own date-versioned recipes; packages declare `0.1.x`, skills are semver) | AGENTS.md § Dates |
 
 **The 53 story-spelling divergences vocabulary CAP-6 left in place are gone at
 the rebase** — every renumbered story is minted through the one function, so

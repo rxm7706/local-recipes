@@ -64,6 +64,10 @@ scope:
     scribe and pyforge scribe are one command tree through pyforge-core's
     dispatcher (contract.md); catalog bmad-estate reads only the .claude/skills/
     directories git lists, and --write leaves identical bytes untouched.
+    Frontmatter description edited by hand 2026-11-28 (EGM sample S60). Carry:
+    the description says "Do not use to author station personas; the persona
+    (bmad-agent-scribe) consults this skill", never "Do not use for station
+    personas": the persona loads this skill.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

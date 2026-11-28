@@ -3097,6 +3097,29 @@ headings still map to 160 ledger keys. **Content changed:** this section and `up
 header) joined the same day on the operator's ask; 163 Story headings map to 163 ledger keys.
 **Content changed:** Epic 53, this section and `updated:`.
 
+
+## Epic 65: Herald's glossary names the audit's vocabulary (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 65.1: Herald's glossary names M3, the design twin, the dev overlay and the token stream
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S15 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/glossary.md`
+**Spec:** `planning-artifacts/specs/spec-65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream.md`
+**Given** the glossary lacks M3, design twin, dev overlay and token stream, and nothing maps the HER-M-*/HER-D-* ids to the 2026-11-01 audit research file
+**When** pointer lines and the id mapping are added
+**Then** herald's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** done
+
 ## Currency reconciliation — 2026-11-26 (the dossier states the present)
 
 *Chain-currency cascade (arch -> epics), CAP-64 mint.* 2026-11-26: Epic 55 and Story 55.1 are minted under

@@ -10492,6 +10492,29 @@ So that the platform runs one pixi, in CI, in the containers and inside its envi
 
 *Chain-currency cascade (arch -> epics), CAP-185 minted.* 2026-11-26: Epic 144 and Story 144.1 are minted under `spec-pyforge-steward` CAP-185 (FR-59); no AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 144 and this section.
 
+
+## Epic 150: The sample's skill findings reach steward's skill (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 150.1: Steward's skill test checks each citation's line, and its description welcomes the persona
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S59, S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `.claude/skills/pyforge-steward/**`, `src/shared/packages/pyforge-steward/tests/**`
+**Spec:** `planning-artifacts/specs/spec-150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona.md`
+**Given** the skill test checks only that a provenance line is in range, and the description reads as telling the persona not to use the skill
+**When** the test checks the export name at its line and the description says the persona consults the skill
+**Then** steward's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
+**Status:** done
+
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
 *Chain-currency cascade (arch -> epics), CAP-18 of `spec-pyforge-unifying-strategy` amended.* 2026-11-26: Epic 146 and Story 146.1 are minted (canopy:FR-43); marshal Epic 125 and mason Epic 45 carry the other renames. No AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 146 and this section.

@@ -533,6 +533,148 @@ def test_incomplete_listing_entries_are_named_in_the_export(
     assert not FleetRepo.objects.filter(full_name=f"{_EXAMPLE_ORG}/no-branch").exists()
 
 
+# --- Story 35.2 (EGM S54): a repo a complete listing no longer names goes inactive ---
+
+
+def _sync(
+    export: Path,
+    repos: tuple[_FixtureRepo, ...],
+    skipped: tuple[_FixtureSkipped, ...] = (),
+) -> None:
+    run_fleet_inventory_sync(
+        organisation=_EXAMPLE_ORG,
+        listing_client=_FixtureListingClient(
+            repos_by_org={_EXAMPLE_ORG: repos}, skipped=skipped
+        ),
+        export_path=export,
+    )
+
+
+def _active_names() -> set[str]:
+    return set(
+        FleetRepo.objects.filter(organisation=_EXAMPLE_ORG, active=True).values_list(
+            "full_name", flat=True
+        )
+    )
+
+
+def _full_names(*names: str) -> set[str]:
+    return {f"{_EXAMPLE_ORG}/{name}" for name in names}
+
+
+@pytest.mark.django_db
+def test_a_vanished_repo_goes_inactive_and_keeps_its_row(
+    inventory_paths: tuple[Path, Path],
+) -> None:
+    _config, export = inventory_paths
+    other = FleetRepo.objects.create(
+        organisation="other-org",
+        full_name="other-org/kept",
+        clone_url="https://github.com/other-org/kept.git",
+    )
+    _sync(export, _fixture_repos())
+    _sync(
+        export, (_fixture_repo("alpha"), _fixture_repo("archived-one", archived=True))
+    )
+    assert _active_names() == _full_names("alpha", "archived-one")
+    assert FleetRepo.objects.get(full_name=f"{_EXAMPLE_ORG}/beta").active is False
+    assert (
+        FleetRepo.objects.filter(organisation=_EXAMPLE_ORG).count()
+        == _FIXTURE_REPO_COUNT
+    )
+    other.refresh_from_db()
+    assert other.active is True
+
+
+@pytest.mark.django_db
+def test_a_renamed_repo_retires_the_old_name_and_lists_the_new(
+    inventory_paths: tuple[Path, Path],
+) -> None:
+    _config, export = inventory_paths
+    _sync(export, _fixture_repos())
+    renamed = (
+        _fixture_repo("alpha"),
+        _fixture_repo("beta-renamed", branch="develop"),
+        _fixture_repo("archived-one", archived=True),
+    )
+    _sync(export, renamed)
+    assert _active_names() == _full_names("alpha", "beta-renamed", "archived-one")
+    assert FleetRepo.objects.get(full_name=f"{_EXAMPLE_ORG}/beta").active is False
+
+
+@pytest.mark.django_db
+def test_an_incomplete_listing_retires_nothing(
+    inventory_paths: tuple[Path, Path],
+) -> None:
+    """A skipped entry with no name could be any row's repo, so no row is retired."""
+    _config, export = inventory_paths
+    _sync(export, _fixture_repos())
+    unnamed = (
+        _FixtureSkipped(
+            page=1, position=2, full_name=None, reason="entry is not a JSON object"
+        ),
+    )
+    _sync(export, (_fixture_repo("alpha"),), skipped=unnamed)
+    assert _active_names() == _full_names("alpha", "beta", "archived-one")
+
+
+@pytest.mark.django_db
+def test_an_empty_listing_retires_nothing_and_says_why(
+    inventory_paths: tuple[Path, Path],
+    caplog: pytest.LogCaptureFixture,
+) -> None:
+    """No repo listed while rows are active (a credential that lost sight of the
+    organisation lists none) is not every repo gone: no row is retired."""
+    _config, export = inventory_paths
+    _sync(export, _fixture_repos())
+    caplog.set_level(logging.WARNING, logger="django_warden_fabric.fleet_inventory")
+    _sync(export, ())
+    assert _active_names() == _full_names("alpha", "beta", "archived-one")
+    assert (
+        f"lists no repo while {_FIXTURE_REPO_COUNT} rows are active: no row retired"
+        in caplog.text
+    )
+
+
+@pytest.mark.django_db
+def test_a_repo_skipped_by_name_is_not_retired(
+    inventory_paths: tuple[Path, Path],
+) -> None:
+    """A named skipped entry (an empty repo) still exists upstream, so its row stays."""
+    _config, export = inventory_paths
+    _sync(export, _fixture_repos())
+    named = (
+        _FixtureSkipped(
+            page=1,
+            position=2,
+            full_name=f"{_EXAMPLE_ORG}/beta",
+            reason="no default-branch tip to read (GitHub API HTTP 409)",
+        ),
+    )
+    _sync(
+        export,
+        (_fixture_repo("alpha"), _fixture_repo("archived-one", archived=True)),
+        skipped=named,
+    )
+    assert _active_names() == _full_names("alpha", "beta", "archived-one")
+
+
+@pytest.mark.django_db
+def test_a_repo_listed_again_is_active_again(
+    inventory_paths: tuple[Path, Path],
+) -> None:
+    _config, export = inventory_paths
+    _sync(export, _fixture_repos())
+    _sync(export, (_fixture_repo("alpha"),))
+    assert _active_names() == _full_names("alpha")
+    _sync(export, _fixture_repos())
+    assert _active_names() == _full_names("alpha", "beta", "archived-one")
+    assert (
+        FleetRepo.objects.filter(organisation=_EXAMPLE_ORG).count()
+        == _FIXTURE_REPO_COUNT
+    )
+
+
 # --- Story 16.10: head_sha on every row; Atlas's sensor accepts the export as data ---
 
 

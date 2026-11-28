@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: marshal
-# stories: 816
+# stories: 821
 development_status:
   1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them: done
   1-10-render-the-harness-policy-from-the-canonical-effectivepolicy: done
@@ -158,6 +158,9 @@ development_status:
   13-5-a-spec-cannot-declare-a-surface-it-has-no-contract-for: done
   13-6-the-presumed-set-is-worked-down-by-measurement: done
   13-7-the-producer-reconciles-the-surface-it-drifts: done
+  130-1-the-challenge-prompt-maps-a-persona-s-blocker-major-and-nit-to-a-severity: done
+  130-2-marshal-s-skill-and-glossary-say-what-the-challenge-and-the-harness-flag-do: done
+  130-3-the-dates-rule-and-the-fold-rule-say-what-the-repository-holds: done
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
   14-3-one-lattice-one-envelope-one-exception-root: done
@@ -646,6 +649,8 @@ development_status:
   epic-129-retrospective: optional
   epic-13: done
   epic-13-retrospective: optional
+  epic-130: done
+  epic-130-retrospective: optional
   epic-14: done
   epic-14-retrospective: optional
   epic-15: done

@@ -329,10 +329,28 @@ def atomic_write_json(path: Path, document: dict[str, Any]) -> None:
         raise
 
 
-def persist_fleet_repos(*, organisation: str, repos: Sequence[ListedRepoFields]) -> None:
+def listing_is_complete(listing: OrgReposListingFields) -> bool:
+    """True when the listing names every entry it saw: each listed repo, and each skipped one.
+
+    A listing that failed raised before it returned, so it reaches no row. A skipped
+    entry with no ``full_name`` could be any row's repo, so a listing holding one is
+    incomplete and retires nothing.
+    """
+    return all(entry.full_name for entry in listing.skipped)
+
+
+def persist_fleet_repos(*, organisation: str, listing: OrgReposListingFields) -> int:
+    """Upsert each listed repo as active; retire the rows a complete listing no longer names.
+
+    A retired row is marked inactive, never deleted, so its scans stay; a repo listed
+    again is active again. A named skipped entry (an empty repo) still exists upstream,
+    so its row, if any, is left as it is. A listing that lists no repo retires nothing
+    while the organisation has active rows: a token that lost sight of the organisation
+    lists none, and that is not every repo gone. Returns the number of rows retired.
+    """
     from django_warden_fabric.models import FleetRepo  # noqa: PLC0415
 
-    for repo in repos:
+    for repo in listing.repos:
         FleetRepo.objects.update_or_create(
             organisation=organisation,
             full_name=repo.full_name,
@@ -340,8 +358,25 @@ def persist_fleet_repos(*, organisation: str, repos: Sequence[ListedRepoFields])
                 "default_branch": repo.default_branch,
                 "clone_url": repo.clone_url,
                 "archived": repo.archived,
+                "active": True,
             },
         )
+    if not listing_is_complete(listing):
+        logger.warning("fleet inventory listing has an unnamed skipped entry: no row retired")
+        return 0
+    active = FleetRepo.objects.filter(organisation=organisation, active=True)
+    if not listing.repos:
+        active_count = active.count()
+        if active_count:
+            logger.warning(
+                "fleet inventory listing lists no repo while %d rows are active: no row retired "
+                "(a credential that lost sight of the organisation lists none)",
+                active_count,
+            )
+        return 0
+    named = {repo.full_name for repo in listing.repos}
+    named.update(entry.full_name for entry in listing.skipped if entry.full_name)
+    return active.exclude(full_name__in=named).update(active=False)
 
 
 def run_fleet_inventory_sync(
@@ -355,15 +390,19 @@ def run_fleet_inventory_sync(
     Entries the listing could not inventory are never upserted; the export
     names each one under ``skipped`` with its reason. The export is built (and
     checked) before any row is upserted, so a refused export changes nothing.
+    A complete listing (``listing_is_complete``) that lists at least one repo
+    retires the rows it no longer names: inactive, never deleted.
     """
     listing = listing_client.list_org_repos(organisation)
     document = export_document(listing)
-    persist_fleet_repos(organisation=organisation, repos=listing.repos)
+    retired = persist_fleet_repos(organisation=organisation, listing=listing)
     if listing.skipped:
         logger.warning(
             "fleet inventory skipped %d incomplete listing entries (see the export)",
             len(listing.skipped),
         )
+    if retired:
+        logger.info("fleet inventory marked %d repos the listing no longer names inactive", retired)
     destination = export_path if export_path is not None else resolve_fleet_inventory_export_path()
     atomic_write_json(destination, document)
     return document

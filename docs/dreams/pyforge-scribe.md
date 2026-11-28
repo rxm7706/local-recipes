@@ -377,6 +377,12 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   `spec-pyforge-scribe` CAP-1 and CAP-32 (realized, no text change) and decomposes as Epic 38, one story: 38.1 rebuilds
   the skill with `skf-update-skill` and exports it. **Constraints:** the preserved [MANUAL] blocks survive; every pin of
   the versioned path moves with it. No flag (a chore). Owner `spec-pyforge-scribe`.
+- **2026-11-28 (the sample's remaining scribe findings are fixed) — Found:** the 2026-11-28 sample accepted S42 (Epic
+  24's boundary cites a bare AD-2 meaning steward's `suite:AD-2`) and the S59 and S60 fixes that reach scribe's skill
+  test and description. **Ruled** (operator, 2026-11-28: "accept all 18 and fix them in a single pr", on the EGM
+  sample of the same day, `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md`
+  § Sample). **For scribe:** this entry decomposes as Epic 39, one chore story (39.1); no capability text moves.
+  **Constraints:** no flag (fixes and chores). Owner `spec-pyforge-scribe`.
 
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 

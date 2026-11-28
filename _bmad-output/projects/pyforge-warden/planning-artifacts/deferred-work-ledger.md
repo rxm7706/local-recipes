@@ -1072,7 +1072,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: medium
   promoted: 2026-10-11 — recorded by hand from the story spec's Review Triage Log
-  status: open
+  resolution: 2026-11-28, warden Story 35.2 (`35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory`, branch `egm-sample-accepts-2026-11-28`; EGM sample finding S54) - `FleetRepo.active` (migration 0005): a complete listing marks rows it no longer names inactive, `run_fleet_run` scans active rows only, and a row that reappears is reactivated; rows are never deleted.
+  status: resolved
   verified: 2026-11-11 — still-open — `persist_fleet_repos` still only upserts (django-warden/src/django_warden_fabric/fleet_inventory.py:332-344), and the fleet run still iterates every row of the organisation (django-warden/src/django_warden_fabric/tasks.py:281).
 
 ### DW-warden-18-1: Leak guard Rule T compares fixed strings, so a listed term wrapped across lines or written with zero-width or full-width characters passes.

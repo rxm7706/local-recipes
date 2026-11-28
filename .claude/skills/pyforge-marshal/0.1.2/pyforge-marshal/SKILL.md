@@ -1,6 +1,6 @@
 ---
 name: pyforge-marshal
-description: "Deterministic BMAD-loop supervisor: fleet status, loop homes, detector check, and Genesis seed via the marshal CLI. Use when running marshal status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or station personas."
+description: "Deterministic BMAD-loop supervisor via the marshal CLI: factory dispatch (one story), factory spin (a bmad-loop run), factory challenge (an EGM chain review), the context layer (advisory, retrieve), fleet status, loop homes, detector check and Genesis seed. Use when running marshal factory / context / status / homes / check / seed, or working in src/shared/packages/pyforge-marshal/; for the gate, land and watch verbs read the station contract, _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/contract.md. Do not import pyforge.marshal internals; the CLI is the public contract. Do not use for conda-forge recipe authoring (conda-forge-expert) or to author station personas; the persona (bmad-agent-marshal) consults this skill."
 ---
 
 # pyforge-marshal
@@ -154,13 +154,17 @@ switches `pyforge.marshal.egm_challenge` and `pyforge.marshal.egm_policy_block` 
 `pyforge.marshal.egm_audit`, `--stage drift` `pyforge.marshal.egm_retro_drift`; all default off), the `--project`
 policy has an enabled `[challenge]` block whose `model` is an `anthropic` entry of marshal's own
 `model_cost_catalog`, the plugin `egm@egm` is installed and enabled at the pinned `[challenge].plugin_version`
-(default `0.1.0`), and `claude --version` is 2.1.271 or later. `resolve` starts no session: it needs only
+(default `0.1.0`), and `claude --version` is 2.1.271 or later. The `model` must not be one a station session authors
+with (an alias counts as the model it names), and `--stage drift` also refuses a model a `marshal factory spin`
+session runs on (EGM sample 2026-11-28 S25). `resolve` starts no session: it needs only
 `pyforge.marshal.egm_challenge` and `pyforge.marshal.egm_resolve_bridge`.
 Exit 0 means a report was written (a finding never changes the code); 1 is unevaluable (a session failed or timed
 out past `[challenge].timeout_s`, or left no valid report; for `--audit`, any review that did not report); 2 is a
 refusal. Reports land under Tier 3, `_bmad-output/projects/<slug>/implementation-artifacts/egm/<run>/report.json`.
-`resolve` writes memlog lines on marshal's own Spec only and prints the `memlog.py` command for any other owning
-Spec. The vocabulary is `glossary.md` § *Challenger vocabulary* in
+`resolve` writes one memlog line per accepted finding, on marshal's own Spec only, and prints the `memlog.py` command
+for any other owning Spec; a rejected finding and its reason are recorded in the report only, never in a memlog. After
+an accept, re-derive the owning Spec with `bmad-spec` in the same change, so chain-currency reads the memlog line and
+the Spec together (EGM sample 2026-11-28 S29). The vocabulary is `glossary.md` § *Challenger vocabulary* in
 `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/`; the switch matrix is spec-pyforge-marshal:CAP-299.
 <!-- [/MANUAL:additional-notes] -->
 

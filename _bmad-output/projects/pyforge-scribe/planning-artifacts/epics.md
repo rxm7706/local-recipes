@@ -894,7 +894,7 @@ Minted 2026-09-29 from the station Dream's entry of the same date (research pass
 `_bmad-output/projects/pyforge-steward/planning-artifacts/research/technical-bmad-suite-lifecycle-agent-knowledge-surface-research-2026-09-12.md`).
 A new epic because Epic 23 carries CAP-27 and Epic 22 CAP-31. Three stories, in order. **HARD
 boundaries:** the catalog is generated, never hand-edited; it reads steward's adoption register and
-never restates or re-decides a wiring verdict (AD-2); no `pyforge.<station>` internals are imported
+never restates or re-decides a wiring verdict (suite:AD-2); no `pyforge.<station>` internals are imported
 to read a constant; `AGENTS.md`'s `bmad:context` block changes only through `bmad-project-context`;
 the library catalog and `llms-full-check` are untouched.
 
@@ -1557,5 +1557,27 @@ So that the skill does not send me to write `MEMORY.md` or misread what the cata
 **When** the skill is rebuilt with `skf-update-skill` from the module copy and exported
 **Then** it describes the hub write path, both flags, the dispatcher alias and the catalog's git-listed, not-ignored scope, against the live `--help` and the source
 **And** scribe's package, live-tree and meta suites pass, and DW-scribe-37-3-1 reads resolved
+**Status:** done
+
+## Epic 39: The sample's remaining scribe findings are fixed (no capability text moves)
+
+Minted 2026-11-28 from the station Dream's entry of the same date on the operator's ruling of 2026-11-28, "accept all 18 and fix them in a single pr", on the EGM sample recorded in `_bmad-output/projects/pyforge-marshal/planning-artifacts/research/egm-audit-2026-11-05.md` § Sample.
+**HARD boundaries:**
+- Each story fixes only the findings it names, each re-verified against the tree. No flag (fixes and chores).
+
+### Story 39.1: Scribe's epics cite the steward AD they mean, and its skill test and description are corrected
+
+As an agent or operator relying on this station's contract,
+I want EGM sample finding(s) S42, S59, S60 fixed,
+So that the text and the code say what is true.
+
+**Type:** chore • **Effort:** S • **Deps:** — • **FR/AD:** no capability text moves; no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `_bmad-output/projects/pyforge-scribe/planning-artifacts/epics.md`, `.claude/skills/pyforge-scribe/**`, `src/shared/packages/pyforge-scribe/tests/**`
+**Spec:** `planning-artifacts/specs/spec-39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-test-and-description-are-corrected.md`
+**Given** Epic 24's boundary cites a bare AD-2 that means steward's `suite:AD-2`, the skill test checks only that a provenance line is in range, and the description reads as telling the persona not to use the skill
+**When** the citation is qualified, the test checks each export name at its line, and the description says the persona consults the skill
+**Then** scribe's suites pass
+**And** each finding is recorded fixed in the story spec with its sample id
 **Status:** done
 
