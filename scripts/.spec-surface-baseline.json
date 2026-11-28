@@ -522,12 +522,12 @@
    "docs/explanation/the-tier-model-and-data-flow.md": "90b5109f1acea060aa75e4cdf18c97462a35e293",
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "c9055f0c5d0f4d2d481f9def1f2aeb3bdd997874",
-   "docs/how-to/ai-engine-operations.md": "876de85fcb1305d8ed0fd09ccf6912a196d2fcae",
+   "docs/how-to/ai-engine-operations.md": "1a7bef86070fbd9a8cf78584b96d82a214e6c9c7",
    "docs/how-to/air-gapped-mirror-setup.md": "fe9649a7ec9b71d200dc99dea05237ff8c42192b",
    "docs/how-to/antigravity-developer-startup.md": "c2ed5b4fd1a9acc9600f49af1ab11ce37867ee3a",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "1beee8bc2369685c2d5b82c4ed7356631a720709",
    "docs/how-to/configure-your-coding-agent.md": "f4a6f123f0162b269898521529faaabd1dcdaf27",
-   "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "87b786e9d7ca41fba3fb8ab8a795b0f95481b029",
+   "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "0264fd20c520d749176f7a82e727bf96b46bc884",
    "docs/how-to/detect-concurrent-agent-activity.md": "51859a70732adb7a5cc7f13112861e7b05434655",
    "docs/how-to/diagnose-with-doctor.md": "9cec11230f8d8819e44abbd612e894a96b69a505",
    "docs/how-to/disaster-recovery.md": "fcf31b06d078b8530daa8b6011d5f05865e2517d",
@@ -535,7 +535,7 @@
    "docs/how-to/feedstock-failure-remediation.md": "9cc25d957bb5f01e023fd375a11ec77fce1e214c",
    "docs/how-to/feedstock-platform-expansion.md": "274cfab707b0cc81b62db04bd7491cc75f0097e4",
    "docs/how-to/github-actions-recipe-ci.md": "9672bea9afdd08addc9a6f9f6c9f7ac809ce82b2",
-   "docs/how-to/host-nebari.md": "98f5a395579860f98338716d5c5e6e02335d0fc2",
+   "docs/how-to/host-nebari.md": "2fada3aa37c6de9e9d7d7b4c40c1aba48a107b63",
    "docs/how-to/launch-a-cost-saving-interactive-session.md": "58b8edebdb2d3488a60d95acec64c0966f89a673",
    "docs/how-to/manage-worktrees-with-bmad.md": "a30ff6f5caf51c81cabde6820a23904b84f9200f",
    "docs/how-to/manticore-studio.md": "d408d51caa66bec638f2a428ce1fbb0caa174cf2",
@@ -552,10 +552,10 @@
    "docs/how-to/recipe-testing-and-builds.md": "d563ca6b8c31d217701ee0051ee72ed01cddd807",
    "docs/how-to/reconcile-spec-surface.md": "d1b9d7ef67b3f52a8eecd2dc7345b1d054be27ae",
    "docs/how-to/record-progress-claims-and-notices-with-herald.md": "c1fc8473d51b63e8de75d669db8762bd5e3a777f",
-   "docs/how-to/refresh-the-estate.md": "73824b56f7ed6631aebc43f9344c99c12d31a8a4",
+   "docs/how-to/refresh-the-estate.md": "e90ac1901fa7623c6338d5d84f933f03f66b4c31",
    "docs/how-to/restore-operations.md": "f315756947ad710e286b9511bb1e0e8a6f82a2b8",
    "docs/how-to/rotate-platform-secrets.md": "9e013655735701447bbb6271fd2f2ea9cb1907a5",
-   "docs/how-to/run-and-read-pr-preflight.md": "1ee28c6019d8f2e11e4a5a0abbb723b72f17f69e",
+   "docs/how-to/run-and-read-pr-preflight.md": "22fb626f57f28dc0993d05e0fa44095f7ddb6d39",
    "docs/how-to/run-and-understand-detectors.md": "04c445bd4e2cf105b18003b63eff0e73adb9f785",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "2d01a1b8d8c495aa3a7c4ebcd6cd405320ff4426",
    "docs/how-to/run-herald-live-backend-locally.md": "c118f1df71a7e3a4a698ccbabab449bb6de50f1d",
@@ -565,15 +565,15 @@
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "0da58cf0e133444e687f5eb61c2be6e828abc30b",
    "docs/how-to/troubleshoot-herald-moments.md": "b191bcd9a8add4360860be823261cfa74c2c98e6",
-   "docs/how-to/troubleshooting-recipe-builds.md": "20781b93073c020e17bba8727750782067f67829",
+   "docs/how-to/troubleshooting-recipe-builds.md": "d896151e349d4b0fbd566cc87f021fe8ab6d6063",
    "docs/how-to/upgrade-bmad-core.md": "85867f96bf62a12b010563b9097b76605d224aec",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "2484207e364bd8541633d411046e236c0a7ae0e3",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "ab3bdeff26ea5e82b0a074910509ec93e4ec7e49",
    "docs/map.yaml": "2b2fc34b27191d5dfdae08489e9fe2abee91dad2",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
-   "docs/tutorials/getting-started.md": "a4ab92d5ae89343b1b6d24f53da4c2a761569192",
+   "docs/tutorials/getting-started.md": "7d7091167fbad82364dab78dbfdaeb4d6d9be1e4",
    "docs/tutorials/local-platform-development.md": "419365ac3d9c1a5245c78c0a5c83119732dca3db",
-   "docs/tutorials/onboard-a-machine.md": "27929cd5c368b6a968e3c5ee8d9ee54345260e16",
+   "docs/tutorials/onboard-a-machine.md": "e1528fb7ca3da8c67f668480822668d8c56d48e1",
    "scripts/chain_currency_sweep_check.py": "876eb907ebd860f0fdef83652f29689b94ab76a6",
    "scripts/deferred_work_check.py": "1e95096d8f1be2aceb37559ee4c5c81049571aae",
    "scripts/deferred_work_intake.py": "5c1904530ae65a883647b3fecd1bf90e6960670c",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "43b1611cbe302f799e9f2aded2f753966c424fcb"
+  "memlog": "79838ab98d521e768933004538e18c4c1a6ddd1a"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -3992,7 +3992,7 @@
    "AGENTS.md": "8d41c8b54c9514839ef3fb67be39880b6885b883",
    "CLAUDE.md": "f18108b3661701ec2abeccae4b0d98a933bc46ff",
    "GEMINI.md": "c4766a51e9cadecf25618732601e4374c27bf1b3",
-   "docs/reference/agent-instruction-notes.md": "3ce93cabdf8ba00bc0d0963609c59bd29140afdb",
+   "docs/reference/agent-instruction-notes.md": "0b2b3c4be3c8ea6ff09f12e2a7d7f62570f21029",
    "scripts/bmad_estate_check.py": "71122d85b48fc0a9b9e6496be5e4f4015430cada",
    "scripts/claude_instruction_mode_check.py": "d4ae0aa121eab7788a72abeef802e8248668b93a",
    "scripts/scribe_graph_freshness_check.py": "b0ce9c33865e93029cb235b84368005f3b5acd1f",
@@ -4062,7 +4062,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "9a7d5d397ab7dcf2dcdd20b4ba53caab955afeb1"
+  "memlog": "427faa8b3cd5a96ee1d874a4b6e3a22b6987ac03"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
