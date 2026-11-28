@@ -8,6 +8,12 @@ story: 38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill
 spec: spec-pyforge-scribe
 surface:
   - .claude/skills/pyforge-scribe/**
+  - .claude/skills/.export-manifest.json
+  - .claude/skills/export-skill-result-latest.json
+  - AGENTS.md
+  - .github/workflows/pyforge-station-tests.yml
+  - _bmad-output/projects/pyforge-scribe/planning-artifacts/marshal-policy.toml
+  - src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill.md
 review_loop_iteration: 0

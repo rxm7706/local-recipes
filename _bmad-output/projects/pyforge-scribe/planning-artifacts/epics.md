@@ -1551,7 +1551,7 @@ So that the skill does not send me to write `MEMORY.md` or misread what the cata
 
 **Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-scribe CAP-1 and CAP-32 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `.claude/skills/pyforge-scribe/**`, the files that pin the skill's versioned path, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md` (DW-scribe-37-3-1)
+**Surface:** `.claude/skills/pyforge-scribe/**`, the files that pin the skill's versioned path (`.github/workflows/pyforge-station-tests.yml`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/marshal-policy.toml`), the SKF block of `AGENTS.md`, `.claude/skills/.export-manifest.json`, `src/shared/packages/pyforge-scribe/src/pyforge/scribe/catalog.py` (its docstring said the catalog reads every skill directory), `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md` (DW-scribe-37-3-1)
 **Spec:** `planning-artifacts/specs/spec-38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill.md`
 **Given** the compiled skill says capture writes an index line on `MEMORY.md`, lists neither `--hub` nor `--description`, never names `pyforge scribe` as the same tree, and says the catalog lists every `.claude/skills/*/SKILL.md`
 **When** the skill is rebuilt with `skf-update-skill` from the module copy and exported
