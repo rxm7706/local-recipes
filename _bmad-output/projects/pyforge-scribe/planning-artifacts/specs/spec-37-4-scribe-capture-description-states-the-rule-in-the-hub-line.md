@@ -2,7 +2,7 @@
 title: '37.4: `scribe capture --description` states the rule in the hub line'
 type: 'fix'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'small'
 story: 37-4-scribe-capture-description-states-the-rule-in-the-hub-line
 spec: spec-pyforge-scribe
@@ -82,3 +82,7 @@ of `--promote` and `--transcripts`.
 - **Minor, render wording.** SPEC.md read "the hub line, and one that is blank" where the memlog read "the hub line; one that is blank". Fixed by the same render; the memlog entry states the final wording.
 - **Minor, synopses.** AGENTS.md, MEMORY.md, the memory README and station-cli-operations.md wrote `--description` unbracketed beside `[--hub]`, reading as required. Fixed: each says the flag is optional to the CLI and to pass it every time.
 - **Minor, status ladder.** The spec read `in-progress` under review. Fixed: `in-review`, then `done` once the fixes are verified.
+
+## Review findings (round 2, 2026-11-28)
+
+- Pass. One gap: `MEMORY.md` said only "always name the rule" and not that the flag is optional; fixed in the same commit that promotes the story.

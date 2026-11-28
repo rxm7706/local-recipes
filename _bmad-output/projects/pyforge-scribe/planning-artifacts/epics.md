@@ -1535,4 +1535,4 @@ So that the hub line states the rule instead of the first 120 characters of my t
 **When** `--description <text>` is given
 **Then** the frontmatter description and the hub line carry exactly that text, whitespace collapsed
 **And** a blank description or one longer than 120 characters exits 2, says why and writes nothing; `--description` is exclusive with `--promote` and `--transcripts`; a capture without it keeps the derived description
-**Status:** in-progress
+**Status:** done
