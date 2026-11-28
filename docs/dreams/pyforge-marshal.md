@@ -14042,6 +14042,21 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   the heal's mechanical set and is unioned exactly as `MEMORY.md` is, base lines first, then main's appended lines,
   then the branch's. **Constraints:** an edit, a removal or a reordering in a hub still escalates; no other path
   joins the set. No flag (a fix). Owner `spec-pyforge-marshal`.
+- **2026-11-28 (the untriaged audit findings are sampled, and the legacy twins reviewed) — Found and ruled:** the
+  operator inbox's item (14) asked whether to sample 60 of the 918 medium and low findings the 2026-11-05 EGM audit left
+  untriaged, and item (12) asked for the row-by-row review of the 27 legacy twin tags that exist only locally before
+  they are pushed through the content gate. **Ruled** (operator, 2026-11-28: "Run the 60 sample"; "Confirm: no gate"
+  for STW-D-F1; "Prepare, I run them" for the outward acts; "as a single pr"). The sample (60 findings, stratified,
+  checked by six Sonnet agents against `479b25f3a6`) accepts 18, rejects 38 and defers 4; after triage one is medium
+  and the rest low, and none of the 14 low findings is accepted, so a full pass over the remaining 858 would buy
+  mostly low-severity wording fixes. The 29 local-only tags carry no secret shape in the commits they would publish;
+  27 are manifest rows, and the other 2 are the legacy lightweight tags whose annotated twins are among the 27.
+  **For marshal:** this entry binds `spec-pyforge-marshal` CAP-302 and CAP-287 (both realized, no text change) and
+  decomposes as Epic 129: Story 129.1 records the sample and its recommendation in
+  `research/egm-audit-2026-11-05.md`; Story 129.2 marks the 27 reviewed rows in the legacy promote manifest, so the
+  operator's `--push-reviewed` run pushes them through the content gate. **Constraints:** no finding is fixed here (the
+  18 accepts wait on the operator's ruling, except the two the scribe skill rebuild carries); no tag is pushed by an
+  agent. No flag (chores). Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 

@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: marshal
-# stories: 812
+# stories: 816
 development_status:
   1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them: done
   1-10-render-the-harness-policy-from-the-canonical-effectivepolicy: done
@@ -149,6 +149,8 @@ development_status:
   126-1-three-open-rows-close-classify-is-total-the-live-path-guard-holds-no-dead-entry-and-cap-305-names-both-guard-parts: done
   127-1-the-tea-generator-links-a-story-to-a-test-file-by-whole-name-parts: done
   128-1-the-landing-heal-unions-appended-team-memory-hub-lines: done
+  129-1-a-sample-of-the-audit-s-untriaged-findings-is-triaged-and-recorded: in-progress
+  129-2-the-27-reviewed-legacy-twins-are-marked-in-the-promote-manifest: in-progress
   13-1-a-baseline-can-be-stamped-for-one-spec: done
   13-2-a-moved-contract-reconciles-only-the-paths-it-names: done
   13-3-the-no-baseline-ungoverned-and-stale-allowlist-findings-are-cleared: done
@@ -640,6 +642,8 @@ development_status:
   epic-127-retrospective: optional
   epic-128: done
   epic-128-retrospective: optional
+  epic-129: in-progress
+  epic-129-retrospective: optional
   epic-13: done
   epic-13-retrospective: optional
   epic-14: done
