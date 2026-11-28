@@ -67,3 +67,8 @@ none.
 ## Spec Change Log
 
 - 2026-11-28: minted and built in one PR on the operator's "Prepare, I run them".
+
+## Review findings (round 1, 2026-11-28)
+
+- AC1 and AC2 held; an independent scan of the 307 commits the tags would publish found no secret shape and no blob over 5 MiB.
+- **Minor, the operator's run.** One `--push-reviewed` run pushes at most 20 tags and rewrites the manifest's `written_at`; the operator inbox now says to run it twice.

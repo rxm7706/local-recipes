@@ -74,3 +74,10 @@ by an agent independent of the rebuild.
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "run skf-update-skill on pyforge-scribe", in one PR with marshal Epic 129.
+
+## Review findings (round 1, 2026-11-28)
+
+- **Major, `--help` kept the false claim.** `cli.py`'s `catalog bmad-estate` docstring, which `--help` prints, still said the catalog reads every `.claude/skills/*/SKILL.md`. Fixed in one line, so no cited line moves.
+- **Major, the skill went stale at its own HEAD.** The first `catalog.py` docstring fix added a line, so 24 provenance entries and about 30 `catalog.py` citations in SKILL.md read one line off. Fixed by rewriting both docstring fixes as one line each: all 52 provenance entries match HEAD again, with no rebuild.
+- **Minor, SKILL.md overstated the hub error.** Only an unknown hub names the hubs that exist; a hub with no `## Entries` names its file. Prose corrected by hand (a prose citation the tool does not pin).
+- **Minor, `provenance-map.json` `generated_at`** carried 2026-11-12 since 0.1.1; set to this run's date.

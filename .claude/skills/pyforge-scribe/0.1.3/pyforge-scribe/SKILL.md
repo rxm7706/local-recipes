@@ -90,8 +90,8 @@ pixi run -e pyforge-guild scribe catalog bmad-estate --check   # exit 1 on drift
 `--promote` or `--transcripts` is set. Writes one file under `.claude/memory/<type>/`
 and appends its index line under `## Entries` in a hub, `.claude/memory/hubs/<name>.md`:
 `--hub <name>` names an existing hub, and without it the line goes to the type's own hub
-(`hubs/feedback.md`, `hubs/project.md` or `hubs/reference.md`). An unknown hub, or one with
-no `## Entries` heading, exits 2 naming the hubs that exist, before any write
+(`hubs/feedback.md`, `hubs/project.md` or `hubs/reference.md`). An unknown hub exits 2 naming the
+hubs that exist, and a hub with no `## Entries` heading exits 2 naming that file, both before any write
 [SRC:src/pyforge/scribe/capture.py:L192-L200]. `.claude/memory/MEMORY.md`, which lists the
 hubs, is never read or written, and a capture never creates a hub
 [SRC:src/pyforge/scribe/capture.py:L3-L10]. `--description` is the rule the hub line states

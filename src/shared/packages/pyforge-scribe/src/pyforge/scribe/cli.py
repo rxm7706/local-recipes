@@ -720,7 +720,7 @@ def catalog_bmad_estate(
 ) -> None:
     """Render (or check) the derived BMAD-estate catalog (Story 24.1, CAP-32).
 
-    Reads the installed manifests, every `.claude/skills/*/SKILL.md`, `bmad-help.csv`,
+    Reads the installed manifests, each git-listed skill's `SKILL.md`, `bmad-help.csv`,
     `suite-members.yaml` joined with steward's adoption register, the `bmad-*` pins in
     `pixi.toml`, the marshal harness range and the release-cadence steps — offline, no
     station internals. Without `--write` or `--check` the rendered catalog is printed.

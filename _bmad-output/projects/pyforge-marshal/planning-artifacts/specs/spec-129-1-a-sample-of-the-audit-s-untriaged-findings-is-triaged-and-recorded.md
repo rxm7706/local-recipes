@@ -62,3 +62,8 @@ none.
 ## Spec Change Log
 
 - 2026-11-28: minted and built in one PR on the operator's "Run the 60 sample".
+
+## Review findings (round 1, 2026-11-28)
+
+- The counts, the interval (Clopper-Pearson 25.1-54.6 % for 18 of 46) and 8 re-checked verdicts held.
+- **Minor, one phrase, two verdicts.** S06 was rejected and S60 accepted for the same skill-frontmatter phrase. Fixed: the research file says S06 is covered by S60's ruling.
