@@ -525,7 +525,7 @@
    "docs/how-to/ai-engine-operations.md": "1a7bef86070fbd9a8cf78584b96d82a214e6c9c7",
    "docs/how-to/air-gapped-mirror-setup.md": "fe9649a7ec9b71d200dc99dea05237ff8c42192b",
    "docs/how-to/antigravity-developer-startup.md": "c2ed5b4fd1a9acc9600f49af1ab11ce37867ee3a",
-   "docs/how-to/bootstrap-a-machine-with-steward.md": "1beee8bc2369685c2d5b82c4ed7356631a720709",
+   "docs/how-to/bootstrap-a-machine-with-steward.md": "524bf5e3a49ed4f70065afdf384bf5ca3dd7b842",
    "docs/how-to/configure-your-coding-agent.md": "f4a6f123f0162b269898521529faaabd1dcdaf27",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "0264fd20c520d749176f7a82e727bf96b46bc884",
    "docs/how-to/detect-concurrent-agent-activity.md": "51859a70732adb7a5cc7f13112861e7b05434655",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "374b440effda9761256457b6e82a75b251e0ddae"
+  "memlog": "bbeeafb53fd263aaff46a07a792cf2cd34dd7ea0"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
