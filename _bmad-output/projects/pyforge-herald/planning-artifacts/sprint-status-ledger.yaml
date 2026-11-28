@@ -178,7 +178,7 @@ development_status:
   63-1-herald-s-site-shell-group-holds-only-its-own-build: done
   64-1-herald-s-site-builds-write-pagefind-s-files-whole-under-load: done
   65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream: done
-  66-1-herald-s-skill-citations-are-checked-at-their-lines: in-progress
+  66-1-herald-s-skill-citations-are-checked-at-their-lines: done
   7-1-design-implement-web-layout-header-tabs-sidebar-responsive: done
   7-2-implement-web-tooltips-inline-help: done
   8-1-implement-progress-data-model-database-schema: done
@@ -314,7 +314,7 @@ development_status:
   epic-64-retrospective: optional
   epic-65: done
   epic-65-retrospective: optional
-  epic-66: in-progress
+  epic-66: done
   epic-66-retrospective: optional
   epic-7: done
   epic-7-retrospective: optional

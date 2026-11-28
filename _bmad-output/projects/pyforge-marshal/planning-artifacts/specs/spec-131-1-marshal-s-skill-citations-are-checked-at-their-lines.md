@@ -2,7 +2,7 @@
 title: "131.1: Marshal's skill citations are checked at their lines"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 131-1-marshal-s-skill-citations-are-checked-at-their-lines
 spec: spec-pyforge-marshal
@@ -14,6 +14,10 @@ surface:
   - AGENTS.md
   - docs/reference/skills-catalog.md
   - docs/reference/bmad-estate-llms-full.md
+  - docs/map.yaml
+  - .github/workflows/pyforge-station-tests.yml
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/marshal-policy.toml
+  - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
   - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-131-1-marshal-s-skill-citations-are-checked-at-their-lines.md
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -34,7 +38,7 @@ citations in the steward skill. Marshal's skill test still checks only that a li
 
 **Approach:** Strengthen marshal's skill test the same way. Where it fails on the live skill, rebuild the skill with
 `skf-update-skill` from the module copy and export it, bumping its version and moving every pin of its versioned path;
-regenerate the skills catalog and the BMAD-estate page.
+regenerate the skills catalog (and the BMAD-estate page, which here came out unchanged: it carries no skill version).
 
 Ledger key: `131-1-marshal-s-skill-citations-are-checked-at-their-lines`. Type / Effort / Deps: chore / M / none.
 
@@ -61,3 +65,7 @@ Ledger key: `131-1-marshal-s-skill-citations-are-checked-at-their-lines`. Type /
 ## Spec Change Log
 
 - 2026-11-28: minted on the operator's "Yes, one PR".
+
+## Review findings (round 1, 2026-11-28)
+
+- Pass. Minors fixed: the surface list now names the files the rebuild touched (`docs/map.yaml`, and for marshal the moved pins in the station-tests workflow, `marshal-policy.toml` and scribe's parity test), and the Approach says the BMAD-estate page came out unchanged.

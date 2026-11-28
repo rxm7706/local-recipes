@@ -3141,7 +3141,7 @@ So that a cited line is the line the skill means.
 **When** it also checks each export name at its `source_line` and each `[AST:…]` anchor on a `def` or `class`, and the skill is rebuilt with `skf-update-skill` where that check finds drift
 **Then** the stricter test passes on the live skill
 **And** the station's suites, scribe's instruction-surface parity test and `bmad-estate-check` pass
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the dossier states the present)
 
