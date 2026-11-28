@@ -535,7 +535,7 @@
    "docs/how-to/feedstock-failure-remediation.md": "9cc25d957bb5f01e023fd375a11ec77fce1e214c",
    "docs/how-to/feedstock-platform-expansion.md": "274cfab707b0cc81b62db04bd7491cc75f0097e4",
    "docs/how-to/github-actions-recipe-ci.md": "9672bea9afdd08addc9a6f9f6c9f7ac809ce82b2",
-   "docs/how-to/host-nebari.md": "e61e603b8027bcacdfb0842a9c302c9b78076e14",
+   "docs/how-to/host-nebari.md": "5cdaa3501dd623ae841f2ed586f41207faeeeca0",
    "docs/how-to/launch-a-cost-saving-interactive-session.md": "58b8edebdb2d3488a60d95acec64c0966f89a673",
    "docs/how-to/manage-worktrees-with-bmad.md": "a30ff6f5caf51c81cabde6820a23904b84f9200f",
    "docs/how-to/manticore-studio.md": "d408d51caa66bec638f2a428ce1fbb0caa174cf2",
@@ -825,7 +825,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "d02cfff67bc9e98f6a0577dcf1c2fc9963519a90"
+  "memlog": "374b440effda9761256457b6e82a75b251e0ddae"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
