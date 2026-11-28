@@ -18,7 +18,8 @@ to `main()` and left out here is not stubbed, so it reads the faked
 `subprocess.run` and degrades to its own "could not check" line in every test:
 doctor Story 45.1 added `ci_pause_drift_findings` that way, and the three
 tests went red until mason Story 31.1 listed it; doctor Story 48.2 did the same
-with `pages_liveness_findings`, listed by herald Story 45.1.
+with `pages_liveness_findings`, listed by herald Story 45.1; doctor Story 74.1
+listed its own `deck_currency_findings` in the same change that added it.
 `test_probes_tuple_names_every_probe_main_calls` (doctor Story 45.3) reads
 `main()`'s calls with `ast`, so the next probe fails that test by name instead.
 It sees only module-level `def`s named `*_findings` / `*_staleness` that
@@ -65,6 +66,7 @@ _PROBES = (
     "dream_chain_gap_findings",
     "ci_pause_drift_findings",
     "pages_liveness_findings",
+    "deck_currency_findings",
     "sibling_dreams_drift_findings",
     "capability_effect_findings",
     "status_body_consistency_findings",
@@ -159,6 +161,10 @@ def test_every_probe_result_reaches_needs_or_watch(mod, monkeypatch, capsys):
         lambda: [_finding("pages-liveness", "live root is 26h behind its inputs")],
     )
     monkeypatch.setattr(
+        mod, "deck_currency_findings",
+        lambda: [_finding("deck-currency-drift", "3 deck currency findings, first pyforge-steward deck.html:4")],
+    )
+    monkeypatch.setattr(
         mod, "sibling_dreams_drift_findings",
         lambda: [_finding("sibling-dreams-drift", "title X differs")],
     )
@@ -185,6 +191,7 @@ def test_every_probe_result_reaches_needs_or_watch(mod, monkeypatch, capsys):
         "dream chain: gap",
         "ci-pause-drift: dashboard.deploy switch drifted",
         "pages-liveness: live root is 26h behind its inputs",
+        "deck-currency-drift: 3 deck currency findings, first pyforge-steward deck.html:4",
         "sibling-dreams-drift: title X differs",
         "capability-effect: CAP-9 has no effect",
         "status-body-consistency: body says done (precision=0.500)",
@@ -236,6 +243,7 @@ def test_every_failing_probe_degrades_to_its_own_watch_line(mod, monkeypatch, ca
         "could not check dream-chain gaps",
         "could not check CI pauses",
         "could not check Pages liveness",
+        "could not check deck currency",
         "could not check sibling-dreams drift",
         "could not check capability-effect",
         "could not check status-body-consistency",
