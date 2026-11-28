@@ -2,7 +2,7 @@
 title: '38.1: The scribe station skill is rebuilt with skf-update-skill'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill
 spec: spec-pyforge-scribe

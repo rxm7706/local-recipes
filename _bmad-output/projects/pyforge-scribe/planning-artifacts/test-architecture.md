@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: a8a4cb9e6bcc0648
+source_fingerprint: 3a8d6a1de0c794f9
 story_count: 74
 test_file_count: 32
 coverage_target_unit: ">=80%"
@@ -24,7 +24,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Test files inventoried:** 32 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a8a4cb9e6bcc0648`
+- **Source fingerprint:** `3a8d6a1de0c794f9`
 
 ## Risk Assessment
 

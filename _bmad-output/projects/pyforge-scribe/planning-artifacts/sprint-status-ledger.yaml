@@ -73,7 +73,7 @@ development_status:
   37-2-the-index-test-holds-the-two-tier-shape: done
   37-3-scribe-capture-files-each-record-s-line-under-a-hub: done
   37-4-scribe-capture-description-states-the-rule-in-the-hub-line: done
-  38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill: in-progress
+  38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill: done
   4-1-register-graphstore-as-cap-18-plugins: done
   5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done
   5-2-first-portal-slice-one-recall-query: done
@@ -150,7 +150,7 @@ development_status:
   epic-36-retrospective: optional
   epic-37: done
   epic-37-retrospective: optional
-  epic-38: in-progress
+  epic-38: done
   epic-38-retrospective: optional
   epic-4: done
   epic-4-retrospective: optional

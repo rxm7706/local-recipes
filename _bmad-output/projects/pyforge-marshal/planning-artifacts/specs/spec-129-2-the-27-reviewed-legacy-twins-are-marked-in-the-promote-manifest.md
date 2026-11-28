@@ -2,7 +2,7 @@
 title: '129.2: The 27 reviewed legacy twins are marked in the promote manifest'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 129-2-the-27-reviewed-legacy-twins-are-marked-in-the-promote-manifest
 spec: spec-pyforge-marshal

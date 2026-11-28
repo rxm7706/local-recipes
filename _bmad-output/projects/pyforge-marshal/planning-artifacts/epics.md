@@ -12061,7 +12061,7 @@ So that I spend on a full pass only if the sample says it pays.
 **When** 60 of them, stratified by station and stage with a fixed seed, are checked against `main` by six Sonnet agents
 **Then** the research file records every sampled finding's verdict, severity after triage and recommendation, the accept rate by reviewer severity, and a recommendation on the remaining 858
 **And** the 18 accepted findings are listed with their fixes for the operator's ruling, and STW-D-F1's confirmation is recorded
-**Status:** in-progress
+**Status:** done
 
 ### Story 129.2: The 27 reviewed legacy twins are marked in the promote manifest
 
@@ -12077,7 +12077,7 @@ So that the content gate pushes only rows someone has checked.
 **When** each tag's unpublished commits are scanned with steward's secret-shape table and the rows are checked against the local tags
 **Then** the 27 rows read `reviewed: true` and nothing else in the manifest moves
 **And** the 2 tags outside the manifest are named as the legacy lightweight tags whose annotated twins are among the 27, so they are not pushed
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

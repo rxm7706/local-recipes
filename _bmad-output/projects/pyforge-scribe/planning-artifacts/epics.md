@@ -1557,5 +1557,5 @@ So that the skill does not send me to write `MEMORY.md` or misread what the cata
 **When** the skill is rebuilt with `skf-update-skill` from the module copy and exported
 **Then** it describes the hub write path, both flags, the dispatcher alias and the catalog's git-listed, not-ignored scope, against the live `--help` and the source
 **And** scribe's package, live-tree and meta suites pass, and DW-scribe-37-3-1 reads resolved
-**Status:** in-progress
+**Status:** done
 

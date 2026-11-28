@@ -2,7 +2,7 @@
 title: "129.1: A sample of the 2026-11-05 audit's untriaged findings is triaged and recorded"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-progress'
+status: 'done'
 difficulty: 'small'
 story: 129-1-a-sample-of-the-audit-s-untriaged-findings-is-triaged-and-recorded
 spec: spec-pyforge-marshal
