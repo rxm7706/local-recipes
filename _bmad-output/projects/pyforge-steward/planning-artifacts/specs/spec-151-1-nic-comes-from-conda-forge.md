@@ -16,6 +16,7 @@ surface:
   - docs/tutorials/onboard-a-machine.md
   - docs/governance/machine-readiness.yaml
   - docs/dreams/pyforge-unifying-strategy.md
+  - docs/how-to/bootstrap-a-machine-with-steward.md
   - docs/how-to/ai-engine-operations.md
   - docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md
   - docs/how-to/refresh-the-estate.md
