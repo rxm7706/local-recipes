@@ -1,37 +1,38 @@
 # yaml-language-server: $schema=https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/conda-forge.json
-# conda-forge.yml — pre-seeds the feedstock
-conda_build_tool: rattler-build
-conda_install_tool: pixi
-bot:
-  automerge: true
-  check_solvable: true
-  inspection: hint-all
+# conda-forge.yml — mirrors the feedstock's root conda-forge.yml
+build_platform:
+ osx_64: osx_arm64
+ win_arm64: win_64
 provider:
-  linux_aarch64: default
-  osx_arm64: default
+ osx_arm64: default
+ linux_aarch64: default
+conda_build:
+ error_overlinking: true
+conda_install_tool: pixi
+conda_build_tool: rattler-build
+conda_forge_output_validation: true
+github:
+ branch_name: main
+ tooling_branch_name: main
+test: native_and_emulated
+bot:
+ automerge: true
+ inspection: update-grayskull
+ check_solvable: true
+ run_deps_from_wheel: true
 
 #### CFE metadata AND comments
 # CFE comments
-#    # Pre-seeds the feedstock (CFE skill default, G83): these keys are INERT in
-#    # a staged-recipes PR (build_all.py reads only conda_build_tool) and are
-#    # forwarded into the feedstock on merge. nebari-infrastructure-core is
-#    # COMPILED (pure Go, CGO_ENABLED=0), so it carries the ARM platform matrix
-#    # (osx-arm64 + linux-aarch64) on top of the universal build-tool + bot block.
-#    # Upstream itself ships linux/darwin/windows on both amd64 and arm64, so
-#    # every leg here has an upstream-supported counterpart.
-#    # THIS IS THE ONLY WAY osx-arm64 GETS BUILT: a staged-recipes PR builds a
-#    # fixed 3-leg matrix (linux_64 / osx_64 / win_64) and has NO arm64 leg at all
-#    # (G82), so osx-arm64 cannot be validated pre-merge -- it is produced by the
-#    # feedstock after merge, from these keys.
-#    # `provider: <arch>: default` is the ENABLE switch (conda-smithy's field
-#    # default is null = leg off). build_platform is deliberately left UNSET so
-#    # both ARM legs run NATIVELY (osx_arm64 on Azure's macOS-15-arm64 image,
-#    # linux_aarch64 on native GHA arm64 runners) and therefore RUN THEIR TESTS.
-#    # An earlier draft pinned build_platform: {osx_arm64: osx_64}, which would
-#    # have cross-compiled on Intel and skipped the test phase
-#    # (CONDA_BUILD_CROSS_COMPILATION=1) -- shipping an arm64 binary that never
-#    # once executed `nic version`. Same shape as conda-forge/osv-scanner.
-#    # No run_deps_from_wheel: this is not a Python package -- it produces no wheel.
-#    # This #### CFE block is local-recipes-only and STRIPPED before push (G62) --
-#    # the pushed file is the trim top comment + keys.
+#    # 2026-11-28: a verbatim mirror of conda-forge/nebari-infrastructure-core-feedstock's
+#    # root conda-forge.yml after feedstock PR #1 ("add platforms"); only the two top
+#    # comment lines and this block are local. It replaces the staged-recipes pre-seed,
+#    # which never reached the feedstock: staged-recipes #34747 shipped recipe.yaml only,
+#    # so G83's forwarding had nothing to forward and the ARM legs came by a feedstock PR.
+#    # provider enables the native osx_arm64 and linux_aarch64 legs; build_platform
+#    # cross-builds osx_64 on osx_arm64 and win_arm64 on win_64 (those two legs skip
+#    # their test phase, G82); test: native_and_emulated runs tests wherever the leg
+#    # executes. run_deps_from_wheel is a no-op for this Go package (no wheel), and
+#    # conda_build.error_overlinking is a no-op under rattler-build (G83); both are the
+#    # feedstock's keys and stay as mirrored.
+#    # This #### CFE block is local-recipes-only and stripped before any push (G62).
 ####

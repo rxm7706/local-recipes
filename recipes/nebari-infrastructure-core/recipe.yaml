@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "0.17.0"
+  version: "0.18.0"
   go_mod: github.com/nebari-dev/nebari-infrastructure-core
   ldflags: "-s -w -X ${{ go_mod }}/internal/cli.version=${{ version }}"
 
@@ -12,23 +12,22 @@ package:
 
 source:
   url: https://github.com/nebari-dev/nebari-infrastructure-core/releases/download/v${{ version }}/nebari-infrastructure-core-${{ version }}-source.tar.gz
-  sha256: 9dc0aac3d17517c1bdd7a08f5708335f7a162a23ba5e43cf4283a3af2331c028
+  sha256: ea8252594591990a508ab210851a5d213648e75e9787dc5115a0d43193e0f50f
 
 build:
-  number: 0
+  number: 1
   script:
-    - if: unix
-      then: |
-        set -ex
-        export CGO_ENABLED=0
-        go build -v -trimpath -ldflags "${{ ldflags }}" -o "${PREFIX}/bin/nic" ./cmd/nic
-        go-licenses save ./cmd/nic --save_path "${SRC_DIR}/library_licenses" --ignore ${{ go_mod }}
-      else: |
-        set CGO_ENABLED=0
-        go build -v -trimpath -ldflags "${{ ldflags }}" -o "%LIBRARY_BIN%\nic.exe" .\cmd\nic
-        if errorlevel 1 exit 1
-        go-licenses save .\cmd\nic --save_path "%SRC_DIR%\library_licenses" --ignore ${{ go_mod }}
-        if errorlevel 1 exit 1
+    env:
+      CGO_ENABLED: "0"
+    content:
+      - if: unix
+        then: |
+          set -ex
+          go build -v -trimpath -ldflags "${{ ldflags }}" -o "${PREFIX}/bin/nic" ./cmd/nic
+          go-licenses save ./cmd/nic --save_path "${SRC_DIR}/library_licenses" --ignore ${{ go_mod }}
+        else: |
+          go build -v -trimpath -ldflags "${{ ldflags }}" -o "%LIBRARY_BIN%\nic.exe" .\cmd\nic || exit 1
+          go-licenses save .\cmd\nic --save_path "%SRC_DIR%\library_licenses" --ignore ${{ go_mod }} || exit 1
 
 requirements:
   build:
@@ -66,6 +65,8 @@ about:
 extra:
   recipe-maintainers:
     - rxm7706
+    - killua156
+    - pb01ka
 
 #### CFE metadata AND comments
 # CFE metadata
@@ -85,90 +86,61 @@ extra:
   cfe-on-conda-forge-feedstock: https://github.com/conda-forge/nebari-infrastructure-core-feedstock
   cfe-forge-recipe-updates-needed: none
   cfe-forge-blocker-list: []
-  cfe-last-checked: 2026-11-28T17:00:00Z
+  cfe-last-checked: 2026-11-28T17:40:00Z
   cfe-generated-by-version: 8.86.4
   cfe-generated-at-datetime: 2026-09-07T00:00:00Z
   cfe-local-build-status: success
-  cfe-local-build-datetime: 2026-10-31T07:59:00Z
+  cfe-local-build-datetime: 2026-11-28T17:41:01Z
   cfe-local-build-platform: linux-64
   cfe-local-build-tool: rattler-build
 ####
 # CFE comments
 # Header:
 #    # Go CLI (binary `nic`), NOT a Python package -- no PyPI distribution
-#    # exists, so none of the PyPI/npm/CRAN generator paths apply. Authored by
-#    # hand from the upstream Makefile + .goreleaser.yml.
-#    # lookup_feedstock 2026-09-07: no conda-forge/nebari-infrastructure-core-feedstock
-#    # (G58 clear). `nebari` and `nebi` ARE on conda-forge; `nic` is free but is
-#    # deliberately NOT used as the conda package name -- it is a 3-letter generic
-#    # token with high collision risk (CFEP-26). The package name mirrors the
-#    # upstream project; the command it installs is `nic`.
-#    # 2026-11-28: conda-forge/nebari-infrastructure-core-feedstock exists (created
-#    # 2026-11-25 from this recipe; maintainers rxm7706, killua156, pb01ka) and
-#    # serves 0.18.0 for linux-64, osx-64 and win-64; the estate pins it from there
-#    # (steward Story 151.1). This directory stays the feedstock's local mirror. It
-#    # trails the feedstock: 0.17.0 here vs 0.18.0, the feedstock's two added
-#    # maintainers (G53), and its build.script env/content shape. Re-mirror with
-#    # refresh-wave --apply --build in the local-recipes env, so the
-#    # cfe-local-build-* record comes from a build (G124).
+#    # exists, so none of the PyPI/npm/CRAN generator paths apply. First authored
+#    # by hand from the upstream Makefile + .goreleaser.yml (2026-09-07).
+#    # The package name mirrors the upstream project; `nic` is deliberately NOT
+#    # the conda name -- a 3-letter generic token with high collision risk
+#    # (CFEP-26). The command it installs is `nic`.
+#    # 2026-11-28: this recipe is a verbatim mirror of
+#    # conda-forge/nebari-infrastructure-core-feedstock's recipe/recipe.yaml at
+#    # 0.18.0 build 1 (feedstock PR #1, "add platforms", merged 2026-11-28), body,
+#    # maintainers and all; only this CFE block is local (G118). The feedstock
+#    # was created 2026-11-25 from staged-recipes #34747 (this recipe at 0.18.0)
+#    # and publishes linux-64, linux-aarch64, osx-64, osx-arm64, win-64 and
+#    # win-arm64. The estate pins it from conda-forge on every platform the
+#    # pyforge-steward feature solves (steward Story 151.1). Refresh it by
+#    # re-mirroring the feedstock, never by editing the body here.
 # source:
-#    # The release-asset source tarball is used in preference to the
-#    # archive/refs/tags GitHub-generated archive: it is an UPLOADED asset
-#    # (byte-stable, so not exposed to the G61 re-gzip sha256 drift that affects
-#    # generated archives), it is covered by upstream's own checksums.txt, and it
-#    # carries a sigstore attestation. 0.17.0's sha256 verified three ways on
-#    # 2026-10-31 -- upstream checksums.txt, the GitHub release-asset digest
-#    # field, and a streamed download -- all report
-#    # 9dc0aac3d17517c1bdd7a08f5708335f7a162a23ba5e43cf4283a3af2331c028
-#    # (0.14.0 was 3090113f1ec93bc4070750788fbb861409277b25122d64adca7add7014bc1c58,
-#    # verified the same way on 2026-09-07).
-#    # NOTE the archive has NO top-level wrapper directory: entries extract flat
-#    # into the work dir, so build paths are ./cmd/nic, not <pkg>-<ver>/cmd/nic.
+#    # The release-asset source tarball is an UPLOADED asset (byte-stable, so
+#    # not exposed to the G61 re-gzip drift of generated archives), covered by
+#    # upstream's checksums.txt, with a sigstore attestation. 0.18.0's sha256
+#    # verified three ways on 2026-11-28 -- checksums.txt, the GitHub
+#    # release-asset digest field and a streamed download -- all report
+#    # ea8252594591990a508ab210851a5d213648e75e9787dc5115a0d43193e0f50f.
+#    # The archive has NO top-level wrapper directory: build paths are ./cmd/nic.
 # build:
 #  script:
-#    # 0.17.0's go.mod declares `go 1.26.10`. conda-forge's go-nocgo 1.26 line
-#    # stops at 1.26.7, so the toolchain has to come from the 1.27 line; the
-#    # unpinned compiler macro resolves to the newest go-nocgo and the
-#    # 2026-10-31 build used 1.27.3. Do not pin go-nocgo to 1.26.*.
-#    # Pure Go: the upstream Makefile and .goreleaser.yml both build with
-#    # CGO_ENABLED=0, so this uses compiler("go-nocgo") and -- per the SKILL.md
-#    # go-nocgo exception -- correctly omits stdlib("c").
-#    # -trimpath and -s -w mirror upstream's own release build flags.
-#    # ldflags injects ONLY version. Upstream also injects commit and date; both
-#    # are deliberately left at their in-source defaults ("none"/"unknown")
-#    # because a build timestamp would make the artifact non-reproducible, and the
-#    # commit is not knowable from a source tarball. The -X target is the
-#    # internal/cli package path, NOT main -- version.go documents that pointing
-#    # it at main.version silently injects nothing.
-#    # GOOS / GOARCH / CGO_ENABLED / GOFLAGS are supplied by the conda
-#    # go-nocgo_<target> package via etc/conda/env_vars.d, so a plain `go build`
-#    # cross-compiles correctly on the linux_aarch64 / osx_arm64 legs with no
-#    # GOOS/GOARCH plumbing in this recipe. That package ALSO patches the default
-#    # GOPATH to $SRC_DIR/gopath (asserted by its own run_test.sh), so this recipe
-#    # deliberately does NOT set GOPATH -- an override would only fight a default
-#    # that is already correct and already inside the build sandbox.
-#    # CGO_ENABLED=0 is re-stated explicitly even though go-nocgo already sets it:
-#    # it mirrors upstream's Makefile/.goreleaser.yml and keeps the pure-Go intent
-#    # from silently changing if the compiler macro is ever swapped for go-cgo.
-#    # The build fetches modules from the network (upstream vendors nothing --
-#    # no vendor/ directory in the tarball). That is fine: conda-forge BUILD jobs
-#    # have network; only the TEST phase is offline. Same shape as the merged
-#    # mailpit and osv-scanner Go recipes.
-#    # Each entry of a script LIST runs in its own shell (G1), so the exports and
-#    # the commands that consume them are kept in ONE multi-line entry per platform.
-#    # --ignore <own module> per G79: go-licenses exits fatal on any package it
-#    # cannot classify, and a project's own packages are a routine false positive;
-#    # the project LICENSE ships separately via about.license_file.
+#    # 0.18.0's go.mod declares `go 1.26.11`; conda-forge's go-nocgo 1.26 line
+#    # stops below that, so the unpinned compiler macro must resolve the 1.27
+#    # line. Do not pin go-nocgo to 1.26.*.
+#    # Pure Go (upstream builds with CGO_ENABLED=0), so compiler("go-nocgo") and,
+#    # per the SKILL.md go-nocgo exception, no stdlib("c"). The feedstock sets
+#    # CGO_ENABLED through script.env, which reaches both platform branches.
+#    # -trimpath and -s -w mirror upstream's release flags. ldflags injects only
+#    # the version, at the internal/cli package path (pointing -X at main.version
+#    # injects nothing); commit and date stay at their in-source defaults so the
+#    # artifact stays reproducible.
+#    # The build fetches Go modules from the network (no vendor/ in the
+#    # tarball); conda-forge build jobs have network, only the test phase is
+#    # offline.
+#    # --ignore <own module> per G79: go-licenses cannot classify the project's
+#    # own packages; its LICENSE ships through about.license_file.
 # requirements:
-#  build:
-#    # No run: requirements. The binary is statically linked (CGO_ENABLED=0).
-#    # NOTE: at runtime nic resolves an OpenTofu binary from NIC_TOFU_PATH or
-#    # PATH and otherwise downloads its own pinned build. conda-forge ships
-#    # opentofu, but it is deliberately NOT declared here: it is optional, and a
-#    # hard dependency would pull a version nic may warn is untested against.
-#    # Revisit if upstream ever pins a range that conda-forge's opentofu satisfies.
+#    # No run requirements: the binary is statically linked. nic resolves an
+#    # OpenTofu binary from NIC_TOFU_PATH or PATH and otherwise downloads its own
+#    # pinned build, so opentofu is deliberately not a dependency.
 # tests:
-#    # nic version is offline-safe: tofu.ResolveExternal only inspects
-#    # NIC_TOFU_PATH/PATH and REPORTS resolution errors rather than failing, so the
-#    # command stays usable as a diagnostic with no tofu present and no network.
+#    # `nic version` is offline-safe: it reports, rather than fails on, a missing
+#    # tofu, so it runs with no network and no tofu present.
 ####
