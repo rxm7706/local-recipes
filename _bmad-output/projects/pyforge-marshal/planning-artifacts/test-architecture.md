@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: e8625fd71d8f41ad
-story_count: 565
+source_fingerprint: ed168a0feb19b7ae
+story_count: 566
 test_file_count: 307
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 565
-- **Epics parsed:** 128
+- **Stories parsed:** 566
+- **Epics parsed:** 129
 - **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e8625fd71d8f41ad`
+- **Source fingerprint:** `ed168a0feb19b7ae`
 
 ## Risk Assessment
 
@@ -149,6 +149,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 128: A landing unions appended team-memory hub lines (spec-pyforge-marshal CAP-283)
 - Epic 129: The untriaged audit findings are sampled, and the legacy twins reviewed (spec-pyforge-marshal CAP-302, CAP-287)
 - Epic 130: The sample's accepted marshal findings are fixed (spec-pyforge-marshal CAP-298)
+- Epic 131: Marshal's skill citations are checked at their lines (no capability text moves)
 
 ### Low-risk epics
 
@@ -1046,6 +1047,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 130.1 | The challenge prompt maps a persona's Blocker, Major and Nit to a severity | none observed |
 | 130.2 | Marshal's skill and glossary say what the challenge and the harness flag do | none observed |
 | 130.3 | The dates rule and the fold rule say what the repository holds | none observed |
+| 131.1 | Marshal's skill citations are checked at their lines | none observed |
 
 ## Quality Gates
 

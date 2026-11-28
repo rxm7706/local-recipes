@@ -136,6 +136,9 @@ def test_compiled_skill_exists_with_provenance():
         assert line >= 1
         text = path.read_text(encoding="utf-8").splitlines()
         assert line <= len(text), f"{src}:{line} out of range"
+        # EGM sample S59: a line in range is not enough; the export must be named on it.
+        name = entry["export_name"]
+        assert name in text[line - 1], f"{src}:{line} does not name {name!r}: {text[line - 1].strip()!r}"
 
     brief = root / ".claude" / "skills" / SKILL_NAME / "skill-brief.yaml"
     assert brief.is_file()
@@ -146,6 +149,31 @@ def test_compiled_skill_exists_with_provenance():
     assert "herald deck pull" in body
     assert "herald deck status" in body
     assert "pyforge herald" in body
+
+
+_AST_ANCHOR = re.compile(r"\[AST:(?P<path>[^\]:]+):L(?P<line>\d+)(?:-L\d+)?\]")
+_DEF_OR_CLASS = re.compile(r"\s*(?:async\s+def|def|class)\s")
+
+
+def test_ast_anchors_land_on_a_def_or_class():
+    """EGM sample S59: every [AST:path:Ln] anchor in SKILL.md names a line that opens a def or class."""
+    root = _repo_root()
+    source_root = root / "src" / "shared" / "packages" / f"pyforge-{STATION}"
+    body = (_skill_package(root) / "SKILL.md").read_text(encoding="utf-8")
+    anchors = list(_AST_ANCHOR.finditer(body))
+    assert anchors, "SKILL.md carries no [AST:...] anchor"
+    off = []
+    for anchor in anchors:
+        rel, line = anchor["path"], int(anchor["line"])
+        path = source_root / rel
+        if not path.is_file():
+            off.append(f"{anchor[0]}: {rel} is not a file under {source_root.relative_to(root)}")
+            continue
+        text = path.read_text(encoding="utf-8").splitlines()
+        if not 1 <= line <= len(text) or not _DEF_OR_CLASS.match(text[line - 1]):
+            found = text[line - 1].strip() if 1 <= line <= len(text) else "<out of range>"
+            off.append(f"{anchor[0]}: {found!r}")
+    assert not off, "AST anchors that do not land on a def or class:\n" + "\n".join(off)
 
 
 def test_skf_validators_pass():

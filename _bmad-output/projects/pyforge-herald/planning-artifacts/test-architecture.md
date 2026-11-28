@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: 50257561bbeecb79
-story_count: 175
+source_fingerprint: 17de7e516989497e
+story_count: 176
 test_file_count: 106
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 175
-- **Epics parsed:** 65
+- **Stories parsed:** 176
+- **Epics parsed:** 66
 - **Test files inventoried:** 106 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `50257561bbeecb79`
+- **Source fingerprint:** `17de7e516989497e`
 
 ## Risk Assessment
 
@@ -86,6 +86,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 63: Herald's site-shell group holds only its own build (spec-pyforge-steward:CAP-175)
 - Epic 64: Herald's site builds write Pagefind's files whole under load (spec-pyforge-steward:CAP-175)
 - Epic 65: Herald's glossary names the audit's vocabulary (no capability text moves)
+- Epic 66: Herald's skill citations are checked at their lines (no capability text moves)
 
 ### Low-risk epics
 
@@ -392,6 +393,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 63.1 | Herald's site-shell group holds only its own build | none observed |
 | 64.1 | Herald's site builds write Pagefind's files whole under load | none observed |
 | 65.1 | Herald's glossary names M3, the design twin, the dev overlay and the token st... | none observed |
+| 66.1 | Herald's skill citations are checked at their lines | none observed |
 
 ## Quality Gates
 
