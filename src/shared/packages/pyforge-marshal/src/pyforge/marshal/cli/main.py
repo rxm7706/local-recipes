@@ -299,6 +299,15 @@ def _build_parser() -> argparse.ArgumentParser:
     return parser
 
 
+def top_level_verbs() -> frozenset[str]:
+    """The top-level marshal subcommand names. This parser is the registry."""
+    parser = _build_parser()
+    for action in parser._actions:
+        if getattr(action, "dest", None) == "command" and action.choices:
+            return frozenset(action.choices)
+    raise RuntimeError("marshal CLI parser has no top-level command choices")
+
+
 def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
     """Story 5.6 (FR-65/AD-50): resolves a ``MarshalContext`` once, before
     dispatch, whenever ``--project`` is present on the invocation --

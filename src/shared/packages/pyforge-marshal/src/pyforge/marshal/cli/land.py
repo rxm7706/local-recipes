@@ -229,7 +229,8 @@ def add_land_subparser(subparsers: argparse._SubParsersAction) -> None:
             "landing rule exactly once, refuses on a red check or an "
             "unacknowledged advisory finding, and otherwise merges the PR "
             "-- retiring its branch and resyncing the feed in the same "
-            "run -- with no human in the sequencing loop."
+            "run -- with no human in the sequencing loop. A rebase merge "
+            "omits the merge subject; a rebase commit carries none of ours."
         ),
     )
     parser.add_argument("slug", help="The BMAD project slug.")
@@ -1099,7 +1100,11 @@ def run_land(
     # this story's own Design Notes for why a single key, not all wave
     # keys) -- never hand-typed, never a separate pre-merge PR-title-edit
     # call.
-    subject = identity.render_merge_subject(wave_keys[0], template, slug)
+    # A rebase commit carries no subject of ours (DW-5-10-3).
+    if merge_strategy == "rebase":
+        subject = None
+    else:
+        subject = identity.render_merge_subject(wave_keys[0], template, slug)
     data["subject"] = subject
 
     merge_intent_id = deploy_run.write(
@@ -1122,7 +1127,7 @@ def run_land(
             ForgeRef(merge_strategy),
             expected_head_sha=ForgeRef(head_sha),
             delete_branch=delete_branch,
-            subject=ForgeRef(subject),
+            subject=None if subject is None else ForgeRef(subject),
         )
     except ForgeCommandError as exc:
         findings.append(

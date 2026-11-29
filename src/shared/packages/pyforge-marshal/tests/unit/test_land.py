@@ -494,6 +494,24 @@ def test_a_malformed_merge_subject_template_lands_with_the_default_subject(tmp_p
     assert forge.merge_calls[0][-1] == expected_subject
 
 
+def test_a_rebase_merge_omits_the_subject(tmp_path, capsys, monkeypatch):
+    policy_path = _write_project_policy(tmp_path, 'landing_merge_strategy = "rebase"\n' + _rule_policy())
+    _patch_repo(monkeypatch, tmp_path, policy_path=policy_path)
+    vcs = _FakeVcs(
+        existing_branches=frozenset({"loop/acme"}),
+        wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+        changed_paths=("pixi.toml",),
+    )
+    forge = _FakeForge(existing=None, check_status_map={"environment-yaml-sync": "success"})
+
+    land_module.run_land(_args(), vcs=vcs, fs=LocalFs(), forge=forge)
+
+    payload = _payload(capsys)
+    assert payload["data"]["subject"] is None
+    assert forge.merge_calls[0][2] == "rebase"
+    assert forge.merge_calls[0][-1] is None
+
+
 def test_render_text_land_reports_subject_line_on_a_full_merge(tmp_path, capsys, monkeypatch):
     """Story 5.10: `_render_text_land` gains one `subject: ...` line, gated
     on `"subject" in data`, mirroring `cli/deploy.py::_render_text_land_

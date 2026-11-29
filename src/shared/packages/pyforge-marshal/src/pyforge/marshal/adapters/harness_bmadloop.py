@@ -845,14 +845,19 @@ def write_policy_toml(
     ``render_policy_toml``'s own attempt-count floor.
 
     ``adapter`` (Story 6.5, FR-44) passes straight through to
-    ``render_policy_toml``.
+    ``render_policy_toml``. A serialization failure (``TOMLKitError``,
+    ``TypeError``, ``ValueError``) is the same ``HarnessPolicyWriteError``
+    as an ``OSError`` on the write.
     """
-    text = render_policy_toml(
-        effective,
-        difficulty=difficulty,
-        adapter=adapter,
-        tier_resolution=tier_resolution,
-    )
+    try:
+        text = render_policy_toml(
+            effective,
+            difficulty=difficulty,
+            adapter=adapter,
+            tier_resolution=tier_resolution,
+        )
+    except (tomlkit.exceptions.TOMLKitError, TypeError, ValueError) as exc:
+        raise HarnessPolicyWriteError(f"could not render policy.toml: {exc}") from exc
     path = _atomic_write_policy_text(text, loop_home)
     _write_model_cost_catalog_sidecar(effective, loop_home)
     if effective.context.value:
@@ -1105,8 +1110,14 @@ def write_policy_document(doc: tomlkit.TOMLDocument, loop_home: Path) -> Path:
     responsible for reading the SAME file this writes back to, never
     composing a divergent view of it (see that story's own spec Design
     Notes for why a resume's own floor-raise reads and rewrites the SAME
-    on-disk file rather than re-composing from ``EffectivePolicy``)."""
-    text = tomlkit.dumps(doc)
+    on-disk file rather than re-composing from ``EffectivePolicy``).
+
+    A serialization failure is ``HarnessPolicyWriteError``, the same type an
+    ``OSError`` on the write already raises."""
+    try:
+        text = tomlkit.dumps(doc)
+    except (tomlkit.exceptions.TOMLKitError, TypeError, ValueError) as exc:
+        raise HarnessPolicyWriteError(f"could not serialize policy.toml: {exc}") from exc
     return _atomic_write_policy_text(text, loop_home)
 
 

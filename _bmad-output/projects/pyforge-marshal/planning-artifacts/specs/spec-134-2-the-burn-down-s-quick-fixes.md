@@ -114,3 +114,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: a negative clock advance is refused, and creating a mock worktree clears a prior delete. A shared push id stays out because nothing reads it. The rest stay open.
 - 2026-11-29: the cutover ledger reads HEAD through pyforge.core.process. The rest stay open.
 - 2026-11-29: the four _Unevaluable classes subclass PyforgeError and leave the shrink pin. The rest stay open.
+- 2026-11-29: a policy serialization failure raises HarnessPolicyWriteError, a rebase merge omits the subject, and top_level_verbs is the parser registry. The rest stay open.
