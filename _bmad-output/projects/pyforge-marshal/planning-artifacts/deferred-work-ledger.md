@@ -1258,7 +1258,8 @@ resolution: 2026-11-29 — fixed: an interrupt during restore names the paths al
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-10-3-the-apply-runner-transactional-guarded.md`
   summary: `fingerprint_drift(plan, repo_root)` reads and hashes `repo_root / action.target_path` with no containment check of its own, and `Path(repo) / "/abs/path"` discards `repo` entirely -- so a hand-edited `plan.json` handed straight to the verifier reads any host file the process can open and reports its absolute path back in a drift string. `run_apply` happens to pre-screen every target before calling it, but that guard is the CALLER's, so any second caller inherits an unguarded read.
   evidence: Raised by this story's second review pass (Blind Hunter) and verified by execution: `fingerprint_drift` called directly with `target_path="/tmp/.../secret.txt"` read that file and returned a drift tuple naming the absolute path. Not fixed here: the story's Design Notes explicitly ACCEPT this direction as fail-closed for `run_apply`'s own use ("an entry whose path escapes `repo_root` ... may find a real file there and report drift ... refuses rather than proceeds"), and the containment check was deliberately placed in `run_apply` where a `PreconditionFailure` can be raised and surfaced. The residual risk is a FUTURE second caller, and Story 10.4's own `Surface:` line names `seed/apply/run.py` while also owning the precondition ladder -- so the natural fix (hoist containment into `fingerprint_drift`, or expose a shared `_resolve_within_repo`-style helper from `detect/inventory.py` that both call) lands with the story that adds the second caller, not before it.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: fingerprint drift reports an escaping path and does not read it (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — seed/plan/build.py:198 `target = repo_root / entry_path` in _read_text_or_blank_verbose has no containment check; an absolute entry_path discards repo_root entirely (Path.__truediv__ semantics, confirmed live: `Path('/repo') / '/etc/passwd'` == `/etc/passwd`). Line 827 then echoes the raw absolute target_path back into the drift message. run_apply pre-screens every target before calling this function today, so the shipped CLI path is not currently exploitable; the gap is in the shared primitive itself for a future second caller. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-10-3-8` there) during the pre-shutdown deferred-work audit.
@@ -1268,7 +1269,6 @@ resolution: 2026-11-29 — fixed: an interrupt during restore names the paths al
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-10-3-the-apply-runner-transactional-guarded.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `seed/apply/run.py::fingerprint_drift` still has no containment check of its own (grep `_resolve_within_repo`/`relative_to` in the function empty).
-
 ### DW-10-3-9: `build_plan` emits Actions whose `target_path` escapes `repo_root`, so one bad manifest entry makes `run_apply` refuse the entire plan with no reachable remedy
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-10-3-the-apply-runner-transactional-guarded.md`
   summary: `detect/inventory.py::_resolve_within_repo` returns `None` for a manifest entry whose `path` is absolute, traverses upward, or is an in-repo symlink pointing outside, and `_classify_entry` treats `None` as `ABSENT` -- so `build_plan` emits an ordinary `Action` still carrying the raw escaping path. `run_apply` must then refuse the WHOLE plan (`escaping-target`, exit 3), because the containment check is plan-wide and correctly runs before any write. A single malformed model-manifest entry therefore blocks apply for every artifact in the repo, and re-planning reproduces the identical plan.
@@ -4581,14 +4581,14 @@ resolution: 2026-11-29 — fixed: the text gate report lists the spec binding. (
   summary: The optional "pushed to origin/main" reachability route (`cli/deploy.py::_scan_promotions`, `VcsPort.commit_subjects(root, "origin/main")`) swallows `VcsCommandError` silently and falls back to the required local-`main`-only check -- a softer, lower-severity version of the SAME fail-open shape the P1 fix (this pass) closed for the required route: an operator with a genuinely broken/misconfigured `origin` remote never sees that the push route was skipped, only that durability was determined via `main` alone.
   evidence: Code review pass on Story 4.2 (Blind Hunter + Edge Case Hunter, parallel, D1). Confirmed by code inspection: `_scan_promotions`'s `try: origin_subjects = vcs.commit_subjects(root, _PUSH_REF) except VcsCommandError: origin_subjects = ()` carries no `Finding`, per AD-29's own F-14 amendment ("durability must not require the network" -- a missing/unfetched `origin` is the ORDINARY case, not an error). Lower severity than P1: the REQUIRED local-`main` route still runs and still gates teardown, so no destructive action can proceed on an unevaluated safety check via this path alone -- it only means the push route's own contribution to the durability answer is silently absent. Not fixed in this pass (P1's scope was the required route specifically); a real fix would need a way to distinguish "no origin configured" (the ordinary, correctly-silent case) from "origin configured but genuinely unreachable" (arguably worth a WARN), which needs a `VcsPort` primitive this codebase does not have today.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a configured origin that cannot be read notes that the push route was skipped (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `cli/deploy.py:743-746` and `:3333-3336`: `try: origin_subjects = vcs.commit_subjects(root, _PUSH_REF) except VcsCommandError: origin_subjects = ()` -- still no `Finding` raised on this path in either call site, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-2-teardown-reachability-and-spec-recovery-assistance.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/deploy.py:715-716,3389-3390` still `except VcsCommandError: origin_subjects = ()` with no finding.
-
 ### DW-FU-4-2-2: `deploy recover-spec`'s epics-derived fallback checks whether its target file already exists (`fs.exists(dest)`), and only then writes it -- a check-then-act race, not an atomic exclusive create. Two concurrent `recover-spec` invocations for the same slug/key could both pass the existence check before either writes, and the second write would silently overwrite the first's content, violating the command's own "never overwrite an existing file" guarantee.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-2-teardown-reachability-and-spec-recovery-assistance.md`
@@ -5018,14 +5018,14 @@ resolution: 2026-11-29 — fixed: the context docstring names status and check o
   summary: `_resolve_context`'s own `policy_core.compose(...)` call discards its own `_findings` return value entirely, unlike every other call site of `compose()` in this codebase, which appends those findings to its own reported findings. For `marshal status --project X`/`marshal check --project X`, this is currently low-impact since both handlers ALSO independently compose their own policy (redundant I/O, not a correctness gap -- the handler's own composition still reports its own findings), but the duplication itself is wasted work with no consumer.
   evidence: Adversarial review pass on Story 5.6 (Edge Case Hunter, finding #1, folded into the same P1 patch as the traversal/PermissionError fix). Not fixed further in this pass: threading `_resolve_context`'s own findings back into `main()`'s shared dispatch return path would require a larger change to the dispatch mechanism itself (currently just relays a handler's own int exit code, with no findings-accumulation concept at that layer) -- a bigger, separately-risked change than this story's own scope, especially given the resolved policy isn't yet consumed by any handler beyond a discarded local variable.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: compose findings ride on MarshalContext instead of being discarded (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/main.py:321`: `effective, _findings = policy_core.compose(project_slug=slug, project=project_data, flags={})` still discards `_findings` via the underscore-prefixed name, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-6-marshal-check-the-detector-registry-through-the-front-door.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/main.py:320` `effective, _findings = policy_core.compose(` still discards the findings.
-
 ### DW-FU-4-11: `core/status.py::FleetHomeFacts.supervisor_alive` (and therefore the new `is_run_live` predicate `marshal land`'s branch-retirement refusal now gates on) is keyed on the supervisor SIDECAR's pid, never on `launch_pid` (the actual detached bmad-loop harness process) -- if the sidecar has crashed or has not yet journaled its own attach entry while the harness process itself is still alive and actively using the branch, `is_run_live` reports "not live" and the branch is deleted out from under a still-running harness, the exact class of incident this story exists to prevent.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-11-marshal-land-refuses-while-a-run-is-in-flight.md`
@@ -6223,13 +6223,13 @@ resolution: 2026-11-29 — fixed: the wire-store ignore paths come from the pack
   origin: spec-deferred 8d8f251e290d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: an output layer on a non-claude adapter is an info finding (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py:68,101,175 -- `CAVEMAN_SKILL_RELPATH = ".claude/skills/caveman/SKILL.md"` is a bare module constant with no adapter parameter or branch. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: .claude/skills/caveman/SKILL.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `seed/model/kit.py` still has no adapter awareness for the Claude-only skill path.
-
 ### DW-FU-28-14: compute_effective_surface's literal-string-set intersection silently defeats the auto-derived glob-form default whenever a story's own spec declares a `surface:` field with literal file paths.
 
 - source_spec: `planning-artifacts/specs/spec-28-14-auto-derived-effective-surface-no-manual-per-story-widening.md`
@@ -7525,9 +7525,9 @@ resolution: 2026-11-29 — fixed: the supervisor log path is documented as launc
   origin: spec-deferred c4f1cb5a30a5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the inert stuck-land disjunct and its tick counter are gone (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — dispatch_supervisor/__main__.py:1596-1614 and :1682-1697: the first disjunct (verified and not merged and not landing-journaled) is a superset of should_retry_stuck_land's conditions (core/dispatch_supervisor_state.py:13-26), and the counter is reset after every land attempt (:1635, :1717), so the predicate never adds a True. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
-
 ### DW-FU-53-3-7: `FakeFs.read_text` falls through to the real checkout on an overlay miss, so a unit result can depend on the state of the working tree rather than on the fixture alone.
 
 - source_spec: `planning-artifacts/specs/spec-53-3-the-supervisor-entrypoint-reaches-the-floor.md`
@@ -9248,8 +9248,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred b2fb78fc98c1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-15 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a verification head is recorded only when the before and after reads match and the tree is clean (deferral burn-down, Story 134.2)
 ### DW-marshal-105-1: Marshal PRD FR-144..FR-147 (section 16.5, detector self-verification) have no realizing capability: they keep the fold's counted arrows CAP-102..CAP-105 until the operator picks their source.
 
 - source_spec: `planning-artifacts/specs/spec-105-1-every-marshal-prd-fr-arrow-names-the-spec-capability-that-realizes-it.md`

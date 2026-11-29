@@ -26,6 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from .model import Finding
 from .policy import EffectivePolicy
 
 # Story 15.1 (FR-133): every fleet home is a worktree checked out on
@@ -61,3 +62,4 @@ class MarshalContext:
     loop_home: Path | None
     policy: EffectivePolicy
     story: str | None
+    findings: tuple[Finding, ...] = ()

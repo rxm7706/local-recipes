@@ -64,7 +64,6 @@ from ..core.dispatch_supervisor_finalize import (
 )
 from ..core.dispatch_supervisor_state import (
     landing_journal_indicates_complete,
-    should_retry_stuck_land,
     supervisor_should_exit,
 )
 from ..core.dispatch_survival import (
@@ -130,6 +129,7 @@ from ..dispatch_verify import (
     run_dispatch_spec_frontmatter_before_verify,
     terminate_process_group,
     verification_head_sha,
+    verification_head_unchanged,
     verify_fix_loop_enabled,
     wait_for_process,
 )
@@ -2667,6 +2667,7 @@ def _run_and_journal_verification(
 
         progress_thread = threading.Thread(target=_verification_progress, daemon=True)
         progress_thread.start()
+    head_before = verification_head_sha(vcs, worktree)
     try:
         envelope = evaluate_dispatch_verification(
             project_slug=slug,
@@ -2695,7 +2696,7 @@ def _run_and_journal_verification(
         ts=_format_entry_ts(_now_utc()),
         # Story 102.1 (CAP-161): the head this verdict judged (None on a dirty tree), so a later re-landing can tell
         # whether the verdict still describes the branch.
-        head_sha=verification_head_sha(vcs, worktree),
+        head_sha=verification_head_unchanged(vcs, worktree, head_before),
     )
     intent_entry = built.intent_entry
     outcome_entry = built.outcome_entry
@@ -2831,7 +2832,6 @@ def run_dispatch_supervisor(
         pass
 
     tick_count = 0
-    stuck_land_ticks = 0
     last_session_log_snapshot: str | None = None
     last_session_activity_monotonic = time.monotonic()
     # Story 51.4 (CAP-252): the worktree-relative path of the story's own
@@ -2990,26 +2990,10 @@ def run_dispatch_supervisor(
                 # A refused session with git progress is already FAILED from
                 # resolve_terminal_session_verdict, so this LIVE branch never
                 # sees it (DW-FU-53-3-2).
-                if (
+                if verdict == DispatchSessionVerdict.LIVE and (
                     v_outcome == DispatchVerificationVerdict.VERIFIED.value
                     and not git_facts.story_merged_on_main
                     and not _landing_already_journaled(folded, run_id)
-                ):
-                    stuck_land_ticks += 1
-                else:
-                    stuck_land_ticks = 0
-                if verdict == DispatchSessionVerdict.LIVE and (
-                    (
-                        v_outcome == DispatchVerificationVerdict.VERIFIED.value
-                        and not git_facts.story_merged_on_main
-                        and not _landing_already_journaled(folded, run_id)
-                    )
-                    or should_retry_stuck_land(
-                        verification_verdict=v_outcome,
-                        story_merged_on_main=git_facts.story_merged_on_main,
-                        landing_journaled=_landing_already_journaled(folded, run_id),
-                        stuck_land_ticks=stuck_land_ticks,
-                    )
                 ):
                     counter = _land_or_journal_block(
                         fs=fs,
@@ -3037,7 +3021,6 @@ def run_dispatch_supervisor(
                     text = fs.read_text(journal_path)
                     if text is not None:
                         folded = _fold_dispatch_journal(fs, run_dir, text)
-                    stuck_land_ticks = 0
                     try:
                         git_facts = gather_dispatch_git_facts(
                             vcs,
@@ -3081,17 +3064,6 @@ def run_dispatch_supervisor(
             and not git_facts.story_merged_on_main
             and not landing_journaled
         ):
-            stuck_land_ticks += 1
-        if (
-            v_outcome == DispatchVerificationVerdict.VERIFIED.value
-            and not git_facts.story_merged_on_main
-            and not landing_journaled
-        ) or should_retry_stuck_land(
-            verification_verdict=v_outcome,
-            story_merged_on_main=git_facts.story_merged_on_main,
-            landing_journaled=landing_journaled,
-            stuck_land_ticks=stuck_land_ticks,
-        ):
             counter = _land_or_journal_block(
                 fs=fs,
                 vcs=vcs,
@@ -3118,7 +3090,6 @@ def run_dispatch_supervisor(
             text = fs.read_text(journal_path)
             if text is not None:
                 folded = _fold_dispatch_journal(fs, run_dir, text)
-            stuck_land_ticks = 0
             try:
                 git_facts = gather_dispatch_git_facts(
                     vcs,

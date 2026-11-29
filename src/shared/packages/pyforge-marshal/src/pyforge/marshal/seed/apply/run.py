@@ -102,11 +102,8 @@ staging-directory cleanup despite `engine/copier.py`'s docstring assigning
 both to "Story 10.3's apply runner" -- `MaterializeResult` exposes only
 absolute `staged_paths`, never the staging root, so neither is implementable
 against the shipped API (filed as deferred work, routed to whoever wires
-materialization); and no removal of the empty parent directories
-`atomic_write_bytes` may have created -- `fs` ships no directory-removal
-primitive and P-01 forbids reaching around it, so rollback restores file
-CONTENT and an empty directory may survive (a stated bound, also filed as
-deferred work).
+materialization); and, after the file restore, removal of ancestors that did not exist
+at snapshot time and are empty again, through ``fs.remove_empty_directory``.
 
 Imports `fs` as the MODULE (`from .. import fs`), never its individual
 functions -- `regions/apply.py`'s established idiom, so a test can
@@ -384,6 +381,7 @@ def run_apply(
         )
 
     snapshots: list[tuple[Path, bytes | None]] = []
+    missing_ancestors: list[Path] = []
     # Accumulated inside the loop, never recomputed from `plan.actions` on
     # the way out (review finding): a result derived from the INPUT cannot
     # be evidence of anything about the EXECUTION, and this tuple is exactly
@@ -393,11 +391,23 @@ def run_apply(
     try:
         for action in plan.actions:
             target = repo_root / action.target_path
+            parent = target.parent
+            while parent != repo_root and repo_root in parent.parents:
+                if parent.exists():
+                    break
+                if parent not in missing_ancestors:
+                    missing_ancestors.append(parent)
+                parent = parent.parent
             snapshots.append((target, target.read_bytes() if target.is_file() else None))
             commit(action)
             applied.append(action.artifact_id)
     except BaseException as original:
         unrestorable = _restore(snapshots, repo_root=repo_root, never_write=never_write)
+        for ancestor in reversed(missing_ancestors):
+            try:
+                fs.remove_empty_directory(ancestor, repo_root=repo_root, never_write=never_write)
+            except OSError:
+                unrestorable = (*unrestorable, f"{ancestor}: empty ancestor could not be removed")
         if unrestorable:
             raise InternalError(
                 f"apply failed with {original!r} and its rollback could not fully undo"

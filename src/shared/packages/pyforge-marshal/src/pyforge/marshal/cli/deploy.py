@@ -810,8 +810,9 @@ def _scan_promotions(
     # available" case, per the story's own I/O matrix.
     try:
         origin_subjects = vcs.commit_subjects(root, _PUSH_REF)
-    except VcsCommandError:
+    except VcsCommandError as exc:
         origin_subjects = ()
+        _note_push_route_skipped(vcs, root, findings, exc)
 
     # Merge route: REQUIRED. Its failure means Marshal cannot honestly
     # determine ANY story's durability this run -- a hard, run-wide
@@ -1666,6 +1667,19 @@ def _journal_manual_landing(
 # possibly-crashed invocation of the SAME action left behind, and (2) a
 # fresh intent/outcome pair around the action this run itself performs.
 # ---------------------------------------------------------------------------
+
+
+def _note_push_route_skipped(vcs: object, root: Path, findings: list[Finding], exc: VcsCommandError) -> None:
+    """INFO when a configured origin could not be read. A missing origin stays silent (AD-29 F-14)."""
+    has_remote = getattr(vcs, "has_remote", None)
+    if callable(has_remote) and has_remote(root, "origin"):
+        findings.append(
+            Finding(
+                code="MRS-DEPLOY-029",
+                severity=Severity.INFO,
+                message=f"push route skipped: {exc}",
+            )
+        )
 
 
 def _deploy_writer_id(action: str) -> str:
@@ -2935,6 +2949,27 @@ def run_batch_pr(
     # Hygiene preflight, BEFORE any PR write (the story's own Always
     # bullet): a blocking finding exits non-zero with no create/update
     # attempted at all.
+    probe = getattr(vcs, "remote_branch_exists", None)
+    if callable(probe):
+        try:
+            pushed = probe(git_repo_root, head_branch)
+        except VcsCommandError as exc:
+            findings.append(
+                Finding(
+                    code="MRS-DEPLOY-030",
+                    severity=Severity.WARN,
+                    message=f"branch not pushed: {exc}",
+                )
+            )
+        else:
+            if not pushed:
+                findings.append(
+                    Finding(
+                        code="MRS-DEPLOY-030",
+                        severity=Severity.WARN,
+                        message=f"branch not pushed: {head_branch!r} is not on the forge remote",
+                    )
+                )
     hygiene_report, blocking_findings, fired_labels = _evaluate_hygiene(
         landing_rules, changed_paths, forge, repo_ref, head_sha
     )
@@ -3468,8 +3503,9 @@ def reconcile_feed(
     # origin/main is the ordinary "no push route available" case.
     try:
         origin_subjects = vcs.commit_subjects(root, _PUSH_REF)
-    except VcsCommandError:
+    except VcsCommandError as exc:
         origin_subjects = ()
+        _note_push_route_skipped(vcs, root, findings, exc)
     # Merge route: REQUIRED, same as `_scan_promotions` -- its failure means
     # Marshal cannot honestly determine ANY story's durability this run.
     try:

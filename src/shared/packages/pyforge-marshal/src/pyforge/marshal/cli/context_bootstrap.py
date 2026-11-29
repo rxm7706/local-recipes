@@ -191,6 +191,12 @@ def run_context_bootstrap(
         else:
             findings.append(substrate.unevaluable_finding(member, fetch_reason=fetch_reason, rebuild_reason=failure))
 
+    recorded = source.get("source_commit")
+    if isinstance(recorded, str) and recorded not in ("", "unknown"):
+        head = _source_commit(root, runner)
+        if head not in ("", "unknown") and head != recorded:
+            findings.append(substrate.stale_source_finding(recorded=recorded, head=head))
+
     data: dict[str, object] = {
         "root": str(root),
         "source": source,

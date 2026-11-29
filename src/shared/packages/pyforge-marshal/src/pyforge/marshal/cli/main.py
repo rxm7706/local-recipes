@@ -350,10 +350,16 @@ def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
             except config_cli.PolicyIOError:
                 project_data = {}
 
-    effective, _findings = policy_core.compose(project_slug=slug, project=project_data, flags={})
+    effective, findings = policy_core.compose(project_slug=slug, project=project_data, flags={})
     loop_home = init_cli._home_path(slug) if policy_core.is_valid_project_slug(slug) else None
     story = getattr(args, "story", None)
-    return MarshalContext(slug=slug, loop_home=loop_home, policy=effective, story=story)
+    return MarshalContext(
+        slug=slug,
+        loop_home=loop_home,
+        policy=effective,
+        story=story,
+        findings=tuple(findings),
+    )
 
 
 def main(argv: list[str] | None = None) -> int:

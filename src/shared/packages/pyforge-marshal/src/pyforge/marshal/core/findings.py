@@ -1672,6 +1672,10 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 83.20: an orphan Tier-3 spec (no ledger row for its full key,
         # or a tracked twin under another key) is never promoted -- WARN.
         "MRS-DEPLOY-028",
+        # Deferral burn-down: 029 INFO when a configured origin cannot be read;
+        # 030 WARN when the head branch is not on the forge remote.
+        "MRS-DEPLOY-029",
+        "MRS-DEPLOY-030",
         "MRS-SPIN-016",
         # Story 15.1 (fleet homes refresh, FR-133..FR-135, AD-21):
         # MRS-REFRESH-001 enumerate/fetch/repo-root failure (ERROR);
@@ -2173,6 +2177,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # an enabled derived-context/planning-graph layer whose `scribe`
         # binary does not resolve on PATH); never blocks.
         "MRS-CTX-009",
+        # Deferral burn-down: bootstrap reports a pack source_commit that is not HEAD. INFO, never blocks.
+        "MRS-CTX-010",
         # Story 28.9 (planning-graph retrieval, CAP-6/CAP-13):
         # `marshal context retrieve`'s degradation code -- WARN, never
         # blocking; falls back to Story 28.8's epic-context file.

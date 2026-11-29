@@ -4680,3 +4680,20 @@ def test_an_unreadable_specs_dir_reads_as_no_tracked_specs():
 def test_two_spellings_of_one_dot_key_both_advance():
     indexed = {"1.2": ["1.2", "1-2"]}
     assert deploy_module.raw_spellings_to_advance(indexed, {"1.2"}) == frozenset({"1.2", "1-2"})
+
+
+def test_a_configured_origin_that_cannot_be_read_notes_the_skipped_push_route():
+    class _Origin:
+        def has_remote(self, root, name):
+            return name == "origin"
+
+    findings = []
+    deploy_module._note_push_route_skipped(_Origin(), Path("."), findings, deploy_module.VcsCommandError("boom"))
+    assert findings[0].code == "MRS-DEPLOY-029"
+    assert findings[0].message.startswith("push route skipped:")
+
+
+def test_a_missing_origin_stays_silent():
+    findings = []
+    deploy_module._note_push_route_skipped(object(), Path("."), findings, deploy_module.VcsCommandError("boom"))
+    assert findings == []

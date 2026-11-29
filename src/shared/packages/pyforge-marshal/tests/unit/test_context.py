@@ -102,6 +102,7 @@ def test_resolve_context_malformed_slug_omits_loop_home(tmp_path, monkeypatch):
 
     assert context is not None
     assert context.loop_home is None
+    assert any(finding.code == "MRS-POLICY-006" for finding in context.findings)
 
 
 def test_resolve_context_traversal_slug_never_reads_outside_the_project_tree(tmp_path, monkeypatch):

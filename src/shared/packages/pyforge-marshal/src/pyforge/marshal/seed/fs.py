@@ -526,6 +526,16 @@ def ensure_directory(path: Path, *, repo_root: Path, never_write: NeverWrite) ->
     path.mkdir(parents=True, exist_ok=True)
 
 
+def remove_empty_directory(path: Path, *, repo_root: Path, never_write: NeverWrite) -> None:
+    """Remove ``path`` when it is an empty directory, after the never-write guard clears.
+
+    A non-directory or a directory that still holds an entry is left in place. ``OSError``
+    from ``rmdir`` propagates."""
+    _guard(path, repo_root=repo_root, never_write=never_write)
+    if path.is_dir() and not any(path.iterdir()):
+        path.rmdir()
+
+
 def remove_directory_tree(path: Path, *, repo_root: Path, never_write: NeverWrite) -> None:
     """Remove ``path`` and everything beneath it, after the never-write guard clears.
 

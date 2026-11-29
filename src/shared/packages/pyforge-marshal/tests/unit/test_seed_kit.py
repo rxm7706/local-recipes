@@ -326,6 +326,13 @@ def test_layers_off_produce_three_checks_and_zero_findings(home):
     assert kit_findings(checks) == ()
 
 
+def test_an_output_layer_on_a_non_claude_adapter_is_an_info_finding(home):
+    checks = kit_checks(home, _layers(output=True), adapter="cursor")
+    note = next(check for check in checks if check.item_id == "output-adapter")
+    assert "not claude" in note.detail
+    assert any(finding.severity is Severity.INFO for finding in kit_findings(checks))
+
+
 def test_layers_off_never_touch_the_filesystem(home):
     """An off layer must not even probe -- a probe that ran would be an
     instrument call for a layer nobody enabled."""

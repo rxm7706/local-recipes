@@ -174,6 +174,7 @@ from ..dispatch_verify import (
     run_dispatch_ruff_format_before_verify,
     run_dispatch_spec_frontmatter_before_verify,
     verification_head_sha,
+    verification_head_unchanged,
     verify_gate_set,
 )
 from ..ports.build_harness import BuildHarnessPort
@@ -1296,6 +1297,7 @@ def _verification_verdict_for_cap4(
             head_sha=reuse.current_head,
             reuse=reuse,
         )
+    head_before = verification_head_sha(vcs, worktree)
     try:
         envelope = evaluate_dispatch_verification(
             project_slug=slug,
@@ -1327,7 +1329,7 @@ def _verification_verdict_for_cap4(
         findings=tuple(envelope.findings),
         gate_envelope_verdict=envelope.verdict.value,
         verify_data=dict(envelope.data),
-        head_sha=verification_head_sha(vcs, worktree),
+        head_sha=verification_head_unchanged(vcs, worktree, head_before),
         reuse=reuse,
     )
 

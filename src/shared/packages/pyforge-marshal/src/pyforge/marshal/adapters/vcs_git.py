@@ -816,6 +816,13 @@ class GitVcs:
         if result.returncode != 0:
             raise VcsCommandError(f"git branch {flag} failed for {branch}: {result.stderr.strip()}")
 
+    def has_remote(self, repo_root: Path, name: str) -> bool:
+        """True when ``git remote`` lists ``name``. A failed listing is not a configured remote."""
+        result = _run(["git", "-C", str(repo_root), "remote"])
+        if result.returncode != 0:
+            return False
+        return name in result.stdout.split()
+
     def remote_branch_exists(self, repo_root: Path, branch: str, *, remote: str = "origin") -> bool:
         ref = f"refs/heads/{branch}"
         result = _run(["git", "-C", str(repo_root), "ls-remote", "--heads", remote, ref])

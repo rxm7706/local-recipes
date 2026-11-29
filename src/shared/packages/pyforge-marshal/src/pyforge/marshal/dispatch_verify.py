@@ -1724,6 +1724,12 @@ def verification_head_sha(vcs: object, worktree: Path) -> str | None:
     return head if isinstance(head, str) and head else None
 
 
+def verification_head_unchanged(vcs: object, worktree: Path, before: str | None) -> str | None:
+    """The head to record after verification: the before-read only when the after-read matches and both were clean."""
+    after = verification_head_sha(vcs, worktree)
+    return before if before is not None and before == after else None
+
+
 @dataclass(frozen=True)
 class VerdictReuse:
     """One reuse attempt. ``reused`` is true only for an exempt decision whose narrow re-check was green; then
