@@ -653,9 +653,9 @@ def _installer_skill_names(backend: CondaInstallBackend, *, share_root: Path) ->
     that source is itself a container (e.g. `testarch`) whose OWN children
     are the real leaf skills -- rather than the container's own name, which
     is what the installer actually writes before `_flatten_nested_skill_dirs`
-    runs. This function is used for BOTH pre-install collision checking and
-    the post-install missing-skills check, so it must predict the flattened
-    end state either way."""
+    runs. Collision checking adds the container names on top of this
+    flattened list (``_flatten_container_names``); the missing-skills
+    check uses this tuple alone, because flatten removes the containers."""
     if backend.skill_names:
         return backend.skill_names
     names: list[str] = []
@@ -669,6 +669,22 @@ def _installer_skill_names(backend: CondaInstallBackend, *, share_root: Path) ->
         else:
             names.extend(sorted(p.name for p in directory.iterdir() if p.is_dir()))
     return tuple(names)
+
+
+def _flatten_container_names(backend: CondaInstallBackend, *, share_root: Path) -> tuple[str, ...]:
+    """Container directories a flatten installer writes before the leaves move up.
+
+    The missing-skills check must not require them (flatten removes them).
+    The pre-install collision check must (DW-FU-46-3-6): an existing
+    ``testarch`` directory is what the installer would overwrite.
+    """
+    names: list[str] = []
+    for source in backend.flatten_nested_dirs:
+        directory = share_root / source
+        if not directory.is_dir():
+            continue
+        names.extend(sorted(p.name for p in directory.iterdir() if p.is_dir()))
+    return tuple(dict.fromkeys(names))
 
 
 def _setup_skill_names(skills_source_dir: Path) -> tuple[str, ...]:
@@ -746,6 +762,7 @@ def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share
     naming what was expected vs. found -- never silently leaves the nested
     layout in place (I/O Matrix: "Fresh TEA provision").
     """
+    seen_leaves: set[str] = set()
     for source in backend.flatten_nested_dirs:
         source_dir = share_root / source
         if not source_dir.is_dir():
@@ -755,6 +772,9 @@ def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share
             container_dest = dest / container
             leaves = sorted(p.name for p in container_share.iterdir() if p.is_dir())
             for leaf in leaves:
+                if leaf in seen_leaves:
+                    raise RuntimeError(f"module {name!r}: skill leaf {leaf!r} is in more than one flatten container")
+                seen_leaves.add(leaf)
                 target = dest / leaf
                 nested = container_dest / leaf
                 if nested.is_dir():
@@ -1102,7 +1122,8 @@ def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Pa
         )
 
     already_installed = _module_install_state_or_none(name, cwd=cwd) == "installed"
-    _check_skill_name_collisions(name, skill_names, cwd=cwd, already_installed=already_installed)
+    collision_names = skill_names + _flatten_container_names(backend, share_root=share_root)
+    _check_skill_name_collisions(name, collision_names, cwd=cwd, already_installed=already_installed)
 
     dest = cwd / _CLAUDE_SKILLS_RELATIVE_PATH
     dest.mkdir(parents=True, exist_ok=True)

@@ -113,3 +113,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: list-modules shows skipped modules and why, a locked worktree is refused by name, and a test pins stage one as the last production statement. The rest stay open.
 - 2026-11-29: the warden MCP audit start uses a fresh subject so leftover rows cannot change the count. The rest stay open.
 - 2026-11-29: a migration key listed under two distributions is refused. The rest stay open.
+- 2026-11-29: empty CA bundles are refused, a broker revoke error fails the command, skipped modules stay listed, CI fails a missing test import, flatten leaves cannot collide, the board is capped, and a TEXT field typed as single-select is refused. The rest stay open.

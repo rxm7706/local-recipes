@@ -1,5 +1,7 @@
 """Small burn-down fixes that do not already have a home in a larger suite."""
 
+from pathlib import Path
+
 from pyforge.marshal.adapters.fs_local import DirectoryAlreadyExistsError
 from pyforge.marshal.cli.deploy import (
     _BATCH_PR_WRITE_KIND,
@@ -69,3 +71,36 @@ def test_abandonment_journal_reports_three_collisions(tmp_path):
     assert finding is not None
     assert finding.code == "MRS-TEARDOWN-002"
     assert "collided" in finding.message
+
+
+def test_a_two_state_flag_failure_names_the_shape():
+    from pyforge.marshal.core.dispatch_verify_fix import FailedVerifyCommand, build_verify_fix_prompt
+
+    failed = (
+        FailedVerifyCommand(
+            command="pixi run flag-gate-check",
+            stdout="flag-test-not-two-state\n",
+            stderr="",
+            exit_code=1,
+        ),
+    )
+    prompt = build_verify_fix_prompt(failed, output_tail_bytes=4000)
+    assert '@flag_states("the.flag.key")' in prompt
+    assert "flagd_tree" in prompt
+
+
+def test_kit_relpaths_miss_the_manifest_never_write_globs(tmp_path):
+    import yaml
+
+    from pyforge.marshal.seed.fs import NeverWrite, never_write_match
+    from pyforge.marshal.seed.model import kit as kit_mod
+    from pyforge.marshal.seed.model.kit import KIT_ITEMS
+
+    manifest_path = Path(kit_mod.__file__).resolve().parents[1] / "templates" / "manifest.yaml"
+    patterns = tuple(yaml.safe_load(manifest_path.read_text(encoding="utf-8"))["never_write"])
+    guard = NeverWrite(patterns=patterns)
+    for item in KIT_ITEMS:
+        target = tmp_path / item.relpath
+        target.parent.mkdir(parents=True, exist_ok=True)
+        target.write_text("x", encoding="utf-8")
+        assert never_write_match(target, repo_root=tmp_path, never_write=guard) is None

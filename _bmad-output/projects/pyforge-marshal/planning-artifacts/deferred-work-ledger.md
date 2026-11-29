@@ -6088,7 +6088,8 @@ resolution: 2026-11-29 — fixed: the wire-store ignore paths come from the pack
   origin: spec-deferred fa4575029cc0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: kit paths do not match the manifest never-write globs (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/kit.py:51-61,263-269 -- module docstring confirms kit writes go through `ports.FsPort`/`_guarded_target` (loop-home containment only), and the comment at :267 states 'this cannot fire today ... every relpath here is a module constant', confirming the gap is real but currently dormant. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: tests/meta/test_ad11_write_boundary.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -9199,8 +9200,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred d2f9695ffbee — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-10 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a two-state flag failure names the test shape (deferral burn-down, Story 134.2)
 ### DW-marshal-94-2: Optional AC5 timeout case with _HeldDraftForge (check-wait timeout before ready call).
 
 - source_spec: `planning-artifacts/specs/spec-94-2-a-held-pr-is-marked-ready-when-its-landing-review-passes.md`

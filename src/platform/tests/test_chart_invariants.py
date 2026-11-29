@@ -35,6 +35,7 @@ from typing import cast
 import pytest
 
 from tests.helm_gate import requires_helm
+from tests.import_gate import import_or_fail_under_ci
 
 _PLATFORM_DIR = Path(__file__).resolve().parents[1]
 _CORE_CHART = _PLATFORM_DIR / "deploy" / "charts" / "platform"
@@ -179,9 +180,9 @@ _FLAGS_RENDER_ARGS = [
 def _import_yaml() -> Any:
     """Import PyYAML AFTER the helm gate, never at module level: a machine
     with neither helm nor PyYAML must still collect this module (and run the
-    guard-removed companions).
+    guard-removed companions). CI has no such excuse (DW-steward-80-1-2).
     """
-    return pytest.importorskip(
+    return import_or_fail_under_ci(
         "yaml",
         reason=(
             "PyYAML not installed -- chart render tests parse "

@@ -424,3 +424,33 @@ def test_the_one_write_enabled_deploy_key_must_be_titled_gitops_deploy_key() -> 
     assert "'laptop'" in finding and "'GITOPS_DEPLOY_KEY'" in finding
     assert lib.deploy_key_findings([{"title": "GITOPS_DEPLOY_KEY", "read_only": False}]) == []
     assert lib.deploy_key_findings([{"title": "ro", "read_only": True}]) == []
+
+
+def test_fetch_live_rulesets_follows_each_listed_id() -> None:
+    detector = _load_detector()
+    answers = [
+        ([{"id": 7, "name": "protected-refs"}], ""),
+        (
+            {
+                "id": 7,
+                "name": "protected-refs",
+                "target": "branch",
+                "enforcement": "active",
+                "conditions": {"ref_name": {"include": ["refs/heads/main"], "exclude": []}},
+                "rules": [{"type": "deletion"}],
+                "bypass_actors": [],
+            },
+            "",
+        ),
+    ]
+
+    def _fake(args, **kwargs):
+        return answers.pop(0)
+
+    with mock.patch.object(detector, "_gh_json", side_effect=_fake) as gh:
+        live, err = detector.fetch_live_rulesets("o/r")
+    assert err == ""
+    assert gh.call_args_list[0].args[0] == ["repos/o/r/rulesets"]
+    assert gh.call_args_list[1].args[0] == ["repos/o/r/rulesets/7"]
+    assert live["protected-refs"]["rules"] == ["deletion"]
+    assert live["protected-refs"]["conditions"]["ref_name"]["include"] == ["refs/heads/main"]

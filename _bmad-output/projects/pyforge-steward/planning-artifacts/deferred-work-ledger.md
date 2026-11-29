@@ -1418,13 +1418,13 @@ resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises Run
   origin: spec-deferred 9fff87be3e08 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the CIS skill tuple is compared with the share package when it is installed (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py:436-447 `_CIS_SKILL_NAMES` is still a hardcoded 10-name tuple; grep of tests/ for `_CIS_SKILL_NAMES` found no matches (only indirect wired-status tests reference `bmad-creative-intelligence-suite` by name). Currently matches the live share tree (`.pixi/envs/pyforge-guild/share/bmad-creative-intelligence-suite/skills/` lists the same 10 names) — no live drift today, still no guard against future drift. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-FU-15-4: Live prove-landed may still hit the network / warm caches when running cited npx/uv spot-checks even with --help/--dry-run.
 
 - source_spec: `planning-artifacts/specs/spec-15-4-the-upgrade-gate-spot-checks-one-native-path-per-class.md`
@@ -1500,7 +1500,8 @@ resolution: 2026-11-29 — fixed: the deploy notes name an absent runtime and th
   origin: spec-deferred 67f0dccfc906 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: COMPONENT_PROCESS is serving unless it is management (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/config/locality.py:52-60 `is_serving_process()` is exported and re-exported (config/startup/__init__.py) but has zero call sites anywhere in src/platform/ (grep for `is_serving_process()` found only its own definition). `test_startup_locality.py:38-39` only asserts identity re-export (`startup_is_serving_process is is_serving_process`), never exercises its True/False behavior the way `test_absent_runtime_is_deployed`/`test_explicit_local_is_not_deployed` do for the sibling `is_deployed`/`is_local` helpers. (2026-09-30 deferral burn-down triage)
 
 ---
@@ -1510,7 +1511,6 @@ resolution: 2026-11-29 — fixed: the deploy notes name an absent runtime and th
 ## Canopy course correction (2026-08-24)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-CANOPY-2026-08-24
 
 - source_spec: `planning-artifacts/change-history/sprint-change-proposal-2026-08-24-canopy.md`
@@ -1859,11 +1859,11 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 903873aaade3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the supervisor board caps live and done rows and marks truncation (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/supervisor.py:1303-1320 `load_board_rows` still has no slice/LIMIT on either `RunState.objects.filter(...)` queryset. A separate retention task (line 1184-1192, keyed on RUN_STATE_RETENTION_DAYS) prunes terminal rows older than a window, which bounds long-term table growth but not a single read's result size within that window. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-FU-22-1: Full `pyforge-core-test` still reds on pre-existing marshal/steward sole-ownership scans unrelated to dispatch.
 
 - source_spec: `planning-artifacts/specs/spec-22-1-pyforge-dispatches-without-reimplementing.md`
@@ -2324,12 +2324,12 @@ resolution: 2026-11-29 — fixed: the root Containerfile's secrets scan, cli-smo
   summary: If `.steward/sync-config.yaml`'s `github.status_field_id` (or `link_field_id`/`sync_point_field_id`) is pointed at GitHub's native single-select "Status" field instead of a plain TEXT field, `get_project_item`'s GraphQL fragment (`... on ProjectV2ItemFieldTextValue`) simply doesn't match and the field reads as `None` — indistinguishable from "no value set" — surfacing later as a confusing "no transition to status None" error rather than a clear field-type diagnostic.
   evidence: Confirmed by reading `_GET_PROJECT_ITEM_QUERY`'s single `... on ProjectV2ItemFieldTextValue` fragment in `sync.py` — no `... on ProjectV2ItemFieldSingleSelectValue` fragment exists to detect the mismatch. The example config (`.steward/sync-config.example.yaml`) already documents the TEXT-field requirement prominently, so this is a diagnostics gap, not a silent-failure gap an operator has no warning about. Raised by Blind Hunter in this story's Review Pass 3. Fixing it properly needs a new GraphQL fragment plus a design decision on the error message, more than a trivial patch.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a TEXT field returned as single-select is refused (deferral burn-down, Story 154.2)
   severity: medium
   verified: 2026-10-01 — STANDS — sync.py:419-447's `_GET_PROJECT_ITEM_QUERY` still has only the `... on ProjectV2ItemFieldTextValue` fragment (line 426); grep confirms no `SingleSelectValue` fragment exists anywhere in sync.py. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/3 present (absent: .steward/sync-config.yaml, _bmad-output/implementation-artifacts/spec-8-1-bidirectional-propagation.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-FU-8-1-3: No GitHub/Jira API call in `sync.py` has rate-limit/backoff/retry handling — any `status >= 400` (including a transient 403/429) is treated as an unconditional hard failure, with no defense against secondary rate limits once real per-item iteration (a separate, already-documented TODO in the workflow templates) is wired up and a scheduled run starts iterating many items per tick.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-8-1-bidirectional-propagation.md`
@@ -3130,11 +3130,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   location: src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py; tests at src/platform/tests/test_django_pyforge_assertion.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a mint refusal is logged without the bearer (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/assertion/views.py:51-73 still logs `event: assertion.mint_refused` on refusal (code moved here from jwks.py since this entry's `location:` was written). grep of src/platform/tests/ for `mint_refused` returns 0 files, and test_django_pyforge_assertion.py uses no `caplog` fixture — removing the logger call would not fail any test today. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by measurement, not by reading the entry back: structured-log assertions for `assertion.mint_refused` is still absent. `grep -rl mint_refused src/platform/tests/` returns **0 files** — no test asserts the refusal log line at all, so the AC's logging requirement is still covered only by HTTP status. A `location:` was added — this entry had none, which is exactly why the churn filter could never reach it.
-
 ### DW-FU-40-1-2: HTTPS JWKS fetch path integration test (production urlopen contract).
 
 - source_spec: `planning-artifacts/specs/spec-40-1-idp-bearer-is-verified-before-mint.md`
@@ -3144,11 +3144,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   location: src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py; tests at src/platform/tests/test_django_pyforge_assertion.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the JWKS fetch sends Accept and a ten-second timeout (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py:126-145 _fetch_https (truststore.inject_into_ssl, urllib.request.urlopen with a 10 s timeout) is still exercised by no test: the idp_test_keys fixtures in src/platform/tests/test_django_pyforge_assertion.py and test_marshal_station_mint.py:41-46 use jwks_path.as_uri() (file://), and `grep -rn '_fetch_https|urlopen' src/platform/tests` finds only the AST ban at test_django_pyforge_assertion.py:422. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by measurement, not by reading the entry back: an HTTPS JWKS fetch integration test is still absent. `urlopen` appears in only 3 platform test files and none exercises the production HTTPS fetch contract for `django_pyforge.assertion.jwks`. A `location:` was added — this entry had none, which is exactly why the churn filter could never reach it.
-
 ### DW-FU-40-1-3: Import-time no-network invariant test for django_pyforge.assertion.jwks.
 
 - source_spec: `planning-artifacts/specs/spec-40-1-idp-bearer-is-verified-before-mint.md`
@@ -3158,11 +3158,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   location: src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py; tests at src/platform/tests/test_django_pyforge_assertion.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: importing the JWKS loader does not open the network (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — test_django_pyforge_assertion.py's only related check is `test_portal_raw_http_to_a_service_is_review_blocking` (line 410-422), a static AST scan over `PORTAL_TREES` (line 70-81) which does NOT include `django_pyforge/assertion/` — jwks.py is imported directly at module top (line 35-37) with nothing blocking network calls at import time. The other jwks-adjacent test (`test_unknown_kid_refreshes_once`, line 655+) mocks `_fetch_document` to count calls for a caching-refresh assertion, not an import-time no-network invariant. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by measurement, not by reading the entry back: an import-time no-network invariant test is still absent. `grep -rl 'no_network|no-network' src/platform/tests/` returns **0 files** — nothing pins that importing `django_pyforge.assertion.jwks` performs no network I/O. A `location:` was added — this entry had none, which is exactly why the churn filter could never reach it.
-
 ### DW-FU-40-1-4: Full 503 matrix for every _require_verifier_settings() failure mode beyond empty OIDC_JWKS_URL (http:// scheme, blank issuer/audience/algorithms).
 
 - source_spec: `planning-artifacts/specs/spec-40-1-idp-bearer-is-verified-before-mint.md`
@@ -3172,11 +3172,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   location: src/shared/packages/django-pyforge/src/django_pyforge/assertion/jwks.py; tests at src/platform/tests/test_django_pyforge_assertion.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: each blank verifier setting returns 503 (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/assertion/identity.py:25-43 refuses on five conditions (views.py:49-54 maps them to 503), but src/platform/tests/test_django_pyforge_assertion.py:733-737 test_unconfigured_verifier_returns_503 covers only OIDC_JWKS_URL=''. test_jwks_url_scheme_is_allowed (:740-765) unit-tests the scheme predicate, not the 503 path. No test overrides OIDC_ISSUER, OIDC_AUDIENCE or OIDC_ALGORITHMS to a bad value. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by measurement, not by reading the entry back: the full 503 matrix for `_require_verifier_settings()` is still absent. `503` appears in 3 platform test files, but no test covers the non-empty-URL failure modes the entry names (http:// scheme, blank issuer/audience/algorithms). A `location:` was added — this entry had none, which is exactly why the churn filter could never reach it.
-
 ### DW-FU-41-2: Reconcile `resilience-invariants.md` BS-5 row to Story 41.2 single-writer-on-RWO / Parquet model (still describes read-only shared mounts).
 
 - source_spec: `planning-artifacts/specs/spec-41-2-query-plane-process-boundary.md`
@@ -3740,11 +3740,11 @@ resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises Run
   origin: spec-deferred 55a8ece075d0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a revoke error fails the management command (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/management/commands/revoke_subject.py:52-55 `handle()` still only does `self.stderr.write(f"revoke error: {report['revoke_error']}")` with no CommandError/non-zero exit, so `manage.py revoke_subject` still exits 0 on a partial revoke failure. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by exhaustive grep of the cited file — the thing this entry says is missing is still missing (zero matches). `a non-zero exit path` returns **zero matches** in `revoke_subject.py` — so `manage.py revoke_subject` still exits 0 after a failed broker revoke and a shell or cron caller still reads a partial revoke as success.
-
 ### DW-FU-42-2-15: The steward `revoke` duty exposes neither `--reason` nor `--json`, though the command it drives accepts both.
 
 - source_spec: `planning-artifacts/specs/spec-42-2-agent-rate-limits-and-run-bounds.md`
@@ -4215,11 +4215,11 @@ resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises Run
   origin: spec-deferred fe1bd6c953f3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a bad or old-format migration map is a named check failure (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/db/sqlmigrate_extraction.py:188-201 load_map raises ValueError("sqlmigrate-map.yaml default distribution ... has no entry under distributions:") and :303-304 run_live_check calls it unguarded, so CI shows a traceback. src/platform/tests/policy/test_sqlmigrate_extraction.py (:38-200) never asserts that rejection, and nothing detects or migrates the old top-level `distribution:`/`migrations:` format. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED, with the quoted message CORRECTED. The entry quotes a `default distribution not registered` ValueError; that exact string returns zero hits. The check survives with different wording — `db/sqlmigrate_extraction.py:197-200` raises `ValueError` on `sqlmigrate-map.yaml default distribution {default!r} has no ...`. So the defect is intact and only the entry's quotation was stale; nothing tests that path, and no migration exists for a pre-41.3 `sqlmigrate-map.yaml`.
-
 ### DW-FU-41-3-13: `MigrationMap.lookup` resolves a migration key claimed by two distributions by YAML insertion order, while db/README.md calls the map a register that "cannot silently collide".
 
 - source_spec: `planning-artifacts/specs/spec-41-3-scribe-ddl-moves-into-the-changelog.md`
@@ -4272,11 +4272,11 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred cf91f75436b1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: an empty or unreadable CA file is not a trust source (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/config/broker_tls.py:279-301 resolve_ca_trust() and its helpers (_readable_file ~:222, _readable_dir ~:236) only check Path.is_file()/is_dir() + os.access(R_OK/X_OK); no SSLContext.load_verify_locations or any content parse anywhere in the file. A truncated/empty PEM still passes. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: the cited file is present and unchanged in the respect named — a CA path that is readable but not PEM-parseable still passes the boot gate and fails at first connect.
-
 ### DW-FU-41-4-10: config.settings.production with COMPONENT_RUNTIME=local composes CERT_NONE and no stage 1 runs to refuse it.
 
 - source_spec: `planning-artifacts/specs/spec-41-4-broker-tls-is-verified.md`
@@ -4809,11 +4809,11 @@ resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false 
   origin: spec-deferred 75f0b5d6a749 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a skill leaf in two flatten containers is refused (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py:723 _flatten_nested_skill_dirs unchanged since 2026-09-20; currently inert since TEA's only flatten source has exactly one container today. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_flatten_nested_skill_dirs` still silently discards a second flatten-nested container whose leaf name collides, rather than raising.
-
 ### DW-FU-46-3-6: A foreign, pre-existing `.claude/skills/testarch/` directory (not created by this story's own flattening) would not be caught by the pre-install skill-name-collision check, since "testarch" is no longer one of the predicted post-flatten names.
 
 - source_spec: `planning-artifacts/specs/spec-46-3-tea-is-provisioned-and-tea-test-review-is-a-pixi-task.md`
@@ -4823,11 +4823,11 @@ resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false 
   origin: spec-deferred ad9e0750d631 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: flatten container names join the pre-install collision check (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py:1070 _provision_conda_install unchanged since 2026-09-20; entry notes no other module/convention in this repo uses 'testarch' as a skill name today, so exotic but real. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_provision_conda_install`'s pre-install collision check still would not catch a foreign pre-existing `.claude/skills/testarch/`.
-
 ### DW-FU-46-4: The `if not skill_names: raise RuntimeError(...)` branch (empty skills_source_dir) is currently unreachable given bmb's own registration (skill_dir is guaranteed to be a child of skills_source_dir, and skill_dir's own existence is already checked earlier) -- defensive code for a future misregistration, with no test.
 
 - source_spec: `planning-artifacts/specs/spec-46-4-bmad-builder-is-provisioned-beside-skf-with-the-cleanup-legacy-guard-proven.md`
@@ -5816,8 +5816,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred b0c8adde2ef3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-01 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a missing chart-test import fails under CI (deferral burn-down, Story 154.2)
 ### DW-steward-80-1-3: Three more `importorskip` sites can skip chart-related tests silently under `CI`, beyond the one `DW-steward-80-1-2` names.
 
 - source_spec: `planning-artifacts/specs/spec-80-1-the-platform-ci-test-job-runs-the-chart-tests-and-a-skipped-one-fails-there.md`
@@ -5827,8 +5827,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 6e8a9f736d4a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-01 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a missing OpenFeature import fails under CI (deferral burn-down, Story 154.2)
 ### DW-FRR-83-3: Follow-up review still recommended for story 83.3
 
 - source_spec: `planning-artifacts/specs/spec-83-3-the-platform-chart-and-the-compose-stack-run-a-postgres-image-that-carries-pgvector.md`
@@ -6334,8 +6334,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred c8c850b0dd30 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-04 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: live ruleset fetch is tested from the list response through each detail (deferral burn-down, Story 154.2)
 ### DW-steward-60-2: Builder / module-template / SKF publish paths do not yet invoke `steward catalog publish`; operators can still hand-edit estate.yaml until upstream wiring lands.
 
 - source_spec: `planning-artifacts/specs/spec-60-2-publish-uses-tools-we-wield-steward-records-the-review.md`

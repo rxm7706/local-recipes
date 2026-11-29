@@ -24,6 +24,7 @@ import threading
 from datetime import timedelta
 from http import HTTPStatus
 from pathlib import Path
+from types import SimpleNamespace
 from typing import Any
 
 import pytest
@@ -523,8 +524,8 @@ def test_limiter_state_lives_on_redis_cache_not_the_broker() -> None:
     assert rate_limit.CACHE_ALIAS in aliases
     assert aliases[rate_limit.CACHE_ALIAS]["LOCATION"] == cache_url
     options = aliases[rate_limit.CACHE_ALIAS]["OPTIONS"]
-    assert options["SOCKET_CONNECT_TIMEOUT"] == 5
-    assert options["SOCKET_TIMEOUT"] == 5
+    assert options["SOCKET_CONNECT_TIMEOUT"] == 5  # noqa: PLR2004
+    assert options["SOCKET_TIMEOUT"] == 5  # noqa: PLR2004
     assert channel_layers_for_broker(broker_url)["default"]["CONFIG"]["hosts"] == [
         broker_url,
     ]
@@ -1096,6 +1097,23 @@ def test_revoke_subject_management_command_emits_the_report(capsys) -> None:
     assert control.revoked == [[run.celery_task_id]]
 
 
+def test_revoke_subject_command_fails_when_the_broker_errors(capsys, monkeypatch) -> None:
+    monkeypatch.setattr(
+        "django_pyforge.management.commands.revoke_subject.revoke_subject",
+        lambda *_args, **_kwargs: {
+            "subject": AGENT,
+            "cancelled_runs": 0,
+            "revoked_tasks": [],
+            "revoke_error": "broker unreachable",
+        },
+    )
+    with pytest.raises(CommandError, match="broker unreachable"):
+        call_command("revoke_subject", sub=AGENT, as_json=True)
+    captured = capsys.readouterr()
+    assert "broker unreachable" in captured.out
+    assert "broker unreachable" in captured.err
+
+
 @pytest.mark.django_db
 def test_a_cancelled_run_leaves_the_live_board() -> None:
     """A revoked run that still showed as live would make `revoke` look inert."""
@@ -1103,10 +1121,30 @@ def test_a_cancelled_run_leaves_the_live_board() -> None:
 
     _live_run()
     revoke_subject(AGENT, control=_StubControl())
-    live, timing = load_board_rows()
+    live, timing, _truncated = load_board_rows()
 
     assert live == ()
     assert [row["status"] for row in timing] == [RunState.Status.CANCELLED]
+
+
+def test_the_board_cap_keeps_the_first_rows_and_marks_the_rest() -> None:
+    from django_pyforge.supervisor import _capped_rows  # noqa: PLC0415
+
+    rows = [
+        SimpleNamespace(
+            id=index,
+            station="atlas",
+            status="running",
+            started_at=None,
+            heartbeat_at=None,
+            completed_at=None,
+            duration_ms=None,
+        )
+        for index in range(3)
+    ]
+    kept, truncated = _capped_rows(rows, 1)
+    assert truncated is True
+    assert [row["run_id"] for row in kept] == ["0"]
 
 
 # ---------------------------------------------------------------------------

@@ -874,6 +874,21 @@ def _parse_content(
     return None, content_ref, True
 
 
+def _refuse_single_select_where_text_is_configured(
+    config: SyncConfig,
+    field_values: dict[str, str],
+    single_select_field_values: dict[str, str],
+) -> None:
+    """A TEXT field id that GitHub returned only as a single-select is a mis-wire."""
+    for field_id in (
+        config.github_link_field_id,
+        config.github_status_field_id,
+        config.github_baseline_field_id,
+    ):
+        if field_id and field_id not in field_values and field_id in single_select_field_values:
+            raise SyncConfigError(f"field {field_id} is single-select, expected TEXT")
+
+
 def get_project_item(
     item_id: str, *, config: SyncConfig, credential: HostScopedCredential, transport: TransportFn
 ) -> GitHubItemState:
@@ -895,6 +910,7 @@ def get_project_item(
 
     field_values = _parse_text_field_values(node)
     single_select_field_values = _parse_single_select_field_values(node)
+    _refuse_single_select_where_text_is_configured(config, field_values, single_select_field_values)
     assignee, content_ref, assignee_unknown = _parse_content(node)
 
     baseline_raw = field_values.get(config.github_baseline_field_id)

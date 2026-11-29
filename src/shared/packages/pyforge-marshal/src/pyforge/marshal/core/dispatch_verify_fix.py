@@ -303,6 +303,15 @@ def build_verify_fix_prompt(
                 "",
             ]
         )
+    blob = "\n".join(part for item in failed for part in (item.stdout, item.stderr, item.command) if part)
+    if "flag-test-not-two-state" in blob:
+        lines.extend(
+            [
+                "flag-test-not-two-state: cover both states of the flag.",
+                'Use @flag_states("the.flag.key") on the test, or two flagd_tree(...) calls, one per state.',
+                "",
+            ]
+        )
     for item in failed:
         lines.append(f"Failed command: {item.command}")
         if item.exit_code is not None:
