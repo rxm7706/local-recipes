@@ -239,13 +239,13 @@ def test_a_slug_that_is_not_one_deck_directory_is_refused(tmp_path: Path, slug: 
     under ``presentations/``, checked before any path is built from it."""
     _deck(tmp_path)
     (tmp_path / "presentations" / "_design-systems").mkdir()
-    (tmp_path / "presentations" / "README.md").write_text("x", encoding="utf-8")
+    (tmp_path / "presentations" / "notes.txt").write_text("x", encoding="utf-8")
     with pytest.raises(DeckUsageError, match="is not a deck slug"):
         published.record_publish(
             tmp_path,
             slug,
             name="poster",
-            source=Path("presentations/README.md"),
+            source=Path("presentations/notes.txt"),
             url="https://claude.ai/artifact/abc",
             version="v1",
         )
