@@ -36,14 +36,16 @@ import pytest
 # Story 116.2 (spec-pyforge-marshal:CAP-305): this module reads the repository outside this package, so it runs in
 # the live-tree half; it finds the repository root when a test runs, never at import, so the module imports off
 # the tree (the package half collects it before the marker deselects it).
+from pyforge.marshal.core.harness_profile import load_packaged_profiles
+
 pytestmark = pytest.mark.live_tree
 
-#: The store path the packaged claude profile's ``wrapper.store_relpath``
-#: declares, relative to a loop home -- and, one directory deeper, the same
-#: store in a loop home that is not itself a worktree root.
+_wrapper = load_packaged_profiles()["claude"].wrapper
+assert _wrapper is not None
+_STORE = _wrapper.store_relpath
 _IGNORED = (
-    ".marshal/wire/ccr_store.db",
-    "homes/acme/.marshal/wire/ccr_store.db",
+    f"{_STORE}/ccr_store.db",
+    f"homes/acme/{_STORE}/ccr_store.db",
     # Story 83.25: run-scoped Cursor cli-config copies may hold auth tokens.
     ".marshal/cursor-config/cli-config.json",
 )

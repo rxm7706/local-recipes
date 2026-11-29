@@ -5963,7 +5963,8 @@ resolution: 2026-11-29 — fixed: the detect layer reads no state; the verbs lay
   origin: spec-deferred ec68435c8501 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the wire-store ignore paths come from the packaged claude wrapper. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/tests/meta/test_wire_store_ignored_not_the_seed_namespace.py:41 -- `_IGNORED = (".marshal/wire/ccr_store.db", "homes/acme/.marshal/wire/ccr_store.db")` is a bare module-level tuple, not read from wrapper.store_relpath. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: tests/meta/test_wire_store_ignored_not_the_seed_namespace.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic

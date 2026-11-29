@@ -3117,7 +3117,7 @@
    "src/shared/packages/pyforge-marshal/tests/meta/test_tool_surface_coverage.py": "beae361d31788a40a934c0fd8c2ef315e30ffc74",
    "src/shared/packages/pyforge-marshal/tests/meta/test_tree_read_guard.py": "daae5f73a2673d7873e13c9a53c0ff7780db1ee1",
    "src/shared/packages/pyforge-marshal/tests/meta/test_verdict_reads_the_exit_declaration.py": "0683059e8401ccec9e40ba70b13fca6339b1c01d",
-   "src/shared/packages/pyforge-marshal/tests/meta/test_wire_store_ignored_not_the_seed_namespace.py": "841f143c7d8e9411a55b2058fb8bad6dc2838967",
+   "src/shared/packages/pyforge-marshal/tests/meta/test_wire_store_ignored_not_the_seed_namespace.py": "45f158720de0ae1cf62fa2bd9a8dad24cd0a6a04",
    "src/shared/packages/pyforge-marshal/tests/unit/_chain_regen_support.py": "f5f4659aeb17beec313d7690dcd66ab2bc464393",
    "src/shared/packages/pyforge-marshal/tests/unit/_config_anchor_support.py": "2bde61219932e25a3a3944c6ff86ec7046dbce31",
    "src/shared/packages/pyforge-marshal/tests/unit/conftest.py": "82468cc1016418943a069fcb66482763765c8082",
@@ -3349,7 +3349,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "1e50320d60e1933d483e1bfad091c05fba9799d4"
+  "memlog": "cbca393f0beb37e932756b61fade6f8bd50b5cb9"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
