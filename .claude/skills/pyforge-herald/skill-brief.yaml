@@ -1,5 +1,5 @@
 name: pyforge-herald
-version: 0.1.7
+version: 0.1.8
 target_version: 0.1.0
 source_type: source
 source_repo: src/shared/packages/pyforge-herald
@@ -90,16 +90,22 @@ scope:
     each states (the input-hash stamp, the pinned headless shell and bundled
     fonts of the refresh run; published.json's record shape; the currency
     wrapper's exit codes).
-    Updated 2026-11-28 as 0.1.8 (update-skill never overwrites a version, and 0.1.7
-    was never merged): carry everything the 0.1.7 note carries, plus record-publish
-    takes only a plain https://claude.ai/<path> url (no query, fragment, credentials
-    or port; exit 2 otherwise), stamps never write uncommitted, and the trio and html
-    stamps hash the bundled fonts and the herald modules by content. Rebuilt as 0.1.9
-    after the branch's review fixes: record-publish also refuses whitespace or control
-    characters anywhere in the url, and a slug or artifact name outside
-    [a-z0-9][a-z0-9-]* (exit 2); the pptx stamps hash the bundled fonts and record
-    pyforge.herald.refresh by content hash, not the package version; the trio stamp
-    also hashes project/deck-stage.js when a deck ships it.
+    Updated 2026-11-28 as 0.1.8 (the final build of herald Epic 67, after the review
+    rounds; update-skill never overwrites a version, and 0.1.7 was never merged):
+    carry everything the 0.1.7 note carries, plus record-publish takes only a plain
+    https://claude.ai/<path> url (no query, fragment, credentials or port, and no
+    whitespace or control character anywhere in it; exit 2 otherwise); a slug and an
+    artifact name match [a-z0-9][a-z0-9-]* and a version id
+    [A-Za-z0-9][A-Za-z0-9._:-]{0,127}, and the slug names one real directory directly
+    under presentations/ (a symlinked deck directory, or one that resolves outside
+    presentations/, is refused; exit 2 otherwise); stamps never write uncommitted (an
+    older stamp that carries it still reads, and its next write drops it); the trio,
+    html and pptx stamps hash the bundled fonts (each fonts.json and the faces it
+    lists) and record each herald module that rewrites the target's bytes by content
+    hash (pyforge.herald.refresh, and twins for the html), not the package version;
+    the trio stamp also hashes the deck folder's support.js and deck-stage.js when the
+    deck ships them; and the currency wrapper exits with the script's own 0 (current
+    or drifted) or 2 (cannot run), and 1 when the script exits anything else.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

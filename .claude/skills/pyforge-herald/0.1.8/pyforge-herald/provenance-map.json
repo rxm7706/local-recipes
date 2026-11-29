@@ -1,0 +1,889 @@
+{
+  "provenance_version": "2.0",
+  "skill_name": "pyforge-herald",
+  "skill_type": "single",
+  "source_repo": "src/shared/packages/pyforge-herald",
+  "source_commit": "78c2f24ecbf5e7ad6442a6a1763d2adff9de40d6",
+  "source_ref": "local",
+  "generated_at": "2026-11-28T00:00:00Z",
+  "grounding": {
+    "date": "2026-11-28",
+    "commit_short": "7888b4e731",
+    "station": "herald",
+    "spec": "_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md",
+    "source_tree": "the tree at 7888b4e731; scope widened on the operator's ruling of 2026-11-28 (currency.py, refresh.py and published.py join scope.include)",
+    "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
+  },
+  "entries": [
+    {
+      "export_name": "dispatch",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "operation: Callable[[], None]",
+        "json_output: bool = False"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py",
+      "source_line": 1703,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "main",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "argv: list[str] | None = None"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py",
+      "source_line": 722,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DeckExporter",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py",
+      "source_line": 51,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PixiDeckExporter",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py",
+      "source_line": 62,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PptxTemplateExporter",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py",
+      "source_line": 157,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "select_exporter",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "slug: str",
+        "repo_root: Path",
+        "force: bool = False"
+      ],
+      "return_type": "DeckExporter",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py",
+      "source_line": 222,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ClaimNotFoundError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 63,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ClaimStateError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 70,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DeckPublishError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 76,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DeckUsageError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 80,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "EvidenceLinkError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 55,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "HeraldError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 24,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "InvalidContentPlanError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 91,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "InvalidDateRangeError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 45,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "OperatorAuthorizationError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 33,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PptxTemplateError",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 84,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "exit_code_for",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "error: HeraldError"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py",
+      "source_line": 114,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DeckDeriver",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 158,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DeckSyncReport",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 93,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "FactsRefresher",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 149,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PixiDeckDeriver",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 209,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PixiFactsRefresher",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 185,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "SyncAllReport",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 139,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "deck_slugs",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "list[str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 279,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "sync_all",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "slug: str | None = None",
+        "repo_root: Path",
+        "dry_run: bool = False",
+        "facts_refresher: FactsRefresher | None = None",
+        "deriver: DeckDeriver | None = None"
+      ],
+      "return_type": "SyncAllReport",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 335,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "skipped_targets",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "output: str"
+      ],
+      "return_type": "tuple[str, ...]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py",
+      "source_line": 44,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DeriveResult",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py",
+      "source_line": 82,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "argv",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "script: Path",
+        "root: Path",
+        "json_output: bool",
+        "decks: Sequence[str]"
+      ],
+      "return_type": "list[str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py",
+      "source_line": 67,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "find_checkout",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "start: Path"
+      ],
+      "return_type": "Path | None",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py",
+      "source_line": 43,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "resolve",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "root: Path | None",
+        "cwd: Path"
+      ],
+      "return_type": "tuple[Path, Path]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py",
+      "source_line": 53,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "root: Path | None",
+        "cwd: Path",
+        "json_output: bool = False",
+        "decks: Sequence[str] = ()"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/currency.py",
+      "source_line": 77,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ArtifactChange",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 80,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PublishedArtifact",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 68,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "changes_since",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str",
+        "fetched: Path | None"
+      ],
+      "return_type": "list[ArtifactChange]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 276,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "parse_record",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "text: str",
+        "where: str"
+      ],
+      "return_type": "tuple[PublishedArtifact, ...]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 156,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "read_record",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str"
+      ],
+      "return_type": "tuple[PublishedArtifact, ...] | None",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 191,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "record_path",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str"
+      ],
+      "return_type": "Path",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 120,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "record_publish",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str",
+        "name: str",
+        "source: Path",
+        "url: str",
+        "version: str"
+      ],
+      "return_type": "PublishedArtifact",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 241,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Target",
+      "export_type": "class",
+      "source_library": "pyforge-herald",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 86,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "bundled_font_css",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 240,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "conda_version",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "prefix: Path",
+        "package: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 118,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "export_targets",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str"
+      ],
+      "return_type": "list[Target]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 310,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "export_tools",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "dict[str, str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 186,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "guild_prefix",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "Path",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 99,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "headless_shell",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "prefix: Path"
+      ],
+      "return_type": "Path | None",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 125,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "newest_dated",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "directory: Path",
+        "prefix: str",
+        "suffix: str"
+      ],
+      "return_type": "tuple[Path, str] | None",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 288,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "poster",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str"
+      ],
+      "return_type": "Path | None",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 260,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "stale_steps",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str"
+      ],
+      "return_type": "frozenset[str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 374,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "target_current",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "target: Target",
+        "tools: Mapping[str, str]"
+      ],
+      "return_type": "bool",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 363,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "tool_versions",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "script: str | None",
+        "packages: Sequence[str]",
+        "prefix: Path | None = None",
+        "modules: Sequence[str] | None = None"
+      ],
+      "return_type": "dict[str, str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 146,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "trio_target",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "slug: str"
+      ],
+      "return_type": "Target | None",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 266,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "trio_tools",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "dict[str, str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 176,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "check_artifact_name",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "name: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 108,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "check_slug",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "slug: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 96,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "check_url",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "url: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 203,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "check_version",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "version: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/published.py",
+      "source_line": 144,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "bundled_font_inputs",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "tuple[Path, ...]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 233,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "html_tools",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path"
+      ],
+      "return_type": "dict[str, str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 181,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "marp_inputs",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "source: Path"
+      ],
+      "return_type": "tuple[Path, ...]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 281,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "module_digest",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "module: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 139,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "target_tools",
+      "export_type": "function",
+      "source_library": "pyforge-herald",
+      "params": [
+        "repo_root: Path",
+        "name: str"
+      ],
+      "return_type": "dict[str, str]",
+      "source_file": "src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py",
+      "source_line": 191,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    }
+  ],
+  "file_entries": [],
+  "last_update": "2026-11-29T05:37:59Z",
+  "update_type": "incremental",
+  "test_report_run_id": null,
+  "files_changed": 4,
+  "exports_affected": 39,
+  "confidence_tier": "Forge",
+  "manual_sections_preserved": 2
+}
