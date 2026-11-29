@@ -206,10 +206,12 @@ def _branch_derived_shape(branch: str | None, project_slug: str) -> BranchDerive
     """
     if not isinstance(branch, str) or not project_slug:
         return None
-    if branch.startswith(f"{DISPATCH_BRANCH_PREFIX}/{project_slug}/"):
+    branch_folded = branch.casefold()
+    slug_folded = project_slug.casefold()
+    if branch_folded.startswith(f"{DISPATCH_BRANCH_PREFIX}/{slug_folded}/"):
         return BranchDerivedShape.DISPATCH_BRANCH
     station = _station_from_project_slug(project_slug)
-    if station and branch.startswith(f"{station}/"):
+    if station and branch_folded.startswith(f"{station.casefold()}/"):
         return BranchDerivedShape.STATION_BRANCH
     return None
 

@@ -5573,7 +5573,8 @@ resolution: 2026-11-29 — fixed: epics.md says three adapter files and that CLA
   summary: `extract_story_key_from_github_merge_subject`'s new `project_slug` scoping is case-sensitive, so a project slug that happened to contain uppercase characters would never match its own branches -- a false negative, not the false-positive direction this fix targets.
   evidence: Edge Case Hunter, review pass 1. `core/policy.py`'s `_SLUG_CHARS` permits uppercase in a project slug; nothing enforces lowercase. All 8 real project slugs in this fleet are lowercase today (`pyforge-atlas`/`-doctor`/`-herald`/`-marshal`/`-mason`/`-scribe`/`-steward`/`-warden`), so no live occurrence. Not fixed in this pass: would need a decision about whether slugs should be case-normalized at the policy layer or only at this one comparison site -- out of this fix's scope (closing the cross-project false-positive, not auditing case-handling fleet-wide).
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: branch shape matches the station and dispatch prefix in any case. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/core/policy.py:453 _SLUG_CHARS still admits both cases: frozenset("abc...xyzABC...XYZ0123456789._-"). grep for '.lower()' in core/promotion.py and core/identity.py finds only identity.py:163 suffix.lower() (unrelated to slug comparison) -- no case normalization exists at any slug-comparison site. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
