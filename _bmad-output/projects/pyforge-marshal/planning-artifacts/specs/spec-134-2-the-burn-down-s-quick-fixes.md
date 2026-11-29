@@ -108,3 +108,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the supervisor still asks whether it should exit, and both answers leave with status 0. The rest stay open.
 - 2026-11-29: the index and the architecture listing say the project-context rulebooks are retired. The rest stay open.
 - 2026-11-29: the planning help text takes its defaults from cap5_defaults. The rest stay open.
+- 2026-11-29: an interrupt during restore names the paths already unrestorable, the coverage-gate slugs match the script, a nudge fits in one tick, and a squash subject yields no story key. The rest stay open.

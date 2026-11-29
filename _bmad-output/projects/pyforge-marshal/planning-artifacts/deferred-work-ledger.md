@@ -1210,7 +1210,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-10-3-the-apply-runner-transactional-guarded.md`
   summary: `_restore` catches `Exception`, not `BaseException`, so a `KeyboardInterrupt` arriving while rollback is running unwinds straight past `run_apply`'s inspection of its return value. The `unrestorable` list accumulated up to that point is thrown away with it, and the caller receives a bare `KeyboardInterrupt` -- maximum partial state with zero diagnostics about which paths are known broken.
   evidence: Raised by this story's Blind Hunter review and reproduced by execution: with three modified targets where the first restore raises `PermissionError` and the second raises `KeyboardInterrupt`, the caller sees only the interrupt, no `InternalError` and no path list, while all three files sit at the committed content and the third was never attempted. Not fixed here because every available remedy is worse than the gap and the choice is a real design decision, not a mechanical fix: aggregating into an `InternalError` would downgrade an interrupt to a catchable `SeedError` (independently flagged as harmful by the Edge Case Hunter, since an `except SeedError` caller would then swallow a Ctrl-C), and writing the list to stderr would put I/O into a library module whose whole taxonomy deliberately has none (`errors.py`: no formatting beyond `__str__`, no I/O). Belongs with whichever story owns operator-facing output for the seed verbs -- `seed/cli/seed.py`, which also owns exit-code dispatch.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: an interrupt during restore names the paths already unrestorable. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — seed/apply/run.py:253 `except Exception as failure:` in _restore's per-target loop -- a KeyboardInterrupt (BaseException, not Exception) during one target's restore propagates immediately, discarding the `unrestorable` list accumulated for every prior target in the same call. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-10-3-5` there) during the pre-shutdown deferred-work audit.
@@ -3930,7 +3931,8 @@ resolution: 2026-11-29 — fixed: a non-canonical journal story quarantines. (de
   summary: `tests/unit/test_observer_mux.py::test_capture_pane_timeout_stays_below_the_supervisor_tick` asserts a cross-module invariant ("a hung tmux degrades one sample rather than stalling a tick") by comparing the single 5s `_CAPTURE_PANE_TIMEOUT_S` against the 60s `_TICK_SECONDS` -- but this story grew the per-tick tmux budget well past one such call: an ordinary tick now costs two (`list-windows` + `capture-pane`), and a nudge tick costs five plus the settle delay (~35s worst case). The test still passes and still reads as a green guard on the invariant, while no longer measuring the quantity the invariant is about.
   evidence: Read live against `observer_mux.py` (`_resolve_window` precedes both `pane_content` and `send_text`; `send_text` itself makes two `send-keys` calls plus `_SEND_TEXT_SETTLE_S`) and the test body, which compares exactly two module constants. Distinct from the two already-logged tick-cost entries (extra subprocess FORKS, and `_STOP_TIMEOUT_S` stretching one tick): those record the cost, this records that the test written to catch such growth cannot see it. Not fixed in this pass: the honest assertion is over the worst-case SUM of the calls a single tick can make, which means the test needs a model of the tick's own call sequence -- effectively asserting `observer_mux`'s constants against `supervisor/__main__.py`'s control flow, a coupling the current one-constant-vs-one-constant shape deliberately avoids. The natural owner is whichever pass next revisits NFR-14's tick-cadence guarantee with a real measurement rather than a constant comparison.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: one nudge's calls and settles fit inside one tick. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — tests/unit/test_observer_mux.py:404,412-424 still compares only module._CAPTURE_PANE_TIMEOUT_S < _TICK_SECONDS as two bare constants; observer_mux.py:129 (pane_content) and :173 (send_text) each independently call _resolve_window, so a nudge tick's real tmux-call budget already exceeds what the test measures. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4943,7 +4945,8 @@ resolution: 2026-11-29 — fixed: a missing project directory is named apart fro
   summary: no regression test exercises a REAL squash-merge-shaped commit subject (this repo's own actual, dominant landing convention) against `merged_story_keys`/`--reconcile-ledger`'s own `CONFIDENCE_UNCONFIRMED` tier -- every "merged" test fixture uses the AD-24 templated form, the one shape not actually used anywhere in this repo's real history yet.
   evidence: Adversarial review pass on Story 5.4 (Blind Hunter, finding #2). The confidence-tiering fix (this review pass's own P1) makes the CONSEQUENCE of this gap low (an unconfirmed row is clearly labeled, not a false alarm), but the underlying detection gap itself remains uncovered by any test that would fail if it were accidentally "fixed" in a way that made things worse. Not fixed in this pass: adding a real squash-merge-subject fixture is a good, low-risk follow-up for whichever story next touches `merged_story_keys` or this reconciliation path.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a squash subject yields no story key. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `grep -n "(#[0-9]\+)" tests/unit/test_promotion.py tests/unit/test_status.py` is empty; `test_unlanded_patch_warns_as_unconfirmed_naming_the_run` (`tests/unit/test_status.py:4831`) still only uses `commit_subjects_value=()`, never a real squash subject. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5679,7 +5682,8 @@ resolution: 2026-11-29 — fixed: branch shape matches the station and dispatch 
   summary: `detect/inventory.py`'s module docstring still says no state-store story exists, in a detect layer that now imports the state package.
   evidence: station-unresolved: see the first entry's note. Blind Hunter, review pass 1. PRE-EXISTING staleness: `seed/detect/inventory.py`'s docstring reads "no `.marshal/seed-state.yml` read of any kind (no state-store story exists yet)", whose parenthetical stopped being true when S-10.2 landed `state/store.py`, well before this story. `inventory.py`'s own literal claim (it performs no state read) is still correct and this story does not change it -- only the justification is stale. Not fixed here because `inventory.py` is REFERENCE ONLY for this story (an explicit Never bullet: "no edit to `detect/inventory.py`"), and editing a shipped Epic-9 module's docstring to fix an unrelated Epic-10 staleness would widen this story's diff past its declared surface. `seed/plan/build.py` carried the identical stale claim and WAS amended, because this story genuinely changes that module -- so a reader auditing the detect/plan layer's state coupling currently gets opposite answers depending on which of the two files they open. `seed/detect/hashes.py` carries a third instance of the same stale claim.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the detect layer reads no state; the verbs layer reads the store. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/seed/detect/inventory.py:135 still reads '...no state-store story exists yet)', which stopped being true once seed/state/store.py landed (Story 10.2). The module's own literal behavior claim (no state read) is still correct; only the justification clause is stale. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -8911,7 +8915,8 @@ resolution: 2026-11-29 — fixed: drift-presumed tells the reader to name the pa
   origin: spec-deferred bdac97b66476 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-03 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the coverage-gate slugs match the script's station list. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-83-12-2: The merge-tree preview drops its fallback WARN, resolves origin/main by name three times, and two paths are thinly tested.
 

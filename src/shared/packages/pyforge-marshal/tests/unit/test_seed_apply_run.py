@@ -897,3 +897,26 @@ def test_a_process_error_from_the_real_freshness_check_becomes_a_precondition_fa
     assert excinfo.value.exit_code == 3
     assert excinfo.value.remedy
     assert isinstance(excinfo.value.__cause__, ProcessError)
+
+
+def test_an_interrupt_during_restore_names_the_paths_already_unrestorable(tmp_path, monkeypatch):
+    first = tmp_path / "a.txt"
+    second = tmp_path / "b.txt"
+    first.write_text("a", encoding="utf-8")
+    second.write_text("b", encoding="utf-8")
+    calls = {"n": 0}
+
+    def write(target, snapshot, *, repo_root, never_write):
+        calls["n"] += 1
+        if calls["n"] == 1:
+            raise OSError("disk")
+        raise KeyboardInterrupt
+
+    monkeypatch.setattr(run.fs, "write", write)
+    with pytest.raises(KeyboardInterrupt) as interrupted:
+        run._restore(
+            [(first, b"old-a"), (second, b"old-b")],
+            repo_root=tmp_path,
+            never_write=_OPEN,
+        )
+    assert any("unrestored so far" in note for note in interrupted.value.__notes__)

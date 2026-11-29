@@ -223,37 +223,41 @@ def _restore(
     deferred work; stated here so the wrapping is not read as an oversight."""
     unrestorable: list[str] = []
     resolved_root = repo_root.resolve()
-    for target, snapshot in reversed(snapshots):
-        try:
-            # Containment is re-checked HERE, not just once before the run.
-            # Review finding, verified by execution (a real host file outside
-            # the repo was destroyed): `run_apply`'s pre-loop check runs before
-            # any `commit`, so it can only see the tree as it was THEN. An
-            # action whose parent directory did not yet exist passes that check,
-            # and a `commit` that materializes the parent as a SYMLINK to a host
-            # directory makes this same path resolve outside the repo by the
-            # time rollback reaches it. `fs`'s never-write guard cannot catch it
-            # -- an out-of-repo path falls back to an absolute POSIX string no
-            # repo-relative pattern matches, which is the whole reason the
-            # containment check exists. Refusing to touch it and reporting it as
-            # unrestorable is fail-safe: the run already ends in `InternalError`
-            # naming the residue, which is strictly better than a silent
-            # deletion outside the repo.
-            if resolved_root not in target.resolve().parents:
-                unrestorable.append(
-                    f"{target}: no longer resolves inside {resolved_root}"
-                    " (a commit redirected its parent); left untouched"
-                )
-                continue
-            if snapshot is None:
-                if target.is_file():
-                    fs.remove(target, repo_root=repo_root, never_write=never_write)
-                elif target.is_dir():
-                    fs.remove_directory_tree(target, repo_root=repo_root, never_write=never_write)
-            else:
-                fs.write(target, snapshot, repo_root=repo_root, never_write=never_write)
-        except Exception as failure:  # noqa: BLE001 -- aggregated, never swallowed
-            unrestorable.append(f"{target}: {failure!r}")
+    try:
+        for target, snapshot in reversed(snapshots):
+            try:
+                # Containment is re-checked HERE, not just once before the run.
+                # Review finding, verified by execution (a real host file outside
+                # the repo was destroyed): `run_apply`'s pre-loop check runs before
+                # any `commit`, so it can only see the tree as it was THEN. An
+                # action whose parent directory did not yet exist passes that check,
+                # and a `commit` that materializes the parent as a SYMLINK to a host
+                # directory makes this same path resolve outside the repo by the
+                # time rollback reaches it. `fs`'s never-write guard cannot catch it
+                # -- an out-of-repo path falls back to an absolute POSIX string no
+                # repo-relative pattern matches, which is the whole reason the
+                # containment check exists. Refusing to touch it and reporting it as
+                # unrestorable is fail-safe: the run already ends in `InternalError`
+                # naming the residue, which is strictly better than a silent
+                # deletion outside the repo.
+                if resolved_root not in target.resolve().parents:
+                    unrestorable.append(
+                        f"{target}: no longer resolves inside {resolved_root}"
+                        " (a commit redirected its parent); left untouched"
+                    )
+                    continue
+                if snapshot is None:
+                    if target.is_file():
+                        fs.remove(target, repo_root=repo_root, never_write=never_write)
+                    elif target.is_dir():
+                        fs.remove_directory_tree(target, repo_root=repo_root, never_write=never_write)
+                else:
+                    fs.write(target, snapshot, repo_root=repo_root, never_write=never_write)
+            except Exception as failure:  # noqa: BLE001 -- aggregated, never swallowed
+                unrestorable.append(f"{target}: {failure!r}")
+    except BaseException as failure:
+        failure.add_note("unrestored so far: " + "; ".join(unrestorable))
+        raise
     return tuple(unrestorable)
 
 
