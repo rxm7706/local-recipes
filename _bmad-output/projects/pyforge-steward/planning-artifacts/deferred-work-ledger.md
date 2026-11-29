@@ -4918,7 +4918,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-46-4-3). (deferral burn
   origin: spec-deferred ef16dc4be2ba — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a module skills roster that is not a list of strings, or a config that is not TOML, raises RuntimeError. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py:1479 _module_toml_skills unchanged since 2026-09-20 (no commits to provision.py in that window). Caught cleanly at ProvisionDuty.run()'s outer AD-8 crash-contract boundary regardless, per entry's own text. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_module_toml_skills` still does not validate skills list-element types, so a hand-corrupted roster still escapes the local catch as a raw TypeError.
@@ -4932,7 +4933,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-46-4-3). (deferral burn
   origin: spec-deferred 626d05a05d2a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a module skills roster that is not a list of strings, or a config that is not TOML, raises RuntimeError. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py unchanged since 2026-09-20; still caught at the outer boundary per entry, just with a less-friendly message. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `provision_plugin_skill` still surfaces a bare `tomllib.TOMLDecodeError` instead of `_record_module_manifest`'s friendlier diagnostic.

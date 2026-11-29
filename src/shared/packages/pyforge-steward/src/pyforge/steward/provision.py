@@ -1483,17 +1483,18 @@ def _module_toml_skills(name: str, *, cwd: str | Path) -> tuple[str, ...]:
     out (Story 46.5) — the small reader the plugin-path roster-accumulation
     mechanism needs; no existing function reads a specific module's `skills`
     field back out (`_custom_config_toml_module_names` above only reads
-    section NAMES, not a section's field values). Degrades to `()` on a
-    missing file, a missing `[modules.<name>]` section, or a non-list
-    `skills` value — never raises, mirroring
-    `_custom_config_toml_module_names`'s own missing-file/malformed-shape
-    degrade precedent.
+    section NAMES, not a section's field values). A missing file, a missing
+    `[modules.<name>]` section, or a non-list `skills` value returns `()`.
+    Invalid TOML, or a list that is not all strings, raises `RuntimeError`.
     """
     path = Path(cwd) / _BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH
     if not path.is_file():
         return ()
-    with path.open("rb") as f:
-        document = tomllib.load(f)
+    try:
+        with path.open("rb") as f:
+            document = tomllib.load(f)
+    except tomllib.TOMLDecodeError as exc:
+        raise RuntimeError(f"{_BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH} is not valid TOML ({exc})") from exc
     modules = document.get("modules", {})
     if not isinstance(modules, dict):
         return ()
@@ -1503,6 +1504,10 @@ def _module_toml_skills(name: str, *, cwd: str | Path) -> tuple[str, ...]:
     skills = section.get("skills")
     if not isinstance(skills, list):
         return ()
+    if not all(isinstance(skill, str) for skill in skills):
+        raise RuntimeError(
+            f"{_BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH}: [modules.{name}].skills must be a list of strings"
+        )
     return tuple(skills)
 
 

@@ -939,3 +939,17 @@ def test_toml_string_round_trips_a_non_bmp_scalar():
 
     rendered = "value = " + _toml_string("\U0001f600")
     assert tomllib.loads(rendered)["value"] == "\U0001f600"
+
+
+def test_module_toml_skills_refuses_a_non_string_and_bad_toml(tmp_path):
+    from pyforge.steward.provision import _module_toml_skills
+
+    config = tmp_path / "_bmad" / "custom" / "config.toml"
+    config.parent.mkdir(parents=True)
+    config.write_text("[modules.tea]\nskills = [1]\n", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="list of strings"):
+        _module_toml_skills("tea", cwd=tmp_path)
+
+    config.write_text("not toml [[[", encoding="utf-8")
+    with pytest.raises(RuntimeError, match="not valid TOML"):
+        _module_toml_skills("tea", cwd=tmp_path)
