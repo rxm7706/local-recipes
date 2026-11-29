@@ -392,13 +392,13 @@ _bmad-output/
 └── projects/
     ├── pyforge-atlas/   pyforge-doctor/   pyforge-herald/   pyforge-mason/
     ├── pyforge-scribe/  pyforge-steward/  pyforge-warden/
-    │   ├── project-context.md             # station rulebook (legacy living doc; pin by hand)
+    │   ├── project-context.md             # retired; not a live rulebook
     │   ├── .bmad-config.toml              # layer 5 (project team, committed)
     │   ├── planning-artifacts/            # PRD, architecture*, epics, specs/
     │   │   └── specs/spec-<slug>/{SPEC.md,.memlog.md,<companions>.md}
     │   └── implementation-artifacts/      # Tier 3 — gitignored
     └── pyforge-marshal/
-        ├── project-context.md             # factory-wide rulebook (project_name: local-recipes)
+        ├── project-context.md             # retired; not a live rulebook
         ├── SYNC-RUNBOOK.md                # ONLY here — marshal-owned detector → reconciler map
         ├── .bmad-config.toml
         ├── planning-artifacts/

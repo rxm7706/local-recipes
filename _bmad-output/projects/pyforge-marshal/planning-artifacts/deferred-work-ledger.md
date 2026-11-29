@@ -6681,7 +6681,8 @@ resolution: 2026-11-29 — fixed: the warning names the widened epic-28 surface.
   origin: spec-deferred b8f022e71b1e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-06 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the index and the architecture listing say the project-context rulebooks are retired. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — Confirmed by grep -l: `project-context.md` still appears in `_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture-bmad-infra.md`, `index.md`, and `PRD.md`. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by direct read: `architecture-bmad-infra.md`, `index.md` and `PRD.md` still describe the retired per-station `project-context.md` rulebooks as live artifacts. The entry's own sequencing rationale (30.3 owns the architecture re-ground; PRD.md is on the never-rewrite list) still holds, so this stays open by design rather than by neglect.
