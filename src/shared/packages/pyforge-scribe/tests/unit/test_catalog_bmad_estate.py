@@ -301,6 +301,41 @@ def test_check_names_the_drifted_section_and_its_source(estate_root: Path) -> No
     assert [f.split("`")[1] for f in catalog.check(estate_root)] == ["skills"]
 
 
+@pytest.mark.parametrize(
+    ("section", "mutate"),
+    [
+        ("phases", lambda root: _replace(root / catalog.HELP_CSV_RELPATH, ",,[path],anytime", ",,[path],later")),
+        (
+            "suite",
+            lambda root: _replace(
+                root / catalog.RECIPES_RELPATH / "bmad-method" / "recipe.yaml",
+                'version: "6.12.0"',
+                'version: "9.9.9"',
+            ),
+        ),
+        (
+            "pins",
+            lambda root: _replace(
+                root / catalog.PIXI_RELPATH,
+                'bmad-method = ">=6.12.0"\n',
+                'bmad-method = ">=6.12.0"\nbmad-extra = ">=1.0.0"\n',
+            ),
+        ),
+        ("cadence", lambda root: _replace(root / catalog.CADENCE_RELPATH, "Doctor — detect.", "Doctor — watch.")),
+    ],
+)
+def test_check_names_exactly_the_section_whose_source_moved(section: str, mutate, estate_root: Path) -> None:
+    """DW-scribe-egm-2026-11-05-2: phases, suite, pins and cadence each have a drift case."""
+    catalog.write(estate_root)
+    mutate(estate_root)
+    findings = catalog.check(estate_root)
+    assert [finding.split("`")[1] for finding in findings] == [section]
+
+
+def _replace(path: Path, old: str, new: str) -> None:
+    path.write_text(path.read_text(encoding="utf-8").replace(old, new, 1), encoding="utf-8")
+
+
 def test_check_reports_a_missing_catalog_as_drift(estate_root: Path) -> None:
     findings = catalog.check(estate_root)
     assert len(findings) == 1 and "catalog missing" in findings[0]

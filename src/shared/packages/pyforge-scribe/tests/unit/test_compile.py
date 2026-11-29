@@ -21,7 +21,7 @@ import pytest
 
 from pyforge.scribe import compile as compile_module
 from pyforge.scribe.capture import _DESCRIPTION_MAX_LEN, _truncate, capture
-from pyforge.scribe.compile import compile_graph
+from pyforge.scribe.compile import _node_from_text_file, compile_graph
 from pyforge.scribe.extras import graphify as graphify_module
 from pyforge.scribe.graph_store import FlatFileGraphStore
 from pyforge.scribe.transcripts import TranscriptCandidate, TranscriptScanProposal
@@ -1332,6 +1332,17 @@ def test_full_rebuild_does_not_flag_stale_when_mtime_is_older_than_commit(tmp_pa
     node = next(n for n in store.iter_nodes() if n.id == "memory:project/plan-x")
     assert node.stale is False
     assert result.stale_count == 0
+
+
+def test_memlog_title_is_the_topic_line_not_the_frontmatter_fence(tmp_path: Path) -> None:
+    """DW-2-1-3: a colon inside topic: stays, and the opening fence is not the title."""
+    path = tmp_path / "note.memlog.md"
+    path.write_text(
+        "---\ntopic: the real title: with a colon\nupdated: 2026-11-29\n---\n# A heading\n",
+        encoding="utf-8",
+    )
+    node = _node_from_text_file(path, kind="memlog", repo_root=tmp_path)
+    assert node.title == "the real title: with a colon"
 
 
 def test_stale_flag_applies_to_memlog_and_doc_surfaces_too(tmp_path: Path, memory_root: Path) -> None:

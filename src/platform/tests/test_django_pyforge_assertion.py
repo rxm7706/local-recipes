@@ -220,6 +220,35 @@ def _assert_service_claims(claims: dict[str, object], *, station: str) -> None:
     assert int(claims["exp"]) - int(claims["iat"]) <= MAX_TTL_SECONDS
 
 
+def test_portal_client_call_runs_scribe_recall(monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-scribe-5-2-2: emit then the recall job, with the query after --."""
+    seen: list[list[str]] = []
+
+    def _run(argv, **_kwargs):
+        seen.append(list(argv))
+
+        class _Done:
+            returncode = 0
+            stdout = "answer\n"
+            stderr = ""
+
+        return _Done()
+
+    monkeypatch.setattr("django_pyforge.assertion.client.subprocess.run", _run)
+    result = PortalClient().call(
+        "scribe",
+        "recall",
+        {"query": "q"},
+        sub=_SUB,
+        roles=_ROLES,
+        private_pem=GOLDEN_PRIVATE_PEM,
+    )
+    assert "answer" in str(result)
+    assert seen
+    assert seen[0][-2:] == ["--", "q"]
+    assert "recall" in seen[0]
+
+
 def test_portal_and_host_mint_clients_pass_the_same_verifier(
     idp_test_keys: dict[str, object],
 ) -> None:

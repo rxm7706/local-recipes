@@ -124,6 +124,21 @@ def test_claude_md_imports_agents_md_as_a_bare_line() -> None:
     )
 
 
+def test_claude_md_imports_the_team_memory_index_as_a_bare_line() -> None:
+    """DW-1-2-4: the team-memory import is a real line, and the file it names exists."""
+    root = _repo_root()
+    lines = _lines_outside_fences((root / "CLAUDE.md").read_text(encoding="utf-8"))
+    assert "@.claude/memory/MEMORY.md" in [line.strip() for line in lines]
+    assert (root / ".claude" / "memory" / "MEMORY.md").is_file()
+
+
+def test_agents_md_read_on_trigger_names_the_bmad_estate_catalog() -> None:
+    """DW-scribe-egm-2026-11-05-1: deleting the catalog's Read-on-trigger row fails."""
+    text = (_repo_root() / "AGENTS.md").read_text(encoding="utf-8")
+    assert "## Read on trigger" in text
+    assert "docs/reference/bmad-estate-llms-full.md" in text
+
+
 def test_gemini_settings_name_agents_md_first() -> None:
     """Gemini CLI reads AGENTS.md only when `context.fileName` names it (default: GEMINI.md only)."""
     settings = json.loads((_repo_root() / ".gemini" / "settings.json").read_text(encoding="utf-8"))
