@@ -2,7 +2,7 @@
 title: "50.2: the burn-down's quick fixes"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 50-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-mason
@@ -73,3 +73,4 @@ Ledger key: `50-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 - 2026-11-29: the CFE floor, refresh-wave, and the small mason guards landed. DW-5-5-1, DW-5-5-12, DW-2-2-5, DW-2-3-4, and DW-2-8-2 stay open.
 - 2026-11-29: the data-dir list is frozen, a long env-hygiene file reports its line, the package tree forbids stubs and symlinks, attribute docstrings cover augmented assignment and function bodies, and the import floors match the two scripts. Mason's quick-fix rows are closed.
 - 2026-11-29: stderr writes in main survive a closed stream, and a symlink loop is an assertion in the two scanners. The mason quick-fix list is closed.
+- 2026-11-29: status done. The station's quick-fix list is closed.

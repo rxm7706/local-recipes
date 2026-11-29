@@ -2,7 +2,7 @@
 title: "56.2: the burn-down's quick fixes"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 56-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-atlas
@@ -82,3 +82,4 @@ Ledger key: `56-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 - 2026-11-29: these stay open: DW-atlas-34-6-1, DW-atlas-egm-2026-11-1, DW-atlas-25-1-3, DW-atlas-25-1-5, DW-13-1-3, DW-13-1-4, DW-13-1-7, DW-13-1-9, DW-10-5-3, DW-10-5-6, DW-10-4-1, DW-10-6-1, DW-atlas-35-1-2, DW-12-2-5, DW-12-2-6, DW-10-4-3.
 - 2026-11-29: the open atlas rows are fixed except DW-10-6-1, which still needs the deepcopy attribute pin.
 - 2026-11-29: deepcopy of the three hook classes keeps the same attribute names. Atlas's quick-fix rows are closed.
+- 2026-11-29: status done. The station's quick-fix list is closed.

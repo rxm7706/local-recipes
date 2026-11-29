@@ -773,7 +773,8 @@ resolution: 2026-11-29 — duplicate of DW-FRR-5-5, which is already closed. (de
   origin: bmad-correct-course Phase 5 headless-express 2026-08-24
   severity: medium
   promoted: 2026-08-24
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the mason skill, portal and agent skill are tracked (deferral burn-down, Story 50.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -1191,7 +1192,8 @@ resolution: 2026-11-29 — already fixed: spec-surface reports no drift. (deferr
   summary: `pyforge-mason/planning-artifacts/test-architecture.md`'s Story 1.10 row requires "a streaming child-process test asserts stderr passes through live while `--format json` still emits exactly one stdout document" — no such CLI-level integration test exists, and this story's own frozen intent-contract Never boundary ("nothing calls a CFE script yet; this story only adds the flag/env/resolver... this story ships only the low-level STREAM primitive") makes it impossible to write today: no CLI command wires `run_streamed` into dispatch yet.
   evidence: Confirmed by reading `test-architecture.md` line 122 directly and cross-checking against the story spec's Code Map/Never boundary — the two planning artifacts are in tension. AD-25's actual guarantee ("stdout's single-JSON-document guarantee holds unbroken during a streaming operation") is already proven at the correct layer today: `run_streamed` never writes to Mason's own `sys.stdout` under any `--format`, verified by the existing `test_run_streamed_returned_stdout_is_isolated_from_masons_own_stdout`. A literal `--format json` CLI-integration test becomes possible, and should be added, once Story 2.1 wires `run_streamed` into an actual noun's dispatch — reconcile the two artifacts at that point rather than in this repair pass, which must not touch the frozen intent-contract.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — obsolete: the streaming-test sentence is gone from test-architecture.md (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-1-10-configuration-surface-logging-and-child-output-streaming.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1372,7 +1374,8 @@ resolution: 2026-11-29 — fixed: a spawn OSError becomes cfe:spawn-failed. (def
   summary: The always-on BMAD sync loop has not run after this retro's MINOR skill bump, leaving 15 pin-behind warnings and a changed sync baseline.
   evidence: CLAUDE.md's "Keeping BMAD artifacts in sync with the live repo (always-on)" section states the reconciler chain plus `python scripts/bmad_drift_check.py --write-baseline` runs "after every CFE retro / skill MINOR bump" — this is both. Verified live in this worktree: `pixi run -e local-recipes bmad-drift-check` now reports 15 `pin-behind: warn` lines (`pinned v8.81.0 < live v8.82.0`, across 12 living / 1 context / 2 plan artifacts), `count-stale` on gotcha range 107 < live 108 and pixi envs 20 < live 22, and `surface-changed: warn` for both `skill_version 8.81.0 -> 8.82.0` and `gotcha_max 107 -> 108`. None of these existed before the retro commit (pinned == live at 8.81.0). Deferred rather than patched here for two reasons: the remedy is a multi-skill reconciler chain (`bmad-document-project`, `bmad-generate-project-context`, `bmad-correct-course`, `bmad-create-epics-and-stories`, `bmad-prd`, `bmad-index-docs`) over a DIFFERENT station's artifacts (`_bmad-output/projects/pyforge-marshal/`), which is out of a mason story's scope and hazardous to run unattended from a run worktree; and a bare `--write-baseline` without first reconciling would hide the drift rather than resolve it, the anti-pattern SYNC-RUNBOOK.md exists to prevent. Note this follow-up review pass bumps 8.82.0 -> 8.82.1, so the pin gap widens by one PATCH. Remedy: `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md`.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — obsolete: the 8.81-versus-8.82 pin-behind snapshot is long past (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 2/3 present (absent: _bmad-output/projects/pyforge-mason/implementation-artifacts/spec-5-5-rule-2-conda-forge-expert-retrospective.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1993,7 +1996,8 @@ resolution: 2026-11-29 — already fixed: refresh_wave renders source URLs throu
   location: .claude/skills/conda-forge-expert/scripts/refresh_wave.py
   origin: spec-deferred 312d5812d3dd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   promoted: 2026-10-10 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: an empty maintainer list is needs-review and growth uses _append_list_items (deferral burn-down, Story 50.1)
 
 ### DW-mason-25-14: Map co-maintained packages to feedstocks via atlas packages.feedstock_name (Wave A step A3), never by recipes/<name>/ directory name alone.
 

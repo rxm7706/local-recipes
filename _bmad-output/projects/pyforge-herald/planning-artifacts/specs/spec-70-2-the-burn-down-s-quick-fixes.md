@@ -2,7 +2,7 @@
 title: "70.2: the burn-down's quick fixes"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'easy'
 story: 70-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-herald
@@ -67,3 +67,4 @@ Ledger key: `70-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: DW-herald-67-4-1 and DW-herald-67-5-2 stay open. The currency stamp's required-input set and the dry-run facts check each need a new seam on the facts refresher, larger than this pass.
 - 2026-11-29: a pptx or html stamp without the font manifest is an input-hash finding, and a facts-only dry run reports would-sync (facts).
+- 2026-11-29: status done. The station's quick-fix list is closed.

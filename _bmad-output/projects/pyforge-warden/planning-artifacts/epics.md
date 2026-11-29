@@ -2037,7 +2037,7 @@ So that the open list is only work that is still open.
 **Given** the triage's close list for warden is empty (0 rows), and one of eight closures sampled across the fleet was wrong
 **When** the empty list is confirmed against the ledger and no row is moved on the list's word
 **Then** `warden`'s deferred-work ledger gains no closure from this story, `deferred-work-check` exits 0, and a row later shown to belong on the list is named in the story spec's Spec Change Log rather than closed unseen
-**Status:** in-progress
+**Status:** done
 
 ### Story 37.2: the burn-down's quick fixes
 
@@ -2053,7 +2053,7 @@ So that the row can close without a new capability.
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `warden`'s package suite, live-tree suite and `lint-types` exit 0
 **And** a fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays `open` and is named in the story spec's Spec Change Log
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

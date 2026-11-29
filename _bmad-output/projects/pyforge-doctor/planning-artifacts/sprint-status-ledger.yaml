@@ -215,8 +215,8 @@ development_status:
   74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture: done
   74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire: done
   75-1-doctor-warns-once-per-drifted-deck: done
-  76-1-the-ledger-closes-the-rows-the-burn-down-found-done: in-progress
-  76-2-the-burn-down-s-quick-fixes: in-progress
+  76-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
+  76-2-the-burn-down-s-quick-fixes: done
   8-1-the-parser-reads-every-legacy-tier-3-shape: done
   8-2-minting-picks-the-next-free-suffix-per-station-convention: done
   8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision: done
@@ -372,7 +372,7 @@ development_status:
   epic-74-retrospective: done
   epic-75: done
   epic-75-retrospective: optional
-  epic-76: in-progress
+  epic-76: done
   epic-76-retrospective: optional
   epic-8: done
   epic-8-retrospective: optional

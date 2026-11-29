@@ -2,7 +2,7 @@
 title: "134.2: the burn-down's quick fixes"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 134-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-marshal
@@ -128,3 +128,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: a configured origin notes a skipped push route, compose findings stay on the context, the inert stuck-land disjunct is gone, a verification head must match before and after, a non-claude output adapter is reported, and an escaping fingerprint path is not read. The rest stay open.
 - 2026-11-29: a redacted record is durable, a label that does not apply is its own warning, a stale pack is reported, an unpushed branch is named, and a rolled-back apply removes the directories it created. The rest stay open.
 - 2026-11-29: the feed rolls a finished epic, an opted-out hybrid that will not parse is skipped, policy.toml and _bmad/skf/** match the shipped manifest, and the real-git, run_update, budget, landing, and sweep tests the remaining rows named are in place. The marshal quick-fix list from this burn-down is closed.
+- 2026-11-29: status done. The station's quick-fix list is closed.

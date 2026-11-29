@@ -2,7 +2,7 @@
 title: "76.2: the burn-down's quick fixes"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'easy'
 story: 76-2-the-burn-down-s-quick-fixes
 spec: spec-pyforge-doctor
@@ -68,3 +68,4 @@ Ledger key: `76-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
+- 2026-11-29: status done. The station's quick-fix list is closed.

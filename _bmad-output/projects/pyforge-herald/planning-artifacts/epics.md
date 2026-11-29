@@ -3577,7 +3577,7 @@ So that the open list is only work that is still open.
 **Given** the triage lists 21 herald rows to close, and one of eight closures sampled across the fleet was wrong
 **When** each row is confirmed in the file, line or commit its evidence names, and its status becomes `resolved` (already fixed) or `closed` (obsolete or duplicate) with one resolution line dated 2026-11-29
 **Then** `deferred-work-check` exits 0, a row's `location:` is unchanged, and any row whose claim does not hold stays `open` and is named in the story spec's Spec Change Log
-**Status:** in-progress
+**Status:** done
 
 ### Story 70.2: the burn-down's quick fixes
 
@@ -3593,4 +3593,4 @@ So that the row can close without a new capability.
 **When** each row that is still real gets the smallest change that fixes it, and a test that fails before the change when the fix is code
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `herald`'s package suite, live-tree suite and `lint-types` exit 0
 **And** a fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays `open` and is named in the story spec's Spec Change Log
-**Status:** in-progress
+**Status:** done
