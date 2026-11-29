@@ -105,3 +105,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the sync reconcile tests cover N-round conflicts, an alternating identifier, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. The rest stay open.
 - 2026-11-29: the root Containerfile's secrets scan, cli-smoke, and volume line stay uncommented, the cli names are the container stations, and every runtime copy sits under a scan root. The rest stay open.
 - 2026-11-29: a conda installer that exceeds 600s raises RuntimeError, the rate limiter names its lost update, and the scribe changesets stay in number order. A fold line count stays off FoldResult: nothing reads one. The rest stay open.
+- 2026-11-29: skill names are read with the csv parser, the module census reads the skill tree only when a skill wire needs it, and the README names the three sync maps. The rest stay open.

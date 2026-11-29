@@ -677,7 +677,8 @@ resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false 
 - source_spec: `_bmad-output/projects/pyforge-steward/implementation-artifacts/spec-8-6-explicit-status-vocabulary-translation.md`
   summary: `pyforge-steward/README.md` has zero mentions of `status_mapping`, `user_mapping`, or `field_overrides` -- the entire config surface for these three `SyncConfig` fields is documented only as inline comments in `.steward/sync-config.example.yaml`, with no single doc page an operator can read end-to-end (module docstring, README, or a guide) to learn what the sync duty's config surface supports.
   evidence: Raised by Blind Hunter during this story's review pass, confirmed by grepping `pyforge-steward/README.md` for all three field names (zero hits). Pre-existing gap for `field_overrides`/`user_mapping` since Story 8.1; this story adds a third field to the same undocumented surface rather than introducing the gap. Not this story's to fix alone: a proper fix is a dedicated config-reference doc section covering all three fields together, not a one-field patch that leaves the other two still undocumented. Whoever next writes or expands `pyforge-steward/README.md`'s config section should cover all three.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: skill names are read with the csv parser, the module census reads the skill tree only when a skill wire needs it, and the README names the three sync maps. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — Grep of src/shared/packages/pyforge-steward/README.md for `status_mapping`/`user_mapping`/`field_overrides` returns zero hits. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-8-6-2` there) during the pre-shutdown deferred-work audit.
@@ -1296,7 +1297,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-13-1-2). (deferral burn
   origin: spec-deferred 4a363ab1e2e2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: skill names are read with the csv parser, the module census reads the skill tree only when a skill wire needs it, and the README names the three sync maps. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:701-718 `_read_installed_skill_names` still does `line.split(',')`/`p.strip().strip('"')` rather than `csv.reader`. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -5014,7 +5016,8 @@ resolution: 2026-11-29 — fixed: the isolation procedure counts mc-* skills. (d
   origin: spec-deferred 8fc1a05e4fc7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: skill names are read with the csv parser, the module census reads the skill tree only when a skill wire needs it, and the README names the three sync maps. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — suite.py:548 `skills = _skills_census(repo)` runs unconditionally at the top of _module_census_hit, before the wire_skill_names_all (line 549) / wire_bmad_dirs (line 553) branches are checked. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_skills_census()` still runs unconditionally at the top of `_module_census_hit`, costing a wasted `iterdir()` for bmad-module-skill-forge.

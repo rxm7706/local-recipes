@@ -544,8 +544,8 @@ def _module_census_hit(repo: Path, pkg: SuitePackageDef) -> str | None:
     package declares `wire_skill_names_all` alongside a second wire_* field
     today, so this exclusivity has no effect on any other row.
     """
-    skills = _skills_census(repo)
     if pkg.wire_skill_names_all:
+        skills = _skills_census(repo)
         if all(name in skills for name in pkg.wire_skill_names_all):
             return f".claude/skills has all of {', '.join(pkg.wire_skill_names_all)}"
         return None
@@ -556,12 +556,14 @@ def _module_census_hit(repo: Path, pkg: SuitePackageDef) -> str | None:
         keys = _bmad_config_keys(repo)
         if any(k in keys for k in pkg.wire_bmad_config_keys):
             return f"_bmad/config.yaml keys: {', '.join(pkg.wire_bmad_config_keys)}"
-    for name in pkg.wire_skill_names:
-        if name in skills:
-            return f".claude/skills has {name}"
-    for prefix in pkg.wire_skill_prefixes:
-        if any(s.startswith(prefix) or s == prefix.rstrip("-") for s in skills):
-            return f".claude/skills matches prefix {prefix!r}"
+    if pkg.wire_skill_names or pkg.wire_skill_prefixes:
+        skills = _skills_census(repo)
+        for name in pkg.wire_skill_names:
+            if name in skills:
+                return f".claude/skills has {name}"
+        for prefix in pkg.wire_skill_prefixes:
+            if any(s.startswith(prefix) or s == prefix.rstrip("-") for s in skills):
+                return f".claude/skills matches prefix {prefix!r}"
     return None
 
 
