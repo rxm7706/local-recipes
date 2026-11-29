@@ -1797,7 +1797,7 @@
    "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py": "05c2926cd46882bc284830b4b075d55743f92be1",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/evidence.py": "ed4cb0b6c13589254fe713e3b08ca04655ed82b5",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/exporters.py": "272f2902e0222a0a6e748de3635015491871c0ad",
-   "src/shared/packages/pyforge-herald/src/pyforge/herald/history.py": "3d0e01839d5157d67d1824d54c20d30c3ce8c934",
+   "src/shared/packages/pyforge-herald/src/pyforge/herald/history.py": "6dffbbe3c83c9170e154c253fb6e52c1081847be",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py": "1b861f6eff9676457351377c898aac6b5694fda5",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/node/pptx_native.mjs": "cc95f140082bccc005c79e400866525c6d9e0c60",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/notices.py": "d44b99402cf8bdd30dd1c67a73a8606b1b709e7e",
@@ -1961,7 +1961,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "765d22c623e8d0351c7a0e71616ab4bc30b09d50"
   },
-  "memlog": "051b90e7fba48d183b75146035ccfc79b59eb269"
+  "memlog": "2bb8bfe76bd135e56618b2bdf797283b5f514b47"
  },
  "pyforge-marshal/spec-pyforge-core": {
   "files": {
@@ -2237,7 +2237,7 @@
    "src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py": "05c2926cd46882bc284830b4b075d55743f92be1",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/evidence.py": "ed4cb0b6c13589254fe713e3b08ca04655ed82b5",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/exporters.py": "272f2902e0222a0a6e748de3635015491871c0ad",
-   "src/shared/packages/pyforge-herald/src/pyforge/herald/history.py": "3d0e01839d5157d67d1824d54c20d30c3ce8c934",
+   "src/shared/packages/pyforge-herald/src/pyforge/herald/history.py": "6dffbbe3c83c9170e154c253fb6e52c1081847be",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py": "1b861f6eff9676457351377c898aac6b5694fda5",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/node/pptx_native.mjs": "cc95f140082bccc005c79e400866525c6d9e0c60",
    "src/shared/packages/pyforge-herald/src/pyforge/herald/notices.py": "d44b99402cf8bdd30dd1c67a73a8606b1b709e7e",
@@ -2673,7 +2673,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "ca34754dfe66069538d79620c0d5b2d80b44b1ed"
+  "memlog": "bd54a1a6156517768034b513a00679e0cd04b2a8"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {

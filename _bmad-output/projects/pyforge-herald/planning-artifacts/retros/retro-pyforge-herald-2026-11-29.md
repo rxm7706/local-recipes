@@ -285,7 +285,7 @@ the routine's name and id and the status page's url, and the operator inbox clos
 Action 3 is done on the operator's approval of the render (2026-11-29): CAP-66 says the operator publishes, or a
 session does on the operator's explicit instruction, from the bytes the run's last derive left, and that the status
 page republishes on the verdict or its drifted decks; the how-to's § The check and § The operator's publish say the
-same, and Epic 68's heading names CAP-66 as amended. Actions 9 (the flag docstring under `DECK_HISTORY_FLAG`) and 10
+same, and Epic 68's heading names CAP-66 as amended. Actions 9 (the flag's on/off description joins `deck_history_enabled`'s docstring, which keeps every line the herald skill's anchors name in place) and 10
 (the `current` caveat in § The check) are done. Action 7's half in this PR is done: the flag inventory is regenerated
 from a clean clone of the branch's commit, with no `__pycache__` path; the generator's half is DW-doctor-34-4-1.
 Action 8's half in this PR is done: the branch is squashed before push, so one set of pptx bytes reaches history; the

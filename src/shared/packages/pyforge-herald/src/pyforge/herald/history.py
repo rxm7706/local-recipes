@@ -43,14 +43,16 @@ from pyforge.core.process import BytesProcessResult, PosixProcess, ProcessError
 from . import errors, published, refresh
 
 DECK_HISTORY_FLAG = "pyforge.herald.deck_history"
-"""On: ``herald deck history`` lists and writes the versions git holds of a deck's outputs. Off:
-the verb stays listed in ``--help``, marked disabled, and refuses with exit 2."""
 
 
 def deck_history_enabled(*, flags_path: Path | str | None = None) -> bool:
     """Whether ``pyforge.herald.deck_history`` is on: the Pages build reads it as ``PYFORGE_DECK_HISTORY``
-    (``pages_env``) to build the History pages; the verb gates itself through the CLI's flag requirement."""
+    (``pages_env``) to build the History pages; the verb gates itself through the CLI's flag requirement.
+
+    On, ``herald deck history`` lists and writes the versions git holds of a deck's outputs. Off, the verb
+    stays listed in ``--help``, marked disabled, and refuses with exit 2."""
     return read_boolean(DECK_HISTORY_FLAG, default=False, flags_path=flags_path)
+
 
 KINDS = ("poster", "deck", "summary", "infographic-deck", "marp", "pptx")
 ALL = "all"
