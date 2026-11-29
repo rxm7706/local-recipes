@@ -4,7 +4,7 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_fleet_supervisor/__main__.py
   - .claude/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-11-17
+verified: 2026-11-29
 ---
 
 # Detecting concurrent agent activity

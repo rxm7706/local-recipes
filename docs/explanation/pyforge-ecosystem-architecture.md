@@ -2,7 +2,7 @@
 sources:
   - src/platform/compose/compose.yml
   - src/shared/packages/pyforge-core/src/pyforge/core/dispatch.py
-verified: 2026-11-25
+verified: 2026-11-29
 ---
 
 # PyForge Ecosystem Architecture

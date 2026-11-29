@@ -9,7 +9,7 @@ sources:
   - src/shared/packages/pyforge-marshal/tests/meta/test_seed_accept_remedy_surfaces.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/findings.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/referenced_deps.py
-verified: 2026-11-24
+verified: 2026-11-29
 ---
 
 # How to adopt the operating model in another repository with `marshal seed`
