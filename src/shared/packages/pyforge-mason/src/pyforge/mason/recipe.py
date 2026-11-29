@@ -367,7 +367,7 @@ def validate(
     resolved_interpreter = resolve_cfe_interpreter(cfe_python_arg, environ)
 
     return cfe.validate_recipe(
-        ["--json", recipe_path],
+        ["--json", "--", recipe_path],
         root=cfe_root,
         interpreter=resolved_interpreter.path,
         timeout=cfe_timeout_arg,
@@ -579,7 +579,7 @@ def scan(
         raise CfeImportFloorError(missing=relevant_missing, interpreter=resolved_interpreter.path)
 
     return cfe.scan_for_vulnerabilities(
-        ["--json", recipe_path],
+        ["--json", "--", recipe_path],
         root=cfe_root,
         interpreter=resolved_interpreter.path,
         timeout=cfe_timeout_arg,
@@ -663,7 +663,7 @@ def submit(
 
     try:
         recipe_dir = Path(recipe_path).expanduser().resolve()
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         return ShipTargetResult(
             target="conda-forge",
             state=ShipState.FAILED,

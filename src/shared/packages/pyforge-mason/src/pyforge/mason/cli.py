@@ -54,7 +54,7 @@ verbs on that same noun, ``recipe optimize`` and ``recipe scan``, each a
 single required ``recipe_path`` positional mirroring ``diagnose``'s own
 ``log_path`` shape.
 
-Story 2.9 registers a fifth verb, ``recipe submit``: the same
+Story 2.9 registers ``recipe submit``: the same
 ``recipe_path`` positional, plus two verb-own boolean flags, ``--yes`` and
 ``--prepare-only`` -- both live only on ``submit_parser`` itself, never on
 the shared ``global_flags`` parent (that parent is AD-13's closed six-flag
@@ -62,7 +62,7 @@ set only), so they need none of ``_build_global_flags_parser``'s
 ``argparse.SUPPRESS``/``getattr`` dance and read back as plain ``bool``s
 off the namespace.
 
-Story 2.10 registers a sixth verb, ``recipe update``: the same
+Story 2.10 registers ``recipe update``: the same
 ``recipe_path`` positional, plus three verb-own flags -- ``--dry-run``/
 ``--github`` (``action="store_true"``) and ``--repo`` (an optional string,
 ``metavar="OWNER/REPO"``) -- and a fourth, ``--pre`` (``action=
@@ -303,8 +303,10 @@ def _resolve_optional_float(flag_value: float | None, env_var_name: str) -> floa
     try:
         parsed = float(raw)
     except ValueError:
+        logging.getLogger(__name__).warning("%s is not a number; ignoring it", env_var_name)
         return None
     if not math.isfinite(parsed) or parsed <= 0:
+        logging.getLogger(__name__).warning("%s is not a finite positive number; ignoring it", env_var_name)
         return None
     return parsed
 

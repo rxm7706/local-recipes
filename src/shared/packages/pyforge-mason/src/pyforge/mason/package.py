@@ -236,7 +236,7 @@ def build(project_path: str, *, target: str = "library") -> PackageBuildResult:
     """
     try:
         resolved_project_path = str(Path(project_path).expanduser().resolve())
-    except (OSError, ValueError) as exc:
+    except (OSError, ValueError, RuntimeError) as exc:
         raise PackageProjectPathError(project_path=project_path, reason=str(exc)) from None
 
     pep517_result = pep517.build(resolved_project_path)

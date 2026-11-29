@@ -336,6 +336,7 @@ def test_upload_invokes_pixi_upload_prefix_with_the_documented_argv():
         "prefix",
         "--channel",
         "myorg",
+        "--",
         "dist-conda/pkg-0.1.0-abc123_0.conda",
     ]
     assert "env" not in kwargs

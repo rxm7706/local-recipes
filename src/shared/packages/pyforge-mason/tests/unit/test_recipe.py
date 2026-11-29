@@ -97,7 +97,7 @@ import pytest
 import pyforge.mason.recipe as recipe_module
 from pyforge.mason.cfe import ImportFloorResult
 from pyforge.mason.engines.build_hooks import RattlerBuildPlugin
-from pyforge.mason.errors import CfeImportFloorError, CfeUnresolvedError, RecipeGenerationError
+from pyforge.mason.errors import CfeImportFloorError, CfeUnresolvedError, MasonError, RecipeGenerationError
 from pyforge.mason.models import BuildResult, CfeResult, ShipState, ShipTargetResult
 from pyforge.mason.recipe import build, diagnose, new, optimize, scan, submit, update, validate
 from pyforge.mason.resolve import (
@@ -360,7 +360,7 @@ def test_build_docker_resolves_a_cfe_interpreter_from_the_flag(fake_cfe_root, mo
     `sys.executable` silently being used instead."""
     _clear_fixture_env(monkeypatch)
 
-    with pytest.raises(OSError):
+    with pytest.raises(MasonError, match="definitely/not/a/real/interpreter"):
         build(
             "recipes/foo",
             docker=True,
@@ -441,7 +441,7 @@ def test_validate_passes_json_flag_then_recipe_path_as_validate_recipe_args():
 
     mock_ensure.assert_called_once_with(_ROOT)
     mock_validate.assert_called_once_with(
-        ["--json", "recipes/foo"],
+        ["--json", "--", "recipes/foo"],
         root=_ROOT.root,
         interpreter=_INTERPRETER.path,
         timeout=None,
@@ -1295,7 +1295,7 @@ def test_scan_passes_json_flag_then_recipe_path_as_scan_for_vulnerabilities_args
     mock_ensure_root.assert_called_once_with(_ROOT)
     mock_probe_floor.assert_called_once_with(_INTERPRETER.path)
     mock_scan.assert_called_once_with(
-        ["--json", "recipes/foo"],
+        ["--json", "--", "recipes/foo"],
         root=_ROOT.root,
         interpreter=_INTERPRETER.path,
         timeout=None,

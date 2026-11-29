@@ -272,7 +272,8 @@ def test_doctor_text_mode_reports_real_report_fields(monkeypatch, capsys):
     assert "self-check: ok" in out.out
     assert "mason_version: 1.2.3+test" in out.out
     assert "cfe_root_step: not-found" in out.out
-    assert "unavailable_verbs: ('recipe',)" in out.out
+    assert "unavailable_verbs:" in out.out
+    assert '["recipe"]' in out.out
     assert not out.out.lstrip().startswith("{")
     with pytest.raises(json.JSONDecodeError):
         json.loads(out.out)

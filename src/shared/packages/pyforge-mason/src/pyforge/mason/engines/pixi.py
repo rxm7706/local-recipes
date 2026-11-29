@@ -296,12 +296,15 @@ def upload(conda_path: str, channel: str, *, timeout: float | None = None) -> Pi
     require_engine("pixi")
 
     resolved_timeout = timeout if timeout is not None else _PIXI_UPLOAD_TIMEOUT_SECONDS
-    argv = [_BINARY_NAME, "upload", "prefix", "--channel", channel, conda_path]
+    if channel.startswith("-") or str(conda_path).startswith("-"):
+        raise ValueError("channel and conda_path must not start with '-'")
+    argv = [_BINARY_NAME, "upload", "prefix", "--channel", channel, "--", conda_path]
     try:
         completed = subprocess.run(
             argv,
             stdout=subprocess.PIPE,
             stderr=subprocess.STDOUT,
+            stdin=subprocess.DEVNULL,
             text=True,
             encoding="utf-8",
             errors="replace",
@@ -377,6 +380,7 @@ def search(
             text=True,
             encoding="utf-8",
             errors="replace",
+            stdin=subprocess.DEVNULL,
             timeout=resolved_timeout,
             check=False,
         )

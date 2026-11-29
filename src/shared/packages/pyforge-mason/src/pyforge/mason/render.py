@@ -62,6 +62,7 @@ def render_json(
         ensure_ascii=True,
         indent=2,
         separators=(",", ": "),
+        default=str,
     )
 
 
@@ -79,8 +80,17 @@ def render_text(
     ``render_json``'s document is the contract.
     """
     lines = [f"{command}: {status}"]
+    skip = {"stdout", "stderr"} if isinstance(data.get("json_body"), dict) else set()
     for key in sorted(data):
-        lines.append(f"  {key}: {data[key]}")
+        if key in skip:
+            continue
+        value = data[key]
+        if isinstance(value, (dict, list, tuple)):
+            rendered = json.dumps(value, sort_keys=True, default=str)
+            lines.append(f"  {key}:")
+            lines.extend(f"    {part}" for part in rendered.splitlines())
+        else:
+            lines.append(f"  {key}: {value}")
     for error in errors:
         identifier = error.get("identifier", "?")
         message = error.get("message", "")

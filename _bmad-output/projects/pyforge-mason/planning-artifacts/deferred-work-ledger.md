@@ -53,7 +53,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-dual-output-format-with-stream-discipline.md`
   summary: `render.py`'s `write()` calls `stream.write(...)`/`stream.flush()` with no `BrokenPipeError`/`OSError` guard, so `mason doctor | head -1` (or any consumer that closes the pipe early) would let the write itself escape uncaught into `main()`'s generic `except Exception` handler — a raw traceback and `EXIT_INTERNAL` instead of a clean, expected broken-pipe exit.
   evidence: Confirmed by direct inspection — `write()`'s two-line body has no try/except around the stream I/O. This joins the exact same family already logged above from Story 1.3 (`cli.py`'s stderr writes are unguarded the same way) rather than duplicating it: that entry already recommends "a single pass across all of `cli.py`'s stderr call sites together, most naturally once Story 1.4's `render.py` becomes the sole output writer" — but Story 1.3's `MasonError`-handler call site doesn't exist in this branch yet (developing in an unmerged sibling worktree), so a unified pass covering every stdout+stderr write call site together isn't possible until that merges. Fixing only `render.py`'s new call site now would repeat the same piecemeal-fix problem the existing entry warns against.
-  status: open
+status: closed
+resolution: 2026-11-29 — duplicate of DW-1-3-1: the same unguarded stream write. (deferral burn-down, Story 50.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -64,7 +65,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-4-dual-output-format-with-stream-discipline.md`
   summary: `render_json`/`render_text` have no defensive handling for a `data`/`errors` value `json.dumps` can't serialize (e.g. a `Path` or `datetime`) — `render_json` would raise an unhandled `TypeError` instead of a clean, actionable failure.
   evidence: Confirmed by direct inspection — no `default=` fallback or type-normalization exists before the `json.dumps` call. Not triggered by any current caller (`doctor`'s stub only ever passes a plain string `message`), so it is not a defect in this story's own delivered scope; it will matter once `recipe.py`/`package.py`/`environment.py` land in later epics and start returning richer data shapes (paths, versions, timestamps) through `render.write`.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: render_json stringifies a Path or datetime. (deferral burn-down, Story 50.2)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -282,7 +284,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-5-mason-recipe-validate.md`
   summary: Landing `validate` (Story 2.5) between `new` (2.4) and `build` (2.6) in registration order required hand-editing `build`'s own pre-existing comment from "the second verb registered under any noun" to "the third verb registered under any noun" -- a manual, easy-to-miss bookkeeping step with no test or lint asserting the stated ordinal actually matches the verb's real position in `_noun_verbs["recipe"].choices`.
   evidence: Confirmed while implementing this story: only `recipe build`'s own comment needed correction this pass, but nothing scans `cli.py` to catch a similarly-worded but unedited ordinal elsewhere (e.g. `submit`'s "a fifth verb"/`update`'s "a sixth verb" claims, which were not verified against the actual registration count during this pass since they were outside this story's Code Map). Raised by adversarial review (Blind Hunter) against the Story 2.5 diff, 2026-08-13. Pre-existing pattern across every prior story in this file, not introduced by this one; a proper fix would derive each comment's ordinal from `len(_noun_verbs["recipe"].choices)` at the point of registration (or drop the ordinal claims from prose entirely, since `_noun_verbs["recipe"].metavar`'s own derivation already documents registration order mechanically) rather than hand-counting in comments.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the module docstring no longer numbers submit and update. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -293,7 +296,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-5-mason-recipe-validate.md`
   summary: `recipe.py`/`cli.py`'s module docstrings and `validate()`'s own docstring repeatedly claim `recipe validate` is "the one CLI-level exception" to a module-wide rule ("every other verb's branch always returns `EXIT_OK`"), but no test sweeps all six sibling verb branches (`build`/`diagnose`/`optimize`/`scan`/`submit`/`update`) to confirm none of them also project a non-zero wrapped-tool outcome onto the exit code. Only `build` has a positive regression test for this (`test_recipe_build_failed_child_still_renders_ok`); `diagnose`/`optimize`/`scan`/`submit`/`update` have no equivalent, so the claim could silently become false for one of them (today, by inspection, or in a future edit) with nothing to catch it.
   evidence: Confirmed by searching `test_cli.py` for `_still_renders_ok`/`failed_child`-style test names -- only the one `build` test exists. Raised by adversarial review (Blind Hunter) against the Story 2.5 diff, 2026-08-13. A module-wide test-completeness gap predating this story (the five other verbs' `EXIT_OK`-regardless-of-outcome behavior was never pinned by a dedicated test when each landed), only surfaced now because this story's own docstrings are the first to assert the invariant explicitly in prose; a proper fix would add one `..._failed_child_still_renders_ok`-style test per sibling verb, mirroring `build`'s existing one.
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: a failed wrapped tool exits failed, pinned per verb. (deferral burn-down, Story 50.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -304,7 +308,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-5-mason-recipe-validate.md`
   summary: `validate()` builds argv as `["--json", recipe_path]` with no `--` separator before the positional. A `recipe_path` value starting with `-` (e.g. a path a user constructs as `-recipes/foo` or similar) would be parsed by `validate_recipe.py`'s own `argparse.ArgumentParser` as an unrecognized flag rather than the intended positional path, producing a confusing CFE-side usage error instead of Mason's own clear "recipe not found"-style outcome.
   evidence: Confirmed by reading `validate_recipe.py`'s `argparse` setup directly (a single positional `path` argument with no special dash-handling). Raised by Edge Case Hunter against the Story 2.5 diff, 2026-08-13. Not unique to this story: `cfe.scan_for_vulnerabilities(["--json", recipe_path], ...)` (Story 2.8) already carries the byte-identical exposure, unaddressed there too, so fixing only `validate()` here would create a new, inconsistent precedent rather than close the actual gap. A proper fix -- inserting `"--"` before the positional in both adapters' argv, or in `cfe.py`'s shared `_invoke_captured` for every CAPTURE-mode caller at once -- belongs to a dedicated pass covering both call sites (and auditing any future one) together.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: validate and scan pass -- before the recipe path. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -328,7 +333,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-7-mason-recipe-diagnose.md`
   summary: `cli.py::_resolve_optional_float` (shared, shipped in Story 1.10) falls back to `None` for any unparseable/non-finite/non-positive `MASON_CFE_TIMEOUT` value with no warning logged, even though `_configure_logging` has already run by the time this resolves -- `--cfe-timeout` itself cannot hit this path (argparse's `_parse_finite_float` validates it first), but the environment half of the same knob has no equivalent guard.
   evidence: Confirmed by direct inspection of `_resolve_optional_float`'s docstring and body (every failure mode -- unset, whitespace-only, unparseable, non-finite, non-positive -- "fall back to `None` rather than raising"). Pre-existing behavior of already-shipped, unchanged code; Story 2.7 (`recipe diagnose`) is simply the first real caller that exercises this environment-variable path in practice (previously the helper existed but nothing in `main()` called it). Raised by adversarial review against the Story 2.7 diff, 2026-08-12. A proper fix (e.g. a one-line warning log on fallback) belongs to `_resolve_optional_float` itself, benefiting every future `--cfe-timeout` consumer, not a `recipe diagnose`-local workaround.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: an unusable timeout environment value logs a warning. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -339,7 +345,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-7-mason-recipe-diagnose.md`
   summary: Story 2.7's own review pass fixed `recipe`'s verb-subparsers action so its `metavar` is derived from `.choices` after `diagnose` is registered (`mason recipe <bad-verb>` now shows `{diagnose}`), but `package`/`environment` still have zero registered verbs and their captured `_noun_verbs["package"]`/`["environment"]` actions keep the original literal `metavar="{}"` set in `build_parser()`'s per-noun loop, so `mason package <any-verb>`/`mason environment <any-verb>` still print the bare `{}` token instead of an accurate choice set.
   evidence: Reproduced live: `mason package bogus-verb` prints `mason package: error: argument {}: invalid choice: 'bogus-verb' (choose from )` -- the identical cosmetic defect class Story 2.7's review pass named and fixed for `recipe`, left unfixed for the two sibling nouns because this story's scope only registers a `recipe` verb. Pre-existing since Story 1.2 (`build_parser()`'s original per-noun loop hardcoded `metavar="{}"` before any verb existed anywhere), not introduced by this diff; surfaced incidentally by adversarial review against the Story 2.7 diff, 2026-08-12. A proper fix applies the same `.choices`-derived metavar to every noun's captured verb-subparsers action, not just `recipe`'s -- natural to land in whichever future story (2.8+) first registers a verb under `package` or `environment`.
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: package and environment metavars come from their choices. (deferral burn-down, Story 50.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -350,7 +357,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-2-8-mason-recipe-optimize-and-mason-recipe-scan.md`
   summary: `render_text` prints both the raw `stdout`/`stderr` strings and the already-parsed `json_body` as separate top-level keys, so any real `recipe scan` result (vulnerability lists, aliases, summaries across many packages) appears twice in text-format output -- once as an unwrapped JSON blob under `stdout:`, once structured under `json_body:` -- a pre-existing cosmetic wart made considerably more visible now that `scan`'s payloads are likely the largest/noisiest `json_body`s Mason renders yet.
   evidence: Confirmed by reading `render.py`'s `write`/text-rendering path (unchanged by this diff) against the `CfeResult` shape both `optimize()` and `scan()` return -- `dataclasses.asdict(result)` always includes `stdout`/`stderr`/`json_body` as sibling keys, and the text renderer has no special-casing to suppress the raw duplicate once a structured one exists. Pre-existing since Story 2.1 (`validate_recipe`/`submit_pr`/`diagnose_failure` already exhibit the same double-print), not introduced by this diff; raised by adversarial review against the Story 2.8 diff, 2026-08-12. A proper fix belongs to `render.py` itself (e.g. suppress `stdout`/`stderr` in text mode once `json_body` parses successfully), benefiting every existing and future CAPTURE-mode verb, not a `recipe scan`-local workaround.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: render_text skips raw stdout and stderr when json_body is a dict. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -383,7 +391,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-3-1-engine-protocol-and-provisioning.md`
   summary: `errors.py`'s `CfeImportFloorError(missing, interpreter)` has no `__reduce__` override, unlike its siblings `CfeUnresolvedError`/`CfeTimeoutError`, both of which carry one specifically because `MasonError.__init__` sets `self.args = (identifier, message)`, which does not match either subclass's own constructor signature. `CfeImportFloorError`'s two-positional-argument shape has the identical mismatch, so `copy.deepcopy`/`pickle.loads(pickle.dumps(...))` reconstruct it via `cls(*self.args)` = `CfeImportFloorError("cfe:import-floor-missing", <built message>)`, binding `missing` to a tuple of characters of the identifier string and `interpreter` to the full message string.
   evidence: Verified directly: `copy.deepcopy(CfeImportFloorError(missing=("pyyaml",), interpreter="/opt/py"))` reconstructs via the corrupted call above, then `__dict__` state-restore (the second half of `Exception.__reduce__`'s default 3-tuple) overwrites `.missing`/`.interpreter`/`.message` back to their correct original values -- so `str()`, `.missing`, and `.interpreter` all survive intact, but `.args` itself, and therefore `repr(exc)`, stays permanently garbled with no override. Surfaced incidentally by Story 3.1's adversarial review (Blind Hunter, 2026-08-13), which found and this pass fixed the identical gap in the new `EngineAbsentError` class; `CfeImportFloorError`'s own version of the bug is pre-existing since Story 1.6 and out of this story's scope (`errors.py` predates Story 3.1; only `EngineAbsentError` is this story's own code). A proper fix mirrors `CfeTimeoutError.__reduce__` exactly: return `(self.__class__, (self.missing, self.interpreter))`, plus a `test_cfe_import_floor_error_survives_deepcopy`/`..._survives_pickle_round_trip` pair in `test_errors.py` matching the existing `CfeTimeoutError`/`CfeUnresolvedError` coverage.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the import-floor and factory-island errors pickle. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -405,7 +414,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-3-5-the-channel-name-ship-target.md`
   summary: `upload()` builds `argv = ["pixi", "upload", "prefix", "--channel", channel, conda_path]` with `channel`/`conda_path` as bare values -- nothing stops a `channel_name` beginning with `-` from being parsed by pixi's clap-based CLI as another flag rather than `--channel`'s value. `parse_ship_targets()` (Story 3.3, unchanged here) only requires the channel-name suffix be non-empty after stripping; it does not reject a leading `-`/`--`.
   evidence: Live-verified against the installed `pixi 0.76.2` binary during the 2026-08-13 review pass: `pixi upload prefix --channel -evil fake.conda` fails with clap's own `error: unexpected argument '-e' found` -- a `--ship "channel:-myorg"` invocation would surface as a baffling clap parse error inside a `FAILED` `ShipTargetResult.message`, instead of a clean, named Mason error. Raised independently by both Blind Hunter and Edge Case Hunter across two review passes (2026-08-13) against the Story 3.5 diff. Not blocking: the vocabulary parser already guards non-emptiness, and no CLI wiring exists yet (Story 3.9's scope) to reach this path at all in v1. A proper fix inserts a `--` separator before the trailing positional (`[..., "--channel", channel, "--", conda_path]`, if pixi's clap parser honors it for the final positional) or validates `channel_name`/`conda_path` don't start with `-` before building argv -- belongs to whichever story first wires a real caller (Story 3.9), since no live-verified fix shape was confirmed during this pass.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: upload rejects a leading dash and passes -- before the package path. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -416,7 +426,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-3-5-the-channel-name-ship-target.md`
   summary: `engines/twine.py::upload()`'s own docstring explains its `--non-interactive` flag exists as "defense-in-depth so a spawned child can never block on a stdin prompt." `engines.pixi.upload()` has no equivalent: no flag suppressing interactive prompts, and no `stdin=subprocess.DEVNULL` override on the `subprocess.run` call. If `pixi upload prefix` ever prompts (e.g. an existing-package collision -- the real CLI exposes `--skip-existing`/`--force` flags, neither passed here), the child could consume the entire `_PIXI_UPLOAD_TIMEOUT_SECONDS` window blocked on a read before `subprocess.run`'s own timeout kills it.
   evidence: Raised by Blind Hunter against the Story 3.5 diff, 2026-08-13 review pass 2, by direct comparison to `twine.py`'s own explicit, already-shipped defense against the identical risk class. Not independently live-verified during this pass (would require triggering a real upload collision against a live prefix.dev channel), so whether `pixi upload prefix` actually ever prompts on stdin is unconfirmed -- the risk is real by analogy to `twine`'s documented rationale, not by direct reproduction. A proper fix adds `stdin=subprocess.DEVNULL` to the `subprocess.run` call (cheap, matches `twine.py`'s own defense-in-depth posture even if pixi never actually prompts) after confirming it doesn't interfere with `pixi`'s own credential-prompt fallback path (`pixi auth login`-style interactive auth is explicitly out of Mason's v1 credential-blindness model per this story's own Never boundary, so suppressing stdin entirely should be safe, but wasn't live-verified this pass).
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: pixi upload and search pass stdin from DEVNULL. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -427,7 +438,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-3-6-the-conda-forge-ship-target.md`
   summary: `package.py::ship_conda_forge` resolves `recipe_path`, the CFE root, and the expected recipe directory inside one `try: ... except (OSError, ValueError) as exc: return ShipTargetResult(state=FAILED, message=str(exc))` block, matching its own docstring's promise that a pathological path resolves to `FAILED` data rather than crashing. `Path.expanduser()` raises `RuntimeError` (not `OSError`/`ValueError`) when a `~`-prefixed path cannot be resolved -- most commonly when `HOME` is unset in the process environment -- so that specific failure mode is not caught and would propagate as a raw, un-typed exception instead of the documented `FAILED` result.
   evidence: Raised by Edge Case Hunter against the Story 3.6 diff, 2026-08-13 review pass. Confirmed by reading `pathlib.Path.expanduser`'s documented behavior and the exact `except (OSError, ValueError)` clause in `ship_conda_forge` (`package.py`). Not patched in this pass: `recipe.py::submit()` (Story 2.9) has the identical, already-shipped gap in its own `recipe_dir = Path(recipe_path).expanduser().resolve()` try/except -- `ship_conda_forge`'s own spec explicitly instructed mirroring that established precedent for this exact resolve-failure mode, so patching only the new copy would diverge from the function it was designed to match, leaving two inconsistent implementations of the same pattern. A proper fix adds `RuntimeError` to both functions' except clauses in the same pass, verifying the resulting message text still reads sensibly for a `HOME`-unset failure (untested territory for either function today).
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: path resolution also catches RuntimeError. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -438,7 +450,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-3-6-the-conda-forge-ship-target.md`
   summary: `resolve.py::resolve_cfe_root`'s flag and environment steps return `Path(explicit.strip())` / `Path(env_value.strip())` verbatim, with no `.expanduser()`, and `cfe.py::_invoke_captured` composes the CFE script path straight off that raw value (`script_path = root / ".claude" / "scripts" / "conda-forge-expert" / ...`). Nothing between resolution and the subprocess ever expands `~`. A `MASON_CFE_ROOT=~/my-cfe` (or a quoted `--cfe-root "~/my-cfe"`) therefore produces a literal `~/my-cfe/.claude/scripts/conda-forge-expert/submit_pr.py`, which no filesystem resolves — so every CFE-backed verb fails with an opaque child-process error rather than a named Mason error. Story 3.6's two new call sites (`package.py::ship_conda_forge` and `doctor.py::build_report`) are the only places in the package that expand a root at all, which makes the inconsistency newly visible: `mason doctor` now affirmatively reports `conda_forge_ship_ready=True`, zero blockers, for a root that cannot ship, and `ship_conda_forge`'s location precondition likewise passes before handing the same unusable root to `recipe.submit()`.
   evidence: Reproduced during the 2026-08-13 follow-up review pass (Blind Hunter) against a real temporary `HOME`: `build_report(cfe_root_arg="~/mycfe", ...)` returned `cfe_root='~/mycfe'`, `conda_forge_ship_ready=True`, `conda_forge_ship_blockers=()`, while the path `cfe.py` would build from that same root (`~/mycfe/.claude/scripts/conda-forge-expert/submit_pr.py`) does not exist. Confirmed by reading `resolve.py::resolve_cfe_root` (both early-return steps construct a bare `Path` with no expansion; only the walk step produces an already-resolved path) and `cfe.py:827` (raw `root` used to compose `script_path`); `grep -rn expanduser src/` shows the CFE root is expanded in exactly two places package-wide, both added by the Story 3.6 diff. Note this is a PRE-EXISTING, whole-package defect, not one this story introduced: every CFE-backed verb (`mason recipe build/diagnose/optimize/scan/submit/update`) has failed this way since the resolution chain shipped, and it also affects the single-field consistency of `DoctorReport`, whose `cfe_root` is rendered un-expanded while the new readiness fields are computed against the expanded form. Not patched in this pass: the correct fix normalizes the root ONCE at resolution (`resolve_cfe_root` returning an expanded/resolved `Path` for its flag and environment steps, matching what its walk step already returns) rather than adding a third independent expansion at each consumer, and that change alters the value every existing `resolve.py` test asserts on plus the `cfe_root` string `mason doctor` prints — a deliberate, separately-verified pass. Deliberately NOT worked around inside `doctor.py` here: removing Story 3.6's expansion would make `doctor` disagree with `ship_conda_forge`'s own identical resolution and would regress the correctly-handled relative-root case, trading a narrow false positive for a broader false negative.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: an explicit CFE root expands ~. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -449,7 +462,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-3-6-the-conda-forge-ship-target.md`
   summary: `resolve.py::resolve_cfe_root`'s cwd-walk step opens with a bare `candidate = start_directory.resolve()` (no `try`). Both of its Story 3.6-relevant callers guard everything *after* that call but nothing *around* it: `doctor.py::build_report` calls it as its first statement, above all of pass 1's and pass 2's `except (OSError, ValueError, RuntimeError)` hardening, and `package.py::ship_conda_forge` calls it before entering its own `try`. When `start_directory` is relative (the production shape -- `cli.py` passes `Path.cwd()`) and the process's working directory has been deleted, `.resolve()` raises `FileNotFoundError`, which escapes both functions -- breaking `build_report`'s documented "Never raises" invariant and `ship_conda_forge`'s docstring promise that a resolve failure returns `ShipTargetResult(FAILED)` rather than raising. Only reachable when the flag and environment steps do not short-circuit first (no `--cfe-root`, no `MASON_CFE_ROOT`).
   evidence: Reproduced during the 2026-08-13 follow-up review pass (raised by Blind Hunter, confirmed independently): with the process cwd removed via `os.chdir(d); os.rmdir(d)`, both `doctor.build_report(None, None, {}, Path("."))` and `package.ship_conda_forge("recipes/foo", environ={}, cfe_root_arg=None, cfe_python_arg=None, cfe_timeout_arg=None, start_directory=Path("."))` raised `FileNotFoundError: [Errno 2] No such file or directory`. PRE-EXISTING, not introduced by this story: `git diff` over the Story 3.6 range shows `resolve.py` is untouched (0 lines changed), and `build_report` already called `resolve_cfe_root` as its first statement before this story -- the spec's own Code Map describes the new fields as "computed from the `resolved_root` `build_report` already has". Story 3.6 only makes the exposure easier to notice, because two review passes hardened the code immediately below this call while the call itself stayed bare. Not patched in this pass: the fix belongs in `resolve.py` (guarding the walk's own `.resolve()` and deciding what a resolution-failed walk returns -- most likely `STEP_NOT_FOUND`, which is a behavior decision affecting every `resolve.py` consumer and every `resolve.py` test), not in a third independent per-caller `try` that would leave the other CFE-backed verbs still exposed. Adjacent to but distinct from `DW-3-6-2`: that entry concerns the CFE ROOT being returned un-expanded, this one concerns the START DIRECTORY resolution raising; both point at `resolve_cfe_root` normalization and would sensibly be fixed in one pass.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a deleted start directory is not-found, not an OSError. (deferral burn-down, Story 50.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -570,7 +584,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-mason/implementation-artifacts/spec-4-4-mason-environment-check.md`
   summary: CLAUDE.md's "Story specs are durable (tracked), NOT Tier-3" convention requires promoting a story spec into `planning-artifacts/specs/` and committing it there once the story merges, but Story 4.4 (like 4.1, 4.2, and 4.3 before it) still lives only under gitignored `implementation-artifacts/`.
   evidence: Raised by Blind Hunter against the Story 4.4 verification-repair diff, 2026-08-15. Confirmed by listing `_bmad-output/projects/pyforge-mason/planning-artifacts/specs/`: only Epic 1's ten story specs (`spec-1-1-...` through `spec-1-10-...`) are present, per that directory's own `README.md` ("Status (2026-08-10, Phase 1 audit): all 10 done stories (Epic 1 complete; Epics 2-5 backlog, 28 stories) have a spec here"). Epic 4's stories have no tracked spec despite S-4.1/S-4.3/S-4.4 already being landed per this Spec's own `.memlog.md`. NOT patched in this pass: this is a pre-existing, systemic gap spanning all of Epic 4 (and likely 2-3), not something Story 4.4 introduced alone -- promoting only 4.4 in isolation would leave 4.1-4.3 inconsistently behind and risks re-deriving the wrong boundary (the prior "Phase 1 audit" promoted Epic 1 as one batch, not story-by-story). Belongs with a dedicated promotion sweep covering every unpromoted Epic 2-5 story spec at once, the same shape as the 2026-08-10 Epic 1 audit.
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: the story specs are tracked under planning-artifacts/specs. (deferral burn-down, Story 50.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (already carried its final id there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -582,7 +597,8 @@ status: open
   source_spec: `spec-1-10-configuration-surface-logging-and-child-output-streaming.md`
   severity: low
   reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260809-231234-a3cb; this entry preserves the lingering recommendation for a deliberate later review.
-  status: open
+status: closed
+resolution: 2026-11-29 — duplicate of DW-1-10-1: the same follow-up recommendation. (deferral burn-down, Story 50.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-1` there, review-budget-followup) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -595,7 +611,8 @@ status: open
   source_spec: `spec-2-3-credential-isolation.md`
   severity: low
   reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260810-193147-b96d; this entry preserves the lingering recommendation for a deliberate later review.
-  status: open
+status: closed
+resolution: 2026-11-29 — duplicate of DW-2-3-1: the same follow-up recommendation. (deferral burn-down, Story 50.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-3` there, review-budget-followup) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -619,7 +636,8 @@ status: open
   evidence: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260820-140534-3fbe; this entry preserves the lingering recommendation for a deliberate later review.
   promoted: 2026-08-20 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-6` there) under the ledger's `DW-FU-<story>` convention, so the next damped story cannot collide with a generic `DW-6`.
   severity: low
-  status: open
+status: closed
+resolution: 2026-11-29 — duplicate of DW-FRR-5-5, which is already closed. (deferral burn-down, Story 50.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -827,7 +845,8 @@ status: open
   origin: spec-deferred a695de3ecb2d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: high
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: closed
+resolution: 2026-11-29 — obsolete: Story 15.1 deleted the equivalence harness. (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1128,7 +1147,8 @@ status: open
   summary: `render_text`'s shallow one-line-per-key rendering (Story 1.4) renders `mason doctor`'s default text-mode `engines` field as a raw Python tuple-of-dicts `repr()` on one unbroken line -- close to unreadable for a self-diagnosis tool whose main audience is a human troubleshooting their own setup.
   evidence: Confirmed live — `mason doctor` (no `--format` flag) prints `engines: ({'name': 'pixi', 'available': True, ...}, {...}, ...)`. `render_text` is explicitly "NON-CONTRACT, free-format output" per its own module docstring and has never handled nested data specially; `doctor` is simply the first caller to hand it richly-nested data (every prior caller's `data` was flat). A real fix belongs to `render.py` generically (recursive/indented rendering for nested dicts/tuples), benefiting every future command with structured data, not a `doctor`-specific formatting special-case.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: render_text indents a nested dict, list or tuple. (deferral burn-down, Story 50.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-1-8-mason-doctor.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1158,7 +1178,8 @@ status: open
   summary: `pyforge-mason/spec-pyforge-mason`'s own `.memlog.md` has moved since the surface-drift baseline was last stamped, but the move doesn't name 23 of the governed files it actually covers (Story 1.9's own new fixture/test/pixi files among them) — `spec_surface_check.py` reports these as `[drift-presumed]`, informational and non-gating by the detector's own design, not a failure of this story.
   evidence: Confirmed live via `python3 scripts/spec_surface_check.py` after this story's verification repair: `DRIFT-PRESUMED (23 across 1 spec(s)) — pyforge-mason/spec-pyforge-mason`, e.g. `src/shared/packages/pyforge-mason/pyproject.toml` and `src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py`. Reconciling it (naming all 23 paths in the mason spec's own memlog) is a mason-spec-authoring action, not a code fix, and belongs to whoever next moves that memlog rather than this verification-repair pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: spec-surface reports no drift. (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 2/3 present (absent: _bmad-output/implementation-artifacts/spec-1-9-fake-cfe-root-fixture-and-test-harness.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1198,7 +1219,8 @@ status: open
   summary: `run_streamed` lets a `Popen` spawn failure (`OSError`/`FileNotFoundError` — `argv[0]` missing, not executable, or an `env=` mapping with no usable `PATH`) escape raw, so it would reach a user as a Python traceback via `main()`'s bare-`Exception` boundary rather than as an AD-7 anticipated failure with an identifier and no traceback.
   evidence: Confirmed by direct inspection — the `Popen(...)` call sits outside any `except OSError` guard, and `cli.py:main`'s final `except Exception` clause prints `traceback.print_exc()` and returns `EXIT_FAILED`. Not reachable today: `run_streamed` has no production caller (this story ships the primitive only). Sibling precedent already exists for the right shape — `probe_import_floor` catches `OSError` and folds it into a domain outcome rather than propagating — but choosing the domain outcome here (a typed CFE error vs. a `CfeResult` failure value) is exactly the Story 2.1 error-contract decision this story's Never boundary excludes.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a spawn OSError becomes cfe:spawn-failed. (deferral burn-down, Story 50.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-1-10-configuration-surface-logging-and-child-output-streaming.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1358,7 +1380,8 @@ status: open
   summary: GITHUB_TOKEN is host-matched by substring, so it is sent to any host merely containing "github.com".
   evidence: `_http.auth_headers_for` computes `is_github_host = "github.com" in host` (a substring test, explicitly preserved as "deliberate and pre-existing" so a legitimate subdomain call site such as codeload/gist keeps working — that scoping decision was made and re-affirmed in the v8.82.0 pass and is not being re-litigated). The residual is that an attacker-controlled `github.com.evil.example` satisfies the test and receives `GITHUB_TOKEN` — a credential leak of the same class the JFrog gate was built to close, left standing inside the commit that closed the JFrog one, and now the only unbounded host match left on that code path. Second-order consequence of the same expression: `is_configured_host` is forced False for any host containing the string, so a configured enterprise mirror named e.g. `github.com.mirror.corp.internal` silently loses its JFrog credential. Not fixed here because the safe form (`host in {"github.com", "api.github.com"} or host.endswith(".github.com")`) is a semantic narrowing that must be checked against `resolve_github_urls`'s real call sites first, which is a scoped piece of work rather than a review-pass patch.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the GitHub host check is equality or a .github.com suffix. (deferral burn-down, Story 50.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-mason/implementation-artifacts/spec-5-5-rule-2-conda-forge-expert-retrospective.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1378,7 +1401,8 @@ status: open
   summary: read_pixi_config resolves the project-local .pixi/config.toml relative to the process CWD, so the credential allowlist depends on where the operator is standing.
   evidence: `_http.read_pixi_config()`'s first candidate is `Path(".pixi") / "config.toml"` — CWD-relative, not repo-root-anchored. That was pre-existing and low-stakes while it only fed the URL resolvers (a miss meant falling back to a public default). The Rule-2 retro made it load-bearing for credential routing: `_pixi_configured_hosts()` now derives half the JFrog allowlist from it. So the MCP server, or any `pixi run` invoked from `recipes/<pkg>/`, finds no project-local config, and the pixi-only enterprise setup that `docs/reference/pixi-config-jfrog.example.toml` documents as this repo's RECOMMENDED path silently loses its JFrog auth depending on the working directory. The same retro introduced `_paths.get_repo_root()` precisely to anchor paths to the repo root and does not use it here. Not fixed in this review pass because changing the config-discovery order affects every resolver, not just the gate, and warrants its own verification against pixi's own documented project-local -> user -> system precedence.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the project pixi layer is read from the repository root. (deferral burn-down, Story 50.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/3 present (absent: _bmad-output/projects/pyforge-mason/implementation-artifacts/spec-5-5-rule-2-conda-forge-expert-retrospective.md, recipes/<pkg>/); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1398,7 +1422,8 @@ status: open
   summary: Six per-file spec-surface governance exemptions landed for a Dream that has produced no Spec, with no artifact accounting for them.
   evidence: Commit 10f2978f78 ("reconcile spec-surface coverage for the packaging-inventory operations quartet") added a 20-line block to `scripts/spec_surface_allowlist.txt` exempting four `scripts/conda-forge-packaging-inventory-operations*` / `scripts/openteams_identity_dashboards.py` paths plus two `conf/` entries. It is the HEAD of this story's baseline-to-HEAD range and is named as its `final_revision`, so it rode into this story's review diff, but nothing in the Story 5.5 spec, its Code Map, either reconciled memlog, or the ledger accounts for it. The block's own comment states the position honestly — `docs/dreams/conda-forge-packaging-inventory-operations.md` is `status: dreamt` and has produced no Spec, so no `surface:` can claim these paths today — which makes the exemptions a governance carve-out standing on a Dream rather than a contract, with the removal condition ("delete each line as that Spec lands") depending on work nobody has scheduled. Not this story's change to unwind: the right resolution is that Dream's Spec landing and declaring the surface, per CLAUDE.md's Dream-first rule. Tracked so the carve-out does not become permanent by default.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: the packaging scripts sit on the atlas spec surface, and the allowlist keeps only flag_inventory.py. (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 3/5 present (absent: _bmad-output/projects/pyforge-mason/implementation-artifacts/spec-5-5-rule-2-conda-forge-expert-retrospective.md, scripts/conda-forge-packaging-inventory-operations*); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1418,7 +1443,8 @@ status: open
   summary: The shared `_paths` helper Story 5.5 introduced as canonical duplicates the repo-root walk already living in `_path_guard`, so the skill now has two canonical repo-root helpers instead of one.
   evidence: Verified by reading both files. `.claude/skills/conda-forge-expert/scripts/_paths.py::get_repo_root` computes `Path(__file__).resolve().parents[4]` under the comment `.claude/skills/conda-forge-expert/scripts/_paths.py -> repo root (4 levels up)`; `.claude/skills/conda-forge-expert/scripts/_path_guard.py:27` computes `REPO_ROOT = Path(__file__).resolve().parents[4]` under the comment `.claude/skills/conda-forge-expert/scripts/ -> repo root (4 levels up)` — the same expression and the same comment, in the same directory, both predating and postdating the consolidation. `_paths.py`'s own docstring instructs new scripts to import from it rather than hand-roll a walk, which `_path_guard` (shipped v8.81.0, one release earlier) now silently contradicts. The two also differ in the property the Story 5.5 review passes spent two rounds establishing: `_paths` is lazy and returns `None` on `(IndexError, OSError)`, while `_path_guard.REPO_ROOT` is an eager module-scope constant with no guard — precisely the shape `_paths` was rewritten to avoid, because a resolution failure there takes down every importer. Not fixed in this pass: `_path_guard.REPO_ROOT` feeds `RECIPES_ROOT`, the confinement root for three MCP-reachable recipe-facing surfaces (AUD-CFE-001/-002/-006), so re-pointing it at a `None`-returning helper is a security-relevant change to a path-confinement boundary and needs its own review rather than a review-pass patch. Distinct from `DW-5-5-1`/`DW-5-5-6`, which track the ~30 `_get_data_dir()` copies under `scripts/`; this is the repo-root helper, and it is a second *canonical* one rather than a leftover duplicate.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: _path_guard uses get_repo_root. (deferral burn-down, Story 50.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/1 present; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1701,7 +1727,8 @@ status: open
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+status: closed
+resolution: 2026-11-29 — obsolete: Story 15.1 retired the rebuild-campaign slices. (deferral burn-down, Story 50.1)
 
 ### DW-FRR-12-5: Follow-up review still recommended for story 12.5
 
@@ -1712,7 +1739,8 @@ status: open
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+status: closed
+resolution: 2026-11-29 — obsolete: the rebuild campaign the review would read is retired. (deferral burn-down, Story 50.1)
 
 ### DW-FRR-12-6: Follow-up review still recommended for story 12.6
 
@@ -1723,7 +1751,8 @@ status: open
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+status: closed
+resolution: 2026-11-29 — obsolete: slice 2's brief is gone with the retirement. (deferral burn-down, Story 50.1)
 
 ### DW-FRR-12-7: Follow-up review still recommended for story 12.7
 
@@ -1734,7 +1763,8 @@ status: open
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+status: closed
+resolution: 2026-11-29 — obsolete: the compiled slice-2 package is retired. (deferral burn-down, Story 50.1)
 
 ### DW-FRR-12-8: Follow-up review still recommended for story 12.8
 
@@ -1873,7 +1903,8 @@ status: open
   origin: spec-deferred 8548a052f98d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-09 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: billiard carries the CFE block and cachetools no longer hosts setuptools-scm. (deferral burn-down, Story 50.1)
 
 ### DW-mason-25-4: _render_url only substitutes bare ${{ var }}; feedstock URLs with ${{ name[0] }}/{{ name }} stay unrenderable for dist lookup and block canonical URL repair planning.
 
@@ -1884,7 +1915,8 @@ status: open
   origin: spec-deferred 0563a5803e7d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-10 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: refresh_wave renders source URLs through recipe_editor.render_source_url. (deferral burn-down, Story 50.1)
 
 ### DW-mason-25-4-2: _whitespace_only_change reports '#### CFE metadata count changed' when the block count is 0 before and after, hiding a missing block.
 
@@ -2042,7 +2074,8 @@ status: open
   owner: mason
   severity: low
   promoted: 2026-11-01 — EGM audit landing
-  status: open
+status: resolved
+resolution: 2026-11-29 — already fixed: the compiled skill's anchors name the current cli.py lines. (deferral burn-down, Story 50.1)
   reason: SKF cannot run headless here (no forge tier); the next mason skill recompile refreshes the anchors.
 
 ### DW-mason-25-17: refresh_wave's --rebuild path on an already-current recipe runs no C1/C2 meta.yaml action, no G53 union and no G96 diff; the driver never compares build.number, entry points, tests, about.license_file, conda-forge.yml or a recipe-folder CBC with the feedstock, reads only top-level requirements (multi-output recipes get no G96 diff), discards each build's output, files a clean build whose test pip check failed as failed, never cleans build_artifacts/<name> (G68) and dates its comment lines in UTC... [truncated, 688 chars total]
@@ -2216,7 +2249,8 @@ status: open
   owner: mason
   severity: low
   promoted: 2026-11-12 — Story 37.4 (mason's station closer), cutover readiness change
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: provided contract keys are read off the backend. (deferral burn-down, Story 50.2)
 
 ### DW-mason-37-2: spec-pyforge-mason's `companions:` comments trail the reviewed chain: SPEC.md's frontmatter comments read FR-1..FR-50 / NFR-1..NFR-16 / D-1..D-13 for the PRD and AD-1..AD-16 + AD-25/AD-26 (Presenton AD-17..AD-24) for the mason spine; after Story 37.2's review the PRD holds FR-1..FR-64 and the mason spine adds AD-27 and AD-28. No capability text, surface or acceptance criterion reads the comments; the next re-derive of spec-pyforge-mason restates both ranges.
 
