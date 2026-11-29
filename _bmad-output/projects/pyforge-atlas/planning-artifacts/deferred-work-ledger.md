@@ -2149,14 +2149,14 @@ resolution: 2026-11-29 — fixed: a provenance read normalises milliseconds with
   summary: `AtlasObservabilityHooks.__deepcopy__` (and any hook copying this pattern) hand-copies a fixed list of attributes via `cls.__new__`, so a future `__init__` field silently vanishes from the Dagster-plane clone and surfaces as an `AttributeError` at run time rather than at build time.
   evidence: `observability.py:210-229` copies exactly `_provider` / `_ol` / `_namespace` / `_tracer_cache` / `_pipelines` / `_nodes`; nothing asserts the copied attribute set matches `__init__`'s. Surfaced while reviewing Story I5's new hook, which necessarily mirrors the same pattern. A single test comparing `vars(hook).keys()` before and after `copy.deepcopy` would cover every hook at once.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: deepcopy of the three hook classes keeps the same attribute names (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-10-6-make-run-admission-real-or-stop-claiming-it.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-10-6-2: Run admission is writer-writer exclusion only, and the concurrency it deliberately PERMITS is reader-writer unsafe: `pan
 - source_spec: `_bmad-output/implementation-artifacts/spec-10-6-make-run-admission-real-or-stop-claiming-it.md`
   summary: Run admission is writer-writer exclusion only, and the concurrency it deliberately PERMITS is reader-writer unsafe: `pandas.ParquetDataset.save` truncates its target in place (no temp+rename), so a pipeline admitted concurrently because its OUTPUT set is disjoint can read a half-written Parquet another admitted run is rewriting. Not a defect in Story 10.6 — the hazard predates it and the story strictly reduces interleaving — but AD-23's per-dataset-set granularity is now documented as a feature ("genuinely disjoint pipelines still run concurrently"), which makes the reader-writer gap the natural next thing a reader will over-assume.

@@ -476,3 +476,11 @@ def test_models_leaf_detector_permits_the_engines_import(tmp_path):
     models.write_text("from .engines import EngineStatus\n", encoding="utf-8")
 
     assert _find_models_leaf_violations(models) == []
+
+
+def test_the_package_tree_has_no_pyi_or_symlinked_directory():
+    """rglob('*.py') never sees a stub or a directory symlink, so those shapes stay forbidden."""
+    stubs = [path for path in PKG_ROOT.rglob("*.pyi")]
+    linked = [path for path in PKG_ROOT.rglob("*") if path.is_symlink()]
+    assert stubs == []
+    assert linked == []

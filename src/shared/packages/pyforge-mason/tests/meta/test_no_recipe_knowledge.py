@@ -426,7 +426,7 @@ def _trailing_attribute_docstring_ids(body: list[ast.stmt]) -> set[int]:
     ids: set[int] = set()
     for prev, curr in zip(body, body[1:]):
         if (
-            isinstance(prev, (ast.Assign, ast.AnnAssign))
+            isinstance(prev, (ast.Assign, ast.AnnAssign, ast.AugAssign))
             and isinstance(curr, ast.Expr)
             and isinstance(curr.value, ast.Constant)
             and isinstance(curr.value.value, str)
@@ -471,7 +471,6 @@ def _docstring_string_ids(tree: ast.Module) -> set[int]:
     for node in ast.walk(tree):
         if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             ids |= _first_statement_docstring_ids(node.body)
-        if isinstance(node, ast.ClassDef):
             ids |= _trailing_attribute_docstring_ids(node.body)
     return ids
 
@@ -855,6 +854,26 @@ def test_trailing_attribute_docstring_mentioning_a_denied_term_is_not_flagged(tm
     violations = _scan_tree_for_deny_list_matches(root, _DENY_LIST)
 
     assert violations == []
+
+
+def test_an_augassign_trailing_docstring_is_not_flagged(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "narrator.py").write_text(
+        "count = 0\ncount += 1\n'G41 is named only in this attribute docstring.'\n",
+        encoding="utf-8",
+    )
+    assert _scan_tree_for_deny_list_matches(root, _DENY_LIST) == []
+
+
+def test_a_function_body_assign_and_string_pair_is_not_flagged(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "narrator.py").write_text(
+        "def configure():\n    label = 'x'\n    'G41 is named only beside that assignment.'\n",
+        encoding="utf-8",
+    )
+    assert _scan_tree_for_deny_list_matches(root, _DENY_LIST) == []
 
 
 def test_a_bare_string_not_preceded_by_an_assignment_is_still_flagged(tmp_path):

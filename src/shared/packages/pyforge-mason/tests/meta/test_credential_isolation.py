@@ -300,7 +300,7 @@ def _trailing_attribute_docstring_ids(body: list[ast.stmt]) -> set[int]:
     ids: set[int] = set()
     for prev, curr in zip(body, body[1:]):
         if (
-            isinstance(prev, (ast.Assign, ast.AnnAssign))
+            isinstance(prev, (ast.Assign, ast.AnnAssign, ast.AugAssign))
             and isinstance(curr, ast.Expr)
             and isinstance(curr.value, ast.Constant)
             and isinstance(curr.value.value, str)
@@ -320,7 +320,6 @@ def _docstring_string_ids(tree: ast.Module) -> set[int]:
     for node in ast.walk(tree):
         if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             ids |= _first_statement_docstring_ids(node.body)
-        if isinstance(node, ast.ClassDef):
             ids |= _trailing_attribute_docstring_ids(node.body)
     return ids
 
@@ -1505,6 +1504,26 @@ def test_trailing_attribute_docstring_mentioning_jfrog_is_not_flagged(tmp_path):
         encoding="utf-8",
     )
 
+    assert _find_jfrog_env_var_references(root) == []
+
+
+def test_an_augassign_trailing_docstring_is_not_flagged(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "narrator.py").write_text(
+        "count = 0\ncount += 1\n'JFROG_API_KEY is named only in this attribute docstring.'\n",
+        encoding="utf-8",
+    )
+    assert _find_jfrog_env_var_references(root) == []
+
+
+def test_a_function_body_assign_and_string_pair_is_not_flagged(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "narrator.py").write_text(
+        "def configure():\n    label = 'x'\n    'JFROG_API_KEY is named only beside that assignment.'\n",
+        encoding="utf-8",
+    )
     assert _find_jfrog_env_var_references(root) == []
 
 
