@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import time
 import subprocess
 from pathlib import Path
 
@@ -2325,6 +2326,64 @@ def test_campaign_state_survives_an_over_threshold_cycle_payload(
     recovered, _predicates = _campaign_blocked_from_journal(fs, run_dir, "camp-1")
     assert len(recovered) == 12
     assert recovered["pyforge-station-0"]["0-1-a-story-key-of-realistic-length"] == detail
+
+
+def test_a_later_dispatch_clears_the_refused_story_block(tmp_path: Path) -> None:
+    from pyforge.marshal.cli.dispatch import FleetCycleReport, _campaign_blocked_from_journal, _journal_fleet_cycle
+
+    fs = FakeFs()
+    run_dir = tmp_path / "campaign"
+    run_dir.mkdir()
+    story = "1-1-a-story-key"
+    refused = FleetCycleReport(
+        results=(
+            dispatch_fleet.StationCycleResult(
+                slug="pyforge-marshal",
+                status=StationCycleStatus.REFUSED,
+                remaining=1,
+                story=story,
+                detail="MRS-DISP-005: no tracked spec",
+            ),
+        ),
+        findings=(),
+        data={"mode": "drain"},
+    )
+    dispatched = FleetCycleReport(
+        results=(
+            dispatch_fleet.StationCycleResult(
+                slug="pyforge-marshal",
+                status=StationCycleStatus.DISPATCHED,
+                remaining=0,
+                story=story,
+                detail="",
+            ),
+        ),
+        findings=(),
+        data={"mode": "drain"},
+    )
+    _journal_fleet_cycle(fs, run_dir, "camp", refused, [])
+    time.sleep(0.02)
+    _journal_fleet_cycle(fs, run_dir, "camp", dispatched, [])
+    recovered, _predicates = _campaign_blocked_from_journal(fs, run_dir, "camp")
+    assert recovered.get("pyforge-marshal", {}) == {}
+
+
+def test_a_cycle_outcome_records_finding_code_and_message(tmp_path: Path) -> None:
+    from pyforge.marshal.cli.dispatch import FleetCycleReport, _journal_fleet_cycle
+    from pyforge.marshal.core.model import Finding
+
+    fs = FakeFs()
+    run_dir = tmp_path / "campaign"
+    run_dir.mkdir()
+    report = FleetCycleReport(
+        results=(),
+        findings=(Finding(code="MRS-DRAIN-017", severity=Severity.WARN, message="the cycle skipped a station"),),
+        data={"mode": "drain"},
+    )
+    _journal_fleet_cycle(fs, run_dir, "camp", report, [])
+    body = (run_dir / "journal.jsonl").read_text(encoding="utf-8")
+    assert "MRS-DRAIN-017" in body
+    assert "the cycle skipped a station" in body
 
 
 def test_exactly_one_drain_cycle_runs_at_a_time_fleet_wide(

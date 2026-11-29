@@ -192,7 +192,7 @@ def mint_run_id(slug: str, utc_compact: str, random_token: str) -> str:
     slug (never across the fleet -- fleet-wide chronology sorts on a
     record's ``ts``, never on the id).
 
-    ``slug`` is validated via ``core.policy._is_valid_project_slug`` -- the
+    ``slug`` is validated via ``core.policy.is_valid_project_slug`` -- the
     SAME check ``cli/init.py`` already reuses three times, so no second slug
     regex exists in this package. ``utc_compact`` must match the fixed-width
     compact millisecond-UTC pattern ``YYYYMMDDTHHMMSSmmmZ`` (e.g.
@@ -201,7 +201,7 @@ def mint_run_id(slug: str, utc_compact: str, random_token: str) -> str:
     already gathered (AD-4) -- this function reads no clock and generates no
     randomness. Raises ``ValueError`` naming the malformed component for any
     of the three."""
-    if not isinstance(slug, str) or not policy._is_valid_project_slug(slug):
+    if not isinstance(slug, str) or not policy.is_valid_project_slug(slug):
         raise ValueError(f"slug must be a valid project slug, got {slug!r}")
     if not isinstance(utc_compact, str) or not _UTC_COMPACT_PATTERN.match(utc_compact):
         raise ValueError(

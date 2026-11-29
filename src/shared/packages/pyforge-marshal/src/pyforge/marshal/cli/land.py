@@ -481,7 +481,7 @@ def run_land(
         "merged": False,
     }
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -523,7 +523,7 @@ def run_land(
         return _emit(args, data, findings)
 
     project_data: Mapping[str, object] = {}
-    if policy._is_valid_project_slug(slug):
+    if policy.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -1287,6 +1287,15 @@ def _promote_deferred_work(
     tier3_text = fs.read_text(tier3_path)
     if not tier3_text:
         return ()
+    malformed = deferred_work.followup_deferral_malformed_count(tier3_text)
+    if malformed:
+        findings.append(
+            Finding(
+                code=_MRS_LAND_010,
+                severity=Severity.WARN,
+                message=(f"{malformed} follow-up deferral block(s) dropped: source_spec is not a story key"),
+            )
+        )
     candidates = deferred_work.parse_followup_deferrals(tier3_text)
     if not candidates:
         return ()

@@ -1367,7 +1367,7 @@ def resolve_loop_home_station_slug(loop_home: Path) -> str | None:
         slug = marker.read_text(encoding="utf-8").strip()
     except OSError:
         return None
-    return slug if policy._is_valid_project_slug(slug) else None
+    return slug if policy.is_valid_project_slug(slug) else None
 
 
 def _recall_feedback_target(loop_home: Path, station_slug: str, *, story_key: str, run_id: str) -> Path:

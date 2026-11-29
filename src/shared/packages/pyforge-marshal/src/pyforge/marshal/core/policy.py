@@ -1752,7 +1752,7 @@ def _unknown_key_finding(key: str, layer_name: str) -> Finding:
     )
 
 
-def _is_valid_project_slug(slug: str) -> bool:
+def is_valid_project_slug(slug: str) -> bool:
     """Shape-only (FR-53): a project slug must be usable as ONE literal path
     segment of the generated ``worktree_seed_paths`` entry. Non-empty, at
     most 255 characters (POSIX NAME_MAX -- a longer slug is a path segment
@@ -1762,6 +1762,9 @@ def _is_valid_project_slug(slug: str) -> bool:
     conservative ``_SLUG_CHARS`` charset, and not a pure-dot name
     (``.``/``..`` would alias or escape the ``projects/`` directory)."""
     return bool(slug) and len(slug) <= 255 and set(slug) <= _SLUG_CHARS and slug.strip(".") != ""
+
+
+_is_valid_project_slug = is_valid_project_slug
 
 
 def _project_slug_finding(slug: str) -> Finding:
@@ -2379,7 +2382,7 @@ def compose(
 
     findings: list[Finding] = []
 
-    slug_ok = _is_valid_project_slug(project_slug)
+    slug_ok = is_valid_project_slug(project_slug)
     if not slug_ok:
         findings.append(_project_slug_finding(project_slug))
 

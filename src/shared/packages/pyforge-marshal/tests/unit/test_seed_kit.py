@@ -603,6 +603,19 @@ def test_dry_run_writes_nothing_and_reports_what_it_would_do(home, skill_payload
     assert not (home / ".marshal" / "wire").exists()
 
 
+def test_a_second_apply_cannot_take_the_home_lock(home, monkeypatch):
+    from pyforge.marshal.seed.verbs import kit as kit_module
+
+    monkeypatch.setattr(kit_module, "_KIT_LOCK_TIMEOUT_S", 0.05)
+    fs = LocalFs()
+    held = fs.acquire_advisory_lock(home / ".marshal-kit", timeout_s=1)
+    try:
+        with pytest.raises(FsError):
+            run_kit(home, _layers(), _VERSION, fs=fs, apply=True)
+    finally:
+        fs.release_advisory_lock(held)
+
+
 def test_apply_provisions_every_declared_item(home, skill_payload):
     built: list[Path] = []
 
@@ -938,6 +951,12 @@ class _PortOnlyFs:
 
     def read_text(self, path: Path) -> str | None:
         return self.texts.get(path)
+
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> object:
+        return object()
+
+    def release_advisory_lock(self, lock: object) -> None:
+        return None
 
 
 def test_post_apply_verification_reads_the_same_port_the_writes_went_through(home, skill_payload):

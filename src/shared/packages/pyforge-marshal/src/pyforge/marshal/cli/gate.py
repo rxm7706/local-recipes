@@ -594,7 +594,7 @@ def _run_scope_check(
     if run_requested and fold_result is None:
         return None, ()
 
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return (
             {"checked": False, "reason": "no resolvable active project"},
             (
@@ -703,7 +703,7 @@ def _gather_review_depth(
     own ``declared_low_risk`` declaration from its tracked spec, gathers
     ``changed_files`` via ``VcsPort``, and delegates tier/cycle resolution to
     ``core.gate`` (pure). Returns a ``review_depth`` payload for the envelope."""
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return {"checked": False, "reason": "no resolvable active project"}
 
     try:
@@ -823,10 +823,11 @@ def evaluate_gate(
     # lookup entirely and falls through to `policy.compose()`, which
     # reports the malformed slug itself via the existing MRS-POLICY-006
     # (no new finding code needed).
+    slug_is_valid = bool(project_slug) and policy.is_valid_project_slug(project_slug)
     project_data: Mapping[str, object] = {}
     io_findings: list[Finding] = []
     policy_source: Path | None = None
-    if project_slug and policy._is_valid_project_slug(project_slug):
+    if slug_is_valid:
         candidate = conventional_project_policy_path(project_slug)
         try:
             # `is_file()` alone is not enough, twice over (review findings,
@@ -916,7 +917,7 @@ def evaluate_gate(
         # produce a run-scoped answer, so MRS-GATE-005 covers all of those
         # the same way the old stub covered "no fold exists yet" -- see the
         # module docstring for the broadened meaning.
-        if project_slug and policy._is_valid_project_slug(project_slug):
+        if slug_is_valid:
             run_dir = _run_dir(_home_path(project_slug), project_slug, args.run_id)
             fold_result = _load_run_fold(fs, run_dir)
         if fold_result is None:
@@ -1055,7 +1056,7 @@ def evaluate_gate(
             command_findings.extend(resolution.findings)
         else:
             story_key = resolution.resolved[0]
-            if project_slug and policy._is_valid_project_slug(project_slug):
+            if slug_is_valid:
                 spec_text = _find_spec_text(root, project_slug, story_key)
 
     scope_check_verdict: str | None = None
@@ -1095,7 +1096,7 @@ def evaluate_gate(
     # regardless of whether --scope-check was also requested (this check is
     # independent of that flag).
     if story_key is not None and not (args.run_id is not None and fold_result is None):
-        if not project_slug or not policy._is_valid_project_slug(project_slug):
+        if not slug_is_valid:
             command_findings.append(
                 Finding(
                     code="MRS-GATE-009",
@@ -1212,7 +1213,7 @@ def _write_gate_record(
         namespace = "run"
         directory = run_dir / "gate-records" / story_slug
     else:
-        if not project_slug or not policy._is_valid_project_slug(project_slug):
+        if not project_slug or not policy.is_valid_project_slug(project_slug):
             return not_written("there is no resolvable --project/active project, so no loop home to write into")
         tier3 = _tier3_path(_home_path(project_slug), project_slug)
         try:

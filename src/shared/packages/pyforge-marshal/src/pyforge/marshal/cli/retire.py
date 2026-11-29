@@ -265,7 +265,7 @@ def run_retire(
         "deleted": [],
     }
 
-    if args.project is not None and not policy._is_valid_project_slug(args.project):
+    if args.project is not None and not policy.is_valid_project_slug(args.project):
         findings.append(
             Finding(
                 code=_MRS_RETIRE_001,
@@ -319,7 +319,7 @@ def run_retire(
 
     for slug, home in fleet:
         project_data: Mapping[str, object] = {}
-        if policy._is_valid_project_slug(slug):
+        if policy.is_valid_project_slug(slug):
             policy_path = conventional_project_policy_path(slug)
             try:
                 present = policy_path.is_file()

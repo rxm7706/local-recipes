@@ -728,7 +728,7 @@ def run_adapters_sync(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug, "canonical": CANONICAL_SKILL_TREE_REL}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-ADP-001",
@@ -1225,7 +1225,7 @@ def run_adapters_conform(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug, "canonical": CANONICAL_SKILL_TREE_REL}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-ADP-001",
@@ -1346,7 +1346,7 @@ def run_adapters_probe(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug, "adapter": adapter_name}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-ADP-001",
@@ -1489,7 +1489,7 @@ def _add_smoke_worktree(vcs: VcsPort, repo_root: Path, adapter_name: str) -> tup
     # ephemeral home slug, not a story key, but the guard is a blunt
     # structural pattern match with no semantic awareness).
     slug = "_smoke-" + safe_adapter + "-" + suffix
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         raise _SmokeProvisionError(f"generated ephemeral smoke slug {slug!r} is not a valid project slug")
     home = _loop_home_root() / slug
     branch = f"loop/{slug}"
@@ -1856,7 +1856,7 @@ def run_adapters_matrix(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-ADP-001",
@@ -2116,7 +2116,7 @@ def run_adapters_models(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-ADP-001",

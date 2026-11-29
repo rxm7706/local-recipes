@@ -290,7 +290,7 @@ def resolve_context_layers(repo_root: Path, explicit_slug: str | None) -> dict[s
     slug = _resolve_project_slug(repo_root, explicit_slug)
     repo_defaults = _read_toml_or_empty(repo_root / _REPO_DEFAULTS_RELPATH)
     project: Mapping[str, object] = {}
-    if slug and policy._is_valid_project_slug(slug):
+    if slug and policy.is_valid_project_slug(slug):
         project = _read_toml_or_empty(repo_root / _PROJECT_POLICY_RELPATH.format(slug=slug))
         effective, _ = policy.compose(project_slug=slug, repo_defaults=repo_defaults, project=project, flags={})
     else:

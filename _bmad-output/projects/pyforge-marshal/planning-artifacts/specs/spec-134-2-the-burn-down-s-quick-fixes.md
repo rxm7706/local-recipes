@@ -124,3 +124,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: kit paths stay outside the manifest never-write globs, and a two-state flag failure names the test shape. The rest stay open.
 - 2026-11-29: archived dreams are dated, a wire journal names its wrapper, a first-seen verify refusal clears once, a retirement proposal carries its evidence, and both spellings of a ledger key advance. The rest stay open.
 - 2026-11-29: an already-landed wave whose open PR targets another base says so. The rest stay open.
+- 2026-11-29: kit apply locks the home, a later dispatch clears a refused block, a cycle outcome records its findings, resume refuses a live engine, a bad follow-up source_spec is counted, the project-slug check is public and computed once, and a duplicated ledger line is rewritten too. The rest stay open.

@@ -107,7 +107,7 @@ def test_resolve_context_malformed_slug_omits_loop_home(tmp_path, monkeypatch):
 def test_resolve_context_traversal_slug_never_reads_outside_the_project_tree(tmp_path, monkeypatch):
     """Code review (2026-08-07, Edge Case Hunter, the single most severe
     finding against this story): the original version had no
-    `_is_valid_project_slug` gate before touching the filesystem, letting
+    `is_valid_project_slug` gate before touching the filesystem, letting
     a traversal-shaped slug fold an out-of-tree file's content into
     `project_data`/`compose()` -- the same class of bug `cli/gate.py`'s
     own comments document as a real, previously-live issue for this exact

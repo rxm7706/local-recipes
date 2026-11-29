@@ -27,7 +27,7 @@ not reinvent the sibling-repo layout"), and no top-level
 ``planning-artifacts``, and stays out of this story's ``tier3_backlink``
 scope -- see Story 1.5's spec Design Notes).
 
-Slug shape validation reuses ``core.policy._is_valid_project_slug`` directly
+Slug shape validation reuses ``core.policy.is_valid_project_slug`` directly
 (a deliberate cross-module private import within this package, per the
 spec's own instruction) rather than a second regex.
 
@@ -640,7 +640,7 @@ def run_init(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-INIT-001",
@@ -1442,9 +1442,9 @@ def run_preflight(
     # policy_path below and, via '..'/an absolute path, could resolve OUTSIDE
     # loop_home_root entirely -- the seed-copy step would then write real
     # bytes there, violating AD-11. Mirrors run_init's own MRS-INIT-001 gate,
-    # reusing the SAME shape check (core.policy._is_valid_project_slug, which
+    # reusing the SAME shape check (core.policy.is_valid_project_slug, which
     # excludes '/' from its charset) rather than a second regex. -----------
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-PREFLIGHT-010",
@@ -2346,7 +2346,7 @@ def run_teardown(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-TEARDOWN-001",

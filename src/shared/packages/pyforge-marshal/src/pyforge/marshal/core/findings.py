@@ -24,7 +24,7 @@ no-active-project invocation legitimately shows the defaults and exits 0)
 -- see ``core/verdict.py``. Story 1.4's ``cli/init.py`` adds the registry's
 third real caller: ``MRS-INIT-001`` (a malformed project slug -- the shape
 check itself is shared with ``core/policy.py`` via
-``_is_valid_project_slug``, but ``init`` registers its own code since
+``is_valid_project_slug``, but ``init`` registers its own code since
 ``marshal init`` is a distinct command with its own envelope),
 ``MRS-INIT-002`` (the slug names no known BMAD project -- no
 ``_bmad-output/projects/<slug>/planning-artifacts`` in the main checkout),

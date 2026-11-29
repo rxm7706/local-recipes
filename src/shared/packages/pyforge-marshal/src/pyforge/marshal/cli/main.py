@@ -325,7 +325,7 @@ def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
 
     # Code review (2026-08-07, Edge Case Hunter, the single most severe
     # finding against this story): the policy-file lookup is now gated on
-    # `_is_valid_project_slug` BEFORE any filesystem touch, and the
+    # `is_valid_project_slug` BEFORE any filesystem touch, and the
     # presence probe is wrapped in `try/except OSError` -- the SAME
     # established pattern `cli/status.py`/`cli/land.py`/`cli/retire.py`
     # already use for this exact operation. The original version had
@@ -338,7 +338,7 @@ def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
     # "never raises" contract for any `marshal check --project ...`/
     # `marshal status --project ...` invocation hitting either condition.
     project_data: dict[str, object] = {}
-    if policy_core._is_valid_project_slug(slug):
+    if policy_core.is_valid_project_slug(slug):
         candidate = config_cli.conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -351,7 +351,7 @@ def _resolve_context(args: argparse.Namespace) -> MarshalContext | None:
                 project_data = {}
 
     effective, _findings = policy_core.compose(project_slug=slug, project=project_data, flags={})
-    loop_home = init_cli._home_path(slug) if policy_core._is_valid_project_slug(slug) else None
+    loop_home = init_cli._home_path(slug) if policy_core.is_valid_project_slug(slug) else None
     story = getattr(args, "story", None)
     return MarshalContext(slug=slug, loop_home=loop_home, policy=effective, story=story)
 

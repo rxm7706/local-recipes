@@ -84,7 +84,7 @@ from ..core import derived_context as derived
 from ..core import planning_graph as planning
 from ..core.journal import JournalEntryId, Phase, build_entry, mint_run_id, prepare_for_write
 from ..core.model import Finding, Severity, build_envelope
-from ..core.policy import _is_valid_project_slug
+from ..core.policy import is_valid_project_slug
 from ..core.verdict import compute_verdict, exit_code_for
 from ..ports.fs import FsPort
 from ..seed.detect.kit import KitStatus, kit_checks
@@ -622,7 +622,7 @@ def _resolvable(slug: str, epic: str) -> bool:
     ``core/policy.py``'s own single-path-segment rule (the SAME one every
     other command applies before interpolating a slug into a path); the
     epic check is ``core/derived_context.py``'s."""
-    return bool(slug) and _is_valid_project_slug(slug) and derived.valid_epic(epic)
+    return bool(slug) and is_valid_project_slug(slug) and derived.valid_epic(epic)
 
 
 def _emit(args: argparse.Namespace, findings: list[Finding], data: dict[str, object]) -> int:
@@ -958,7 +958,7 @@ def _write_advisory_journal_entry(
     one."""
     if not findings:
         return None, None
-    if not _is_valid_project_slug(slug):
+    if not is_valid_project_slug(slug):
         return None, _NO_ACTIVE_PROJECT_REASON
 
     writer = fs if fs is not None else LocalFs()

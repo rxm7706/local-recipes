@@ -1765,6 +1765,14 @@ class TestRenderLedgerAdvancements:
         assert result == self._LEDGER
         assert matched == frozenset()
 
+    def test_a_duplicated_raw_key_is_rewritten_on_every_line(self):
+        raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
+        ledger = self._LEDGER + f"  {raw_key}: backlog\n"
+        result, matched = status.render_ledger_advancements(ledger, frozenset({raw_key}))
+        assert result.count(f"{raw_key}: done") == 2
+        assert f"{raw_key}: backlog" not in result
+        assert matched == frozenset({raw_key})
+
     def test_only_the_named_line_changes_byte_for_byte_otherwise(self):
         raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
         result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({raw_key}))

@@ -1702,7 +1702,8 @@ resolution: 2026-11-29 — fixed: a failed commit unstages the paths it added. (
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger.md`
   summary: `core/status.py::render_ledger_advancements` tracks which raw keys still need rewriting in a `remaining: set[str]`, discarding a key the moment its FIRST matching line is rewritten (`remaining.discard(key_part)`). If the ledger text contains the SAME raw key spelled identically on two separate lines (a malformed/hand-duplicated "do not hand-edit" file), only the first occurrence is rewritten to `done`; the second stays at its old status, silently. `matched_raw_keys` still reports the key as matched (once), so the caller's `data["advanced"]` reports success even though one of the two lines is stale.
   evidence: Surfaced independently by both the Blind Hunter and Edge Case Hunter review passes over this story's diff (same underlying finding, reported from two different angles). Confirmed via direct code reading of the `for i in range(0, len(parts), 2)` loop and its `remaining`/`matched` set bookkeeping -- there is no detection of a SECOND line matching an already-discarded key. Distinct from the already-recorded `DW-FU-5-9` (which is about two DIFFERENT raw keys colliding on the same normalized `StoryKey` inside `raw_key_by_dot`): this is the narrower case of the exact SAME raw key spelling appearing twice in the file's own text. Not fixed here: `render()` (`scripts/promote_sprint_status.py`) can never itself produce a duplicate key (it renders from a Python `dict`, which cannot hold two entries for the same key), so reproducing this requires a hand-edited "do not hand-edit, GENERATED" file; because the parsed READ side (`generate.py::parse_sprint_status`) already collapses a duplicate key to one value before this function ever runs, the practical consequence is a cosmetic stale duplicate LINE in the tracked file rather than a wrong STATUS being read back by any consumer -- out of this patch pass's bounded scope.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: every line of a duplicated raw ledger key is rewritten (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/status.py:2078 `remaining.discard(key_part)` still drops a key from the pending set on its first matching line, so a second line carrying the identical raw key spelling is never rewritten. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-5-9-5` there) during the pre-shutdown deferred-work audit.
@@ -1712,7 +1713,6 @@ resolution: 2026-11-29 — fixed: a failed commit unstages the paths it added. (
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/2 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `core/status.py:1993` `remaining.discard(key_part)` still drops a key on its first match.
-
 ### DW-8-1-1: the region-name forward-reference entry S-7.4's own ledger opened for S-8.1 is now closed in fact but still reads `status: open`
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-8-1-marker-grammar-and-the-per-format-registry.md`
   summary: Story 8.1 landed `REGION_NAME_PATTERN` (`[a-z0-9][a-z0-9-]*`) and wired it into `Region.__post_init__`, which is exactly the fix the anonymous `spec-7-4-manifest-schema-loader-and-model-version-ranges.md` entry ("A region `name` is validated only as a non-blank string...") forward-referenced to "S-8.1 (`seed/regions/markers.py`, Deps S-7.4)" -- but that entry's own `status: open` field was never updated when this story closed it, so the ledger still shows it unresolved.
@@ -4325,14 +4325,14 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-3-6-17). (deferral burn
   summary: `marshal factory resume` still reports success (exit 0, a pid, a journaled `run-resume` OUTCOME, a fresh supervisor) when the run is still LIVE, because `HarnessPort.resume` detaches and the child's exit code is never observed -- `bmad-loop resume` itself refuses a provably-live engine ("resuming would double-drive it; stop it first", exit 1) only AFTER the process has started.
   evidence: Reviewer-identified (Blind Hunter, review pass 2), confirmed live against the installed `bmad_loop` 0.9.0's `cli.py::cmd_resume`, which gates on `runs.engine_liveness(run_dir) == "alive"` and returns 1 post-start. The sibling `state.finished` case WAS fixed in this pass (`RunStatusSnapshot.finished` + an `MRS-SPIN-011` refusal before any spawn), because bmad-loop's answer there is a plain durable flag Marshal can read from the same `state.json` it already reads. Liveness is not: it requires probing `engine.pid`, which has no `HarnessPort` counterpart and no Marshal-side primitive, and pid-liveness carries its own three-valued (`alive`/`dead`/`unknown`) semantics that would need a policy decision about what Marshal does with `unknown`. Blast radius is bounded -- bmad-loop's own refusal means no double-drive ever actually happens; the damage is a junk run directory plus a `run-resume` entry in an append-only EVIDENCE journal recording a resume that did not take. The same detached-launch blind spot is pre-existing and structural (`run_spin` has had it since Story 3.3, mitigated only by `MRS-SPIN-004`'s post-launch `harness_run_id` poll); the natural owner is whichever future story adds a general "confirm the detached child was accepted" primitive, which `supervisor/__main__.py::retry_verify_pending` already prototypes for the stop-and-retry path alone.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: resume refuses with MRS-SPIN-011 while the engine is alive (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — cli/spin.py:2197-2211 resume's gate now checks `status_snapshot.finished` (refusing with MRS-SPIN-011) but still has no engine-liveness probe; a live engine is refused only by the installed bmad_loop's own cmd_resume after Marshal has already spawned and attached a new supervisor. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-7-escalation-deferral-and-resume.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/spin.py:2149-2178` resume's AD-45 gate now refuses a `finished` run (`MRS-SPIN-011`) but still has no engine-liveness probe; a live engine is still refused only by bmad-loop after the spawn.
-
 ### DW-FU-3-8: A story that never ran worktree-isolated (`StoryTask.branch == ""`, the default for the ordinary non-isolation `scm.isolation` mode) never gets a per-story branch push -- only the station branch is pushed at each of its stage boundaries. This is correct, not a gap: there is no separate per-story branch to push in that mode, the story's own commits already live on the station branch. Recorded so a future reader of `"stage-push"` journal entries does not mistake the ABSENCE of a per-story push for a missed one.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-3-8-stage-bound-durability-and-fleet-launch-wiring.md`
@@ -4535,14 +4535,14 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-5-9-4). (deferral burn-dow
   summary: `cli/gate.py::run_evaluate` reaches into `core/policy.py`'s private `_is_valid_project_slug` helper (leading-underscore, module-internal by convention) across a module boundary, and calls it twice within the same invocation (once resolving `spec_text`, again in the spec-binding guard) -- an encapsulation smell and redundant computation the surrounding code's own "resolved exactly once per invocation" framing otherwise avoids.
   evidence: Code review pass on Story 2.7 (Blind Hunter + Edge Case Hunter, parallel). Confirmed by code inspection: `run_evaluate` imports `policy` and calls `policy._is_valid_project_slug(project_slug)` at the `spec_text` resolution site and again at the spec-binding guard, both within the same function body -- the same double-call pattern `_run_scope_check` and `run_evaluate` also carry independently. A real fix needs either promoting the helper to a public `policy.is_valid_project_slug` or computing project-slug validity exactly once per invocation and threading the result through, both bigger than the P1 review-fix patch this pass otherwise applied to the same guard (which deliberately preserves this existing duplication rather than refactoring it, per the P1 patch's own note).
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: is_valid_project_slug is public, the old name stays an alias, and evaluate_gate computes it once (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — cli/gate.py now references `policy._is_valid_project_slug` at 6 sites (:553,661,748,829,968,1002) -- more than the 5 cited previously, since Story 33.5's new `_gather_review_depth` (:661) added another call. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-2-7-a-gate-binds-to-the-specs-success-signal.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/gate.py` still references the private `policy._is_valid_project_slug` five times.
-
 ### DW-FU-2-7-2: The `_render_text` spec-binding summary line reports only a story key and a bare violation count, never which specific command(s) were narrowed or that no spec was found -- that detail exists only in the shared `findings:` block rendered separately. A comment claiming this text projection "carries the same data as --format json" overstates it, since the JSON's `declared_commands` field has no text-format analogue at all.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-2-7-a-gate-binds-to-the-specs-success-signal.md`
@@ -5091,7 +5091,8 @@ resolution: 2026-11-29 — fixed: the context docstring names status and check o
   summary: `core.deferred_work.parse_followup_deferrals` silently drops a `review-budget-followup` block whose `source_spec:` field does not parse to a story key (e.g. a full path instead of bmad-loop's own bare `spec-<key>.md` filename shape) -- no finding, no diagnostic, indistinguishable from "nothing to promote."
   evidence: Blind Hunter review pass, finding #5. Confirmed by code inspection: `parse_followup_deferrals` catches `MalformedStoryKeyError` and `continue`s past the block with no side effect, mirroring `core/promotion.py::merged_story_keys`'s established "skip, never a hard failure" convention for a non-conforming subject. Not fixed in this pass: every real `review-budget-followup` block examined across this project's own live Tier-3 history uses the bare-filename shape (bmad-loop's own deterministic, programmatic output), so this is currently a defensive guard against a hypothetical future/hand-edited shape rather than an observed failure -- worth hardening (e.g. a low-severity finding naming the unparseable block) if a real instance is ever observed.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a malformed follow-up source_spec is counted and land warns (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/deferred_work.py:178-181 `parse_followup_deferrals` still `continue`s past a MalformedStoryKeyError with no Finding or diagnostic. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -6155,13 +6156,13 @@ resolution: 2026-11-29 — fixed: the wire-store ignore paths come from the pack
   origin: spec-deferred 8178fd4b3fce — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: kit apply takes a per-home advisory lock and a second apply waits (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — seed/verbs/kit.py:352-440 run_kit acquires no lock before kit_checks and the per-item writes / codegraph init (no acquire_advisory_lock in the module). The entry's 'unreached today because the layers ship disabled' no longer holds: _bmad-output/policy-defaults.toml:66-79 (Story 46.4) enables output, structure-graph, derived-context and planning-graph fleet-wide. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `seed/verbs/kit.py::run_kit` still acquires no lock (grep empty).
-
 ### DW-FU-28-3-11: Creating the CCR store directory is gated on an instrument that a bare `mkdir` does not need.
 
 - source_spec: `planning-artifacts/specs/spec-28-3-genesis-seeds-the-token-economy-kit.md`
@@ -6517,13 +6518,13 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 82c5b73149fc — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a later non-refused outcome drops that story's campaign block (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/cli/dispatch.py:4463-4522 _campaign_blocked_from_journal iterates every KIND_FLEET_CYCLE OUTCOME entry and, for each row whose status == REFUSED, unconditionally does blocked.setdefault(slug, {})[story] = detail -- it never inspects or removes an entry when a later DISPATCHED/succeeded row for the same (slug, story) exists. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/dispatch.py::_campaign_blocked_from_journal` still replays every REFUSED row with no prune on a later DISPATCHED (grep empty).
-
 ### DW-FU-28-18-4: MRS-DRAIN-017 rate-limit findings are emitted to stdout/findings but not persisted in the campaign journal outcome payload.
 
 - source_spec: `planning-artifacts/specs/spec-28-18-re-preflight-when-the-refuse-predicate-can-change.md`
@@ -6533,13 +6534,13 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 4710c03e24c0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a fleet-cycle outcome records each finding's code and message (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/cli/dispatch.py:4527-4569 _journal_fleet_cycle's intent payload is {'mode': ...} and its outcome payload is {'ok': True, 'complete': ..., 'stations': [...]} -- no 'findings' key in either; the findings parameter is used only to append a Finding on journal-write failure (MRS-DRAIN-009), never written into the journaled payload itself. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/dispatch.py:3325-3370` `_journal_fleet_cycle` still persists only `mode`/`stations`; the `findings` parameter is appended to the envelope, not the journal payload.
-
 ### DW-FU-28-18-5: Parallel wave dispatch stores one refuse_predicate per station using primary_story; refused non-primary members lack journal predicates.
 
 - source_spec: `planning-artifacts/specs/spec-28-18-re-preflight-when-the-refuse-predicate-can-change.md`

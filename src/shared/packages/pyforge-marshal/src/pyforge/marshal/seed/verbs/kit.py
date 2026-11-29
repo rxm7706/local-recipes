@@ -349,6 +349,9 @@ def _apply_codegraph_index(
     return KitAction.APPLIED, f"{verb} the codegraph index at {item.relpath}"
 
 
+_KIT_LOCK_TIMEOUT_S = 30.0
+
+
 def run_kit(
     repo_root: Path,
     context_layers: Mapping[str, Mapping[str, Any]] | None,
@@ -389,97 +392,106 @@ def run_kit(
     before = {
         check.item_id: check for check in kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs)
     }
-    outcomes: list[KitOutcome] = []
+    lock = None
+    if apply:
+        lock = fs.acquire_advisory_lock(repo_root / ".marshal-kit", timeout_s=_KIT_LOCK_TIMEOUT_S)
+    try:
+        outcomes: list[KitOutcome] = []
 
-    for item in KIT_ITEMS:
-        check = before[item.id.value]
+        for item in KIT_ITEMS:
+            check = before[item.id.value]
 
-        if check.status is KitStatus.OFF:
-            outcomes.append(_skip(item, check.detail))
-            continue
-        if check.status is KitStatus.UNAVAILABLE:
-            outcomes.append(_skip(item, check.detail))
-            continue
-        if check.status is KitStatus.OK:
+            if check.status is KitStatus.OFF:
+                outcomes.append(_skip(item, check.detail))
+                continue
+            if check.status is KitStatus.UNAVAILABLE:
+                outcomes.append(_skip(item, check.detail))
+                continue
+            if check.status is KitStatus.OK:
+                outcomes.append(
+                    KitOutcome(
+                        item_id=item.id.value,
+                        layer=item.layer,
+                        instrument=item.instrument,
+                        path=item.relpath,
+                        action=KitAction.PRESENT,
+                        detail=check.detail,
+                    )
+                )
+                continue
+
+            # MISSING or STALE -- a real action is owed.
+            if not apply:
+                verb = "refresh" if check.status is KitStatus.STALE else "provision"
+                outcomes.append(
+                    KitOutcome(
+                        item_id=item.id.value,
+                        layer=item.layer,
+                        instrument=item.instrument,
+                        path=item.relpath,
+                        action=KitAction.PLANNED,
+                        detail=(f"would {verb} {item.relpath} ({item.summary}): {check.detail}"),
+                    )
+                )
+                continue
+
+            # Re-probed rather than carried over from `kit_checks` above: the
+            # check only needed an availability verdict, while the apply also
+            # needs the resolved payload path an `InstrumentProbe` carries. One
+            # `shutil.which` per item that actually owes an action.
+            instrument = probe(item)
+
+            try:
+                if item.id is KitItemId.CCR_STORE:
+                    action, detail = _apply_ccr_store(item, repo_root, fs=fs)
+                elif item.id is KitItemId.CAVEMAN_SKILL:
+                    action, detail = _apply_caveman_skill(item, repo_root, instrument, model_version, fs=fs)
+                else:
+                    action, detail = _apply_codegraph_index(
+                        item,
+                        repo_root,
+                        stale=check.status is KitStatus.STALE,
+                        index_builder=index_builder,
+                    )
+            except (OSError, UnicodeDecodeError, ValueError, PyforgeError) as exc:
+                # Deliberately NOT a bare `except Exception` -- `tests/meta/
+                # test_seed_no_bare_exception.py`'s sibling convention, and these
+                # four families are every failure a write/read/containment step
+                # here can actually have. `PyforgeError` is listed explicitly
+                # and is load-bearing: `adapters/fs_local.FsError` derives from
+                # `PyforgeError`/`Exception`, NOT from `OSError`, so without it
+                # a refused `FsPort` write would escape this verb as a raise --
+                # breaking the "never a failure" contract two paragraphs of the
+                # module docstring rest on. Verified by
+                # `test_a_failed_write_is_reported_not_raised`.
+                action, detail = KitAction.FAILED, f"{type(exc).__name__}: {exc}"
+
             outcomes.append(
                 KitOutcome(
                     item_id=item.id.value,
                     layer=item.layer,
                     instrument=item.instrument,
                     path=item.relpath,
-                    action=KitAction.PRESENT,
-                    detail=check.detail,
+                    action=action,
+                    detail=detail,
                 )
             )
-            continue
 
-        # MISSING or STALE -- a real action is owed.
-        if not apply:
-            verb = "refresh" if check.status is KitStatus.STALE else "provision"
-            outcomes.append(
-                KitOutcome(
-                    item_id=item.id.value,
-                    layer=item.layer,
-                    instrument=item.instrument,
-                    path=item.relpath,
-                    action=KitAction.PLANNED,
-                    detail=(f"would {verb} {item.relpath} ({item.summary}): {check.detail}"),
-                )
-            )
-            continue
-
-        # Re-probed rather than carried over from `kit_checks` above: the
-        # check only needed an availability verdict, while the apply also
-        # needs the resolved payload path an `InstrumentProbe` carries. One
-        # `shutil.which` per item that actually owes an action.
-        instrument = probe(item)
-
-        try:
-            if item.id is KitItemId.CCR_STORE:
-                action, detail = _apply_ccr_store(item, repo_root, fs=fs)
-            elif item.id is KitItemId.CAVEMAN_SKILL:
-                action, detail = _apply_caveman_skill(item, repo_root, instrument, model_version, fs=fs)
-            else:
-                action, detail = _apply_codegraph_index(
-                    item,
-                    repo_root,
-                    stale=check.status is KitStatus.STALE,
-                    index_builder=index_builder,
-                )
-        except (OSError, UnicodeDecodeError, ValueError, PyforgeError) as exc:
-            # Deliberately NOT a bare `except Exception` -- `tests/meta/
-            # test_seed_no_bare_exception.py`'s sibling convention, and these
-            # four families are every failure a write/read/containment step
-            # here can actually have. `PyforgeError` is listed explicitly
-            # and is load-bearing: `adapters/fs_local.FsError` derives from
-            # `PyforgeError`/`Exception`, NOT from `OSError`, so without it
-            # a refused `FsPort` write would escape this verb as a raise --
-            # breaking the "never a failure" contract two paragraphs of the
-            # module docstring rest on. Verified by
-            # `test_a_failed_write_is_reported_not_raised`.
-            action, detail = KitAction.FAILED, f"{type(exc).__name__}: {exc}"
-
-        outcomes.append(
-            KitOutcome(
-                item_id=item.id.value,
-                layer=item.layer,
-                instrument=item.instrument,
-                path=item.relpath,
-                action=action,
-                detail=detail,
-            )
+        after = (
+            kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs)
+            if apply
+            else tuple(before.values())
         )
-
-    after = (
-        kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs) if apply else tuple(before.values())
-    )
-    findings = _result_findings(after, outcomes)
-    return KitResult(
-        outcomes=tuple(outcomes),
-        checks=tuple(after),
-        findings=findings,
-        applied=apply,
-    )
+        findings = _result_findings(after, outcomes)
+        return KitResult(
+            outcomes=tuple(outcomes),
+            checks=tuple(after),
+            findings=findings,
+            applied=apply,
+        )
+    finally:
+        if lock is not None:
+            fs.release_advisory_lock(lock)
 
 
 def _result_findings(checks: tuple[KitCheck, ...], outcomes: list[KitOutcome]) -> tuple[Finding, ...]:

@@ -2401,7 +2401,7 @@ def test_gate_evaluate_story_no_resolvable_project_reports_mrs_gate_009(tmp_path
 
 def test_gate_evaluate_story_syntactically_invalid_project_reports_mrs_gate_009(tmp_path, capsys, monkeypatch):
     """The non-trivial case (P1): a NON-EMPTY but syntactically invalid
-    project slug also fails `policy._is_valid_project_slug` -- unlike the
+    project slug also fails `policy.is_valid_project_slug` -- unlike the
     empty-string case above, this exercises the actual validity check
     rather than short-circuiting on truthiness, and previously produced NO
     finding at all for the spec-binding check specifically (only an

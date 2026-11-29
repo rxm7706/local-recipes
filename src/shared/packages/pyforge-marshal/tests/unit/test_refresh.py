@@ -144,7 +144,7 @@ def _stub_policy_write(monkeypatch):
         from pyforge.marshal.core import policy as policy_mod
 
         effective, _ = policy_mod.compose(
-            project_slug=slug if policy_mod._is_valid_project_slug(slug) else "acme",
+            project_slug=slug if policy_mod.is_valid_project_slug(slug) else "acme",
             project={},
             flags={},
         )

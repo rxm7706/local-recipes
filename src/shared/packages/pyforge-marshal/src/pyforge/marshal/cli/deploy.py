@@ -771,7 +771,7 @@ def _scan_promotions(
     ``MRS-DEPLOY-028`` WARN joins this scan's ``findings``."""
     project_data: Mapping[str, object] = {}
     findings: list[Finding] = []
-    if project_slug and policy._is_valid_project_slug(project_slug):
+    if project_slug and policy.is_valid_project_slug(project_slug):
         candidate = conventional_project_policy_path(project_slug)
         try:
             present = candidate.is_file()
@@ -790,7 +790,7 @@ def _scan_promotions(
     # finding via policy.compose above (this module's own established
     # behavior, predating this story) -- nothing further to discover
     # without a real project directory to look in.
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return _PromotionScan(plan=None, findings=tuple(findings), combined_subjects=(), template="")
 
     tier3_dir = root / "_bmad-output" / "projects" / project_slug / "implementation-artifacts"
@@ -900,7 +900,7 @@ def unreachable_promotions_for_slug(
     never by a promotion."""
     vcs = vcs if vcs is not None else GitVcs()
     fs = fs if fs is not None else LocalFs()
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return ()
     scan = _scan_promotions(root, project_slug, vcs=vcs, fs=fs)
     if scan.plan is None:
@@ -1395,7 +1395,7 @@ def run_recover_spec(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug, "key": raw_key}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -1975,20 +1975,20 @@ def _reconcile_open_intents(
     as it already would have without this story's own changes.
 
     Code review (2026-08-06, P4, Blind Hunter): the slug-validity guard
-    (``policy._is_valid_project_slug``) is checked ONCE, HERE, rather than
+    (``policy.is_valid_project_slug``) is checked ONCE, HERE, rather than
     duplicated at each of the three call sites -- ``run_land_story``/
     ``run_batch_pr`` already refuse a malformed slug long before reaching
     this call (their own ``MRS-POLICY-006`` precondition), but
     ``run_promote`` tolerates an empty/malformed slug (an established,
     pre-existing behavior: ``_scan_promotions`` degrades gracefully rather
     than refusing) and used to wrap this call in its own local
-    ``if policy._is_valid_project_slug(...)`` -- an inconsistent posture
+    ``if policy.is_valid_project_slug(...)`` -- an inconsistent posture
     across three call sites presented as parallel implementations of the
     same pattern. Reconciliation genuinely needs a valid project context
     to resolve Tier-3 paths, so the guard is real, not decorative; folding
     it in here means every caller gets it uniformly with no duplicated,
     cross-module reach into ``core.policy``'s private helper."""
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         return
     fold_result = _fold_deploy_journal(fs, root, slug, findings)
     open_intents = [entry for entry in fold_result.open_intents if entry.kind == kind]
@@ -2061,7 +2061,7 @@ def run_land_story(
         )
         return _emit(args, "deploy land-story", data, findings, _render_text_land_story)
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -2140,7 +2140,7 @@ def run_land_story(
     # original version appended the finding but fell through and merged
     # anyway).
     project_data: Mapping[str, object] = {}
-    if policy._is_valid_project_slug(slug):
+    if policy.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -2691,7 +2691,7 @@ def run_batch_pr(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -2733,7 +2733,7 @@ def run_batch_pr(
         return _emit(args, "deploy batch-pr", data, findings, _render_text_batch_pr)
 
     project_data: Mapping[str, object] = {}
-    if policy._is_valid_project_slug(slug):
+    if policy.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -3438,7 +3438,7 @@ def reconcile_feed(
     findings: list[Finding] = []
 
     project_data: Mapping[str, object] = {}
-    if project_slug and policy._is_valid_project_slug(project_slug):
+    if project_slug and policy.is_valid_project_slug(project_slug):
         candidate = conventional_project_policy_path(project_slug)
         try:
             present = candidate.is_file()
@@ -3454,7 +3454,7 @@ def reconcile_feed(
     effective, policy_findings = policy.compose(project_slug=project_slug, project=project_data, flags={})
     findings.extend(policy_findings)
 
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         # Already reported via MRS-POLICY-005/006 above -- nothing further
         # to reconcile without a real project to look in.
         data["stories"] = []

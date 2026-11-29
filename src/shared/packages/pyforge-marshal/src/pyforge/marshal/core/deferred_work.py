@@ -180,7 +180,19 @@ def parse_followup_deferrals(text: str) -> tuple[DeferralCandidate, ...]:
     consistent with this package's "a subject/entry that doesn't conform is
     skipped, never a hard failure" convention (``core/promotion.py``'s own
     ``merged_story_keys``)."""
+    candidates, _malformed = _scan_followup_deferrals(text)
+    return tuple(candidates)
+
+
+def followup_deferral_malformed_count(text: str) -> int:
+    """How many follow-up blocks were dropped because ``source_spec`` is not a story key."""
+    _candidates, malformed = _scan_followup_deferrals(text)
+    return malformed
+
+
+def _scan_followup_deferrals(text: str) -> tuple[list[DeferralCandidate], int]:
     candidates: list[DeferralCandidate] = []
+    malformed = 0
     for heading in _HEADING_RE.finditer(text):
         next_heading = _NEXT_HEADING_RE.search(text, heading.end())
         block_end = next_heading.start() if next_heading is not None else len(text)
@@ -205,6 +217,7 @@ def parse_followup_deferrals(text: str) -> tuple[DeferralCandidate, ...]:
         try:
             story_key = normalize(raw_key)
         except MalformedStoryKeyError:
+            malformed += 1
             continue
 
         candidates.append(
@@ -218,7 +231,7 @@ def parse_followup_deferrals(text: str) -> tuple[DeferralCandidate, ...]:
                 status=fields["status"],
             )
         )
-    return tuple(candidates)
+    return candidates, malformed
 
 
 def promoted_id(story_key: StoryKey) -> str:

@@ -5107,7 +5107,7 @@ def test_main_rejects_a_slug_that_escapes_the_run_directory(capsys):
     composes them straight into a path, and ``FsPort.append_line`` opens
     ``O_CREAT`` -- so a traversing slug pointed this sidecar's reads and
     appends outside the run directory. ``cli/spin.py`` refuses a malformed
-    slug via this same ``core.policy._is_valid_project_slug`` before ANY
+    slug via this same ``core.policy.is_valid_project_slug`` before ANY
     filesystem touch; this second entry point re-derives the identical paths
     and now applies the identical gate."""
     for bad_slug in ("../../../../tmp/evil", "..", "acme/../..", ""):

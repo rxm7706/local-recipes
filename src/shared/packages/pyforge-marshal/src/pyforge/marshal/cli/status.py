@@ -1593,7 +1593,7 @@ def _merged_keys_for_slug(
     nothing."""
     findings: list[Finding] = []
     project_data: Mapping[str, object] = {}
-    if policy_core._is_valid_project_slug(slug):
+    if policy_core.is_valid_project_slug(slug):
         policy_path = conventional_project_policy_path(slug)
         try:
             present = policy_path.is_file()

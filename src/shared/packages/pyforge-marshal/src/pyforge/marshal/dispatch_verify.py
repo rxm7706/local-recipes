@@ -78,7 +78,7 @@ from .core.harness_profile import HarnessProfileError, load_profiles
 from .core.identity import StoryKey, render_feed_key
 from .core.journal import FoldResult, JournalEntry, resolve_scope_violation_advisories_from_payload
 from .core.model import Envelope, Finding, Severity, Status, build_envelope, status_for
-from .core.policy import EffectivePolicy, _is_valid_project_slug
+from .core.policy import EffectivePolicy, is_valid_project_slug
 from .core.refs import ORIGIN_MAIN
 from .core.spec_surface import SurfaceParseError, parse_declared_surface
 from .core.verdict import compute_verdict
@@ -802,7 +802,7 @@ def evaluate_dispatch_verification(
         "worktree": str(worktree),
         "scope": "dispatch-worktree",
     }
-    if not project_slug or not _is_valid_project_slug(project_slug):
+    if not project_slug or not is_valid_project_slug(project_slug):
         findings.append(
             Finding(
                 code="MRS-GATE-009",

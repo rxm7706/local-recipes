@@ -365,7 +365,7 @@ def default_epic_surface(project_slug: str) -> tuple[str, ...]:
     paths``'s own FR-50 precedent: a hardcoded project name would defeat
     the entire point of an AUTO-derived default. This function does not
     validate ``project_slug``'s shape itself. ``cli/gate.py::
-    _run_scope_check`` guards on ``policy._is_valid_project_slug`` before
+    _run_scope_check`` guards on ``policy.is_valid_project_slug`` before
     its own scope check ever runs, so an invalid slug never reaches this
     function from that call site; ``dispatch_verify.py::
     evaluate_dispatch_verification`` has NO such guard yet -- a

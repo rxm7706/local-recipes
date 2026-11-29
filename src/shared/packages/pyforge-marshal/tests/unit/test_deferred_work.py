@@ -14,6 +14,7 @@ from pyforge.marshal.core.deferred_work import (
     append_ledger_entry,
     close_followup_review_row,
     deferrals_to_promote,
+    followup_deferral_malformed_count,
     followup_review_candidate,
     followup_review_id,
     followup_review_orphans,
@@ -162,6 +163,7 @@ status: open
 """
     candidates = parse_followup_deferrals(malformed)
     assert [c.tier3_id for c in candidates] == ["DW-13"]
+    assert followup_deferral_malformed_count(malformed) == 1
 
 
 def test_no_headings_returns_empty_tuple():
