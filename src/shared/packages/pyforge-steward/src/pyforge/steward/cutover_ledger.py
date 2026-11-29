@@ -25,7 +25,6 @@ The functions take no flag: ``steward cutover plan`` (Story 121.2) reads the kil
 from __future__ import annotations
 
 import re
-import subprocess
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
 from datetime import date
@@ -34,6 +33,7 @@ from typing import Any
 
 import yaml
 from pyforge.core.atomic_write import atomic_write_text
+from pyforge.core.process import PosixProcess, ProcessError
 
 __all__ = (
     "CUTOVER_PREFIXES",
@@ -533,13 +533,8 @@ def _load(ledger: Path) -> tuple[str | None, dict[str, Any]]:
 def _head_sha(root: Path) -> str:
     """The HEAD the Specs were read at, or ``""`` where ``root`` is not a git checkout."""
     try:
-        result = subprocess.run(  # noqa: S603
-            ["git", "-C", str(root), "rev-parse", "HEAD"],
-            check=False,
-            capture_output=True,
-            text=True,
-        )
-    except OSError:
+        result = PosixProcess().run(["git", "-C", str(root), "rev-parse", "HEAD"], cwd=root)
+    except ProcessError:
         return ""
     return result.stdout.strip() if result.returncode == 0 else ""
 

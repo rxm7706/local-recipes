@@ -124,7 +124,6 @@ _SUBPROCESS_FILES = frozenset(
         "pyforge-scribe/src/pyforge/scribe/compile.py",
         "pyforge-steward/src/pyforge/steward/bootstrap.py",
         "pyforge-steward/src/pyforge/steward/ci.py",
-        "pyforge-steward/src/pyforge/steward/cutover_ledger.py",
         "pyforge-steward/src/pyforge/steward/deploy.py",
         "pyforge-steward/src/pyforge/steward/deploy_nic.py",
         "pyforge-steward/src/pyforge/steward/deploy_nic_packs.py",

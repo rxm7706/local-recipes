@@ -9499,7 +9499,8 @@ resolution: 2026-11-29 — fixed: an unmeasured detector is its own warning. (de
   origin: spec-deferred — recorded by hand in the cutover-readiness PR (2026-11-10)
   severity: medium
   promoted: 2026-11-13 — written by hand at the cutover-readiness close (marshal Story 116.5, branch cutover-readiness-2026-11-10)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the cutover ledger reads HEAD through pyforge.core.process. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-117-7-1: The core resolver guard compares a path string whose separator depends on the OS.
 
