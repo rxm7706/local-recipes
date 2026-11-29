@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - .github/workflows/ci-canary.yml
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # How to pause and resume CI surfaces
@@ -104,6 +104,13 @@ pixi run -e pyforge-guild pr-preflight -- --ignore-ci-pauses
 
 `platform-ci-local` and `pyforge-steward-guild-image-build` always run requested stages but still
 print the pause banner.
+
+A lane the registry names as a `kind: ci-job` row's `local_twin` (the twin's first word is the task) takes that
+job as its CI counterpart: `pr-preflight` selects it when the workflow's own rules would run the job for the diff,
+pause switches included. `platform-ci-local-test` is the twin of Platform CI's `checks` and `test` jobs. A twin
+that a pause alone deselects is a paused lane like any other: the banner names it, the journal records it as
+skipped, and `--ignore-ci-pauses` runs it. Its switch is read from its job row, or, when that row has none, from
+its workflow's row: `PAUSE_PLATFORM_CI` on the `platform-ci` row pauses the Platform CI twin.
 
 When `pyforge.steward.ci_pause_control` is on, it also prints one advisory line per red `main` run in
 `.steward/ci-status.json`, naming every surface row that shares the run, for example

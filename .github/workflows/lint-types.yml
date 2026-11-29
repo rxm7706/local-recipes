@@ -7,7 +7,9 @@
 # lint-types`, the same task `pr-preflight` runs as its first leg, so what the runner measures is
 # exactly what a contributor measured before pushing. The task fans out to `ruff`, `ruff-format`,
 # `mypy`, `target-version-check` and `precommit-config-check`; each package's own [tool.ruff] /
-# [tool.mypy] is what the tools read. src/platform keeps its own platform-ci lane.
+# [tool.mypy] is what the tools read. Story 153.1 (CAP-153 amended 2026-11-29): the ruff and ruff-format legs also
+# run Platform CI's own `ruff check .` and `ruff format --check .` inside src/platform, read with its own [tool.ruff],
+# so this job fires on src/platform/**; src/platform's mypy, system checks and policy suite stay with platform-ci.
 #
 # Story 31.1: the job also runs the existing `mypy` task in `pyforge-foundry-full` (real Vizro,
 # Dagster, Kedro, Bokeh, … types). Guild mypy alone misses those libraries; this second leg keeps
@@ -18,6 +20,8 @@
 # skipped in the only environment their suite runs in: steward's two share-tree tests
 # (`steward-share-tree-test`) and scribe's plane and portal tests (`scribe-plane-and-portal-test`).
 # Each task names its tests by node id through scripts/run_named_tests.py, which fails on a skip.
+# Story 153.1: `steward-share-tree-test` also runs steward's three tests that run the Guild's ruff over a planted
+# src/platform-shaped tree; the steward environment carries no ruff.
 #
 # The setup-pixi pin below is a registered site of scripts/pixi_version_registry.py
 # (`lint-types.yml setup-pixi`); bump it with `pixi run -e local-recipes bump-pixi-version`.
@@ -34,6 +38,8 @@ on:
       # installer's manifest.
       - "_bmad/scripts/**"
       - "_bmad/_config/files-manifest.csv"
+      # Steward Story 153.1: the ruff verbs also check src/platform with its own [tool.ruff].
+      - "src/platform/**"
       - "scripts/target_version_check.py"
       - "scripts/precommit_config_check.py"
       - "scripts/run_named_tests.py"
@@ -91,7 +97,7 @@ jobs:
         run: pixi run --frozen -e pyforge-guild lint-types
       - name: mypy (pyforge-foundry-full — real atlas runtime libraries)
         run: pixi run --frozen -e pyforge-foundry-full mypy
-      - name: steward share-tree tests (pyforge-guild — the bmad share packages; a skip fails)
+      - name: steward share-tree tests (pyforge-guild — the bmad share packages and ruff; a skip fails)
         run: pixi run --frozen -e pyforge-guild steward-share-tree-test
       - name: scribe plane and portal tests (pyforge-foundry-full — duckdb, atlas, django; a skip fails)
         run: pixi run --frozen -e pyforge-foundry-full scribe-plane-and-portal-test

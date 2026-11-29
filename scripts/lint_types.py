@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """The ten ``pyforge-*`` and nine ``django-*`` portal packages' ruff gate, plus
-``pyforge-*`` mypy (steward Story 66.1 / 93.1, ``spec-pyforge-steward`` CAP-153).
+``pyforge-*`` mypy (steward Story 66.1 / 93.1, ``spec-pyforge-steward`` CAP-153), and
+``src/platform``'s ruff gate (steward Story 153.1).
 
     python scripts/lint_types.py ruff            # ruff check   src + tests, per package
     python scripts/lint_types.py ruff-format     # ruff format --check
@@ -40,8 +41,13 @@ hashes the manifest records. They are checked with ``pyforge-marshal``'s ``[tool
 ``pyforge-*`` packages share; the TEA generator's tests live in that package. A manifest that cannot be read is a
 could-not-run (2), never a silent skip.
 
-``src/platform`` is NOT in scope: it has its own ``platform-ci`` lane and a
-step-for-step local twin (``platform-ci-local -- --test``).
+The ruff verbs also cover ``src/platform`` (steward Story 153.1, CAP-153 amended 2026-11-29). They run
+Platform CI's own two steps, ``ruff check .`` and ``ruff format --check .``, from inside ``src/platform``, so ruff reads
+that tree's own ``[tool.ruff]`` (ruff's 88-column default, its rule set and per-file ignores), never the pyforge
+packages' rules. A ``src/platform/pyproject.toml`` with no ``[tool.ruff]`` table is a could-not-run (2): ruff would
+otherwise walk up to another configuration. Nothing here imports ``src/platform``. Its mypy, Django system checks and
+policy suite stay with Platform CI (``.github/workflows/platform-ci.yml``, the ``checks`` job) and its local twin
+(``platform-ci-local-test``, a ``pr-preflight`` lane): their stubs live in the platform environments.
 
 EXIT  0 clean · 1 findings (the tool's own non-zero) · 2 could-not-run
 """
@@ -65,6 +71,10 @@ BMAD_DIR = ROOT / "_bmad"
 BMAD_MANIFEST = BMAD_DIR / "_config" / "files-manifest.csv"
 BMAD_SCRIPTS_LABEL = "_bmad/scripts"
 BMAD_SCRIPTS_RUFF_CONFIG = PACKAGES_DIR / "pyforge-marshal" / "pyproject.toml"
+
+#: Steward Story 153.1: the platform tree the ruff verbs also check, from inside it, with its own [tool.ruff].
+PLATFORM_DIR = ROOT / "src" / "platform"
+PLATFORM_LABEL = "src/platform"
 
 # Seeded from measurement on Story 93.1's base (2026-10-11). Only shrinks — each
 # station's fix story removes its own entry; never re-add a package or verb.
@@ -129,6 +139,32 @@ def bmad_scripts(bmad_dir: Path | None = None) -> list[Path]:
 def has_ruff_table(pkg: Path) -> bool:
     data = tomllib.loads((pkg / "pyproject.toml").read_text(encoding="utf-8"))
     return "ruff" in data.get("tool", {})
+
+
+def platform_ruff_argv(verb: str, *, fix: bool = False) -> list[str]:
+    """Platform CI's own ruff step for ``verb`` (the ``checks`` job's ``ruff check .`` / ``ruff format --check .``)."""
+    if verb == "ruff":
+        return ["ruff", "check", "."]
+    return ["ruff", "format", *([] if fix else ["--check"]), "."]
+
+
+def platform_problem(platform_dir: Path | None = None) -> str | None:
+    """Why the platform leg cannot run, or ``None``: its ``pyproject.toml`` must exist and carry ``[tool.ruff]``."""
+    root = PLATFORM_DIR if platform_dir is None else platform_dir
+    pyproject = root / "pyproject.toml"
+    try:
+        if has_ruff_table(root):
+            return None
+    except (OSError, tomllib.TOMLDecodeError) as exc:
+        return f"cannot read {pyproject}: {exc}"
+    return f"{pyproject} carries no [tool.ruff] table"
+
+
+def run_platform(verb: str, *, fix: bool = False, platform_dir: Path | None = None) -> int:
+    """Run Platform CI's ruff step for ``verb`` with ``src/platform`` (or ``platform_dir``) as the working directory,
+    so ruff reads that tree's own configuration. Returns ruff's exit code."""
+    root = PLATFORM_DIR if platform_dir is None else platform_dir
+    return _run(platform_ruff_argv(verb, fix=fix), cwd=root)
 
 
 def _validate_not_yet_clean(django: list[Path]) -> str | None:
@@ -210,6 +246,10 @@ def main(argv: list[str] | None = None) -> int:
         if err:
             print(f"[lint-types] could-not-run -- {err}")
             return 2
+        err = platform_problem()
+        if err:
+            print(f"[lint-types] could-not-run -- {err}")
+            return 2
         pkgs = sorted(pyforge + django, key=lambda p: p.name)
     else:
         pkgs = pyforge
@@ -264,6 +304,10 @@ def main(argv: list[str] | None = None) -> int:
                 rc = _run(["ruff", "format", *config, *([] if args.fix else ["--check"]), *files], cwd=ROOT)
             print(_status_line(args.verb, BMAD_SCRIPTS_LABEL, rc), flush=True)
             worst = _record_worst(worst, BMAD_SCRIPTS_LABEL, args.verb, rc)
+        # Steward Story 153.1: src/platform, with its own [tool.ruff], as Platform CI's `checks` job runs it.
+        rc = run_platform(args.verb, fix=args.fix)
+        print(_status_line(args.verb, PLATFORM_LABEL, rc), flush=True)
+        worst = _record_worst(worst, PLATFORM_LABEL, args.verb, rc)
     return worst
 
 

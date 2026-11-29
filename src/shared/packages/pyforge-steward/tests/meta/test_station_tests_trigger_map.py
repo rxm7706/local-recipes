@@ -1841,6 +1841,25 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         # Story 122.3 (spec-pyforge-steward:CAP-179): steward's SPEC.md, oracle-map.md and contract.md,
         # CHAIN-STANDARD.md and every live Spec, globbed at the root.
         "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py": _H["LIVE_SPECS"],
+        # Story 153.2 (spec-pyforge-steward CAP-159): the twin-coverage guard reads the CI registry, the lane list,
+        # the pull-request workflows and the twin script's own environment lines from the root.
+        "src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py": (
+            (
+                "docs/governance/ci-surfaces.yaml",
+                "pixi.toml",
+                ".github/workflows/*.yml",
+                "scripts/platform-ci-local.sh",
+            ),
+            "Story 153.2: the twin-coverage meta-test reads the registry's local twins, pr-preflight-lanes, the "
+            "workflows that fire on pull requests and the twin script's install lines from the root",
+        ),
+        # Story 153.2: the leak-order guard runs three steward tests from the root; the last reads the shipped flag
+        # tree as each environment renders it.
+        "src/shared/packages/pyforge-steward/tests/meta/test_flag_provider_leak_order.py": (
+            ("src/platform/config/flags.json", "src/platform/config/flag-overlays.json"),
+            "Story 153.2: the order guard runs the preflight scope test from the root, which reads the shipped flag "
+            "tree and its overlays",
+        ),
         # Story 121.7 (fcl:CAP-1): cutover_ledger_check.check and live_caps over this checkout.
         "src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py": _H["LEDGER_AND_ROSTER"],
         "src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py": _H[

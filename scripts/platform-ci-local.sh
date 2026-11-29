@@ -21,10 +21,10 @@
 #   pixi run -e pyforge-guild platform-ci-local -- --test        # one stage
 #   pixi run -e pyforge-guild platform-ci-local -- --images --container --engine podman
 #
-# Overlap: one machine-wide flock lock (PLATFORM_CI_LOCAL_LOCK,
-# PLATFORM_CI_LOCAL_LOCK_WAIT) so concurrent runs never share ports, work dir,
-# tag or container name (Story 63.7). Set PLATFORM_CI_LOCAL_NO_LOCK=1 to skip
-# (tests only).
+# Overlap: one machine-wide flock lock (PLATFORM_CI_LOCAL_LOCK, default
+# /tmp/platform-ci-local.lock whatever TMPDIR is; PLATFORM_CI_LOCAL_LOCK_WAIT) so
+# concurrent runs never share ports, work dir, tag or container name (Stories
+# 63.7, 153.2). Set PLATFORM_CI_LOCAL_NO_LOCK=1 to skip (tests only).
 #
 # Services: an ephemeral PostgreSQL 17 (+pgvector) and Redis 7 from the
 # platform-dev env, TCP only, on PLATFORM_CI_LOCAL_PG_PORT (15432) and
@@ -89,13 +89,60 @@ while True:
 ' "$1"
 }
 
+# The lock's path: PLATFORM_CI_LOCAL_LOCK, else one fixed path for the whole machine. Never under TMPDIR, which
+# differs per caller (pr-preflight gives each lane its own), so two runs would take two locks and the second would
+# stop at the port check (steward Story 153.2).
+_lock_path() {
+  echo "${PLATFORM_CI_LOCAL_LOCK:-/tmp/platform-ci-local.lock}"
+}
+
+# The default lock sits in /tmp, where any user can plant a symlink, so nothing here truncates or writes through one:
+# a symlink at the lock's path or at its holder record is refused; the lock is opened read-write without truncation
+# (`<>`, never `>`); and the holder record is written to a fresh mktemp file and renamed into place, which replaces
+# a directory entry and never writes through it (in a sticky /tmp, another user's record is left as it is).
+_refuse_symlinked_lock() {
+  local path
+  for path in "$@"; do
+    if [ -L "$path" ]; then
+      echo "platform-ci-local: ${path} is a symlink; refusing to open it (remove it, or set PLATFORM_CI_LOCAL_LOCK)" >&2
+      exit 2
+    fi
+  done
+}
+
+_write_holder_record() {
+  local lock_meta="$1" record
+  record="$(mktemp "${lock_meta}.XXXXXX" 2>/dev/null)" || return 0
+  {
+    echo "pid=$$"
+    echo "checkout=$ROOT"
+    echo "stages=${STAGES[*]}"
+    echo "started=$(date -Iseconds 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ)"
+  } >"$record"
+  chmod a+r "$record" 2>/dev/null
+  mv -f "$record" "$lock_meta" 2>/dev/null || rm -f "$record"
+}
+
 acquire_run_lock() {
   [ "${PLATFORM_CI_LOCAL_NO_LOCK:-0}" = 1 ] && return 0
-  local lock_file="${PLATFORM_CI_LOCAL_LOCK:-${TMPDIR:-/tmp}/platform-ci-local.lock}"
+  local lock_file
+  lock_file="$(_lock_path)"
   local lock_meta="${lock_file}.holder"
   local wait_sec="${PLATFORM_CI_LOCAL_LOCK_WAIT:-7200}"
+  local saved_umask
   mkdir -p "$(dirname "$lock_file")"
-  exec 9>"$lock_file"
+  _refuse_symlinked_lock "$lock_file" "$lock_meta"
+  # Created writable by every user (the ports it guards are the machine's), opened without truncation. A host that
+  # protects /tmp (fs.protected_regular) will not let one user open another's lock there: that, or a lock this user
+  # cannot write, is refused at once by name rather than read as a lock held past its wait.
+  saved_umask="$(umask)"
+  umask 0
+  if ! { exec 9<>"$lock_file"; } 2>/dev/null; then
+    umask "$saved_umask"
+    echo "platform-ci-local: cannot open the lock ${lock_file} for reading and writing (another user's lock, or a protected /tmp); set PLATFORM_CI_LOCAL_LOCK to a path you own" >&2
+    exit 2
+  fi
+  umask "$saved_umask"
   if ! _flock_fd9 "$wait_sec"; then
     # Close the lock fd first, so the holder scan never lists this waiter or its
     # own helpers (Story 101.1).
@@ -104,12 +151,7 @@ acquire_run_lock() {
     _report_lock_contention "$lock_file" "$lock_meta" >&2
     exit 2
   fi
-  {
-    echo "pid=$$"
-    echo "checkout=$ROOT"
-    echo "stages=${STAGES[*]}"
-    echo "started=$(date -Iseconds 2>/dev/null || date -u +%Y-%m-%dT%H:%M:%SZ)"
-  } >"$lock_meta"
+  _write_holder_record "$lock_meta"
 }
 
 _report_lock_contention() {

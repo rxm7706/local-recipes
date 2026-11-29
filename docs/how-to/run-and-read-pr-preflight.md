@@ -6,7 +6,9 @@ sources:
   - pixi.toml
   - src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
-verified: 2026-11-28
+  - docs/governance/ci-surfaces.yaml
+  - scripts/platform-ci-local.sh
+verified: 2026-11-29
 ---
 
 # How to run and read the pre-push preflight
@@ -157,6 +159,9 @@ Both are gitignored and local to the checkout.
 ## Tips
 
 - `pr-preflight` does not cover the container lanes, atlas's browser gate, herald's browser check or scribe's Postgres bring-up. Run those by hand when your diff touches them.
+- A lane that `docs/governance/ci-surfaces.yaml` names as a CI job's `local_twin` runs, in a full run, whenever CI's own rules would run that job for your diff. Platform CI's `checks` and `test` jobs name `platform-ci-local-test` (`platform-ci-local --test`), so a full run covers them for a `src/platform`, `pixi.toml`, steward, core or django-* diff, and you need not run the twin by hand beside it.
+- A `touched` run keeps a twin only when the diff touches its CI job's working directory (the job's `defaults.run.working-directory`, `src/platform` for Platform CI), and keeps the `lint-types` legs when the diff touches `src/platform`, which their ruff verbs check. A steward, core or django-* diff leaves the twin to CI there; `verify-deferred` runs it before a landing.
+- The twin's own environments (`platform-ci-test`, `platform-dev`: its rows' `local_twin_environments`) install with the others, one at a time, before any lane starts. It starts its own PostgreSQL and Redis on ports 15432 and 16379 under one lock for the whole machine (`/tmp/platform-ci-local.lock`, whatever `TMPDIR` a lane has; `PLATFORM_CI_LOCAL_LOCK` overrides it), so a second run waits for the first. It needs no container engine.
 - When a scribe lane is red while another preflight is running, rerun it alone before you treat it as a real failure: `pixi run -e pyforge-scribe pyforge-scribe-live-test`, the half that holds the Postgres tests, after `pixi run -e pyforge-scribe-pg scribe-pg-up`.
 - Every lane writes Python bytecode into `__pycache__/` beside its sources, which git ignores, even when the shell that starts the run sets `PYTHONDONTWRITEBYTECODE` (an agent session does). Without it, every test worker compiled every module again on every run.
 - Doctor's live half (`pyforge-doctor-live-test`) ends with the five-second speed-budget test, which measures the CPU a `doctor check` run spends and spends more when other lanes share the cores. The run starts that last segment only after every other lane has finished, and starts nothing beside it, so the run's own load never decides the test's verdict. The journal still has one line for the lane, and its `alone_tail` field gives that segment's own time.

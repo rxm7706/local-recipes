@@ -1198,3 +1198,99 @@ def test_the_overlap_reading_of_the_ordered_events(tmp_path: Path, events: list[
     if events:
         (tmp_path / ".events").write_text("\n".join(events) + "\n", encoding="utf-8")
     assert _services_overlapped(tmp_path) is overlapped
+
+
+def _lock_path(tmp_path: Path, environ: dict[str, str]) -> str:
+    body = _function("_lock_path") + "_lock_path\n"
+    result = subprocess.run(
+        [_bash(), "-c", body],
+        env={"PATH": os.environ.get("PATH", ""), **_marker_env(tmp_path), **environ},
+        cwd=tmp_path,
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert result.returncode == 0, result.stderr
+    return result.stdout.strip()
+
+
+def test_the_lock_is_one_path_on_the_machine_whatever_tmpdir_a_caller_has(tmp_path: Path) -> None:
+    """Steward Story 153.2: ``pr-preflight`` gives each lane its own ``TMPDIR``, so a lock under ``TMPDIR`` was one per
+    run, and a second run (another preflight, or a run by hand) false-redded at the port check. The default lock path
+    no longer reads ``TMPDIR``; ``PLATFORM_CI_LOCAL_LOCK`` still overrides it."""
+    first = _lock_path(tmp_path, {"TMPDIR": str(tmp_path / "lane-a@pyforge-guild")})
+    second = _lock_path(tmp_path, {"TMPDIR": str(tmp_path / "lane-b")})
+    unset = _lock_path(tmp_path, {})
+    assert first == second == unset
+    assert str(tmp_path) not in first
+    assert _lock_path(tmp_path, {"TMPDIR": "/x", "PLATFORM_CI_LOCAL_LOCK": str(tmp_path / "own.lock")}) == str(
+        tmp_path / "own.lock"
+    )
+
+
+@pytest.mark.parametrize("planted", ["lock", "holder"])
+def test_a_symlink_at_the_lock_or_its_holder_is_refused_and_its_target_untouched(tmp_path: Path, planted: str) -> None:
+    """Steward Story 153.2: the default lock sits in ``/tmp``, where another user can plant a symlink. A run never
+    truncates or writes through one: it refuses (exit 2) before opening either path."""
+    bin_dir = _prepare_stub_root(tmp_path)
+    lock = tmp_path / "shared" / "platform-ci-local.lock"
+    lock.parent.mkdir()
+    victim = tmp_path / "victim.txt"
+    victim.write_text("precious\n", encoding="utf-8")
+    (lock if planted == "lock" else Path(f"{lock}.holder")).symlink_to(victim)
+    proc = _run_platform_ci_local(
+        tmp_path,
+        bin_dir,
+        stub_log=tmp_path / "symlink.log",
+        env={"PLATFORM_CI_LOCAL_LOCK": str(lock), "PLATFORM_CI_LOCAL_WORK": str(tmp_path / "work")},
+    )
+    assert proc.returncode == 2
+    assert "is a symlink; refusing to open it" in proc.stderr
+    assert victim.read_text(encoding="utf-8") == "precious\n"
+    assert "services:" not in proc.stdout
+
+
+@pytest.mark.skipif(os.geteuid() == 0, reason="root opens a read-only file for writing")
+def test_a_lock_this_user_cannot_open_is_refused_by_name(tmp_path: Path) -> None:
+    """A lock another user owns, or one a protected ``/tmp`` (``fs.protected_regular``) will not let this user open,
+    is refused at once with exit 2 and a message naming the lock and ``PLATFORM_CI_LOCAL_LOCK``, never reported as a
+    lock held past its wait."""
+    bin_dir = _prepare_stub_root(tmp_path)
+    lock = tmp_path / "platform-ci-local.lock"
+    lock.write_text("", encoding="utf-8")
+    lock.chmod(0o444)
+    proc = _run_platform_ci_local(
+        tmp_path,
+        bin_dir,
+        stub_log=tmp_path / "unwritable.log",
+        env={"PLATFORM_CI_LOCAL_LOCK": str(lock), "PLATFORM_CI_LOCAL_WORK": str(tmp_path / "work")},
+    )
+    assert proc.returncode == 2
+    assert f"cannot open the lock {lock}" in proc.stderr
+    assert "PLATFORM_CI_LOCAL_LOCK" in proc.stderr
+    assert "lock held longer than" not in proc.stderr
+    assert "Bad file descriptor" not in proc.stderr
+    assert "services:" not in proc.stdout
+
+
+def test_a_run_neither_truncates_the_lock_nor_writes_its_holder_in_place(tmp_path: Path) -> None:
+    """The lock is opened read-write (``<>``), never truncated; the holder record is a fresh file renamed into place,
+    so a hard link someone made to the old record keeps its contents."""
+    bin_dir = _prepare_stub_root(tmp_path)
+    lock = tmp_path / "platform-ci-local.lock"
+    lock.write_text("kept\n", encoding="utf-8")
+    holder = Path(f"{lock}.holder")
+    holder.write_text("old record\n", encoding="utf-8")
+    linked = tmp_path / "linked-record"
+    os.link(holder, linked)
+    proc = _run_platform_ci_local(
+        tmp_path,
+        bin_dir,
+        stub_log=tmp_path / "solo.log",
+        env={"PLATFORM_CI_LOCAL_LOCK": str(lock), "PLATFORM_CI_LOCAL_WORK": str(tmp_path / "work")},
+    )
+    assert proc.returncode == 0, proc.stderr
+    assert lock.read_text(encoding="utf-8") == "kept\n"
+    assert holder.read_text(encoding="utf-8").startswith("pid=")
+    assert linked.read_text(encoding="utf-8") == "old record\n"

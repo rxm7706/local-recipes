@@ -32,6 +32,7 @@ from django_pyforge.assertion.exceptions import WrongAudienceError
 from django_pyforge.assertion.golden import GOLDEN_PRIVATE_PEM
 from django_pyforge.assertion.golden import GOLDEN_PUBLIC_PEM
 from django_pyforge.assertion.identity import verify_idp_bearer
+from django_pyforge.assertion.jwks import JWKSKeySet
 from django_pyforge.assertion.jwks import is_incluster_service_url
 from django_pyforge.assertion.jwks import jwks_url_scheme_is_allowed
 from django_pyforge.assertion.jwks import reset_jwks_cache
@@ -761,6 +762,28 @@ def test_jwks_url_scheme_is_allowed(url: str, expected: bool) -> None:  # noqa: 
     genuinely ambiguous outside the pod's own search-domain context.
     """
     assert jwks_url_scheme_is_allowed(url) is expected
+
+
+def test_a_file_jwks_url_with_escaped_characters_loads(
+    idp_test_keys: dict[str, object], tmp_path: Path
+) -> None:
+    """Steward Story 153.3: ``Path.as_uri()`` percent-encodes ``@`` and spaces, so a
+    JWKS file in such a directory (a preflight lane's temp dir among them) must be
+    read from the decoded path, not the raw URL path."""
+    folder = tmp_path / "lane@pyforge guild"
+    folder.mkdir()
+    jwks_path = folder / "jwks.json"
+    jwks_path.write_bytes(Path(str(idp_test_keys["jwks_path"])).read_bytes())
+    url = jwks_path.as_uri()
+    assert "%40" in url
+    assert "%20" in url
+    token = jwt.encode(
+        {"sub": "u"},
+        idp_test_keys["private_pem"],
+        algorithm="RS256",
+        headers={"kid": idp_test_keys["kid"]},
+    )
+    assert JWKSKeySet(url).resolve_key(token) is not None
 
 
 @pytest.mark.parametrize(

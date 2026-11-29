@@ -7558,3 +7558,45 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   reason: named blocker: minting a capability is a Spec change the operator rules on.
   status: resolved
   resolution: 2026-11-25, steward Story 141.1 (branch `broker-tls-capability-2026-11-25`; operator ruling 2026-11-25 "Yes, mint it") - broker TLS is `spec-pyforge-unifying-strategy` CAP-21, a broker link is authenticated, not only encrypted, minted through the memlog and an anchored render with a `verified:` line naming `src/platform/tests/test_broker_tls_verified.py`; canopy:FR-52 is traced from it in steward's PRD and the capability ledger has its row. Story 41.4 and its story spec cite CAP-21, and the seven comments in `src/platform` that cited CAP-12 for broker TLS (`config/broker_tls.py`, `config/startup/stage_one.py` three times, `config/startup/__init__.py`, `config/settings/base.py`, `tests/test_broker_tls_verified.py`) cite CAP-21; CAP-12's genuine citations (identity roles and secret delivery, five of them) stay. The 2026-09-02 red-team Constraint stays as written. No executable line changed.
+
+### DW-steward-153-2-1: Three pull-request CI jobs have neither a preflight lane nor a local twin, and the not-covered list does not name them
+
+- source_spec: `planning-artifacts/specs/spec-153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane.md`
+  summary: Three pull-request CI jobs have neither a preflight lane nor a local twin, and the not-covered list does not name them.
+  evidence: `pyforge-pip-install.pip-install`, `marshal-local-recipes-seed-oracle.oracle` and `copilot-setup-steps` fire on pull requests (`docs/governance/ci-surfaces.yaml`) but no `pr-preflight-lanes` lane runs their steps and no row names a `local_twin`; Story 153.2's twin-coverage meta-test judges only rows with a twin, so it cannot see them (the review's finding 7).
+  location: docs/governance/ci-surfaces.yaml
+  origin: steward Story 153.2's independent review, 2026-11-29 (branch `preflight-platform-lane-2026-11-29`)
+  fix: give each job a local twin or a lane, or have the operator rule it onto the not-covered list (CAP-159 says that list does not grow, so a ruling is needed); then widen the meta-test to every pull-request job.
+  owner: steward
+  severity: low
+  promoted: 2026-11-29 - steward Story 153.2's independent review
+  reason: named blocker: growing the not-covered list is a CAP-159 change the operator rules on.
+  status: open
+
+### DW-steward-153-2-2: The Platform CI twin lane has no preflight budget row and ignores the preflight's xdist share
+
+- source_spec: `planning-artifacts/specs/spec-153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane.md`
+  summary: The Platform CI twin lane has no preflight budget row and ignores the preflight's xdist share.
+  evidence: `preflight-budgets.toml` has no row for `platform-ci-local-test`, so it inherits the 90 s default, and its one journaled run took 148 s; `scripts/platform-ci-local.sh` runs the platform suite with `-n 4` whatever share the preflight gives the lane. Platform CI's paths include `pyforge-steward/**`, `pyforge-core/**` and `django-*/**`, so a full-scope branch on those stations now spends about 150 s on the twin (the review's findings 6 and 9).
+  location: scripts/platform-ci-local.sh
+  origin: steward Story 153.2's independent review, 2026-11-29 (branch `preflight-platform-lane-2026-11-29`)
+  fix: add the twin's budget row (a governance file the operator signs) and pass the preflight's worker share to the twin's pytest.
+  owner: steward
+  severity: low
+  promoted: 2026-11-29 - steward Story 153.2's independent review
+  reason: named blocker: the budget file is a governance act.
+  status: open
+
+### DW-steward-153-2-3: read_boolean's cached provider source survives a test's provider restore
+
+- source_spec: `planning-artifacts/specs/spec-153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane.md`
+  summary: read_boolean's cached provider source survives a test's provider restore.
+  evidence: under `@flag_states`, a `read_boolean` call installs a flagd FILE provider over the test's InMemory provider and caches `_PROVIDER_SOURCE` in `pyforge.core.flags`; the testing kit's teardown restores the prior provider but not that cache, so a later `read_boolean` in the same process trusts the cache and reads the NoOp provider (False). Story 153.2 found it as an order-dependent failure of `test_preflight_scope.py::test_the_shipped_flag_reads_from_the_tree[dev-touched]` and stopped the two leaking tests from reading a flag, with `tests/meta/test_flag_provider_leak_order.py` as the order guard; the cache itself is unchanged.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/flags.py
+  origin: steward Story 153.2's independent review, 2026-11-29 (branch `preflight-platform-lane-2026-11-29`)
+  fix: invalidate `_PROVIDER_SOURCE` whenever the installed provider is not the one it describes (or have the testing kit's restore reset it), with a core test that restores a provider and reads again.
+  owner: core (spec-pyforge-core)
+  severity: low
+  promoted: 2026-11-29 - steward Story 153.2's independent review
+  reason: named blocker: a change to pyforge-core's flag reader is outside Epic 153's surface and needs its own Story under spec-pyforge-core.
+  status: open

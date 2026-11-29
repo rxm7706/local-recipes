@@ -8,6 +8,7 @@ import urllib.request
 from pathlib import Path
 from typing import Any
 from urllib.parse import urlparse
+from urllib.request import url2pathname
 
 import jwt
 from jwt.algorithms import RSAAlgorithm
@@ -111,7 +112,9 @@ class JWKSKeySet:
         parsed = urlparse(self._jwks_url)
         if parsed.scheme == "file":
             try:
-                raw = Path(parsed.path).read_text(encoding="utf-8")
+                # A file URL's path is percent-encoded (``Path.as_uri()`` writes ``@`` as ``%40``, a space as
+                # ``%20``): read the decoded path.
+                raw = Path(url2pathname(parsed.path)).read_text(encoding="utf-8")
             except OSError as exc:
                 msg = "JWKS fetch failed"
                 raise AssertionRefusedError(msg) from exc
