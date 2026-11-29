@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import stat
 import threading
 import time
 from pathlib import Path
@@ -422,6 +423,7 @@ def test_write_redacted_atomic_writes_the_payloads_text(fs, tmp_path):
     target = tmp_path / "gate-record.json"
     fs.write_redacted_atomic(target, Redacted(text='{"a": 1}'))
     assert target.read_text(encoding="utf-8") == '{"a": 1}'
+    assert stat.S_IMODE(target.stat().st_mode) == 0o600
 
 
 def test_write_redacted_atomic_creates_parent_dirs(fs, tmp_path):

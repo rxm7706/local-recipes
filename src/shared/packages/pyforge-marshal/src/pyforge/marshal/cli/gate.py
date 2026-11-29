@@ -216,6 +216,7 @@ from .config import (
     _read_project_policy,
     _suppress_downstream_pipe_close,
     conventional_project_policy_path,
+    read_repo_policy_defaults,
     repo_root,
 )
 from .init import _home_path
@@ -881,7 +882,15 @@ def evaluate_gate(
         except PolicyIOError as exc:
             io_findings.append(exc.finding)
 
-    effective, policy_findings = policy.compose(project_slug=project_slug, project=project_data, flags={})
+    repo_defaults, repo_defaults_finding = read_repo_policy_defaults()
+    if repo_defaults_finding is not None:
+        io_findings.append(repo_defaults_finding)
+    effective, policy_findings = policy.compose(
+        project_slug=project_slug,
+        repo_defaults=repo_defaults,
+        project=project_data,
+        flags={},
+    )
     # io_findings FIRST: mirrors cli/config.py::run_config's own ordering --
     # an unreadable conventional policy file is the root CAUSE of every
     # "layer=default" symptom compose() then reports, so the operator

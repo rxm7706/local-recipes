@@ -263,6 +263,11 @@ def test_run_never_interprets_shell_metacharacters(process, tmp_path):
 # --- is_alive: never raises, existence-only ------------------------------------
 
 
+def test_is_alive_false_for_a_non_positive_pid(process):
+    assert process.is_alive(0) is False
+    assert process.is_alive(-1) is False
+
+
 def test_is_alive_true_for_this_process_itself(process):
     assert process.is_alive(os.getpid()) is True
 

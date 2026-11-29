@@ -663,7 +663,14 @@ def run_land(
 
     try:
         base_subjects = vcs.commit_subjects(git_repo_root, base_ref)
-    except VcsCommandError:
+    except VcsCommandError as exc:
+        findings.append(
+            Finding(
+                code=_MRS_LAND_003,
+                severity=Severity.WARN,
+                message=f"could not read commit subjects on {base_ref}: {exc}",
+            )
+        )
         base_subjects = ()
     already_landed_keys = promotion.merged_story_keys(base_subjects, template, slug)
 

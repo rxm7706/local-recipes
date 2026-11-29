@@ -91,3 +91,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
+- 2026-11-29: DW-5-8-2's pid guard landed; start-time corroboration on the status path stays open. The rest of the 118 stay open.

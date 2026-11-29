@@ -1439,7 +1439,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-2-8-a-low-risk-storys-review-runs-lighter-never-absent-2.md`
   summary: `_bmad-output/planning-artifacts/epics.md`'s "Story 2.8: A low-risk story's review runs lighter, never absent" section has no `**Surface:**` line, even though every sibling Epic-2 story (2.1-2.7) carries one and the governing `SPEC.md` (`_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-risk-tiered-review-depth/SPEC.md`) already unambiguously scopes `surface: [core/gate.py]`. That line is the one signal that would let a reader tell "CLI/envelope wiring is a deliberate follow-on story" from "wiring was simply forgotten" without cross-referencing the SPEC by hand. Pre-existing in `epics.md`, outside this story's own Code Map (`core/gate.py`, its two test files, `deferred-work.md`) -- not fixed here.
   evidence: Surfaced by the Blind Hunter adversarial review pass over this story's diff (independent, no shared context with the Edge Case Hunter). Confirmed live: `grep -n "Surface:" _bmad-output/planning-artifacts/epics.md` shows a `**Surface:**` line for Stories 2.1 through 2.7's sections but none for Story 2.8's own section between its "Why now" paragraph and its Acceptance Criteria.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: Story 2.8 names its surface. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md:604-651 Story 2.8's section ('A low-risk story's review runs lighter, never absent') goes from 'Why now' straight to 'Acceptance Criteria' with no **Surface:** line anywhere in between, unlike its siblings. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-2-8` there) during the pre-shutdown deferred-work audit.
@@ -2806,7 +2807,8 @@ status: open
   summary: `core/policy.compose()`'s `repo_defaults` parameter (added in Story 1.10 for the 4-layer `DEFAULT_POLICY -> repo_defaults -> project -> flags` fold) is never passed by any real CLI caller -- `cli/config.py::run_config` (pre-existing) and now `cli/gate.py::run_evaluate` (this story, mirroring the same pattern) both call `compose()` without it, so a repo-wide `_bmad-output/policy-defaults.toml` override of `verify_commands` is silently ignored.
   evidence: Found during Story 2.1's adversarial review pass. Confirmed by grep: `repo_defaults` appears only in `core/policy.py`'s signature/docstring, never as an actual call-site argument anywhere in `cli/`. Pre-existing since Story 1.10, not introduced by this story -- `cli/gate.py` reused `run_config`'s exact (already-incomplete) resolution pattern by design (Boundaries & Constraints: "reused, not reimplemented"). Wiring `repo_defaults` through is a small fix but touches `cli/config.py` too, outside this story's declared surface.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: gate evaluate reads the repo policy defaults. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — cli/gate.py:798 `policy.compose(project_slug=project_slug, project=project_data, flags={})` still omits repo_defaults=, while cli/config.py:650, cli/seed.py:247-251, and cli/dispatch.py:328 now all pass it -- confirming the fix pattern is established elsewhere but gate.py alone was not updated. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -3066,7 +3068,8 @@ status: open
   summary: The field-NAME half of `to_redacted()` reuses `core.policy.is_secret_key`, whose suffix vocabulary (Story 1.3) requires a LEADING UNDERSCORE before the suffix -- so `API_TOKEN`/`GITHUB_TOKEN` redact, but the bare field names `password`, `token`, `secret`, `apikey`, `authorization`, `credentials` and `passwd` do NOT. That vocabulary was designed for Marshal's own 9 policy FIELD names (none of which is secret-shaped today), not for arbitrary captured record content, so against a gate record that will eventually carry command `stdout` and environment fragments this half of the mechanism is close to inert; only the token-SHAPE half is doing real work there.
   evidence: Confirmed live during Story 2.6's follow-up review by executing `is_secret_key` against each name (all seven return `False`; `API_TOKEN`/`GITHUB_TOKEN` return `True`). Not fixable inside this story: the spec's Always clause MANDATES reusing Story 1.3's vocabulary ("reuses Story 1.3's existing suffix vocabulary -- no second secret-key concept") and its Never clause forbids touching `core/policy.py`, where the suffix set lives. Widening it is a genuine cross-story decision -- `is_secret_key` also drives `policy.redact()`'s policy-field DISPLAY path, so a broader vocabulary changes what `marshal config` prints, not just what a record persists.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: bare secret field names are redacted. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — core/policy.py:634 `SECRET_KEY_SUFFIXES = frozenset({"_TOKEN","_KEY","_SECRET","_PASSWORD"})`; core/policy.py:697-701 `is_secret_key` only checks `.endswith(suffix)`, so bare names `password`, `token`, `secret`, `apikey`, `authorization`, `credentials`, `passwd` all still return False. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -3108,7 +3111,8 @@ status: open
   summary: A durable gate-evidence record is written GROUP- AND WORLD-READABLE (`0o664` under a default `022` umask). `LocalFs.write_redacted_atomic` delegates to `write_text_atomic`, whose `os.open(..., os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o666)` is the general-purpose mode for ordinary files. This is the one write path in the package whose entire stated premise is that its content may carry redaction residue -- a partially-matched credential, an over-redacted command string, captured `stdout` from a verify command -- so any local account on the host can read every gate record Marshal ever writes. Reusing the primitive unchanged is exactly what the spec asked for ("no new write mechanics, only a type boundary"), which is why the permission question was never asked; the fix is a `mode=` parameter on `write_text_atomic` (or a `0o600` override in `write_redacted_atomic`), plus a decision about whether `FsPort`'s other callers want the same.
   evidence: Confirmed live during Story 2.6's third review pass (Blind Hunter): `LocalFs().write_redacted_atomic(tmp/"r.json", to_redacted({...}))` produces a file at mode `0o664`, world-readable. PRE-EXISTING in `write_text_atomic` (Story 1.4, unchanged by this story) and out of this story's surface, whose Always clause specifies `write_redacted_atomic` "implements it by delegating to the existing `self.write_text_atomic(path, payload.text)` -- no new write mechanics, only a type boundary". Note the mode question only becomes urgent once `cli/gate.py` wiring lands (itself deferred above) and real records start hitting disk; until then no record is written end-to-end at all.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a redacted atomic write is mode 0600. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — adapters/fs_local.py:256-286 `write_redacted_atomic` delegates to `write_text_atomic` (:131-140) which calls `atomic_write_text(path, content)` with no `mode=`. pyforge-core's atomic_write.py:88-139 `atomic_write`/`atomic_write_bytes`/`atomic_write_text` now all accept `mode: int | None = None`. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4782,7 +4786,8 @@ status: open
   summary: `cli/land.py::run_land` silently substitutes `()` if `vcs.commit_subjects(git_repo_root, base)` raises when computing `already_landed_keys`, with no finding recorded -- a genuine local-repo read failure (as opposed to "nothing has landed yet") is indistinguishable, and `already_landed_keys` degrading to empty routes the run down the fresh-PR-write path even if the wave may already be fully merged.
   evidence: Adversarial review pass on Story 4.8 (Blind Hunter, finding #4; independently also raised by Edge Case Hunter, finding #7). This pattern is inherited verbatim from `cli/deploy.py::run_batch_pr`'s own pre-existing, already-shipped equivalent (Story 4.4) -- not introduced by this story. `land.py`'s downstream consequence is more consequential than `batch-pr`'s (an eventual real `merge_pr` attempt rather than just PR metadata), but the failure mode remains a SAFE one: `find_open_pr`/`create_pr`/`update_pr` and the required-check gate all still run normally afterward, and `merge_pr`'s own `--match-head-commit` guard (this story's own P2 fix) would still refuse a stale/incorrect merge attempt rather than silently succeed. Not fixed in this pass: a real fix (a registered WARN finding on this specific read failure, mirroring `run_refresh_feed`'s own REQUIRED-vs-best-effort git-read split) is a small, low-risk follow-up shared with `batch-pr`'s identical gap -- better fixed once, in both call sites together, than divergently here.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a failed commit-subject read is an MRS-LAND-003 warning. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `cli/land.py:540-543`: `try: base_subjects = vcs.commit_subjects(git_repo_root, base_ref) except VcsCommandError: base_subjects = ()` still has no accompanying finding, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -7839,7 +7844,8 @@ status: open
   origin: spec-deferred a30f1d3dbea4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the board comment names scripts/fleet_scan.py. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py -- the gather_chain_layers_audit comment block still says '...seeded from docs/dashboard/generate.py's FLEET_STAGES / scan_fleet / _chain_audit_verdict...', and `_load_dashboard_generate`'s own docstring/comment says 'imports docs/dashboard/generate.py, which is gone' while the actual load call targets `target/scripts/fleet_scan.py`. (2026-09-30 deferral burn-down triage)
 
 ### DW-marshal-75-1-5: `scan_dreams()` does not strip an inline YAML comment from a Dream's frontmatter values, so a `status:` line with a trailing `# …` is read with the comment attached.

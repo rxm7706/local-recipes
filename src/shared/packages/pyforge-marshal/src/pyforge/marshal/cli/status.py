@@ -660,7 +660,7 @@ def _gather_run_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> _RunJou
             if entry.run_id != run_id or entry.phase is not Phase.OUTCOME:
                 continue
             candidate = entry.payload.get("pid")
-            if not (isinstance(candidate, int) and not isinstance(candidate, bool)):
+            if not (isinstance(candidate, int) and not isinstance(candidate, bool) and candidate > 0):
                 continue
             if launch_pid_ts is None or entry.ts > launch_pid_ts:
                 launch_pid = candidate
@@ -684,7 +684,7 @@ def _gather_run_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> _RunJou
             if entry.run_id != run_id:
                 continue
             candidate = entry.payload.get("pid")
-            if not (isinstance(candidate, int) and not isinstance(candidate, bool)):
+            if not (isinstance(candidate, int) and not isinstance(candidate, bool) and candidate > 0):
                 continue
             if supervisor_pid_ts is None or entry.ts > supervisor_pid_ts:
                 supervisor_pid = candidate

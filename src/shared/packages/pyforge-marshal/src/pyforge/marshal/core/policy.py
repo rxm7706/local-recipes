@@ -739,6 +739,9 @@ DEFAULT_POLICY: Mapping[str, object] = {
 # tests/unit/test_policy.py, mirroring findings.py/verdict.py's own
 # "empty/unused registry, mechanism proven synthetically" precedent.
 SECRET_KEY_SUFFIXES: frozenset[str] = frozenset({"_TOKEN", "_KEY", "_SECRET", "_PASSWORD"})
+_SECRET_BARE_NAMES: frozenset[str] = frozenset(
+    {"PASSWORD", "TOKEN", "SECRET", "APIKEY", "AUTHORIZATION", "CREDENTIALS", "PASSWD"}
+)
 REDACTED_SENTINEL = "***REDACTED***"
 
 
@@ -815,7 +818,7 @@ def is_secret_key(field_name: str) -> bool:
     """``True`` if ``field_name`` ends, case-insensitively, with one of
     ``SECRET_KEY_SUFFIXES``."""
     upper = field_name.upper()
-    return any(upper.endswith(suffix) for suffix in SECRET_KEY_SUFFIXES)
+    return upper in _SECRET_BARE_NAMES or any(upper.endswith(suffix) for suffix in SECRET_KEY_SUFFIXES)
 
 
 def redact(field_name: str, value: object) -> object:

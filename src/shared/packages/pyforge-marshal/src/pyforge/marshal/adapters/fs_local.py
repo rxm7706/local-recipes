@@ -308,7 +308,10 @@ class LocalFs:
             raise TypeError(f"payload must be a Redacted instance, got {type(payload).__name__}")
         if not path.name:
             raise FsError(f"cannot write {path}: path has no file name")
-        self.write_text_atomic(path, payload.text)
+        try:
+            atomic_write_text(path, payload.text, mode=0o600)
+        except OSError as exc:
+            raise FsError(f"cannot write {path}: {exc}") from exc
 
     def append_line(self, path: Path, line: str, *, fsync: bool) -> None:
         """AD-30's one serialized append protocol (Story 3.1): a single

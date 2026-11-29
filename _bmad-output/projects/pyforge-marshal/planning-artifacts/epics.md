@@ -612,6 +612,7 @@ So that an unattended run stops paying full review price for a change that is ob
 mechanical.
 
 **Type:** feature • **Effort:** M • **Deps:** S-2.4 • **FR/AD:** FR-185
+**Surface:** `core/gate.py`
 
 **Why now.** `gate_mode = "none"`'s own comment (cloned into all 9 loop homes) already draws
 the line — human approval is skippable, the independent reviewer is not — but `max_dev_

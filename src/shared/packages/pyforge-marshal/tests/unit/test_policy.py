@@ -262,6 +262,8 @@ def test_secret_redaction_via_synthetic_field_name():
     assert is_secret_key("api_key")
     assert is_secret_key("db_secret")
     assert is_secret_key("admin_password")
+    assert is_secret_key("password")
+    assert is_secret_key("token")
     assert not is_secret_key("gate_mode")
     assert redact("GITHUB_TOKEN", "super-secret-value") == REDACTED_SENTINEL
     assert redact("gate_mode", "none") == "none"
