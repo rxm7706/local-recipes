@@ -960,6 +960,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-CHECK-002": Verdict.ERROR,
     "MRS-CHECK-003": Verdict.ERROR,
     "MRS-CHECK-004": Verdict.UNEVALUABLE,
+    "MRS-CHECK-005": Verdict.WARN,
     "MRS-SPIN-013": Verdict.WARN,
     "MRS-SPIN-014": Verdict.UNEVALUABLE,
     "MRS-SPIN-015": Verdict.WARN,

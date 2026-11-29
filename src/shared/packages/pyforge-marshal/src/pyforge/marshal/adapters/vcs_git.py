@@ -1220,6 +1220,7 @@ class GitVcs:
         ]
         commit_result = _run(commit_args)
         if commit_result.returncode != 0:
+            _run(["git", "-C", str(repo_root), "reset", "-q", "--", *(str(path) for path in paths)])
             raise VcsCommandError(
                 f"git commit -- {' '.join(str(p) for p in paths)} failed: {commit_result.stderr.strip()}"
             )

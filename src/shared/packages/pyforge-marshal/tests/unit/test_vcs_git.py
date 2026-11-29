@@ -3173,3 +3173,21 @@ def test_the_worktree_checkpoint_call_site_commits_the_redacted_form_of_its_stor
     stored = _stored_message(repo, result.head_sha)
     assert _REDACTED in stored
     assert _SECRET not in stored
+
+
+def test_a_failed_commit_unstages_the_paths(tmp_path: Path) -> None:
+    repo = _init_repo(tmp_path)
+    hook = repo / ".git" / "hooks" / "pre-commit"
+    hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    hook.chmod(0o755)
+    note = repo / "note.txt"
+    note.write_text("x\n", encoding="utf-8")
+    with pytest.raises(VcsCommandError, match="git commit"):
+        GitVcs().commit_paths(repo, (note,), to_redacted_text("note"))
+    staged = subprocess.run(
+        ["git", "-C", str(repo), "diff", "--cached", "--name-only"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert "note.txt" not in staged.stdout

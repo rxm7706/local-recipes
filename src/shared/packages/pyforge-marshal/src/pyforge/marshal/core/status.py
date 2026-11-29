@@ -1825,6 +1825,7 @@ class RunDetailFacts:
     # no snapshot), NEVER a fabricated `{}`-clean; `{}` = a readable state
     # that refused nothing.
     sweeps_refused: Mapping[str, str] | None = None
+    project_missing: bool = False
 
 
 def build_run_detail(facts: RunDetailFacts) -> tuple[dict[str, object], Finding | None]:
@@ -1852,13 +1853,20 @@ def build_run_detail(facts: RunDetailFacts) -> tuple[dict[str, object], Finding 
             "deferred": [],
             "open_intents": [],
         }
+        if facts.project_missing:
+            message = (
+                f"project {facts.project!r}: no project directory found for "
+                f"run id {facts.run_id!r} -- reported, never fabricated"
+            )
+        else:
+            message = (
+                f"project {facts.project!r}: no run directory found for "
+                f"run id {facts.run_id!r} -- reported, never fabricated"
+            )
         finding = Finding(
             code=_RUN_NOT_FOUND_CODE,
             severity=Severity.WARN,
-            message=(
-                f"project {facts.project!r}: no run directory found for "
-                f"run id {facts.run_id!r} -- reported, never fabricated"
-            ),
+            message=message,
             path=facts.run_id,
         )
         return row, finding

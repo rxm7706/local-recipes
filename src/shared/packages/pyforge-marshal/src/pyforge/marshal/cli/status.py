@@ -2494,9 +2494,15 @@ def _run_detail(
         )
 
     run_dir = git_repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs" / run_id
+    project_dir = run_dir.parents[2]
     if not fs.is_dir(run_dir):
         row, not_found_finding = status_core.build_run_detail(
-            status_core.RunDetailFacts(project=slug, run_id=run_id, found=False)
+            status_core.RunDetailFacts(
+                project=slug,
+                run_id=run_id,
+                found=False,
+                project_missing=not fs.is_dir(project_dir),
+            )
         )
         if not_found_finding is not None:
             findings.append(not_found_finding)

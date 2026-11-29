@@ -1676,7 +1676,8 @@ resolution: 2026-11-29 — fixed: Story 2.8 names its surface. (deferral burn-do
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger.md`
   summary: `VcsPort.commit_paths` (`adapters/vcs_git.py`) stages each path with a separate `git add -- <path>` call and only THEN runs `git commit`; if the `git add` succeeds but the subsequent `git commit` fails (a plausible hook/signing rejection, not just a git-invocation crash), the path is left staged in git's index. `run_reconcile_completions`'s review-fix rollback (`fs.write_text_atomic(ledger_path, ledger_text)` on a `commit_paths` failure) restores the WORKING TREE to its pre-advance content so a later run can retry cleanly, but does not unstage the already-added index entry -- `git status`/`git diff --cached` would show the ledger as staged with the (reverted) advanced content until a later successful `commit_paths` call to the same path overwrites the stale index entry via its own `git add`, or a human runs `git reset`.
   evidence: Surfaced by the Blind Hunter adversarial review pass over this story's diff. Confirmed via direct code reading of `adapters/vcs_git.py::commit_paths` (per-path `git add --` loop, then a single `git commit -- <paths>`) and of `run_reconcile_completions`'s own rollback, which only calls `fs.write_text_atomic`, never a VCS-level unstage. Self-healing on the very next successful `commit_paths` call to the same ledger path (which re-stages the then-current, correct content), so this is a narrow, transient git-hygiene gap rather than a data-loss or false-report risk. Not fixed here: closing it cleanly needs a new `VcsPort` method (e.g. an explicit unstage/reset-path primitive) that does not exist on the port today -- extending the port's interface (plus every adapter and fake implementing it) is a larger, cross-cutting change outside this story's own bounded patch-pass scope.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a failed commit unstages the paths it added. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — adapters/vcs_git.py:826-843 commit_paths stages each path with a separate `git add -- <path>` call, THEN commits; ports/vcs.py has no unstage/reset primitive (grep for 'unstage'/'reset_paths' is empty). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-5-9-4` there) during the pre-shutdown deferred-work audit.
@@ -4900,7 +4901,8 @@ resolution: 2026-11-29 — fixed: an unknown home is prefixed [UNKNOWN]. (deferr
   summary: `--run <run_id>`'s "not found" report (`MRS-STATUS-004`) does not distinguish a nonexistent `--project` slug from a nonexistent run id under a real project -- both fail the same `fs.is_dir(run_dir)` check identically and produce the same generic message, so an operator debugging "why is this empty" cannot tell which flag was wrong.
   evidence: Adversarial review pass on Story 5.2 (Edge Case Hunter, finding #2). Not a crash risk -- both failure modes are deliberately collapsed into one signal, matching this command's own "clean, reportable absence, never a crash" convention. Not fixed in this pass: distinguishing them would need a separate `fs.is_dir(project_dir)` check and a second code, judged non-essential relative to this review pass's own safety-critical findings (the double-fold and the false-absence bug).
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a missing project directory is named apart from a missing run. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `cli/status.py:2150`: `if not fs.is_dir(run_dir):` is still the single check for both `--project` and `--run` correctness, folded into one generic 'not found' report, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4953,7 +4955,8 @@ resolution: 2026-11-29 — fixed: an unknown home is prefixed [UNKNOWN]. (deferr
   summary: `cli/check.py::_CHECK_TIMEOUT_S = 900.0`'s own comment claims it is sized "strictly larger" than any legitimate `--scope all` detector sweep, but the real, currently-registered detector count (11) run sequentially at `scripts/detectors.py`'s own 300s-per-detector default gives a theoretical worst case of 3300s -- over 3x this ceiling. A pathological "several detectors are slow/hung" run would time out and report a generic MRS-CHECK-001 rather than naming which detector actually hung.
   evidence: Adversarial review pass on Story 5.6 (Blind Hunter, finding). Not a crash risk -- the timeout still correctly surfaces as a registered WARN, never silently clean. Not fixed in this pass: the right fix (either raising the ceiling to comfortably exceed n_detectors x 300s, or passing a smaller `--timeout` down explicitly) depends on the real registry's own growth trajectory, better decided with more operational data than this story alone has.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the detector timeout and job count are passed explicitly. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `cli/check.py:80`: `_CHECK_TIMEOUT_S = 900.0` is unchanged. `pixi run --frozen -e pyforge-guild python scripts/detectors.py --list` now shows 57 registered detectors on current main (2026-09-30) -- up from the 42 noted on 2026-09-29 and the original 11 this constant's own comment was sized against. At the script's own 300s-per-detector default, a sequential `--scope all` worst case is now ~17,100s, nearly 5x the timeout it's supposed to be strictly larger than. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -9369,7 +9372,8 @@ resolution: 2026-11-29 — fixed: drift-presumed tells the reader to name the pa
   origin: spec-deferred — recorded by hand in the cutover-readiness PR (2026-11-10)
   severity: low
   promoted: 2026-11-13 — written by hand at the cutover-readiness close (marshal Story 116.5, branch cutover-readiness-2026-11-10)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: an unmeasured detector is its own warning. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-117-2-1: Atlas and warden still hold the repository slug as a literal.
 

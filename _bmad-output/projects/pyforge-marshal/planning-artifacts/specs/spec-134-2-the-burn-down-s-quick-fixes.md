@@ -103,3 +103,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: a repeated JSON key quarantines, an unknown home is prefixed [UNKNOWN], and the text gate report lists the spec binding. The rest stay open.
 - 2026-11-29: a non-canonical journal story quarantines, and the max_parallel citation says bmad_loop through 0.12. The rest stay open.
 - 2026-11-29: Infinity and NaN are refused on the journal read and write paths. The rest stay open.
+- 2026-11-29: a missing project directory is named, an unmeasured detector has its own warning, the detector arguments are explicit, and a failed commit unstages its paths. The rest stay open.

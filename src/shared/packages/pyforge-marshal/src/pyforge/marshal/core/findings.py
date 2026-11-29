@@ -1599,6 +1599,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-CHECK-002",
         "MRS-CHECK-003",
         "MRS-CHECK-004",
+        "MRS-CHECK-005",
         "MRS-SPIN-013",
         "MRS-SPIN-014",
         "MRS-SPIN-015",

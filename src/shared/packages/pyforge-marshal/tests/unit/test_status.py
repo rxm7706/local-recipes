@@ -7569,3 +7569,12 @@ def test_unknown_state_carries_the_unknown_prefix():
         (),
     )
     assert "[UNKNOWN]" in text
+
+
+def test_a_missing_project_directory_is_named():
+    _row, finding = status.build_run_detail(
+        status.RunDetailFacts(project="acme", run_id="run-1", found=False, project_missing=True)
+    )
+    assert finding is not None
+    assert finding.code == "MRS-STATUS-004"
+    assert "no project directory" in finding.message

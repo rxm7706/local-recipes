@@ -28,15 +28,17 @@ class _FakeProcess:
         *,
         run_result: ProcessResult | None = None,
         run_raises: bool = False,
+        run_error: str = "cannot launch the detector registry",
     ) -> None:
         self.run_calls: list[tuple[tuple[str, ...], object, float | None]] = []
         self.run_result = run_result
         self.run_raises = run_raises
+        self.run_error = run_error
 
     def run(self, argv, *, cwd, timeout_s=None):
         self.run_calls.append((tuple(argv), cwd, timeout_s))
         if self.run_raises:
-            raise ProcessError("cannot launch the detector registry")
+            raise ProcessError(self.run_error)
         if self.run_result is not None:
             return self.run_result
         return ProcessResult(
@@ -122,6 +124,27 @@ def test_a_detector_reporting_unknown_registers_mrs_check_004_unevaluable(capsys
     assert [f["code"] for f in payload["findings"]] == ["MRS-CHECK-004"]
 
 
+def test_an_unmeasured_detector_is_its_own_warning(capsys):
+    process = _FakeProcess(
+        run_result=ProcessResult(
+            returncode=0,
+            stdout=json.dumps({"registry": [], "results": [_detector("live_check", "unmeasured")]}),
+            stderr="",
+        )
+    )
+    check_cli.run_check(_args(), process=process)
+    payload = _payload(capsys)
+    assert [f["code"] for f in payload["findings"]] == ["MRS-CHECK-005"]
+    assert payload["findings"][0]["severity"] == "warn"
+
+
+def test_a_timed_out_registry_names_the_ceiling(capsys):
+    process = _FakeProcess(run_raises=True, run_error="command timed out after 900.0s")
+    check_cli.run_check(_args(), process=process)
+    payload = _payload(capsys)
+    assert "hung detector is not named" in payload["findings"][0]["message"]
+
+
 def test_a_registry_gap_registers_mrs_check_003(capsys):
     process = _FakeProcess(
         run_result=ProcessResult(
@@ -150,6 +173,8 @@ def test_scope_flag_passes_through_1_to_1_to_the_underlying_script(capsys):
     argv, _cwd, _timeout = process.run_calls[0]
     assert "--scope" in argv
     assert argv[argv.index("--scope") + 1] == "runtime"
+    assert argv[argv.index("--timeout") + 1] == "300"
+    assert argv[argv.index("--jobs") + 1] == "1"
 
 
 def test_subprocess_launch_failure_registers_mrs_check_001_warn_never_fabricated_clean(
@@ -283,7 +308,7 @@ def test_context_slug_is_the_primary_source_when_supplied(capsys):
 def test_registered_codes_are_all_registered():
     from pyforge.marshal.core.findings import REGISTERED_CODES
 
-    for code in ("MRS-CHECK-001", "MRS-CHECK-002", "MRS-CHECK-003", "MRS-CHECK-004"):
+    for code in ("MRS-CHECK-001", "MRS-CHECK-002", "MRS-CHECK-003", "MRS-CHECK-004", "MRS-CHECK-005"):
         assert code in REGISTERED_CODES
 
 

@@ -67,22 +67,18 @@ from .config import _suppress_downstream_pipe_close, repo_root
 # copy of its own discovery/scope-classification logic (AD-50).
 _DETECTORS_SCRIPT_RELPATH = ("scripts", "detectors.py")
 
-# A generous but bounded ceiling for the ONE subprocess call this command
-# makes per invocation -- `scripts/detectors.py` itself bounds each
-# INDIVIDUAL detector to 300s (its own `--timeout` default) and, with
-# `--scope all`, can run several sequentially; this must be strictly
-# larger than that per-detector ceiling or a legitimate multi-detector run
-# would be killed here first. Mirrors `cli/status.py::
-# _UNPUSHED_WORK_TIMEOUT_S`'s identical "bounded, never unbounded"
-# rationale for its own single `ProcessPort.run` call, at a larger value
-# for the same reason (this call can run many detectors, that one runs
-# exactly one script).
+# The registry is one process. Its own default is 300s per detector and one
+# job, so a full sequential registry can outlast this 900s ceiling. The
+# arguments below are passed explicitly so that relationship stays visible.
 _CHECK_TIMEOUT_S = 900.0
+_DETECTOR_TIMEOUT_S = "300"
+_DETECTOR_JOBS = "1"
 
 _MRS_CHECK_001 = "MRS-CHECK-001"
 _MRS_CHECK_002 = "MRS-CHECK-002"
 _MRS_CHECK_003 = "MRS-CHECK-003"
 _MRS_CHECK_004 = "MRS-CHECK-004"
+_MRS_CHECK_005 = "MRS-CHECK-005"
 
 
 def add_check_subparser(subparsers: argparse._SubParsersAction) -> None:
@@ -222,12 +218,25 @@ def run_check(
         result = process.run(
             # sys.executable, never a bare "python3" -- Story 5.5's own
             # review finding, see this module's own docstring.
-            [sys.executable, str(script_path), "--json", "--scope", scope],
+            [
+                sys.executable,
+                str(script_path),
+                "--json",
+                "--scope",
+                scope,
+                "--timeout",
+                _DETECTOR_TIMEOUT_S,
+                "--jobs",
+                _DETECTOR_JOBS,
+            ],
             cwd=root,
             timeout_s=_CHECK_TIMEOUT_S,
         )
     except ProcessError as exc:
-        findings.append(_unavailable_finding(f"the script could not be launched ({exc})"))
+        reason = str(exc)
+        if "timed out" in reason:
+            reason = f"{reason}; the hung detector is not named because the registry is one process"
+        findings.append(_unavailable_finding(f"the script could not be launched ({reason})"))
         return _emit(args, data, findings)
 
     try:
@@ -301,6 +310,14 @@ def run_check(
                     message=f"detector {name!r} could not run (unknown) -- {summary}",
                 )
             )
+        elif status == "unmeasured":
+            findings.append(
+                Finding(
+                    code=_MRS_CHECK_005,
+                    severity=Severity.WARN,
+                    message=f"detector {name!r} is unmeasured -- {summary}",
+                )
+            )
         elif status != "pass":
             # Code review (2026-08-07, Edge Case Hunter): a missing,
             # `None`, or unrecognized `status` (a typo, a future value, a
@@ -317,7 +334,7 @@ def run_check(
                     message=(
                         f"detector {name!r} reported an unrecognized status "
                         f"{status!r} -- not one of 'pass'/'FINDINGS'/"
-                        "'unknown', never silently treated as clean"
+                        "'unknown'/'unmeasured', never silently treated as clean"
                     ),
                 )
             )
