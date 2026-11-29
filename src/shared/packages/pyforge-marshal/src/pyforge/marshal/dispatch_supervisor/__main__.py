@@ -3297,6 +3297,7 @@ def run_dispatch_supervisor(
             landing_verdict=_landing_outcome_verdict(folded, run_id),
         ):
             return 0
+        return 0
 
 
 def main(argv: list[str] | None = None) -> int:

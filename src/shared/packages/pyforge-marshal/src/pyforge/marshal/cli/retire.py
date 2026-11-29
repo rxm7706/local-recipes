@@ -421,7 +421,7 @@ def run_retire(
                     slug,
                 )
 
-            worktree_path: str | None = None
+            worktree_path: Path | None = None
             try:
                 worktree_path = vcs.worktree_path_for_branch(git_repo_root, branch)
                 run_concluded = worktree_path is None
