@@ -489,8 +489,10 @@ def test_deck_exports_runner_checks_argv_exit_and_json(
 
     monkeypatch.setattr(portal_runner.shutil, "which", lambda _name: None)
 
+    seen: dict[str, list[str]] = {}
+
     def _run(cmd: list[str], **_kwargs: object) -> _Result:
-        _run.cmd = cmd
+        seen["cmd"] = cmd
         return _Result()
 
     monkeypatch.setattr(portal_runner.subprocess, "run", _run)
@@ -508,4 +510,4 @@ def test_deck_exports_runner_checks_argv_exit_and_json(
     portal_runner.deck_exports_json_runner(
         station="herald", argv=["deck", "exports", "slug"], token=unused
     )
-    assert _run.cmd == ["herald", "deck", "exports", "slug"]
+    assert seen["cmd"] == ["herald", "deck", "exports", "slug"]

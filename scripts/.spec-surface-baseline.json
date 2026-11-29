@@ -5064,7 +5064,7 @@
    "src/platform/tests/test_health_endpoint.py": "0585c84dc84e9136d0d04295b6a6223bbfa57b62",
    "src/platform/tests/test_held_run_lifecycle.py": "204785a527e6a587dc69f293368e41d1e8b0000f",
    "src/platform/tests/test_helm_gate.py": "45948763ad400eb4969cfa6a46a36c32ccb575f4",
-   "src/platform/tests/test_herald_deck_exports.py": "57ae761f3131f5da45b5f8cf9be520539046c84e",
+   "src/platform/tests/test_herald_deck_exports.py": "2112fc3c7b1d44766f2ff426a988f56597d215a4",
    "src/platform/tests/test_herald_portal_deck_viewer.py": "d427c2e121618308356b8f736c890acb7b7609b3",
    "src/platform/tests/test_herald_portal_home.py": "69e52ce73d2974bcaff004df3334e2a96e3fbbd9",
    "src/platform/tests/test_herald_portal_without_herald.py": "f82c205adcdfee33f87e4e1686a120d01627c494",
@@ -5902,7 +5902,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "29ffb369b973856080dd31ec55fb5f455fc59665"
+  "memlog": "3d44f7f4af2491d15d3db4e5d141235c561117e0"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
