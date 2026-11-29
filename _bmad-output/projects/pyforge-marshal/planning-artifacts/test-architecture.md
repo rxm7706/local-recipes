@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: ed168a0feb19b7ae
-story_count: 566
+source_fingerprint: 1c3363816f869cc0
+story_count: 567
 test_file_count: 307
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 566
-- **Epics parsed:** 129
+- **Stories parsed:** 567
+- **Epics parsed:** 130
 - **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ed168a0feb19b7ae`
+- **Source fingerprint:** `1c3363816f869cc0`
 
 ## Risk Assessment
 
@@ -150,6 +150,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 129: The untriaged audit findings are sampled, and the legacy twins reviewed (spec-pyforge-marshal CAP-302, CAP-287)
 - Epic 130: The sample's accepted marshal findings are fixed (spec-pyforge-marshal CAP-298)
 - Epic 131: Marshal's skill citations are checked at their lines (no capability text moves)
+- Epic 132: fleet_scan reads the deck family as it now is (spec-pyforge-marshal CAP-60 amended)
 
 ### Low-risk epics
 
@@ -1048,6 +1049,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 130.2 | Marshal's skill and glossary say what the challenge and the harness flag do | none observed |
 | 130.3 | The dates rule and the fold rule say what the repository holds | none observed |
 | 131.1 | Marshal's skill citations are checked at their lines | none observed |
+| 132.1 | The deck scan follows the retired decks and the Design head's retirement | none observed |
 
 ## Quality Gates
 

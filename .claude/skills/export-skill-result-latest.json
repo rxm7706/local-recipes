@@ -4,11 +4,11 @@
   "outputs": [
     {
       "type": "skill",
-      "path": ".claude/skills/pyforge-steward/0.1.4/pyforge-steward/context-snippet.md"
+      "path": ".claude/skills/pyforge-doctor/0.1.5/pyforge-doctor/context-snippet.md"
     },
     {
       "type": "skill",
-      "path": ".claude/skills/pyforge-herald/0.1.5/pyforge-herald/context-snippet.md"
+      "path": ".claude/skills/pyforge-herald/0.1.6/pyforge-herald/context-snippet.md"
     },
     {
       "type": "config",
@@ -21,17 +21,17 @@
   ],
   "summary": {
     "skills": [
-      "pyforge-steward",
+      "pyforge-doctor",
       "pyforge-herald"
     ],
-    "always_on_tokens": 1651,
+    "always_on_tokens": 1699,
     "on_trigger_tokens": {
-      "pyforge-steward": 10587,
-      "pyforge-herald": 5218
+      "pyforge-doctor": 3733,
+      "pyforge-herald": 6401
     }
   },
-  "timestamp": "2026-11-28T23:15:01Z",
-  "run_id": "FHPFey5t",
+  "timestamp": "2026-11-29T00:10:32Z",
+  "run_id": "OvFUhuqf",
   "headless_decisions": [
     {
       "gate": "load-skill.confirmation",

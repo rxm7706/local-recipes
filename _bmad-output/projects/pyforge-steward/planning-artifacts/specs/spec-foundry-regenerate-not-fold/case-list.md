@@ -71,10 +71,10 @@ every launch-slice step that has an A test.
 | k-herald-version | herald | `pyforge-herald/tests/unit/test_smoke.py::test_version_flag_exits_zero` | pass | — | — |
 | k-herald-usage-2 | herald | `…/test_smoke.py::test_bare_invocation_is_a_usage_error` | pass | — | — |
 | k-herald-deck-help | herald | `…/test_smoke.py::test_deck_help_exits_zero` | pass | — | — |
-| k-herald-conflict-3 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_every_conflict_error_to_3_and_names_it_on_stderr` | pass | — | — |
-| k-herald-transport-4 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_every_transport_error_to_4_and_names_the_concrete_subclass` | pass | — | — |
+| k-herald-deck-usage-2 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_a_deck_usage_error_to_2_and_names_it_on_stderr` | pass | — | — |
+| k-herald-no-retired-code | herald | `…/test_cli_dispatch.py::test_dispatch_never_exits_with_a_retired_conflict_or_transport_code` | pass | — | exit codes 3 and 4 retired with the Design bridge |
 | k-herald-unmapped-1 | herald | `…/test_cli_dispatch.py::test_dispatch_maps_an_unmapped_herald_error_to_1` | pass | — | — |
-| k-herald-determinism | herald | `…/test_bridge.py::test_bridge_core_never_names_a_concrete_transport_adapter` | pass | — | — |
+| k-herald-stamp-inputs | herald | `…/test_stamps.py::test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag` | pass | — | a derived file's stamp names its inputs' hashes |
 | k-launch-mint | launch | `pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py::test_epics_story_without_ledger_key_reports_fail` | pass (Launch) | — | step: mint the story |
 | k-launch-dispatch | launch | `pyforge-marshal/tests/unit/test_dispatch.py::test_run_dispatch_journals_and_returns` | pass (Launch) | — | step: dispatch |
 | k-launch-supervise | launch | `pyforge-marshal/tests/unit/test_dispatch_survival.py::test_reconcile_unsupervised_verdict_from_git_merge` | pass (Launch) | — | step: build and review (`dispatch-supervisor-attach`) |

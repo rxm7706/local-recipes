@@ -1589,6 +1589,21 @@
         "on_everywhere": "2026-11-10",
         "cleanup_by": "2027-02-08"
       }
+    },
+    "pyforge.herald.deck_refresh": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "herald",
+        "story": "67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge",
+        "created": "2026-11-28",
+        "on_everywhere": "2026-11-28",
+        "cleanup_by": "2027-02-26"
+      }
     }
   }
 }

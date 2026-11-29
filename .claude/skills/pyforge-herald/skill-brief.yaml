@@ -1,5 +1,5 @@
 name: pyforge-herald
-version: 0.1.5
+version: 0.1.6
 target_version: 0.1.0
 source_type: source
 source_repo: src/shared/packages/pyforge-herald
@@ -72,6 +72,16 @@ scope:
     deck's sources are tracked under presentations/<slug>/ and the repository is
     the only source of every deck; what the station MCP runner runs (notice get
     only) and does not run.
+    Updated 2026-11-28 as 0.1.6 (after herald Stories 67.4, 67.5 and 67.7): rebuilt
+    from the source at 7f7282a814; 13 exports moved, select_exporter takes force,
+    and skipped_targets joins the extract. Carry: the ten deck verbs (publish,
+    exports, sync-all, qa, hand-merge, record-publish, currency, pptx-spec,
+    pptx-fill, pptx-native); hand-merge and record-publish sit behind
+    pyforge.herald.deck_refresh, read and write presentations/<slug>/published.json
+    and never call claude.ai; currency wraps scripts/deck_currency.py and exits
+    with its code; sync-all derives only where an input hash moved when that flag
+    is on. currency.py, refresh.py and published.py stay outside scope.include:
+    the skill reaches them through cli.py.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

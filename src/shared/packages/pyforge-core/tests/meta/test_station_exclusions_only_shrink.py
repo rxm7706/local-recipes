@@ -113,7 +113,6 @@ _SUBPROCESS_FILES = frozenset(
         "pyforge-herald/src/pyforge/herald/pptx_native.py",
         "pyforge-herald/src/pyforge/herald/stamps.py",
         "pyforge-herald/src/pyforge/herald/sync_all.py",
-        "pyforge-herald/src/pyforge/herald/transport/agent_sdk_transport.py",
         "pyforge-herald/src/pyforge/herald/twins.py",
         "pyforge-mason/src/pyforge/mason/cfe.py",
         "pyforge-mason/src/pyforge/mason/engines/__init__.py",

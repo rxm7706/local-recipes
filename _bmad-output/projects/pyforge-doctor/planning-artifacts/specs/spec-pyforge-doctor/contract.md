@@ -371,7 +371,7 @@ The one computed environment read:
 
 Every import that leaves the package and the standard library. `pyproject.toml` declares `jsonschema`, `mcp`,
 `PyYAML` and `pyforge-core`; `pyforge-warden` is the optional `gate` extra (AD-1); `prometheus_client` and
-`django_pyforge` are undeclared and guarded. Ten `pyforge.core` modules are imported; no other station's package is,
+`django_pyforge` are undeclared and guarded. Twelve `pyforge.core` modules are imported; no other station's package is,
 except warden's engines through the one declared relay (`tests/meta/test_source_independence.py`).
 
 | Import | Kind | Imported by | For |
@@ -386,6 +386,7 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.core.roster` | required | `sources/chain.py`, `sources/one_chain.py` | `STATIONS` |
 | `pyforge.core.cutover_root` | required | `sources/capability_ledger.py`, `sources/writer_lock.py` | `root_of_record`, `LOCAL_DEV_RELATIVE`, `CutoverRootError` (spec-pyforge-core:CAP-13) |
 | `pyforge.core.flags` | required | `sources/writer_lock.py` | `OVERLAYS_FILE_NAME`, a file name; no flag is read |
+| `pyforge.core.errors` | required | `sources/deck_currency.py` | `PyforgeError`: the root of the source's `_Unavailable` (spec-pyforge-core:CAP-5, one exception root) |
 | `pyforge.core.atomic_write` | required | `actuators/flag_kill_switch.py` | `atomic_write_text`: the flag tree replaced in one step at its resolved path, its mode kept (CAP-96; spec-pyforge-core:CAP-2) |
 | `pyforge.warden.engines` | optional (`gate` extra), function-local | `sources/warden.py` | `run_doctor_checks` and its `DoctorCheck` rows; absent, one FAIL `pyforge-warden` |
 | `django_pyforge.flags` | optional, function-local | `__main__.py` | `resolve_tree_path` for `doctor flags kill-switch` without `--flags-path` |

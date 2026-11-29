@@ -841,14 +841,17 @@ sections:
       in one pass, meant for a local cron entry.'
   - type: note
     md: The `herald deck` verbs, in the parser's order. `publish` and `exports` run only with `pyforge.herald.deck_publish`
-      on, and `pptx-native` only with `pyforge.herald.deck_export_native` on; a gated verb stays in `--help`, marked
-      disabled, and exits 2.
+      on, `hand-merge` and `record-publish` only with `pyforge.herald.deck_refresh` on, and `pptx-native` only with
+      `pyforge.herald.deck_export_native` on; a gated verb stays in `--help`, marked disabled, and exits 2.
   - type: chips
     chips:
     - publish
     - exports
     - sync-all
     - qa
+    - hand-merge
+    - record-publish
+    - currency
     - pptx-spec
     - pptx-fill
     - pptx-native
@@ -858,6 +861,9 @@ sections:
       whose slides are images with no editable text. `pptx-spec` and `pptx-fill` read a template into a machine-readable
       spec and fill it through python-pptx's object model. `pptx-native` writes an editable deck through a Node
       driver.
+    - '`currency` runs the structural check, `scripts/deck_currency.py`, and exits with its code. `hand-merge` lists
+      what changed on each published artifact since the version `presentations/<slug>/published.json` records, from
+      files an operator session saved, and `record-publish` records a publish there; neither calls claude.ai.'
     - 'Exit codes: 0 on success, 1 for an unmapped error or no command, 2 for a usage error or a verb whose flag
       is off, and 130 when interrupted.'
   - type: h3

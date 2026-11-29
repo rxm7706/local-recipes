@@ -1582,6 +1582,22 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         ("docs-site/**",),
         "the docs-site checks list and read its tree from the root (herald Story 43.7 retired docsite/)",
     ),
+    "DECK_CURRENCY": (
+        (
+            "scripts/deck_currency.py",
+            "presentations/**",
+            "docs/**",
+            "docs-site/README.md",
+            "_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md",
+            "_bmad-output/projects/*/planning-artifacts/specs/*/contract.md",
+            "_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml",
+            "src/shared/packages/pyforge-*/pyproject.toml",
+            ".gitignore",
+        ),
+        "herald Stories 67.4 and 67.7 (spec-pyforge-herald:CAP-65, CAP-66): the currency check judges every deck and "
+        "herald docs page from the root it is handed -- the roster, each station's contract, console entry, Spec "
+        "markers and ledger, and git's tracked and ignored paths",
+    ),
     "MARSHAL_CODE_LINKAGE": (
         (*_PLAN, "docs/dreams/**", "src/shared/packages/pyforge-marshal/**"),
         "verify_code_linkage reads marshal's epics, spec and code",
@@ -1734,6 +1750,8 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-herald/tests/meta/test_pptx_native_live_decks.py": _H["PRESENTATIONS"],
         "src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-herald/tests/meta/test_twins_zero_origin.py": _H["PRESENTATIONS"],
+        "src/shared/packages/pyforge-herald/tests/unit/test_deck_currency_live.py": _H["DECK_CURRENCY"],
+        "src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py": _H["DECK_CURRENCY"],
         "src/shared/packages/pyforge-herald/tests/unit/test_pptx_native.py": _H["PRESENTATIONS"],
     },
     "marshal_live": {

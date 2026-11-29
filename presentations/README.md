@@ -18,14 +18,14 @@ herald Story 67.2). The deck pipeline, the fleet scan and herald's tests read
 
 **Before editing anything here, read
 [`docs/how-to/presentation-deck.md`](../docs/how-to/presentation-deck.md)
-§ *Artifact dependency tree & editing surfaces*** — it defines which file is
-each branch's head, where text vs. visual design gets edited, how edits
-propagate, and the pull-to-git discipline. Per-deck `README.md`s hold the
-Design-project sync ledgers (project IDs, etags).
+§ *Artifact dependency tree & editing surfaces*** — it defines which file is a
+source and which is derived, where each is edited, and how an edit made on a
+published Claude Artifact reaches the repository (the refresh run's hand merge).
+Per-deck `README.md`s hold the poster's ledger row.
 
-**To sync the whole family (or one deck), run `herald deck sync-all [--slug
+**To refresh the whole family (or one deck), run `herald deck sync-all [--slug
 <slug>] [--dry-run]`** (pixi: `deck-sync-all`) rather than the individual steps by
-hand — see `docs/how-to/presentation-deck.md` § *The MCP bridge*.
+hand — see `docs/how-to/presentation-deck.md` § *The refresh run*.
 
 **Infographic posters** (`project/<Name> Infographic standalone.html`) follow the standard in
 [`spec-pyforge-herald/infographic-standard.md`](../_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/infographic-standard.md)

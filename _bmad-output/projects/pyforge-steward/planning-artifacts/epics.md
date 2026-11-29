@@ -10573,13 +10573,13 @@ So that the estate takes it from the channel every other conda-forge package com
 
 ## Epic 152: The Design tier leaves the estate (spec-pyforge-steward CAP-135, amended; spec-python-foundry-cutover deck-carriage, amended)
 
-Minted 2026-11-28 from the station Dream's entry of the same date, "the Design tier leaves the estate, and decks travel as tracked sources", on the operator's rulings of 2026-11-28: "Repo-first" (the repository is the source of every deck) and "Everything in one PR". Standalone Claude Design closes on 2026-12-14, and herald's Epic 67 retires the bridge to it; the steward surfaces that read the bridge leave in the same PR. CAP-135 keeps its vocabulary clauses and loses its Design-tier drift clause, and the cutover Spec's `deck-carriage` answer now names the tracked sources under `presentations/` (two memlog decisions of the same date, each rendered into its `SPEC.md`). The PRD and the architecture spine cite none of the removed clause, so no FR and no AD moves.
+Minted 2026-11-28 from the station Dream's entry of the same date, "the Design tier leaves the estate, and decks travel as tracked sources", on the operator's rulings of 2026-11-28: "Repo-first" (the repository is the source of every deck) and "Everything in one PR". Standalone Claude Design closes on 2026-12-14, and herald's Epic 67 retires the bridge to it; the steward surfaces that read the bridge leave in the same PR. CAP-135 keeps its vocabulary clauses and loses its Design-tier drift clause, and the cutover Spec's `deck-carriage` answer now names the tracked sources under `presentations/` (two memlog decisions of the same date, each rendered into its `SPEC.md`). The PRD and the architecture spine cite none of the removed clause, so no FR and no AD moves. Story 152.3, added the same day in the PR's integration, gives the Guild environment the pinned Playwright headless shell herald's refresh run (herald Story 67.5) measures in, and drops the `mcp` dependency herald kept for the retired Design transport; it realizes CAP-5 with no text change, and `spec-pyforge-unifying-strategy`, which governs `pixi.toml`, records it as a memlog decision.
 **HARD boundaries:**
 - CAP-135's vocabulary clauses stand: the deck's teaching-only wording, the retired BMAD names and the `DW-VOCAB-2026-09-14-3` ruling are not touched. Only the `deck-drift` duty and what reads or counts it leave.
 - No other duty and no other `estate reconcile` step moves: `GATING_CHECKS` is untouched and `WARN_CHECKS` keeps `pixi-currency-staleness-check`.
 - The duty-count assertions move with the duty, from 31 to 30, in the change that removes it.
 - Story 152.2 depends on herald Story 67.3, the Epic 67 story that retires `herald deck status` with the Design bridge: the portal must not call a verb that no longer exists, and herald's own test of the portal's home moves in the same PR.
-- No `pixi add`, no `pixi update`, no `pixi.toml` change. No flag (chores).
+- No `pixi add` and no `pixi update`. Only Story 152.3 edits `pixi.toml` (and herald's package manifests), and its lock moves through `pixi lock`, never an update. No flag (chores).
 
 ### Story 152.1: The deck-drift duty retires with the Design bridge
 
@@ -10614,6 +10614,23 @@ So that the page works on a tree where that verb is gone.
 **Then** `GET /stations/herald/` answers 200 for the `pyforge:station:herald` role and 403 without it, and renders no `herald-deck-status` section
 **And** no module under `src/shared/packages/django-herald/src/` names `DECK_STATUS_ARGV`, `PORTAL_DECK_SLUG` or a `deck status` argv, and the deck-export projection's `PortalClient` call is untouched
 **And** the platform suite's herald tests pass, with `src/platform/` importing no `pyforge.*`
+**Status:** backlog
+
+### Story 152.3: The Guild environment carries the pinned Playwright headless shell herald's refresh run needs, and herald drops its unused mcp dependency
+
+As the operator running herald's refresh run on the laptop,
+I want the Guild environment to carry the headless shell `deck-trio` and `deck-export` measure in, and herald to stop declaring the MCP SDK it no longer imports,
+So that a refresh derives every deck and pptx without `derive-skipped: no chrome`, and herald's environment carries nothing of the retired Design transport.
+
+**Type:** chore • **Effort:** S • **Deps:** herald 67.3, herald 67.5 • **FR/AD:** spec-pyforge-steward CAP-5 (realized, no text change: Story 131.1's pinned browser reaches the Guild environment); spec-pyforge-herald:CAP-66 (the refresh run's pinned shell, realized); spec-pyforge-unifying-strategy governs `pixi.toml` (memlog decision 2026-11-28, no capability text moves); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `pixi.toml` (the Guild feature's `playwright-chromium-headless-shell`, herald's feature without `mcp`, the `docs-roadmap` task, the `deck-trio` and `deck-export` descriptions), `pixi.lock` (through `pixi lock`), `docs/governance/pin-policy.yaml` (the shell's cap row names `pyforge-guild`), `src/shared/packages/pyforge-herald/pixi.toml`, `src/shared/packages/pyforge-herald/pyproject.toml`, `docs/how-to/pixi-tasks.md`, `docs/reference/environments.md` and `docs/map.yaml` (generated by `estate reconcile`), `docs/dreams/pyforge-unifying-strategy.md` (the measured environment matrix), `.steward/estate-refresh/2026-10-14.json` (the reconcile journal).
+**Spec:** `planning-artifacts/specs/spec-152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency.md`
+**Given** herald's refresh run measures in the pinned `playwright-chromium-headless-shell` it reads from the Guild environment, which only the platform-ci-test, atlas and herald features carry, so `deck-trio` and `deck-export` under `-e pyforge-guild` report `derive-skipped: no chrome`; and herald's feature, package `pixi.toml` and `pyproject.toml` still declare `mcp`, the SDK of the Design transport herald Story 67.3 retired
+**When** the Guild feature gains the headless shell at the pin the other features hold, `mcp` leaves herald's feature and both of herald's package manifests, the Guild gains the `docs-roadmap` task and the `deck-trio` and `deck-export` descriptions say what the verbs do now, the lock moves through `pixi lock` only, and `estate reconcile` regenerates the derived pages
+**Then** `deck-trio <slug> --deck` and `deck-export <slug>` under `-e pyforge-guild` find the shell and print no `derive-skipped: no chrome`
+**And** `pin-policy-check` and `estate reconcile` exit 0, and no module of the pyforge-herald environment imports `mcp`
+**And** herald's and steward's package and live-tree suites pass
 **Status:** backlog
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)

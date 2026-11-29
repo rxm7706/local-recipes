@@ -146,8 +146,13 @@ export interface SiteConfig {
 }
 
 export interface Stamp {
-  tree: string;
-  etag: string;
+  /** `input` when the sidecar records its inputs' hashes; `unstamped` when there is no sidecar, or it records none. */
+  kind: 'input' | 'unstamped';
+  /**
+   * Twelve hex characters. Stamped: the recorded input's sha256, or, for several inputs, the sha256 of their sorted
+   * `<path>:<sha256>` lines. Unstamped: the file's own sha256.
+   */
+  hash: string;
 }
 
 export interface Infographic {
@@ -297,10 +302,10 @@ function isFile(file: string): boolean {
 }
 
 /**
- * An artifact's provenance stamp: the `<file>.stamp.json` sidecar's `tree` and `etag` when the derive pipeline wrote
- * one, else `unstamped` and a short content hash. Never the build's commit (Story 43.7): that stamped every family page
- * with every commit, so a rebuild of an unmoved tree from a later commit changed the Pages tree and redeployed; what
- * built the page is its built-from line.
+ * An artifact's provenance stamp (spec-pyforge-herald CAP-35 on CAP-33): the input hash its `<file>.stamp.json` sidecar
+ * records, `{inputs: {<repo path>: <sha256>}, tools, uncommitted?}`, as `pyforge.herald.stamps` writes it. A file with
+ * no sidecar, or one that records no input (the retired tree-and-etag shape among them), is `unstamped` with its own
+ * content hash. Never a commit, an etag or the build's time: a rebuild of an unmoved tree yields the same page.
  */
 export function artifactStamp(file: string): Stamp {
   const sidecar = `${file}.stamp.json`;
@@ -312,17 +317,23 @@ export function artifactStamp(file: string): Stamp {
       data = null;
     }
     if (data && typeof data === 'object' && !Array.isArray(data)) {
-      const record = data as Record<string, unknown>;
-      if (typeof record.tree === 'string') {
-        return {
-          tree: record.tree.slice(0, 12),
-          etag: typeof record.etag === 'string' ? record.etag.slice(0, 12) : 'unstamped',
-        };
+      const inputs = (data as Record<string, unknown>).inputs;
+      if (inputs && typeof inputs === 'object' && !Array.isArray(inputs)) {
+        const pairs = Object.entries(inputs as Record<string, unknown>)
+          .filter((entry): entry is [string, string] => typeof entry[1] === 'string' && entry[1].length > 0)
+          .sort(([a], [b]) => (a < b ? -1 : a > b ? 1 : 0));
+        if (pairs.length === 1) {
+          return { kind: 'input', hash: pairs[0][1].slice(0, 12) };
+        }
+        if (pairs.length > 1) {
+          const lines = pairs.map(([rel, sha]) => `${rel}:${sha}\n`).join('');
+          return { kind: 'input', hash: createHash('sha256').update(lines).digest('hex').slice(0, 12) };
+        }
       }
     }
   }
   const digest = createHash('sha256').update(fs.readFileSync(file)).digest('hex').slice(0, 12);
-  return { tree: 'unstamped', etag: digest };
+  return { kind: 'unstamped', hash: digest };
 }
 
 // ------------------------------------------------------------------ the gallery

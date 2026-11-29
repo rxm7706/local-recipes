@@ -318,10 +318,10 @@ def test_pptx_template_exporter_fills_the_template_and_stamps_the_pptx(tmp_path:
     assert stamp is not None and not stamp.legacy
     # Herald Story 67.5 (CAP-33): the stamp names the template's and the content
     # plan's hashes, never a commit.
-    assert sorted(stamp.inputs) == [
-        "presentations/pyforge-warden/project/deck.pptx",
-        "presentations/pyforge-warden/src/content_plan.json",
-    ]
+    # Built from the fixture tree, not spelled as literals: a literal naming a tracked path is a read of the live
+    # tree to steward's trigger-map derivation, and this module is the package half.
+    plan_rel = (deck_dir / "src" / "content_plan.json").relative_to(tmp_path).as_posix()
+    assert sorted(stamp.inputs) == ["presentations/pyforge-warden/project/deck.pptx", plan_rel]
 
 
 def test_pptx_template_exporter_re_fills_only_when_an_input_moved(tmp_path: Path):

@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: a47ae77407566ddb
-story_count: 570
-test_file_count: 176
+source_fingerprint: 413e67cad9af5583
+story_count: 571
+test_file_count: 175
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 570
+- **Stories parsed:** 571
 - **Epics parsed:** 152
-- **Test files inventoried:** 176 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 175 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a47ae77407566ddb`
+- **Source fingerprint:** `413e67cad9af5583`
 
 ## Risk Assessment
 
@@ -259,7 +259,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_middleware.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_navigation.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_views.py` | unit | none observed |
-| `src/shared/packages/pyforge-steward/tests/unit/test_deck_drift_duty.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_perimeter.py` | unit | none observed |
@@ -944,6 +943,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 151.1 | nic comes from conda-forge | none observed |
 | 152.1 | The deck-drift duty retires with the Design bridge | none observed |
 | 152.2 | The herald portal's home stops asking for a deck status | none observed |
+| 152.3 | The Guild environment carries the pinned Playwright headless shell herald's r... | none observed |
 
 ## Quality Gates
 

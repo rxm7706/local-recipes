@@ -2211,7 +2211,7 @@
           "build"
         ],
         "exit": 0,
-        "seconds": 0.53
+        "seconds": 0.471
       },
       {
         "label": "library-catalog-floors",
@@ -2221,7 +2221,7 @@
           "--fix-floors"
         ],
         "exit": 0,
-        "seconds": 0.288
+        "seconds": 0.304
       },
       {
         "label": "bmad-estate-catalog",
@@ -2240,7 +2240,7 @@
           "--write"
         ],
         "exit": 0,
-        "seconds": 0.819
+        "seconds": 0.881
       },
       {
         "label": "env-matrix",
@@ -2252,7 +2252,7 @@
           "docs/dreams/pyforge-unifying-strategy.md"
         ],
         "exit": 0,
-        "seconds": 5.172
+        "seconds": 5.623
       },
       {
         "label": "docs-environments",
@@ -2261,7 +2261,7 @@
           "scripts/docs_environments.py"
         ],
         "exit": 0,
-        "seconds": 0.126
+        "seconds": 0.131
       },
       {
         "label": "docs-pixi-tasks",
@@ -2270,7 +2270,7 @@
           "scripts/docs_pixi_tasks.py"
         ],
         "exit": 0,
-        "seconds": 0.126
+        "seconds": 0.145
       },
       {
         "label": "generate-bmad-suite",
@@ -2282,7 +2282,7 @@
           "--json"
         ],
         "exit": 0,
-        "seconds": 0.172,
+        "seconds": 0.19,
         "bmad_suite": {
           "version_before": "2026.10.13",
           "version": "2026.10.13",
@@ -2436,7 +2436,7 @@
           "scripts/llms_full_check.py"
         ],
         "exit": 0,
-        "seconds": 0.469,
+        "seconds": 0.504,
         "warn_only": false
       },
       {
@@ -2452,7 +2452,7 @@
           "scripts/bmad_estate_check.py"
         ],
         "exit": 0,
-        "seconds": 0.802,
+        "seconds": 0.903,
         "warn_only": false
       },
       {
@@ -2471,7 +2471,7 @@
           "docs/dreams/pyforge-unifying-strategy.md"
         ],
         "exit": 0,
-        "seconds": 2.759,
+        "seconds": 2.973,
         "warn_only": false
       },
       {
@@ -2487,7 +2487,7 @@
           "scripts/pixi_version_check.py"
         ],
         "exit": 0,
-        "seconds": 0.243,
+        "seconds": 0.282,
         "warn_only": false
       },
       {
@@ -2503,7 +2503,7 @@
           "scripts/target_version_check.py"
         ],
         "exit": 0,
-        "seconds": 0.319,
+        "seconds": 0.352,
         "warn_only": false
       },
       {
@@ -2519,7 +2519,7 @@
           "scripts/sbom_gap_derive.py"
         ],
         "exit": 0,
-        "seconds": 0.255,
+        "seconds": 0.28,
         "warn_only": false
       },
       {
@@ -2537,7 +2537,7 @@
           "platform-policy-suite"
         ],
         "exit": 0,
-        "seconds": 0.521,
+        "seconds": 8.031,
         "warn_only": false
       },
       {
@@ -2554,7 +2554,7 @@
           "--check"
         ],
         "exit": 0,
-        "seconds": 0.416,
+        "seconds": 0.457,
         "warn_only": false
       },
       {
@@ -2565,7 +2565,7 @@
           "--check"
         ],
         "exit": 0,
-        "seconds": 0.432,
+        "seconds": 0.468,
         "warn_only": false
       },
       {
@@ -2583,7 +2583,7 @@
           "pixi-currency-ledger"
         ],
         "exit": 0,
-        "seconds": 0.776,
+        "seconds": 0.859,
         "warn_only": true
       }
     ],

@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-28T17:01:02-06:00'
-      tree: 500ec4c56232c0a49d88c69d17d8663e9e0d7455-dirty
+      derived_at: '2026-11-28T17:47:46-06:00'
+      tree: 7f7282a814e6f75ec54e9f94c8b402dfc36100f8-dirty
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -269,8 +269,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-28T17:01:02-06:00'
-      tree: 500ec4c56232c0a49d88c69d17d8663e9e0d7455-dirty
+      derived_at: '2026-11-28T17:47:46-06:00'
+      tree: 7f7282a814e6f75ec54e9f94c8b402dfc36100f8-dirty
   - path: reference/github-workflows.md
     quadrant: reference
     owner: fleet
@@ -315,8 +315,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-11-28T17:02:55-06:00'
-      tree: fc2c3a45a62e564446115d796ef67f2e2c7c1c8f-dirty
+      derived_at: '2026-11-28T17:47:46-06:00'
+      tree: 7f7282a814e6f75ec54e9f94c8b402dfc36100f8-dirty
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -336,8 +336,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-11-28T16:15:12-06:00'
-      tree: 2c98ba60c14a6d8bd7e5e7490182a8e3b5d11054-dirty
+      derived_at: '2026-11-28T17:47:46-06:00'
+      tree: 7f7282a814e6f75ec54e9f94c8b402dfc36100f8-dirty
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet

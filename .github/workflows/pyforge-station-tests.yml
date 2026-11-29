@@ -332,6 +332,8 @@ jobs:
             .gitignore
             AGENTS.md
             CLAUDE.md
+            '_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md'
+            '_bmad-output/projects/*/planning-artifacts/specs/*/contract.md'
             '_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml'
             _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
             _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md
@@ -341,8 +343,11 @@ jobs:
             docs
             docs-site
             presentations
+            scripts/deck_currency.py
+            scripts/docs_roadmap.py
             src/platform
             src/shared/packages/django-herald
+            'src/shared/packages/pyforge-*/pyproject.toml'
             src/shared/packages/pyforge-steward/src
             src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py
           )

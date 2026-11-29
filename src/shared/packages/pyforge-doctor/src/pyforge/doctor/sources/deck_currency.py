@@ -34,6 +34,8 @@ import sys
 from pathlib import Path
 from typing import Any
 
+from pyforge.core.errors import PyforgeError
+
 from .. import cli_bridge
 from ..cli_bridge import CliBridgeError
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
@@ -70,7 +72,7 @@ _CHECK_DRIFT = "deck-currency-drift"
 _CHECK_UNAVAILABLE = "deck-currency-unavailable"
 
 
-class _Unavailable(Exception):
+class _Unavailable(PyforgeError, Exception):
     """The script could not give a verdict; the message is the finding's cause."""
 
     def __init__(self, cause: str, **evidence: Any) -> None:

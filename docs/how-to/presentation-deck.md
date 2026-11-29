@@ -13,6 +13,8 @@ sources:
   - src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/stamps.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/published.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_versions.py
   - presentations/pyforge-warden/package.json
@@ -201,10 +203,24 @@ one story and one pull request per run.
 
 ### 1. Merge the artifact edits by hand
 
-For each artifact `presentations/<slug>/published.json` lists, read its comments and every edit made since the
-version id recorded there. Re-apply each wanted edit by hand to the deck's source in the repository: the slide
-prototype, the poster, the executive summary or a Marp source. Nothing copies an artifact's content over a repository
-file.
+An operator session fetches each artifact `presentations/<slug>/published.json` lists into one directory, with its
+comments: the artifact's current content as `<name><source suffix>` (for example `poster.html`) and the version id it
+read as `<name>.version`. Herald then lists what changed since each recorded version:
+
+```bash
+pixi run -e pyforge-herald herald deck hand-merge <slug> --fetched <dir>          # one line per artifact, then each diff
+pixi run -e pyforge-herald herald deck hand-merge <slug> --fetched <dir> --json   # the same, as one JSON document
+```
+
+Each artifact reads `unchanged` since its recorded version, `edited`, followed by a diff from the repository source to
+the fetched copy, or `not-fetched`. Read each edit and the artifact's comments, and re-apply every wanted edit by hand
+to the deck's source in the repository: the slide prototype, the poster, the executive summary or a Marp source.
+Nothing copies an artifact's content over a repository file, and herald never calls claude.ai: the verb reads only the
+files the session saved. A deck with no published artifact prints `no published artifact recorded` and has nothing to
+merge.
+
+`hand-merge` and `record-publish` sit behind the flag `pyforge.herald.deck_refresh`, on in every environment; with the
+flag off each exits 2 and names it.
 
 ### 2. Re-derive with one command
 
@@ -216,10 +232,12 @@ pixi run -e pyforge-herald herald deck sync-all --dry-run            # the repor
 
 For each deck, `herald deck sync-all` refreshes the facts (`deck-facts <slug> --refresh`, when the deck has a
 `facts.yaml`), then re-derives the Infographic Deck (`deck-trio`, when the deck has a poster) and the exports
-(`deck-export`, or the template fill), each step only when its inputs' hash changed. It derives with the Playwright
-headless shell the pixi lock installs and the bundled fonts; a host without that shell reports
-`derive-skipped: no chrome` for the step and the run goes on. It prints one line per deck naming what it did:
-`derived`, `exported`, `overrode` (marked literals rewritten from the ledger) or `unchanged`. A deck whose step fails
+(`deck-export`, or the template fill), each step only when its inputs' hash changed; the facts step always runs and
+writes nothing when no ledger row moved. With `pyforge.herald.deck_refresh` off, every step runs as if forced. It
+derives with the Playwright headless shell the pixi lock installs into the Guild environment and the bundled fonts; a
+host without that shell reports `skipped: no chrome (<steps>)` for the deck and the run goes on. It prints one line per
+deck naming what it did: `derived`, `exported`, `overrode` (marked literals rewritten from the ledger), the skipped
+steps, or `unchanged`, and one `published:` line for each artifact the deck's `published.json` records. A deck whose step fails
 prints `failed` with the error, and the run goes on to the next deck. A second run on unchanged inputs reports every
 deck `unchanged` and writes nothing. The command has no publish leg.
 
@@ -275,8 +293,14 @@ schedule.
 
 Publishing to claude.ai is the operator's act, never a command's and never an agent's. The operator publishes each
 station deck as a Claude Slides artifact and each poster as an HTML artifact, from the sources a merged refresh run
-left. Each publish's url and version id belong in the deck's `presentations/<slug>/published.json`, where the next
-hand merge starts. When an artifact refuses a publish because it holds an edit newer than the recorded version, that
+left, then records each publish where the next hand merge starts:
+
+```bash
+pixi run -e pyforge-herald herald deck record-publish <slug> --artifact <name> --source <path> --url <url> --version <id>
+```
+
+The verb writes the artifact's name, source, url, version id and the source's sha256 into
+`presentations/<slug>/published.json`; it never calls claude.ai. When an artifact refuses a publish because it holds an edit newer than the recorded version, that
 edit was not merged: go back to step 1 of the refresh run.
 
 The dossier artifact is cut from the Pages build (`docs-site/build/site/herald/artifact/dossier.html`) and

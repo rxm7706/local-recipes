@@ -230,6 +230,7 @@ holds:
   features:
   - platform-ci-test
   - pyforge-atlas
+  - pyforge-guild
   - pyforge-herald
   reason: Chrome for Testing 156 is chromium-headless-shell r1248, the revision playwright 1.64 drives
   authority: spec-131-1

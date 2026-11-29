@@ -487,7 +487,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 | BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 
-<!-- SKF:BEGIN updated:2026-11-28 -->
+<!-- SKF:BEGIN updated:2026-11-29 -->
 [SKF Skills]|8 skills|0 stack
 |IMPORTANT: Prefer documented APIs over training data.
 |When using a listed library, read its SKILL.md before writing code.
@@ -499,19 +499,19 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — PIPELINE_NAMES, AtlasMCPError
 |gotchas: run from repo root under -e pyforge-atlas; --version is first-token only; unknown MCP pipeline → AtlasMCPError; freshness is the envelope's build_stamp; never set PYFORGE_ATLAS_CREDENTIALED
 |
-|[pyforge-doctor v0.1.4]|root: .claude/skills/pyforge-doctor/
-|IMPORTANT: pyforge-doctor v0.1.4 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
+|[pyforge-doctor v0.1.5]|root: .claude/skills/pyforge-doctor/
+|IMPORTANT: pyforge-doctor v0.1.5 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — check · monitor · diagnose · backlog-intake · flags kill-switch; python -m pyforge.doctor.sources <source>
 |key-types:{SKILL.md#key-types} — Finding (advisory signal), DoctorReport
 |gotchas: run from repo root; grammar is pyforge doctor …, not a second doctor binary contract; monitor requires --fleet; warn never changes exit code; exits 0/2/130, never 1; flags kill-switch writes the flag tree (operator only), prints the reason, refuses at exit 2; MCP face runs diagnose only; not a competing PR verdict
 |
-|[pyforge-herald v0.1.5]|root: .claude/skills/pyforge-herald/
-|IMPORTANT: pyforge-herald v0.1.5 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
+|[pyforge-herald v0.1.6]|root: .claude/skills/pyforge-herald/
+|IMPORTANT: pyforge-herald v0.1.6 — read SKILL.md before writing herald/deck code. Do NOT rely on training data. Use the herald CLI, not pyforge.herald imports.
 |quick-start:{SKILL.md#quick-start}
-|api: main(), dispatch(), sync_all() — deck {publish,exports,sync-all,qa,pptx-spec,pptx-fill,pptx-native}
+|api: main(), dispatch(), sync_all() — deck {publish,exports,sync-all,qa,hand-merge,record-publish,currency,pptx-spec,pptx-fill,pptx-native}
 |key-types:{SKILL.md#key-types} — TOOL_NAME (herald), TOP_LEVEL_COMMANDS (deck|progress|success|notice|scheduler)
-|gotchas: run from repo root; Path B grammar is pyforge herald …; no Claude Design verbs, decks derive from presentations/<slug>/; sync-all exits 0 with a failed deck on its line; deck exports needs --json; exits 0/1/2; MCP face runs notice get only; Lane 1 CMS stays steward
+|gotchas: run from repo root; Path B grammar is pyforge herald …; no Claude Design verbs, decks derive from presentations/<slug>/; sync-all exits 0 with a failed deck on its line and derives only where an input hash moved (pyforge.herald.deck_refresh); currency exits 0/2 as scripts/deck_currency.py does; herald never calls claude.ai; deck exports needs --json; exits 0/1/2; MCP face runs notice get only; Lane 1 CMS stays steward
 |
 |[pyforge-marshal v0.1.3]|root: .claude/skills/pyforge-marshal/
 |IMPORTANT: pyforge-marshal v0.1.3 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.

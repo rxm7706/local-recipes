@@ -8,7 +8,8 @@ and no ``node_modules``), so they run in every CI lane, the coverage leg too, wh
 
 * the tracked gallery's ten titles in their order, and its ten families;
 * the fixture tree's override and ``order`` sort, its published names, a deck with no poster (no family), a family
-  without an Executive Summary, the sidecar stamp and the ``unstamped`` content-hash stamp;
+  without an Executive Summary, the sidecar's input-hash stamp (one input, and several) and the ``unstamped``
+  content-hash stamp (no sidecar, or the retired tree-and-etag shape);
 * two dated exports of one kind refused, naming both files (CAP-53);
 * every tracked twin as ``populate-public`` writes it (``publishedTwin``) changed only in its font links -- the
   retired assembler's vendoring-only oracle, now over every real twin, not the fixture's five.
@@ -20,7 +21,16 @@ import hashlib
 from pathlib import Path
 
 import pytest
-from pages_astro import DOCS_SITE, REPO_ROOT, fixture_tree, font_vendoring_only, needs_node, site_yml, ts
+from pages_astro import (
+    ALPHA_PPTX_INPUTS,
+    DOCS_SITE,
+    REPO_ROOT,
+    fixture_tree,
+    font_vendoring_only,
+    needs_node,
+    site_yml,
+    ts,
+)
 
 HERALD_PAGES_TS = DOCS_SITE / "src" / "lib" / "herald-pages.ts"
 
@@ -100,15 +110,21 @@ def test_the_fixture_tree_sorts_names_stamps_and_groups_as_the_tree_says(tmp_pat
     ]
     assert [v["key"] for v in beta["views"]] == ["infographic_deck"]  # no Executive Summary
     assert beta["pptx"] == []
-    # a sidecar's tree and etag, each cut to twelve characters
-    assert alpha["views"][0]["stamp"] == {"tree": "0123456789ab", "etag": "etag-alpha-d"}
+    # a sidecar's one recorded input hash, cut to twelve characters (CAP-35 on CAP-33)
+    assert alpha["views"][0]["stamp"] == {"kind": "input", "hash": "0123456789ab"}
+    # several inputs: the sha256 of their sorted `<path>:<sha256>` lines
+    combined = "".join(f"{rel}:{sha}\n" for rel, sha in sorted(ALPHA_PPTX_INPUTS))
     assert [(d["name"], d["stamp"]) for d in alpha["pptx"]] == [
-        ("fx-alpha-deck-2026-01-01.pptx", {"tree": "fedcba987654", "etag": "etag-alpha-p"}),
+        (
+            "fx-alpha-deck-2026-01-01.pptx",
+            {"kind": "input", "hash": hashlib.sha256(combined.encode()).hexdigest()[:12]},
+        ),
     ]
-    # no sidecar: `unstamped` and the file's own content hash, never the build's commit
+    # no sidecar, or one that records no input (the retired tree-and-etag shape, alpha's Executive Summary):
+    # `unstamped` and the file's own content hash, never a commit, an etag or the build's time
     for item in (*alpha["marp"], *beta["marp"], beta["views"][0], beta["poster"], alpha["views"][1]):
         digest = hashlib.sha256((root / item["source"]).read_bytes()).hexdigest()[:12]
-        assert item["stamp"] == {"tree": "unstamped", "etag": digest}, item["source"]
+        assert item["stamp"] == {"kind": "unstamped", "hash": digest}, item["source"]
     assert [d["name"] for d in alpha["marp"]] == ["fx-alpha-narration-2026-01-02.md", "fx-alpha-deck-2026-01-01.md"]
 
 

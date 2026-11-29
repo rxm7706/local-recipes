@@ -11,11 +11,12 @@ judgement is ``tests/scripts/test_deck_currency.py``'s job.
 
 from __future__ import annotations
 
-import subprocess
 import sys
+from collections.abc import Sequence
 from pathlib import Path
 
 import pytest
+from pyforge.core.process import ProcessResult
 
 from pyforge.herald import cli, currency
 
@@ -28,19 +29,23 @@ def _checkout(tmp_path: Path) -> Path:
 
 
 class _Recorder:
+    """Stands in for ``currency.PROCESS`` (``pyforge.core.process.PosixProcess``)."""
+
     def __init__(self, returncode: int = 0) -> None:
         self.returncode = returncode
         self.calls: list[list[str]] = []
+        self.inherit_stdio: list[bool] = []
 
-    def __call__(self, command, check=False, **_kwargs):  # noqa: ANN001 - the subprocess.run shape
-        self.calls.append(list(command))
-        return subprocess.CompletedProcess(command, self.returncode)
+    def run(self, argv: Sequence[str], *, cwd: Path, inherit_stdio: bool = False, **_kwargs: object) -> ProcessResult:
+        self.calls.append(list(argv))
+        self.inherit_stdio.append(inherit_stdio)
+        return ProcessResult(returncode=self.returncode, stdout="", stderr="")
 
 
 @pytest.fixture
 def recorder(monkeypatch: pytest.MonkeyPatch) -> _Recorder:
     rec = _Recorder()
-    monkeypatch.setattr(currency.subprocess, "run", rec)
+    monkeypatch.setattr(currency, "PROCESS", rec)
     return rec
 
 
@@ -59,6 +64,8 @@ def test_root_defaults_to_the_checkout_at_or_above_the_working_directory(
     assert recorder.calls == [
         [sys.executable, str(root.resolve() / "scripts" / "deck_currency.py"), "--root", str(root.resolve())]
     ]
+    # the script's report reaches the terminal as printed: the launcher inherits stdio, captures nothing
+    assert recorder.inherit_stdio == [True]
 
 
 @pytest.mark.parametrize("spelling", [["--json"], ["-j"], ["--format", "json"]])
@@ -103,7 +110,7 @@ def test_no_script_anywhere_is_a_herald_error_naming_it(
 ) -> None:
     monkeypatch.chdir(tmp_path)
     assert cli.main(["deck", "currency", "--root", str(tmp_path / "nowhere")]) == 1
-    assert "scripts/deck_currency.py" in capsys.readouterr().err
+    assert currency.SCRIPT_REL.as_posix() in capsys.readouterr().err
     assert recorder.calls == []
 
 

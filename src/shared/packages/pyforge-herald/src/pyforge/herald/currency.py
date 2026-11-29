@@ -20,12 +20,17 @@ checkout: the tree judged is the tree the author is standing in.
 
 from __future__ import annotations
 
-import subprocess
 import sys
 from collections.abc import Sequence
 from pathlib import Path
 
+from pyforge.core.process import PosixProcess, ProcessError
+
 from . import errors
+
+#: The one process launcher (``pyforge.core.process``, the kernel's subprocess seam);
+#: a test replaces it with a recorder.
+PROCESS = PosixProcess()
 
 SCRIPT_REL = Path("scripts") / "deck_currency.py"
 """Where the check lives in a checkout of this repository."""
@@ -78,8 +83,9 @@ def run(root: Path | None, *, cwd: Path, json_output: bool = False, decks: Seque
     script, resolved_root = resolve(root, cwd=cwd)
     command = argv(script, resolved_root, json_output=json_output, decks=decks)
     try:
-        completed = subprocess.run(command, check=False)
-    except OSError as exc:
+        # inherit_stdio: the script's report reaches the terminal as it prints it, unchanged.
+        completed = PROCESS.run(command, cwd=cwd, inherit_stdio=True)
+    except ProcessError as exc:
         raise errors.HeraldError(f"cannot run the currency check: {exc}") from exc
     if completed.returncode not in PASSED_THROUGH:
         raise errors.HeraldError(
