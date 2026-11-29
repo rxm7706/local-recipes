@@ -279,8 +279,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-11-29T14:09:25-06:00'
-      tree: d38e2d086f21df779bd9101f18281194b98cebcc-dirty
+      derived_at: '2026-11-29T14:10:51-06:00'
+      tree: a3be19c825cd4f08809296ea88cbca3ac08e8ba5
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -315,8 +315,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-11-29T14:09:25-06:00'
-      tree: d38e2d086f21df779bd9101f18281194b98cebcc-dirty
+      derived_at: '2026-11-29T14:10:51-06:00'
+      tree: a3be19c825cd4f08809296ea88cbca3ac08e8ba5
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
