@@ -1144,7 +1144,12 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
     if not isinstance(document, Mapping):
         raise ValueError(f"journal line must decode to a JSON object, got {document!r}")
 
+    parsed_story = None
     story_raw = document.get("story")
+    if story_raw is not None:
+        parsed_story = normalize(story_raw)
+        if not isinstance(story_raw, str) or story_raw.strip() != str(parsed_story):
+            raise ValueError(f"journal story must be canonical {parsed_story}, got {story_raw!r}")
     intent_id_raw = document.get("intent_id")
     entry = build_entry(
         id=_parse_entry_id(document.get("id")),
@@ -1153,7 +1158,7 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
         kind=document.get("kind"),
         phase=document.get("phase"),
         payload=document.get("payload"),
-        story=normalize(story_raw) if story_raw is not None else None,
+        story=parsed_story,
         intent_id=_parse_entry_id(intent_id_raw) if intent_id_raw is not None else None,
     )
 

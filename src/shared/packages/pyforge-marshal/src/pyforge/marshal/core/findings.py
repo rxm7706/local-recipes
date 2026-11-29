@@ -1429,8 +1429,8 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 #
 # Story 3.13 (the parallel-fan-out clamp is surfaced, not silent, FR-184)
 # adds `MRS-POLICY-007`: `core/policy.py::compose` names a resolved
-# `max_parallel` value above 1 and its cause -- `bmad_loop` 0.9.0's own
-# Phase 5 parallel-fan-out scheduler is unbuilt and clamps every run to 1
+# `max_parallel` value above 1 and its cause -- `bmad_loop` through 0.12
+# still has an unbuilt Phase 5 parallel-fan-out scheduler and clamps every run to 1
 # with no diagnostic of its own (confirmed direct read of the vendored
 # package: `policy.py:448-451` states it is "not built yet";
 # `policy.py:815-817,841-842` clamp any requested value unconditionally).

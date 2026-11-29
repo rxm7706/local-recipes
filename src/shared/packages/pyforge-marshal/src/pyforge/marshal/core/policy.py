@@ -1797,7 +1797,7 @@ def _max_parallel_clamp_finding(value: int) -> Finding:
     the same "advisory, not a refusal" posture ``MRS-POLICY-005`` already
     carries. Names both the requested value and the upstream cause so an
     operator does not have to independently rediscover that ``bmad_loop``
-    0.9.0's own Phase 5 fan-out scheduler is unbuilt -- see this module's
+    through 0.12 still has an unbuilt Phase 5 fan-out scheduler -- see this module's
     own docstring for the exact vendored citations (``policy.py:448-451``
     names it "not built yet"; ``policy.py:815-817,841-842`` clamp every
     requested value to 1 with no diagnostic of their own)."""
@@ -1805,7 +1805,7 @@ def _max_parallel_clamp_finding(value: int) -> Finding:
         code="MRS-POLICY-007",
         severity=Severity.WARN,
         message=(
-            f"max_parallel={value} requested, but bmad_loop 0.9.0's own "
+            f"max_parallel={value} requested, but bmad_loop through 0.12's "
             "Phase 5 parallel-fan-out scheduler is unbuilt and clamps "
             "every run to 1 -- the request has no effect"
         ),

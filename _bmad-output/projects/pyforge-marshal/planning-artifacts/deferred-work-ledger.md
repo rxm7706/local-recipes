@@ -2656,7 +2656,8 @@ resolution: 2026-11-29 — fixed: the acceptance line names the docs/specs/ dire
   origin: spec-deferred 7c1fc647ff7e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the max_parallel citation says bmad_loop through 0.12. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/schemas/policy.json:147 and src/pyforge/marshal/core/policy.py (lines 96, 315, 514, 1391, 1584, 1592) all still say 'bmad_loop 0.9.0' / "0.9.0's own Phase 5 ... scheduler is unbuilt". core/policy.py:368/:522 confirm the repo is actually on bmad_loop 0.11.0 stock elsewhere in the same file. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -3422,7 +3423,8 @@ resolution: 2026-11-29 — fixed: a repeated JSON key quarantines the line. (def
   summary: `core.identity.normalize` silently TRUNCATES trailing text rather than rejecting it, so the fold's read side canonicalizes a corrupt or forged `"story": "3.1-totally-different-story"` into `StoryKey(3, 1)` with zero quarantine -- silent re-attribution of a journal entry to a story it does not name.
   evidence: Flagged during Story 3.2's third review pass (Blind Hunter, lower-confidence section); verified live: `normalize('3.1-totally-different-story')` returns `3.1`, and `normalize('3.1 ')` returns `3.1`. PRE-EXISTING, not caused by this story: `normalize` is `core.identity`'s AD-23-owned parser (Story 1.x) and this story is required to route through it rather than write a second parser. No real writer can trip it (`to_json_dict` renders `str(story)`), so it affects only corrupt/forged input -- but tightening `normalize` is an AD-23 identity-module decision with every existing caller in scope, not a read-side one.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a non-canonical journal story quarantines. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/identity.py:140-160 `normalize` -- docstring explicitly states it 'discards any trailing text after it' by design, covering filename slugs, branch segments and merge-subject substrings; unchanged from the cited text. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

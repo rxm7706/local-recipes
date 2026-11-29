@@ -146,7 +146,7 @@
     },
     "max_parallel": {
       "$ref": "#/$defs/policyField",
-      "description": "SEED (AD-26) -- reachable only via EffectivePolicy.seed_view(). A positive int, default 1 (Story 3.13, FR-184): bmad_loop 0.9.0's own Phase 5 parallel-fan-out scheduler is unbuilt and clamps every run to 1 regardless of what is requested -- this key lets a project's declared intent compose cleanly; a resolved value above 1 raises MRS-POLICY-007, naming the clamp and its upstream cause."
+      "description": "SEED (AD-26) -- reachable only via EffectivePolicy.seed_view(). A positive int, default 1 (Story 3.13, FR-184): bmad_loop through 0.12 still has an unbuilt Phase 5 parallel-fan-out scheduler and clamps every run to 1 regardless of what is requested -- this key lets a project's declared intent compose cleanly; a resolved value above 1 raises MRS-POLICY-007, naming the clamp and its upstream cause."
     },
     "review_on_timeout": {
       "$ref": "#/$defs/policyField",

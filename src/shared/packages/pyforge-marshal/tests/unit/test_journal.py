@@ -960,3 +960,21 @@ def test_fold_quarantines_a_duplicate_key():
     folded = fold(['{"run_id": "real", "run_id": "forged"}\n'])
     assert folded.entries == ()
     assert folded.quarantined
+
+
+def test_fold_quarantines_a_noncanonical_story():
+    entry = build_entry(
+        id=_valid_id(writer_id="cli-1", counter=2),
+        ts="2026-08-03T05:45:12.123Z",
+        run_id="run-1",
+        kind="gate-verdict",
+        phase=Phase.OUTCOME,
+        payload={},
+        story=StoryKey(epic=3, seq=1),
+        intent_id=_valid_id(writer_id="cli-1", counter=1),
+    )
+    document = entry.to_json_dict()
+    document["story"] = "3.1-other"
+    folded = fold([json.dumps(document)])
+    assert folded.entries == ()
+    assert folded.quarantined
