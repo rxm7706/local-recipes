@@ -1291,7 +1291,7 @@ So that a patch holding unlanded work cannot sit unnoticed on one disk.
 
 **Why now.** A session-timeout kill preserves work at `<run>/failed/<story>/changes.patch` and
 **nothing in the repo reads that path**. Measured 2026-08-09: **7 patches, 26 KB–205 KB**, across
-five stations. All seven belong to stories that later reached `done` — nothing is lost today,
+five stations. Re-measured 2026-08-10: 12 patches across 7 stations, 26,363 bytes to 10,218,067 bytes, and one of them (`pyforge-doctor` `6-9-the-scripts-shims-retire`) had no landing on `main`. All seven of the earlier set belong to stories that later reached `done` — nothing is lost today,
 which is exactly why it went unnoticed.
 
 **Acceptance Criteria:**
@@ -1984,7 +1984,7 @@ assigns it — REFERENCED (bmad-method ≥6.10.0, bmad-loop ≥0.8.1, copier ≥
 `bmad-loop-worktree`, the detector, `docs/dreams/README.md`, the CI workflow, the
 `.gitignore` model region), COPIED·SEEDED (starter Dream, `.bmad-config.toml`,
 `_bmad/custom/config.toml`, `.bmad-loop/policy.toml`, `specs/README.md`, deck scaffolding),
-GENERATED·DERIVED (the four adapter files, `PROJECTS.md` rows, the two symlinks, directory
+GENERATED·DERIVED (the three adapter files, `PROJECTS.md` rows, the two symlinks, directory
 skeletons), HYBRID (`AGENTS.md` × 3 regions, `CLAUDE.md` × 2, `.gitignore` × 1, optional
 `README.md` badge)
 **And** `.claude/skills/**`, `pixi.toml` task blocks, and `library-llms-full.md` are present
@@ -2244,7 +2244,7 @@ So that adopting the model never destroys work still in flight.
 **Then** it is classified `present-legacy` and recorded in `state.legacy[]`
 **And** it is added to the effective never-write set for the run — no plan action may target it
 **And** `check` emits `legacy-present` at **INFO** naming the successor, never HARD or DRIFT
-**And** the canonical case is covered by test: `docs/specs/*.md` present ⇒ preserved, recorded,
+**And** the canonical case is covered by test: `docs/specs/` present ⇒ preserved, recorded,
 successor named as Tier-2 planning-artifacts
 **And** no automated Tier-1 → Tier-2 migration is attempted (explicitly out of V1)
 
@@ -2556,7 +2556,7 @@ version-ordered migrations, with Tier-0/Tier-2 structurally unreachable.
 
 As four different coding agents,
 I want one contract rendered into whichever entry file I read,
-So that the four adapter files cannot drift from each other or from `AGENTS.md`.
+So that the three adapter files cannot drift from each other or from `AGENTS.md`. `CLAUDE.md` is HYBRID, not a fourth adapter file.
 
 **Type:** feature • **Effort:** M • **Deps:** S-7.5, S-8.4 • **FR/AD:** FR-114, FR-115, FR-116, FR-117,
 AD-63, NFR-M1

@@ -1750,7 +1750,8 @@ resolution: 2026-11-29 — fixed: Story 2.8 names its surface. (deferral burn-do
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-9-4-legacy-convention-detection.md`
   summary: `epics.md`'s Story 9.4 AC says "the canonical case is covered by test: `docs/specs/*.md` present ⇒ preserved, recorded" -- but `_classify_entry`'s presence check is a literal `Path.exists()` against `entry.path`, which never glob-expands, so an artifact entry whose `path` was literally set to a glob like `docs/specs/*.md` would report `absent` on every real repo (no file is named `*.md`). Both the shipped `templates/manifest.yaml` (`specs-dir-legacy`, `path: "docs/specs/"`) and this story's own spec/test correctly use the bare directory instead, sidestepping the AC's wording, but the AC prose itself was never reconciled to match.
   evidence: Surfaced by this story's second (fresh, post-`done`) review pass, Blind Hunter. Verified directly by reading `epics.md` line 2153 (the literal glob text) against `seed/templates/manifest.yaml`'s real `specs-dir-legacy` entry (bare directory path, no `legacy_of` set) and this story's own intent-contract (also bare directory) -- the implementation is correct and consistent with the module's pre-existing, non-globbing presence-check semantics (unchanged since S-9.2); only the epics AC's illustrative wording is imprecise. Not fixed here: this story's Surface is `inventory.py`/`findings.py`, not `epics.md`, and the AC's glob phrasing was already pre-existing before this story's dev work began -- a future editorial pass over Epic 9's AC prose (or whichever story next reads it closely) should reword this bullet to name the bare directory, so a future manifest author does not take the glob literally and hit a silent `absent` misclassification.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the acceptance line names the docs/specs/ directory. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md:2244 still reads 'the canonical case is covered by test: `docs/specs/*.md` present ⇒ preserved, recorded,' -- the literal glob text (now at line 2244 vs the 2026-09-05 note's :2182, shifted only by the file's growth). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-9-4` there) during the pre-shutdown deferred-work audit.
@@ -2850,7 +2851,8 @@ resolution: 2026-11-29 — fixed: gate evaluate reads the repo policy defaults. 
   summary: `PosixProcess.run`'s caught `FileNotFoundError` is always rendered as "executable not found: {argv[0]!r}", but CPython also raises `FileNotFoundError` from `subprocess.Popen` when `cwd` itself does not exist -- a caller passing a bad `cwd` would see a misleading "executable not found" diagnosis instead of "working directory not found".
   evidence: Found during Story 2.1's adversarial review pass (Blind Hunter). Currently harmless in practice: `cli/gate.py`'s one real call site always passes `cwd=repo_root()`, a path that by construction exists whenever `marshal` itself is running. A latent trap for any future caller of `ProcessPort.run` with an unvalidated `cwd`, not an exploitable gap today.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a missing working directory is named before launch. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-core/src/pyforge/core/process.py:200 -- `except FileNotFoundError as exc: raise ProcessError(f"executable not found: {argv[0]!r} ({exc})")` unconditionally. The sibling method the ledger called `run_logged` was renamed to `spawn_detached` (:309-315) and now correctly states only what is actually known ("NOT necessarily the executable is missing... Popen raises this identical exception when cwd itself cannot be chdir'd into"), so `run()` is the one remaining conflating call site. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -3238,7 +3240,8 @@ resolution: 2026-11-29 — fixed: a redacted atomic write is mode 0600. (deferra
   summary: `adapters.fs_local.LocalFs.create_dir_exclusive` raises the identical `DirectoryAlreadyExistsError` whether `path` already exists as a directory (the intended "someone else already started this run" case) or as an ordinary file occupying that name -- `Path.mkdir()` raises `FileExistsError` in both cases and the code does not distinguish them, even though the exception's name and the module's own framing ("a run directory collision") imply the former specifically.
   evidence: Flagged during Story 3.1's adversarial review (Blind Hunter and Edge Case Hunter both, independently). Verified live: `path.touch(); create_dir_exclusive(path)` raises `DirectoryAlreadyExistsError`, same as a real pre-existing directory. Not fixed in this story: distinguishing the two cases needs an extra `os.path.isdir()` stat call, which introduces its own TOCTOU window without changing the SAFETY behavior (both cases correctly refuse to write) -- a diagnostic-precision improvement, not a correctness gap, and no real caller exists yet to act differently on the distinction.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a file collision says it is a file, not a run directory. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — adapters/fs_local.py:346-358 `create_dir_exclusive` still maps every `FileExistsError` to `DirectoryAlreadyExistsError` with no directory-vs-file distinction. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4366,7 +4369,8 @@ resolution: 2026-11-29 — fixed: a redacted atomic write is mode 0600. (deferra
   summary: `changed_files`'s base branch is hardcoded to `"main"` (`cli/gate.py`'s own `_SCOPE_CHECK_BASE_BRANCH` constant) with no `--base`/override flag on `marshal gate evaluate --scope-check` -- any project whose default landing branch isn't literally `main` gets an unresolvable-ref failure (`MRS-GATE-009`) on every invocation.
   evidence: `cli/gate.py::_SCOPE_CHECK_BASE_BRANCH = "main"`, passed unconditionally into `VcsPort.changed_files(..., base=_SCOPE_CHECK_BASE_BRANCH)`. Not blocking for this repo (which does use `main` -- the same `into="main"` convention `is_branch_merged`/teardown callers already hardcode), but a real portability limitation for any future project this package might serve. Review finding, code review pass on Story 2.3.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: scope and review diffs use landing_base_branch. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — cli/gate.py:199 `_SCOPE_CHECK_BASE_BRANCH = "main"`, used unconditionally at :584 and :676. core/policy.py:577 now defines a real `landing_base_branch` policy key (added by Story 4.4/AD-40, default "main") that `--scope-check` still never reads. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4815,7 +4819,8 @@ resolution: 2026-11-29 — fixed: a failed commit-subject read is an MRS-LAND-00
   summary: `FsPort.acquire_advisory_lock`'s `timeout_s` parameter accepts a negative value without validation -- the internal deadline is already in the past, so the polling loop makes exactly one real attempt and raises `FsError` with a message like "timed out ... after -3.0s" rather than clamping or rejecting the value up front.
   evidence: Adversarial review pass on Story 4.9 (Edge Case Hunter, finding #4). Currently unreachable via the one shipped call site (`cli/deploy.py::run_promote` passes the hardcoded positive `_PROMOTE_LOCK_TIMEOUT_S = 5.0`), so no live defect exists today -- this only matters for a future caller invoking the port method directly with a config-derived or otherwise untrusted `timeout_s`. Not fixed in this pass: no AC names input validation for this parameter, and the degraded behavior (one honest attempt, no hang, just a confusing message) is not unsafe.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a negative advisory-lock timeout is refused. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `adapters/fs_local.py:360-390`, `acquire_advisory_lock` still computes `deadline = time.monotonic() + timeout_s` with no validation. Both shipped call sites (`cli/deploy.py:913` `_PROMOTE_LOCK_TIMEOUT_S = 5.0`, and a newer second site at `:3668` `_LEDGER_LOCK_TIMEOUT_S`) still pass hardcoded positive constants, so this remains unreachable in practice. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5119,7 +5124,8 @@ resolution: 2026-11-29 — fixed: a failed commit-subject read is an MRS-LAND-00
   summary: The FR-176 measurement quoted across `prd.md`, `epics.md`, and this story's own frozen `## Intent` ("7 patches, 26 KB-205 KB, across five stations -- all belonging to stories that later reached `done`") is stale in every dimension as of 2026-08-10, understating both the volume and the worst-case size by a wide margin and no longer supporting its own "nothing is lost today" conclusion.
   evidence: Review pass 2, measured directly: **12** patches (not 7) across **7** stations (atlas, doctor, herald, marshal, mason, steward, warden -- adding atlas and steward; only scribe has none), sizes 26,363 bytes to **10,218,067 bytes** (`pyforge-atlas` `12-2-publish-the-real-dag-continuously`), i.e. a 10.2 MB worst case against a quoted 205 KB ceiling. And the "all belonging to stories that later reached done" claim no longer holds: `pyforge-doctor` `6-9-the-scripts-shims-retire` (394,112 bytes) has no landing on `main` at all -- a genuinely unlanded patch, which is the first true positive this signal has. Not fixed in this pass: the numbers live in tracked planning artifacts (`prd.md`, `epics.md`) that this story's diff does not touch, and in this spec's own `<intent-contract>`, which a review pass must not modify. Worth re-stamping when either planning artifact is next reconciled -- and worth noting that the motivating claim has now been overtaken by a real instance.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: epics.md carries the 2026-08-10 re-measurement. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `_bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md:427` still reads 'measured 2026-08-09: **7 patches on disk, 26 KB to 205 KB**'; `epics.md:1291` carries the identical stale figure. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5373,7 +5379,8 @@ resolution: 2026-11-29 — fixed: a failed commit-subject read is an MRS-LAND-00
   summary: The PRD and `epics.md` still describe GENERATED-DERIVED as "the four adapter files" including `CLAUDE.md`, while the shipped manifest deduplicates `CLAUDE.md` to a single HYBRID entry and ships three -- the reconciliation exists only in this story's Design Notes, and nothing checks epics/PRD-vs-manifest agreement.
   evidence: Follow-up review pass (Blind Hunter). Verified against the sources: `epics.md:1596` states the AC as "GENERATED-DERIVED (the four adapter files, ...)" and the PRD's GENERATED-DERIVED table still lists `CLAUDE.md` as a whole-file derived artifact, while `manifest.yaml` ships exactly three adapter entries (`cursor-rules`, `gemini-md`, `copilot-instructions`) and one `claude-md` HYBRID entry with two named regions. The dedup itself is CORRECT on the merits and is not the finding -- the PRD's own summary sentence ("all **three** inspected: `GEMINI.md`, `.cursor/rules/specs.mdc`, `.github/copilot-instructions.md`") deliberately excludes `CLAUDE.md`, and `test_claude_md_is_hybrid_not_also_generated_derived` pins it. The finding is that AD-55 makes the manifest "the product's actual contract" while the PRD/epics remain the input every LATER story reads, so a future story, `bmad-correct-course`, or drift-check run re-derives four and either re-adds an entry colliding with the hybrid one or reports the manifest as under-covered. Not fixed here: amending the PRD and epics is planning-artifact work outside this story's Surface, and per repo convention the resolution should land as a correct-course pass over the two source documents.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: epics.md says three adapter files and that CLAUDE.md is HYBRID. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `_bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md:1984,2556` both still say 'the four adapter files'; `seed/templates/manifest.yaml` confirms exactly 3 `generated-derived` adapter ids (`cursor-rules:248`, `gemini-md:255`, `copilot-instructions:260`) plus `claude-md:325` as `hybrid-managed-region`, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -8049,7 +8056,8 @@ resolution: 2026-11-29 — fixed: the board comment names scripts/fleet_scan.py.
   origin: spec-deferred 6516db409e97 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: drift-presumed tells the reader to name the path or pass --accept. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-82-3-4: A renamed governed file's old path is never accepted by the landing reconcile, because `changed_files` keeps only a rename's new path.
 

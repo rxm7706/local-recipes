@@ -453,7 +453,11 @@ class LocalFs:
         try:
             path.mkdir()
         except FileExistsError as exc:
-            raise DirectoryAlreadyExistsError(f"{path} already exists") from exc
+            if path.is_dir():
+                message = f"{path} already exists"
+            else:
+                message = f"{path} is a file, not a run directory"
+            raise DirectoryAlreadyExistsError(message) from exc
         except OSError as exc:
             raise FsError(f"cannot create directory {path}: {exc}") from exc
 
@@ -476,6 +480,8 @@ class LocalFs:
         except OSError as exc:
             raise FsError(f"cannot open lock file {lock_path}: {exc}") from exc
 
+        if timeout_s < 0:
+            raise FsError(f"timeout_s must be >= 0, got {timeout_s}")
         deadline = time.monotonic() + timeout_s
         while True:
             try:

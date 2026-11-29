@@ -2351,8 +2351,8 @@ def _drift_findings(
                             "path": f,
                             "detail": (
                                 f"{name}: {f} {what}; the memlog moved but does "
-                                f"not name this path — confirm it was "
-                                f"reconciled, then --write-baseline --spec {name}"
+                                f"not name this path — reconcile the memlog so it "
+                                f"names the path, or stamp with --accept {f}"
                             ),
                         },
                     )

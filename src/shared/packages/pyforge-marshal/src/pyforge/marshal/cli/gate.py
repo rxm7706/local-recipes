@@ -230,11 +230,6 @@ from .spin import _format_utc_compact, _random_token, _run_dir, _tier3_path
 # CAP-4: loop-home FILE read -- marshal's own file: the journal marshal writes in its own run dir, not bmad-loop run state
 _JOURNAL_FILENAME = "journal.jsonl"
 
-# The base branch a scope check's `VcsPort.changed_files` diffs against --
-# this repo's own landing convention (every story branch merges to `main`,
-# the same `into="main"` this package's own `is_branch_merged`/teardown
-# callers already hardcode).
-_SCOPE_CHECK_BASE_BRANCH = "main"
 
 # The gate record's own timestamp spelling (Story 82.9): `schemas/gate-record.json`'s
 # canonical UTC form, seconds precision, a `Z` offset.
@@ -633,7 +628,8 @@ def _run_scope_check(
     home = _home_path(project_slug)
     try:
         git_repo_root = vcs.repo_common_root(home)
-        changed = vcs.changed_files(git_repo_root, home, base=local_branch_ref(_SCOPE_CHECK_BASE_BRANCH))
+        base = local_branch_ref(str(effective.landing_base_branch.value))
+        changed = vcs.changed_files(git_repo_root, home, base=base)
     except VcsCommandError as exc:
         return (
             {"checked": False, "reason": f"cannot resolve changed files: {exc}"},
@@ -725,7 +721,8 @@ def _gather_review_depth(
     home = _home_path(project_slug)
     try:
         git_repo_root = vcs.repo_common_root(home)
-        changed = vcs.changed_files(git_repo_root, home, base=local_branch_ref(_SCOPE_CHECK_BASE_BRANCH))
+        base = local_branch_ref(str(effective.landing_base_branch.value))
+        changed = vcs.changed_files(git_repo_root, home, base=base)
     except VcsCommandError as exc:
         return {
             "checked": False,

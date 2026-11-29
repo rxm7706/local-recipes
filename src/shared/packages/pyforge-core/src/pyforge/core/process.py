@@ -242,6 +242,8 @@ class PosixProcess:
             # this Protocol's "raises ProcessError only" contract holds for
             # every caller.
             raise ProcessError("cannot launch an empty argv (no executable given)")
+        if not cwd.is_dir():
+            raise ProcessError(f"working directory not found: {cwd}")
         try:
             result = subprocess.run(
                 list(argv),
@@ -297,6 +299,8 @@ class PosixProcess:
         """Run ``argv`` like ``run``, but capture stdout/stderr as bytes and optionally write ``input`` to stdin."""
         if not argv:
             raise ProcessError("cannot launch an empty argv (no executable given)")
+        if not cwd.is_dir():
+            raise ProcessError(f"working directory not found: {cwd}")
         try:
             result = subprocess.run(
                 list(argv),

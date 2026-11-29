@@ -597,6 +597,13 @@ def test_create_dir_exclusive_raises_directory_already_exists_error_on_collision
     assert (target / "keep-me.txt").read_text(encoding="utf-8") == "x"
 
 
+def test_create_dir_exclusive_names_a_file_collision(fs, tmp_path):
+    target = tmp_path / "run-1"
+    target.write_text("x", encoding="utf-8")
+    with pytest.raises(DirectoryAlreadyExistsError, match="is a file, not a run directory"):
+        fs.create_dir_exclusive(target)
+
+
 def test_directory_already_exists_error_is_an_fs_error(fs, tmp_path):
     target = tmp_path / "run-1"
     target.mkdir()
@@ -704,6 +711,11 @@ def test_append_line_is_safe_under_concurrent_writers_near_the_sidecar_threshold
 
 
 # --- acquire_advisory_lock / release_advisory_lock (Story 4.9, AD-42) ------
+
+
+def test_acquire_advisory_lock_rejects_a_negative_timeout(fs, tmp_path):
+    with pytest.raises(FsError, match="timeout_s must be >= 0"):
+        fs.acquire_advisory_lock(tmp_path / "specs", timeout_s=-1)
 
 
 def test_acquire_advisory_lock_returns_a_lock_and_creates_the_sibling_file(fs, tmp_path):

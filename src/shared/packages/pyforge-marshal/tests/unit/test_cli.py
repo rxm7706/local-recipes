@@ -1684,11 +1684,13 @@ class _FakeVcs:
     def __init__(self, changed=(), *, fail_with: str | None = None):
         self._changed = changed
         self._fail_with = fail_with
+        self.bases: list[str] = []
 
     def repo_common_root(self, start):
         return start
 
     def changed_files(self, repo_root, worktree_path, *, base):
+        self.bases.append(base)
         if self._fail_with is not None:
             from pyforge.marshal.adapters.vcs_git import VcsCommandError
 
@@ -1994,6 +1996,16 @@ def test_gate_evaluate_scope_check_unconfigured_epic_flags_every_changed_file(tm
     assert "MRS-GATE-007" in codes
     assert payload["verdict"] == Verdict.SCOPE_VIOLATION.value
     assert exit_code == 2
+
+
+def test_gate_evaluate_scope_check_diffs_against_the_policy_landing_base(tmp_path, capsys, monkeypatch):
+    from pyforge.marshal.cli import gate as gate_module
+
+    monkeypatch.delenv("BMAD_ACTIVE_PROJECT", raising=False)
+    _write_epic_surfaces_policy(tmp_path, monkeypatch, "acme", "", extra='\nlanding_base_branch = "trunk"\n')
+    vcs = _FakeVcs(changed=("pixi.toml",))
+    gate_module.run_evaluate(_scope_check_args(story="2.3"), vcs=vcs)
+    assert vcs.bases == ["refs/heads/trunk", "refs/heads/trunk"]
 
 
 def test_gate_evaluate_scope_check_unconfigured_epic_permits_a_default_surface_path(tmp_path, capsys, monkeypatch):

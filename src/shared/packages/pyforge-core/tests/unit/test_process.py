@@ -52,6 +52,18 @@ def test_run_inherit_stdio_still_raises_process_error_for_a_missing_executable(p
         process.run(["definitely-not-a-real-binary-xyz"], cwd=tmp_path, inherit_stdio=True)
 
 
+def test_run_names_a_missing_working_directory(process, tmp_path):
+    missing = tmp_path / "gone"
+    with pytest.raises(ProcessError, match="working directory not found"):
+        process.run([sys.executable, "-c", "pass"], cwd=missing)
+
+
+def test_run_bytes_names_a_missing_working_directory(process, tmp_path):
+    missing = tmp_path / "gone"
+    with pytest.raises(ProcessError, match="working directory not found"):
+        process.run_bytes([sys.executable, "-c", "pass"], cwd=missing)
+
+
 # --- a failing command: never raises, reports the real exit code -------------
 
 
