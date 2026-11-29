@@ -7416,7 +7416,8 @@ resolution: 2026-11-29 — fixed: a leading BOM still parses as a spec. (deferra
   origin: spec-deferred 6779243f94f0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the exit check no longer has two identical return arms. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:1901-1907 -- `if supervisor_should_exit(...): return 0` is immediately followed by a bare `return 0`; both arms return the identical value, confirmed via direct read. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-53-3-2: `verdict = DispatchSessionVerdict.FAILED` under `should_terminalize_verify_refusal` in the LIVE branch is unreachable dead defensive code, and therefore permanently uncoverable in the module whose floor this story restored.

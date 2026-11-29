@@ -105,3 +105,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: Infinity and NaN are refused on the journal read and write paths. The rest stay open.
 - 2026-11-29: a missing project directory is named, an unmeasured detector has its own warning, the detector arguments are explicit, and a failed commit unstages its paths. The rest stay open.
 - 2026-11-29: a bad dispatch slug returns before any command, the scope check carries the policy surface, MARSHAL_REPO_ROOT names the checkout, and the supervisor log path is documented. The rest stay open.
+- 2026-11-29: the supervisor still asks whether it should exit, and both answers leave with status 0. The rest stay open.
