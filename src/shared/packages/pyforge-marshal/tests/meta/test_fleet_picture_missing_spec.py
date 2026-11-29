@@ -10,6 +10,7 @@ do not touch ``conda-forge-expert`` (``test_skf_domain_skill`` guard).
 from __future__ import annotations
 
 import importlib.util
+import subprocess
 import sys
 from pathlib import Path
 
@@ -55,3 +56,52 @@ def test_missing_spec_awaiting_operator_uses_the_spec_path_remedy():
     assert cell == f"awaiting-operator ({remedy})"
     assert "spec-39-4-*.md" in cell
     assert AWAITING_LABEL not in cell
+
+
+def test_main_attention_names_a_missing_tracked_spec(monkeypatch, capsys, tmp_path: Path) -> None:
+    """DW-FU-28-19: main()'s ATTENTION line names the glob on a live awaiting-operator row."""
+    fleet = _load_fleet_picture()
+    story = "28-19-missing-tracked-spec"
+    spec_glob = "planning-artifacts/specs/spec-28-19-*.md"
+    repo = tmp_path / "repo"
+    ledger = repo / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts"
+    ledger.mkdir(parents=True)
+    (ledger / "sprint-status-ledger.yaml").write_text(
+        "development_status:\n  epic-28: backlog\n  28-19-x: backlog\n",
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(fleet, "REPO", repo)
+    for name in (
+        "loop_home_staleness",
+        "bmad_core_drift_findings",
+        "verification_staleness_findings",
+        "dream_chain_gap_findings",
+        "sibling_dreams_drift_findings",
+        "capability_effect_findings",
+        "baseline_drift_findings",
+    ):
+        monkeypatch.setattr(fleet, name, lambda: [])
+    monkeypatch.setattr(fleet, "_open_prs_by_head_ref", lambda: {})
+    monkeypatch.setattr(
+        fleet.subprocess, "run", lambda cmd, **kwargs: subprocess.CompletedProcess(cmd, 0, stdout="", stderr="")
+    )
+    monkeypatch.setattr(
+        fleet,
+        "running_stations",
+        lambda: (
+            set(),
+            {
+                "marshal": {
+                    "state": "awaiting-operator",
+                    "story": story,
+                    "dispatch_phase": None,
+                    "dispatch_verification_verdict": None,
+                    "missing_spec_escalation_glob": spec_glob,
+                }
+            },
+        ),
+    )
+
+    assert fleet.main() == 0
+    out = capsys.readouterr().out
+    assert f"marshal: missing tracked spec for {story} — author {spec_glob} (MRS-DISP-005 refuse, not idle)" in out

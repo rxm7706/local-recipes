@@ -706,3 +706,40 @@ def test_local_branch_delete_skips_tag_names(clone: Path, monkeypatch: pytest.Mo
     monkeypatch.setattr(ws, "_git", fake_git)
     deleted, _, _ = ws.delete_merged_local_branches(apply=True)
     assert deleted == 0
+
+
+def test_a_squash_merged_branch_is_patch_equivalent_and_apply_deletes_it(clone, monkeypatch):
+    monkeypatch.chdir(clone)
+    _git(clone, "checkout", "-q", "-b", "squash-me")
+    (clone / "squash.txt").write_text("squashed\n", encoding="utf-8")
+    _git(clone, "add", "squash.txt")
+    _git(clone, "commit", "-qm", "add squash")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "merge", "--squash", "squash-me")
+    _git(clone, "commit", "-qm", "squash the branch")
+    deleted, _, patch = ws.delete_merged_local_branches(apply=False)
+    assert deleted == 0
+    assert "squash-me" in patch
+    deleted, _, _ = ws.delete_merged_local_branches(apply=True)
+    assert deleted == 1
+    with pytest.raises(subprocess.CalledProcessError):
+        _git(clone, "rev-parse", "--verify", "squash-me")
+
+
+def test_a_merged_stale_lock_is_unlocked_and_removed(clone, monkeypatch):
+    monkeypatch.chdir(clone)
+    wt = clone.parent / "wt-locked"
+    _git(clone, "worktree", "add", "-q", "-b", "locked-feature", str(wt), "main")
+    _git(clone, "worktree", "lock", "--reason", _AGENT_LOCK, str(wt))
+    item = _wt(
+        path=str(wt),
+        branch="locked-feature",
+        locked=True,
+        lock_reason=_AGENT_LOCK,
+        merged=True,
+        verdict="STALE-LOCK",
+        dirty_files=[],
+    )
+    assert ws.effective_execute_verdict(item) == "DELETE"
+    assert ws.remove_worktree(item, unlock_first=True) is True
+    assert not wt.exists()

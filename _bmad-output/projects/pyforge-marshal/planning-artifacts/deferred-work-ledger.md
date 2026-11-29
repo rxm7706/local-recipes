@@ -1971,7 +1971,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred fce9464dd645 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a skipped copied-seeded offer is still offered on a later --include-seeded run (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_update.py: only one include_seeded test exists, test_include_seeded_applies_the_migration_offered_action (now at line 796, single run_update call); no test issues two sequential run_update calls (grep for 'sequential', 'second', 'twice' in test names: no match). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -1989,7 +1990,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred c4780a609ee1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: --force substitutes a hand-edited hybrid region and bypasses rung 6 (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — tests/unit/test_seed_verbs_update.py:611 test_force_bypasses_the_hand_edited_managed_content_precondition uses _copied_managed('whole', 'WHOLE.md') with artifact_class='copied-managed' -- the whole-file case only; no hybrid-managed-region + --force test exists (grep for 'hybrid' near '--force'/'force=True': no match). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -2007,7 +2009,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 0677368b6afa — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a projects-index hybrid region body is computed from the repo (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/seed/verbs/update.py:643-652 _region_body_for has the projects-table/projects-index special case; grep for 'projects-table'/'projects_table'/'projects-index' in tests/unit/test_seed_verbs_update.py returns zero matches. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -2580,7 +2583,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 808ab7e5a871 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a real-git test mints dispatch/<slug>/<key> and reads its merge-base (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py: grep for 'dispatch/' finds zero matches -- no real-git test creates the three-segment dispatch ref shape; Story 22.9's tests use hand-written FakeVcs doubles only. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -3111,7 +3115,8 @@ resolution: 2026-11-29 — fixed: bare secret field names are redacted. (deferra
   summary: AD-34's rule sentence requires "a meta-test asserts no egress **adapter** accepts a bare string", but the shipped guard (`tests/meta/test_ad34_egress_registry_completeness.py`) scans only `pyforge.marshal.ports.*` -- it never inspects `adapters/`. It therefore proves the PROTOCOL is typed correctly and relies on each adapter conforming to the Protocol it implements, which Python does not check structurally at import time for a `Protocol` that is never explicitly subclassed (`LocalFs` does not inherit from `RecordPort`). A future adapter could ship a `write_redacted_atomic(self, path, payload: str)` that satisfies no Protocol and the guard would stay green.
   evidence: Confirmed by reading the guard's `_port_modules()`/`_non_egress_modules()` scan surfaces during Story 2.6's follow-up review; the shipped `LocalFs.write_redacted_atomic` does conform today (typed `Redacted`, plus a runtime `isinstance` check added in this review pass), so nothing is live-broken. The story's own spec scoped the guard to ports deliberately (its Always clause specifies "every port classified `True` has no method parameter type-hinted bare `str`"), so closing the gap means widening a spec-declared structural contract, not patching a defect. This review pass recorded the divergence in the meta-test's own Bounds docstring rather than silently leaving the AD-34 sentence over-claimed.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: adapter methods that share an egress port name do not take a bare str payload (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — tests/meta/test_ad34_egress_registry_completeness.py:60-63 still states guards (1) and (2) 'scan the ports/ package RECURSIVELY... scan only ports/ -- not adapters/.' Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4159,7 +4164,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-3-6-17). (deferral burn
   summary: Journal-schema conformance is asserted for only one of the four new budget entry kinds, and neither token ceiling has an APPROACHING-transition test. `budget-usage` is validated against the frozen journal schema; `budget-warn`, `budget-stop` and `budget-usage-stale` are not, and `MRS-SUPV-004` is exercised only through the wall-clock ceilings.
   evidence: Reviewer-identified (Blind Hunter, review pass 2), read live against `tests/unit/test_supervisor.py`. The discipline exists in this suite already -- `test_every_ladder_journal_entry_conforms_to_the_frozen_journal_schema` established it for Story 3.5's kinds -- so this is an unextended convention rather than a missing idea. Also unproven: that a `budget-warn` does NOT re-fire on subsequent ticks (the rising-edge latch), since the one approaching-transition test runs a process alive for only 3 ticks, of which only one could have crossed. Not fixed in review pass 2: the pass's patch budget went to the four high-severity correctness defects and their regression tests; these are coverage extensions of already-passing behaviour, worth a deliberate small pass rather than being folded in at the end of a large one.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: every budget-* journal kind validates, and a token ceiling approaching warns once (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — tests/unit/test_supervisor.py has 4 jsonschema.validate call sites; only the one filtered to `kind == 'budget-usage'` (~3510-3535) exercises schema conformance for a Story 3.6 kind -- the other 3 cover only idle-ladder/attach/heartbeat/detach kinds, never budget-warn or budget-stop. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4215,7 +4221,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-3-6-17). (deferral burn
   summary: `cli/spin.py` is now a THIRD hand-copy of bmad-loop's on-disk state contract, and the only one with no counterpart to agree with. `_prior_attempt_keys` hardcodes the `runs/*/state.json` layout, the `tasks` map, the `attempt`/`phase`/`story_key` field names and `_PRIOR_ATTEMPT_PHASES` (a hand-copy of `bmad_loop.model.TERMINAL_PHASES` minus `DONE`) -- an upstream layout change makes the advisory silently return nothing while every test and every run stays green.
   evidence: Reviewer-identified (Blind Hunter, review pass 3). Distinct from the pass-1 entry about the story-KEY spelling: this is about the whole file layout and field vocabulary, not one key's format. The asymmetry is what makes it worth recording -- `tests/meta/test_supervisor_run_path_agreement.py` was added by this very story to pin the supervisor/adapter path pair precisely because a divergence there is silent, but this third copy got no equivalent guard and has no adapter counterpart to be pinned against. Failure mode is indistinguishable from the healthy "no story is risky" answer. Not fixed in review pass 3: the module deliberately does not import `bmad_loop` (AD-3 reserves that seam for `adapters/harness_bmadloop.py`), so the fix is either a meta-test asserting the shape against the installed package or moving the scan behind the adapter -- both design choices rather than patches.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: prior-attempt keys are read from a state document bmad_loop serialized (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — cli/spin.py:367-431 fallback path still hand-parses the `tasks` map / `attempt` / `phase` / `story_key` fields; tests/meta/ contains only test_supervisor_run_path_agreement.py and test_no_loop_home_run_state_read.py, neither of which pins this function's own field assumptions. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5497,7 +5504,8 @@ resolution: 2026-11-29 — fixed: epics.md says three adapter files and that CLA
   summary: Two further planning-artifact divergences from the shipped manifest, beyond the already-recorded `CLAUDE.md` one: `.bmad-loop/policy.toml` ships `generated-derived` while four sources still say COPIED-SEEDED, and `_bmad/skf/**` ships as a 7th never-write pattern that the PRD's 5-row table and the epics AC's 6-pattern list do not carry.
   evidence: Second follow-up review pass (Blind Hunter, two findings merged -- same gap, same remedy). Verified against each source. For `.bmad-loop/policy.toml`: the manifest classifies it `generated-derived` (correctly -- the first follow-up pass established this against `.gitignore:777`'s own comment and `adapters/harness_bmadloop.py`, AD-12/AD-35), while `prd.md`'s COPIED-SEEDED table row ("per-project verify gates and worktree seeds -- necessarily repo-specific"), the PRD's Genesis-vs-Marshal boundary table, `extraction-manifest.md:76`, and the epics AC (`epics.md:1595`) all still list it as seeded; the entry itself cites neither AD-12 nor AD-35, and a second-order consequence is that `generated-derived`'s contract ("recomputed every run") claims an ownership `seed` cannot exercise -- no derivation template for that path ships in `templates/`, and the AD-3 import-linter contract forbids `pyforge.marshal.seed` from reaching `bmad_loop`. For `_bmad/skf/**`: it is well-backed by `extraction-manifest.md:49` ("Installer-owned like `_bmad/bmm/**`; also in the never-write set. *Added 2026-07-31 -- the largest single omission in V1.*") and correct, but `prd.md`'s never-write table still has five rows and `epics.md:1601-1603` enumerates six patterns, so the PRD now UNDER-declares a structural guarantee the shipped data enforces. Also in this family: `epics.md:2243` still hard-codes `pixi >=0.76.2` against the manifest's live `>=0.76.1`. Not fixed here: amending the PRD and epics is planning-artifact work outside this story's Surface; same remedy as the already-recorded `CLAUDE.md` divergence (a `bmad-correct-course` pass over both documents), and nothing checks epics/PRD-vs-manifest agreement mechanically.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: planning docs class policy.toml as generated-derived and list _bmad/skf/** as never-write (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `epics.md:1979-1980` still lists `.bmad-loop/policy.toml` under COPIED-SEEDED while `seed/templates/manifest.yaml:237-241` classifies it `generated-derived`. `grep -n skf prd.md` is empty while `seed/templates/manifest.yaml:44` carries `"_bmad/skf/**"` as a 7th never-write pattern. Both gaps unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -5798,7 +5806,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   summary: The "does state still claim this region" predicate is spelled twice, in two packages, and this pass made the two spellings diverge on purpose.
   evidence: station-unresolved: see the previous entry's note -- the active-project env var disagrees with this file's own resolved project directory, forcing the unknown-station id shape. Blind Hunter, review pass 3. `seed/detect/optout.py::_claims_region` and `seed/state/store.py::_without_region_claim` both answer "does `state.managed` record Genesis having installed this region of this artifact", and nothing pins them equal -- no shared helper, no test asserting agreement. Every docstring in this story argues against exactly this ("THE one spelling of that filter"; making `opt_out_key_or_none` public was justified as removing "one rule in two places, free to drift from the first"). Review pass 3 WIDENED the gap deliberately: `_claims_region` gained an `artifact.path == entry.path` conjunct, fixing a real defect (a manifest entry whose `path` moved while its stable `id` did not derived an opt-out from a claim describing a different file), and `_without_region_claim` could not follow, because `record_opt_out`/`clear_opt_out` take `(state, artifact_id, region)` and are handed no path to compare -- a signature the story's `<intent-contract>` freezes verbatim. So the derivation is now strictly stricter than the claim-drop. NOT fixed in this pass: unifying them needs either a path parameter on both mutators (an intent-contract change) or a shared predicate living in `state/`, whose import surface is AST-guarded and whose four-function public surface the contract enumerates. Latent rather than live today: nothing derives an opt-out across a moved path any more, so no caller can reach the disagreement, and nothing in the shipped product calls either mutator (`cli/seed.py` is six print-only stubs). It becomes live the moment a verb records a derived opt-out for an artifact whose manifest path has moved, or the moment the schema is widened to allow several `inserted_region_span`s per artifact (`DW-FU-8-5-6`), which both files' docstrings already anticipate and which would require updating both.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the two region-claim predicates agree except for the path conjunct (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/seed/detect/optout.py:393 _claims_region compares id+region-name+path (with a documented review-pass fix for moved paths); src/pyforge/marshal/seed/state/store.py:899 _without_region_claim compares id+region-name only, and store.py:925's docstring says '...tracked as DW-FU-8-5-9'. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -6617,7 +6626,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 80a594b54f3f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: fleet picture's attention line names a missing tracked spec (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — scripts/fleet_picture.py:1050-1059 builds the 'missing tracked spec for ... (MRS-DISP-005 refuse, not idle)' needs line from live_row['missing_spec_escalation_glob']; tests/meta/test_fleet_picture_missing_spec.py:30-34 pins only the state-column remedy, and both ATTENTION-branch tests (test_fleet_picture_attention_dispatch_refused.py:76, test_fleet_picture_landing_findings.py:77) set missing_spec_escalation_glob to None. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -8298,7 +8308,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 127ce71c89cd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: an opted-out hybrid whose markers will not parse is skipped under --force (deferral burn-down, Story 134.2)
 
 ### DW-FRR-82-7: Follow-up review still recommended for story 82.7
 
@@ -9040,7 +9051,8 @@ resolution: 2026-11-29 — obsolete. (deferral burn-down, Story 134.1)
   origin: spec-deferred 46e465b7387f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-04 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a landing reconcile of paths the fix turn already stamped is a no-op (deferral burn-down, Story 134.2)
 
 ### DW-FRR-85-5: Follow-up review still recommended for story 85.5
 
@@ -9063,7 +9075,8 @@ resolution: 2026-11-29 — obsolete. (deferral burn-down, Story 134.1)
   origin: retrospective 2026-10-04 (Epic 85)
   severity: medium
   promoted: 2026-10-04 — marshal's Epic 85 retrospective
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the Tier-3 feed rolls a finished epic through the sync's own roll-up (deferral burn-down, Story 134.2)
 
 ### DW-marshal-retro-2026-10-04-2: An operator pause is not a first-class hold: the fleet campaign re-dispatched a story whose PR the operator had paused as a draft.
 
@@ -9145,7 +9158,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred a5e03ca856b0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-09 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: remote branch existence, ancestry, and tag containment are read from a real clone (deferral burn-down, Story 134.2)
 
 ### DW-marshal-87-6-3: Mutation-style AC (each rule removal must fail a test) is not enforced by dedicated tests.
 
@@ -9168,7 +9182,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 50978276f058 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-09 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a squash-merged branch is patch-equivalent until apply deletes it (deferral burn-down, Story 134.2)
 
 ### DW-marshal-87-14-2: Integration test for merged STALE-LOCK unlock and worktree remove on --execute.
 
@@ -9179,7 +9194,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 9fd4d0951324 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-09 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a merged worktree with a stale agent lock is unlocked and removed (deferral burn-down, Story 134.2)
 
 ### DW-marshal-87-12: Extend dirty-ref story inference with journal/run-id lookup when more legacy refs appear.
 
@@ -9212,7 +9228,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred bca0df340100 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-11 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a held draft still pending at the check timeout is not marked ready (deferral burn-down, Story 134.2)
 
 ### DW-marshal-98-1: `marshal seed check` spends about 4 s of NFR-P1's 5 s budget in machine-readiness probes, more when `doctor` is on PATH.
 

@@ -27,12 +27,12 @@ from pyforge.marshal.cli.deploy import (
     _deploy_writer_id,
     _DeployRun,
     _execute_promotion_plan,
-    _load_promote_sprint_status,
     _PromotionScan,
     _scan_promotions,
 )
 from pyforge.marshal.cli.land import (
     _LEDGER_DONE_STATUS,
+    _load_promote_sprint_status_module,
     _parse_sprint_ledger_statuses,
     _promote_sprint_ledger,
     _resync_home_branch,
@@ -630,7 +630,7 @@ def _promote_tier3_feed_row(fs: FsPort, root: Path, project_slug: str, key: Stor
             f"the Tier-3 sprint feed at {str(feed_path)!r} still reads {not_done} short of done for story {key} "
             f"after the rewrite; the feed was left as it was"
         )
-    rollup = _sync_epic_rollup(_load_promote_sprint_status())
+    rollup = _sync_epic_rollup(_load_promote_sprint_status_module())
     if rollup is not None:
         new_text = _roll_up_epic_rows(new_text, rollup)
     try:

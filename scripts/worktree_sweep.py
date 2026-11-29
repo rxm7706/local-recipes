@@ -680,8 +680,25 @@ def delete_merged_local_branches(*, apply: bool = True) -> tuple[int, list[str],
     out, _ = _git("branch", "--merged", MAIN_REF, "--format=%(refname:lstrip=2) %(worktreepath)")
     deleted, kept, patch_equivalent = 0, [], []
     flag_on = preserve_refs_flag_on()
+    seen: set[str] = set()
+
+    def _delete(name: str) -> None:
+        nonlocal deleted
+        if not apply:
+            return
+        if flag_on:
+            tip, tip_rc = _git("rev-parse", f"refs/heads/{name}")
+            if tip_rc == 0 and deletion_would_orphan_commits(tip):
+                archive_ref, err = ensure_local_archive_twin(name, tip)
+                if not archive_ref and err:
+                    kept.append(name)
+                    return
+        _, rc = _git("branch", "-D", name)
+        deleted += 1 if rc == 0 else 0
+
     for line in out.splitlines():
         name, _, wtpath = line.partition(" ")
+        seen.add(name)
         if name == "main" or wtpath.strip() or name.startswith(PROTECTED_BRANCH_PREFIXES):
             continue
         if _local_ref_is_tag(name):
@@ -692,17 +709,20 @@ def delete_merged_local_branches(*, apply: bool = True) -> tuple[int, list[str],
                 patch_equivalent.append(name)
             else:
                 kept.append(name)
+                continue
+        _delete(name)
+    # A squash merge is not an ancestor, so `branch --merged` never lists it.
+    listed, _ = _git("branch", "--format=%(refname:lstrip=2) %(worktreepath)")
+    for line in listed.splitlines():
+        name, _, wtpath = line.partition(" ")
+        if name in seen or name == "main" or wtpath.strip() or name.startswith(PROTECTED_BRANCH_PREFIXES):
             continue
-        if apply:
-            if flag_on:
-                tip, tip_rc = _git("rev-parse", f"refs/heads/{name}")
-                if tip_rc == 0 and deletion_would_orphan_commits(tip):
-                    archive_ref, err = ensure_local_archive_twin(name, tip)
-                    if not archive_ref and err:
-                        kept.append(name)
-                        continue
-            _, rc = _git("branch", "-D", name)
-            deleted += 1 if rc == 0 else 0
+        if _local_ref_is_tag(name):
+            continue
+        if not branch_merged_by_patch_id(name):
+            continue
+        patch_equivalent.append(name)
+        _delete(name)
     return deleted, kept, patch_equivalent
 
 

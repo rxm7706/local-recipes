@@ -222,6 +222,7 @@ def _seed_state(
     migrations_applied: tuple[str, ...] = (),
     mode: str = "adopt",
     skips: tuple[str, ...] = (),
+    opted_out: tuple[str, ...] = (),
 ) -> SeedState:
     return SeedState(
         model_version=model_version,
@@ -234,7 +235,7 @@ def _seed_state(
         skips=skips,
         legacy=(),
         migrations_applied=migrations_applied,
-        opted_out=(),
+        opted_out=opted_out,
     )
 
 
@@ -1762,3 +1763,154 @@ def test_update_leaves_what_sits_beneath_a_directory_entry_to_its_own_class(clea
     state_after = read_state(clean_repo)
     assert state_after is not None
     assert {"dreams-dir", "project-subtree", "project-config"} <= {record.id for record in state_after.managed}
+
+
+def test_force_skips_an_opted_out_hybrid_whose_markers_will_not_parse(clean_repo):
+    from pyforge.marshal.seed.state.store import opt_out_key
+
+    manifest = _manifest(_hybrid("whole", "WHOLE.md", "tiers"))
+    (clean_repo / "WHOLE.md").write_text("<!-- marshal-seed:begin region=tiers\nno closing marker\n", encoding="utf-8")
+    write_state(
+        _seed_state(
+            opted_out=(opt_out_key("whole", "tiers"),),
+            managed=(
+                ManagedArtifact(
+                    id="whole",
+                    path="WHOLE.md",
+                    artifact_class="hybrid-managed-region",
+                    body_sha=hash_content("old\n"),
+                    inserted_region_spans=(
+                        RegionSpanRecord(name="tiers", start=0, end=0, body_sha=hash_content("old\n")),
+                    ),
+                ),
+            ),
+        ),
+        repo_root=clean_repo,
+        never_write=_NO_NEVER_WRITE,
+    )
+    _commit_all(clean_repo)
+
+    result = run_update(clean_repo, manifest, force=True, confirm=_unreachable_confirm)
+
+    assert result.plan.actions == ()
+    assert [entry.artifact_id for entry in result.plan.skipped] == []
+
+
+def test_include_seeded_offer_resurfaces_after_the_version_is_recorded(clean_repo, monkeypatch):
+    write_state(_seed_state(), repo_root=clean_repo, never_write=_NO_NEVER_WRITE)
+    _commit_all(clean_repo)
+
+    def migration_fn(view, state):
+        del view, state
+        return Plan(
+            actions=(_seeded_action("offer", "OFFER.md"),),
+            repo_fingerprint=RepoFingerprint(
+                git_head=None, dirty=True, artifact_hashes=(), repo_root="/repo", git_common_dir=None
+            ),
+        )
+
+    monkeypatch.setattr(migrate_registry, "MIGRATIONS", (Migration(from_version=_V1, to_version=_V2, fn=migration_fn),))
+    manifest_v2 = _manifest(model_version=_V2)
+
+    first = run_update(clean_repo, manifest_v2, run=True, yes=True, confirm=_unreachable_confirm)
+    assert [entry.artifact_id for entry in first.plan.skipped] == ["offer"]
+    recorded = read_state(clean_repo)
+    assert recorded is not None and recorded.model_version == _V1
+
+    second = run_update(clean_repo, manifest_v2, include_seeded=True, confirm=_unreachable_confirm)
+    assert [action.artifact_id for action in second.plan.actions] == ["offer"]
+
+
+def test_force_substitutes_a_hand_edited_hybrid_region(clean_repo):
+    manifest = _manifest(_hybrid("whole", "WHOLE.md", "tiers"))
+    original = "recorded body\n"
+    (clean_repo / "WHOLE.md").write_text(
+        "before\n<!-- marshal-seed:begin region=tiers model-version=1.0.0 sha=deadbeef -->\n"
+        "hand edited body\n<!-- marshal-seed:end region=tiers -->\nafter\n",
+        encoding="utf-8",
+    )
+    write_state(
+        _seed_state(
+            managed=(
+                ManagedArtifact(
+                    id="whole",
+                    path="WHOLE.md",
+                    artifact_class="hybrid-managed-region",
+                    body_sha=hash_content(original),
+                    inserted_region_spans=(
+                        RegionSpanRecord(name="tiers", start=0, end=0, body_sha=hash_content(original)),
+                    ),
+                ),
+            ),
+        ),
+        repo_root=clean_repo,
+        never_write=_NO_NEVER_WRITE,
+    )
+    _commit_all(clean_repo)
+    template = _template_root(clean_repo, {"files/tiers.md.j2": "packaged tiers body\n"})
+
+    with pytest.raises(PreconditionFailure, match="managed-content-modified"):
+        run_update(
+            clean_repo,
+            manifest,
+            run=True,
+            yes=True,
+            confirm=_unreachable_confirm,
+            template_path=template,
+        )
+
+    result = run_update(
+        clean_repo,
+        manifest,
+        run=True,
+        yes=True,
+        force=True,
+        confirm=_unreachable_confirm,
+        template_path=template,
+    )
+
+    text = (clean_repo / "WHOLE.md").read_text(encoding="utf-8")
+    assert result.applied == ("whole",)
+    assert "packaged tiers body" in text
+    assert "hand edited body" not in text
+
+
+def test_projects_index_region_body_is_repo_computed(clean_repo):
+    from pyforge.marshal.seed.derive.projects_index import derive_projects_table
+
+    projects = clean_repo / "_bmad-output" / "projects" / "pyforge-marshal"
+    projects.mkdir(parents=True)
+    expected = derive_projects_table(clean_repo / "_bmad-output" / "projects")
+    manifest = _manifest(_hybrid("projects-index", "_bmad-output/PROJECTS.md", "projects-table"))
+    target = clean_repo / "_bmad-output" / "PROJECTS.md"
+    target.parent.mkdir(parents=True, exist_ok=True)
+    target.write_text(
+        "<!-- marshal-seed:begin region=projects-table model-version=1.0.0 sha=deadbeef -->\n"
+        "stale table\n<!-- marshal-seed:end region=projects-table -->\n",
+        encoding="utf-8",
+    )
+    write_state(
+        _seed_state(
+            managed=(
+                ManagedArtifact(
+                    id="projects-index",
+                    path="_bmad-output/PROJECTS.md",
+                    artifact_class="hybrid-managed-region",
+                    body_sha=hash_content("stale table\n"),
+                    inserted_region_spans=(
+                        RegionSpanRecord(name="projects-table", start=0, end=0, body_sha=hash_content("stale table\n")),
+                    ),
+                ),
+            ),
+        ),
+        repo_root=clean_repo,
+        never_write=_NO_NEVER_WRITE,
+    )
+    _commit_all(clean_repo)
+
+    result = run_update(clean_repo, manifest, run=True, yes=True, force=True, confirm=_unreachable_confirm)
+
+    text = target.read_text(encoding="utf-8")
+    assert result.applied == ("projects-index",)
+    assert expected.strip() in text
+    assert "stale table" not in text

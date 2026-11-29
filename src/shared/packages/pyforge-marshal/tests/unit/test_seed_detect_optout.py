@@ -1063,3 +1063,26 @@ def test_optout_imports_nothing_upward_from_detect():
     assert not {
         module for module in modules if any(module == layer or module.startswith(f"{layer}.") for layer in upward)
     }
+
+
+@pytest.mark.parametrize(
+    ("claim_path", "entry_path", "region", "claims", "drops"),
+    [
+        ("AGENTS.md", "AGENTS.md", "tiers", True, True),
+        ("AGENTS.md", "docs/AGENTS.md", "tiers", False, True),
+        ("AGENTS.md", "AGENTS.md", "other", False, False),
+    ],
+)
+def test_claims_region_and_without_region_claim_agree_except_for_the_path(
+    claim_path: str, entry_path: str, region: str, claims: bool, drops: bool
+) -> None:
+    """DW-FU-8-5-9: the two predicates agree on id and region name. Only ``_claims_region`` also
+    requires the recorded path."""
+    from pyforge.marshal.seed.detect.optout import _claims_region
+    from pyforge.marshal.seed.state.store import _without_region_claim
+
+    entry = _hybrid("agents-md", entry_path, "tiers")
+    state = _state(managed=(_region_claim("agents-md", claim_path, "tiers"),))
+    remaining = _without_region_claim(state, "agents-md", region)
+    assert _claims_region(state, entry, region) is claims
+    assert (remaining == ()) is drops

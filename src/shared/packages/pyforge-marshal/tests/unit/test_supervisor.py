@@ -2942,6 +2942,67 @@ def test_run_wall_clock_ceiling_approaching_journals_a_budget_warn():
     assert entries[-1]["payload"]["reason"] == "watched-process-exited"
 
 
+_BUDGET_KINDS = (
+    ("budget-warn", "observation"),
+    ("budget-stop", "intent"),
+    ("budget-stop", "outcome"),
+    ("budget-usage", "observation"),
+    ("budget-usage-stale", "observation"),
+    ("budget-story-breach", "observation"),
+)
+
+
+@pytest.mark.parametrize(("kind", "phase"), _BUDGET_KINDS)
+def test_every_budget_kind_validates_against_the_journal_schema(kind: str, phase: str) -> None:
+    entry: dict[str, object] = {
+        "id": {"writer_id": "supervisor", "counter": 1},
+        "ts": "2026-11-29T18:00:00.000Z",
+        "run_id": "acme-run-1",
+        "kind": kind,
+        "phase": phase,
+        "payload": {"scope": "run"},
+    }
+    if phase == "outcome":
+        entry["intent_id"] = {"writer_id": "supervisor", "counter": 0}
+    jsonschema.validate(instance=entry, schema=_journal_schema())
+
+
+def test_run_token_ceiling_approaching_journals_one_budget_warn():
+    """A fresh sample inside the approach band and short of the ceiling journals one ``budget-warn``
+    and keeps going. The wall-clock limits stay far above the tick count so they add no second warn."""
+    fs = FakeFs(journal_text=_launch_outcome_line("acme-run-1") + "\n")
+    clock = AdvancingClock()
+    harness = FakeHarness()
+    harness.usage_snapshot_result = _usage("3.6", 85, 85)
+
+    rc = run_supervisor(
+        _HOME,
+        "acme",
+        "acme-run-1",
+        4242,
+        _LOG_PATH,
+        _IDLE_THRESHOLD_MINUTES,
+        1_000_000.0,
+        100.0,
+        _MAX_WALL_CLOCK_MINUTES_PER_STORY,
+        _MAX_WALL_CLOCK_MINUTES_PER_RUN,
+        fs=fs,
+        process=FakeProcess(alive_for=6),
+        clock=clock,
+        observer=FakeObserver(pane="idle"),
+        harness=harness,
+        sleep=clock.sleep,
+    )
+
+    assert rc == 0
+    entries = _journal_entries(fs)
+    warns = [entry for entry in entries if entry["kind"] == "budget-warn"]
+    assert len(warns) == 1
+    assert warns[0]["payload"]["metric"] == "tokens"
+    assert "budget-stop" not in [entry["kind"] for entry in entries]
+    jsonschema.validate(instance=warns[0], schema=_journal_schema())
+
+
 def test_run_wall_clock_ceiling_breach_stops_and_detaches():
     """I/O matrix: ``run_elapsed_minutes >= limit`` -> ``budget-stop``
     intent/outcome, best-effort ``HarnessPort.stop``, detach reason

@@ -1983,15 +1983,15 @@ assigns it — REFERENCED (bmad-method ≥6.10.0, bmad-loop ≥0.8.1, copier ≥
 ≥0.72.2, tmux ≥3.7b, BMAD installer dirs), COPIED·MANAGED (`bmad-switch`,
 `bmad-loop-worktree`, the detector, `docs/dreams/README.md`, the CI workflow, the
 `.gitignore` model region), COPIED·SEEDED (starter Dream, `.bmad-config.toml`,
-`_bmad/custom/config.toml`, `.bmad-loop/policy.toml`, `specs/README.md`, deck scaffolding),
+`_bmad/custom/config.toml`, `specs/README.md`, deck scaffolding),
 GENERATED·DERIVED (the three adapter files, `PROJECTS.md` rows, the two symlinks, directory
-skeletons), HYBRID (`AGENTS.md` × 3 regions, `CLAUDE.md` × 2, `.gitignore` × 1, optional
+skeletons, `.bmad-loop/policy.toml`), HYBRID (`AGENTS.md` × 3 regions, `CLAUDE.md` × 2, `.gitignore` × 1, optional
 `README.md` badge)
 **And** `.claude/skills/**`, `pixi.toml` task blocks, and `library-llms-full.md` are present
 as `unclassified-deferred` with a rationale
 **And** the never-write set covers `docs/dreams/*.md` (except the init seed),
 `**/planning-artifacts/**` (except the init-seeded `specs/README.md`),
-`**/implementation-artifacts/**`, `docs/specs/*.md`, `_bmad/bmm/**`, `_bmad/core/**`
+`**/implementation-artifacts/**`, `docs/specs/*.md`, `_bmad/bmm/**`, `_bmad/core/**`, `_bmad/skf/**`
 **And** template bodies render the tier table, portability contract, and Dream-first workflow
 faithfully to `AGENTS.md`
 **And** the manifest loads clean and passes the coverage check from S-9.5

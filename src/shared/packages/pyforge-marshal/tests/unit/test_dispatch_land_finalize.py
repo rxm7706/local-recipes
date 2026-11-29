@@ -1151,6 +1151,19 @@ def test_finalize_marks_the_landed_stories_tier3_feed_row_done(tmp_path: Path, m
     assert _promotion_flags_79(tmp_path) == (True, True, False)
 
 
+@pytest.mark.live_tree
+def test_finalize_rolls_a_finished_epics_feed_row(tmp_path: Path, monkeypatch) -> None:
+    """The Tier-3 feed's epic row follows the sync's roll-up once every story in it is done."""
+    feed = _write_feed_79(tmp_path, _FEED_BACKLOG_79.replace("  79-2-another-story: backlog\n", ""))
+    _stub_planned_finalize(monkeypatch, tmp_path, _PublishVcs(ledger_text=_DONE_LEDGER_79))
+
+    assert finalize_dispatch_land(_SLUG_79, "79.1") == 0
+
+    text = feed.read_text(encoding="utf-8")
+    assert f"{_FEED_KEY_79}: done" in text
+    assert "epic-79: done" in text
+
+
 @pytest.mark.parametrize(
     ("before", "after"),
     [
