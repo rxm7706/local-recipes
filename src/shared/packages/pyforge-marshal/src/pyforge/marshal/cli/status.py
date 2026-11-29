@@ -2730,7 +2730,12 @@ def _render_text_status(data: Mapping[str, object], findings: tuple[Finding, ...
         # own reason/artifact inline -- `--format json` output is
         # unaffected (same fields either way, NFR-12).
         escalated = home["state"] == "paused-on-escalation"
-        prefix = "[ESCALATED] " if escalated else ""
+        if escalated:
+            prefix = "[ESCALATED] "
+        elif home["state"] == "unknown":
+            prefix = "[UNKNOWN] "
+        else:
+            prefix = ""
         # Story 25.5 (CAP-5): the machine field keeps the bare token
         # `"awaiting-operator"`; the remedy suffix is the HUMAN projection
         # of that same field (`status_core.AWAITING_OPERATOR_REMEDY`, the

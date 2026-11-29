@@ -3407,7 +3407,8 @@ resolution: 2026-11-29 — fixed: a failed fsync after an append is FsSyncError.
   summary: A journal line carrying the SAME top-level key twice is silently accepted last-wins by `json.loads`, so `{"run_id":"real","run_id":"forged"}` folds cleanly to an entry whose `run_id` is `"forged"` with zero quarantine -- in an append-only artifact whose read side otherwise reasons hard enough about tamper-evidence to bind every `sidecar_ref` to its owning entry.
   evidence: Flagged during Story 3.2's third review pass (Blind Hunter). Verified live: the line above yields `entries=1, quarantined=0, run_id='forged'`. Not fixed in this story: the remedy is an `object_pairs_hook` that rejects repeated keys, but it applies to the whole document including caller-authored `payload` sub-objects, so adopting it decides that a duplicate key anywhere inside an arbitrary business payload is fatal -- a writer-side/format policy question no AC answers, and no real writer emits duplicate keys today.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a repeated JSON key quarantines the line. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/journal.py:450,1065,1172 `json.loads(...)` calls -- no `object_pairs_hook` anywhere in the module (grep empty); a duplicate top-level key (e.g. two `run_id` keys) still silently last-wins. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4514,7 +4515,8 @@ resolution: 2026-11-29 — fixed: scope and review diffs use landing_base_branch
   summary: The `_render_text` spec-binding summary line reports only a story key and a bare violation count, never which specific command(s) were narrowed or that no spec was found -- that detail exists only in the shared `findings:` block rendered separately. A comment claiming this text projection "carries the same data as --format json" overstates it, since the JSON's `declared_commands` field has no text-format analogue at all.
   evidence: Code review pass on Story 2.7 (Blind Hunter + Edge Case Hunter, parallel). Confirmed by code inspection: `cli/gate.py::_render_text`'s spec-binding branch renders only `f"spec binding: {story} -- {violations} violation(s)"`, while `data["spec_binding"]["declared_commands"]` (and, after this pass's P3 patch, `"has_binding"`) is never projected into the text format at all -- an operator reading `--format text` alone cannot see which commands the spec declared without cross-referencing the `findings:` block's messages. Fixing this is a straightforward text-projection addition, but it is cosmetic (the underlying data and findings are already correct and complete) and out of this review-fix pass's own scope of the six named P1-P6 patches.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the text gate report lists the spec binding. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — cli/gate.py:1172 `_render_text`'s spec-binding line is still exactly `f"spec binding: {story} -- {violations} violation(s)"`; `declared_commands`/`has_binding` never reach the text projection. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4880,7 +4882,8 @@ resolution: 2026-11-29 — fixed: a negative advisory-lock timeout is refused. (
   summary: `cli/status.py::_render_text_status`'s per-home text line for a degraded ("unknown") row carries no inline marker distinguishing it from a legitimate state -- the WARN explaining why only appears in a separate `findings:` block later in the same output, so a reader skimming just the per-home lines can't tell "unknown" apart from a real state at a glance.
   evidence: Adversarial review pass on Story 5.1 (Edge Case Hunter, finding #4). Not a crash risk -- both `--format json`/`text` render every state value without error. Not fixed in this pass: cosmetic, and the fix (an inline marker convention) is better designed once Story 5.3's own escalation-queue visual-distinction work exists to share a consistent convention with, rather than inventing one here first.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: an unknown home is prefixed [UNKNOWN]. (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `cli/status.py::_render_text_status` (~line 2388): `state_text = home["state"]` is only specially handled for `awaiting-operator`; no equivalent branch exists for `unknown`, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

@@ -1397,6 +1397,9 @@ def _render_text(data: Mapping[str, object], findings: tuple[Finding, ...]) -> s
         # --format json).
         spec_binding_data = data["spec_binding"]
         lines.append(f"spec binding: {spec_binding_data['story']} -- {spec_binding_data['violations']} violation(s)")
+        lines.append(f"  has_binding: {spec_binding_data.get('has_binding')}")
+        for command in spec_binding_data.get("declared_commands") or ():
+            lines.append(f"  {command}")
     if "gate_record" in data:
         # Story 82.9 (AD-14: this text projection carries the same data as --format json).
         lines.append(describe_gate_record(data["gate_record"]))

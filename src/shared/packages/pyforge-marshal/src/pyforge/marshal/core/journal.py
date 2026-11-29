@@ -450,6 +450,21 @@ def _valid_sidecar_ref(ref: object) -> str | None:
     return ref
 
 
+def _loads(text: str) -> object:
+    """``json.loads`` that rejects a repeated key. A forged second ``run_id``
+    must quarantine, not win."""
+
+    def _pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        seen: set[str] = set()
+        for key, value in pairs:
+            if key in seen:
+                raise ValueError(f"duplicate key {key!r}")
+            seen.add(key)
+        return dict(pairs)
+
+    return json.loads(text, object_pairs_hook=_pairs)
+
+
 def sidecar_refs_from_lines(lines: Sequence[str]) -> tuple[str, ...]:
     """Sidecar blob paths referenced by journal ``lines`` -- whole-payload
     ``{"sidecar_ref": ...}`` placeholders AND field-offload refs such as
@@ -463,7 +478,7 @@ def sidecar_refs_from_lines(lines: Sequence[str]) -> tuple[str, ...]:
         if '"sidecar_ref"' not in line and SCOPE_VIOLATION_ADVISORIES_SIDECAR_REF not in line:
             continue
         try:
-            document = json.loads(line)
+            document = _loads(line)
         except ValueError, TypeError, RecursionError:
             continue
         if not isinstance(document, Mapping):
@@ -536,7 +551,7 @@ def _offloaded_payload_field(
     if not isinstance(blob, str):
         return None
     try:
-        parsed = json.loads(blob)
+        parsed = _loads(blob)
     except ValueError, TypeError, RecursionError:
         return None
     if not isinstance(parsed, Mapping):
@@ -1125,7 +1140,7 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
     every OTHER invariant (``ts``/``run_id``/``kind``/``phase``/
     ``intent_id``/``story``) is validated once, uniformly, before this
     function ever looks at whether a sidecar needs resolving."""
-    document = json.loads(raw_line)
+    document = _loads(raw_line)
     if not isinstance(document, Mapping):
         raise ValueError(f"journal line must decode to a JSON object, got {document!r}")
 
@@ -1168,7 +1183,7 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
     if blob is None:
         raise _SidecarUnresolved(f"missing sidecar blob for {ref!r}")
     try:
-        resolved_payload = json.loads(blob)
+        resolved_payload = _loads(blob)
     except (ValueError, TypeError, RecursionError) as exc:
         # The full ValueError, not just JSONDecodeError (review finding,
         # verified live): a blob supplied as `bytes` carrying invalid UTF-8
@@ -1232,7 +1247,7 @@ def _best_effort_recover(raw_line: object) -> tuple[StoryKey | None, str | None]
     ``int()`` rejects with a PLAIN ``ValueError`` on CPython >= 3.11
     ("Exceeds the limit (4300 digits) for integer string conversion")."""
     try:
-        document = json.loads(raw_line)
+        document = _loads(raw_line)
     except ValueError, TypeError, RecursionError:
         return None, None
     if not isinstance(document, Mapping):

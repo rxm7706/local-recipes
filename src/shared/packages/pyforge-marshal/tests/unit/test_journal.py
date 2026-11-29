@@ -954,3 +954,9 @@ def test_resolve_scope_violation_advisories_from_offloaded_sidecar_ref() -> None
         sidecars=sidecars,
     )
     assert resolved == ({"code": "MRS-GATE-012", "path": "src/outside.py"},)
+
+
+def test_fold_quarantines_a_duplicate_key():
+    folded = fold(['{"run_id": "real", "run_id": "forged"}\n'])
+    assert folded.entries == ()
+    assert folded.quarantined

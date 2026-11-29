@@ -573,3 +573,26 @@ def test_cross_surface_rules_for_changed_files_story_spec_under_projects() -> No
     rules = gate.cross_surface_rules_for_changed_files(changed)
     assert len(rules) == 1
     assert rules[0].rule_id == "flag-gate"
+
+
+def test_text_renders_the_spec_binding_fields():
+    from pyforge.marshal.cli.gate import _render_text
+
+    text = _render_text(
+        {
+            "slug": "acme",
+            "root": "/tmp/acme",
+            "policy_source": None,
+            "scope": "policy-seed-only",
+            "scope_note": "mid-run freezes not visible",
+            "spec_binding": {
+                "story": "2.3",
+                "violations": 0,
+                "has_binding": True,
+                "declared_commands": ["pytest -q"],
+            }
+        },
+        (),
+    )
+    assert "has_binding: True" in text
+    assert "pytest -q" in text
