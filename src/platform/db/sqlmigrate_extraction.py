@@ -193,9 +193,17 @@ def load_map(path: Path = MAP_PATH) -> MigrationMap:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
     default = str(data.get("default") or DEFAULT_DISTRIBUTION)
     distributions: dict[str, dict[str, int]] = {}
+    seen: dict[str, str] = {}
     for name, entry in (data.get("distributions") or {}).items():
         raw = (entry or {}).get("migrations") or {}
-        distributions[str(name)] = {str(key): int(value) for key, value in raw.items()}
+        migrations = {str(key): int(value) for key, value in raw.items()}
+        for key in migrations:
+            previous = seen.get(key)
+            if previous is not None:
+                msg = f"migration key {key!r} is in both {previous!r} and {name!r}"
+                raise ValueError(msg)
+            seen[key] = str(name)
+        distributions[str(name)] = migrations
     if default not in distributions:
         msg = (
             f"sqlmigrate-map.yaml default distribution {default!r} has no "

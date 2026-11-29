@@ -4525,7 +4525,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "a75689599021539129e0e5b9827b8990076c0882"
+  "memlog": "69bf4b1acc1ba571edfc7081e57444f2e384193a"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
@@ -4839,7 +4839,7 @@
    "src/platform/db/liquibase_update.py": "7684baff411dfe5124744b1d4d24e69f8e6bbe41",
    "src/platform/db/postgres_backup.py": "7fe5012fd5cd17293cdb73358f5ef7d4f812ebd4",
    "src/platform/db/sqlmigrate-map.yaml": "5487abe5ff65d1ee881b004d21b679260087c143",
-   "src/platform/db/sqlmigrate_extraction.py": "8c7ac1724cf9e362f8f5af40cad7a0cb6c149603",
+   "src/platform/db/sqlmigrate_extraction.py": "2750d98508a3f6ccf0089de5b025e94068ab3d95",
    "src/platform/dbgpt_integration/__init__.py": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/platform/dbgpt_integration/apps.py": "f07c0fa65e0d303e21f181c11d68aef0f4e2441d",
    "src/platform/dbgpt_integration/migrations/0001_create_dbgpt_schema.py": "3be3bdb56be63aff53176b66bde14e6615766281",
@@ -5035,7 +5035,7 @@
    "src/platform/tests/policy/test_non_atomic_views.py": "597ebf509ee59b42e5de4f0cd8ecf3ab8b9d6d70",
    "src/platform/tests/policy/test_openfeature_channel_policy.py": "1942c912327d2a4336f6d4b27a0e8d7e89120777",
    "src/platform/tests/policy/test_platform_dev_local_leaf.py": "b76540e680628fbc7e4cafeb41f0587916cd26dd",
-   "src/platform/tests/policy/test_sqlmigrate_extraction.py": "087ae0fffd0ba1dd339bbf71612ceb00257d49c2",
+   "src/platform/tests/policy/test_sqlmigrate_extraction.py": "1752028912c00f9405db2c8c34445862301b14f4",
    "src/platform/tests/policy/test_test_databases_still_migrate.py": "2e7b1d80edb7035bc59582e8c58458db730b38b3",
    "src/platform/tests/policy/test_typing_policy.py": "e807c419113a07d8d840e32e4f728ddeb4d15fd6",
    "src/platform/tests/policy/test_warden_platform_env_import.py": "cab6530bd9f0c655225e8947db4d82f0e439c143",
@@ -5903,7 +5903,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "d1113ad8e5a611c3a66867642b13920550ae81f4"
+  "memlog": "abe7fafca4ce9099c121c08d0c8608c430273a18"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},

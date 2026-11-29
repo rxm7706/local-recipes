@@ -4229,11 +4229,11 @@ resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises Run
   origin: spec-deferred 991513e38329 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a migration key in two distributions is refused (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/db/sqlmigrate_extraction.py:57-63 MigrationMap.lookup still returns the first distribution whose migrations contains the key (YAML insertion order) and never reports a duplicate; load_map (:188-201) does not check. src/platform/db/README.md:35-37 still says the id space 'cannot silently collide'. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file: `MigrationMap.lookup` still resolves a doubly-claimed migration key by YAML insertion order, contradicting db/README.md's 'cannot silently collide'. Evidence: `def lookup` is present in `db/sqlmigrate_extraction.py` unchanged.
-
 ### DW-FU-41-3-14: Scribe's test suite now hard-depends on the platform tree, so the package can no longer be tested standalone.
 
 - source_spec: `planning-artifacts/specs/spec-41-3-scribe-ddl-moves-into-the-changelog.md`

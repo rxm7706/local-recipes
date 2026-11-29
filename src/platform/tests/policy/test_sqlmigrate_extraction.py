@@ -190,6 +190,23 @@ def test_unmapped_but_legit_named_changeset_is_not_a_false_positive(tmp_path) ->
     assert find_unexpected_changesets(migration_map, changelog_dir=changelog) == []
 
 
+def test_load_map_rejects_a_key_in_two_distributions(tmp_path) -> None:
+    path = tmp_path / "sqlmigrate-map.yaml"
+    path.write_text(
+        "default: alpha\n"
+        "distributions:\n"
+        "  alpha:\n"
+        "    migrations:\n"
+        "      app.0001_initial: 1\n"
+        "  beta:\n"
+        "    migrations:\n"
+        "      app.0001_initial: 2\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="both 'alpha' and 'beta'"):
+        load_map(path)
+
+
 def test_live_changelog_has_no_unexpected_changesets() -> None:
     """The real changelog tree on this checkout is clean (the gate this repo
     actually runs) -- no Django/DB needed, pure filesystem + YAML."""
