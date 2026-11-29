@@ -1171,3 +1171,19 @@ class TestEndToEnd:
         assert any("pypi.org" in u for u in pypi_simple)
         assert any("github.com" in u for u in github)
         assert any("registry.npmjs.org" in u for u in npm)
+
+
+def test_project_pixi_config_follows_the_repo_root_not_the_cwd(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-5-5-5: a run from a subdirectory still reads the checkout's project layer."""
+    root = tmp_path / "repo"
+    (root / ".pixi").mkdir(parents=True)
+    (root / ".pixi" / "config.toml").write_text('detached = "from-root"\n', encoding="utf-8")
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    monkeypatch.chdir(elsewhere)
+    monkeypatch.setattr(_http, "_PIXI_SYSTEM_CONFIG", tmp_path / "no-system.toml")
+    monkeypatch.setattr(_http.Path, "home", lambda: tmp_path / "no-home")
+    fake = type(sys)("_paths")
+    fake.get_repo_root = lambda: root
+    monkeypatch.setitem(sys.modules, "_paths", fake)
+    assert _http.read_pixi_config().get("detached") == "from-root"

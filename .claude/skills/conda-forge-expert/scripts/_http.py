@@ -480,11 +480,10 @@ def auth_headers_for(url: str, skip_auth: bool = False) -> dict[str, str]:
         return {}
     headers: dict[str, str] = {}
     host = _host_of(url)
-    # Substring match (not equality) is deliberate and pre-existing — matches
-    # any caller-supplied github.com subdomain (e.g. a future
-    # codeload.github.com/gist.github.com call site), same as before this fix.
-    # `api.github.com` needs no separate clause: it contains `github.com`.
-    is_github_host = "github.com" in host
+    # Equality or a real subdomain. A substring match treated github.com.evil.example
+    # as GitHub and attached GITHUB_TOKEN / GH_TOKEN (DW-5-5-3). api.github.com,
+    # gist.github.com and codeload.github.com still match as subdomains.
+    is_github_host = host == "github.com" or host.endswith(".github.com")
 
     # Short-circuit: the allowlist only ever gates a JFrog credential, so when
     # none is set there is nothing to gate and the scan is pure cost. It is not
@@ -698,8 +697,8 @@ def read_pixi_config() -> dict:
     """Read pixi config — every layer that exists, merged the way pixi merges.
 
     Layers, lowest priority first: system `/etc/pixi/config.toml`, user
-    `~/.pixi/config.toml`, project `./.pixi/config.toml` (relative to the
-    working directory). A later layer wins per key, as `pixi config list`
+    `~/.pixi/config.toml`, project `<repo>/.pixi/config.toml` (the repository
+    root, or the working directory when that root cannot be found). A later layer wins per key, as `pixi config list`
     reports its own merged view (probed on pixi 0.84.2):
 
     * a top-level key — a scalar, a list such as `default-channels`, or any
@@ -727,10 +726,16 @@ def read_pixi_config() -> dict:
         import tomllib
     except ImportError:
         return {}
+    try:
+        from _paths import get_repo_root
+
+        root = get_repo_root() or Path.cwd()
+    except ImportError:
+        root = Path.cwd()
     layers = [
         _PIXI_SYSTEM_CONFIG,
         Path.home() / ".pixi" / "config.toml",
-        Path(".pixi") / "config.toml",
+        root / ".pixi" / "config.toml",
     ]
     merged: dict = {}
     for p in layers:
