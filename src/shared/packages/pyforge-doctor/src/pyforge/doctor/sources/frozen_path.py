@@ -61,6 +61,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import yaml
+from pyforge.core.errors import PyforgeError
 
 from ..cli_bridge import CliBridgeError, run_git
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
@@ -81,7 +82,7 @@ _CHECK = "frozen-path-changed"
 _CHECK_UNEVALUABLE = f"{_CHECK}-unevaluable"
 
 
-class _Unevaluable(Exception):
+class _Unevaluable(PyforgeError, Exception):
     """The ledger exists but cannot be read as a ledger -- a cannot-evaluate WARN, never an OK."""
 
 

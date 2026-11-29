@@ -49,6 +49,7 @@ from typing import Any, NamedTuple
 
 import yaml
 from pyforge.core.cutover_root import LOCAL_DEV_RELATIVE, CutoverRootError, root_of_record
+from pyforge.core.errors import PyforgeError
 
 from ..cli_bridge import CliBridgeError, run_git
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
@@ -151,7 +152,7 @@ class CapExtract:
     cite_id: str
 
 
-class _Unevaluable(Exception):
+class _Unevaluable(PyforgeError, Exception):
     """The ledger cannot be read as a ledger -- one cannot-evaluate WARN, never an OK."""
 
 

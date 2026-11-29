@@ -52,6 +52,7 @@ import tempfile
 from pathlib import Path
 
 from pyforge.core.cutover_root import LOCAL_DEV_RELATIVE, CutoverRootError, RootOfRecord, root_of_record
+from pyforge.core.errors import PyforgeError
 from pyforge.core.flags import OVERLAYS_FILE_NAME
 
 from ..cli_bridge import CliBridgeError, run_git
@@ -81,7 +82,7 @@ _DEFAULT_SOURCE = "default"
 _SHORT_SHA = 12
 
 
-class _Unevaluable(Exception):
+class _Unevaluable(PyforgeError, Exception):
     """An input cannot be read -- one cannot-evaluate WARN, never an OK."""
 
     def __init__(self, message: str, **evidence: object) -> None:
