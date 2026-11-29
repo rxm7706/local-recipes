@@ -1833,7 +1833,7 @@ deployment.
 
 - source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
   summary: A fact-only move re-exports every pptx, so each refresh run adds about 41 MB of pptx history.
-  evidence: facts carry the fleet story counts and the tree's commit date, so a derive after any merge moves every deck's facts and every pptx stamp; `db453087ec` wrote 20 pptx (41.1 MB) and the branch's final derive wrote 20 more, squashed before push (retro finding 9, action 8). `DW-herald-67-5-3` covers stamp-code edits only.
+  evidence: facts carry the fleet story counts and the tree's commit date, so a derive after any merge moves every deck's facts and every pptx stamp; the branch's first commit wrote 20 pptx (41.1 MB) and its final derive wrote 20 more; the branch was squashed before push into `f60dbfa348` (retro finding 9, action 8). `DW-herald-67-5-3` covers stamp-code edits only.
   location: scripts/deck_export.py
   origin: herald Epics 68 and 69 retrospective, 2026-11-29 (branch `herald-followups-2026-11-29`)
   fix: rule whether a fact-only move re-exports pptx; if not, keep volatile facts out of the pptx stamp's inputs (or render them as a field the pptx reads at open), so only a structural change re-exports.

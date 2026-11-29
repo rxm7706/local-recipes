@@ -21,6 +21,8 @@ evidence:
 
 # pyforge-herald — Retrospective, Epics 68 and 69 (2026-11-29)
 
+> **Squash note (2026-11-29, before landing).** Commit `db453087ec`, named below as it stood when this retrospective was written, was squashed with the close-out into `f60dbfa348` before the branch was pushed (the retrospective's action 8, so one set of pptx bytes reaches history); read each mention of it as the first state of that commit's content.
+
 ## Epic summary
 
 - **Epic 68**, *The posters are published and a weekly check keeps watch*, minted 2026-11-29 from the station Dream's

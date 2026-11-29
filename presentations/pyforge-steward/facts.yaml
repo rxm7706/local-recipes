@@ -4,7 +4,7 @@
 deck: pyforge-steward
 persona: "PyForge Steward"
 derived_at: "2026-11-29T03:33:22-06:00"
-tree: "db453087ec8a9312ebb742e3c65449bad2ba067e-dirty"
+tree: "f60dbfa348909594280618ccdd0be05abe1cfbcf"
 facts:
   - id: atlas_epics_done_total
     value: "50/54"
