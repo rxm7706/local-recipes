@@ -314,7 +314,7 @@ class LocalFs:
         if not path.name:
             raise FsError(f"cannot write {path}: path has no file name")
         try:
-            atomic_write_text(path, payload.text, mode=0o600)
+            atomic_write_text(path, payload.text, mode=0o600, durable=True)
         except OSError as exc:
             raise FsError(f"cannot write {path}: {exc}") from exc
 

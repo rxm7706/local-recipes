@@ -1179,7 +1179,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-10-3-the-apply-runner-transactional-guarded.md`
   summary: `run_apply` records `None` for any target that is not a regular file, and its restore path only removes `if target.is_file()`. A manifest artifact whose path is a directory -- the packaged manifest's `deck-scaffolding` entry is `path: "presentations/{{ slug }}/"`, rationale "Genesis lays the directory" -- therefore survives rollback along with everything `commit` created under it. The same asymmetry covers empty parent directories `atomic_write_bytes` creates for a nested target, and the case where a `commit` replaces a regular-file target with a directory (`os.replace` onto a non-empty directory fails, and the file is reported unrestorable instead).
   evidence: Raised by both of this story's review passes and reproduced by execution: an action creating `adir/` plus `adir/junk.txt`, followed by a failing action, leaves both on disk after rollback. Not fixed here: `seed/fs.py` ships no directory-removal primitive (its own `remove` docstring says so explicitly, contrasting itself with `ports/fs.py`'s separate `remove_empty_dir`), and P-01 forbids reaching around `fs` with `shutil`/`os` on a target path -- so the fix adds a primitive to the guard module, outside this story's Surface and inside its Never list. The runner's docstring now enumerates this residue precisely rather than mentioning only empty parent directories.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a rolled-back apply removes ancestor directories that did not exist beforehand (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — seed/apply/run.py:248-250 `if snapshot is None: if target.is_file(): fs.remove(...)` -- target.is_file() is False for a directory, so fs.remove is never called and the directory (plus everything commit created under it) survives rollback. seed/fs.py:399-412 remove() only wraps Path.unlink() and offers no directory-removal primitive. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-10-3-3` there) during the pre-shutdown deferred-work audit.
@@ -1191,7 +1192,6 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   verified: 2026-09-05 — STANDS — `seed/fs.py` still ships no directory-removal primitive (grep `remove_dir`/`rmtree` empty).
 
   progress: 2026-10-05 — Story 70.2 closes the apply-created-directory half only: `seed/fs.py::remove_directory_tree` and `seed/apply/run.py:251` remove a directory target on rollback after nested files are restored. Parent directories `atomic_write_bytes` creates and a file replaced by a directory remain open here.
-
 ### DW-10-3-4: A symlinked target is snapshotted through the link but restored over it, leaving neither the link nor its referent as they were
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-10-3-the-apply-runner-transactional-guarded.md`
   summary: `run_apply`'s snapshot predicate is `target.is_file()`, which FOLLOWS symlinks, so a symlinked artifact captures its referent's bytes; but `fs.write` -> `atomic_write_bytes` -> `os.replace` replaces the link itself (POSIX `rename(2)` never follows a symlink at its destination -- `seed/fs.py`'s own docstring records this, confirmed by direct execution). Rollback therefore turns the symlink into a regular file holding the referent's old bytes, while the referent keeps whatever `commit` wrote through it: a state that matches neither before nor after.
@@ -3168,14 +3168,14 @@ resolution: 2026-11-29 — fixed: a redacted atomic write is mode 0600. (deferra
   summary: `LocalFs.write_redacted_atomic` gives the gate-evidence record atomic VISIBILITY, not durability -- `write_text_atomic` never `fsync`s the temp file descriptor before `os.replace`, nor the parent directory afterwards. A host crash or power loss immediately after `marshal` returns successfully can therefore leave the evidence record absent, truncated, or zero-length on ext4/XFS with default mount options, even though the caller was told the write succeeded. This matters more for this file than for the package's other writes: `RecordPort`'s entire premise is that the record is the durable proof of what a gate checked months later, and `ports/record.py`'s own docstring frames the write as durable. The fix is `os.fsync(fd)` before `os.replace` plus an `os.fsync` on the opened parent directory -- ~4 lines in `write_text_atomic`, which then applies to every `FsPort` caller (marker files, materialized policy) and so wants the same "does every caller want to pay for this?" decision as the file-mode entry above.
   evidence: Confirmed by reading `adapters/fs_local.py::write_text_atomic` during Story 2.6's fourth review pass (Blind Hunter): the sequence is `os.open(tmp, O_WRONLY|O_CREAT|O_EXCL, 0o666)` -> `os.fdopen(...).write(content)` -> `os.replace(tmp, path)`, with no `fsync` anywhere in the function or its callers. PRE-EXISTING in Story 1.4's primitive and out of this story's surface, whose Always clause specifies `write_redacted_atomic` delegates to `write_text_atomic` with "no new write mechanics, only a type boundary" -- and, like the file-mode entry, only becomes urgent once `cli/gate.py` wiring lands and real records start hitting disk. Pairs naturally with that entry: both are properties of the shared primitive that the evidence-record use case wants tightened, and both should be decided together.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a redacted record write fsyncs the file and its parent before the caller is told it landed (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-core/src/pyforge/core/atomic_write.py -- no `fsync` call anywhere (grep empty). The primitive's two real callers today, cli/adapters.py:1395/1757 (state files, RecordPort) and adapters/notify_file_desktop.py:63 (NotifyPort), inherit this atomic-visibility-not-durability gap live, not just theoretically. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-2-6-gate-evidence-record-with-redaction-at-egress.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — the shared primitive `pyforge.core.atomic_write` (Story 14.2) contains no `fsync` at all (grep empty), so the durable record still has atomic visibility, not durability.
-
 ### DW-FU-2-6-11: The AD-34 bare-`str` meta-guard cannot see a method inherited from a base Protocol defined in a DIFFERENT module. This review pass extended `_bare_str_param_violations` to resolve same-module bases (a `class_map` built per parsed module), which covers the realistic near-term shape -- a shared base Protocol added next to the ports that use it -- but a base imported from elsewhere in the package (or from `typing_extensions`) still yields zero violations for every method it contributes, because the guard is a per-file AST scan with no cross-module symbol resolution. Closing it properly means either resolving imports across the `ports/` package during the scan, or switching guard (2) from AST inspection to runtime introspection of the imported Protocol's `__mro__` (which would also subsume the `Annotated`/quoted-annotation special-casing the guard has accumulated over four review passes).
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-2-6-gate-evidence-record-with-redaction-at-egress.md`
@@ -4650,14 +4650,14 @@ resolution: 2026-11-29 — fixed: the text gate report lists the spec binding. (
   summary: `run_batch_pr`'s `add_labels` call (applying a fired `label` landing rule once the PR already exists) shares `MRS-DEPLOY-014` with every other `ForgePort`/`gh` failure site (`find_open_pr`/`create_pr`/`update_pr`) -- so a caller reading the envelope's `findings` alone cannot distinguish "the PR write itself failed" (no PR exists/was updated) from "the PR opened/updated cleanly but labeling it afterward failed" (a real, already-durable PR exists; only its labels are stale) without also reading `data.opened`/`data.updated`/`data.pr_number`.
   evidence: Implementation of Story 4.4. `_evaluate_hygiene`'s `required_check` failure path is a distinct code (`MRS-DEPLOY-013`, `Verdict.SCOPE_VIOLATION`) precisely so a blocking hygiene refusal is distinguishable from a forge command failure -- but `add_labels`'s own failure (a real write attempted AFTER the PR already durably exists) reuses the same `MRS-DEPLOY-014`/`Verdict.ERROR` tier as a `find_open_pr`/`create_pr`/`update_pr` failure (where no PR write has landed at all), mirroring Story 4.3's own `land-story` precedent of folding a post-success reporting gap into a shared code rather than inventing a new one for every emit site. `data.pr_number`/`data.opened`/`data.updated` are always populated by the time `add_labels` could fail, so the distinction IS recoverable from the envelope -- just not from the finding code alone. A real fix (a dedicated `MRS-DEPLOY-01x` for "label application failed after an already-successful PR write") is a straightforward addition but was judged not worth a new code for this pass, since no AC in this story names the distinction and the envelope's own `data` fields already carry it.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: labels that do not apply are MRS-DEPLOY-031, a warning, after the pull request exists (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/deploy.py:3000`: `forge.add_labels` failure still raises the same `_MRS_DEPLOY_014` shared with `find_open_pr`/`create_pr`/`update_pr` failures, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-4-batch-pull-request-with-hygiene-preflight.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/deploy.py:3039-3046` `forge.add_labels` failure still reports `_MRS_DEPLOY_014`, shared with the PR-write failures.
-
 ### DW-FU-4-4-2: `cli/deploy.py::_FORGE_REPO` is a hardcoded module constant (`"rxm7706/local-recipes"`) with no runtime verification against the actual git remote of the working repo -- a comment asserts this is safe ("every Marshal station lives inside this ONE physical repo"), but nothing checks it.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-4-batch-pull-request-with-hygiene-preflight.md`
@@ -4679,14 +4679,14 @@ resolution: 2026-11-29 — fixed: the text gate report lists the spec binding. (
   summary: Only a LOCAL branch-existence check (`vcs.branch_exists`) gates entry into `run_batch_pr`'s hygiene+PR-write path -- nothing confirms `loop/{slug}` has actually been PUSHED to the forge repo before hygiene evaluation begins.
   evidence: Code review pass on Story 4.4 (D2). Confirmed by code inspection: `run_batch_pr` checks `vcs.branch_exists(git_repo_root, head_branch)` (a local git ref check) before proceeding through wave discovery, the hygiene preflight, and eventually `forge.find_open_pr`/`create_pr` -- there is no earlier check that the branch is known to `gh`/the remote at all. In practice `gh pr create --head <branch>` (inside `GhForge.create_pr`) will fail cleanly and loudly (`ForgeCommandError`, surfaced as `MRS-DEPLOY-014`) if the branch isn't pushed, so the natural failure path is already reasonably safe -- the run does not silently succeed or corrupt state, it just fails later than it could. Not fixed in this pass: an earlier, clearer precondition check (e.g. `git ls-remote` against the configured forge repo) would fail faster with a better message naming the real problem ("branch not pushed") instead of a generic `gh pr create` stderr blob, but this is a UX polish, not a safety gap, and no AC in this story names it.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: batch-pr warns when the head branch is not on the forge remote (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/deploy.py:1986,2591` still only call `vcs.branch_exists` (a local check) before proceeding into the hygiene preflight and PR-write path; no `ls-remote`/push-state precheck exists (`grep -n "ls-remote\|ls_remote" cli/deploy.py` empty). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-4-batch-pull-request-with-hygiene-preflight.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — no `ls-remote` pre-check before the hygiene/PR path (grep empty).
-
 ### DW-FU-4-4-4: `GhForge.add_labels`'s multi-label `gh pr edit --add-label X --add-label Y ...` call reports all-or-nothing failure -- if GitHub partially applies labels before rejecting one, the caller has no way to know which of the intended labels actually landed versus which didn't.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-4-batch-pull-request-with-hygiene-preflight.md`
@@ -7600,9 +7600,9 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 81c7dd00c9e1 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-24 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: bootstrap reports a pack source_commit that is not HEAD and leaves present members in place (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — cli/context_bootstrap.py:210-237 _serve_from installs members from a verified pack and only copies manifest.source_commit into the report (:233-234); nothing compares it with the clone's HEAD (_source_commit, :260, is used only when writing a pack), and present members are never refreshed. (2026-09-30 deferral burn-down triage)
-
 ### DW-FU-46-1-3: The rebuild fallback cannot complete in the session-default pyforge-guild env: codegraph is in no guild lock, and scribe graph compile needs the pyforge-scribe extras.
 
 - source_spec: `planning-artifacts/specs/spec-46-1-a-bare-clone-bootstraps-the-substrate.md`

@@ -3168,8 +3168,8 @@ def run_batch_pr(
         except ForgeCommandError as exc:
             findings.append(
                 Finding(
-                    code=_MRS_DEPLOY_014,
-                    severity=Severity.ERROR,
+                    code="MRS-DEPLOY-031",
+                    severity=Severity.WARN,
                     message=(
                         f"batch PR #{pr.number} opened/updated, but applying "
                         f"label(s) {list(deduped_labels)} failed: {exc}"

@@ -716,6 +716,18 @@ def test_a_nested_target_is_restored_on_rollback(tmp_path):
     assert not (tmp_path / "docs" / "fresh" / "new.md").exists()
 
 
+def test_rollback_removes_ancestors_that_did_not_exist(tmp_path):
+    plan = _fresh_plan(tmp_path, _action("new", "docs/fresh/new.md"))
+    with pytest.raises(RuntimeError):
+        run_apply(
+            plan,
+            repo_root=tmp_path,
+            never_write=_OPEN,
+            commit=_committer(tmp_path, [], fail_at=0),
+        )
+    assert not (tmp_path / "docs").exists()
+
+
 # --- structural guarantees (P-04/P-07, and Story 10.2's merge) --------------
 
 

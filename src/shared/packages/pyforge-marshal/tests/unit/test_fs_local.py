@@ -427,6 +427,18 @@ def test_write_redacted_atomic_writes_the_payloads_text(fs, tmp_path):
     assert stat.S_IMODE(target.stat().st_mode) == 0o600
 
 
+def test_write_redacted_atomic_asks_for_a_durable_write(tmp_path, monkeypatch):
+    seen: dict[str, object] = {}
+
+    def spy(path, text, *, encoding="utf-8", mode=None, durable=False):
+        seen["durable"] = durable
+        path.write_text(text, encoding=encoding)
+
+    monkeypatch.setattr("pyforge.marshal.adapters.fs_local.atomic_write_text", spy)
+    LocalFs().write_redacted_atomic(tmp_path / "gate-record.json", Redacted(text="{}"))
+    assert seen["durable"] is True
+
+
 def test_write_redacted_atomic_creates_parent_dirs(fs, tmp_path):
     target = tmp_path / "nested" / "deeper" / "gate-record.json"
     fs.write_redacted_atomic(target, Redacted(text="{}"))

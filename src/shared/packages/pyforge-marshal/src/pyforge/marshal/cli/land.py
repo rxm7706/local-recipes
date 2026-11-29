@@ -1003,8 +1003,8 @@ def run_land(
         except ForgeCommandError as exc:
             findings.append(
                 Finding(
-                    code="MRS-DEPLOY-014",
-                    severity=Severity.ERROR,
+                    code="MRS-DEPLOY-031",
+                    severity=Severity.WARN,
                     message=(
                         f"PR #{pr.number} opened/updated, but applying label(s) {list(deduped_labels)} failed: {exc}"
                     ),

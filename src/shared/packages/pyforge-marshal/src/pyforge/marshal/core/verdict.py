@@ -1048,6 +1048,9 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-DEPLOY-026": Verdict.WARN,
     "MRS-DEPLOY-027": Verdict.WARN,
     "MRS-DEPLOY-028": Verdict.WARN,
+    "MRS-DEPLOY-029": Verdict.WARN,
+    "MRS-DEPLOY-030": Verdict.WARN,
+    "MRS-DEPLOY-031": Verdict.WARN,
     "MRS-SPIN-016": Verdict.WARN,
     # Story 15.1 (fleet homes refresh, FR-133..FR-135, AD-21):
     # MRS-REFRESH-001 (enumerate/fetch/repo-root) at ERROR -- the sweep
@@ -1400,6 +1403,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # a declared-active layer's kit item or scribe binary no longer
     # resolves, but the session/iteration itself is otherwise unaffected.
     "MRS-CTX-009": Verdict.WARN,
+    "MRS-CTX-010": Verdict.WARN,
     "MRS-PLAN-001": Verdict.WARN,
     # Story 28.7 (index freshness is an advisory finding,
     # SPEC-marshal-token-economy CAP-10): all four staleness codes are

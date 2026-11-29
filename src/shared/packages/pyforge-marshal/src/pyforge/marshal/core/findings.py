@@ -1676,6 +1676,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # 030 WARN when the head branch is not on the forge remote.
         "MRS-DEPLOY-029",
         "MRS-DEPLOY-030",
+        # Deferral burn-down: the PR exists; labels that did not apply are a WARN, not the forge-write error.
+        "MRS-DEPLOY-031",
         "MRS-SPIN-016",
         # Story 15.1 (fleet homes refresh, FR-133..FR-135, AD-21):
         # MRS-REFRESH-001 enumerate/fetch/repo-root failure (ERROR);

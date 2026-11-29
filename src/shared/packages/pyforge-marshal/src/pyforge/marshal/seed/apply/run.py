@@ -403,7 +403,7 @@ def run_apply(
             applied.append(action.artifact_id)
     except BaseException as original:
         unrestorable = _restore(snapshots, repo_root=repo_root, never_write=never_write)
-        for ancestor in reversed(missing_ancestors):
+        for ancestor in sorted(missing_ancestors, key=lambda path: len(path.parts), reverse=True):
             try:
                 fs.remove_empty_directory(ancestor, repo_root=repo_root, never_write=never_write)
             except OSError:

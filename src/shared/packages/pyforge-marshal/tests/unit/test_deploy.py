@@ -2306,8 +2306,31 @@ label = "maintenance"
     assert payload["data"]["opened"] is True
     assert payload["data"]["labels_applied"] == []
     codes = [finding["code"] for finding in payload["findings"]]
-    assert "MRS-DEPLOY-014" in codes
-    assert exit_code != 0
+    assert "MRS-DEPLOY-031" in codes
+    assert exit_code == 0
+
+
+def test_batch_pr_warns_when_the_branch_is_not_on_the_remote(tmp_path, capsys, monkeypatch):
+    policy_path = _write_batch_pr_project_policy(tmp_path, "")
+    monkeypatch.setattr(deploy_module, "repo_root", lambda: tmp_path)
+    monkeypatch.setattr(deploy_module, "conventional_project_policy_path", lambda slug: policy_path)
+    vcs = _FakeVcs(
+        existing_branches=frozenset({"loop/acme"}),
+        merge_base_sha="base-sha",
+        window_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+        resolve_ref_sha="head-sha-abc",
+        changed_paths=("docs/notes.md",),
+    )
+    vcs.remote_branch_exists = lambda _root, _branch, remote="origin": False
+    forge = _FakeForge(existing=None)
+
+    deploy_module.run_batch_pr(_batch_pr_args(), vcs=vcs, fs=LocalFs(), forge=forge)
+
+    payload = json.loads(capsys.readouterr().out)
+    assert "MRS-DEPLOY-030" in [finding["code"] for finding in payload["findings"]]
+    assert "branch not pushed" in payload["findings"][0]["message"] or any(
+        "branch not pushed" in finding["message"] for finding in payload["findings"]
+    )
 
 
 def test_batch_pr_p4_branch_moved_before_pr_write_refuses(tmp_path, capsys, monkeypatch):
