@@ -1339,7 +1339,10 @@ def _add_workspace_subparsers(workspace_parser: argparse.ArgumentParser) -> None
     clean.add_argument(
         "--merged-only",
         action="store_true",
-        help="only archive worktrees whose branch is already merged into its source",
+        help=(
+            "only archive worktrees whose branch is already merged into its source. "
+            "A fresh branch whose tip is that source counts as merged and is archived too"
+        ),
     )
     clean.add_argument(
         "--delete",

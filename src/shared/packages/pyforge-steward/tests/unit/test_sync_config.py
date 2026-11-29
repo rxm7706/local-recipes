@@ -346,6 +346,17 @@ def test_field_overrides_must_be_a_mapping(tmp_path):
         load_config(path)
 
 
+@pytest.mark.parametrize(
+    ("section", "literal"),
+    [("field_overrides", "false"), ("user_mapping", "0"), ("status_mapping", "''")],
+)
+def test_a_false_mapping_section_is_not_an_empty_mapping(tmp_path, section, literal):
+    path = _write(tmp_path, _VALID_DOCUMENT + f"{section}: {literal}\n")
+
+    with pytest.raises(SyncConfigError, match=section):
+        load_config(path)
+
+
 def test_field_overrides_rejects_an_unrecognized_authority(tmp_path):
     """A typo'd authority (anything but the literal 'jira') must fail loud
     rather than silently reverting to default (GitHub-wins) authority."""

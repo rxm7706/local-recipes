@@ -99,3 +99,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the redis cache aliases bound their socket connect and read timeouts. The rest stay open.
 - 2026-11-29: the age acceptance line names the package pixi.toml, the adoption register dates a row, the secrets scan names a steward crash, and the deploy notes name an absent runtime. The rest stay open.
 - 2026-11-29: the OpenShift bring-up names MCP_PROXY_TIMEOUT_SECONDS. The rest stay open.
+- 2026-11-29: a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch. The rest stay open.

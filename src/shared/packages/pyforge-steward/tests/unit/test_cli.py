@@ -339,3 +339,9 @@ def test_the_parsers_own_exits_keep_their_codes(capsys):
     assert main(["--version"]) == EXIT_OK
     assert main(["keys", "--no-such-flag"]) == EXIT_USAGE
     assert main(["no-such-duty"]) == EXIT_USAGE
+
+
+def test_merged_only_help_names_a_fresh_branch(capsys):
+    code = main(["workspace", "clean", "--help"])
+    assert code == 0
+    assert "fresh branch" in capsys.readouterr().out

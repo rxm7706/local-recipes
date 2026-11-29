@@ -789,8 +789,10 @@ def _toml_string(value: str) -> str:
     renders (`"steward"`, an installer entry-point name, a skill directory
     name) is a plain ASCII identifier with no quotes/backslashes, so JSON's
     escaping rules (a strict subset of TOML's for this class of string) are
-    sufficient without adding a TOML-writing dependency."""
-    return json.dumps(value)
+    sufficient without adding a TOML-writing dependency. ``ensure_ascii``
+    stays off: a non-BMP scalar dumped as a surrogate escape is not a TOML
+    string."""
+    return json.dumps(value, ensure_ascii=False)
 
 
 def _toml_value(value: object) -> str:

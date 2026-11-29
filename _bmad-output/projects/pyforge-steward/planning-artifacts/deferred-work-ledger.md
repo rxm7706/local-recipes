@@ -661,7 +661,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-10-2-3). (deferral burn-do
 - source_spec: `_bmad-output/projects/pyforge-steward/implementation-artifacts/spec-8-6-explicit-status-vocabulary-translation.md`
   summary: `status_mapping = document.get("status_mapping") or {}` (and the identical pre-existing idiom for `field_overrides`/`user_mapping`) coerces any falsy value -- `status_mapping: false`, `status_mapping: 0`, `status_mapping: ""` -- to `{}` before the subsequent `isinstance(status_mapping, dict)` check ever runs, so a config author's typo silently loads as "no mapping configured" instead of raising a named `SyncConfigError`. For `status_mapping` specifically this defeats part of the very guarantee this story exists to build (AD-6: an unmapped status is a hard, named, logged failure) -- an operator who typos `status_mapping: false` gets silent full-passthrough-becomes-always-unmapped behavior with no config-time signal that their file is wrong.
   evidence: Raised independently by Blind Hunter and Edge Case Hunter (corroborated) during this story's review pass, confirmed by reading `load_config` in `src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py` -- all three config-dict loads (`field_overrides`, `user_mapping`, `status_mapping`) use the identical `document.get(name) or {}` pattern with no explicit `is None` check. Not this story's to fix alone: the pattern is copy-pasted verbatim from the pre-existing `field_overrides`/`user_mapping` code this story's own spec instructed it to mirror ("load and validate it in `load_config` exactly like `user_mapping`"), so fixing only `status_mapping` would be an inconsistent, asymmetric patch leaving the other two fields with the same gap. Whoever next touches `load_config` should replace `or {}` with an explicit `is None` check across all three fields in one pass.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch. (deferral burn-down, Story 154.2)
   severity: medium
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/sync.py:174 `field_overrides = document.get("field_overrides") or {}`, sync.py:190 `user_mapping = document.get("user_mapping") or {}`, sync.py:234 `status_mapping = document.get("status_mapping") or {}` — all three still use the `or {}` idiom, each followed by an `isinstance(..., dict)` check that never sees the original falsy value. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-8-6` there) during the pre-shutdown deferred-work audit.
@@ -1211,7 +1212,8 @@ resolution: 2026-11-29 — fixed: the platform workflow comments no longer cite 
   origin: spec-deferred 1457c9c38154 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py:708-716 `_branch_merged_into` uses `git merge-base --is-ancestor branch into`, which returns 0 (true) when branch tip == into tip — a ref is always its own ancestor — so a freshly started branch reads as merged immediately. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -4699,7 +4701,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred dc04f1d92c87 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py:787 _toml_string unchanged since 2026-09-20; currently inert since only ASCII identifiers (hardcoded module/skill names) flow through it today. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_toml_string` still routes through `json.dumps`, so non-BMP characters would be escaped as UTF-16 surrogate pairs that tomllib rejects on the next read.

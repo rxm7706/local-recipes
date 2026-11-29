@@ -930,3 +930,12 @@ def test_provision_module_post_success_gate_survives_an_unreadable_config_yaml(t
 
     assert result.ok is False
     assert "not counted as provisioned" in result.summary
+
+
+def test_toml_string_round_trips_a_non_bmp_scalar():
+    import tomllib
+
+    from pyforge.steward.provision import _toml_string
+
+    rendered = "value = " + _toml_string("\U0001f600")
+    assert tomllib.loads(rendered)["value"] == "\U0001f600"

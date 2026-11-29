@@ -821,7 +821,10 @@ def _rev_merged_into(root: Path, rev: str, into: str, *, label: str) -> bool:
 
 
 def _branch_merged_into(root: Path, branch: str, into: str) -> bool:
-    """True when ``branch`` is an ancestor of ``into`` (already merged). Both by full refname (Story 70.1)."""
+    """True when ``branch`` is an ancestor of ``into`` (already merged). Both by full refname (Story 70.1).
+
+    A branch whose tip is ``into`` is an ancestor of itself, so a fresh branch with no unique commits counts as
+    merged. ``clean --merged-only`` archives that worktree."""
     return _rev_merged_into(root, _branch_ref(branch), into, label=branch)
 
 
