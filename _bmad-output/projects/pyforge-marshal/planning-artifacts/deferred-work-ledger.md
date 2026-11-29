@@ -2352,7 +2352,8 @@ resolution: 2026-11-29 — fixed: MARSHAL_REPO_ROOT names the checkout. (deferra
   origin: spec-deferred 058d8669b433 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the planning help text takes its defaults from cap5_defaults. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/cli/planning.py:137-160 hard-codes '(default: true)'/'(default: false ...)' in argparse help= strings for the same three flags core.chain_regen.cap5_defaults() (chain_regen.py:452-470) returns programmatically. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open

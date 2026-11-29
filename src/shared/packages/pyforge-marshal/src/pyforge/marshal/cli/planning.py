@@ -21,11 +21,18 @@ from ..adapters.skill_invoke_harness import PlanSkillInvoker
 from ..core.chain_regen import (
     FULL_CHAIN_PHASES,
     OrchestratedChainReport,
+    cap5_defaults,
     run_orchestrated_chain,
 )
 from ..core.model import Finding, Severity, build_envelope
 from ..core.verdict import compute_verdict, exit_code_for
 from .config import _suppress_downstream_pipe_close, repo_root
+
+_CAP5 = cap5_defaults()
+
+
+def _cap5_flag(value: object) -> str:
+    return "true" if value else "false"
 
 # Reuse Story 17.4 codes where meanings align; 005 is planning-only blocked.
 _MRS_PLAN_001 = "MRS-CHAIN-001"  # missing / unevaluable inputs
@@ -69,13 +76,14 @@ def add_planning_subparser(subparsers: argparse._SubParsersAction) -> None:
     planning_sub = parser.add_subparsers(dest="planning_command", required=True)
     regen = planning_sub.add_parser(
         "chain-regenerate",
-        help=("Regenerate one project's planning chain (CAP-5 parameterized; Full default)."),
+        help=(f"Regenerate one project's planning chain (CAP-5 parameterized; {_CAP5['chain_mode']} default)."),
         description=(
             "CAP-5 parameters — project_slug (--project), dream_path (--dream), "
-            "chain_mode (--chain-mode / --minimal; default full), "
+            f"chain_mode (--chain-mode / --minimal; default {_CAP5['chain_mode']}), "
             "preserve_code_status (--preserve-code-status / "
-            "--no-preserve-code-status; default true), stage (--stage; "
-            "default false), apply_orphans (--apply-orphans; default false), "
+            f"--no-preserve-code-status; default {_cap5_flag(_CAP5['preserve_code_status'])}), "
+            f"stage (--stage; default {_cap5_flag(_CAP5['stage'])}), "
+            f"apply_orphans (--apply-orphans; default {_cap5_flag(_CAP5['apply_orphans'])}), "
             "resume (--resume). auto_commit is not offered (always false). "
             "Physical paths under _bmad-output/projects/<slug>/; never "
             "scripts/bmad-switch. Full phases: " + " → ".join(FULL_CHAIN_PHASES) + "."
@@ -139,15 +147,18 @@ def add_planning_subparser(subparsers: argparse._SubParsersAction) -> None:
         "--preserve-code-status",
         action=argparse.BooleanOptionalAction,
         default=True,
-        help=("CAP-5 preserve_code_status (CAP-2): keep done/in-progress/backlog across epics regen (default: true)."),
+        help=(
+            "CAP-5 preserve_code_status (CAP-2): keep done/in-progress/backlog across epics regen "
+            f"(default: {_cap5_flag(_CAP5['preserve_code_status'])})."
+        ),
     )
     regen.add_argument(
         "--apply-orphans",
         action="store_true",
         help=(
             "CAP-5 apply_orphans (CAP-4): delete orphaned spec artifacts from "
-            "disk after the orphan manifest is written (default: false / "
-            "leave on disk). Never commits."
+            "disk after the orphan manifest is written "
+            f"(default: {_cap5_flag(_CAP5['apply_orphans'])} / leave on disk). Never commits."
         ),
     )
     regen.add_argument(
@@ -156,7 +167,7 @@ def add_planning_subparser(subparsers: argparse._SubParsersAction) -> None:
         help=(
             "CAP-5 stage (CAP-4): git-add regenerated planning paths and "
             "orphan deletions into the index without committing "
-            "(default: false / leave unstaged). auto_commit is not offered."
+            f"(default: {_cap5_flag(_CAP5['stage'])} / leave unstaged). auto_commit is not offered."
         ),
     )
     regen.set_defaults(handler=run_planning_chain_regenerate)
