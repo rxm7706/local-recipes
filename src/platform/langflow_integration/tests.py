@@ -249,9 +249,7 @@ def test_run_flow_writes_land_only_in_langflow_schema():
         assert counts["flow"] == 1, (
             "the run's own flow row is missing from langflow_schema.flow"
         )
-        assert counts["vertex_build"] >= 1, (
-            "no vertex_build rows in langflow_schema"
-        )
+        assert counts["vertex_build"] >= 1, "no vertex_build rows in langflow_schema"
         assert counts["transaction"] >= 1, (
             "no transaction rows in langflow_schema -- the flow didn't actually execute"
         )

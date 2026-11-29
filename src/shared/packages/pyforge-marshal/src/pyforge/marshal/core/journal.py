@@ -1334,7 +1334,9 @@ def _quarantine(
 _FINDING_TEXT_CAP = 512
 
 
-def _cap_finding_text(text: str) -> str:
+def _cap_finding_text(text: str | None) -> str:
+    if not text:
+        return ""
     if len(text) <= _FINDING_TEXT_CAP:
         return text
     return text[:_FINDING_TEXT_CAP] + "..."

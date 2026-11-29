@@ -625,8 +625,11 @@ def _run_scope_check(
     home = _home_path(project_slug)
     try:
         git_repo_root = vcs.repo_common_root(home)
-        base = local_branch_ref(str(effective.landing_base_branch.value))
-        changed = vcs.changed_files(git_repo_root, home, base=base)
+        changed = vcs.changed_files(
+            git_repo_root,
+            home,
+            base=local_branch_ref(str(effective.landing_base_branch.value)),
+        )
     except VcsCommandError as exc:
         return (
             {"checked": False, "reason": f"cannot resolve changed files: {exc}"},
@@ -718,8 +721,11 @@ def _gather_review_depth(
     home = _home_path(project_slug)
     try:
         git_repo_root = vcs.repo_common_root(home)
-        base = local_branch_ref(str(effective.landing_base_branch.value))
-        changed = vcs.changed_files(git_repo_root, home, base=base)
+        changed = vcs.changed_files(
+            git_repo_root,
+            home,
+            base=local_branch_ref(str(effective.landing_base_branch.value)),
+        )
     except VcsCommandError as exc:
         return {
             "checked": False,

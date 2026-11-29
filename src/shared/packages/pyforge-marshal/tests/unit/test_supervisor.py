@@ -5096,7 +5096,7 @@ def test_main_parses_argv_and_dispatches_to_run_supervisor(monkeypatch):
     assert rc == 0
     assert calls == [
         (
-            Path("/home/acme-loop"),
+            Path(_HOME),
             "acme",
             "acme-run-1",
             4242,
