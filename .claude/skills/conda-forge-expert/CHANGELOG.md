@@ -2,7 +2,11 @@
 
 ## TL;DR — what's new in the latest release
 
-**v8.106.8** (Nov 29, 2026, current) — **mason deferral burn-down: selector-gated python_min is skipped, a missing CFE block is named missing, and a context-rendered source URL is judged on the rendered form (PATCH; no new gotcha).** `recipe_optimizer` took the first `python_min` list item even when that line carried a selector (DW-5-5-4). `refresh_wave` reported `count changed` when a metadata token was absent on both sides (DW-mason-25-4-2), and it flagged a source URL as baked when the version arrived through context rather than a literal `${{ version }}` (DW-mason-25-4-4). The platform-expansion guide's `G8b` cites now name the Monitor Build caveat that is actually in the skill (DW-mason-egm-2026-11-2).
+**v8.106.9** (Nov 29, 2026, current) — **mason deferral burn-down: a new script cannot grow its own data-directory walk (PATCH; a test only, no new gotcha).** `tests/unit/test_data_dir_consistency.py` freezes the scripts that still define `_get_data_dir` (DW-5-5-1). A script added after this list must call `_paths.get_data_dir` instead of walking `Path(__file__)` up to `data/conda-forge-expert`.
+- **Held.** No script and no gotcha changed, so `config/failure-catalog.yaml` is not regenerated.
+- **Files:** `tests/unit/test_data_dir_consistency.py`, `SKILL.md` (version, history), `config/skill-config.yaml` (8.106.8 → 8.106.9), `MANIFEST.yaml`, `CHANGELOG.md`.
+
+**v8.106.8** (Nov 29, 2026) — **mason deferral burn-down: selector-gated python_min is skipped, a missing CFE block is named missing, and a context-rendered source URL is judged on the rendered form (PATCH; no new gotcha).** `recipe_optimizer` took the first `python_min` list item even when that line carried a selector (DW-5-5-4). `refresh_wave` reported `count changed` when a metadata token was absent on both sides (DW-mason-25-4-2), and it flagged a source URL as baked when the version arrived through context rather than a literal `${{ version }}` (DW-mason-25-4-4). The platform-expansion guide's `G8b` cites now name the Monitor Build caveat that is actually in the skill (DW-mason-egm-2026-11-2).
 - **Held.** No gotcha number changed, so `config/failure-catalog.yaml` is not regenerated.
 - **Files:** `scripts/recipe_optimizer.py`, `scripts/refresh_wave.py`, `guides/feedstock-platform-expansion.md`, `SKILL.md` (version, history), `config/skill-config.yaml` (8.106.7 → 8.106.8), `MANIFEST.yaml`, `CHANGELOG.md`.
 
