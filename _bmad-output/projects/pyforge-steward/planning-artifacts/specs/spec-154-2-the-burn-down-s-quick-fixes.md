@@ -114,3 +114,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the warden MCP audit start uses a fresh subject so leftover rows cannot change the count. The rest stay open.
 - 2026-11-29: a migration key listed under two distributions is refused. The rest stay open.
 - 2026-11-29: empty CA bundles are refused, a broker revoke error fails the command, skipped modules stay listed, CI fails a missing test import, flatten leaves cannot collide, the board is capped, and a TEXT field typed as single-select is refused. The rest stay open.
+- 2026-11-29: workspace bookkeeping is locked across a start, a clean, and a rollback; the local compose stack grows beat, a builds worker, and a doctor event consumer; the image drops group-write on /app and scans the copied package trees; and the planning docs, pixi comments, and the remaining small steward fixes in this batch landed. Nine quick-fix rows stay open.

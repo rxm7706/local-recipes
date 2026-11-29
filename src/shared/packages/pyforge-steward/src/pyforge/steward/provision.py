@@ -736,6 +736,28 @@ def _check_skill_name_collisions(
         )
 
 
+def _install_tree(source: Path, target: Path) -> None:
+    """Copy ``source`` onto ``target`` via a sibling temp directory and ``os.replace``.
+
+    A crash during the copy leaves the previous tree in place. The staging
+    directory is removed on the next call if a previous attempt stopped first.
+    """
+    if target.exists() and not target.is_dir():
+        raise RuntimeError(f"cannot install {source} onto {target}: the target exists and is not a directory")
+    staging = target.with_name(f".{target.name}.provision-new")
+    previous = target.with_name(f".{target.name}.provision-old")
+    if staging.exists():
+        shutil.rmtree(staging)
+    if previous.exists():
+        shutil.rmtree(previous)
+    shutil.copytree(source, staging)
+    if target.exists():
+        os.replace(target, previous)
+    os.replace(staging, target)
+    if previous.exists():
+        shutil.rmtree(previous)
+
+
 def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share_root: Path, dest: Path) -> None:
     """Post-install fixup for a `flatten_nested_dirs` source (Story 46.3):
     `bmad-tea-install`'s own upstream layout copies each `workflows/<container>`
@@ -781,9 +803,8 @@ def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share
                     # This run's installer wrote (or rewrote) the nested
                     # copy -- it is always the authoritative, freshest
                     # content. Replace any stale already-flattened target.
-                    if target.is_dir():
-                        shutil.rmtree(target)
-                    shutil.move(str(nested), str(target))
+                    _install_tree(nested, target)
+                    shutil.rmtree(nested)
                     continue
                 if not target.is_dir():
                     raise RuntimeError(
@@ -962,9 +983,7 @@ def _copy_setup_skill_dirs(skills_source_dir: Path, skill_names: tuple[str, ...]
         target = dest / skill_name
         if target.exists() and not target.is_dir():
             raise RuntimeError(f"cannot copy skill {skill_name!r}: {target} exists and is not a directory")
-        if target.is_dir():
-            shutil.rmtree(target)
-        shutil.copytree(skills_source_dir / skill_name, target)
+        _install_tree(skills_source_dir / skill_name, target)
 
 
 def _provision_setup_skill(name: str, backend: SetupSkillBackend, *, cwd: Path) -> dict[str, object]:
@@ -1127,6 +1146,7 @@ def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Pa
 
     dest = cwd / _CLAUDE_SKILLS_RELATIVE_PATH
     dest.mkdir(parents=True, exist_ok=True)
+    dirs_before_install = {path.name for path in dest.iterdir() if path.is_dir()}
     env = {**os.environ, "CONDA_PREFIX": str(prefix)}
     try:
         completed = subprocess.run(
@@ -1149,6 +1169,13 @@ def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Pa
         raise RuntimeError(
             f"module {name!r}: {backend.installer} exited 0 but skills still "
             f"missing under {_CLAUDE_SKILLS_RELATIVE_PATH}: {', '.join(missing)}"
+        )
+    before_names = dirs_before_install
+    after_names = {path.name for path in dest.iterdir() if path.is_dir()}
+    extras = sorted((after_names - before_names) - set(skill_names))
+    if extras:
+        raise RuntimeError(
+            f"module {name!r}: {backend.installer} wrote unexpected skill directories: {', '.join(extras)}"
         )
 
     answers: dict[str, object] | None = None
@@ -1630,7 +1657,10 @@ def _run_env(ns: argparse.Namespace) -> DutyResult:
         valid = ", ".join(sorted(environments))
         return DutyResult(
             ok=False,
-            summary=(f"provision --env: {name!r} is not a valid pixi environment. Valid environments: {valid}"),
+            summary=ProvisionDuty._render_error(
+                ns,
+                f"provision --env: {name!r} is not a valid pixi environment. Valid environments: {valid}",
+            ),
         )
     materialize_environment(name, cwd=root)
     return DutyResult(ok=True, summary=f"provision --env: {name!r} materialized (pixi install -e {name})")
@@ -1658,7 +1688,9 @@ def _run_runner(ns: argparse.Namespace) -> DutyResult:
     if runner != "bmad-loop":
         return DutyResult(
             ok=False,
-            summary=f"provision --runner: unknown runner {runner!r} (only 'bmad-loop' is supported)",
+            summary=ProvisionDuty._render_error(
+                ns, f"provision --runner: unknown runner {runner!r} (only 'bmad-loop' is supported)"
+            ),
         )
     slug = ns.env or "<slug>"
     return DutyResult(

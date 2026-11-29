@@ -19,6 +19,7 @@ Mirrors the story spec's I/O & Edge-Case Matrix, one test per row.
 
 from __future__ import annotations
 
+import os
 import shutil
 import subprocess
 import sys
@@ -34,7 +35,7 @@ CONTAINER_GATES = REPO_ROOT / "scripts" / "container-gates"
 # needed to run this suite.
 IMAGE = "ubuntu:24.04"
 _DOCKER_TIMEOUT = 60
-_VOLUME_PREFIX = "container-gates-roundtrip-"
+_VOLUME_PREFIX = f"container-gates-roundtrip-{uuid.uuid4().hex[:8]}-"
 
 
 def _image_cached() -> bool:
@@ -74,12 +75,16 @@ pytestmark = [
 
 
 def _run(*args: str, env: dict[str, str] | None = None) -> subprocess.CompletedProcess:
+    merged = os.environ.copy()
+    merged["PYFORGE_ROUNDTRIP_VOLUME_PREFIX"] = _VOLUME_PREFIX
+    if env:
+        merged.update(env)
     return subprocess.run(
         [sys.executable, str(CONTAINER_GATES), *args],
         capture_output=True,
         text=True,
         timeout=120,
-        env=env,
+        env=merged,
     )
 
 

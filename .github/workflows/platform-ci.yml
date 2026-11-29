@@ -452,6 +452,12 @@ jobs:
     # engine (spec 10.3 — independent docker build + independent podman
     # build; neither loads build-platform-image's artifact).
     timeout-minutes: 45
+    env:
+      DATABASE_URL: postgres://platform:platform@platform-ci-postgres-${{ matrix.engine }}:5432/platform
+      REDIS_URL: redis://platform-ci-redis-${{ matrix.engine }}:6379/0
+      DJANGO_SECRET_KEY: ci-placeholder-not-a-real-secret
+      DJANGO_ADMIN_URL: admin/
+      COMPONENT_RUNTIME: local
 
     steps:
       - uses: actions/checkout@v7
@@ -573,11 +579,11 @@ jobs:
             --network platform-ci-net-${{ matrix.engine }} \
             --user 12345:0 \
             --entrypoint /app/entrypoint.sh \
-            -e DATABASE_URL=postgres://platform:platform@platform-ci-postgres-${{ matrix.engine }}:5432/platform \
-            -e REDIS_URL=redis://platform-ci-redis-${{ matrix.engine }}:6379/0 \
-            -e DJANGO_SECRET_KEY=ci-placeholder-not-a-real-secret \
-            -e DJANGO_ADMIN_URL=admin/ \
-            -e COMPONENT_RUNTIME=local \
+            -e DATABASE_URL="$DATABASE_URL" \
+            -e REDIS_URL="$REDIS_URL" \
+            -e DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" \
+            -e DJANGO_ADMIN_URL="$DJANGO_ADMIN_URL" \
+            -e COMPONENT_RUNTIME="$COMPONENT_RUNTIME" \
             platform-ci-${{ matrix.engine }} \
             python manage.py migrate --noinput || {
             echo "::error::migrate failed (${{ matrix.engine }})"
@@ -593,13 +599,13 @@ jobs:
             --network platform-ci-net-${{ matrix.engine }} \
             --user 12345:0 \
             -p 8000:8000 \
-            -e DJANGO_SECRET_KEY=ci-placeholder-not-a-real-secret \
-            -e DJANGO_ADMIN_URL=admin/ \
-            -e COMPONENT_RUNTIME=local \
+            -e DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" \
+            -e DJANGO_ADMIN_URL="$DJANGO_ADMIN_URL" \
+            -e COMPONENT_RUNTIME="$COMPONENT_RUNTIME" \
             -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 \
             -e DJANGO_SECURE_SSL_REDIRECT=False \
-            -e DATABASE_URL=postgres://platform:platform@platform-ci-postgres-${{ matrix.engine }}:5432/platform \
-            -e REDIS_URL=redis://platform-ci-redis-${{ matrix.engine }}:6379/0 \
+            -e DATABASE_URL="$DATABASE_URL" \
+            -e REDIS_URL="$REDIS_URL" \
             -e LANGFLOW_SUPERUSER_PASSWORD=ci-placeholder-not-a-real-secret \
             platform-ci-${{ matrix.engine }}
 

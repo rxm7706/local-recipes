@@ -14,6 +14,11 @@ and `scribe catalog bmad-estate` are implemented; each story's state is the ledg
 [`sprint-status-ledger.yaml`](../../../../_bmad-output/projects/pyforge-scribe/planning-artifacts/sprint-status-ledger.yaml),
 and the contract is the Spec `spec-pyforge-scribe` beside it.
 
+The durable graph store (`GraphSchemaMissing`, re-exported from `pyforge.scribe`)
+needs Liquibase to have applied the `scribe_schema` changesets. Until that
+migration role has run, constructing the PostgreSQL store raises
+`GraphSchemaMissing` instead of a raw database error.
+
 ## Develop
 
 Run from the repository root (the parent pixi workspace):

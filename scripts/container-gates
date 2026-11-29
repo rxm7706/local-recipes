@@ -77,6 +77,7 @@ Usage:
 """
 
 import argparse
+import os
 import re
 import shlex
 import subprocess
@@ -329,7 +330,7 @@ def _roundtrip_mount(image: str, mount: str) -> bool:
     if error:
         print(f"container-gates: volumes-roundtrip: {error}", file=sys.stderr)
         return False
-    volume = f"container-gates-roundtrip-{uuid.uuid4().hex}"
+    volume = f"{os.environ.get('PYFORGE_ROUNDTRIP_VOLUME_PREFIX', 'container-gates-roundtrip-')}{uuid.uuid4().hex}"
     token = uuid.uuid4().hex
     marker = shlex.quote(f"{mount}/{_MARKER_FILENAME}")
     write_name = f"{volume}-write"

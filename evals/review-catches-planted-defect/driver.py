@@ -165,6 +165,13 @@ def invoke_review(diff_path, model, budget_usd):
         f"spec this change was built from):\n\n{claims_text}"
     )
     schema = (HERE / "findings-schema.json").read_text()
+    help_run = subprocess.run(["claude", "--help"], capture_output=True, text=True, check=False)
+    help_text = help_run.stdout + help_run.stderr
+    if help_run.returncode != 0:
+        raise SystemExit(f"claude --help failed ({help_run.returncode}); this driver cannot check its flags")
+    for flag in ("--json-schema", "--max-budget-usd", "--no-session-persistence"):
+        if flag not in help_text:
+            raise SystemExit(f"claude --help does not list {flag}; refusing to run a command this claude cannot accept")
     cmd = ["claude", "-p", prompt, "--system-prompt", system_prompt,
            "--output-format", "json", "--json-schema", schema,
            "--max-budget-usd", str(budget_usd), "--no-session-persistence", "--model", model,

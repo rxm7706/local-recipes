@@ -233,15 +233,15 @@ services:
   # service nothing ever consumed the broker -- every `.delay()` call sat in
   # Redis forever. Mirrors `platform`'s own `build:`/`environment:`/
   # `depends_on:` verbatim (same image, same DB/Redis connectivity a task
-  # may need -- e.g. `text_to_sql`'s own Django ORM/settings access), only
-  # `command:` differs. No Celery Beat/scheduler service here -- no periodic
-  # work is specced (this story's own Boundaries & Constraints).
+  # may need -- e.g. `text_to_sql`'s own Django ORM/settings access). The
+  # general pool never consumes `builds`; that queue belongs to worker-builds,
+  # and beat is the one scheduler (Story 42.4).
   worker:
     build:
       context: ../../..
       dockerfile: src/platform/Containerfile
-    command: celery -A config worker -l info
-    environment:
+    command: celery -A config worker -l info -Q priority,default,atlas,doctor,herald,marshal,mason,scribe,steward,warden
+    environment: &platform-runtime-env
       DJANGO_SECRET_KEY: local-compose-placeholder-not-a-real-secret
       DJANGO_ADMIN_URL: admin/
       COMPONENT_RUNTIME: local
@@ -251,6 +251,8 @@ services:
       DJANGO_INSECURE_LOCAL_COOKIES: "True"
       DATABASE_URL: postgres://platform:platform@postgres:5432/platform
       REDIS_URL: redis://redis:6379/0
+      REDIS_BROKER_URL: redis://redis:6379/0
+      REDIS_CACHE_URL: redis://redis:6379/1
       OBJECT_STORAGE_ENDPOINT_URL: http://objectstorage:9000
       OBJECT_STORAGE_ACCESS_KEY: pyforgeplatformdev
       OBJECT_STORAGE_SECRET_KEY: pyforgeplatformdevsecretkey12345
@@ -262,7 +264,7 @@ services:
       COMPONENT_OIDC_CLIENT_ID: platform-web
       COMPONENT_OIDC_CLIENT_SECRET: local-compose-keycloak-secret-not-real
       COMPONENT_OIDC_AUDIENCE: platform-web
-    depends_on:
+    depends_on: &platform-runtime-depends
       postgres:
         condition: service_healthy
       redis:
@@ -271,6 +273,35 @@ services:
         condition: service_healthy
       keycloak:
         condition: service_healthy
+
+  # Story 42.4: the builds pool. Hours-scale limits match the chart's
+  # worker.builds values; this service consumes only the builds queue.
+  worker-builds:
+    build:
+      context: ../../..
+      dockerfile: src/platform/Containerfile
+    command: celery -A config worker -l info -Q builds --time-limit 14400 --soft-time-limit 14100
+    environment: *platform-runtime-env
+    depends_on: *platform-runtime-depends
+
+  # Story 42.4: one scheduler. A second beat would double-fire every entry.
+  beat:
+    build:
+      context: ../../..
+      dockerfile: src/platform/Containerfile
+    command: celery -A config beat -l info --pidfile=
+    environment: *platform-runtime-env
+    depends_on: *platform-runtime-depends
+
+  # Story 42.3: the doctor event consumer. Cache and broker are different
+  # Redis databases so a cache flush cannot drop the broker.
+  consume-events:
+    build:
+      context: ../../..
+      dockerfile: src/platform/Containerfile
+    command: python manage.py consume_events --station doctor
+    environment: *platform-runtime-env
+    depends_on: *platform-runtime-depends
   # webserver, run as its own container -- see this file's own top-of-file
   # comment for why (disjoint `fastapi` ranges vs. the shared
   # `python-agent-platform` env `platform` builds from). Deliberately no

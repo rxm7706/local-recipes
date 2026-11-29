@@ -143,7 +143,21 @@ RUN pixi shell-hook -e python-agent-platform -s bash > /app/shell-hook.sh
 RUN pixi install --frozen -e pyforge-steward
 RUN pixi shell-hook -e pyforge-steward -s bash > /app/steward-shell-hook.sh
 RUN bash -c "source /app/steward-shell-hook.sh \
-    && python3 /app/scripts/container-gates secrets-scan /app/src/platform /app/shell-hook.sh"
+    && python3 /app/scripts/container-gates secrets-scan \
+        /app/src/platform /app/shell-hook.sh \
+        /app/src/shared/packages/django-pyforge/src \
+        /app/src/shared/packages/django-warden/src \
+        /app/src/shared/packages/django-atlas/src \
+        /app/src/shared/packages/django-doctor/src \
+        /app/src/shared/packages/django-herald/src \
+        /app/src/shared/packages/django-marshal/src \
+        /app/src/shared/packages/django-mason/src \
+        /app/src/shared/packages/django-scribe/src \
+        /app/src/shared/packages/django-steward/src \
+        /app/src/shared/packages/pyforge-steward/src \
+        /app/src/shared/packages/pyforge-core/src \
+        /app/src/shared/packages/pyforge-mason/src \
+        /app/src/shared/packages/pyforge-herald/src"
 
 FROM --platform=linux/amd64 registry.access.redhat.com/ubi9/ubi-minimal:9.6 AS runtime
 
@@ -343,7 +357,8 @@ RUN COMPONENT_RUNTIME=local \
 # `production.py`) uses a `console` `StreamHandler` only -- there is no
 # on-disk log directory to chmod. If a future story adds a file-based log
 # handler, that story must extend the writable list here.
-RUN mkdir -p /app/platformapp/media /app/.langflow \
+RUN chmod -R go-w /app \
+    && mkdir -p /app/platformapp/media /app/.langflow \
     && chgrp -R 0 /app/platformapp/media /app/.home /app/.langflow \
     && chmod -R g+rwX /app/platformapp/media /app/.home /app/.langflow \
     && chgrp -R 0 /app/staticfiles \

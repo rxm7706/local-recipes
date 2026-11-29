@@ -12,11 +12,13 @@ rollout never cuts an event off mid-handler.
 from __future__ import annotations
 
 import contextlib
+import logging
 import signal
 import socket
 import threading
 from typing import TYPE_CHECKING, Any
 
+import redis
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
@@ -26,6 +28,8 @@ from django_pyforge.events.fabric import Handler, handler_timeout_ms
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+
+logger = logging.getLogger(__name__)
 
 
 class StopFlag:
@@ -84,12 +88,22 @@ def run_passes(
     for as long as no stop is requested.
     """
     passes = handled_total = moved_total = 0
+    backoff = interval or 1.0
     while True:
         passes += 1
-        handled = fabric.consume(station, consumer, handler, should_stop=stop.is_set)
+        try:
+            handled = fabric.consume(station, consumer, handler, should_stop=stop.is_set)
+            if once or (harvest_every and passes % harvest_every == 0):
+                moved_total += fabric.harvest_poison(station, consumer)
+        except redis.exceptions.ConnectionError, redis.exceptions.TimeoutError:
+            logger.warning("consume-events lost the broker; backing off %.1fs", backoff)
+            if once or stop.requested:
+                return passes, handled_total, moved_total
+            stop.wait(min(backoff, 30.0))
+            backoff = min(backoff * 2, 30.0)
+            continue
+        backoff = interval or 1.0
         handled_total += handled
-        if once or (harvest_every and passes % harvest_every == 0):
-            moved_total += fabric.harvest_poison(station, consumer)
         if once or stop.requested:
             return passes, handled_total, moved_total
         if handled == 0 and interval:

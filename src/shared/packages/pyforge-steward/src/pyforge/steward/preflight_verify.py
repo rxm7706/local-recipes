@@ -173,6 +173,22 @@ def full_preflight_env(base: Mapping[str, str]) -> dict[str, str]:
     return env
 
 
+def _commit_covered_by_head(root: Path, sha: str) -> bool | None:
+    """True when ``sha`` is an ancestor of HEAD, False when it is not, None when git cannot say."""
+    if len(sha) < 7 or sha == "unknown":
+        return None
+    result = subprocess.run(
+        ["git", "-C", str(root), "merge-base", "--is-ancestor", sha, "HEAD"],
+        capture_output=True,
+        check=False,
+    )
+    if result.returncode == 0:
+        return True
+    if result.returncode == 1:
+        return False
+    return None
+
+
 def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult:
     """List what was left to CI since ``since``, then run the full preflight on HEAD."""
     out = deps.out or sys.stdout
@@ -187,7 +203,10 @@ def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult:
         file=out,
     )
     for owed in sorted([*runs, *skips], key=lambda item: item.when):
-        print(f"  {owed.line()}", file=out)
+        note = ""
+        if _commit_covered_by_head(deps.root, owed.head) is False:
+            note = " -- the full run on HEAD does not cover this commit"
+        print(f"  {owed.line()}{note}", file=out)
     sha, branch = deps.head(deps.root)
     print(
         f"verify-deferred: running the full preflight on {branch}@{sha[:10]}: "

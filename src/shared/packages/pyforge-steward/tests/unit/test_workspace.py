@@ -1018,3 +1018,24 @@ def test_a_per_worktree_ref_is_no_proof(repo: Path, tmp_path: Path):
     _git("update-ref", "refs/worktree/keep", "HEAD", cwd=wt)
 
     assert _clean_one(repo, tmp_path, "worktree-ref").name.endswith(".tar.gz")
+
+
+def test_two_threads_starting_distinct_slugs_both_land(repo: Path, tmp_path: Path):
+    import threading
+
+    book = repo / ".steward" / "workspaces.yaml"
+    errors: list[BaseException] = []
+
+    def _start(slug: str) -> None:
+        try:
+            start_workspace(slug, root=repo, bookkeeping=book, path=tmp_path / slug, from_ref="origin/main")
+        except BaseException as exc:  # noqa: BLE001 -- the assertion below reports it
+            errors.append(exc)
+
+    threads = [threading.Thread(target=_start, args=(slug,)) for slug in ("alpha-wt", "beta-wt")]
+    for thread in threads:
+        thread.start()
+    for thread in threads:
+        thread.join()
+    assert errors == []
+    assert {record.slug for record in load_bookkeeping(book)} == {"alpha-wt", "beta-wt"}

@@ -253,6 +253,11 @@ sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's s
 | `PYFORGE_FLAGS_PATH` | inherited through `pyforge.core.cutover_root` (*not derived*) | The flag tree every key above is read from. | spec-pyforge-core:CAP-13 |
 | `PYFORGE_ENVIRONMENT` | inherited through `pyforge.core.flags` (*not derived*) | The overlay the tree is read under (`dev` when unset). | spec-feature-flag-governance:CAP-5 |
 
+## Workspace bookkeeping
+
+`steward workspace` records each scratch worktree in `.steward/workspaces.yaml`.
+One row is a `WorkspaceRecord`: `slug`, `path`, `branch`, `source`, `created_at`.
+
 ## Exit codes
 
 `main()` acts on a duty's `DutyResult`: ok is 0, not ok is 1, unless the duty requests a documented code in
