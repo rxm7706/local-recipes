@@ -286,3 +286,11 @@ def test_an_sri_value_is_not_hetzner_shaped(algorithm: str):
     from pyforge.steward.keys import scan_text_for_secrets
 
     assert scan_text_for_secrets(f'"integrity": "{algorithm}-{_HETZNER_SHAPED}"', "x") == []
+
+
+def test_two_matches_of_one_pattern_on_one_line_are_two_findings():
+    from pyforge.steward.keys import scan_text_for_secrets
+
+    line = "sk-ant-" + ("a" * 20) + " sk-ant-" + ("b" * 20)
+    found = scan_text_for_secrets(line, "x")
+    assert [f.pattern_name for f in found] == ["anthropic-api-key", "anthropic-api-key"]

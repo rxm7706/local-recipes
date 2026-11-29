@@ -38,6 +38,7 @@ consent list ever lands under `.claude/skills/`.
 
 from __future__ import annotations
 
+import fnmatch
 import re
 from pathlib import Path
 
@@ -90,11 +91,16 @@ def _table_rows(section_text: str) -> list[list[str]]:
         line = line.strip()
         if not line.startswith("|"):
             continue
-        cells = [c.strip() for c in line.strip("|").split("|")]
+        cells = [c.strip().replace(r"\|", "|") for c in re.split(r"(?<!\\)\|", line.strip("|"))]
         if all(re.fullmatch(r":?-+:?", c) for c in cells):
             continue
         rows.append(cells)
     return rows
+
+
+def test_table_rows_keep_an_escaped_pipe_inside_a_cell():
+    rows = _table_rows("| skill | a \\| b |\n| --- | --- |\n")
+    assert rows == [["skill", "a | b"]]
 
 
 def _skill_names(cell: str) -> list[str]:
@@ -103,10 +109,11 @@ def _skill_names(cell: str) -> list[str]:
 
 
 def _skill_dir_exists(skills_dir: Path, name: str) -> bool:
-    """`name` may be an exact dir name or a `<prefix>-*` glob shape."""
-    if name.endswith("-*"):
-        prefix = name[:-1]
-        return skills_dir.is_dir() and any(p.is_dir() and p.name.startswith(prefix) for p in skills_dir.iterdir())
+    """`name` may be an exact dir name or a fnmatch glob (``bmad-cis-*``)."""
+    if any(char in name for char in "*?[]"):
+        return skills_dir.is_dir() and any(
+            path.is_dir() and fnmatch.fnmatchcase(path.name, name) for path in skills_dir.iterdir()
+        )
     return (skills_dir / name).is_dir()
 
 
@@ -275,9 +282,17 @@ def _other_personas_silent(root: Path, station: str, name: str) -> list[str]:
 # persona mention, never before -- kept as an empty dict (not deleted) so a
 # future labs skill provisioned ahead of its station story has somewhere to
 # go.
-_ROUTING_STORY_NOT_YET_LANDED = {
-    # empty: every consented labs skill's persona mention has landed
+_ROUTING_STORY_NOT_YET_LANDED: dict[str, str] = {
+    # skill name -> wielding station. Empty: every consented labs skill's persona mention has landed.
 }
+
+
+def test_a_routing_carve_out_still_lacks_its_persona_mention():
+    root = _repo_root()
+    for name, station in _ROUTING_STORY_NOT_YET_LANDED.items():
+        assert not _persona_mentions(root, station, name), (
+            f"{name!r} is still carved out, but bmad-agent-{station} already mentions it; delete the carve-out"
+        )
 
 
 def test_skill_routing_matches_ad2_for_every_currently_provisioned_row():

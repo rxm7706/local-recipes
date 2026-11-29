@@ -166,7 +166,8 @@ resolution: 2026-11-29 — fixed: *.age is binary in .gitattributes. (deferral b
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `encrypt_file`/`decrypt_file`'s `subprocess.run` calls carry no `timeout`, so a hung/stalled `age` process (unexpected prompt, unresponsive I/O) would block `steward keys encrypt`/`decrypt` indefinitely with no way to abort short of an external kill. Low practical risk — `age` is invoked here only in its non-interactive, fully-flagged form (never passphrase mode) — but worth a blanket timeout policy if adopted uniformly across duties later.
   evidence: Neither `subprocess.run` call in `src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py`'s `encrypt_file`/`decrypt_file` passes `timeout=`. Flagged by Story 1.3's edge-case review pass 2026-07-30.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age runs are bounded, each secret match is a finding, the adoption table keeps an escaped pipe and matches skill globs with fnmatch, and a stale routing carve-out fails. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py:474-481, 494-501 — neither `subprocess.run` call passes `timeout=`. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -179,7 +180,8 @@ resolution: 2026-11-29 — fixed: *.age is binary in .gitattributes. (deferral b
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `scan_file_for_secrets` matches each pattern with `.search()` (first match only) per line, so two occurrences of the *same* pattern on one line produce one finding, not two — an undercount. The actionable signal (this line needs inspection) is preserved either way, so this doesn't affect correctness of "is this file clean," only the reported count.
   evidence: Confirmed by execution 2026-07-30 (Story 1.3 edge-case review pass): a line with two distinct `sk-ant-...`-shaped substrings yielded exactly one `PlaintextSecretFinding`. Worth fixing (`finditer` instead of `search`) if `keys audit`'s eventual CLI output ever reports finding *counts* to the operator.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age runs are bounded, each secret match is a finding, the adoption table keeps an escaped pipe and matches skill globs with fnmatch, and a stale routing carve-out fails. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py:552-553 `if pattern.search(line):` still reports at most one finding per pattern per line. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -1228,7 +1230,7 @@ resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false 
   origin: spec-deferred 3ef3c14440d7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: open
   verified: 2026-10-01 — STANDS — .gitignore:948 `.steward/workspaces.yaml` is gitignored with no companion example/schema; grep of docs/ and .claude/skills/pyforge-steward/ for 'workspaces.yaml' or 'WorkspaceRecord' returned nothing. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -4583,7 +4585,8 @@ resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (defer
   origin: spec-deferred 5169ed8b0812 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age runs are bounded, each secret match is a finding, the adoption table keeps an escaped pipe and matches skill globs with fnmatch, and a stale routing carve-out fails. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — test_adoption_register.py:77-92 _table_rows does `line.strip("|").split("|")`, a bare split with no escape handling. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_table_rows` still splits cells on a bare `|` and still mishandles an escaped pipe inside cell text.
@@ -4597,7 +4600,8 @@ resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (defer
   origin: spec-deferred 59313e18fc61 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age runs are bounded, each secret match is a finding, the adoption table keeps an escaped pipe and matches skill globs with fnmatch, and a stale routing carve-out fails. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — test_adoption_register.py:101-105 _skill_dir_exists only special-cases the exact `<prefix>-*` suffix shape. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_skill_dir_exists` still recognises only the exact `<prefix>-*` shape via `endswith("-*")`, not general fnmatch semantics.
@@ -4948,7 +4952,8 @@ resolution: 2026-11-29 — fixed: a module skills roster that is not a list of s
   origin: spec-deferred 1f3e6206fafa — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age runs are bounded, each secret match is a finding, the adoption table keeps an escaped pipe and matches skill globs with fnmatch, and a stale routing carve-out fails. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — test_adoption_register.py:227-231 _ROUTING_STORY_NOT_YET_LANDED is now an empty dict with a comment 'empty: every consented labs skill's persona mention has landed', and the module docstring records atlas 24.1/herald 18.3/marshal 31.6 as routed -- confirming the cleanup happened, but by a human remembering (prose comment), not a mechanical check. The entry's core claim (no mechanical enforcement) remains true even though this instance resolved correctly. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED as an enforcement gap, with an important nuance: the honor system WAS honored this time. `_ROUTING_STORY_NOT_YET_LANDED` is now an empty dict (`test_adoption_register.py:229-231`, commented 'empty: every consented labs skill's persona mention has landed'), and the module docstring at `:30-33` records all three siblings — atlas 24.1, herald 18.3, marshal 31.6 — as routed. So the cleanup happened. What the entry actually claims is still true, though: nothing MECHANICALLY enforces that cleanup. The carve-out emptied because a human remembered, which is the definition of the honor system this entry objects to. Verified independently in this sweep that herald 18.3's routing did land (`bmad-agent-herald/SKILL.md:40`).

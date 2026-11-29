@@ -474,6 +474,9 @@ def _reject_stdio_sentinel(input_path: str | Path, output: str | Path) -> None:
     _reject_dash("output", output)
 
 
+_AGE_TIMEOUT_S = 60
+
+
 def encrypt_file(input_path: str | Path, *, recipient: str, output: str | Path) -> None:
     """`age --encrypt` `input_path` to `output` for `recipient`.
 
@@ -493,6 +496,7 @@ def encrypt_file(input_path: str | Path, *, recipient: str, output: str | Path) 
         text=True,
         errors="replace",
         stdin=subprocess.DEVNULL,
+        timeout=_AGE_TIMEOUT_S,
     )
 
 
@@ -513,6 +517,7 @@ def decrypt_file(input_path: str | Path, *, identity: str | Path, output: str | 
         text=True,
         errors="replace",
         stdin=subprocess.DEVNULL,
+        timeout=_AGE_TIMEOUT_S,
     )
 
 
@@ -615,7 +620,7 @@ def scan_text_for_secrets(text: str, label: str | Path) -> list[PlaintextSecretF
     findings: list[PlaintextSecretFinding] = []
     for lineno, line in enumerate(text.split("\n"), start=1):
         for pattern_name, pattern in _SECRET_PATTERNS:
-            if pattern.search(line):
+            for _match in pattern.finditer(line):
                 findings.append(
                     PlaintextSecretFinding(
                         path=path,
