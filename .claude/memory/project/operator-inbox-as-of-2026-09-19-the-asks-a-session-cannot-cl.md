@@ -36,3 +36,11 @@ State on 2026-11-28 (after the operator's rulings of that day; PR "operator inbo
 - (16) Ready for the operator: `gh repo archive OpenTeams-WFT-CDO/auto-recipe --yes`.
 
 (18) Closed 2026-11-28: the operator ruled "accept all 18 and fix them in a single pr"; the fixes land with marshal Epic 130 and its siblings. Was: rule on the 18 accepted findings of the 2026-11-28 EGM sample (accept all, or name the ones to drop); scribe Story 38.1 already fixes S45 and S47. Table: the research file above, § Sample, "Accepted findings".
+
+**2026-11-29: asks from the herald currency PR (branch `herald-currency-2026-11-28`; herald Epic 67, doctor 74, scribe 40, steward 152, marshal 132 and 133).**
+
+(19) After the PR merges, refresh the Tier-3 feeds in the primary checkout: `pixi run -e pyforge-guild sprint-ledger-sync -- --project <station>` for herald, doctor, scribe, steward and marshal. The PR's story and epic keys were kept out of the shared feed until merge; a bare sync restores each missing feed key from the tracked ledger (it reports them as REPAIRED). Then `story-status-check`.
+
+(20) Publish the refreshed decks as Claude Artifacts on the operator's claude.ai account when wanted (publishing is the operator's act, herald CAP-66), and record each with `herald deck record-publish <slug> --artifact <name> --source <path> --url https://claude.ai/... --version <id>`; set up the weekly routine that runs `pixi run -e pyforge-guild deck-currency -- --json` and keeps the last verdict in a private status artifact, republished only when the verdict changes (nothing in the repository installs it).
+
+(21) Three rulings, each a deferred-work row: whether docs-currency should also date a page's sources by the working tree when it is dirty (DW-doctor-74-2-1); whether doctor's deck-currency source warns once per drifted deck or once per run (DW-doctor-74-1-1); and warden CAP-2, whether to discover requirements.txt and the PyPI lockfiles or amend CAP-2 to the manifests discovery reads (DW-warden-cap2-2026-11-28-1; a task card was proposed in the session).
