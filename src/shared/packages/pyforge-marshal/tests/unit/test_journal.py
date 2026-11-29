@@ -978,3 +978,9 @@ def test_fold_quarantines_a_noncanonical_story():
     folded = fold([json.dumps(document)])
     assert folded.entries == ()
     assert folded.quarantined
+
+
+def test_fold_quarantines_infinity():
+    folded = fold(['{"n": Infinity}'])
+    assert folded.entries == ()
+    assert folded.quarantined

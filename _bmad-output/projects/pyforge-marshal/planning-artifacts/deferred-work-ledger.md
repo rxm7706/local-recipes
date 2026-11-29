@@ -3394,7 +3394,8 @@ resolution: 2026-11-29 — fixed: a failed fsync after an append is FsSyncError.
   summary: The fold accepts, and the writer re-emits, the non-RFC-8259 bare literals `NaN`/`Infinity`/`-Infinity` -- Python's `json` parses them unless `parse_constant=` is supplied and `json.dumps` emits them unless `allow_nan=False`, so `JournalEntry.__post_init__`'s own serializability check passes them straight through. The journal is explicitly the cross-component source of truth, and such a line is unreadable by `jq`, Go, or Rust.
   evidence: Flagged during Story 3.2's third review pass (Blind Hunter). Verified live: a line with `"payload": {"x": NaN}` folds to `entries=1` with `payload={'x': nan}`, and `prepare_for_write` regenerates a line containing the bare token `NaN`. Not fixed in this story: a read-side-only fix (`parse_constant=`) would make Marshal quarantine lines Marshal itself wrote -- strictly worse -- so the coherent remedy also sets `allow_nan=False` on the WRITE side, which changes Story 3.1's shipped `JournalEntry` construction contract (a payload containing `float('nan')` would begin failing at construction) with its own tests and no AC asking for it.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: Infinity and NaN are refused on the journal read and write paths. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/journal.py -- no `allow_nan`/`parse_constant` anywhere in the module (grep empty). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

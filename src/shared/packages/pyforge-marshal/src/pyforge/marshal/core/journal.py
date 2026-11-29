@@ -332,7 +332,7 @@ class JournalEntry:
         # verified live): a bare json.dumps() silently coerces a non-str key
         # (e.g. the int 1) to its string form on output without raising, so
         # a mixed-type-key payload passed construction cleanly -- then later
-        # crashed prepare_for_write's own json.dumps(..., sort_keys=True)
+        # crashed prepare_for_write's own json.dumps(..., sort_keys=True, allow_nan=False)
         # with an unhandled TypeError, since sort_keys sorts the ORIGINAL
         # (key, value) tuples before stringifying, and int/str keys are not
         # orderable against each other. Rejecting non-str keys here instead
@@ -342,7 +342,7 @@ class JournalEntry:
         if not all(isinstance(key, str) for key in copied_payload):
             raise ValueError(f"payload keys must all be str, got {copied_payload!r}")
         try:
-            json.dumps(copied_payload)
+            json.dumps(copied_payload, allow_nan=False)
         except (TypeError, ValueError) as exc:
             raise ValueError(f"payload is not JSON-serializable: {exc}") from exc
         object.__setattr__(self, "payload", copied_payload)
@@ -450,6 +450,10 @@ def _valid_sidecar_ref(ref: object) -> str | None:
     return ref
 
 
+def _reject_constant(constant: str) -> object:
+    raise ValueError(f"JSON constant {constant} is not allowed")
+
+
 def _loads(text: str) -> object:
     """``json.loads`` that rejects a repeated key. A forged second ``run_id``
     must quarantine, not win."""
@@ -462,7 +466,7 @@ def _loads(text: str) -> object:
             seen.add(key)
         return dict(pairs)
 
-    return json.loads(text, object_pairs_hook=_pairs)
+    return json.loads(text, object_pairs_hook=_pairs, parse_constant=_reject_constant)
 
 
 def sidecar_refs_from_lines(lines: Sequence[str]) -> tuple[str, ...]:
@@ -603,7 +607,7 @@ def prepare_for_write_offloading_fields(
     if not isinstance(entry, JournalEntry):
         raise TypeError(f"entry must be a JournalEntry, got {entry!r}")
 
-    payload_text = json.dumps(entry.payload, sort_keys=True)
+    payload_text = json.dumps(entry.payload, sort_keys=True, allow_nan=False)
     if len(payload_text.encode("utf-8")) <= SIDECAR_THRESHOLD_BYTES:
         return prepare_for_write(entry)
 
@@ -632,7 +636,7 @@ def prepare_for_write_offloading_fields(
     if inline_prepared.sidecar_relative_path is not None:
         return prepare_for_write(entry)
 
-    sidecar_content = json.dumps(offloaded, sort_keys=True)
+    sidecar_content = json.dumps(offloaded, sort_keys=True, allow_nan=False)
     return PreparedWrite(
         line=inline_prepared.line,
         sidecar_relative_path=sidecar_relative_path,
@@ -666,13 +670,13 @@ def prepare_for_write(entry: JournalEntry) -> PreparedWrite:
     if not isinstance(entry, JournalEntry):
         raise TypeError(f"entry must be a JournalEntry, got {entry!r}")
 
-    payload_text = json.dumps(entry.payload, sort_keys=True)
+    payload_text = json.dumps(entry.payload, sort_keys=True, allow_nan=False)
     document = entry.to_json_dict()
 
     fits_inline = len(payload_text.encode("utf-8")) <= SIDECAR_THRESHOLD_BYTES
     if fits_inline and _sidecar_ref(entry.payload) is None:
         return PreparedWrite(
-            line=json.dumps(document, sort_keys=True),
+            line=json.dumps(document, sort_keys=True, allow_nan=False),
             sidecar_relative_path=None,
             sidecar_content=None,
         )
@@ -680,7 +684,7 @@ def prepare_for_write(entry: JournalEntry) -> PreparedWrite:
     sidecar_relative_path = _sidecar_path_for(entry.id)
     document["payload"] = {"sidecar_ref": sidecar_relative_path}
     return PreparedWrite(
-        line=json.dumps(document, sort_keys=True),
+        line=json.dumps(document, sort_keys=True, allow_nan=False),
         sidecar_relative_path=sidecar_relative_path,
         sidecar_content=payload_text,
     )
