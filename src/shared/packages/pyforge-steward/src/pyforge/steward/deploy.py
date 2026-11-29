@@ -279,11 +279,11 @@ def _worker_ports(topology: DeploymentTopology, *, base_port: int) -> tuple[int,
     manifest naming the problem).
     """
     highest_port = base_port + topology.worker_count - 1
-    if highest_port > 65535:
+    if base_port < 1 or highest_port > 65535:
         raise ValueError(
             f"worker_count={topology.worker_count} with base_port={base_port} "
-            f"would need a port up to {highest_port}, beyond the valid range "
-            "(1-65535) -- lower worker_count or base_port"
+            f"would need ports {base_port}..{highest_port}, outside 1-65535 "
+            "-- lower worker_count or choose a base_port in that range"
         )
     return tuple(base_port + i for i in range(topology.worker_count))
 
@@ -322,6 +322,7 @@ def render_daphne_unit(
     nginx is the only thing meant to reach these ports directly; network
     policy is the edge's job (CAP-114), not daphne's own.
     """
+    _validate_nginx_value("bind_host", bind_host)
     ports = _worker_ports(topology, base_port=base_port)
     enable_cmd = " ".join(f"pyforge-steward-dashboard@{p}.service" for p in ports)
     if asgi_application == _ASGI_APPLICATION_PLACEHOLDER:
@@ -515,6 +516,7 @@ def render_edge_config(
     _validate_nginx_value("tls_cert", tls_cert)
     _validate_nginx_value("tls_key", tls_key)
     _validate_nginx_value("server_name", server_name)
+    _validate_nginx_value("bind_host", bind_host)
 
     ports = _worker_ports(topology, base_port=base_port)
     upstream_name = "pyforge_steward_dashboard_workers"

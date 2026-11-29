@@ -477,6 +477,35 @@ def _reject_stdio_sentinel(input_path: str | Path, output: str | Path) -> None:
 _AGE_TIMEOUT_S = 60
 
 
+def _age_to(output: str | Path, argv: list[str], *, private: bool) -> None:
+    """Run age into a sibling temp file and replace ``output`` only on success."""
+    dest = Path(output)
+    temporary = dest.with_name(f".{dest.name}.age-tmp")
+    if "--" in argv:
+        cut = argv.index("--")
+        command = [*argv[:cut], "--output", str(temporary), *argv[cut:]]
+    else:
+        command = [*argv, "--output", str(temporary)]
+    try:
+        subprocess.run(
+            command,
+            check=True,
+            capture_output=True,
+            text=True,
+            errors="replace",
+            stdin=subprocess.DEVNULL,
+            timeout=_AGE_TIMEOUT_S,
+        )
+        if private:
+            os.chmod(temporary, 0o600)
+        os.replace(temporary, dest)
+        if private:
+            os.chmod(dest, 0o600)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
 def encrypt_file(input_path: str | Path, *, recipient: str, output: str | Path) -> None:
     """`age --encrypt` `input_path` to `output` for `recipient`.
 
@@ -489,14 +518,10 @@ def encrypt_file(input_path: str | Path, *, recipient: str, output: str | Path) 
     stderr (e.g. an echoed filename) from crashing the error path itself.
     """
     _reject_stdio_sentinel(input_path, output)
-    subprocess.run(
-        ["age", "--encrypt", "--recipient", recipient, "--output", str(output), "--", str(input_path)],
-        check=True,
-        capture_output=True,
-        text=True,
-        errors="replace",
-        stdin=subprocess.DEVNULL,
-        timeout=_AGE_TIMEOUT_S,
+    _age_to(
+        output,
+        ["age", "--encrypt", "--recipient", recipient, "--", str(input_path)],
+        private=False,
     )
 
 
@@ -510,14 +535,10 @@ def decrypt_file(input_path: str | Path, *, identity: str | Path, output: str | 
     the lenient capture decode: same rationale as `encrypt_file`.
     """
     _reject_stdio_sentinel(input_path, output)
-    subprocess.run(
-        ["age", "--decrypt", "--identity", str(identity), "--output", str(output), "--", str(input_path)],
-        check=True,
-        capture_output=True,
-        text=True,
-        errors="replace",
-        stdin=subprocess.DEVNULL,
-        timeout=_AGE_TIMEOUT_S,
+    _age_to(
+        output,
+        ["age", "--decrypt", "--identity", str(identity), "--", str(input_path)],
+        private=True,
     )
 
 

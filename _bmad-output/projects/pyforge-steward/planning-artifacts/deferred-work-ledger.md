@@ -125,7 +125,8 @@ resolution: 2026-11-29 — fixed: the secret scan skips .git, .pixi, and node_mo
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `encrypt_file`/`decrypt_file` pass `--output <path>` straight to `age`, writing directly to the final destination with no temp-file+rename on Steward's side — an interrupted `age` process (SIGINT, disk full) could leave a truncated/corrupt file sitting exactly at a path this feature's premise is to commit to git. Whatever atomicity guarantee exists is `age`'s own responsibility (AD-1: wrap, never reimplement), not independently verified here.
   evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py`'s `encrypt_file`/`decrypt_file` bodies are a single `subprocess.run(..., check=True)` call with no pre/post staging. Flagged by Story 1.3's adversarial review pass 2026-07-30; no test covers an interrupted write.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age replaces the output only after a successful write, a decrypt is mode 0600, and bind_host plus a non-positive base port are refused. (deferral burn-down, Story 154.2)
   severity: medium
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py:462-501 `encrypt_file`/`decrypt_file` still pass `--output <path>` straight to a single `subprocess.run(..., check=True)` call with no temp-file staging on Steward's side. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -292,7 +293,8 @@ resolution: 2026-11-29 — fixed: the age acceptance line names the package pixi
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `decrypt_file` writes plaintext with default umask permissions (observed mode 664 — group/world-readable) — inherited thin-wrap `age -o` behavior, acceptable while the caller picks the output path, but once Stories 1.4/1.5 have Steward itself materialize decrypted secrets it should tighten output modes (0600) or record why not.
   evidence: Observed by execution during Story 1.3's follow-up review 2026-07-30: a fresh decrypt output file was created mode 664 under umask 0002. No test or doc covers output permissions; AD-1 thin-wrap means `age`'s defaults rule today.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age replaces the output only after a successful write, a decrypt is mode 0600, and bind_host plus a non-positive base port are refused. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py:484-501 `decrypt_file` has no chmod/umask handling; the only 0o600 usage in the file is `_append_exec_log` (keys.py:1219), unrelated to decrypt output. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -986,7 +988,8 @@ resolution: 2026-11-29 — fixed: the secret scan skips .git, .pixi, and node_mo
 - source_spec: `_bmad-output/projects/pyforge-steward/implementation-artifacts/spec-9-5-the-perimeter-ships-with-the-pattern.md`
   summary: `render_daphne_unit`/`render_edge_config` accept `base_port`/`bind_host` keyword parameters (defaulted to `8001`/`127.0.0.1`), but `_add_deploy_subparsers`'s `perimeter` parser exposes no `--base-port`/`--bind-host` flag, so `_run_perimeter` always calls them with the hardcoded defaults — an operator whose 8001+ range is already occupied on the target host has no way to override it. The same gap means `bind_host` is interpolated into both rendered manifests (`ExecStart=daphne --bind {bind_host} ...` and the nginx `upstream` block's `server {bind_host}:{p};`) without going through `_validate_nginx_value`'s injection-character guard, and `base_port` has no lower-bound check of its own (only the upper-bound `_worker_ports` overflow check) — both are currently safe only because neither is reachable from any operator-supplied input in the shipped CLI surface.
   evidence: Raised independently by two follow-up review-pass agents (Blind Hunter: missing `--base-port`/`--bind-host` flags; Edge Case Hunter: `bind_host` skips `_validate_nginx_value`, `base_port` has no `>= 1` check) during Story 9.5's follow-up review pass. Adding new CLI flags exceeds this story's frozen Code Map (`--workers`, `--cache-backend`, `--channel-layer-backend`, `--trusted-address`, `--tls-cert`, `--tls-key`, `--output-dir` only), so out of scope for this pass; revisit together if/when a future story exposes either parameter to the CLI.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: age replaces the output only after a successful write, a decrypt is mode 0600, and bind_host plus a non-positive base port are refused. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py:750-798 — the `perimeter` subparser registers --workers, --cache-backend, --channel-layer-backend, --trusted-address, --tls-cert, --tls-key, --output-dir only; no --base-port/--bind-host. deploy.py:565-671 confirms render_daphne_unit/render_edge_config still take base_port/bind_host keyword params (defaulted, _DEFAULT_BASE_PORT/_DEFAULT_BIND_HOST) that _run_perimeter never overrides from ns. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-9-5` there) during the pre-shutdown deferred-work audit.
