@@ -546,6 +546,8 @@ def _skip_leading_banner(text: str) -> str:
     (absent) frontmatter fence and correctly stays invalid."""
     stripped = text.lstrip("\ufeff \t\r\n")
     if not stripped.startswith(_BANNER_PREFIX):
+        if text.startswith("\ufeff"):
+            return text.lstrip("\ufeff")
         return text
     end = stripped.find(_BANNER_SUFFIX, len(_BANNER_PREFIX))
     if end == -1:

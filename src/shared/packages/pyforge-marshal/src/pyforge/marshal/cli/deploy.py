@@ -3302,8 +3302,8 @@ def _run_resync_commands(
     2026-08-06, P1, both reviewers: ``shlex.split(" ")`` parses CLEANLY to
     an EMPTY token list, distinct from a ``ValueError``, and would
     otherwise reach ``ProcessPort.run`` with no ``argv[0]`` to exec)."""
-    # Local import -- see `_gather_claimed_commits`'s own comment for why
-    # `cli/gate.py` is never imported at module level here.
+    # Local import: cli.spin imports cli.init, and cli.init imports cli.deploy,
+    # so a module-level import of cli.gate here is the same cycle.
     from .gate import _bare_shell_metacharacters
 
     reports: list[dict[str, object]] = []
@@ -3405,7 +3405,7 @@ def reconcile_feed(
     default-construction) -- default-port resolution stays
     ``run_refresh_feed``'s own responsibility, the one caller that needs
     it."""
-    # Local import -- see `_gather_claimed_commits`'s own comment.
+    # Local import: the same cli.spin -> cli.init -> cli.deploy cycle.
     from .init import _home_path
 
     project_slug = args.project if args.project is not None else os.environ.get(ENV_ACTIVE_PROJECT, "")

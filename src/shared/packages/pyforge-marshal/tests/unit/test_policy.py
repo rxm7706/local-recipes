@@ -2576,6 +2576,12 @@ def test_verify_commands_rejects_empty_string_entry():
     assert findings[0].code == "MRS-POLICY-002"
 
 
+def test_verify_commands_rejects_a_whitespace_only_entry():
+    effective, findings = compose(project_slug="acme", project={"verify_commands": ["   "]}, flags={})
+    assert effective.verify_commands.layer is PolicyLayer.DEFAULT
+    assert findings[0].code == "MRS-POLICY-002"
+
+
 def test_frozen_surfaces_rejects_empty_string_entry():
     effective, findings = compose(project_slug="acme", project={"frozen_surfaces": [""]}, flags={})
     assert effective.seed_view()["frozen_surfaces"].value == DEFAULT_POLICY["frozen_surfaces"]

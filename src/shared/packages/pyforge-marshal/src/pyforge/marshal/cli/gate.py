@@ -98,12 +98,9 @@ omitted entirely (``MRS-GATE-005`` already reports the underlying cause in
 the SAME envelope; a second finding here would be a redundant symptom of
 the one root cause).
 
-Redaction through AD-34's planned ``core/egress.py`` redaction (a module
-the architecture describes but which does not exist in the tree yet) does
-not apply here either -- ``ports/process.py`` is explicitly carved out of
-AD-34's egress-port set (argv/environment to a child process, and this
-CLI's own stdout, are inside Marshal's trust boundary, not a
-durable/third-party sink).
+Redaction is ``core.egress``. ``ports/process.py`` left this package for
+``pyforge.core.process``. This CLI's own stdout stays inside Marshal's
+trust boundary.
 
 **Scope-violation enforcement mode (Story 28.15, CAP-17).** ``core.gate.
 check_scope``'s raw ``MRS-GATE-007``/``008`` findings pass through ``core.

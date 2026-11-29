@@ -113,7 +113,7 @@ class Phase(StrEnum):
 
 # `writer_id` becomes part of a sidecar blob filename (`prepare_for_write`),
 # so its charset is filesystem-safe by construction, not merely "any str".
-_WRITER_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+_WRITER_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 # AD-25's compact millisecond-UTC form: YYYYMMDDTHHMMSSmmmZ, e.g.
 # "20260803T054512123Z". Fixed-width only -- mint_run_id treats this as an

@@ -106,10 +106,14 @@ def test_journal_entry_id_valid_construction():
     assert entry_id.counter == 0
 
 
-@pytest.mark.parametrize("writer_id", ["", "-cli", "CLI", "cli 1", "cli.1"])
+@pytest.mark.parametrize("writer_id", ["", "-cli", "CLI", "cli 1", "cli.1", "a" * 65])
 def test_journal_entry_id_rejects_invalid_writer_id(writer_id):
     with pytest.raises(ValueError, match="writer_id"):
         JournalEntryId(writer_id=writer_id, counter=0)
+
+
+def test_journal_entry_id_accepts_a_64_character_writer_id():
+    JournalEntryId(writer_id="a" * 64, counter=0)
 
 
 def test_journal_entry_id_rejects_negative_counter():

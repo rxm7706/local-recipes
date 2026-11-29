@@ -621,6 +621,10 @@ def test_is_valid_spec_text_true_for_frontmatter_with_status():
     assert is_valid_spec_text(_VALID_SPEC) is True
 
 
+def test_is_valid_spec_text_strips_a_leading_bom():
+    assert is_valid_spec_text("\ufeff" + _VALID_SPEC) is True
+
+
 def test_is_valid_spec_text_false_for_none():
     assert is_valid_spec_text(None) is False
 

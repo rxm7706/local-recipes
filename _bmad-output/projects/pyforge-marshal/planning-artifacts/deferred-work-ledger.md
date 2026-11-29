@@ -2837,7 +2837,8 @@ resolution: 2026-11-29 — fixed: gate evaluate reads the repo policy defaults. 
   summary: A whitespace-only `verify_commands` entry (e.g. `"   "`) passes `core/policy.py`'s own field validation (only the exact empty string is rejected) and `shlex.split` (which returns `[]` without raising), so it is misdiagnosed as `MRS-GATE-002` ("executable could not be launched") with the message "cannot launch an empty argv" rather than a clearer "blank verify command" report pointing the operator at the real problem (a malformed policy entry).
   evidence: Found during Story 2.1's adversarial review pass (Blind Hunter). Live-verified: `shlex.split("   ")` returns `[]`, and `PosixProcess.run([])`'s own empty-argv guard is what fires, correctly landing in the `unevaluable` tier but under the wrong finding code/message for the actual root cause. Low-severity UX papercut, not a correctness bug (the verdict is still correctly non-`clean`); fixing it cleanly needs `shlex.split`'s empty result distinguished from a truly launch-failed command inside `cli/gate.py`, a small but non-trivial refactor of the `MRS-GATE-002`/`003` split this story just established.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a whitespace-only command is not a command. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/policy.py:718-727 `_valid_str_tuple`'s check is still `isinstance(item, str) and item != ""` -- a whitespace-only string like " " passes. Confirmed live: `shlex.split(" ")` returns `[]`, which then falls into PosixProcess.run's 'cannot launch an empty argv' guard (process.py:173,255) instead of a targeted diagnosis. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -3099,7 +3100,8 @@ resolution: 2026-11-29 — fixed: bare secret field names are redacted. (deferra
   summary: `ports/process.py`'s module docstring still states that AD-34's redaction lives in "`core/egress.py` (a module the architecture describes but which does not exist in the tree yet)" -- a claim Story 2.6 falsified by creating exactly that module. Relatedly, all four non-egress port files (`fs.py`, `vcs.py`, `harness.py`, `process.py`) still carry per-file prose egress classifications with non-AD-34 rationales, even though the new `ports/__init__.py` docstring declares `core.egress.EGRESS_PORTS` the single registry that supersedes those per-file declarations and warns that duplicated classification prose "drifts the moment a port is added or reclassified, with nothing to catch it".
   evidence: Confirmed by reading all five port modules during Story 2.6's follow-up review. Documentation-only (no behavior depends on either docstring), but self-contradicting at merge: the new registry docstring warns against exactly the duplication the sibling files still contain. Not patchable inside this story -- its Never clause explicitly forbids touching `ports/process.py`, `ports/vcs.py` and `ports/harness.py` "beyond reading them for the registry's 4 pre-existing `False` entries" -- and the wording of any replacement depends on how the FsPort/VcsPort classification question above is resolved, so the two should be fixed together.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: egress classification points at core.egress.EGRESS_PORTS. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — ports/fs.py:4, ports/vcs.py:4, ports/harness.py:6 and ports/clock.py:4 all still carry their own 'Not an egress port' prose alongside the EGRESS_PORTS registry. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -3226,7 +3228,8 @@ resolution: 2026-11-29 — fixed: a redacted atomic write is mode 0600. (deferra
   summary: `core.journal.JournalEntryId.writer_id` has a charset check (filesystem-safe) but no length bound, even though the module's own docstring states it becomes part of a sidecar blob filename (`blobs/<writer_id>-<counter>.json`) -- an unusually long `writer_id` could produce a filename exceeding common filesystem name-length limits (typically 255 bytes), causing a later sidecar write to fail for a reason unrelated to the actual cause.
   evidence: Flagged during Story 3.1's adversarial review (Blind Hunter). Verified live: `JournalEntryId(writer_id="a" * 1000, counter=0)` constructs without error. Not fixed in this story: no real caller mints a `writer_id` yet (no CLI wiring -- see the CLI-wiring entry above), so the actual risk is theoretical until Story 3.3 decides how `writer_id` values are generated; a length bound added now would be guessing at a value with no real caller to validate it against.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a writer id is at most 64 characters. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/journal.py:114,219-221 `_WRITER_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")` -- charset check only, no length bound. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4695,7 +4698,8 @@ resolution: 2026-11-29 — fixed: scope and review diffs use landing_base_branch
   summary: `_run_resync_commands`'s own docstring cross-references "see `_gather_claimed_commits`'s own comment for why `cli/gate.py` is never imported at module level here" -- but `_gather_claimed_commits`'s comment actually explains why `cli/spin.py` (not `cli/gate.py`) is imported locally, a different, unrelated import cycle.
   evidence: Code review pass on Story 4.5 (Blind Hunter, D2). Confirmed by code inspection: `_gather_claimed_commits`'s own local-import comment names the `cli.spin <-> cli.init` load-order cycle (`cli/spin.py` imports `from .init import _home_path`, `cli/init.py` imports `from . import deploy`); `_run_resync_commands`'s local import is `from .gate import _bare_shell_metacharacters`, a DIFFERENT cycle shape (mirrors `run_land_story`'s own `cli.gate -> cli.init` comment instead). The cross-reference points a reader at the wrong rationale for the wrong cycle -- low-value doc fix, not urgent, and does not affect correctness (both local imports are independently correct, only the explanatory comment is misattributed). Not fixed in this pass: no AC names doc-comment precision, and fixing it is a one-line, purely cosmetic correction better bundled with the next real touch of either function.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the local-import comments name the cli.spin to cli.init cycle. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/deploy.py:3184,3287` both still say 'see `_gather_claimed_commits`'s own comment' while importing `.gate`; `_gather_claimed_commits`'s own local-import comment (around its definition at `:3054`) explains the unrelated `cli.spin <-> cli.init` cycle for its `.spin` import instead. Unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4957,7 +4961,8 @@ resolution: 2026-11-29 — fixed: a negative advisory-lock timeout is refused. (
   summary: `cli/main.py`'s module docstring and `core/context.py`'s docstring both state that `factory spin`/`land` "receive a resolved MarshalContext... at the dispatch boundary" -- in practice both identify their project via a positional `slug` argument, not `--project`, so `_resolve_context`'s own `--project`-only trigger never actually populates a non-None context for either command via the real CLI (only via a test calling the handler directly with `context=` explicit). The docstrings overstate what's proven end-to-end for these two specifically; only `status --project`/`check --project` genuinely exercise live context resolution today.
   evidence: Adversarial review pass on Story 5.6 (Blind Hunter, finding). Not a functional bug -- both handlers immediately discard the parameter regardless, per this story's own deliberate scope narrowing (see the spec's own Design Notes). Not fixed in this pass: a one-line doc correction, lower priority than the story's own three patched findings.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the context docstring names status and check only. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `core/context.py:18` still reads '`factory spin`/`status`/`land`... receive a resolved `MarshalContext`... at the dispatch boundary too'; `cli/spin.py:993,1046,1062` and `cli/land.py:218` still declare `slug` as a positional argument, confirming `factory spin`/`land` never actually exercise context resolution via the real CLI. `cli/main.py` itself no longer carries the overstated claim (narrowed, matching the 2026-09-05 note). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -7192,7 +7197,8 @@ resolution: 2026-11-29 — fixed: architecture-bmad-infra records the refusal to
   origin: spec-deferred 89653d3eb8a4 (was ed1337df1626 before the tracked spec's `location:` was repointed) — hand-ingested 2026-09-19 from spec frontmatter `deferred:`: `scripts/deferred_work_intake.py --fix --project marshal` refused it as "no resolvable location" because doctor's pre-CAP-81 `chain._frontmatter_parse` splits on the first `---` anywhere and the entry's `evidence:` quotes a `---` fence (the same truncation that hid DW-FU-50-6; doctor Story 28.1 is the fix, in flight)
   severity: low
   promoted: 2026-09-19 — hand-ingested (see origin)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a leading BOM still parses as a spec. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/promotion.py:524-530 `_skip_leading_banner` strips the BOM into a local `stripped` var only to test for a banner prefix; when no banner is found it `return text` UNCHANGED (BOM intact). `is_valid_spec_text` then does `text = _skip_leading_banner(text); if not text.startswith("---"): return False` -- a BOM-prefixed, bannerless text still starts with `\ufeff`, not `---`, so it returns False. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-51-2-1: Story 51.2's Auto Run Result set `followup_review_recommended: true` (two mediums patched on one pass) and nothing carries that forward.
@@ -7422,7 +7428,8 @@ resolution: 2026-11-29 — fixed: architecture-bmad-infra records the refusal to
   origin: spec-deferred 19e699afb20c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the supervisor entry point names merge_subject_template. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — dispatch_supervisor/__init__.py:9-13 lists eight positionals ending '<baseline_head_sha> <log_path>'; __main__.py:1910-1920 registers nine, merge_subject_template before log_path; both spawners pass nine (cli/dispatch.py:2721-2735, :2783-2797). (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-53-3-4: `main()` parses a ninth positional `log_path` and never forwards it to `run_dispatch_supervisor(...)`, so a caller-supplied supervisor log destination is silently ignored.

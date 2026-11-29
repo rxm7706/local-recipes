@@ -842,7 +842,7 @@ def _valid_str_tuple(value: object) -> tuple[str, ...] | None:
     a degenerate instance of the concept, it is no instance at all."""
     if isinstance(value, str) or not isinstance(value, (list, tuple)):
         return None
-    if not all(isinstance(item, str) and item != "" for item in value):
+    if not all(isinstance(item, str) and item.strip() != "" for item in value):
         return None
     return tuple(value)
 
