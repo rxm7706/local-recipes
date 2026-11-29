@@ -2766,7 +2766,7 @@
    "src/shared/packages/pyforge-core/tests/meta/test_preserve_refs_sole_grammar.py": "c7e7d1d64e6629952e45740be3af6c8ed0c25511",
    "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py": "1d35fb9839624785ede882d440f5d9c542e1cc6a",
    "src/shared/packages/pyforge-core/tests/meta/test_public_contract.py": "180c1d15265a59702f6f8e1b9850e8f07a069d6b",
-   "src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py": "9e9fd2d4fcd3884ba499a1f97527f3c82a400d6e",
+   "src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py": "9537171b1e8274c8be78aba3b2246c468375983e",
    "src/shared/packages/pyforge-core/tests/meta/test_verdict_lattice_sole_ownership.py": "e502288446e323fc476eea579168f8ba438473e5",
    "src/shared/packages/pyforge-core/tests/unit/test_atomic_write.py": "92c9a92a30518db738a5b1ef1a16216466cf888b",
    "src/shared/packages/pyforge-core/tests/unit/test_cli_output.py": "0b8325e491231c0f1050558f38cb64f26e35e4d8",
@@ -3329,7 +3329,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "625d222fccb0acb63e6c4011cf88e287ce8eb90d"
+  "memlog": "fc19d98fa3f207b38cef323883b703deeb562586"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
