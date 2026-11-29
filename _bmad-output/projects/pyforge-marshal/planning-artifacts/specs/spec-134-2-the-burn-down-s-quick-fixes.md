@@ -1,0 +1,93 @@
+---
+title: "134.2: the burn-down's quick fixes"
+type: 'fix'
+created: '2026-11-29'
+status: 'in-progress'
+difficulty: 'medium'
+story: 134-2-the-burn-down-s-quick-fixes
+spec: spec-pyforge-marshal
+surface:
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  - src/shared/packages/pyforge-core/src/pyforge/core/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/
+  - src/shared/packages/pyforge-core/tests/unit/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/
+  - src/shared/packages/pyforge-marshal/tests/unit/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/verbs/
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/
+  - scripts/
+  - tests/scripts/
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/
+  - src/shared/packages/pyforge-core/tests/meta/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/mcp/
+  - docs/reference/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/schemas/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/apply/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/plan/
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/supervisor/
+  - src/shared/packages/pyforge-marshal/tests/integration/
+  - src/shared/packages/pyforge-marshal/tests/
+  - src/shared/packages/pyforge-marshal/tests/meta/
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/
+  - src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/
+  - tests/packaging/
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-134-2-the-burn-down-s-quick-fixes.md
+review_loop_iteration: 0
+followup_review_recommended: false
+context:
+  - docs/dreams/pyforge-marshal.md
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
+warnings: []
+deferred: []
+declared_low_risk: false
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** The 2026-11-29 triage lists 118 marshal deferred-work rows as quick fixes, sorted with the worst first. They are still open. Each is a fix under the capability its row already names.
+
+**Approach:** Re-read each row and confirm it is still real. Make the smallest change that fixes it, and add or extend a test that fails before the change when the fix is code. Mark the row `resolved` with a resolution line dated 2026-11-29. A fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays open and is named in this spec's Spec Change Log.
+
+Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medium / none.
+
+### Living CAP citations
+
+- Each row's own capability, realized with no text change. This story mints no capability.
+- No flag: under `spec-feature-flag-governance` Q1 a `fix` needs none.
+
+## Boundaries & Constraints
+
+**Always:** confirm a closure against the evidence the row names; keep `location:` byte-identical; read a verdict from the command's exit code.
+
+**Never:** hand-edit `SPEC.md` or `sprint-status-ledger.yaml`; close a row the evidence does not support; take on a fix that needs a ruling, a governance file, a Spec text change or an outward act.
+
+</intent-contract>
+
+## Acceptance Criteria
+
+- **AC1 — each fix is still real, or it stays open.** A row the tree no longer shows is named in the Spec Change Log and is not rewritten to look fixed.
+- **AC2 — a code fix has a test that failed first.** The test covers the row's evidence and passes after the change.
+- **AC3 — the ledger says so.** A fixed row is `resolved` with `resolution: 2026-11-29 — fixed: <what> (deferral burn-down, Story 134.2)`, and its `location:` is unchanged.
+- **AC4 — the station is green.** `pixi run -e pyforge-marshal pyforge-marshal-test`, `pyforge-marshal-live-test` and `pixi run -e pyforge-guild lint-types` exit 0. A change under `src/platform/` also runs `platform-ci-local -- --test`.
+
+## Verification
+
+**Commands:**
+- `pixi run -e pyforge-marshal pyforge-marshal-test` -- expected: exit 0.
+- `pixi run -e pyforge-marshal pyforge-marshal-live-test` -- expected: exit 0.
+- `pixi run -e pyforge-guild lint-types` -- expected: exit 0.
+
+## Spec Change Log
+
+- 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.

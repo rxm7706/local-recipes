@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 879
+# stories: 883
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -260,6 +260,8 @@ development_status:
   153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform: done
   153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane: done
   153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path: done
+  154-1-the-ledger-closes-the-rows-the-burn-down-found-done: in-progress
+  154-2-the-burn-down-s-quick-fixes: in-progress
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done
@@ -709,6 +711,8 @@ development_status:
   epic-152: done
   epic-152-retrospective: optional
   epic-153: done
+  epic-154: in-progress
+  epic-154-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional
   epic-17: done
