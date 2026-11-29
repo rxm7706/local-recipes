@@ -1118,6 +1118,14 @@ def _dispatch_package_ship(ns: argparse.Namespace, *, raw_targets: str) -> int:
     return EXIT_FAILED if any(r.state == ShipState.FAILED for r in results) else EXIT_OK
 
 
+def _safe_stderr(write) -> None:
+    """One stderr write. A closed or broken stream is dropped, never a traceback."""
+    try:
+        write()
+    except OSError:
+        return
+
+
 def _report_mason_error(ns: argparse.Namespace | None, exc: MasonError) -> None:
     """Project a typed `MasonError` caught in `main()`: the one-line
     `identifier: message` on stderr always, plus -- when the effective
@@ -1127,7 +1135,7 @@ def _report_mason_error(ns: argparse.Namespace | None, exc: MasonError) -> None:
     failure precedes a successful `parse_args`; the envelope then names the
     command `mason`."""
     fmt = _resolve_str(getattr(ns, "format", None), _ENV_FORMAT, "text") if ns is not None else "text"
-    print(str(exc), file=sys.stderr)
+    _safe_stderr(lambda: print(str(exc), file=sys.stderr))
     if fmt != "json":
         return
     command = "mason"
@@ -1206,12 +1214,14 @@ def main(argv: Sequence[str] | None = None) -> int:
             # add an explicit verb, leaving the old `--ship` in place) whose
             # silent-drop outcome is indistinguishable from a typo the user
             # never notices.
-            print(
-                "package: --ship cannot be combined with an explicit verb "
-                "(`build`/`ship`) -- use either `mason package ship --to "
-                "<targets>` or the bare `mason package --ship <targets>` "
-                "alias, not both",
-                file=sys.stderr,
+            _safe_stderr(
+                lambda: print(
+                    "package: --ship cannot be combined with an explicit verb "
+                    "(`build`/`ship`) -- use either `mason package ship --to "
+                    "<targets>` or the bare `mason package --ship <targets>` "
+                    "alias, not both",
+                    file=sys.stderr,
+                )
             )
             return EXIT_USAGE
 
@@ -1247,7 +1257,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             # unrecognized verb (e.g. `mason recipe sometypo`). See the spec's
             # 2026-07-30 contract amendment: this row was stdout, corrected to
             # stderr so both exit-2 paths agree on stream.
-            ns._noun_parser.print_help(file=sys.stderr)
+            _safe_stderr(lambda: ns._noun_parser.print_help(file=sys.stderr))
             return EXIT_USAGE
 
         if ns.noun == "recipe" and ns.verb == "new":
@@ -1335,10 +1345,10 @@ def main(argv: Sequence[str] | None = None) -> int:
             # rather than a misleading one claiming it was never given.
             config = ns.config.strip() if ns.config is not None and ns.config.strip() else None
             if docker and not config:
-                print("recipe build: --docker requires --config", file=sys.stderr)
+                _safe_stderr(lambda: print("recipe build: --docker requires --config", file=sys.stderr))
                 return EXIT_USAGE
             if config and not docker:
-                print("recipe build: --config requires --docker", file=sys.stderr)
+                _safe_stderr(lambda: print("recipe build: --config requires --docker", file=sys.stderr))
                 return EXIT_USAGE
 
             fmt = _resolve_str(getattr(ns, "format", None), _ENV_FORMAT, "text")
@@ -1384,9 +1394,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             # answer (spec Never boundary already scopes stdin out; this only
             # makes that boundary loud instead of silent).
             if ns.log_path.strip() == "-":
-                print(
-                    "mason recipe diagnose: '-' (stdin) is not supported -- pass a real log file path",
-                    file=sys.stderr,
+                _safe_stderr(
+                    lambda: print(
+                        "mason recipe diagnose: '-' (stdin) is not supported -- pass a real log file path",
+                        file=sys.stderr,
+                    )
                 )
                 return EXIT_USAGE
             fmt = _resolve_str(getattr(ns, "format", None), _ENV_FORMAT, "text")
@@ -1596,7 +1608,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             manifest_paths = ns.manifest_path
             if not manifest_paths:
                 manifest_paths = environment.discover_manifests(Path.cwd())
-                print(f"discovered manifests: {', '.join(manifest_paths)}", file=sys.stderr)
+                _safe_stderr(lambda: print(f"discovered manifests: {', '.join(manifest_paths)}", file=sys.stderr))
             lock_result = environment.lock(manifest_paths, ns.output, platforms=_join_platform_flags(ns.platform))
             # A non-zero delegated engine returncode is DATA on `result`,
             # never raised (AD-4): the JSON envelope's `status` stays "ok"
@@ -1653,7 +1665,7 @@ def main(argv: Sequence[str] | None = None) -> int:
             manifest_paths = ns.manifest_path
             if not manifest_paths:
                 manifest_paths = environment.discover_manifests(Path.cwd())
-                print(f"discovered manifests: {', '.join(manifest_paths)}", file=sys.stderr)
+                _safe_stderr(lambda: print(f"discovered manifests: {', '.join(manifest_paths)}", file=sys.stderr))
             check_result = environment.check(ns.lockfile, manifest_paths, platforms=_join_platform_flags(ns.platform))
             render.write(
                 fmt,
@@ -1705,7 +1717,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     except Exception:  # noqa: BLE001 — deliberate boundary
         import traceback
 
-        traceback.print_exc()
+        _safe_stderr(traceback.print_exc)
         return EXIT_FAILED
 
 

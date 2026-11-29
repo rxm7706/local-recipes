@@ -31,7 +31,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-error-taxonomy-and-exit-code-contract.md`
   summary: `cli.py`'s stderr writes (the new `except MasonError` handler's `print(str(exc), file=sys.stderr)`, the pre-existing `except Exception` handler's `traceback.print_exc()`, and `parser.print_help(file=sys.stderr)`) are all unguarded against `OSError`/`BrokenPipeError` if stderr is closed or piped-and-closed, which would let the write itself escape `main()`'s except block uncaught instead of landing on a documented exit code.
   evidence: Confirmed by direct inspection — none of `main()`'s three stderr-write call sites (old or new) wrap the write itself in a try/except; this is a pre-existing pattern across the whole file (the `except Exception` handler's `traceback.print_exc()` and the bare-noun branch's `parser.print_help(file=sys.stderr)` both predate this story unchanged), not something newly introduced by Story 1.3's `MasonError` handler alone. A proper fix belongs to a single pass across all of `cli.py`'s stderr call sites together (most naturally once Story 1.4's `render.py` becomes the sole output writer), not a one-off guard added around just the new call site in isolation.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: stderr writes in main survive a closed stream (deferral burn-down, Story 50.2)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -42,7 +43,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-error-taxonomy-and-exit-code-contract.md`
   summary: `tests/meta/test_exit_code_ownership.py`'s `_find_rogue_exit_code_owners` calls `path.resolve()` (to compare against the owner path) before entering the `try`/`except OSError` block that protects `read_text`, so a path that raises `OSError` on `resolve()` itself (e.g. a symlink loop, `ELOOP`) would escape as a raw traceback instead of the file's own documented clean-`AssertionError` contract.
   evidence: Confirmed by direct inspection of the new file's `_find_rogue_exit_code_owners`, and this is not a new defect introduced by Story 1.3 — the file's own docstring states it "mirrors `test_dependency_direction.py`'s approach," and that pre-existing file's `_find_subprocess_importers` has the identical `path.resolve() in allowed` check ahead of its own `try` block (confirmed by reading that file). Fixing only the new file would be inconsistent with the sibling it deliberately mirrors; a proper fix belongs to both meta-test files together in one pass, not a unilateral deviation introduced here.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a symlink loop is reported as an assertion by both scanners (deferral burn-down, Story 50.2)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 

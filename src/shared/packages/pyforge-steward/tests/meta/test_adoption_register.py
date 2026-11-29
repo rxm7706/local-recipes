@@ -295,6 +295,22 @@ def test_a_routing_carve_out_still_lacks_its_persona_mention():
         )
 
 
+def _assert_single_station_skill(root: Path, station: str, name: str, claude_md: str) -> None:
+    """The single-station half of the § 2 routing check, shared by the live tree and a violating fixture."""
+    assert not _claude_md_mentions(claude_md, name), f"CLAUDE.md must never route {name!r} (AD-2)"
+    if name not in _ROUTING_STORY_NOT_YET_LANDED:
+        assert _persona_mentions(root, station, name), (
+            f"bmad-agent-{station} does not mention {name!r}, but "
+            f"the register names {station!r} its sole wielding station"
+        )
+    others = _other_personas_silent(root, station, name)
+    assert not others, (
+        f"{name!r} is meant to have exactly one wielding "
+        f"station ({station!r}), but bmad-agent-{{{', '.join(others)}}} "
+        f"also mention it (AD-2)"
+    )
+
+
 def test_skill_routing_matches_ad2_for_every_currently_provisioned_row():
     root = _repo_root()
     rows = _table_rows(_section(_register_text(root), 2))
@@ -321,26 +337,7 @@ def test_skill_routing_matches_ad2_for_every_currently_provisioned_row():
             checked_names.append(name)
             assert not _claude_md_mentions(claude_md, name), f"CLAUDE.md must never route {name!r} (AD-2)"
             if shape == "single":
-                # Story 46.5 review finding: the carve-out must skip ONLY
-                # the positive "the owning station mentions it" assertion
-                # for the three not-yet-landed names -- it must NOT also
-                # skip the exclusivity half below, which catches a
-                # DIFFERENT, still-live violation (some OTHER, wrong
-                # station accidentally mentioning the skill) that has
-                # nothing to do with whether the true owning station's own
-                # story has landed yet.
-                if name not in _ROUTING_STORY_NOT_YET_LANDED:
-                    assert _persona_mentions(root, station, name), (
-                        f"bmad-agent-{station} does not mention {name!r}, but "
-                        f"the register names {station!r} its sole wielding "
-                        f"station"
-                    )
-                others = _other_personas_silent(root, station, name)
-                assert not others, (
-                    f"{name!r} is meant to have exactly one wielding "
-                    f"station ({station!r}), but bmad-agent-{{{', '.join(others)}}} "
-                    f"also mention it (AD-2)"
-                )
+                _assert_single_station_skill(root, station, name, claude_md)
 
     # Not vacuous: at least the two currently-provisioned prefixes were
     # actually exercised (bmad-cis-* and skf-*, both currently multi/all
@@ -476,14 +473,21 @@ def test_single_station_branch_is_not_dead_code(tmp_path):
     shape, station = _station_shape("herald (studio only)")
     assert (shape, station) == ("single", "herald")
 
-    # Positive case: on disk, persona mentions it, CLAUDE.md does not.
     assert _skill_dir_exists(skills_dir, "bmad-os-fixture-skill")
-    assert _persona_mentions(fake_root, station, "bmad-os-fixture-skill")
-    assert not _claude_md_mentions((fake_root / "CLAUDE.md").read_text(encoding="utf-8"), "bmad-os-fixture-skill")
+    _assert_single_station_skill(
+        fake_root,
+        station,
+        "bmad-os-fixture-skill",
+        (fake_root / "CLAUDE.md").read_text(encoding="utf-8"),
+    )
 
-    # Negative case: on disk, but the persona does NOT mention this one.
-    assert _skill_dir_exists(skills_dir, "bmad-os-other-fixture")
-    assert not _persona_mentions(fake_root, station, "bmad-os-other-fixture")
+    with pytest.raises(AssertionError, match="does not mention"):
+        _assert_single_station_skill(
+            fake_root,
+            station,
+            "bmad-os-other-fixture",
+            (fake_root / "CLAUDE.md").read_text(encoding="utf-8"),
+        )
 
     # CLAUDE.md hit is caught too.
     (fake_root / "CLAUDE.md").write_text("# CLAUDE.md\n\nSee `bmad-os-fixture-skill` for details.\n", encoding="utf-8")

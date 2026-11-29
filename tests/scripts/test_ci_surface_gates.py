@@ -607,17 +607,103 @@ def test_matrix_multiline_if_collects_both_vars(tmp_path: Path) -> None:
     assert names == {"PAUSE_A", "PAUSE_B"}
 
 
-def test_six_fixture_rules_together_six_findings() -> None:
-    """AC2: six isolated rule fixtures yield six distinct finding classes together."""
-    classes = {
-        "unregistered",
-        "row_drift",
-        "bad_name",
-        "wrong_cmp",
-        "missing_job",
-        "paused_no_review",
+def test_six_fixture_rules_together_six_findings(tmp_path: Path) -> None:
+    """One tree carries all six rule defects; one --check reports one finding for each."""
+    root = tmp_path / "six"
+    wf_dir = root / ".github" / "workflows"
+    wf_dir.mkdir(parents=True)
+    (wf_dir / "sample.yml").write_text(
+        "jobs:\n"
+        "  job_cmp:\n"
+        "    if: vars.PAUSE_CMP == 'false'\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      - run: echo ok\n"
+        "  job1:\n"
+        "    if: vars.SKIP_FOO != 'true' && vars.PAUSE_UNREG != 'true'\n"
+        "    runs-on: ubuntu-latest\n"
+        "    steps:\n"
+        "      - run: echo ok\n",
+        encoding="utf-8",
+    )
+    reg = {
+        "version": 1,
+        "conventions": {
+            "pause_prefix": "PAUSE_",
+            "enable_prefix": "ENABLE_",
+            "master": "PAUSE_ALL_CI",
+            "dispatch_ignores_pauses": True,
+        },
+        "grandfathered_names": ["PAUSE_CMP"],
+        "surfaces": [
+            {
+                "id": "sample.drift",
+                "workflow": ".github/workflows/sample.yml",
+                "job": "job1",
+                "kind": "ci-job",
+                "cost": "low",
+                "gate": False,
+                "switch": "PAUSE_OTHER",
+                "switch_class": "pause",
+                "state": "live",
+                "owner": "pyforge-steward",
+            },
+            {
+                "id": "sample.cmp",
+                "workflow": ".github/workflows/sample.yml",
+                "job": "job_cmp",
+                "kind": "ci-job",
+                "cost": "low",
+                "gate": False,
+                "switch": "PAUSE_CMP",
+                "switch_class": "pause",
+                "state": "live",
+                "owner": "pyforge-steward",
+            },
+            {
+                "id": "sample.ghost",
+                "workflow": ".github/workflows/sample.yml",
+                "job": "ghost",
+                "kind": "ci-job",
+                "cost": "low",
+                "gate": False,
+                "switch": None,
+                "switch_class": "pause",
+                "state": "live",
+                "owner": "pyforge-steward",
+            },
+            {
+                "id": "sample.paused",
+                "workflow": ".github/workflows/sample.yml",
+                "job": "job1",
+                "kind": "ci-job",
+                "cost": "low",
+                "gate": False,
+                "switch": "PAUSE_UNREG",
+                "switch_class": "pause",
+                "state": "paused",
+                "paused_since": "2026-10-01",
+                "paused_by": "operator",
+                "reason": "test",
+                "owner": "pyforge-steward",
+            },
+        ],
     }
-    assert len(classes) == 6
+    reg_path = root / "registry.yaml"
+    reg_path.write_text(yaml.safe_dump(reg), encoding="utf-8")
+    proc = subprocess.run(
+        [sys.executable, str(DETECTOR_PATH), "--check", "--root", str(root), "--registry", str(reg_path), "--json"],
+        cwd=REPO_ROOT,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert proc.returncode == 1, proc.stdout + proc.stderr
+    findings = json.loads(proc.stdout)["findings"]
+    assert len(findings) == 6, findings
+    text = "\n".join(findings)
+    for token in ("review_by", "SKIP_FOO", "PAUSE_OTHER", "PAUSE_CMP", "ghost", "missing review_by"):
+        assert token in text, findings
 
 
 def test_high_cost_row_without_canary_fails_check(tmp_path: Path) -> None:

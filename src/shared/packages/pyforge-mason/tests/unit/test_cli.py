@@ -4725,3 +4725,15 @@ def test_the_old_doctor_name_is_refused(capsys):
         build_parser().parse_args(["doctor"])
     assert excinfo.value.code == 2
     assert "invalid choice: 'doctor'" in capsys.readouterr().err
+
+
+def test_a_closed_stderr_does_not_escape_main(monkeypatch):
+    class _Closed:
+        def write(self, _text: str) -> None:
+            raise OSError("closed")
+
+        def flush(self) -> None:
+            raise OSError("closed")
+
+    monkeypatch.setattr(sys, "stderr", _Closed())
+    assert main(["recipe"]) == EXIT_USAGE

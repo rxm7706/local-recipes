@@ -3287,7 +3287,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred b017b5861086 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the ddl-revoked role test applies the scribe grant changeset (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-scribe/tests/unit/test_graph_store_pg.py:205-252 test_store_works_as_a_ddl_revoked_role still types its own GRANT USAGE / GRANT SELECT, INSERT, UPDATE, DELETE statements (:222-226). src/platform/tests/policy/test_liquibase_ddl_governance.py reads create_app_role.sql (:27) and the python-agent-platform grants (:461) as text only. Nothing executes pyforge-scribe:3 or its precondition (`expectedResult:1 ... rolname = 'platform_app'`). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file: platform_app's real grant set is still never executed by a test; the DML-revoked-role test still hand-writes equivalent grants. Evidence: `changes/pyforge-scribe-3-app-role-grants.sql` exists and carries its GRANT statements, but nothing executes them under test.
@@ -4393,7 +4394,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-41-4-2). (deferral burn
   origin: spec-deferred 466a9520472a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: POST /stations/atlas/mcp through the ASGI app is 401 without a bearer assertion (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/config/asgi.py:132 calls dispatch_station_mcp inside _dispatch_http; src/platform/tests/test_mcp_transport_auth.py calls dispatch_station_mcp directly with hand-built scope dicts at lines 129, 265, 557 and 769, never through asgi.py's own application callable. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED. `config/asgi.py` references `dispatch_station_mcp` (2 matches), but no test drives that real ASGI entrypoint — every test still builds its own app around the dispatcher. Same root cause as `DW-FU-41-4-11`, which records the asgi-coverage gap from the other direction; they are one defect class (CAP-6).
@@ -4422,7 +4424,8 @@ resolution: 2026-11-29 — fixed: the OpenShift bring-up names MCP_PROXY_TIMEOUT
   origin: spec-deferred 85ddd72a0ee3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the urllib transport forwards the request and turns URLError into StationClientError (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — grep -rn 'urllib' src/shared/packages/pyforge-core/tests/ returns nothing. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED. `grep -rn 'urllib' src/shared/packages/pyforge-core/tests/` returns nothing — `PyForgeStationClient`'s default urllib transport still has no executing test, so the default path ships unexercised while injected-transport paths are covered.
@@ -4476,7 +4479,8 @@ resolution: 2026-11-29 — fixed: the OpenShift bring-up names MCP_PROXY_TIMEOUT
   origin: spec-deferred 5da93f3e807e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the station OpenAPI documents have info, paths, and responses (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/tests/test_station_api_host_dispatch.py:38-47,75-83 (test_host_dispatches_station_openapi / test_host_dispatches_herald_openapi) only assert `"..." in paths`; no jsonschema/openapi validator import found in src/platform/tests/. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED unchanged: OpenAPI documents are still checked for path-key presence only, with no schema validation. Nothing in the tree contradicts the entry's own evidence, and no story since has claimed this surface.
@@ -4593,7 +4597,8 @@ resolution: 2026-11-29 — fixed: the static sealedBriefDigest is removed. The r
   origin: spec-deferred dff7de3f2e76 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a single-station skill the persona does not mention fails the shared routing check (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py:413-447 test_single_station_branch_is_not_dead_code calls `_persona_mentions`/`_claude_md_mentions`/`_skill_dir_exists` directly against a synthetic fixture root; it never drives the real `test_skill_routing_matches_ad2_for_every_currently_provisioned_row`'s own top-level assert statements through a constructed violation. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `test_single_station_branch_is_not_dead_code` still checks the `_claude_md_mentions` helper directly rather than driving the real top-level assertion through an actual violation.
@@ -4816,7 +4821,8 @@ resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false 
   origin: spec-deferred 959e81a0aef0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the missing-skill installer test uses the shared fake with a skip list (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — No commits to tests/conformance/test_provision_module_installers.py since 2026-09-13 (git log --since check, no hits), so the state confirmed at the 2026-09-20 verification is unchanged. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. the new test still hand-rolls its own installer stand-in instead of reusing `_fake_installer_run`.
@@ -4888,7 +4894,8 @@ resolution: 2026-11-29 — fixed: an empty setup-skill source and an empty conda
   origin: spec-deferred e57c0bc2fe95 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: bmb's setup skill names are disjoint from the installed skf directories (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — No commits to tests/conformance/test_provision_module.py since 2026-09-13; generic tests (test_supported_installer_modules_have_disjoint_skill_names, test_live_share_skill_names_are_disjoint_across_installer_modules) exist but are not bmb/skf-*-specific per entry's own text. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. no test fixture populates `skf-*`-shaped directories; the collision-check claim still rests on a one-time manual run recorded in a memlog.
@@ -6450,7 +6457,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   fix: monkeypatch `_absent_reasons` and `_logged_absent` to fresh containers; in the `finally` reset only the mount's `_inner` without importing `webhook_host`; update the two docstrings.
   severity: low
   promoted: 2026-10-11 — Story 87.5 landing review
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the herald webhook tests reset the absence caches and the mount (deferral burn-down, Story 154.2)
 
 ### DW-steward-87-5-2: The module-scoped `TestClient(mcp_host_app)` fixture hangs at teardown when it is set up twice in one process
 
@@ -6563,7 +6571,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   owner: steward
   severity: medium
   promoted: 2026-10-15 — recorded with Story 103.4's review
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: one CI-gate check of one tree reports six findings (deferral burn-down, Story 154.2)
 
 ### DW-steward-103-6-1: A pending preflight lane whose dependency is absent from the run set spins the scheduler forever
 

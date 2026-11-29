@@ -86,9 +86,9 @@ def _find_rogue_exit_code_owners(root: Path, owner: Path) -> list[Path]:
     a module-level `EXIT_*` name."""
     violators = []
     for path in sorted(root.rglob("*.py")):
-        if path.resolve() == owner:
-            continue
         try:
+            if path.resolve() == owner:
+                continue
             source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             # A file the scanner cannot even read (broken symlink,
@@ -280,3 +280,13 @@ def test_unreadable_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
 
     with pytest.raises(AssertionError, match="unreadable"):
         _find_rogue_exit_code_owners(root, _owner_path(root))
+
+
+def test_a_symlink_loop_is_an_assertion_not_a_raw_oserror(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "exit_codes.py").write_text("EXIT_OK = 0\n", encoding="utf-8")
+    (root / "loop.py").symlink_to("loop.py")
+
+    with pytest.raises(AssertionError, match="unreadable"):
+        _find_rogue_exit_code_owners(root, root / "exit_codes.py")

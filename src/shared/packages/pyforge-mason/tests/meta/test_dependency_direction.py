@@ -53,9 +53,9 @@ def _find_subprocess_importers(root: Path, allowed: set[Path]) -> list[Path]:
     `import subprocess` or `from subprocess import ...` AST node."""
     violators = []
     for path in sorted(root.rglob("*.py")):
-        if path.resolve() in allowed:
-            continue
         try:
+            if path.resolve() in allowed:
+                continue
             source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             # Same rationale as the decode/parse handlers below: a file the
@@ -484,3 +484,13 @@ def test_the_package_tree_has_no_pyi_or_symlinked_directory():
     linked = [path for path in PKG_ROOT.rglob("*") if path.is_symlink()]
     assert stubs == []
     assert linked == []
+
+
+def test_a_symlink_loop_is_an_assertion_not_a_raw_oserror(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "cli.py").write_text("import os\n", encoding="utf-8")
+    (root / "loop.py").symlink_to("loop.py")
+
+    with pytest.raises(AssertionError, match="unreadable"):
+        _find_subprocess_importers(root, {(root / "cli.py").resolve()})
