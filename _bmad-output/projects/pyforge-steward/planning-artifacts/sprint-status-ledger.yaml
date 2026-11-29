@@ -257,9 +257,9 @@ development_status:
   152-1-the-deck-drift-duty-retires-with-the-design-bridge: done
   152-2-the-herald-portal-s-home-stops-asking-for-a-deck-status: done
   152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency: done
-  153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform: in-progress
-  153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane: in-progress
-  153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path: in-progress
+  153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform: done
+  153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane: done
+  153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path: done
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done
@@ -708,7 +708,7 @@ development_status:
   epic-151-retrospective: optional
   epic-152: done
   epic-152-retrospective: optional
-  epic-153: in-progress
+  epic-153: done
   epic-16: done
   epic-16-retrospective: optional
   epic-17: done

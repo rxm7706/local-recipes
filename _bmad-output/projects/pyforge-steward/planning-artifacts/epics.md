@@ -10658,7 +10658,7 @@ So that a green local run never hides a red Platform CI ruff step.
 **When** its ruff and ruff-format legs also run over `src/platform`, read with `src/platform/pyproject.toml`'s own `[tool.ruff]`, and the lint-types workflow fires on `src/platform/**`
 **Then** a line in `src/platform/` longer than 88 columns, or a file ruff format would rewrite, makes `pixi run -e pyforge-guild lint-types` exit non-zero, naming the file
 **And** `src/platform`'s mypy, system checks and policy suite stay with Platform CI and its twin, and `lint-types` passes on `main`
-**Status:** in-progress
+**Status:** done
 
 ### Story 153.2: pr-preflight runs a CI job's registered local twin as a lane
 
@@ -10675,7 +10675,7 @@ So that a full preflight that passes means Platform CI passes too, and the next 
 **Then** a diff under `src/platform/` (or `src/platform/config/flags.json` alone) selects the Platform CI twin lane, and a diff inside a station tree Platform CI does not watch (marshal) does not
 **And** a meta-test reds a pull-request CI job the registry gives a local twin that no preflight lane runs and the not-covered list does not name, and fails by name on a planted row
 **And** steward's package and live-tree suites, `lint-types` and a full `pr-preflight` pass
-**Status:** in-progress
+**Status:** done
 
 ### Story 153.3: The platform's JWKS loader reads a file URL's decoded path
 
@@ -10691,7 +10691,7 @@ So that a key file under a path with `@` or a space does not refuse every bearer
 **When** it reads `Path(url2pathname(parsed.path))` instead
 **Then** a JWKS file in a directory named with `@` and a space loads, and a bearer signed with its key resolves
 **And** the platform suite passes inside a `pr-preflight` lane, whose temp dir holds an `@`
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

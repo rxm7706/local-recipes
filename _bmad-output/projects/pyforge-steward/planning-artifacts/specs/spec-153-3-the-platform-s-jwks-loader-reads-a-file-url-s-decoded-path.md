@@ -2,7 +2,7 @@
 title: "153.3: The platform's JWKS loader reads a file URL's decoded path"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'easy'
 story: 153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path
 spec: spec-pyforge-unifying-strategy
@@ -57,3 +57,4 @@ Ledger key: `153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path`. 
 ## Spec Change Log
 
 - 2026-11-29: minted from the steward Dream's entry "a push that touches the platform runs Platform CI's checks first" (its Found sentence) when Story 153.2's twin lane failed eight platform tests inside the preflight. The test failed first ("JWKS fetch failed"); with the decoded path the module's 50 tests pass.
+- 2026-11-29: done. An independent adversarial review read the branch's diff against the Spec (one blocker, four majors, four minors); the fixes landed, a verify pass by the same reviewer confirmed each, and the minors not fixed here are DW-steward-153-2-1 to -3. The full `pr-preflight` runs before the push.

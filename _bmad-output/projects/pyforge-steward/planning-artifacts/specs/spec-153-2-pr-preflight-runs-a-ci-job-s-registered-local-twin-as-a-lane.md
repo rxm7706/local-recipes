@@ -2,7 +2,7 @@
 title: "153.2: pr-preflight runs a CI job's registered local twin as a lane"
 type: 'fix'
 created: '2026-11-29'
-status: 'in-progress'
+status: 'done'
 difficulty: 'medium'
 story: 153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane
 spec: spec-pyforge-steward
@@ -76,3 +76,4 @@ Ledger key: `153-2-pr-preflight-runs-a-ci-job-s-registered-local-twin-as-a-lane`
 - 2026-11-29: implemented. AC2 read as: with no row naming the twin, no Platform CI job is the lane's counterpart, so it is judged as a lane no CI step runs (CAP-159's always-runs rule), never as Platform CI's twin. The guard's not-covered rows are the registry's own `trigger: main` rows (the three image builds, pinned); a twin site takes no service mutex; `oracle-map.md`'s CAP-159 row names the guard.
 - 2026-11-29: review fixes. A touched run keeps a twin when the diff touches its CI job's `defaults.run.working-directory` (`src/platform`) and keeps the lint legs when it touches the tree `lint_types.py`'s `PLATFORM_DIR` names; a steward, core or django-* diff defers the twin. The rows declare `local_twin_environments` (new schema key), installed in the serial phase and pinned by a meta-test to the script's `_envs_for_stages`. The script's lock defaults to `/tmp/platform-ci-local.lock` whatever `TMPDIR` is (surface widened to `scripts/platform-ci-local.sh` and `docs/governance/ci-surfaces.schema.json`; no stage moves). A twin paused through its workflow row's switch is a paused lane (`_pause_row_for_lane` replaces `_registry_row_for_lane`).
 - 2026-11-29: the review's verify pass found one new minor: a lock this user cannot open (another user's, or a protected `/tmp` under `fs.protected_regular`) printed `flock: 9: Bad file descriptor` and a false "lock held longer than". The script now refuses it at once by name (exit 2, naming `PLATFORM_CI_LOCAL_LOCK`), with `test_a_lock_this_user_cannot_open_is_refused_by_name` failing first; the 28 lock tests pass.
+- 2026-11-29: done. An independent adversarial review read the branch's diff against the Spec (one blocker, four majors, four minors); the fixes landed, a verify pass by the same reviewer confirmed each, and the minors not fixed here are DW-steward-153-2-1 to -3. The full `pr-preflight` runs before the push.
