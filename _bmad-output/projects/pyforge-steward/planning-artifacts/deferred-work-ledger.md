@@ -4341,7 +4341,8 @@ resolution: 2026-11-29 — fixed: the redis cache aliases bound their socket con
   origin: spec-deferred 5095bc3a8325 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the OpenShift bring-up names MCP_PROXY_TIMEOUT_SECONDS. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/mcp_http.py:57,288 still defines/reads `MCP_PROXY_TIMEOUT_ENV = "MCP_PROXY_TIMEOUT_SECONDS"`; grep for the literal string in src/platform/deploy/overlays/ocp/cluster-bringup.md and the rest of deploy/ returns zero matches. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by exhaustive grep of the cited file — the thing this entry says is missing is still missing (zero matches). `MCP_PROXY_TIMEOUT_SECONDS` returns **zero matches** in `deploy/overlays/ocp/cluster-bringup.md` — confirming the knob is still documented only in a source comment and nowhere an operator would look.

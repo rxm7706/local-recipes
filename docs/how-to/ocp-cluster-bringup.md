@@ -362,6 +362,7 @@ ImageStream present, web pods pull the internal-registry image without
 ClusterIP must be Ready. Web/worker must have `MCP_HOST_SIDECAR_BASE_URL`
 pointing at that Service. Helm refuses an empty `mcpHost.image.repository`.
 Sidecar not Ready is HTTP 502 on `/stations/<name>/mcp`, not a web CrashLoop.
+`MCP_PROXY_TIMEOUT_SECONDS` defaults to 300, the Celery hard limit. A positive finite value may raise that budget; a blank, non-numeric, or smaller value stays at 300. The connect timeout stays 5 seconds.
 
 Attended proof of Route admission, SCC enforcement, PVC binding, and
 postgres/redis under arbitrary UID is **Story 12.7** — not claimed here.
