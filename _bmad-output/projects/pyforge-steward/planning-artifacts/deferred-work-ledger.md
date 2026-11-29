@@ -1403,13 +1403,13 @@ resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises Run
   origin: spec-deferred 8f88ef20f773 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: list-modules shows skipped modules and why (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:1507-1538 `module_install_states` iterates only `_SUPPORTED_MODULES`; `_SKIPPED_MODULES` (defined line 485) is read only inside `--module <name>` handling (lines 1169-1170, 1263-1264), never inside `_run_list_modules`/`format_module_states` (lines 1541-1560). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-FU-15-3-4: Hard-coded _CIS_SKILL_NAMES allowlist is not asserted against the live bmad-creative-intelligence-suite share tree.
 
 - source_spec: `planning-artifacts/specs/spec-15-3-five-modules-wire-through-the-provisioning-verb.md`
@@ -3626,11 +3626,11 @@ resolution: 2026-11-29 — fixed: REDIS_SSL stays, with a comment that nothing i
   origin: spec-deferred 50ce8084d1fb — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the MCP audit start uses a fresh subject (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/tests/test_warden_portal_audit_start_get.py:147 test_mcp_start_audit_returns_handle still uses a fixed subject (not _fresh_subject, defined at line 265 and used by Story 42.2's own tests at 362/397); comment at line 271 explicitly says 'test_mcp_start_audit_returns_handle has always leaked one per run', and line 356 references the same leak for TestClient's autocommit worker-thread connection. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the code path this entry indicts is present and unchanged. `test_mcp_start_audit_returns_handle` is still present and still commits a live `RunState` row per run, which `MAX_RUNNING_PER_SUB` counts.
-
 ### DW-FU-42-2-7: `enforce_run_bounds` spends a `start` token before it checks either ceiling, so a subject parked at a ceiling burns its rate allowance on refusals.
 
 - source_spec: `planning-artifacts/specs/spec-42-2-agent-rate-limits-and-run-bounds.md`
@@ -4332,11 +4332,11 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-41-4-2). (deferral burn
   origin: spec-deferred 041ca9bd08cd — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a test pins stage one as the last production statement (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/tests/test_startup_required_settings.py:167-179 `test_production_leaf_source_wires_stage_one` still asserts `"run_stage_one(" in source` and `"refuse_required_settings()" in source` with no positional/ordering check. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: the cited file is present and unchanged in the respect named — `test_production_leaf_source_wires_stage_one` is still a source-substring assertion and the adjacent call-position requirement is still unguarded.
-
 ### DW-FU-42-1-7: Every station app is built `json_response=True`, so the keep-alive frame never fires against the real sidecar and the raised budget stays capped by the ~30s ingress idle timeout.
 
 - source_spec: `planning-artifacts/specs/spec-42-1-mcp-transport-authorization-and-a-streaming-proxy.md`
@@ -6730,8 +6730,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 5684d6677539 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a locked worktree is refused by name (deferral burn-down, Story 154.2)
 ### DW-steward-13-6-4: Story 13.6's final verification left four non-must-fix items: clean --merged-only refuses (not-merged) a present workspace git no longer lists when its HEAD cannot be read (non-UTF-8 repository path, or a directory the user cannot enter) where the baseline archived it or gave an error row, so one CLI case exits 0 instead of 1; the broadened per-record catch and the OSError guard in _worktree_head_landed have no pin of their own (a --delete sweep over a workspace the user cannot enter would pin t... [truncated, 656 chars total]
 
 - source_spec: `planning-artifacts/specs/spec-13-6-a-workspace-started-from-another-branch-is-landed-once-its-branch-is-on-main.md`

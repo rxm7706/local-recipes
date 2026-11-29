@@ -965,3 +965,20 @@ def test_fold_result_rejects_entries_out_of_ad28_total_order():
         early,
         late,
     )
+
+
+def test_a_view_entry_must_be_the_same_object_as_an_entry():
+    entry = build_entry(id=_valid_id(counter=1), ts=_ts(1), run_id="r", kind="k", phase=Phase.INTENT, payload={})
+    ghost = build_entry(id=_valid_id(counter=1), ts=_ts(1), run_id="r", kind="k", phase=Phase.INTENT, payload={})
+    with pytest.raises(ValueError, match="same objects"):
+        FoldResult(entries=(entry,), open_intents=(ghost,), orphaned_outcomes=(), quarantined=())
+
+
+def test_a_quarantine_finding_caps_a_huge_line():
+    from pyforge.marshal.core.journal import _quarantine
+
+    record = _quarantine("x" * 200_000, None, None, "MRS-JOURNAL-001", "y" * 200_000)
+    assert record.raw == "x" * 200_000
+    assert len(record.finding.message) == 515
+    assert record.finding.message.endswith("...")
+    assert record.finding.path is not None and record.finding.path.endswith("...")

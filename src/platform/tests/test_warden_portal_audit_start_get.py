@@ -172,7 +172,7 @@ def _warden_mcp_host():
 def test_mcp_start_audit_returns_handle(monkeypatch):
     monkeypatch.setattr(execute_supervised_run, "apply_async", lambda *a, **k: None)
     assertion = mint_assertion(
-        sub="agent-10-2",
+        sub=_fresh_subject("agent-10-2"),
         roles=["pyforge:station:warden"],
         station="warden",
     )

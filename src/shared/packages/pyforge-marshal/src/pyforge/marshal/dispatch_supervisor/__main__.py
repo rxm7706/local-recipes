@@ -65,7 +65,6 @@ from ..core.dispatch_supervisor_finalize import (
 from ..core.dispatch_supervisor_state import (
     landing_journal_indicates_complete,
     should_retry_stuck_land,
-    should_terminalize_verify_refusal,
     supervisor_should_exit,
 )
 from ..core.dispatch_survival import (
@@ -2988,13 +2987,10 @@ def run_dispatch_supervisor(
                 )
         if verdict == DispatchSessionVerdict.LIVE:
             if _session_awaits_verification(session_alive, git_facts):
-                if should_terminalize_verify_refusal(
-                    session_alive=session_alive,
-                    verification_verdict=v_outcome,
-                    git=git_facts,
-                ):
-                    verdict = DispatchSessionVerdict.FAILED
-                elif (
+                # A refused session with git progress is already FAILED from
+                # resolve_terminal_session_verdict, so this LIVE branch never
+                # sees it (DW-FU-53-3-2).
+                if (
                     v_outcome == DispatchVerificationVerdict.VERIFIED.value
                     and not git_facts.story_merged_on_main
                     and not _landing_already_journaled(folded, run_id)

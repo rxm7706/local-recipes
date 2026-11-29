@@ -1576,6 +1576,7 @@ def _run_list_modules(ns: argparse.Namespace) -> DutyResult:
     config.yaml` or any other file."""
     root = repo_root()
     states = module_install_states(cwd=root)
+    states.update({name: f"skipped: {reason}" for name, reason in _SKIPPED_MODULES.items()})
     return DutyResult(ok=True, summary=format_module_states(states, as_json=getattr(ns, "json", False)))
 
 

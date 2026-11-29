@@ -230,7 +230,7 @@ from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..adapters.fs_local import FsError, LocalFs
+from ..adapters.fs_local import DirectoryAlreadyExistsError, FsError, LocalFs
 from ..adapters.harness_bmadloop import (
     HARNESS_VERSION_RANGE_TEXT,
     HarnessError,
@@ -2266,17 +2266,29 @@ def _journal_abandonments(fs: FsPort, repo_root: Path, slug: str, story_keys: tu
     an unrecorded widening must not proceed (AD-27's own "a widening that
     left no entry is itself a hard finding" -- here enforced at write time
     rather than deferred to a later fold)."""
-    moment = datetime.now(timezone.utc)
-    run_id = mint_run_id(slug, _abandon_format_utc_compact(moment), _abandon_random_token())
-    run_dir = repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs" / run_id
-    try:
-        fs.ensure_dir(run_dir.parent)
-        fs.create_dir_exclusive(run_dir)
-    except FsError as exc:
+    run_dir = repo_root
+    run_id = ""
+    for _attempt in range(3):
+        moment = datetime.now(timezone.utc)
+        run_id = mint_run_id(slug, _abandon_format_utc_compact(moment), _abandon_random_token())
+        run_dir = repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs" / run_id
+        try:
+            fs.ensure_dir(run_dir.parent)
+            fs.create_dir_exclusive(run_dir)
+            break
+        except DirectoryAlreadyExistsError:
+            continue
+        except FsError as exc:
+            return Finding(
+                code="MRS-TEARDOWN-002",
+                severity=Severity.ERROR,
+                message=f"cannot create journal directory for abandonment record {run_dir}: {exc}",
+            )
+    else:
         return Finding(
             code="MRS-TEARDOWN-002",
             severity=Severity.ERROR,
-            message=f"cannot create journal directory for abandonment record {run_dir}: {exc}",
+            message=f"cannot create journal directory for abandonment record {run_dir}: run id collided",
         )
 
     writer_id = _abandon_writer_id()

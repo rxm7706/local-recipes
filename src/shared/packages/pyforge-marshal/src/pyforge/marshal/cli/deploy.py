@@ -266,6 +266,7 @@ from ..core.egress import Redacted, to_redacted, to_redacted_text
 from ..core.identity import MalformedStoryKeyError, StoryKey, render_filename_slug
 from ..core.journal import (
     FoldResult,
+    JournalEntry,
     JournalEntryId,
     Phase,
     build_entry,
@@ -394,6 +395,10 @@ _LAND_KIND = "manual-landing"
 _PROMOTE_COMMIT_KIND = "deploy-promote-commit"
 _LAND_MERGE_KIND = "deploy-land-story-merge"
 _BATCH_PR_WRITE_KIND = "deploy-batch-pr-write"
+_EVIDENCE_SPEC_COMMITTED = "tracked spec exists and is git-committed"
+_EVIDENCE_MERGED_ON_MAIN = "story key now reachable in main's own commit history"
+_EVIDENCE_OPEN_PR = "find_open_pr now shows a PR reflecting this content"
+_EVIDENCE_LEDGER_DONE = "ledger row confirmed done"
 # Story 5.9's own journal kind, mirroring the other three above -- the
 # ledger-advancing commit is `reconcile-completions`'s own headline
 # irreversible step and needs the SAME AD-6 intent/outcome pair (review
@@ -1158,7 +1163,7 @@ def run_promote(
         project_slug,
         kind=_PROMOTE_COMMIT_KIND,
         confirmed_story_keys=scan.already_promoted,
-        evidence_note="tracked spec exists and is git-committed",
+        evidence_note=_EVIDENCE_SPEC_COMMITTED,
         deploy_run=deploy_run,
         findings=findings,
     )
@@ -1924,6 +1929,23 @@ class _DeployRun:
         return entry_id
 
 
+def _unconfirmed_intent_message(kind: str, intent: JournalEntry) -> str:
+    """WARN text for an open intent this run will not close.
+
+    The git-native kinds may say their own idempotence check makes a later
+    attempt safe. A batch-pr write depends on a forge lookup, so that
+    reassurance is omitted (DW-FU-4-6-5).
+    """
+    tail = "this run does not re-perform the action without evidence"
+    if kind != _BATCH_PR_WRITE_KIND:
+        tail += ", though its own existing idempotence check may make attempting it again safe regardless"
+    return (
+        f"open intent {intent.id.writer_id}:{intent.id.counter} "
+        f"(kind={kind!r}, story_keys={intent.payload.get('story_keys')!r}) from a prior "
+        f"run has no confirming evidence yet -- it stays open; {tail}"
+    )
+
+
 def _reconcile_open_intents(
     fs: FsPort,
     root: Path,
@@ -1994,15 +2016,7 @@ def _reconcile_open_intents(
                 Finding(
                     code=_MRS_DEPLOY_021,
                     severity=Severity.WARN,
-                    message=(
-                        f"open intent {intent.id.writer_id}:{intent.id.counter} "
-                        f"(kind={kind!r}, story_keys="
-                        f"{intent.payload.get('story_keys')!r}) from a prior "
-                        "run has no confirming evidence yet -- it stays open; "
-                        "this run does not re-perform the action without "
-                        "evidence, though its own existing idempotence check "
-                        "may make attempting it again safe regardless"
-                    ),
+                    message=_unconfirmed_intent_message(kind, intent),
                 )
             )
 
@@ -2172,7 +2186,7 @@ def run_land_story(
         slug,
         kind=_LAND_MERGE_KIND,
         confirmed_story_keys=merged_keys_now,
-        evidence_note="story key now reachable in main's own commit history",
+        evidence_note=_EVIDENCE_MERGED_ON_MAIN,
         deploy_run=deploy_run,
         findings=findings,
     )
@@ -3014,7 +3028,7 @@ def run_batch_pr(
         slug,
         kind=_BATCH_PR_WRITE_KIND,
         confirmed_story_keys=set(),
-        evidence_note="find_open_pr now shows a PR reflecting this content",
+        evidence_note=_EVIDENCE_OPEN_PR,
         deploy_run=deploy_run,
         findings=findings,
     )
@@ -3884,7 +3898,7 @@ def run_reconcile_completions(
                 project_slug,
                 kind=_LEDGER_COMMIT_KIND,
                 confirmed_story_keys=frozenset(ledger_done_story_keys),
-                evidence_note="ledger row confirmed done",
+                evidence_note=_EVIDENCE_LEDGER_DONE,
                 deploy_run=deploy_run,
                 findings=findings,
             )

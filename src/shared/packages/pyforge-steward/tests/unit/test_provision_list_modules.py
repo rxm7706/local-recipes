@@ -260,7 +260,7 @@ def test_provision_list_modules_via_cli_reports_available_with_no_config_yaml(tm
     for name in sorted(_WIRED_NAMES):
         assert name in out
         assert "available" in out
-    assert "wds" not in out
+    assert "wds" in out and "skipped:" in out
 
 
 def test_provision_list_modules_via_cli_reports_installed_when_bmb_key_present(tmp_path, monkeypatch, capsys):
@@ -281,8 +281,7 @@ def test_provision_list_modules_json_via_cli_emits_valid_json(tmp_path, monkeypa
 
     assert rc == EXIT_OK
     payload = json.loads(capsys.readouterr().out)
-    assert payload == _ALL_AVAILABLE
-    assert "wds" not in payload
+    assert payload == {**_ALL_AVAILABLE, **{name: f"skipped: {reason}" for name, reason in _SKIPPED_MODULES.items()}}
 
 
 def test_provision_list_modules_json_on_malformed_config_yaml_still_emits_valid_json(tmp_path, monkeypatch, capsys):
@@ -306,7 +305,10 @@ def test_provision_list_modules_non_mapping_config_yaml_via_cli_degrades_to_all_
     rc = main(["provision", "--list-modules", "--json"])
 
     assert rc == EXIT_OK
-    assert json.loads(capsys.readouterr().out) == _ALL_AVAILABLE
+    assert json.loads(capsys.readouterr().out) == {
+        **_ALL_AVAILABLE,
+        **{name: f"skipped: {reason}" for name, reason in _SKIPPED_MODULES.items()},
+    }
 
 
 def test_provision_list_modules_json_on_unreadable_encoding_still_emits_valid_json(tmp_path, monkeypatch, capsys):
@@ -359,9 +361,9 @@ def test_provision_list_modules_takes_precedence_over_everything_else(tmp_path, 
     )
 
     assert result.ok is True
-    assert "bmb" in result.summary  # --list-modules's own handling ran
-    assert "nope" not in result.summary  # never reached --module's handling
-    assert "wds" not in result.summary
+    assert "bmb" in result.summary
+    assert "nope" not in result.summary
+    assert "skipped:" in result.summary
 
 
 def test_provision_list_modules_via_cli_reports_both_cis_legacy_and_utility_new_installed(

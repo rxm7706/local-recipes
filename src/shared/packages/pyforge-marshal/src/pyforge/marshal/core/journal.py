@@ -845,6 +845,11 @@ class FoldResult:
             raise ValueError("open_intents must contain only Phase.INTENT entries")
         if not all(entry.phase is Phase.OUTCOME for entry in self.orphaned_outcomes):
             raise ValueError("orphaned_outcomes must contain only Phase.OUTCOME entries")
+        entry_ids = {id(entry) for entry in self.entries}
+        if any(id(entry) not in entry_ids for entry in self.open_intents):
+            raise ValueError("open_intents must be the same objects as entries")
+        if any(id(entry) not in entry_ids for entry in self.orphaned_outcomes):
+            raise ValueError("orphaned_outcomes must be the same objects as entries")
 
     def by_kind(self, kind: str) -> tuple[JournalEntry, ...]:
         """Every evaluable entry whose ``kind`` equals ``kind``, in
@@ -1317,8 +1322,22 @@ def _quarantine(
         raw=raw_line,
         story=story,
         kind=kind,
-        finding=Finding(code=code, severity=Severity.ERROR, message=message, path=redact_raw_text(raw_line)),
+        finding=Finding(
+            code=code,
+            severity=Severity.ERROR,
+            message=_cap_finding_text(message),
+            path=_cap_finding_text(redact_raw_text(raw_line)),
+        ),
     )
+
+
+_FINDING_TEXT_CAP = 512
+
+
+def _cap_finding_text(text: str) -> str:
+    if len(text) <= _FINDING_TEXT_CAP:
+        return text
+    return text[:_FINDING_TEXT_CAP] + "..."
 
 
 def intent_reconciles(intent_payload: Mapping[str, object], evidence: Mapping[str, object]) -> bool:

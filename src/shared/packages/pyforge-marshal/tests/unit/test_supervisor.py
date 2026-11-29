@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import signal
+import tempfile
 import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -597,8 +598,8 @@ def _resume_outcome_line(run_id: str, *, watched_pid: int = 4242, harness_run_id
     return prepare_for_write(entry).line
 
 
-_HOME = Path("/home/acme-loop")
-_LOG_PATH = Path("/home/acme-loop/supervisor.log")
+_HOME = Path(tempfile.gettempdir()) / "pyforge-marshal-supervisor-test"
+_LOG_PATH = _HOME / "supervisor.log"
 # A large, inert-by-default idle threshold (25 minutes, matching
 # core.policy's own default) -- with the non-advancing `FakeClock`, elapsed
 # is always 0 regardless of this value, so every pre-existing (non-ladder)
@@ -4005,7 +4006,7 @@ def _deferred_story(
     reason: str | None = "verify exhausted its retry budget",
     attempt: int = 2,
     branch: str = "loop/3.6",
-    worktree_path: str = "/home/acme-loop/.worktrees/3.6",
+    worktree_path: str = str(_HOME / ".worktrees/3.6"),
     spec_file: str | None = "spec-3-6.md",
 ) -> DeferredStory:
     return DeferredStory(
@@ -4060,7 +4061,7 @@ def test_a_deferred_story_is_journaled_once_even_though_observed_every_tick():
         "reason": "verify exhausted its retry budget",
         "attempt": 2,
         "branch": "loop/3.6",
-        "worktree_path": "/home/acme-loop/.worktrees/3.6",
+        "worktree_path": str(_HOME / ".worktrees/3.6"),
         "spec_file": "spec-3-6.md",
     }
     # Read every tick the process stayed alive, not just once.
@@ -5018,7 +5019,7 @@ def test_main_parses_argv_and_dispatches_to_run_supervisor(monkeypatch):
 
     rc = main(
         [
-            "/home/acme-loop",
+            str(_HOME),
             "acme",
             "acme-run-1",
             "4242",
@@ -5112,7 +5113,7 @@ def test_main_rejects_a_slug_that_escapes_the_run_directory(capsys):
     for bad_slug in ("../../../../tmp/evil", "..", "acme/../..", ""):
         rc = main(
             [
-                "/home/acme-loop",
+                str(_HOME),
                 bad_slug,
                 "acme-run-1",
                 "4242",
@@ -5135,7 +5136,7 @@ def test_main_rejects_a_run_id_that_escapes_the_run_directory(capsys):
     for bad_run_id in ("../../evil", "..", ".", "acme/run", "", "a\\b"):
         rc = main(
             [
-                "/home/acme-loop",
+                str(_HOME),
                 "acme",
                 bad_run_id,
                 "4242",
@@ -5175,7 +5176,7 @@ def test_main_accepts_a_real_spin_minted_run_id(monkeypatch):
     monkeypatch.setattr(supervisor_main, "run_supervisor", _fake_run_supervisor)
     rc = main(
         [
-            "/home/acme-loop",
+            str(_HOME),
             "acme",
             "acme-20260803T101112000Z-abcd1234",
             "4242",
@@ -6768,7 +6769,7 @@ def test_main_dispatches_the_optional_staleness_window_as_the_eleventh_positiona
 
     rc = main(
         [
-            "/home/acme-loop",
+            str(_HOME),
             "acme",
             "acme-run-1",
             "4242",

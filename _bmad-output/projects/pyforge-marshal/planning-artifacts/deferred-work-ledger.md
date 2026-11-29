@@ -3331,14 +3331,14 @@ resolution: 2026-11-29 — closed: speculative. No consumer reads a fold line co
   summary: `core.journal.FoldResult.__post_init__` validates that `open_intents`/`orphaned_outcomes` contain only `JournalEntry` instances of the correct `Phase`, but never that those entries are actually MEMBERS of `entries` -- so the docstring's own central claim, that both are "query VIEWS over `entries`", is unenforced. A `FoldResult` asserting an open intent that is not in the run constructs cleanly.
   evidence: Flagged during Story 3.2's second review pass (Blind Hunter). Verified live: `FoldResult(entries=(), open_intents=(ghost_intent,), orphaned_outcomes=(), quarantined=())` constructs without error, where `ghost_intent` appears nowhere in `entries`. `fold()` itself never produces such a mismatch -- every value in both views is drawn from `parsed`. Not fixed in this review pass: `JournalEntry` is frozen but carries a `Mapping` payload and is therefore UNHASHABLE, so a cheap set-membership check is unavailable and the guard would be an O(n*m) equality scan on every construction -- a real cost to weigh against a gap no current producer can reach. The same objection does not apply to the phase checks added in the first review pass (those are O(n) and allocation-free). Whichever future story gains a second `FoldResult` producer should decide whether that cost is worth paying.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a fold view must be the same entry object as the entries it views (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/journal.py:712-761 `FoldResult.__post_init__` validates tuple-ness, JournalEntry type, AD-28 total order, and Phase membership of open_intents/orphaned_outcomes, but never that those entries are members of entries itself. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-2-the-journal-fold-one-producer-for-accumulating-run-state.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `FoldResult.__post_init__` (`core/journal.py:738-772`) now also enforces AD-28 ordering, but still checks only phase membership of `open_intents`/`orphaned_outcomes`, never that they are members of `entries`.
-
 ### DW-FU-3-2-4: `core.journal._parse_entry` reads only the journal fields it knows about and silently discards every other top-level key, and a journal line carries no schema version of its own -- so a misspelled field (e.g. `storey` for `story`) costs an entry its story scope with no quarantine reporting the loss, and a future writer's format is indistinguishable from today's while reading as perfectly valid.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-the-journal-fold-one-producer-for-accumulating-run-state.md`
@@ -3389,14 +3389,14 @@ resolution: 2026-11-29 — closed: speculative. No consumer reads a fold line co
   summary: A quarantine copies the ENTIRE offending line into `QuarantinedRecord.raw` AND into `Finding.path`, and `str(exc)` can carry a whole decoded payload's `repr` into `Finding.message` -- all unbounded. Since these `Finding`s are designed to flow into `Envelope.findings` -> `to_json_dict()` -> stdout JSON, one corrupt journal line can make Marshal's stdout envelope megabytes wide.
   evidence: Flagged during Story 3.2's third review pass (Blind Hunter and Edge Case Hunter independently). Verified live: a single 200,001-byte corrupt line yields `Finding.path` length 200,001 and `QuarantinedRecord.raw` length 200,001; a line with a 1 MB list payload yields `Finding.message` length 1,000,035. The `path=raw_line` convention was adopted from `core.identity`'s MRS-IDENT-001/002 in an earlier review pass, where the "offending raw input" is only ever a short story key -- the precedent does not carry to arbitrary journal lines. Not fixed in this story: the remedy needs a truncation policy no AC states (which fields truncate -- `raw` is an in-memory forensic field, `path`/`message` are the ones that serialize; what cap; whether `SIDECAR_THRESHOLD_BYTES` is the right anchor), and no consumer serializes fold findings yet.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a quarantine finding caps its message and path at 512 characters (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — core/journal.py -- no 'truncat' anywhere in the module (grep empty); `_quarantine` (:1207-1233) still copies the entire (now-redacted, per DW-FU-3-2-12's fix, but not size-capped) line/exception text into Finding.path/QuarantinedRecord.raw/message. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-3-2-the-journal-fold-one-producer-for-accumulating-run-state.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — no truncation anywhere in `core/journal.py` (grep `truncat` empty); quarantine still copies the whole line into `Finding.path`.
-
 ### DW-FU-3-2-8: `FoldResult`'s query surface cannot express the unit of unevaluability its own AC names. The AC says a bad line "makes its own STORY KEY and decision domain unevaluable", but `is_evaluable(story, None)` raises `ValueError` (the both-or-neither guard added in an earlier review pass), so the story-level question is illegal to ask and the per-`(story, kind)` answers do not compose without enumerating every `kind` in existence. The same pass's `for_story` type guard removed the only way to select the run-scoped (`story is None`) entries. And `by_kind`/`for_story` return a plain tuple indistinguishable from a complete answer when a quarantine dropped entries, with no in-band signal and nothing forcing the `is_evaluable` call -- against AD-8's "unevaluable is a failure, never silently dropped".
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-2-the-journal-fold-one-producer-for-accumulating-run-state.md`
@@ -4145,14 +4145,14 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-3-6-17). (deferral burn
   summary: `tests/unit/test_supervisor.py` uses `_HOME = Path("/home/acme-loop")`, and any test that omits an explicit `harness=` fake now constructs the REAL `BmadLoopHarness`, whose `usage_snapshot` performs a real filesystem read against `/home/acme-loop/.bmad-loop/runs/.../state.json` -- outside the pytest `tmp_path` sandbox the rest of the file is careful to stay inside.
   evidence: Reviewer-identified (Blind Hunter, review pass 2), read live against the module constant and the default-argument construction in `run_supervisor`. Harmless on a machine where `/home/acme-loop` does not exist (the read fails, `usage_snapshot` returns `None`, and the assertions hold) -- but `BMAD_LOOP_HOME_ROOT` defaults under `~/.bmad-loops/`, loop homes ARE directories under a home root, and the `spin` tests already patch that root to `tmp_path` while these do not. Consequence is environmental test flakiness, never production behaviour. Not fixed in review pass 2: the mechanical fix (point `_HOME` at a `tmp_path`-derived fixture) touches ~40 call sites that currently share a module-level constant, which is exactly the kind of mass edit this same review pass criticised elsewhere in the file; better done deliberately as its own small refactor.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the supervisor test home is under the system temp dir (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — tests/unit/test_supervisor.py:513 `_HOME = Path('/home/acme-loop')` is still a module-level constant outside any tmp_path sandbox. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/2 present (absent: _bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md, tests/unit/test_supervisor.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `tests/unit/test_supervisor.py:486` still defines `_HOME = Path("/home/acme-loop")`.
-
 ### DW-FU-3-6-13: Journal-schema conformance is asserted for only one of the four new budget entry kinds, and neither token ceiling has an APPROACHING-transition test. `budget-usage` is validated against the frozen journal schema; `budget-warn`, `budget-stop` and `budget-usage-stale` are not, and `MRS-SUPV-004` is exercised only through the wall-clock ceilings.
 
 - source_spec: `_bmad-output/implementation-artifacts/spec-3-6-budget-ceilings-and-the-heaviest-story-advisory.md`
@@ -4609,14 +4609,14 @@ resolution: 2026-11-29 — fixed: the text gate report lists the spec binding. (
   summary: `cli/init.py::_journal_abandonments` mints a fresh run id (`mint_run_id(slug, ...)`) and calls `fs.create_dir_exclusive(run_dir)` with no handling if two abandonment-journal entries would land in the same run directory/id -- a collision simply raises `FsError`, surfaced as `MRS-TEARDOWN-002` and blocking the whole teardown, rather than retrying with a fresh id.
   evidence: Code review pass on Story 4.2 (Blind Hunter, D3). Confirmed by code inspection: `run_id = mint_run_id(slug, _abandon_format_utc_compact(moment), _abandon_random_token())` combines a millisecond-resolution timestamp with an 8-hex-digit random token (`secrets.token_hex(4)`, 2^32 space) -- a genuine collision within the same millisecond needs both the timestamp AND the random token to coincide, astronomically unlikely for this single-operator CLI's actual invocation pattern (one teardown at a time, by design -- git itself serializes worktree/branch mutation against the same repo). Not fixed in this pass: closing it with a real retry-on-collision loop is a mechanical addition but was judged not worth the complexity given the practically-zero collision probability; worth naming so a future reader of `_journal_abandonments` understands the gap is known, not overlooked.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: abandonment journaling retries a colliding run id three times (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/init.py:2218-2236`, `_journal_abandonments` still mints one `run_id` and calls `fs.create_dir_exclusive(run_dir)` once, propagating `FsError` as `MRS-TEARDOWN-002` on any collision -- no retry loop, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-2-teardown-reachability-and-spec-recovery-assistance.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/init.py:2242-2300` `_journal_abandonments` still has no retry on `DirectoryAlreadyExistsError`.
-
 ### DW-FU-4-3: The conformance-audit `--since` default (`merge-base(branch, main)`, computed BEFORE the full gate re-run) can include commits that land on `main` DURING the (potentially slow) gate evaluation -- misattributing them to "this landing's own wave" in the non-blocking `data.non_conforming_merges` report, even though they had nothing to do with the story being landed.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-3-merge-subject-conformance-and-review-cap-landing.md`
@@ -4790,28 +4790,28 @@ resolution: 2026-11-29 — fixed: the local-import comments name the cli.spin to
   summary: The `evidence_note` human-readable string embedded in each `reconciliation` outcome's payload (e.g. `"tracked spec exists and is git-committed"`, `"story key now reachable in main's own commit history"`) is a hardcoded literal at each of the three call sites, never validated against what `confirmed_story_keys` was actually derived from -- a future edit changing the real evidence source at one call site without updating the matching string could silently mislabel the audit trail.
   evidence: Code review pass (2026-08-06, remediation, D2). Confirmed by code inspection: `run_promote`/`run_land_story`/`run_batch_pr` each pass a literal `evidence_note=` string to `_reconcile_open_intents`, which writes it verbatim into the `reconciliation` outcome's `payload["evidence"]` field with no cross-check against the `confirmed_story_keys` argument's own provenance (`scan.already_promoted`/`merged_keys_now`/the now-always-empty `batch-pr` set). Low practical risk today: all three strings are accurate as of this story's own implementation, and the three call sites are few enough to eyeball. Not fixed in this pass: a real fix would derive the note programmatically from the evidence-gathering call site itself (e.g. a small enum or a docstring-adjacent constant paired with the gathering code), but no AC in this story asks for that coupling, and the mismatch is a documentation-drift risk, not a correctness one -- `intent_reconciles`'s own decision never reads `evidence_note` at all.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the four reconciliation notes are named constants (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `evidence_note=` is a hardcoded literal string at four call sites in `cli/deploy.py` (lines 1067, 2081, 2895, 3766) -- matches the 'narrowed to four sites' 2026-09-05 re-verification exactly. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-6-deploy-idempotence-and-reconciliation-of-open-intents.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — wider: `evidence_note=` is now a hardcoded literal at four sites (`cli/deploy.py:1048,2099,2933,3837`).
-
 ### DW-FU-4-6-5: `MRS-DEPLOY-021`'s own WARN message includes a blanket reassurance -- "though its own existing idempotence check may make attempting it again safe regardless" -- that is a reasonable characterization for `commit_paths`/`merge_branch` (both protected by strong, git-native idempotence checks: `_already_promoted_keys`'s committed-copy check, `merged_story_keys`'s durability check) but overstates confidence for `batch-pr`'s `create_pr`/`update_pr`, whose own safety depends entirely on `find_open_pr`'s accuracy -- a weaker guarantee than the other two, especially now that P2's fix (this same review pass) narrows `batch-pr`'s reconciliation evidence specifically because bare PR-existence was found NOT to reliably confirm content.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-6-deploy-idempotence-and-reconciliation-of-open-intents.md`
   summary: `MRS-DEPLOY-021`'s own WARN message includes a blanket reassurance -- "though its own existing idempotence check may make attempting it again safe regardless" -- that is a reasonable characterization for `commit_paths`/`merge_branch` (both protected by strong, git-native idempotence checks: `_already_promoted_keys`'s committed-copy check, `merged_story_keys`'s durability check) but overstates confidence for `batch-pr`'s `create_pr`/`update_pr`, whose own safety depends entirely on `find_open_pr`'s accuracy -- a weaker guarantee than the other two, especially now that P2's fix (this same review pass) narrows `batch-pr`'s reconciliation evidence specifically because bare PR-existence was found NOT to reliably confirm content.
   evidence: Code review pass (2026-08-06, remediation, D3). Confirmed by code inspection: `_reconcile_open_intents`'s single WARN message template is shared verbatim across all three `kind` values (`_PROMOTE_COMMIT_KIND`/`_LAND_MERGE_KIND`/`_BATCH_PR_WRITE_KIND`), with no per-kind wording distinguishing "this action's own idempotence check is git-native and strong" from "this action's own idempotence check depends on a forge-side lookup that can itself be stale or ambiguous." Not urgent given P2's fix already tightens the underlying evidence check for `batch-pr` specifically (an unconfirmed `batch-pr` intent no longer auto-closes on weak evidence at all, so the message's overstatement matters less than before this pass). Not fixed in this pass: softening the message per-kind is a straightforward follow-up but was judged cosmetic relative to P1-P5's own safety-critical scope, and no AC in this story names message-wording precision.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the batch-pr warning omits the idempotence reassurance (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — `cli/deploy.py:1895-1911`: the single WARN message template (ending '...though its own existing idempotence check may make attempting it again safe regardless') is still shared verbatim across all three `kind` values, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-6-deploy-idempotence-and-reconciliation-of-open-intents.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/deploy.py:1917` still carries the shared 'may make attempting it again safe regardless' wording for every kind.
-
 ### DW-FU-4-8: `cli/land.py::run_land`'s "already landed, branch still exists" shortcut looks up the existing PR via `forge.find_open_pr` but, unlike the main PR-open/update path's own `existing.base != base` guard (`MRS-DEPLOY-018`), never checks the found PR's own base branch before reporting `MRS-LAND-003` -- an unrelated PR that happens to share the head branch name but targets a different base is reported identically to a real, policy-matching one.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-8-marshal-land-the-last-mile-lands-itself.md`
@@ -5098,7 +5098,6 @@ resolution: 2026-11-29 — fixed: the context docstring names status and check o
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-13-the-loops-deferred-work-reaches-the-tracked-ledger.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `core/deferred_work.py:183` still `continue`s past a `MalformedStoryKeyError` with no finding.
-
 ### DW-FU-4-13-4: The originating Tier-3 `### DW-<n>:` block's own `status: open` field is never updated to reflect that its entry has since been promoted into the tracked ledger, so a human skimming `implementation-artifacts/deferred-work.md` sees a stale "open" item that already has a tracked twin.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-13-the-loops-deferred-work-reaches-the-tracked-ledger.md`
@@ -6095,7 +6094,6 @@ resolution: 2026-11-29 — fixed: the wire-store ignore paths come from the pack
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: tests/meta/test_ad11_write_boundary.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — kit writes still go through `ports.FsPort` with loop-home containment only; `never_write` globs are not consulted (latent, paths are module constants).
-
 ### DW-FU-28-3-7: `run_preflight` still composes policy without the repo-defaults layer; only the `[context]` block was routed around it.
 
 - source_spec: `planning-artifacts/specs/spec-28-3-genesis-seeds-the-token-economy-kit.md`
@@ -7475,9 +7473,9 @@ resolution: 2026-11-29 — fixed: the exit check no longer has two identical ret
   origin: spec-deferred 7aa294148775 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the unreachable verify-refusal assignment in the live branch is gone (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:1588-1594 gates the call on `verdict == DispatchSessionVerdict.LIVE`; core/supervise.py's `resolve_terminal_session_verdict` (called immediately above with the same v_outcome/git_facts) already returns FAILED at its own refused+progress branch before reaching the marshal-initiated-stop branch that yields LIVE (core/supervise.py:709-718). (2026-09-30 deferral burn-down triage)
-
 ### DW-FU-53-3-3: The package docstring's documented entry-point argv is one positional short of what `main()` actually parses: it omits `<merge_subject_template>`.
 
 - source_spec: `planning-artifacts/specs/spec-53-3-the-supervisor-entrypoint-reaches-the-floor.md`
@@ -7591,7 +7589,6 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   ruling: Operator ruling 2026-10-03 (deferral burn-down Phase 3): keep -- Blocked on billing. GitHub Actions stay off until the operator restores payment and flips the policy file. Recommended answer for that moment: yes, add substrate-nightly.yml to allow_when_enabled, because without it every bootstrap falls back to a local rebuild.
   verified: 2026-10-01 — NEEDS-DECISION — .github/actions-policy.toml: enabled = false and allow_when_enabled = ['staged-recipes-linter.yml', 'detectors.yml']; .github/workflows/substrate-nightly.yml exists but is not listed, so scripts/apply_actions_policy.py --fix would keep it disabled even after Actions are re-enabled. (2026-09-30 deferral burn-down triage)
   decision: When billing is restored, should the billed nightly substrate-nightly.yml join allow_when_enabled?
-
 ### DW-FU-46-1-2: bootstrap reports no freshness: it never compares the manifest's source_commit with the clone's HEAD, so a stale pack or release installs silently as fetched, and a present member is never refreshed.
 
 - source_spec: `planning-artifacts/specs/spec-46-1-a-bare-clone-bootstraps-the-substrate.md`

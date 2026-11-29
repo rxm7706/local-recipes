@@ -119,3 +119,5 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: FoldResult gains no line count. Nothing reads one. The rest stay open.
 - 2026-11-29: a non-positive pid is already refused. Start-time corroboration on the status path stays a follow-up on this story. The rest stay open.
 - 2026-11-29: issue 701 is closed in the upstream note, and the register stays open so the FR-189 workaround is not flagged for removal. The rest stay open.
+- 2026-11-29: a fold view must be the same entry object, a quarantine finding is capped, and the supervisor test home is under the system temp dir. The rest stay open.
+- 2026-11-29: abandonment journals retry a colliding run id, the batch-pr warning drops the idempotence reassurance, reconciliation notes are named constants, and the dead verify-refusal assignment in the live branch is gone. The rest stay open.

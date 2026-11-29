@@ -1574,6 +1574,14 @@ def _delete_eligibility(record: WorkspaceRecord, *, root: Path) -> str | None:
             return None
         return f"branch {record.branch} not on {' or '.join(_landing_refs(record.source))}"
 
+    if wt_is_dir:
+        entries = _worktree_entries(root)
+        if entries is not None:
+            wt_real = os.path.realpath(wt)
+            keys = next((item_keys for path, item_keys in entries if path == wt_real), None)
+            if keys is not None and "locked" in keys:
+                return "locked"
+
     if _worktree_dirty(wt):
         return "dirty"
     flags = _git_ok("ls-files", "-v", cwd=wt)
