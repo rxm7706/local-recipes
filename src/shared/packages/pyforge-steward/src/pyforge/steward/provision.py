@@ -739,13 +739,16 @@ def _check_skill_name_collisions(
 def _install_tree(source: Path, target: Path) -> None:
     """Copy ``source`` onto ``target`` via a sibling temp directory and ``os.replace``.
 
-    A crash during the copy leaves the previous tree in place. The staging
-    directory is removed on the next call if a previous attempt stopped first.
+    A crash during the copy leaves the previous tree in place. A failed
+    replace after the live tree was moved aside puts that tree back, and a
+    later call restores a tree that was left in the aside directory.
     """
     if target.exists() and not target.is_dir():
         raise RuntimeError(f"cannot install {source} onto {target}: the target exists and is not a directory")
     staging = target.with_name(f".{target.name}.provision-new")
     previous = target.with_name(f".{target.name}.provision-old")
+    if not target.exists() and previous.is_dir():
+        os.replace(previous, target)
     if staging.exists():
         shutil.rmtree(staging)
     if previous.exists():
@@ -753,7 +756,12 @@ def _install_tree(source: Path, target: Path) -> None:
     shutil.copytree(source, staging)
     if target.exists():
         os.replace(target, previous)
-    os.replace(staging, target)
+    try:
+        os.replace(staging, target)
+    except OSError:
+        if not target.exists() and previous.is_dir():
+            os.replace(previous, target)
+        raise
     if previous.exists():
         shutil.rmtree(previous)
 

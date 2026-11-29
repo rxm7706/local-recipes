@@ -93,6 +93,15 @@ def run_passes(
         passes += 1
         try:
             handled = fabric.consume(station, consumer, handler, should_stop=stop.is_set)
+        except redis.exceptions.ConnectionError, redis.exceptions.TimeoutError:
+            logger.warning("consume-events lost the broker; backing off %.1fs", backoff)
+            if once or stop.requested:
+                return passes, handled_total, moved_total
+            stop.wait(min(backoff, 30.0))
+            backoff = min(backoff * 2, 30.0)
+            continue
+        handled_total += handled
+        try:
             if once or (harvest_every and passes % harvest_every == 0):
                 moved_total += fabric.harvest_poison(station, consumer)
         except redis.exceptions.ConnectionError, redis.exceptions.TimeoutError:
@@ -103,7 +112,6 @@ def run_passes(
             backoff = min(backoff * 2, 30.0)
             continue
         backoff = interval or 1.0
-        handled_total += handled
         if once or stop.requested:
             return passes, handled_total, moved_total
         if handled == 0 and interval:

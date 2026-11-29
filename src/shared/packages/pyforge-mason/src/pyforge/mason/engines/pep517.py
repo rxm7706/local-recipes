@@ -198,10 +198,18 @@ def build(project_path: str, *, timeout: float | None = None) -> Pep517BuildResu
         except InvalidSdistFilename:
             sdist = None
         else:
-            if wheel is not None and wheel_name is not None and (sdist_name != wheel_name or str(sdist_version) != wheel_version):
-                wheel = None
-                sdist = None
-                wheel_version = None
+            if (
+                wheel is not None
+                and wheel_name is not None
+                and (sdist_name != wheel_name or str(sdist_version) != wheel_version)
+            ):
+                return Pep517BuildResult(
+                    returncode=1,
+                    wheel_path=None,
+                    sdist_path=None,
+                    wheel_version=None,
+                    stdout=completed.stdout,
+                )
 
     return Pep517BuildResult(
         returncode=completed.returncode,

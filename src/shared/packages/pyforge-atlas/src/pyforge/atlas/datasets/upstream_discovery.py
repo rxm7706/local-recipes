@@ -381,7 +381,12 @@ class TrendingSnapshotDataset(ExternalRefreshDataset):
                 raise ValueError("trending refresh frame has a blank repo_full_name")
         for column in ("stars_total", "stars_today", "forks_total"):
             if column in frame.columns:
-                frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("Int64")
+                numeric = pd.to_numeric(frame[column], errors="coerce")
+                text = frame[column].astype("string").str.strip()
+                present = frame[column].notna() & text.ne("") & text.ne("<NA>")
+                if bool((numeric.isna() & present).any()):
+                    raise ValueError(f"trending refresh frame has an unparseable {column}")
+                frame[column] = numeric.astype("Int64")
         self._atomic_write(self._store_path, lambda p: frame.to_parquet(p, index=False))
 
     def load(self) -> pd.DataFrame:

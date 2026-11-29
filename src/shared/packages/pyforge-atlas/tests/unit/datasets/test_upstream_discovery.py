@@ -1202,3 +1202,22 @@ def test_a_blank_repo_name_is_refused(tmp_path):
     )
     with pytest.raises(ValueError, match="blank repo_full_name"):
         ds._write(frame)
+    assert not (tmp_path / "trend").exists() or not any((tmp_path / "trend").rglob("*.parquet"))
+
+
+def test_an_unparseable_star_count_does_not_replace_the_store(tmp_path):
+    ds = _ds(tmp_path / "trend")
+    frame = pd.DataFrame(
+        [
+            {
+                "repo_full_name": "owner/repo",
+                "period": "daily",
+                "source": "html_scrape",
+                "fetched_at": 1,
+                "stars_total": "not-a-number",
+            }
+        ]
+    )
+    with pytest.raises(ValueError, match="unparseable stars_total"):
+        ds._write(frame)
+    assert list((tmp_path / "trend").rglob("*.parquet")) == []

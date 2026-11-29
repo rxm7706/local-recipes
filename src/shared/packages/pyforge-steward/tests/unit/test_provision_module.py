@@ -20,6 +20,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import os
 import subprocess
 from pathlib import Path
 
@@ -982,3 +983,26 @@ def test_an_empty_skill_source_is_refused(tmp_path):
             CondaInstallBackend(installer="bmad-tea-install", share_package="pkg", skill_source_dirs=("skills",)),
             cwd=tmp_path,
         )
+
+
+def test_a_failed_install_replace_puts_the_previous_tree_back(tmp_path, monkeypatch):
+    from pyforge.steward.provision import _install_tree
+
+    source = tmp_path / "incoming"
+    source.mkdir()
+    (source / "skill.txt").write_text("new")
+    target = tmp_path / "skills"
+    target.mkdir()
+    (target / "skill.txt").write_text("old")
+    real = os.replace
+
+    def fail_the_install(src, dst):
+        if str(src).endswith(".provision-new"):
+            raise OSError("disk")
+        return real(src, dst)
+
+    monkeypatch.setattr("pyforge.steward.provision.os.replace", fail_the_install)
+    with pytest.raises(OSError, match="disk"):
+        _install_tree(source, target)
+    assert (target / "skill.txt").read_text() == "old"
+    assert not target.with_name(".skills.provision-old").exists()

@@ -3291,12 +3291,12 @@ def run_dispatch_supervisor(
                 project_slug=slug,
                 completion_verdict=verdict.value,
             )
-        supervisor_should_exit(
+        if supervisor_should_exit(
             completion_verdict=verdict.value,
             story_merged_on_main=git_facts.story_merged_on_main,
             landing_verdict=_landing_outcome_verdict(folded, run_id),
-        )
-        return 0
+        ):
+            return 0
 
 
 def main(argv: list[str] | None = None) -> int:

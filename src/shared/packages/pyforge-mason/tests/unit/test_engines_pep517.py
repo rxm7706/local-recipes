@@ -252,3 +252,21 @@ def test_build_skips_an_sdist_filename_that_does_not_parse(tmp_path):
         result = pep517.build(str(tmp_path))
 
     assert result.sdist_path is None
+
+
+def test_a_wheel_and_sdist_that_disagree_fail_the_build(tmp_path):
+    dist = tmp_path / "dist"
+    dist.mkdir()
+    (dist / "pyforge_mason-0.1.0-py3-none-any.whl").write_bytes(b"")
+    (dist / "other_name-0.1.0.tar.gz").write_bytes(b"")
+
+    with (
+        patch("pyforge.mason.engines.pep517.require_engine", return_value="build 1.5.0"),
+        patch("pyforge.mason.engines.pep517.subprocess.run", return_value=_fake_completed()),
+    ):
+        result = pep517.build(str(tmp_path))
+
+    assert result.returncode == 1
+    assert result.wheel_path is None
+    assert result.sdist_path is None
+    assert result.wheel_version is None
