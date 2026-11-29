@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: 00b4ef63afda8e7b
-story_count: 568
+source_fingerprint: ca2ec50d1f363411
+story_count: 570
 test_file_count: 307
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 568
-- **Epics parsed:** 131
+- **Stories parsed:** 570
+- **Epics parsed:** 132
 - **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `00b4ef63afda8e7b`
+- **Source fingerprint:** `ca2ec50d1f363411`
 
 ## Risk Assessment
 
@@ -152,6 +152,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 131: Marshal's skill citations are checked at their lines (no capability text moves)
 - Epic 132: fleet_scan reads the deck family as it now is (spec-pyforge-marshal CAP-60 amended)
 - Epic 133: The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)
+- Epic 134: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -1052,6 +1053,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 131.1 | Marshal's skill citations are checked at their lines | none observed |
 | 132.1 | The deck scan follows the retired decks and the Design head's retirement | none observed |
 | 133.1 | The policy rule names the four layers the code folds | none observed |
+| 134.1 | the ledger closes the rows the burn-down found done | none observed |
+| 134.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 
