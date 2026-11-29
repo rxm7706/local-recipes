@@ -686,6 +686,15 @@ def test_provision_installer_idempotent_reprovision_allows_overwrite(tea_fixture
     assert second["installer"] == "bmad-tea-install"
 
 
+def test_installer_timeout_is_a_runtime_error(tea_fixture, monkeypatch):
+    def boom(cmd, **kwargs):
+        raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout", 600))
+
+    monkeypatch.setattr(subprocess, "run", boom)
+    with pytest.raises(RuntimeError, match="exceeded"):
+        provision_module("tea", cwd=tea_fixture)
+
+
 def test_provision_installer_missing_share_raises_before_subprocess(tmp_path, monkeypatch):
     # Pin the ambient prefix to an empty env: under a fat env (pyforge-guild
     # ships the tea share tree) the "missing share" this test asserts is not

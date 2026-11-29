@@ -50,3 +50,10 @@ def test_runtime_copy_destinations_sit_under_a_secrets_scan_root():
     generated = re.findall(r"> (/[\w./-]+)", stage)
     for path in (*destinations, *generated):
         assert any(path == root or path.startswith(root.rstrip("/") + "/") for root in roots), path
+
+
+def test_scribe_changelog_includes_ascend_by_changeset_number():
+    text = (_REPO / "src/platform/db/changelog/db.changelog-master.yaml").read_text(encoding="utf-8")
+    includes = re.findall(r"file: changes/(pyforge-scribe-\d+-[^.\n]+)\.sql", text)
+    numbers = [int(re.search(r"pyforge-scribe-(\d+)", name).group(1)) for name in includes]
+    assert numbers == [1, 2, 3, 4]

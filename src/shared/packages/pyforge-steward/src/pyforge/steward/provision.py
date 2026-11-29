@@ -1069,6 +1069,9 @@ def _provision_setup_skill(name: str, backend: SetupSkillBackend, *, cwd: Path) 
     }
 
 
+_INSTALLER_TIMEOUT_S = 600
+
+
 def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Path) -> dict[str, object]:
     """Story 15.3 path: drive the package's `*-install` entry point, then
     record a `_bmad/custom/config.toml` `[modules.<name>]` manifest section
@@ -1104,14 +1107,18 @@ def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Pa
     dest = cwd / _CLAUDE_SKILLS_RELATIVE_PATH
     dest.mkdir(parents=True, exist_ok=True)
     env = {**os.environ, "CONDA_PREFIX": str(prefix)}
-    completed = subprocess.run(
-        [backend.installer, str(dest)],
-        cwd=str(cwd),
-        check=True,
-        capture_output=True,
-        text=True,
-        env=env,
-    )
+    try:
+        completed = subprocess.run(
+            [backend.installer, str(dest)],
+            cwd=str(cwd),
+            check=True,
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=_INSTALLER_TIMEOUT_S,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"module {name!r}: {backend.installer} exceeded {_INSTALLER_TIMEOUT_S}s") from exc
 
     if backend.flatten_nested_dirs:
         _flatten_nested_skill_dirs(name, backend, share_root=share_root, dest=dest)

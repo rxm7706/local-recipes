@@ -1362,7 +1362,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-13-1-2). (deferral burn
   origin: spec-deferred 6daa4503bfc4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises RuntimeError, the rate limiter names its lost update, and the scribe changesets stay in number order. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py:1105-1111 `_provision_conda_install`'s `subprocess.run([backend.installer, str(dest)], cwd=..., check=True, capture_output=True, text=True, env=env)` still has no `timeout=` argument; grep of the whole file for `timeout=` returned nothing. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -3642,7 +3643,8 @@ resolution: 2026-11-29 — fixed: REDIS_SSL stays, with a comment that nothing i
   origin: spec-deferred f4e841b2809b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises RuntimeError, the rate limiter names its lost update, and the scribe changesets stay in number order. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/rate_limit.py: consume() at line 282 does store.get (line 311) then store.set (line 332); no INCR, compare-and-set or Lua script anywhere in the module. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED at the line level. `rate_limit.py`'s `consume()` (`:282`) still performs a plain read-modify-write: `store.get(key, _MISSING)` at `:311`, compute, then `store.set(...)` at `:332` — no `INCR`, no compare-and-set, no Lua script anywhere in the module. N simultaneous requests across web pods still read the same token count and the last write still wins, so the effective ceiling still exceeds `burst` by the concurrency count. Same defect class as `DW-FU-42-2-2`'s count-then-create race on the ceilings, and tolerable for the same reason the entry gives — an agent loop issuing thousands of calls is still stopped.
@@ -4187,7 +4189,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-42-3-3). (deferral burn
   origin: spec-deferred 0bbe6f067ad7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises RuntimeError, the rate limiter names its lost update, and the scribe changesets stay in number order. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — Narrower. Since 804580ec04 (Story 27.6), src/platform/tests/policy/test_liquibase_ddl_governance.py:335-339 guards foreign-key-before-table order, but that check (:144-166) looks only at REFERENCES targets. Scribe's load-bearing order (the :1 vector extension before :2's `embedding vector` column, and the :3 grants after the :2 table) is non-FK, and :321-332 test_every_changeset_file_is_included_in_the_master_changelog still compares sets and duplicates only. No test runs `liquibase update` in include order (tests/test_liquibase_update.py tests argv only). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file: the master-changelog include ORDER is still asserted only as set membership and duplicate-freedom, never as sequence. Evidence: `tests/policy/test_liquibase_ddl_governance.py` still tests the membership shape.
