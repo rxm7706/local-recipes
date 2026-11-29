@@ -4,7 +4,7 @@
 deck: pyforge-genesis
 persona: "PyForge Genesis"
 derived_at: "2026-11-28T21:01:25-06:00"
-tree: "34c1da6b84b094199dafc320450df87b697fe839-dirty"
+tree: "a14e0199051219c2e723c1720c569272e6fb13b0"
 facts:
   - id: atlas_epics_done_total
     value: "50/54"
