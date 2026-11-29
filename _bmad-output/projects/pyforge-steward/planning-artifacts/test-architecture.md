@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 413e67cad9af5583
-story_count: 571
-test_file_count: 175
+source_fingerprint: eb89eb0d5b588fe7
+story_count: 574
+test_file_count: 178
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 571
-- **Epics parsed:** 152
-- **Test files inventoried:** 175 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 574
+- **Epics parsed:** 153
+- **Test files inventoried:** 178 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `413e67cad9af5583`
+- **Source fingerprint:** `eb89eb0d5b588fe7`
 
 ## Risk Assessment
 
@@ -173,6 +173,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 150: The sample's skill findings reach steward's skill (no capability text moves)
 - Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
 - Epic 152: The Design tier leaves the estate (spec-pyforge-steward CAP-135, amended; spec-python-foundry-cutover deck-carriage, amended)
+- Epic 153: A push that touches the platform runs Platform CI's checks first (spec-pyforge-steward CAP-153 and CAP-159, amended)
 
 ### Low-risk epics
 
@@ -201,15 +202,18 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_five_tier_check.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_flag_provider_leak_order.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_guild_environment_stations.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_invariants.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_bmad_scripts.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_django_tables.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_mypy_cache_per_environment.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_marp_in_guild_env_story_63_8.py` | meta | 63.8 |
 | `src/shared/packages/pyforge-steward/tests/meta/test_mcp_placement.py` | meta | none observed |
@@ -944,6 +948,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 152.1 | The deck-drift duty retires with the Design bridge | none observed |
 | 152.2 | The herald portal's home stops asking for a deck status | none observed |
 | 152.3 | The Guild environment carries the pinned Playwright headless shell herald's r... | none observed |
+| 153.1 | lint-types runs ruff and ruff format over src/platform | none observed |
+| 153.2 | pr-preflight runs a CI job's registered local twin as a lane | none observed |
+| 153.3 | The platform's JWKS loader reads a file URL's decoded path | none observed |
 
 ## Quality Gates
 

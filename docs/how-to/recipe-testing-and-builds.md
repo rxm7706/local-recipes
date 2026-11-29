@@ -184,8 +184,10 @@ pixi run -e pyforge-guild platform-ci-local -- --test               # only the c
 pixi run -e pyforge-guild platform-ci-local -- --images --container --engine podman
 ```
 
-Run it before pushing any `src/platform`, Containerfile or `pixi.toml` change: Platform CI
-triggers on those paths and builds three images per run. The four stage flags are `--test`,
+A full `pr-preflight` runs the `--test` stage itself, as its `platform-ci-local-test` lane, whenever Platform
+CI's own rules would run the `checks` and `test` jobs for your diff; a touched run keeps that lane when your
+diff touches `src/platform` and leaves a steward, core or django-* diff's to CI. You need not run that stage by
+hand before a push. Run the image stages before pushing a Containerfile change. The four stage flags are `--test`,
 `--images`, `--container` and `--promotion`; with none, all four run. Docker or podman must
 be on the host for `--images`, `--container` and `--promotion`; `--test` builds and runs no
 image and needs no container engine. Images are built from a git-exported context (`git ls-files`, minus

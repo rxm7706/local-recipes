@@ -10,6 +10,11 @@ lane-to-workflow table in this module:
 * a lane's CI counterpart is found by reading each ``pull_request`` workflow's ``run:``
   steps -- ``pixi run … <task>`` where the task is the lane's own or has it in its
   ``depends-on`` closure, or a step carrying the lane's own command line;
+* a lane that ``docs/governance/ci-surfaces.yaml`` names as a ``kind: ci-job`` row's
+  ``local_twin`` (the twin's first word is the task) takes that whole job as its CI
+  counterpart, whatever its steps run (steward Story 153.2): it runs when the workflow's
+  own rules would run that job -- its trigger, its ``changes`` outputs, its ``if:`` and its
+  matrix -- and is skipped when they would not;
 * ``on.pull_request.paths`` is matched by GitHub's filter-pattern rules (``*`` stops at
   ``/``, ``**`` crosses it -- never ``fnmatch``);
 * ``needs.<job>.outputs.<x>`` comes from running the workflow's own ``changes`` job shell
@@ -29,6 +34,7 @@ expand, a ``changes`` step that fails, a lane with no CI counterpart.
 
 from __future__ import annotations
 
+import ast
 import functools
 import json
 import os
@@ -713,15 +719,88 @@ def resolve_ci_vars(
     return CiVarResolution("declared", lambda name: _declared_ci_var(name, registry))
 
 
-def _registry_row_for_lane(registry: Mapping[str, Any], lane_task: str) -> dict[str, Any] | None:
+def twin_jobs(registry: Mapping[str, Any], lane_task: str) -> dict[tuple[str, str], str]:
+    """The CI jobs the CI-surfaces registry names ``lane_task`` the local twin of (steward Story 153.2, CAP-159).
+
+    Maps ``(workflow file name, job id)`` to the row's id, for each ``kind: ci-job`` row whose ``local_twin``'s first
+    word is the task. A twin's CI counterpart is that whole job: the lane runs when the workflow's own rules would run
+    the job. Rows of another kind, and rows with no or a blank twin, name no job.
+    """
+    found: dict[tuple[str, str], str] = {}
     for row in registry.get("surfaces") or []:
-        if not isinstance(row, dict):
+        if not isinstance(row, dict) or str(row.get("kind") or "") != "ci-job":
             continue
-        # Most rows declare no local twin; an absent or blank one matches no lane.
         twin_words = str(row.get("local_twin") or "").split()
-        if twin_words and twin_words[0] == lane_task:
-            return row
-    return None
+        workflow = str(row.get("workflow") or "")
+        job = str(row.get("job") or "")
+        if twin_words[:1] == [lane_task] and workflow and job:
+            found[(Path(workflow).name, job)] = str(row.get("id") or "")
+    return found
+
+
+def _twin_rows(registry: Mapping[str, Any], lane_task: str) -> list[dict[str, Any]]:
+    """The ``kind: ci-job`` rows whose ``local_twin``'s first word is ``lane_task``, in registry order."""
+    rows: list[dict[str, Any]] = []
+    for row in registry.get("surfaces") or []:
+        if isinstance(row, dict) and str(row.get("kind") or "") == "ci-job":
+            if str(row.get("local_twin") or "").split()[:1] == [lane_task]:
+                rows.append(row)
+    return rows
+
+
+def twin_environments(repo_root: Path, tasks: Sequence[str]) -> list[str]:
+    """The pixi environments the twins among ``tasks`` install for themselves (steward Story 153.2's review).
+
+    Each twin row may declare ``local_twin_environments``: the environments its twin's own script installs (the
+    platform twin's ``platform-ci-test`` and ``platform-dev``). ``pr-preflight`` installs them in its serial install
+    phase, before any lane starts (CAP-159), so no lane builds an environment while others run. Read from the registry
+    alone; a meta-test holds each declaration to the script's own install lines.
+    """
+    registry = _load_ci_surfaces_registry(repo_root)
+    found: list[str] = []
+    for task in tasks:
+        for row in _twin_rows(registry, task):
+            for environment in row.get("local_twin_environments") or []:
+                if str(environment) not in found:
+                    found.append(str(environment))
+    return found
+
+
+def _working_directory(block: Any) -> str:
+    run = (block.get("defaults") or {}).get("run") if isinstance(block, dict) else None
+    directory = str((run or {}).get("working-directory") or "") if isinstance(run, dict) else ""
+    return os.path.normpath(directory).replace(os.sep, "/").strip("/") if directory else ""
+
+
+def twin_working_directories(
+    registry: Mapping[str, Any], workflows: Sequence[Workflow], lane_task: str
+) -> tuple[str, ...]:
+    """The directories a twin's CI jobs run in: each job's ``defaults.run.working-directory``, else its workflow's.
+
+    A touched run keeps a registered twin when the diff touches a path under one of them (steward Story 153.2's
+    review): those are the files the job itself works on. A job that names none adds nothing.
+    """
+    by_file = {workflow.file: workflow for workflow in workflows}
+    found: list[str] = []
+    for row in _twin_rows(registry, lane_task):
+        workflow = by_file.get(Path(str(row.get("workflow") or "")).name)
+        if workflow is None:
+            continue
+        job = workflow.jobs.get(str(row.get("job") or ""))
+        directory = _working_directory(job) or _working_directory(workflow.data)
+        if directory and directory not in (".", "") and directory not in found:
+            found.append(directory)
+    return tuple(found)
+
+
+def twin_working_directories_by_task(repo_root: Path, tasks: Sequence[str]) -> dict[str, tuple[str, ...]]:
+    """:func:`twin_working_directories` for each of ``tasks``, reading the registry and the workflows once."""
+    registry = _load_ci_surfaces_registry(repo_root)
+    try:
+        workflows = load_workflows(repo_root)
+    except _SelectAll:
+        workflows = []
+    return {task: twin_working_directories(registry, workflows, task) for task in tasks}
 
 
 def _registry_row_by_id(registry: Mapping[str, Any], row_id: str) -> dict[str, Any] | None:
@@ -791,16 +870,47 @@ def discover_paused_lanes(
             continue
         if not without_pause.is_selected(lane):
             continue
-        row = _registry_row_for_lane(registry, lane.task)
+        row = _pause_row_for_lane(registry, lane.task, resolution)
         if row is None:
             continue
         switch = str(row.get("switch") or "")
-        if not switch or not _pause_switch_live(switch, resolution):
-            continue
         since = str(row.get("paused_since") or "unknown")
         review = str(row.get("review_by") or "unknown")
         paused.append(PausedLane(lane.task, lane.environment, switch, since, review))
     return paused
+
+
+def _pause_row_for_lane(
+    registry: Mapping[str, Any], lane_task: str, resolution: CiVarResolution
+) -> dict[str, Any] | None:
+    """The registry row whose live pause switch holds ``lane_task`` back: a row naming it as its local twin, or --
+    when that job row carries no switch -- the row of the workflow it belongs to (Platform CI's ``checks`` and
+    ``test`` rows have none; ``PAUSE_PLATFORM_CI`` sits on the ``platform-ci`` workflow row). Steward Story 153.2's
+    review."""
+    # Most rows declare no local twin; an absent or blank one matches no lane (``[:1]``, never ``[0]``: 2026-10-15).
+    rows = [
+        row
+        for row in registry.get("surfaces") or []
+        if isinstance(row, dict) and str(row.get("local_twin") or "").split()[:1] == [lane_task]
+    ]
+    for row in rows:
+        holder = row
+        if not str(row.get("switch") or ""):
+            workflow = str(row.get("workflow") or "")
+            holder = next(
+                (
+                    candidate
+                    for candidate in registry.get("surfaces") or []
+                    if isinstance(candidate, dict)
+                    and str(candidate.get("kind") or "") == "workflow"
+                    and str(candidate.get("workflow") or "") == workflow
+                ),
+                row,
+            )
+        switch = str(holder.get("switch") or "")
+        if switch and _pause_switch_live(switch, resolution):
+            return holder
+    return None
 
 
 def print_ci_pause_banner(
@@ -1069,6 +1179,7 @@ class _Site:
     job: str
     outcome: str  # run | skip | unknown
     rule: str
+    twin: str = ""  # Story 153.2: the registry row that names the lane this job's local twin, or "" for a step match
 
 
 @dataclass
@@ -1092,6 +1203,7 @@ class _State:
 
     def sites_for(self, lane: LaneLike) -> list[_Site]:
         sites: list[_Site] = []
+        twins = twin_jobs(self.ci_registry, lane.task)  # Story 153.2: the jobs the registry names it the twin of
         for workflow in self.workflows:
             trigger_blocks: list[tuple[dict[str, Any], Any]] = []
             if workflow.pull_request is not None:
@@ -1102,6 +1214,12 @@ class _State:
             if not trigger_blocks:
                 continue
             for job_id, job in workflow.jobs.items():
+                if (workflow.file, job_id) in twins and isinstance(job, dict):
+                    # The whole job is the twin's counterpart, whatever its steps run: judged by the same rules.
+                    row_id = twins[(workflow.file, job_id)]
+                    for config, fires in trigger_blocks:
+                        sites.append(self._site(lane, workflow, job_id, job, None, config, fires, twin=row_id))
+                    continue
                 steps = job.get("steps") if isinstance(job, dict) else None
                 if not isinstance(steps, list):
                     continue
@@ -1123,20 +1241,27 @@ class _State:
         workflow: Workflow,
         job_id: str,
         job: dict[str, Any],
-        matched: list[int],
+        matched: list[int] | None,
         trigger_config: dict[str, Any],
         fires_fn: Any,
+        *,
+        twin: str = "",
     ) -> _Site:
+        """One job's verdict for the lane: its ``matched`` steps, or -- ``None``, for a registered local twin -- the
+        job itself, which runs when any matrix leg does."""
         try:
             fires, rule = fires_fn(trigger_config or {}, self.paths)
             if not fires:
-                return _Site(workflow.file, job_id, "skip", rule)
+                return _Site(workflow.file, job_id, "skip", rule, twin)
             holds, rule = self._job_holds(workflow, job_id, job)
             if not holds:
-                return _Site(workflow.file, job_id, "skip", rule)
+                return _Site(workflow.file, job_id, "skip", rule, twin)
             legs = self._legs(workflow, job)
             if not legs:
-                return _Site(workflow.file, job_id, "skip", "strategy.matrix expands to no legs")
+                return _Site(workflow.file, job_id, "skip", "strategy.matrix expands to no legs", twin)
+            if matched is None:
+                registered = f"its local twin in docs/governance/ci-surfaces.yaml (row {twin or '?'})"
+                return _Site(workflow.file, job_id, "run", f"{workflow.file} job {job_id!r} fires; {registered}", twin)
             reasons: list[str] = []
             for leg in legs:
                 for index in matched:
@@ -1151,7 +1276,7 @@ class _State:
                     reasons.append(f"no matrix leg {leg} runs this lane")
             return _Site(workflow.file, job_id, "skip", "; ".join(dict.fromkeys(reasons)) or "no matrix leg runs it")
         except _Unevaluable as exc:
-            return _Site(workflow.file, job_id, "unknown", str(exc))
+            return _Site(workflow.file, job_id, "unknown", str(exc), twin)
 
     # -- job conditions, matrix --------------------------------------------
 
@@ -1595,7 +1720,9 @@ def _firing_site(states: Sequence[_State], lane: LaneLike) -> _Site | None:
 
 def _service_mutex_key_from_states(states: Sequence[_State], lane: LaneLike) -> str | None:
     site = _firing_site(states, lane)
-    if site is None:
+    if site is None or site.twin:
+        # Story 153.2: a registered local twin brings up its own services on its own ports, so the job's do not bind
+        # it (the static key, read from the steps, gives it none either).
         return None
     workflows = states[0].workflows
     workflow = next((w for w in workflows if w.file == site.workflow), None)
@@ -1801,6 +1928,52 @@ def command_paths(repo_root: Path, pixi_data: Mapping[str, Any], task: str) -> t
     return tuple(found)
 
 
+#: The constant in the lint runner (``scripts/lint_types.py``) naming the platform tree its ruff verbs also check
+#: (steward Story 153.1); a touched run keeps the lint lanes when the diff touches that tree (Story 153.2's review).
+LINT_PLATFORM_CONSTANT = "PLATFORM_DIR"
+
+
+def _root_relative(node: ast.expr) -> str | None:
+    """``ROOT / "a" / "b"`` as ``a/b``; anything else ``None``."""
+    parts: list[str] = []
+    while isinstance(node, ast.BinOp) and isinstance(node.op, ast.Div):
+        if not (isinstance(node.right, ast.Constant) and isinstance(node.right.value, str)):
+            return None
+        parts.append(node.right.value)
+        node = node.left
+    if not (isinstance(node, ast.Name) and node.id == "ROOT") or not parts:
+        return None
+    return "/".join(reversed(parts))
+
+
+def lint_types_platform_roots(repo_root: Path, pixi_data: Mapping[str, Any]) -> tuple[str, ...]:
+    """The trees the lint runner's :data:`LINT_PLATFORM_CONSTANT` names, read from the runner itself.
+
+    The runner is each script the ``lint-types`` closure's commands name (``scripts/lint_types.py``); its module-level
+    ``PLATFORM_DIR = ROOT / "src" / "platform"`` is the one declaration, parsed, never imported or copied here.
+    """
+    found: list[str] = []
+    for task in sorted(lint_types_tasks(pixi_data)):
+        for named in command_paths(repo_root, pixi_data, task):
+            if not named.endswith(".py"):
+                continue
+            try:
+                tree = ast.parse((repo_root / named).read_text(encoding="utf-8"))
+            except OSError, SyntaxError, ValueError:
+                continue
+            for node in tree.body:
+                if not isinstance(node, ast.Assign):
+                    continue
+                if not any(
+                    isinstance(target, ast.Name) and target.id == LINT_PLATFORM_CONSTANT for target in node.targets
+                ):
+                    continue
+                root = _root_relative(node.value)
+                if root and root not in found:
+                    found.append(root)
+    return tuple(found)
+
+
 def lint_types_tasks(pixi_data: Mapping[str, Any]) -> frozenset[str]:
     """The tasks of the ``lint-types`` lane, read from its ``depends-on`` closure in ``pixi.toml``."""
     if _task_def(pixi_data, LINT_TYPES_TASK) is None:
@@ -1815,11 +1988,16 @@ def touch_verdict(
     changed: Sequence[str],
     *,
     lint_tasks: frozenset[str] | None = None,
+    lint_roots: tuple[str, ...] | None = None,
+    twin_dirs: tuple[str, ...] | None = None,
 ) -> TouchVerdict:
     """Whether ``changed`` touches ``lane`` (Story 103.6): its station package, a path its command names, for the
-    packaging-tests lane a path ``tests/packaging`` reads (Story 71.14), or -- for a lane of the ``lint-types``
-    closure -- a Python file under ``src/``. The lane is its task and its
-    environment: a station's lanes are told apart by environment alone (each coverage gate runs one command)."""
+    packaging-tests lane a path ``tests/packaging`` reads (Story 71.14), for a lane of the ``lint-types``
+    closure a Python file under ``src/`` or any path under the platform tree its runner checks
+    (:func:`lint_types_platform_roots`), or -- for a registered local twin -- a path under the working directory of
+    the CI job it stands for (:func:`twin_working_directories`; steward Story 153.2's review). The lane is its task and
+    its environment: a station's lanes are told apart by environment alone (each coverage gate runs one command).
+    ``lint_roots`` and ``twin_dirs`` are read from the tree when not given."""
     for package in station_package_dirs(repo_root, lane.environment):
         hit = next((path for path in changed if _under(path, package)), None)
         if hit is not None:
@@ -1837,4 +2015,17 @@ def touch_verdict(
         hit = next((path for path in changed if path.startswith("src/") and path.endswith(_PYTHON_SUFFIXES)), None)
         if hit is not None:
             return TouchVerdict(True, f"lint and types: Python under src/ changed ({hit})")
+        roots = lint_types_platform_roots(repo_root, pixi_data) if lint_roots is None else lint_roots
+        for root in roots:
+            hit = next((path for path in changed if _under(path, root)), None)
+            if hit is not None:
+                return TouchVerdict(True, f"lint and types: its ruff verbs check {root}/, which changed ({hit})")
+    if twin_dirs is None:
+        twin_dirs = twin_working_directories_by_task(repo_root, [lane.task])[lane.task]
+    for directory in twin_dirs:
+        hit = next((path for path in changed if _under(path, directory)), None)
+        if hit is not None:
+            return TouchVerdict(
+                True, f"its CI job runs in {directory}/ (defaults.run.working-directory), which changed ({hit})"
+            )
     return TouchVerdict(False)

@@ -8922,6 +8922,10 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   local twin that no preflight lane covers and the not-covered list does not name. **For steward:** this entry binds
   `spec-pyforge-steward` CAP-153 (amended: `src/platform` joins the ruff legs; its mypy, system checks and policy
   suite stay with Platform CI and its twin) and CAP-159 (amended: a lane the registry names as a CI job's local twin
-  fires when that job fires; the twin-coverage meta-test); it decomposes as Epic 153. **Constraints:** no `pixi add`
+  fires when that job fires; the twin-coverage meta-test); it decomposes as Epic 153. **Found** the same day, running
+  the twin inside the preflight: the platform's JWKS loader reads a `file://` URL's path without decoding it, so a key
+  file in a directory with `@` or a space (`Path.as_uri()` writes `%40` and `%20`; every preflight lane's temp dir
+  holds an `@`) is not found and every bearer is refused; Story 153.3 reads the decoded path
+  (`spec-pyforge-unifying-strategy` CAP-6, realized with no text change). **Constraints:** no `pixi add`
   or `pixi update`; the not-covered list does not grow; Platform CI's workflow and its jobs are unchanged. Owner
   `spec-pyforge-steward`.

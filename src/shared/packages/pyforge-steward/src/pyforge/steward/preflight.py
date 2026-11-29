@@ -780,10 +780,22 @@ def touched_cut(
         )
     changed = preflight_ci.touched_paths(selection)
     lint_tasks = preflight_ci.lint_types_tasks(pixi_data)
+    # Steward Story 153.2's review: the platform tree the lint runner checks, and each registered twin's CI job
+    # working directory, read once for the whole cut.
+    lint_roots = preflight_ci.lint_types_platform_roots(repo_root, pixi_data)
+    twin_dirs = preflight_ci.twin_working_directories_by_task(repo_root, [lane.task for lane in lanes])
     by_key = {_lane_key(lane): lane for lane in lanes}
     reasons: dict[LaneKey, str] = {}
     for lane in lanes:
-        verdict = preflight_ci.touch_verdict(repo_root, lane, pixi_data, changed, lint_tasks=lint_tasks)
+        verdict = preflight_ci.touch_verdict(
+            repo_root,
+            lane,
+            pixi_data,
+            changed,
+            lint_tasks=lint_tasks,
+            lint_roots=lint_roots,
+            twin_dirs=twin_dirs.get(lane.task, ()),
+        )
         if verdict.touched:
             reasons[_lane_key(lane)] = verdict.reason
     install = next((key for key in by_key if key[0] == DOCS_SITE_INSTALL_TASK), None)
@@ -1875,6 +1887,11 @@ def run_preflight(
     t0 = run_start
 
     unique_envs = list(dict.fromkeys(lane.environment for lane in lanes))
+    # Steward Story 153.2's review (CAP-159: every environment installs, one at a time, before any lane starts): a
+    # registered twin's own environments, which its script would otherwise install while other lanes run.
+    for environment in preflight_ci.twin_environments(repo_root, [lane.task for lane in lanes]):
+        if environment not in unique_envs:
+            unique_envs.append(environment)
     install_t0 = time.monotonic()
     for environment in unique_envs:
         code = install_fn(environment)

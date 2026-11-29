@@ -137,6 +137,11 @@ HERALD_JOB_INSTALL = {"docs-site-install"}
 ALWAYS_ON = SPEC_ALWAYS_ON | ALWAYS_ON_SINCE_SPEC
 
 STEWARD_PLACEHOLDER = "src/shared/packages/pyforge-steward/placeholder.txt"
+REGISTRY_REL = "docs/governance/ci-surfaces.yaml"
+LINT_RUNNER_REL = "scripts/lint_types.py"
+# Steward Story 153.2: the lane docs/governance/ci-surfaces.yaml names as the local twin of Platform CI's `checks` and
+# `test` jobs; it runs when those jobs would.
+PLATFORM_TWIN = "platform-ci-local-test"
 
 
 # ---------------------------------------------------------------------------
@@ -181,11 +186,15 @@ def make_repo(
     with_base: bool = True,
     edits: Sequence[WorkflowEdit] = (),
     extra_workflows: Mapping[str, str] | None = None,
+    registry: str | None = None,
 ) -> Path:
-    """Real workflows + pixi.toml, a base commit (``refs/remotes/origin/main``), a branch commit.
+    """Real workflows + pixi.toml + the CI-surfaces registry, a base commit (``refs/remotes/origin/main``), a branch
+    commit.
 
     ``edits`` rewrite the FIXTURE's copy of a workflow (never the real file) before the base
-    commit, so the diff under test stays the branch's own."""
+    commit, so the diff under test stays the branch's own. The selection reads
+    ``docs/governance/ci-surfaces.yaml`` for the local twins it names (steward Story 153.2); ``registry`` replaces the
+    fixture's copy of it."""
     repo = tmp_path / "repo"
     repo.mkdir()
     _git(repo, "init", "-q", "-b", "main")
@@ -200,6 +209,13 @@ def make_repo(
         assert old in text, f"{old!r} not in {name}"
         path.write_text(text.replace(old, new, 1), encoding="utf-8")
     shutil.copy(REPO_ROOT / "pixi.toml", repo / "pixi.toml")
+    # Steward Story 153.2's review: a touched run reads the platform tree the lint runner checks from the runner.
+    _write(repo, LINT_RUNNER_REL, (REPO_ROOT / LINT_RUNNER_REL).read_text(encoding="utf-8"))
+    _write(
+        repo,
+        REGISTRY_REL,
+        (REPO_ROOT / REGISTRY_REL).read_text(encoding="utf-8") if registry is None else registry,
+    )
     _write(repo, STEWARD_PLACEHOLDER)
     _git(repo, "add", "-A")
     _git(repo, "commit", "-q", "-m", "base")
@@ -582,6 +598,10 @@ def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
     }  # no paths filter
     if _oracle_fires(repo, "cfe-regression-net.yml", changed):
         chosen.add("test-ci-meta")  # Story 117.8 (ruling D1): the PR runs the CFE meta lane; the full net runs on main
+    if _oracle_fires(repo, "platform-ci.yml", changed):
+        # Story 153.2: the registry names this lane the twin of the `checks` and `test` jobs, which run on every pull
+        # request the workflow fires for while no pause is set.
+        chosen.add(PLATFORM_TWIN)
     if _oracle_fires(repo, "pages.yml", changed):
         chosen |= DOCS_SITE_VALIDATE | PAGES_CHECK_LEAVES
     if _oracle_fires(repo, "pyforge-station-tests.yml", changed):
@@ -1096,3 +1116,244 @@ def test_a_ref_atom_on_a_push_only_site_is_unevaluable() -> None:
     pull_request = preflight_ci.Workflow(file="pr.yml", data={"on": {"pull_request": {}}, "jobs": {"publish": job}})
     holds, _ = preflight_ci._State._job_holds(_Holder(), pull_request, "publish", job)  # type: ignore[arg-type]
     assert holds is False  # a pull request's ref is never refs/heads/main
+
+
+# ---------------------------------------------------------------------------
+# Steward Story 153.2 (CAP-159 amended 2026-11-29): a CI job's registered local twin is a lane
+# ---------------------------------------------------------------------------
+
+PLATFORM_TEST_FILE = "src/platform/tests/test_openfeature_file_flags.py"
+PLATFORM_FLAGS = "src/platform/config/flags.json"
+# Story 153.1: the lint-types job's ruff legs cover src/platform, so a platform-only diff runs them.
+LINT_LEAVES = {"ruff", "ruff-format", "mypy"}
+
+
+def _registry_without_twin(twin: str) -> str:
+    """The real registry with every row's ``local_twin`` naming ``twin`` removed."""
+    data = yaml.safe_load((REPO_ROOT / REGISTRY_REL).read_text(encoding="utf-8"))
+    for row in data["surfaces"]:
+        if str(row.get("local_twin") or "").split()[:1] == [twin]:
+            del row["local_twin"]
+    return yaml.safe_dump(data, sort_keys=False)
+
+
+@pytest.mark.parametrize("path", [PLATFORM_TEST_FILE, PLATFORM_FLAGS], ids=["platform-test-file", "flags-json"])
+def test_a_platform_diff_selects_the_platform_ci_twin_and_the_lint_legs(tmp_path: Path, path: str) -> None:
+    """AC1 (153.2) and AC4 (153.1). Mutation: drop the registry read from the selection -- the twin's reason stops
+    naming Platform CI's job."""
+    repo = make_repo(tmp_path, {path: "{}\n" if path.endswith(".json") else "x = 1\n"})
+    selection = select(repo)
+    assert selection.all_reason is None
+    twin = verdict(selection, PLATFORM_TWIN)
+    assert twin.selected
+    assert "platform-ci.yml" in twin.reason and "local twin" in twin.reason
+    assert LINT_LEAVES <= selected_tasks(selection)  # lint-types.yml fires on src/platform/** (153.1)
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+def test_a_single_station_diff_does_not_select_the_platform_ci_twin(tmp_path: Path) -> None:
+    """AC1: a diff inside one station tree that Platform CI's paths do not name leaves the twin to no one -- CI would
+    not run Platform CI, so neither does the preflight."""
+    repo = make_repo(tmp_path, MARSHAL_ONLY)
+    twin = verdict(select(repo), PLATFORM_TWIN)
+    assert not twin.selected
+    assert twin.workflow == "platform-ci.yml"
+    assert "on.pull_request.paths" in twin.rule
+
+
+def test_a_registry_whose_platform_rows_name_no_twin_selects_no_twin_lane(tmp_path: Path) -> None:
+    """AC2: the match reads the registry. With no row naming ``platform-ci-local-test``, no Platform CI job is its
+    counterpart: the lane is judged as one no CI step runs (CAP-159's rule), never as Platform CI's twin."""
+    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"}, registry=_registry_without_twin(PLATFORM_TWIN))
+    selection = select(repo)
+    assert not [v.task for v in selection.verdicts if "local twin" in v.reason]
+    twin = verdict(selection, PLATFORM_TWIN)
+    assert preflight.NO_CI_COUNTERPART in twin.reason
+    assert "platform-ci.yml" not in twin.reason + twin.workflow + twin.rule
+
+
+def test_the_selection_code_names_no_platform_ci_path_or_job() -> None:
+    """AC2: the selection holds no Platform CI path or job name of its own; the registry and the workflow do."""
+    import inspect
+
+    sources = [
+        inspect.getsource(obj)
+        for obj in (
+            preflight_ci._State,
+            preflight_ci._select,
+            preflight_ci.select_lanes,
+            preflight_ci.select_lanes_for_paths,
+            preflight_ci._outcome,
+            preflight_ci.twin_jobs,
+        )
+    ]
+    for source in sources:
+        assert "platform" not in source.lower()
+        assert "'checks'" not in source and '"checks"' not in source
+
+
+def test_twin_jobs_reads_each_ci_job_row_s_first_twin_word() -> None:
+    registry = {
+        "surfaces": [
+            {
+                "id": "w.a",
+                "workflow": ".github/workflows/w.yml",
+                "job": "a",
+                "kind": "ci-job",
+                "local_twin": "lane --x",
+            },
+            {"id": "w.b", "workflow": ".github/workflows/w.yml", "job": "b", "kind": "ci-job", "local_twin": "lane"},
+            {"id": "w.c", "workflow": ".github/workflows/w.yml", "job": "c", "kind": "ci-job", "local_twin": "other"},
+            {"id": "w", "workflow": ".github/workflows/w.yml", "kind": "workflow", "local_twin": "lane"},
+            {"id": "w.d", "workflow": ".github/workflows/w.yml", "job": "d", "kind": "ci-job", "local_twin": "  "},
+            {"id": "w.e", "workflow": ".github/workflows/w.yml", "job": "e", "kind": "ci-job"},
+            "not a row",
+        ]
+    }
+    assert preflight_ci.twin_jobs(registry, "lane") == {("w.yml", "a"): "w.a", ("w.yml", "b"): "w.b"}
+    assert preflight_ci.twin_jobs(registry, "nothing") == {}
+    assert preflight_ci.twin_jobs({}, "lane") == {}
+
+
+def test_a_twin_runs_only_when_its_job_s_own_if_holds(tmp_path: Path) -> None:
+    """CI's own rules decide, the job's ``if:`` among them: Platform CI's ``container`` job runs on a push to main,
+    never on a pull request, so its twin (``platform-ci-local``, as the registry names it) is not selected for a
+    platform diff even though the workflow fires."""
+    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"})
+    _, pixi = lanes_and_pixi(repo)
+    lane = _L("platform-ci-local")
+    selection = preflight_ci.select_lanes(repo, [lane], pixi)
+    (only,) = selection.verdicts
+    assert not only.selected
+    assert only.workflow == "platform-ci.yml"
+    assert "'container'" in only.rule and "evaluates to False" in only.rule
+
+
+def test_a_twin_lane_holds_no_service_mutex(tmp_path: Path) -> None:
+    """The twin brings up its own PostgreSQL and Redis on its own ports under its own lock, so Platform CI's
+    ``services:`` give it no service key (static or from the firing site)."""
+    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"})
+    _, pixi = lanes_and_pixi(repo)
+    lane = _L(PLATFORM_TWIN)
+    assert preflight_ci.static_service_mutex_keys(repo, [lane], pixi) == {(PLATFORM_TWIN, INVOKING_ENV): None}
+    assert preflight_ci.lane_service_mutex_key(repo, lane, pixi) is None
+
+
+# ---------------------------------------------------------------------------
+# Steward Story 153.2 review fixes: the shared-package diffs, the touched scope, the twin's environments
+# ---------------------------------------------------------------------------
+
+STEWARD_SOURCE = "src/shared/packages/pyforge-steward/src/pyforge/steward/x.py"
+CORE_SOURCE = "src/shared/packages/pyforge-core/src/pyforge/core/x.py"
+DJANGO_SOURCE = "src/shared/packages/django-marshal/src/x.py"
+
+
+def _touched_reasons(repo: Path) -> tuple[bool, dict[str, str]]:
+    """The twin's full-scope verdict, and each lane a touched run keeps (by task) with why."""
+    lanes, pixi = lanes_and_pixi(repo)
+    selection = preflight_ci.select_lanes(repo, lanes, pixi)
+    cut = preflight.touched_cut(repo, [lane for lane in lanes if selection.is_selected(lane)], pixi, selection)
+    return verdict(selection, PLATFORM_TWIN).selected, {key[0]: why for key, why in cut.reasons}
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+def test_a_steward_only_diff_selects_the_platform_ci_twin_in_a_full_run(tmp_path: Path) -> None:
+    """Platform CI's own paths name ``src/shared/packages/pyforge-steward/**``, so CI runs its jobs for a steward-only
+    diff, and so does a full preflight."""
+    repo = make_repo(tmp_path, {STEWARD_SOURCE: "x = 1\n"})
+    twin = verdict(select(repo), PLATFORM_TWIN)
+    assert twin.selected
+    assert "platform-ci.yml" in twin.reason
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+@pytest.mark.parametrize("path", [PLATFORM_TEST_FILE, PLATFORM_FLAGS], ids=["platform-test-file", "flags-json"])
+def test_a_touched_run_keeps_the_twin_and_the_ruff_legs_for_a_platform_diff(tmp_path: Path, path: str) -> None:
+    """The twin's CI jobs run in ``src/platform`` (their ``defaults.run.working-directory``), and ``lint-types`` checks
+    ``src/platform``, so a diff there keeps both in a touched run -- ``flags.json`` included, which is no Python."""
+    repo = make_repo(tmp_path, {path: "{}\n" if path.endswith(".json") else "x = 1\n"})
+    selected, kept = _touched_reasons(repo)
+    assert selected
+    assert PLATFORM_TWIN in kept
+    assert "src/platform" in kept[PLATFORM_TWIN] and "working-directory" in kept[PLATFORM_TWIN]
+    assert {"ruff", "ruff-format"} <= kept.keys()
+    assert "src/platform" in kept["ruff"]
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+@pytest.mark.parametrize("path", [STEWARD_SOURCE, CORE_SOURCE, DJANGO_SOURCE], ids=["steward", "core", "django"])
+def test_a_touched_run_leaves_the_twin_to_ci_for_a_shared_package_diff(tmp_path: Path, path: str) -> None:
+    """Platform CI fires on these shared packages, so a full run selects the twin; they are not the platform's own
+    files, so a touched run defers it to CI."""
+    repo = make_repo(tmp_path, {path: "x = 1\n"})
+    selected, kept = _touched_reasons(repo)
+    assert selected
+    assert PLATFORM_TWIN not in kept
+
+
+def test_twin_working_directories_reads_the_job_s_then_the_workflow_s_defaults() -> None:
+    registry = {
+        "surfaces": [
+            {"id": "w.a", "workflow": ".github/workflows/w.yml", "job": "a", "kind": "ci-job", "local_twin": "lane"},
+            {"id": "w.b", "workflow": ".github/workflows/w.yml", "job": "b", "kind": "ci-job", "local_twin": "lane"},
+            {"id": "v.c", "workflow": ".github/workflows/v.yml", "job": "c", "kind": "ci-job", "local_twin": "lane"},
+            {"id": "w.d", "workflow": ".github/workflows/w.yml", "job": "d", "kind": "ci-job", "local_twin": "other"},
+        ]
+    }
+    workflows = [
+        preflight_ci.Workflow(
+            file="w.yml",
+            data={
+                "defaults": {"run": {"working-directory": "pkg"}},
+                "jobs": {
+                    "a": {"defaults": {"run": {"working-directory": "./src/app/"}}, "steps": []},
+                    "b": {"steps": []},
+                    "d": {"defaults": {"run": {"working-directory": "elsewhere"}}, "steps": []},
+                },
+            },
+        ),
+        preflight_ci.Workflow(file="v.yml", data={"jobs": {"c": {"steps": []}}}),
+    ]
+    assert preflight_ci.twin_working_directories(registry, workflows, "lane") == ("src/app", "pkg")
+    assert preflight_ci.twin_working_directories(registry, workflows, "nothing") == ()
+
+
+def test_the_lint_runner_s_platform_root_is_read_from_lint_types(tmp_path: Path) -> None:
+    """The fixture carries the real ``scripts/lint_types.py``; its ``PLATFORM_DIR`` is the one declaration."""
+    repo = make_repo(tmp_path, {})
+    _, pixi = lanes_and_pixi(repo)
+    assert preflight_ci.lint_types_platform_roots(repo, pixi) == ("src/platform",)
+    (repo / LINT_RUNNER_REL).write_text("ROOT = None\n", encoding="utf-8")
+    assert preflight_ci.lint_types_platform_roots(repo, pixi) == ()
+
+
+def _install_order(repo: Path) -> list[str]:
+    events: list[str] = []
+    code = preflight.run_preflight(
+        repo,
+        invoking_env=INVOKING_ENV,
+        jobs=1,
+        critical_path=False,  # declaration order, and no flag read from the fixture's tree
+        install_environment=lambda environment: events.append(f"install {environment}") or 0,
+        run_lane=lambda lane: events.append(f"run {lane.task}") or 0,
+    )
+    assert code == preflight.EXIT_OK
+    return events
+
+
+def test_the_twin_s_environments_install_in_the_serial_phase_before_any_lane(tmp_path: Path) -> None:
+    """CAP-159: every environment installs, one at a time, before any lane starts -- the twin's own platform
+    environments included, read from its registry rows, so its script's install finds them current."""
+    events = _install_order(make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"}))
+    first_run = next(i for i, event in enumerate(events) if event.startswith("run "))
+    installed = [event.removeprefix("install ") for event in events[:first_run]]
+    assert {"platform-ci-test", "platform-dev"} <= set(installed)
+    assert not [event for event in events[first_run:] if event.startswith("install ")]
+    assert f"run {PLATFORM_TWIN}" in events
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+def test_a_run_without_the_twin_installs_none_of_its_environments(tmp_path: Path) -> None:
+    events = _install_order(make_repo(tmp_path, MARSHAL_ONLY))
+    assert f"run {PLATFORM_TWIN}" not in events
+    assert not {"install platform-ci-test", "install platform-dev"} & set(events)

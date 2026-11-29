@@ -65,3 +65,4 @@ Ledger key: `153-1-lint-types-runs-ruff-and-ruff-format-over-src-platform`. Type
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "a push that touches the platform runs Platform CI's checks first" and the operator's rulings of the same date.
+- 2026-11-29: implemented. The ruff legs run Platform CI's own `ruff check .` / `ruff format --check .` inside `src/platform` (`run_platform`); a `src/platform/pyproject.toml` with no `[tool.ruff]` is a could-not-run. The steward environment carries no ruff, so the three tests that run it skip there, naming it, and `steward-share-tree-test` (a lint-types job step and preflight lane, Guild environment, a skip fails) runs them by node id; `oracle-map.md`'s CAP-153 row names the new module.

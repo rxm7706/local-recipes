@@ -569,6 +569,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  local_twin: platform-ci-local-test  # Story 153.2: a pr-preflight lane, run when CI would run this job
+  local_twin_environments: [platform-ci-test, platform-dev]  # installed before any preflight lane starts
 - id: platform-ci.checks
   workflow: .github/workflows/platform-ci.yml
   job: checks
@@ -579,7 +581,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
-  local_twin: platform-ci-local --test
+  local_twin: platform-ci-local-test  # Story 153.2: a pr-preflight lane, run when CI would run this job
+  local_twin_environments: [platform-ci-test, platform-dev]  # installed before any preflight lane starts
 - id: pyforge-pip-install.pip-install
   workflow: .github/workflows/pyforge-pip-install.yml
   job: pip-install

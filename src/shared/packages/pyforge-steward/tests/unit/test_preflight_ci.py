@@ -176,6 +176,10 @@ def test_run_preflight_journals_paused_skip(
         repo,
         invoking_env=INVOKING_ENV,  # the lanes' own environment, as the paused lane names it
         jobs=1,
+        # No flag read under this test's InMemoryProvider: read_boolean would install flagd over it and leave
+        # pyforge.core.flags' remembered source stale once the fixture restores the prior provider
+        # (tests/meta/test_flag_provider_leak_order.py).
+        critical_path=False,
         install_environment=lambda _e: 0,
         run_lane=lambda lane: ran.append((lane.task, lane.environment)) or 0,
     )
@@ -220,6 +224,7 @@ def test_ignore_ci_pauses_journals_override(
         repo,
         invoking_env=INVOKING_ENV,  # the lanes' own environment, as the paused lane names it
         jobs=1,
+        critical_path=False,  # no flag read under the test's provider (tests/meta/test_flag_provider_leak_order.py)
         ignore_ci_pauses=True,
         install_environment=lambda _e: 0,
         run_lane=_run,
@@ -239,14 +244,15 @@ def test_a_row_without_a_local_twin_matches_no_lane() -> None:
     """
     registry = {
         "surfaces": [
-            {"id": "no-twin"},
-            {"id": "blank-twin", "local_twin": "   "},
-            {"id": "null-twin", "local_twin": None},
-            {"id": "image", "local_twin": "platform-ci-local --images"},
+            {"id": "no-twin", "switch": "PAUSE_A"},
+            {"id": "blank-twin", "local_twin": "   ", "switch": "PAUSE_A"},
+            {"id": "null-twin", "local_twin": None, "switch": "PAUSE_A"},
+            {"id": "image", "local_twin": "platform-ci-local --images", "switch": "PAUSE_A"},
         ]
     }
-    assert preflight_ci._registry_row_for_lane(registry, "test-ci") is None
-    assert preflight_ci._registry_row_for_lane(registry, "platform-ci-local") == registry["surfaces"][3]
+    every_switch_on = preflight_ci.CiVarResolution("test", lambda _name: "true")
+    assert preflight_ci._pause_row_for_lane(registry, "test-ci", every_switch_on) is None
+    assert preflight_ci._pause_row_for_lane(registry, "platform-ci-local", every_switch_on) == registry["surfaces"][3]
 
 
 # ---- Story 99.8: the red-main banner --------------------------------------------------------------
@@ -368,3 +374,63 @@ def test_the_banner_never_raises(
         capsys.readouterr().err
         == "preflight: main CI state unknown: the ci status snapshot could not be judged (RuntimeError)\n"
     )
+
+
+# ---------------------------------------------------------------------------
+# Steward Story 153.2 review fix: a twin paused through its workflow row is a paused lane
+# ---------------------------------------------------------------------------
+
+PLATFORM_TWIN = "platform-ci-local-test"
+PLATFORM_TEST_FILE = "src/platform/tests/test_openfeature_file_flags.py"
+
+
+def _registry_with_platform_ci_paused() -> str:
+    """The real registry with Platform CI paused on its workflow row, the row that holds ``PAUSE_PLATFORM_CI``; its
+    ``checks`` and ``test`` rows carry no switch of their own."""
+    data = yaml.safe_load((REPO_ROOT / "docs" / "governance" / "ci-surfaces.yaml").read_text(encoding="utf-8"))
+    rows = {row["id"]: row for row in data["surfaces"]}
+    assert rows["platform-ci.checks"]["switch"] is None and rows["platform-ci.test"]["switch"] is None
+    rows["platform-ci"].update(state="paused", paused_since="2026-11-29", review_by="2026-12-29")
+    return yaml.safe_dump(data, sort_keys=False)
+
+
+def test_a_twin_paused_through_its_workflow_row_is_a_paused_lane(tmp_path: Path) -> None:
+    """Mutation: read the switch from the job row alone -- the twin is deselected and named nowhere."""
+    from test_preflight_selection import lanes_and_pixi, make_repo
+
+    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"}, registry=_registry_with_platform_ci_paused())
+    lanes, pixi = lanes_and_pixi(repo)
+    resolution = preflight_ci.resolve_ci_vars(repo, flag_on=False)
+    paused = preflight_ci.discover_paused_lanes(repo, lanes, pixi, resolution)
+    assert [(p.task, p.switch, p.since, p.review_by) for p in paused] == [
+        (PLATFORM_TWIN, "PAUSE_PLATFORM_CI", "2026-11-29", "2026-12-29")
+    ]
+
+
+@flag_states("pyforge.steward.ci_pause_control")
+@pytest.mark.parametrize("ignore", [False, True], ids=["journaled", "re-added"])
+def test_a_paused_twin_is_journaled_and_re_added_by_ignore_ci_pauses(
+    tmp_path: Path, flag_provider: dict[str, bool], monkeypatch: pytest.MonkeyPatch, ignore: bool
+) -> None:
+    flag_provider["pyforge.steward.ci_pause_control"] = True
+    from test_preflight_selection import INVOKING_ENV, make_repo
+
+    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"}, registry=_registry_with_platform_ci_paused())
+    monkeypatch.setattr(preflight_ci, "_flag_on", lambda _root: True)
+    ran: list[str] = []
+    code = preflight.run_preflight(
+        repo,
+        invoking_env=INVOKING_ENV,
+        jobs=1,
+        critical_path=False,  # no flag read under the test's provider (tests/meta/test_flag_provider_leak_order.py)
+        ignore_ci_pauses=ignore,
+        install_environment=lambda _environment: 0,
+        run_lane=lambda lane: ran.append(lane.task) or 0,
+    )
+    assert code == preflight.EXIT_OK
+    journal = (repo / preflight.JOURNAL_RELATIVE).read_text(encoding="utf-8")
+    if ignore:
+        assert PLATFORM_TWIN in ran
+    else:
+        assert PLATFORM_TWIN not in ran
+        assert "skipped: paused in CI (PAUSE_PLATFORM_CI since 2026-11-29, review_by 2026-12-29)" in journal
