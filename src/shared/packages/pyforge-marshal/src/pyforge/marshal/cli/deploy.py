@@ -3693,6 +3693,14 @@ def _repair_tier3_feed(
         )
 
 
+def raw_spellings_to_advance(
+    raw_key_by_dot: dict[str, list[str]],
+    dot_keys: set[str] | frozenset[str],
+) -> frozenset[str]:
+    """Every ledger spelling of each dot key, so two spellings of one key both advance."""
+    return frozenset(spelling for dot_key in dot_keys for spelling in raw_key_by_dot.get(dot_key, ()))
+
+
 def run_reconcile_completions(
     args: argparse.Namespace,
     *,
@@ -3865,7 +3873,7 @@ def run_reconcile_completions(
             # from every set below -- mirrors `cli/status.py::
             # _reconcile_ledger`'s own identical "skipped, never a crash"
             # convention for the SAME raw ledger source.
-            raw_key_by_dot: dict[str, str] = {}
+            raw_key_by_dot: dict[str, list[str]] = {}
             dot_key_by_raw: dict[str, str] = {}
             ledger_all_keys: set[str] = set()
             ledger_backlog_keys: set[str] = set()
@@ -3877,7 +3885,9 @@ def run_reconcile_completions(
                     continue
                 dot_key = str(key_obj)
                 ledger_all_keys.add(dot_key)
-                raw_key_by_dot[dot_key] = raw_key
+                spellings = raw_key_by_dot.setdefault(dot_key, [])
+                if raw_key not in spellings:
+                    spellings.append(raw_key)
                 dot_key_by_raw[raw_key] = dot_key
                 if raw_status == _LEDGER_BACKLOG_STATUS:
                     ledger_backlog_keys.add(dot_key)
@@ -3941,9 +3951,7 @@ def run_reconcile_completions(
             # path; spec promotion, further below, commits ONLY the
             # promoted spec paths.
             if advanced_dot_keys:
-                raw_keys_to_advance = frozenset(
-                    raw_key_by_dot[dot_key] for dot_key in advanced_dot_keys if dot_key in raw_key_by_dot
-                )
+                raw_keys_to_advance = raw_spellings_to_advance(raw_key_by_dot, advanced_dot_keys)
 
                 # Story 5.9's own review-fix pass, mirroring
                 # `_already_promoted_keys`'s own identical "cannot

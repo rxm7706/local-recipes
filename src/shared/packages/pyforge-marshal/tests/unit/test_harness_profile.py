@@ -784,7 +784,9 @@ def test_wire_journal_payload_is_a_fresh_plain_json_safe_dict(tmp_path: Path):
     )
     payload = wire.journal_payload()
     assert json.loads(json.dumps(payload)) == payload
-    assert set(payload) == {"applied", "reason", "store_dir", "aggressiveness"}
+    assert set(payload) == {"applied", "reason", "store_dir", "aggressiveness", "wrapper_binary", "argv_prefix"}
+    assert payload["wrapper_binary"] == "/opt/bin/wrapcli"
+    assert payload["argv_prefix"][0] == "/opt/bin/wrapcli"
     payload["applied"] = "mutated"
     assert wire.journal_payload()["applied"] is True  # a fresh dict every call
 

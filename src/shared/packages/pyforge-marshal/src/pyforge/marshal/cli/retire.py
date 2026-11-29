@@ -421,6 +421,7 @@ def run_retire(
                     slug,
                 )
 
+            worktree_path: str | None = None
             try:
                 worktree_path = vcs.worktree_path_for_branch(git_repo_root, branch)
                 run_concluded = worktree_path is None
@@ -442,6 +443,7 @@ def run_retire(
                 merged_by_patch_id=merged_by_patch_id,
                 run_concluded=run_concluded,
                 recorded_merge_sha=recorded_merge_sha,
+                worktree_path=None if worktree_path is None else str(worktree_path),
             )
             if isinstance(outcome, RetirementProposal):
                 proposals.append(outcome)
@@ -532,8 +534,8 @@ def run_retire(
             "slug": proposal.candidate.slug,
             "branch": proposal.candidate.branch,
             "story_key": proposal.candidate.story_key,
-            "merged_by_patch_id": True,
-            "worktree": None,
+            "merged_by_patch_id": proposal.merged_by_patch_id,
+            "worktree": proposal.worktree_path,
             "recorded_merge_sha": proposal.recorded_merge_sha,
         }
         for proposal in proposals

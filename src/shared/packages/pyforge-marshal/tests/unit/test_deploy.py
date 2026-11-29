@@ -4675,3 +4675,8 @@ def test_an_unreadable_specs_dir_reads_as_no_tracked_specs():
             raise PermissionError(f"cannot list {pattern}")
 
     assert deploy_module._tracked_spec_paths(_UnreadableDir()) == ()
+
+
+def test_two_spellings_of_one_dot_key_both_advance():
+    indexed = {"1.2": ["1.2", "1-2"]}
+    assert deploy_module.raw_spellings_to_advance(indexed, {"1.2"}) == frozenset({"1.2", "1-2"})

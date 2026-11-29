@@ -73,6 +73,8 @@ class RetirementProposal:
 
     candidate: RetirementCandidate
     recorded_merge_sha: str
+    merged_by_patch_id: bool = True
+    worktree_path: str | None = None
 
 
 @dataclass(frozen=True)
@@ -112,6 +114,7 @@ def classify_retirement(
     merged_by_patch_id: bool,
     run_concluded: bool,
     recorded_merge_sha: str | None,
+    worktree_path: str | None = None,
 ) -> RetirementProposal | InsufficientEvidence:
     """The sole classification decision (pure, AD-4): PROPOSED only when all
     three facts are true/non-``None`` together; REFUSED (``Insufficient
@@ -128,4 +131,9 @@ def classify_retirement(
         missing.append("story_done_with_sha")
     if missing:
         return InsufficientEvidence(candidate=candidate, missing=tuple(missing))
-    return RetirementProposal(candidate=candidate, recorded_merge_sha=recorded_merge_sha)
+    return RetirementProposal(
+        candidate=candidate,
+        recorded_merge_sha=recorded_merge_sha,
+        merged_by_patch_id=merged_by_patch_id,
+        worktree_path=worktree_path,
+    )

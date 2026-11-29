@@ -1596,7 +1596,7 @@ _ISO = re.compile(r"(\d{4}-\d{2}-\d{2})")
 # except atlas (whose child AGENTS.md sits under src/shared/packages) carried a phantom
 # `context` gap — the CAP-3 layers checkpoint read `fail` beside "15/15 layers present".
 # The doctor's test_every_stage_glob_is_inside_the_git_date_index pins the invariant.
-_GIT_SCOPES = ("docs/dreams", "docs/governance", "_bmad-output", "presentations",
+_GIT_SCOPES = ("docs/dreams", "archive/docs/dreams", "docs/governance", "_bmad-output", "presentations",
                "src/shared/packages", "AGENTS.md")
 _GIT_FIRST: dict[str, str] = {}
 _GIT_LAST: dict[str, str] = {}
@@ -1976,7 +1976,7 @@ def _stage_globs(slug: str, project: str, primary: bool) -> dict[str, list[str]]
         gdir = f"{GOVERNANCE_DIR}/spec-{slug}"
         empty: list[str] = []
         return {
-            "dream": [f"docs/dreams/{slug}.md"],
+            "dream": [f"docs/dreams/{slug}.md", f"archive/docs/dreams/{slug}.md"],
             "deck": [f"presentations/{slug}/project/*.html"],
             "spec": [f"{gdir}/SPEC.md", f"{gdir}/.memlog.md"],
             "research": empty, "brief": empty, "prd": empty, "ux": empty, "arch": empty,
@@ -1985,7 +1985,7 @@ def _stage_globs(slug: str, project: str, primary: bool) -> dict[str, list[str]]
         }
     pa = f"_bmad-output/projects/{project}/planning-artifacts"
     g: dict[str, list[str]] = {
-        "dream":    [f"docs/dreams/{slug}.md"],
+        "dream":    [f"docs/dreams/{slug}.md", f"archive/docs/dreams/{slug}.md"],
         "deck":     [f"presentations/{slug}/project/*.html"],
         # The memlog joins the spec stage on purpose. `SPEC.md` carries no path date and no
         # `updated:`, so its currency fell through to git last-touched — which the 2026-07-29
@@ -2155,7 +2155,7 @@ def scan_fleet(projects: dict, pitch_cards: list[dict] | None = None) -> dict:
         partial = [st for st, s in sub.items() if s["n"] and s["n"] < s["of"]]
         project_path = (f"{GOVERNANCE_DIR}/spec-{slug}" if project == GOVERNANCE_DIR
                         else f"_bmad-output/projects/{project}")
-        updated = _last_touched([f"docs/dreams/{slug}.md", project_path]
+        updated = _last_touched([f"docs/dreams/{slug}.md", f"archive/docs/dreams/{slug}.md", project_path]
                                 + ([f"presentations/{project}", f"src/shared/packages/{project}"]
                                    if primary else [f"presentations/{slug}"]))
         age = ""

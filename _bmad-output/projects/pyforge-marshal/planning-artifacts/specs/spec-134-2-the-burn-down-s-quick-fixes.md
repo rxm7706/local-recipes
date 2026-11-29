@@ -122,3 +122,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: a fold view must be the same entry object, a quarantine finding is capped, and the supervisor test home is under the system temp dir. The rest stay open.
 - 2026-11-29: abandonment journals retry a colliding run id, the batch-pr warning drops the idempotence reassurance, reconciliation notes are named constants, and the dead verify-refusal assignment in the live branch is gone. The rest stay open.
 - 2026-11-29: kit paths stay outside the manifest never-write globs, and a two-state flag failure names the test shape. The rest stay open.
+- 2026-11-29: archived dreams are dated, a wire journal names its wrapper, a first-seen verify refusal clears once, a retirement proposal carries its evidence, and both spellings of a ledger key advance. The rest stay open.

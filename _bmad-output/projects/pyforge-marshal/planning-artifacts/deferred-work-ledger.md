@@ -1640,7 +1640,8 @@ resolution: 2026-11-29 — fixed: a non-positive pid is refused. Start-time corr
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger.md`
   summary: `cli/deploy.py::run_reconcile_completions` builds `raw_key_by_dot: dict[str, str]` by iterating the tracked ledger's raw `(raw_key, raw_status)` pairs and keying on each raw key's normalized dot-form `StoryKey`. If the ledger ever carries two DIFFERENT raw keys that both normalize to the SAME `StoryKey` (a malformed/duplicate-keyed ledger), the dict collapses to last-write-wins: `render_ledger_advancements` rewrites only one of the two matching lines, while `data["advanced"]`/`data["advanced_count"]` still report the key as fully advanced -- an over-reporting mismatch between what the envelope claims and what the file actually reflects.
   evidence: Surfaced by the Edge Case Hunter adversarial review pass over this story's diff (independent, no shared context with the Blind Hunter reviewer). Confirmed via direct code reading: `raw_key_by_dot[dot_key] = raw_key` inside the single `for raw_key, raw_status in raw_statuses` loop has no duplicate-key detection, and `render_ledger_advancements` is handed only the SET of raw keys to advance (`raw_keys_to_advance`), which cannot distinguish "the one true raw key for this story" from "one of several colliding raw keys" once the dict has already collapsed. Not fixed here: this requires a genuinely malformed/hand-corrupted ledger to trigger (this repo's own generators -- `promote_sprint_status.py`, `bmad-quick-dev`'s `sync-sprint-status.md` -- never produce two raw keys for the same story) and reproducing it needs either a duplicate-key detection pass over `raw_statuses` (reporting a new finding) or a design decision about which of the colliding raw keys is authoritative, out of this story's own bounded patch-pass scope.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: reconcile-completions keeps every raw spelling of a dot key and advances all of them (deferral burn-down, Story 134.2)
   severity: medium
   verified: 2026-10-01 — STANDS — cli/deploy.py:3733-3745 builds `raw_key_by_dot: dict[str, str] = {}` and assigns `raw_key_by_dot[dot_key] = raw_key` inside a single loop with no duplicate-key detection. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-5-9` there) during the pre-shutdown deferred-work audit.
@@ -1650,7 +1651,6 @@ resolution: 2026-11-29 — fixed: a non-positive pid is refused. Start-time corr
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/deploy.py` `raw_key_by_dot[...] = raw_key` still has no duplicate-key detection.
-
 ### DW-5-9-2: `cli/deploy.py::run_promote` reports a story key in `data["promoted"]` even when the `commit_paths` that would make the promotion durable failed, so the envelope claims a durable promotion that exists only as an uncommitted working-tree copy
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger.md`
   summary: In `run_promote`'s promotion loop, `promoted.append(str(spec_candidate.story_key))` runs immediately after a successful `fs.copy_file`, BEFORE the batched `vcs.commit_paths` that actually makes the copy durable. When `commit_paths` raises `VcsCommandError`, the handler appends an `MRS-DEPLOY-003` ERROR finding but never removes the affected keys from `promoted`, so `data["promoted"]`/`data["promoted_count"]` still publish every key in the batch as promoted while only an uncommitted copy exists on disk. This is the same "pre-write eligibility published as post-write outcome" defect class that Story 5.9's own review pass 1 fixed for its `data["advanced"]` field, left unfixed on the sibling `promoted` field in the same envelope shape.
@@ -4876,14 +4876,14 @@ resolution: 2026-11-29 — fixed: a negative advisory-lock timeout is refused. (
   summary: `cli/retire.py`'s `data["proposals"]` report hard-codes `"merged_by_patch_id": True, "worktree": None` as literals rather than deriving them from the actual per-branch facts gathered earlier in the loop -- correct today only because `classify_retirement` never returns a `RetirementProposal` unless both facts were already true, but `RetirementProposal` itself carries neither field, so a future loosening of that gating could silently desync the reported evidence from reality with no test able to catch it (nothing in the report is actually DERIVED from anything at that point).
   evidence: Adversarial review pass on Story 4.10 (Blind Hunter, finding #2). Not a safety issue -- `is_branch_merged`/`worktree_path_for_branch` are still the real, independently-run gates before a candidate ever reaches `RetirementProposal`; this is a reporting-fidelity fragility, not a wrong-deletion risk. Not fixed in this pass: fixing it properly means threading `merged_by_patch_id: bool`/`worktree_path: Path | None` onto `RetirementProposal` itself (a `core/retire.py` shape change) -- a small, low-risk follow-up better done together with any future change that touches `classify_retirement`'s own gating, rather than isolated here.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a retirement proposal carries merged_by_patch_id and worktree_path, and the report reads those fields (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — cli/retire.py:461-462 `data['proposals']` report still hard-codes `'merged_by_patch_id': True, 'worktree': None` as literals rather than deriving them from the per-branch facts gathered earlier in the loop (:362-401). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-10-fleet-wide-branch-retirement.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/retire.py:488-489` still hard-codes `"merged_by_patch_id": True, "worktree": None`.
-
 ### DW-FU-5-1: `adapters/process_posix.py::is_alive`'s bare `os.kill(pid, 0)` check (pre-existing, Story 3.4) has no start-time/command-name cross-check, so `marshal status`'s "dead supervisor always wins" guarantee is only as strong as OS pid-reuse avoiding a same-pid collision between the supervisor's exit and the next `marshal status` invocation.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-5-1-fleet-view.md`
@@ -5974,13 +5974,13 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred e7df26d783c5 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the wire journal payload names the wrapper binary and the argv prefix (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py:331-337 -- `journal_payload()` returns exactly `{"applied", "reason", "store_dir", "aggressiveness"}`; no binary path or argv field. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `core/harness_profile.py::WireWrap.journal_payload` still emits no wrapper binary path or argv (grep empty).
-
 ### DW-FU-28-2-8: The new ignore-rule meta-test hardcodes the store path instead of deriving it from the packaged wrapper's `store_relpath`, so the two can still drift apart.
 
 - source_spec: `planning-artifacts/specs/spec-28-2-wire-compression-at-the-harness-seam.md`
@@ -6566,13 +6566,13 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred e9a12516a4f6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a first-seen MRS-GATE refusal with no prior predicate clears once (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch_re_preflight.py:172-183 (current) -- the `if previous is None:` branch appends RATE_LIMITED with the comment 'First re-preflight after refuse: predicate unchanged, rate-limit', before the `gate.startswith("MRS-GATE-") and verify_rerun_needed(...)` clear-path is ever reached. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `core/dispatch_re_preflight.py:175-186` still returns `RATE_LIMITED` when `previous is None`, before `verify_rerun_needed` can clear a legacy row.
-
 ### DW-FU-28-18-7: Parallel wave status aggregation (`dispatched_any` wins) journals DISPATCHED when primary refuses but a later member dispatches — no REFUSED row or refuse_predicate sidecar, so re-preflight is bypassed.
 
 - source_spec: `planning-artifacts/specs/spec-28-18-re-preflight-when-the-refuse-predicate-can-change.md`
@@ -7885,9 +7885,9 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
   origin: spec-deferred 0ccc0e198035 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: fleet_scan dates archived dreams and looks them up beside docs/dreams (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — scripts/fleet_scan.py:1962 and :1971 build only f'docs/dreams/{slug}.md'; :1723 _GIT_SCOPES names only 'docs/dreams'; :2141 _last_touched uses docs/dreams/{slug}.md; :2686 link likewise; meanwhile :951-958 _dream_files already reads archive/docs/dreams. (2026-09-30 deferral burn-down triage)
-
 ### DW-marshal-75-1-2: `_generate()` in scripts/fleet_scan.py has no caller, and it alone reaches `scan_dreams`, `scan_specs`, `build_archived`, `scan_guild` and `scan_backlog`.
 
 - source_spec: `planning-artifacts/specs/spec-75-1-fleet-scan-reads-archived-dreams-from-the-archive.md`
