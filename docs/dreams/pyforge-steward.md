@@ -8909,3 +8909,19 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   `presentations/`) and the platform portal's deck view; it decomposes as Epic 152. **Constraints:** one PR with
   herald's Epic 67; the duty-count assertions move with the duty; no `pixi add` or `pixi update`. Owner
   `spec-pyforge-steward`.
+- **2026-11-29 (a push that touches the platform runs Platform CI's checks first) — Ruled:** herald's follow-up pull
+  request (#2458) passed a full `pr-preflight`, all 50 lanes, then Platform CI's `checks` job went red on one comment
+  line in `src/platform/tests/` longer than the platform's 88 columns. `pr-preflight` holds no Platform CI lane, though
+  `docs/governance/ci-surfaces.yaml` names `platform-ci-local --test` as that job's local twin, and `lint-types` leaves
+  `src/platform` out; so a green preflight never said Platform CI would pass, and every flag story touches
+  `src/platform/config/flags.json`. Operator rulings of 2026-11-29 ("how to fix this so it doesnt happen again - it
+  looks like a brokem window and gap"; "Own PR, after #2458"): three layers. `lint-types` also runs ruff and ruff format
+  over `src/platform`, read with its own `[tool.ruff]`, so even a touched-scope push catches a lint or format slip in
+  seconds; `pr-preflight` runs a CI job's registered local twin as a lane whenever CI's own rules would run that job
+  for the diff, Platform CI's `--test` twin first; and a meta-test reds a pull-request CI job the registry gives a
+  local twin that no preflight lane covers and the not-covered list does not name. **For steward:** this entry binds
+  `spec-pyforge-steward` CAP-153 (amended: `src/platform` joins the ruff legs; its mypy, system checks and policy
+  suite stay with Platform CI and its twin) and CAP-159 (amended: a lane the registry names as a CI job's local twin
+  fires when that job fires; the twin-coverage meta-test); it decomposes as Epic 153. **Constraints:** no `pixi add`
+  or `pixi update`; the not-covered list does not grow; Platform CI's workflow and its jobs are unchanged. Owner
+  `spec-pyforge-steward`.
