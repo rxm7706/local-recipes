@@ -5787,7 +5787,7 @@
    "src/shared/packages/pyforge-core/tests/meta/test_preserve_refs_sole_grammar.py": "c7e7d1d64e6629952e45740be3af6c8ed0c25511",
    "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py": "1d35fb9839624785ede882d440f5d9c542e1cc6a",
    "src/shared/packages/pyforge-core/tests/meta/test_public_contract.py": "180c1d15265a59702f6f8e1b9850e8f07a069d6b",
-   "src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py": "9e9fd2d4fcd3884ba499a1f97527f3c82a400d6e",
+   "src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py": "9537171b1e8274c8be78aba3b2246c468375983e",
    "src/shared/packages/pyforge-core/tests/meta/test_verdict_lattice_sole_ownership.py": "e502288446e323fc476eea579168f8ba438473e5",
    "src/shared/packages/pyforge-core/tests/unit/test_atomic_write.py": "92c9a92a30518db738a5b1ef1a16216466cf888b",
    "src/shared/packages/pyforge-core/tests/unit/test_cli_output.py": "0b8325e491231c0f1050558f38cb64f26e35e4d8",
@@ -5871,7 +5871,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "76610d8cb3dfafc0232fc940e62c3b740d065a8e"
+  "memlog": "311e4d7ae1c114a862f4d65eb86eddbe1abbab41"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
