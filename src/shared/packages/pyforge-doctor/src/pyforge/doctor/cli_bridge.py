@@ -104,7 +104,10 @@ def run_git(
     """
     env = dict(os.environ)
     env["NO_COLOR"] = "1"
-    argv = ["git", "--no-pager", *args]
+    # The judged tree supplies data, never code (Charter §5): a repository can name a hook in
+    # `core.fsmonitor` that git runs on `ls-files`, `check-ignore` and `status`, so every call
+    # turns that hook (and the untracked cache it feeds) off.
+    argv = ["git", "--no-pager", "-c", "core.fsmonitor=false", "-c", "core.untrackedCache=false", *args]
 
     try:
         result = subprocess.run(

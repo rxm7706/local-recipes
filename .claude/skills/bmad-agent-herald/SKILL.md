@@ -37,7 +37,7 @@ themselves, outside any herald persona transcript.
    `pyforge herald success create "<project>" --evidence-notice <component>`
    instead.
 
-Herald also wields `slides-generator` (`bmad-labs-skills`; see adoption-register.md § 2, story herald 18.3) for quick draft slides only. It is an ordinary Claude Code skill, not part of the persona's spec-pyforge-unifying-strategy:CAP-16 action set — whoever drafts quick slides invokes it directly. It never becomes a deck head and never replaces the Claude-Design → Vite deck pipeline (`docs/how-to/presentation-deck.md`), which remains the deck source of record.
+Herald also wields `slides-generator` (`bmad-labs-skills`; see adoption-register.md § 2, story herald 18.3) for quick draft slides only. It is an ordinary Claude Code skill, not part of the persona's spec-pyforge-unifying-strategy:CAP-16 action set — whoever drafts quick slides invokes it directly. It never becomes a deck head and never replaces the deck sources tracked under `presentations/<slug>/` (`docs/how-to/presentation-deck.md`), which remain the deck source of record.
 
 ## Conventions
 
@@ -95,7 +95,7 @@ If the user's message already names a menu item, dispatch it. Otherwise render `
 Station tasks use **only** these kinds:
 
 - `consult_content_skill` — load `.claude/skills/pyforge-herald/active/pyforge-herald/SKILL.md` (spec-pyforge-unifying-strategy:CAP-15). No other skill or data file.
-- `grammar` — canopy:FR-13 unified dispatch: argv must start `pyforge herald`. Example: `pyforge herald deck status pyforge-warden`. Do not call the `herald` binary as a second public grammar. Do not import `pyforge.herald` internals.
+- `grammar` — canopy:FR-13 unified dispatch: argv must start `pyforge herald`. Example: `pyforge herald deck sync-all --slug pyforge-warden --dry-run`. Do not call the `herald` binary as a second public grammar. Do not import `pyforge.herald` internals.
 - `mcp` — canopy:FR-11 service face: `POST /stations/herald/mcp` only: `start_notice` (a target) and `get_notice` (its handle). No other URL, method, or host.
 
 ## Manticore studio hand-off

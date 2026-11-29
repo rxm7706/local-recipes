@@ -465,7 +465,9 @@ def _portal_tools(path: Path) -> list[str]:
 def test_herald_section_chips_equal_the_deck_parser_verbs() -> None:
     chips = [b["chips"] for b in _herald(_dossier())["blocks"] if b.get("type") == "chips"]
     verbs = _deck_verbs()
-    assert len(verbs) >= 12  # noqa: PLR2004 -- the parser held 12 deck verbs when Story 51.2 wrote the section
+    # The parser held 12 deck verbs when Story 51.2 wrote the section and 7 once Story 67.3 retired the five Claude
+    # Design verbs; the floor only keeps an empty parser from passing vacuously.
+    assert len(verbs) >= 7  # noqa: PLR2004
     assert chips == [verbs]
 
 

@@ -1,0 +1,65 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nocturne</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  /* the composition: a 480-wide box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:288px; }
+  .brand { fill:var(--color-accent); }
+  .section { fill:var(--color-section); }
+  .tint { fill:var(--color-accent-400); }
+  .deep { fill:var(--color-accent-700); }
+  .slate { fill:var(--color-neutral-800); }
+  .tile { rx:var(--radius-md); }
+  .rule { stroke:url(#fade); stroke-width:1; }
+  .fade-end { stop-color:var(--color-divider); stop-opacity:0; }
+  .fade-mid { stop-color:var(--color-divider); }
+  /* name and tagline in flow, pinned by the block's bottom edge */
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:88px; line-height:.92; letter-spacing:-.03em; color:var(--color-text); }
+  .tag { margin:var(--space-2) 0 0 var(--space-1); font-size:14px; line-height:20px; color:var(--color-neutral-500); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="480 0 480 288" width="480" height="288">
+<!--
+  blocks      color-accent 134.4×235.2 bled off the top (the brand, largest) · color-section 156.8×168 (the deck-divider indigo) · color-accent-400 bleeding off the right edge, 112 tall (the tint) · color-accent-700 78.4×33.6 and color-neutral-800 89.6×67.2 as satellites — ≈30% of 960×288
+  arrangement one tall accent slab with the indigo block and two satellites stepping right, every bottom on one line (y 224 = space-8 × 10) and space-6 gutters between blocks
+  pattern     four hairline rules in color-divider that fade to transparent over 48px at each end, at a 67.2 pitch (space-8 × 3), crossing the blocks — from the system's own rule: "Rules fade to transparent at their ends — over 48px a side"
+  scales      sides in space-2 (5.6) multiples; gutters space-6 (16.8); corners radius-md (8); rule pitch space-8 × 3
+-->
+<defs>
+<linearGradient id="fade" gradientUnits="userSpaceOnUse" x1="481.6" y1="0" x2="960" y2="0">
+<stop offset="0" class="fade-end"/>
+<stop offset="0.1003" class="fade-mid"/>
+<stop offset="0.8997" class="fade-mid"/>
+<stop offset="1" class="fade-end"/>
+</linearGradient>
+</defs>
+<rect class="brand tile" x="481.6" y="-11.2" width="134.4" height="235.2" rx="8"/>
+<rect class="section tile" x="632.8" y="56" width="156.8" height="168" rx="8"/>
+<rect class="tint tile" x="806.4" y="112" width="170" height="112" rx="8"/>
+<rect class="deep tile" x="632.8" y="11.2" width="78.4" height="33.6" rx="8"/>
+<rect class="slate tile" x="806.4" y="33.6" width="89.6" height="67.2" rx="8"/>
+<line class="rule" x1="481.6" y1="224" x2="960" y2="224"/>
+<line class="rule" x1="481.6" y1="156.8" x2="960" y2="156.8"/>
+<line class="rule" x1="481.6" y1="89.6" x2="960" y2="89.6"/>
+<line class="rule" x1="481.6" y1="22.4" x2="960" y2="22.4"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Nocturne</h1>
+<p class="tag">A quiet, compact dark interface.</p>
+</div>
+</div>
+</body>
+</html>

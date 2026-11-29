@@ -1,27 +1,35 @@
 # Narration script — PyForge Doctor - Infographic Deck
 
-> Extracted from `PyForge Doctor - Infographic Deck.dc.html` speaker notes (regenerable — do not hand-edit; edit the deck's `data-speaker-notes` in Design and re-extract). 6 scenes.
+> The scenes of `PyForge Doctor - Infographic Deck.dc.html`, the poster's acts re-laid as slides, one scene per act; rewritten with the deck.
 
 ## Scene 01 — Cover
 
-Doctor: pre-flight before the run, pulse after the ship, prescriptions always.
+PyForge Doctor — check the vitals, diagnose the fault, keep the ecosystem alive. A pre-flight before the run, a pulse after the ship, ranked prescriptions always, and the standing verdict on every other station's artifacts. Operability, not policy; advisory, never a second PR gate; never a false green.
 
-## Scene 02 — The problem
+## Scene 02 — Act I — Instruments everywhere, one physician
 
-A fault in triage costs seconds; in production it costs an outage.
+The health signal already exists across Warden's engine self-check, cf_atlas's staleness, advisory, abandonment and adoption signals, the tracked ledgers, the Specs and git. Doctor is the chart over all of them: one closed Source tag per instrument, one tri-state status, one Finding shape, and one report out of a facade whose own code is coordination, ranking and judgement.
 
-## Scene 03 — The patient chart
+## Scene 03 — Act II — The cast
 
-Five vitals, each with a live instrument.
+The Guild's stations, each a lifecycle stage with its own verdict: the hand that builds is never the gate that judges. Doctor's source registry is its team on the floor — every row owned by Doctor, each barred from importing the station whose artifact it judges, the Marshal's row first.
 
-## Scene 04 — Triage order — prescriptions ranked
+## Scene 04 — Act III — Running the line
 
-KEV first, then EPSS criticals, then EOL, then routine.
+One finding travels gather, normalize, verdict, partition, rank, root cause, grade, report and persist — each a module with one invariant. The further a finding travels, the less Doctor decides: it observes, warns and fails an operability run, then hands the merge, the sequencing and the fix to others.
 
-## Scene 05 — Consolidation, not invention
+## Scene 05 — Act IV — The product
 
-One chart over existing instruments.
+The doctor CLI — its own help lists check, monitor, diagnose, backlog-intake and flags — plus the sources dispatcher, all behind one schema-validated DoctorReport and a closed exit domain of zero, two and one-thirty. A lean stack: jsonschema, pyforge-core, mcp, PyYAML, and Warden through the optional gate extra: a lazy library call, Doctor's only import of another station. No station imports Doctor.
 
-## Scene 06 — The close
+## Scene 06 — Act V — Who it serves, where it runs
 
-Check the vitals. Diagnose the fault. Keep the ecosystem alive.
+One pulse and one ranked worklist for the operator; a pre-flight and standing verdicts for Marshal; KEV-first triage for the security lead; actionable findings for Steward; a fleet-health surface and a portal pulse for the executive reader. No network path of its own, one bounded subprocess module, and every seam held by a meta-test.
+
+## Scene 07 — Act VI — The road ahead
+
+Now: the verbs, the conformance verdicts, the requirement arrows, frozen paths, ledger rows and writer lock, the CI and Pages watch, and one written contract. Next: documentation currency and the deck-currency source reading shipped, and the Spec's open questions. Later, named and not built: a graph resolver, waiver authoring, any actuator beyond the flag kill switch.
+
+## Scene 08 — The creed
+
+Check the vitals. Diagnose the fault. Keep the ecosystem alive. The physician holds the verdict; the hands that build hold the fix.

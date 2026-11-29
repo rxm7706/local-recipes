@@ -11,7 +11,6 @@ sources:
   - src/shared/packages/django-warden/src/django_warden_fabric/models.py
   - src/shared/packages/django-pyforge/src/django_pyforge/models.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/db.py
-  - src/shared/packages/pyforge-herald/src/pyforge/herald/state.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/journal.py
   - src/shared/packages/pyforge-mason/src/pyforge/mason/boot.py
   - src/shared/packages/pyforge-scribe/src/pyforge/scribe/graph_store_plugins.py
@@ -39,7 +38,6 @@ Two words used below. A **record** holds something entered or observed once; los
 | Doctor | Nothing of its own | — | `monitor --surface PATH` writes a summary to the path you name, and `flags kill-switch` rewrites the flag tree file, which git tracks. |
 | Herald | `.herald/herald.db` (SQLite): progress, success claims, the notice index | Record, local to the operator, ignored by git | Back up the file. |
 | Herald | Notice bodies under `notices/` | Record | Back up with the repository. |
-| Herald | `.herald/bridge-state.json`: each deck's Design project and what was last pulled | Record | Back up; a deck's `README.md` "Design project" section can seed it again. |
 | Herald | `.herald/deck-qa/<slug>/` | Derived | `herald deck qa`. |
 | Herald | Published decks in the object store | Record | The store's own backup. |
 | Marshal | Loop homes under `~/.bmad-loops/<slug>`: a worktree and the rendered policy | Working copy | Recreated by `marshal init`; anything not yet landed is a record. |

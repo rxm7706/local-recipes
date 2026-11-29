@@ -338,3 +338,23 @@ main.pf-mounted {
     white-space: normal;
   }
 }
+
+/* Story 67.8 (CAP-65): the roadmap deck -- each part of the roadmap one slide, a screen tall, that scrolling snaps to. */
+.sl-markdown-content .roadmap-slide {
+  min-height: 70vh;
+  padding-block: 1.5rem;
+  border-top: 1px solid var(--sl-color-hairline);
+  scroll-snap-align: start;
+}
+.sl-markdown-content .roadmap-bars {
+  list-style: none;
+  padding-left: 0;
+}
+.sl-markdown-content .roadmap-bar-label {
+  display: inline-block;
+  min-width: 7rem;
+}
+.sl-markdown-content .roadmap-bars progress {
+  width: min(24rem, 50%);
+  vertical-align: middle;
+}

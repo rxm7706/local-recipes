@@ -1574,6 +1574,13 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "the chain, one-chain and status-body gatherers read every dream, spec, ledger and recipe under the root",
     ),
     "PLANNING": (_PLAN, "the gatherer reads the planning artifacts of every project under the root"),
+    "LIVE_PROOF_CATALOGUE": (
+        (*_PLAN, "Containerfile", ".dockerignore"),
+        "doctor Story 74.2 (spec-pyforge-doctor CAP-77): the catalogue guard reads doctor's live-proof catalogue and "
+        "matches every row's surface glob against `git ls-files` at the root, so each tracked path a glob names is a "
+        "read; the container row names the root Containerfile and .dockerignore (its other globs sit under scripts/ "
+        "and src/, which the job's own reads fire)",
+    ),
     "PRESENTATIONS": (
         ("presentations/**",),
         "the deck helpers read presentations/ (exports, Marp sources, the Modernist design system)",
@@ -1581,6 +1588,22 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
     "DOCS_SITE": (
         ("docs-site/**",),
         "the docs-site checks list and read its tree from the root (herald Story 43.7 retired docsite/)",
+    ),
+    "DECK_CURRENCY": (
+        (
+            "scripts/deck_currency.py",
+            "presentations/**",
+            "docs/**",
+            "docs-site/README.md",
+            "_bmad-output/projects/*/planning-artifacts/specs/*/SPEC.md",
+            "_bmad-output/projects/*/planning-artifacts/specs/*/contract.md",
+            "_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml",
+            "src/shared/packages/pyforge-*/pyproject.toml",
+            ".gitignore",
+        ),
+        "herald Stories 67.4 and 67.7 (spec-pyforge-herald:CAP-65, CAP-66): the currency check judges every deck and "
+        "herald docs page from the root it is handed -- the roster, each station's contract, console entry, Spec "
+        "markers and ledger, and git's tracked and ignored paths",
     ),
     "MARSHAL_CODE_LINKAGE": (
         (*_PLAN, "docs/dreams/**", "src/shared/packages/pyforge-marshal/**"),
@@ -1701,7 +1724,9 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_factory.py": _H["DOCTOR_FACTORY"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_general_docs_consistency.py": _H["DOCS_ALL"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_hygiene.py": _H["DOCTOR_PLANNING_AND_DOCS"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py": _H["PLANNING"],
+        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py": _H[
+            "LIVE_PROOF_CATALOGUE"
+        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py": _H["DOCTOR_CHAIN"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py": _H[
             "DOCTOR_CHAIN"
@@ -1734,6 +1759,8 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-herald/tests/meta/test_pptx_native_live_decks.py": _H["PRESENTATIONS"],
         "src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-herald/tests/meta/test_twins_zero_origin.py": _H["PRESENTATIONS"],
+        "src/shared/packages/pyforge-herald/tests/unit/test_deck_currency_live.py": _H["DECK_CURRENCY"],
+        "src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py": _H["DECK_CURRENCY"],
         "src/shared/packages/pyforge-herald/tests/unit/test_pptx_native.py": _H["PRESENTATIONS"],
     },
     "marshal_live": {

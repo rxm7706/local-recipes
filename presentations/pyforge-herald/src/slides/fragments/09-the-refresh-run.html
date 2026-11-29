@@ -1,0 +1,21 @@
+<div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Idempotent on hashed inputs</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The refresh run</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Facts</div><p style="font-size:25px; line-height:1.4; margin:0;">Every shown count, version, status and date re-derived from tracked ledgers; every marked literal rewritten.</p></div>
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Derive</div><p style="font-size:25px; line-height:1.4; margin:0;">The Infographic Deck from the poster; the Marp HTML and both PowerPoints from their sources — only where a hash moved.</p></div>
+          <div style="padding:26px 0;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Report</div><p style="font-size:25px; line-height:1.4; margin:0;">One line per deck — derived, exported, overrode, or unchanged — and a line per published artifact.</p></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+          <div style="color:rgba(243,242,242,.5);"># every deck, or one</div>
+          <div>herald deck sync-all</div>
+          <div>herald deck sync-all --slug &lt;slug&gt;</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># the report, writing nothing</div>
+          <div>herald deck sync-all --dry-run</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># then look at the built deck</div>
+          <div>herald deck qa &lt;slug&gt;</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>09 / 18</span></div>
+    </div>

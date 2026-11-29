@@ -2,7 +2,7 @@
 marp: true
 paginate: true
 size: 16:9
-title: PyForge Unifying Strategy — executive summary
+title: Foundry Platform — executive summary
 style: |
   section { background:#f3f2f2; color:#201e1d; font-family:'Archivo',Arial,Helvetica,sans-serif; font-size:26px; }
   h1 { letter-spacing:-0.03em; color:#201e1d; }
@@ -21,45 +21,43 @@ style: |
 
 <!-- _class: lead -->
 
-EXECUTIVE SUMMARY · PYFORGE UNIFYING STRATEGY · STEWARD CHAIN · EVERGREEN
+EXECUTIVE SUMMARY · FOUNDRY PLATFORM · STEWARD'S CHAIN · `spec-pyforge-unifying-strategy`
 
-# Eight stations. One canopy. One estate.
+# Every station. One host. One estate.
 
-PyForge's eight capability stations each shipped as an excellent CLI — and stopped there. The Canopy (`src/platform/`) mounts them under **one chrome, one OIDC session, one command grammar, one event backbone and one query plane**, on exactly PostgreSQL + Redis + Kubernetes.
+PyForge's stations are each an excellent command-line tool. Foundry Platform (`src/platform/`) mounts them — **one interface, one OIDC session, one command grammar, one event backbone and one query plane** — on one web process over PostgreSQL, Redis and Kubernetes.
 
 ---
 
 ## The problem, and the shape of the answer
 
-**Before:** eight terminals, eight mental models; one of eight portals mounted; one of eight service faces; zero station-to-station signals; and an app database role that could alter its own schema.
+**The problem:** a station alone has its own verbs, its own output and its own way of being asked; nothing shares a sign-in, and no station can tell another that something happened.
 
-**The answer:** a hub-and-spoke **modular monolith** — one ASGI host carrying the Wagtail front door (Lane 1), eight HTMX portals under `/stations/<name>/` (Lane 2), Vizro boards with row isolation (Lane 3), eight MCP faces for agents, and the `pyforge <station> <noun> <verb>` dispatch grammar. Heavy work rides Celery. The host **never imports `pyforge.*`**; station binaries stay first-class.
+**The answer:** a hub-and-spoke host carrying the Wagtail front door (Lane 1), a portal per station under `/stations/<name>/` (Lane 2), role-isolated boards (Lane 3), an MCP face per station for agents, and the `pyforge <station> <noun> <verb>` grammar. Heavy work rides Celery. The host reaches station code through `pyforge.core.station_port` and **never imports `pyforge.*`** but for one dated carve-out, allow-listed file by file (`src/platform/ingest/github_projects/` imports `pyforge.steward.keys` and `.sync`); each station's own command stays first-class.
 
-**The mandate:** air-gapped and regulated — schema change auditable by **database privilege**, identity revocable at the IdP, failure contained by tested invariants.
+**The mandate:** offline and regulated — schema change auditable by **database privilege**, identity revocable at the IdP, failure contained by tested invariants, broker links authenticated as well as encrypted.
 
 ---
 
-## Proven live — CRC, dated
+## What an auditor can check
 
 | Check | Result |
 | --- | --- |
-| `GET /` (Lane 1) | **200** — "published from PostgreSQL." (2026-08-26) |
-| `GET /cms/` unauthenticated | **302** to the IdP — never a local login form |
-| `/ht/` on the deployed chart | **200** (story 12-7, 2026-08-25) |
-| `CREATE` on `public` as `platform_app` | **refused** — the app role is provably DML-only |
-| Five-tier matrix (CLI·portal·service·skill·persona) | **40/40** (2026-08-26) |
-
-Four dated days: dreamt 08-23 → grounded 08-24 (the audit found the host already built; scope rescoped to the residual) → drained 08-24/25 (Epics 18–32 + eight peer hook stories) → deployed 08-25 → closed out **and reopened** 08-26.
+| `CREATE` as the application account | **refused** — the account reads and writes rows only |
+| a portal call to a station | carries a **signed, audience-bound** statement through one client |
+| a role revoked at the identity provider | **gone** on the next request |
+| a deployed broker with an untrusted certificate | **refused** at start-up |
+| run state after the workstation exits | **survives** — proven on a deployed, egress-blocked cluster |
 
 ---
 
-## What's next — and what it cost
+## What comes next
 
-- **CAP-19, the query plane** — one DuckDB HTAP engine: live read-only attach, a Kedro-written Parquet cache on a named pipeline, `vss` vectors. Five private stores rebuilt onto it; agents never touch the OLTP DSN. First slice **shipped 2026-08-26**; the Dream is **evergreen**.
-- **The committed price:** six conda-forge builds — 4 OpenFeature feedstocks, a `cachebox` 5.x build, `liquibase` 5.0.4+ (JDBC vendored). The air-gap gate is a gate, not a warning.
-- **Held lines:** no ninth station · no `services/` farm · no fourth backing kind · one PR-gate verdict (Warden; scanners as plugins) · no CLI absorbed.
+- **Next:** a full OIDC session across the portals on a deployed cluster · the cache-eviction proof · agents following each station's skill end to end · the worker image that runs station commands in a cluster.
+- **Later:** `python-foundry` regenerates each station from its Dream and memlog; this repository stays the control plane and is **never archived**.
+- **Held lines:** no ninth station · no farm of services · no fourth infrastructure kind · one merge verdict (Warden; scanners as plugins) · no station command absorbed.
 
-**19** capabilities · **4** dated days · **40/40** tiers · **6** builds · **3** backing kinds · **0** re-authentications.
+<span data-fact="guild_stations">8</span> stations in every form · <span data-fact="spec_capabilities">21</span> capabilities · Spec <span data-fact="spec_status">ready</span> · steward stories <span data-fact="steward_stories_done_total">553/571</span> done.
 
 <!-- herald-ledger-band -->
 
@@ -67,4 +65,4 @@ Four dated days: dreamt 08-23 → grounded 08-24 (the audit found the host alrea
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

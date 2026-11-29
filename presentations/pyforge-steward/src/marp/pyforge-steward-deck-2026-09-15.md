@@ -23,15 +23,15 @@ style: |
 
 <!-- 01 · Cover -->
 
-STEWARD · The Provisioner · pyforge crew chapter · Dream: `docs/dreams/pyforge-steward.md`
+STEWARD · The Provisioner · PyForge Guild · Dream: `docs/dreams/pyforge-steward.md`
 
 # provision the line.<br>keep the lights on.
 
-Steward runs **the estate the factory stands on** — Mason ships artifacts and stops at the registry, Doctor observes and prescribes, **Steward deploys, provisions, and operates**. Adopted 2026-07-23, when the ownership audit found Deployment & Operations orphaned between stations.
+Steward runs **the estate the factory stands on** — Mason ships artifacts and stops at the registry, Doctor observes and prescribes, **Steward provisions, deploys and operates**. It owns Deployment & Operations, the lifecycle stage where Privilege Drift lives.
 
-| Role | Motto | Owns | Rides on |
+| Role | Motto | Owns | Answers |
 | --- | --- | --- | --- |
-| The estate | "Provision the line. Hold the keys. Keep the lights on." | deploys · keys · budgets | incident response |
+| The estate | "Provision the line. Hold the keys. Keep the lights on." | the estate · keys · Pages | Privilege Drift |
 
 ---
 
@@ -41,7 +41,7 @@ Steward runs **the estate the factory stands on** — Mason ships artifacts and 
 
 # The Provisioner
 
-The Implementation view names **Deployment & Operations** a first-class SDLC stage — in the crew it fell between two chairs, until the Steward sat down.
+The Implementation view names **Deployment & Operations** a first-class lifecycle stage — Steward is the station that runs it.
 
 ---
 
@@ -49,13 +49,13 @@ The Implementation view names **Deployment & Operations** a first-class SDLC sta
 
 **No privilege outlives its deployment.**
 
-The live case on the desk: the JFROG API key that attaches to every outbound request regardless of host — Doctor finds it, **Steward remediates it** and owns the key lifecycle from then on.
+The case the Spec names: a registry API key attached to every outbound request regardless of host. A Doctor finding, **a Steward fix**, and a named regression test that keeps it closed.
 
 ---
 
 ## Budgets are governance
 
-The Taxonomy view's resource governance, made real: **machine-readable ceilings** — lock infrastructure at $1,500/month — enforced with alerts, **not hoped about in a wiki**.
+A **machine-readable ceiling** — `steward budget set --cap 1500usd/month` in the contract's example — validated before it is written. `budget check` answers not-configured until a metered spend source exists: **"no data" is never a pass.**
 
 ---
 
@@ -65,27 +65,27 @@ The Taxonomy view's resource governance, made real: **machine-readable ceilings*
 
 # The duties
 
-Four duties, and the CLI they will grow.
+One CLI, one result shape, one exit-code owner.
 
 ---
 
-## The four duties
+## The duties and the CLI
 
-| Duty | What it means |
+| Group | Duties |
 | --- | --- |
-| **Provision** | runners + environments ready before Doctor's pre-flight ever runs |
-| **Deploy** | services, not just artifacts — hardened, on the platform |
-| **Hold the keys** | audit, rotate, revoke; credential lifecycle owned |
-| **Enforce ceilings** | budgets as machine-readable governance |
+| **Provision** | provision · estate · init · setup · initrepo · validate-fast · shell-init · session · workspace |
+| **Deploy** | pages · deploy (perimeter, static, nic) · catalog |
+| **Hold the keys** | keys · restore · revoke · guards |
+| **Measure** | budget · ci · preflight · ledger-query · track · measure · sync · load · passport · glass · quarantine |
+| **Keep current** | upgrade · suite · cutover |
 
 ```
-steward provision --runners ci --envs pixi
-steward deploy --service console --target pages
-steward keys rotate --scope jfrog
-steward budget enforce --ceiling 1500usd/mo
+steward init --profile desktop
+steward provision --env pyforge-guild
+steward keys rotate --scope S --new-identity P
+steward budget set --cap 1500usd/month
+steward pages deploy --dry-run
 ```
-
-Incident response rides on all four.
 
 ---
 
@@ -93,25 +93,23 @@ Incident response rides on all four.
 
 ## Act III
 
-# Already steward-shaped
+# Run by verbs
 
-The duties are already being done — **by hand, without a name.**
+Every estate chore is **a named duty that returns evidence.**
 
 ---
 
-## The estate today
+## The estate, run by verbs
 
-**The operator console is Lane 1 `/console/`** — Guildhall `dashboard-gen` is retired. Kedro-Viz still deploys via `steward deploy dashboard`.
-**The pixi environment estate** — with its `environment.yaml` sync discipline.
-**The air-gap routing machinery** — truststore + JFrog chains, awaiting an operator.
-
-All Steward duties, done manually. The chair now has an owner.
+**`steward pages`** — the Pages site through one workflow, deployed only when the built tree changed.
+**`provision` · `estate`** — any pixi environment by name; the pins moved on one policy with a cadence gate.
+**Routing** — every duty inherits one resolver in `_http.py`; air-gap parity is a failing check on the platform.
 
 ---
 
 ## Deploy services, not artifacts
 
-The differentiator versus Mason: **Mason's job ends when the artifact reaches the registry. Steward's job starts there** — the service on the platform, hardened, budgeted, keyed, observed, and answered-for when it breaks.
+The differentiator versus Mason: **Mason's job ends when the artifact reaches the registry. Steward's starts there** — the Pages site, the platform on its chart with an OpenShift overlay, NKP on kind next: hardened, budgeted, keyed, observed and answered-for when it breaks.
 
 ---
 
@@ -123,7 +121,7 @@ The differentiator versus Mason: **Mason's job ends when the artifact reaches th
 
 Provision the line. Hold the keys. Keep the lights on.
 
-Steward · pyforge crew · Dream to Code
+Steward · PyForge Guild · Dream to Code
 
 <!-- herald-ledger-band -->
 
@@ -131,4 +129,4 @@ Steward · pyforge crew · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

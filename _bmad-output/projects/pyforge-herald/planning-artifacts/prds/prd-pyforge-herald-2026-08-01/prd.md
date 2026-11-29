@@ -4,7 +4,7 @@ title: Herald's Pitch Deck Family Expansion — PRD
 slug: herald-pitch
 status: final
 created: 2026-08-01
-updated: "2026-11-26"   # AMENDED 2026-11-26 (the dossier states the present): chain-currency cascade (spec -> PRD) for CAP-64 (minted) and CAP-46 (amended: the `stories_open` key); FR-12.6 added, FR-12.5 amended. Prior 2026-11-22: AMENDED 2026-11-22 (the Pages site reads as one product): chain-currency cascade (spec -> PRD) for CAP-63 (minted); Feature Group 15 registered, FR-15.1 and FR-15.2 added. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): chain-currency cascade (spec -> PRD) after spec-pyforge-herald's last re-derive of the change (Constraints, Non-goals and Assumptions back; CAP-46 and CAP-62 shipped 2026-11-11); FR-14.1 <- CAP-62 and FR-12.5 <- CAP-61, CAP-46 verified as the mint wrote them; no FR text moves. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (spec -> PRD) after spec-pyforge-herald minted CAP-62 and amended CAP-46; Feature Group 14 opened, FR-14.1 <- CAP-62 registered (Group 13 left unused); FR-12.5 amended in place, arrow <- CAP-61, CAP-46. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): chain-currency cascade (spec -> PRD) after spec-pyforge-herald re-derived CAP-47 and CAP-58..CAP-61 from the EGM audit (research/egm-audit-2026-11-01.md: 30 findings, 22 accepted); FR-8.6, FR-11.1, FR-12.1, FR-12.4 and FR-12.5 amended in place in the re-derive, no FR added, removed or renumbered, no arrow moved. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 47.1): chain-currency cascade (spec -> PRD) after the Spec's capability text was restored from the pre-fold source (titles, intents, successes; no CAP added or moved); no FR, NFR or arrow changes. See § Currency reconciliation — 2026-10-26 (Story 47.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 46.1): eleven FR arrows the 2026-09-17 fold mapped by section are re-pointed at the capabilities that realize them (FR-1.1..FR-1.3 and FR-2.3 to CAP-11..CAP-13, FR-2.1 adds them beside CAP-3, FR-6.1..FR-6.3 to CAP-12 and CAP-13, and, on the independent review, FR-3.2, FR-4.2, FR-4.5 and FR-6.2 gain the live-backend CAP-38 or CAP-39); no FR text, number or NFR moves. See § Currency reconciliation — 2026-10-25 (Story 46.1). Prior "2026-10-14"   # RE-STAMPED 2026-10-14 (later): chain-currency cascade (spec -> PRD) for CAP-60 and CAP-61 (Epics 42-43; Epic 41 a fix): Feature Group 12 opened, FR-12.1..FR-12.5 registered (the Pages site, redesigned). See § Currency reconciliation — 2026-10-14 (later). Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD) for CAP-59 (Epic 39): Feature Group 11 opened, FR-11.1 registered (the dossier's CI surfaces tile, read from steward's `ci status --json` through a committed snapshot). See § Currency reconciliation — 2026-10-14. Prior: RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD) for CAP-58 (Epic 40): FR-8.6 added to Feature Group 8 (the documentation site). See § Currency reconciliation — 2026-10-12. Prior: RE-STAMPED 2026-10-11: code->prd currency after herald Stories 19.2 (PR #2123) and 36.1 (PR #2128) landed and Story 37.1 was minted (PR #2126); no FR, CAP or AD added, amended or removed. Prior: RE-STAMPED 2026-10-10: Story 19.2 re-scoped to the local host by the operator ruling of 2026-10-10 (spec-pyforge-herald memlog decision); the 2026-09-14 "no perimeter to host a persistent listener on" premise is superseded; FR-7.1..FR-7.4 source-capability arrows corrected in place (they were shifted against the 2026-09-17 remint); one residual recorded (FR-7.1 CI-notifies half stays open on a loopback host). No FR added, renumbered or removed. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-08: chain-currency behind-code (code -> PRD) for Story 32.1 as built (CAP-57, FR-10.6, flag pyforge.herald.deck_export_native) on dispatch/pyforge-herald/32.1; FR-10.6 corrected in place (the pptxgenjs-plus pin is 4.2.1.* channel-pinned to SelfExplainML; the flag gate; no slide is rendered as an image); no FR registered; one FR-10.6 divergence recorded (multi-line speaker notes and paragraph text are not carried). See § Currency reconciliation — 2026-10-08. Earlier: RE-STAMPED 2026-10-07: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-03..07 entries (Stories 35.1-35.2 records, the marshal 86.8 co-governor edit, Story 27.1 and its surface decision, Story 28.1 / CAP-53); no FR registered; one FR-8.1 divergence recorded. See § Currency reconciliation — 2026-10-07. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): chain-currency cascade (spec -> PRD) for the Phase 4+5 deferral rulings (Epic 35, a fix story); no FR registered. Earlier: RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD) for CAP-54..CAP-57 (Epics 29-32): Feature Group 10, FR-10.1..FR-10.6 registered. See § Currency reconciliation — 2026-09-28 (night). Prior 2026-09-28
+updated: "2026-11-28"   # AMENDED 2026-11-28 (later; the Epic 67 review): FR-9.2 restated in place, its writers are deck-export and the pptx-fill exporter and it cites CAP-36 alone (CAP-50 retired with the Design bridge); no FR added or removed. Earlier   # AMENDED 2026-11-28 (herald's outputs state the present and stay current): chain-currency cascade (spec -> PRD) for CAP-65 and CAP-66 (minted), sixteen capabilities amended and nine retired with the Design bridge; Feature Group 16 registered, FR-16.1..FR-16.6 added; no FR cited a retired capability, and the pre-fold Design-bridge sections are recorded as superseded. Prior 2026-11-26: AMENDED 2026-11-26 (the dossier states the present): chain-currency cascade (spec -> PRD) for CAP-64 (minted) and CAP-46 (amended: the `stories_open` key); FR-12.6 added, FR-12.5 amended. Prior 2026-11-22: AMENDED 2026-11-22 (the Pages site reads as one product): chain-currency cascade (spec -> PRD) for CAP-63 (minted); Feature Group 15 registered, FR-15.1 and FR-15.2 added. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): chain-currency cascade (spec -> PRD) after spec-pyforge-herald's last re-derive of the change (Constraints, Non-goals and Assumptions back; CAP-46 and CAP-62 shipped 2026-11-11); FR-14.1 <- CAP-62 and FR-12.5 <- CAP-61, CAP-46 verified as the mint wrote them; no FR text moves. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (spec -> PRD) after spec-pyforge-herald minted CAP-62 and amended CAP-46; Feature Group 14 opened, FR-14.1 <- CAP-62 registered (Group 13 left unused); FR-12.5 amended in place, arrow <- CAP-61, CAP-46. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): chain-currency cascade (spec -> PRD) after spec-pyforge-herald re-derived CAP-47 and CAP-58..CAP-61 from the EGM audit (research/egm-audit-2026-11-01.md: 30 findings, 22 accepted); FR-8.6, FR-11.1, FR-12.1, FR-12.4 and FR-12.5 amended in place in the re-derive, no FR added, removed or renumbered, no arrow moved. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 47.1): chain-currency cascade (spec -> PRD) after the Spec's capability text was restored from the pre-fold source (titles, intents, successes; no CAP added or moved); no FR, NFR or arrow changes. See § Currency reconciliation — 2026-10-26 (Story 47.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 46.1): eleven FR arrows the 2026-09-17 fold mapped by section are re-pointed at the capabilities that realize them (FR-1.1..FR-1.3 and FR-2.3 to CAP-11..CAP-13, FR-2.1 adds them beside CAP-3, FR-6.1..FR-6.3 to CAP-12 and CAP-13, and, on the independent review, FR-3.2, FR-4.2, FR-4.5 and FR-6.2 gain the live-backend CAP-38 or CAP-39); no FR text, number or NFR moves. See § Currency reconciliation — 2026-10-25 (Story 46.1). Prior "2026-10-14"   # RE-STAMPED 2026-10-14 (later): chain-currency cascade (spec -> PRD) for CAP-60 and CAP-61 (Epics 42-43; Epic 41 a fix): Feature Group 12 opened, FR-12.1..FR-12.5 registered (the Pages site, redesigned). See § Currency reconciliation — 2026-10-14 (later). Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD) for CAP-59 (Epic 39): Feature Group 11 opened, FR-11.1 registered (the dossier's CI surfaces tile, read from steward's `ci status --json` through a committed snapshot). See § Currency reconciliation — 2026-10-14. Prior: RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD) for CAP-58 (Epic 40): FR-8.6 added to Feature Group 8 (the documentation site). See § Currency reconciliation — 2026-10-12. Prior: RE-STAMPED 2026-10-11: code->prd currency after herald Stories 19.2 (PR #2123) and 36.1 (PR #2128) landed and Story 37.1 was minted (PR #2126); no FR, CAP or AD added, amended or removed. Prior: RE-STAMPED 2026-10-10: Story 19.2 re-scoped to the local host by the operator ruling of 2026-10-10 (spec-pyforge-herald memlog decision); the 2026-09-14 "no perimeter to host a persistent listener on" premise is superseded; FR-7.1..FR-7.4 source-capability arrows corrected in place (they were shifted against the 2026-09-17 remint); one residual recorded (FR-7.1 CI-notifies half stays open on a loopback host). No FR added, renumbered or removed. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-08: chain-currency behind-code (code -> PRD) for Story 32.1 as built (CAP-57, FR-10.6, flag pyforge.herald.deck_export_native) on dispatch/pyforge-herald/32.1; FR-10.6 corrected in place (the pptxgenjs-plus pin is 4.2.1.* channel-pinned to SelfExplainML; the flag gate; no slide is rendered as an image); no FR registered; one FR-10.6 divergence recorded (multi-line speaker notes and paragraph text are not carried). See § Currency reconciliation — 2026-10-08. Earlier: RE-STAMPED 2026-10-07: chain-currency cascade (spec -> PRD) for the spec memlog's 2026-10-03..07 entries (Stories 35.1-35.2 records, the marshal 86.8 co-governor edit, Story 27.1 and its surface decision, Story 28.1 / CAP-53); no FR registered; one FR-8.1 divergence recorded. See § Currency reconciliation — 2026-10-07. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): chain-currency cascade (spec -> PRD) for the Phase 4+5 deferral rulings (Epic 35, a fix story); no FR registered. Earlier: RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD) for CAP-54..CAP-57 (Epics 29-32): Feature Group 10, FR-10.1..FR-10.6 registered. See § Currency reconciliation — 2026-09-28 (night). Prior 2026-09-28
 # 2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD) for CAP-53 (Epic 28): Feature Group 9, FR-9.1..FR-9.2 registered. See § Currency reconciliation — 2026-09-28. Prior 2026-09-27
 # 2026-09-27  # RE-STAMPED: chain-currency cascade (spec -> PRD) for CAP-52 (Epic 27): Feature Group 8, FR-8.1..FR-8.5 registered (FR-8.2 amended and FR-8.5 added the same day for the operator rulings D7/D8). See § Currency reconciliation — 2026-09-27. Prior 2026-09-25
 # 2026-09-25  # RE-STAMPED 2026-09-25: chain-currency (spec->prd) — spec-pyforge-herald memlog moved 2026-09-25T04:02 (steward 59.6 surface reconcile); no FR change. Prior 2026-09-20
@@ -1187,10 +1187,10 @@ on 2026-09-28.
 
 **FR-9.2: A new export replaces the one it supersedes** ← CAP-53
 - Every writer of a dated export retires the older versions of that kind after a successful write:
-  the Design pulls of the Marp sources and the standalone, the pptx-fill exporter, and
-  `deck-export`.
+  `deck-export` (the Marp standalone and both pptx) and the pptx-fill exporter.
 - A write never deletes another kind, an undated file, or a newer version.
-- A second `sync-all` run still writes nothing (CAP-36/CAP-50). Story 28.2.
+- A second `sync-all` run still writes nothing (CAP-36). Story 28.2. *(Amended 2026-11-28, herald
+  Epic 67 review: the Design pulls retired with the bridge, and so did CAP-50.)*
 
 **ONE FR space now Feature Groups 1–9** (FR-10.1 is the next free id).
 
@@ -1792,3 +1792,84 @@ are never counted.
 **Content changed:** this section added (FR-12.6; FR-12.5 amended by this section). No FR renumbered or removed. No AD
 moves: the dossier is still one YAML file rendered by the one generator (pyforge-herald:AD-23). § Success Metrics is
 unchanged. `updated:` bumped.
+
+## Currency reconciliation — 2026-11-28 (herald's outputs state the present and stay current)
+
+*AMENDED: chain-currency cascade (spec → PRD) for CAP-65 and CAP-66 (minted), the capabilities amended and retired
+with the Design bridge, Epic 67. Same-day reconcile; each requirement derives from its capability.*
+
+A read of every herald output against main `34cec70dd2` on 2026-11-28 found the station decks' prose behind the tree and
+their facts last derived 2026-10-14 (the station Dream's 2026-11-28 entry), and standalone Claude Design, herald's
+editing surface, closes on 2026-12-14. The operator ruled the same day: the decks, posters and herald's docs pages
+state the present, the repository is the only source ("Repo-first"), a repeatable refresh, a check on the laptop and
+in an operator-owned cloud routine, artifact edits merged by hand, and everything in one pull request.
+`spec-pyforge-herald` minted CAP-65 (herald's outputs state the present) and CAP-66 (the currency check and the
+refresh run), retired CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48 and CAP-50 with the Design
+bridge, and amended CAP-1, CAP-8, CAP-9, CAP-14, CAP-15, CAP-20..CAP-23, CAP-30, CAP-32, CAP-33, CAP-35, CAP-36,
+CAP-51 and CAP-55 to the repository-first form; each reads `(ready 2026-11-28)` until its Epic 67 story lands.
+
+### Feature Group 16: Herald's outputs state the present and stay current (registered 2026-11-28)
+
+This group is new: Group 9 holds the deck working set's versions and Group 12 the Pages site, and no group holds what a
+deck or herald docs page may say or how it is kept current.
+
+**FR-16.1: Herald's outputs state the present, with no history** ← CAP-65
+- The ten station decks (every surface and export) and herald's docs pages name no Story, Epic or pull-request id and
+  tell no dated narrative; a count or date shown is a marked fact under one generated "as of" stamp. The docs pages
+  are `docs/how-to/presentation-deck.md`, `docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md`,
+  `docs/how-to/run-herald-live-backend-locally.md`, `docs/how-to/record-progress-claims-and-notices-with-herald.md`,
+  `docs/how-to/troubleshoot-herald-moments.md`, `docs/reference/herald-web-dashboard.md`,
+  `docs/reference/herald-webhook-endpoint.md`, `docs/explanation/herald-four-moments.md` and `docs-site/README.md`.
+- Act VI of a deck or poster carries now / next / later and the creed, and no seed, programs-shipped or receipts
+  section (CAP-8 as amended).
+- `tests/unit/test_deck_history.py` fails by name on each of those. Stories 67.7, 67.9, 67.10–67.19.
+
+**FR-16.2: The roadmap states the present and shows shipped capabilities by quarter** ← CAP-65
+- The one stated exception to FR-16.1: the capabilities shipped per quarter, counted from each Spec's `(shipped
+  <date>)` markers, beside now, next and blocked from the tracked ledgers and the `ready` capabilities, built from
+  repository data only.
+- It is one generated docs page, `docs/reference/roadmap.md`, written by `scripts/docs_roadmap.py` and registered in
+  `docs/map.yaml` as `kind: generated` (the row is `spec-pyforge-doctor` Story 74.2's); the docs site's `/status/` page
+  and the dossier's campaign verbs show it, and a roadmap deck is generated from the same data. Story 67.8.
+
+**FR-16.3: The currency check judges structural drift from a clean clone** ← CAP-66
+- `scripts/deck_currency.py --root <path> [--json]` judges the tree at `<path>`, imports only the standard library and
+  PyYAML, runs from a blobless clone, and prints one JSON report: a `verdict` of `current` or `drifted` and `findings`
+  that each name a deck, a surface and a line; `herald deck currency` wraps it for the author.
+- Only structural drift moves the verdict: dead commands, flags or paths a deck or docs page cites; rosters and verb
+  or duty lists against those recorded from each station's `--help` at the last refresh; retired capabilities shown
+  live; history markers; derived files whose input hash moved. A count never does.
+- It exits 0 on either verdict and 2 when it cannot run, and is never a pull-request gate; an operator-owned routine
+  runs it weekly, and doctor's source (spec-pyforge-doctor:CAP-101) runs it with `--root` and judges it. Story 67.4.
+
+**FR-16.4: The refresh run re-derives every deck from hashed inputs, after a hand merge** ← CAP-66
+- A run starts by reading each published artifact's comments and edits since the version id recorded in
+  `presentations/<slug>/published.json`, and re-applies each wanted edit to the source by hand.
+- `herald deck sync-all` then re-derives the facts, the Infographic Deck and the exports, each only when its inputs'
+  hash moved, with the pinned headless shell and the bundled fonts; a pptx is re-exported only on an input change.
+- One Story and one pull request per run; publishing to claude.ai is the operator's act. Story 67.5.
+
+**FR-16.5: Every deck is held in the repository, with no Design twin** ← CAP-1, CAP-30
+- Every presentation is tracked sources under `presentations/<slug>/`; no deck README carries a `## Design project`
+  section, and the `deck seed`, `pull`, `push`, `watch` and `status` verbs, `transport/`, `bridge.py` and the bridge
+  state leave the tree (CAP-4 retired). Story 67.3.
+- The Design-only files herald keeps land in the repository before Claude Design closes, and the five decks no
+  station carries move to `archive/presentations/` (CAP-23 as amended). Stories 67.1, 67.2.
+
+**FR-16.6: Each deck's facts carry the structural rows the currency check reads** ← CAP-15, CAP-66
+- Every station deck's `facts.yaml` carries `guild_stations`, its station's verb or duty list as recorded from
+  `--help` at the refresh, and its Spec's capability counts by marker; no `dream_log_<date>` row remains, and a date
+  row never moves a verdict. Story 67.6.
+
+The retired capabilities change no requirement: no FR arrow cites CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31,
+CAP-34, CAP-48 or CAP-50 (checked 2026-11-28 with `grep -n '←' prd.md`). The pre-fold deck-family sections of this PRD
+written 2026-08-01, § Capabilities "CAP-1: Design-Code-Bridge Framework" (the Spec's CAP-4 after the fold), § Constraints
+items 1 ("Design source of truth") and 3 ("Etagged safety"), the Non-Goal "Real-time collaboration" and § Workflow
+Stages 1–3, describe the Design bridge; they stay as the record of that day and are superseded by FR-16.4 and FR-16.5,
+not rewritten.
+
+**ONE FR space now Feature Groups 1–12 and 14–16** (FR-16.7 is the next free id in Group 16).
+
+**Content changed:** this section added (Feature Group 16, FR-16.1..FR-16.6). No FR renumbered or removed. The spine
+amends AD-1..AD-4 to the repository-first form and adds AD-24 (the currency check is one clone-pure script that doctor
+runs); see the spine's § Currency reconciliation — 2026-11-28. § Success Metrics is unchanged. `updated:` bumped.

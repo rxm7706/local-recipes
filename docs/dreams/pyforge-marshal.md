@@ -14079,6 +14079,27 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
   **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
   rebuild. No flag (a chore). Owner `spec-pyforge-marshal`.
+- **2026-11-28 (policy composes in the four layers the code folds) — Found and ruled:** refreshing the marshal deck
+  under herald's Epic 67 found the written rule and the code apart. The Spec's Constraint, AD-16, AD-44, FR-49 and
+  Story 1.3's acceptance say policy composes in three layers, Marshal defaults, project policy and invocation flags,
+  "with no fourth layer". `core/policy.py`'s `compose()` folds four: the code defaults, the repo-wide
+  `_bmad-output/policy-defaults.toml`, the station's `marshal-policy.toml` and the `--set` flags, and `marshal config`
+  reports `repo_defaults` as a winning layer of its own. **Ruled** (operator, 2026-11-28: "Four layers (Recommended)",
+  "Ride the herald PR"): the rule is amended to the four layers the code folds; last wins, no per-key reordering,
+  pure composition and install-time materialization into the defaults layer stand, and a fifth runtime layer stays
+  forbidden. **For marshal:** this entry binds `spec-pyforge-marshal` (the Constraint on policy composition, amended;
+  CAP-7's text does not move), FR-49, AD-16 and AD-44, and decomposes as Epic 133. **Constraints:** no code
+  behaviour moves; one PR with herald's Epic 67. Owner `spec-pyforge-marshal`.
+- **2026-11-28 (fleet_scan reads the deck family as it now is) — Ruled:** herald's Dream entry of the same date
+  retires five decks to `archive/presentations/` and the Design-wrapped infographic head (operator, 2026-11-28:
+  "retire the four never-built decks", "Retire it too", "Everything in one PR"). `scripts/fleet_scan.py` maps
+  presenton-pixi-image, unity-data-stack and wasm-analytics-stack to the projects that absorbed them, names
+  six-quarter-roadmap a non-deck twin (`_NOT_A_DECK`), and scores a deck complete only with a `- Infographic.dc.html`
+  head (`_PITCH_CHECK`); doctor's roster test and conda-forge-expert's project-resolution test read those. **For
+  marshal:** this entry binds `spec-pyforge-marshal` (the capability that owns `fleet_scan`'s deck scan, amended: the
+  retired decks leave the scan and the pitch check stops requiring the Design-wrapped head) and decomposes as Epic
+  132. **Constraints:** the project-resolution answers the conda-forge-expert test relies on stay; one PR with
+  herald's Epic 67. Owner `spec-pyforge-marshal`.
 
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 

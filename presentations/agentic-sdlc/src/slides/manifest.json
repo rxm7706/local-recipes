@@ -32,7 +32,7 @@
   {
     "id": "06-what-is-aidd",
     "label": "What is AiDD",
-    "notes": "Define the term before going further. The AI-SDLC is not a new lifecycle — it's the one you already know: analyze, plan, design, build, test, ship. What changes is who does the work and how state moves between phases. Specialized agents execute each phase, humans keep judgment and approval, and persistent specs — not meetings or chat memory — carry the state from one phase to the next.",
+    "notes": "Define the term before going further. AiDD is not a new lifecycle — it's the one you already know: analyze, plan, design, build, test, ship. What changes is who does the work and how state moves between phases. Specialized agents execute each phase, humans keep judgment and approval, and persistent specs — not meetings or chat memory — carry the state from one phase to the next.",
     "bg": "#F6F4EE"
   },
   {
@@ -164,7 +164,7 @@
   {
     "id": "28-choosing-a-tool",
     "label": "Choosing a tool",
-    "notes": "Practical guidance: which analysis tool fits your situation. Vague idea, brainstorm. Need market truth, research. Know what you want, brief. Want it stress-tested, PRFAQ. Both brief and PRFAQ feed the PRD — the difference is how much challenge you want.",
+    "notes": "Practical guidance: which analysis tool fits your situation. Vague idea, brainstorm. Need market truth, deep recon. Know what you want, brief. Want it stress-tested, PRFAQ. Both brief and PRFAQ feed the PRD — the difference is how much challenge you want.",
     "bg": "#F6F4EE"
   },
   {
@@ -194,7 +194,7 @@
   {
     "id": "33-the-dev-loop",
     "label": "The dev loop",
-    "notes": "Zoom into the loop. Create story, implement, review, and on to the next — with correct-course to handle mid-sprint changes and a retrospective at the end of each epic. Human stays in the loop; you choose how tight. This is the heartbeat of implementation.",
+    "notes": "Zoom into the loop. Build plans the story and implements it, review approves it, and on to the next — with correct-course to handle mid-sprint changes and a retrospective at the end of each epic. Human stays in the loop; you choose how tight. This is the heartbeat of implementation.",
     "bg": "#F6F4EE"
   },
   {
@@ -218,19 +218,19 @@
   {
     "id": "37-scale-adaptive",
     "label": "Scale-adaptive",
-    "notes": "BMad v6 offers three planning tracks, and bmad-help picks one for you. Quick Flow for bug fixes and clear-scope work (1-15 stories) produces just a tech-spec. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Quick flow for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.",
+    "notes": "Plan to the depth the work needs: three tracks, and bmad-help recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one spec through bmad-build. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.",
     "bg": "#F6F4EE"
   },
   {
     "id": "38-quick-flow",
     "label": "Quick flow",
-    "notes": "Not everything needs four phases. For small, well-understood work there's a parallel track: quick-dev clarifies, plans, implements, reviews, and presents in one flow; dev-auto runs a single unattended iteration. Use the full method for the enterprise system, quick flow for the bug fix.",
+    "notes": "Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-build clarifies, plans, implements, reviews, and presents in one flow; bmad-build-auto runs a single unattended iteration. Use the full method for the enterprise system, bmad-build for the bug fix.",
     "bg": "#F6F4EE"
   },
   {
     "id": "39-workflow-matrix",
     "label": "Workflow matrix",
-    "notes": "The comprehensive workflow matrix — everything in the method on one page. Read across: each phase column shows the activities you can run, the agents that own them, the skills those agents wield, and the artifacts that come out. Read down: pick your track — BMAD-full runs all four phases end to end, BMAD-quick-dev skips straight to story specs and implementation. The bottom strip maps the eight PyForge Guild stations to their current phase, showing who's building what right now.",
+    "notes": "The comprehensive workflow matrix — everything in the method on one page. Read across: each phase column shows the activities you can run, the agents that own them, the skills those agents wield, and the artifacts that come out. Read down: pick your track — BMAD-full runs all four phases end to end, BUILD (bmad-build) skips straight to story specs and implementation. The bottom strip names the eight PyForge Guild stations.",
     "bg": "#F6F4EE"
   },
   {
@@ -248,7 +248,7 @@
   {
     "id": "42-lexicon-to-pyforge",
     "label": "Lexicon to PyForge",
-    "notes": "How the lexicon is actually implemented, using PyForge as the worked example. Read each row across: the abstract unit, what the Charter's law says, and the concrete artifact in the repo. The Charter is a markdown Dream at Tier 0, amended by a recorded Realization log. The Spec is the five-field contract every Dream distills to, derived from an append-only memlog and re-rendered, never hand-patched. The Guild shows up as owner frontmatter on all thirty-seven Dreams. Each Smith has a persona Dream, with the branding law enforced down to PEP 503 package names. Stations live as per-project BMAD output plus the loop policy's gates. Skills are the installed bmad-star suite plus the skill forge — the harness deliberately isn't one. And the Guildhall is the Factory Console on GitHub Pages, derived from ledgers, and refuses to publish a row with no accountable owner. The strip at the bottom is the Dream-first flow from the Dreams README — with the audit running backward in parallel.",
+    "notes": "How the lexicon is actually implemented, using PyForge as the worked example. Read each row across: the abstract unit, what the Charter's law says, and the concrete artifact in the repo. The Charter is a markdown Dream at Tier 0, amended by a recorded Realization log. The Spec is the five-field contract every Dream distills to, derived from an append-only memlog and re-rendered, never hand-patched. The Guild shows up as owner frontmatter on every Dream. Each Smith has a persona Dream, with the branding law enforced down to PEP 503 package names. Stations live as per-project BMAD output plus the loop policy's gates. Skills are the installed bmad-star suite plus the skill forge — the harness deliberately isn't one. And the Guildhall is the platform console at /console/, read from the tracked artifacts; the Charter's law is that it refuses to publish a row with no accountable owner. The strip at the bottom is the Dream-first flow from the Dreams README — with the audit running backward in parallel.",
     "bg": "#F6F4EE"
   },
   {

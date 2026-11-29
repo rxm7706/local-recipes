@@ -1,29 +1,27 @@
-"""Unit tests for scripts/deck_trio.py: deriving a deck's Infographic HEAD
-(``project/<Persona> - Infographic.dc.html``, spec-21-1, herald Story 21.1) and its
-Infographic Deck (``project/<Persona> - Infographic Deck.dc.html``, spec-21-2, herald
-Story 21.2) from its standalone poster via the documented mechanical transforms,
-refusing rather than guessing on malformed input, and never touching the standalone.
-Covers every I/O matrix row of both specs, plus (Story 23.5) that every derived
-write also lands a ``<artifact>.stamp.json`` sidecar via the shared ``stamps``
-module.
+"""Unit tests for scripts/deck_trio.py: deriving a deck's Infographic Deck
+(``project/<Persona> - Infographic Deck.dc.html``, spec-21-2, herald Story 21.2) from its
+standalone poster, refusing rather than guessing on malformed input, and never touching
+the standalone. The Design-wrapped Infographic head retired (spec-pyforge-herald CAP-20
+as amended; herald Story 67.7): ``test_the_verb_writes_no_head`` and
+``test_head_flag_is_unknown_and_no_head_is_written`` fail by name when the verb writes
+one. Every derived write lands a ``<artifact>.stamp.json`` recording the standalone's
+hash and the tool versions, and a run whose stamp still matches measures and writes
+nothing (herald Story 67.5, CAP-33, CAP-66); the layout is measured in the pinned
+headless shell only, with remote requests refused and the bundled fonts served inline.
 
 Fixture style mirrors tests/scripts/test_deck_facts.py: a synthetic repo root under
 tmp_path, the module reached through sys.path since scripts/ has no __init__.py, and
-``deck_trio.ROOT`` / ``deck_trio.measure_height`` / ``deck_trio.measure_all_sections``
-monkeypatched so the run is offline, independent of the live tree, and needs no real
-browser. ``root`` is ALSO a real (throwaway) git repo (Story 23.5): ``deck_trio.py``
-now calls ``pyforge.herald.stamps.write_stamp`` after every derived write, and that
-module shells real ``git`` commands to determine the source tree ref -- mirrors
-``test_deck_pipeline.py``'s own ``_init_git_repo`` helper. ``pyforge-herald``'s own
-``src/`` is not a `local-recipes` pixi dependency (only its ``deck-export``/
-``deck-trio`` TASKS get a ``PYTHONPATH`` env override in pixi.toml, per this
-story) -- a bare ``python -m pytest`` invocation of this file needs the same path
-on ``sys.path`` itself, so it is added here too, mirroring the ``_SCRIPTS_DIR``
-insertion just below.
+``deck_trio.ROOT`` / ``deck_trio.measure_all_sections`` monkeypatched so the run is
+offline, independent of the live tree, and needs no real browser. ``root`` is also a
+real (throwaway) git repo, so a stamp can name an input left uncommitted.
+``pyforge-herald``'s own ``src/`` is put on ``sys.path`` here for a bare
+``python -m pytest`` of this file, mirroring the ``_SCRIPTS_DIR`` insertion below.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import subprocess
 import sys
 import types
@@ -44,12 +42,6 @@ if str(_CORE_SRC) not in sys.path:
 
 import deck_trio  # noqa: E402
 from pyforge.herald import stamps  # noqa: E402
-
-# Captured before any fixture monkeypatches ``deck_trio.measure_height`` (the
-# ``root`` fixture below does, for every other test) -- the real-playwright-shape
-# tests need to call the genuine function, not whatever the module attribute
-# currently points to.
-_REAL_MEASURE_HEIGHT = deck_trio.measure_height
 
 MEASURED_HEIGHT = 4242
 
@@ -511,26 +503,21 @@ def _init_git_repo(root: Path) -> None:
 @pytest.fixture
 def root(tmp_path, monkeypatch) -> Path:
     """A synthetic repo with one deck (``pyforge-alpha``) carrying a standalone
-    poster; ``deck_trio.ROOT``, ``deck_trio.measure_height`` and
-    ``deck_trio.measure_all_sections`` are monkeypatched so every test runs
-    offline against tmp_path, with no live browser. The default
+    poster; ``deck_trio.ROOT`` and ``deck_trio.measure_all_sections`` are
+    monkeypatched so every test runs offline against tmp_path, with no live
+    browser. The default
     ``measure_all_sections`` reports every section as fitting (total=0), so
     most --deck tests need not think about splitting unless they override it.
-    Also a real (throwaway) git repo (Story 23.5) -- see ``_init_git_repo``."""
+    Also a real (throwaway) git repo -- see ``_init_git_repo``."""
     _write(tmp_path / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", POSTER)
     _init_git_repo(tmp_path)
     monkeypatch.setattr(deck_trio, "ROOT", tmp_path)
-    monkeypatch.setattr(deck_trio, "measure_height", lambda poster: MEASURED_HEIGHT)
     monkeypatch.setattr(
         deck_trio,
         "measure_all_sections",
         lambda sections, poster_text, helmet_content: [(0, [0] * len(s.children)) for s in sections],
     )
     return tmp_path
-
-
-def _head_path(root: Path) -> Path:
-    return root / "presentations/pyforge-alpha/project/Alpha - Infographic.dc.html"
 
 
 def _standalone_path(root: Path) -> Path:
@@ -543,163 +530,39 @@ def _deck_path_for(root: Path, slug: str, persona: str) -> Path:
 
 # --------------------------------------------------------------- happy path
 
-def test_happy_path_first_run_writes_derived_head(root, capsys):
-    assert deck_trio.main(["pyforge-alpha", "--head"]) == 0
-    out = capsys.readouterr().out
-    assert "wrote" in out
-    assert "Alpha - Infographic.dc.html" in out
-
-    text = _head_path(root).read_text(encoding="utf-8")
-    # Structural markers the acceptance criteria name explicitly.
-    assert "<x-dc>" in text
-    assert '<script src="./support.js"></script>' in text
-    assert "data-dc-script" in text
-    assert (
-        f'data-props="{{&quot;$preview&quot;:{{&quot;width&quot;:1240,'
-        f'&quot;height&quot;:{MEASURED_HEIGHT}}}}}"' in text
-    )
-    # The standalone's own font/stylesheet <link> tags and <style> block moved
-    # into <helmet>, verbatim.
-    assert '<link rel="preconnect" href="https://fonts.googleapis.com">' in text
-    assert '<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">' in text
-    assert ".x { color: red; }" in text
-    assert "<helmet>" in text and text.index("<helmet>") < text.index(".x { color: red; }")
-    assert text.index(".x { color: red; }") < text.index("</helmet>")
-    # The body's inner content is byte-identical to the standalone's -- but the
-    # <body ...> tag's own attribute is NOT carried over (only its inner content
-    # moves; the tag itself never exists in the head, per the three-way transform).
-    assert '<div style="width:1240px; margin:0 auto;">\n  <h1>Alpha</h1>\n  <p>content</p>\n</div>' in text
-    assert 'background:#eae9e9' not in text
-    # Well-formed: <title> is not part of any of the three named transforms, so
-    # it is neither in the outer <head> nor carried into <helmet>.
-    assert "<title>" not in text
-
-
-def test_measure_height_is_called_with_the_standalone_path(root, monkeypatch):
-    """The module docstring calls out a specific, easy-to-invert design decision:
-    the standalone is measured, never the head. Assert the argument, not just that
-    *some* callable was invoked -- the `root` fixture's own lambda ignores it."""
-    calls: list[Path] = []
-
-    def _capture(poster: Path) -> int:
-        calls.append(poster)
-        return MEASURED_HEIGHT
-
-    monkeypatch.setattr(deck_trio, "measure_height", _capture)
-    deck_trio.main(["pyforge-alpha", "--head"])
-    assert calls == [_standalone_path(root)]
-
-
-def test_head_body_is_standalone_body_modulo_the_three_transforms(root):
-    deck_trio.main(["pyforge-alpha", "--head"])
-    head_text = _head_path(root).read_text(encoding="utf-8")
-    standalone_text = _standalone_path(root).read_text(encoding="utf-8")
-    body_start = standalone_text.index('<div style="width:1240px; margin:0 auto;">')
-    body_end = standalone_text.index("</body>")
-    standalone_body = standalone_text[body_start:body_end]
-    assert standalone_body in head_text
-
-
 # -------------------------------------------------------------- idempotency
-
-def test_second_run_unchanged_poster_leaves_head_untouched(root, capsys):
-    assert deck_trio.main(["pyforge-alpha", "--head"]) == 0
-    head = _head_path(root)
-    first_bytes = head.read_bytes()
-    first_mtime = head.stat().st_mtime_ns
-
-    capsys.readouterr()
-    assert deck_trio.main(["pyforge-alpha", "--head"]) == 0
-    out = capsys.readouterr().out
-    assert "unchanged" in out
-
-    assert head.read_bytes() == first_bytes
-    assert head.stat().st_mtime_ns == first_mtime
-
 
 def test_transform_is_a_pure_function_of_poster_bytes(root):
     """Rerunning against byte-identical poster content produces byte-identical
-    head output (Boundaries & Constraints, Always #2)."""
-    deck_trio.main(["pyforge-alpha", "--head"])
-    first = _head_path(root).read_bytes()
-    _head_path(root).unlink()
-    deck_trio.main(["pyforge-alpha", "--head"])
-    assert _head_path(root).read_bytes() == first
-
+    Deck output (Boundaries & Constraints, Always #2)."""
+    _write(_standalone_path(root), DECK_POSTER)
+    deck = _deck_path_for(root, "pyforge-alpha", "Alpha")
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    first = deck.read_bytes()
+    deck.unlink()
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    assert deck.read_bytes() == first
 
 # ------------------------------------------------------------------ refusals
 
-def test_missing_poster_exits_two_and_writes_nothing(root, capsys):
-    with pytest.raises(SystemExit) as exc:
-        deck_trio.main(["pyforge-nope", "--head"])
-    assert exc.value.code == 2
-    err = capsys.readouterr().err
-    assert "no poster" in err
-    assert "presentations/pyforge-nope/project/* Infographic standalone.html" in err
-    assert not (root / "presentations/pyforge-nope").exists()
-
-
-def test_ambiguous_poster_exits_two_and_writes_nothing(root, capsys):
-    _write(root / "presentations/pyforge-alpha/project/Zulu Infographic standalone.html", POSTER)
-    with pytest.raises(SystemExit) as exc:
-        deck_trio.main(["pyforge-alpha", "--head"])
-    assert exc.value.code == 2
-    err = capsys.readouterr().err
-    assert "ambiguous poster" in err
-    assert "Alpha Infographic standalone.html" in err
-    assert "Zulu Infographic standalone.html" in err
-    assert not _head_path(root).exists()
-    assert not (root / "presentations/pyforge-alpha/project/Zulu - Infographic.dc.html").exists()
-
-
-def test_style_block_unlocatable_exits_two_and_writes_nothing(root, capsys):
-    _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", NO_STYLE_POSTER)
-    with pytest.raises(SystemExit) as exc:
-        deck_trio.main(["pyforge-alpha", "--head"])
-    assert exc.value.code == 2
-    err = capsys.readouterr().err
-    assert "<style>" in err
-    assert not _head_path(root).exists()
-
-
-def test_neither_head_nor_deck_given_names_the_fix(root, capsys):
-    """--head is no longer individually required (Boundaries & Constraints,
-    Always #8: the two flags are independently combinable) -- but at least
-    one of --head/--deck must be given, and the refusal names the fix."""
+def test_no_mode_given_names_the_fix(root, capsys):
+    """``--deck`` is the one mode (the head retired); without it the refusal names
+    the fix."""
     with pytest.raises(SystemExit) as exc:
         deck_trio.main(["pyforge-alpha"])
     assert exc.value.code == 2
     err = capsys.readouterr().err
-    assert "specify --head and/or --deck" in err
-    assert not _head_path(root).exists()
-
+    assert "specify --deck" in err
+    assert not _deck_path_for(root, "pyforge-alpha", "Alpha").exists()
 
 def test_non_utf8_poster_exits_two_and_writes_nothing(root, capsys):
     _standalone_path(root).write_bytes(b"\xff\xfe not valid utf-8")
     with pytest.raises(SystemExit) as exc:
-        deck_trio.main(["pyforge-alpha", "--head"])
+        deck_trio.main(["pyforge-alpha", "--deck"])
     assert exc.value.code == 2
     err = capsys.readouterr().err
     assert "not UTF-8" in err
-    assert not _head_path(root).exists()
-
-
-def test_main_reports_measure_height_failure_as_exit_two(root, monkeypatch, capsys):
-    """A ``measure_height`` failure (browser unavailable, navigation timeout,
-    etc.) must become the same clean ``ap.error`` refusal as every other
-    malformed-input case -- not an unhandled traceback."""
-
-    def _raise(poster):
-        raise RuntimeError("no usable chromium: synthetic failure")
-
-    monkeypatch.setattr(deck_trio, "measure_height", _raise)
-    with pytest.raises(SystemExit) as exc:
-        deck_trio.main(["pyforge-alpha", "--head"])
-    assert exc.value.code == 2
-    err = capsys.readouterr().err
-    assert "no usable chromium" in err
-    assert not _head_path(root).exists()
-
+    assert not _deck_path_for(root, "pyforge-alpha", "Alpha").exists()
 
 # ------------------------------------------------------- link capture scope
 
@@ -708,15 +571,16 @@ def test_non_font_link_is_still_swept_into_helmet(root):
     capture is not filtered by ``rel`` -- every real poster's ``<head>`` only
     ever carries font/stylesheet links today, so a ``rel`` filter would be
     speculative complexity with zero live instances. A non-font/stylesheet
-    link is still relocated into ``<helmet>`` verbatim, same as any other."""
-    poster_with_icon = POSTER.replace(
+    link is still relocated into the Deck's ``<helmet>`` verbatim, same as any
+    other."""
+    poster_with_icon = DECK_POSTER.replace(
         '<link rel="preconnect" href="https://fonts.googleapis.com">',
         '<link rel="preconnect" href="https://fonts.googleapis.com">\n'
         '<link rel="icon" href="favicon.ico">',
     )
     _write(_standalone_path(root), poster_with_icon)
-    deck_trio.main(["pyforge-alpha", "--head"])
-    text = _head_path(root).read_text(encoding="utf-8")
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    text = _deck_path_for(root, "pyforge-alpha", "Alpha").read_text(encoding="utf-8")
     assert '<link rel="icon" href="favicon.ico">' in text
     assert (
         text.index("<helmet>")
@@ -724,8 +588,6 @@ def test_non_font_link_is_still_swept_into_helmet(root):
         < text.index("</helmet>")
     )
 
-
-# Atlas-style act labels (``.n``/``.t``) — Story 35.1 / DW-FU-21-2 vocabulary.
 ATLAS_ACT_POSTER = """<!DOCTYPE html>
 <html><head><meta charset="utf-8"><title>Atlas</title><style>.act{}</style></head>
 <body>
@@ -751,13 +613,13 @@ def test_deck_happy_path_first_run_writes_derived_deck(root, capsys):
 
     deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
     text = deck_path.read_text(encoding="utf-8")
-    # Boundaries & Constraints, Always #6: the established 14-file skeleton.
-    assert '<script src="./support.js"></script>' in text
+    # Boundaries & Constraints, Always #6: the family's skeleton -- with no support.js
+    # and no deck-stage.js in the deck's folder, no reference that would load nothing:
+    # the slides sit directly in <x-dc>.
+    assert "support.js" not in text
+    assert "deck-stage" not in text and "<x-import" not in text
     assert "<x-dc>" in text and "<helmet>" in text
-    assert (
-        '<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" '
-        'width="1920" height="1080" hint-size="100%,100%" data-uneditable="">' in text
-    )
+    assert text.index("</helmet>") < text.index("<section data-label=") < text.index("</x-dc>")
     # Acceptance: no masthead/closing content in this poster, so slide count ==
     # act-band count + numbered-section count, and every slide has a label.
     assert text.count("<section data-label=") == 5  # 2 acts + 3 sections
@@ -775,9 +637,7 @@ def test_deck_happy_path_first_run_writes_derived_deck(root, capsys):
     assert '<div class="act">' in text
     assert "<p>Some content.</p>" in text
     # Verification Gap (follow-up review pass, 2026-09-15): the poster's own
-    # <link>/<style> content must land INSIDE <helmet> (Always #3 -- the
-    # same relocation --head performs, asserted the same way its happy-path
-    # test does), and every slide must carry the family's page frame
+    # <link>/<style> content must land INSIDE <helmet> (Always #3), and every slide must carry the family's page frame
     # (Always #8) -- a deck emitting an empty helmet or dropping the frame
     # div previously passed this test unchanged.
     assert '<link rel="preconnect" href="https://fonts.googleapis.com">' in text
@@ -791,20 +651,30 @@ def test_deck_happy_path_first_run_writes_derived_deck(root, capsys):
     assert text.count(f'<div style="{deck_trio.PAGE_FRAME_STYLE}">') == 5  # one per slide
 
 
-def test_deck_and_head_together_derive_both_in_one_invocation(root):
+def test_head_flag_is_unknown_and_no_head_is_written(root, capsys):
+    """spec-pyforge-herald CAP-20 as amended (herald Story 67.7): the
+    Design-wrapped head retired, so ``--head`` is an unknown flag (argparse's
+    exit 2) and no ``- Infographic.dc.html`` is written."""
     _write(root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html", DECK_POSTER)
-    assert deck_trio.main(["pyforge-zeta", "--head", "--deck"]) == 0
-    assert (root / "presentations/pyforge-zeta/project/Zeta - Infographic.dc.html").is_file()
-    assert _deck_path_for(root, "pyforge-zeta", "Zeta").is_file()
+    with pytest.raises(SystemExit) as exc:
+        deck_trio.main(["pyforge-zeta", "--head", "--deck"])
+    assert exc.value.code == 2
+    assert "--head" in capsys.readouterr().err
+    assert not list((root / "presentations/pyforge-zeta/project").glob("* - Infographic.dc.html"))
 
-
-def test_deck_only_does_not_also_write_head(root):
-    """Verification Gap (Review pass, 2026-09-14): assert the head artifact's
-    absence directly, not merely by a substring check on stdout."""
+def test_the_verb_writes_no_head(root):
+    """spec-pyforge-herald CAP-20 as amended (herald Story 67.7): a derive writes
+    the Infographic Deck and its stamp, and never a Design-wrapped
+    ``- Infographic.dc.html`` head."""
     _write(root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html", DECK_POSTER)
     assert deck_trio.main(["pyforge-zeta", "--deck"]) == 0
-    assert not (root / "presentations/pyforge-zeta/project/Zeta - Infographic.dc.html").exists()
-
+    project = root / "presentations/pyforge-zeta/project"
+    assert not list(project.glob("* - Infographic.dc.html"))
+    assert sorted(p.name for p in project.iterdir()) == [
+        "Zeta - Infographic Deck.dc.html",
+        "Zeta - Infographic Deck.dc.html.stamp.json",
+        "Zeta Infographic standalone.html",
+    ]
 
 # ----------------------------------------------------- --deck idempotency
 
@@ -992,9 +862,7 @@ def test_deck_ambiguous_poster_exits_two_and_writes_nothing(root, capsys):
 
 
 def test_deck_style_block_unlocatable_exits_two_and_writes_nothing(root, capsys):
-    """The <style>-block refusal is a SHARED precondition (both --head and
-    --deck need the collected helmet content), so it must also gate a
-    --deck-only invocation."""
+    """The <style>-block refusal: the Deck needs the collected helmet content."""
     _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", NO_STYLE_POSTER)
     with pytest.raises(SystemExit) as exc:
         deck_trio.main(["pyforge-alpha", "--deck"])
@@ -1096,19 +964,6 @@ def test_deck_measure_all_sections_length_mismatch_exits_two(root, monkeypatch, 
     assert "measured 1 section(s)" in err
     assert "parsed 3 section(s)" in err
     assert not _deck_path_for(root, "pyforge-zeta", "Zeta").exists()
-
-
-def test_head_and_deck_together_deck_failure_leaves_head_unwritten(root, capsys):
-    """Boundaries & Constraints, Always #8: when --deck's own precondition
-    fails after --head's own would otherwise succeed, --head must not have
-    already written its file -- both modes are validated before either is
-    written."""
-    _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", NO_ACTS_POSTER)
-    with pytest.raises(SystemExit) as exc:
-        deck_trio.main(["pyforge-alpha", "--head", "--deck"])
-    assert exc.value.code == 2
-    assert not _head_path(root).exists()
-    assert not _deck_path_for(root, "pyforge-alpha", "Alpha").exists()
 
 
 # ------------------------------------------------------ --deck overflow split
@@ -1217,9 +1072,8 @@ def test_pack_children_greedy_budget():
 # --------------------------------------------------- real playwright shape
 
 class _FakePage:
-    """Records every ``goto``/``evaluate`` call so a test can assert
-    ``measure_height`` actually wires the networkidle/fonts.ready fix (Review
-    pass, 2026-09-14) rather than trusting a wholesale-monkeypatched stand-in."""
+    """A page ``measure_all_sections``' failure-path tests open: it records its
+    calls and accepts the offline route."""
 
     def __init__(self, height: int, calls: list) -> None:
         self._height = height
@@ -1233,6 +1087,9 @@ class _FakePage:
         if script == "document.documentElement.scrollHeight":
             return self._height
         return None
+
+    def route(self, pattern, handler):  # noqa: D102
+        self._calls.append(("route", pattern, handler))
 
     def close(self):  # noqa: D102
         pass
@@ -1284,6 +1141,14 @@ class _FakePlaywrightCtx:
         return False
 
 
+@pytest.fixture
+def pinned_shell(monkeypatch, tmp_path) -> Path:
+    """The pinned headless shell ``_launch`` resolves, without a real Guild env."""
+    shell = tmp_path / "pinned" / "chrome-headless-shell"
+    monkeypatch.setattr(deck_trio.refresh, "headless_shell", lambda prefix: shell)
+    return shell
+
+
 def _patch_fake_playwright(monkeypatch, chromium: _FakeChromium) -> None:
     """Installs a fake ``playwright``/``playwright.sync_api`` into
     ``sys.modules`` for the test's duration -- these tests run in the
@@ -1300,57 +1165,12 @@ def _patch_fake_playwright(monkeypatch, chromium: _FakeChromium) -> None:
     monkeypatch.setitem(sys.modules, "playwright.sync_api", fake_sync_api)
 
 
-def test_measure_height_waits_for_networkidle_and_fonts_ready(root, monkeypatch):
-    """Exercises the real ``measure_height`` (not a wholesale monkeypatch): a
-    2026-09-14 review pass found the height measurement non-deterministic
-    run-to-run because it never waited for fonts/network to settle. Assert
-    the fix is actually wired -- ``page.goto`` receives
-    ``wait_until="networkidle"`` and ``document.fonts.ready`` is evaluated
-    before the height is read."""
-    calls: list = []
-    chromium = _FakeChromium(MEASURED_HEIGHT, calls)
-    _patch_fake_playwright(monkeypatch, chromium)
-
-    height = _REAL_MEASURE_HEIGHT(_standalone_path(root))
-
-    assert height == MEASURED_HEIGHT
-    assert calls[0][0] == "goto"
-    assert calls[0][2] == "networkidle"
-    assert ("evaluate", "document.fonts.ready") in calls
-    scroll_index = calls.index(("evaluate", "document.documentElement.scrollHeight"))
-    fonts_index = calls.index(("evaluate", "document.fonts.ready"))
-    assert fonts_index < scroll_index
-
-
-def test_measure_height_no_usable_chromium_raises_even_on_system_exit(root, monkeypatch):
-    """Mirrors pyforge-herald's ``deck_qa.render_gate`` regression test of the
-    same name: playwright's own internals have raised ``SystemExit`` live, so
-    the launch-fallback except clauses must catch it too, not just
-    ``Exception`` -- a bare ``except Exception`` here would let it propagate
-    raw instead of the function's own clean ``RuntimeError``."""
-    chromium = _FakeChromium(
-        MEASURED_HEIGHT, [], launch_raises=SystemExit("playwright internals raised this")
-    )
-    _patch_fake_playwright(monkeypatch, chromium)
-
-    with pytest.raises(RuntimeError, match="no usable chromium"):
-        _REAL_MEASURE_HEIGHT(_standalone_path(root))
-
-
-def test_new_page_failure_raises_runtime_error(root, monkeypatch):
-    chromium = _FakeChromium(MEASURED_HEIGHT, [], fail_new_page=True)
-    _patch_fake_playwright(monkeypatch, chromium)
-
-    with pytest.raises(RuntimeError, match="page creation failed"):
-        _REAL_MEASURE_HEIGHT(_standalone_path(root))
-
-
 # --------------------------------------------- --deck real playwright shape
 
 class _FakeDeckPage:
     """Records every ``set_content``/``evaluate`` call so a test can assert
     ``measure_section`` actually wires the same networkidle/fonts.ready fix
-    ``measure_height`` needed (Design Notes § One browser launch per --deck
+    the Deck needs (Design Notes § One browser launch per --deck
     run), rather than trusting a wholesale-monkeypatched stand-in. Also
     captures the last rendered HTML so a test can assert the measurement
     container carries the id ``_MEASURE_SCRIPT`` looks up. ``raise_on`` names
@@ -1364,6 +1184,9 @@ class _FakeDeckPage:
         self._calls = calls
         self._raise_on = raise_on
         self.last_html: str | None = None
+
+    def route(self, pattern, handler):  # noqa: D102
+        self._calls.append(("route", pattern, handler))
 
     def set_content(self, html, wait_until=None):  # noqa: D102
         if self._raise_on == "set_content":
@@ -1383,7 +1206,7 @@ class _FakeDeckPage:
 
 def test_measure_section_waits_for_networkidle_and_fonts_ready():
     """Exercises the real ``measure_section`` (not a wholesale monkeypatch),
-    mirroring ``test_measure_height_waits_for_networkidle_and_fonts_ready``:
+    rather than trusting a wholesale-monkeypatched stand-in:
     ``page.set_content`` must receive ``wait_until="networkidle"`` and
     ``document.fonts.ready`` must be evaluated before the layout is read --
     an unfixed font-load race here could change which children land on which
@@ -1429,10 +1252,10 @@ def test_measure_section_wraps_page_failure_in_runtime_error():
         deck_trio.measure_section(page, "<style></style>", ["<p>a</p>"])
 
 
-def test_measure_all_sections_reuses_one_page_across_every_section(monkeypatch):
-    """Design Notes § One browser launch per --deck run: --deck launches
-    Chromium ONCE and reuses a single page across every section's
-    measurement, unlike measure_height's per-call launch for --head."""
+def test_measure_all_sections_reuses_one_page_across_every_section(monkeypatch, pinned_shell):
+    """Design Notes § One browser launch per --deck run: --deck launches the
+    pinned shell ONCE, routes every request through the offline handler, and
+    reuses a single page across every section's measurement."""
     calls: list = []
     page = _FakeDeckPage(total=100, children=[50], calls=calls)
 
@@ -1468,13 +1291,13 @@ def test_measure_all_sections_reuses_one_page_across_every_section(monkeypatch):
     results = deck_trio.measure_all_sections(sections, "xy", "<style></style>")
 
     assert browser.new_page_calls == 1
+    assert ("route", "**/*", deck_trio._offline) in calls
     assert results == [(100 - deck_trio.PAGE_FRAME_PADDING_TOP - deck_trio.PAGE_FRAME_PADDING_BOTTOM, [50])] * 2
 
 
-def test_measure_all_sections_no_usable_chromium_raises_even_on_system_exit(monkeypatch):
-    """Mirrors ``test_measure_height_no_usable_chromium_raises_even_on_system_exit``:
-    playwright's own internals have raised ``SystemExit`` live, so the
-    launch-fallback except clauses must catch it too."""
+def test_measure_all_sections_no_usable_chromium_raises_even_on_system_exit(monkeypatch, pinned_shell):
+    """Playwright's own internals have raised ``SystemExit`` live, so the launch's
+    except clause must catch it too, as a clean ``RuntimeError``."""
     chromium = _FakeChromium(0, [], launch_raises=SystemExit("playwright internals raised this"))
     _patch_fake_playwright(monkeypatch, chromium)
 
@@ -1482,7 +1305,7 @@ def test_measure_all_sections_no_usable_chromium_raises_even_on_system_exit(monk
         deck_trio.measure_all_sections([], "", "")
 
 
-def test_measure_all_sections_new_page_failure_raises_runtime_error(monkeypatch):
+def test_measure_all_sections_new_page_failure_raises_runtime_error(monkeypatch, pinned_shell):
     chromium = _FakeChromium(0, [], fail_new_page=True)
     _patch_fake_playwright(monkeypatch, chromium)
 
@@ -1492,19 +1315,12 @@ def test_measure_all_sections_new_page_failure_raises_runtime_error(monkeypatch)
 
 # --------------------------------------------------------- standalone safety
 
-def test_standalone_is_never_modified_happy_path(root):
-    before = _standalone_path(root).read_bytes()
-    deck_trio.main(["pyforge-alpha", "--head"])
-    assert _standalone_path(root).read_bytes() == before
-
-
 def test_standalone_is_never_modified_on_refusal(root):
     _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", NO_STYLE_POSTER)
     before = _standalone_path(root).read_bytes()
     with pytest.raises(SystemExit):
-        deck_trio.main(["pyforge-alpha", "--head"])
+        deck_trio.main(["pyforge-alpha", "--deck"])
     assert _standalone_path(root).read_bytes() == before
-
 
 def test_deck_standalone_is_never_modified_happy_path(root):
     _write(root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html", DECK_POSTER)
@@ -1524,33 +1340,94 @@ def test_deck_standalone_is_never_modified_on_refusal(root):
 # --------------------------------------------------------------- stamps (23.5)
 
 
-def test_head_write_lands_a_stamp_sidecar(root):
-    deck_trio.main(["pyforge-alpha", "--head"])
-
-    stamp = stamps.read_stamp(_head_path(root))
-    assert stamp is not None
-    assert stamp.tree
-    assert stamp.derived_at
-    assert stamp.etag is None  # pyforge-alpha was never seeded in this fixture
-
-
 def test_deck_write_lands_a_stamp_sidecar(root):
-    _write(root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html", DECK_POSTER)
+    """The stamp names the standalone's hash and the tool versions, never a
+    commit or an etag (CAP-33 as amended; herald Story 67.5)."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
 
     deck_trio.main(["pyforge-zeta", "--deck"])
 
-    stamp = stamps.read_stamp(_deck_path_for(root, "pyforge-zeta", "Zeta"))
-    assert stamp is not None
-    assert stamp.tree
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    stamp = stamps.read_stamp(deck_path)
+    assert stamp is not None and not stamp.legacy
+    assert dict(stamp.inputs) == {
+        "presentations/pyforge-zeta/project/Zeta Infographic standalone.html": hashlib.sha256(
+            poster.read_bytes()
+        ).hexdigest()
+    }
+    assert set(stamp.tools) >= {"pyforge.herald.refresh", "deck_trio.py", "playwright-chromium-headless-shell"}
+    assert "pyforge-herald" not in stamp.tools  # the package version is a constant; the module hash moves
+    raw = json.loads(deck_path.with_name(deck_path.name + ".stamp.json").read_text(encoding="utf-8"))
+    assert not {"tree", "etag", "derived_at", "uncommitted"} & set(raw)
 
 
-def test_head_and_deck_together_both_get_stamped(root):
-    _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", DECK_POSTER)
+def test_the_deck_s_stamp_covers_the_bundled_fonts_it_was_measured_with(root):
+    """The layout is measured with the bundled fonts inlined: each fonts.json and every
+    face it lists is an input, so a font change re-derives the Deck."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    _write(fonts / "fonts.json", '[{"family": "Archivo", "file": "a.woff2"}]')
+    (fonts / "a.woff2").write_bytes(b"wOF2")
 
-    deck_trio.main(["pyforge-alpha", "--head", "--deck"])
+    deck_trio.main(["pyforge-zeta", "--deck"])
 
-    assert stamps.read_stamp(_head_path(root)) is not None
-    assert stamps.read_stamp(_deck_path_for(root, "pyforge-alpha", "Alpha")) is not None
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    assert set(stamps.read_stamp(deck_path).inputs) == {
+        "presentations/pyforge-zeta/project/Zeta Infographic standalone.html",
+        "presentations/_design-systems/modernist/fonts/fonts.json",
+        "presentations/_design-systems/modernist/fonts/a.woff2",
+    }
+    assert "trio" not in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+    (fonts / "a.woff2").write_bytes(b"wOF2, hinted")
+    assert "trio" in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+
+
+def test_the_support_js_tag_is_written_only_when_the_deck_folder_ships_it(root):
+    """The x-dc runtime is loaded only from a folder that has it, and the file's presence
+    is an input of the stamp: the tag never names a file that is not there."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
+    _write(poster.parent / "support.js", "// x-dc runtime\n")
+
+    deck_trio.main(["pyforge-zeta", "--deck"])
+
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    assert '<script src="./support.js"></script>' in deck_path.read_text(encoding="utf-8")
+    assert "presentations/pyforge-zeta/project/support.js" in stamps.read_stamp(deck_path).inputs
+
+
+def test_the_deck_stage_import_is_written_only_when_the_deck_folder_ships_it(root):
+    """The slides are wrapped in the deck-stage import only for a folder that has
+    deck-stage.js, and the file is then an input of the stamp: the import never names a
+    file that is not there, and an edit to it re-derives the Deck."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
+    stage = poster.parent / "deck-stage.js"
+    _write(stage, "// deck-stage\n")
+
+    deck_trio.main(["pyforge-zeta", "--deck"])
+
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    text = deck_path.read_text(encoding="utf-8")
+    opening = (
+        '<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" '
+        'width="1920" height="1080" hint-size="100%,100%" data-uneditable="">'
+    )
+    assert text.count(opening) == 1 and text.count("</x-import>") == 1
+    assert (
+        text.index("</helmet>")
+        < text.index(opening)
+        < text.index("<section data-label=")
+        < text.index("</x-import>")
+        < text.index("</x-dc>")
+    )
+    inputs = stamps.read_stamp(deck_path).inputs
+    assert inputs["presentations/pyforge-zeta/project/deck-stage.js"] == hashlib.sha256(stage.read_bytes()).hexdigest()
+    assert "trio" not in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+    _write(stage, "// deck-stage, edited\n")
+    assert "trio" in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
 
 
 def test_deck_trio_derives_poster_with_act_num_and_act_title_vocabulary(root):
@@ -1572,28 +1449,6 @@ def test_deck_trio_derives_poster_with_act_num_and_act_title_vocabulary(root):
     assert len(parser.acts) == 1
     assert parser.acts[0].lbl == "ACT I"
     assert parser.acts[0].ttl == "Opening"
-
-
-def test_unchanged_derive_writes_stamp_when_sidecar_is_missing(root, monkeypatch):
-    _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", POSTER)
-    head_path = _head_path(root)
-    deck_trio.main(["pyforge-alpha", "--head"])
-    assert head_path.is_file()
-    stamp_path = head_path.with_name(head_path.name + ".stamp.json")
-    stamp_path.unlink()
-
-    calls: list[Path] = []
-    real_write_stamp = stamps.write_stamp
-
-    def _spy(artifact_path, **kwargs):
-        calls.append(artifact_path)
-        return real_write_stamp(artifact_path, **kwargs)
-
-    monkeypatch.setattr(deck_trio.stamps, "write_stamp", _spy)
-    deck_trio.main(["pyforge-alpha", "--head"])
-
-    assert calls == [head_path]
-    assert stamps.read_stamp(head_path) is not None
 
 
 def test_unchanged_deck_derive_writes_stamp_when_sidecar_is_missing(root, monkeypatch):
@@ -1622,31 +1477,147 @@ def test_unchanged_deck_derive_writes_stamp_when_sidecar_is_missing(root, monkey
     assert stamps.read_stamp(deck_path) is not None
 
 
-def test_second_unchanged_run_does_not_refresh_the_stamp(root, monkeypatch):
-    """When derived bytes match disk, ``_write_if_changed`` skips the write
-    and ``write_stamp`` is not called — verification runs leave the tree clean."""
-    deck_trio.main(["pyforge-alpha", "--head"])
-    first = stamps.read_stamp(_head_path(root))
+def test_second_unchanged_run_measures_and_writes_nothing(root, monkeypatch):
+    """The refresh run's gate (CAP-33, CAP-66): when the stamp still records the
+    standalone's hash and the tools, a second run measures nothing, writes no
+    Deck and no stamp."""
+    _write(_standalone_path(root), DECK_POSTER)
+    deck = _deck_path_for(root, "pyforge-alpha", "Alpha")
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    stamp_file = deck.with_name(deck.name + ".stamp.json")
+    first = (deck.read_bytes(), deck.stat().st_mtime_ns, stamp_file.read_bytes(), stamp_file.stat().st_mtime_ns)
 
-    calls: list[Path] = []
+    calls: list[object] = []
     real_write_stamp = stamps.write_stamp
 
     def _spy(artifact_path, **kwargs):
         calls.append(artifact_path)
         return real_write_stamp(artifact_path, **kwargs)
 
+    def _measure(*args):
+        calls.append("measured")
+        return []
+
     monkeypatch.setattr(deck_trio.stamps, "write_stamp", _spy)
-    deck_trio.main(["pyforge-alpha", "--head"])
+    monkeypatch.setattr(deck_trio, "measure_all_sections", _measure)
+    assert deck_trio.main(["pyforge-alpha", "--deck"]) == 0
 
     assert calls == []
-    second = stamps.read_stamp(_head_path(root))
-    assert second == first
+    assert (deck.read_bytes(), deck.stat().st_mtime_ns, stamp_file.read_bytes(), stamp_file.stat().st_mtime_ns) == first
 
+
+def test_a_moved_input_or_tool_re_derives(root, monkeypatch):
+    """A stamp is current only while the standalone's hash and every tool version
+    match: an edit to the standalone, or a new tool version, re-derives."""
+    _write(_standalone_path(root), DECK_POSTER)
+    deck = _deck_path_for(root, "pyforge-alpha", "Alpha")
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    measured: list[int] = []
+
+    def _measure(sections, poster_text, helmet_content):
+        measured.append(1)
+        return [(0, [0] * len(s.children)) for s in sections]
+
+    monkeypatch.setattr(deck_trio, "measure_all_sections", _measure)
+    real_tools = deck_trio.refresh.trio_tools
+    monkeypatch.setattr(deck_trio.refresh, "trio_tools", lambda r: {**real_tools(r), "playwright-python": "9.9.9"})
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    assert measured == [1]
+    assert stamps.read_stamp(deck).tools["playwright-python"] == "9.9.9"
+
+    _write(_standalone_path(root), DECK_POSTER.replace("</body>", "<!-- edited -->\n</body>"))
+    deck_trio.main(["pyforge-alpha", "--deck"])
+    assert measured == [1, 1]
 
 def test_a_refused_run_writes_no_stamp(root):
     _write(root / "presentations/pyforge-alpha/project/Alpha Infographic standalone.html", NO_STYLE_POSTER)
 
     with pytest.raises(SystemExit):
-        deck_trio.main(["pyforge-alpha", "--head"])
+        deck_trio.main(["pyforge-alpha", "--deck"])
 
-    assert stamps.read_stamp(_head_path(root)) is None
+    assert stamps.read_stamp(_deck_path_for(root, "pyforge-alpha", "Alpha")) is None
+
+
+# ------------------------------------------- pinned headless shell and fonts (67.5)
+
+
+def test_launch_uses_the_pinned_headless_shell_never_a_channel(root, monkeypatch):
+    """CAP-66, CAP-55: the layout is measured in the Playwright headless shell the
+    pixi lock installs into the Guild environment -- ``executable_path``, never
+    ``channel="chrome"`` (a system Chrome) and never Playwright's own download."""
+    shell = root / "pinned" / "chrome-headless-shell"
+    monkeypatch.setattr(deck_trio.refresh, "headless_shell", lambda prefix: shell)
+    seen: list[dict] = []
+
+    class _Chromium:
+        def launch(self, **kwargs):
+            seen.append(kwargs)
+            return object()
+
+    browser = deck_trio._launch(types.SimpleNamespace(chromium=_Chromium()), root)
+    assert browser is not None
+    assert seen == [{"executable_path": str(shell), "timeout": 30_000}]
+
+
+def test_no_pinned_shell_is_no_chrome(root, monkeypatch):
+    monkeypatch.setattr(deck_trio.refresh, "headless_shell", lambda prefix: None)
+    with pytest.raises(deck_trio.NoChrome):
+        deck_trio._launch(types.SimpleNamespace(chromium=None), root)
+
+
+def test_no_pinned_shell_reports_derive_skipped_and_writes_nothing(root, monkeypatch, capsys):
+    """CAP-33: a host without the pinned headless shell reports
+    ``derive-skipped: no chrome`` rather than failing the run (exit 0)."""
+    _write(_standalone_path(root), DECK_POSTER)
+
+    def _no_chrome(*args):
+        raise deck_trio.NoChrome("no playwright-chromium-headless-shell")
+
+    monkeypatch.setattr(deck_trio, "measure_all_sections", _no_chrome)
+    assert deck_trio.main(["pyforge-alpha", "--deck"]) == 0
+    assert "derive-skipped: no chrome" in capsys.readouterr().out
+    deck = _deck_path_for(root, "pyforge-alpha", "Alpha")
+    assert not deck.exists()
+    assert stamps.read_stamp(deck) is None
+
+
+@pytest.mark.parametrize(
+    ("url", "aborted"),
+    [
+        ("https://fonts.googleapis.com/css2?family=Archivo", True),
+        ("http://example.invalid/x.png", True),
+        ("data:font/woff2;base64,AAAA", False),
+        ("about:blank", False),
+    ],
+)
+def test_every_remote_request_is_refused(url, aborted):
+    calls: list[str] = []
+    route = types.SimpleNamespace(
+        request=types.SimpleNamespace(url=url),
+        abort=lambda: calls.append("abort"),
+        continue_=lambda: calls.append("continue"),
+    )
+    deck_trio._offline(route)
+    assert calls == (["abort"] if aborted else ["continue"])
+
+
+def test_bundled_fonts_reach_the_measuring_page_and_not_the_deck(root, monkeypatch):
+    """CAP-55: the bundled fonts are served inline to the measuring page; the
+    Deck's own ``<head>`` carries the standalone's links verbatim."""
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    _write(fonts / "fonts.json", json.dumps([{"family": "Archivo", "file": "archivo.woff2", "weight": 700}]))
+    (fonts / "archivo.woff2").write_bytes(b"wOF2-fixture")
+    helmets: list[str] = []
+
+    def _measure(sections, poster_text, helmet_content):
+        helmets.append(helmet_content)
+        return [(0, [0] * len(s.children)) for s in sections]
+
+    monkeypatch.setattr(deck_trio, "measure_all_sections", _measure)
+    _write(_standalone_path(root), DECK_POSTER)
+    deck_trio.main(["pyforge-alpha", "--deck"])
+
+    assert '@font-face{font-family:"Archivo";font-weight:700;' in helmets[0]
+    assert "data:font/woff2;base64," in helmets[0]
+    assert "@font-face" not in _deck_path_for(root, "pyforge-alpha", "Alpha").read_text(encoding="utf-8")
+

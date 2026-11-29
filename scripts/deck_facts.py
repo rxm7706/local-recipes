@@ -12,10 +12,13 @@ never guessed.
 
 Deterministic on purpose: facts are sorted by ``id``, ``tree`` is the HEAD sha
 (suffixed ``-dirty`` when tracked files were uncommitted) and ``derived_at`` the
-HEAD commit date, so a re-run on an unchanged tree writes identical bytes.
+HEAD commit date. The ledger is rewritten only when a row (or the deck or persona)
+moved: a re-derive whose only change would be ``tree`` / ``derived_at`` writes
+nothing, so a refresh on unchanged inputs adds nothing to git (herald Story 67.5,
+spec-pyforge-herald CAP-21, CAP-36), and a dirty tree is recorded, never refused.
 
 Both verbs walk every MARKED surface of the deck (Story 21.3, CAP-2) -- the
-poster (always, whether marked or not, as before), plus the head, the
+poster (always, whether marked or not, as before), plus the
 Infographic Deck, the exec summary and the three marp sources, each included
 only when it exists AND already carries at least one ``data-fact`` occurrence
 (``discover_surfaces``). A surface with no marks is invisible to both verbs, so
@@ -33,6 +36,8 @@ which surface it is; a clean surface prints no block at all:
                value nor one of its shown_as literals (per surface)
     drifted    a row whose fresh derivation differs from the file (ledger-wide,
                not surface-scoped)
+    dated      a date row whose fresh derivation differs: reported, never
+               counted as drift (a date never moves a verdict)
     unsourced  a row the current run could not derive (its omit reason follows;
                ledger-wide)
     unshown    a row neither marked nor shown anywhere across every walked
@@ -76,13 +81,27 @@ is a usage error (unknown slug, ``--check`` before a ledger exists) -- exit 2.
 This is NOT a detector (no ``DETECTOR`` marker, never in ``detectors``/
 ``detectors-ci``).
 
+Structural rows (``spec-pyforge-herald`` CAP-15 as amended 2026-11-28, Story 67.6) are
+what CAP-66's currency check (``scripts/deck_currency.py``) judges without running any
+station: ``guild_stations`` (the roster's station names, in roster order) on every
+deck; on a station deck, ``<station>_verbs`` (the verb or duty names the station's own
+top-level ``--help`` lists, in order, recorded here at the refresh -- never a static
+``add_parser`` scan, which miscounts dynamically registered verbs); and, where the
+deck has its own Spec, ``caps_shipped`` / ``caps_ready`` / ``caps_retired`` (distinct
+capability ids by their ``(shipped|ready|retired <date>`` marker). A deck tells no dated
+history (CAP-65), so no ``dream_log_<date>`` row is derived; a date row
+(``tree_commit_date``, ``poster_last_commit_date``) may be shown, marked, and its move
+is reported ``dated`` by ``--check``, never counted as drift.
+
 Usage (the ``scripts/deck_export.py`` precedent: one script, one pixi task)::
 
-    pixi run -e local-recipes deck-facts <slug> [--check] [--refresh] [--with-tests]
+    pixi run -e pyforge-guild deck-facts <slug> [--check] [--refresh] [--with-tests]
 
 ``--with-tests`` adds a ``tests_collected`` row by running the station's own
-``pytest --collect-only -q`` over its ``tests/`` in its own pixi env; the default
-run is offline and takes seconds.
+``pytest --collect-only -q`` over its ``tests/`` in its own pixi env. A station deck's
+run also asks the station's own ``--help`` (``pixi run --frozen -e pyforge-<station>
+<entry> --help``) for its verb list; the rest of the run is offline, and it takes
+seconds.
 """
 from __future__ import annotations
 
@@ -106,10 +125,10 @@ from fleet_scan import parse_sprint_status
 
 POSTER_SUFFIX = " Infographic standalone.html"
 # The other surfaces Story 21.3 walks (spec-deck-family-lockstep CAP-2), mirroring
-# scripts/deck_trio.py's own HEAD/DECK suffix literals -- kept as separate
-# constants here rather than imported, matching this script's existing
-# no-cross-import-between-scripts convention.
-HEAD_SUFFIX = " - Infographic.dc.html"
+# scripts/deck_trio.py's own DECK suffix literal -- kept as a separate constant here
+# rather than imported, matching this script's existing no-cross-import-between-scripts
+# convention. The Design-wrapped head retired (spec-pyforge-herald CAP-20 as amended;
+# herald Story 67.7) and is no surface.
 DECK_SUFFIX = " - Infographic Deck.dc.html"
 EXEC_SUMMARY_SUFFIX = " - Executive Summary.dc.html"
 # The three Standard-export-set marp sources (docs/how-to/presentation-deck.md
@@ -121,19 +140,25 @@ STATION_PREFIX = "pyforge-"
 # facts-ledger.md). Its pair is the per-station `steward_*` pair every deck
 # carries -- annotated, never duplicated under an unprefixed id.
 LEDGER_PROXY = {"pyforge-unifying-strategy": "steward"}
-GROUNDTRUTH_SOURCE = "pixi run -e local-recipes bmad-groundtruth"
+GROUNDTRUTH_SOURCE = "pixi run -e pyforge-guild bmad-groundtruth"
 TREE_DATE_SOURCE = "git log -1 --format=%cs"
+# The date class: shown only marked under the "as of" stamp, and never a verdict --
+# --check reports their move as `dated`, never as `drifted` (CAP-15, Story 67.6).
+DATE_ROWS = frozenset({"tree_commit_date", "poster_last_commit_date"})
+# A station's own --help is asked for its verb list at the refresh; it may build an
+# editable package first, so the bound is generous.
+HELP_TIMEOUT_S = 600
 
-# Literal first argument of an argparse ``add_parser("…")`` call, possibly on
-# the next line. Dynamic ``add_parser(name)`` calls are deliberately not counted.
-_ADD_PARSER = re.compile(r"""\.add_parser\(\s*["']([^"'\n]+)["']""")
 # A capability DEFINITION line in the spec's own id scheme -- a bold `- **CAP-N`
 # bullet or a `### HER-4..HER-10` heading (ranges expand) -- never a prose
 # mention, so a plain `- CAP-6's surface …` bullet does not count.
 _CAP_DEF = re.compile(r"^\s*(?:-\s*\*\*|#+\s*\*{0,2})(CAP|HER)-(\d+)(?:\.\.(?:CAP-|HER-)?(\d+))?\b")
-# A dated Realization-log entry in a Dream: `- **2026-07-23** — …` (also
-# `- **2026-07-17/18**`, `- **2026-07-23 (later)**`; the first date is the entry's).
-_DREAM_LOG = re.compile(r"^\s*-\s*\*\*(\d{4}-\d{2}-\d{2})")
+# A capability heading's marker (CHAIN-STANDARD section 4: three, closed): the first
+# `(shipped <date>`, `(ready <date>` or `(retired <date>` on the definition line.
+_CAP_MARKER = re.compile(r"\((shipped|ready|retired) \d{4}-\d{2}-\d{2}")
+CAP_MARKERS = ("shipped", "ready", "retired")
+# A subcommand name as --help prints it (argparse, click, typer).
+_VERB = re.compile(r"[a-z][a-z0-9_-]*")
 _CONDA_PKG = re.compile(r"/bmad-loop-(\d[^-/]*)-[^-/]+\.(?:conda|tar\.bz2)\b")
 # `2132 tests collected in 1.3s` and `45/50 tests collected (5 deselected)` -> N.
 _PYTEST_COLLECTED = re.compile(r"(\d+)(?:/\d+)? tests? collected")
@@ -272,9 +297,30 @@ def ledger_counts(path: Path) -> tuple[str, str]:
     return f"{s_done}/{len(stories)}", f"{e_done}/{len(epics)}"
 
 
+def capability_markers(body: list[str]) -> dict[str, str]:
+    """``{capability id: marker}`` from a Spec body: each single-id definition line
+    (``_CAP_DEF``, ranges excluded) with a ``(shipped|ready|retired <date>`` marker,
+    the line's first marker and the id's first such line winning. An id defined on no
+    marked line is absent -- an unmarked heading is counted under no marker."""
+    found: dict[str, str] = {}
+    for ln in body:
+        m = _CAP_DEF.match(ln)
+        if not m or m.group(3):
+            continue
+        marker = _CAP_MARKER.search(ln)
+        if marker:
+            found.setdefault(f"{m.group(1)}-{int(m.group(2))}", marker.group(1))
+    return found
+
+
+def roster(root: Path) -> list[str]:
+    """The guild roster's station names in the roster's own order."""
+    loaded = json.loads((root / "docs/governance/guild-roster.json").read_text(encoding="utf-8"))
+    return list(loaded["stations"])
+
+
 def stations(root: Path) -> list[str]:
-    roster = json.loads((root / "docs/governance/guild-roster.json").read_text(encoding="utf-8"))
-    return sorted(roster["stations"])
+    return sorted(roster(root))
 
 
 def ledger_path(root: Path, station: str) -> Path:
@@ -313,33 +359,65 @@ def tests_collected(root: Path, station: str) -> str | None:
     return None
 
 
-def cli_verbs(root: Path, pkg_dir: Path, station: str, entry: str) -> tuple[list[str], str] | None:
-    """(sorted distinct literal add_parser verbs, scanned path) for a console entry.
+def help_command(station: str, entry: str) -> list[str]:
+    """The station's own top-level --help, in its own env (atlas and warden are not
+    in the Guild env) -- the command a ``<station>_verbs`` row names as its source."""
+    return ["pixi", "run", "--frozen", "-e", f"pyforge-{station}", entry, "--help"]
 
-    The console entry `pyforge.<station>.<mod>:main` names the CLI module; when
-    that module sits in a sub-package (marshal's `cli/main.py`) the whole
-    sub-package is scanned, otherwise the single file.
+
+def station_help(root: Path, station: str, entry: str) -> str | None:
+    """The station's --help stdout, or None when it did not run cleanly. A subprocess,
+    never an import: this script imports no station package."""
+    env = dict(os.environ, NO_COLOR="1", TERM="dumb", COLUMNS="200")
+    try:
+        proc = subprocess.run(help_command(station, entry), cwd=root, capture_output=True,
+                              text=True, check=False, env=env, timeout=HELP_TIMEOUT_S)
+    except (OSError, subprocess.TimeoutExpired):
+        return None
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def _section(lines: list[str], start: int) -> list[str]:
+    """The lines after ``lines[start]`` up to the next unindented, non-blank line."""
+    out: list[str] = []
+    for ln in lines[start + 1:]:
+        if ln.strip() and not ln[0].isspace():
+            break
+        out.append(ln)
+    return out
+
+
+def parse_help_verbs(text: str) -> list[str]:
+    """The subcommand names a top-level --help lists, in its own order.
+
+    argparse: the ``{a,b,c}`` choices line of ``positional arguments:`` when the
+    subparsers print one, else the names indented four spaces under it (a
+    ``metavar`` hides the braces). click: the ``Commands:`` section. typer/rich: the
+    rows of the ``Commands`` box. A help with none of them yields ``[]``.
     """
-    module = entry.split(":", 1)[0]
-    prefix = f"pyforge.{station}."
-    if not module.startswith(prefix):
-        return None
-    src = pkg_dir / "src" / "pyforge" / station
-    candidate = src.joinpath(*module[len(prefix):].split("."))
-    if candidate.with_suffix(".py").is_file():
-        mod_file = candidate.with_suffix(".py")
-    elif (candidate / "__init__.py").is_file():
-        mod_file = candidate / "__init__.py"
-    else:
-        return None
-    if mod_file.parent == src:
-        files, scanned = [mod_file], mod_file
-    else:
-        files, scanned = sorted(mod_file.parent.glob("*.py")), mod_file.parent
-    verbs: set[str] = set()
-    for f in files:
-        verbs.update(_ADD_PARSER.findall(f.read_text(encoding="utf-8")))
-    return sorted(verbs), scanned.relative_to(root).as_posix()
+    lines = text.splitlines()
+    for i, ln in enumerate(lines):
+        if ln.strip() == "positional arguments:":
+            body = _section(lines, i)
+            for b in body:
+                m = re.match(r"^ {2}\{([^}]*)\}", b)
+                if m:
+                    return [v.strip() for v in m.group(1).split(",") if _VERB.fullmatch(v.strip())]
+            names = [m.group(1) for b in body if (m := re.match(r"^ {4}(\S+)(?: {2,}|$)", b))]
+            return [n for n in names if _VERB.fullmatch(n)]
+        if ln.strip() == "Commands:":
+            names = [m.group(1) for b in _section(lines, i) if (m := re.match(r"^ {2}(\S+)(?: {2,}|$)", b))]
+            return [n for n in names if _VERB.fullmatch(n)]
+        if re.match(r"^\s*╭─+ Commands ─", ln):
+            names = []
+            for b in lines[i + 1:]:
+                if b.lstrip().startswith("╰"):
+                    break
+                m = re.match(r"^\s*│ (\S+)(?: {2,}|\s*│?$)", b)
+                if m and _VERB.fullmatch(m.group(1)):
+                    names.append(m.group(1))
+            return names
+    return []
 
 
 def poster_hits(root: Path, slug: str) -> list[Path]:
@@ -393,7 +471,7 @@ def _marp_source(marp_dir: Path, slug: str, kind: str) -> Path | None:
 def discover_surfaces(root: Path, slug: str, notes: list[str]) -> list[tuple[str, Path | None]]:
     """``[(surface name, path)]`` in a fixed report order: ``poster`` first
     (``None`` when missing -- the one surface always reported on), then
-    ``head``, ``infographic-deck``, ``exec-summary``, ``marp-deck``,
+    ``infographic-deck``, ``exec-summary``, ``marp-deck``,
     ``marp-executive-summary`` and ``marp-infographic`` -- each included only
     when it exists AND is marked (see ``_has_marks``). Ambiguous multi-hit
     globs are named in ``notes`` (the caller prints them to stderr).
@@ -402,8 +480,7 @@ def discover_surfaces(root: Path, slug: str, notes: list[str]) -> list[tuple[str
     marp_dir = root / "presentations" / slug / "src" / "marp"
     hits = poster_hits(root, slug)
     surfaces: list[tuple[str, Path | None]] = [("poster", hits[0] if hits else None)]
-    for name, suffix in (("head", HEAD_SUFFIX), ("infographic-deck", DECK_SUFFIX),
-                          ("exec-summary", EXEC_SUMMARY_SUFFIX)):
+    for name, suffix in (("infographic-deck", DECK_SUFFIX), ("exec-summary", EXEC_SUMMARY_SUFFIX)):
         path = _suffix_hit(project, suffix, notes)
         if path is not None and _has_marks(path):
             surfaces.append((name, path))
@@ -556,7 +633,14 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
     else:
         omit("poster_last_commit_date", "no poster")
 
-    # --- the deck's own chain: SPEC.md status + capabilities, Dream status + log dates
+    # --- every deck: the guild roster (structural, CAP-15 as amended 2026-11-28)
+    roster_file = root / "docs/governance/guild-roster.json"
+    order = roster(root)
+    names = ", ".join(order)
+    facts.append(fact("guild_stations", names, rel(roster_file),
+                      "the roster's stations, in roster order (structural)", [str(len(order))]))
+
+    # --- the deck's own chain: SPEC.md status + capabilities (count and by marker), Dream status
     spec_hits = sorted((root / "_bmad-output/projects").glob(
         f"*/planning-artifacts/specs/spec-{slug}/SPEC.md"))
     if len(spec_hits) == 1:
@@ -585,8 +669,18 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
             omit("spec_capabilities", f"no capability definition lines (- **CAP-N** / - **HER-N**) in {rel(spec)}")
         else:
             omit("spec_capabilities", f"{rel(spec)} defines capabilities under mixed id schemes {sorted(defs)}")
+        by_marker = capability_markers(body)
+        if by_marker:
+            for marker in CAP_MARKERS:
+                n = sum(1 for m in by_marker.values() if m == marker)
+                facts.append(fact(f"caps_{marker}", str(n), rel(spec),
+                                  f"distinct capability ids whose definition line's first "
+                                  f"`(<marker> <date>` marker is `({marker}` (structural)"))
+        else:
+            omit("caps_shipped, caps_ready, caps_retired",
+                 f"no `(shipped|ready|retired <date>` marker on a capability definition line in {rel(spec)}")
     else:
-        omit("spec_status, spec_capabilities",
+        omit("spec_status, spec_capabilities, caps_shipped, caps_ready, caps_retired",
              f"{len(spec_hits)} SPEC.md match _bmad-output/projects/*/planning-artifacts/specs/spec-{slug}/")
 
     dream = root / "docs/dreams" / f"{slug}.md"
@@ -601,17 +695,9 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
         facts.append(fact("dream_status", dstatus, rel(dream), "frontmatter status"))
     else:
         omit("dream_status", f"{rel(dream)} missing or has no frontmatter status")
-    if dream.is_file():
-        dates = sorted({m.group(1) for ln in dream.read_text(encoding="utf-8").splitlines()
-                        if (m := _DREAM_LOG.match(ln))})
-        for d in dates:
-            facts.append(fact(f"dream_log_{d}", d, rel(dream), "Realization log entry date"))
-        if not dates:
-            omit("dream_log_*", f"no dated `- **YYYY-MM-DD` entries in {rel(dream)}")
-    else:
-        omit("dream_log_*", f"{rel(dream)} missing")
+    # No `dream_log_<date>` rows: a deck tells no dated history (CAP-65, Story 67.6).
 
-    # --- station decks: package, console entry, CLI verbs, test count
+    # --- station decks: package, console entry, verbs from the station's own --help, test count
     if station in guild:
         pkg_dir = root / "src/shared/packages" / slug
         pyproject = pkg_dir / "pyproject.toml"
@@ -626,19 +712,23 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
                 name, entry = min(scripts.items())
                 facts.append(fact("console_entry", name, rel(pyproject),
                                   "first [project.scripts] key (sorted)"))
-                found = cli_verbs(root, pkg_dir, station, entry)
-                if found and found[0]:
-                    verbs, scanned = found
-                    facts.append(fact("cli_verbs", str(len(verbs)), scanned,
-                                      'distinct literal add_parser("…") first arguments under the '
-                                      "console entry's module (static scan; dynamic add_parser(name) not counted)",
-                                      [", ".join(verbs)]))
+                verbs_id = f"{station}_verbs"
+                command = " ".join(help_command(station, name))
+                text = station_help(root, station, name)
+                verbs = parse_help_verbs(text) if text is not None else []
+                if verbs:
+                    facts.append(fact(verbs_id, ", ".join(verbs), command,
+                                      "the verb or duty names the station's own top-level --help lists, "
+                                      "in order, recorded at the refresh (structural; never a static "
+                                      "add_parser scan)", [str(len(verbs))]))
+                elif text is None:
+                    omit(verbs_id, f"`{command}` did not run cleanly")
                 else:
-                    omit("cli_verbs", f"no literal add_parser(\"…\") calls under {entry}")
+                    omit(verbs_id, f"`{command}` lists no subcommands this script can read")
             else:
-                omit("console_entry, cli_verbs", f"no [project.scripts] in {rel(pyproject)}")
+                omit(f"console_entry, {station}_verbs", f"no [project.scripts] in {rel(pyproject)}")
         else:
-            omit("package_version, console_entry, cli_verbs", f"{rel(pyproject)} not found")
+            omit(f"package_version, console_entry, {station}_verbs", f"{rel(pyproject)} not found")
 
     if not with_tests:
         omit("tests_collected", "only derived under --with-tests", quiet=True)
@@ -652,10 +742,8 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
     else:
         omit("tests_collected", f"{slug} is not a station: no pyforge-<station> env to collect from")
 
-    # --- genesis: the guild roster and the Dream tier
+    # --- genesis: the Dream tier
     if slug == "pyforge-genesis":
-        roster = root / "docs/governance/guild-roster.json"
-        facts.append(fact("guild_stations", str(len(guild)), rel(roster), "length of stations"))
         counts = genesis_dream_status_counts(root)
         facts.append(fact("dreams_total", str(sum(counts.values())), GENESIS_DREAMS_SOURCE,
                           "count of Dreams with a frontmatter status (live by status; "
@@ -680,11 +768,26 @@ def derive(root: Path, slug: str, with_tests: bool = False) -> tuple[dict, list[
     return doc, notes, omitted
 
 
+def _ledger_rows_moved(current_text: str, fresh: dict) -> bool:
+    """Whether the ledger on disk differs from ``fresh`` in anything but ``tree`` and
+    ``derived_at`` -- those two move with every commit, and a rewrite for them alone
+    would churn the ledger on unchanged inputs (herald Story 67.5). An unparseable
+    ledger has moved."""
+    try:
+        loaded = yaml.safe_load(current_text)
+    except yaml.YAMLError:
+        return True
+    if not isinstance(loaded, dict):
+        return True
+    same_header = {**fresh, "tree": loaded.get("tree"), "derived_at": loaded.get("derived_at")}
+    return render_yaml(same_header) != current_text
+
+
 def render_yaml(doc: dict) -> str:
     q = lambda s: json.dumps(s, ensure_ascii=False)
     out = [
         "# GENERATED by scripts/deck_facts.py -- do not hand-edit. Regenerate with:",
-        f"#     pixi run -e local-recipes deck-facts {doc['deck']}",
+        f"#     pixi run -e pyforge-guild deck-facts {doc['deck']}",
         ("# Shape + source catalog: _bmad-output/projects/pyforge-herald/planning-artifacts/"
          "specs/spec-pyforge-herald/facts-ledger.md"),
         f"deck: {doc['deck']}",
@@ -787,7 +890,7 @@ def _check_surface(path: Path, rows: dict, literals: dict,
                     by_literal: dict) -> tuple[list[str], set[str], str, int, int, int, int]:
     """(lines, marked ids, visible text, resolved, shown, n_mismatch, n_unmarked)
     for one surface -- the mismatch check plus the unmarked-token sweep, reused
-    per marked surface (poster, head, Infographic Deck, exec summary, a marp
+    per marked surface (poster, Infographic Deck, exec summary, a marp
     source). Identical to the poster-only logic this replaces."""
     lines: list[str] = []
     marked_ids: set[str] = set()
@@ -874,7 +977,10 @@ def check(root: Path, slug: str, ledger: dict, fresh: dict,
         if lv == fv:
             continue
         why = omit_reason(fid) if fv is None else None
-        if why is not None:
+        if fid in DATE_ROWS and lv is not None and fv is not None:
+            # A date moves with every commit: reported, never counted as drift (CAP-15).
+            lines.append(f'dated     {fid}  ledger "{lv}", fresh "{fv}" -- a date: never a verdict')
+        elif why is not None:
             n_unsourced += 1
             lines.append(f'unsourced  {fid}  ledger "{lv}" -- not derived this run: {why}')
         else:
@@ -1070,7 +1176,7 @@ def _replacement(old: str, previous: dict | None, row: dict) -> str:
 
 def refresh(previous: dict, fresh: dict, surface_text: str) -> tuple[str, list[str], int, int]:
     """(rewritten surface text, report lines, n_refreshed, n_skipped) -- CAP-6,
-    reusable for any marked surface (poster, head, Infographic Deck, exec
+    reusable for any marked surface (poster, Infographic Deck, exec
     summary, a marp source) -- the caller names the surface and prints the
     aggregate summary; this is the per-surface splice.
 
@@ -1174,7 +1280,7 @@ def main(argv: list[str] | None = None) -> int:
     if args.check and not args.refresh:
         if previous is None:
             ap.error(f"presentations/{args.slug}/facts.yaml not found -- run: "
-                     f"pixi run -e local-recipes deck-facts {args.slug}")
+                     f"pixi run -e pyforge-guild deck-facts {args.slug}")
         for line in check(root, args.slug, previous, fresh, omitted):
             print(line)
         return 0
@@ -1194,8 +1300,10 @@ def main(argv: list[str] | None = None) -> int:
                 raw_by_name[name] = path.read_bytes()
 
     text = render_yaml(fresh)
-    changed = not ledger_file.is_file() or ledger_file.read_text(encoding="utf-8") != text
-    ledger_file.write_text(text, encoding="utf-8")
+    current = ledger_file.read_text(encoding="utf-8") if ledger_file.is_file() else None
+    changed = current is None or _ledger_rows_moved(current, fresh)
+    if changed and current != text:
+        ledger_file.write_text(text, encoding="utf-8")
     print(f"{args.slug}: {'wrote' if changed else 'unchanged'} "
           f"presentations/{args.slug}/facts.yaml ({len(fresh['facts'])} facts)")
     if not args.refresh:

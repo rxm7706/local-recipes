@@ -1,0 +1,80 @@
+---
+title: '67.16: The Scribe deck states the present'
+type: 'docs'
+created: '2026-11-28'
+status: 'done'
+story: 67-16-the-scribe-deck-states-the-present
+spec: spec-pyforge-herald
+difficulty: 'hard'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - 'presentations/pyforge-scribe/**'
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-67-16-the-scribe-deck-states-the-present.md'
+context:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/epics.md
+  - docs/dreams/pyforge-herald.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/infographic-standard.md
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/facts-ledger.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** The Scribe deck states an earlier tree.
+
+**Approach:** Refresh it with the refresh run and rewrite its prose to the present.
+
+Ledger key: `67-16-the-scribe-deck-states-the-present`. Type / Effort / Deps: docs / L / S-67.5, S-67.6, S-67.7. Flag: none (`spec-feature-flag-governance` Q1: documentation).
+
+### Living CAP citations
+
+- spec-pyforge-herald CAP-65, CAP-66 (minted 2026-11-28).
+- FR-16.1 ← CAP-65.
+- FR-16.4 ← CAP-66.
+- no AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- Check each claim against the station's `--help`, `contract.md`, skill and Spec on the day.
+- Read every verdict from its exit code, never through a pipe.
+
+**Never:**
+- Never publish to claude.ai from the story; the operator publishes.
+- Never type a count or date; mark it under the "as of" stamp.
+- Never publish to the operator's claude.ai account; publishing is the operator's act (CAP-47's rule).
+
+## Acceptance Criteria
+
+**Given** the Scribe deck's prose, facts and exports were last derived against an earlier tree and its prose names things the tree no longer has
+**When** a refresh run merges any artifact edits by hand, re-derives its facts and derived files from hashed inputs, and rewrites every surface (the React/JSX deck, the poster, the Infographic Deck, the Executive Summary, the Marp sources and the narration extract) to state the present
+**Then** `deck_currency.py` reports no finding in `pyforge-scribe`, `deck-facts pyforge-scribe --check` reads 0 mismatch, and `test_deck_history.py` passes for the deck with its `xfail` mark removed
+**And** its README ledger is one current row, and a pptx is re-exported only where its input hash moved
+
+</intent-contract>
+
+## Verification
+
+**Commands:**
+- `pixi run -e pyforge-guild python scripts/deck_currency.py --root . --json` -- expected: exit 0, and no finding names presentations/pyforge-scribe/
+- `pixi run -e pyforge-guild deck-facts pyforge-scribe --check` -- expected: exit 0
+- `pixi run -e pyforge-herald pyforge-herald-live-test` -- expected: exit 0
+
+## Binding
+
+- Dream: `docs/dreams/pyforge-herald.md`, the 2026-11-28 entry (herald's outputs state the present and stay current).
+- Epic: Epic 67, Story 67.16. Ledger key `67-16-the-scribe-deck-states-the-present`, minted `backlog`; one pull request with steward Epic 152, doctor Epic 74, scribe Epic 40 and marshal Epic 132.
+
+## Spec Change Log
+
+- 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refreshed (wave 4 lane): poster, prototype, Executive Summary, Marp sources, narration and README rewritten to the present; facts, slides, Infographic Deck and exports re-derived; `deck_currency.py` 0 findings for the deck, `deck-facts --check` 0 mismatch (165/165), the deck's strict xfail in `test_deck_history.py` XPASSes. `pyforge-herald-live-test` stays red until the main session removes the mark; status `in-review`.
+- 2026-11-28: review fixes (round 5): "Supersede, never delete" is qualified on every head that carries it — supersession is built into the compile, `scribe capture` has no flag for it yet (the capture flag is next) and a rule retired today is archived, never erased (Spec CAP-1, CAP-2; `scribe capture --help`); slides re-extracted; README measurement re-taken. Derived Infographic Deck, Marp standalone and pptx await re-derivation (`input-hash`).
+- 2026-11-28: review fixes (verify round 2): the Executive Summary fits its 1920×1080 frame (its content ran 27 px past it): headline, paragraph, pillar and outcome-band spacing tightened, content and type unchanged; checked by a headless render at frame size.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

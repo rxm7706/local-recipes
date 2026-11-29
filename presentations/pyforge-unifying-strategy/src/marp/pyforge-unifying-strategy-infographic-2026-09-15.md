@@ -2,7 +2,7 @@
 marp: true
 paginate: true
 size: 16:9
-title: PyForge Unifying Strategy — Infographic
+title: Foundry Platform — Infographic
 style: |
   section { background:#f3f2f2; color:#201e1d; font-family:'Archivo',Arial,Helvetica,sans-serif; font-size:24px; }
   h1 { letter-spacing:-0.02em; color:#201e1d; }
@@ -24,316 +24,190 @@ style: |
 
 <!-- _class: lead -->
 
-PYFORGE ESTATE DREAM · STEWARD CHAIN · Status — Evergreen · CAP-1..18 closed 2026-08-26 · CAP-19 live
+PYFORGE · STEWARD'S CHAIN · FOUNDRY PLATFORM · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-28</span>
 
-# The Canopy
+# Foundry Platform
 
-`pyforge-unifying-strategy` · the 8-station hub-and-spoke enterprise architecture
+`pyforge-unifying-strategy` — the host at `src/platform/` mounts every PyForge station: one sign-in, one grammar, one event backbone, one query plane — auditable, controlled, contained, honest and recoverable.
 
-Eight capability stations that each shipped as an **excellent CLI** — and stopped there. The Canopy (`src/platform/`) mounts all eight under **one chrome, one session, one grammar, one event backbone and one query plane**, and carries the governance mandate: schema change auditable, identity revocable, failure contained.
-
-`pyforge <station> <noun> <verb>` · hub-and-spoke · modular monolith · air-gap first · 19 capabilities
-
----
-
-## At a glance
-
-| Owner | Host | Scope | Infra — exactly | Live proof (CRC) |
-| --- | --- | --- | --- | --- |
-| Steward | Django 5.2 · Python 3.12 | 19 CAPs · Epics 18–37 | PostgreSQL · Redis · K8s | `/` 200 · 40/40 tiers |
-
-### Why the Canopy — eight stations, one canopy, sign in once, never leave the origin
-
-**01** Warden · **02** Atlas · **03** Mason · **04** Marshal · **05** Doctor · **06** Herald · **07** Scribe · **08** Steward
+<span data-fact="guild_stations">8</span> stations on one host · <span data-fact="spec_capabilities">21</span> capabilities plus the host contract · Dream <span data-fact="dream_status">specified</span> · steward stories <span data-fact="steward_stories_done_total">553/571</span> done · fleet stories <span data-fact="fleet_stories_done_total">2017/2047</span> done
 
 ---
 
 <!-- _class: part -->
 
-## ACT I — Eight terminals
+## ACT I
 
-The friction
+# Many terminals, one platform
 
----
-
-## 01 · The problem
-
-Each station shipped as a **genuinely good CLI and stopped there**. An operator holding compliance findings, package health, fleet status and build queues gets **no help from the estate in relating them**.
-
-- **8** terminals and mental models per operator — no shared identity or vocabulary
-- **1/8** portals mounted before the drain — warden's, at `/compliance/`; the pattern was never repeated
-- **0** ways for one station to tell another that something happened
-
-**The mandate is governance:** auditable schema change, revocable identity, contained failure — five RFCs + eight blind-spot directives. Never merely a UI project.
+The problem and the model
 
 ---
 
-## 02 · Four users, four broken paths
+## 01 · The problem · 02 · Four users, one entry point
 
-| Who | Reached the estate through | What was broken |
-| --- | --- | --- |
-| Platform engineer | eight separate CLIs | no shared grammar; every station its own verbs and output shape |
-| Compliance auditor | warden's portal — the one that existed | compliance and nothing else; no path to context |
-| Platform operator | `kubectl`, Helm, the chart | the app's own database role could alter its own schema |
-| **Autonomous agent** | atlas's MCP server — the only one | seven stations had no service face; long ops died with the connection |
+A station alone has its own verbs, its own output and its own sign-in; nothing tells one station what another did. Foundry Platform gives every station a portal and a service face on one host and one session.
 
-The agent is a **first-class user**: five of the nineteen capabilities exist mainly to make the estate legible to something that is not a human.
+| User | What they get |
+| --- | --- |
+| Platform engineer | `pyforge <station> <noun> <verb>` beside each station's own command |
+| Compliance auditor | Warden's portal, and an index of promises with the check for each |
+| Platform operator | one image deployed by Helm; an app database account that cannot change the schema |
+| Autonomous agent | a service face per station; long work survives a disconnect |
+
+---
+
+## 03 · The hub-and-spoke shape · 04 · Words it leans on
+
+- **One web process** carries the shared interface, sign-in, the front door, a portal and a service face per station, command dispatch and the event backbone; heavy work goes to Celery workers.
+- **Stations arrive from this workspace's own packages** under `src/shared/packages/` (the platform environment installs `pyforge-steward` and `pyforge-warden` as pixi path dependencies); the host reaches station code through `pyforge.core.station_port` and never imports `pyforge.*` but for one dated carve-out, allow-listed file by file: `src/platform/ingest/github_projects/` imports `pyforge.steward.keys` and `pyforge.steward.sync`.
+- **Infrastructure** is PostgreSQL, Redis and Kubernetes; in production the enterprise runs the database, the cache and an S3-compatible store — consumed, never operated.
+- **Words:** station · Foundry Platform · Lane 1, 2 and 3 as front door, portal, board · service face · shared interface · query plane · hook and plugin · verified line · A and B.
 
 ---
 
 <!-- _class: part -->
 
-## ACT II — One canopy
+## ACT II
 
-The insight — hub and spoke
+# The cast
 
----
-
-## 03 · The hub-and-spoke topology
-
-**The Canopy** — `src/platform/`, one ASGI process: `django-pyforge` chrome · allauth OIDC · Wagtail `/` · 8 portals · 8 MCP faces · `pyforge` dispatch · CloudEvents. **Never imports `pyforge.*`** — stations arrive as packages; their binaries stay first-class.
-
-Spokes: Warden (sole PR-gate verdict) · Atlas (graph, Kedro home, plane writer) · Mason (recipes) · Marshal (loop cockpit) · Doctor (advisory diagnostics) · Herald (decks) · Scribe (memory) · Steward (custody — owns this chain).
-
-Rail: **exactly** PostgreSQL 17 + Redis 7 (broker/cache split) + Kubernetes (`restricted-v2`). A fourth backing kind fails design review; DuckDB is a query face.
+Every station, every form
 
 ---
 
-## 04 · Three lanes, one session — two agent doors
+## 05 · The stations on the platform
 
-- **ONE SESSION** — `django-allauth` OIDC; roles from the IdP; a revoked role is gone on the next request (CAP-12).
-- **Lane 1 · CAP-2** — Wagtail at `/`; pages published with no deploy; `/cms/` answers 302 to OIDC; supersedes the static console.
-- **Lane 2 · CAP-1+3** — `/stations/<name>/`, HTMX, zero domain models, chrome from `django-pyforge`.
-- **Lane 3 · CAP-7** — Vizro over BSL over the plane; same board URL, provably different row sets per role.
-- **Agent doors · CAP-4+5** — `POST /stations/<name>/mcp` (dual-era, start/get) and `pyforge <station> <noun> <verb>` (CI parity).
-- **Below:** Celery on `redis-broker` (noeviction) — cache pressure provably loses no task (CAP-11).
+| Station | Craft | Stories done | Epics done |
+| --- | --- | --- | --- |
+| Herald | decks, posters, notices; the fact ledgers behind them | <span data-fact="herald_stories_done_total">196/196</span> | <span data-fact="herald_epics_done_total">67/67</span> |
+| Marshal | gated story loops; published run state | <span data-fact="marshal_stories_done_total">565/568</span> | <span data-fact="marshal_epics_done_total">128/131</span> |
+| Atlas | dependency maps, pipelines, the query-plane engine | <span data-fact="atlas_stories_done_total">173/177</span> | <span data-fact="atlas_epics_done_total">50/54</span> |
+| Warden | hygiene, security, licence, currency — one merge verdict | <span data-fact="warden_stories_done_total">97/97</span> | <span data-fact="warden_epics_done_total">34/34</span> |
+| Mason | recipes, environments, releases | <span data-fact="mason_stories_done_total">146/150</span> | <span data-fact="mason_epics_done_total">46/49</span> |
+| Doctor | diagnostics; findings are advisory, another station remedies | <span data-fact="doctor_stories_done_total">211/211</span> | <span data-fact="doctor_epics_done_total">73/73</span> |
+| Scribe | team memory, answered with citations | <span data-fact="scribe_stories_done_total">76/77</span> | <span data-fact="scribe_epics_done_total">39/40</span> |
+| Steward | platform, deployment, operations — owns this chain | <span data-fact="steward_stories_done_total">553/571</span> | <span data-fact="steward_epics_done_total">145/152</span> |
 
 ---
 
-## 05 · Nineteen capabilities at a glance
+## 06 · Every station, every form · 07 · Skills, personas, the leash
+
+- Command line · portal · service face · domain skill · persona — **every cell present**, and a missing cell fails the build. Mason's skill cell needs its station skill and conda-forge-expert.
+- A **domain skill** is the know-how an agent loads; a **persona** acts only through the grammar and the service face.
+- **The autonomy gradient:** the production ceiling is the conditional rung — unattended loops inside machine-readable gates, escalating what an agent cannot safely decide.
+
+---
+
+<!-- _class: part -->
+
+## ACT III
+
+# How the mounting works
+
+Running the line
+
+---
+
+## 08 · Three lanes, two doors · 09 · One identity path
+
+- **Lane 1** the published front door · **Lane 2** a portal per station under `/stations/<name>/` · **Lane 3** role-isolated boards over the query plane.
+- **Agents** use the service faces and the shared grammar, under the same identity rules.
+- **Identity:** portal → trusted client → station → background job. The client verifies the sign-in token, then signs a statement naming the user, the roles and one station, expiring within five minutes; the station verifies it on its own.
+
+---
+
+## 10 · Service faces · 11 · Start tools · 12 · Events
+
+- **Faces:** MCP at `POST /stations/<name>/mcp`; every handshake revision from March 2025 through July 2026; `start`/`get` over a durable store survives a disconnect.
+- **Start tools:** each runs one station command from a closed table — `doctor diagnose`, `herald notice get`, `mason recipe build`, `scribe recall`, `steward ci status`, `warden scan`, and `marshal factory dispatch` for an admin only, behind a flag that ships off.
+- **Events:** CloudEvents on the durable queue; consumer groups, counted retries, a dead-letter queue, a depth ceiling.
+
+---
+
+<!-- _class: part -->
+
+## ACT IV
+
+# The product
+
+The contract and the governance it carries
+
+---
+
+## 13 · The contract at a glance
 
 | | | |
 | --- | --- | --- |
-| CAP-1 chrome | CAP-2 CMS front door | CAP-3 eight portals |
-| CAP-4 MCP faces | CAP-5 one grammar | CAP-6 identity client |
-| CAP-7 Lane 3 isolation | CAP-8 event backbone | **CAP-9 governed DDL — proven live** |
-| CAP-10 containment | CAP-11 queue ≠ cache | CAP-12 revocable access |
-| CAP-13 offline flags | CAP-14 Scribe store | CAP-15 domain skills 40/40 |
-| CAP-16 personas 40/40 | CAP-17 run-state service | CAP-18 hook-spec contract |
-| **CAP-19 query plane — first slice shipped · evergreen** | | |
+| CAP-1 shared interface | CAP-8 event backbone | CAP-15 domain skills |
+| CAP-2 one front door | CAP-9 governed schema change | CAP-16 station personas |
+| CAP-3 every portal, one session | CAP-10 failure contained | CAP-17 run state as a service |
+| CAP-4 a service face per station | CAP-11 queue and cache apart | CAP-18 one plugin shape |
+| CAP-5 one command grammar | CAP-12 revocable access | CAP-19 one query plane |
+| CAP-6 one client, carrying identity | CAP-13 flags without a redeploy | CAP-20 a start tool does its work |
+| CAP-7 analytics behind the door | CAP-14 team memory outlives a file | CAP-21 authenticated broker links |
 
-Extends `spec-python-agent-platform` CAP-1..6 (shipped prior art) — re-mints nothing; `convergence.md` is the authority.
+Plus the host contract `pap:CAP-1` to `pap:CAP-6` and the accelerator shape `daf:CAP-1`.
+
+---
+
+## 14 · Governed schema · 15 · Contained failure · 16 · Access
+
+- **Schema:** author in Django → reviewable SQL as a Liquibase changeset → a stale export fails the build → one deploy job applies it → the application account runs on rows only.
+- **Containment:** a breaker on the trusted client; a durable broker apart from the cache; restarts reconcile; one analytical writer; errors inline on the field.
+- **Access:** roles from the identity provider on each request; secrets by reference; OpenFeature flags from a local file; a `rediss://` broker's certificate verified, never skipped in a deployed component.
+
+---
+
+## 17 · One query plane · 18 · The stack
+
+- **The plane:** one DuckDB engine — production attached read-only, a Parquet cache from a named Kedro pipeline, vector search; boards, stations, agents and Scribe are clients; tests fail on a second writable store or an agent with the production database.
+- **The stack:** Wagtail · django-allauth · HTMX · the official `mcp` SDK · Celery · Redis Streams · Liquibase · OpenFeature · PyBreaker · Kedro · DuckDB · Vizro over the Boring Semantic Layer · go-sops and age · pixi on conda-forge · Helm with an OpenShift overlay. Pins live in `pixi.toml`.
 
 ---
 
 <!-- _class: part -->
 
-## ACT III — How the mounting works
+## ACT V
 
-The mechanics
+# Who it serves, where it runs
 
----
-
-## 06 · One chrome — `django-pyforge` · CAP-1
-
-- **App switcher** from each portal's registration seam (`AppConfig`): owner, backup, `work_class`, promotion date — the Guildhall refuses to tile 01/02 work.
-- **Base layout + theme** — OIDC-aware `pyforge/base.html`, Modernist, WhiteNoise, zero CDNs.
-- **Proof, not promise** — identical chrome, zero duplicated files; **a test fails if a portal ships its own copy**.
-- Research killed the shortcut: `django-lasuite` has **no app switcher and no theme** — the chrome was ours to build.
-- Reusable-app convention: `django-<station>` / `django_<station>_<app>` / compound label; models never move between apps.
+Auditors · operators · enterprises
 
 ---
 
-## 07 · The front door displaces something that worked · CAP-2 + CAP-17
+## 19 · What an auditor can check · 20 · One image, three ways · 21 · Plug in, do not fork
 
-Wagtail Lane 1 **supersedes** Marshal's static console — parity proven **before** removal.
-
-- **23 surfaces**: 14 runtime-reproducible · **7 build-time-only** · 3 mixed — the seven collapsed to **four decisions**.
-- The retired path had **100+ inbound references** (its own story); the Kedro-Viz tree (~195 files) is **not** a parity obligation.
-- **CAP-17** — the one place the chain grew: a supervisor **publishes** live run state; it never reads an operator's home directory. *The replacement is held to a higher bar than the thing it replaces — deliberately.*
-- **Live proof (2026-08-26):** `GET /` **200** — "published from PostgreSQL." · `/cms/` **302** to the IdP · page edits deploy nothing.
-
----
-
-## 08 · Eight portals, one identity path · CAP-3 + CAP-6
-
-PORTAL (HTMX, zero models) → **CLIENT** (`pyforge.core`: signed **RS256**, `sub`=`idp_subject`, `aud=mcp:<station>`, `delegated_by=pyforge-host`, `exp ≤ 5 min`) → SERVICE (verifies independently — a forwarded header is never trusted) → CELERY (captures `idp_subject`, mints scoped execution tokens).
-
-Uniform `/stations/<name>/`; warden's `/compliance/` lives on as a **permanent redirect**. Adding or removing a portal changes **no host code** outside its own registration.
-
----
-
-## 09 · Every station has a service face · CAP-4
-
-- **Wire rules:** accept `2025-03-26` → `2026-07-28` · **echo the client's revision, never assert your own newest** · never branch on a client's name.
-- **Disconnect survival:** `start`/`get` over a durable store (SEP-2663's lifecycle; Tasks has no SDK runtime anywhere) · the handle is a capability — opaque, high-entropy, TTL'd · **never** progress notifications, sticky sessions, or stream replay · keep-alives well under 30 s.
-- **Success:** a multi-minute operation across a simulated ingress disconnect — result retrieved from a **different replica**.
-
-`POST /stations/<name>/mcp` · official `mcp` 2.0.0 · `GET` answers 405.
-
----
-
-## 10 · The estate teaches agents its own work · CAP-15 + CAP-16
-
-- **Domain skills** — each 03 station encodes how its work is actually done; mason's cell is `conda-forge-expert`, the original exemplar.
-- **Personas** — addressable and disciplined: act **only** through CAP-5's grammar and CAP-4's face; no ad-hoc filesystem or raw HTTP.
-- **Promotion classes** — 01: spec + script · 02: spec + skill · **03: the full five tiers** + owner + SLA. Build only what value and ownership justify.
+- **Checks:** `CREATE TABLE` as the app account is refused · a revoked role is refused on the next request · a degraded badge, not a cascade · an indeterminate verdict, never a false clean · a killed pod loses nothing · the running digest matches its Warden verdict.
+- **Runs:** one container · the compose stack in `src/platform/compose/` · OpenShift through one Helm chart — one tenant, consumed services.
+- **Extends:** hooks and plugins through one registration shape; enterprise scanners as Warden plugins; any OIDC provider per profile; no ninth station, no farm of services, no second verdict.
 
 ---
 
 <!-- _class: part -->
 
-## ACT IV — The governance mandate
+## ACT VI
 
-Auditable · revocable · contained
+# The road ahead
 
----
-
-## 11 · Schema change is governed, not incidental · CAP-9
-
-AUTHOR (Django migration) → EXTRACT (`sqlmigrate`) → CHANGESET (`db/changelog/`) → **CI GATE** (stale extraction fails the build — no prior art; built here) → **HELM HOOK JOB, weight −1** (`liquibase update`, migration role, platform image — never an init container) → `migrate --fake` (`post_migrate` still fires) → RUN as **`platform_app`, DML-only**. Test databases carved out.
-
-**Live proof (CRC 2026-08-26):** `CREATE` on `public` **refused** · `/api/health` 200 as that role · schema `liquibase` + contrib/auth/Wagtail changesets `:15`–`:19` executed.
-
-**Traps, named:** never `preserveSchemaCase` (issue 7624 — DDL silently in `public`) · the Job **creates** schema `liquibase` · feedstock targets **5.0.4+** · no Agent-Canopy engine `CREATE TABLE` on import.
+Now · next · later
 
 ---
 
-## 12 · Thirteen directives — four rewritten by research · CAP-10
+## 22 · Now, next, later · 23 · Which door, when
 
-| # | Status | Bound form |
-| --- | --- | --- |
-| RFC-1 | revised | one ASGI Deployment; Celery is the independently-scaling pool |
-| RFC-2 | as written | `redis-broker` (noeviction) split from `redis-cache` (allkeys-lru) |
-| RFC-3 | revised | RS256, not HMAC; audience-bound; exp ≤ 5 min |
-| RFC-4 | revised | `pyforge.events(.dlq)` · XAUTOCLAIM · `pyforgeloopdepth` ≤ 8 |
-| RFC-5 | revised | role-based least-bad (§ 11); zero prior art existed |
-| BS-1 | premise false | Scribe was one JSON file, not SQLite; flat-file → pgvector behind the port |
-| BS-2 | revised | `/mcp/sse` deprecated twice over; the 30 m annotation never raises `timeout client` |
-| BS-3 | as written | delegation context + scoped tokens; Keycloak caveat pinned |
-| BS-4 | revised | PyBreaker's async circuit **never trips**; our ~40-line wrapper |
-| BS-5 | as written | single writer; every other handle `read_only=True` → CAP-19 |
-| BS-6 | as written | schema-versioned CloudEvents; validation in domain adapters |
-| BS-7 | as written | `PydanticFormErrorBridge` in `django-pyforge` |
-| BS-8 | revised | reconcile on restart, yes; MinIO, no — RWX, not a fourth kind |
-
-**An invariant with no test that fails in its absence is not implemented.**
-
----
-
-## 13 · Stations can tell each other things · CAP-8
-
-PUBLISH (CloudEvents `schema_version 2.x` · `spec_id` + git sha + SBOM purl; Jira is an adapter — never required) → STREAM (`pyforge.events`, consumer groups per station) → UNACKED (PEL → `XAUTOCLAIM` harvest) → QUARANTINE (`pyforge.events.dlq`; cycles halt at depth 8).
-
-A poisoned event lands in the DLQ instead of retrying forever. OpenLineage rides **this** fabric — a face on CAP-8, never a fourth bus.
-
----
-
-## 14 · Revocable, delivered, flippable — and the price · CAP-12 + CAP-13
-
-- **Identity** — IdP roles; revoke → gone next request.
-- **Secrets** — pod specs carry references only; `go-sops` + `age` in estate; Vault outside the image, never `hvac` in-process.
-- **Flags** — OpenFeature flagd FILE resolver: in-process, full targeting engine, zero egress, no redeploy.
-- **The price: 6 conda-forge builds** — 4 OpenFeature feedstocks (anaconda.org: zero results) + `cachebox` 5.x + `liquibase` 5.0.4+ (JDBC vendored; `apache-tika` shape; `openjdk` 25 clears Java 17+).
-
----
-
-<!-- _class: part -->
-
-## ACT V — The proof
-
-Dreamt → drained → proven → reopened
-
----
-
-## 15 · Dream to live cluster in four days — dated
-
-- **08-23 · Dreamt** — hub-and-spoke blueprint, adversarial reviews, 5 RFCs + 8 blind spots.
-- **08-24 · Grounded** — the audit found **the host already built**; owner herald → steward; ten rulings; four directives rewritten; spec → brief → PRD → spine → Epics 18–30, one day.
-- **08-24→25 · Drained** — Epics 18–32 + eight peer hook stories; worktree `bmad-build-auto`; one story in flight per station; merge never squash.
-- **08-25 · Deployed** — 12-7 on attended CRC: Helm deployed, Liquibase + `migrate --fake`, `/ht/` **200**.
-- **08-26 · Closed out** — `/` **200** from PostgreSQL; CAP-9 DML-only **proven**; `:17`–`:19` executed.
-- **08-26 · Reopened** — CAP-19 minted **and first slice shipped the same day**; the Dream ruled **evergreen**.
-
----
-
-## 16 · One HTAP query plane; stations are clients · CAP-19
-
-Before: **five answers** — atlas in-memory DuckDB · scribe pgvector · Langflow Chroma · DB-GPT any DSN · Vizro/BSL — and a hallucinated join could land on OLTP.
-
-**One DuckDB engine, one writer.** Mode A — live **read-only ATTACH** of Postgres (declared views for humans) · Mode B — **Kedro-written Parquet cache** on a *named* pipeline (the sealed seven stay untouched) · Mode C — **vss / HNSW** vectors. Consumers `LOAD`, never `INSTALL`.
-
-Clients: Vizro/BSL (Lane 3) · station library face · agents via the **Mosaic HTTP face** (no OLTP DSN) · Scribe store-port driver (34.5).
-
-**OQ rulings 2026-08-26:** both faces, one boot script · a named new pipeline · dual-write for now. **Tests fail** if a second writable engine or an agent OLTP DSN reappears.
-
----
-
-## 17 · Five-tier symmetry — declared complete, 40/40
-
-| Station | CLI | Portal | Service | Skill | Persona |
-| --- | --- | --- | --- | --- | --- |
-| Warden | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Atlas | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Mason | ✓ | ✓ | ✓ | **CFE** | ✓ |
-| Marshal | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Doctor | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Herald | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Scribe | ✓ | ✓ | ✓ | ✓ | ✓ |
-| Steward | ✓ | ✓ | ✓ | ✓ | ✓ |
-
-Declared 2026-08-26 (Epic 37.1). A missing cell **fails CI**. Mason's skill cell is `conda-forge-expert`. 01/02 work is never scored against this matrix.
-
----
-
-<!-- _class: part -->
-
-## ACT VI — Held lines & the road
-
-Honesty · doctrine · on-ramp
-
----
-
-## 18 · What the chain refuses to build — and what it honestly left
-
-**Held lines:** no ninth station · no `services/` farm · no fourth backing kind · no CodeRed, no `django-lasuite` on the host · no second PR-gate verdict (Warden sole; scanners are Warden plugins on CAP-18 hooks) · no agent on the OLTP DSN · no CLI absorbed.
-
-**Honest leftover:** `mfa` — the one sqlmigrate that stays fake · `12.9 CI` — optional, awaiting Actions minutes · `MCP slice 3` — parked with the sibling isolation spec · `Q5 scorecard` — sibling Dream; unpublished metrics must not steer · `vizro-ai` — deprecated.
-
-**Recommended:** Django pin → `>=5.2.17,<6` when the feedstock's `5.x` branch publishes it.
-
----
-
-## 19 · Which surface, when
-
-| You are… | Reach for |
-| --- | --- |
-| Browsing the estate | Lane 1 — the front door at `/` |
-| Working one station | its portal at `/stations/<name>/` |
-| An analytical question | a Lane 3 board — only the rows your role allows |
-| Scripting or CI | `pyforge <station> <noun> <verb>` — or the station binary |
-| Driving it as an agent | `POST /stations/<name>/mcp` + skill + persona |
-| Changing the schema | the governed changeset path — by construction |
-
----
-
-## → Start here — the on-ramp
-
-1. **Sign in once** — the front door at `/`; all eight portals and the boards on one session.
-2. **Speak one grammar** — `pyforge <station> <noun> <verb>`; station binaries still first-class.
-3. **Point your agent at it** — `POST /stations/<name>/mcp`; start the build, lose the connection, come back and `get` the result.
+- **Now:** every station mounted in every form · a role-isolated board · run state as a service, proven on a deployed cluster · start tools running real station commands.
+- **Next:** a full OIDC session on a deployed cluster · the eviction proof · a cluster flag flip · agents end to end · the worker image and the first real `start_loop` dispatch.
+- **Later:** `python-foundry` regenerates from this repository's Dreams and memlogs; this repository stays the control plane, never archived.
+- **Doors:** front door to browse · a portal to work · a board to ask · the grammar to script · a face, skill and persona to automate · the governed changeset to change schema.
 
 ---
 
 <!-- _class: lead -->
 
-The Dream is evergreen — closeout is a dated slice, not the end of the contract
+# Sign in once. Speak one grammar. Survive the disconnect. Run with the internet off. Never alter your own schema.
 
-# An estate, not eight tools.
-
-An operator signs in once and moves from a published page to eight portals to a board that shows only their rows. An agent drives the same stations over MCP and survives the disconnect. The whole estate deploys egress-blocked on PostgreSQL, Redis and Kubernetes — with a database role that provably cannot alter its own schema.
-
-**PyForge Unifying Strategy** · steward chain · `spec-pyforge-unifying-strategy` · CAP-1..19 · docs/dreams/pyforge-unifying-strategy.md
+PyForge · Foundry Platform · `src/platform/`
 
 <!-- herald-ledger-band -->
 
@@ -341,4 +215,4 @@ An operator signs in once and moves from a published page to eight portals to a 
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

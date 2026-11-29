@@ -8,8 +8,8 @@
 # File location is canonical at `_bmad-output/policy-defaults.toml`; Story 1.10
 # (policy rendering) reads from this file to render `.bmad-loop/policy.toml` for
 # each project. The policy composition happens in `cli/config.py` (file I/O) +
-# `core/policy.py` (the pure fold), and `core/policy.compose()` will accept a
-# `repo_defaults` parameter once S-1.10 wires it in.
+# `core/policy.py` (the pure fold); `core/policy.compose()` takes this file's
+# values as its `repo_defaults` layer.
 #
 # Only keys that diverge from Marshal's built-in DEFAULT_POLICY should appear
 # here. Keys deliberately ABSENT: `worktree_seed_paths` (generated from slug),

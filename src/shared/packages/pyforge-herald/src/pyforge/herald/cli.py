@@ -1,11 +1,14 @@
-"""The argparse CLI dispatcher (Story 1.1's skeleton; ``deck seed`` wired by
-Story 1.6; Epic 6 -- Stories 6.1/6.2/6.3/6.5 -- extends it with the
-``progress``/``success``/``notice`` Moment subcommands, shared global flags,
-the operator-role write gate, and inline help).
+"""The argparse CLI dispatcher (Story 1.1's skeleton; Epic 6 -- Stories
+6.1/6.2/6.3/6.5 -- extends it with the ``progress``/``success``/``notice``
+Moment subcommands, shared global flags, the operator-role write gate, and
+inline help).
 
-``deck``'s own subparsers gained ``pull`` in Epic 2, ``status`` in Epic 3,
-``watch`` in Epic 4, and ``push`` in Epic 5 (Story 5.1 -- CAP-4 export
-push-back). ``progress``/``success``/``notice`` are all real as of Epics
+``deck``'s verbs derive, check, publish and export decks from their tracked
+sources under ``presentations/``. The Claude Design verbs (``seed``,
+``pull``, ``status``, ``watch`` and ``push``) retired on 2026-11-28 with the
+Design bridge: standalone Claude Design closes on 2026-12-14, and the
+repository is the only source of every deck (herald Story 67.3).
+``progress``/``success``/``notice`` are all real as of Epics
 8/9/10: each is local-storage-backed (``progress.py``/``claims.py``/
 ``notices.py``, all scaled down from the epics doc's live-database/
 webhook/cron design per the 2026-08-08 scope decision -- see
@@ -39,8 +42,8 @@ subcommand routes through ``_route``. Exit-code shape, reconciled with
   for it because a ``KeyboardInterrupt`` is never a ``HeraldError``).
 
 ``dispatch`` (Story 1.4) remains AD-6's sole ``HeraldError`` catch point;
-every write subcommand's ``operation`` closure below still routes through
-it exactly like ``deck seed`` always has, so a write-gate refusal
+every write subcommand's ``operation`` closure below routes through it,
+so a write-gate refusal
 (``OperatorAuthorizationError``) or a bad ``--date-range``
 (``InvalidDateRangeError``) gets the identical one-stderr-line/exit-code
 treatment as any other ``HeraldError`` -- no parallel error-reporting path
@@ -51,7 +54,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 import re
 import sys
 from collections.abc import Callable
@@ -65,9 +67,8 @@ from pyforge.core.flags import FlagOff, disabled_help, require
 from . import (
     __version__,
     auth,
-    bridge,
     claims,
-    deck_pipeline,
+    currency,
     deck_publish,
     deck_qa,
     deck_store,
@@ -76,12 +77,12 @@ from . import (
     pptx_native,
     pptx_pipeline,
     progress,
+    published,
+    refresh,
     scheduler,
     sync_all,
 )
-from . import watch as watch_module
 from .claims import CLAIM_STATUSES
-from .transport import McpTransport
 
 TOOL_NAME = "herald"
 
@@ -103,7 +104,7 @@ class _HeraldArgumentParser(argparse.ArgumentParser):
     Exit codes are never touched here -- only the text. Because
     ``add_subparsers`` sets ``parser_class=type(self)`` (stdlib behavior),
     building the top-level parser as this class makes every subparser --
-    ``deck``, ``deck seed``, ``progress``, ``success``, ``success
+    ``deck``, ``deck qa``, ``progress``, ``success``, ``success
     publish``, ``notice``, ``notice author`` -- inherit the same wording
     with no per-parser wiring."""
 
@@ -209,14 +210,13 @@ def _build_parser() -> _HeraldArgumentParser:
     parser = _HeraldArgumentParser(
         prog=TOOL_NAME,
         description=(
-            "Dream-to-deck bridge CLI -- seeds, pulls, and syncs Claude "
-            "Design decks against this repo's docs/dreams/ and "
-            "presentations/ trees; also the Herald Moments 2-4 CLI "
-            "(progress/success/notice)."
+            "Herald's CLI -- derives, checks, publishes and exports the "
+            "decks tracked under presentations/; also the Herald Moments 2-4 "
+            "CLI (progress/success/notice)."
         ),
         epilog=(
             "examples:\n"
-            "  herald deck seed pyforge-warden\n"
+            "  herald deck sync-all --dry-run\n"
             "  herald progress --json\n"
             "  herald progress --station warden "
             "--date-range 2026-08-01..2026-08-31\n"
@@ -227,120 +227,8 @@ def _build_parser() -> _HeraldArgumentParser:
     )
     parser.add_argument("--version", action="version", version=f"%(prog)s {__version__}")
     subparsers = parser.add_subparsers(dest="command", required=False, metavar="command")
-    deck = subparsers.add_parser("deck", help="manage Claude Design decks")
+    deck = subparsers.add_parser("deck", help="manage decks")
     deck_subparsers = deck.add_subparsers(dest="deck_command", required=True)
-    seed = deck_subparsers.add_parser("seed", help="seed a deck slug into Claude Design (CAP-1, CAP-4)")
-    seed.add_argument("slug", help="deck slug, e.g. pyforge-warden")
-    seed.add_argument(
-        "--repo-root",
-        type=Path,
-        default=None,
-        help="repo root containing presentations/<slug>/ (default: cwd)",
-    )
-    seed.add_argument(
-        "--support-source-project",
-        default=deck_pipeline.PILOT_SUPPORT_SOURCE_PROJECT_ID,
-        help=(
-            "Design project id to copy deck-stage.js from (default: the already-seeded pyforge-marshal pilot project)"
-        ),
-    )
-    pull = deck_subparsers.add_parser(
-        "pull", help="pull a deck's prototype from Claude Design into the repo (CAP-1, CAP-4)"
-    )
-    pull.add_argument("slug", help="deck slug, e.g. pyforge-warden")
-    pull.add_argument(
-        "--repo-root",
-        type=Path,
-        default=None,
-        help="repo root containing presentations/<slug>/ (default: cwd)",
-    )
-    pull.add_argument(
-        "--commit",
-        action="store_true",
-        help=(
-            "commit the pulled + re-derived presentations/<slug>/ files to git "
-            "(default: leave them uncommitted; never commits when the pull "
-            "was unchanged or the deck already matches HEAD)"
-        ),
-    )
-    pull.add_argument(
-        "--target",
-        choices=[
-            "prototype",
-            "marp-deck",
-            "marp-executive-summary",
-            "marp-infographic",
-            "standalone",
-        ],
-        default="prototype",
-        help="which Design-side artifact to pull (default: prototype)",
-    )
-    status = deck_subparsers.add_parser(
-        "status",
-        help="show one or all decks' bridge state, JSON (CAP-4)",
-    )
-    status.add_argument(
-        "slug",
-        nargs="?",
-        default=None,
-        help="deck slug, e.g. pyforge-warden (default: every known deck)",
-    )
-    status.add_argument(
-        "--repo-root",
-        type=Path,
-        default=None,
-        help="repo root containing presentations/<slug>/ (default: cwd)",
-    )
-    status.add_argument(
-        "--account",
-        action="store_true",
-        help=(
-            "report every Design project the signed-in account can see, "
-            "reconciled against the registry (linked/mirrored/excluded/"
-            "untwinned) instead of one or all known decks' bridge state "
-            "(CAP-29); cannot be combined with a slug argument"
-        ),
-    )
-    watch = deck_subparsers.add_parser(
-        "watch",
-        help=("poll one or more decks for Design-side edits and pull automatically once settled (CAP-4)"),
-    )
-    watch.add_argument("slugs", nargs="+", metavar="slug", help="deck slug(s), e.g. pyforge-warden")
-    watch.add_argument(
-        "--repo-root",
-        type=Path,
-        default=None,
-        help="repo root containing presentations/<slug>/ (default: cwd)",
-    )
-    watch.add_argument(
-        "--interval",
-        type=float,
-        default=watch_module.DEFAULT_POLL_INTERVAL,
-        help=(
-            f"poll interval in seconds (default: "
-            f"{watch_module.DEFAULT_POLL_INTERVAL:g}; floor: "
-            f"{watch_module.MIN_POLL_INTERVAL:g})"
-        ),
-    )
-    push = deck_subparsers.add_parser(
-        "push",
-        help="push regenerated derived exports back into Claude Design (CAP-4)",
-    )
-    push.add_argument("slug", help="deck slug, e.g. pyforge-warden")
-    push.add_argument(
-        "--repo-root",
-        type=Path,
-        default=None,
-        help="repo root containing presentations/<slug>/ (default: cwd)",
-    )
-    push.add_argument(
-        "--prove",
-        action="store_true",
-        help=(
-            "read every file pushed this run back through Design and assert "
-            "byte-identity, appending a Ledger row per proven file (CAP-34)"
-        ),
-    )
     _publish_help = disabled_help(
         "publish each current export of a deck to object storage (CAP-54)",
         deck_publish.DECK_PUBLISH_FLAG,
@@ -379,15 +267,14 @@ def _build_parser() -> _HeraldArgumentParser:
     sync_all_parser = deck_subparsers.add_parser(
         "sync-all",
         help=(
-            "enumerate -> pull -> refresh -> derive -> push -> prove -> "
-            "publish, in order, for every registered deck or one --slug "
-            "(Story 23.6, CAP-36)"
+            "refresh -> derive, in order, for every deck under presentations/ or one --slug, "
+            "only where an input hash moved (CAP-36, CAP-66)"
         ),
     )
     sync_all_parser.add_argument(
         "--slug",
         default=None,
-        help="sync only this deck, e.g. pyforge-warden (default: every registered deck)",
+        help="sync only this deck, e.g. pyforge-warden (default: every deck)",
     )
     sync_all_parser.add_argument(
         "--repo-root",
@@ -398,21 +285,7 @@ def _build_parser() -> _HeraldArgumentParser:
     sync_all_parser.add_argument(
         "--dry-run",
         action="store_true",
-        help=(
-            "preview the pull step read-only (per deck: unchanged / "
-            "would-sync) without writing to git, Design, or the dossier site"
-        ),
-    )
-    sync_all_parser.add_argument(
-        "--proof-dir",
-        type=Path,
-        default=None,
-        help=(
-            "opt-in idempotency-proof dir, gated on HERALD_LIVE_SYNC_PROOF=1: "
-            "write this run's per-deck report plus its tree/etag stamp under "
-            "<proof-dir>/<slug>/ (Story 24.3, CAP-50); never required for a "
-            "normal sync"
-        ),
+        help="list the decks a run would sync (per deck: would-sync) without writing anything",
     )
     qa = deck_subparsers.add_parser(
         "qa",
@@ -424,6 +297,69 @@ def _build_parser() -> _HeraldArgumentParser:
         type=Path,
         default=None,
         help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    _hand_merge_help = disabled_help(
+        "list what changed on each published artifact since its recorded version, given the "
+        "files an operator session fetched; the refresh run's first step (CAP-66)",
+        refresh.DECK_REFRESH_FLAG,
+    )
+    hand_merge = deck_subparsers.add_parser("hand-merge", help=_hand_merge_help, description=_hand_merge_help)
+    hand_merge.add_argument("slug", help="deck slug, e.g. pyforge-herald")
+    hand_merge.add_argument(
+        "--fetched",
+        type=Path,
+        default=None,
+        help="directory holding each fetched artifact as <name><source suffix>, and <name>.version",
+    )
+    hand_merge.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    hand_merge.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
+    _record_publish_help = disabled_help(
+        "record a deck source the operator published as a Claude artifact: its url and version id, "
+        "in presentations/<slug>/published.json (CAP-66)",
+        refresh.DECK_REFRESH_FLAG,
+    )
+    record_publish = deck_subparsers.add_parser(
+        "record-publish", help=_record_publish_help, description=_record_publish_help
+    )
+    record_publish.add_argument("slug", help="deck slug, e.g. pyforge-herald")
+    record_publish.add_argument("--artifact", required=True, help="the artifact's name in the deck, e.g. poster")
+    record_publish.add_argument("--source", type=Path, required=True, help="the deck source that was published")
+    record_publish.add_argument("--url", required=True, help="the artifact's plain https://claude.ai/<path> link")
+    record_publish.add_argument("--version", required=True, help="the version id the publish created")
+    record_publish.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    currency_help = (
+        "judge every deck and herald docs page for structural drift; runs scripts/deck_currency.py "
+        "and exits with its code (CAP-66)"
+    )
+    currency_parser = deck_subparsers.add_parser("currency", help=currency_help, description=currency_help)
+    currency_parser.add_argument(
+        "--deck",
+        action="append",
+        default=None,
+        metavar="SLUG",
+        help="judge only this deck (repeatable; herald-docs names herald's docs pages)",
+    )
+    currency_parser.add_argument(
+        "--root",
+        type=Path,
+        default=None,
+        help="the tree to judge (default: the checkout at or above the working directory)",
+    )
+    currency_parser.add_argument(
+        "--json",
+        "-j",
+        action="store_true",
+        help="print the check's one JSON report",
     )
     pptx_spec = deck_subparsers.add_parser(
         "pptx-spec",
@@ -485,7 +421,7 @@ def _build_parser() -> _HeraldArgumentParser:
     deck_verbs = "/".join(deck_subparsers.choices)
     for choice in subparsers._choices_actions:
         if choice.dest == "deck":
-            choice.help = f"manage Claude Design decks ({deck_verbs})"
+            choice.help = f"manage decks ({deck_verbs})"
 
     global_flags = _global_flags_parent()
 
@@ -817,16 +753,6 @@ def main(argv: list[str] | None = None) -> int:
 
 
 def _route(args: argparse.Namespace) -> int:
-    if args.command == "deck" and args.deck_command == "seed":
-        return _run_deck_seed(args)
-    if args.command == "deck" and args.deck_command == "pull":
-        return _run_deck_pull(args)
-    if args.command == "deck" and args.deck_command == "status":
-        return _run_deck_status(args)
-    if args.command == "deck" and args.deck_command == "watch":
-        return _run_deck_watch(args)
-    if args.command == "deck" and args.deck_command == "push":
-        return _run_deck_push(args)
     if args.command == "deck" and args.deck_command == "publish":
         return _run_deck_publish(args)
     if args.command == "deck" and args.deck_command == "exports":
@@ -835,6 +761,12 @@ def _route(args: argparse.Namespace) -> int:
         return _run_deck_sync_all(args)
     if args.command == "deck" and args.deck_command == "qa":
         return _run_deck_qa(args)
+    if args.command == "deck" and args.deck_command == "currency":
+        return _run_deck_currency(args)
+    if args.command == "deck" and args.deck_command == "hand-merge":
+        return _run_deck_hand_merge(args)
+    if args.command == "deck" and args.deck_command == "record-publish":
+        return _run_deck_record_publish(args)
     if args.command == "deck" and args.deck_command == "pptx-spec":
         return _run_deck_pptx_spec(args)
     if args.command == "deck" and args.deck_command == "pptx-fill":
@@ -872,217 +804,6 @@ def _route(args: argparse.Namespace) -> int:
     if args.command == "scheduler" and args.scheduler_command == "run":
         return _run_scheduler_run(args)
     return 0
-
-
-def _run_deck_seed(args: argparse.Namespace) -> int:
-    """Compose ``bridge.run`` + ``deck_pipeline.seed`` over the V1-default
-    ``McpTransport`` and hand the whole operation to ``dispatch`` (AD-6).
-
-    ``McpTransport()`` is constructed *inside* ``operation`` -- never before
-    ``dispatch`` is called -- so a construction failure (today: none;
-    ``McpTransport.__init__`` only ever raises on a non-https override,
-    never on its no-argument default) is caught by the same AD-6 boundary
-    as everything else in this call, rather than crashing ``main`` raw."""
-    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
-
-    def operation() -> None:
-        transport = McpTransport()
-        result = bridge.run(
-            transport,
-            lambda t: deck_pipeline.seed(
-                t,
-                slug=args.slug,
-                repo_root=repo_root,
-                support_source_project_id=args.support_source_project,
-            ),
-        )
-        print(f"seeded {args.slug}: {result.project.url}")
-
-    return dispatch(operation)
-
-
-def _pull_operation(args: argparse.Namespace, repo_root: Path, transport: McpTransport) -> deck_pipeline.PullResult:
-    """Compose the right ``deck_pipeline.pull_*`` call for ``args.target``.
-    ``prototype`` (the default) dispatches to ``pull_prototype`` (Story 2.1);
-    every ``marp-*`` choice dispatches to ``pull_marp_source`` with the
-    ``marp-`` prefix stripped back to its ``kind`` (Story 2.3)."""
-    if args.target == "prototype":
-        return deck_pipeline.pull_prototype(transport, slug=args.slug, repo_root=repo_root, commit=args.commit)
-    if args.target == "standalone":
-        return deck_pipeline.pull_standalone_bundle(transport, slug=args.slug, repo_root=repo_root, commit=args.commit)
-    kind = args.target.removeprefix("marp-")
-    return deck_pipeline.pull_marp_source(
-        transport,
-        slug=args.slug,
-        repo_root=repo_root,
-        kind=kind,
-        commit=args.commit,
-    )
-
-
-def _run_deck_pull(args: argparse.Namespace) -> int:
-    """Compose ``bridge.run`` + the right ``deck_pipeline.pull_*`` call over
-    the V1-default ``McpTransport`` and hand the whole operation to
-    ``dispatch`` (AD-6), mirroring ``_run_deck_seed``'s composition shape
-    exactly: ``McpTransport()`` is constructed inside ``operation``, never
-    before ``dispatch`` is called."""
-    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
-
-    def operation() -> None:
-        transport = McpTransport()
-        result = bridge.run(transport, lambda t: _pull_operation(args, repo_root, t))
-        if result.unchanged:
-            print(f"pull {args.slug} ({result.artifact}): unchanged")
-        else:
-            if result.committed:
-                suffix = " (committed)"
-            elif args.commit:
-                suffix = " (nothing to commit)"
-            else:
-                suffix = ""
-            print(f"pulled {args.slug} ({result.artifact}) -> {result.local_path}{suffix}")
-
-    return dispatch(operation)
-
-
-def _run_deck_status(args: argparse.Namespace) -> int:
-    """Compose ``bridge.run`` + ``deck_pipeline.status`` over the
-    V1-default ``McpTransport`` and hand the whole operation to
-    ``dispatch`` (AD-6), mirroring ``_run_deck_seed``/``_run_deck_pull``'s
-    composition shape exactly: ``McpTransport()`` is constructed inside
-    ``operation``, never before ``dispatch`` is called.
-
-    Always prints one JSON array to stdout (FR-11's "machine-readable" AC)
-    -- unlike ``seed``/``pull``, there is no separate human-prose success
-    line: the report itself is the whole output, for one deck or every
-    known one alike.
-
-    ``--account`` (Story 23.1, CAP-29) reports a different shape entirely --
-    every Design project the signed-in account can see, reconciled against
-    the registry, rather than the per-known-deck bridge state above -- so
-    it is refused together with an explicit ``slug`` (``errors.HeraldError``,
-    AD-6) instead of silently picking one view over the other."""
-    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
-
-    def operation() -> None:
-        transport = McpTransport()
-        if args.account:
-            if args.slug is not None:
-                raise errors.HeraldError(
-                    "deck status --account reports the whole Design account "
-                    "and takes no slug; drop --account or drop the slug "
-                    f"argument ({args.slug!r})"
-                )
-            account_results = bridge.run(
-                transport,
-                lambda t: deck_pipeline.account_status(t, repo_root=repo_root),
-            )
-            print(
-                json.dumps(
-                    [
-                        {
-                            "name": result.name,
-                            "project_id": result.project_id,
-                            "url": result.url,
-                            "status": result.status,
-                            "slug": result.slug,
-                            "reason": result.reason,
-                        }
-                        for result in account_results
-                    ]
-                )
-            )
-            return
-        results = bridge.run(
-            transport,
-            lambda t: deck_pipeline.status(t, slug=args.slug, repo_root=repo_root),
-        )
-        print(
-            json.dumps(
-                [
-                    {
-                        "slug": result.slug,
-                        "linked": result.linked,
-                        "project_id": result.project_id,
-                        "sync": result.sync,
-                        "last_pull": result.last_pull,
-                        "stale_mirror": result.stale_mirror,
-                    }
-                    for result in results
-                ]
-            )
-        )
-
-    return dispatch(operation)
-
-
-def _run_deck_watch(args: argparse.Namespace) -> int:
-    """Compose ``bridge.run`` + ``watch.watch`` over the V1-default
-    ``McpTransport`` and hand the whole (long-running) operation to
-    ``dispatch`` (AD-6), mirroring ``_run_deck_seed``/``_run_deck_pull``'s
-    composition shape exactly: ``McpTransport()`` is constructed inside
-    ``operation``, never before ``dispatch`` is called.
-
-    An ``AuthError`` raised mid-loop (Story 4.3) is caught by ``dispatch``
-    exactly like every other ``HeraldError`` -- that is what halts every
-    watched deck at once, with ``dispatch``'s usual one-stderr-line/exit-code
-    reporting and no parallel error path."""
-    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
-
-    def operation() -> None:
-        transport = McpTransport()
-        bridge.run(
-            transport,
-            lambda t: watch_module.watch(
-                t,
-                slugs=args.slugs,
-                repo_root=repo_root,
-                interval=args.interval,
-            ),
-        )
-
-    return dispatch(operation)
-
-
-def _run_deck_push(args: argparse.Namespace) -> int:
-    """Compose ``bridge.run`` + ``deck_pipeline.push_exports`` over the
-    V1-default ``McpTransport`` and hand the whole operation to
-    ``dispatch`` (AD-6), mirroring ``_run_deck_seed``/``_run_deck_pull``'s
-    composition shape exactly: ``McpTransport()`` is constructed inside
-    ``operation``, never before ``dispatch`` is called.
-
-    ``herald deck push`` is a standalone subcommand rather than an
-    auto-trigger tacked onto ``deck pull``'s completion (Story 5.1's own
-    design choice, recorded in its spec's Dev Notes): a pull's own
-    re-derivation already runs ``deck-export`` for every artifact kind
-    (prototype, each Marp source, the standalone bundle) and each can
-    fail or be re-run independently of any other, so folding a Design
-    write into that same call would make ``deck pull``'s success/failure
-    story conditional on ``deck push``'s too. Keeping them as separate
-    subcommands mirrors ``deck seed``/``deck pull``'s own separation and
-    lets an operator re-run just the push after fixing a conflict without
-    re-pulling anything.
-
-    ``--prove`` (Story 23.4, CAP-34) passes straight through to
-    ``push_exports``'s own ``prove`` parameter; a proven file gets its own
-    printed line, and a ``ReadBackMismatchError`` reaches ``dispatch``
-    exactly like any other ``HeraldError`` -- no special handling here."""
-    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
-
-    def operation() -> None:
-        transport = McpTransport()
-        result = bridge.run(
-            transport,
-            lambda t: deck_pipeline.push_exports(t, slug=args.slug, repo_root=repo_root, prove=args.prove),
-        )
-        if not result.pushed and not result.skipped:
-            print(f"push {args.slug}: nothing to push")
-        else:
-            print(f"pushed {args.slug}: {len(result.pushed)} file(s) pushed, {len(result.skipped)} unchanged")
-        for filename in result.proven:
-            print(f"proved {args.slug}: {filename} read back byte-identical")
-
-    return dispatch(operation)
 
 
 def _deck_publish_flag_or_exit() -> int | None:
@@ -1172,60 +893,86 @@ def _run_deck_exports(args: argparse.Namespace) -> int:
 
 
 def _run_deck_sync_all(args: argparse.Namespace) -> int:
-    """``herald deck sync-all [--slug SLUG] [--dry-run] [--proof-dir DIR]``
-    (Story 23.6, CAP-36 + CAP-31's sweep half): composes enumerate -> pull ->
-    refresh -> derive -> push -> prove -> publish, in order, for every
-    registered deck (or just ``--slug``), and prints one report line per
-    deck. Mirrors ``_run_deck_seed``/``_run_deck_pull``'s composition shape
-    exactly: ``McpTransport()`` is constructed inside ``operation``, never
-    before ``dispatch`` is called.
+    """``herald deck sync-all [--slug SLUG] [--dry-run]`` (Story 23.6,
+    CAP-36 as amended 2026-11-28, CAP-66): refresh -> derive, in order, for
+    every deck under ``presentations/`` (or just ``--slug``), deriving only
+    where an input hash moved, printing one report line per deck and one
+    ``published:`` line per artifact its ``published.json`` records.
 
-    A single deck's own failure (a broken subprocess call, a push
-    conflict, a read-back mismatch, ...) is isolated into that deck's own
-    report line rather than aborting the run (``sync_all``'s own module
-    docstring) -- this command reports the fleet, it does not gate it,
-    mirroring ``deck status``'s per-deck conflict downgrade and ``scheduler
-    run``'s advisory exit-0 convention. Only a structural problem outside
-    any one deck's own sync (an unknown ``--slug``, an auth failure
-    reaching Design at all) raises and reaches ``dispatch``'s usual
-    non-zero exit.
-
-    ``--proof-dir`` (Story 24.3, CAP-50) is refused outright unless
-    ``HERALD_LIVE_SYNC_PROOF=1`` is set -- an opt-in live idempotency
-    proof, never run unattended -- before any transport is constructed."""
+    A single deck's own failure (a broken subprocess call, an unreadable
+    export) is isolated into that deck's own report line rather than
+    aborting the run (``sync_all``'s own module docstring) -- this command
+    reports the fleet, it does not gate it, mirroring ``scheduler run``'s
+    advisory exit-0 convention. Only an unknown ``--slug`` raises and
+    reaches ``dispatch``'s usual non-zero exit."""
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
 
     def operation() -> None:
-        if args.proof_dir is not None and os.environ.get("HERALD_LIVE_SYNC_PROOF") != "1":
-            raise errors.HeraldError(
-                "--proof-dir requires HERALD_LIVE_SYNC_PROOF=1 -- this is an "
-                "opt-in live idempotency proof, never run by default (Story "
-                "24.3, CAP-50); set the env var to run it deliberately"
-            )
-        transport = McpTransport()
-        report = bridge.run(
-            transport,
-            lambda t: sync_all.sync_all(
-                t,
-                slug=args.slug,
-                repo_root=repo_root,
-                dry_run=args.dry_run,
-                proof_dir=args.proof_dir,
-            ),
-        )
+        report = sync_all.sync_all(slug=args.slug, repo_root=repo_root, dry_run=args.dry_run)
         if not report.decks:
-            print("no registered decks found")
+            print("no decks found under presentations/")
             return
         for deck in report.decks:
             print(f"{deck.slug}: {', '.join(deck.labels())}")
+            for artifact in deck.published:
+                print(f"  published: {artifact.name} version {artifact.version} {artifact.url}")
             if deck.error is not None:
                 print(f"  error: {deck.error}")
-        if report.published:
-            print("published: dossier site rebuilt")
-        elif report.publish_error is not None:
-            print(f"publish failed: {report.publish_error}")
-        if args.proof_dir is not None:
-            print(f"proof reports written under {args.proof_dir}")
+
+    return dispatch(operation)
+
+
+def _refresh_flag_or_exit() -> int | None:
+    try:
+        require(refresh.DECK_REFRESH_FLAG)
+    except FlagOff as exc:
+        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
+        return 2
+    return None
+
+
+def _run_deck_hand_merge(args: argparse.Namespace) -> int:
+    """``herald deck hand-merge <slug> [--fetched DIR] [--json]`` (CAP-66): the
+    refresh run's first step. Lists each artifact ``published.json`` records --
+    ``unchanged`` since its recorded version, ``edited`` (with a diff from the
+    repository source to the fetched copy) or ``not-fetched``. It reads only the
+    files an operator session saved; herald never calls claude.ai."""
+    blocked = _refresh_flag_or_exit()
+    if blocked is not None:
+        return blocked
+    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
+
+    def operation() -> None:
+        changes = published.changes_since(repo_root, args.slug, args.fetched)
+        if args.json:
+            print(json.dumps({"slug": args.slug, "artifacts": [c.to_dict() for c in changes]}, indent=2))
+            return
+        if not changes:
+            print(f"{args.slug}: no published artifact recorded")
+            return
+        for change in changes:
+            seen = f", fetched at version {change.fetched_version}" if change.fetched_version else ""
+            print(f"{args.slug}: {change.name} {change.state} since version {change.version}{seen} ({change.url})")
+            if change.diff:
+                print(change.diff)
+
+    return dispatch(operation, json_output=args.json)
+
+
+def _run_deck_record_publish(args: argparse.Namespace) -> int:
+    """``herald deck record-publish <slug> --artifact NAME --source PATH --url URL
+    --version ID`` (CAP-66): after the operator publishes a deck source, record its
+    url, version id and published hash in ``presentations/<slug>/published.json``."""
+    blocked = _refresh_flag_or_exit()
+    if blocked is not None:
+        return blocked
+    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
+
+    def operation() -> None:
+        row = published.record_publish(
+            repo_root, args.slug, name=args.artifact, source=args.source, url=args.url, version=args.version
+        )
+        print(f"{args.slug}: recorded {row.name} version {row.version} ({row.url}) from {row.source}")
 
     return dispatch(operation)
 
@@ -1234,11 +981,8 @@ def _run_deck_qa(args: argparse.Namespace) -> int:
     """``herald deck qa <slug> [--repo-root]`` (Story 14.1): runs
     ``deck_qa.DEFAULT_GATES`` (empty in this story) against ``slug`` and
     prints the report as one JSON object, through ``dispatch`` (AD-6).
-
-    Unlike every other ``deck`` subcommand, this one never constructs an
-    ``McpTransport`` or calls ``bridge.run`` -- ``deck_qa.run`` is a fully
-    local, offline computation over deck sources already on disk, with
-    nothing to reach Claude Design for."""
+    ``deck_qa.run`` is a fully local, offline computation over deck sources
+    already on disk."""
     repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
 
     def operation() -> None:
@@ -1248,13 +992,32 @@ def _run_deck_qa(args: argparse.Namespace) -> int:
     return dispatch(operation)
 
 
+def _run_deck_currency(args: argparse.Namespace) -> int:
+    """``herald deck currency [--deck SLUG ...] [--root PATH] [--json]``
+    (CAP-66, AD-24): the author's thin wrapper over
+    ``scripts/deck_currency.py``. The script prints its own report; this
+    returns its exit code (``0`` on a ``current`` or ``drifted`` verdict,
+    ``2`` when the check cannot run), and a script that cannot be found or
+    exits outside those two is a ``HeraldError`` through ``dispatch``."""
+    outcome: dict[str, int] = {}
+
+    def operation() -> None:
+        outcome["code"] = currency.run(
+            args.root,
+            cwd=Path.cwd(),
+            json_output=args.json,
+            decks=args.deck or (),
+        )
+
+    code = dispatch(operation, json_output=args.json)
+    return code if code != 0 else outcome.get("code", 0)
+
+
 def _run_deck_pptx_spec(args: argparse.Namespace) -> int:
     """``herald deck pptx-spec [--template PATH] [-o out.json]`` (Story
     15.1, CAP-41): parse a ``.pptx``/``.potx`` template into ``spec.json``
     and print it (or write it with ``-o``). Fully local/offline, like
-    ``_run_deck_qa`` -- no ``McpTransport``, no ``bridge.run``: there is
-    nothing to reach Claude Design for when reading a template already on
-    disk."""
+    ``_run_deck_qa``: it reads a template already on disk."""
     template_path = args.template if args.template is not None else pptx_pipeline.default_template_path()
 
     def operation() -> None:
@@ -1939,7 +1702,7 @@ def _prompt(
 
 def dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int:
     """Run ``operation``, catching ``HeraldError`` at the CLI boundary
-    (AD-6): bridge-core raises, this is the sole place that catches.
+    (AD-6): every module raises, this is the sole place that catches.
 
     Writes one structured line to stderr (tool name, error type name,
     message -- embedded newlines and every other non-printable character
@@ -1948,16 +1711,16 @@ def dispatch(operation: Callable[[], None], *, json_output: bool = False) -> int
     message carrying ANSI escapes or backspaces can never erase or spoof
     the structured prefix on a terminal) and returns
     ``errors.exit_code_for``'s mapped exit code; returns 0 when
-    ``operation`` completes without raising. Wired to ``deck seed`` (Story
-    1.6), ``progress``/``success``/``notice`` (Epic 6); also exercised
-    directly in tests.
+    ``operation`` completes without raising. Wired to every ``deck`` verb and
+    to ``progress``/``success``/``notice`` (Epic 6); also exercised directly
+    in tests.
 
     ``json_output`` (Epic 6 review fix): callers that parsed ``--json``
     pass ``args.json`` through so a ``HeraldError`` on those paths renders
     as one JSON object on stderr instead of the plain-text line -- a
     ``--json`` caller parsing stderr as JSON on failure would otherwise get
     a parse error instead of the real one. Subcommands with no ``--json``
-    flag (``deck seed``, ``success publish``, ``notice author``) never
+    flag (``deck qa``, ``success publish``, ``notice author``) never
     pass it, so their error rendering is unchanged."""
     try:
         operation()

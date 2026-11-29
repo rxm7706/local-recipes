@@ -997,9 +997,10 @@ _bmad-output/projects/*/_root-fallback-fork-*/
 .steward/preflight/
 .steward/estate-verify/
 .steward/workspace-archive/
-# pyforge-steward `deck-drift` duty (Story 59.4): the machine-local baseline
-# sidecar fingerprinting a pulled Design deck artifact (size + sha256) at
-# each observed etag -- host-scratch, not repo content.
+# The machine-local baseline the retired steward `deck-drift` duty wrote
+# (Story 59.4; retired with the Design bridge by Story 152.1). Nothing writes
+# or reads it now; a machine that ran the duty may still hold one, so it
+# stays ignored until its owner deletes it -- host-scratch, not repo content.
 .steward/deck-integrity-baseline.json
 .steward/ci-vars.json
 .steward/ci-status.json

@@ -99,7 +99,8 @@
             "live-proof-surface",
             "docs-currency",
             "frontmatter-duplicate-keys",
-            "writer-lock"
+            "writer-lock",
+            "deck-currency"
           ]
         },
         "check": { "type": "string" },

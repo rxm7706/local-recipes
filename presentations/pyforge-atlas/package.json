@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PyForge-Atlas (pyforge.atlas) \u2014 a field-guide deck for the cf_atlas Kedro/Dagster/DuckDB migration.",
+  "description": "PyForge Atlas (pyforge.atlas) \u2014 the deck for the conda-forge intelligence layer: Kedro, Dagster and DuckDB dataflow an agent workforce maintains.",
   "scripts": {
     "extract": "node scripts/extract-slides.mjs",
     "dev": "vite",

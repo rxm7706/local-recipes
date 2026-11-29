@@ -277,6 +277,12 @@ POSTER = """<!DOCTYPE html>
 STATIONS = ("atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden")
 #: Story 51.1: where the measurer counts a station's stories and epics done, under the tree it measures.
 LEDGER_REL = "_bmad-output/projects/pyforge-{}/planning-artifacts/sprint-status-ledger.yaml"
+# The fixture's stamped inputs (herald CAP-33's shape): the Infographic Deck's one input, the pptx's two.
+ALPHA_POSTER_REL = "presentations/fx-alpha/project/Alpha Infographic standalone.html"
+ALPHA_PPTX_INPUTS = (
+    ("presentations/fx-alpha/src/marp/fx-alpha-deck-2026-01-01.md", "a1" * 32),
+    ("presentations/fx-alpha/facts.yaml", "b2" * 32),
+)
 
 
 def _package(pkg: Path, name: str, src_lines: int, files: int, test_lines: int) -> dict[str, int]:
@@ -348,10 +354,21 @@ def fixture_tree(root: Path, *, second_pptx: bool = False, exports: bool = False
     deck = write(
         alpha / "project" / "Alpha - Infographic Deck.dc.html", POSTER.format(title="Alpha deck", body="d" * 300)
     )
-    write(Path(f"{deck}.stamp.json"), json.dumps({"tree": "0123456789abcdef", "etag": "etag-alpha-deck-1"}))
-    write(alpha / "project" / "Alpha - Executive Summary.dc.html", POSTER.format(title="Alpha summary", body="e" * 200))
+    # A stamp as pyforge.herald.stamps writes it: one input's sha256 by repository path, and the tools.
+    write(
+        Path(f"{deck}.stamp.json"),
+        json.dumps({"inputs": {ALPHA_POSTER_REL: "0123456789abcdef" * 4}, "tools": {"pyforge-herald": "0.1.0"}}),
+    )
+    summary = write(
+        alpha / "project" / "Alpha - Executive Summary.dc.html", POSTER.format(title="Alpha summary", body="e" * 200)
+    )
+    # The retired tree-and-etag shape records no input: it reads as unstamped.
+    write(Path(f"{summary}.stamp.json"), json.dumps({"tree": "fedcba9876543210", "etag": "etag-alpha-summary"}))
     pptx = write(alpha / "src" / "pptx" / "fx-alpha-deck-2026-01-01.pptx", b"PK\x03\x04alpha")
-    write(Path(f"{pptx}.stamp.json"), json.dumps({"tree": "fedcba9876543210", "etag": "etag-alpha-pptx"}))
+    write(
+        Path(f"{pptx}.stamp.json"),
+        json.dumps({"inputs": dict(ALPHA_PPTX_INPUTS), "tools": {"marp-cli": "4.2.3"}, "uncommitted": []}),
+    )
     if second_pptx:
         write(alpha / "src" / "pptx" / "fx-alpha-deck-2026-02-01.pptx", b"PK\x03\x04alpha-2")
     write(alpha / "src" / "marp" / "fx-alpha-deck-2026-01-01.md", "# Alpha\n")

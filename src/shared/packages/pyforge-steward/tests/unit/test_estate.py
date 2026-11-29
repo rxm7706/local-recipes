@@ -26,6 +26,7 @@ from pyforge.steward.estate import (
     _days_since_last_journal,
     _default_runner,
     _held_by,
+    _journal_word,
     _next_journal_path,
     _parse_pixi_moves,
     _production_deps,
@@ -226,6 +227,20 @@ def test_ac3_refresh_path_and_journal(tmp_path: Path) -> None:
     jsonschema.validate(doc, schema, cls=jsonschema.Draft202012Validator)
 
 
+def test_152_3_the_refresh_journal_records_no_machine_path(tmp_path: Path) -> None:
+    """Story 152.3: the journal is tracked in a public repository. The runner gets ``sys.executable``; the journal
+    records it from ``.pixi`` on (or its basename) and no word of any step is an absolute path."""
+    root = _fixture_root(tmp_path)
+    runner = RecordingRunner()
+    result = run_refresh(_deps(root, runner), transitive=False)
+    assert any(call[0] == sys.executable for call in runner.calls)
+    text = Path(result.details["journal_path"]).read_text(encoding="utf-8")
+    assert str(tmp_path) not in text
+    words = [word for step in json.loads(text)["steps"] for word in step["argv"]]
+    assert not [word for word in words if Path(word).is_absolute()]
+    assert _journal_word(sys.executable, root) in words
+
+
 def test_ac3_bump_pixi_when_pixi_moves(tmp_path: Path) -> None:
     root = _fixture_root(tmp_path)
     runner = RecordingRunner()
@@ -316,7 +331,7 @@ def test_ac5_status_and_duty_count(tmp_path: Path) -> None:
     assert status.ok
     assert "2026-10-01.json" in status.summary
 
-    assert len(DUTIES) == 31  # noqa: PLR2004 -- + ci (Story 99.3), + preflight (Story 103.6), + pages (Story 102.3)
+    assert len(DUTIES) == 30  # noqa: PLR2004 -- + ci (Story 99.3), + preflight (Story 103.6), + pages (Story 102.3), - the Design-bridge duty (Story 152.1)
     assert "estate" in DUTIES
     assert isinstance(resolve_duty("estate"), EstateDuty)
 

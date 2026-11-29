@@ -4,6 +4,7 @@ tests/scripts/test_bmad_loop_baseline_drift_check.py
 tests/scripts/test_build_pixi_mirror.py
 tests/scripts/test_cfe_rebuild_guard_check.py
 tests/scripts/test_ci_surface_gates.py
+tests/scripts/test_deck_currency.py
 tests/scripts/test_deck_facts.py
 tests/scripts/test_deferred_work_intake.py
 tests/scripts/test_deferred_work_promote.py
@@ -24,6 +25,7 @@ tests/scripts/test_flag_inventory.py
 tests/scripts/test_flag_rule.py
 tests/scripts/test_fleet_picture_baseline_drift_attention.py
 tests/scripts/test_fleet_picture_ci_pauses.py
+tests/scripts/test_fleet_picture_deck_currency.py
 tests/scripts/test_fleet_picture_pages_liveness.py
 tests/scripts/test_guild_image_package_sources_scan_clean.py
 tests/scripts/test_json_output_spellings.py

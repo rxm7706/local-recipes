@@ -71,14 +71,14 @@ const shell = {
             <h3>Poster</h3>
             <span class="shot-file">{family.poster.source}</span>
             <span class="stamp-line">
-              tree {family.poster.stamp.tree} &middot; etag {family.poster.stamp.etag}
+              {family.poster.stamp.kind} {family.poster.stamp.hash}
             </span>
           </Shot>
           {family.views.map((view) => (
             <Shot href={view.outName} preview={`../../${view.twin}`} placeholder={view.label}>
               <h3>{view.label}</h3>
               <span class="stamp-line">
-                tree {view.stamp.tree} &middot; etag {view.stamp.etag}
+                {view.stamp.kind} {view.stamp.hash}
               </span>
             </Shot>
           ))}
@@ -96,7 +96,7 @@ const shell = {
                         {d.name}
                       </a>
                       <span class="dl-meta">
-                        {Math.floor(d.bytes / 1024)} KB &middot; tree {d.stamp.tree} &middot; etag {d.stamp.etag}
+                        {Math.floor(d.bytes / 1024)} KB &middot; {d.stamp.kind} {d.stamp.hash}
                       </span>
                     </li>
                   ))}

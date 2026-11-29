@@ -239,6 +239,9 @@ def test_source_taxonomy_is_exactly_this_closed_set():
         # Story 56.5 (spec-pyforge-doctor CAP-100): a chain path changed on a
         # checkout that is not the writer.
         "writer-lock",
+        # Story 74.1 (spec-pyforge-doctor CAP-101): herald's outputs judged by
+        # Doctor's checkout copy of scripts/deck_currency.py.
+        "deck-currency",
     }
 
 

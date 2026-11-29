@@ -558,7 +558,7 @@ def test_ac5_deploy_static_help_says_a_pull_request_lands_the_file(capsys) -> No
 
 
 def test_ac6_pages_follows_ci_and_restore_keeps_its_slot() -> None:
-    assert len(DUTIES) == 31  # noqa: PLR2004 -- Story 102.3 adds pages
+    assert len(DUTIES) == 30  # noqa: PLR2004 -- Story 102.3 adds pages; Story 152.1 retires the Design-bridge duty
     assert DUTIES.index("pages") == DUTIES.index("ci") + 1
     assert DUTIES.index("restore") == 13  # noqa: PLR2004
     assert isinstance(resolve_duty("pages"), PagesDuty)

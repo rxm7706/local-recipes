@@ -1,5 +1,5 @@
 name: pyforge-doctor
-version: 0.1.4
+version: 0.1.5
 target_version: 0.1.0
 source_type: source
 source_repo: src/shared/packages/pyforge-doctor
@@ -58,6 +58,12 @@ scope:
     --format {text,json}, and --format json is --json (pyforge-core's
     align_json_options, Story 144.1), the sources dispatcher too (doctor Story
     65.1).
+    Updated 2026-11-28 as 0.1.5 (after doctor Story 74.1): six exports moved in
+    models.py and sources/__main__.py, none added or removed. Carry: the
+    deck-currency Source (spec-pyforge-doctor CAP-101) runs Doctor's own
+    checkout copy of herald's scripts/deck_currency.py with --json --root
+    <target> and relays its verdict, never a FAIL, subject station herald, in
+    neither doctor check nor detectors-ci; fleet-picture probes it.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

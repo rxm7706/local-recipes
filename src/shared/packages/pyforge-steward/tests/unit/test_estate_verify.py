@@ -14,10 +14,10 @@ from pyforge.testing_kit.flags import flag_states
 
 flag_provider = make_flag_provider_fixture()
 
-from pyforge.steward.estate import ESTATE_FLAG_KEY, SCHEMA_RESOURCE
+from pyforge.steward.estate import ESTATE_FLAG_KEY, SCHEMA_RESOURCE, _journal_portable, _journal_word
 from pyforge.steward.estate_verify import (
     DEFAULT_TIER,
-    GUILD_SIZE_BOUND_MB,
+    GUILD_SIZE_BOUND_MIB,
     VerifyDeps,
     run_verify,
 )
@@ -433,7 +433,7 @@ def test_journal_validates_and_keep_message(tmp_path: Path, monkeypatch: pytest.
 
 def test_guild_bound_row(tmp_path: Path) -> None:
     root = _fixture_root(tmp_path)
-    runner = RecordingRunner(root=root, du_mb=GUILD_SIZE_BOUND_MB + 1)
+    runner = RecordingRunner(root=root, du_mb=GUILD_SIZE_BOUND_MIB + 1)
     result = run_verify(
         _deps(root, runner),
         env_filter="pyforge-guild",
@@ -450,6 +450,30 @@ def test_guild_bound_row(tmp_path: Path) -> None:
     du = next(argv for argv, _cwd in runner.calls if argv[:2] == ["du", "-sm"])
     # the env itself, not .pixi (whose bld/ cache is about 1 GB of path-dependency builds)
     assert du[-1].endswith(".pixi/envs/pyforge-guild")
+
+
+def test_the_guild_bound_is_cap_5s_2_5_gib_in_mib() -> None:
+    """spec-pyforge-steward CAP-5 (operator ruling 2026-11-28, Story 152.3): 2.5 GiB, which ``du -sm`` reports as
+    2,560 MiB; the 2 GiB bound (2,048) it replaced was already passed before the pinned headless shell joined."""
+    assert GUILD_SIZE_BOUND_MIB == 2560  # noqa: PLR2004
+
+
+@pytest.mark.parametrize("du_mib", [2414, GUILD_SIZE_BOUND_MIB], ids=["measured-2026-11-28", "at-the-bound"])
+def test_a_guild_at_or_under_the_bound_is_ok(tmp_path: Path, du_mib: int) -> None:
+    root = _fixture_root(tmp_path)
+    runner = RecordingRunner(root=root, du_mb=du_mib)
+    result = run_verify(
+        _deps(root, runner),
+        env_filter="pyforge-guild",
+        lane_filter=None,
+        probe_filter=None,
+        all_envs=False,
+        keep=False,
+        ignore_ci_pauses=False,
+        budget_minutes=None,
+    )
+    bound = next(r for r in result.details["verify"]["rows"] if r.get("kind") == "guild-bound")
+    assert (bound["verdict"], bound["exit"], bound["size_mb"], bound["bound_mb"]) == ("ok", 0, du_mib, 2560)
 
 
 def test_scoped_env_and_lane_skips_probes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -563,6 +587,88 @@ def test_red_lane_keeps_its_output_tail(tmp_path: Path, monkeypatch: pytest.Monk
     result = _verify(root, runner, lane_filter="lint-types")
     lane = next(r for r in result.details["verify"]["rows"] if r.get("name") == "lint-types")
     assert lane["output_tail"] == "boom: lint failed"
+
+
+# --- Story 152.3: a tracked journal names no path on the machine that wrote it (the repository is public) ---------
+
+
+def test_a_journal_argv_word_names_no_machine_path(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    other = tmp_path / "another-checkout"
+    assert _journal_word(str(root / ".pixi/envs/pyforge-steward/bin/python3.14"), root) == (
+        ".pixi/envs/pyforge-steward/bin/python3.14"
+    )
+    assert _journal_word(str(other / ".pixi/envs/pyforge-guild/bin/python3.14"), root) == (
+        ".pixi/envs/pyforge-guild/bin/python3.14"
+    )
+    assert _journal_word(str(root / ".steward/estate-refresh/2026-01-01.json"), root) == (
+        ".steward/estate-refresh/2026-01-01.json"
+    )
+    assert _journal_word(str(root / ".steward/estate-verify/worktree"), root) == ".steward/estate-verify/worktree"
+    assert _journal_word(str(other / "bin" / "git"), root) == "git"
+    for word in ("pixi", "scripts/a_check.py", "--json", "-e", "pyforge-guild", "abc123"):
+        assert _journal_word(word, root) == word
+
+
+def test_only_argv_and_output_tail_are_made_portable(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    doc = {
+        "steps": [{"argv": [str(root / "scripts/x.py"), "--from", "abc"], "exit": 0}],
+        "verify": {"rows": [{"output_tail": f"failed in {root}/pixi.toml and {Path.home()}/cache", "argv": ["pixi"]}]},
+        "note": str(root / "kept-as-is"),
+    }
+    portable = _journal_portable(doc, root)
+    assert portable["steps"][0]["argv"] == ["scripts/x.py", "--from", "abc"]
+    assert portable["verify"]["rows"][0]["output_tail"] == "failed in pixi.toml and ~/cache"
+    assert portable["note"] == str(root / "kept-as-is")
+    assert doc["steps"][0]["argv"][0] == str(root / "scripts/x.py"), "the in-memory record is not mutated"
+
+
+def test_the_verify_journal_records_relative_argv_and_output_tails(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    root = _fixture_root(tmp_path)
+    wt = _worktree(root)
+    runner = RecordingRunner(
+        root=root,
+        responses={
+            "pixi run --frozen --skip-deps -e pyforge-guild lint-types": FakeProc(
+                [], 1, f"WARN Using local manifest {wt}/pixi.toml rather than {root}/pixi.toml", ""
+            )
+        },
+    )
+    import pyforge.steward.estate_verify as ev
+
+    monkeypatch.setattr(
+        ev,
+        "select_lanes_for_paths",
+        lambda *_a, **_k: Selection(
+            base_ref="refs/remotes/origin/main",
+            all_reason=None,
+            changed_paths=("pixi.toml",),
+            dirty_paths=(),
+            verdicts=(LaneVerdict("lint-types", "pyforge-guild", True, "fixture"),),
+        ),
+    )
+    result = _verify(root, runner, lane_filter="lint-types")
+    add = next(argv for argv, _cwd in runner.calls if argv[:3] == ["git", "worktree", "add"])
+    assert add[4] == str(wt), "the runner still gets the absolute worktree path"
+    text = Path(result.details["journal_path"]).read_text(encoding="utf-8")
+    assert str(tmp_path) not in text
+    rows = json.loads(text)["verify"]["rows"]
+    assert next(r for r in rows if r["kind"] == "worktree")["argv"] == [
+        "git",
+        "worktree",
+        "add",
+        "--detach",
+        ".steward/estate-verify/worktree",
+        "abc123",
+    ]
+    lane = next(r for r in rows if r.get("name") == "lint-types")
+    assert (
+        lane["output_tail"]
+        == "WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml"
+    )
 
 
 def test_probe_for_an_env_this_verify_did_not_install_is_skipped(

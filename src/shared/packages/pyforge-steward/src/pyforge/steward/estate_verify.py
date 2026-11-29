@@ -22,6 +22,7 @@ from .estate import (
     _load_journal,
     _next_journal_path,
     _production_deps,
+    _write_journal,
 )
 from .estate_realize import RealizeDeps, run_probe
 from .interfaces import DutyResult
@@ -29,7 +30,10 @@ from .preflight import Lane, list_preflight_lanes
 from .preflight_ci import select_lanes_for_paths
 from .provision import load_pixi_environments
 
-GUILD_SIZE_BOUND_MB = 2048
+#: spec-pyforge-steward CAP-5's bound on the installed Guild environment, in MiB (``du -sm`` counts 1,048,576-byte
+#: units): 2.5 GiB, raised from 2 GiB on the operator's ruling of 2026-11-28 (Story 152.3: about 2,414 MiB with the
+#: pinned Playwright headless shell). The row keys ``size_mb`` and ``bound_mb`` carry the same MiB.
+GUILD_SIZE_BOUND_MIB = 2560
 OTHER_PLATFORMS = ("osx-arm64", "win-64")
 WORKTREE_REL = Path(".steward/estate-verify/worktree")
 VERIFY_CHANGED_PATHS = ("pixi.toml", "pixi.lock")
@@ -417,14 +421,14 @@ def run_verify(
                     {
                         "kind": "guild-bound",
                         "platform": run_platform,
-                        "verdict": "ok" if guild_mb <= GUILD_SIZE_BOUND_MB else "red",
-                        "exit": 0 if guild_mb <= GUILD_SIZE_BOUND_MB else 1,
+                        "verdict": "ok" if guild_mb <= GUILD_SIZE_BOUND_MIB else "red",
+                        "exit": 0 if guild_mb <= GUILD_SIZE_BOUND_MIB else 1,
                         "seconds": 0.0,
                         "size_mb": guild_mb,
-                        "bound_mb": GUILD_SIZE_BOUND_MB,
+                        "bound_mb": GUILD_SIZE_BOUND_MIB,
                     }
                 )
-                if guild_mb > GUILD_SIZE_BOUND_MB:
+                if guild_mb > GUILD_SIZE_BOUND_MIB:
                     any_red = True
         rows.append(
             {
@@ -737,7 +741,7 @@ def _finish_verify(
             journal = None
         if isinstance(journal, dict):
             journal["verify"] = verify_block
-            journal_path.write_text(json.dumps(journal, indent=2) + "\n", encoding="utf-8")
+            _write_journal(journal_path, journal, deps.root)
             return DutyResult(
                 ok=not any_red,
                 summary=f"{summary}\njournal → {journal_path.relative_to(deps.root)}",
@@ -760,7 +764,7 @@ def _finish_verify(
         "reconcile": {},
         "verify": verify_block,
     }
-    journal_path.write_text(json.dumps(journal, indent=2) + "\n", encoding="utf-8")
+    _write_journal(journal_path, journal, deps.root)
     return DutyResult(
         ok=not any_red,
         summary=f"{summary}\njournal → {journal_path.relative_to(deps.root)}",

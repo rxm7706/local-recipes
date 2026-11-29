@@ -605,6 +605,8 @@ def test_the_measurer_moved_beside_the_generator() -> None:
             *("src_lines", "test_lines", "python_floor", "stories_epics", "stories_open"),  # a station section's keys
             *("fleet_src_lines", "fleet_test_lines", "fleet_stories_epics", "stations"),  # the hero's
             "rows",  # a table block carrying ``check: src_lines``
+            # the roadmap's figures, any section's (herald Story 67.8, CAP-65)
+            *("roadmap_shipped_latest", "roadmap_ready", "roadmap_epics", "roadmap_blocked"),
         }
     )
 

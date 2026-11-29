@@ -177,7 +177,7 @@ support for ``--set`` on the five list/mapping-typed fields
 (``verify_commands``, ``worktree_seed_paths``, ``model_tier_map``,
 ``frozen_surfaces``, ``epic_surfaces``) -- that is a ``cli/config.py`` UX
 restriction on which flags it exposes, not a restriction this module
-enforces (``compose()`` itself layers all 15 keys uniformly across all 3
+enforces (``compose()`` itself layers every key uniformly across all 4
 layers, matching AD-16's "no per-key reordering").
 
 **Marshal's own built-in defaults** (``DEFAULT_POLICY``) are a DIFFERENT

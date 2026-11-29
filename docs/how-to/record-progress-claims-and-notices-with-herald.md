@@ -1,11 +1,17 @@
 ---
 sources:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
+  - scripts/deck_currency.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/auth.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/claims.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/evidence.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/notices.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/progress.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/scheduler.py
   - src/shared/packages/pyforge-herald/scripts
   - src/shared/packages/pyforge-herald/web/package.json
-verified: 2026-11-26
+verified: 2026-11-28
 ---
 
 # How to record progress, claims and notices with Herald
@@ -24,7 +30,7 @@ Use the `herald progress`, `herald success` and `herald notice` commands to reco
 **Prerequisites.** `herald` is not on `PATH` in a bare shell: it is a console script inside the `pyforge-herald` pixi environment (the `pyforge-guild` environment carries it too). Run every command from the repo root as `pixi run --frozen -e pyforge-herald herald <subcommand> ...`, or open `pixi shell -e pyforge-herald` for a whole session. A bare `herald` that returns "command not found" is almost always this.
 :::
 
-The example output below was captured by running the built `herald` binary in a scratch directory on 2026-08-08.
+The example output below comes from running `herald` in a scratch directory; your ids and dates differ.
 
 ## Steps
 
@@ -32,7 +38,7 @@ The example output below was captured by running the built `herald` binary in a 
 
 Every write subcommand (`progress <station> --update`, `success publish`, `notice author`/`publish`/`close`/`archive`) calls the same gate (`auth.require_operator_role`) before doing anything else. Reads are always public. The gate resolves an auth context from, in order:
 
-1. **`HERALD_TOKEN` env var**, format `<role>:<opaque-token>` (a single `:` splits the two), e.g. `export HERALD_TOKEN=operator:x`. Any non-empty opaque token works today: this is a role-presence stub, not real credential verification (see the `auth.py` module docstring). A value with no `:` is ignored.
+1. **`HERALD_TOKEN` env var**, format `<role>:<opaque-token>` (a single `:` splits the two), e.g. `export HERALD_TOKEN=operator:x`. Any non-empty opaque token works: the gate checks the role, not a credential (see the `auth.py` module docstring). A value with no `:` is ignored.
 2. **`~/.herald/config`** — a JSON file `{"role": "operator"}`.
 
 `success publish` and `notice author`/`publish`/`close` also prompt `Continue? [Y/n]` before writing, and `notice archive` asks you to confirm the redirect (`Redirect 'OLD' -> 'NEW'? [Y/n]`). Answering anything but blank/`y`/`yes` aborts with no write and exit 0 (e.g. `aborted: publish not confirmed`). `progress <station> --update` has no confirmation prompt; it asks only for the unblock narrative, and only when `--unblock-narrative` is omitted.
@@ -94,7 +100,7 @@ Continue? [Y/n] y
 published claim 9c3590d4-01d9-4797-8a43-bf2b3b654195 for Marshal S-1.10 on 2026-08-08
 ```
 
-`--thesis` is required the first time a claim is published (a claim with no thesis yet). Evidence links are optional per-type flags on `create`: `--evidence-test-results`, `--evidence-metrics`, `--evidence-adoption`, each a URL, and `--evidence-notice`, the component name of an operations notice that already exists. `--shipped-date` defaults to today.
+Only a draft claim can be published, and `--thesis` is required when the claim has no thesis yet. Evidence links are optional per-type flags on `create`: `--evidence-test-results`, `--evidence-metrics`, `--evidence-adoption`, each a URL, and `--evidence-notice`, the component name of an operations notice that already exists. `--shipped-date` defaults to today.
 
 Other read commands: `herald success list [--status draft|published|closed]` and `herald success get <claim-id>` (full detail, including edit history). To re-check a published claim's evidence later, run `herald success validate <claim-id>` or `herald success validate --all`.
 
@@ -117,7 +123,7 @@ Continue? [Y/n] y
 published notice 'auth-api-v1'
 ```
 
-Add `--publish` to `author` to skip the draft stage. Any flag you omit (`--type`, `--component`, `--what`, `--why`, `--migration`; `--deadline` and `--reason-link` are optional) is prompted for interactively. `--type` must be one of `deprecation`, `fix`, `eol`.
+Add `--publish` to `author` to skip the draft stage. Any of `--type`, `--component`, `--what`, `--why` and `--migration` you omit is prompted for interactively; an omitted `--deadline` is prompted too, and a blank answer leaves it unset. `--reason-link` is optional and never prompted. `--type` must be one of `deprecation`, `fix`, `eol`.
 
 Read it back:
 
@@ -158,7 +164,7 @@ Then reload the page. Defaults and the dashboard's states are in the [web dashbo
 
 ### 6. Run the scheduled job
 
-`herald scheduler run` (Story 13.5) composes two operations into one invocation: it revalidates every claim's evidence (the same `claims.revalidate_all` call `herald success validate --all` makes) and rewrites the Progress tab's `progress.json` snapshot. It never requires the operator role: it only refreshes derived state, never claim or progress content.
+`herald scheduler run` composes two operations into one invocation: it revalidates every claim's evidence (the same `claims.revalidate_all` call `herald success validate --all` makes) and rewrites the Progress tab's `progress.json` snapshot. It never requires the operator role: it only refreshes derived state, never claim or progress content.
 
 ```
 $ herald scheduler run --repo-root /path/to/repo
@@ -182,7 +188,7 @@ Both jobs run unconditionally on every invocation: the ~weekly evidence-stalenes
 Run it from the same checkout root you run `herald` from, so `--repo-root` names the store your writes go to. The `flock -n` wrapper skips a run outright rather than overlapping with one still in progress (evidence revalidation makes one real HTTP request per link, unbounded by claim count):
 
 ```cron
-# Weekly Sunday 03:00 -- evidence revalidation + progress snapshot refresh (Story 13.5).
+# Weekly Sunday 03:00 -- evidence revalidation + progress snapshot refresh.
 0 3 * * 0  cd /path/to/repo && \
     flock -n /tmp/herald-scheduler.lock \
     pixi run -e pyforge-herald herald scheduler run --repo-root /path/to/repo \

@@ -1191,3 +1191,97 @@ def test_a_bmad_token_naming_a_check_task_is_not_dead(tmp_path: Path):
     findings = [f for f in docs_currency.gather(tmp_path) if f.check == "docs-currency-authored-stale"]
     assert len(findings) == 1
     assert findings[0].evidence["dead_references"] == ["bmad-bar"]
+
+
+# --- Story 74.2 (CAP-84 amended 2026-11-28): the herald pages and the roadmap row -------------------------------
+#
+# No new check class: a herald page is an authored row whose stamp names herald's contract.md and the deck check
+# script, and the roadmap is a generated row whose generator is scripts/docs_roadmap.py. These trees show the two
+# reds the capability names on a herald page, and the roadmap row's generated-stale, each beside its clean twin.
+# The fixture names mirror those rows without naming a tracked file: this module is doctor's package half, and a
+# literal naming a tracked path is a read of the live tree to steward's trigger map (test_station_tests_trigger_map).
+
+_HERALD_PAGE = {"path": "how-to/fixture-deck-page.md", "quadrant": "how-to", "owner": "fleet", "kind": "authored"}
+_HERALD_CONTRACT = "_bmad-output/projects/pyforge-fixture/planning-artifacts/specs/spec-pyforge-fixture/contract.md"
+_DECK_CHECK = "scripts/fixture_deck_check.py"
+_ROADMAP_GENERATOR = "scripts/docs_fixture_roadmap.py"
+_ROADMAP_PAGE = "reference/fixture-roadmap.md"
+_REMOVED_TRANSPORT = "src/shared/packages/pyforge-herald/src/pyforge/herald/transport/mcp_transport.py"
+
+
+def _herald_page_tree(tmp_path: Path, *, body: str, verified: str) -> None:
+    _init_repo(tmp_path)
+    pages = [_POINTER_PAGE, _HERALD_PAGE]
+    _write_map_yaml(tmp_path, pages)
+    _write_map_md(tmp_path, docs_currency.render_map_registry(pages))
+    for rel in (_HERALD_CONTRACT, _DECK_CHECK):
+        (tmp_path / rel).parent.mkdir(parents=True, exist_ok=True)
+        (tmp_path / rel).write_text("v1\n", encoding="utf-8")
+    _write_authored_page(
+        tmp_path,
+        _HERALD_PAGE["path"],
+        frontmatter=f"sources:\n  - {_HERALD_CONTRACT}\n  - {_DECK_CHECK}\nverified: {verified}\n",
+        body=body,
+    )
+    _commit_all(tmp_path, "seed")
+
+
+@pytest.mark.parametrize("cites_removed", [True, False])
+def test_74_2_a_herald_page_citing_a_removed_transport_module_reads_stale(tmp_path: Path, cites_removed: bool):
+    body = f"The deck flow ran through `{_REMOVED_TRANSPORT}`.\n" if cites_removed else "Author in the repository.\n"
+    _herald_page_tree(tmp_path, body=body, verified="2099-01-01")
+    stale = [f for f in docs_currency.gather(tmp_path) if f.check == "docs-currency-authored-stale"]
+    if not cites_removed:
+        assert stale == []
+        return
+    finding = _only(tuple(stale))
+    assert finding.status == DoctorStatus.FAIL
+    assert finding.evidence["page"] == f"docs/{_HERALD_PAGE['path']}"
+    assert finding.evidence["dead_references"] == [_REMOVED_TRANSPORT]
+
+
+@pytest.mark.parametrize("moved", [True, False])
+def test_74_2_a_herald_page_whose_contract_moved_past_verified_reads_stale(tmp_path: Path, moved: bool):
+    _herald_page_tree(tmp_path, body="Author in the repository.\n", verified="2020-01-01" if moved else "2099-01-01")
+    stale = [f for f in docs_currency.gather(tmp_path) if f.check == "docs-currency-authored-stale"]
+    if not moved:
+        assert stale == []
+        return
+    finding = _only(tuple(stale))
+    assert finding.status == DoctorStatus.FAIL
+    assert finding.evidence["page"] == f"docs/{_HERALD_PAGE['path']}"
+    assert {s["source"] for s in finding.evidence["stale_sources"]} == {_HERALD_CONTRACT, _DECK_CHECK}
+
+
+@pytest.mark.parametrize("exit_code", [1, 0])
+def test_74_2_the_roadmap_row_reads_its_generators_check(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, exit_code: int
+):
+    checkout = tmp_path / "checkout"
+    checkout.mkdir()
+    script = _write_checkout_stub_generator(checkout, _ROADMAP_GENERATOR, exit_code=exit_code)
+    monkeypatch.setattr(docs_currency, "locate_checkout_script", lambda name: script)
+    _init_repo(tmp_path)
+    pages = [
+        _POINTER_PAGE,
+        {
+            "path": _ROADMAP_PAGE,
+            "quadrant": "reference",
+            "owner": "herald",
+            "kind": "generated",
+            "generator": _ROADMAP_GENERATOR,
+        },
+    ]
+    _write_map_yaml(tmp_path, pages)
+    _write_map_md(tmp_path, docs_currency.render_map_registry(pages))
+    _write_authored_page(tmp_path, _ROADMAP_PAGE, body="# Roadmap\n")
+    _commit_all(tmp_path, "seed")
+
+    stale = [f for f in docs_currency.gather(tmp_path) if f.check == "docs-currency-generated-stale"]
+    if exit_code == 0:
+        assert stale == []
+        return
+    finding = _only(tuple(stale))
+    assert finding.status == DoctorStatus.FAIL
+    assert finding.evidence["page"] == f"docs/{_ROADMAP_PAGE}"
+    assert finding.evidence["generator"] == _ROADMAP_GENERATOR

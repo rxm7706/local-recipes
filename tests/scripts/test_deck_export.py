@@ -14,7 +14,11 @@ with no live ``marp`` binary and no live browser.
 Covers (Story 23.3): the no-chrome skip guard on the two ``--pptx`` targets
 (exit 0, ``derive-skipped: no chrome (<target>)``, no file/stamp for that
 target, ``html`` unaffected), and that every produced artifact gets a
-``<artifact>.stamp.json`` sidecar.
+``<artifact>.stamp.json`` sidecar. Covers (herald Story 67.5): the stamp records the
+Marp source's hash and the tool versions, a second run on unchanged inputs writes
+nothing, a pptx re-exports only when its source moved, the pptx render uses the pinned
+headless shell and never a system Chrome, and a remote font import renders from an
+offline copy.
 
 ``pyforge-herald``'s own ``src/`` is not a ``local-recipes`` pixi dependency
 (only its ``deck-export``/``deck-trio`` TASKS get a ``PYTHONPATH`` env override
@@ -25,6 +29,7 @@ mirroring the ``_SCRIPTS_DIR`` insertion just below.
 
 from __future__ import annotations
 
+import hashlib
 import subprocess
 import sys
 from pathlib import Path
@@ -252,9 +257,57 @@ def test_html_target_produces_the_standalone_and_a_stamp(root, monkeypatch):
     assert out.is_file()
     assert calls == [[str(src), "-o", str(out)]]
     stamp = stamps.read_stamp(out)
-    assert stamp is not None
-    assert stamp.tree
-    assert stamp.etag is None
+    assert stamp is not None and not stamp.legacy
+    assert dict(stamp.inputs) == {
+        "presentations/pyforge-alpha/src/marp/pyforge-alpha-infographic-2026-01-01.md": hashlib.sha256(
+            src.read_bytes()
+        ).hexdigest()
+    }
+    assert {"pyforge.herald.refresh", "pyforge.herald.twins", "deck_export.py", "marp-cli"} <= set(stamp.tools)
+    assert "pyforge-herald" not in stamp.tools  # the package version is a constant; the module hashes move
+
+
+def test_every_marp_render_s_stamp_covers_the_bundled_fonts_and_the_refresh_module(root, monkeypatch):
+    """The HTML and both pptx render from offline_source's copy, which inlines
+    refresh.bundled_font_css: each stamp's inputs are its Marp source, each fonts.json
+    and the faces it lists, and its tools record pyforge.herald.refresh by content hash
+    (the HTML also pyforge.herald.twins, which rewrites it), never the package version."""
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    _write(fonts / "fonts.json", '[{"family": "Archivo", "file": "a.woff2"}]')
+    (fonts / "a.woff2").write_bytes(b"wOF2")
+    _run(monkeypatch, ["pyforge-alpha"])
+    marp = "presentations/pyforge-alpha/src/marp"
+    pptx_dir = "presentations/pyforge-alpha/src/pptx"
+    font_inputs = {
+        "presentations/_design-systems/modernist/fonts/fonts.json",
+        "presentations/_design-systems/modernist/fonts/a.woff2",
+    }
+    html = stamps.read_stamp(root / f"{marp}/pyforge-alpha-infographic-standalone-2026-01-01.html")
+    assert set(html.inputs) == {f"{marp}/pyforge-alpha-infographic-2026-01-01.md", *font_inputs}
+    refresh_digest = html.tools["pyforge.herald.refresh"]
+    for name, source in (
+        ("pyforge-alpha_infographic_deck-2026-01-01.pptx", "pyforge-alpha-infographic-2026-01-01.md"),
+        ("pyforge-alpha-deck-2026-01-01.pptx", "pyforge-alpha-deck-2026-01-01.md"),
+    ):
+        pptx = stamps.read_stamp(root / pptx_dir / name)
+        assert set(pptx.inputs) == {f"{marp}/{source}", *font_inputs}, name
+        assert set(pptx.tools) == {
+            "pyforge.herald.refresh",
+            "deck_export.py",
+            "marp-cli",
+            "playwright-chromium-headless-shell",
+        }, name
+        assert pptx.tools["pyforge.herald.refresh"] == refresh_digest
+
+    (fonts / "a.woff2").write_bytes(b"wOF2, hinted")
+    calls = _run(monkeypatch, ["pyforge-alpha"])
+    assert sorted(call[-1] for call in calls) == sorted(
+        [
+            str(root / f"{marp}/pyforge-alpha-infographic-standalone-2026-01-01.html"),
+            str(root / pptx_dir / "pyforge-alpha_infographic_deck-2026-01-01.pptx"),
+            str(root / pptx_dir / "pyforge-alpha-deck-2026-01-01.pptx"),
+        ]
+    )
 
 
 def test_infographic_pptx_target_produces_a_pptx_and_a_stamp(root, monkeypatch):
@@ -375,86 +428,117 @@ def test_missing_deck_source_for_deck_pptx_exits_with_error(root, monkeypatch):
         deck_export.main()
 
 
-# ----------------------------------------------------------- chrome_available
+# ----------------------------------------------------------- the pinned shell (67.5)
 
 
-def test_chrome_available_true_when_the_hardcoded_chrome_path_exists(monkeypatch):
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: p == deck_export.CHROME)
-    monkeypatch.setattr(deck_export.shutil, "which", lambda name: None)
+def test_chrome_available_only_from_the_pinned_headless_shell(monkeypatch, tmp_path):
+    """The pptx targets render in the Playwright headless shell the pixi lock installs
+    into the Guild environment, never a system Chrome: ``chrome_path`` names it."""
+    shell = tmp_path / "chrome-headless-shell"
+    monkeypatch.setattr(deck_export.refresh, "headless_shell", lambda prefix: shell)
+    assert deck_export.chrome_path() == str(shell)
     assert deck_export.chrome_available() is True
 
 
-def test_chrome_available_true_when_chromium_is_on_path(monkeypatch):
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: False)
-    monkeypatch.setattr(
-        deck_export.shutil, "which", lambda name: "/usr/bin/chromium" if name == "chromium" else None
-    )
-    assert deck_export.chrome_available() is True
-
-
-def test_chrome_available_true_when_chromium_browser_is_on_path(monkeypatch):
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: False)
-    monkeypatch.setattr(
-        deck_export.shutil,
-        "which",
-        lambda name: "/usr/bin/chromium-browser" if name == "chromium-browser" else None,
-    )
-    assert deck_export.chrome_available() is True
-
-
-def test_chrome_available_true_when_google_chrome_is_on_path(monkeypatch):
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: False)
-    monkeypatch.delenv("CHROME_PATH", raising=False)
-    monkeypatch.setattr(
-        deck_export.shutil,
-        "which",
-        lambda name: "/usr/bin/google-chrome" if name == "google-chrome" else None,
-    )
-    assert deck_export.chrome_available() is True
-
-
-def test_chrome_available_true_when_google_chrome_stable_is_on_path(monkeypatch):
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: False)
-    monkeypatch.delenv("CHROME_PATH", raising=False)
-    monkeypatch.setattr(
-        deck_export.shutil,
-        "which",
-        lambda name: "/usr/bin/google-chrome-stable"
-        if name == "google-chrome-stable"
-        else None,
-    )
-    assert deck_export.chrome_available() is True
-
-
-def test_chrome_available_true_when_chrome_path_env_var_is_already_set(monkeypatch):
-    """A machine with Chrome installed under a path this module does not
-    hardcode, and not named anything ``shutil.which`` above checks for, can
-    still declare it via ``CHROME_PATH`` (``marp``'s own override) --
-    provided the path it names actually exists."""
-    monkeypatch.setattr(
-        deck_export.os.path, "exists", lambda p: p == "/opt/chrome/chrome"
-    )
-    monkeypatch.setattr(deck_export.shutil, "which", lambda name: None)
-    monkeypatch.setenv("CHROME_PATH", "/opt/chrome/chrome")
-    assert deck_export.chrome_available() is True
-
-
-def test_chrome_available_false_when_chrome_path_env_var_is_stale(monkeypatch):
-    """A ``CHROME_PATH`` left over from a machine/image where it no longer
-    points at a real binary must not be trusted -- reporting "available"
-    here means the guard this story adds never fires and ``marp --pptx``
-    crashes instead of skipping (Story 23.5 follow-up review)."""
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: False)
-    monkeypatch.setattr(deck_export.shutil, "which", lambda name: None)
-    monkeypatch.setenv("CHROME_PATH", "/opt/chrome/chrome-that-no-longer-exists")
+def test_a_system_chrome_or_host_chrome_path_is_never_used(monkeypatch, tmp_path):
+    """A ``/usr/bin/google-chrome``, a chromium on PATH or a host ``CHROME_PATH`` no
+    longer counts: without the pinned shell the pptx targets are skipped."""
+    host_chrome = tmp_path / "google-chrome"
+    host_chrome.write_text("#!/bin/sh\n", encoding="utf-8")
+    monkeypatch.setattr(deck_export.refresh, "headless_shell", lambda prefix: None)
+    monkeypatch.setattr(deck_export.shutil, "which", lambda name: str(host_chrome))
+    monkeypatch.setenv("CHROME_PATH", str(host_chrome))
+    assert deck_export.chrome_path() is None
     assert deck_export.chrome_available() is False
 
 
-def test_chrome_available_false_when_nothing_is_found(monkeypatch):
-    monkeypatch.setattr(deck_export.os.path, "exists", lambda p: False)
-    monkeypatch.setattr(deck_export.shutil, "which", lambda name: None)
-    monkeypatch.delenv("CHROME_PATH", raising=False)
-    assert deck_export.chrome_available() is False
+def test_main_points_chrome_path_at_the_pinned_shell_and_drops_a_host_one(root, monkeypatch):
+    shell = root / "pinned" / "chrome-headless-shell"
+    monkeypatch.setattr(deck_export.refresh, "headless_shell", lambda prefix: shell)
+    monkeypatch.setenv("CHROME_PATH", "/usr/bin/google-chrome")
+    _run(monkeypatch, ["pyforge-alpha", "deck-pptx"])
+    assert deck_export.os.environ["CHROME_PATH"] == str(shell)
+    monkeypatch.setattr(deck_export.refresh, "headless_shell", lambda prefix: None)
+    _write(root / "presentations/pyforge-alpha/src/marp/pyforge-alpha-deck-2026-01-01.md", "# Deck, edited\n")
+    _run(monkeypatch, ["pyforge-alpha", "html"])
+    assert "CHROME_PATH" not in deck_export.os.environ
+
+
+# ------------------------------------------------------------- hashed inputs (67.5)
+
+
+def test_second_run_on_unchanged_inputs_writes_nothing(root, monkeypatch, capsys):
+    """CAP-22, CAP-36: every export's stamp still records its source's hash and the
+    tools, so the second run renders nothing and rewrites no file or stamp."""
+    _run(monkeypatch, ["pyforge-alpha"])
+    tree = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in root.joinpath("presentations").rglob("*") if p.is_file()}
+    capsys.readouterr()
+    calls = _run(monkeypatch, ["pyforge-alpha"])
+    assert calls == []
+    assert capsys.readouterr().out.count("(inputs and tools unchanged)") == 3
+    after = {p: (p.read_bytes(), p.stat().st_mtime_ns) for p in root.joinpath("presentations").rglob("*") if p.is_file()}
+    assert after == tree
+
+
+def test_a_pptx_re_exports_only_when_its_source_moved(root, monkeypatch):
+    _run(monkeypatch, ["pyforge-alpha"])
+    _write(root / "presentations/pyforge-alpha/src/marp/pyforge-alpha-deck-2026-01-01.md", "# Deck, edited\n")
+    calls = _run(monkeypatch, ["pyforge-alpha"])
+    assert [call[-1] for call in calls] == [
+        str(root / "presentations/pyforge-alpha/src/pptx/pyforge-alpha-deck-2026-01-01.pptx")
+    ]
+
+
+def test_a_tool_version_change_re_exports(root, monkeypatch):
+    _run(monkeypatch, ["pyforge-alpha", "infographic-pptx"])
+    real = deck_export.refresh.export_tools
+    monkeypatch.setattr(deck_export.refresh, "export_tools", lambda r: {**real(r), "marp-cli": "9.9.9"})
+    calls = _run(monkeypatch, ["pyforge-alpha", "infographic-pptx"])
+    assert len(calls) == 1
+    out = root / "presentations/pyforge-alpha/src/pptx/pyforge-alpha_infographic_deck-2026-01-01.pptx"
+    assert stamps.read_stamp(out).tools["marp-cli"] == "9.9.9"
+
+
+def test_an_unchanged_band_writes_no_re_dated_marp_source(tmp_path: Path) -> None:
+    src = tmp_path / "demo-infographic-2026-07-15.md"
+    dest = tmp_path / "demo-infographic-2026-09-15.md"
+    src.write_text(_marp_md(), encoding="utf-8")
+    facts = {"tree_commit_date": "2026-09-01", "cfe_skill_version": "8.90.5"}
+    deck_export.stamp_marp_source(src, src, facts)
+    before = src.stat().st_mtime_ns
+    deck_export.stamp_marp_source(src, dest, facts)
+    assert not dest.exists()
+    assert src.stat().st_mtime_ns == before
+
+
+def test_a_remote_font_import_renders_from_an_offline_copy(root, monkeypatch):
+    """CAP-55: no remote font is fetched -- the render reads a copy with the import
+    dropped and the bundled fonts inlined, and the copy leaves with the run."""
+    marp_dir = root / "presentations/pyforge-alpha/src/marp"
+    source = marp_dir / "pyforge-alpha-infographic-2026-01-01.md"
+    _write(source, "---\nmarp: true\n---\n<style>@import url('https://fonts.googleapis.com/css2?family=Archivo');</style>\n# I\n")
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    _write(fonts / "fonts.json", '[{"family": "Archivo", "file": "a.woff2"}]')
+    (fonts / "a.woff2").write_bytes(b"wOF2")
+    seen: list[str] = []
+
+    def _capture(extra):
+        rendered = Path(extra[-3]).read_text(encoding="utf-8")
+        seen.append(rendered)
+        Path(extra[-1]).write_bytes(b"fake")
+
+    monkeypatch.setattr(deck_export, "run_marp", _capture)
+    monkeypatch.setattr(sys, "argv", ["deck_export.py", "pyforge-alpha", "html"])
+    deck_export.main()
+    assert "fonts.googleapis.com" not in seen[0]
+    assert "@font-face" in seen[0]
+    assert not list(marp_dir.glob("*.deck-export-offline.md"))
+    stamp = stamps.read_stamp(marp_dir / "pyforge-alpha-infographic-standalone-2026-01-01.html")
+    assert list(stamp.inputs) == [
+        "presentations/_design-systems/modernist/fonts/a.woff2",
+        "presentations/_design-systems/modernist/fonts/fonts.json",
+        "presentations/pyforge-alpha/src/marp/pyforge-alpha-infographic-2026-01-01.md",
+    ]
 
 
 # ------------------------------------------------------------- steward Story 63.8

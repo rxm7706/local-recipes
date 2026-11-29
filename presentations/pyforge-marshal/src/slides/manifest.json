@@ -2,155 +2,161 @@
   {
     "id": "01-cover",
     "label": "Cover",
-    "notes": "One line: Marshal is the commanding operational authority of the PyForge Dream-to-Code factory — the BMAD-method orchestrator that turns a solidified Dream into validated code without vibe coding. Since 2026-07-31 this is shipped software: Epic 1 landed 10 of 10 stories, six real commands, 785 tests. The supervisor is the product. This deck now carries the whole ecosystem story — the Charter, the Guild, and the operating model — since Marshal absorbed the genesis big picture.",
+    "notes": "One line: Marshal is the commanding operational authority of the PyForge Dream-to-Code factory — the BMAD-method orchestrator that turns a solidified Dream into validated code without vibe coding. It is a deterministic harness: it provisions loop homes, dispatches and supervises story sessions, evaluates gates, lands the work and watches the fleet. The supervisor is the product.",
     "bg": "#f3f2f2"
   },
   {
     "id": "02-act-i-the-commander",
     "label": "Act I — The Commander",
-    "notes": "Act I: who Marshal is and the problem the factory answers. Eight stations make the Guild and the Charter gives execution exactly one owner. Then the two mindsets that make autonomy safe: anti-vibe pragmatism and ruthless context containment.",
+    "notes": "Act I: who Marshal is and the problem the factory answers. Every Guild station renders its own verdict, and execution has exactly one owner. Then the two mindsets that make autonomy safe: anti-vibe pragmatism and ruthless context containment.",
     "bg": "#201e1d"
   },
   {
     "id": "03-the-problem",
     "label": "The problem",
-    "notes": "Autonomous coding fails two ways: unattended agents ship plausible-but-wrong code, or humans review everything and the speed evaporates. Marshal's answer is structural — deterministic orchestration, spec gates before merge, scope checks on frozen surfaces, independent verification. Gates are never weakened to raise the autonomy share. The receipts: 1422 stories shipped fleet-wide, zero frozen-surface violations reaching a merge.",
+    "notes": "Autonomous coding fails two ways: unattended agents ship plausible-but-wrong code, or humans review everything and the speed evaporates. Marshal’s answer is structural — deterministic orchestration, spec gates before merge, scope checks on frozen surfaces, an outside supervisor, independent verification. Gates are never weakened to raise the autonomy share.",
     "bg": "#f3f2f2"
   },
   {
     "id": "04-anti-vibe-pragmatism",
     "label": "Anti-vibe pragmatism",
-    "notes": "The core mindset: Marshal operates entirely on strict structural inputs. Good intentions and close-enough do not exist. A sub-agent that deviates from the spec is flagged instantly and forced into a corrective iteration.",
+    "notes": "The core mindset: Marshal operates entirely on strict structural inputs — specs, feeds, journals, exit codes and path sets. Good intentions and close-enough do not exist. A sub-agent that deviates from the spec is flagged and sent back for a corrective iteration; a session’s own report is input to verification, never the verdict.",
     "bg": "#f3f2f2"
   },
   {
     "id": "05-ruthless-context-containment",
     "label": "Ruthless context containment",
-    "notes": "Mindset two: context discipline. Each sub-agent receives only the exact context its task requires. Containment kills hallucination and keeps the line fast.",
+    "notes": "Mindset two: context discipline. Each session receives only the context its task requires, declared as layers in policy and supplied once. Containment kills hallucinated architecture and keeps the line fast; the savings are measured, never claimed.",
     "bg": "#f3f2f2"
   },
   {
     "id": "06-the-dream-to-code-pipeline",
     "label": "The Dream-to-Code pipeline",
-    "notes": "The operating model, tier by tier. The Dream is yours — raw aspiration in a markdown file. Herald renders the Pitch. Then the two tiers Marshal owns: the Spec, a five-field machine contract, and the Build, gated story loops. At the top: Realized — shipped and governed, patrolled by deterministic detectors. Every Dream shows at its furthest stage on the live console.",
+    "notes": "The operating model, tier by tier. The Dream is yours — dated entries on a station’s Dream file. Herald renders the pitch. Then the four tiers Marshal owns: the Spec, a five-field machine contract; the Stories that decompose it; the Build, gated story sessions; and the Land, PR to promoted ledger. At the top: Realized — shipped and governed, patrolled by deterministic detectors.",
     "bg": "#f3f2f2"
   },
   {
     "id": "07-act-ii-the-guild-the-armory",
     "label": "Act II — The Guild & the armory",
-    "notes": "Act II: the cast. Eight stations, each holding an independent verdict, plus the BMAD team — Marshal's sub-agents on the floor. Then the toolkit: five official modules and the wider bmad-code-org ecosystem, all conda-packaged.",
+    "notes": "Act II: the cast. The Guild’s stations, each with an independent verdict; the BMAD team on the floor; and the armory — the BMAD method and the bmad-suite modules that one install brings.",
     "bg": "#201e1d"
   },
   {
     "id": "08-the-guild-stations-01-04",
     "label": "The Guild — stations 01–04",
-    "notes": "The first four stations. Herald the Proclaimer — decks, infographics, broadcasts, and now video scripts for manticore. Marshal the Commander — this deck's subject, six CLI commands shipped. Atlas the Navigator — the dependency map, complete at 104 of 105. Warden the Guardian — the six-axis compliance gate, complete at 62 of 62, never false-green.",
+    "notes": "The first four stations. Herald the Proclaimer — the deck family and the moments. Marshal the Commander — this deck’s subject, the one owner of execution. Atlas the Navigator — the dependency map. Warden the Guardian — the compliance gate, never false-green.",
     "bg": "#f3f2f2"
   },
   {
     "id": "09-the-guild-stations-05-08",
     "label": "The Guild — stations 05–08",
-    "notes": "The second four. Mason the Artisan Builder — wheels and conda-forge in one deterministic pass, 769 feedstocks tended. Doctor the Physician — pre-flight and fleet vitals, and the verdict on Marshal's own conformance row. Scribe the Chronicler — team memory and the knowledge graph. Steward the Provisioner — the estate, the keys, the pager.",
+    "notes": "The second four. Mason the Artisan Builder — recipes and packages, built and shipped. Doctor the Physician — pre-flight and fleet vitals, and the verdict on Marshal’s own rows. Scribe the Chronicler — team memory and the knowledge graph. Steward the Provisioner — the estate, the keys, the platform.",
     "bg": "#f3f2f2"
   },
   {
     "id": "10-the-bmad-team",
     "label": "The BMAD team",
-    "notes": "Two persona layers. The Guild are the factory's stations; the BMAD team are Marshal's inner workforce — six sub-agents his line mobilizes per story: Mary for analysis, John for product, Winston for architecture, Sally for UX, Amelia for development, Paige for documentation. Who decides: the human governs intent and answers escalations; Marshal owns execution; stations hold independent verdicts.",
+    "notes": "Two persona layers. The Guild are the factory’s stations, each with a persona skill that acts only through its CLI grammar; the BMAD team are Marshal’s inner workforce — the sub-agents his line mobilizes per story: Mary for analysis, John for product, Winston for architecture, Sally for UX, Amelia for development, Murat for test architecture. Who decides: the human governs intent and answers escalations; Marshal owns execution; stations hold independent verdicts.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "11-one-method-five-modules",
-    "label": "One method, five modules",
-    "notes": "The official BMAD modules Marshal drives: BMM core with 51 installed skills, BMB for building custom agents, TEA for risk-based testing, BMGD for game dev, CIS for creative intelligence. Plus web bundles for flat-rate planning and community plugins.",
+    "id": "11-one-method-its-modules",
+    "label": "One method, its modules",
+    "notes": "The armory, official side. The BMAD method core and its BMM workflows are the substrate; around them sit the builder for custom agents and modules, the test architect, the creative-intelligence workflows and Skill Forge, which compiles each station’s skill. The autonomy layer is bmad-loop plus the build-auto skill, wrapped by Marshal.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "12-the-wider-armory-bmad-code-org",
-    "label": "The wider armory — bmad-code-org",
-    "notes": "The rest of the bmad-code-org ecosystem, all conda-packaged — eleven packages, one install. The headline for creators: bmad-manticore, the AI video production pipeline with 16 mc-star skills — the engine for marketing and demo videos built from these very artifacts. Plus Skill Forge's 16 skills and the factory's 10 deterministic detectors.",
+    "id": "12-the-wider-armory-the-bmad-suite",
+    "label": "The wider armory — the bmad-suite",
+    "notes": "The wider bmad-code-org stack, one conda install: the method, the engine, the builder, the test architect, the creative suite, Skill Forge, the utility and labs skills, the module template, the eval-quality reviewer measurement, Herald’s studio module and the dashboards. Each member’s wielding station and provisioning path is one register, and the generated estate catalog names every version.",
     "bg": "#f3f2f2"
   },
   {
     "id": "13-act-iii-running-the-line",
     "label": "Act III — Running the line",
-    "notes": "Act III: the machinery — one story's journey, the three ways work flows, the autonomy gradient, the staffed SDLC, and the relay that hands work across all eight stations.",
+    "notes": "Act III: mechanics, in time. One story’s journey, the three ways work flows, the autonomy gradient, the SDLC staffed and the relay across the Guild.",
     "bg": "#201e1d"
   },
   {
     "id": "14-one-story-s-journey",
-    "label": "One story's journey",
-    "notes": "Watch one story travel the line: spec drafted, gate pause for approval, build in an isolated worktree, the independent multi-lens review standing at every autonomy level, then a mechanical merge only after the full suite runs green. What ships is what was specified.",
+    "label": "One story’s journey",
+    "notes": "Watch one story travel the line: the story spec decomposed from its capability; dispatch into a fresh worktree; optionally a cold readiness review; the gate; build with the model tier the story declares and team memory injected; the independent multi-lens review; verify against the merged tree; and landing that promotes the ledger. What ships is what was specified.",
     "bg": "#f3f2f2"
   },
   {
     "id": "15-three-ways-work-flows",
     "label": "Three ways work flows",
-    "notes": "Three flows: one attended story for judgment-heavy work; an epic batch loop-gated — the workhorse that shipped Atlas and Warden; and the unattended fleet — eight concurrent homes overnight, gates still on, review pass still standing.",
+    "notes": "Three flows. One story through the measured front door, factory dispatch. An epic through a loop home, factory spin. And the fleet drain — one story per station in flight, stations in parallel, chained in dependency order, gates still on. Autonomy changes who approves, never what is checked.",
     "bg": "#f3f2f2"
   },
   {
     "id": "16-graduated-autonomy",
     "label": "Graduated autonomy",
-    "notes": "The differentiator. L1 assistive through L5 self-governance; L3 — conditional autonomy inside context gates — is the production ceiling running here today. The supervisor watches from outside; every incident that built this slide was paid for in production: 25.8M tokens to a blind cap, three attempts to an idle strand, 13 of 31 specs to a teardown.",
+    "notes": "The differentiator. L1 assistive through L5 self-governance; L3 — conditional autonomy inside context gates — is the production ceiling where the fleet runs. The supervisor watches from outside, a separate process the session cannot disable, silence or mislead. The Spec names the prices of running without it, and answers each with a constraint.",
     "bg": "#f3f2f2"
   },
   {
     "id": "17-the-sdlc-staffed",
     "label": "The SDLC, staffed",
-    "notes": "Every pipeline stage has an owner and a skill set — today, shipped and running, and the frontier. Deployment and operations was the one orphaned stage until Steward joined the crew. Note the Build row: the marshal CLI is now in the today column.",
+    "notes": "Every pipeline stage has an owner and a skill set. Dream and pitch with Herald; plan and spec with Marshal and the BMAD planners; build with Marshal, Amelia and Murat; then Atlas maps, Warden audits, Mason ships, Steward operates, Doctor heals, Herald proclaims, and Scribe remembers throughout.",
     "bg": "#f3f2f2"
   },
   {
     "id": "18-the-master-pipeline-relay",
     "label": "The Master Pipeline relay",
-    "notes": "The stations hand work along a relay: Doctor pre-flight, Herald captures the Dream, Marshal spins the factory, Atlas maps, Warden audits, Mason ships, Doctor watches, Herald proclaims. Supervised start to finish by Marshal — sequencing on verdicts it never authors; each hand-off is a durable, revision-pinned verdict artifact.",
+    "notes": "The stations hand work along a relay: Doctor pre-flight, Herald captures the Dream in the deck family, Marshal dispatches the factory, Atlas maps, Warden audits, Mason ships, Doctor watches, Herald proclaims. Supervised start to finish by Marshal — sequencing on verdicts it never authors; each hand-off is a durable, revision-pinned verdict artifact.",
     "bg": "#f3f2f2"
   },
   {
     "id": "19-act-iv-the-product",
     "label": "Act IV — The product",
-    "notes": "Act IV: the product itself — the shipped CLI, the doctrine it obeys, the verb-selection guide, and the visibility layer.",
+    "notes": "Act IV: the product. The marshal CLI and its contract, the execution doctrine, which verb to reach for, and how every run stays visible.",
     "bg": "#201e1d"
   },
   {
-    "id": "20-shipped-the-marshal-cli",
-    "label": "Shipped — the marshal CLI",
-    "notes": "This is no longer aspiration. Epic 1 landed 10 of 10 stories on 2026-07-31. Six commands, 785 fast tests plus 8 slow real-git tests. Every finding a coded MRS envelope; frozen exit domain; teardown refuses unmerged work; one harness seam enforced by import-linter. The cadence on the right is a real session.",
+    "id": "20-the-marshal-cli",
+    "label": "The marshal CLI",
+    "notes": "The marshal CLI, as its own help lists it: provisioning, policy, gates, the factory verbs, landing, the fleet view, adapters, the seed installer, the context layer and preserved work. Every finding a coded envelope, a frozen exit domain, one harness seam enforced by import-linter, and one public contract file kept complete by a meta-test.",
     "bg": "#f3f2f2"
   },
   {
     "id": "21-the-execution-doctrine",
     "label": "The execution doctrine",
-    "notes": "Three laws at every autonomy level: skills are the unit of execution; the harness is the unit of governance and deliberately not a skill; station verdicts stay independent. And the 2026-07-31 ruling: Marshal sequences on verdicts it never authors — gating reads durable, revision-pinned verdict artifacts. Marshal never runs the judge.",
+    "notes": "Three laws at every autonomy level: skills are the unit of execution; the harness is the unit of governance and deliberately not a skill; station verdicts stay independent. Marshal sequences on verdicts it never authors — gating reads durable, revision-pinned verdict artifacts. Marshal never runs the judge.",
     "bg": "#f3f2f2"
   },
   {
     "id": "22-which-verb-when",
     "label": "Which verb, when",
-    "notes": "The selection guide: init for a new line, preflight before every launch, homes to audit isolation, config for policy, dev-auto for judgment-heavy stories, the loop for epics, unattended for the fleet, gate evaluate for CI, deploy and land for the last mile, teardown to retire safely.",
+    "notes": "The selection guide: init for a station’s line, preflight before every launch, homes to audit isolation, config to see why a value is what it is, factory dispatch for one story, factory spin for an epic, factory drain for the fleet, factory challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown to retire safely.",
     "bg": "#f3f2f2"
   },
   {
     "id": "23-every-run-stays-visible",
     "label": "Every run stays visible",
-    "notes": "Visibility with consequence: sprint feeds through gates, the console regenerated from ledgers and never hand-trusted, and ten deterministic detectors patrolling the artifacts — a false green is caught by machinery, not luck. The board renders scope faithfully; it would be easier to look at if it lied.",
+    "notes": "Visibility with consequence: run journals written before the act; marshal status and marshal watch read them, and watch is a tool on both MCP surfaces; run state and savings publish over one hop to the platform host; the sprint ledgers are promoted on landing; and the detector registry patrols the artifacts through marshal check — a false green is caught by machinery, not luck.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "24-who-it-serves-where-it-runs",
+    "id": "24-the-challenger",
+    "label": "The challenger",
+    "notes": "The challenger is a reviewer that walks in cold: marshal factory challenge hands one artifact, the station’s glossary and the Dream entry it cites to reviewers that load no instruction files, no memory and no conversation. It reports what does not make sense, what is assumed but never written, what is promised but never tested. Off by default, a report and never a gate; an accepted finding travels the chain’s only write path.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "25-who-it-serves-where-it-runs",
     "label": "Who it serves, where it runs",
-    "notes": "From a solo developer to an air-gapped enterprise. The solo dev gets a second shift; the team lead a review floor that never rubber-stamps; the manager a board that cannot lie; the CTO autonomy with an audit trail. Enterprise: three pure policy layers with site config materialized at install time, internal tooling mounting through adapter profiles and the declared tool surface, local-first with no hosted control plane.",
+    "notes": "From a solo developer to an air-gapped enterprise. The solo dev gets a second shift; the team lead a review floor that never rubber-stamps; the manager a board that cannot lie; the CTO autonomy with an audit trail. Enterprise: layered policy composed once with per-key provenance, internal tooling mounting through adapter profiles and the declared tool surface, local-first with no hosted control plane.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "25-proof-road",
-    "label": "Proof & road",
-    "notes": "Act VI: the receipts, then the map. Atlas 104 of 105; Warden 62 of 62; Marshal's own Epic 1 built by the line it now runs; 1422 of 1438 fleet-wide. Ahead: gates as objects, the outside supervisor, the landing paper trail, fleet status, portability proven — then the four Dreams: pr-lifecycle, durable-runs, fidelity-enforcement, one-front-door, and the installer fold.",
+    "id": "26-the-road-ahead",
+    "label": "The road ahead",
+    "notes": "Act VI: the road ahead. Now — the harness the fleet runs on: dispatch, drain, landing, the watch, the token economy, recall in the loop and the challenger; in progress, every NFR naming the capabilities it bounds, the retrofit kill switches retiring on their dates, and the fleet view's deck scan following the retired decks. Next — nothing is queued; attribution that cannot be forged before the Track serves a second principal is blocked until the operator moves it. Later — the adapter layer on ACP, OpenTelemetry once its conventions are stable, and the foundry rebuilding each capability from the seed while this repository stays the oracle.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "26-validated-code-not-vibes",
+    "id": "27-validated-code-not-vibes",
     "label": "Validated code, not vibes",
     "notes": "Close on the creed: the Dream deserves better than vibes. Marshal ships exactly what was specified — enforced, contained, validated. Hand off to the Guild: Atlas charts, Warden clears, Mason builds, Doctor judges, Scribe records, Steward runs the estate, Herald tells the world. Write the Dream; the factory does the rest.",
     "bg": "#ec3013"

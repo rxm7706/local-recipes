@@ -2,127 +2,145 @@
   {
     "id": "01-cover",
     "label": "Cover",
-    "notes": "One line: cf_atlas is the intelligence layer of an AI-assisted conda-forge packaging factory. This deck is the migration plan — a 10k-LOC orchestrator becoming declarative dataflow so an agent workforce can maintain it.",
+    "notes": "One line: Atlas is the intelligence layer of the conda-forge packaging factory — declarative Kedro dataflow over DuckDB and Parquet, scheduled by Dagster, small and pure enough that an agent workforce maintains it.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "02-act-i-from-monolith-to-dag",
-    "label": "Act I — From monolith to DAG",
-    "notes": "Act I frames the problem and the paradigm: what the legacy orchestrator costs, and what declarative dataflow replaces it with.",
+    "id": "02-act-i-the-map-nobody-could-redraw",
+    "label": "Act I — The map nobody could redraw",
+    "notes": "Act I frames the problem and the model: what a procedural orchestrator costs, and the declared dataflow Atlas is.",
     "bg": "#201e1d"
   },
   {
     "id": "03-the-problem",
     "label": "The problem",
-    "notes": "The legacy orchestrator ships — but the cost is chronic. Agents cannot safely extend a 10k-line procedural monolith. That is the load-bearing justification for the whole migration.",
+    "notes": "The legacy cf_atlas orchestrator ships real signal, but the cost is chronic: agents cannot safely extend a procedural monolith. Agent-maintainability, not speed, is the load-bearing reason Atlas is a DAG.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "04-before-and-after",
-    "label": "Before and after",
-    "notes": "Same factory, re-shaped: pipes-and-filters over a declared Data Catalog. Pure nodes, catalog-owned IO, per-node timeouts. The six layers below map every concern to one place.",
+    "id": "04-monolith-and-dag",
+    "label": "Monolith and DAG",
+    "notes": "Same factory, two shapes: pipes-and-filters over a declared Data Catalog. Pure nodes, catalog-owned IO, per-node timeouts. Each concern sits in exactly one layer.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "05-seven-domain-pipelines",
-    "label": "Seven domain pipelines",
-    "notes": "The 23 phases become nodes in exactly seven fixed pipelines. Producer owns the dataset — no two pipelines write one artifact. New signals join their assigned pipeline, never a new ad-hoc one.",
+    "id": "05-the-pipelines",
+    "label": "The pipelines",
+    "notes": "The pipelines an agent can trigger over MCP, and the ones the CLI runs alone. The producer owns the dataset: no two pipelines write one artifact, and a new signal joins a pipeline, never an ad-hoc path.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "06-act-ii-node-shaped-agent-maintainable",
-    "label": "Act II — Node-shaped & agent-maintainable",
-    "notes": "Act II: why the node shape matters. Adding a node inherits all the machinery; what the migration buys; and the verify-first gate that keeps it honest.",
+    "id": "06-act-ii-the-cast",
+    "label": "Act II — The cast",
+    "notes": "Act II: the stations Atlas measures for, and the people and agents who reach it. Atlas measures; Warden judges; Mason builds; Marshal runs the line.",
     "bg": "#201e1d"
   },
   {
-    "id": "07-add-phase-24-without-hand-wiring",
-    "label": "Add phase 24 without hand-wiring",
-    "notes": "This is the load-bearing journey UJ-5. Declare, write the node, contract it — everything else is inherited. The new signals B8-B10 land through exactly this path with zero hand-written checkpoint code.",
+    "id": "07-the-guild",
+    "label": "The Guild",
+    "notes": "Every station renders its own verdict: the hand that builds is never the gate that judges. Atlas measures and proposes; Warden judges; Mason builds; Doctor screens; Marshal runs the line; Herald, Scribe and Steward tell, remember and host.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "08-what-the-migration-buys",
-    "label": "What the migration buys",
-    "notes": "The honest wins: incremental re-materialization (not cold-start speed), a DuckDB query surface, a universe SBOM, and agent-legible feeds. Feeds beat pages.",
+    "id": "08-who-reaches-atlas-how",
+    "label": "Who reaches Atlas how",
+    "notes": "Personas reach Atlas through the grammar and the MCP face only. No one freelances the filesystem, no agent sets the credentialed opt-in, and a snapshot never stands in for the live re-verify.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "09-the-verify-first-gate",
-    "label": "The verify-first gate",
-    "notes": "The frozen exit-code convention and the four-axis ComplianceReport, plus the six deterministic gates that are each a wave's first deliverable. Gates are never weakened to raise the autonomy share.",
-    "bg": "#f3f2f2"
-  },
-  {
-    "id": "10-act-iii-an-agent-workforce-builds-it",
-    "label": "Act III — An agent workforce builds it",
-    "notes": "Act III: who runs it, the graduated-autonomy execution model, the eight-wave plan, and which read surface answers which question.",
+    "id": "09-act-iii-running-the-line",
+    "label": "Act III — Running the line",
+    "notes": "Act III: the mechanics in time. How a new signal enters, how every entry point rides the same machinery, what runs unattended, and how a discovery becomes a recipe.",
     "bg": "#201e1d"
   },
   {
-    "id": "11-who-runs-it",
-    "label": "Who runs it",
-    "notes": "Four consumers: the operator, CFE authoring agents, BMAD execution agents, and CI. Internal and non-commercial — adoption means operator plus agent usage across a 19,726-feedstock population.",
+    "id": "10-add-the-next-signal-without-hand-wiring",
+    "label": "Add the next signal without hand-wiring",
+    "notes": "The load-bearing journey. Declare the datasets, write the pure node, contract it, pin its failure mode; everything else is inherited. Basilisk, velocity, readiness and the discovery engine all ride in this way.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "12-graduated-autonomy",
-    "label": "Graduated autonomy",
-    "notes": "The execution model: 6 attended wave-boundary events, 4 dev-auto, 11 loop at per-story-spec approval, 11 loop at per-epic. ~21 of 32 are loop-drivable — but gates are never weakened to raise that share.",
+    "id": "11-one-execution-plane",
+    "label": "One execution plane",
+    "notes": "A scheduled tick, a sensor event, an MCP trigger and a CLI run execute the identical named pipeline with identical machinery. Admission comes first: one lock per output dataset, so two writers never interleave.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "13-eight-waves-32-stories",
-    "label": "Eight waves, 32 stories",
-    "notes": "Wave 0 builds the SKF skill; A the scaffold; B the node ports plus parity plus new signals; C orchestration; D the read surface; E agent plane; F DuckDB consolidation; G portability; H the AI factory. Legacy retires only after B4 parity.",
+    "id": "12-the-autonomy-gradient",
+    "label": "The autonomy gradient",
+    "notes": "Gates are fixtures, never credentials, and never weakened. The loop-drivable share rises by making the harness hold, never by demoting an attended event to unattended.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "14-which-surface-when",
+    "id": "13-the-relay",
+    "label": "The relay",
+    "notes": "The factory should not wait for requests. Discovery senses, classifies and re-verifies; Doctor's screen gates; one structured record reaches Mason. Atlas proposes, never authors, never auto-submits.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "14-act-iv-the-product",
+    "label": "Act IV — The product",
+    "notes": "Act IV: what Atlas is today. The CLI and MCP face, which surface answers which question, and the gates and exit convention that hold it.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "15-the-surface",
+    "label": "The surface",
+    "notes": "The CLI is Kedro's own command group, its verbs read at runtime. The MCP face is thin tools over the session and catalog, one run trigger per agent-triggerable pipeline, plus supervised runs on the platform host. A meta-test keeps the two faces in parity.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "16-which-surface-when",
     "label": "Which surface, when",
-    "notes": "The BSL is the single semantic interface — every read surface consumes it, never raw SQL. Vizro pages, Vizro-AI, MCP tools, A2A, and three CLI-first exceptions. Public page breadth stays at one factory-status page.",
+    "notes": "Metric logic lives once, in the Boring Semantic Layer. Every read surface translates through it. Pick the door by the question, not by habit.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "15-act-iv-new-signals",
-    "label": "Act IV — New signals",
-    "notes": "Act IV: the three committed new signal sources — Basilisk, velocity, migration readiness — and the open questions gated by wave.",
+    "id": "17-the-gates-and-the-exit-convention",
+    "label": "The gates and the exit convention",
+    "notes": "One frozen exit projection everywhere Atlas exits, the three degradation markers, and the fixture gates that hold the station. Each gate refuses something by design.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "18-act-v-who-it-serves-where-it-runs",
+    "label": "Act V — Who it serves, where it runs",
+    "notes": "Act V: the value each leader gets, how Atlas runs offline and in the enterprise, and the seams to its neighbours.",
     "bg": "#201e1d"
   },
   {
-    "id": "16-three-new-signals",
-    "label": "Three new signals",
-    "notes": "Basilisk matches by package name, not the OSV tag, and fix_available is tri-state. Velocity restricts to releases under 90 days and computes against first availability. Readiness partitions by upstream category lists — new migrations need no code change.",
+    "id": "19-what-each-leader-gets",
+    "label": "What each leader gets",
+    "notes": "The operator watches runs instead of tailing them; Mason gets a reasoned proposal; Warden gets signals, not a second verdict; Steward gets a plane with one writer; Marshal gets stories a loop can drive.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "17-open-questions-gated",
-    "label": "Open questions, gated",
-    "notes": "Six open questions, each adopted at its spec default now and re-checked at its gating wave. None block earlier work. Q5 was resolved into the AI-factory scope.",
+    "id": "20-enterprise-and-air-gap",
+    "label": "Enterprise and air-gap",
+    "notes": "Enterprise routing is declarative: override points substitute a mirror without a code change, and credentials attach to their own host only. A live fetch is a flag, read per environment; production keeps every live source off.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "18-act-v-the-read-surface-inverts",
-    "label": "Act V — The read surface inverts",
-    "notes": "Act V: on top of the DAG, five surfaces — and the pyforge family relationship. Close on the real deliverable.",
+    "id": "21-the-pyforge-family",
+    "label": "The PyForge family",
+    "notes": "Atlas provides the data; Warden uses it. Atlas's policy gate imports Warden's report schema through the optional gate extra, a code edge that points one way: Warden never imports Atlas, and both install and run alone. Scribe's graph store on the query plane imports Atlas's DuckDB writer for its writes.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "22-act-vi-the-road-ahead",
+    "label": "Act VI — The road ahead",
+    "notes": "Act VI: now, next and later, then the creed. The road is scoped honestly: blocked work named as blocked, attended events named, nothing promised that cannot be benchmarked.",
     "bg": "#201e1d"
   },
   {
-    "id": "19-five-surfaces",
-    "label": "Five surfaces",
-    "notes": "Semantic read via BSL, the agent plane over MCP/A2A, WASM portability, the Wave-H AI factory, and quality/lineage via pandera plus OpenLineage/OTel.",
+    "id": "23-now-next-later",
+    "label": "Now · next · later",
+    "notes": "Now: the plane, the faces and the boards run, and the kill switches on the older runtime capabilities retire on their cleanup date. Next: nothing is queued; the one recorded run, the estate source producer and the NFR citations are blocked until the operator moves them, and the attended events wait on an operator. Later: the legacy retires on signed parity, B rebuilds Atlas from its Dream and memlog with A as oracle, and a new ecosystem arrives as a pipeline plus a module.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "20-the-pyforge-family",
-    "label": "The pyforge family",
-    "notes": "Two workspace members in one pyforge namespace. Atlas provides the data; warden uses it. Exactly one optional code edge; zero cycles; both install and run independently.",
-    "bg": "#f3f2f2"
-  },
-  {
-    "id": "21-never-hand-wire-story-33",
-    "label": "Never hand-wire story 33",
-    "notes": "Close: the real deliverable is not speed — the cold rebuild is network-bound. It is a DAG an autonomous agent can extend without hand-wiring a single checkpoint.",
+    "id": "24-close",
+    "label": "Close",
+    "notes": "Close: the deliverable is not speed — the cold rebuild is network-bound. It is a DAG an autonomous agent can extend without hand-wiring a single checkpoint.",
     "bg": "#ec3013"
   }
 ]

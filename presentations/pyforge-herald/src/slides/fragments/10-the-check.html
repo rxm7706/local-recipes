@@ -1,0 +1,20 @@
+<div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Current or drifted</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The check</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Structural drift</div><p style="font-size:25px; line-height:1.4; margin:0;">Cited verbs, flags, tasks and paths; rosters and verb lists; retired capabilities; history markers; input hashes.</p></div>
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Volatile counts</div><p style="font-size:25px; line-height:1.4; margin:0;">Stories, epics and capability counts are reported and never change the verdict; the refresh rewrites them.</p></div>
+          <div style="padding:26px 0;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Doctor holds it</div><p style="font-size:25px; line-height:1.4; margin:0;">Advisory, never a pull-request gate. Doctor's deck-currency source runs the same script and reports the verdict.</p></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+          <div style="color:rgba(243,242,242,.5);"># the Guild task</div>
+          <div>pixi run -e pyforge-guild deck-currency</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># the author's wrapper</div>
+          <div>herald deck currency --json</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># exit 0 on either verdict; 2 when it cannot run</div>
+          <div>scripts/deck_currency.py</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>10 / 18</span></div>
+    </div>

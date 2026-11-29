@@ -22,7 +22,7 @@ CONTENT_SKILL_MD = f".claude/skills/{SKILL_NAME}/active/{SKILL_NAME}/SKILL.md"
 ALLOWED_KINDS = frozenset({"consult_content_skill", "grammar", "mcp"})
 FREELANCE_KINDS = frozenset({"filesystem", "fs", "http", "adhoc_http"})
 MCP_PATH = f"/stations/{STATION}/mcp"
-GOLDEN = "herald-deck-status-e2e.json"
+GOLDEN = "herald-deck-sync-all-e2e.json"
 
 
 class PersonaContractError(AssertionError):
@@ -145,10 +145,12 @@ def test_compiled_skill_exists_with_provenance():
     assert f"src/shared/packages/pyforge-{STATION}" in brief.read_text(encoding="utf-8")
 
     body = skill_md.read_text(encoding="utf-8")
-    assert "herald deck seed" in body
-    assert "herald deck pull" in body
-    assert "herald deck status" in body
+    assert "herald deck sync-all" in body
+    assert "herald deck qa" in body
     assert "pyforge herald" in body
+    # spec-pyforge-herald CAP-4 retired 2026-11-28 (herald Story 67.3): the skill teaches no Design verb.
+    for verb in ("seed", "pull", "push", "watch", "status"):
+        assert f"herald deck {verb}" not in body, verb
 
 
 _AST_ANCHOR = re.compile(r"\[AST:(?P<path>[^\]:]+):L(?P<line>\d+)(?:-L\d+)?\]")
@@ -304,7 +306,7 @@ def test_station_binary_without_pyforge_grammar_fails():
             "skill": SKILL_NAME,
             "path": CONTENT_SKILL_MD,
         },
-        {"kind": "grammar", "argv": ["herald", "deck", "status", "pyforge-warden"]},
+        {"kind": "grammar", "argv": ["herald", "deck", "qa", "pyforge-warden"]},
     ]
     try:
         validate_transcript(events)
@@ -414,6 +416,8 @@ _DJANGO_HERALD_DECK_EXPORT_MARKERS = (
     # Story 38.1 (lint clean): stale noqa removal only — not Wave B / CMS.
     "django_herald_portal/apps.py",
     "django_herald_portal/mcp_asgi.py",
+    # steward Story 152.2 (with herald Story 67.3): the description drops the retired deck status — not Wave B / CMS.
+    "django-herald/pyproject.toml",
 )
 
 

@@ -1,0 +1,54 @@
+<!-- @dsCard height=288 -->
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Modernist</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;600;800&display=swap">
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--color-bg); color:var(--color-text); font-family:var(--font-body); overflow:hidden; }
+  .cover { position:relative; width:960px; height:288px; overflow:hidden; }
+  /* the composition: one box on the right half of the 960 layout, clear of the name */
+  .art { position:absolute; top:0; left:480px; width:480px; height:288px; }
+  .art svg { display:block; }
+  .accent { fill:var(--color-accent); }
+  .deep { fill:var(--color-accent-700); }
+  .tint { fill:var(--color-accent-300); }
+  .ink { fill:var(--color-text); }
+  .blk { rx:var(--radius-md); }
+  .rule { stroke:var(--color-divider); stroke-width:2; }
+  /* name and tagline, bottom-left on the ground */
+  .words { position:absolute; left:var(--space-6); bottom:var(--space-6); max-width:440px; }
+  .name { margin:0; font-family:var(--font-heading); font-weight:var(--font-heading-weight); font-size:80px; line-height:.92; letter-spacing:-0.03em; color:var(--color-text); }
+  .tagline { margin:var(--space-2) 0 0; font-size:14px; line-height:20px; color:var(--color-neutral-700); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 288" width="480" height="288">
+<!--
+  blocks      color-accent 240x192 (two cells by two: the one accent voice, the largest) · color-text 120x288 slab on the right edge · color-accent-700 120x96 · color-accent-300 120x96 for relief; 37.5% of 960x288
+  arrangement a flush modular grid of 4 x 3 equal cells from x = 480, no gutters; the accent merged two-wide like the components, ground cells left open
+  pattern     strong rules, from "alignment and the strength of the dividers do all the organising": five 2px color-divider rules on the cell lines, crossing the blocks
+  scales      cells space-6 x 5 wide by space-8 x 3 tall (120 x 96); rules 2px, the divider at its own strength; corners radius-md (0)
+-->
+<rect class="accent blk" x="0" y="0" width="240" height="192" rx="0"/>
+<rect class="deep blk" x="240" y="0" width="120" height="96" rx="0"/>
+<rect class="tint blk" x="120" y="192" width="120" height="96" rx="0"/>
+<rect class="ink blk" x="360" y="0" width="120" height="288" rx="0"/>
+<line class="rule" x1="120" y1="0" x2="120" y2="288"/>
+<line class="rule" x1="240" y1="0" x2="240" y2="288"/>
+<line class="rule" x1="360" y1="0" x2="360" y2="288"/>
+<line class="rule" x1="0" y1="96" x2="480" y2="96"/>
+<line class="rule" x1="0" y1="192" x2="480" y2="192"/>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Modernist</h1>
+<p class="tagline">Nothing floats and nothing is decorated.</p>
+</div>
+</div>
+</body>
+</html>

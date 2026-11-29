@@ -2,7 +2,7 @@
 id: SPEC-pyforge-testing-charter
 status: ready
 owner-dream: archive/docs/dreams/pyforge-testing-charter.md
-updated: 2026-11-12
+updated: "2026-11-28"   # AMENDED 2026-11-28 (render of the memlog decision of that day, marshal Epic 132 / Story 132.1: the deck scan in scripts/fleet_scan.py follows the retired decks; this Spec stays a surface-only co-governor and no capability text moves). Prior 2026-11-12
 surface:
   - _bmad/scripts/bmad_tea_playwright.py
   - scripts/fleet_scan.py    # the file doctor loads as pyforge.doctor.sources.fleet_scan (sources/board.py); re-pointed 2026-10-15

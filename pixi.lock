@@ -2106,6 +2106,7 @@ environments:
     - https://pypi.org/simple
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
@@ -2115,6 +2116,7 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
@@ -2401,7 +2403,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[d908c4e4] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[8a3a8050] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[105180c2] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[9a980b5c] @ src/shared/packages/pyforge-scribe
@@ -2418,7 +2420,9 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-doc-0.0.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -2699,7 +2703,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda_source: pyforge-core[4b78c0b5] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[887ff698] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cee9d48a] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[0d0e643d] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[6e52dc2a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[c64046f9] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0673710c] @ src/shared/packages/pyforge-scribe
@@ -2716,7 +2720,9 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-doc-0.0.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -2975,7 +2981,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda_source: pyforge-core[e4d3e7da] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[0a109fab] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cad09a18] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c2a9f514] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[dc48265a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[238d02d8] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[d183523b] @ src/shared/packages/pyforge-scribe
@@ -8352,7 +8358,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - conda_source: pyforge-core[e07bbfa8] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-herald[955d4efa] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c7c36a3e] @ src/shared/packages/pyforge-herald
   osx:
     channels:
     - url: https://conda.anaconda.org/conda-forge/
@@ -8994,7 +9000,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-steward[99f9034b] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-warden[6f3c1043] @ src/shared/packages/pyforge-warden
       osx-arm64-min:
@@ -9367,7 +9373,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zope.interface-8.7-py314hd98292b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda_source: pyforge-core[87d31571] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-herald[3d51928c] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c92c1a39] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-steward[2aa56dae] @ src/shared/packages/pyforge-steward
       - conda_source: pyforge-warden[1b59ab8a] @ src/shared/packages/pyforge-warden
   platform-dev:
@@ -12915,7 +12921,7 @@ environments:
       - conda_source: pyforge-atlas[c8c0fd05] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[d908c4e4] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[8a3a8050] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[87a71b14] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[9a980b5c] @ src/shared/packages/pyforge-scribe
@@ -13550,7 +13556,7 @@ environments:
       - conda_source: pyforge-atlas[63ff16bb] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[4b78c0b5] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[887ff698] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cee9d48a] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[0d0e643d] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[6e52dc2a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[052008fe] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0673710c] @ src/shared/packages/pyforge-scribe
@@ -14165,7 +14171,7 @@ environments:
       - conda_source: pyforge-atlas[464abe7a] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[e4d3e7da] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[0a109fab] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cad09a18] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c2a9f514] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[dc48265a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[344de163] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[d183523b] @ src/shared/packages/pyforge-scribe
@@ -15416,7 +15422,7 @@ environments:
       - conda_source: pyforge-atlas[c8c0fd05] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[d908c4e4] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[8a3a8050] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[87a71b14] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[9a980b5c] @ src/shared/packages/pyforge-scribe
@@ -16124,7 +16130,7 @@ environments:
       - conda_source: pyforge-atlas[63ff16bb] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[4b78c0b5] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[887ff698] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cee9d48a] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[0d0e643d] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[6e52dc2a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[052008fe] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0673710c] @ src/shared/packages/pyforge-scribe
@@ -16893,7 +16899,7 @@ environments:
       - conda_source: pyforge-atlas[464abe7a] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[e4d3e7da] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[0a109fab] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cad09a18] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c2a9f514] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[dc48265a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[344de163] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[d183523b] @ src/shared/packages/pyforge-scribe
@@ -17651,7 +17657,7 @@ environments:
       - conda_source: pyforge-atlas[c8c0fd05] @ src/shared/packages/pyforge-atlas
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[d908c4e4] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[8a3a8050] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[87a71b14] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[9a980b5c] @ src/shared/packages/pyforge-scribe
@@ -17667,6 +17673,7 @@ environments:
     - https://pypi.org/simple
     packages:
       linux-64:
+      - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-builder-2.2.2-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-creative-intelligence-suite-0.3.2-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-dashboard-1.2.2.dev0-pyhcba1bba_0.conda
@@ -17676,6 +17683,7 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
@@ -17973,7 +17981,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[d908c4e4] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[8a3a8050] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[105180c2] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[9a980b5c] @ src/shared/packages/pyforge-scribe
@@ -17990,7 +17998,9 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-doc-0.0.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -18282,7 +18292,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda_source: pyforge-core[4b78c0b5] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[887ff698] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cee9d48a] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[0d0e643d] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[6e52dc2a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[c64046f9] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[0673710c] @ src/shared/packages/pyforge-scribe
@@ -18299,7 +18309,9 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-method-test-architecture-enterprise-1.27.2-hc364b38_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
+      - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-doc-0.0.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/annotated-types-0.8.0-pyhd8ed1ab_0.conda
@@ -18571,7 +18583,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda_source: pyforge-core[e4d3e7da] @ src/shared/packages/pyforge-core
       - conda_source: pyforge-doctor[0a109fab] @ src/shared/packages/pyforge-doctor
-      - conda_source: pyforge-herald[cad09a18] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c2a9f514] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-marshal[dc48265a] @ src/shared/packages/pyforge-marshal
       - conda_source: pyforge-mason[238d02d8] @ src/shared/packages/pyforge-mason
       - conda_source: pyforge-scribe[d183523b] @ src/shared/packages/pyforge-scribe
@@ -18659,7 +18671,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/python-3.14.10-hcd007b5_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pyyaml-6.0.3-py314h67df5f8_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/readline-8.3-hd6e31c0_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/linux-64/rpds-py-2026.6.3-py314h7e8cd81_2.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/tk-8.6.13-noxft_h1df4ec4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ujson-6.0.0-py314hf3b331d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/uv-0.13.9-h779873d_0.conda
@@ -18719,11 +18730,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/iniconfig-2.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jinja2-3.1.6-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jmespath-1.1.0-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.2.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/mcp-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/mcp-types-2.3.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mdurl-0.1.2-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/openfeature-sdk-0.10.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/opentelemetry-api-1.45.0-pyhd8ed1ab_0.conda
@@ -18744,7 +18751,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-settings-2.15.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyee-13.0.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pyjwt-2.15.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyopenssl-26.4.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyproject_hooks-1.2.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pysocks-1.7.1-pyha55dd90_7.conda
@@ -18760,8 +18766,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-multipart-0.0.32-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-pptx-1.0.2-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pywin32-on-windows-0.1.0-pyh1179c8e_3.tar.bz2
-      - conda: https://conda.anaconda.org/conda-forge/noarch/referencing-0.37.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-toolkit-0.20.5-pyh5ded981_0.conda
@@ -18772,7 +18776,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/shellingham-1.5.4-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sniffio-1.3.1-pyhd8ed1ab_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
@@ -18791,7 +18794,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/xlsxwriter-3.2.9-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/zipp-4.1.0-pyhcf101f3_0.conda
       - conda_source: pyforge-core[cdd15802] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-testing-kit[f2fbcf97] @ src/shared/packages/pyforge-testing-kit
       osx-arm64-min:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
@@ -18846,11 +18849,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/iniconfig-2.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jinja2-3.1.6-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jmespath-1.1.0-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.2.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/mcp-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/mcp-types-2.3.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mdurl-0.1.2-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/openfeature-sdk-0.10.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/opentelemetry-api-1.45.0-pyhd8ed1ab_0.conda
@@ -18871,7 +18870,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-settings-2.15.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyee-13.0.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pyjwt-2.15.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyopenssl-26.4.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyproject_hooks-1.2.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pysocks-1.7.1-pyha55dd90_7.conda
@@ -18887,8 +18885,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-multipart-0.0.32-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-pptx-1.0.2-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pywin32-on-windows-0.1.0-pyh1179c8e_3.tar.bz2
-      - conda: https://conda.anaconda.org/conda-forge/noarch/referencing-0.37.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-toolkit-0.20.5-pyh5ded981_0.conda
@@ -18899,7 +18895,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/shellingham-1.5.4-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sniffio-1.3.1-pyhd8ed1ab_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
@@ -18979,7 +18974,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.10-h0ae1c2c_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pyyaml-6.0.3-py314h6e9b3f0_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/rpds-py-2026.6.3-py314hc05cd11_2.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.13.9-h4dbbf58_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uvloop-0.22.1-py314h61c6340_2.conda
@@ -18993,7 +18987,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zope.interface-8.6-py314haae224a_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.5.7-hf451053_7.conda
       - conda_source: pyforge-core[4b78c0b5] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-herald[cee9d48a] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[0d0e643d] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-testing-kit[b551421d] @ src/shared/packages/pyforge-testing-kit
       win-64:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
@@ -19046,11 +19040,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/iniconfig-2.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jinja2-3.1.6-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/jmespath-1.1.0-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-4.26.0-pyhcf101f3_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/jsonschema-specifications-2025.9.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/markdown-it-py-4.2.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/mcp-2.3.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/mcp-types-2.3.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/mdurl-0.1.2-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/openfeature-sdk-0.10.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/opentelemetry-api-1.45.0-pyhd8ed1ab_0.conda
@@ -19071,7 +19061,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pydantic-settings-2.15.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyee-13.0.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pygments-2.21.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pyjwt-2.15.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyopenssl-26.4.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pyproject_hooks-1.2.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/pysocks-1.7.1-pyh09c184e_7.conda
@@ -19087,8 +19076,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-multipart-0.0.32-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python-pptx-1.0.2-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/pywin32-on-windows-0.1.0-pyh07e9846_2.tar.bz2
-      - conda: https://conda.anaconda.org/conda-forge/noarch/referencing-0.37.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/requests-2.34.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-15.0.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rich-toolkit-0.20.5-pyh5ded981_0.conda
@@ -19099,7 +19086,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/shellingham-1.5.4-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/six-1.17.0-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sniffio-1.3.1-pyhd8ed1ab_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomli-2.4.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
@@ -19166,7 +19152,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.14.10-h53f6dd8_100_cp314.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pywin32-312-py314hf700ef7_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pyyaml-6.0.3-py314h2359020_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/win-64/rpds-py-2026.6.3-py314h9f07db2_2.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/tk-8.6.13-h967ab96_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/twisted-iocpsupport-25.10.1-py314h5a2d7ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.26100.0-h57928b3_0.conda
@@ -19183,7 +19168,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/zope.interface-8.6-py314hc5dbbe4_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.5.7-h534d264_7.conda
       - conda_source: pyforge-core[e4d3e7da] @ src/shared/packages/pyforge-core
-      - conda_source: pyforge-herald[cad09a18] @ src/shared/packages/pyforge-herald
+      - conda_source: pyforge-herald[c2a9f514] @ src/shared/packages/pyforge-herald
       - conda_source: pyforge-testing-kit[9339c600] @ src/shared/packages/pyforge-testing-kit
   pyforge-marshal:
     channels:
@@ -71660,7 +71645,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
-- conda_source: pyforge-herald[3d51928c] @ src/shared/packages/pyforge-herald
+- conda_source: pyforge-herald[0d0e643d] @ src/shared/packages/pyforge-herald
   variants:
     target_platform: noarch
   depends:
@@ -71668,7 +71653,6 @@ packages:
   - boto3 >=1.43.75
   - fastapi >=0.141.1
   - httpx2 >=2.5.0
-  - mcp >=2.2.0
   - pillow >=12.3.0
   - playwright >=1.62.1
   - playwright-python >=1.62.0
@@ -71681,18 +71665,18 @@ packages:
     pyforge-core:
       path: ../pyforge-core
   host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.7.22-hbd8a1cb_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/hatchling-1.33.0-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/hatchling-1.32.4-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.6.0-pyhf9edf01_1.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.2-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.6-hc645fd0_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.2-h55c6f16_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.3-h8088a28_1.conda
@@ -71701,13 +71685,13 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.54.1-h34a968b_101.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-h8088a28_3.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.4-h55eecbc_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.10-h44ed58d_101_cp314.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/uv-0.13.10-h4a07e35_1.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/zstd-1.6.0-hc9dc16f_0.conda
-- conda_source: pyforge-herald[3daf88f2] @ src/shared/packages/pyforge-herald
+- conda_source: pyforge-herald[7ff62906] @ src/shared/packages/pyforge-herald
   variants:
     target_platform: noarch
   depends:
@@ -71715,7 +71699,6 @@ packages:
   - boto3 >=1.43.75
   - fastapi >=0.141.1
   - httpx2 >=2.5.0
-  - mcp >=2.2.0
   - pillow >=12.3.0
   - playwright >=1.62.1
   - playwright-python >=1.62.0
@@ -71759,7 +71742,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
-- conda_source: pyforge-herald[955d4efa] @ src/shared/packages/pyforge-herald
+- conda_source: pyforge-herald[c2a9f514] @ src/shared/packages/pyforge-herald
   variants:
     target_platform: noarch
   depends:
@@ -71767,7 +71750,53 @@ packages:
   - boto3 >=1.43.75
   - fastapi >=0.141.1
   - httpx2 >=2.5.0
-  - mcp >=2.2.0
+  - pillow >=12.3.0
+  - playwright >=1.62.1
+  - playwright-python >=1.62.0
+  - pyforge-core
+  - python *
+  - python >=3.14
+  - python-pptx >=1.0.2
+  license: MIT
+  source_depends:
+    pyforge-core:
+      path: ../pyforge-core
+  host_packages:
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.7.22-h4c7d964_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/hatchling-1.32.4-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.6.0-pyhf9edf01_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.3-hfd05255_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libmpdec-4.0.0-hfd05255_2.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libpython-3.14.10-h33ed8cb_101_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.54.1-hf5d6505_101.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-hfd05255_3.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.14.10-h13615cc_101_cp314.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/tk-8.6.13-h967ab96_4.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.26100.0-h57928b3_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/uv-0.13.10-hd055ec7_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/vc-14.5-ha367084_41.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.51.36247-habf1de7_41.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.51.36247-habf1de7_41.conda
+  - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
+- conda_source: pyforge-herald[c7c36a3e] @ src/shared/packages/pyforge-herald
+  variants:
+    target_platform: noarch
+  depends:
+  - asgiref >=3.8.0
+  - boto3 >=1.43.75
+  - fastapi >=0.141.1
+  - httpx2 >=2.5.0
   - pillow >=12.3.0
   - playwright >=1.62.1
   - playwright-python >=1.62.0
@@ -71811,7 +71840,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
-- conda_source: pyforge-herald[cad09a18] @ src/shared/packages/pyforge-herald
+- conda_source: pyforge-herald[c92c1a39] @ src/shared/packages/pyforge-herald
   variants:
     target_platform: noarch
   depends:
@@ -71819,7 +71848,6 @@ packages:
   - boto3 >=1.43.75
   - fastapi >=0.141.1
   - httpx2 >=2.5.0
-  - mcp >=2.2.0
   - pillow >=12.3.0
   - playwright >=1.62.1
   - playwright-python >=1.62.0
@@ -71832,66 +71860,18 @@ packages:
     pyforge-core:
       path: ../pyforge-core
   host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.7.22-h4c7d964_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.11.20-hbd8a1cb_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/hatchling-1.32.4-pyh5ded981_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/hatchling-1.33.0-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.6.0-pyhf9edf01_1.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.7.0-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.2-pyh5ded981_0.conda
   - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/bzip2-1.0.8-h0ad9c76_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libexpat-2.11.0-h5461014_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libffi-3.7.0-h3d046cb_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/liblzma-5.8.3-hfd05255_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libmpdec-4.0.0-hfd05255_2.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libpython-3.14.10-h33ed8cb_101_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libsqlite-3.54.1-hf5d6505_101.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/libzlib-1.3.2-hfd05255_3.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/python-3.14.10-h13615cc_101_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/tk-8.6.13-h967ab96_4.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/ucrt-10.0.26100.0-h57928b3_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/uv-0.13.10-hd055ec7_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/vc-14.5-ha367084_41.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/vc14_runtime-14.51.36247-habf1de7_41.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/vcomp14-14.51.36247-habf1de7_41.conda
-  - conda: https://conda.anaconda.org/conda-forge/win-64/zstd-1.6.0-h49982e4_0.conda
-- conda_source: pyforge-herald[cee9d48a] @ src/shared/packages/pyforge-herald
-  variants:
-    target_platform: noarch
-  depends:
-  - asgiref >=3.8.0
-  - boto3 >=1.43.75
-  - fastapi >=0.141.1
-  - httpx2 >=2.5.0
-  - mcp >=2.2.0
-  - pillow >=12.3.0
-  - playwright >=1.62.1
-  - playwright-python >=1.62.0
-  - pyforge-core
-  - python *
-  - python >=3.14
-  - python-pptx >=1.0.2
-  license: MIT
-  source_depends:
-    pyforge-core:
-      path: ../pyforge-core
-  host_packages:
-  - conda: https://conda.anaconda.org/conda-forge/noarch/ca-certificates-2026.7.22-hbd8a1cb_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/editables-0.6-pyhcf101f3_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/hatchling-1.32.4-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/packaging-26.3-pyhc364b38_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/pathspec-1.1.1-pyhd8ed1ab_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/pluggy-1.6.0-pyhf9edf01_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/python_abi-3.14-9_cp314.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tomlkit-0.15.1-pyhcf101f3_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/trove-classifiers-2026.9.21.13-pyh5ded981_0.conda
-  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026c-h151e31d_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/noarch/tzdata-2026e-h5d301ff_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/bzip2-1.0.8-h4e30115_10.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.2-h55c6f16_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libcxx-23.1.6-hc645fd0_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libexpat-2.11.0-h367fcd6_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libffi-3.7.0-h47dc5ef_1.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/liblzma-5.8.3-h8088a28_1.conda
@@ -71900,7 +71880,7 @@ packages:
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libsqlite-3.54.1-h34a968b_101.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/libzlib-1.3.2-h8088a28_3.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/ncurses-6.6-he64c551_1.conda
-  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.4-h55eecbc_0.conda
+  - conda: https://conda.anaconda.org/conda-forge/osx-arm64/openssl-3.6.5-h55eecbc_0.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/python-3.14.10-h44ed58d_101_cp314.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/readline-8.3-h8b90a29_1.conda
   - conda: https://conda.anaconda.org/conda-forge/osx-arm64/tk-8.6.13-hbeba79b_4.conda

@@ -26,15 +26,13 @@ names.
 |---|---|---|
 | `herald` | `--version` | — |
 | `herald deck` | — | — |
-| `herald deck seed` | `<slug>` `--repo-root` `--support-source-project` | CAP-1, CAP-4 |
-| `herald deck pull` | `<slug>` `--repo-root` `--commit` `--target` | CAP-1, CAP-4 |
-| `herald deck status` | `[slug]` `--repo-root` `--account` | CAP-4, CAP-29 |
-| `herald deck watch` | `<slug>...` `--repo-root` `--interval` | CAP-4 |
-| `herald deck push` | `<slug>` `--repo-root` `--prove` | CAP-4, CAP-34 |
 | `herald deck publish` | `<slug>` `--repo-root` `--dry-run` | CAP-54, CAP-55 |
 | `herald deck exports` | `<slug>` `--repo-root` `--json/-j` `--format` | CAP-54 |
-| `herald deck sync-all` | `--slug` `--repo-root` `--dry-run` `--proof-dir` | CAP-31, CAP-36, CAP-50 |
+| `herald deck sync-all` | `--slug` `--repo-root` `--dry-run` | CAP-36, CAP-66 |
+| `herald deck hand-merge` | `<slug>` `--fetched` `--repo-root` `--json/-j` `--format` | CAP-66 |
+| `herald deck record-publish` | `<slug>` `--artifact` `--source` `--url` `--version` `--repo-root` | CAP-66 |
 | `herald deck qa` | `<slug>` `--repo-root` | CAP-26..CAP-28 |
+| `herald deck currency` | `--deck` `--root` `--json/-j` `--format` | CAP-66 |
 | `herald deck pptx-spec` | `--template` `-o/--out` | CAP-41 |
 | `herald deck pptx-fill` | `<content_plan>` `--template` `-o/--out` | CAP-40, CAP-41 |
 | `herald deck pptx-native` | `<slug>` `--repo-root` | CAP-57 |
@@ -56,7 +54,12 @@ names.
 | `herald scheduler` | — | — |
 | `herald scheduler run` | `--repo-root` `--out-dir` `--json/-j` `--format` | CAP-39 |
 
-`herald deck` and `herald scheduler` take a verb and run nothing alone. `herald success` and `herald notice` with no
+`herald deck currency` runs `scripts/deck_currency.py` once and exits with its code, `0` on a `current` or `drifted`
+verdict and `2` when the check cannot run; a script that cannot be found, or exits with any other code, is a
+`HeraldError` (exit `1`). `herald deck hand-merge` and `herald deck record-publish` read and write
+`presentations/<slug>/published.json` (the url and last published version id of each artifact the operator
+published) and never call claude.ai; with `pyforge.herald.deck_refresh` off they stay listed, marked disabled, and
+refuse with exit `2`, and `deck sync-all` re-derives every step on every run. `herald deck` and `herald scheduler` take a verb and run nothing alone. `herald success` and `herald notice` with no
 verb list, as `herald success list` and `herald notice list` do. `deck publish`, `deck exports` and `deck pptx-native`
 stay listed in `--help` when their flag is off, marked disabled, and refuse with exit `2`.
 
@@ -87,6 +90,7 @@ names no key.
 | `pyforge.herald.deck_publish` | `deck_publish.py` `DECK_PUBLISH_FLAG` (gates `deck publish` and `deck exports`) |
 | `pyforge.herald.deck_export_native` | `pptx_native.py` `DECK_EXPORT_NATIVE_FLAG` (gates `deck pptx-native`) |
 | `pyforge.herald.deck_viewer` | `twins.py` `DECK_VIEWER_FLAG` (`deck publish` uploads the HTML twins when it is on) |
+| `pyforge.herald.deck_refresh` | `refresh.py` `DECK_REFRESH_FLAG` (`deck sync-all` derives only where an input hash moved; gates `deck hand-merge` and `deck record-publish`) |
 | `pyforge.steward.marketplace_pages` | `flags.ts` `marketplacePages()`, as `PYFORGE_MARKETPLACE_PAGES` |
 
 ## Repository keys
@@ -113,9 +117,7 @@ the argument of `envFlagOn('X', …)`. Astro's build constants under `import.met
 
 | Variable | Reader | Read as |
 |---|---|---|
-| `HERALD_LIVE_SYNC_PROOF` | package `cli.py` | literal `os.environ.get`; `deck sync-all --proof-dir` runs only when it is `1` |
 | `HERALD_TOKEN` | package `auth.py` | `TOKEN_ENV_VAR` |
-| `HERALD_DESIGN_CREDENTIALS` | package `transport/mcp_transport.py` | `CREDENTIALS_PATH_ENV` |
 | `HERALD_WEBHOOK_SECRET` | package `webhook.py`, `local_ship.py` | `SECRET_ENV_VAR`; literal `os.environ.get` |
 | `HERALD_WEBHOOK_URL` | package `local_ship.py` | literal `os.environ.get` |
 | `HERALD_REPO_ROOT` | package `webhook_host.py` | `REPO_ROOT_ENV_VAR` |
@@ -152,15 +154,6 @@ writes one line to stderr (one JSON object with `--json`) and returns the code.
 | Class | Parent | Exit code |
 |---|---|---|
 | `HeraldError` | `PyforgeError` | 1 |
-| `TransportError` | `HeraldError` | 4 |
-| `AuthError` | `TransportError` | 4 |
-| `TransportUnreachableError` | `TransportError` | 4 |
-| `TransportCallError` | `TransportError` | 4 |
-| `UnconditionalWriteError` | `TransportError` | 4 |
-| `SeedConflictError` | `HeraldError` | 3 |
-| `PullConflictError` | `HeraldError` | 3 |
-| `ExportConflictError` | `HeraldError` | 3 |
-| `ReadBackMismatchError` | `HeraldError` | 1 |
 | `OperatorAuthorizationError` | `HeraldError` | 1 |
 | `InvalidDateRangeError` | `HeraldError` | 1 |
 | `EvidenceLinkError` | `HeraldError` | 1 |
@@ -170,7 +163,6 @@ writes one line to stderr (one JSON object with `--json`) and returns the code.
 | `DeckUsageError` | `HeraldError` | 2 |
 | `PptxTemplateError` | `HeraldError` | 1 |
 | `InvalidContentPlanError` | `HeraldError` | 1 |
-| `PaginationStalledError` | `HeraldError` | 1 |
 
 ## Exit codes
 
@@ -180,9 +172,7 @@ The closed set `herald` exits with.
 |---|---|
 | `0` | success; `--help` and `--version` |
 | `1` | no command given; any `HeraldError` the exit-code map does not name |
-| `2` | a usage error (argparse's own exit: unknown verb or flag, missing argument); `DeckUsageError`; a verb whose flag is off; `deck exports` without `--json`; `progress --update` without a station |
-| `3` | a conflict: `SeedConflictError`, `PullConflictError`, `ExportConflictError` |
-| `4` | a transport failure: `TransportError` and every class under it |
+| `2` | a usage error (argparse's own exit: unknown verb or flag, missing argument); `DeckUsageError`; a verb whose flag is off; `deck exports` without `--json`; `progress --update` without a station; `deck currency` when `scripts/deck_currency.py` cannot run (its own exit `2`, passed through) |
 
 A subcommand interrupted by `KeyboardInterrupt` returns `130`, the shell's interrupt convention; it is not a herald
 verdict and is outside the closed set.

@@ -1,11 +1,18 @@
 ---
 sources:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
+  - scripts/deck_currency.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/cli.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/auth.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/claims.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/db.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/errors.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/evidence.py
-  - src/shared/packages/pyforge-herald/tests/unit/test_auth.py
-verified: 2026-11-26
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/progress.py
+  - src/shared/packages/pyforge-herald/web/package.json
+  - src/shared/packages/pyforge-herald/web/src
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
+verified: 2026-11-28
 ---
 
 # How to troubleshoot Herald's progress, claims and notices
@@ -21,7 +28,7 @@ Use this page to diagnose a `herald progress`, `herald success`, `herald notice`
 - A landing or a scheduled run you expected is not in your store.
 
 :::note
-**Prerequisites.** Run `herald` through its pixi environment from the repo root, as in [How to record progress, claims and notices with Herald](record-progress-claims-and-notices-with-herald.md). For failures of the local webhook host and sidecar (a `401`, `404`, `502`, `503`, or DW-13-6-2's repeated timeouts), start from the Troubleshooting table in [Run Herald's live backend locally](run-herald-live-backend-locally.md) instead.
+**Prerequisites.** Run `herald` through its pixi environment from the repo root, as in [How to record progress, claims and notices with Herald](record-progress-claims-and-notices-with-herald.md). For failures of the local webhook host and sidecar (a `401`, `404`, `502`, `503`, or repeated request timeouts), start from the Troubleshooting table in [Run Herald's live backend locally](run-herald-live-backend-locally.md) instead.
 :::
 
 ## Operator-role refusal
@@ -101,7 +108,7 @@ The URL evidence flags are not validated at create time (that is `success publis
 
 ## Malformed local storage
 
-Progress, Success and Operations share one SQLite database, `.herald/herald.db` (Story 13.3; notices' markdown files under `notices/` are the separate, git-tracked durable copy). A corrupted database file, or a corrupted JSON value inside one of its nested columns (`shipped_capabilities`/`evidence`/`edit_history`/`revisions`), fails loud:
+Progress, Success and Operations share one SQLite database, `.herald/herald.db` (notices' markdown files under `notices/` are the separate, git-diffable durable copy). A corrupted database file, or a corrupted JSON value inside one of its nested columns (`shipped_capabilities`/`evidence`/`edit_history`/`revisions`), fails loud:
 
 ```
 $ herald success list
@@ -110,7 +117,7 @@ herald: HeraldError: /path/to/.herald/herald.db is not a valid database: file is
 
 Exit code 1, on every command touching it until it is fixed. Restore `.herald/herald.db` from a backup (it is operator-local state, not committed). There is no repair tool. The database runs in WAL mode, so a backup or restore must include any `.herald/herald.db-wal`/`.herald/herald.db-shm` sidecar files present alongside it, taken while no `herald` process is running.
 
-A first-ever run against a pre-Story-13.3 repo importing legacy `.herald/progress.json`/`claims.json`/`notices-index.json` fails the same way, naming the offending legacy file, if one of those is itself corrupt.
+When `.herald/` holds the older per-module JSON stores (`progress.json`, `claims.json`, `notices-index.json`) and no database yet, the first command imports them once. That import fails the same way, naming the offending file, if one of them is itself corrupt.
 
 ## Two store errors that are not corruption
 
@@ -131,7 +138,7 @@ herald: HeraldError: /path/to/.herald/herald.db: legacy data could not be
 imported: UNIQUE constraint failed: progress.station, progress.date
 ```
 
-Only on the first run against a pre-Story-13.3 repo: the one-time import of `.herald/{progress,claims,notices-index}.json` hit data the new schema rejects (here, two `progress.json` records sharing a `(station, date)`). The whole migration rolls back, so nothing is half-imported and every later command retries it. Correct the offending legacy file, or move it aside to skip importing it. The database itself is fine.
+Only on the one-time import of the older JSON stores, `.herald/{progress,claims,notices-index}.json`: the import hit data the database schema rejects (here, two `progress.json` records sharing a `(station, date)`). The whole migration rolls back, so nothing is half-imported and every later command retries it. Correct the offending legacy file, or move it aside to skip importing it. The database itself is fine.
 
 ## Stale web snapshot
 
@@ -172,9 +179,9 @@ herald: HeraldError: Station 'bogus-station' not found. Available: herald, marsh
 An unknown subcommand or flag is an argparse-level usage error, exit code 2. Running `herald` with no arguments at all exits 1:
 
 ```
-$ herald bogus
+$ herald <unknown-verb>
 usage: herald [-h] [--version] command ...
-herald: error: unknown command 'bogus'; valid subcommands: 'deck', 'progress', 'success', 'notice', 'scheduler'
+herald: error: unknown command '<unknown-verb>'; valid subcommands: 'deck', 'progress', 'success', 'notice', 'scheduler'
 See --help for available options.
 
 $ herald
@@ -188,10 +195,8 @@ herald: error: no command given; valid subcommands: deck, progress, success, not
 
 A *missed* run of the local scheduler cron entry (the machine was off, the entry was never installed) is a real, if narrow, failure mode. An operator who never installed the entry has nothing to miss.
 
-The CI live-demo workflow that once exercised the webhook and the scheduler is archived (`archive/.github/workflows/herald-live-demo.yml`, Story 36.1), so its job failures no longer occur.
-
 ## Escalation path
 
 1. Check this page for the specific error text you are seeing.
-2. If the failure looks like it should have been automatic (a webhook, a cron job, an email or in-app alert), read [Herald's Four Moments](../explanation/herald-four-moments.md) and `archive/docs/dreams/herald-moments-2-4-live-backend.md` first: the gap is very likely the documented, intentional scope cut, not a bug. Deferred items are tracked in `_bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md`.
+2. If the failure looks like it should have been automatic (a webhook, a cron job, an email or in-app alert), read [Herald's Four Moments](../explanation/herald-four-moments.md) first: nothing in Moments 2-4 runs on its own, and herald has no alert channel, so the gap is very likely by design, not a bug. Known gaps are tracked in `_bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md`.
 3. Otherwise, file an issue against `rxm7706/local-recipes` describing the exact command, flags, and error text (or JSON, if `--json` was used). There is no separate Herald issue tracker or team inbox.

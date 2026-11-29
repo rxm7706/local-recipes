@@ -1,24 +1,8 @@
 #!/usr/bin/env python3
-"""Derive a presentation deck's Infographic HEAD and Infographic Deck from its
-standalone poster.
-
-Every PyForge deck's Infographic head (``project/<Persona> - Infographic.dc.html``)
-is, per ``docs/how-to/presentation-deck.md`` § *Artifact dependency tree*, the
-standalone poster's body with exactly three mechanical differences:
-
-1. the body content is wrapped in ``<x-dc>...</x-dc>``, with a ``<helmet>`` as
-   its first child;
-2. the standalone's ``<head><style>...</style>`` block moves into that
-   ``<helmet>`` verbatim, alongside the standalone's own font/stylesheet
-   ``<link>`` tags;
-3. a ``<script src="./support.js"></script>`` tag is added to ``<head>``, and a
-   ``<script type="text/x-dc" data-dc-script data-props='{"$preview":{...}}'>``
-   tag is appended before ``</body>`` -- its ``$preview`` height an actual
-   headless-browser measurement of the standalone (never a guess, never a
-   render of the head itself -- see ``measure_height``'s docstring).
+"""Derive a presentation deck's Infographic Deck from its standalone poster.
 
 The Infographic Deck (``project/<Persona> - Infographic Deck.dc.html``) is the
-same standalone's sections re-laid as 1920x1080 slides, in document order:
+standalone poster's sections re-laid as 1920x1080 slides, in document order:
 one masthead slide (``data-label="Cover"``, when the standalone carries
 content before its first act/section), one ``<section data-label>`` per act
 band (``<div class="act">``, never split), one-or-more per numbered section
@@ -34,24 +18,36 @@ banner sitting BETWEEN act/section
 elements (e.g. a mid-deck "doctrine" band) is neither a masthead, a closing
 band, nor a numbered section, and produces no slide.
 
-Both modes are pure functions of the standalone's current bytes: an unchanged
-standalone produces byte-identical output on rerun, and the write is skipped
-(no rewrite, mtime untouched) when the derived bytes already match what's on
-disk. Both refuse rather than guess on any malformed input (missing/ambiguous
-poster, no locatable ``<style>`` block, no act bands, no numbered sections, an
-empty act/section label, a section with zero direct children, a
-measured-vs-parsed section-count mismatch) and never write to the standalone
-under any code path. When both ``--head`` and ``--deck`` are
-requested together, both modes' preconditions are validated (and their output
-rendered) before either file is written, so a ``--deck`` failure can never
-leave a ``--head`` write behind.
+The Design-wrapped Infographic head (``<Persona> - Infographic.dc.html``, the
+``x-dc`` wrapper with the styles in its helmet) retired with the Claude Design
+bridge (spec-pyforge-herald CAP-20 as amended, CAP-4; herald Story 67.7): it
+existed to carry the poster into Design, and the standalone is the poster. The
+verb writes no head, and ``--head`` is an unknown flag.
+
+The Deck is a pure function of the standalone's current bytes and the tools that
+lay it out: an unchanged standalone produces byte-identical output on rerun, and
+the write is skipped (no rewrite, mtime untouched) when the derived bytes already
+match what's on disk. Its stamp (``<deck>.stamp.json``, ``pyforge.herald.stamps``)
+records the hashes of its inputs (``refresh.trio_target``: the standalone, the
+bundled fonts the layout is measured with, and the deck folder's ``support.js``
+and ``deck-stage.js``, each when it ships one, and each referenced from the Deck
+only then) and the tools (``refresh.trio_tools``: this script's hash and the
+herald modules that rewrite the bytes); when both still match, the run
+measures nothing and writes nothing (herald Story 67.5, CAP-33, CAP-66). The layout is measured in the pinned Playwright headless
+shell the pixi lock installs into the Guild environment, never a system Chrome --
+absent, the run reports ``derive-skipped: no chrome`` and exits 0 -- with every
+remote request refused and the bundled fonts served inline (CAP-55). The verb
+refuses rather than guesses on any malformed input (missing/ambiguous poster, no
+locatable ``<style>`` block, no act bands, no numbered sections, an empty
+act/section label, a section with zero direct children, a measured-vs-parsed
+section-count mismatch) and never writes to the standalone under any code path.
 
 Usage (the ``scripts/deck_facts.py`` / ``deck_export.py`` precedent -- one
 script, one pixi task)::
 
-    pixi run -e local-recipes deck-trio <slug> --head
-    pixi run -e local-recipes deck-trio <slug> --deck
-    pixi run -e local-recipes deck-trio <slug> --head --deck
+    pixi run -e pyforge-guild deck-trio <slug> --deck [--force]
+
+``--force`` derives even when the stamp still matches (the refresh flag's fallback).
 """
 from __future__ import annotations
 
@@ -61,7 +57,7 @@ import sys
 from html.parser import HTMLParser
 from pathlib import Path
 
-from pyforge.herald import stamps
+from pyforge.herald import refresh, stamps
 
 ROOT = Path(__file__).resolve().parent.parent
 POSTER_SUFFIX = " Infographic standalone.html"
@@ -125,13 +121,13 @@ _VOID_ELEMENTS = frozenset(
 # ------------------------------------------------------------------ parsing
 
 class _PosterStructure(HTMLParser):
-    """Locates, by raw offset into the poster's decoded text, exactly what the
-    three-way mechanical transform needs: every ``<link>`` tag and ``<style>``
-    block inside ``<head>`` (moved into ``<helmet>`` verbatim), and the inner
-    content of ``<body>`` (wrapped in ``<x-dc>``). Mirrors deck_facts.py's
+    """Locates, by raw offset into the poster's decoded text, what the Deck
+    needs: every ``<link>`` tag and ``<style>`` block inside ``<head>`` (carried
+    into the Deck's ``<helmet>`` verbatim), and the inner content of ``<body>``
+    (which bounds the masthead and closing band). Mirrors deck_facts.py's
     ``_MarkSpans`` offset-tracking technique (``getpos()`` +
     ``get_starttag_text()``), not its class -- this is a different, simpler
-    shape (no splicing, only the spans this transform needs).
+    shape (no splicing, only the spans the Deck needs).
     """
 
     def __init__(self, text: str) -> None:
@@ -391,48 +387,12 @@ class _DeckStructure(HTMLParser):
 # ---------------------------------------------------------------- transform
 
 def _helmet_content(parser: _PosterStructure, poster_text: str) -> str:
-    """The verbatim font/stylesheet ``<link>`` + ``<style>`` relocation both
-    ``--head`` and ``--deck`` perform (Boundaries & Constraints, Always #3):
+    """The verbatim font/stylesheet ``<link>`` + ``<style>`` relocation the
+    Deck carries in its ``<head>`` (Boundaries & Constraints, Always #3):
     every ``<link>``/``<style>`` span the parser found inside ``<head>``,
     joined in source order."""
     spans = sorted(parser.links + parser.style_spans)
     return "\n".join(poster_text[start:end] for start, end in spans)
-
-
-def render_head(parser: _PosterStructure, poster_text: str, helmet_content: str, height: int) -> str:
-    """The pure 3-way mechanical transform (Boundaries & Constraints, Always
-    #1-#3): the derived head's full text, given a poster already parsed by
-    ``_PosterStructure``, its already-collected helmet content, and a
-    measured ``$preview`` height.
-
-    Assumes ``parser.body_inner`` is non-empty -- the caller (``main()``)
-    checks and refuses before calling this.
-    """
-    body_start, body_end = parser.body_inner  # type: ignore[misc]
-    body_content = poster_text[body_start:body_end]
-    props = (
-        "{&quot;$preview&quot;:{&quot;width&quot;:" + str(PREVIEW_WIDTH)
-        + ",&quot;height&quot;:" + str(height) + "}}"
-    )
-    return (
-        "<!DOCTYPE html>\n"
-        "<html>\n"
-        "<head>\n"
-        '<meta charset="utf-8">\n'
-        '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<script src="./support.js"></script>\n'
-        "</head>\n"
-        "<body>\n"
-        "<x-dc>\n"
-        "<helmet>\n"
-        f"{helmet_content}\n"
-        "</helmet>"
-        f"{body_content}"
-        "</x-dc>\n"
-        f'<script type="text/x-dc" data-dc-script data-props="{props}"></script>\n'
-        "</body>\n"
-        "</html>\n"
-    )
 
 
 def _escape_attr(text: str) -> str:
@@ -517,39 +477,52 @@ _SLIDE_STYLE = (
 )
 
 
-def render_deck(helmet_content: str, slides: list[tuple[str, str]]) -> str:
+def render_deck(
+    helmet_content: str, slides: list[tuple[str, str]], *, support_js: bool = False, deck_stage: bool = False
+) -> str:
     """The pure transform (Boundaries & Constraints, Always #4-#7, #34): given
     the already-collected ``<helmet>`` content and an ordered list of
     ``(label, content_html)`` slide tuples, the derived deck's full text --
-    matching the family's own established 14-file skeleton (``<x-import
-    component-from-global-scope="deck-stage" ...>`` inside ``<x-dc>``) and
-    laying every slide out at the family's own page frame so content renders
-    at the same width as the standalone -- no reflow, no redesign. Never
-    fabricates ``data-speaker-notes`` (Never #4): the attribute is simply
-    never emitted.
+    the family's own skeleton (the slides inside ``<x-dc>``) with every slide
+    laid out at the family's own page frame so content renders at the same
+    width as the standalone -- no reflow, no redesign. Never fabricates
+    ``data-speaker-notes`` (Never #4): the attribute is simply never emitted.
+    Neither reference names a file the deck's folder does not ship: the
+    ``<script src="./support.js">`` tag (the ``x-dc`` runtime) is written only
+    when ``support_js`` says the folder has that file (``refresh.SUPPORT_JS``),
+    and the slides are wrapped in ``<x-import component-from-global-scope=
+    "deck-stage" from="./deck-stage.js" ...>`` only when ``deck_stage`` says
+    the folder has ``refresh.DECK_STAGE_JS``; without it they sit directly in
+    ``<x-dc>``.
     """
     slide_markup = "\n\n".join(
         f'  <section data-label="{_escape_attr(label)}" style="{_SLIDE_STYLE}">\n'
         f'    <div style="{PAGE_FRAME_STYLE}">\n{content}\n    </div>\n  </section>'
         for label, content in slides
     )
+    stage_open = (
+        f'<x-import component-from-global-scope="deck-stage" from="./{refresh.DECK_STAGE_JS}" '
+        f'width="{SLIDE_WIDTH}" height="{SLIDE_HEIGHT}" hint-size="100%,100%" data-uneditable="">\n\n'
+        if deck_stage
+        else ""
+    )
+    stage_close = "</x-import>\n" if deck_stage else ""
     return (
         "<!DOCTYPE html>\n"
         "<html>\n"
         "<head>\n"
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<script src="./support.js"></script>\n'
-        "</head>\n"
+        + (f'<script src="./{refresh.SUPPORT_JS}"></script>\n' if support_js else "")
+        + "</head>\n"
         "<body>\n"
         "<x-dc>\n"
         "<helmet>\n"
         f"{helmet_content}\n"
         "</helmet>\n"
-        '<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" '
-        f'width="{SLIDE_WIDTH}" height="{SLIDE_HEIGHT}" hint-size="100%,100%" data-uneditable="">\n\n'
+        f"{stage_open}"
         f"{slide_markup}\n\n"
-        "</x-import>\n"
+        f"{stage_close}"
         "</x-dc>\n"
         "</body>\n"
         "</html>\n"
@@ -558,56 +531,35 @@ def render_deck(helmet_content: str, slides: list[tuple[str, str]]) -> str:
 
 # ------------------------------------------------------------------ measure
 
-def measure_height(poster: Path) -> int:
-    """Render ``poster`` (the standalone file, not the transformed head --
-    see the module docstring and spec Design Notes) headless at width 1240
-    and return ``document.documentElement.scrollHeight``, the ``$preview``
-    height. Isolated as its own function so tests can monkeypatch it and run
-    fully offline (no live browser).
+class NoChrome(RuntimeError):
+    """The pinned Playwright headless shell is not installed in the Guild
+    environment: the derive is skipped (``derive-skipped: no chrome``), never
+    run in a system Chrome."""
 
-    The standalone is rendered, never the head: the head's ``<x-dc>``/
-    ``<helmet>`` are inert without the ``support.js`` runtime, which is
-    frequently absent from a deck's ``project/`` directory on disk, while the
-    standalone is guaranteed valid, runtime-independent HTML whose body is
-    byte-equivalent to the head's.
-    """
+
+def _launch(p, repo_root: Path):
+    """Launch the pinned Playwright headless shell the pixi lock installs into the
+    Guild environment (``refresh.headless_shell``) -- never ``channel="chrome"``
+    and never Playwright's own download. ``NoChrome`` when it is absent; any other
+    launch failure (``SystemExit`` included: playwright's own internals have raised
+    it live, see ``deck_qa.py``'s render_gate) is a ``RuntimeError``."""
+    shell = refresh.headless_shell(refresh.guild_prefix(repo_root))
+    if shell is None:
+        raise NoChrome(f"no {refresh.HEADLESS_SHELL_PACKAGE} in {refresh.guild_prefix(repo_root)}")
     try:
-        from playwright.sync_api import sync_playwright
-    except Exception as exc:  # noqa: BLE001 -- an unimportable/broken install
-        raise RuntimeError(f"playwright is not usable: {exc}") from exc
+        return p.chromium.launch(executable_path=str(shell), timeout=30_000)
+    except (Exception, SystemExit) as exc:  # noqa: BLE001 -- no usable browser at all
+        raise RuntimeError(f"no usable chromium: {exc}") from exc
 
-    with sync_playwright() as p:
-        try:
-            # Same channel="chrome"-with-fallback order as deck_qa.py's render_gate.
-            browser = p.chromium.launch(channel="chrome", timeout=30_000)
-        except (Exception, SystemExit):  # noqa: BLE001 -- fall back to bundled
-            # chromium. SystemExit included: playwright's own internals have
-            # raised it live (deck_qa.py's render_gate hit this exact failure
-            # mode first; see its own comment at the identical fallback point).
-            try:
-                browser = p.chromium.launch(timeout=30_000)
-            except (Exception, SystemExit) as exc:  # noqa: BLE001 -- no usable
-                # browser at all
-                raise RuntimeError(f"no usable chromium: {exc}") from exc
-        try:
-            try:
-                page = browser.new_page(viewport={"width": PREVIEW_WIDTH, "height": 800})
-            except (Exception, SystemExit) as exc:  # noqa: BLE001 -- page creation failure
-                raise RuntimeError(f"page creation failed: {exc}") from exc
-            try:
-                try:
-                    # wait_until="networkidle" + document.fonts.ready: the default
-                    # "load" event fires before web fonts finish downloading, which
-                    # let scrollHeight vary run-to-run against an unchanged poster.
-                    page.goto(poster.resolve().as_uri(), wait_until="networkidle")
-                    page.evaluate("document.fonts.ready")
-                    return int(page.evaluate("document.documentElement.scrollHeight"))
-                except (Exception, SystemExit) as exc:  # noqa: BLE001 -- navigation/measurement failure
-                    raise RuntimeError(f"height measurement failed: {exc}") from exc
-            finally:
-                page.close()
-        finally:
-            browser.close()
+
+def _offline(route) -> None:
+    """Refuse every remote request (a web font among them): the layout is measured
+    with the bundled fonts alone, so it cannot depend on the network (CAP-55)."""
+    url = route.request.url
+    if url.startswith(("http://", "https://")):
+        route.abort()
+    else:
+        route.continue_()
 
 
 def measure_section(page, helmet_content: str, child_htmls: list[str]) -> tuple[int, list[int]]:
@@ -620,9 +572,8 @@ def measure_section(page, helmet_content: str, child_htmls: list[str]) -> tuple[
     (``_MEASURE_SCRIPT``) -- ``_build_deck_slides``'s greedy packer turns
     these into a slide count.
 
-    Applies the same ``wait_until="networkidle"`` + ``document.fonts.ready``
-    fix ``measure_height`` needed (spec-21-1 Review pass, 2026-09-14) from the
-    start: an unfixed font-load race wouldn't just jitter a cosmetic height
+    Waits for ``wait_until="networkidle"`` + ``document.fonts.ready`` before
+    reading the layout: an unfixed font-load race wouldn't just jitter a cosmetic height
     number here, it could change which children land on which slide between
     runs, breaking the "second run changes nothing" AC outright. Takes an
     already-open ``page`` so ``measure_all_sections`` can reuse a single one
@@ -653,18 +604,17 @@ def measure_section(page, helmet_content: str, child_htmls: list[str]) -> tuple[
 def measure_all_sections(
     sections: list[_Section], poster_text: str, helmet_content: str
 ) -> list[tuple[int, list[int]]]:
-    """Launches Chromium ONCE (the same launch-fallback/timeout/
-    ``SystemExit``-tolerant order ``measure_height`` uses) and reuses a
+    """Launches the pinned headless shell ONCE (``_launch``) and reuses a
     single page across every section's measurement, mirroring
     ``deck_qa.py``'s ``render_gate`` (one browser, reused across many units
     of work) -- a ``--deck`` run may measure ~20-30 sections, so a
-    per-section launch/teardown would be needlessly slow. Isolated as its
-    own function so tests can monkeypatch it wholesale and run fully offline
-    (no live browser), mirroring ``measure_height``'s own docstring
-    rationale for ``--head``. Returns one ``(total, child_heights)`` tuple
-    per section, aligned index-for-index with ``sections`` -- the caller
-    (``main()``) guards against a monkeypatch (or future bug) returning a
-    mismatched length rather than assuming the alignment holds.
+    per-section launch/teardown would be needlessly slow. Every remote request
+    is refused (``_offline``). Isolated as its own function so tests can
+    monkeypatch it wholesale and run fully offline (no live browser). Returns
+    one ``(total, child_heights)`` tuple per section, aligned index-for-index
+    with ``sections`` -- the caller (``main()``) guards against a monkeypatch
+    (or future bug) returning a mismatched length rather than assuming the
+    alignment holds. Raises ``NoChrome`` when the pinned shell is absent.
     """
     try:
         from playwright.sync_api import sync_playwright
@@ -672,16 +622,11 @@ def measure_all_sections(
         raise RuntimeError(f"playwright is not usable: {exc}") from exc
 
     with sync_playwright() as p:
-        try:
-            browser = p.chromium.launch(channel="chrome", timeout=30_000)
-        except (Exception, SystemExit):  # noqa: BLE001 -- fall back to bundled chromium
-            try:
-                browser = p.chromium.launch(timeout=30_000)
-            except (Exception, SystemExit) as exc:  # noqa: BLE001 -- no usable browser at all
-                raise RuntimeError(f"no usable chromium: {exc}") from exc
+        browser = _launch(p, ROOT)
         try:
             try:
                 page = browser.new_page(viewport={"width": PREVIEW_WIDTH, "height": 800})
+                page.route("**/*", _offline)
             except (Exception, SystemExit) as exc:  # noqa: BLE001 -- page creation failure
                 raise RuntimeError(f"page creation failed: {exc}") from exc
             try:
@@ -700,11 +645,11 @@ def measure_all_sections(
 # --------------------------------------------------------------------- main
 
 def _write_if_changed(slug: str, root: Path, path: Path, new_bytes: bytes) -> bool:
-    """Compare-before-write idempotency shared by ``--head`` and ``--deck``:
-    skip the write (mtime untouched) when the derived bytes already match
-    what's on disk. Temp file + ``os.replace``: an interrupted write never
-    leaves a truncated artifact, mirroring ``deck_facts.py``'s own
-    poster-rewrite idiom. Returns ``True`` when bytes were written."""
+    """Compare-before-write idempotency: skip the write (mtime untouched) when
+    the derived bytes already match what's on disk. Temp file +
+    ``os.replace``: an interrupted write never leaves a truncated artifact,
+    mirroring ``deck_facts.py``'s own poster-rewrite idiom. Returns ``True``
+    when bytes were written."""
     if path.is_file() and path.read_bytes() == new_bytes:
         print(f"{slug}: unchanged {path.relative_to(root).as_posix()}")
         return False
@@ -719,19 +664,20 @@ def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     ap.add_argument("slug", help="deck directory under presentations/")
     ap.add_argument(
-        "--head",
-        action="store_true",
-        help="derive the Infographic head (*.dc.html) from the standalone poster",
-    )
-    ap.add_argument(
         "--deck",
         action="store_true",
         help="derive the Infographic Deck (*.dc.html, slides re-laid from the "
         "standalone poster's masthead/acts/sections/closing band)",
     )
+    ap.add_argument(
+        "--force",
+        action="store_true",
+        help="derive even when the stamp records the current inputs and tools "
+        "(herald deck sync-all passes it when pyforge.herald.deck_refresh is off)",
+    )
     args = ap.parse_args(argv)
-    if not args.head and not args.deck:
-        ap.error("specify --head and/or --deck")
+    if not args.deck:
+        ap.error("specify --deck")
 
     root = ROOT
     hits = sorted((root / "presentations" / args.slug / "project").glob(f"*{POSTER_SUFFIX}"))
@@ -745,6 +691,23 @@ def main(argv: list[str] | None = None) -> int:
     poster = hits[0]
     rel_poster = poster.relative_to(root).as_posix()
     persona = poster.name[: -len(POSTER_SUFFIX)]
+    deck_path = poster.parent / f"{persona}{DECK_SUFFIX}"
+    tools = refresh.trio_tools(root)
+    # The inputs are the derive plan's (refresh.trio_target): the standalone, the
+    # bundled fonts the layout is measured with, and the deck folder's support.js
+    # and deck-stage.js, each when it ships one -- so this side and herald deck
+    # sync-all agree on them.
+    target = refresh.trio_target(root, args.slug)
+    if target is None or target.output != deck_path:
+        ap.error(f"{rel_poster}: the derive plan names no Infographic Deck for this poster")
+    inputs = target.inputs
+
+    # The refresh run's gate (CAP-33, CAP-66): the Deck's stamp records its
+    # inputs' hashes and the tools; when both still match, nothing is measured or
+    # written.
+    if not args.force and stamps.is_current(deck_path, repo_root=root, inputs=inputs, tools=tools):
+        print(f"{args.slug}: unchanged {deck_path.relative_to(root).as_posix()} (inputs and tools unchanged)")
+        return 0
 
     raw = poster.read_bytes()
     try:
@@ -762,101 +725,90 @@ def main(argv: list[str] | None = None) -> int:
 
     helmet_content = _helmet_content(parser, poster_text)
 
-    # Both requested modes are fully validated AND rendered here, before
-    # either is written below -- so a --deck precondition failure can never
-    # leave a --head write behind, or vice versa (Boundaries & Constraints,
-    # Always #8).
-    head_path: Path | None = None
-    head_bytes: bytes | None = None
-    if args.head:
-        try:
-            height = measure_height(poster)
-        except RuntimeError as exc:
-            ap.error(str(exc))
-        head_bytes = render_head(parser, poster_text, helmet_content, height).encode("utf-8")
-        head_path = poster.parent / f"{persona} - Infographic.dc.html"
+    deck_parser = _DeckStructure(poster_text)
+    deck_parser.feed(poster_text)
+    deck_parser.close()
+    if not deck_parser.acts:
+        ap.error(f'{rel_poster}: no <div class="act"> bands found')
+    if not deck_parser.sections:
+        ap.error(f'{rel_poster}: no <section class="sec"> elements found')
+    # "empty or missing": a band/section authored without any .lbl span
+    # / <h2> at all (not merely an empty one) refuses with the same
+    # message, so the wording must not send the author hunting for an
+    # empty element that is not there.
+    for i, act in enumerate(deck_parser.acts, start=1):
+        if not act.lbl:
+            ap.error(f"{rel_poster}: act band {i} has an empty or missing .lbl label")
+    for i, section in enumerate(deck_parser.sections, start=1):
+        if not section.children:
+            ap.error(f"{rel_poster}: numbered section {i} has zero direct children")
+        if not section.heading:
+            ap.error(f"{rel_poster}: numbered section {i} has an empty or missing <h2> label")
 
-    deck_path: Path | None = None
-    deck_bytes: bytes | None = None
-    if args.deck:
-        deck_parser = _DeckStructure(poster_text)
-        deck_parser.feed(poster_text)
-        deck_parser.close()
-        if not deck_parser.acts:
-            ap.error(f'{rel_poster}: no <div class="act"> bands found')
-        if not deck_parser.sections:
-            ap.error(f'{rel_poster}: no <section class="sec"> elements found')
-        # "empty or missing": a band/section authored without any .lbl span
-        # / <h2> at all (not merely an empty one) refuses with the same
-        # message, so the wording must not send the author hunting for an
-        # empty element that is not there.
-        for i, act in enumerate(deck_parser.acts, start=1):
-            if not act.lbl:
-                ap.error(f"{rel_poster}: act band {i} has an empty or missing .lbl label")
-        for i, section in enumerate(deck_parser.sections, start=1):
-            if not section.children:
-                ap.error(f"{rel_poster}: numbered section {i} has zero direct children")
-            if not section.heading:
-                ap.error(f"{rel_poster}: numbered section {i} has an empty or missing <h2> label")
+    # The bundled fonts are served inline to the measuring page only; the Deck's
+    # own <head> carries the standalone's links verbatim.
+    font_css = refresh.bundled_font_css(root)
+    measure_helmet = f"{helmet_content}\n<style>{font_css}</style>" if font_css else helmet_content
+    try:
+        measurements = measure_all_sections(deck_parser.sections, poster_text, measure_helmet)
+    except NoChrome as exc:
+        print(f"{args.slug}: derive-skipped: no chrome (deck): {exc}")
+        return 0
+    except RuntimeError as exc:
+        ap.error(str(exc))
+    if len(measurements) != len(deck_parser.sections):
+        ap.error(
+            f"{rel_poster}: measured {len(measurements)} section(s) but parsed "
+            f"{len(deck_parser.sections)} section(s) -- refusing rather than "
+            "guessing which measurement belongs to which section"
+        )
 
-        try:
-            measurements = measure_all_sections(deck_parser.sections, poster_text, helmet_content)
-        except RuntimeError as exc:
-            ap.error(str(exc))
-        if len(measurements) != len(deck_parser.sections):
-            ap.error(
-                f"{rel_poster}: measured {len(measurements)} section(s) but parsed "
-                f"{len(deck_parser.sections)} section(s) -- refusing rather than "
-                "guessing which measurement belongs to which section"
-            )
+    # Masthead/closing band: the body's leading/trailing spans outside
+    # any act/section, bounded by document position rather than a class
+    # match (Design Notes § Masthead and closing band). Reuses the
+    # shared _PosterStructure's own body_inner rather than re-deriving body
+    # bounds here.
+    body_start, body_end = parser.body_inner  # type: ignore[misc]
+    first_item = deck_parser.items[0][1]
+    last_item = deck_parser.items[-1][1]
+    first_start = first_item.span[0]  # type: ignore[attr-defined]
+    last_end = last_item.span[1]  # type: ignore[attr-defined]
 
-        # Masthead/closing band: the body's leading/trailing spans outside
-        # any act/section, bounded by document position rather than a class
-        # match (Design Notes § Masthead and closing band). Reuses the
-        # shared _PosterStructure's own body_inner -- the same span --head
-        # wraps in <x-dc> -- rather than re-deriving body bounds here.
-        body_start, body_end = parser.body_inner  # type: ignore[misc]
-        first_item = deck_parser.items[0][1]
-        last_item = deck_parser.items[-1][1]
-        first_start = first_item.span[0]  # type: ignore[attr-defined]
-        last_end = last_item.span[1]  # type: ignore[attr-defined]
+    # Ambient wrapper exclusion (Design Notes): the family's own
+    # standard authoring template wraps the ENTIRE body -- masthead
+    # through closing band -- in one page-frame div. A raw
+    # body_start/body_end slice would cut straight through that div's
+    # own tag pair (unclosed opening tag in the masthead, orphaned
+    # closing tag in the closing band). When the same open-tag chain
+    # (excluding <body>) is still open both at the first item's own
+    # open and at the last item's own close, it is one unbroken
+    # wrapper spanning both bookends -- slice from ITS OWN
+    # inner-content bounds instead. Any other shape (no such wrapper,
+    # or a different chain at each end) falls back to the unchanged
+    # body_start/body_end slice.
+    wrap_start, wrap_end = body_start, body_end
+    first_chain = deck_parser.first_item_outer_chain or []
+    last_chain = deck_parser.last_item_outer_chain or []
+    if first_chain and last_chain and first_chain == last_chain:
+        wrapper_tag, wrapper_start, wrapper_open_end = first_chain[0]
+        wrapper_close_start = deck_parser.close_starts.get((wrapper_tag, wrapper_start))
+        if wrapper_close_start is not None:
+            wrap_start, wrap_end = wrapper_open_end, wrapper_close_start
 
-        # Ambient wrapper exclusion (Design Notes): the family's own
-        # standard authoring template wraps the ENTIRE body -- masthead
-        # through closing band -- in one page-frame div. A raw
-        # body_start/body_end slice would cut straight through that div's
-        # own tag pair (unclosed opening tag in the masthead, orphaned
-        # closing tag in the closing band). When the same open-tag chain
-        # (excluding <body>) is still open both at the first item's own
-        # open and at the last item's own close, it is one unbroken
-        # wrapper spanning both bookends -- slice from ITS OWN
-        # inner-content bounds instead. Any other shape (no such wrapper,
-        # or a different chain at each end) falls back to the unchanged
-        # body_start/body_end slice.
-        wrap_start, wrap_end = body_start, body_end
-        first_chain = deck_parser.first_item_outer_chain or []
-        last_chain = deck_parser.last_item_outer_chain or []
-        if first_chain and last_chain and first_chain == last_chain:
-            wrapper_tag, wrapper_start, wrapper_open_end = first_chain[0]
-            wrapper_close_start = deck_parser.close_starts.get((wrapper_tag, wrapper_start))
-            if wrapper_close_start is not None:
-                wrap_start, wrap_end = wrapper_open_end, wrapper_close_start
+    masthead_raw = poster_text[wrap_start:first_start]
+    closing_raw = poster_text[last_end:wrap_end]
+    masthead = masthead_raw if masthead_raw.strip() else None
+    closing = closing_raw if closing_raw.strip() else None
 
-        masthead_raw = poster_text[wrap_start:first_start]
-        closing_raw = poster_text[last_end:wrap_end]
-        masthead = masthead_raw if masthead_raw.strip() else None
-        closing = closing_raw if closing_raw.strip() else None
+    slides = _build_deck_slides(deck_parser, poster_text, measurements, masthead, closing)
+    # Each reference is written only when its file is one of this derive's inputs
+    # (refresh.trio_target lists it only when the folder ships it).
+    support_js = (deck_path.parent / refresh.SUPPORT_JS) in inputs
+    deck_stage = (deck_path.parent / refresh.DECK_STAGE_JS) in inputs
+    deck_bytes = render_deck(helmet_content, slides, support_js=support_js, deck_stage=deck_stage).encode("utf-8")
 
-        slides = _build_deck_slides(deck_parser, poster_text, measurements, masthead, closing)
-        deck_bytes = render_deck(helmet_content, slides).encode("utf-8")
-        deck_path = poster.parent / f"{persona}{DECK_SUFFIX}"
-
-    if head_path is not None and head_bytes is not None:
-        if _write_if_changed(args.slug, root, head_path, head_bytes) or stamps.read_stamp(head_path) is None:
-            stamps.write_stamp(head_path, repo_root=root, slug=args.slug)
-    if deck_path is not None and deck_bytes is not None:
-        if _write_if_changed(args.slug, root, deck_path, deck_bytes) or stamps.read_stamp(deck_path) is None:
-            stamps.write_stamp(deck_path, repo_root=root, slug=args.slug)
+    _write_if_changed(args.slug, root, deck_path, deck_bytes)
+    stamps.write_stamp(deck_path, repo_root=root, slug=args.slug, inputs=inputs, tools=tools)
     return 0
 
 

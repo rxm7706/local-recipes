@@ -30,7 +30,7 @@ style: |
 
 Agentic AI across the SDLC replaces prompt-and-pray with a **spec-driven process**: specialist agents run each phase — analysis, planning, solutioning, build — while humans direct and gate through documents they can read and review. The concrete framework is the open-source **BMAD Method**.
 
-<!-- Executive one-slide summary. The agentic AI-SDLC is a structured, spec-driven way to build software with AI agents; BMAD is the working framework this deck teaches. -->
+<!-- Executive one-slide summary. AiDD (Ai Driven Development) is a structured, spec-driven way to build software with AI agents; BMAD is the working framework this deck teaches. -->
 
 ---
 
@@ -67,4 +67,4 @@ Wrong output is an upstream spec flaw — correct the document and rerun; don't 
 
 **Don't hand off your judgment. Give it a structure to work in.**
 
-Agentic AI-SDLC · BMAD Method · docs.bmad-method.org
+AiDD · BMAD Method · docs.bmad-method.org

@@ -2,7 +2,7 @@
 
 Authoritative guide for authoring all 21 pitch decks (9 pyforge stations + 12 legacy/extended) using a consistent narrative and visual structure.
 
-> **Standing:** live and re-checked 2026-11-12 for its act structure, which spec-pyforge-herald:CAP-8 names as the canonical structure of every pitch deck. Its counts (21 decks, about 28 slides each) are 2026-08-02 figures; `herald deck status` lists the live deck set (Story 50.2).
+> **Standing:** live and re-checked 2026-11-12 for its act structure, which spec-pyforge-herald:CAP-8 names as the canonical structure of every pitch deck. Its counts (21 decks, about 28 slides each) are 2026-08-02 figures; `herald deck status` lists the live deck set (Story 50.2). Amended 2026-11-28 (CAP-8 and CAP-14 as amended that day): a deck's length is judged by the standard's content floors, not by the "90KB+ class" below, and Act VI carries now / next / later and the creed with the call to action, never a seed, programs-shipped or receipts section.
 
 ---
 

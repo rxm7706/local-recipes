@@ -7,16 +7,7 @@ from __future__ import annotations
 import pytest
 
 from pyforge.herald.cli import TOOL_NAME, dispatch
-from pyforge.herald.errors import (
-    AuthError,
-    ExportConflictError,
-    HeraldError,
-    PullConflictError,
-    SeedConflictError,
-    TransportCallError,
-    TransportUnreachableError,
-    UnconditionalWriteError,
-)
+from pyforge.herald.errors import DeckUsageError, HeraldError, PptxTemplateError
 
 
 def test_dispatch_returns_0_and_writes_nothing_to_stderr_on_success(capsys):
@@ -27,43 +18,27 @@ def test_dispatch_returns_0_and_writes_nothing_to_stderr_on_success(capsys):
     assert capsys.readouterr().err == ""
 
 
-@pytest.mark.parametrize(
-    "error",
-    [
-        SeedConflictError("edits exist"),
-        PullConflictError("edits exist"),
-        ExportConflictError("edits exist"),
-    ],
-)
-def test_dispatch_maps_every_conflict_error_to_3_and_names_it_on_stderr(capsys, error):
+def test_dispatch_maps_a_deck_usage_error_to_2_and_names_it_on_stderr(capsys):
+    def operation() -> None:
+        raise DeckUsageError("unknown slug 'nope'")
+
+    assert dispatch(operation) == 2
+    err = capsys.readouterr().err
+    assert TOOL_NAME in err
+    assert "DeckUsageError" in err
+    assert "unknown slug 'nope'" in err
+
+
+@pytest.mark.parametrize("error", [PptxTemplateError("no template"), HeraldError("x")])
+def test_dispatch_never_exits_with_a_retired_conflict_or_transport_code(capsys, error):
+    """Exit codes 3 (conflict) and 4 (transport) retired with the Claude
+    Design bridge (spec-pyforge-herald CAP-4; herald Story 67.3)."""
+
     def operation() -> None:
         raise error
 
-    assert dispatch(operation) == 3
-    err = capsys.readouterr().err
-    assert TOOL_NAME in err
-    assert type(error).__name__ in err
-    assert "edits exist" in err
-
-
-@pytest.mark.parametrize(
-    "error",
-    [
-        TransportUnreachableError("no route"),
-        AuthError("no credential"),
-        TransportCallError("tool failed"),
-        UnconditionalWriteError("no etag"),
-    ],
-)
-def test_dispatch_maps_every_transport_error_to_4_and_names_the_concrete_subclass(capsys, error):
-    def operation() -> None:
-        raise error
-
-    assert dispatch(operation) == 4
-    err = capsys.readouterr().err
-    assert TOOL_NAME in err
-    assert type(error).__name__ in err
-    assert str(error) in err
+    assert dispatch(operation) not in {3, 4}
+    capsys.readouterr()
 
 
 def test_dispatch_maps_an_unmapped_herald_error_to_1(capsys):

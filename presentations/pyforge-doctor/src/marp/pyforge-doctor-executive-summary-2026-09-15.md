@@ -27,20 +27,23 @@ DOCTOR · The Physician · `docs/dreams/pyforge-doctor.md`
 
 ### Sound machinery before the run. A finger on the pulse after the ship.
 
-Doctor is the health and diagnostics authority of the factory: pre-flight checks so the loop never starts on broken machinery, continuous monitoring so shipped packages never rot silently, and prescriptions — not just reports — so every finding arrives with its ordered fix. It consolidates instruments the factory already runs across atlas and warden.
+Doctor is the health and diagnostics authority of the factory: pre-flight checks so the loop never starts on broken machinery, continuous monitoring so shipped packages never rot silently, prescriptions — not bare reports — so every finding arrives with its ordered fix, and the standing verdict on every other station's artifacts. It consolidates instruments the factory already runs across cf_atlas and Warden.
 
 ---
 
-## Why it matters — three outcomes
+## Why it matters — the outcomes
 
 **Fail fast, not mid-build**
-A missing engine or broken config is caught in triage — before Marshal spins the factory — where it costs seconds instead of a wasted run.
+A missing engine is caught in triage — before the factory spins — where it costs seconds instead of a wasted run.
 
 **Nothing rots silently**
-Freshness, drift, new advisories, abandonment signals — watched continuously across 769 feedstocks; regressions surface the moment they appear, not when a user hits them.
+Staleness, new advisories, abandonment, adoption — watched across the shipped estate; regressions surface the moment they appear, not when a user hits them.
 
 **Prescriptions, not reports**
-Every diagnosis names the root cause and an ordered remediation plan: what to patch, upgrade or retire, in what order — findings become worklists, not noise.
+Every diagnosis is partitioned and ranked — KEV first, then EPSS, then the smaller upgrade lag — with a named root cause and, when known, the next safe version.
+
+**No station grades itself**
+Every detector whose subject is another station's artifact is a Doctor source that imports nothing of the station it judges.
 
 ---
 
@@ -48,10 +51,11 @@ Every diagnosis names the root cause and an ordered remediation plan: what to pa
 
 | Metric | Value |
 | --- | --- |
-| Feedstocks under continuous watch | **769** |
-| Atlas instruments consolidated | **6+ CLIs** (health · staleness · upstream · CVE · cadence · adoption) |
-| Advisory overlays feeding triage | **KEV + EPSS + CWE** |
-| Cost of a fault caught pre-flight vs production | **seconds vs outages** |
+| Tracked recipes in the estate the pulse watches | <span data-fact="recipes_count">7872</span> |
+| Verbs behind one schema-validated report | <span data-fact="doctor_verbs">5</span> |
+| Capabilities shipped · ready on the Spec | <span data-fact="caps_shipped">78</span> · <span data-fact="caps_ready">0</span> |
+| Doctor's tracked ledger, stories done | <span data-fact="stories_done_total">211/211</span> |
+| Advisory overlays feeding triage | **KEV · EPSS · CWE** |
 
 ---
 
@@ -63,7 +67,7 @@ The factory only stays autonomous if something is always watching its health —
 
 **Check the vitals. Diagnose the fault. Keep the ecosystem alive.**
 
-Doctor · pyforge crew · Dream to Code
+Doctor · PyForge Guild · Dream to Code
 
 <!-- herald-ledger-band -->
 
@@ -71,4 +75,4 @@ Doctor · pyforge crew · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

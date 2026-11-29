@@ -4,14 +4,13 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/measures.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/guards.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/track.py
-  - src/shared/packages/pyforge-steward/src/pyforge/steward/deck_integrity.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
-verified: 2026-11-27
+verified: 2026-11-28
 ---
 
 # How to read steward's registers
 
-Use steward's `budget`, `measure`, `guards`, `track` and `deck-drift` duties to read the small registers steward keeps: the declared cost ceiling, the measure catalog, the Guard library, a run's track record, and a pulled deck's integrity baseline.
+Use steward's `budget`, `measure`, `guards` and `track` duties to read the small registers steward keeps: the declared cost ceiling, the measure catalog, the Guard library and a run's track record.
 
 ## When to use this
 
@@ -19,7 +18,6 @@ Use steward's `budget`, `measure`, `guards`, `track` and `deck-drift` duties to 
 - You want to know which measures are published and which are switched on.
 - You are writing a Spec and want to know which Guard categories it still lacks.
 - You need one durable record of a finished run.
-- A pulled Design deck may have been edited by hand since it was pulled.
 
 ## When to skip this
 
@@ -90,22 +88,12 @@ pixi run -e pyforge-guild pyforge steward track assemble --run-dir <dir> --out <
 
 `assemble` reads a run directory's journal, gate record and state and writes one `track.json`. The raw run files stay where they are. Missing optional groups are written as empty, never invented. The record states its own retention: the track is kept indefinitely, the raw payload 90 days.
 
-### 5. Check a pulled deck for silent drift
-
-```bash
-pixi run -e pyforge-guild pyforge steward deck-drift --slug <deck-slug> --path <pulled-artifact>
-```
-
-Herald pulls a Design deck and records its etag in `.herald/bridge-state.json`. `deck-drift` fingerprints the pulled file (size and hash) the first time it sees an etag and stores that in `.steward/deck-integrity-baseline.json`. On a later run, the same etag with a different fingerprint is a finding: the file changed without a new pull. A changed etag is a legitimate re-pull, and the baseline moves with it.
-
-`--artifact-key KEY` names the etag entry to read (default `prototype`); `--bridge-state PATH` and `--baseline PATH` override the two files. The deck workflow itself is in [the presentation deck guide](presentation-deck.md).
-
 ## How to tell it worked
 
 | Exit | Meaning |
 | --- | --- |
 | `0` | The duty ran and reported ok. |
-| `1` | The duty ran and reported not ok: a failed `measure check`, or drift found by `deck-drift`. |
+| `1` | The duty ran and reported not ok: a failed `measure check`. |
 | `2` | A usage error, or a kill switch that is off. |
 | `3` | `budget check`: no metered spend source is configured. |
 | `70` | An internal error. |
@@ -114,6 +102,6 @@ Read the exit code directly (`echo $?`), never through a pipe.
 
 ## Tips
 
-- `budget set`, `guards source-ground`, `track assemble` and `deck-drift` were not executed for this page, because each writes a file or needs an input that was not at hand; their behaviour is taken from `--help` and the modules. The other verbs were run.
+- `budget set`, `guards source-ground` and `track assemble` were not executed for this page, because each writes a file or needs an input that was not at hand; their behaviour is taken from `--help` and the modules. The other verbs were run.
 - No Guard is a PR verdict. Warden's scan is the gate and Doctor's findings are advisory.
 - Every flag and exit code is a row of the station contract, `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md`.

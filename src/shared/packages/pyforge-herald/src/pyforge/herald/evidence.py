@@ -3,11 +3,9 @@ every later Moment (Epic 9's claim publish, Epic 10's notice authoring)
 validates evidence links through one library, not a copy each.
 
 **HTTP client reuse.** This module deliberately does not add ``requests``
-(or any second HTTP client) as a new dependency: ``mcp`` -- already a
-run-dependency since Story 1.2 -- transitively ships ``httpx2`` (an
-httpx-compatible client; ``transport/base.py``'s own docstring already
-assumes "an ``httpx``-style ``.response.status_code``" for a comparable
-Design-side check), so this module uses that. ``validate_link`` and
+(or any second HTTP client) as a new dependency: it uses ``httpx2`` (an
+httpx-compatible client), which this package declares as its own
+run-dependency. ``validate_link`` and
 ``schedule_async_validation`` both accept an injectable ``client`` (a plain
 duck-typed object exposing ``.head(url)`` -- see ``_HttpClient`` below), so
 a test never has to reach the network; the package's own ``deny_network``
@@ -76,8 +74,8 @@ DEFAULT_TIMEOUT_SECONDS = 5.0
 class _HttpClient(Protocol):
     """The one method this module calls on an HTTP client -- real
     (``httpx2.Client``) or a hand-written test fake. Duck-typed, not an
-    ABC, mirroring ``transport/base.py``'s ``ToolCaller``/``DesignTransport``
-    convention."""
+    ABC, mirroring this package's other injectable seams (``deck_pipeline``'s
+    ``DeckExporter``)."""
 
     def head(self, url: str) -> Any: ...
 

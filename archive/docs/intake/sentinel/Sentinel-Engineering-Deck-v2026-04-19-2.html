@@ -1,0 +1,578 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Sentinel — Engineering Deck · v2.1</title>
+<script src="deck-stage.js"></script>
+<style>
+  /* Defaults — overridden at runtime by <deck-stage tokens="tokens/tokens.json">.
+     Any token the tokens file omits falls back to these values, so the deck
+     renders identically when no tokens file is supplied. */
+  :root {
+    --ink: #0E1116; --ink2: #2A2F3A; --muted: #6B7380;
+    --line: #D9DDE3; --line2: #EAEDF1;
+    --bg: #FAFAF7; --paper: #FFFFFF;
+    --accent: #D97757; --accent-soft: #F4E3D9;
+    --green: #3F7D5B; --red: #B14A3C; --amber: #C88A2C;
+    --font-sans: "Inter", -apple-system, BlinkMacSystemFont, Arial, sans-serif;
+    --font-serif: "Fraunces", Georgia, serif;
+    --mono: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  }
+  html, body { margin:0; padding:0; background:#000; }
+  deck-stage section {
+    font-family: var(--font-sans);
+    color: var(--ink); background: var(--bg);
+    padding: 72px 96px; box-sizing: border-box;
+    display: flex; flex-direction: column; gap: 24px;
+  }
+  .eyebrow { font-size: 15px; letter-spacing: 0.22em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
+  h1 { font-family: var(--font-serif); font-weight: 400; font-size: 88px; line-height: 1.03; margin: 0; letter-spacing: -0.02em; }
+  h2 { font-family: var(--font-serif); font-weight: 400; font-size: 56px; line-height: 1.05; margin: 0; letter-spacing: -0.015em; }
+  h3 { font-size: 24px; line-height: 1.2; margin: 0; font-weight: 600; }
+  h4 { font-size: 18px; line-height: 1.2; margin: 0; font-weight: 600; color: var(--ink2); }
+  p, li { font-size: 20px; line-height: 1.45; color: var(--ink2); }
+  small { font-size: 16px; color: var(--muted); }
+  .footer { position:absolute; bottom: 36px; left: 96px; right: 96px;
+            display:flex; justify-content:space-between; font-size:14px; color: var(--muted);
+            letter-spacing: 0.04em; text-transform: uppercase; }
+  .footer .num { font-variant-numeric: tabular-nums; }
+  .paper { background: var(--paper); border: 1px solid var(--line); border-radius: 4px; padding: 24px 28px; }
+  .grid-2 { display:grid; grid-template-columns: 1fr 1fr; gap: 22px; }
+  .grid-3 { display:grid; grid-template-columns: 1fr 1fr 1fr; gap: 20px; }
+  .grid-5 { display:grid; grid-template-columns: repeat(5, 1fr); gap: 16px; }
+  .kv { display:grid; grid-template-columns: 220px 1fr; gap: 10px 28px; font-size: 18px; }
+  .kv dt { color: var(--muted); font-weight: 500; }
+  .kv dd { margin: 0; color: var(--ink); }
+  .tag { display:inline-block; padding: 4px 10px; border-radius: 999px;
+         font-size: 12px; letter-spacing: 0.05em; text-transform: uppercase; font-weight: 600; }
+  .tag.green  { background:#E6F0EA; color: var(--green); }
+  .tag.amber  { background:#F7ECD7; color: var(--amber); }
+  .tag.red    { background:#F3DAD4; color: var(--red); }
+  .tag.accent { background: var(--accent-soft); color: var(--accent); }
+  .tag.ink    { background:#E8EAEE; color: var(--ink2); }
+  .rule { border:0; border-top: 1px solid var(--line); margin: 0; }
+  .qcode, code { font-family: var(--mono); background: #F1EDE5; padding: 2px 7px; border-radius: 3px; font-size: 18px; color: var(--ink); }
+  pre { font-family: var(--mono); background: #14171D; color: #E5E7EB; padding: 20px 24px;
+        border-radius: 4px; font-size: 16px; line-height: 1.5; overflow: hidden; margin: 0;
+        white-space: pre-wrap; }
+  pre .k { color: #C792EA; } pre .s { color: #A5D6A7; } pre .c { color: #6B7380; }
+  pre .n { color: #82AAFF; } pre .t { color: #FFCB6B; }
+  table.clean { width: 100%; border-collapse: collapse; font-size: 17px; }
+  table.clean th, table.clean td { text-align:left; padding: 10px 14px; border-bottom: 1px solid var(--line2); vertical-align: top; }
+  table.clean th { color: var(--muted); font-weight: 500; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+  table.clean tr:last-child td { border-bottom: 0; }
+  .arch { display: grid; grid-template-columns: 70px 1fr 1fr 1fr 1fr; gap: 0; font-size: 14px; }
+  .arch .lbl { background: var(--ink); color: #fff; padding: 14px 10px; writing-mode: vertical-rl; transform: rotate(180deg); text-align: center; font-weight: 600; letter-spacing: 0.1em; }
+  .arch .cell { border: 1px solid var(--line); background: var(--paper); padding: 12px 14px; }
+  .arch .cell .hd { font-weight: 600; color: var(--ink); margin-bottom: 4px; }
+  .arch .cell .sub { color: var(--muted); font-size: 13px; }
+  .slide-cover { background: var(--ink); color: #F4EFE7; padding: 120px 96px; }
+  .slide-cover .eyebrow { color: var(--accent); }
+  .slide-cover h1 { color: #F4EFE7; }
+  .slide-cover .sub { font-size: 24px; color: #B5B0A6; margin-top: 24px; max-width: 1500px; }
+  .slide-cover .footer { color: rgba(255,255,255,0.5); }
+  .slide-cover .rule { border-top-color: rgba(255,255,255,0.15); }
+  .pill-row { display:flex; flex-wrap:wrap; gap: 8px; }
+  .callout { border-left: 3px solid var(--accent); padding: 4px 0 4px 22px; font-size: 20px; color: var(--ink); }
+  .drop { color: var(--red); text-decoration: line-through; }
+  .add  { color: var(--green); font-weight: 600; }
+</style>
+</head>
+<body>
+<deck-stage width="1920" height="1080" tokens="tokens/tokens.json">
+
+<!-- 1. Cover -->
+<section class="slide-cover" data-label="Cover">
+  <div class="eyebrow">Sentinel · Build Spec v2.1 · Engineering briefing</div>
+  <h1>What you're building<br>Monday.</h1>
+  <div class="sub">18 slides. Every ADR delta, every file that moves, every CI gate. Read with your editor open.</div>
+  <hr class="rule" style="margin-top: 100px;">
+  <div class="footer"><span>2026-04-19</span><span>v2026-04-19-2</span></div>
+</section>
+
+<!-- 2. TL;DR -->
+<section data-label="TL;DR">
+  <div class="eyebrow">TL;DR</div>
+  <h2>Eight ADR deltas. Three new WASM ADRs. Same agents, same epics, same rollout.</h2>
+  <div class="grid-2" style="margin-top: 16px;">
+    <div class="paper">
+      <h3>Drops</h3>
+      <p class="pill-row" style="margin-top:12px;">
+        <span class="tag red">LiteLLM</span>
+        <span class="tag red">Langfuse</span>
+        <span class="tag red">MinIO</span>
+        <span class="tag red">Kùzu</span>
+        <span class="tag red">Grafana</span>
+        <span class="tag red">Loki</span>
+        <span class="tag red">Tempo</span>
+        <span class="tag red">psycopg</span>
+      </p>
+      <p>Replaced by Apache-2.0 / MIT equivalents. No AGPL except Impress (ADR-023b).</p>
+    </div>
+    <div class="paper">
+      <h3>Adds</h3>
+      <p class="pill-row" style="margin-top:12px;">
+        <span class="tag green">in-house gateway</span>
+        <span class="tag green">vLLM default</span>
+        <span class="tag green">SeaweedFS</span>
+        <span class="tag green">pg_duckdb</span>
+        <span class="tag green">asyncpg</span>
+        <span class="tag green">Jaeger</span>
+        <span class="tag green">VictoriaLogs/Metrics</span>
+        <span class="tag green">Perses</span>
+        <span class="tag accent">WASM branch</span>
+      </p>
+    </div>
+  </div>
+  <div class="callout">Your personas, skills, story template, CI gates, and Phase-1-to-4 exit criteria are <b>unchanged</b>. Swap components; don't rewrite the floor.</div>
+  <div class="footer"><span>§E Changelog</span><span class="num">02 / 18</span></div>
+</section>
+
+<!-- 3. Layers -->
+<section data-label="Layers">
+  <div class="eyebrow">§11 · Layer contracts</div>
+  <h2>Six layers. One engine for graph + analytics.</h2>
+  <div class="paper" style="padding: 20px 24px;">
+    <table class="clean">
+      <tr><th>L</th><th>Purpose</th><th>Was</th><th>Now</th></tr>
+      <tr><td><b>L5b</b></td><td>Machine surface</td><td>FastAPI · GraphQL · MCP</td><td>unchanged</td></tr>
+      <tr><td><b>L5a</b></td><td>Human surface</td><td>Django + django-lasuite + Docs (Impress)</td><td>Impress isolated (ADR-023b)</td></tr>
+      <tr><td><b>L4</b></td><td>Agent floor</td><td>CrewAI via AgentRuntime; LiteLLM; Langfuse</td><td>CrewAI via AgentRuntime; <b>in-house gateway</b>; OTel GenAI</td></tr>
+      <tr><td><b>L3</b></td><td>Graph</td><td>PG authoritative + Kùzu nightly analytical</td><td><b>PG + pg_duckdb</b>. One engine. Recursive CTEs + DuckDB-in-PG.</td></tr>
+      <tr><td><b>L2.5</b></td><td>Semantic</td><td>BSL on top of L3, Ibis, MCP</td><td>unchanged</td></tr>
+      <tr><td><b>L2</b></td><td>Compile</td><td>Kedro 1.3.x</td><td>unchanged · lineage wrapper required on every write</td></tr>
+      <tr><td><b>L1</b></td><td>Ingestion</td><td>connectors → raw zone on MinIO</td><td>connectors → raw zone on <b>SeaweedFS</b></td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>§11</span><span class="num">03 / 18</span></div>
+</section>
+
+<!-- 4. L3 rewrite -->
+<section data-label="L3 · pg_duckdb">
+  <div class="eyebrow">§11.4 · L3 Graph</div>
+  <h2>Kùzu retired. PG + pg_duckdb handles authoritative <em>and</em> analytical.</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Typed helpers — agents never write raw SQL</h3>
+      <pre><span class="c"># src/sentinel/graph/analytical.py</span>
+sentinel.graph.analytical.<span class="n">neighbors</span>(
+    node_id, hops=<span class="s">3</span>, edge_kinds=[...])
+sentinel.graph.analytical.<span class="n">reachability</span>(
+    src, dst, max_hops=<span class="s">5</span>)
+sentinel.graph.analytical.<span class="n">shortest_path</span>(
+    src, dst, weights=<span class="s">"weight"</span>)
+sentinel.graph.analytical.<span class="n">pagerank_batch</span>(
+    seeds=[...], damping=<span class="s">0.85</span>, iters=<span class="s">20</span>)</pre>
+    </div>
+    <div>
+      <h3>Wins</h3>
+      <ul>
+        <li>One transactional boundary. No nightly rebuild.</li>
+        <li>Vectorized aggregations via <span class="qcode">pg_duckdb</span>; multi-hop via <span class="qcode">WITH RECURSIVE</span>.</li>
+        <li>Retires the <span class="qcode">kuzu_rebuild</span> Dagster schedule entirely.</li>
+        <li>RLS + <span class="qcode">team_id</span> enforced on every row.</li>
+      </ul>
+      <p class="pill-row"><span class="tag accent">ADR-034</span> <span class="tag accent">ADR-008b retired</span></p>
+    </div>
+  </div>
+  <div class="footer"><span>§11.4 · §19 · §25</span><span class="num">04 / 18</span></div>
+</section>
+
+<!-- 5. Gateway (ADR-005b) -->
+<section data-label="Gateway 005b">
+  <div class="eyebrow">§23 · ADR-005b</div>
+  <h2>In-house <code>sentinel.llm.gateway</code>. ~500 LOC.</h2>
+<pre><span class="k">async def</span> <span class="n">complete</span>(*, persona, messages, classification, wo_id, **kw):
+    route = <span class="n">resolve_route</span>(persona.llm_route, classification)     <span class="c"># pins.yml</span>
+    <span class="k">await</span> budget.<span class="n">acquire</span>(persona.name, estimated_tokens=count_tokens(messages))
+    <span class="k">with</span> otel.<span class="n">genai_span</span>(persona, route, wo_id, classification) <span class="k">as</span> span:
+        client = <span class="n">select_client</span>(route)    <span class="c"># anthropic | openai(base_url=vLLM) in airgap</span>
+        resp = <span class="k">await</span> client.messages.<span class="n">create</span>(model=route.model, messages=messages, **kw)
+        span.<span class="n">set_attributes</span>({
+            <span class="s">"gen_ai.system"</span>:              route.system,
+            <span class="s">"gen_ai.request.model"</span>:       route.model,
+            <span class="s">"gen_ai.response.model"</span>:      resp.model,
+            <span class="s">"gen_ai.usage.input_tokens"</span>:  resp.usage.input_tokens,
+            <span class="s">"gen_ai.usage.output_tokens"</span>: resp.usage.output_tokens,
+            <span class="s">"sentinel.prompt_version"</span>:    persona.prompt_version,
+            <span class="s">"sentinel.skill_versions"</span>:    [s.version <span class="k">for</span> s <span class="k">in</span> persona.skill_refs],
+            <span class="s">"sentinel.route_version"</span>:     route.version,
+            <span class="s">"sentinel.work_order_id"</span>:     wo_id,
+            <span class="s">"sentinel.data_classification"</span>: classification,
+        })
+        budget.<span class="n">settle</span>(persona.name, actual_tokens=resp.usage.total_tokens, usd=resp.cost)
+        <span class="k">return</span> resp</pre>
+  <div class="callout"><b>Airgap</b> = <span class="qcode">SENTINEL_AIRGAP=1</span>. Routes resolve to local vLLM via OpenAI-compatible endpoint. No vendor SDK ever imported.</div>
+  <div class="footer"><span>§23 · ADR-005b</span><span class="num">05 / 18</span></div>
+</section>
+
+<!-- 6. Observability (ADR-009b, 036) -->
+<section data-label="Observability">
+  <div class="eyebrow">§24 · ADR-009b + 036</div>
+  <h2>One OTel pipeline. Three Apache-2.0 backends. One dashboarding tool.</h2>
+  <div class="grid-2">
+    <div>
+      <h3>The swap</h3>
+      <table class="clean">
+        <tr><th>Signal</th><th>Was</th><th>Now</th></tr>
+        <tr><td>LLM traces</td><td>Langfuse</td><td><b>OTel GenAI</b> → Jaeger</td></tr>
+        <tr><td>App/infra traces</td><td>Tempo</td><td><b>Jaeger</b></td></tr>
+        <tr><td>Logs</td><td>Loki</td><td><b>VictoriaLogs</b></td></tr>
+        <tr><td>Metrics</td><td>Prometheus</td><td><b>VictoriaMetrics</b></td></tr>
+        <tr><td>Dashboards</td><td>Grafana</td><td><b>Perses</b></td></tr>
+        <tr><td>Lineage</td><td>OpenLineage → Marquez</td><td>unchanged</td></tr>
+      </table>
+    </div>
+    <div>
+      <h3>Correlation attributes (every LLM span)</h3>
+      <pre><span class="s">sentinel.prompt_version</span>
+<span class="s">sentinel.skill_versions[]</span>
+<span class="s">sentinel.route_version</span>
+<span class="s">sentinel.work_order_id</span>
+<span class="s">sentinel.data_classification</span>
+<span class="s">sentinel.agent.role</span>
+<span class="c"># + traceparent facet + openlineage.run_id → Marquez</span></pre>
+      <p><b>Factory Floor</b> dashboard: five agents' current work, queue depth, cost burn, last eval score, last lineage-gate pass.</p>
+    </div>
+  </div>
+  <div class="footer"><span>§24 · ADR-036</span><span class="num">06 / 18</span></div>
+</section>
+
+<!-- 7. Storage + infra -->
+<section data-label="Storage">
+  <div class="eyebrow">§25 · ADR-006b, 035</div>
+  <h2>SeaweedFS · PostgreSQL 16 · pg_duckdb · asyncpg.</h2>
+  <div class="grid-2">
+    <div>
+      <h3>SeaweedFS buckets</h3>
+      <p class="pill-row">
+        <span class="tag ink">sentinel-raw</span>
+        <span class="tag ink">sentinel-intermediate</span>
+        <span class="tag ink">sentinel-primary</span>
+        <span class="tag ink">sentinel-feature</span>
+        <span class="tag ink">sentinel-model</span>
+        <span class="tag ink">sentinel-reporting</span>
+        <span class="tag ink">sentinel-graph-snapshots</span>
+        <span class="tag ink">sentinel-backups</span>
+      </p>
+      <ul>
+        <li>S3-compatible. Single Go binary. Versioning on by default.</li>
+        <li>Cross-region replication (non-airgap) or offline-media rotation (airgap).</li>
+      </ul>
+    </div>
+    <div>
+      <h3>PostgreSQL 16 schemas</h3>
+      <ul>
+        <li><b>graph</b> — entities, edges, HNSW, analytical via pg_duckdb</li>
+        <li><b>audit</b> — decisions (typed, separate from LLM traces)</li>
+        <li><b>agents</b> — work_orders, artifacts, budget</li>
+        <li><b>web</b> — Django, procrastinate</li>
+      </ul>
+      <p>RLS on every content table. <span class="qcode">asyncpg</span> (Apache-2.0) replaces <span class="qcode">psycopg[binary]</span> (LGPL).</p>
+    </div>
+  </div>
+  <div class="footer"><span>§25 · ADR-006b · ADR-035</span><span class="num">07 / 18</span></div>
+</section>
+
+<!-- 8. Runtime topology -->
+<section data-label="Topology">
+  <div class="eyebrow">§14 · Runtime topology</div>
+  <h2>Ten deployments. Same image set, different values files.</h2>
+  <div class="paper">
+    <ol style="columns: 2; column-gap: 48px; font-size: 20px;">
+      <li>Django + Impress + FastAPI sidecar</li>
+      <li><b>in-house LLM gateway</b> + budget + safety</li>
+      <li>Agent worker pool (CrewAI / LangGraph / PydanticAI)</li>
+      <li>Dagster webserver + daemon</li>
+      <li>PostgreSQL 16 + pgvector + <b>pg_duckdb</b></li>
+      <li><b>SeaweedFS</b> (S3 gateway)</li>
+      <li>Marquez (OpenLineage backend)</li>
+      <li>OTel Collector + <b>Jaeger</b> + <b>VictoriaLogs</b> + <b>VictoriaMetrics</b> + <b>Perses</b></li>
+      <li>procrastinate worker pool</li>
+      <li><b>vLLM</b> (default; connected and airgap)</li>
+    </ol>
+  </div>
+  <div class="callout">Airgap = same image set + NetworkPolicy overlay + local-only <span class="qcode">pins.yml</span>. No separate inference stack.</div>
+  <div class="footer"><span>§14</span><span class="num">08 / 18</span></div>
+</section>
+
+<!-- 9. Personas / pins -->
+<section data-label="Personas">
+  <div class="eyebrow">§18 · §30 · ADR-031</div>
+  <h2>Every call is replay-addressable.</h2>
+<pre><span class="c">---</span>
+role: analyst
+prompt_version: <span class="s">2026-04-19-2</span>
+skill_refs:
+  - {name: graph.query,            version: <span class="s">2026-04-19-1</span>}
+  - {name: graph.analytical_query, version: <span class="s">2026-04-19-1</span>}   <span class="c"># pg_duckdb-backed</span>
+  - {name: semantic.call,          version: <span class="s">2026-04-12-1</span>}
+  - {name: search.vector,          version: <span class="s">2026-04-05-1</span>}
+  - {name: docs.write,             version: <span class="s">2026-04-02-1</span>}
+llm_route: analyst
+data_classification: internal
+budget:
+  soft_tokens_per_day: <span class="s">2_000_000</span>
+  hard_tokens_per_day: <span class="s">4_000_000</span>
+<span class="c">---</span>
+<span class="t"># Analyst</span>
+You are Sentinel's Analyst. Charter: see §13.1...</pre>
+  <div class="callout"><code>pixi run replay &lt;work_order_id&gt;</code> re-loads persona/skill snapshot from git + resolves model from <code>pins.yml</code> (cloud snapshot <b>or</b> local-bundle sha256).</div>
+  <div class="footer"><span>§18 · §30</span><span class="num">09 / 18</span></div>
+</section>
+
+<!-- 10. pins.yml dual-shape -->
+<section data-label="pins.yml">
+  <div class="eyebrow">§30 · ADR-031 extended</div>
+  <h2><code>pins.yml</code> now accepts two shapes.</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Cloud pin · server, connected mode</h3>
+<pre>analyst:
+  current:  <span class="s">anthropic/claude-sonnet-4@2026-03-15</span>
+  previous: <span class="s">anthropic/claude-sonnet-4@2025-12-10</span>
+  rollback: <span class="s">immediate</span></pre>
+    </div>
+    <div>
+      <h3>Local-bundle pin · airgap + WASM</h3>
+<pre>architect:
+  current:
+    local:
+      bundle_sha256: <span class="s">"…"</span>
+      set_id:        <span class="s">"std-2026-04-19-1"</span>
+      model_id:      <span class="s">"Qwen2.5-14B-Instruct-q4f16"</span>
+  previous:
+    local: {bundle_sha256: <span class="s">"…"</span>, set_id: <span class="s">"std-2026-02-01-1"</span>, ...}
+  rollback: <span class="s">24h</span></pre>
+    </div>
+  </div>
+  <p>Upgrading a pin = PR flipping <code>current</code>/<code>previous</code> <b>and</b> attaching an Inspect AI eval run that beats the incumbent. Rollback = flip the two.</p>
+  <div class="footer"><span>§30</span><span class="num">10 / 18</span></div>
+</section>
+
+<!-- 11. CI / contracts -->
+<section data-label="Contracts · CI">
+  <div class="eyebrow">§29 · §34</div>
+  <h2>JSON Schema canonical. Pydantic + Zod generated. Seven CI workflows.</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Contracts (ADR-030 amended)</h3>
+      <ul>
+        <li>Source of truth: <code>contracts/schema/*.json</code></li>
+        <li>Generators: Python (Pydantic) · TypeScript (Zod)</li>
+        <li><b>No contract divergence between server and WASM</b></li>
+        <li><code>pixi run sentinel registry verify --target=wasm|server|both</code></li>
+      </ul>
+      <p class="pill-row">
+        <span class="tag ink">SourceV1</span>
+        <span class="tag ink">AgentV1</span>
+        <span class="tag ink">SkillV1</span>
+        <span class="tag ink">ToolV1</span>
+        <span class="tag ink">SemanticModelV1</span>
+        <span class="tag ink">LLMRouteV1</span>
+        <span class="tag ink">LineageEmitterV1</span>
+      </p>
+    </div>
+    <div>
+      <h3>GitHub workflows</h3>
+      <ul>
+        <li><code>ci.yml</code> — ruff + mypy + pytest + lineage-verify + registry-verify + <b>agent-eval-gate</b></li>
+        <li><code>nightly.yml</code> — full Inspect AI suite · Perses score publish</li>
+        <li><code>release.yml</code> — SBOM + cosign + Helm publish</li>
+        <li><code>registry-verify.yml</code> — dedicated contract gate</li>
+        <li><code>wasm-build.yml</code> — Vite + Playwright e2e + npm SBOM</li>
+        <li><code>wasm-airgap-verify.yml</code> — <code>network: none</code> container</li>
+        <li><code>wasm-eval-local.yml</code> — nightly per-tier evals</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>§29 · §34</span><span class="num">11 / 18</span></div>
+</section>
+
+<!-- 12. WASM overview -->
+<section data-label="WASM · overview">
+  <div class="eyebrow">Part VI · §36 · ADR-037</div>
+  <h2>A parallel adapter set. Same contracts, same personas, same specs.</h2>
+  <div class="paper" style="padding: 20px 24px;">
+    <table class="clean">
+      <tr><th>Port</th><th>Server impl</th><th>WASM impl</th></tr>
+      <tr><td><code>ObjectStore</code></td><td>SeaweedFS</td><td>OPFS</td></tr>
+      <tr><td><code>RelationalDB</code></td><td>PG 16 + pg_duckdb</td><td>pglite + duckdb-wasm</td></tr>
+      <tr><td><code>JobScheduler</code></td><td>Dagster</td><td>Service-Worker scheduler</td></tr>
+      <tr><td><code>AgentRuntime</code></td><td>CrewAI · LangGraph · PydanticAI</td><td>LangGraphJS + mini-PydanticAI (Zod)</td></tr>
+      <tr><td><code>LLMGateway</code></td><td>in-house Python router</td><td>in-house TS router</td></tr>
+      <tr><td><code>Telemetry</code></td><td>OTel → Jaeger · VictoriaLogs</td><td>OTel-JS → IndexedDB + in-page viewer</td></tr>
+      <tr><td><code>Lineage</code></td><td>OpenLineage → Marquez</td><td>OpenLineage → OPFS jsonl + viewer</td></tr>
+      <tr><td><code>KnowledgeSurface</code></td><td>Impress</td><td>TipTap + yjs + OPFS</td></tr>
+      <tr><td><code>Auth</code></td><td>django-lasuite (OIDC)</td><td>Local-only · PKCE per source</td></tr>
+      <tr><td><code>Ingestion</code></td><td>Server connectors</td><td>PKCE + drag-drop + optional extension</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>§36 · §38</span><span class="num">12 / 18</span></div>
+</section>
+
+<!-- 13. WASM all-local tiers -->
+<section data-label="WASM · tiers">
+  <div class="eyebrow">§39 · ADR-038</div>
+  <h2>All-local model tiers. <code>SENTINEL_AIRGAP=1</code> tree-shakes cloud SDKs.</h2>
+  <div class="grid-2">
+    <div>
+      <div class="paper" style="padding: 16px 20px;">
+        <table class="clean">
+          <tr><th>Agent</th><th>Default local</th><th>RAM/VRAM</th></tr>
+          <tr><td>QA</td><td>Qwen2.5-1.5B or Phi-3-mini-4k</td><td>1–2 GB</td></tr>
+          <tr><td>PO</td><td>Qwen2.5-1.5B</td><td>~1 GB</td></tr>
+          <tr><td>Analyst</td><td>Phi-3-medium-4k · Qwen2.5-7B</td><td>6–9 GB</td></tr>
+          <tr><td>Architect</td><td>Qwen2.5-14B (pref) · Llama-3.1-8B</td><td>8–10 GB</td></tr>
+          <tr><td>Developer</td><td>Qwen2.5-Coder-7B · DSCoder-V2-Lite</td><td>5–7 GB</td></tr>
+        </table>
+      </div>
+    </div>
+    <div>
+      <h3>Memory strategy</h3>
+      <ul>
+        <li><b>Single-slot</b> default — model swaps FIFO (5–30s).</li>
+        <li><b>Two-slot</b> opt-in on 32 GB / 12 GB-VRAM machines.</li>
+        <li><b>Mega-worker</b> ensemble toggle for throughput.</li>
+      </ul>
+      <h3>Hard airgap guarantees</h3>
+      <ul>
+        <li>CSP: <code>default-src 'self'; connect-src 'self'; script-src 'self' 'wasm-unsafe-eval'</code></li>
+        <li>Service Worker: <b>cache-only</b></li>
+        <li><code>SENTINEL_AUTO_UPDATE=0</code></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer"><span>§39 · ADR-038</span><span class="num">13 / 18</span></div>
+</section>
+
+<!-- 14. Airgap install -->
+<section data-label="Airgap install">
+  <div class="eyebrow">§40 · ADR-039</div>
+  <h2>Split bundle. <code>models.lock.json</code>. Cosign. Internal mirror.</h2>
+  <div class="grid-2">
+    <div>
+      <h3>Artifacts</h3>
+      <ul>
+        <li><b>App bundle</b> · ~50 MB · from <code>pixi.lock</code> + <code>package-lock.json</code> · every release</li>
+        <li><b>Models bundle</b> · 3–25 GB · from <code>models.lock.json</code> · cosign-signed · on pin change</li>
+      </ul>
+      <h3>Flavors (CI matrix dim)</h3>
+      <p class="pill-row">
+        <span class="tag accent">slim 3 GB</span>
+        <span class="tag accent">standard 14 GB</span>
+        <span class="tag accent">heavy 25 GB</span>
+        <span class="tag accent">xl 40 GB</span>
+      </p>
+      <p><b>Pairing rule</b> — <code>compat_range</code> semver in <code>models.lock.json</code>; boot refuses incompatible pairs.</p>
+    </div>
+    <div>
+      <h3>Enforcement at four points</h3>
+      <ol>
+        <li><b>Build</b> — verify from internal mirror</li>
+        <li><b>Publish</b> — cosign sign manifest</li>
+        <li><b>Install</b> — cosign + SHA256 (HTML verifier also shipped for "no USB executables" sites)</li>
+        <li><b>Boot</b> — spot-check random shard per model; failing role stays dark</li>
+      </ol>
+      <h3>Pixi tasks (new <code>wasm-build</code> feature)</h3>
+      <p class="pill-row">
+        <span class="tag ink">web-install</span>
+        <span class="tag ink">mirror-seed</span>
+        <span class="tag ink">web-models-fetch</span>
+        <span class="tag ink">web-models-verify</span>
+        <span class="tag ink">web-bundle-app</span>
+        <span class="tag ink">web-bundle-models</span>
+        <span class="tag ink">airgap-verify</span>
+      </p>
+    </div>
+  </div>
+  <div class="footer"><span>§40 · ADR-039</span><span class="num">14 / 18</span></div>
+</section>
+
+<!-- 15. Repo layout -->
+<section data-label="Repo layout">
+  <div class="eyebrow">§15</div>
+  <h2>New top-level <code>web/</code>. New <code>contracts/schema/</code>. Retired Kùzu module.</h2>
+<pre>sentinel/
+├── pixi.toml  pixi.lock  pyproject.toml
+├── bmm/                            <span class="c"># BMAD v6.3.x</span>
+├── docs/adrs/0001 … <span class="t">0039</span>
+│   └── models/pins.yml
+├── <span class="t">contracts/schema/*.json</span>         <span class="c"># NEW · JSON Schema canonical (ADR-030)</span>
+├── conf/base/ catalog.yml  parameters.yml
+├── src/sentinel/
+│   ├── contracts/                  <span class="c"># generated Pydantic</span>
+│   ├── ingest/ pipelines/ semantic/
+│   ├── graph/
+│   │   ├── pg.py
+│   │   ├── <span class="t">analytical.py</span>            <span class="c"># pg_duckdb helpers (ADR-034)</span>
+│   │   └── schema.sql  rls.sql
+│   ├── agents/ llm/ safety/ observability/ api/ web/
+├── <span class="t">web/</span>                            <span class="c"># NEW · WASM branch (§36–§41)</span>
+│   └── package.json  src/
+├── tests/ unit/ integration/ evals/ e2e/
+├── infra/ docker-compose.yml  helm/sentinel/  openshift/
+└── .github/workflows/
+    ├── ci.yml  nightly.yml  release.yml  registry-verify.yml
+    ├── <span class="t">wasm-build.yml</span>
+    ├── <span class="t">wasm-airgap-verify.yml</span>
+    └── <span class="t">wasm-eval-local.yml</span></pre>
+  <div class="footer"><span>§15</span><span class="num">15 / 18</span></div>
+</section>
+
+<!-- 16. Rollout + chaos -->
+<section data-label="Rollout">
+  <div class="eyebrow">§35 · Rollout</div>
+  <h2>Phases unchanged. Chaos drills every quarter from Q3.</h2>
+  <div class="paper" style="padding: 20px 24px;">
+    <table class="clean">
+      <tr><th>Phase</th><th>Exit criteria (delta from v2.0 in <b>bold</b>)</th></tr>
+      <tr><td><b>Q1</b></td><td><code>pixi run doctor</code>; GH+Jira+Slack ingestion; <b>PG + pg_duckdb + SeaweedFS + in-house gateway + OTel pipeline (Jaeger/VictoriaLogs/Perses)</b>; first eval green; <code>registry verify</code> passes.</td></tr>
+      <tr><td><b>Q2</b></td><td>Confluence + GDocs + Impress ingestion; graph build in <b>PG (not Kùzu)</b>; first weekly digest in Impress; Analyst + Architect in prod; columnLineage on primary.</td></tr>
+      <tr><td><b>Q3</b></td><td>Developer + QA + PO shipping real PRs; <code>/context/pr</code> &lt;2s p95; analytical queries hot on <b>pg_duckdb</b>; BSL + MCP; LangGraph override for <code>story-impl</code>; <b>quarterly chaos drill</b>.</td></tr>
+      <tr><td><b>Q4</b></td><td>SBOM + cosign every release; SLOs on 28-day window; DR drill; <b>airgap build verified on isolated host with vLLM</b>; security sign-off; EU pilot onboarded.</td></tr>
+    </table>
+  </div>
+  <p><b>Chaos drills</b> (§33 DR): pull gateway 30 min · pull Marquez 30 min · restore PG from yesterday. Failing a drill blocks the next release.</p>
+  <div class="footer"><span>§35 · §33</span><span class="num">16 / 18</span></div>
+</section>
+
+<!-- 17. Open questions -->
+<section data-label="Open">
+  <div class="eyebrow">§B · Open questions</div>
+  <h2>Twelve numbered unknowns. Owners next to each.</h2>
+  <div class="paper" style="padding: 16px 20px;">
+    <table class="clean">
+      <tr><th>#</th><th>Question</th><th>Resolve by</th></tr>
+      <tr><td>1</td><td>LLM cost ceiling $X / $Y per agent/day (soft/hard)</td><td>Phase-1 exit · Finance + Eng</td></tr>
+      <tr><td>2</td><td>Airgap model picks — 70B tier candidate</td><td>PRD level · Arch</td></tr>
+      <tr><td>3</td><td>Perses maturity · fall back to pinned Grafana v7.x?</td><td>Q1 · Observability lead</td></tr>
+      <tr><td>4</td><td>Human-in-the-loop writes — which WO types require approval</td><td>Q1 · PO</td></tr>
+      <tr><td>5</td><td>Prompt IP license — Apache-2.0 or separate?</td><td>Legal</td></tr>
+      <tr><td>6</td><td>On-call ownership — eval regression + lineage gate</td><td>Phase-1 exit · SRE</td></tr>
+      <tr><td>7</td><td>Retention — OTel traces · Marquez events · embeddings</td><td>Q1 · SRE + Legal</td></tr>
+      <tr><td>8</td><td><code>ingest-gdocs</code> in airgap — drop or airgap-aware?</td><td>Q4</td></tr>
+      <tr><td>9</td><td>Storage quota UX on WASM bundle refresh</td><td>Phase W.2</td></tr>
+      <tr><td>10</td><td>Model-pin rotation cadence (WASM)</td><td>Phase W.3</td></tr>
+      <tr><td>11</td><td>Cosign key rotation for long-lived airgap installs</td><td>Next ADR</td></tr>
+      <tr><td>12</td><td>Airgap release model-eligibility sign-off</td><td>Release-PR level · Security + PM</td></tr>
+    </table>
+  </div>
+  <div class="footer"><span>§B</span><span class="num">17 / 18</span></div>
+</section>
+
+<!-- 18. Start here -->
+<section class="slide-cover" data-label="Start here">
+  <div class="eyebrow">Start here Monday</div>
+  <h1>pixi run doctor.</h1>
+  <div class="sub">
+    Read <code style="background:rgba(255,255,255,0.08); color:#F4EFE7">Sentinel-Build-Spec-vlatest.md</code> top-to-bottom. Archive is at <code style="background:rgba(255,255,255,0.08); color:#F4EFE7">archive/2026-04-19/</code>.<br><br>
+    Phase 1 is 1 staff engineer with Claude Code, or a 2-person squad. Exit in a quarter.
+  </div>
+  <hr class="rule" style="margin-top: 100px;">
+  <div class="footer"><span>Sentinel · v2026-04-19-2</span><span>18 / 18</span></div>
+</section>
+
+</deck-stage>
+</body>
+</html>

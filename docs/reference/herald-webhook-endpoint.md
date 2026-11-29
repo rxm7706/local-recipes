@@ -1,13 +1,19 @@
 ---
 sources:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
+  - scripts/deck_currency.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/webhook_host.py
-verified: 2026-11-18
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/station_api.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/db.py
+  - src/platform/config/station_api.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/local_ship.py
+verified: 2026-11-28
 ---
 
 # Herald webhook endpoint
 
-This page lists the routes, authentication, payload rules and responses of Herald's webhook: the machine-triggered path onto the same storage `herald progress --update` and `herald success create` write (Stories 13.4, 13.6 and 19.1).
+This page lists the routes, authentication, payload rules and responses of Herald's webhook: the machine-triggered path onto the same storage `herald progress --update` and `herald success create` write.
 
 :::note
 There is no publicly reachable URL, by the operator's ruling. The persistent path is local: the platform host on `127.0.0.1:8001` forwards these two routes to steward's mcp-host sidecar, which serves the `webhook_host` application against `<primary checkout>/.herald/herald.db`. To run it and deliver a real landing with `herald-ship-local`, follow [Run Herald's live backend locally](../how-to/run-herald-live-backend-locally.md).
@@ -15,9 +21,7 @@ There is no publicly reachable URL, by the operator's ruling. The persistent pat
 
 ## Overview
 
-`src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py` is an HMAC-verified ASGI3 callable (`webhook.create_app(repo_root, secret)`), unit-tested in isolation. `webhook_host.py` beside it mounts it behind `daphne` as a stable `application` object (`daphne pyforge.herald.webhook_host:application`).
-
-Story 13.6's CI demo once started that host for one job at a time; Story 36.1 archived it as `archive/.github/workflows/herald-live-demo.yml`.
+`src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py` is an HMAC-verified ASGI3 callable (`webhook.create_app(repo_root, secret)`), unit-tested in isolation. `webhook_host.py` beside it mounts it behind `daphne` as a stable `application` object (`daphne pyforge.herald.webhook_host:application`), built on first access from `HERALD_REPO_ROOT` and `HERALD_WEBHOOK_SECRET`, with a 120-second timeout per request and a dedicated pool of four worker threads.
 
 ## Routes
 
@@ -26,7 +30,7 @@ Story 13.6's CI demo once started that host for one job at a time; Story 36.1 ar
 | `POST /stations/herald/api/v1/webhooks/on-ship` | The same `progress.upsert` that `herald progress <station> --update` calls | Replaces the day's record (next section). |
 | `POST /stations/herald/api/v1/webhooks/on-pr-close` | The same `claims.create` that `herald success create` calls | Only when the payload's own `merged` and `gates_passed` are both `true`; any other combination is a 202 no-op, never an error. |
 
-The literals are the full station-API paths the platform host dispatches to herald v1 on (`src/platform/config/station_api.py`). Per the ASGI spec `path` includes `root_path`, so a further mount prefix still requires `root_path` stripping inside `webhook.py`.
+The literals are the full station-API paths the platform host dispatches to herald v1 on (`src/platform/config/station_api.py`). Per the ASGI spec `path` includes `root_path`; `webhook.py` strips `root_path` on segment boundaries before matching, so a host that mounts the app under a further prefix still reaches both routes.
 
 ## `on-ship` replaces the day's record
 
@@ -78,6 +82,6 @@ Sizing a caller's step timeout off that 3s alone is not safe: each attempt can a
 
 A redelivery of an already-recorded `on-pr-close` event returns the claim already stored rather than creating a second one. **Supply a per-event `event_id`** in the payload so two different PRs shipping the same project on the same day are told apart, and so a redelivery that arrives after midnight UTC still dedupes.
 
-Make it **globally** unique, not merely unique to one repo: a bare PR number collides across repositories, and because the `event_id` branch deliberately ignores the date, such a collision is permanent rather than same-day. `${{ github.repository }}#${{ github.event.number }}` or the delivery GUID both work.
+Make it **globally** unique, not merely unique to one repo: a bare PR number collides across repositories, and because the `event_id` branch deliberately ignores the date, such a collision is permanent rather than same-day. `${{ github.repository }}#${{ github.event.number }}` or the delivery GUID both work. `herald-ship-local` sends `<owner>/<repo>@<merge sha>`.
 
 Without an `event_id` the handler falls back to the payload's `evidence` list plus the date, which discriminates less well. A *blank* one would discriminate not at all, which is why it is rejected rather than accepted.

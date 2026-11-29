@@ -20,15 +20,9 @@
 # binary, so station code paths that subprocess-wrap them (marshal's git
 # worktree orchestration, steward's `provision`/`deploy build`) cannot run
 # in-container yet; `herald deck` is likewise host-only because
-# `.dockerignore` strips `presentations/` -- and note that half of it is
-# host-only QUIETLY: `herald deck seed` raises a HeraldError, but `herald
-# deck status` returns `[]` at rc 0, because `_known_slugs()` guards its
-# scan with `if presentations_dir.is_dir()`. In-container that inverts the
-# guarantee its own docstring states ("reported as unlinked rather than
-# silently omitted"). Do not read `[]` from this image as "the Guild has no
-# decks"; the host had 14 at the time of writing. Fixing herald's own code
-# is out of this story's scope (station code is consumed as-is) and is
-# logged to deferred-work.md. That is a consequence of this
+# `.dockerignore` strips `presentations/`: `herald deck sync-all` answers
+# "no decks found under presentations/" at rc 0 in-container. Do not read
+# that as "the Guild has no decks". That is a consequence of this
 # story's Always constraint -- compose the eight existing pyforge-* features
 # verbatim, no new dependency curation -- and is logged to deferred-work.md,
 # not an oversight. What IS contracted here: the build succeeds, all eight

@@ -1,4 +1,4 @@
-// Extracts the 43 slides from the Claude Design handoff prototype into
+// Extracts the slides from the deck prototype (project/<Name>.dc.html) into
 // per-slide HTML fragments + a manifest the React deck consumes.
 //
 // Why a script: each slide is dense inline-styled HTML. Parsing it out
@@ -11,8 +11,7 @@ import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-// The Claude Design handoff export for this deck — drop it in ./project/ and
-// rename this to match (or rename the export to `PyForge-Warden.dc.html`).
+// The deck prototype, authored and kept in this repository.
 const SRC = join(root, 'project', 'Warden Deck.dc.html');
 const FRAG_DIR = join(root, 'src', 'slides', 'fragments');
 const MANIFEST = join(root, 'src', 'slides', 'manifest.json');

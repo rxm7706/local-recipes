@@ -34,13 +34,13 @@ Marshal is the BMAD-method orchestrator of the PyForge factory: specs in, valida
 ## Why it matters — three outcomes
 
 **Anti-vibe by construction**
-Strict structural inputs only: per-story intent contracts, multi-lens adversarial review, a deterministic verify gate before every merge — a deviating sub-agent is flagged and corrected, never waved through.
+Structural inputs only: per-story intent contracts, multi-lens adversarial review, a deterministic verify against the merged tree before every landing — and a cold-reading challenger for the specs themselves.
 
 **Many lines, one floor**
-Per-loop worktree homes with single-sourced state let concurrent loops run on one machine — proven live by the Warden wave riding beside main-checkout work.
+One isolated worktree home per station, one story per station in flight, stations draining in parallel — `marshal factory drain` walks every backlog with the gates still on.
 
 **Every run stays visible**
-Run journals, sprint feeds and merge-subject conventions feed the public program console — progress is derived from ledgers, never hand-trusted.
+Run journals written before the act, run state published over one hop, sprint ledgers promoted on landing — progress is derived from facts, never hand-trusted.
 
 ---
 
@@ -48,10 +48,10 @@ Run journals, sprint feeds and merge-subject conventions feed the public program
 
 | Metric | Value |
 | --- | --- |
-| Atlas migration, shipped unattended-with-gates | **32/32 stories** |
-| Warden compliance gate through the same line | **26/31 stories** |
-| Review findings patched pre-merge this wave | **19 (incl. 1 high, 4 medium)** |
-| Escalations guessed instead of paused | **0** |
+| Marshal's own stories, built by the line it runs | <span data-fact="marshal_stories_done_total">565/568</span> |
+| Capabilities shipped on the Marshal Spec | <span data-fact="caps_shipped">300</span> |
+| Stories done fleet-wide, every Guild station | <span data-fact="fleet_stories_done_total">2017/2047</span> |
+| Epics done fleet-wide | <span data-fact="fleet_epics_done_total">582/600</span> |
 
 ---
 
@@ -63,7 +63,7 @@ A story enters as an approved spec and leaves as merged, verified code — or it
 
 **The hand that builds must not be the gate that judges it.**
 
-Marshal · bmad-loop + bmad-dev-auto · PyForge Guild
+Marshal · bmad-loop + `bmad-build-auto` · PyForge Guild
 
 <!-- herald-ledger-band -->
 
@@ -71,4 +71,4 @@ Marshal · bmad-loop + bmad-dev-auto · PyForge Guild
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

@@ -2,7 +2,7 @@
 
 Complete workflow pipeline for Herald Pitch Expansion from Design authoring to multi-format export and delivery.
 
-> **Standing:** a record of 2026-08-02, the seven-stage workflow planned for the pitch expansion; not re-checked line by line. The live deck workflow is `docs/how-to/presentation-deck.md` with the deck verbs `contract.md` lists, its run commands use `-e pyforge-guild`, and Stages 4b and 6 (narration and the manticore render) retired with spec-pyforge-herald:CAP-6 on 2026-11-10 (Story 50.2, 2026-11-12).
+> **Standing:** a record of 2026-08-02, the seven-stage workflow planned for the pitch expansion; not re-checked line by line. The live deck workflow is `docs/how-to/presentation-deck.md` with the deck verbs `contract.md` lists, its run commands use `-e pyforge-guild`, and Stages 4b and 6 (narration and the manticore render) retired with spec-pyforge-herald:CAP-6 on 2026-11-10 (Story 50.2, 2026-11-12). The Claude Design legs of Stages 1–3 (seeding, authoring in Design, the etagged pull) retired with spec-pyforge-herald:CAP-4 on 2026-11-28: deck sources are authored in the repository (CAP-1), and the refresh run (CAP-66) replaces the pull.
 
 ---
 

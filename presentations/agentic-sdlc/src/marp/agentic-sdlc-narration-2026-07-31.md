@@ -18,9 +18,9 @@ Act I opener: the problem framing.
 
 Frame the problem. Most AI coding tools generate for you and leave you to sort out the mess. That works for a snippet and falls apart on a real system. The shift is from a tool that types to a collaborator that follows a process.
 
-## Scene 05 — What is AI-SDLC
+## Scene 05 — What is AiDD
 
-Define the term before going further. The AI-SDLC is not a new lifecycle — it's the one you already know: analyze, plan, design, build, test, ship. What changes is who does the work and how state moves between phases. Specialized agents execute each phase, humans keep judgment and approval, and persistent specs — not meetings or chat memory — carry the state from one phase to the next.
+Define the term before going further. AiDD is not a new lifecycle — it's the one you already know: analyze, plan, design, build, test, ship. What changes is who does the work and how state moves between phases. Specialized agents execute each phase, humans keep judgment and approval, and persistent specs — not meetings or chat memory — carry the state from one phase to the next.
 
 ## Scene 06 — Maturity spectrum
 
@@ -84,7 +84,7 @@ One reference slide before we walk the phases: the execution matrix. Each phase 
 
 ## Scene 21 — Skill roster
 
-The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary and Paige cover analysis, John and Sally planning, Winston solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — help, party-mode, customize, project-context generation — plus the quick-dev and dev-auto parallel track work across all phases.
+The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary covers analysis, John and Sally planning, Winston solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — help, party-mode, customize, project-context generation — plus the build and build-auto parallel track work across all phases.
 
 ## Scene 22 — Repo artifacts
 
@@ -104,7 +104,7 @@ Phase 1, Analysis, is optional but it makes everything downstream sharper. Four 
 
 ## Scene 26 — Choosing a tool
 
-Practical guidance: which analysis tool fits your situation. Vague idea, brainstorm. Need market truth, research. Know what you want, brief. Want it stress-tested, PRFAQ. Both brief and PRFAQ feed the PRD — the difference is how much challenge you want.
+Practical guidance: which analysis tool fits your situation. Vague idea, brainstorm. Need market truth, deep recon. Know what you want, brief. Want it stress-tested, PRFAQ. Both brief and PRFAQ feed the PRD — the difference is how much challenge you want.
 
 ## Scene 27 — Phase 2 · Planning
 
@@ -124,7 +124,7 @@ Phase 4, Implementation. Build one story at a time. Each story carries complete,
 
 ## Scene 31 — The dev loop
 
-Zoom into the loop. Create story, implement, review, and on to the next — with correct-course to handle mid-sprint changes and a retrospective at the end of each epic. Human stays in the loop; you choose how tight. This is the heartbeat of implementation.
+Zoom into the loop. Build plans the story and implements it, review approves it, and on to the next — with correct-course to handle mid-sprint changes and a retrospective at the end of each epic. Human stays in the loop; you choose how tight. This is the heartbeat of implementation.
 
 ## Scene 32 — Cover · Testing
 
@@ -140,11 +140,11 @@ Chapter break opening the ecosystem section.
 
 ## Scene 35 — Scale-adaptive
 
-BMad v6 offers three planning tracks, and bmad-help picks one for you. Quick Flow for bug fixes and clear-scope work (1-15 stories) produces just a tech-spec. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Quick flow for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
+Plan to the depth the work needs: three tracks, and bmad-help recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one spec through bmad-build. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
 
 ## Scene 36 — Quick flow
 
-Not everything needs four phases. For small, well-understood work there's a parallel track: quick-dev clarifies, plans, implements, reviews, and presents in one flow; dev-auto runs a single unattended iteration. Use the full method for the enterprise system, quick flow for the bug fix.
+Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-build clarifies, plans, implements, reviews, and presents in one flow; bmad-build-auto runs a single unattended iteration. Use the full method for the enterprise system, bmad-build for the bug fix.
 
 ## Scene 37 — Governance
 

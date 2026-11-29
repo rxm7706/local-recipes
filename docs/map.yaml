@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-27T14:32:58-06:00'
-      tree: 27834f7ba419b576d8b1de423ebce5ccb92b9f1c-dirty
+      derived_at: '2026-11-28T23:43:51-06:00'
+      tree: c7ee2aad39e1c59bd0e1612ed1a71ee4adfe0adb
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -269,8 +269,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-27T14:32:58-06:00'
-      tree: 27834f7ba419b576d8b1de423ebce5ccb92b9f1c-dirty
+      derived_at: '2026-11-28T23:43:51-06:00'
+      tree: c7ee2aad39e1c59bd0e1612ed1a71ee4adfe0adb
   - path: reference/github-workflows.md
     quadrant: reference
     owner: fleet
@@ -279,8 +279,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-11-28T07:33:27-06:00'
-      tree: e5a0849d1417ccd7249d739ce79cc749d14e97a5-dirty
+      derived_at: '2026-11-28T23:43:51-06:00'
+      tree: c7ee2aad39e1c59bd0e1612ed1a71ee4adfe0adb
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -306,6 +306,17 @@ pages:
     quadrant: reference
     owner: fleet
     kind: pointer
+  - path: reference/roadmap.md
+    quadrant: reference
+    owner: herald
+    kind: generated
+    generator: scripts/docs_roadmap.py
+    sources:
+      - _bmad-output/projects
+      - docs/governance
+    stamp:
+      derived_at: '2026-11-28T23:43:51-06:00'
+      tree: c7ee2aad39e1c59bd0e1612ed1a71ee4adfe0adb
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -314,8 +325,8 @@ pages:
     sources:
       - .claude/skills
     stamp:
-      derived_at: '2026-11-28T10:44:06-06:00'
-      tree: c41c199d2b3886bf05e2a1ad7b556dc6d74585d2-dirty
+      derived_at: '2026-11-28T23:43:51-06:00'
+      tree: c7ee2aad39e1c59bd0e1612ed1a71ee4adfe0adb
   - path: reference/station-cheat-sheet.md
     quadrant: reference
     owner: fleet
@@ -325,8 +336,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-11-28T07:54:31-06:00'
-      tree: 69cd1c59b726aa7b6856842c98e788e39e8c5f8f-dirty
+      derived_at: '2026-11-28T23:43:51-06:00'
+      tree: c7ee2aad39e1c59bd0e1612ed1a71ee4adfe0adb
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet

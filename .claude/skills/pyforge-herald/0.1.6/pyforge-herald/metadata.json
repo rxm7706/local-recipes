@@ -1,0 +1,89 @@
+{
+  "name": "pyforge-herald",
+  "version": "0.1.6",
+  "skill_type": "single",
+  "scope_type": "specific-modules",
+  "source_authority": "internal",
+  "source_repo": "src/shared/packages/pyforge-herald",
+  "source_root": "src/shared/packages/pyforge-herald",
+  "source_commit": "7f7282a814e6f75ec54e9f94c8b402dfc36100f8",
+  "source_ref": "local",
+  "confidence_tier": "Forge",
+  "spec_version": "1.3",
+  "generation_date": "2026-11-29T00:07:50Z",
+  "description": "Derives, checks, publishes and exports the decks tracked under presentations/ via the herald CLI. Use when running herald deck sync-all, qa or publish. Do not import pyforge.herald internals.",
+  "language": "python",
+  "exports": [
+    "dispatch",
+    "main",
+    "DeckExporter",
+    "PixiDeckExporter",
+    "PptxTemplateExporter",
+    "select_exporter",
+    "skipped_targets",
+    "ClaimNotFoundError",
+    "ClaimStateError",
+    "DeckPublishError",
+    "DeckUsageError",
+    "EvidenceLinkError",
+    "HeraldError",
+    "InvalidContentPlanError",
+    "InvalidDateRangeError",
+    "OperatorAuthorizationError",
+    "PptxTemplateError",
+    "exit_code_for",
+    "DeckDeriver",
+    "DeriveResult",
+    "DeckSyncReport",
+    "FactsRefresher",
+    "PixiDeckDeriver",
+    "PixiFactsRefresher",
+    "SyncAllReport",
+    "deck_slugs",
+    "sync_all"
+  ],
+  "tool_versions": {
+    "ast_grep": "0.45.3",
+    "qmd": "unknown",
+    "skf": "3.0.0"
+  },
+  "confidence_distribution": {
+    "t1": 27,
+    "t1_low": 0,
+    "t2": 0,
+    "t3": 0
+  },
+  "stats": {
+    "exports_documented": 27,
+    "exports_public_api": 27,
+    "exports_internal": 0,
+    "exports_total": 27,
+    "public_api_coverage": 1.0,
+    "total_coverage": 1.0,
+    "scripts_count": 0,
+    "assets_count": 0
+  },
+  "scripts": [],
+  "assets": [],
+  "doc_sources": [
+    {
+      "url": "src/shared/packages/pyforge-herald/README.md",
+      "detected_via": "readme_always",
+      "recorded_at": "2026-08-25T00:00:00Z"
+    },
+    {
+      "url": "_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md",
+      "detected_via": "skill_brief_doc_urls",
+      "recorded_at": "2026-11-12T00:00:00Z"
+    }
+  ],
+  "generated_by": "create-skill",
+  "dependencies": [
+    "httpx2",
+    "pyforge-core",
+    "playwright",
+    "pillow",
+    "python-pptx"
+  ],
+  "compatibility": "N/A -- internal station CLI, not a published library"
+}

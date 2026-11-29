@@ -264,15 +264,6 @@ def test_home_unchanged_when_flag_off(
         "django_herald_portal.views.evaluate_boolean",
         lambda _key, default=False: False,
     )
-    monkeypatch.setattr(
-        "django_herald_portal.views.PortalClient.invoke",
-        lambda self, **kwargs: {
-            "slug": "pyforge-herald",
-            "linked": True,
-            "sync": "ok",
-            "stale_mirror": False,
-        },
-    )
     response = herald_views.chrome_home(_herald_request("/stations/herald/"))
     body = response.content.decode()
     assert "herald-pitch-deck-list" not in body

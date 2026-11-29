@@ -1,43 +1,43 @@
 # Narration script — PyForge Scribe
 
-> Extracted from `PyForge Scribe.dc.html` speaker notes (regenerable — do not hand-edit; edit the deck's `data-speaker-notes` in Design and re-extract). 10 scenes.
+> Narration for `PyForge Scribe.dc.html`: each scene is that slide's `data-speaker-notes`, which `npm run extract` also carries into the React deck. Edit the notes in the prototype and this file together.
 
 ## Scene 01 — Cover
 
-One line: Scribe is the inward voice of the PyForge factory — where Herald tells the world, Scribe tells the team. It owns what the team knows: every decision captured, curated, compiled into a knowledge graph, and answerable from memory. Adopted 2026-07-23 when the ownership audit found the knowledge station unowned.
+One line: Scribe is the inward voice of the PyForge factory — where Herald tells the world, Scribe tells the team. It owns what the team knows: every decision captured into checked-in team memory, compiled nightly into a knowledge graph, and answerable from memory with a citation. Behind the persona stands an installable CLI, pyforge scribe.
 
 ## Scene 02 — Act I — The Chronicler
 
-Act I: who Scribe is. The eighth chair existed before anyone sat in it — the knowledge station was unowned until the 2026-07-23 audit.
+Act I: who Scribe is. Herald speaks outward, to the world; Scribe speaks inward — to the team, and to every agent session that joins it.
 
 ## Scene 03 — Knowledge is lossy
 
-The disease, diagnosed by the Sentinel ancestor in April 2026: an engineer touches six tools in the first hour; the knowledge the team runs on is scattered across them, a dozen threads, and whoever was on call. Every handoff drops context. AI without the graph hallucinates — hallucination is a context problem, not a model problem.
+The disease, as the ancestor Sentinel named it: an engineer touches a handful of tools in the first hour; the knowledge the team runs on is scattered across them, a dozen threads, and whoever was on call. Every handoff drops context. An agent without the record makes it up — hallucination is a context problem, not a model problem.
 
 ## Scene 04 — The compile loop
 
-The cure, in Karpathy's words: index sources into raw, then use an LLM to incrementally compile a wiki — markdown files with summaries, backlinks, concepts, articles. Scribe industrializes that personal loop for a team: capture, curate, compile, answer.
+The cure is a loop, run for a whole team: capture each decision where it happens, curate so the record stays true, compile every named surface into one graph each night — no LLM, no network, no hand edits — and answer from it with a citation, or say plainly there is none.
 
 ## Scene 05 — Act II — The practice
 
-Act II: what the Scribe does, and the CLI it will grow.
+Act II: what Scribe does, and the CLI that does it.
 
 ## Scene 06 — What Scribe owns
 
-The two dreams in Scribe's care: team-memory — the shared .claude/memory layer so what the team knows, every agent knows — and Sentinel's unbuilt core, the knowledge graph compiled nightly from real tools. Plus the curation surfaces: the Dreams index, ADRs, wikis, catalogs. The CLI cadence shows the shape.
+What Scribe owns: team memory — checked-in records filed under topic hubs, with an index of hubs every session imports; the knowledge graph Sentinel imagined, compiled nightly through a storage port; and the surfaces every session reads — one AGENTS.md for every harness and a derived picture of the BMAD estate. The CLI shows the shape: capture, compile, recall.
 
-## Scene 07 — Act III — Already beating
+## Scene 07 — Act III — In the loop
 
-Act III: the Scribe habit already exists in the factory — it just didn't have a name.
+Act III: where Scribe runs — at every session start, every night, and behind every caller.
 
-## Scene 08 — Scribe-shaped machinery
+## Scene 08 — Where Scribe runs
 
-Three working proofs: the append-only memlog discipline where derived artifacts re-render from the log; the personal auto-memory pipeline with thirty-plus curated entries — the single-operator prototype of team memory; and the Dream realization logs — decisions recorded where the aspiration lives. Plus the atlas Wave-H wiki crews as compile-loop machinery.
+Where Scribe runs. Every session: root CLAUDE.md imports the hub index, and AGENTS.md points every other harness at it. Every night: the checked-in trigger compiles the graph on the machine that holds the surfaces, and a freshness check says whether it fired. Every caller: Marshal by grammar, the portal and the MCP face each run one recall and get one cited answer.
 
 ## Scene 09 — Memory that stays true
 
-The differentiator: curation. A memory that only accumulates becomes a landfill that misleads. Scribe supersedes, dedups, and links — and a wrong memory gets corrected at the source, the way the atlas sprint-status grep artifacts were.
+The differentiator: curation. A memory that only accumulates becomes a landfill that misleads. Scribe never deletes: the compile ends a superseded record's validity and keeps it queryable — the capture flag that declares one is next. It withholds a node whose source moved since the compile, and never answers without a citation — a wrong memory gets corrected at the source, on the record.
 
 ## Scene 10 — What the team knows, every agent knows
 
-Close on the promise: what the team knows, every agent knows. The graph is the product; the Scribe keeps it.
+Close on the promise: what the team knows, every agent knows. The record is the truth; the graph is derived from it; Scribe keeps both.

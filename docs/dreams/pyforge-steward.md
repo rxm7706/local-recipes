@@ -8897,3 +8897,15 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   `PAUSE_PLATFORM_CONTAINER_BUILDS` still stops the promotion's builds; the images, their IDs and the record do not
   change; with `PLATFORM_CI_PUSH_REGISTRY` on (off today), the images are pushed before the smokes end, but nothing
   deploys them without the gated record. No flag (chore). Owner `spec-pyforge-steward`.
+- **2026-11-28 (the Design tier leaves the estate, and decks travel as tracked sources) — Ruled:** herald's Dream
+  entry of the same date retires herald's Claude Design bridge, because standalone Claude Design closes on 2026-12-14
+  (operator rulings of 2026-11-28: the repository is the source, "Repo-first"; "Everything in one PR"). Steward's
+  `deck-drift` duty (CAP-135) fingerprints the files herald pulls from Design through `.herald/bridge-state.json`,
+  which no pull will write again, and `estate reconcile` runs it; the platform's herald portal calls `herald deck
+  status`, which retires; and the cutover Spec's answer on how decks travel to B names the Design prototype. **For
+  steward:** this entry binds `spec-pyforge-steward` (CAP-135 amended: the vocabulary clauses stay, the Design-tier
+  drift clause and the duty it ships go, with the duty count and the `estate reconcile` step),
+  `spec-python-foundry-cutover` (the deck-carriage answer: B regenerates decks from the tracked sources in
+  `presentations/`) and the platform portal's deck view; it decomposes as Epic 152. **Constraints:** one PR with
+  herald's Epic 67; the duty-count assertions move with the duty; no `pixi add` or `pixi update`. Owner
+  `spec-pyforge-steward`.

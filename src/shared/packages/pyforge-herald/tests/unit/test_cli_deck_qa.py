@@ -1,7 +1,5 @@
 """``herald deck qa <slug>`` CLI wiring (Story 14.1): argument parsing and
-composing ``deck_qa.run`` through ``dispatch`` (AD-6) -- entirely local, no
-``McpTransport``/``bridge.run`` involved (mirrors ``test_cli_status.py``'s
-own shape).
+composing ``deck_qa.run`` through ``dispatch`` (AD-6) -- entirely local.
 """
 
 from __future__ import annotations
@@ -51,17 +49,11 @@ def test_deck_qa_defaults_repo_root_to_cwd(monkeypatch, tmp_path: Path, capsys):
     assert seen["repo_root"] == tmp_path
 
 
-def test_deck_qa_never_constructs_an_mcp_transport(monkeypatch, tmp_path: Path):
-    """Regression against the spec's boundary: ``deck qa`` must never talk
-    to Claude Design. Patches ``McpTransport`` to explode on construction --
-    a passing test proves ``_run_deck_qa`` never instantiates it."""
+def test_herald_has_no_design_transport_left_to_construct():
+    """spec-pyforge-herald CAP-4/CAP-25 retired 2026-11-28: ``deck qa`` (and
+    every other verb) runs locally, and there is no Claude Design transport
+    in the package for any of them to reach."""
+    import importlib.util
 
-    class _ExplodingTransport:
-        def __init__(self, *args, **kwargs):
-            raise AssertionError("herald deck qa must never construct McpTransport")
-
-    monkeypatch.setattr(cli, "McpTransport", _ExplodingTransport)
-
-    exit_code = cli.main(["deck", "qa", "pyforge-warden", "--repo-root", str(tmp_path)])
-
-    assert exit_code == 0
+    assert not hasattr(cli, "McpTransport")
+    assert importlib.util.find_spec("pyforge.herald.transport") is None

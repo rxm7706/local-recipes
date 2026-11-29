@@ -29,14 +29,14 @@ principles = [
 ]
 
 [[agent.menu]]
-code = "STATUS"
-description = "Deck status via canopy:FR-13 grammar"
-prompt = "Complete the station task by running `pyforge herald deck status <slug>` only. Do not read or write files. Do not call HTTP except POST /stations/herald/mcp."
+code = "SYNC"
+description = "Deck refresh run via canopy:FR-13 grammar"
+prompt = "Complete the station task by running `pyforge herald deck sync-all --slug <slug>` (add `--dry-run` to preview) only. Do not write presentations/ yourself. Do not call HTTP except POST /stations/herald/mcp."
 
 [[agent.menu]]
-code = "SEED"
-description = "Deck seed via canopy:FR-13 grammar"
-prompt = "Complete the station task by running `pyforge herald deck seed <slug>` only. Do not write presentations/ yourself. Do not call HTTP except POST /stations/herald/mcp."
+code = "QA"
+description = "Deck visual QA via canopy:FR-13 grammar"
+prompt = "Complete the station task by running `pyforge herald deck qa <slug>` only. Do not read or write files. Do not call HTTP except POST /stations/herald/mcp."
 
 [[agent.menu]]
 code = "MCP"

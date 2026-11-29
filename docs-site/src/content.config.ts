@@ -3,6 +3,7 @@ import { i18nLoader } from '@astrojs/starlight/loaders';
 import { docsSchema, i18nSchema } from '@astrojs/starlight/schema';
 
 import { dossierLoader } from './loaders/dossier-loader';
+import { roadmapLoader } from './loaders/roadmap-loader';
 import { shelfDocsLoader } from './loaders/shelf-docs-loader';
 
 const EPIC_BLOCK_TYPES = new Set([
@@ -95,4 +96,6 @@ export const collections = {
     loader: dossierLoader(),
     schema: dossierSchema,
   }),
+  // Story 67.8 (CAP-65): the roadmap's data, `scripts/docs_roadmap.py --emit`, shaped by `src/lib/status.ts`.
+  roadmap: defineCollection({ loader: roadmapLoader() }),
 };

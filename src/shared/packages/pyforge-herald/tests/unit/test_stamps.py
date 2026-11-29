@@ -1,243 +1,283 @@
-"""``stamps.py``'s write/read round-trip over a derived artifact's
-``<artifact-path>.stamp.json`` sidecar (Story 23.3).
+"""``stamps.py``: a derived artifact's ``<artifact-path>.stamp.json`` names the hash of
+each input and the tool versions that derived it -- never a commit, an etag or a time
+(spec-pyforge-herald CAP-33 as amended 2026-11-28; herald Story 67.5).
 
-Every case runs against a real, throwaway git repo under ``tmp_path``
-(mirrors ``test_deck_pipeline.py``'s own ``_init_git_repo`` helper) --
-``stamps.py`` shells real ``git`` commands to determine the tree ref, so a
-synthetic non-git ``tmp_path`` is exactly the "not a git repository"
-failure mode one of these tests pins deliberately.
+``test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag`` and
+``test_a_stamp_does_not_change_on_unchanged_inputs`` are CAP-33's success clause: they
+fail by name when a stamp names a commit or an etag in place of an input hash, or
+changes on unchanged inputs. Cases that derive from an uncommitted input run against a
+real, throwaway git repo under ``tmp_path``: the stamp records no working-tree state.
 """
 
 from __future__ import annotations
 
+import hashlib
+import json
 import subprocess
 from pathlib import Path
 
 import pytest
 
-from pyforge.herald import deck_pipeline, stamps, state
 from pyforge.herald.errors import HeraldError
-from pyforge.herald.stamps import Stamp, read_stamp, write_stamp
+from pyforge.herald.stamps import Stamp, hash_inputs, is_current, read_stamp, write_stamp
+
+TOOLS = {"pyforge-herald": "0.1.0", "deck_export.py": "0123456789abcdef", "marp-cli": "4.2.3"}
 
 
 def _init_git_repo(root: Path) -> None:
     subprocess.run(["git", "init", "-q"], cwd=root, check=True)
     subprocess.run(["git", "config", "user.email", "test@example.com"], cwd=root, check=True)
     subprocess.run(["git", "config", "user.name", "Test"], cwd=root, check=True)
-    (root / "README.md").write_text("scratch repo\n", encoding="utf-8")
     subprocess.run(["git", "add", "-A"], cwd=root, check=True)
     subprocess.run(["git", "commit", "-q", "-m", "init"], cwd=root, check=True)
 
 
-def _head_sha(root: Path) -> str:
-    return subprocess.run(
-        ["git", "rev-parse", "HEAD"], cwd=root, check=True, capture_output=True, text=True
-    ).stdout.strip()
-
-
-def test_write_stamp_then_read_stamp_round_trips(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    artifact = tmp_path / "out.pptx"
+def _deck(root: Path) -> tuple[Path, Path]:
+    source = root / "presentations" / "pyforge-demo" / "src" / "marp" / "pyforge-demo-deck-2026-01-01.md"
+    source.parent.mkdir(parents=True)
+    source.write_text("# Demo\n", encoding="utf-8")
+    artifact = root / "presentations" / "pyforge-demo" / "src" / "pptx" / "pyforge-demo-deck-2026-01-01.pptx"
+    artifact.parent.mkdir(parents=True)
     artifact.write_bytes(b"binary")
+    return source, artifact
 
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
+
+def _sidecar(artifact: Path) -> Path:
+    return artifact.with_name(artifact.name + ".stamp.json")
+
+
+def test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
+
+    raw = json.loads(_sidecar(artifact).read_text(encoding="utf-8"))
+    assert set(raw) == {"inputs", "tools"}
+    assert raw["inputs"] == {
+        "presentations/pyforge-demo/src/marp/pyforge-demo-deck-2026-01-01.md": hashlib.sha256(b"# Demo\n").hexdigest()
+    }
+    assert raw["tools"] == TOOLS
+    assert not {"tree", "etag", "derived_at"} & set(raw)
     stamp = read_stamp(artifact)
-
     assert isinstance(stamp, Stamp)
-    assert stamp.tree == _head_sha(tmp_path)
-    assert stamp.etag is None
-    assert stamp.derived_at  # non-empty ISO-8601 timestamp
+    assert not stamp.legacy
+    assert dict(stamp.inputs) == raw["inputs"]
+    assert dict(stamp.tools) == TOOLS
 
 
-def test_stamp_path_appends_stamp_json_to_the_full_filename(tmp_path: Path):
-    """``<artifact-path>.stamp.json`` -- appended to the whole filename, not
-    a suffix swap (``foo.pptx`` -> ``foo.pptx.stamp.json``, never
-    ``foo.stamp.json``)."""
+def test_a_stamp_does_not_change_on_unchanged_inputs(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    sidecar = _sidecar(artifact)
+    before = (sidecar.read_bytes(), sidecar.stat().st_mtime_ns)
+
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is False
+
+    assert (sidecar.read_bytes(), sidecar.stat().st_mtime_ns) == before
+
+
+def test_a_moved_input_or_tool_rewrites_the_stamp(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    source.write_text("# Demo, edited\n", encoding="utf-8")
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
+    assert next(iter(read_stamp(artifact).inputs.values())) == hashlib.sha256(b"# Demo, edited\n").hexdigest()
+    newer = {**TOOLS, "marp-cli": "4.3.0"}
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=newer) is True
+    assert read_stamp(artifact).tools["marp-cli"] == "4.3.0"
+
+
+def test_stamp_path_appends_stamp_json_to_the_full_filename(tmp_path: Path) -> None:
+    """``<artifact-path>.stamp.json`` -- appended to the whole filename, not a suffix swap."""
+    source, artifact = _deck(tmp_path)
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    assert _sidecar(artifact).is_file()
+    assert not artifact.with_suffix(".stamp.json").exists()
+
+
+def test_deriving_from_a_dirty_tree_is_never_refused_and_names_no_working_tree_state(tmp_path: Path) -> None:
+    """A stamp names inputs and tools only: an input left uncommitted at derive time is
+    never refused and never recorded, so nothing in the stamp goes stale on a commit."""
+    source, artifact = _deck(tmp_path)
     _init_git_repo(tmp_path)
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
+    source.write_text("# Demo, uncommitted\n", encoding="utf-8")
 
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
 
-    assert (tmp_path / "out.pptx.stamp.json").is_file()
+    assert set(json.loads(_sidecar(artifact).read_text(encoding="utf-8"))) == {"inputs", "tools"}
+    assert read_stamp(artifact).uncommitted == ()
 
 
-def test_etag_is_none_when_the_deck_was_never_seeded(tmp_path: Path):
+def test_committing_an_uncommitted_input_does_not_rewrite_the_stamp(tmp_path: Path) -> None:
+    """A stamp changes only when an input or a tool version does -- not when an input
+    left uncommitted at derive time is committed."""
+    source, artifact = _deck(tmp_path)
     _init_git_repo(tmp_path)
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
+    source.write_text("# Demo, uncommitted\n", encoding="utf-8")
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    before = _sidecar(artifact).read_bytes()
+    subprocess.run(["git", "commit", "-qam", "commit it"], cwd=tmp_path, check=True)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is False
+    assert _sidecar(artifact).read_bytes() == before
 
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
 
-    assert read_stamp(artifact).etag is None
+def test_an_older_stamp_carrying_uncommitted_reads_is_current_and_the_next_write_drops_it(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    rel = "presentations/pyforge-demo/src/marp/pyforge-demo-deck-2026-01-01.md"
+    old = {"inputs": hash_inputs(tmp_path, (source,)), "tools": TOOLS, "uncommitted": [rel]}
+    _sidecar(artifact).write_text(json.dumps(old), encoding="utf-8")
+
+    assert read_stamp(artifact).uncommitted == (rel,)
+    assert is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
+    assert set(json.loads(_sidecar(artifact).read_text(encoding="utf-8"))) == {"inputs", "tools"}
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is False
 
 
-def test_etag_is_the_deck_s_current_registered_prototype_etag(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    state.write(
-        tmp_path / state.DEFAULT_STATE_PATH,
-        "pyforge-demo",
-        state.DeckState(project_id="p-1", etags={"prototype": "E9"}, last_pull=None),
+def test_a_stamp_write_runs_no_git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Nothing about the working tree is asked: a stamp write runs no subprocess at all."""
+    source, artifact = _deck(tmp_path)
+
+    def _no_subprocess(*_args, **_kwargs):
+        raise AssertionError("a stamp write ran a subprocess")
+
+    monkeypatch.setattr(subprocess, "run", _no_subprocess)
+    monkeypatch.setattr(subprocess, "Popen", _no_subprocess)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
+
+
+def test_is_current_only_while_inputs_and_tools_match(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    assert not is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)  # no stamp yet
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    assert is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)
+    assert not is_current(artifact, repo_root=tmp_path, inputs=(source,), tools={**TOOLS, "marp-cli": "9"})
+    source.write_text("# moved\n", encoding="utf-8")
+    assert not is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)
+
+
+def test_is_current_is_false_for_a_missing_artifact_or_input(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    source.unlink()
+    assert not is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)
+    artifact.unlink()
+    assert not is_current(artifact, repo_root=tmp_path, inputs=(), tools=TOOLS)
+
+
+def test_a_legacy_tree_and_etag_stamp_reads_as_legacy_and_is_never_current(tmp_path: Path) -> None:
+    """The tracked stamps of the retired shape read, record no input, and their
+    artifacts re-derive at the next refresh."""
+    source, artifact = _deck(tmp_path)
+    _sidecar(artifact).write_text(
+        json.dumps({"tree": "a1b2c3", "etag": "E9", "derived_at": "2026-09-15T00:00:00+00:00"}), encoding="utf-8"
     )
+    stamp = read_stamp(artifact)
+    assert stamp is not None and stamp.legacy and dict(stamp.inputs) == {}
+    assert not is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
+    assert not read_stamp(artifact).legacy
+
+
+def test_write_stamp_requires_an_input(tmp_path: Path) -> None:
+    _, artifact = _deck(tmp_path)
+    with pytest.raises(HeraldError, match="at least one input"):
+        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(), tools=TOOLS)
+
+
+def test_an_input_outside_the_repository_raises_herald_error(tmp_path: Path) -> None:
+    root = tmp_path / "repo"
+    root.mkdir()
+    _, artifact = _deck(root)
+    outside = tmp_path / "elsewhere.md"
+    outside.write_text("x", encoding="utf-8")
+    with pytest.raises(HeraldError, match="not inside the repository"):
+        hash_inputs(root, (outside,))
+    with pytest.raises(HeraldError, match="not inside the repository"):
+        write_stamp(artifact, repo_root=root, slug="pyforge-demo", inputs=(outside,), tools=TOOLS)
+
+
+def test_a_missing_input_raises_herald_error_naming_it(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    source.unlink()
+    with pytest.raises(HeraldError, match="pyforge-demo-deck-2026-01-01.md could not be read"):
+        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+
+
+def test_read_stamp_of_a_missing_sidecar_returns_none(tmp_path: Path) -> None:
+    assert read_stamp(tmp_path / "nope.pptx") is None
+
+
+def test_read_stamp_of_non_json_sidecar_raises_herald_error(tmp_path: Path) -> None:
     artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-    assert read_stamp(artifact).etag == "E9"
-
-
-def test_tree_has_no_dirty_suffix_when_only_untracked_files_exist(tmp_path: Path):
-    """``git status --porcelain --untracked-files=no`` excludes untracked
-    files -- mirrors ``deck_facts.py::head_info``'s own convention."""
-    _init_git_repo(tmp_path)
-    (tmp_path / "untracked.txt").write_text("u", encoding="utf-8")
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-    assert read_stamp(artifact).tree == _head_sha(tmp_path)
-
-
-def test_tree_gets_a_dirty_suffix_when_a_tracked_file_is_uncommitted(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    (tmp_path / "README.md").write_text("changed\n", encoding="utf-8")
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-    assert read_stamp(artifact).tree == f"{_head_sha(tmp_path)}-dirty"
-
-
-def test_read_stamp_of_a_missing_sidecar_returns_none(tmp_path: Path):
-    assert read_stamp(tmp_path / "never-derived.pptx") is None
-
-
-def test_write_stamp_against_a_non_git_directory_raises_herald_error(tmp_path: Path):
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    with pytest.raises(HeraldError, match="git"):
-        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-    assert not (tmp_path / "out.pptx.stamp.json").exists()
-
-
-def test_write_stamp_propagates_a_corrupt_state_file_as_herald_error(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    state_path = tmp_path / state.DEFAULT_STATE_PATH
-    state_path.parent.mkdir(parents=True, exist_ok=True)
-    state_path.write_text("not json", encoding="utf-8")
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    with pytest.raises(HeraldError):
-        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-
-def test_read_stamp_of_non_json_sidecar_raises_herald_error(tmp_path: Path):
-    artifact = tmp_path / "out.pptx"
-    (tmp_path / "out.pptx.stamp.json").write_text("not json", encoding="utf-8")
-
+    _sidecar(artifact).write_text("not json", encoding="utf-8")
     with pytest.raises(HeraldError, match="not valid JSON"):
         read_stamp(artifact)
 
 
-def test_read_stamp_of_a_non_object_json_sidecar_raises_herald_error(tmp_path: Path):
+def test_read_stamp_of_a_non_object_json_sidecar_raises_herald_error(tmp_path: Path) -> None:
     artifact = tmp_path / "out.pptx"
-    (tmp_path / "out.pptx.stamp.json").write_text("[1, 2, 3]", encoding="utf-8")
-
+    _sidecar(artifact).write_text("[1, 2]", encoding="utf-8")
     with pytest.raises(HeraldError, match="JSON object"):
         read_stamp(artifact)
 
 
-def test_read_stamp_of_a_sidecar_missing_a_field_raises_herald_error(tmp_path: Path):
+def test_read_stamp_of_a_sidecar_missing_a_field_raises_herald_error(tmp_path: Path) -> None:
     artifact = tmp_path / "out.pptx"
-    (tmp_path / "out.pptx.stamp.json").write_text('{"tree": "abc"}', encoding="utf-8")
-
+    _sidecar(artifact).write_text(json.dumps({"inputs": {"a": "b"}}), encoding="utf-8")
     with pytest.raises(HeraldError, match="missing field"):
         read_stamp(artifact)
 
 
-def test_read_stamp_of_a_sidecar_with_an_unknown_field_raises_herald_error(
-    tmp_path: Path,
-):
-    """Mirrors ``state.py``'s own unknown-field discipline: an unrecognized
-    field is corruption to flag, not to silently ignore (a rename of one
-    of the three known fields without updating ``read_stamp`` would
-    otherwise pass every value straight through as "unknown", never
-    surfacing as a bug)."""
+@pytest.mark.parametrize("extra", ["tree", "etag", "derived_at", "typo"])
+def test_read_stamp_of_a_new_stamp_with_an_unknown_field_raises_herald_error(tmp_path: Path, extra: str) -> None:
+    """A stamp that records inputs and also a commit, an etag or a time is not the
+    present shape: refused by name, never silently read."""
     artifact = tmp_path / "out.pptx"
-    (tmp_path / "out.pptx.stamp.json").write_text(
-        '{"tree": "abc", "etag": null, "derived_at": "2026-01-01T00:00:00+00:00", "extra": "surprise"}',
-        encoding="utf-8",
-    )
-
+    _sidecar(artifact).write_text(json.dumps({"inputs": {"a": "b"}, "tools": {}, extra: "x"}), encoding="utf-8")
     with pytest.raises(HeraldError, match="unknown field"):
         read_stamp(artifact)
 
 
-def test_write_stamp_wraps_a_failed_replace_as_herald_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    _init_git_repo(tmp_path)
+def test_read_stamp_of_a_wrongly_typed_field_raises_herald_error(tmp_path: Path) -> None:
     artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
+    _sidecar(artifact).write_text(json.dumps({"inputs": {"a": 1}, "tools": {}}), encoding="utf-8")
+    with pytest.raises(HeraldError, match="'inputs' must map strings to strings"):
+        read_stamp(artifact)
+    _sidecar(artifact).write_text(json.dumps({"inputs": {}, "tools": {}, "uncommitted": "a"}), encoding="utf-8")
+    with pytest.raises(HeraldError, match="'uncommitted' must be a list"):
+        read_stamp(artifact)
 
-    def _refuse(src, dst):
+
+def test_write_stamp_wraps_a_failed_replace_as_herald_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    source, artifact = _deck(tmp_path)
+
+    def _boom(*_args, **_kwargs):
         raise OSError("disk full")
 
-    monkeypatch.setattr("pyforge.core.atomic_write.os.replace", _refuse)
-    with pytest.raises(HeraldError, match="disk full"):
-        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
+    monkeypatch.setattr("pyforge.herald.stamps.atomic_write_text", _boom)
+    with pytest.raises(HeraldError, match="could not write stamp"):
+        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
 
 
-def test_read_stamp_wraps_an_unreadable_sidecar_as_herald_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+def test_read_stamp_wraps_an_unreadable_sidecar_as_herald_error(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     artifact = tmp_path / "out.pptx"
-    (tmp_path / "out.pptx.stamp.json").write_text("{}", encoding="utf-8")
+    _sidecar(artifact).write_text("{}", encoding="utf-8")
+    real = Path.read_text
 
-    def _refuse(self, *args, **kwargs):
-        raise OSError("permission denied")
+    def _unreadable(self: Path, *args, **kwargs):
+        if self.name.endswith(".stamp.json"):
+            raise PermissionError("denied")
+        return real(self, *args, **kwargs)
 
-    monkeypatch.setattr(Path, "read_text", _refuse)
+    monkeypatch.setattr(Path, "read_text", _unreadable)
     with pytest.raises(HeraldError, match="could not be read"):
         read_stamp(artifact)
 
 
-def test_write_stamp_writes_atomically_leaving_no_temp_file(tmp_path: Path):
-    _init_git_repo(tmp_path)
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
-
-    leftovers = [
-        p.name for p in tmp_path.iterdir() if p.name not in {"README.md", "out.pptx", "out.pptx.stamp.json", ".git"}
-    ]
-    assert leftovers == []
-
-
-def test_prototype_artifact_key_mirrors_deck_pipelines_constant():
-    """``stamps._PROTOTYPE_ARTIFACT_KEY`` is a second, independently
-    hardcoded copy of ``deck_pipeline.PROTOTYPE_ARTIFACT_KEY`` (duplicated
-    rather than imported, to avoid a cycle -- see the module docstring). A
-    future rename of one without the other would make ``_current_etag``
-    silently look up the wrong key and every future stamp would record
-    ``etag: null`` with no failing test to catch it."""
-    assert stamps._PROTOTYPE_ARTIFACT_KEY == deck_pipeline.PROTOTYPE_ARTIFACT_KEY
-
-
-def test_write_stamp_wraps_a_hung_git_call_as_herald_error(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    """``_git`` must not block forever on lock contention or a
-    network-mounted ``.git`` -- mirrors the bounded-subprocess pattern
-    ``deck_pipeline._PixiPartialDeckExporter`` already applies to its own
-    subprocess call."""
-    _init_git_repo(tmp_path)
-    artifact = tmp_path / "out.pptx"
-    artifact.write_bytes(b"binary")
-
-    def _hang(cmd, **kwargs):
-        raise subprocess.TimeoutExpired(cmd=cmd, timeout=kwargs.get("timeout"))
-
-    monkeypatch.setattr(subprocess, "run", _hang)
-    with pytest.raises(HeraldError, match="exceeded"):
-        write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo")
+def test_write_stamp_writes_atomically_leaving_no_temp_file(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    assert sorted(p.name for p in artifact.parent.iterdir()) == sorted([artifact.name, _sidecar(artifact).name])

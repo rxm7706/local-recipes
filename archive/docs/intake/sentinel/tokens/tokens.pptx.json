@@ -1,0 +1,28 @@
+{
+  "_meta": {
+    "name": "Sentinel Default — PPT shape",
+    "version": "1.0.0",
+    "note": "Mirrors OOXML <a:clrScheme> and <a:fontScheme>. Produced by scripts/potx-to-tokens.py from a real .potx; this file is a hand-written example that matches the Sentinel default palette.",
+    "source": "hand-written"
+  },
+  "clrScheme": {
+    "name": "Sentinel",
+    "bg1":       "FAFAF7",
+    "tx1":       "0E1116",
+    "bg2":       "FFFFFF",
+    "tx2":       "2A2F3A",
+    "accent1":   "D97757",
+    "accent2":   "3F7D5B",
+    "accent3":   "B14A3C",
+    "accent4":   "C88A2C",
+    "accent5":   "6B7380",
+    "accent6":   "D9DDE3",
+    "hlink":     "D97757",
+    "folHlink":  "B14A3C"
+  },
+  "fontScheme": {
+    "name": "Sentinel",
+    "majorFont": { "latin": "Fraunces" },
+    "minorFont": { "latin": "Inter" }
+  }
+}

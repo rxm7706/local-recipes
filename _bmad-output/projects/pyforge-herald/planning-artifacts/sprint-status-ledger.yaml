@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: herald
-# stories: 308
+# stories: 330
 development_status:
   1-1-package-scaffold-for-pyforge-herald: done
   1-2-transport-port-primary-mcp-client-adapter-the-transport-spike: done
@@ -179,6 +179,26 @@ development_status:
   64-1-herald-s-site-builds-write-pagefind-s-files-whole-under-load: done
   65-1-herald-s-glossary-names-m3-the-design-twin-the-dev-overlay-and-the-token-stream: done
   66-1-herald-s-skill-citations-are-checked-at-their-lines: done
+  67-1-the-design-only-files-herald-keeps-land-in-the-repository: done
+  67-10-the-atlas-deck-states-the-present: done
+  67-11-the-doctor-deck-states-the-present: done
+  67-12-the-genesis-deck-states-the-present: done
+  67-13-the-herald-deck-states-the-present: done
+  67-14-the-marshal-deck-states-the-present: done
+  67-15-the-mason-deck-states-the-present: done
+  67-16-the-scribe-deck-states-the-present: done
+  67-17-the-steward-deck-states-the-present: done
+  67-18-the-unifying-strategy-deck-states-the-present: done
+  67-19-the-warden-deck-states-the-present: done
+  67-2-five-decks-retire-to-archive-presentations: done
+  67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names: done
+  67-3-the-design-bridge-retires-with-every-consumer: done
+  67-4-a-currency-check-judges-each-deck-s-structural-drift-from-a-clean-clone: done
+  67-5-the-refresh-run-re-derives-every-deck-from-hashed-inputs-after-a-hand-merge: done
+  67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker: done
+  67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires: done
+  67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data: done
+  67-9-herald-s-docs-pages-state-the-present: done
   7-1-design-implement-web-layout-header-tabs-sidebar-responsive: done
   7-2-implement-web-tooltips-inline-help: done
   8-1-implement-progress-data-model-database-schema: done
@@ -316,6 +336,8 @@ development_status:
   epic-65-retrospective: optional
   epic-66: done
   epic-66-retrospective: optional
+  epic-67: done
+  epic-67-retrospective: done
   epic-7: done
   epic-7-retrospective: optional
   epic-8: done

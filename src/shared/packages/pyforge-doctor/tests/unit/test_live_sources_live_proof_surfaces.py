@@ -142,3 +142,45 @@ def test_zero_false_positives_against_the_live_tracked_tree() -> None:
                     violations.append(f"{row.station}/{row.surface}: {path!r} does not sit under {expected_prefix!r}")
 
     assert not violations, "\n".join(violations)
+
+
+# --- Story 74.2 (spec-pyforge-doctor CAP-77): a row whose surface is gone fails here, not when a reader notices -----
+
+
+def _tracked(repo_root: Path) -> list[str]:
+    out = subprocess.run(["git", "ls-files"], cwd=repo_root, capture_output=True, text=True, check=True).stdout
+    return [line.strip() for line in out.splitlines() if line.strip()]
+
+
+def _globs_matching_nothing(rows: tuple[lps.CatalogRow, ...], tracked: list[str]) -> list[str]:
+    """One line per (row, glob) whose glob, under the source's own glob semantics, matches no tracked path."""
+    missing = []
+    for row in rows:
+        for glob in row.surface_globs:
+            pattern = lps._glob_to_re(glob)
+            if not any(pattern.match(path) for path in tracked):
+                missing.append(f"{row.station}/{row.surface}: `{glob}` matches no tracked path")
+    return missing
+
+
+def test_74_2_every_catalogue_glob_matches_a_tracked_path() -> None:
+    repo_root = Path(__file__).resolve().parents[6]
+    rows = lps.parse_catalog((repo_root / lps._CATALOG_RELATIVE).read_text(encoding="utf-8"))
+    assert rows, "the real catalog parsed to zero rows"
+    missing = _globs_matching_nothing(rows, _tracked(repo_root))
+    assert not missing, "\n".join(missing)
+
+
+def test_74_2_a_row_whose_surface_is_gone_is_named() -> None:
+    repo_root = Path(__file__).resolve().parents[6]
+    text = (repo_root / lps._CATALOG_RELATIVE).read_text(encoding="utf-8")
+    divider = "|---|---|---|---|---|---|\n"
+    assert divider in text, "the catalog's table divider moved"
+    row = "| herald | A retired bridge | x | y | z | `src/shared/packages/pyforge-herald/no-such-dir/**` |\n"
+    planted = text.replace(divider, divider + row, 1)
+    rows = lps.parse_catalog(planted)
+    assert len(rows) == len(lps.parse_catalog(text)) + 1
+    missing = _globs_matching_nothing(rows, _tracked(repo_root))
+    assert missing == [
+        "herald/A retired bridge: `src/shared/packages/pyforge-herald/no-such-dir/**` matches no tracked path"
+    ]

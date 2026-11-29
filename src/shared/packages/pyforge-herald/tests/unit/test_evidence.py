@@ -3,11 +3,9 @@
 No test in this file ever constructs a real ``httpx2.Client`` -- every call
 injects ``FakeHttpClient`` (a hand-written double implementing this
 module's own ``_HttpClient`` duck-type: one ``head(url)`` method), matching
-this package's no-``unittest.mock``, no-real-network convention
-(``conftest.py``'s ``FakeCaller``/``deny_network`` is the same discipline
-one layer down at the MCP ``ToolCaller`` seam). A test that forgot to
-inject one would hit the autouse ``deny_network`` fixture's socket denial
-instead of a real HTTP call.
+this package's no-``unittest.mock``, no-real-network convention. A test
+that forgot to inject one would hit the autouse ``deny_network`` fixture's
+socket denial instead of a real HTTP call.
 """
 
 from __future__ import annotations

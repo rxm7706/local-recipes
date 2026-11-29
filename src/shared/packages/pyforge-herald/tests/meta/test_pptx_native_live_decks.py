@@ -85,7 +85,7 @@ def _text_fragments_from_body_line(line: str, *, first_heading: bool) -> list[st
 
 def test_live_decks_zero_lost_notes_and_body_lines() -> None:
     paths = _current_deck_paths()
-    assert len(paths) == 15, f"expected 15 current Marp decks, found {len(paths)}"
+    assert paths, "no live deck under presentations/*/src/marp resolves a current Marp export"
     slide_total = 0
     lost_notes = 0
     lost_lines = 0

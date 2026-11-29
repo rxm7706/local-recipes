@@ -1971,7 +1971,7 @@
     },
     {
       "argv": [
-        "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.pixi/envs/pyforge-steward/bin/python3.14",
+        ".pixi/envs/pyforge-steward/bin/python3.14",
         "scripts/pin_policy_check.py",
         "--diff",
         "e4cfee6ee0edd5af4338ceab5d475f1ba5d42d8c",
@@ -2077,7 +2077,7 @@
     },
     {
       "argv": [
-        "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.pixi/envs/pyforge-steward/bin/python3.14",
+        ".pixi/envs/pyforge-steward/bin/python3.14",
         "scripts/pin_policy_check.py",
         "--diff",
         "e4cfee6ee0edd5af4338ceab5d475f1ba5d42d8c",
@@ -2088,7 +2088,7 @@
     },
     {
       "argv": [
-        "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.pixi/envs/pyforge-steward/bin/python3.14",
+        ".pixi/envs/pyforge-steward/bin/python3.14",
         "scripts/pin_policy_check.py",
         "--diff",
         "e4cfee6ee0edd5af4338ceab5d475f1ba5d42d8c",
@@ -2107,7 +2107,7 @@
     },
     {
       "argv": [
-        "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.pixi/envs/pyforge-steward/bin/python3.14",
+        ".pixi/envs/pyforge-steward/bin/python3.14",
         "scripts/pin_policy_check.py",
         "--fan-out",
         "--json"
@@ -2211,17 +2211,17 @@
           "build"
         ],
         "exit": 0,
-        "seconds": 0.017
+        "seconds": 0.471
       },
       {
         "label": "library-catalog-floors",
         "argv": [
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes-wt-platform-ci-shards-2026-11-26/.pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-steward/bin/python3.14",
           "scripts/llms_full_check.py",
           "--fix-floors"
         ],
         "exit": 0,
-        "seconds": 0.283
+        "seconds": 0.304
       },
       {
         "label": "bmad-estate-catalog",
@@ -2240,49 +2240,49 @@
           "--write"
         ],
         "exit": 0,
-        "seconds": 0.762
+        "seconds": 0.881
       },
       {
         "label": "env-matrix",
         "argv": [
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes-wt-platform-ci-shards-2026-11-26/.pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-steward/bin/python3.14",
           "scripts/pixi_env_matrix.py",
           "--update",
           "--dream",
           "docs/dreams/pyforge-unifying-strategy.md"
         ],
         "exit": 0,
-        "seconds": 5.227
+        "seconds": 5.623
       },
       {
         "label": "docs-environments",
         "argv": [
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes-wt-platform-ci-shards-2026-11-26/.pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-steward/bin/python3.14",
           "scripts/docs_environments.py"
         ],
         "exit": 0,
-        "seconds": 0.133
+        "seconds": 0.131
       },
       {
         "label": "docs-pixi-tasks",
         "argv": [
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes-wt-platform-ci-shards-2026-11-26/.pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-steward/bin/python3.14",
           "scripts/docs_pixi_tasks.py"
         ],
         "exit": 0,
-        "seconds": 0.139
+        "seconds": 0.145
       },
       {
         "label": "generate-bmad-suite",
         "argv": [
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes-wt-platform-ci-shards-2026-11-26/.pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-steward/bin/python3.14",
           ".claude/scripts/conda-forge-expert/bmad_suite_metapackage.py",
           "--journal",
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes-wt-platform-ci-shards-2026-11-26/.steward/estate-refresh/2026-10-14.json",
+          ".steward/estate-refresh/2026-10-14.json",
           "--json"
         ],
         "exit": 0,
-        "seconds": 0.171,
+        "seconds": 0.19,
         "bmad_suite": {
           "version_before": "2026.10.13",
           "version": "2026.10.13",
@@ -2436,7 +2436,7 @@
           "scripts/llms_full_check.py"
         ],
         "exit": 0,
-        "seconds": 0.479,
+        "seconds": 0.504,
         "warn_only": false
       },
       {
@@ -2452,7 +2452,7 @@
           "scripts/bmad_estate_check.py"
         ],
         "exit": 0,
-        "seconds": 0.808,
+        "seconds": 0.903,
         "warn_only": false
       },
       {
@@ -2471,7 +2471,7 @@
           "docs/dreams/pyforge-unifying-strategy.md"
         ],
         "exit": 0,
-        "seconds": 2.921,
+        "seconds": 2.973,
         "warn_only": false
       },
       {
@@ -2487,7 +2487,7 @@
           "scripts/pixi_version_check.py"
         ],
         "exit": 0,
-        "seconds": 0.265,
+        "seconds": 0.282,
         "warn_only": false
       },
       {
@@ -2503,7 +2503,7 @@
           "scripts/target_version_check.py"
         ],
         "exit": 0,
-        "seconds": 0.242,
+        "seconds": 0.352,
         "warn_only": false
       },
       {
@@ -2519,7 +2519,7 @@
           "scripts/sbom_gap_derive.py"
         ],
         "exit": 0,
-        "seconds": 0.269,
+        "seconds": 0.28,
         "warn_only": false
       },
       {
@@ -2537,7 +2537,7 @@
           "platform-policy-suite"
         ],
         "exit": 0,
-        "seconds": 6.297,
+        "seconds": 8.031,
         "warn_only": false
       },
       {
@@ -2554,7 +2554,7 @@
           "--check"
         ],
         "exit": 0,
-        "seconds": 0.406,
+        "seconds": 0.457,
         "warn_only": false
       },
       {
@@ -2565,7 +2565,7 @@
           "--check"
         ],
         "exit": 0,
-        "seconds": 0.484,
+        "seconds": 0.468,
         "warn_only": false
       },
       {
@@ -2583,38 +2583,11 @@
           "pixi-currency-ledger"
         ],
         "exit": 0,
-        "seconds": 0.735,
-        "warn_only": true
-      },
-      {
-        "name": "steward-deck-drift",
-        "argv": [
-          "pixi",
-          "run",
-          "--as-is",
-          "-x",
-          "-e",
-          "pyforge-guild",
-          "python",
-          "-m",
-          "pyforge.steward.cli",
-          "deck-drift",
-          "--slug",
-          "pyforge-steward",
-          "--path",
-          "deck.dc.html"
-        ],
-        "exit": 0,
-        "seconds": 0.357,
+        "seconds": 0.859,
         "warn_only": true
       }
     ],
-    "moved_paths": [
-      "docs/dreams/pyforge-unifying-strategy.md",
-      "docs/how-to/pixi-tasks.md",
-      "docs/map.yaml",
-      "docs/reference/environments.md"
-    ],
+    "moved_paths": [],
     "bmad_suite": {
       "version_before": "2026.10.13",
       "version": "2026.10.13",
@@ -2752,52 +2725,10 @@
         }
       ]
     },
-    "git_add": {
-      "paths": [
-        "docs/how-to/pixi-tasks.md",
-        "docs/map.yaml"
-      ],
-      "exit": 0
-    },
     "spec_surface": {
-      "specs": [
-        "pyforge-doctor/spec-pyforge-doctor"
-      ],
-      "memlogs": [
-        {
-          "spec": "pyforge-doctor/spec-pyforge-doctor",
-          "path": "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md",
-          "exit": 0
-        }
-      ],
-      "stamps": [
-        {
-          "spec": "pyforge-doctor/spec-pyforge-doctor",
-          "argv": [
-            "spec_surface_check.py",
-            "--write-baseline",
-            "--spec",
-            "pyforge-doctor/spec-pyforge-doctor"
-          ],
-          "exit": 0
-        }
-      ],
-      "spec_surface_check": {
-        "argv": [
-          "pixi",
-          "run",
-          "--as-is",
-          "-x",
-          "-e",
-          "pyforge-guild",
-          "python",
-          "-m",
-          "pyforge.doctor.sources",
-          "spec-surface"
-        ],
-        "exit": 0,
-        "seconds": 1.935
-      }
+      "specs": [],
+      "memlogs": [],
+      "stamps": []
     },
     "recommended_commit": "estate reconcile: regenerate derived surfaces and reconcile spec-surface\n\nJournal: .steward/estate-refresh/2026-10-14.json"
   },
@@ -2828,7 +2759,7 @@
           "worktree",
           "add",
           "--detach",
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree",
+          ".steward/estate-verify/worktree",
           "ea1ecaa8e93649fab812ba68128cf8282a7df9a7"
         ]
       },
@@ -3468,7 +3399,7 @@
           "pyforge-steward",
           "pyforge-steward-test"
         ],
-        "output_tail": "E       assert not ['steward: read `docs/map.yaml` (from src/shared/packages/pyforge-steward/tests/unit/test_estate.py, src/shared/packag.../test_estate.py); representative path `scripts/spec_surface_check.py`: the `changes` step left output `steward` false']\n\nsrc/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1696: AssertionError\n=============================== warnings summary ===============================\ntests/unit/test_quarantine.py::test_record_quarantine_admit_naive_datetimes_still_mints\n  /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree/.pixi/envs/pyforge-steward/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField QuarantineShelfRow.arrived_at received a naive datetime (2026-09-17 12:00:00) while time zone support is active.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_its_job\n1 failed, 2580 passed, 2 skipped, 1 warning in 409.92s (0:06:49)\n\n WARN Using local manifest /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree/pixi.toml rather than /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (pyforge-steward-test in pyforge-steward): pytest src/shared/packages/pyforge-steward/tests -q: (Run the pyforge-steward suite across all three tiers (unit + conformance + meta).)"
+        "output_tail": "E       assert not ['steward: read `docs/map.yaml` (from src/shared/packages/pyforge-steward/tests/unit/test_estate.py, src/shared/packag.../test_estate.py); representative path `scripts/spec_surface_check.py`: the `changes` step left output `steward` false']\n\nsrc/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1696: AssertionError\n=============================== warnings summary ===============================\ntests/unit/test_quarantine.py::test_record_quarantine_admit_naive_datetimes_still_mints\n  .steward/estate-verify/worktree/.pixi/envs/pyforge-steward/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField QuarantineShelfRow.arrived_at received a naive datetime (2026-09-17 12:00:00) while time zone support is active.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_its_job\n1 failed, 2580 passed, 2 skipped, 1 warning in 409.92s (0:06:49)\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (pyforge-steward-test in pyforge-steward): pytest src/shared/packages/pyforge-steward/tests -q: (Run the pyforge-steward suite across all three tiers (unit + conformance + meta).)"
       },
       {
         "kind": "lane",
@@ -3638,7 +3569,7 @@
           "pyforge-foundry-full",
           "sbom-laptop-gate"
         ],
-        "output_tail": "[lint-types] mypy        pyforge-doctor       ok\n[lint-types] mypy        pyforge-herald       ok\n[lint-types] mypy        pyforge-marshal      ok\n[lint-types] mypy        pyforge-mason        ok\n[lint-types] mypy        pyforge-scribe       ok\n[lint-types] mypy        pyforge-steward      ok\n[lint-types] mypy        pyforge-testing-kit  ok\n[lint-types] mypy        pyforge-warden       ok\n\n WARN Using local manifest /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree/pixi.toml rather than /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (ruff in pyforge-foundry-full): python scripts/lint_types.py ruff: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff check` over the ten pyforge-* and nine django-* packages under src/shared/packages/ (src + tests), each read with its own [tool.ruff]. NOT_YET_CLEAN django entries only shrink. The CI lane and pr-preflight call this task verbatim.)\n\n\u2728 Pixi task (ruff-format in pyforge-foundry-full): python scripts/lint_types.py ruff-format: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff format --check` over the ten pyforge-* and nine django-* packages; NOT_YET_CLEAN django entries only shrink. Fix with `pixi run -e pyforge-guild ruff-format-fix`.)\n\n\u2728 Pixi task (mypy in pyforge-foundry-full): python scripts/lint_types.py mypy: (Story 66.1 (spec-pyforge-steward CAP-153): `mypy -p pyforge.<station>` inside each of the ten pyforge-* packages, each read with its own [tool.mypy] (strict for pyforge-core). The CI lane and pr-preflight call this task verbatim.)"
+        "output_tail": "[lint-types] mypy        pyforge-doctor       ok\n[lint-types] mypy        pyforge-herald       ok\n[lint-types] mypy        pyforge-marshal      ok\n[lint-types] mypy        pyforge-mason        ok\n[lint-types] mypy        pyforge-scribe       ok\n[lint-types] mypy        pyforge-steward      ok\n[lint-types] mypy        pyforge-testing-kit  ok\n[lint-types] mypy        pyforge-warden       ok\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (ruff in pyforge-foundry-full): python scripts/lint_types.py ruff: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff check` over the ten pyforge-* and nine django-* packages under src/shared/packages/ (src + tests), each read with its own [tool.ruff]. NOT_YET_CLEAN django entries only shrink. The CI lane and pr-preflight call this task verbatim.)\n\n\u2728 Pixi task (ruff-format in pyforge-foundry-full): python scripts/lint_types.py ruff-format: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff format --check` over the ten pyforge-* and nine django-* packages; NOT_YET_CLEAN django entries only shrink. Fix with `pixi run -e pyforge-guild ruff-format-fix`.)\n\n\u2728 Pixi task (mypy in pyforge-foundry-full): python scripts/lint_types.py mypy: (Story 66.1 (spec-pyforge-steward CAP-153): `mypy -p pyforge.<station>` inside each of the ten pyforge-* packages, each read with its own [tool.mypy] (strict for pyforge-core). The CI lane and pr-preflight call this task verbatim.)"
       },
       {
         "kind": "lane",
@@ -3667,7 +3598,7 @@
         "exit": 0,
         "seconds": 2.623,
         "argv": [
-          "/home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-steward/bin/python3.14",
           "scripts/pin_policy_check.py",
           "--fan-out",
           "--json"
@@ -3725,7 +3656,7 @@
           "pyforge-steward",
           "pyforge-steward-test"
         ],
-        "output_tail": "E       assert not ['steward: read `docs/map.yaml` (from src/shared/packages/pyforge-steward/tests/unit/test_estate.py, src/shared/packag.../test_estate.py); representative path `scripts/spec_surface_check.py`: the `changes` step left output `steward` false']\n\nsrc/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1696: AssertionError\n=============================== warnings summary ===============================\ntests/unit/test_quarantine.py::test_record_quarantine_admit_naive_datetimes_still_mints\n  /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree/.pixi/envs/pyforge-steward/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField QuarantineShelfRow.arrived_at received a naive datetime (2026-09-17 12:00:00) while time zone support is active.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_its_job\n1 failed, 2580 passed, 2 skipped, 1 warning in 414.50s (0:06:54)\n\n WARN Using local manifest /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree/pixi.toml rather than /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (pyforge-steward-test in pyforge-steward): pytest src/shared/packages/pyforge-steward/tests -q: (Run the pyforge-steward suite across all three tiers (unit + conformance + meta).)"
+        "output_tail": "E       assert not ['steward: read `docs/map.yaml` (from src/shared/packages/pyforge-steward/tests/unit/test_estate.py, src/shared/packag.../test_estate.py); representative path `scripts/spec_surface_check.py`: the `changes` step left output `steward` false']\n\nsrc/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1696: AssertionError\n=============================== warnings summary ===============================\ntests/unit/test_quarantine.py::test_record_quarantine_admit_naive_datetimes_still_mints\n  .steward/estate-verify/worktree/.pixi/envs/pyforge-steward/lib/python3.14/site-packages/django/db/models/fields/__init__.py:1671: RuntimeWarning: DateTimeField QuarantineShelfRow.arrived_at received a naive datetime (2026-09-17 12:00:00) while time zone support is active.\n    warnings.warn(\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_its_job\n1 failed, 2580 passed, 2 skipped, 1 warning in 414.50s (0:06:54)\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (pyforge-steward-test in pyforge-steward): pytest src/shared/packages/pyforge-steward/tests -q: (Run the pyforge-steward suite across all three tiers (unit + conformance + meta).)"
       },
       {
         "kind": "probe",
@@ -3987,7 +3918,7 @@
           "pyforge-foundry-full",
           "sbom-laptop-gate"
         ],
-        "output_tail": "[lint-types] mypy        pyforge-doctor       ok\n[lint-types] mypy        pyforge-herald       ok\n[lint-types] mypy        pyforge-marshal      ok\n[lint-types] mypy        pyforge-mason        ok\n[lint-types] mypy        pyforge-scribe       ok\n[lint-types] mypy        pyforge-steward      ok\n[lint-types] mypy        pyforge-testing-kit  ok\n[lint-types] mypy        pyforge-warden       ok\n\n WARN Using local manifest /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/.steward/estate-verify/worktree/pixi.toml rather than /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-100.7/pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (ruff in pyforge-foundry-full): python scripts/lint_types.py ruff: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff check` over the ten pyforge-* and nine django-* packages under src/shared/packages/ (src + tests), each read with its own [tool.ruff]. NOT_YET_CLEAN django entries only shrink. The CI lane and pr-preflight call this task verbatim.)\n\n\u2728 Pixi task (ruff-format in pyforge-foundry-full): python scripts/lint_types.py ruff-format: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff format --check` over the ten pyforge-* and nine django-* packages; NOT_YET_CLEAN django entries only shrink. Fix with `pixi run -e pyforge-guild ruff-format-fix`.)\n\n\u2728 Pixi task (mypy in pyforge-foundry-full): python scripts/lint_types.py mypy: (Story 66.1 (spec-pyforge-steward CAP-153): `mypy -p pyforge.<station>` inside each of the ten pyforge-* packages, each read with its own [tool.mypy] (strict for pyforge-core). The CI lane and pr-preflight call this task verbatim.)"
+        "output_tail": "[lint-types] mypy        pyforge-doctor       ok\n[lint-types] mypy        pyforge-herald       ok\n[lint-types] mypy        pyforge-marshal      ok\n[lint-types] mypy        pyforge-mason        ok\n[lint-types] mypy        pyforge-scribe       ok\n[lint-types] mypy        pyforge-steward      ok\n[lint-types] mypy        pyforge-testing-kit  ok\n[lint-types] mypy        pyforge-warden       ok\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_PROJECT_MANIFEST`\n\u2728 Pixi task (ruff in pyforge-foundry-full): python scripts/lint_types.py ruff: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff check` over the ten pyforge-* and nine django-* packages under src/shared/packages/ (src + tests), each read with its own [tool.ruff]. NOT_YET_CLEAN django entries only shrink. The CI lane and pr-preflight call this task verbatim.)\n\n\u2728 Pixi task (ruff-format in pyforge-foundry-full): python scripts/lint_types.py ruff-format: (Stories 66.1 / 93.1 (spec-pyforge-steward CAP-153): `ruff format --check` over the ten pyforge-* and nine django-* packages; NOT_YET_CLEAN django entries only shrink. Fix with `pixi run -e pyforge-guild ruff-format-fix`.)\n\n\u2728 Pixi task (mypy in pyforge-foundry-full): python scripts/lint_types.py mypy: (Story 66.1 (spec-pyforge-steward CAP-153): `mypy -p pyforge.<station>` inside each of the ten pyforge-* packages, each read with its own [tool.mypy] (strict for pyforge-core). The CI lane and pr-preflight call this task verbatim.)"
       },
       {
         "kind": "probe",

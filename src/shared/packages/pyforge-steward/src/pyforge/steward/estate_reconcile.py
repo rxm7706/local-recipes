@@ -18,6 +18,7 @@ from .estate import (
     _list_journals,
     _load_journal,
     _refusal,
+    _write_journal,
 )
 from .interfaces import DutyResult
 
@@ -147,10 +148,6 @@ GATING_CHECKS: tuple[tuple[str, list[str]], ...] = (
 
 WARN_CHECKS: tuple[tuple[str, list[str]], ...] = (
     ("pixi-currency-staleness-check", _guild_python("-m", "pyforge.doctor.sources", "pixi-currency-ledger")),
-    (
-        "steward-deck-drift",
-        _guild_python("-m", "pyforge.steward.cli", "deck-drift", "--slug", "pyforge-steward", "--path", "deck.dc.html"),
-    ),
 )
 
 
@@ -418,7 +415,7 @@ def run_reconcile(deps: ReconcileDeps, *, journal_path: Path | None = None) -> D
         journal_doc["reconcile"] = reconcile_block
         if journal_path.is_file() or journal_path.parent.exists():
             journal_path.parent.mkdir(parents=True, exist_ok=True)
-            journal_path.write_text(json.dumps(journal_doc, indent=2) + "\n", encoding="utf-8")
+            _write_journal(journal_path, journal_doc, deps.root)
         fail_step = next((s for s in gen_steps if s.get("label") == "generate-bmad-suite"), {})
         reason = fail_step.get("error") or "unknown"
         return DutyResult(
@@ -478,7 +475,7 @@ def run_reconcile(deps: ReconcileDeps, *, journal_path: Path | None = None) -> D
     reconcile_block["recommended_commit"] = recommended
     journal_doc["reconcile"] = reconcile_block
     if journal_path.is_file():
-        journal_path.write_text(json.dumps(journal_doc, indent=2) + "\n", encoding="utf-8")
+        _write_journal(journal_path, journal_doc, deps.root)
 
     summary_lines = [
         "estate reconcile: generators and checks journaled",

@@ -105,15 +105,16 @@ contract; the Dream is the "why" behind it.
   `sprint-status-ledger.yaml` or run `pixi run -e pyforge-guild fleet-picture`.
 
   **There is deliberately no `building` state.** Status declares what *exists*;
-  the console *derives* what is happening from live build lines. Hand-maintained
+  `pixi run -e pyforge-guild fleet-picture` *derives* what is happening from each
+  station's `sprint-status-ledger.yaml` and the runs `marshal status` reports live. Hand-maintained
   activity-tracking rots: `pyforge-warden` read `in-spec` while shipped 31/31,
   and `deckcraft` read `dreamt` while holding both a deck and a Spec — both
   found and fixed on 2026-07-25. `bmad-drift-check` now emits `dream-vocab` on a
   retired or invented value.
 
 - **`owner:`** names the **station** accountable for carrying the Dream all the
-  way to code — the through-line, propagated by the console onto every
-  downstream row (Fleet, Backlog, In Build, Realized, Pitch, Archived). Owning
+  way to code — the through-line every downstream view of the Dream reads.
+  Owning
   **is** becoming — at the planning tier — but **the planning home is not the
   package name**, so Atlas owning
   [`unity-data-stack.md`](<https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/unity-data-stack.md>) does not mean it ships as

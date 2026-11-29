@@ -31,9 +31,7 @@ holding ``HERALD_WEBHOOK_SECRET`` gets progress-write access the CLI
 grants only to a verified operator. Scope that secret accordingly --
 it is a privilege boundary, not just a spam filter.
 
-**Shape: sync core + one ASGI3 boundary.** Mirrors
-``transport/mcp_transport.py``'s "one ``asyncio.run()`` per call"
-precedent, inverted for the server side: ``verify_signature``/
+**Shape: sync core + one ASGI3 boundary.** ``verify_signature``/
 ``handle_on_ship``/``handle_on_pr_close`` are plain sync functions with
 zero framework coupling, directly testable with the same ``tmp_path``
 pattern ``test_progress.py``/``test_claims.py`` already use. Only
@@ -389,9 +387,8 @@ def resolve_webhook_secret(env: Mapping[str, str] | None = None) -> bytes:
     at ``create_app`` construction time (by whatever caller resolves it --
     Story 13.6's ASGI host wiring), never per request.
 
-    ``env`` defaults to ``os.environ`` and is injectable, mirroring
-    ``transport.mcp_transport.resolve_design_credential``'s same
-    injectable-env shape so a test never touches the real process
+    ``env`` defaults to ``os.environ`` and is injectable, so a test never
+    touches the real process
     environment. Raises ``errors.HeraldError`` naming the env var when it
     is unset or empty -- ``create_app`` must never be handed a blank
     secret, which would make ``verify_signature`` accept a forged

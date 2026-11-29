@@ -266,6 +266,7 @@ qualified outcome it mechanizes. Capability ids without a prefix are spec-pyforg
 | `docs-currency` | repo | fleet | yes | CAP-84 (CAP-90) | `sources/docs_currency.py` | `docs-currency-check` |
 | `frontmatter-duplicate-keys` | repo | fleet | yes | CAP-81 and CAP-86 | `sources/frontmatter_duplicate_keys.py` | `frontmatter-duplicate-keys-check` |
 | `writer-lock` | repo | fleet | yes | CAP-100 | `sources/writer_lock.py` | dispatcher |
+| `deck-currency` | repo | herald | yes | CAP-101 | `sources/deck_currency.py` | dispatcher |
 
 A source that measured nothing reads `unmeasured` on the aggregate: every finding a gather failure (a WARN with
 evidence `unevaluable: true`, a `degrade_on_exception` WARN, the atlas sentinel `doctor.sources.atlas`). A source whose
@@ -326,6 +327,7 @@ warden's DoctorCheck names, which warden's contract lists.
 | `docs-currency` | `sources/docs_currency.py` | `docs-currency-ok`, `docs-currency-generated-stale`, `docs-currency-authored-stale`, `docs-currency-authored-unstamped`, `docs-currency-map-render`, `docs-currency-map-unreadable`, `docs-currency-skill-dir-hygiene` |
 | `frontmatter-duplicate-keys` | `sources/frontmatter_duplicate_keys.py` | `frontmatter-duplicate-key`, `frontmatter-unreadable`, `frontmatter-duplicate-keys-unevaluable` |
 | `writer-lock` | `sources/writer_lock.py` | `writer-lock`, `writer-lock-unevaluable` |
+| `deck-currency` | `sources/deck_currency.py` | `deck-currency`, `deck-currency-drift`, `deck-currency-unavailable` |
 
 ## Computed check sites
 
@@ -369,7 +371,7 @@ The one computed environment read:
 
 Every import that leaves the package and the standard library. `pyproject.toml` declares `jsonschema`, `mcp`,
 `PyYAML` and `pyforge-core`; `pyforge-warden` is the optional `gate` extra (AD-1); `prometheus_client` and
-`django_pyforge` are undeclared and guarded. Ten `pyforge.core` modules are imported; no other station's package is,
+`django_pyforge` are undeclared and guarded. Twelve `pyforge.core` modules are imported; no other station's package is,
 except warden's engines through the one declared relay (`tests/meta/test_source_independence.py`).
 
 | Import | Kind | Imported by | For |
@@ -384,6 +386,7 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.core.roster` | required | `sources/chain.py`, `sources/one_chain.py` | `STATIONS` |
 | `pyforge.core.cutover_root` | required | `sources/capability_ledger.py`, `sources/writer_lock.py` | `root_of_record`, `LOCAL_DEV_RELATIVE`, `CutoverRootError` (spec-pyforge-core:CAP-13) |
 | `pyforge.core.flags` | required | `sources/writer_lock.py` | `OVERLAYS_FILE_NAME`, a file name; no flag is read |
+| `pyforge.core.errors` | required | `sources/deck_currency.py` | `PyforgeError`: the root of the source's `_Unavailable` (spec-pyforge-core:CAP-5, one exception root) |
 | `pyforge.core.atomic_write` | required | `actuators/flag_kill_switch.py` | `atomic_write_text`: the flag tree replaced in one step at its resolved path, its mode kept (CAP-96; spec-pyforge-core:CAP-2) |
 | `pyforge.warden.engines` | optional (`gate` extra), function-local | `sources/warden.py` | `run_doctor_checks` and its `DoctorCheck` rows; absent, one FAIL `pyforge-warden` |
 | `django_pyforge.flags` | optional, function-local | `__main__.py` | `resolve_tree_path` for `doctor flags kill-switch` without `--flags-path` |
@@ -404,7 +407,7 @@ list, never a shell, a timeout on every call, `NO_COLOR=1` set.
 | steward | `cli_bridge.run_argv`: `python -m pyforge.core.dispatch steward ci status --json` | `ci-pause-drift` (never steward's code, never GitHub) |
 | platform-ci-test pytest | `cli_bridge.run_pytest` with `.pixi/envs/platform-ci-test/bin/python` on `src/platform/tests/policy` | `platform-policy-suite` |
 | git | `cli_bridge.run_git` | ledgers at a ref, merge bases, changed paths, `git ls-files`, `git log` |
-| repo scripts Doctor executes | `sources.locate_checkout_script`: from Doctor's own checkout, never the judged target; `scripts/fleet_scan.py` (`chain-layers-audit`), `scripts/pixi_env_matrix.py` (`bmad-drift`), the `scripts/docs_*.py` generators `docs/map.yaml` names (`docs-currency`, via `cli_bridge.run_check_script`) | the code those sources reuse |
+| repo scripts Doctor executes | `sources.locate_checkout_script`: from Doctor's own checkout, never the judged target; `scripts/fleet_scan.py` (`chain-layers-audit`), `scripts/pixi_env_matrix.py` (`bmad-drift`), the `scripts/docs_*.py` generators `docs/map.yaml` names (`docs-currency`, via `cli_bridge.run_check_script`), herald's `scripts/deck_currency.py` (`deck-currency`, via `cli_bridge.run_argv` with `--json --root <target>`; never `pyforge.herald`) | the code those sources reuse, and the verdict `deck-currency` relays |
 | HTTP | `urllib`: the Pages root (`pages-liveness`), the GitHub Contents API (`sibling-dreams-drift`), npm, PyPI, anaconda.org and GitHub release APIs (`bmad-method-version-drift`'s upstream half) | the three network-reading sources |
 
 ## Inputs each source reads
@@ -460,6 +463,7 @@ paths; `<p>` is `_bmad-output/projects/<p>/planning-artifacts`).
 | `docs-currency` | `docs/map.yaml`, `docs/MAP.md`; each mapped `kind: authored` page's frontmatter (`sources:`, `verified:`, or `checked_by:` naming a pixi task) and body, and the `git log` of each path its `sources:` names (after `git rev-parse --is-shallow-repository`: a shallow clone is could-not-measure); `pixi.toml` (its task names, and the identifiers a backticked token may resolve to); the `scripts/docs_*.py` generators (Doctor's checkout); `.claude/skills/` |
 | `frontmatter-duplicate-keys` | every tracked story spec `_bmad-output/projects/*/planning-artifacts/specs/spec-*.md` (`git ls-files`) |
 | `writer-lock` | `src/platform/config/flags.json` and `flag-overlays.json` at the merge base (`git show`); `docs/governance/guild-roster.json` (`roots.this`, the `chain-write-off-the-writer` session denial); the changed paths |
+| `deck-currency` | `scripts/deck_currency.py` from Doctor's checkout (never the judged tree's copy), run with `--json --root <target>`: the judged tree is the `--root` value, read by the script, never by Doctor; the report's `verdict` and `findings` (each finding's `deck`, `surface` and `line`) |
 
 ## Identity constants
 

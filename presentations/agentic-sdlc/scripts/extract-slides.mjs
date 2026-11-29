@@ -1,4 +1,4 @@
-// Extracts the 43 slides from the Claude Design handoff prototype into
+// Extracts the slides from the deck prototype (project/<Name>.dc.html) into
 // per-slide HTML fragments + a manifest the React deck consumes.
 //
 // Why a script: each slide is dense inline-styled HTML. Parsing it out

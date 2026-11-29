@@ -929,6 +929,17 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   skill is rebuilt with `skf-update-skill` and exported if the check finds drift; no capability text moves.
   **Constraints:** no test is weakened; the preserved [MANUAL] blocks and any Carry-noted hand edit survive the
   rebuild. No flag (a chore). Owner `spec-pyforge-doctor`.
+- **2026-11-28 (doctor judges whether herald's outputs are current) — Ruled:** herald's Dream entry of the same date
+  makes herald's outputs state the present and keeps them current with a check script and a refresh run (operator,
+  2026-11-28: "all of heralds work needs refresh = and this should became a repeatable task"; "laptop plus cloud
+  routine for check"). The hand that builds the decks must not be the gate that judges them (Charter §5), and doctor's
+  documentation currency (CAP-84) already owns the docs pages herald's change rewrites,
+  `docs/how-to/presentation-deck.md` among them. Doctor's live-proof catalogue lists the Design bridge and `sync-all`
+  proofs, which retire with the bridge. **For doctor:** this entry binds `spec-pyforge-doctor`: a new capability (an
+  advisory source that runs the deck currency check script from doctor's own checkout and reports in `fleet-picture`),
+  CAP-84 amended (herald's docs pages and the roadmap section of `/status/`), and the live-proof catalogue's
+  Design-bridge rows retired; it decomposes as Epic 74. **Constraints:** advisory only, never a PR gate; the source
+  runs the script and never imports `pyforge.herald`; one PR with herald's Epic 67. Owner `spec-pyforge-doctor`.
 
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 

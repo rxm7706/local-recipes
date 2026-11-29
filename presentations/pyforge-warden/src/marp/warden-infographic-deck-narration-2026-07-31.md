@@ -1,103 +1,155 @@
 # Narration script — Warden - Infographic Deck
 
-> Extracted from `Warden - Infographic Deck.dc.html` speaker notes (regenerable — do not hand-edit; edit the deck's `data-speaker-notes` in Design and re-extract). 25 scenes.
+> One scene per slide of `project/Warden - Infographic Deck.dc.html`, which `deck-trio` derives from the poster: the masthead, each act band, each numbered section and the creed (regenerable from the poster — do not hand-edit). 38 scenes.
 
-## Scene 01 — Cover
+## Scene 01 — Warden
 
-Warden — pyforge-warden. One CLI guarding both Python ecosystems across six axes of dependency trust, returning one consolidated report.
+One CLI that guards both Python ecosystems — the PyPI world of applications and libraries, and the conda / conda-forge world of scientific computing, analytics and ML/AI data platforms. Warden runs pluggable engines across six axes of dependency trust — hygiene, security, license and currency live and gating today; provenance and maintenance named as the destination — and returns one schema-validated report behind one exit code. The soul of it is a promise stated in the negative: Warden refuses to fake a pass.
 
-## Scene 02 — Why Warden
+## Scene 02 — ACT I — Two engines, no gate
 
-One gate, both Python ecosystems, six axes of dependency trust — hygiene, security, license, currency, provenance, maintenance.
+The problem and the model
 
-## Scene 03 — Part I
+## Scene 03 — 01 · The problem
 
-Part I — the tool, shipping in v1.
+Dependency hygiene and dependency security are two disjointed tools and two disjointed pipelines — deptry and osv-scanner — stitched in CI by brittle glue that decides whether to fail the build. And conda / pixi projects are second-class in both: neither engine parses environment.yml, meta.yaml, recipe.yaml or pixi.toml, so a feedstock maintainer's only option is to hand-translate a recipe into a fictional requirements.txt — lossy, stale the instant the recipe changes, quietly wrong. Every incumbent scanner requires an installed environment; nobody else serves pre-build source-manifest scanning, and nobody else brings dependency hygiene to conda at all.
 
-## Scene 04 — The problem
+## Scene 04 — 02 · Two ecosystems, one gate
 
-Dependency hygiene and security need disjointed tools — deptry and osv-scanner as separate pipelines, neither understanding conda/pixi manifests.
+Python isn't one ecosystem. Warden is built for both — and treats the scanning engines as pluggable, not fixed: an axis registers behind the existing engine seam with an axis string; there is no separate axis protocol.
 
-## Scene 05 — Two ecosystems
+## Scene 05 — 03 · The manifests Warden discovers, plus lockfiles — resolved natively, never rendered
 
-Python isn't one ecosystem. PyPI: ~850K packages, open upload, 20% of footprint. conda-forge: ~30K feedstocks, curated FOSS, 80% of footprint. Engines are pluggable, not fixed.
+The manifest engine is the wedge: neither scanning engine parses conda/pixi manifests. No untrusted input is ever executed — the extraction zone imports no execution primitive and renders no template; yaml.safe_load only, enforced by an AST-denylist meta-test. Rendering untrusted Jinja is forbidden, which rules out every authoritative renderer on the runtime path — they evaluate.
 
-## Scene 06 — Six axes
+## Scene 06 — 04 · The spine — one Component, one ResolvedInventory
 
-Six axes, each a different question. v1 ships hygiene + security; license & currency complete the v1.x gate; provenance & maintenance are vision. Engines are pluggable.
+Discovery, routing and extraction produce the inventory; axis producers annotate it; report, SBOM and verdict read it. No stage reaches around it or redefines a parallel shape. Identity is (ecosystem, name, concrete_version); the purl is derived and its non-identity qualifiers stripped before any comparison.
 
-## Scene 07 — Six manifests
+## Scene 07 — 05 · The contract at a glance — every capability shipped
 
-The manifest engine is the wedge — neither scanning engine parses conda/pixi. No untrusted input executed: yaml.safe_load only.
+Every capability carries a success criterion written to fail when the capability is absent. The Spec reads <span data-fact="spec_status">ready</span> with <span data-fact="caps_shipped">29</span> capabilities shipped; the Dream reads <span data-fact="dream_status">specified</span>; the ledger reads <span data-fact="stories_done_total">97/97</span> stories across <span data-fact="epics_done_total">34/34</span> epics. The kernel contract first, then the capabilities that carry it into the estate.
 
-## Scene 08 — One pipeline
+## Scene 08 — ACT II — The cast
 
-One invocation, one pipeline: discovery, extraction, parallel hygiene + security scan, aggregation into one ComplianceReport, teardown that never mutates host or source.
+The stations outside · the engines on the floor · the persona
 
-## Scene 09 — What comes out
+## Scene 09 — 06 · The Guild — <span data-fact="guild_stations">8</span> stations, one guardian
 
-Outputs: the canonical ComplianceReport JSON (schema-validated), a human summary, a CycloneDX SBOM, and actionable findings only.
+The station is the post, not the person: each is a lifecycle stage plus its independent verdict, under the doctrine's sharpest line — the hand that builds is never the gate that judges. Warden holds the one PR-gate verdict for the whole estate; every other station reads it and none re-derives it. Chips show each station's tracked sprint ledger, stories done over stories total.
 
-## Scene 10 — The gate
+## Scene 10 — 07 · The engines on the floor — consumed, not authored
 
-The severity-tiered gate: verdict lattice highest-wins, frozen exit enum 0/1/2/130, default policy blocks on CVSS-critical + KEV tier, waivers-as-code, typed errors.
+Where Marshal has its sub-agents on the floor, Warden has its engines and feeds: each a conda run-dependency of the package's own pixi.toml, provisioned from conda-forge, pinned to a tested version range rather than an exact pin, failing loud when out of range. That range is the guard against silent upstream output-schema drift — and it is also the distribution gate. Every one is a named subprocess through a single normalization helper: machine output forced to a system-temp file, NO_COLOR=1, stdin=DEVNULL, explicit UTF-8 decode, undecodable output mapped to a typed error.
 
-## Scene 11 — Part II
+## Scene 11 — 08 · Persona, grammar and the skills wielded
 
-Part II — in practice, running it today.
+Skills are wielded, never worn: the Smith authors and upgrades them, and the harness that governs the agent is deliberately not a skill. Warden's identity is a persona plus one content skill plus the advisory lenses it reaches for beside the gate — never as a second gate.
 
-## Scene 12 — Who runs it
+## Scene 12 — ACT III — Running the line
 
-Platform engineers (CI/CD), DevSecOps (compliance + SBOM), Python developers (pip + conda). Designed for a 20k+ repo fleet, concurrent (NFR1).
+One invocation · the paths · the lattice · the gradient · the relay
 
-## Scene 13 — Three rings
+## Scene 13 — 09 · One invocation, one pipeline
 
-Three rings: consumption edge (today), registry perimeter / JFrog blocklists (v1.x), public upstream scanning (vision). The further out, the more it prevents rather than reports.
+Stream discipline, and what is deliberately unstable. The report goes to stdout; all diagnostics, progress and warnings to stderr; in machine mode stdout is a single valid document or empty, never partial. Human text output and stderr are explicitly unstable and may change any release — declaring non-contract is itself a stability statement. Output evolves by adding fields and bumping a version; input (config keys, the waiver and baseline schemas) evolves by accepting the old form forever, then deprecate → warn → remove, because those keys live across a fleet; an unknown or future waiver-file version is rejected with a typed error, never guessed. The exit enum is frozen.
 
-## Scene 14 — Local mode
+## Scene 14 — 10 · Three ways a repo flows through the scanner
 
-CI is the primary consumer, but first contact is a developer at a terminal. Same CLI, same exit codes. Waiver authoring is local-only. Local mode never softens the gate.
+The same one invocation resolves differently by what it finds. Each discovered manifest travels one of these paths — reported per manifest under union coverage, with its resolution depth stated, never implied.
 
-## Scene 15 — Flow paths
+## Scene 15 — 11 · The verdict lattice and the exit projection — seven rungs, four codes
 
-Three ways a repo flows: Path A PyPI native (delegate to engines), Path B conda/pixi wedge (manifest engine synthesizes requirements), Path C non-Python (not-applicable, exit 0).
+Hygiene and security gate by default: DEP001 blocks on a high-confidence mapping; CVSS-critical and any CISA-KEV-listed advisory on a pinned version block regardless of CVSS. --fail-on lowers the severity bar; --min-epss adds an exploitability threshold. License and currency are flag-activated — unconfigured they feed a visible warn, never a silent clean. A minimum-coverage floor (--fail-under-coverage) exists but defaults off, so first contact is never gated on coverage.
 
-## Scene 16 — Which tool when
+## Scene 16 — 12 · The autonomy gradient — what the gate may decide, and where it stops
 
-Warden is the fleet edge — one of several scanning surfaces. It complements the atlas host, container tooling, and the future unified gate.
+Warden's autonomy is total inside its verdict and zero outside it. It extracts freely, assesses every registered axis, and decides one status and one exit that nobody else may recompute — and then it stops. Everything past the line belongs to a human commit, a forge API, or another station; the tool never writes the tree.
 
-## Scene 17 — Part III
+## Scene 17 — 13 · Phase × persona × skills — where the guardian stands in the pipeline
 
-Part III — where it's going. Roadmap and vision; v1 is the gate in Parts I–II.
+The Charter's master pipeline flow, read as a rota: which station holds each phase, what Warden does there, and which skill is wielded. Warden holds exactly one phase — the audit — and its verdict is read at the build, the promotion and the fleet.
 
-## Scene 18 — Beyond v1
+## Scene 18 — 14 · The relay — the fourth baton, and the one verdict everyone reads
 
-Now: v1.x completes license + currency, baseline/grandfathering, automated fix PRs. Next: pluggable scanners, allowlist, maintenance/health, vendor-support backlog. Later: reachability, malicious-package detection, alternate-library suggestions, sibling ecosystems.
+The crew hands configurations and assets to one another in sequence, supervised start to finish by Marshal and framed by Herald. Warden holds the baton once — the audit — and its verdict is the artifact the line sequences on before and after.
 
-## Scene 19 — Part IV
+## Scene 19 — ACT IV — The product
 
-Part IV — at enterprise scale. Fleet and ecosystem vision.
+The CLI · what comes out · the doctrine · the stack · which tool when · escalation
 
-## Scene 20 — Control plane
+## Scene 20 — 15 · The shipped CLI — <span data-fact="warden_verbs">1</span> verb, one contract, every knob a flag
 
-Governing thousands of repos needs more than a per-repo gate. Warden's report contract feeds a fleet-wide control plane across five domains.
+Console script <span data-fact="console_entry">warden</span>, package pyforge-warden <span data-fact="package_version">0.1.0</span>, run through the unified grammar pyforge warden …. argparse, not Click or Typer; --version is top-level only. One verb carries the whole Spec — --self-check is a flag on it, not a second subcommand — because a second verb would be a second contract to freeze. --json is another spelling of --format json.
 
-## Scene 21 — OSS sustainability
+## Scene 21 — 16 · What comes out
 
-Consuming OSS at scale is stewardship, not just risk. Warden feeds the OSPO's policy, governance, and sustainability practice.
+The canonical artifact — schema-validated against a committed report schema, versioned, its producer closed. Coverage per axis with denominators and resolution depth; every withheld component and its reason; every applied suppression echoed once; the actuation section outside status and exit composition.
 
-## Scene 22 — What leaders get
+## Scene 22 — 17 · The doctrine — nine lines the code is tested against
 
-The same report feeds executive scorecards: CISO, CDXO, CIO, CDAO — each measured on a different outcome.
+Never false-green. · Indeterminate is the mechanism. · One owner of the verdict. · Engines are consumed, not authored. · No execution of untrusted input. · The tool never writes the repository. · No silent egress. · Coverage improves only by evidence. · Derive, never declare.
 
-## Scene 23 — Integration surface
+## Scene 23 — 18 · Local & workstation mode
 
-A producer-agnostic report contract lets tools slot in as an engine, an enrichment feed, or a downstream consumer — from deptry/osv today to commercial SCA consumers.
+CI is the primary consumer — but the supported first contact is a developer at a terminal. Same CLI, same lattice, same exit codes; local mode softens nothing.
 
-## Scene 24 — Start here
+## Scene 24 — 19 · The stack — lean by doctrine
 
-Adoption starts at a terminal: try it locally with --warn-only, make it pass honestly (lock/waive/fix), then gate in CI with the same command.
+A dedicated lean package in the parent pixi workspace: no-default-feature, so the pyforge-warden environment carries only the built package, its conda run-dependencies and a test runner. "Lightweight" means runtime footprint, not total cost — the fixture-maintenance tax on conda selectors and Jinja grammars is real. pixi is a build/dev-environment floor; the tool never invokes pixi at runtime, except the fix-PR actuator's real --open-fix-prs path, which runs the estate's solver in a throwaway copy.
 
-## Scene 25 — Honest by design
+## Scene 25 — 20 · Which tool, when
 
-Warden refuses to fake a pass. If it can't prove your dependencies are safe, it fails — until you pin, accept the risk, or run --warn-only. An honest 'not verified' beats a false 'all clear.'
+Warden is the fleet edge — one of several scanning surfaces in the estate. It complements, not replaces, the atlas and container tooling; each entry point answers a different question, and exactly one of them is a gate.
+
+## Scene 26 — 21 · Escalation and the ledger — how a finding becomes work, and whose
+
+A fleet operator routes every failure to its owner without reading a log: the exit code says which family, the typed error kind says which desk, and the report names the package, the finding, the manifest location and a remediation path. Each hop past the verdict is owned by someone other than Warden — which is the point.
+
+## Scene 27 — ACT V — Who it serves, where it runs
+
+Scale · the rings · value by leader · the control plane · air-gap · the seams
+
+## Scene 28 — 22 · Who runs it, at what scale
+
+A fleet-level verdict stays a by-design non-capability. The fleet run in django-warden is N warden scan verdicts, one per repo, under a job status that is never a verdict; no fleet-wide pass/fail, score or roll-up is composed, and nothing opens on a fleet repo without an operator's approval. Retention and retrieval of evidence — storage, indexing, query-over-time — belong to the CI system, precisely because the tool never writes the repository. The gate-disabled anti-metric is not measurable in-tool; it is defended by proxies: false-green = 0, a warn-only on-ramp, and an auditable, expiring bypass. Deployment cost holds at p95 over a pinned reference corpus with the engines stubbed — engine scan time scales with dependency count and is not ours to promise.
+
+## Scene 29 — 23 · Three rings — scan the whole supply chain
+
+Warden runs at three depths. The further out it scans, the more it prevents rather than reports. Scope today is the consumption edge — the first ring; within it there are two modes, one identity: edge mode with no data estate at runtime is the shipped differentiator; fleet mode, estate-backed, is roadmap. Both compose to the same lattice and the same exit codes.
+
+## Scene 30 — 24 · What each leader gets
+
+The same report feeds eight executive scorecards — each measured on a different outcome. What ships today is the per-repo gate and its data; the scorecards themselves are the control plane's vision, fed by a contract that already exists.
+
+## Scene 31 — 25 · At enterprise scale — the control plane
+
+Governing a Python OSS footprint across thousands of repos needs more than a per-repo gate. Warden's report contract is the feed for a fleet-wide control plane — vision, deliberately unbuilt: the fleet control plane, OSPO and leader scorecards sit in the vision bucket by the Spec's own non-goals. What the gate already emits is what every column below would read.
+
+## Scene 32 — 26 · Open-source policy, governance & sustainability
+
+Consuming OSS at scale is a stewardship responsibility, not just a risk to gate. Warden's report feeds the OSPO's policy, obligation and sustainability practice — the license and currency axes are the first two of its instruments already in the gate.
+
+## Scene 33 — 27 · Enterprise and air-gap — a gate that carries nothing in, and proves it
+
+An air-gapped or firewalled fleet can run the gate with no network at all, and know how fresh its data was. This is the strongest form of the claim — an outside-the-process observation, not an in-process promise: strace -f -e trace=network wraps the full warden scan process tree over the real corpus and asserts zero internet-family syscalls anywhere in the trace.
+
+## Scene 34 — 28 · Integration surface — the pluggable ecosystem
+
+A producer-agnostic report contract lets tools slot in as an engine, an enrichment feed, a scanner plugin, or a downstream consumer. Ecosystem badges — pip · conda · pixi (filled = natively supported by that tool).
+
+## Scene 35 — ACT VI — The road ahead
+
+Now, next, later · the on-ramp · the creed
+
+## Scene 36 — 29 · Now · next · later
+
+Everything under NOW is shipped and verified. NEXT is the Spec's own v1.x order and the release. LATER is the vision bucket by name: no owner, no trigger, and said so.
+
+## Scene 37 — 30 · Start here — the on-ramp
+
+Adoption starts at a terminal, not a pipeline. Three steps from first run to fleet gate — the same command each time.
+
+## Scene 38 — The creed
+
+Warden refuses to fake a pass.. If it can't prove your dependencies are safe, it fails — until you pin them, formally accept the risk on a clock, or explicitly run --warn-only. An honest "not verified" beats a false "all clear." Halt the threat. Clear the axes. Protect the perimeter — and never, ever write the tree.

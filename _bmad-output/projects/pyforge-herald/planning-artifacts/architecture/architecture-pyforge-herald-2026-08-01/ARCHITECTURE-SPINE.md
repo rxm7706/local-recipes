@@ -3,7 +3,7 @@ name: Herald Pitch Orchestration Architecture
 slug: herald-pitch
 status: final
 created: 2026-08-01
-updated: "2026-11-26"   # RE-STAMPED 2026-11-26 (the dossier states the present): chain-currency cascade (PRD -> arch) for FR-12.6 (CAP-64) and FR-12.5 as amended (CAP-46); no AD added, amended or removed. Prior 2026-11-22: AMENDED 2026-11-22 (the Pages site reads as one product): chain-currency cascade (PRD -> arch) for FR-15.1 and FR-15.2 (CAP-63); AD-23 amended, no AD added. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): chain-currency cascade (PRD -> arch) for the PRD's 2026-11-12 re-stamp (spec-pyforge-herald:CAP-46 and spec-pyforge-herald:CAP-62 shipped, the Spec's three sections back); no AD added, amended or removed, because the how did not change. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (PRD -> arch) for the PRD's Feature Group 14 (FR-14.1 <- CAP-62) and FR-12.5 amended with CAP-46; no AD added, amended or removed. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (FR-8.6, FR-11.1, FR-12.1, FR-12.4 and FR-12.5 amended in place with CAP-58..CAP-61; no requirement added or renumbered); no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 47.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 47.1) (the Spec's capability text restored; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 47.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 46.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-25 (Story 46.1) (eleven FR arrows re-pointed at the capabilities that realize them); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 46.1). Prior "2026-10-14"   # RE-STAMPED 2026-10-14 (later): chain-currency cascade (spec -> PRD -> spine) for FR-12.1..FR-12.5 / CAP-60, CAP-61 (Epics 42-43). AD-21 amended (the placement rule; steward owns the deploy caller; one registry); AD-23 added (one generator renders every prefix). See § Currency reconciliation — 2026-10-14 (later). Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD -> spine) for FR-11.1 / CAP-59 (Epic 39, the dossier's CI surfaces tile). No AD added or amended; it lands on AD-21. See § Currency reconciliation — 2026-10-14. Prior: RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD -> spine) for FR-8.6 / CAP-58 (Epic 40). AD-21 amended (one menu across the prefixes); no AD added. See § Currency reconciliation — 2026-10-12. Prior: RE-STAMPED 2026-10-11: prd->arch currency after herald Stories 19.2 (PR #2123) and 36.1 (PR #2128) landed and Story 37.1 was minted (PR #2126); no FR, CAP or AD added, amended or removed. Prior: RE-STAMPED 2026-10-10: prd->arch cascade for the PRD's 2026-10-10 reconciliation (Story 19.2 re-scoped to the local host by the operator ruling of 2026-10-10); lands on AD-14 and AD-13/AD-17 as built; the 2026-09-14 "must not quietly resolve" paragraph answered by the ruling, not by this spine. No AD added, amended or removed. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-08: chain-currency behind-code (code -> spine) and prd->arch cascade for Story 32.1 as built (CAP-57, FR-10.6, flag pyforge.herald.deck_export_native) on dispatch/pyforge-herald/32.1; lands on AD-3, AD-4, AD-22 and canopy:AD-21 as written; the AD-3 amendment line corrected in place (the formats are plugins on the hook, each producer runs from its own verb); no AD added or amended; one PPTX-invariant divergence recorded (the native driver is not token-driven). See § Currency reconciliation — 2026-10-08. Earlier: RE-STAMPED 2026-10-07: prd->arch cascade for the PRD's 2026-10-07 re-stamp (Stories 35.1-35.2, marshal 86.8, Story 27.1, Story 28.1); lands on AD-2, AD-3, AD-4 and AD-21 as written, no AD amended; one FR-8.1 / AD-21 divergence recorded. See § Currency reconciliation — 2026-10-07. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 35, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD -> spine) for FR-10.1..FR-10.6 / CAP-54..CAP-57 (Epics 29-32). AD-22 added (a current export's second home in object storage); AD-3, AD-12 and AD-21 amended (AD-21: one artifact, N hosts); AD-4 untouched. Prior 2026-09-28
+updated: "2026-11-28"   # AMENDED 2026-11-28 (herald's outputs state the present and stay current): chain-currency cascade (PRD -> arch) for FR-16.1..FR-16.6 (CAP-65, CAP-66, CAP-1, CAP-30, CAP-15); AD-1..AD-4 amended to the repository-first form, AD-24 added. Prior 2026-11-26: RE-STAMPED 2026-11-26 (the dossier states the present): chain-currency cascade (PRD -> arch) for FR-12.6 (CAP-64) and FR-12.5 as amended (CAP-46); no AD added, amended or removed. Prior 2026-11-22: AMENDED 2026-11-22 (the Pages site reads as one product): chain-currency cascade (PRD -> arch) for FR-15.1 and FR-15.2 (CAP-63); AD-23 amended, no AD added. Prior 2026-11-12: RE-STAMPED 2026-11-12 (cutover readiness, landed; herald Story 50.2): chain-currency cascade (PRD -> arch) for the PRD's 2026-11-12 re-stamp (spec-pyforge-herald:CAP-46 and spec-pyforge-herald:CAP-62 shipped, the Spec's three sections back); no AD added, amended or removed, because the how did not change. See § Currency reconciliation — 2026-11-12 (cutover readiness, landed). Prior "2026-11-10"   # RE-STAMPED 2026-11-10 (cutover readiness mint, herald unit): chain-currency cascade (PRD -> arch) for the PRD's Feature Group 14 (FR-14.1 <- CAP-62) and FR-12.5 amended with CAP-46; no AD added, amended or removed. See § Currency reconciliation — 2026-11-10 (cutover readiness). Prior "2026-11-05"   # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior "2026-11-01"   # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit) (FR-8.6, FR-11.1, FR-12.1, FR-12.4 and FR-12.5 amended in place with CAP-58..CAP-61; no requirement added or renumbered); no AD moves. See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior "2026-10-26"   # RE-STAMPED 2026-10-26 (Story 47.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-26 (Story 47.1) (the Spec's capability text restored; no requirement moves); no AD moves. See § Currency reconciliation — 2026-10-26 (Story 47.1). Prior "2026-10-25"   # RE-STAMPED 2026-10-25 (Story 46.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-10-25 (Story 46.1) (eleven FR arrows re-pointed at the capabilities that realize them); no AD moves. See § Currency reconciliation — 2026-10-25 (Story 46.1). Prior "2026-10-14"   # RE-STAMPED 2026-10-14 (later): chain-currency cascade (spec -> PRD -> spine) for FR-12.1..FR-12.5 / CAP-60, CAP-61 (Epics 42-43). AD-21 amended (the placement rule; steward owns the deploy caller; one registry); AD-23 added (one generator renders every prefix). See § Currency reconciliation — 2026-10-14 (later). Prior: RE-STAMPED 2026-10-14: chain-currency cascade (spec -> PRD -> spine) for FR-11.1 / CAP-59 (Epic 39, the dossier's CI surfaces tile). No AD added or amended; it lands on AD-21. See § Currency reconciliation — 2026-10-14. Prior: RE-STAMPED 2026-10-12: chain-currency cascade (spec -> PRD -> spine) for FR-8.6 / CAP-58 (Epic 40). AD-21 amended (one menu across the prefixes); no AD added. See § Currency reconciliation — 2026-10-12. Prior: RE-STAMPED 2026-10-11: prd->arch currency after herald Stories 19.2 (PR #2123) and 36.1 (PR #2128) landed and Story 37.1 was minted (PR #2126); no FR, CAP or AD added, amended or removed. Prior: RE-STAMPED 2026-10-10: prd->arch cascade for the PRD's 2026-10-10 reconciliation (Story 19.2 re-scoped to the local host by the operator ruling of 2026-10-10); lands on AD-14 and AD-13/AD-17 as built; the 2026-09-14 "must not quietly resolve" paragraph answered by the ruling, not by this spine. No AD added, amended or removed. See § Currency reconciliation — 2026-10-10. Prior: RE-STAMPED 2026-10-08: chain-currency behind-code (code -> spine) and prd->arch cascade for Story 32.1 as built (CAP-57, FR-10.6, flag pyforge.herald.deck_export_native) on dispatch/pyforge-herald/32.1; lands on AD-3, AD-4, AD-22 and canopy:AD-21 as written; the AD-3 amendment line corrected in place (the formats are plugins on the hook, each producer runs from its own verb); no AD added or amended; one PPTX-invariant divergence recorded (the native driver is not token-driven). See § Currency reconciliation — 2026-10-08. Earlier: RE-STAMPED 2026-10-07: prd->arch cascade for the PRD's 2026-10-07 re-stamp (Stories 35.1-35.2, marshal 86.8, Story 27.1, Story 28.1); lands on AD-2, AD-3, AD-4 and AD-21 as written, no AD amended; one FR-8.1 / AD-21 divergence recorded. See § Currency reconciliation — 2026-10-07. Earlier: RE-STAMPED 2026-10-03 (Phase 4+5): prd->arch cascade for the Phase 4+5 deferral rulings (Epic 35, a fix story); no AD amended. Earlier: RE-STAMPED 2026-09-28 (night): chain-currency cascade (spec -> PRD -> spine) for FR-10.1..FR-10.6 / CAP-54..CAP-57 (Epics 29-32). AD-22 added (a current export's second home in object storage); AD-3, AD-12 and AD-21 amended (AD-21: one artifact, N hosts); AD-4 untouched. Prior 2026-09-28
 # 2026-09-28  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) for FR-9.1..FR-9.2 / CAP-53 (Epic 28). AD-4 amended (one dated version per export kind); AD-21 untouched. Prior 2026-09-27
 # 2026-09-27  # RE-STAMPED: chain-currency cascade (spec -> PRD -> spine) for FR-8.1..FR-8.4 / CAP-52 (Epic 27). AD-21 added (one Pages artifact); lands beside AD-4; no existing AD amended. AD-21's mount (/herald/) and redirect rule amended the same day for operator ruling D7. Prior 2026-09-25
 # 2026-09-25  # RE-STAMPED 2026-09-25: chain-currency cascade (prd -> spine) after the 2026-09-25 PRD re-stamp; no AD change. Prior 2026-09-20
@@ -31,6 +31,10 @@ altitude: feature
 
 ## Paradigm: Design-Code-Bridge with Etagged Pull Model
 
+> **Superseded 2026-11-28** (AD-1..AD-4 amended; § Currency reconciliation — 2026-11-28): standalone Claude Design
+> closes on 2026-12-14 and the repository is the only source of every deck. The paradigm below is the 2026-08-01
+> record.
+
 **Core insight**: One immutable Design prototype per station → Etagged pull into Code → Multi-format pipeline → Tracked finals + regenerable intermediates.
 
 **Design Source of Truth**: Single `.dc.html` file per station is the immutable design prototype, tracked in git at `project/{station}.dc.html`. All code-side artifacts derive from it via an explicit pull model. Design edits happen in Claude Design cloud; Code never pushes back.
@@ -56,6 +60,14 @@ altitude: feature
 
 **[ADOPTED]** — Proven on 7 existing decks; Design-Code-Bridge framework established.
 
+**Amended 2026-11-28 (CAP-1, CAP-30, CAP-65; FR-16.5) — one tracked source set per deck, in the repository.** Each
+deck's sources (the React/JSX deck under `src/`, the prototypes and the standalone poster under `project/`, the Marp
+sources under `src/marp/`) are tracked under `presentations/<slug>/` and are the source of truth; every derived file
+derives from them in the repository. There is no Design prototype and no Design twin: the bridge (CAP-4) retired the
+same day. A published Claude Artifact is a view, comment and edit surface, and its edit flows back only by the refresh
+run's hand merge (AD-2). This AD realizes the Spec Constraints **The repository is the source of every deck** and
+**An artifact edit reaches the repository only by a hand merge**. [ADOPTED 2026-11-28]
+
 ---
 
 ### AD-2 — Etagged Safety on All Design ↔ Code Transfers
@@ -73,6 +85,14 @@ altitude: feature
 - On conflict: Fail loudly; never silently merge or prefer one side.
 
 **[ADOPTED]** — Proven in Design-Code-Bridge protocol on 7 decks.
+
+**Amended 2026-11-28 (CAP-33, CAP-36, CAP-66; FR-16.4) — input hashes and artifact versions in place of etags.** No
+transfer to or from Design remains. A derived file's stamp names the hash of its input bytes and the versions of the
+tools that derived it (CAP-33); a refresh step runs only when that hash moved, so a second run on unchanged inputs
+writes nothing (CAP-36). Each published artifact's url and last-published version id are recorded in
+`presentations/<slug>/published.json`; the refresh run reads the artifact's edits since that version and merges them
+by hand first, and a publish the artifact refuses over an unmerged edit stops the run, which never forces. Publishing
+is the operator's act (the Spec Constraint **Publishing to claude.ai is the operator's act**). [ADOPTED 2026-11-28]
 
 ---
 
@@ -108,6 +128,14 @@ injected; each producer runs from its own verb or script. *(Corrected 2026-10-08
 `<slug>-deck-native-<date>.pptx`, so it never supersedes the Marp export under AD-4's one-version
 rule. See § Currency reconciliation — 2026-09-28 (night).
 
+**Amended 2026-11-28 (CAP-9, CAP-20, CAP-22, CAP-65; FR-16.4) — the pipeline starts at the repository source.** The
+pipeline is: tracked sources (AD-1) → facts (`deck-facts`, CAP-15) → the Infographic Deck from the standalone
+(`deck-trio`, CAP-20) → exports (`deck-export`, CAP-22: HTML, Marp, and the pptx re-exported only when its input hash
+changes) → publish (the operator: station decks as Slides artifacts, posters as HTML artifacts). Item 1 reads
+"tracked sources" in place of "Design protos, etagged"; the Design-wrapped Infographic head (`- Infographic.dc.html`)
+retires; narration extracts are rewritten with their deck and feed no video; items 6 and 7's video rows left with
+CAP-6. The three PPTX producers above stand. [ADOPTED 2026-11-28]
+
 ---
 
 ### AD-4 — Aggressive Artifact Tracking Strategy (62% Footprint Reduction)
@@ -132,6 +160,13 @@ newest date is the current version. A superseded version is deleted, never moved
 folder, and git history keeps it. A new export retires the version it supersedes. One rule,
 `pyforge.herald.deck_versions`, is checked in the herald suite. See § Currency reconciliation —
 2026-09-28.
+
+**Amended 2026-11-28 (CAP-9, CAP-23, CAP-65; FR-16.4, FR-16.5) — track sources and derived files; re-export only on
+change.** Track each deck's sources, its derived files and one current export per kind (the rule above). A pptx is
+re-exported, and so re-committed, only when its input hash changes, so an unchanged deck adds nothing to git; the
+infographic pptx and Marp pair stay (the Spec Constraint **The infographic pptx and Marp pair stay, and a pptx is
+re-exported only when its inputs change**). The five decks no station carries move to `archive/presentations/<slug>/`
+by `git mv` (CHAIN-STANDARD § 11). [ADOPTED 2026-11-28]
 
 ---
 
@@ -1166,3 +1201,33 @@ figures still come from the one measurer the build runs, `docs-site/scripts/veri
 is one more key that script counts from a station's tracked sprint ledger, by a static read like the rest. What
 changed is the page's content and the tests that hold it, which is not a how. **Content changed:** this section and
 `updated:`; no AD added, amended or removed.
+
+## Currency reconciliation — 2026-11-28 (herald's outputs state the present and stay current)
+
+*Chain-currency cascade (PRD -> arch), CAP-65 and CAP-66 mint, CAP-4 and the bridge capabilities retired, Epic 67.*
+
+The PRD registered Feature Group 16 (FR-16.1, FR-16.2 ← CAP-65; FR-16.3, FR-16.4 ← CAP-66; FR-16.5 ← CAP-1, CAP-30;
+FR-16.6 ← CAP-15, CAP-66). The *how* moved: standalone Claude Design closes on 2026-12-14 and the operator ruled the
+repository the only source ("Repo-first", 2026-11-28). **AD-1..AD-4 are amended** in place, each keeping its id and its
+2026-08-01 text as the record: AD-1, one tracked source set per deck in the repository; AD-2, input hashes and artifact
+versions in place of etags; AD-3, the pipeline starts at the repository source and the Design-wrapped head retires;
+AD-4, a pptx is re-exported only on an input change and five decks move to the archive. One decision is added:
+
+### AD-24 — The currency check is one clone-pure script; herald wraps it and doctor judges it
+
+**Binds:** CAP-66 (FR-16.3). **Decision (2026-11-28):** the check is `scripts/deck_currency.py --root <path>
+[--json]`, judging the tree at `<path>` and importing only the standard library and PyYAML (the `scripts/deck_facts.py` pattern), registered as the Guild task `deck-currency`. It
+reads only tracked files, so it runs from a blobless clone (`git clone --filter=blob:none`), never a shallow one;
+herald's CLI cannot, since it imports third-party packages. What it compares against is recorded at the refresh, on
+the laptop: each station's verb or duty list from its own `--help`, kept as structural facts (CAP-15); the check never
+runs a station CLI. Its verdict moves only on structural drift, and a count never moves it. With `--json` it prints one
+report (a `verdict` of `current` or `drifted`, and `findings` naming deck, surface and line) and exits 0 on either
+verdict, 2 when it cannot run. `herald deck currency` is a thin wrapper that runs the same script
+for the author. Doctor's advisory source (spec-pyforge-doctor:CAP-101) runs the script from doctor's own
+checkout with `--root` and never imports `pyforge.herald`; an operator-owned routine runs it weekly and keeps the last verdict in a private status artifact.
+**Prevents:** a check that cannot run where the routine runs, a verdict that is red every week on volatile counts, and
+herald judging its own work. This AD realizes the Spec Constraints **The currency check is advisory, and doctor
+judges** and **Publishing to claude.ai is the operator's act**. [ADOPTED 2026-11-28]
+
+**Content changed:** this section and `updated:`; AD-1..AD-4 amended, AD-24 added; the Paradigm section marked
+superseded.

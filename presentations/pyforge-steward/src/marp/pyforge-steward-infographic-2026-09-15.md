@@ -1,34 +1,81 @@
-# Narration script — PyForge Steward - Infographic Deck
+---
+marp: true
+paginate: true
+size: 16:9
+title: PyForge Steward — Infographic
+style: |
+  section { background:#f3f2f2; color:#201e1d; font-family:'Archivo',Arial,Helvetica,sans-serif; font-size:26px; }
+  h1 { letter-spacing:-0.02em; color:#201e1d; }
+  h2,h3 { letter-spacing:-0.01em; color:#201e1d; }
+  strong { color:#c22a10; }
+  code { background:#eae9e9; color:#c22a10; padding:0 .3em; }
+  section.lead { background:#ec3013; color:#f3f2f2; }
+  section.lead h1, section.lead h2, section.lead h3, section.lead strong, section.lead code { color:#f3f2f2; }
+  section.lead code { background:rgba(255,255,255,.15); }
+  section.dark { background:#201e1d; color:#f3f2f2; }
+  section.dark h1, section.dark h2, section.dark h3, section.dark code { color:#f3f2f2; }
+  section.dark strong { color:#ec3013; }
+  hr { border:none; border-top:3px solid #201e1d; margin:.4em 0; }
+  table { font-size:.78em; border-collapse:collapse; }
+  th { background:#201e1d; color:#f3f2f2; text-align:left; }
+  th,td { border:1px solid #d3d0cf; padding:6px 10px; }
+---
 
-> Extracted from `PyForge Steward - Infographic Deck.dc.html` speaker notes (regenerable — do not hand-edit; edit the deck's `data-speaker-notes` in Design and re-extract). 7 scenes.
+<!-- _class: lead -->
+
+STEWARD · The Provisioner · `docs/dreams/pyforge-steward.md`
+
+# PyForge Steward — the infographic
+
+The poster's acts, one scene each, read beside `PyForge Steward Infographic standalone.html`. Spec <span data-fact="spec_capabilities">CAP-1..185</span> · <span data-fact="caps_shipped">177</span> shipped · ledger <span data-fact="stories_done_total">553/571</span> stories.
+
+---
 
 ## Scene 01 — Cover
 
-Steward runs the estate: provision, deploy, keys, budgets.
+PyForge Steward — provision the line, hold the keys, keep the lights on. The estate the factory stands on: environments before the run, the Pages site and the platform after the ship, credentials with a lifecycle, ceilings a machine can read, and Foundry Platform, the host that mounts every station under one interface.
 
-## Scene 02 — The problem
+---
 
-Deployment & Operations fell between chairs until the audit.
+## Scene 02 — Act I — An estate needs an owner
 
-## Scene 03 — The four duties
+Deployment & Operations is where Privilege Drift lives: a key attached to every host, a provider key committed to history. Steward owns prevention — a thin CLI over the tools the estate already has, the duties' contract at a glance, and Foundry Platform, the host it owns.
 
-Provision, deploy, keys, ceilings — incident response rides on all four.
+---
 
-## Scene 04 — The live case — privilege drift
+## Scene 03 — Act II — The cast
 
-The JFROG key: found by Doctor, remediated and owned by Steward.
+The Guild's stations, each a lifecycle stage with its own verdict: the hand that builds is never the gate that judges. Steward's registered duties are its team on the floor, one module each on one structural protocol, read from its own help at the refresh.
 
-## Scene 05 — The estate today
+---
 
-Already steward-shaped, now with an owner.
+## Scene 04 — Act III — Running the line
 
-## Scene 06 — The boundary with Mason
+One credential travels issue, observe, scope, encrypt, attach, audit, rotate and revoke, and never reaches stdout. The flows reconcile, gate and prove; the further right a verb sits on the autonomy gradient, the more explicit the operator's act that unlocks it.
 
-Artifact vs service.
+---
 
-## Scene 07 — The close
+## Scene 05 — Act IV — The product
 
-Provision the line. Hold the keys. Keep the lights on.
+The steward CLI — the duties its own help lists, one result shape, one exit-code owner, every path written down in one public contract. The doctrine band, a lean stack in Warden's shape, which tool to run when, and how a finding becomes work.
+
+---
+
+## Scene 06 — Act V — Who it serves, where it runs
+
+One grammar for the operator; an explicit seam for Marshal; a key lifecycle for the security lead; a chart with an OpenShift overlay for the platform operator; an honest ceiling for finance. Every edge has a direction and a check that fails when it is crossed.
+
+---
+
+## Scene 07 — Act VI — The road ahead
+
+Now: the registered duties, host-gated keys, one Pages workflow, one pin policy and Foundry Platform. Next: what the Spec holds ready — NKP on kind, the measured preflight budget, the protected refs, the teammate CLI — and the cutover under contract. Later, named and not built: revocation APIs, rotation schedules, cost allocation.
+
+---
+
+## Scene 08 — The creed
+
+Provision the line. Hold the keys. Keep the lights on. The Provisioner holds the estate; the hands that build stand on it.
 
 <!-- herald-ledger-band -->
 
@@ -36,4 +83,4 @@ Provision the line. Hold the keys. Keep the lights on.
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

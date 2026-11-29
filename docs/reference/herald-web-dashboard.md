@@ -1,14 +1,18 @@
 ---
 sources:
+  - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md
+  - scripts/deck_currency.py
   - src/shared/packages/pyforge-herald/web/package.json
   - src/shared/packages/pyforge-herald/web/src
   - src/shared/packages/pyforge-herald/scripts
-verified: 2026-11-18
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/progress.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/scheduler.py
+verified: 2026-11-28
 ---
 
 # Herald web dashboard
 
-This page lists what Herald's web dashboard (`src/shared/packages/pyforge-herald/web/`) shows an operator: its snapshot files and the exporter behind each, its tabs, filters, empty and error states, and its breakpoints (herald Stories 7.1, 7.2 and 12.2).
+This page lists what Herald's web dashboard (`src/shared/packages/pyforge-herald/web/`) shows an operator: its snapshot files and the exporter behind each, its tabs, filters, empty and error states, and its breakpoints.
 
 :::caution
 The dashboard is a static snapshot, not a live app. No exporter runs when you run a `herald` write command, so the dashboard keeps showing whatever it last had, with no error and no warning banner. This is the number one cause of "I ran the command but the dashboard didn't update."
@@ -68,11 +72,11 @@ Four tabs (`TabNav`, top of the page): **Pitch**, **Progress**, **Success**, **O
 
 ## Sidebar filters
 
-Shared across Progress, Success and Operations:
+One sidebar serves all three panels; each panel applies the filters it understands:
 
-- **Station** — a dropdown of the known PyForge Guild stations (`warden`, `atlas`, `marshal`, `mason`, `doctor`, `scribe`, `steward`, `herald`).
-- **Date range** — two free-text `YYYY-MM-DD` inputs; either can be blank for an open-ended range. A `?` help icon next to the label expands an inline explanation of the format (click or Enter/Space).
-- **Search** — free-text; scoped per-panel to whatever fields that panel matches against (e.g. Success matches project name + thesis).
+- **Station** — a dropdown of the PyForge Guild stations (`warden`, `atlas`, `marshal`, `mason`, `doctor`, `scribe`, `steward`, `herald`). Progress shows that station's records; Success shows claims whose project name contains the station name; Operations ignores it.
+- **Date range** — two free-text `YYYY-MM-DD` inputs; either can be blank for an open-ended range. Progress filters on the record date, Success on the shipped date, Operations on the notice's `created_at`. A `?` help icon next to the label expands an inline explanation of the format (click or Enter/Space).
+- **Search** — free text, matched against a claim's project name and thesis. Only the Success panel applies it.
 
 Every input in the sidebar also carries a hover/focus tooltip (`Tooltip.jsx`) naming what it filters.
 
@@ -104,7 +108,7 @@ Expanded (click the card): full thesis, evidence links (clickable, open in a new
 
 ## Operations tab
 
-Notice board, one card per notice (published + closed; drafts never reach this snapshot). A **Category** dropdown local to this panel (`deprecation` / `fix` / `eol` / all) sits above the board; the shared sidebar's date range filters against `created_at`. Each card header shows the category badge, component name, status, and deadline (if any); expanding shows what/why/migration text, the evidence link (if any), and, for a closed notice, the close reason.
+Notice board, one card per notice (published + closed; drafts never reach this snapshot). A **Category** dropdown local to this panel (`deprecation` / `fix` / `eol` / all) sits above the board; of the sidebar's filters, only the date range applies, against `created_at`. Each card header shows the category badge, component name, status, and deadline (if any); expanding shows what/why/migration text, the reason link (if any), and, for a closed notice, the close reason.
 
 | State | Text |
 |---|---|

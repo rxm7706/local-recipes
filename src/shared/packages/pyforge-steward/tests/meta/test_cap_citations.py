@@ -111,7 +111,6 @@ MODULE_FAMILIES: dict[str, tuple[str, ...]] = {
     "src/pyforge/steward/guards.py": ("spec-intelligence-hub",),
     "src/pyforge/steward/track.py": ("spec-intelligence-hub",),
     "src/pyforge/steward/measures.py": ("spec-build-league-scorecard",),
-    "src/pyforge/steward/deck_integrity.py": ("spec-vocabulary-one-name-one-job",),
     "src/pyforge/steward/sprint_ledger_query.py": ("spec-sprint-ledger-query-module",),
     "src/pyforge/steward/sync.py": ("spec-jira-github-projects-sync",),
     "src/pyforge/steward/workspace.py": ("spec-scratch-worktree-lifecycle", "spec-multi-repo-workspaces"),

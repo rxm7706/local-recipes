@@ -9,59 +9,46 @@ which needs no connect at all), and both resolvers
 network reach is a loud failure rather than a slow, flaky,
 credential-dependent test.
 
-The fixture also points ``HERALD_DESIGN_CREDENTIALS`` at a path under
-``tmp_path`` that does not exist. Denying egress is not enough on its own:
-``resolve_design_credential()`` called with no arguments would otherwise
-read the developer's real ``~/.claude/.credentials.json``, so a test could
-pass on this machine because a live token happened to be lying there.
+The fixture also points the operator-role config file (``auth``'s
+``DEFAULT_CONFIG_PATH``) at a path under ``tmp_path`` that does not exist,
+so no test reads the developer's real ``~/.herald/config``.
 
 Two deliberate differences from warden's harness
 (``pyforge-warden/tests/conftest.py``), which patches at import time and
 never unpatches:
 
-* This one is a **fixture**, so the ``live`` marker carves a test out.
-  ``test_live_design_spike.py`` is the FR-21 proof and must reach the real
-  endpoint; every other test never may. Being a fixture also means
-  ``monkeypatch`` restores the real primitives at teardown, so collecting
-  this suite alongside another one cannot poison it.
-* The denial error subclasses ``RuntimeError``, **not** ``OSError``. The
-  transport maps connection failures to ``TransportUnreachableError`` by
-  catching broadly, so an ``OSError``-shaped denial would be swallowed and
-  reported as a tidy "endpoint unreachable" -- the escape hatch would look
-  exactly like a passing test.
+* This one is a **fixture**, so the ``live_webhook`` marker carves a test
+  out (``test_webhook_live_smoke.py`` binds a real loopback socket). Being a
+  fixture also means ``monkeypatch`` restores the real primitives at
+  teardown, so collecting this suite alongside another one cannot poison
+  it.
+* The denial error subclasses ``RuntimeError``, **not** ``OSError``: code
+  that maps connection failures to a tidy "unreachable" error by catching
+  ``OSError`` broadly would otherwise swallow the denial, and the escape
+  hatch would look exactly like a passing test.
+
+The ``live`` carve-out, the ``HERALD_DESIGN_CREDENTIALS`` guard and the
+``FakeCaller``/``credentials_file`` fixtures retired with the Claude Design
+transport (spec-pyforge-herald CAP-4, CAP-25; herald Story 67.3).
 """
 
 from __future__ import annotations
 
 import functools
-import json
 import re
 import socket
-from collections.abc import Mapping
 from pathlib import Path
-from typing import Any
 
 import pytest
 
 from pyforge.herald import auth
-from pyforge.herald.transport import ToolResult
-from pyforge.herald.transport.mcp_transport import CREDENTIALS_PATH_ENV
-
-FAKE_ACCESS_TOKEN = "herald-tests-fake-not-a-real-token"
-"""Obviously-fake token for every fixture. Never a real credential."""
-
-_FAR_FUTURE_MS = 4102444800000  # 2100-01-01, epoch milliseconds
 
 
 class NetworkDeniedError(RuntimeError):
-    """Raised when a non-``live`` test attempts outbound network egress."""
+    """Raised when a test attempts outbound network egress."""
 
     def __init__(self, primitive: str, destination: object) -> None:
-        super().__init__(
-            f"outbound network egress denied by the herald test harness: "
-            f"{primitive} -> {destination!r} (mark the test 'live' if it "
-            f"is genuinely meant to reach claude-design)"
-        )
+        super().__init__(f"outbound network egress denied by the herald test harness: {primitive} -> {destination!r}")
         self.primitive = primitive
         self.destination = destination
 
@@ -96,14 +83,9 @@ def deny_network(
     monkeypatch: pytest.MonkeyPatch,
     tmp_path: Path,
 ):
-    """Deny egress -- and real-credential reads -- for every test not
-    marked ``live`` or ``live_webhook`` (Story 13.6: a real daphne
-    subprocess bound to a real loopback socket, never reaching
-    claude-design -- a genuinely different kind of "live", kept as its own
-    marker so each marker's docstring stays literally true, but carved out
-    of this same egress-deny harness for the identical reason)."""
-    if request.node.get_closest_marker("live") is not None:
-        return
+    """Deny egress -- and real operator-config reads -- for every test not
+    marked ``live_webhook`` (Story 13.6: a real daphne subprocess bound to a
+    real loopback socket, never reaching an external host)."""
     if request.node.get_closest_marker("live_webhook") is not None:
         return
     monkeypatch.setattr(socket.socket, "connect", _denied_connect)
@@ -112,11 +94,7 @@ def deny_network(
     monkeypatch.setattr(socket, "create_connection", _denied_create_connection)
     monkeypatch.setattr(socket, "getaddrinfo", _denied_getaddrinfo)
     monkeypatch.setattr(socket, "gethostbyname", _denied_gethostbyname)
-    # The env-var name comes from the transport, not a literal: if the
-    # override is ever renamed, this guard must move with it rather than
-    # silently stop guarding.
-    monkeypatch.setenv(CREDENTIALS_PATH_ENV, str(tmp_path / "no-credentials.json"))
-    # Same discipline for Story 6.3's operator-role config file: a CLI-level
+    # Story 6.3's operator-role config file: a CLI-level
     # test that calls `auth.resolve_auth_context()` with no explicit
     # `config_path` (exactly what `cli.py`'s write-command handlers do) must
     # never read the developer's real `~/.herald/config` -- point the
@@ -129,96 +107,6 @@ def status_pages_off_unless_asked(monkeypatch: pytest.MonkeyPatch) -> None:
     """Story 42.1: the Pages build reads ``PYFORGE_STATUS_PAGES`` from the environment, so a shell
     that exported it on would change every menu and artifact test; a test that wants it sets it."""
     monkeypatch.delenv("PYFORGE_STATUS_PAGES", raising=False)
-
-
-@pytest.fixture
-def network_denied_error() -> type[NetworkDeniedError]:
-    """The harness's denial class as a fixture -- test modules take the
-    fixture rather than importing across test files (warden's convention)."""
-    return NetworkDeniedError
-
-
-class FakeCaller:
-    """A recording ``ToolCaller``: no network, no SDK, no async.
-
-    ``responses`` maps a tool name to the canned ``ToolResult`` it answers
-    with (or to a list, consumed one per call, for a tool invoked more than
-    once). An unmapped tool answers ``{}`` so a marshalling assertion does
-    not have to stub a payload it does not care about -- but a tool that
-    was mapped to a list and then called once too often fails loudly: a
-    silent fallback to ``{}`` there would let an extra call slip past the
-    very test that counted them."""
-
-    def __init__(self, responses: Mapping[str, Any] | None = None) -> None:
-        self.responses = dict(responses or {})
-        self.calls: list[tuple[str, dict[str, Any]]] = []
-
-    def call_tool(self, tool: str, arguments: Mapping[str, Any]) -> ToolResult:
-        self.calls.append((tool, dict(arguments)))
-        canned = self.responses.get(tool)
-        if isinstance(canned, list):
-            assert canned, f"FakeCaller ran out of canned {tool!r} responses on call {len(self.calls)}"
-            canned = canned.pop(0)
-        if canned is None:
-            return ToolResult(text="{}")
-        if isinstance(canned, str):
-            return ToolResult(text=canned)
-        return canned
-
-    @property
-    def tools(self) -> list[str]:
-        return [tool for tool, _ in self.calls]
-
-    def arguments_for(self, tool: str) -> dict[str, Any]:
-        """The arguments of the single recorded call to ``tool``."""
-        matches = [args for name, args in self.calls if name == tool]
-        assert len(matches) == 1, f"expected exactly one {tool} call, got {matches}"
-        return matches[0]
-
-
-@pytest.fixture
-def fake_caller():
-    """Factory for a ``FakeCaller`` (a factory, not an instance, so one test
-    can build several with different canned answers)."""
-
-    def _make(responses: Mapping[str, Any] | None = None) -> FakeCaller:
-        return FakeCaller(responses)
-
-    return _make
-
-
-@pytest.fixture
-def credentials_file(tmp_path: Path):
-    """Factory writing a fake ``~/.claude/.credentials.json``-shaped blob
-    under ``tmp_path`` and returning its path.
-
-    ``payload`` overrides the whole document (for the malformed cases);
-    otherwise a well-formed ``designOauth`` block is written with an
-    obviously-fake token and a far-future expiry."""
-
-    def _write(
-        *,
-        access_token: str | None = FAKE_ACCESS_TOKEN,
-        expires_at: object = _FAR_FUTURE_MS,
-        payload: object = None,
-        name: str = ".credentials.json",
-        text: str | None = None,
-    ) -> Path:
-        path = tmp_path / name
-        if text is not None:
-            path.write_text(text, encoding="utf-8")
-            return path
-        if payload is None:
-            block: dict[str, Any] = {}
-            if access_token is not None:
-                block["accessToken"] = access_token
-            if expires_at is not None:
-                block["expiresAt"] = expires_at
-            payload = {"designOauth": block}
-        path.write_text(json.dumps(payload), encoding="utf-8")
-        return path
-
-    return _write
 
 
 # ---------------------------------------------------------------------------

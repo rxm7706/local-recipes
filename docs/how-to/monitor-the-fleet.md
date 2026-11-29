@@ -8,7 +8,7 @@ sources:
   - .claude/memory/reference/fleet-landing-pass-liveness.md
   - src/shared/packages/pyforge-steward/src/pyforge/steward/sprint_ledger_query.py
   - .claude/skills/bmad-sprint-ledger-query/SKILL.md
-verified: 2026-11-26
+verified: 2026-11-28
 ---
 
 # How to Monitor the Fleet
@@ -21,7 +21,7 @@ Three neighbouring reads have their own pages: package health in [How to diagnos
 
 ## Generate a Fleet Picture
 
-The most comprehensive way to monitor the fleet is by generating the Fleet Picture. It reads each station's **tracked** `_bmad-output/projects/<slug>/planning-artifacts/sprint-status-ledger.yaml` (the twin of the gitignored Tier-3 feed — never the feed itself, and never an ad-hoc regex over commit subjects) and aggregates every station into one report: done / completeness / projection / blocked counts per station and per epic, a live state column, plus an `ATTENTION` block naming anything that needs a human (for example an escalation, a dead or stale run, idle-with-backlog, an open PR, or a Pages deploy more than a day behind its inputs). Running stations are detected live from `marshal status --format json`.
+The most comprehensive way to monitor the fleet is by generating the Fleet Picture. It reads each station's **tracked** `_bmad-output/projects/<slug>/planning-artifacts/sprint-status-ledger.yaml` (the twin of the gitignored Tier-3 feed — never the feed itself, and never an ad-hoc regex over commit subjects) and aggregates every station into one report: done / completeness / projection / blocked counts per station and per epic, a live state column, plus an `ATTENTION` block naming anything that needs a human (for example an escalation, a dead or stale run, idle-with-backlog, an open PR, a Pages deploy more than a day behind its inputs, or herald's decks and docs pages drifting from the tree, judged by doctor's `deck-currency` source). Running stations are detected live from `marshal status --format json`.
 
 ```bash
 pixi run -e pyforge-guild fleet-picture

@@ -21,13 +21,14 @@ style: |
   th,td { border:1px solid #d3d0cf; padding:6px 10px; }
 ---
 
+
 <!-- 01 · Cover -->
 
-DOCTOR · The Physician · pyforge crew chapter · Dream: `docs/dreams/pyforge-doctor.md`
+DOCTOR · The Physician · PyForge Guild · Dream: `docs/dreams/pyforge-doctor.md`
 
 # check the vitals.<br>keep the ecosystem alive.
 
-Doctor is the **health and diagnostics authority** of the factory — sound machinery before the run, a finger on the fleet's pulse after the ship. Its instruments already exist across atlas and warden; **Doctor is the consolidation.**
+Doctor is the **health and diagnostics authority** of the factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across cf_atlas and Warden; **Doctor is the consolidation.**
 
 | Role | Motto | Before | After |
 | --- | --- | --- | --- |
@@ -49,13 +50,13 @@ Verify the machinery is sound **before** the factory runs; keep monitoring the s
 
 A fault caught in triage is **cheaper than one caught in production**.
 
-The self-check runs before the factory spins — a missing engine or broken config **fails fast**, never mid-build.
+The self-check runs before the factory spins — a missing engine fails fast, never mid-build; an unscoped credential is reported before anyone's run needs it.
 
 ---
 
 ## Continuous pulse
 
-Never one-and-done. Once packages ship, Doctor keeps watching — **freshness and drift, new advisories, abandonment signals** — surfacing regressions the moment they appear.
+Never one-and-done. Once packages ship, Doctor keeps watching — **staleness, new advisories, abandonment, adoption, upstream lag** — surfacing regressions the moment they appear.
 
 ---
 
@@ -65,22 +66,22 @@ Never one-and-done. Once packages ship, Doctor keeps watching — **freshness an
 
 # The practice
 
-The three duties and their CLI.
+The verbs and their CLI.
 
 ---
 
-## The three duties
+## The duties
 
 | Duty | When | What |
 | --- | --- | --- |
-| **Pre-flight diagnostics** | before Marshal spins the factory | envs, engines, configs verified sound |
-| **Fleet monitoring** | continuously, post-ship | health, staleness, advisories across the estate |
-| **Remediation guidance** | on every finding | findings → prioritized, ordered worklists |
+| **Pre-flight diagnostics** | before the factory spins | engines, environment hygiene, ledger durability |
+| **Fleet monitoring** | continuously, post-ship | staleness and advisories by default; abandonment, adoption, upstream lag on request |
+| **Remediation guidance** | on every diagnosis | partitioned, ranked prescriptions with a named root cause |
 
 ```
-doctor check --env --engines
-doctor monitor --fleet
-doctor prescribe --priority critical
+pyforge doctor check --env --engines
+pyforge doctor monitor --fleet --watch staleness,cve
+pyforge doctor diagnose --target <feedstock> --prescribe
 ```
 
 ---
@@ -97,9 +98,9 @@ Doctor is the **consolidation of instruments the factory already runs** — not 
 
 ## Existing instruments
 
-**The atlas health surface** — `feedstock-health` · `staleness-report` · `behind-upstream`.
-**The atlas advisory watch** — `cve-watcher` · `release-cadence` · adoption signals.
-**The engine self-check pattern** — from Warden's pre-flight discipline.
+**The cf_atlas health surface** — `feedstock-health` · `staleness-report` · `behind-upstream`.
+**The cf_atlas advisory and lifecycle watch** — `cve-watcher` · `release-cadence` · adoption.
+**Warden's engine self-check** — called as a library, never re-implemented.
 
 One bedside manner over all of them.
 
@@ -107,7 +108,35 @@ One bedside manner over all of them.
 
 ## Prescriptions, not reports
 
-Doctor never stops at a finding. Every diagnosis names the **root cause** and comes with an **ordered remediation plan** — what to patch, upgrade or retire, in what order.
+Doctor never stops at a finding. With `--prescribe`, every finding lands in **actionable, blocked or accepted-risk**; the actionable set is ranked — KEV first, then EPSS, then the smaller upgrade lag — and each prescription names its **root cause** and, when known, the next safe version.
+
+---
+
+## The standing verdict
+
+The station that builds an artifact is never the final word on it.
+
+| Subject | What Doctor judges |
+| --- | --- |
+| **The Marshal's row** | durability, ledger regression, false-green stories, forward dependencies, chain completeness |
+| **The chain** | requirement arrows, frozen paths, capability-ledger rows, the writer lock |
+| **The estate and the decks** | steward's CI surfaces, the Pages site, herald's decks and docs pages |
+
+```
+python -m pyforge.doctor.sources writer-lock --json
+```
+
+---
+
+## Operability, not policy
+
+| Exit | Means |
+| --- | --- |
+| `0` | no failing finding — a warn never moves the exit |
+| `2` | a failing finding, a usage error or a refused actuator |
+| `130` | interrupted |
+
+Findings stay **advisory** or become Warden inputs — never a second PR gate, never a false green.
 
 ---
 
@@ -119,7 +148,7 @@ Doctor never stops at a finding. Every diagnosis names the **root cause** and co
 
 The factory only stays autonomous if something is always watching its health.
 
-Doctor · pyforge crew · Dream to Code
+Doctor · PyForge Guild · Dream to Code
 
 <!-- herald-ledger-band -->
 
@@ -127,4 +156,4 @@ Doctor · pyforge crew · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

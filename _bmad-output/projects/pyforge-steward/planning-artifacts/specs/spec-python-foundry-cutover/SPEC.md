@@ -4,7 +4,7 @@ spec: python-foundry-cutover
 status: ready
 chain: pyforge-unifying-strategy
 created: "2026-09-04"
-updated: "2026-11-11"
+updated: "2026-11-28"   # AMENDED 2026-11-28 (steward Story 152.1; rendered from the memlog decision of that date, the operator rulings "Repo-first" and "Everything in one PR"): the deck-carriage answer in Open Questions names the tracked sources under presentations/, not a Claude Design prototype; nothing else re-derived.
 owner-dream: docs/dreams/pyforge-unifying-strategy.md
 extends: spec-pyforge-unifying-strategy  # cite this file's ids as fnd:CAP-N outside it; Unifying CAP-1..19 and pap:CAP-1..6 are different sets — never collapse
 surface: []
@@ -366,11 +366,13 @@ case-list or CI evidence. Launch stories: 44.3 / 44.7 / 44.12 done; Epic 54 kern
 
 ## Open Questions
 
-None. `deck-carriage` answered 2026-09-25 (operator): the deck binaries under
-`presentations/` stay `A-only`; B regenerates any deck on demand from its `.dc.html`
-prototype through herald's deck pipeline, already a `rebuild` row
-(`spec-pyforge-herald:CAP-20` to `spec-pyforge-herald:CAP-23`). Nothing is carried and no
-story is needed; 44.5's former deck-filter question closes with it.
+None. `deck-carriage` answered 2026-09-25 (operator) and amended 2026-11-28 (operator,
+"Repo-first"): the deck binaries under `presentations/` stay `A-only`; B regenerates any
+deck on demand from the tracked sources under `presentations/` (deck sources, facts,
+posters and the design-system mirror) through herald's deck pipeline, already a `rebuild`
+row (`spec-pyforge-herald:CAP-20` to `spec-pyforge-herald:CAP-23`); no Claude Design
+prototype is read, pulled or kept. Nothing is carried and no story is needed; 44.5's
+former deck-filter question closes with it.
 
 Also answered: `actions-minutes` (2026-09-04, amended 2026-09-13 D1/D1b — authoritative CAP-1
 evidence is fresh-clone local `detectors-ci` + `platform-ci-local`; CAP-10 / 44.15 is

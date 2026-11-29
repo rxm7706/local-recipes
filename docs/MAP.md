@@ -264,6 +264,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`reference/marshal-seed-findings.md`](reference/marshal-seed-findings.md) | marshal | authored |
 | [`reference/marshal-seed-managed-regions.md`](reference/marshal-seed-managed-regions.md) | marshal | authored |
 | [`reference/mcp-server-architecture.md`](reference/mcp-server-architecture.md) | fleet | pointer |
+| [`reference/roadmap.md`](reference/roadmap.md) | herald | generated |
 | [`reference/skills-catalog.md`](reference/skills-catalog.md) | steward | generated |
 | [`reference/station-cheat-sheet.md`](reference/station-cheat-sheet.md) | fleet | generated |
 | [`reference/station-state.md`](reference/station-state.md) | steward | authored |

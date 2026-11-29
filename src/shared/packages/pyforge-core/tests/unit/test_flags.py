@@ -258,6 +258,8 @@ _SHIPPED_CLOCKS = {
     "pyforge.steward.nkp_gitops_branch": ("steward", "118-9-", "2026-11-27", "2026-11-27", "2027-02-25"),
     # Stories 121.1 / 121.2 (fnd:CAP-9): steward cutover plan's two write modes; registered by Story 124.4.
     "pyforge.steward.cutover_ledger_write": ("steward", "121-2-", "2026-11-10", "2026-11-10", "2027-02-08"),
+    # herald Story 67.5 (CAP-66): the refresh run's input-hash gate; a kill switch ON everywhere from mint day.
+    "pyforge.herald.deck_refresh": ("herald", "67-5-", "2026-11-28", "2026-11-28", "2027-02-26"),
 }
 
 
@@ -306,6 +308,7 @@ _LATER_KILL_SWITCHES = {
     "pyforge.steward.nkp_gitops_branch": "2027-02-25",  # steward Story 118.9 (CAP-178), minted 2026-11-27
     "pyforge.steward.cutover_ledger_write": "2027-02-08",  # steward Stories 121.1 / 121.2 (fnd:CAP-9), 2026-11-10
     "pyforge.herald.site_shell": "2027-02-20",  # herald Story 53.1 (CAP-63), ON everywhere from mint, 2026-11-22
+    "pyforge.herald.deck_refresh": "2027-02-26",  # herald Story 67.5 (CAP-66), ON everywhere from mint, 2026-11-28
 }
 
 
@@ -412,6 +415,7 @@ def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_t
         "pyforge.steward.nkp_packs": {"dev": True, "staging": True, "production": True},
         "pyforge.steward.nkp_gitops_branch": {"dev": True, "staging": True, "production": True},
         "pyforge.steward.cutover_ledger_write": {"dev": True, "staging": True, "production": True},
+        "pyforge.herald.deck_refresh": {"dev": True, "staging": True, "production": True},
         "pyforge.marshal.verify_fix_loop": {"dev": True, "staging": True, "production": False},
         "pyforge.marshal.landing_ci_pauses": {"dev": True, "staging": False, "production": False},
         "pyforge.atlas.dependency_history_sensor": {"dev": True, "staging": True, "production": False},

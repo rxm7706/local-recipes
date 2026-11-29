@@ -1,4 +1,5 @@
-<div style="display:flex; align-items:baseline; gap:24px; border-bottom:3px solid #201e1d; padding-bottom:18px;">
+<div style="box-sizing:border-box; width:100%; height:100%; background:#f3f2f2; color:#201e1d; font-family:'Archivo',sans-serif; padding:88px 120px 68px; display:flex; flex-direction:column;">
+    <div style="display:flex; align-items:baseline; gap:24px; border-bottom:3px solid #201e1d; padding-bottom:18px;">
       <span style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:30px; color:#ec3013;">19</span>
       <h2 style="font-size:46px; margin:0; letter-spacing:-0.02em; font-weight:800;">The gate, in CI</h2>
     </div>
@@ -7,11 +8,11 @@
         <div style="display:flex; justify-content:space-between; align-items:center; padding:22px 28px; border-bottom:2px solid #d3d0cf; background:#eae9e9;"><span style="font-size:22px; font-weight:600;">warden / dependency-gate</span><span style="font-size:20px; color:#c22a10; font-weight:600;">✗ failing</span></div>
         <div style="padding:24px 28px; font-size:21px; line-height:1.7;">
           <div><span style="color:#1a7a3c;">✓</span> hygiene — clean</div>
-          <div><span style="color:#c22a10;">✗</span> security — 1 critical · <b>KEV-listed</b></div>
-          <div style="color:rgba(32,30,29,.6); padding-left:28px;">numpy 1.22.0 · GHSA-xxxx · EPSS 0.83</div>
+          <div><span style="color:#c22a10;">✗</span> vulnerability — <b>KEV-listed</b> on a pinned version</div>
+          <div style="color:rgba(32,30,29,.6); padding-left:28px;">driver vuln:&lt;advisory-id&gt;:&lt;pkg&gt;@&lt;ver&gt;</div>
           <div><span style="color:#1a7a3c;">✓</span> license — clean</div>
           <div style="margin-top:14px; border-top:2px solid #d3d0cf; padding-top:14px;">verdict <span style="color:#c22a10; font-weight:600;">policy-violation</span> · exit <span style="color:#c22a10; font-weight:600;">1</span></div>
-          <div style="color:rgba(32,30,29,.6); font-size:18px; margin-top:6px;">↳ report artifact: compliance-report.json</div>
+          <div style="color:rgba(32,30,29,.6); font-size:18px; margin-top:6px;">↳ report: <span>warden scan . --format json</span> · SBOM: <span>--sbom-output</span></div>
         </div>
       </div>
       <div>
@@ -22,3 +23,4 @@
     <div style="display:flex; justify-content:space-between; align-items:center; border-top:2px solid #d3d0cf; padding-top:16px; font-family:'IBM Plex Mono',monospace; font-size:15px; letter-spacing:0.04em; color:rgba(32,30,29,.55);">
       <span style="font-weight:600; color:#201e1d;">WARDEN</span><span>never false-green</span><span>ACT VI · 26</span>
     </div>
+  </div>

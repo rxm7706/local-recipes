@@ -27,20 +27,20 @@ STEWARD · The Provisioner · `docs/dreams/pyforge-steward.md`
 
 ### Mason stops at the registry. Steward starts there.
 
-Steward owns Deployment & Operations — the SDLC stage that fell between chairs until the 2026-07-23 ownership audit. It provisions runners and environments before anything runs, deploys services (not just artifacts), owns the credential lifecycle end-to-end, and enforces resource ceilings as machine-readable governance. Incident response rides on all four.
+Steward owns Deployment & Operations — the lifecycle stage where Privilege Drift lives. It provisions environments and machines before anything runs, deploys services (the Pages site, the platform), owns the credential lifecycle end to end, and declares resource ceilings a machine can read. Every duty answers with evidence.
 
 ---
 
 ## Why it matters — three outcomes
 
 **No privilege outlives its deployment**
-Keys are audited, rotated, revoked — the live case: the JFROG API key attaching to every outbound request, found by Doctor, remediated and lifecycle-owned by Steward.
+Keys are scoped, encrypted at rest, audited, rotated and revoked; the cross-host JFROG key leak is held closed by a named regression test — a Doctor finding, a Steward fix.
 
 **Budgets as governance, not hope**
-Machine-readable ceilings enforced with alerts — the difference between "locked at $1,500/month" and a number in a wiki nobody reads.
+A machine-readable ceiling, validated before it is written; `budget check` answers not-configured until a real metered spend source exists — never a fabricated pass.
 
 **Services answered-for**
-The Pages console, the pixi estate, the air-gap routing — deployed, hardened, observed, and owned when they break. Today done by hand; now with a name and a chair.
+The Pages site through one workflow, the pixi estate on one pin policy, the platform on its chart — deployed, hardened, observed, and owned when they break.
 
 ---
 
@@ -48,10 +48,11 @@ The Pages console, the pixi estate, the air-gap routing — deployed, hardened, 
 
 | Metric | Value |
 | --- | --- |
-| Duties consolidated (provision · deploy · keys · budgets) | **4** |
-| Live credential-leak case on the desk | **1 (JFROG key, remediation owned)** |
-| Pixi environments in the estate | **12** |
-| Privileges that should outlive their deployment | **0** |
+| Duties behind one CLI and one exit-code owner | **<span data-fact="steward_verbs">30</span>** |
+| Pixi environments in the estate | **<span data-fact="groundtruth_pixi_envs">36</span>** |
+| Capabilities shipped on the Spec | **<span data-fact="caps_shipped">177</span>** |
+| Capabilities ready, next on the Spec | **<span data-fact="caps_ready">7</span>** |
+| Stories done on the ledger | **<span data-fact="stories_done_total">553/571</span>** |
 
 ---
 
@@ -63,7 +64,7 @@ Nothing the factory needs is missing — and nothing it no longer needs stays pr
 
 **Provision the line. Hold the keys. Keep the lights on.**
 
-Steward · pyforge crew · Dream to Code
+Steward · PyForge Guild · Dream to Code
 
 <!-- herald-ledger-band -->
 
@@ -71,4 +72,4 @@ Steward · pyforge crew · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

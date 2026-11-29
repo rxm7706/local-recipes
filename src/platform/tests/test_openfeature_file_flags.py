@@ -894,6 +894,12 @@ _SHIPPED_BOOLEANS = {
         "staging": True,
         "production": False,
     },
+    # herald Story 67.5 (CAP-66): the refresh gate, ON everywhere.
+    "pyforge.herald.deck_refresh": {
+        "dev": True,
+        "staging": True,
+        "production": True,
+    },
     "pyforge.warden.non_python_ecosystems": {
         "dev": True,
         "staging": True,

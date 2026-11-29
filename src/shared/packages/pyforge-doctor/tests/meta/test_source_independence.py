@@ -141,6 +141,7 @@ SOURCE_MODULE: dict[Source, str] = {
     Source.DOCS_CURRENCY: "docs_currency.py",  # Story 30.2 (spec-pyforge-doctor CAP-84)
     Source.FRONTMATTER_DUPLICATE_KEYS: "frontmatter_duplicate_keys.py",  # Story 42.1
     Source.WRITER_LOCK: "writer_lock.py",  # Story 56.5 (spec-pyforge-doctor CAP-100)
+    Source.DECK_CURRENCY: "deck_currency.py",  # Story 74.1 (spec-pyforge-doctor CAP-101)
 }
 
 #: The one allowlisted exception (AD-11) -- a mapping, not a bare ``if``

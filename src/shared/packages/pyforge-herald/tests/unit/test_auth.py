@@ -1,9 +1,8 @@
 """``auth.py``'s role resolution + write-gate (Story 6.3, AD-16).
 
 Every test passes an explicit ``config_path`` under ``tmp_path`` -- never
-the real ``~/.herald/config`` -- mirroring the package's existing
-``credentials_file`` fixture convention (``tests/conftest.py``); the
-``deny_network`` autouse fixture is not the mechanism here (this module
+the real ``~/.herald/config``; the ``deny_network`` autouse fixture
+(``tests/conftest.py``) is not the mechanism here (this module
 reaches no network at all), but the "never touch the developer's real
 files" discipline is the same one.
 """

@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-11-28"
-source_sha: "69cd1c59b726aa7b6856842c98e788e39e8c5f8f"
+source_sha: "3f188dc7c1e1bc9ac81ed13e336c02845186bcfd"
 extract: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1183,6 +1183,14 @@ capabilities:
     path: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md
     mode: rebuild
     state: planned
+  - id: pyforge-doctor:CAP-101
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: doctor judges whether herald's outputs are current
+    path: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-28"
   - id: pyforge-herald:CAP-1
     spec: pyforge-herald
     station: pyforge-herald
@@ -1209,8 +1217,7 @@ capabilities:
     station: pyforge-herald
     heading: Design-Code-Bridge Framework
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-5
     spec: pyforge-herald
     station: pyforge-herald
@@ -1299,8 +1306,7 @@ capabilities:
     station: pyforge-herald
     heading: the Design mirror matches git byte-for-byte, and the bridge knows
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-18
     spec: pyforge-herald
     station: pyforge-herald
@@ -1339,7 +1345,7 @@ capabilities:
   - id: pyforge-herald:CAP-23
     spec: pyforge-herald
     station: pyforge-herald
-    heading: fourteen decks, not ten
+    heading: the deck family is counted, not typed
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
     mode: rebuild
     state: planned
@@ -1348,15 +1354,13 @@ capabilities:
     station: pyforge-herald
     heading: the Design side is used as a design surface
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-25
     spec: pyforge-herald
     station: pyforge-herald
     heading: the transport speaks the mcp SDK it actually has pinned
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-26
     spec: pyforge-herald
     station: pyforge-herald
@@ -1383,12 +1387,11 @@ capabilities:
     station: pyforge-herald
     heading: The account is enumerated and reconciled
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-30
     spec: pyforge-herald
     station: pyforge-herald
-    heading: Every presentation has a local twin
+    heading: Every presentation lives in the repository
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
     mode: rebuild
     state: planned
@@ -1397,8 +1400,7 @@ capabilities:
     station: pyforge-herald
     heading: The sweep pulls every twin Design changed
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-32
     spec: pyforge-herald
     station: pyforge-herald
@@ -1418,8 +1420,7 @@ capabilities:
     station: pyforge-herald
     heading: PowerPoints push back, and every push proves itself
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-35
     spec: pyforge-herald
     station: pyforge-herald
@@ -1515,8 +1516,7 @@ capabilities:
     station: pyforge-herald
     heading: the windowed Design read never loops on a stalled window
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-49
     spec: pyforge-herald
     station: pyforge-herald
@@ -1528,8 +1528,7 @@ capabilities:
     station: pyforge-herald
     heading: the second `sync-all` run is proven unchanged on a real deck
     path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
-    mode: rebuild
-    state: planned
+    mode: retire
   - id: pyforge-herald:CAP-51
     spec: pyforge-herald
     station: pyforge-herald
@@ -1630,6 +1629,22 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-26"
+  - id: pyforge-herald:CAP-65
+    spec: pyforge-herald
+    station: pyforge-herald
+    heading: herald's outputs state the present
+    path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-28"
+  - id: pyforge-herald:CAP-66
+    spec: pyforge-herald
+    station: pyforge-herald
+    heading: the currency check and the refresh run
+    path: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-28"
   - id: pyforge-core:CAP-1
     spec: pyforge-core
     station: pyforge-marshal
@@ -4423,6 +4438,14 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-28"
+  - id: pyforge-scribe:CAP-37
+    spec: pyforge-scribe
+    station: pyforge-scribe
+    heading: The Sentinel evidence is repatriated
+    path: _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-28"
   - id: fcl:CAP-1
     spec: foundry-capability-ledger
     station: pyforge-steward
@@ -5419,7 +5442,7 @@ capabilities:
   - id: pyforge-steward:CAP-135
     spec: pyforge-steward
     station: pyforge-steward
-    heading: the Design tier stops drifting
+    heading: practice vocabulary is teaching-only
     path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
     mode: rebuild
     state: planned

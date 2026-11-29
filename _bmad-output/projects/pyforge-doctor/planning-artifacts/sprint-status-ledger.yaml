@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: doctor
-# stories: 353
+# stories: 357
 development_status:
   1-1-package-scaffold-frozen-finding-doctorreport-contract-exit-code-module: done
   1-2-wrap-warden-s-engine-availability-self-check-fr-1: done
@@ -212,6 +212,8 @@ development_status:
   71-1-the-live-writer-lock-proof-runs-on-a-dispatched-branch-run: done
   72-1-doctor-s-skill-description-says-the-persona-consults-it: done
   73-1-doctor-s-skill-citations-are-checked-at-their-lines: done
+  74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture: done
+  74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire: done
   8-1-the-parser-reads-every-legacy-tier-3-shape: done
   8-2-minting-picks-the-next-free-suffix-per-station-convention: done
   8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision: done
@@ -363,6 +365,8 @@ development_status:
   epic-72-retrospective: optional
   epic-73: done
   epic-73-retrospective: optional
+  epic-74: done
+  epic-74-retrospective: done
   epic-8: done
   epic-8-retrospective: optional
   epic-9: done

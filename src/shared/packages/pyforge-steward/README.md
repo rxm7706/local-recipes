@@ -3,7 +3,7 @@
 General documentation (architecture, operations, how-tos): docs/MAP.md at the repository root.
 
 Steward — the Provisioner's station: the `steward` CLI (also `pyforge steward …`) for credentials, deployment,
-provisioning, budget, sync, workspaces, upgrades, the estate, CI pauses, Pages and the preflight — 31 duties in all.
+provisioning, budget, sync, workspaces, upgrades, the estate, CI pauses, Pages and the preflight — 30 duties in all.
 
 - **Dream:** `docs/dreams/pyforge-steward.md`
 - **Planning:** `_bmad-output/projects/pyforge-steward/planning-artifacts/`

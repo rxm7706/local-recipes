@@ -2316,11 +2316,14 @@ PITCH_TITLES = {"agentic-sdlc": "Agentic AI across the SDLC"}
 _PITCH_CHECK = ("prototype", "exec", "infographic", "marp", "standalone", "pptx")
 # spec-design-sync-loop CAP-2 (Story 23.2): presentations/_design-systems/ is
 # a library home (Modernist/Broadsheet/Nocturne, mirrored not authored), not
-# a deck; six-quarter-roadmap/ and llm-knowledge-bases/ are local twins that
-# do not follow the deck-family build pipeline either (each one's own README
-# says so) -- scoring any of the three against the 6-artifact standard would
-# report a permanent, meaningless partial "deck".
-_NOT_A_DECK = frozenset({"_design-systems", "six-quarter-roadmap", "llm-knowledge-bases"})
+# a deck; llm-knowledge-bases/ is a local twin that does not follow the
+# deck-family build pipeline either (its own README says so) -- scoring either
+# against the 6-artifact standard would report a permanent, meaningless partial
+# "deck". The Design-wrapped `- Infographic.dc.html` head and the decks retired
+# to archive/presentations/ (marshal Story 132.1) leave the scan by the scan's
+# own shape: the infographic is the Infographic Deck with its standalone poster,
+# and only presentations/ is read.
+_NOT_A_DECK = frozenset({"_design-systems", "llm-knowledge-bases"})
 
 
 def scan_pitch() -> list[dict]:
@@ -2337,8 +2340,7 @@ def scan_pitch() -> list[dict]:
             "prototype": any(n.endswith(".dc.html") and "Executive Summary" not in n
                              and "Infographic" not in n for n in names),
             "exec": any("Executive Summary" in n for n in names),
-            "infographic": (any(n.endswith("- Infographic.dc.html") for n in names)
-                            and any("Infographic Deck" in n for n in names)
+            "infographic": (any("Infographic Deck" in n for n in names)
                             and any("Infographic standalone" in n for n in names)),
             "marp": len(marp_md) >= 3,
             "standalone": bool(list(marp.glob("*standalone*.html"))) if marp.is_dir() else False,

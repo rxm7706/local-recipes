@@ -2,91 +2,121 @@
   {
     "id": "01-cover",
     "label": "Cover",
-    "notes": "The master vision deck. One line: PyForge is a Dream-to-Code factory — everything starts with a raw human aspiration, and an eight-persona crew carries it to shipped, validated code. This deck is the founding story; each persona has its own chapter deck.",
+    "notes": "The master vision deck. One line: PyForge is a Dream-to-Code factory — everything starts with a raw human aspiration, and a Guild of Smiths, one per station, carries it to shipped, validated code. This deck is the Charter's own deck; each station has its own chapter deck.",
     "bg": "#f3f2f2"
   },
   {
     "id": "02-act-i-the-dream",
     "label": "Act I — The Dream",
-    "notes": "Act I: the genesis. What a Dream is and why the whole model starts there rather than with a ticket or a spec.",
+    "notes": "Act I: the problem and the model. What a Dream is, and why the whole model starts there rather than with a ticket or a spec.",
     "bg": "#201e1d"
   },
   {
     "id": "03-tier-0-where-work-starts",
     "label": "Tier 0 — where work starts",
-    "notes": "A Dream is a markdown doc in docs/dreams — Tier 0 of the layout, upstream of everything. It holds the WHY; BMAD turns it into the spec (the WHAT); code follows. The frontmatter tracks its lifecycle: seeded, in-deck, in-spec, realized.",
+    "notes": "A Dream lives in docs/dreams — Tier 0, upstream of everything. Each station has one Dream, and a new capability is a dated entry appended to it. It holds the why; bmad-spec distills the Spec, the what; code follows. The status names the act that completed: dreamt, pitched, specified, realized, archived.",
     "bg": "#f3f2f2"
   },
   {
     "id": "04-dream-deck-spec-code",
     "label": "Dream → Deck → Spec → Code",
-    "notes": "The cadence: Herald touches the Dream first and renders The Deck — cheap visual alignment before expensive commitment. Then Marshal solidifies the same Dream into the spec via bmad-spec or the planning chain, and the factory builds from the contract. Deck before spec; spec before code.",
+    "notes": "The cadence: Herald touches the Dream first and renders the deck — cheap visual alignment before expensive commitment. bmad-spec distills the same Dream into the Spec, the five-field contract; a numbered story precedes any code; the factory builds from the contract. Deck before spec; spec before story; story before code.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "05-act-ii-the-crew",
-    "label": "Act II — The Crew",
-    "notes": "Act II: who carries the Dream. Eight Smiths, each with its own chapter deck in this same design system.",
+    "id": "05-act-ii-the-guild",
+    "label": "Act II — The Guild",
+    "notes": "Act II: the cast. The Smiths, one per station, each holding a lifecycle stage and the independent verdict over it — and each with its own chapter deck in this same design system.",
     "bg": "#201e1d"
   },
   {
-    "id": "06-eight-smiths-eight-mottos",
-    "label": "Eight Smiths, eight mottos",
-    "notes": "The crew at a glance, each with its motto. Herald proclaims and bookends the pipeline; Marshal commands the BMAD factory; Atlas maps; Warden guards; Mason binds and ships; Doctor keeps it alive; Scribe keeps what the team knows; Steward provisions, holds the keys, and keeps the lights on. Each persona's chapter deck lives at presentations/pyforge-…, one per persona.",
+    "id": "06-the-smiths-and-their-mottos",
+    "label": "The Smiths and their mottos",
+    "notes": "The Guild at a glance, each Smith with its motto. Herald proclaims and bookends the pipeline; Marshal runs the line; Atlas maps; Warden guards; Mason binds and ships; Doctor keeps it alive; Scribe keeps what the team knows; Steward provisions, holds the keys and keeps the lights on. Each station's chapter deck lives under presentations/, one folder per station.",
     "bg": "#f3f2f2"
   },
   {
     "id": "07-the-sdlc-staffed",
     "label": "The SDLC, staffed",
-    "notes": "Every SDLC phase has an owner persona and a skill set — today and the frontier. Deployment &amp; Operations was orphaned until Steward joined.",
+    "notes": "Every lifecycle phase has an owner station, a command grammar and a wielded skill. Every station, Mason included, has its own station skill; the packaging craft skill is shared by every Smith who touches a recipe. Steward owns deployment and operations.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "08-the-autonomy-gradient",
-    "label": "The autonomy gradient",
-    "notes": "Autonomy is a gradient L1-L5, not a leap of faith. L3 is the production ceiling running here today; unsafe calls escalate.",
-    "bg": "#f3f2f2"
-  },
-  {
-    "id": "09-the-master-pipeline",
-    "label": "The Master Pipeline",
-    "notes": "The full automation loop: Doctor checks the machinery before the run; Herald captures the Dream into the vision deck; Marshal spins the BMAD factory from the spec; Atlas charts the dependency map; Warden audits; Mason binds and ships; Doctor keeps monitoring; Herald broadcasts the notables. Supervised end to end by Marshal, opened and closed by Herald.",
-    "bg": "#f3f2f2"
-  },
-  {
-    "id": "10-act-iii-a-running-factory",
-    "label": "Act III — A running factory",
-    "notes": "Act III: this is not a metaphor deck. The factory already runs — with shipped, verifiable results.",
+    "id": "08-act-iii-running-the-line",
+    "label": "Act III — Running the line",
+    "notes": "Act III: running the line. How far the agents are trusted, and how a Dream moves through every station in one supervised loop.",
     "bg": "#201e1d"
   },
   {
-    "id": "11-proof",
-    "label": "Proof",
-    "notes": "Three proofs the model runs. Atlas: 32 of 32 stories shipped across waves 0 through H, PRs 58 to 105, driven by bmad-loop. Warden: 23 of 31 mid-loop with an honest compliance gate that never false-greens. The Bridge: Design and Code became one continuous surface — five decks seeded with zero manual downloads, and the loop is specced as the herald CLI.",
+    "id": "09-the-autonomy-gradient",
+    "label": "The autonomy gradient",
+    "notes": "Autonomy is a gradient L1 to L5, not a leap of faith. L3, conditional with context gates, is the production ceiling running here: unattended story loops inside machine-readable bounds, and anything unsafe escalates to a human instead of being guessed. The level is set per story.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "12-one-dream-nine-decks",
-    "label": "One Dream, nine decks",
-    "notes": "How the deck family hangs together: this Genesis deck is the parent narrative; the eight persona decks are its chapters, all in the shared Modernist Archivo system so they present side by side; agentic-sdlc is the origin engine the family was forked from. Every deck round-trips through Claude Design via the bridge.",
+    "id": "10-the-master-pipeline",
+    "label": "The Master Pipeline",
+    "notes": "The full automation loop, in each station's real grammar: Doctor checks the machinery before the run; Herald re-derives the vision deck from the repository; Marshal dispatches the story from the Spec; Atlas runs its pipelines; Warden scans; Mason builds and ships, a dry run until the operator says yes; Doctor keeps monitoring; Herald records the success claim and the notices. Supervised end to end by Marshal, opened and closed by Herald.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "13-portable-by-construction",
+    "id": "11-act-iv-the-product",
+    "label": "Act IV — The product",
+    "notes": "Act IV: the product. What the model is today — a real package per station, one grammar each, and the deck family that tells it.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "12-one-grammar-per-station",
+    "label": "One grammar per station",
+    "notes": "Each station is a real package with a real command grammar, its own environment, its own station skill, its own portal and an MCP face — and each says what it refuses. The refusals keep one station from quietly becoming a second copy of another.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "13-the-deck-family",
+    "label": "The deck family",
+    "notes": "How the deck family hangs together: this deck is the Charter's; each station deck is one chapter, and the unifying-strategy deck tells the fleet's strategy — all in the shared Modernist system. Decks are authored in the repository; published Claude Artifacts are where people view, comment and edit; a wanted edit comes back by hand at the next refresh run, and a check holds every deck to the tree.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "14-act-v-where-it-runs",
+    "label": "Act V — Where it runs",
+    "notes": "Act V: who it serves and where it runs — any framework, two repositories, and any repository that adopts the model.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "15-portable-by-construction",
     "label": "Portable by construction",
-    "notes": "The portability contract: the Dream and the neutral spec kernel are the shared layers every framework can consume; decomposition and execution are per-framework. BMAD produces the spec, but CrewAI, Agno, LangGraph or Devin can start from the same Dream or the same kernel — and be verified against the same oracle. No vendor lock, by construction.",
+    "notes": "The portability contract: the Dream and the neutral Spec are the shared layers every framework can consume; decomposition and execution are per-framework. BMAD produces the Spec, but CrewAI, Agno, LangGraph or Devin can start from the same Dream or the same Spec — and be verified against the same oracle. No vendor lock, by construction.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "14-genesis-is-also-the-seed",
-    "label": "Genesis is also the seed",
-    "notes": "The reason this deck is named genesis: it doubles as the bootstrapper. Present it to align a team, then run genesis to install the operating model — a greenfield repo born Dream-first, or a brownfield repo adopting the tiers, the crew, and the bridge without disturbing what already runs. This very repo was the first brownfield adoption.",
+    "id": "16-two-roots-a-writes-b-regenerates",
+    "label": "Two roots — A writes, B regenerates",
+    "notes": "PyForge lives in two repositories. A, this one, local-recipes, is the control plane, the oracle and the root of record, and it is never archived. B, python-foundry, is the lasting root: it reads A at a pinned commit and regenerates each station from its Dream plus its memlog — never by moving code. Every capability crosses by its mode in the capability ledger; there is no move mode. The flag pyforge.cutover_root still names A, and only the operator flips it, by hand.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "15-build-more-architect-dreams",
+    "id": "17-installed-anywhere",
+    "label": "Installed anywhere",
+    "notes": "The operating model is installable: a greenfield repository born Dream-first, or a brownfield repository adopting the tiers and the Guild without disturbing what already runs. This repository is itself a brownfield adoption. The record of the model lives with the Charter; the installer is Marshal's to run.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "18-act-vi-the-road-ahead",
+    "label": "Act VI — The road ahead",
+    "notes": "Act VI: the road ahead — what runs now, what comes next, what is named and deliberately not built, and the creed.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "19-now-next-later",
+    "label": "Now · next · later",
+    "notes": "Now: every station runs as a real package with its own grammar, skill, portal and MCP face; gated story loops are the production ceiling; the whole chain is checkable, and every deck is held to the tree. Next: the Guildhall referent, the one constitutional claim still unbacked, and the cutover's switch, which only the operator flips. Later, named and deliberately not built: a station beyond the roster, rewriting the Charter into a Spec, and Warden's vision axes.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "20-build-more-architect-dreams",
     "label": "Build More Architect Dreams",
-    "notes": "Close: the factory exists so that more dreams get built — captured by Herald, enforced by Marshal, mapped by Atlas, guarded by Warden, bound by Mason, kept alive by Doctor. Everything starts with a Dream. Write yours in docs/dreams.",
+    "notes": "Close, the creed: the factory exists so that more Dreams get built — captured by Herald, run by Marshal, mapped by Atlas, guarded by Warden, bound by Mason, kept alive by Doctor, remembered by Scribe, provisioned by Steward. Everything starts with a Dream. Write yours in docs/dreams.",
     "bg": "#ec3013"
   }
 ]

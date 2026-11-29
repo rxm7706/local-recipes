@@ -20,6 +20,7 @@ from .estate import (
     _list_journals,
     _load_journal,
     _production_deps,
+    _write_journal,
 )
 from .interfaces import DutyResult
 
@@ -453,7 +454,7 @@ def run_realize(
             doc.setdefault("bmad", {})
             if isinstance(doc["bmad"], dict):
                 doc["bmad"]["realize_preflight"] = bmad_block
-        journal_path.write_text(json.dumps(doc, indent=2) + "\n", encoding="utf-8")
+        _write_journal(journal_path, doc, deps.root)
 
     summary = f"estate realize: {len(due)} row(s)"
     return DutyResult(ok=True, summary=summary, details={"due": due, "realize": entries})

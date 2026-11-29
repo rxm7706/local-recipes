@@ -1,24 +1,14 @@
 # llm-knowledge-bases
 
-A local twin of the **LLM Knowledge Bases** Claude Design project — one
-standalone `LLM Knowledge Bases.html` poster, pulled byte-exact, verbatim,
-plus the `deck-stage.js` runtime it loads by relative path (so the poster
-actually renders standalone). Like `six-quarter-roadmap`, this is not one
-of the fourteen `pyforge-*` station decks and is not built through the
-React + Vite deck-family pipeline.
+One standalone poster, `project/LLM Knowledge Bases.html`, kept as it stands, plus the
+`deck-stage.js` runtime it loads by relative path so it renders on its own. It is not a station
+deck: it is not built through the deck pipeline, and the currency check holds it to the fleet's
+current names and its stamps only (`docs/how-to/presentation-deck.md` § *The deck family*).
 
-**Scope note.** This Design project also carries a large amount of content
-unrelated to `local-recipes` or the PyForge Guild: a `Sentinel-Build-Spec-
-vlatest.md` build spec (and its dated `archive/`), two `Sentinel-*-Deck-
-*.html` decks, `scripts/`, `tokens/`, and `screenshots/` for that same
-separate effort, plus `COMMIT_MSG.txt`/`PR_BODY.md` for an unrelated repo's
-pull request — none of it carries a `github.md` bridge record tying it to
-this repo (only `agentic-sdlc` and `six-quarter-roadmap` carry one at all;
-most twins have none). Only the one file matching the Design project's own
-name is mirrored here; the rest is left in Design, untouched. (One further
-file, `uploads/Gemini-Infographic-Sentinel-Knowledge.png`, is a ~6.4 MiB
-binary `read_file` cannot return at all regardless of scope.)
-
-## Design project (the bridge's far end)
-Prototype lives in Claude Design project **"LLM Knowledge Bases"** (`fca0375d-4244-41e5-afae-fb59992ce346`):
-https://claude.ai/design/p/fca0375d-4244-41e5-afae-fb59992ce346
+**Scope note.** The same source material carried the Sentinel effort, the ancestor Dream PyForge
+absorbed ([`archive/docs/dreams/sentinel.md`](../../archive/docs/dreams/sentinel.md)): a
+`Sentinel-Build-Spec-vlatest.md` build spec (and its dated `archive/`), two `Sentinel-*-Deck-*.html`
+decks, `scripts/`, `tokens/` and `screenshots/`. Its 23 text files live byte for byte under
+[`archive/docs/intake/sentinel/`](../../archive/docs/intake/sentinel/README.md), beside the
+`COMMIT_MSG.txt`/`PR_BODY.md` of the pull request that never landed; its images are not kept. None
+of it is a part of this poster, so only the poster is kept here.

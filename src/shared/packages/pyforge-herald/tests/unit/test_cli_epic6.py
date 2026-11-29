@@ -68,11 +68,11 @@ def test_unknown_deck_subcommand_exits_2_and_names_deck_choices_not_top_level(ca
     subcommands' list from argparse's own choices at whichever nesting
     level raised -- an earlier draft hardcoded the top-level list, which
     would have wrongly suggested 'progress'/'success'/'notice' for a typo
-    under `deck` (which only ever has `seed`)."""
+    under `deck` (which has its own verbs, `sync-all` among them)."""
     assert cli.main(["deck", "bogus"]) == 2
     err = capsys.readouterr().err
     assert "unknown command 'bogus'" in err
-    assert "'seed'" in err
+    assert "'sync-all'" in err
     assert "progress" not in err
 
 
@@ -341,5 +341,5 @@ def test_unclear_flag_names_the_problem_and_suggests_help(capsys):
 def test_top_level_epilog_has_copy_paste_examples(capsys):
     assert cli.main(["--help"]) == 0
     out = capsys.readouterr().out
-    assert "herald deck seed" in out
+    assert "herald deck sync-all" in out
     assert "herald progress" in out

@@ -55,7 +55,7 @@ const actI = divider(
   'ACT I',
   'The case for change',
   'Why AI-augmented isn&rsquo;t enough &mdash; and what changes when agents run the phases.',
-  "Act one. Why the AI-augmented status quo isn't enough: the shift, what agentic AI-SDLC means, the maturity spectrum, and the core idea.",
+  "Act one. Why the AI-augmented status quo isn't enough: the shift, what agentic AiDD means, the maturity spectrum, and the core idea.",
   'Act I · The case for change'
 );
 const actII = divider(
@@ -104,7 +104,7 @@ const order = [
   'Contents',
   '@ACT1',
   'The shift',
-  'What is AI-SDLC',
+  'What is AiDD',
   'Maturity spectrum',
   'Core idea',
   '@ACT2',

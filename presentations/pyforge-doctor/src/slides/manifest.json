@@ -2,7 +2,7 @@
   {
     "id": "01-cover",
     "label": "Cover",
-    "notes": "One line: Doctor is the health and diagnostics authority of the PyForge factory — sound machinery before the run, a finger on the fleet's pulse after the ship. Its instruments already exist across atlas and warden; Doctor is the consolidation.",
+    "notes": "One line: Doctor is the health and diagnostics authority of the PyForge factory — sound machinery before the run, a finger on the fleet's pulse after the ship, and the standing verdict on every other station's artifacts. Its instruments already exist across cf_atlas and Warden; Doctor is the consolidation.",
     "bg": "#f3f2f2"
   },
   {
@@ -14,25 +14,25 @@
   {
     "id": "03-preventive-vigilance",
     "label": "Preventive vigilance",
-    "notes": "Mindset one: a fault caught in triage is cheaper than one caught in production. The self-check runs before the factory spins — a missing engine or broken config fails fast, never mid-build.",
+    "notes": "Mindset one: a fault caught in triage is cheaper than one caught in production. The self-check runs before the factory spins — a missing engine fails fast, never mid-build, and an unscoped credential is reported before anyone's run needs it.",
     "bg": "#f3f2f2"
   },
   {
     "id": "04-continuous-pulse",
     "label": "Continuous pulse",
-    "notes": "Mindset two: never one-and-done. Once packages ship, Doctor keeps watching — freshness and drift, new advisories, abandonment signals — surfacing regressions the moment they appear.",
+    "notes": "Mindset two: never one-and-done. Once packages ship, Doctor keeps watching — staleness, new advisories, abandonment, adoption and upstream lag — surfacing regressions the moment they appear.",
     "bg": "#f3f2f2"
   },
   {
     "id": "05-act-ii-the-practice",
     "label": "Act II — The practice",
-    "notes": "Act II: the practice — the three duties and their CLI.",
+    "notes": "Act II: the practice — the duties and their CLI.",
     "bg": "#201e1d"
   },
   {
-    "id": "06-the-three-duties",
-    "label": "The three duties",
-    "notes": "The three duties and their CLI: pre-flight diagnostics before Marshal spins the factory; continuous fleet monitoring across the shipped estate; and remediation guidance — findings translated into prioritized worklists.",
+    "id": "06-the-duties",
+    "label": "The duties",
+    "notes": "The duties and their CLI: pre-flight diagnostics before the factory spins; continuous fleet monitoring across the shipped estate; and remediation guidance — findings translated into partitioned, ranked worklists with a named root cause.",
     "bg": "#f3f2f2"
   },
   {
@@ -44,17 +44,29 @@
   {
     "id": "08-existing-instruments",
     "label": "Existing instruments",
-    "notes": "The instruments Doctor unifies: the atlas health surface (feedstock-health, staleness-report, behind-upstream), the atlas advisory watch (cve-watcher, release-cadence, adoption signals), and the engine self-check pattern from Warden. One bedside manner over all of them.",
+    "notes": "The instruments Doctor unifies: the cf_atlas health surface (feedstock-health, staleness-report, behind-upstream), the cf_atlas advisory and lifecycle watch (cve-watcher, release-cadence, adoption), and Warden's engine self-check, called as a library. One bedside manner over all of them.",
     "bg": "#f3f2f2"
   },
   {
     "id": "09-prescriptions-not-reports",
     "label": "Prescriptions, not reports",
-    "notes": "The differentiator: Doctor never stops at a finding. Every diagnosis names the root cause and comes with an ordered remediation plan — what to patch, upgrade or retire, in what order.",
+    "notes": "The differentiator: Doctor never stops at a finding. With --prescribe every finding is partitioned into actionable, blocked or accepted-risk; the actionable set is ranked — KEV first, then EPSS, then the smaller upgrade lag — and each prescription names its root cause.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "10-keep-the-ecosystem-alive",
+    "id": "10-the-standing-verdict",
+    "label": "The standing verdict",
+    "notes": "The station that builds an artifact is never the final word on it. Every detector whose subject is another station's artifact is a Doctor source, barred from importing the station it judges: the Marshal's ledgers and chain first, then the requirement arrows, the frozen paths, the capability ledger and the writer lock, then steward's CI surfaces, the Pages site and herald's decks.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "11-operability-not-policy",
+    "label": "Operability, not policy",
+    "notes": "Doctor's exit code answers whether the machine can run, never whether the code may merge: zero when no finding fails, two on a failing finding, a usage error or a refused actuator, one-thirty when interrupted. A warn never changes the exit. Findings stay advisory or become Warden inputs; the merge bar is the detector aggregate's verdict, not Doctor's.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "12-keep-the-ecosystem-alive",
     "label": "Keep the ecosystem alive",
     "notes": "Close on the motto: check the vitals, diagnose the fault, keep the ecosystem alive. The factory only stays autonomous if something is always watching its health.",
     "bg": "#ec3013"

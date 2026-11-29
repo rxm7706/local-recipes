@@ -1,7 +1,11 @@
 # The fact ledger — `presentations/<slug>/facts.yaml`
 
-Companion to `SPEC.md` (CAP-2, CAP-5). One file per deck, tracked in git, re-derived on demand.
+Companion to `SPEC.md` (CAP-15, CAP-18). One file per deck, tracked in git, re-derived on demand.
 The poster is authored *from* this file; the advisory check reads the poster *against* it.
+
+> **Standing:** amended 2026-11-28 (spec-pyforge-herald CAP-15 as amended and CAP-66 as minted that day; Epic 67).
+> Each ledger gains the structural rows CAP-66's currency check judges, the `dream_log_<date>` rows are dropped, and
+> a date row is shown only marked, under the poster's "as of" stamp, and never moves a verdict.
 
 ## Shape
 
@@ -37,13 +41,23 @@ not guessed.
 | Station package version | `src/shared/packages/pyforge-<station>/pyproject.toml` | `version =` |
 | BMAD core / bmad-loop versions | `_bmad/_config/manifest.yaml`; `pixi.lock` | manifest `installation.version`; the single locked `bmad-loop` conda package version (omitted when the lock holds more than one) |
 | conda-forge-expert skill version | `.claude/skills/conda-forge-expert/SKILL.md` frontmatter | `version:` |
-| MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e local-recipes bmad-groundtruth` (the literal `scripts/deck_facts.py` writes as this row's `source:` in every `facts.yaml`; the task runs under `-e pyforge-guild`, and moving the script's strings is `DW-herald-50-2-1`) | JSON keys |
+| MCP tool count, atlas phases, pixi envs, schema version, gotcha max | `pixi run -e pyforge-guild bmad-groundtruth` | JSON keys |
 | Capability counts and status | `_bmad-output/projects/<slug>/planning-artifacts/specs/spec-<x>/SPEC.md` | capability *definition* lines in the spec's own id scheme (`- **CAP-N**` or `- **HER-N**`), never prose mentions; frontmatter `status` |
 | Dream status | `docs/dreams/<slug>.md` frontmatter | `status:` |
-| CLI verbs | the module named by the station's `[project.scripts]` console entry, or its whole `cli/` sub-package | distinct literal `add_parser("<verb>")` first arguments (static scan) |
 | Test counts | `pixi run -e pyforge-<station> pytest --collect-only -q` in the station's own env | last line `N tests collected` |
-| Dates | the poster's own `git log -1`, HEAD's commit date, and every dated entry of the deck's Dream Realization log | `poster_last_commit_date`, `tree_commit_date`, one `dream_log_<date>` row per entry; a date outside the chain stays `unmarked` by design |
+| Dates | the poster's own `git log -1` and HEAD's commit date | `poster_last_commit_date`, `tree_commit_date`; shown only as a marked fact under the "as of" stamp, never a verdict (no `dream_log_<date>` row: a deck tells no dated history, CAP-65) |
+| Guild roster (structural) | `docs/governance/guild-roster.json` `stations` | `guild_stations`, the station names in roster order, on every deck (its count a `shown_as` literal) |
+| Station verbs or duties (structural) | the station's own `--help` (`pixi run --frozen -e pyforge-<station> <console entry> --help`), run at the refresh (never on the check's clone) | the verb (or duty) names its top-level `--help` lists, in order, as `<station>_verbs` on the station's deck (argparse choices, click `Commands:`, typer's Commands box); never a static `add_parser` scan, which miscounts verbs registered dynamically |
+| Capability counts by marker (structural) | the deck's own Spec's `SPEC.md` | distinct capability ids by the first `(shipped`, `(ready` or `(retired <date>` marker on their definition line: `caps_shipped`, `caps_ready`, `caps_retired` (a range heading and an unmarked line count under none) |
 | Feedstock / recipe counts (Mason) | `recipes/` directory and the atlas `my_feedstocks` surface | count; name the surface used |
+
+## Structural and volatile rows
+
+A **structural** row names something a reader acts on: the roster, a station's verbs or duties, the capabilities by
+marker, a command, flag or path. CAP-66's currency check (`scripts/deck_currency.py`, the `deck-currency` task) moves its
+verdict only when a structural row, or a citation it backs, no longer matches the tree. A **volatile** row is a count
+that moves with every merge (stories, epics, tests, lines): it is re-derived and reported, and never changes the
+verdict.
 
 ## Derivation, check and refresh
 
@@ -54,7 +68,7 @@ one pixi task, no CFE three-place rule since it is not a conda-forge-expert scri
 **Surface walk (`spec-deck-family-lockstep` CAP-2, Story 21.3 — not this spec's own CAP-2).**
 `--check` and `--refresh` no longer read the poster alone —
 both walk every **marked surface** of the deck: the poster (always, whether marked or not, exactly
-as before), plus `project/<Persona> - Infographic.dc.html` (the head), `project/<Persona> -
+as before), plus `project/<Persona> - Infographic.dc.html` (the head, which retires with herald Story 67.7, CAP-20 as amended 2026-11-28), `project/<Persona> -
 Infographic Deck.dc.html`, `project/<Persona> - Executive Summary.dc.html`, and the three
 Standard-export-set marp sources (`src/marp/<slug>-{deck,executive-summary,infographic}-<date>.md`
 — the newest dated file per kind, never a `-narration-` sibling). A surface enters the walk only
@@ -67,7 +81,8 @@ always has, byte-for-byte.
 surface's visible text, checks every `data-fact="<id>"` mark on it, and reports per surface,
 headed by which file it is (a fully clean surface prints no block at all): `unmarked` (a swept
 token with no row), `mismatch` (a mark whose text is not the row's value or a `shown_as` literal).
-`drifted` (a row whose live re-derivation differs) and `unsourced` (a row the current run could
+`drifted` (a row whose live re-derivation differs), `dated` (a date row whose re-derivation differs:
+reported, never counted as drift, since a date never moves a verdict) and `unsourced` (a row the current run could
 not derive) are ledger-wide, not surface-scoped, and print once. `unshown` (a row neither marked
 nor shown anywhere) is deck-wide: it asks whether the value appears on ANY walked surface, not the
 poster alone. Bare integers and status words are not swept — mark them. Exit code is always 0
@@ -95,6 +110,6 @@ ledger written past it with nothing left to compare it against. Lines per surfac
 presentations/<slug>/<file>` (printed even when clean), `refreshed <id> "<old>" -> "<new>"`,
 `skipped <id> <reason>`, `unvisited <id> ...`; one aggregate `summary <slug>: N refreshed, M
 skipped` at the end, summed across every walked surface. Exit 0 always. `--refresh --check` runs
-the (surface-walking) check afterwards. The standing currency sweep is: land a ledger-moving
-change → `deck-facts <slug> --refresh --check` per rebuilt deck → re-push the rewritten surfaces →
-commit.
+the (surface-walking) check afterwards. The standing currency sweep is the refresh run (CAP-66): merge the published artifacts' edits by
+hand → `deck-facts <slug> --refresh --check` per deck → re-derive what the input hashes say moved →
+commit; publishing to claude.ai is the operator's act.
