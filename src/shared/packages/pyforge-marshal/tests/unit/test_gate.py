@@ -590,7 +590,7 @@ def test_text_renders_the_spec_binding_fields():
                 "violations": 0,
                 "has_binding": True,
                 "declared_commands": ["pytest -q"],
-            }
+            },
         },
         (),
     )

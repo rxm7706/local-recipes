@@ -641,6 +641,10 @@ def test_sigkilled_holder_does_not_block_next_run(tmp_path: Path) -> None:
     lock = tmp_path / "platform-ci-local.lock"
     work = tmp_path / "work"
     bin_dir = _prepare_stub_root(tmp_path)
+    # The script's default ports are the machine's leftover postgres (15432) and redis (16379).
+    # _refuse_port_in_use exits before any service starts, and the wait below would sit for 60s.
+    pg_port = str(_free_port())
+    redis_port = str(_free_port())
     env = os.environ.copy()
     env.update(
         {
@@ -649,6 +653,8 @@ def test_sigkilled_holder_does_not_block_next_run(tmp_path: Path) -> None:
             "PLATFORM_CI_LOCAL_LOCK": str(lock),
             "PLATFORM_CI_LOCAL_WORK": str(work),
             "PLATFORM_CI_LOCAL_LOCK_WAIT": "120",
+            "PLATFORM_CI_LOCAL_PG_PORT": pg_port,
+            "PLATFORM_CI_LOCAL_REDIS_PORT": redis_port,
             "PLATFORM_CI_LOCAL_ENGINE": "docker",
             "PLATFORM_CI_STUB_SLOW": "1",
             **_marker_env(tmp_path),
@@ -664,7 +670,14 @@ def test_sigkilled_holder_does_not_block_next_run(tmp_path: Path) -> None:
     # Killed once its services are up: they lead sessions of their own (setsid) and outlive it, and the next run must
     # still take the lock and pass.
     events = work / ".events"
-    _wait_until(lambda: events.is_file() and "start " in events.read_text(encoding="utf-8"), "the holder's services")
+
+    def _services_started() -> bool:
+        code = holder.poll()
+        if code is not None:
+            raise AssertionError(f"holder exited {code} before its services started")
+        return events.is_file() and "start " in events.read_text(encoding="utf-8")
+
+    _wait_until(_services_started, "the holder's services", timeout=15)
     os.killpg(holder.pid, signal.SIGKILL)
     holder.wait(timeout=10)
     time.sleep(0.5)
@@ -676,6 +689,8 @@ def test_sigkilled_holder_does_not_block_next_run(tmp_path: Path) -> None:
             "PLATFORM_CI_LOCAL_LOCK": str(lock),
             "PLATFORM_CI_LOCAL_WORK": str(work),
             "PLATFORM_CI_LOCAL_LOCK_WAIT": "30",
+            "PLATFORM_CI_LOCAL_PG_PORT": pg_port,
+            "PLATFORM_CI_LOCAL_REDIS_PORT": redis_port,
         },
     )
     assert follow.returncode == 0

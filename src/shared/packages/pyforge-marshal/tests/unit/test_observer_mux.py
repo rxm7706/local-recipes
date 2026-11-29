@@ -430,8 +430,7 @@ def test_capture_pane_timeout_stays_below_the_supervisor_tick():
     nudge_process_calls = 3
     settle_waits = 2
     assert (
-        nudge_process_calls * module._CAPTURE_PANE_TIMEOUT_S + settle_waits * module._SEND_TEXT_SETTLE_S
-        < _TICK_SECONDS
+        nudge_process_calls * module._CAPTURE_PANE_TIMEOUT_S + settle_waits * module._SEND_TEXT_SETTLE_S < _TICK_SECONDS
     )
 
 

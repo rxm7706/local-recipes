@@ -41,13 +41,14 @@ _PATH_CONSTRUCTORS = frozenset({"Path", "PurePath", "PosixPath"})
 _NO_CLIMB_METHODS = frozenset({"resolve", "absolute", "expanduser"})
 _NO_CLIMB_FUNCTIONS = frozenset({"abspath", "realpath", "normpath", "fspath"})
 
-# The six modules Story 38.2 marked: each reads the repository outside the package. The detector must see every one,
+# Story 38.2's live_tree_modules: each reads the repository outside the package. The detector must see every one,
 # or the guard below is vacuous.
 KNOWN_READERS = (
     "meta/test_cfe_import_floor_env_sync.py",
     "meta/test_mason_skills.py",
     "meta/test_persona_consults_cfe.py",
     "meta/test_portal_last_diagnose.py",
+    "meta/test_recipe_floor_matches_scripts.py",
     "meta/test_skf_mason_skill.py",
     "unit/test_cfe_rebuild_guard_merges.py",
 )

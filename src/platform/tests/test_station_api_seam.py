@@ -56,7 +56,8 @@ def test_warden_openapi_lists_versioned_routes():
 
     assert response.status_code == HTTPStatus.OK
     document = response.json()
-    assert isinstance(document.get("openapi"), str) and document["openapi"]
+    assert isinstance(document.get("openapi"), str)
+    assert document["openapi"]
     assert isinstance(document.get("info"), dict)
     paths = document.get("paths")
     assert isinstance(paths, dict)
@@ -65,10 +66,13 @@ def test_warden_openapi_lists_versioned_routes():
     for path, item in paths.items():
         assert path.startswith("/stations/warden/api/v1/")
         assert isinstance(item, dict)
-        operations = {key: value for key, value in item.items() if not key.startswith("x-")}
+        operations = {
+            key: value for key, value in item.items() if not key.startswith("x-")
+        }
         assert operations
         for method, operation in operations.items():
-            assert isinstance(operation, dict) and "responses" in operation, (path, method)
+            assert isinstance(operation, dict), (path, method)
+            assert "responses" in operation, (path, method)
 
 
 def test_every_registered_station_route_has_a_version_prefix():

@@ -100,11 +100,11 @@ Unified grammar for Path B is `pyforge herald …` (same argv after `pyforge`).
 [SRC:src/pyforge/herald/cli.py:L268-L290]: refresh then derive, in order, for every
 deck under `presentations/` or one `--slug` (spec-pyforge-herald:CAP-36). Without
 `--slug` it runs over each `presentations/<slug>/` directory that carries a
-`README.md`, except a name starting with `_` or `.` [AST:src/pyforge/herald/sync_all.py:L279].
+`README.md`, except a name starting with `_` or `.` [AST:src/pyforge/herald/sync_all.py:L282].
 Per deck, **refresh** runs `pixi run -e pyforge-guild deck-facts <slug> --refresh`,
-skipped for a deck with no `facts.yaml` [AST:src/pyforge/herald/sync_all.py:L185], and
+skipped for a deck with no `facts.yaml` [AST:src/pyforge/herald/sync_all.py:L188], and
 **derive** runs `deck-trio <slug> --deck` when the deck has a poster under
-`project/`, then the deck's exporter [AST:src/pyforge/herald/sync_all.py:L209]. With
+`project/`, then the deck's exporter [AST:src/pyforge/herald/sync_all.py:L212]. With
 `pyforge.herald.deck_refresh` on (spec-pyforge-herald:CAP-66), derive runs only the
 stale steps -- a derived file whose `<file>.stamp.json` no longer records its inputs'
 hashes and the tool versions -- so a second run on unchanged inputs writes nothing and
@@ -384,8 +384,8 @@ and read the JSON report.
 |---|---|---|
 | `main` | Argparse entry (`herald` console script) [AST:src/pyforge/herald/cli.py:L754] | `argv` |
 | `dispatch` | Sole `HeraldError` catch point (AD-6) [AST:src/pyforge/herald/cli.py:L1776] | `operation`, `json_output` |
-| `sync_all` | Refresh then derive every deck, or one; per-deck failures are reported, not raised [AST:src/pyforge/herald/sync_all.py:L335] | `slug`, `repo_root`, `dry_run`, `facts_refresher`, `deriver` |
-| `deck_slugs` | The decks `sync-all` runs over without `--slug` [AST:src/pyforge/herald/sync_all.py:L279] | `repo_root` |
+| `sync_all` | Refresh then derive every deck, or one; per-deck failures are reported, not raised [AST:src/pyforge/herald/sync_all.py:L343] | `slug`, `repo_root`, `dry_run`, `facts_refresher`, `deriver` |
+| `deck_slugs` | The decks `sync-all` runs over without `--slug` [AST:src/pyforge/herald/sync_all.py:L282] | `repo_root` |
 | `select_exporter` | Pick a deck's derive path (`.potx` template fill or `deck-export`) [AST:src/pyforge/herald/deck_pipeline.py:L222] | `slug`, `repo_root` |
 | `exit_code_for` | Project a `HeraldError` to its exit code; sole owner of the map [AST:src/pyforge/herald/errors.py:L114] | `error` |
 | `run` (`currency.py`) | Run `scripts/deck_currency.py` once; return its `0`/`2` [AST:src/pyforge/herald/currency.py:L77] | `root`, `cwd`, `json_output`, `decks` |
@@ -728,12 +728,12 @@ starts with (no fsmonitor hook, no signature lines, every path literal)
 - `deck_slugs(repo_root: Path) -> list[str]` — every deck `sync-all` runs over without
   `--slug`, sorted: each `presentations/<slug>/` directory carrying a `README.md`,
   except a name starting with `_` or `.`; `[]` when `presentations/` is absent.
-  [AST:src/pyforge/herald/sync_all.py:L279]
+  [AST:src/pyforge/herald/sync_all.py:L282]
 - `sync_all(*, slug: str | None = None, repo_root: Path, dry_run: bool = False, facts_refresher: FactsRefresher | None = None, deriver: DeckDeriver | None = None) -> SyncAllReport`
   — refresh then derive for every deck, or just `slug`; a `slug` naming no directory
   under `presentations/` raises `HeraldError`, and any other `HeraldError` is recorded
   on that deck's report while every other deck still runs. `dry_run` calls neither
-  seam. [AST:src/pyforge/herald/sync_all.py:L335]
+  seam. [AST:src/pyforge/herald/sync_all.py:L343]
 
 ## Full Type Definitions
 
@@ -842,20 +842,20 @@ unless a line says otherwise.
   [AST:src/pyforge/herald/sync_all.py:L93]
 - `@dataclass(frozen=True) class SyncAllReport` — the whole run:
   `decks: tuple[DeckSyncReport, ...]`, in slug order.
-  [AST:src/pyforge/herald/sync_all.py:L139]
+  [AST:src/pyforge/herald/sync_all.py:L142]
 - `@runtime_checkable class FactsRefresher(Protocol)` — the refresh seam:
   `refresh(self, *, slug: str, repo_root: Path) -> int`, the count of literals
-  overridden. [AST:src/pyforge/herald/sync_all.py:L149]
+  overridden. [AST:src/pyforge/herald/sync_all.py:L152]
 - `@runtime_checkable class DeckDeriver(Protocol)` — the derive seam:
   `derive(self, *, slug: str, repo_root: Path, steps: frozenset[str] | None = None) -> DeriveResult | bool`,
   every step or only the named stale ones (`trio`, `html`, `infographic-pptx`,
-  `deck-pptx`); a bare `bool` reads as `derived`. [AST:src/pyforge/herald/sync_all.py:L158]
+  `deck-pptx`); a bare `bool` reads as `derived`. [AST:src/pyforge/herald/sync_all.py:L161]
 - `class PixiFactsRefresher` — the real `FactsRefresher`:
   `pixi run -e pyforge-guild deck-facts <slug> --refresh`, skipped (`0`) for a deck
-  with no `facts.yaml`. [AST:src/pyforge/herald/sync_all.py:L185]
+  with no `facts.yaml`. [AST:src/pyforge/herald/sync_all.py:L188]
 - `class PixiDeckDeriver` — the real `DeckDeriver`: `deck-trio <slug> --deck` when the
   deck has a poster (a `project/` file ending in `refresh.POSTER_SUFFIX`)
   [SRC:src/pyforge/herald/sync_all.py:L242], then `select_exporter(...).export(...)`,
   each only when `steps` names it; `derived` when `deck-trio` wrote a file, `exported`
   when the export set's fingerprint moved; `force` passes `--force` (the flag-off
-  fallback). [AST:src/pyforge/herald/sync_all.py:L209]
+  fallback). [AST:src/pyforge/herald/sync_all.py:L212]

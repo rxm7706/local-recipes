@@ -27,6 +27,7 @@ from pyforge.marshal.cli import init as init_module
 from pyforge.marshal.cli.init import run_homes, run_init, run_preflight, run_teardown
 from pyforge.marshal.core.egress import Redacted
 from pyforge.marshal.core.verdict import EXIT_OK
+from pyforge.marshal.ports.fs import AdvisoryLock
 from pyforge.marshal.ports.vcs import WorktreeEntry
 from pyforge.marshal.seed.verbs.kit import INDEX_TIMEOUT_S
 
@@ -398,6 +399,15 @@ class FakeFs:
         if self.fail_append_line:
             raise self.fail_append_line
         self.appended_lines.append((path, line, fsync))
+
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> AdvisoryLock:
+        # `run_kit` (preflight's token-economy step) takes a per-home lock.
+        # A no-op handle, the same shape `test_dispatch.py`'s FakeFs returns.
+        self.calls.append("acquire_advisory_lock")
+        return AdvisoryLock(path=path.with_suffix(path.suffix + ".lock"), handle=None)
+
+    def release_advisory_lock(self, lock: AdvisoryLock) -> None:
+        self.calls.append("release_advisory_lock")
 
 
 class FakeHarness:

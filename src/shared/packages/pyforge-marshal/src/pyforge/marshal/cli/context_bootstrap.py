@@ -144,6 +144,10 @@ def run_context_bootstrap(
         for member in substrate.SUBSTRATE_MEMBERS
     }
     missing = [name for name, state in states.items() if state == substrate.STATE_MISSING]
+    # Members already on disk stay as they are when a pack is served for the
+    # rest. Only that case is a freshness report: a clone with nothing present
+    # is a fetch, and `--from` of an empty tree makes no process call at all.
+    left_in_place = [name for name, state in states.items() if state == substrate.STATE_PRESENT]
     source: dict[str, object] = {
         "kind": "none",
         "network": False,
@@ -192,7 +196,7 @@ def run_context_bootstrap(
             findings.append(substrate.unevaluable_finding(member, fetch_reason=fetch_reason, rebuild_reason=failure))
 
     recorded = source.get("source_commit")
-    if isinstance(recorded, str) and recorded not in ("", "unknown"):
+    if left_in_place and isinstance(recorded, str) and recorded not in ("", "unknown"):
         head = _source_commit(root, runner)
         if head not in ("", "unknown") and head != recorded:
             findings.append(substrate.stale_source_finding(recorded=recorded, head=head))

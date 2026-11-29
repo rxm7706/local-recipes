@@ -839,10 +839,25 @@ def _valid_str_tuple(value: object) -> tuple[str, ...] | None:
     """A list/tuple of NON-EMPTY strings. The empty string is rejected for
     the same reason ``_valid_merge_subject_template`` rejects it for the
     scalar field: an empty verify command or an empty frozen surface is not
-    a degenerate instance of the concept, it is no instance at all."""
+    a degenerate instance of the concept, it is no instance at all.
+    Whitespace-only is empty too: ``verify_commands`` must not compose a
+    blank entry that ``shlex.split`` would turn into an empty argv."""
     if isinstance(value, str) or not isinstance(value, (list, tuple)):
         return None
     if not all(isinstance(item, str) and item.strip() != "" for item in value):
+        return None
+    return tuple(value)
+
+
+def _valid_resync_commands(value: object) -> tuple[str, ...] | None:
+    """``landing_resync_commands``: a list of strings. A whitespace-only
+    entry is kept so ``refresh-feed`` can report it as MRS-DEPLOY-019
+    (nothing to exec) instead of refusing the whole field. A truly empty
+    string is still no command. ``verify_commands`` stays on
+    ``_valid_str_tuple``."""
+    if isinstance(value, str) or not isinstance(value, (list, tuple)):
+        return None
+    if not all(isinstance(item, str) and item != "" for item in value):
         return None
     return tuple(value)
 
@@ -2481,7 +2496,7 @@ def compose(
     )
     landing_resync_commands = _merge_field(
         "landing_resync_commands",
-        _valid_str_tuple,
+        _valid_resync_commands,
         DEFAULT_POLICY["landing_resync_commands"],
         repo_defaults,
         project,

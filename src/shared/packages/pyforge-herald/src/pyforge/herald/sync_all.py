@@ -312,9 +312,7 @@ def _sync_one_deck(
         if callable(checker) and checker(slug=slug, repo_root=repo_root):
             facts_only = not would
             would = True
-        return DeckSyncReport(
-            slug=slug, dry_run=True, would_sync=would, facts_only=facts_only, published=record
-        )
+        return DeckSyncReport(slug=slug, dry_run=True, would_sync=would, facts_only=facts_only, published=record)
     overrode = facts_refresher.refresh(slug=slug, repo_root=repo_root)
     try:
         if gated:

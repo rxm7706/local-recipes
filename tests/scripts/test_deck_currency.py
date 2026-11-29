@@ -350,9 +350,12 @@ def test_a_marked_date_and_a_date_in_a_path_or_title_are_not_history(tree):
 
 def test_a_derived_file_whose_input_hash_moved_is_drifted(tree):
     poster = tree / POSTER_REL
+    fonts_rel = "presentations/pyforge-alpha/src/pptx/fonts/fonts.json"
+    _write(tree, fonts_rel, "{}\n")
     digest = hashlib.sha256(poster.read_bytes()).hexdigest()
+    fonts_digest = hashlib.sha256((tree / fonts_rel).read_bytes()).hexdigest()
     stamp_rel = "presentations/pyforge-alpha/src/pptx/alpha-deck.pptx.stamp.json"
-    _write(tree, stamp_rel, json.dumps({"inputs": {POSTER_REL: digest}}))
+    _write(tree, stamp_rel, json.dumps({"inputs": {POSTER_REL: digest, fonts_rel: fonts_digest}}))
     assert _judge(tree)["verdict"] == "current"
     poster.write_text(CLEAN_POSTER.replace("Alpha</h1>", "Alpha, renamed</h1>"), encoding="utf-8")
     hashes = _rules(_judge(tree))["input-hash"]

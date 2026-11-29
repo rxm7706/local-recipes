@@ -70,6 +70,7 @@ from pyforge.marshal.seed.verbs.update import run_update
 # segments, so steward's trigger-map derivation does not read it as a file this suite opens -- each is a
 # fixture path or a value the code under test names, never a read of the tracked tree.
 _DREAMS_README = "/".join(("docs", "dreams", "README.md"))
+_PROJECTS_MD = "/".join(("_bmad-output", "PROJECTS.md"))
 
 _V1 = ModelVersion.parse("1.0.0")
 _V2 = ModelVersion.parse("2.0.0")
@@ -1881,7 +1882,7 @@ def test_projects_index_region_body_is_repo_computed(clean_repo):
     projects = clean_repo / "_bmad-output" / "projects" / "pyforge-marshal"
     projects.mkdir(parents=True)
     expected = derive_projects_table(clean_repo / "_bmad-output" / "projects")
-    manifest = _manifest(_hybrid("projects-index", "_bmad-output/PROJECTS.md", "projects-table"))
+    manifest = _manifest(_hybrid("projects-index", _PROJECTS_MD, "projects-table"))
     target = clean_repo / "_bmad-output" / "PROJECTS.md"
     target.parent.mkdir(parents=True, exist_ok=True)
     target.write_text(
@@ -1894,7 +1895,7 @@ def test_projects_index_region_body_is_repo_computed(clean_repo):
             managed=(
                 ManagedArtifact(
                     id="projects-index",
-                    path="_bmad-output/PROJECTS.md",
+                    path=_PROJECTS_MD,
                     artifact_class="hybrid-managed-region",
                     body_sha=hash_content("stale table\n"),
                     inserted_region_spans=(

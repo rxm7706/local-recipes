@@ -784,7 +784,9 @@ def test_each_blank_verifier_setting_returns_503(overrides: dict[str, object]) -
     assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
 
 
-def test_a_forbidden_mint_is_logged_without_the_bearer(caplog, idp_test_keys: dict[str, object]) -> None:
+def test_a_forbidden_mint_is_logged_without_the_bearer(
+    caplog, idp_test_keys: dict[str, object]
+) -> None:
     bearer = _idp_bearer(
         _SUB,
         ["pyforge:station:steward"],
@@ -792,7 +794,9 @@ def test_a_forbidden_mint_is_logged_without_the_bearer(caplog, idp_test_keys: di
         kid=idp_test_keys["kid"],
     )
     with caplog.at_level(logging.WARNING):
-        assert _mint_request(bearer, station="warden").status_code == HTTPStatus.FORBIDDEN
+        assert (
+            _mint_request(bearer, station="warden").status_code == HTTPStatus.FORBIDDEN
+        )
     assert "assertion.mint_refused" in caplog.text
     assert bearer not in caplog.text
 

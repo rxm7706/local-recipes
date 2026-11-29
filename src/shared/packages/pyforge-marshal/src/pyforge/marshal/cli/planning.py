@@ -34,6 +34,7 @@ _CAP5 = cap5_defaults()
 def _cap5_flag(value: object) -> str:
     return "true" if value else "false"
 
+
 # Reuse Story 17.4 codes where meanings align; 005 is planning-only blocked.
 _MRS_PLAN_001 = "MRS-CHAIN-001"  # missing / unevaluable inputs
 _MRS_PLAN_002 = "MRS-CHAIN-005"  # skill blocked mid-chain (halt)

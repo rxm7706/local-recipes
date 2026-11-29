@@ -221,13 +221,12 @@ def test_a_locked_worktree_moves_nothing(repo: Path, tmp_path: Path):
     wt = _landed(repo, tmp_path, bookkeeping)
     _write(wt / _JOURNAL, "{}\n")
     _git("worktree", "lock", str(wt), cwd=repo)
-    tier3_dir = _JOURNAL.parents[2]
 
     result = clean_workspaces(
         delete=True, slug="landed", root=repo, bookkeeping=bookkeeping, archive_dir=tmp_path / "archive"
     )
 
-    assert result["skipped"][0]["reason"] == f"Tier-3 work: {tier3_dir} (the worktree is locked)"
+    assert result["skipped"][0]["reason"] == "locked"
     assert (wt / _JOURNAL).is_file()
     assert not (repo / _JOURNAL).exists()
     assert [r.slug for r in load_bookkeeping(bookkeeping)] == ["landed"]

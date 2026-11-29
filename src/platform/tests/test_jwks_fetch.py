@@ -5,7 +5,6 @@ from __future__ import annotations
 import importlib
 import socket
 import urllib.error
-import urllib.request
 
 import pytest
 from django_pyforge.assertion.exceptions import AssertionRefusedError
@@ -31,7 +30,7 @@ def test_fetch_https_sends_accept_and_a_ten_second_timeout(monkeypatch) -> None:
         seen["timeout"] = timeout
         return _Body()
 
-    monkeypatch.setattr(urllib.request, "urlopen", _open)
+    monkeypatch.setattr("urllib.request.urlopen", _open)
     text = JWKSKeySet("https://issuer.example/jwks")._fetch_https()  # noqa: SLF001
     assert text == '{"keys":[]}'
     assert seen == {
@@ -46,7 +45,7 @@ def test_fetch_https_maps_a_url_error(monkeypatch) -> None:
         msg = "down"
         raise urllib.error.URLError(msg)
 
-    monkeypatch.setattr(urllib.request, "urlopen", _open)
+    monkeypatch.setattr("urllib.request.urlopen", _open)
     with pytest.raises(AssertionRefusedError, match="JWKS fetch failed"):
         JWKSKeySet("https://issuer.example/jwks")._fetch_https()  # noqa: SLF001
 
@@ -56,7 +55,7 @@ def test_importing_jwks_does_not_open_the_network(monkeypatch) -> None:
         msg = "network"
         raise AssertionError(msg)
 
-    monkeypatch.setattr(urllib.request, "urlopen", _boom)
+    monkeypatch.setattr("urllib.request.urlopen", _boom)
     monkeypatch.setattr(socket, "create_connection", _boom)
     from django_pyforge.assertion import jwks  # noqa: PLC0415
 

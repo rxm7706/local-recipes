@@ -5,10 +5,19 @@ from __future__ import annotations
 import ast
 from pathlib import Path
 
+import pytest
+
 from pyforge.mason.recipe import _OPTIMIZE_RELEVANT_FLOOR, _SCAN_RELEVANT_FLOOR
 
-_SCRIPTS = Path(__file__).resolve().parents[6] / ".claude" / "skills" / "conda-forge-expert" / "scripts"
+# The two scripts live outside this package. The module runs in the live-tree half, which fires on
+# `.claude/skills` (mason_live_paths).
+pytestmark = pytest.mark.live_tree
+
 _PACKAGE_OF = {"yaml": "pyyaml", "ruamel.yaml": "ruamel.yaml", "requests": "requests"}
+
+
+def _scripts() -> Path:
+    return Path(__file__).resolve().parents[6] / ".claude" / "skills" / "conda-forge-expert" / "scripts"
 
 
 def _importerror_packages(path: Path) -> set[str]:
@@ -32,8 +41,8 @@ def _importerror_packages(path: Path) -> set[str]:
 
 
 def test_the_optimize_floor_matches_recipe_optimizer():
-    assert _importerror_packages(_SCRIPTS / "recipe_optimizer.py") == set(_OPTIMIZE_RELEVANT_FLOOR)
+    assert _importerror_packages(_scripts() / "recipe_optimizer.py") == set(_OPTIMIZE_RELEVANT_FLOOR)
 
 
 def test_the_scan_floor_matches_vulnerability_scanner():
-    assert _importerror_packages(_SCRIPTS / "vulnerability_scanner.py") == set(_SCAN_RELEVANT_FLOOR)
+    assert _importerror_packages(_scripts() / "vulnerability_scanner.py") == set(_SCAN_RELEVANT_FLOOR)

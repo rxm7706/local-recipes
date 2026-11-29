@@ -34,8 +34,12 @@ from config.asgi import application  # noqa: E402
 def _post(path: str):
     async def _call():
         transport = ASGITransport(app=application)
-        async with AsyncClient(transport=transport, base_url="http://testserver") as client:
-            return await client.post(path, json={"jsonrpc": "2.0", "id": 1, "method": "initialize"})
+        async with AsyncClient(
+            transport=transport, base_url="http://testserver"
+        ) as client:
+            return await client.post(
+                path, json={"jsonrpc": "2.0", "id": 1, "method": "initialize"}
+            )
 
     return asyncio.run(_call())
 
@@ -56,17 +60,23 @@ def _get(path: str):
 
 
 def _assert_openapi_document(document: dict) -> None:
-    assert isinstance(document.get("openapi"), str) and document["openapi"]
+    assert isinstance(document.get("openapi"), str)
+    assert document["openapi"]
     info = document.get("info")
-    assert isinstance(info, dict) and info.get("title")
+    assert isinstance(info, dict)
+    assert info.get("title")
     paths = document.get("paths")
-    assert isinstance(paths, dict) and paths
+    assert isinstance(paths, dict)
+    assert paths
     for path, item in paths.items():
         assert isinstance(item, dict), path
-        operations = {key: value for key, value in item.items() if not key.startswith("x-")}
+        operations = {
+            key: value for key, value in item.items() if not key.startswith("x-")
+        }
         assert operations, path
         for method, operation in operations.items():
-            assert isinstance(operation, dict) and "responses" in operation, (path, method)
+            assert isinstance(operation, dict), (path, method)
+            assert "responses" in operation, (path, method)
 
 
 def test_host_dispatches_station_openapi():

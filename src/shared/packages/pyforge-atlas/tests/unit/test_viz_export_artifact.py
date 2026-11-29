@@ -18,12 +18,17 @@ STAGED_RELATIVE = Path("docs/dashboard/kedro-viz")
 # AC4 compares the workflow with its shape at the story's baseline_revision (e134549afc). The baseline
 # is pinned here, not read with `git show`: CI checks out one commit (`fetch-depth: 1`), so the old
 # revision is not there to read and the test died with CalledProcessError on PR #2236.
+# The push paths are the workflow file's kedro-viz producer list (pipeline registry, settings and
+# parameters joined the original Story 30.1 set). The schedule cron is the workflow's own.
 BASELINE_ON_BLOCK = {
     "push": {
         "branches": ["main"],
         "paths": [
             "src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/**",
+            "src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py",
+            "src/shared/packages/pyforge-atlas/src/pyforge/atlas/settings.py",
             "src/shared/packages/pyforge-atlas/conf/base/catalog.yml",
+            "src/shared/packages/pyforge-atlas/conf/base/parameters.yml",
             "src/shared/packages/pyforge-atlas/conf/base/globals.yml",
             "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/**",
         ],

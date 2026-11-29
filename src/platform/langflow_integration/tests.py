@@ -246,9 +246,15 @@ def test_run_flow_writes_land_only_in_langflow_schema():
     flow_id = asyncio.run(_run_flow_over_http())
     try:
         counts = _fetch_flow_write_path_rows(flow_id)
-        assert counts["flow"] == 1, "the run's own flow row is missing from langflow_schema.flow"
-        assert counts["vertex_build"] >= 1, "no vertex_build rows in langflow_schema -- the flow didn't actually execute"
-        assert counts["transaction"] >= 1, "no transaction rows in langflow_schema -- the flow didn't actually execute"
+        assert counts["flow"] == 1, (
+            "the run's own flow row is missing from langflow_schema.flow"
+        )
+        assert counts["vertex_build"] >= 1, (
+            "no vertex_build rows in langflow_schema"
+        )
+        assert counts["transaction"] >= 1, (
+            "no transaction rows in langflow_schema -- the flow didn't actually execute"
+        )
         rows = _fetch_pg_tables()
         public_tables = {name for schema, name in rows if schema == "public"}
         langflow_tables = {name for schema, name in rows if schema == "langflow_schema"}
@@ -260,8 +266,12 @@ def test_run_flow_writes_land_only_in_langflow_schema():
 def _delete_langflow_flow(flow_id: str) -> None:
     """Remove the flow this test inserted so later runs do not inherit its rows."""
     with psycopg.connect(_TEST_DSN) as conn, conn.cursor() as cursor:
-        cursor.execute("DELETE FROM langflow_schema.vertex_build WHERE flow_id = %s", (flow_id,))
-        cursor.execute("DELETE FROM langflow_schema.transaction WHERE flow_id = %s", (flow_id,))
+        cursor.execute(
+            "DELETE FROM langflow_schema.vertex_build WHERE flow_id = %s", (flow_id,)
+        )
+        cursor.execute(
+            "DELETE FROM langflow_schema.transaction WHERE flow_id = %s", (flow_id,)
+        )
         cursor.execute("DELETE FROM langflow_schema.flow WHERE id = %s", (flow_id,))
         conn.commit()
 

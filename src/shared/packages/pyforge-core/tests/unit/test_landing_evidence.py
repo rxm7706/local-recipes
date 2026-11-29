@@ -245,7 +245,6 @@ def test_branch_shape_is_none_for_non_github_pr_shapes() -> None:
 
 def test_branch_shape_matches_a_slug_in_any_case() -> None:
     assert (
-        _branch_derived_shape("dispatch/PyForge-Marshal/1.2", "pyforge-marshal")
-        is BranchDerivedShape.DISPATCH_BRANCH
+        _branch_derived_shape("dispatch/PyForge-Marshal/1.2", "pyforge-marshal") is BranchDerivedShape.DISPATCH_BRANCH
     )
     assert _branch_derived_shape("Marshal/1.2", "pyforge-marshal") is BranchDerivedShape.STATION_BRANCH

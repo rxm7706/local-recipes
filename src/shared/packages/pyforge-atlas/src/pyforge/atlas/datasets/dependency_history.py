@@ -904,7 +904,10 @@ class RepoDependencyHistoryDataset(AbstractDataset):
                 # The remote has commits but its HEAD names no branch: nothing to check out. Keep the
                 # last-good partition and head; the clone is kept too (``_follow_upstream``).
                 return _RepoOutcome(UNRESOLVED, "remote HEAD names no branch")
-            if prior_head or self._partition_head(source.full_name) is not None:
+            # ``_partition_head`` is ``""`` for the empty-history partition written below, and ``None`` when
+            # no partition reads. Only a recorded commit means this remote used to have history.
+            recorded_head = prior_head or self._partition_head(source.full_name) or ""
+            if recorded_head:
                 # Built before, its remote now has no branch: keep the last-good history, never wipe it.
                 return _RepoOutcome(UNRESOLVED, "the remote has no branches any more")
             # Reachable, with no branch at all yet: an explicit empty history (nothing to re-clone).

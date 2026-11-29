@@ -795,6 +795,8 @@ def test_dispatch_journals_and_echoes_what_the_wire_layer_did(
         "reason": None,
         "store_dir": store,
         "aggressiveness": "high",
+        "wrapper_binary": "/bin/headroom",
+        "argv_prefix": ["/bin/headroom", "wrap", "claude", "--"],
     }
     assert payload["data"]["wire"] == expected
     assert [f for f in payload["findings"] if f["code"] == "MRS-DISP-033"] == []
@@ -887,6 +889,8 @@ def test_dispatch_with_no_wire_decision_reports_the_layer_as_off(
         "reason": None,
         "store_dir": None,
         "aggressiveness": None,
+        "wrapper_binary": None,
+        "argv_prefix": [],
     }
     assert [f for f in payload["findings"] if f["code"] == "MRS-DISP-033"] == []
 
@@ -973,6 +977,8 @@ def test_dispatch_states_the_wire_disposition_even_when_the_launch_fails(
         "reason": None,
         "store_dir": None,
         "aggressiveness": None,
+        "wrapper_binary": None,
+        "argv_prefix": [],
     }
 
 

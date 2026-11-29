@@ -157,8 +157,10 @@ def test_legacy_table_without_stale_is_back_filled_by_the_changeset(
     try:
         admin.execute(sql.SQL("ALTER TABLE {} DROP COLUMN IF EXISTS stale").format(table))
         # Not vacuous: without :4 the driver cannot recover -- it holds DML
-        # only, and `CREATE TABLE IF NOT EXISTS` does not add a column.
-        with pytest.raises(psycopg.errors.UndefinedColumn):
+        # only, and `CREATE TABLE IF NOT EXISTS` does not add a column. The
+        # store names that gap as GraphSchemaMissing rather than leaking the
+        # driver's UndefinedColumn.
+        with pytest.raises(GraphSchemaMissing, match="stale"):
             PostgresGraphStore(pg_dsn, tmp_path / "ignored")
 
         apply_changesets(pg_dsn)

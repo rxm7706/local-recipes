@@ -103,7 +103,9 @@ def test_fleet_scan_memo_keeps_only_a_success(tmp_path: Path, monkeypatch: pytes
     assert scans == [({}, None)]
 
 
-def test_fleet_scan_progress_stays_off_stdout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
+def test_fleet_scan_progress_stays_off_stdout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
     class _Gen:
         def scan_fleet(self, *args: object) -> dict:
             print("[fleet] scanning")

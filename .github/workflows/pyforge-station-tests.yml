@@ -467,6 +467,7 @@ jobs:
             docs/how-to/README.md
             docs/how-to/one-chain-station-ops.md
             docs/how-to/pixi-tasks.md
+            docs/reference/bmad-estate-llms-full.md
             docs/reference/library-llms-full.md
             docs/tutorials/getting-started.md
             presentations/pyforge-scribe/facts.yaml

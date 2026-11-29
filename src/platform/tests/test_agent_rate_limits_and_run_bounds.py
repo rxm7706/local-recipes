@@ -1097,7 +1097,9 @@ def test_revoke_subject_management_command_emits_the_report(capsys) -> None:
     assert control.revoked == [[run.celery_task_id]]
 
 
-def test_revoke_subject_command_fails_when_the_broker_errors(capsys, monkeypatch) -> None:
+def test_revoke_subject_command_fails_when_the_broker_errors(
+    capsys, monkeypatch
+) -> None:
     monkeypatch.setattr(
         "django_pyforge.management.commands.revoke_subject.revoke_subject",
         lambda *_args, **_kwargs: {

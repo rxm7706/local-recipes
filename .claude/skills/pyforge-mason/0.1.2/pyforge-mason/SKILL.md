@@ -203,7 +203,7 @@ push [SRC:src/pyforge/mason/cli.py:L136-L139] [SRC:src/pyforge/mason/cli.py:L779
 
 Sources: help strings [SRC:src/pyforge/mason/cli.py:L113-L163]; registrations
 [AST:src/pyforge/mason/cli.py:L570-L1003]; `main`
-[AST:src/pyforge/mason/cli.py:L1147].
+[AST:src/pyforge/mason/cli.py:L1155].
 
 <!-- [MANUAL:api-notes] -->
 <!-- Add custom notes here. This section is preserved during skill updates. -->
@@ -214,7 +214,7 @@ Sources: help strings [SRC:src/pyforge/mason/cli.py:L113-L163]; registrations
 `__all__` is `["__version__"]` [SRC:src/pyforge/mason/__init__.py:L13]. The
 SKF public-API extract of `cli.py` adds `build_parser`
 [AST:src/pyforge/mason/cli.py:L570] and `main`
-[AST:src/pyforge/mason/cli.py:L1147]. These three are the whole importable
+[AST:src/pyforge/mason/cli.py:L1155]. These three are the whole importable
 surface; everything else under `pyforge.mason` is internal.
 
 ## Usage
@@ -414,7 +414,7 @@ reports a narrower lockfile as stale [SRC:src/pyforge/mason/cli.py:L985-L995].
 
 Mason assumes this layout and creates none of it (`contract.md` § *Layout*). A
 factory-island build, `recipe build factory/recipes/<r>` (or `./factory/recipes/<r>`;
-never `../factory/…` or an absolute path) [AST:src/pyforge/mason/resolve.py:L271-L279],
+never `../factory/…` or an absolute path) [AST:src/pyforge/mason/resolve.py:L282-L290],
 needs `<foundry>/factory/pixi.toml`, `<foundry>/factory/pixi.lock` and
 `<foundry>/factory/recipes/<r>`, with `<foundry>` from `MASON_FOUNDRY_ROOT` or the
 walk up from the current directory [AST:src/pyforge/mason/resolve.py:L313-L326]; a
@@ -428,7 +428,7 @@ build's under `build_artifacts/<config>`.
 - `main(argv: Sequence[str] | None = None) -> int` — parses, configures
   logging, dispatches, maps outcomes to exit codes; catches
   `KeyboardInterrupt`, `SystemExit`, `CfeUnresolvedError`, `MasonError` and any
-  other exception [AST:src/pyforge/mason/cli.py:L1147-L1709]. It replaces root
+  other exception [AST:src/pyforge/mason/cli.py:L1155-L1717]. It replaces root
   logging handlers (`force=True`), so it is not safe to call in-process from a
   host that owns the root logger [SRC:src/pyforge/mason/cli.py:L361-L371].
 - `build_parser() -> argparse.ArgumentParser` — the full noun → verb tree

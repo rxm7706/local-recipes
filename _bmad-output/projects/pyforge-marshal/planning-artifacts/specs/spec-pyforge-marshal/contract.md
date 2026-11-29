@@ -226,6 +226,7 @@ variables `marshal factory dispatch` passes to a session.
 | `GIT_ALTERNATE_OBJECT_DIRECTORIES` | Set in a git child environment: the repository's real object store, behind a throwaway one. |
 | `GIT_OBJECT_DIRECTORY` | Set in a git child environment: a throwaway object store for `commit-tree`, deleted afterwards. |
 | `MARSHAL_EGM_PLUGINS_ROOT` | Read: the Claude Code plugins root `factory challenge` checks the pinned EGM plugin under (default `~/.claude/plugins`). |
+| `MARSHAL_REPO_ROOT` | Read: the checkout root (a directory with `pixi.toml` and `.claude`) used instead of walking parents. |
 | `MARSHAL_SKILL_TIMEOUT` | Read: the skill-invoke harness's timeout in seconds. |
 | `MARSHAL_STATE_HOME` | Read: marshal's machine-scoped state directory (default `~/.local/state/pyforge-marshal`). |
 | `PATH` | Set in a dispatched session's environment: the resolved CLI's directory is put first. |
@@ -277,6 +278,7 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-CHECK-002` | `error` |
 | `MRS-CHECK-003` | `error` |
 | `MRS-CHECK-004` | `unevaluable` |
+| `MRS-CHECK-005` | `warn` |
 | `MRS-CHK-001` | `error` |
 | `MRS-CHK-002` | `error` |
 | `MRS-CHK-003` | `error` |
@@ -290,6 +292,7 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-CTX-007` | `unevaluable` |
 | `MRS-CTX-008` | `warn` |
 | `MRS-CTX-009` | `warn` |
+| `MRS-CTX-010` | `warn` |
 | `MRS-DEPLOY-001` | `warn` |
 | `MRS-DEPLOY-002` | `warn` |
 | `MRS-DEPLOY-003` | `unevaluable` |
@@ -318,6 +321,9 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-DEPLOY-026` | `warn` |
 | `MRS-DEPLOY-027` | `warn` |
 | `MRS-DEPLOY-028` | `warn` |
+| `MRS-DEPLOY-029` | `warn` |
+| `MRS-DEPLOY-030` | `warn` |
+| `MRS-DEPLOY-031` | `warn` |
 | `MRS-DISP-001` | `error` |
 | `MRS-DISP-002` | `error` |
 | `MRS-DISP-003` | `error` |

@@ -362,22 +362,27 @@ def test_conda_forge_expert_not_replaced_or_skf_nested():
 
 
 _MASON_SOURCE = "src/shared/packages/pyforge-mason/src"
+# Story 11.1's own landing touched the persona and its story spec, not the mason package.
+# A later burn-down that edits mason source and platform tests is not that story.
+_STORY_11_1_PATHS = (
+    ".claude/skills/bmad-agent-mason",
+    "_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-11-1-persona-consults-conda-forge-expert.md",
+)
 
 
-def _mason_commits_touching(*paths: str) -> list[str]:
+def _mason_commits_touching(*paths: str, story_paths: str | tuple[str, ...] = _MASON_SOURCE) -> list[str]:
     """Files under ``paths`` edited by a commit on this branch that ALSO edits
-    mason's own source tree -- i.e. by a mason story. The Wave A / 11.1
-    invariants below are story-scoped ("a mason story must not mint these"),
-    so they are checked per commit, not as a whole-branch diff: a fleet branch
-    that also carries platform or context-file work is not a mason story
-    editing the platform (2026-09-04, PR #1043)."""
+    ``story_paths``. The Wave A / 11.1 invariants below are story-scoped ("a mason
+    story must not mint these"), so they are checked per commit, not as a
+    whole-branch diff: a fleet branch that also carries platform or context-file
+    work is not a mason story editing the platform (2026-09-04, PR #1043)."""
 
     def _under(rel: str) -> bool:
         return any(rel == p or rel.startswith(f"{p}/") for p in paths)
 
     root = _repo_root()
     hits: list[str] = []
-    for sha in commits_since(root, pathspec=_MASON_SOURCE, no_merges=True):
+    for sha in commits_since(root, pathspec=story_paths, no_merges=True):
         files = [f for f in commit_files(root, sha) if _under(f)]
         hits.extend(f"{sha[:10]} {f}" for f in files)
     return hits
@@ -473,6 +478,7 @@ def test_does_not_mint_01_portal_mcp_or_persona():
     named = _mason_commits_touching(
         "src/shared/packages/django-mason",
         "src/platform",
+        story_paths=_STORY_11_1_PATHS,
     )
     assert not named, f"11.1 must not mint 01 portal/MCP/persona or edit platform: {named}"
 

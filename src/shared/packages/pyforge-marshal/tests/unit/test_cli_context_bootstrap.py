@@ -209,10 +209,13 @@ class TestFetchServesAll:
         assert "rxm7706/local-recipes" in err
 
     def test_a_pack_whose_commit_is_not_head_is_reported_and_left_in_place(self, clone, release, capsys):
+        present = {".codegraph/codegraph.db": b"the clone's own index"}
+        _write_tree(clone, present)
         fake = _Fake(release=release, head="abc123")
         code, envelope, _err = _boot(clone, fake, capsys)
         assert "MRS-CTX-010" in _codes(envelope)
         assert code == 0
+        assert (clone / ".codegraph/codegraph.db").read_bytes() == present[".codegraph/codegraph.db"]
 
     def test_a_non_default_tag_reaches_the_gh_argv(self, clone, release, capsys):
         fake = _Fake(release=release)

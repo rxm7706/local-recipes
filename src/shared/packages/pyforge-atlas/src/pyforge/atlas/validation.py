@@ -83,6 +83,7 @@ def string_column(*, nullable: bool = True) -> pa.Column:
     """
     return pa.Column(object, nullable=nullable)
 
+
 # The single rule identifier a pandera breach reports (named, stable — feeds the alert).
 PANDERA_RULE = "pandera_schema"
 
