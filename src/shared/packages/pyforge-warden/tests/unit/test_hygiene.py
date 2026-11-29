@@ -243,6 +243,24 @@ def test_non_dict_record_is_counted_and_reported():
     assert all(e.kind is ErrorKind.ENGINE_OUTPUT_UNRECOGNIZED for e in parse.errors)
 
 
+def test_pep503_spellings_of_one_module_collapse_to_one_finding():
+    """DW-warden-36-1: zope.interface and zope-interface are one DEP002."""
+    raw = json.dumps(
+        [
+            _record("DEP002", "zope.interface"),
+            _record("DEP002", "zope-interface"),
+            _record("DEP002", "requests"),
+        ]
+    )
+    parse = parse_deptry_output(raw)
+    assert [f.id for f in parse.findings] == [
+        "hygiene:DEP002:requests",
+        "hygiene:DEP002:zope-interface",
+    ]
+    assert parse.records_total == 3
+    assert parse.records_unparseable == 0
+
+
 def test_mixed_valid_and_malformed_records_partition_correctly():
     raw = json.dumps(
         [

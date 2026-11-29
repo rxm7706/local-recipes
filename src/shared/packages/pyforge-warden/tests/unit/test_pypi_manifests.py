@@ -33,6 +33,7 @@ from pyforge.warden.pypi_manifests import (
     PYPI_MANIFESTS_FLAG,
     REQUIREMENTS_TXT_KIND,
     _read_requirements,
+    editable_project_root_names,
     lockfile_components,
     osv_packages,
     parse_pypi_manifest,
@@ -498,6 +499,38 @@ def test_the_parse_run_reads_no_osv_scanner_config_of_the_target(tmp_path: Path)
     parsed = parse_pypi_manifest(project, ScannedManifest(path="uv.lock", kind="uv.lock"))
     assert parsed.errors == ()
     assert [c.name for c in parsed.components] == [CLEAN, VULN]
+
+
+def test_uv_lock_editable_project_root_is_not_a_dependency(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-warden-36-1-2: source.editable = "." is the project, not a PyPI component."""
+    project = tmp_path / "repo"
+    project.mkdir()
+    (project / "uv.lock").write_text(
+        'version = 1\nrequires-python = ">=3.11"\n\n'
+        '[[package]]\nname = "the-root"\nversion = "0.1.0"\nsource = { editable = "." }\n\n'
+        '[[package]]\nname = "pdos-clean-alpha"\nversion = "2.0.0"\n'
+        'source = { registry = "https://pypi.org/simple" }\n',
+        encoding="utf-8",
+    )
+    document = {
+        "results": [
+            {
+                "packages": [
+                    {"package": {"name": "the-root", "version": "0.1.0"}},
+                    {"package": {"name": "pdos-clean-alpha", "version": "2.0.0"}},
+                ]
+            }
+        ]
+    }
+    monkeypatch.setattr("pyforge.warden.engines._check_engine_version", lambda **_kwargs: None)
+    monkeypatch.setattr(
+        "pyforge.warden.engines._engine_env",
+        lambda *_args, **_kwargs: (json.dumps(document), None, 0),
+    )
+    parsed = parse_pypi_manifest(project, ScannedManifest(path="uv.lock", kind="uv.lock"))
+    assert parsed.errors == ()
+    assert [c.name for c in parsed.components] == ["pdos-clean-alpha"]
+    assert editable_project_root_names(project / "uv.lock") == {"the-root"}
 
 
 def test_lockfile_components_dedupe_and_withhold_a_versionless_package() -> None:

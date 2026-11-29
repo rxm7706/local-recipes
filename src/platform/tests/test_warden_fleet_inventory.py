@@ -21,6 +21,7 @@ import subprocess
 import sys
 import time
 import traceback
+import unicodedata
 from dataclasses import dataclass
 from dataclasses import field
 from http import HTTPStatus
@@ -1165,6 +1166,17 @@ def _all_tracked_files(repo_root: Path) -> list[Path]:
     ]
 
 
+_ZERO_WIDTH = re.compile("[\u200b\u200c\u200d\ufeff\u2060]")
+_LEAK_WHITESPACE = re.compile(r"\s+")
+
+
+def _normalise_leak_text(text: str) -> str:
+    """NFKC, no zero-width characters, whitespace collapsed (DW-warden-18-1)."""
+    normalised = unicodedata.normalize("NFKC", text)
+    normalised = _ZERO_WIDTH.sub("", normalised)
+    return _LEAK_WHITESPACE.sub(" ", normalised).lower()
+
+
 def _leak_guard_violations(
     repo_root: Path,
     files: Sequence[Path],
@@ -1182,7 +1194,7 @@ def _leak_guard_violations(
             continue
         rel = _repo_relative_posix(path, repo_root)
         text = path.read_bytes().decode("utf-8", errors="replace")
-        lower = text.lower()
+        lower = _normalise_leak_text(text)
         if term_list and any(term in lower for term in term_list):
             hits.add(rel)
             continue
@@ -1201,7 +1213,7 @@ def _leak_guard_violations(
         )
         if line_scoped:
             for line in text.splitlines():
-                if _names_warden(line) and org in line.lower():
+                if _names_warden(line) and org in _normalise_leak_text(line):
                     hits.add(rel)
                     break
     return sorted(hits)
@@ -1433,6 +1445,29 @@ def test_leak_guard_finds_a_planted_term(tmp_path: Path) -> None:
     assert _leak_guard_violations(
         tmp_path, files, organisation="example-org", terms=["example-repo"]
     ) == ["pkg/hit.txt"]
+
+
+def test_leak_guard_catches_a_wrapped_term_and_a_full_width_term(
+    tmp_path: Path,
+) -> None:
+    """DW-warden-18-1: a wrap, a zero-width character, and full-width letters match."""
+    wrapped = tmp_path / "wrapped.txt"
+    wrapped.write_text("see example\nrepo in the notes\n", encoding="utf-8")
+    wide = tmp_path / "wide.txt"
+    wide.write_text(
+        "token \uff45\uff58\uff41\uff4d\uff50\uff4c\uff45-repo\n", encoding="utf-8"
+    )
+    hidden = tmp_path / "hidden.txt"
+    hidden.write_text("example\u200b-repo\n", encoding="utf-8")
+    clean = tmp_path / "clean.txt"
+    clean.write_text("nothing here\n", encoding="utf-8")
+    hits = _leak_guard_violations(
+        tmp_path,
+        [wrapped, wide, hidden, clean],
+        organisation="unused-org",
+        terms=["example repo", "example-repo"],
+    )
+    assert hits == ["hidden.txt", "wide.txt", "wrapped.txt"]
 
 
 def test_leak_guard_ac1_org_in_non_warden_files_passes(leak_repo: Path) -> None:

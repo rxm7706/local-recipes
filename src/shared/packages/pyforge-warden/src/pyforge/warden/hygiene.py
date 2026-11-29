@@ -400,6 +400,31 @@ def hygiene_rung(finding: Finding, *, dep001_trusted: bool = True) -> tuple[Stat
     )
 
 
+def _collapse_pep503_duplicates(findings: list[Finding]) -> list[Finding]:
+    """One finding when two deptry modules differ only by PEP 503 spelling.
+
+    deptry reads a root ``requirements.txt`` as ``zope.interface`` and the synthesized
+    front-door as ``zope-interface``, and reports DEP002 twice (DW-warden-36-1).
+    """
+    from .inventory import Ecosystem, canonical_name
+
+    kept: dict[tuple[str, str], Finding] = {}
+    for finding in findings:
+        parts = finding.id.split(":", 2)
+        subject = finding.subject
+        if len(parts) != 3 or parts[0] != "hygiene" or not subject:
+            kept[(finding.id, "")] = finding
+            continue
+        canonical = canonical_name(Ecosystem.PYPI, subject)
+        key = (parts[1], canonical)
+        current = kept.get(key)
+        if current is None or (subject == canonical and current.subject != canonical):
+            kept[key] = finding
+        elif subject != canonical and current.subject != canonical and finding.id < current.id:
+            kept[key] = finding
+    return list(kept.values())
+
+
 def parse_deptry_output(raw: str) -> DeptryParse:
     """Parse deptry's ``--json-output`` array into hygiene findings.
 
@@ -482,6 +507,7 @@ def parse_deptry_output(raw: str) -> DeptryParse:
             )
             continue
         findings.append(finding)
+    findings = _collapse_pep503_duplicates(findings)
     findings.sort(key=lambda f: f.id)
     return DeptryParse(
         findings=tuple(findings),

@@ -78,17 +78,6 @@ def test_doctor_projects_fail_to_2_and_never_uses_1():
     assert by_member[warn] == 0, "a warn finding must never change the exit code"
 
 
-def test_warden_keeps_1_for_policy_and_2_for_error():
-    """`{0, 1, 2, 130}` -- the domain doctor's is a subset of."""
-    # Skips wherever warden is not installed, including `pyforge-ci` and `pyforge-guild`, the two envs CI runs
-    # this file in; warden's own `meta/test_verdict_reads_the_exit_declaration.py` holds it in `-e pyforge-warden`.
-    warden = pytest.importorskip("pyforge.warden.verdict")
-    assert {status.value: code for status, code in warden._EXIT_BY_STATUS.items()} == {
-        name: code for name, code in _declared()["warden"].items() if name not in ("warn-as-error", "interrupted")
-    }
-    assert set(warden.LATTICE.exit_codes) | {warden.EXIT_SIGINT} == _codes("warden")
-
-
 def test_marshal_and_seed_match_their_domains():
     verdict = pytest.importorskip("pyforge.marshal.core.verdict")
     errors = pytest.importorskip("pyforge.marshal.seed.errors")

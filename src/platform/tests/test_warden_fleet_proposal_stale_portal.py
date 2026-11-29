@@ -9,13 +9,16 @@ never approved again.
 
 from __future__ import annotations
 
+import json
 from datetime import timedelta
 from http import HTTPStatus
+from pathlib import Path
 
 import pytest
 from django.utils import timezone
 from django_pyforge.roles import IDP_TOKEN_CLAIMS_SESSION_KEY
 from django_warden_fabric.fleet import FLEET_APPROVAL_EXPIRY_DEFAULT_SECONDS
+from django_warden_fabric.fleet import FLEET_FIX_PROPOSALS_FLAG
 from django_warden_fabric.models import FixProposal
 from django_warden_fabric.models import FleetRepo
 from django_warden_fabric.models import FleetRepoScan
@@ -162,3 +165,40 @@ def test_a_fresh_approval_is_still_refused_through_the_page(client, settings):
     assert response.status_code == HTTPStatus.CONFLICT
     fresh.refresh_from_db()
     assert fresh.state == FixProposal.State.APPROVED
+
+
+@pytest.mark.django_db
+def test_approve_post_calls_approve_proposal(client, settings, monkeypatch):
+    """DW-warden-16-3: the page's Approve POST is the view, not only the service."""
+    queued = _proposal("queued", FixProposal.State.QUEUED)
+    seen: list[tuple[str, str]] = []
+
+    def _record(proposal_id: object, actor: str) -> None:
+        seen.append((str(proposal_id), actor))
+
+    monkeypatch.setattr("django_warden_fabric.views.approve_proposal", _record)
+    response = _authed(client, settings).post(_approve_url(queued))
+
+    assert response.status_code == HTTPStatus.OK
+    assert seen == [(str(queued.pk), "op-1")]
+
+
+@pytest.mark.django_db
+def test_flag_off_renders_the_disabled_approve_button(
+    client, settings, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """DW-warden-16-3: flag off says so, and the Approve button is disabled."""
+    flags = Path(__file__).resolve().parents[1] / "config" / "flags.json"
+    tree = json.loads(flags.read_text(encoding="utf-8"))
+    tree["flags"][FLEET_FIX_PROPOSALS_FLAG]["defaultVariant"] = "off"
+    path = tmp_path / "flags.json"
+    path.write_text(json.dumps(tree), encoding="utf-8")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(path))
+    monkeypatch.setenv("PYFORGE_ENVIRONMENT", "production")
+    queued = _proposal("queued", FixProposal.State.QUEUED)
+
+    body = _authed(client, settings).get(PROPOSALS_URL).content.decode()
+
+    assert "Approve is disabled (flag off)." in body
+    assert queued.repo_full_name in body
+    assert "disabled" in body

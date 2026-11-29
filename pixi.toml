@@ -1149,9 +1149,10 @@ gcloud = ["interpreter", "node", "python", "spec-kit", "gcloud-sdk"]
 #     skips here, and runs in `scripts-lib-test` (pyforge-guild) or `pyforge-doctor-aggregate-scripts-test`
 #     (pyforge-doctor). The exceptions are libraries neither of those envs declares, each pinned with its
 #     owner's row in test_pyforge_ci_is_stdlib_only.py's PINNED_EXCEPTIONS: `apscheduler` (the three
-#     apscheduler tests in test_scribe_install_nightly_trigger.py; scribe's DW-scribe-103-3-1) and
-#     `pyforge.warden` (test_exit_code_domains_are_declared.py's warden test; warden's DW-warden-103-3-1).
-#     Their tests skip in every scripts-suite step.
+#     apscheduler tests in test_scribe_install_nightly_trigger.py; scribe's DW-scribe-103-3-1).
+#     Its tests skip in every scripts-suite step. Warden's exit-code domain is held by
+#     pyforge-warden-test (meta/test_verdict_reads_the_exit_declaration.py), so the skipping
+#     warden test and its pin are gone (DW-warden-103-3-1).
 #   - No runtime library is importable here: none of yaml, jsonschema, ruamel, mcp, pydantic, httpx or
 #     openfeature. That is why it composes `python` but not the `spec-kit` feature, whose `mcp` brings
 #     jsonschema, PyYAML, pydantic and httpx in; every other env that composes `python` composes it.
