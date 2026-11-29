@@ -1894,7 +1894,7 @@
    "src/shared/packages/pyforge-herald/tests/unit/test_pptx_native_flag.py": "09ddf75f7e72eab98ccc5a01a7e5bfa529d678e8",
    "src/shared/packages/pyforge-herald/tests/unit/test_pptx_pipeline.py": "5058fea38114770d9a2d0d33e7eee3d2d30f80ca",
    "src/shared/packages/pyforge-herald/tests/unit/test_progress.py": "8e11628b2ba979ee587d00dbbb2f06cad679fa58",
-   "src/shared/packages/pyforge-herald/tests/unit/test_published_record.py": "347c8da5726f31b47c5d9fba4f5f957ef9ea753a",
+   "src/shared/packages/pyforge-herald/tests/unit/test_published_record.py": "0b3486aadaed0811adcfa637ae9ac4929ee1ae1f",
    "src/shared/packages/pyforge-herald/tests/unit/test_refresh.py": "6f40ab4ec030d76796b5d6c4ee8be82054b2528b",
    "src/shared/packages/pyforge-herald/tests/unit/test_registry.py": "2fbbc31b02a1b410ee569597ca17c9551d5007b4",
    "src/shared/packages/pyforge-herald/tests/unit/test_reliability_epic11.py": "17854a47c72e1f14307ebbeb8bda8698c6fdc4a6",
@@ -1944,7 +1944,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "765d22c623e8d0351c7a0e71616ab4bc30b09d50"
   },
-  "memlog": "ad06beff255c617a4d467403bcad3a6abeb9e2af"
+  "memlog": "38480efefdd4bd685f4ab6bb195912718f050d6f"
  },
  "pyforge-marshal/spec-pyforge-core": {
   "files": {
