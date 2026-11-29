@@ -911,7 +911,8 @@ _SHIPPED_BOOLEANS = {
         "staging": True,
         "production": True,
     },
-    # herald Story 69.1 (CAP-67): the deck history verb and the History pages, a kill switch ON everywhere.
+    # herald Story 69.1 (CAP-67): the deck history verb and the History pages,
+    # a kill switch ON everywhere.
     "pyforge.herald.deck_history": {
         "dev": True,
         "staging": True,
