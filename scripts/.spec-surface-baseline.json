@@ -2210,9 +2210,9 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/frozen_path.py": "2b642cf1e2cf5e32e757d684241e10c53e265483",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/general_docs_consistency.py": "bbea8403cfb5c5c621b264296445ed0468b078b2",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py": "c7340e5979259c561a1420582f154ba0c0ab3231",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py": "7ba1034bb942ffb6c44853fb0554c114f5ae9fa1",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py": "f70ca6ee94ecf22ae8074a1bc6b0d0ac9bbddf80",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/live_proof_surfaces.py": "511d43f7377a31efe23fe48232878e81f6cc8db4",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py": "07cec1effccdfdee68331d8f850a3704de94cf81",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py": "89513d0b681d9edb509c050f4d949970bfd05665",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/one_chain.py": "c1a1276d7690038f70b6dd346b88beadcc117df0",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/pages_liveness.py": "9c8843cf30e9043c6a4fce049e9cf990578efe7d",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/pixi_currency.py": "d6cc5f1c4bd0b1438a4b0e0c260bee1f871d8143",
@@ -2674,7 +2674,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "e850cae04dd476424a46e07a47dc2e62118fdc9e"
+  "memlog": "863c9c477ad33049c422c28b6a3be9df670ccc7f"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
