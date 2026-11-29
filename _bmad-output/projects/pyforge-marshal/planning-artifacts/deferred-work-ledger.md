@@ -2403,7 +2403,8 @@ resolution: 2026-11-29 — fixed: the planning help text takes its defaults from
   origin: spec-deferred a67ea55883b2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a gate verdict is named project-scoped, and a dot-form journal key shares its sid with the hyphen form. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — scripts/fleet_scan.py:3086-3088 def _sid_from_journal_key(key): m = re.match(r'^(\\d+)-(\\d+)', key); return f'{m.group(1)}.{m.group(2)}' if m else key -- still requires the leading N-M pattern, falling back to the raw key (which then won't match a board sid) otherwise. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -4943,7 +4944,8 @@ resolution: 2026-11-29 — fixed: a missing project directory is named apart fro
   summary: The per-run detail view's `gate_verdict` field (via the reused `cli/deploy.py::_gather_gate_verdicts`) is scoped to the PROJECT, not the specific run being inspected -- it folds `manual-landing` entries across every run directory under the project (last-write-wins by mtime), so a story's reported gate verdict can reflect a landing that actually happened during a DIFFERENT run than the one displayed.
   evidence: Adversarial review pass on Story 5.2 (Edge Case Hunter, finding #3). Pre-existing, already-shipped behavior reused verbatim, not introduced by this diff -- arguably correct (gate verdicts are a project-level fact, not run-scoped), but the per-run detail view's own framing could mislead a reader into thinking the verdict pertains specifically to the run on screen. Not fixed in this pass: a docstring/UX clarification is the right-sized fix, not a functional change, and no AC in this story names run-scoped verdict isolation.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a gate verdict is named project-scoped, and a dot-form journal key shares its sid with the hyphen form. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/deploy.py:2392-2417`, `_gather_gate_verdicts`'s docstring still describes folding 'every one of this project's Tier-3 run directories' with no project-vs-run scoping caveat; `cli/status.py`'s `_run_detail` (~line 2118) still calls it with just `slug`, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

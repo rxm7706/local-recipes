@@ -2507,7 +2507,8 @@ def _gather_gate_verdicts(fs: FsPort, root: Path, slug: str) -> dict[str, str]:
     a per-story gate verdict this codebase journals today. A story landed
     through the ordinary dev/review flow (never through ``land-story``)
     simply has no entry here; ``_batch_pr_body`` reports that as
-    ``"unknown"``, never fabricated. Best-effort: an unreadable runs
+    ``"unknown"``, never fabricated. The map is project-scoped: every
+    Tier-3 run of ``slug``, not one run. Best-effort: an unreadable runs
     directory, journal file, or sidecar blob is silently skipped (mirrors
     ``fold``'s own "one bad line never aborts the fold" posture, one level
     up -- one bad run directory never aborts gathering every other run's
