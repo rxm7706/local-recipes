@@ -8038,7 +8038,8 @@ resolution: 2026-11-29 — fixed: the board comment names scripts/fleet_scan.py.
   origin: spec-deferred bb74d48d809f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a merge template without exactly one {key} falls back to the default. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-82-3-2: `dispatch_land_finalize` decides whether the tracked spec still needs promoting from the planned Tier-3 keys, not from `_execute_promotion_plan`'s committed keys.
 

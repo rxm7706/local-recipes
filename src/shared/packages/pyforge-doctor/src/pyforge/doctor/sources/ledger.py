@@ -183,7 +183,9 @@ def _project_merge_subject_template(target: Path, project_slug: str) -> str:
     except OSError, UnicodeDecodeError, tomllib.TOMLDecodeError:
         return _MERGE_SUBJECT_TEMPLATE
     value = data.get("merge_subject_template")
-    return value if isinstance(value, str) and value else _MERGE_SUBJECT_TEMPLATE
+    if isinstance(value, str) and value.count("{key}") == 1:
+        return value
+    return _MERGE_SUBJECT_TEMPLATE
 
 
 def _parse_statuses(text: str) -> dict[str, str]:
