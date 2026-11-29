@@ -440,6 +440,7 @@ DJANGO_STRUCTLOG_CELERY_ENABLED = True
 REDIS_URL = env("REDIS_URL", default=DEFAULT_REDIS_URL)
 REDIS_BROKER_URL = env("REDIS_BROKER_URL", default=REDIS_URL)
 REDIS_CACHE_URL = env("REDIS_CACHE_URL", default=REDIS_URL)
+# No reader in this tree. Kept so a settings dump still shows whether the broker URL is TLS.
 REDIS_SSL = is_tls_broker(REDIS_BROKER_URL)
 
 # pap:AD-1 dated exception (2026-09-10, Story 50.1): S3-compatible object

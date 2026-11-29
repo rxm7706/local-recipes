@@ -136,7 +136,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: No `.gitattributes` entry marks `*.age` as binary (`-diff -merge -text`). Not yet actionable — no `.age` file is committed as a durable repo artifact by this story (only ephemeral `tmp_path` test fixtures) — but worth adding once Story 1.4/1.5 starts committing real encrypted payloads under `.steward/`.
   evidence: Repo-root `.gitattributes` has no `*.age` rule (checked 2026-07-30, Story 1.3 review pass). Premature to add now since nothing matches it yet.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: *.age is binary in .gitattributes. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — Repo-root .gitattributes has no `*.age` rule (grep confirms zero hits for "age" beyond an unrelated `pixi.lock` line). `git ls-files | grep '\.age$'` returns zero results repo-wide today, many stories after Story 1.3/1.4/1.5 landed — still not yet actionable, same as originally recorded. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -1158,7 +1159,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   origin: spec-deferred a7f2167e2467 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the platform workflow comments no longer cite a package count. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — .github/workflows/platform-ci.yml still hardcodes '395-package'/'395 packages' in at least 4 places (lines 808, 1043-1044, 1509) with no test or script tying the literal to the real pixi.lock package count for the python-agent-platform/platform-dev environment; grep for '395' in pyforge-steward's src/ found no enforcing code. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -1544,7 +1546,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   origin: spec-deferred 0d4059b9a338 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a labeled conda URL keeps the label in the channel. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — scripts/build-pixi-mirror.py:170-177 still does `parts = urlparse(url).path.strip('/').split('/')` then `channel, subdir, filename = parts[-3], parts[-2], parts[-1]` — for a 5-segment labeled-channel URL this takes the label's last path component as `channel`, losing the true channel prefix. Confirmed still latent, not live: grep of pixi.lock for `label/` under conda.anaconda.org found 0 matches. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -1557,7 +1560,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   origin: spec-deferred 67a8b2e6be1d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: appending [mirrors] fails if that table is already present. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — .github/workflows/platform-ci.yml:1702-1717 still appends `[mirrors]` via a raw `cat >> .pixi/config.toml << 'EOF'` heredoc; .pixi/config.toml still carries only `run-post-link-scripts = "insecure"`, no `[mirrors]` table today, so still a latent risk not a live bug. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -1570,7 +1574,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   origin: spec-deferred 34f30ef75136 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the air-gap URL allow-pattern includes localhost and [::1]. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — .github/workflows/platform-ci.yml:1957 still greps with `grep -viE '^(https?:)?//127\.0\.0\.1(:[0-9]+)?(/|$|[?#])'` — only 127.0.0.1 is allow-listed, not localhost/::1. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -2214,7 +2219,8 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   summary: `scripts/container-gates`'s `_MOUNT_PATH_RE` (`^/[^:\x00]*$`) accepts a bare `/` and paths containing `..` segments as valid `--mount` values -- neither is rejected upfront the way a `:` or NUL byte is, and no test in `tests/scripts/test_container_volumes_roundtrip.py` exercises either.
   evidence: Confirmed by reading the regex and the full test file -- no test passes `/` or a `..`-containing value. Low practical risk today: `volumes-roundtrip` is only ever invoked (per the story's own Verification section and the Containerfile's `VOLUME` line) against the three fixed CAP-4 paths by a trusted operator, not attacker-controlled input, and `docker run -v <vol>:/` mounts an empty named volume at the container's root rather than doing anything to the host. Raised by Blind Hunter in Story 7.4's repair-pass review 2026-08-09.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — scripts/container-gates:144 — `_MOUNT_PATH_RE = re.compile(r"^/[^:\x00]*$")` still accepts a bare `/` and any `..`-containing path; grepped tests/scripts/test_container_volumes_roundtrip.py for a test of either shape — none found. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -3386,7 +3392,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred d081c2e07dbf — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: REDIS_SSL stays, with a comment that nothing in this tree reads it. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — `grep -rn REDIS_SSL src/platform/` (tests included) returns exactly one line: config/settings/base.py:415 `REDIS_SSL = is_tls_broker(REDIS_BROKER_URL)` — its own assignment, zero readers, matching the prior exhaustive-grep verification exactly. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by exhaustive grep, which is the only way this claim can be settled. `REDIS_SSL` appears exactly ONCE in the whole `src/platform` tree — its own assignment at `config/settings/base.py:396` (`REDIS_SSL = is_tls_broker(REDIS_BROKER_URL)`). Zero readers, so the setting is computed and discarded.
@@ -4426,7 +4433,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred b68a5d037be0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a preflight exit other than 0 or 3 is fatal. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — evals/review-catches-planted-defect/driver.py:334-339: a non-zero `code` from `eq("preflight", ...)` only prints 'driver: preflight ... (informational; not fatal)' to stderr; verdict_path is unconditionally added to preflight_paths and later passed to score_one. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: `evals/review-catches-planted-defect/driver.py` is present and unchanged in the respect this entry names — a non-zero eval-quality preflight exit still only warns, and the same `verdict_path` is still passed on to `eval-quality score`. This is eval-harness hardening with no owning story since; the deferral stands on its original reasoning.
@@ -4454,7 +4462,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred aba7cd072ba6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — evals/review-catches-planted-defect/driver.py:85-90 eq() calls `run(cmd, cwd=REPO_ROOT)` with no timeout kwarg, unlike the claude -p call at line 173 (`timeout=630`). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: `evals/review-catches-planted-defect/driver.py` is present and unchanged in the respect this entry names — the `eq()`-routed subprocess calls still pass no explicit timeout, unlike the `claude -p` call's `timeout=630`. This is eval-harness hardening with no owning story since; the deferral stands on its original reasoning.

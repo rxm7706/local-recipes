@@ -264,3 +264,10 @@ def test_malformed_cli_value_empty_string_fails_cleanly():
     assert proc.returncode != 0
     assert "invalid --cli value" in proc.stderr
     assert "empty command" in proc.stderr
+
+
+def test_mount_refuses_root_and_a_dotdot_segment():
+    gates = _load_container_gates()
+    assert gates._validate_mount("/")
+    assert gates._validate_mount("/data/../etc")
+    assert gates._validate_mount("/data") is None

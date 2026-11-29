@@ -95,3 +95,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
+- 2026-11-29: the rest stay open, including the compose services, the Containerfile scan and chmod, the pixi.toml comments, and the remaining driver guards.

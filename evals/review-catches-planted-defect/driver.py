@@ -86,7 +86,10 @@ def eq(*args, out=None):
     cmd = ["pixi", "run", "-e", "local-recipes", "eval-quality", *args]
     if out is not None:
         cmd += ["--out", str(out)]
-    r = run(cmd, cwd=REPO_ROOT)
+    try:
+        r = run(cmd, cwd=REPO_ROOT, timeout=300)
+    except subprocess.TimeoutExpired as exc:
+        return 124, exc.stdout or "", exc.stderr or "eval-quality timed out after 300s"
     return r.returncode, r.stdout, r.stderr
 
 
@@ -333,9 +336,17 @@ def prepare_shared(out_dir, model, budget):
         verdict_path = out_dir / f"{arm}-preflight-verdict.json"
         code, _, err = eq("preflight", "--contract", str(eval_contract), "--probes", str(probes_path),
                            "--observations", str(obs_path), "--run-id", f"{arm}-1", out=verdict_path)
-        if code != 0:
-            print(f"driver: preflight for {arm} arm exited {code} (informational; not fatal): {err.strip()}",
-                  file=sys.stderr)
+        if code not in (0, 3) or not verdict_path.is_file():
+            print(
+                f"driver: preflight for {arm} arm exited {code} and left no usable verdict",
+                file=sys.stderr,
+            )
+            raise SystemExit(code or 1)
+        if code == 3:
+            print(
+                f"driver: preflight for {arm} arm exited 3 (informational; not fatal): {err.strip()}",
+                file=sys.stderr,
+            )
         preflight_paths[arm] = (verdict_path, manifest_path)
     return digests, corpus_digest, isolation_refs, actions_ref, preflight_paths, eval_contract, evalcfg_path
 

@@ -222,8 +222,8 @@ def _validate_mount(mount: str) -> str | None:
     -v SRC:DST` and an in-container `sh -c` string, else `None`. Checked
     upfront so a malformed `--mount` value is a clean, attributed CLI error
     rather than a corrupted `-v` flag or unintended shell execution."""
-    if not _MOUNT_PATH_RE.match(mount):
-        return f"invalid --mount value {mount!r}: must be an absolute path containing no ':'"
+    if not _MOUNT_PATH_RE.match(mount) or mount == "/" or ".." in mount.split("/"):
+        return f"invalid --mount value {mount!r}: must be an absolute path containing no ':' or '..'"
     return None
 
 
