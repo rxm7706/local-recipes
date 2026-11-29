@@ -111,7 +111,6 @@ _SUBPROCESS_FILES = frozenset(
         "pyforge-herald/src/pyforge/herald/deck_publish.py",
         "pyforge-herald/src/pyforge/herald/local_ship.py",
         "pyforge-herald/src/pyforge/herald/pptx_native.py",
-        "pyforge-herald/src/pyforge/herald/stamps.py",
         "pyforge-herald/src/pyforge/herald/sync_all.py",
         "pyforge-herald/src/pyforge/herald/twins.py",
         "pyforge-mason/src/pyforge/mason/cfe.py",
