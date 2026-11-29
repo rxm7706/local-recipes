@@ -19,9 +19,10 @@ from pathlib import Path
 
 import pytest
 from pyforge.core.process import PosixProcess
-from pyforge.testing_kit.flags import flagd_tree
+from pyforge.testing_kit import make_flag_provider_fixture
+from pyforge.testing_kit.flags import flag_states, flagd_tree
 
-from pyforge.herald import cli, errors, history
+from pyforge.herald import cli, errors, history, pages_env
 
 SLUG = "pyforge-demo"
 POSTER = "Demo Infographic standalone.html"
@@ -105,6 +106,9 @@ def planted(tmp_path: Path) -> Planted:
     (pptx / PPTX_NEW).write_bytes(PPTX_BYTES_NEW)
     third = _commit(root, "poster three; the deck redated", "2026-03-01")
     return Planted(root, deck, first, second, third)
+
+
+flag_provider = make_flag_provider_fixture()
 
 
 def _flag(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, state: str) -> None:
@@ -300,6 +304,21 @@ def test_verb_refuses_with_its_flag_off(planted: Planted, tmp_path: Path, monkey
     assert cli.main(argv) == 2
     assert f"flag {history.DECK_HISTORY_FLAG} is off" in capsys.readouterr().err
     assert not out.exists()
+
+
+@flag_states("pyforge.herald.deck_history")
+def test_the_verb_and_the_pages_export_follow_the_flag_state(
+    flag_provider: dict[str, bool], planted: Planted, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Two states: on, ``herald deck history`` lists the deck and the Guild step exports ``PYFORGE_DECK_HISTORY=1``
+    for the Pages build; off, the verb refuses with exit 2 and the export says 0."""
+    enabled = flag_provider["pyforge.herald.deck_history"]
+    tree = flagd_tree(tmp_path, {history.DECK_HISTORY_FLAG: "on" if enabled else "off"})
+    assert history.deck_history_enabled(flags_path=tree) is enabled
+    assert pages_env.build_env(flags_path=tree)["PYFORGE_DECK_HISTORY"] == ("1" if enabled else "0")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
+    argv = ["deck", "history", SLUG, "--kind", "poster", "--repo-root", str(planted.root)]
+    assert cli.main(argv) == (0 if enabled else 2)
 
 
 def test_verb_stays_listed_and_marked_disabled_with_its_flag_off(tmp_path: Path, monkeypatch, capsys) -> None:

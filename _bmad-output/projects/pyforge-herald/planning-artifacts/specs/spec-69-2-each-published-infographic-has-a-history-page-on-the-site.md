@@ -43,6 +43,8 @@ flag:
 
 **Commands:**
 - `pixi run -e pyforge-herald pyforge-herald-test` and `pyforge-herald-live-test` -- expected: exit 0.
+- `pixi run -e pyforge-herald python -m pytest src/shared/packages/pyforge-herald/tests/meta/test_poster_history.py -q` -- expected: exit 0; it judges the built site with `PYFORGE_DECK_HISTORY` 0 and 1.
+- `pixi run -e pyforge-herald python -m pytest src/shared/packages/pyforge-herald/tests/unit/test_history.py -q -k follow_the_flag_state` -- expected: exit 0; with `pyforge.herald.deck_history` on and off, the Guild step exports `PYFORGE_DECK_HISTORY` 1 and 0 to the Pages build.
 - `pixi run -e pyforge-guild flag-gate-check` -- expected: exit 0.
 
 ## Spec Change Log
@@ -50,3 +52,4 @@ flag:
 - 2026-11-29: minted from the station Dream's entry "every version of a deck stays reachable" and the operator's rulings of the same date ("add to this pr itself", "Both", "Approve the render").
 - 2026-11-29: review findings fixed. (1) The jobs that build the History pages, the Pages build and the herald live-test job, check out every commit and tree and no blob (`fetch-depth: 0`, `filter: blob:none`; the live job had two commits, so its History tests met a shallow clone); a blobless clone is not shallow, and `git show` fetches an older poster's blob from the promisor remote. On a shallow checkout the History tests now fail naming the checkout. (2) `poster-history.ts` stops `git log --follow` where the poster's path leaves its deck folder or stops being the same output (`sameOutput`, the CLI's `same_output`), so a poster moved in from another deck lists only its versions in its own deck. (3) The log is read NUL-separated (`-z`), with literal pathspecs and no signature lines, so a path git would C-quote (a `"`, `\`, tab or newline) reaches `git show` whole. (4) The `pages.yml` comments state the new checkout and its cost.
 - 2026-11-29: done. The review's findings on this story (a shallow CI checkout under the History build, a rename followed into another deck, paths read without `-z`, a stale workflow comment) are fixed as the line above records; herald's package and live suites, `pages-check` with the history flag on, steward's workflow tests and `lint-types` exit 0.
+- 2026-11-29: the Verification names the test that runs `pyforge.herald.deck_history` in both states (`test_history.py`'s `flag_states` test, added at the close-out), as flag-gate-check asks of a done flagged story.
