@@ -232,7 +232,7 @@ def _query_red(con: "duckdb.DuckDBPyConnection", url: str) -> int:
     """The D1 feedstock-health count. Projects ONLY ci_status, so over Range the client skips
     the wide feedstock_name column chunks (projection pushdown) — reading only what it needs."""
     row = con.execute(
-        f"SELECT count(*) FILTER (WHERE ci_status IN ('failure','error')) FROM read_parquet('{url}')"
+        f"SELECT count(*) FILTER (WHERE COALESCE(ci_status IN ('failure','error'), false)) FROM read_parquet('{url}')"
     ).fetchone()
     return int(row[0])
 

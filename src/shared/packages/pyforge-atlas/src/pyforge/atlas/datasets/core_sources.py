@@ -755,7 +755,10 @@ class CondaRepodataDataset(LastGoodFrameDataset):
             payload = inner.load()
             repodata = _api_json(payload)
             if repodata is not None:
-                rows.extend(repodata_json_to_rows(repodata, subdir))
+                added = repodata_json_to_rows(repodata, subdir)
+                if self._dir is not None and not added:
+                    raise ValueError(f"subdir {subdir} current_repodata.json has no packages")
+                rows.extend(added)
             elif self._dir is not None:
                 # a 200 whose body is no JSON object (a gateway page, a truncated body) is this subdir's failed fetch,
                 # as a refused one is: skipping it would let the other subdirs' rows replace last-good

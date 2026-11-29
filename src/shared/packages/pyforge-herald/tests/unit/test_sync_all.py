@@ -708,6 +708,17 @@ def test_a_dry_run_reports_unchanged_for_a_current_deck(tmp_path: Path, refresh_
     assert report.decks[0].labels() == ("unchanged",)
 
 
+def test_a_facts_only_dry_run_is_named(tmp_path: Path, refresh_flag_on: None) -> None:
+    class _Facts(FakeFactsRefresher):
+        def facts_would_move(self, *, slug: str, repo_root: Path) -> bool:
+            return True
+
+    _real_deck(tmp_path)
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=RealFilesDeriver())
+    report = sync_all(repo_root=tmp_path, dry_run=True, facts_refresher=_Facts(), deriver=FakeDeriver())
+    assert report.decks[0].labels() == ("would-sync (facts)",)
+
+
 def test_the_report_names_each_published_artifact(tmp_path: Path, refresh_flag_on: None) -> None:
     """The run starts with the hand merge of what ``published.json`` records."""
     deck = _real_deck(tmp_path)

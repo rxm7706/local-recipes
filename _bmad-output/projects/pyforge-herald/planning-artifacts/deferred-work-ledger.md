@@ -1821,8 +1821,8 @@ resolution: 2026-11-29 — already fixed: the mason deck's spec_capabilities val
   owner: herald
   severity: low
   promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a facts-only dry run reports would-sync (facts) (deferral burn-down, Story 70.2)
 ### DW-herald-67-5-3: Every edit to the stamp code or an export script re-exports all 22 pptx, about 55 MB of history per round
 
 - source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
@@ -1847,8 +1847,8 @@ resolution: 2026-11-29 — already fixed: the mason deck's spec_capabilities val
   owner: herald
   severity: low
   promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a pptx or html stamp without the font manifest is an input-hash finding (deferral burn-down, Story 70.2)
 ### DW-herald-68-1-1: Nothing shows a published artifact whose recorded sha256 no longer matches its poster, and the hand merge diffs an edited copy against the current source, not the published bytes
 
 - source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`

@@ -243,7 +243,7 @@ def _read_source(path: Path) -> str:
 def _parse_source(source: str, path: Path) -> ast.Module:
     try:
         return ast.parse(source, filename=str(path))
-    except SyntaxError as exc:
+    except (SyntaxError, ValueError) as exc:
         raise AssertionError(
             f"{path}: invalid Python syntax; the AD-14 credential-isolation guard cannot AST-scan this file"
         ) from exc

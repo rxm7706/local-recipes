@@ -70,3 +70,4 @@ Ledger key: `50-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: these stay open: DW-mason-egm-2026-11-2 (no G8b id to cite), DW-5-5-4, DW-mason-25-4-2, DW-mason-25-4-4, DW-5-5-1, DW-3-8-1, DW-5-5-12, DW-1-3-1, DW-3-7-3, DW-2-9-1, DW-2-2-10, DW-2-2-7, DW-2-2-6, DW-2-2-5, DW-1-3-2, DW-2-3-3, DW-2-3-4, DW-2-8-2. Each is a larger test or script change than this pass.
+- 2026-11-29: the CFE floor, refresh-wave, and the small mason guards landed. DW-5-5-1, DW-5-5-12, DW-2-2-5, DW-2-3-4, and DW-2-8-2 stay open.

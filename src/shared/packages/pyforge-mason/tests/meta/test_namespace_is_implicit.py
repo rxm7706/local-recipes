@@ -39,7 +39,7 @@ def test_no_cli_framework_dependency():
     except ImportError:  # pragma: no cover
         import tomli as tomllib  # type: ignore[no-redef]
 
-    manifest = tomllib.loads((PKG_ROOT.parents[1] / "pyproject.toml").read_text(encoding="utf-8"))
+    manifest = tomllib.loads((PKG_ROOT.parents[1] / "pyproject.toml").read_text(encoding="utf-8-sig"))
     project = manifest.get("project", {})
     declared = list(project.get("dependencies", []))
     for extras in (project.get("optional-dependencies") or {}).values():

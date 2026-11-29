@@ -56,7 +56,7 @@ def _find_subprocess_importers(root: Path, allowed: set[Path]) -> list[Path]:
         if path.resolve() in allowed:
             continue
         try:
-            source = path.read_text(encoding="utf-8")
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             # Same rationale as the decode/parse handlers below: a file the
             # scanner cannot even read (broken symlink, permissions) is a
@@ -248,7 +248,7 @@ def _find_importlib_or_exec_callers(root: Path) -> list[Path]:
     violators = []
     for path in sorted(root.rglob("*.py")):
         try:
-            source = path.read_text(encoding="utf-8")
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             raise AssertionError(
                 f"{path}: unreadable ({exc}); the AD-4 import_module/exec guard cannot AST-scan this file"
@@ -431,7 +431,7 @@ def _find_models_leaf_violations(path: Path) -> list[str]:
     `.cfe`, `.resolve`, `.errors`, ...) risks the exact cycle the "leaf"
     guarantee exists to rule out, since those modules may themselves come
     to depend on `models.py`'s own shapes."""
-    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
     violations = []
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and node.level > 0:

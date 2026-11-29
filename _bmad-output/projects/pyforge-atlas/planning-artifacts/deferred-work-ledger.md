@@ -2002,14 +2002,14 @@ resolution: 2026-11-29 — already fixed: millisecond epoch values are normalise
   summary: A future pandera `Column(str)` contract registered in `DEFAULT_CONTRACTS` (`validation.py`) will spuriously halt on a legitimately EMPTY, naturally-`object`-dtype DataFrame — pandera dtype-checks an empty column's literal declared dtype (no values to infer from), and it always expects `string[pyarrow]` there, independent of this package's `future.infer_string` pin.
   evidence: reproduced directly in this worktree's pinned pandas 3.0.3 / pandera env — `PYPI_SCHEMA.validate(pd.DataFrame({"name": pd.Series([], dtype=str)}))` raises `WRONG_DATATYPE: expected string[pyarrow], got object` under the pin, while an identically-constructed NON-empty frame (`pd.DataFrame({"name": ["numpy"]})`, also `object` dtype) validates fine. Confirmed independently by both the Blind Hunter and Edge Case Hunter review passes on this story's diff. Dormant today only because `DEFAULT_CONTRACTS` ships empty; the first real `Column(str)` contract that can see an empty result set will hit this.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: string contracts use an object column an empty frame can validate (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-10-4-preserve-null-identity-under-pandas-3-0.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-10-4-2: `pyforge.atlas/__init__.py`'s `future.infer_string` pin is process-wide mutable pandas state, not scoped to this package
 - source_spec: `_bmad-output/implementation-artifacts/spec-10-4-preserve-null-identity-under-pandas-3-0.md`
   summary: `pyforge.atlas/__init__.py`'s `future.infer_string` pin is process-wide mutable pandas state, not scoped to this package — any OTHER package sharing the same Python process (e.g. a future shared Dagster/MCP deployment importing multiple `pyforge-*` packages together) inherits the pin the moment `pyforge.atlas` is imported first, with no opt-out; conversely, if some OTHER package's own DataFrame construction runs before `pyforge.atlas` is ever imported in that process, it is NOT covered by the pin.
@@ -2028,14 +2028,14 @@ resolution: 2026-11-29 — already fixed: millisecond epoch values are normalise
   summary: `ci_red`'s business logic is duplicated as raw SQL outside the declared-once `semantic/metrics.py` definition — `wasm/index.html` projects `(ci_status IN ('failure','error')) AS ci_red` and `tests/publish/test_emit_range.py` re-encodes it as a `FILTER (WHERE ...)` — and the AUD-ATLAS-012 NULL-coalesce (`.fill_null(False)`) now exists only in the metrics.py copy, so the surfaces agree on a NULL `ci_status` only through downstream accidents.
   evidence: `semantic/metrics.py`'s module discipline (AD-8) says business logic "is declared ONCE here"; the WASM projected column yields SQL NULL for a NULL `ci_status` (rendered not-red only because the row renderer checks `=== true || === 1`), and the publish test's raw FILTER relies on SQL's NULL-excludes behavior. No behavioral divergence today, but the next consumer of the projected `ci_red` column (or an edit to the WASM row-rendering) silently inherits the un-coalesced semantics. Found by the Blind Hunter review pass on story 10-4's diff (2026-07-28, review pass 2).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the wasm ci-red count coalesces a null status to false (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/2 present (absent: _bmad-output/implementation-artifacts/spec-10-4-preserve-null-identity-under-pandas-3-0.md, tests/publish/test_emit_range.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-10-5-1: The dashboard's per-page AD-17 provenance is resolved once at `build_dashboard()` time while each page's grid data is a 
 - source_spec: `_bmad-output/implementation-artifacts/spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md`
   summary: The dashboard's per-page AD-17 provenance is resolved once at `build_dashboard()` time while each page's grid data is a lazily-registered `data_manager` loader re-invoked per render — in a long-running server, the Card's stated provenance can drift out of sync with the (independently, live-reloaded) grid data it describes.
@@ -2067,14 +2067,14 @@ resolution: 2026-11-29 — already fixed: millisecond epoch values are normalise
   summary: `resolve_for_catalog_dataset`'s `ParquetDataset` branch uses `dataset._describe()["filepath"]` unconditionally, which for a Kedro-versioned dataset (`versioned: true`) is the un-versioned base path, not the actually-loaded version's file — the reported mtime could describe the wrong file. No current `catalog.yml` entry sets `versioned: true` on a `pandas.ParquetDataset`, so this is latent.
   evidence: Flagged by the Edge Case Hunter review pass on story 10-5's diff (2026-07-28, review pass 2); not reproducible against the live catalog today.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a versioned parquet dataset has no local file provenance (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-10-5-4: The dashboard's `_provenance_line` never renders `ProvenanceInfo.build_stamp_newest`, so a future dashboard page wired t
 - source_spec: `_bmad-output/implementation-artifacts/spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md`
   summary: The dashboard's `_provenance_line` never renders `ProvenanceInfo.build_stamp_newest`, so a future dashboard page wired to a `row-fetched-at`-kind dataset (none exist today — all 3 grounded/bsl-shell pages resolve via `resolve_for_file`, never `resolve_for_catalog_dataset`) would silently drop the "newest recorded" half of its provenance range from the rendered Card.
@@ -2107,14 +2107,14 @@ resolution: 2026-11-29 — fixed: the dashboard stamp line shows oldest .. newes
   summary: Three catalog entries (`AnacondaDownloadsDataset`, `GitHubRequestDataset`, `PyPIJsonRequestDataset`) perform a real live HTTP fetch on read but report `provenance_kind="unavailable"`, because they COMPOSE `kedro_datasets.api.APIDataset` rather than subclass it, so the `isinstance(dataset, APIDataset)` live-fetch branch never matches — the one case where "now" is provably correct provenance by this module's own rule.
   evidence: `src/pyforge/atlas/datasets/request_datasets.py` — `_RequestParameterizedAPIDataset(AbstractDataset)` holds `self._inner` (an `APIDataset`) and its `load()` is `self.scheduler.acquire(); return self._inner.load()`. The module already recognises this exact compose-not-subclass shape for `IncrementalParquetDataset` (which likewise composes `ParquetDataset`); the reasoning was simply not carried to the API branch. Contract-valid today (C4 makes `unavailable` + a reason a REQUIRED valid response), so this is a coverage EXTENSION, not a deviation. Flagged by the Blind Hunter review pass on story 10-5's diff (2026-07-29, review pass 4).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a request dataset's inner API dataset is a live fetch (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/2 present (absent: _bmad-output/implementation-artifacts/spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md, src/pyforge/atlas/datasets/request_datasets.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-10-5-7: The dashboard and the MCP read surface resolve the SAME logical dataset's backing file through two independent path mech
 - source_spec: `_bmad-output/implementation-artifacts/spec-10-5-stamp-advisory-data-with-its-build-provenance-2.md`
   summary: The dashboard and the MCP read surface resolve the SAME logical dataset's backing file through two independent path mechanisms — the dashboard via `dashboard/data.py`'s hand-maintained relpath constants anchored on `default_data_root()` (which walks up to `.git`), the MCP surface via the catalog's bare relative `filepath:` (resolved against the process CWD) — so the two surfaces can stamp different files, or one can report a real mtime while the other reports "backing file not found".
@@ -2281,27 +2281,27 @@ resolution: 2026-11-29 — fixed: kedro-viz publish also watches the registry, s
   summary: `normalize_viz_build.py`'s `_iter_text_files` silently skips any file under `build/` that isn't valid UTF-8 (via a bare `except UnicodeDecodeError: continue`) in BOTH the strip pass and the verifying re-scan — a future kedro-viz version that embeds the checkout-anchored path inside a non-UTF-8 file (e.g. a binary source-map or compiled asset) would be invisible to this script's "zero anchor occurrences remain" guarantee.
   evidence: Verified every file under `build/` in this repo's real DAG is UTF-8 JSON/text today (`file` reports "JSON text data" or similar on every `build/api/*` entry; `build/assets/*.js`/`*.css` are plain text) — currently inert, not a live leak, but the code doesn't enforce or check for this property going forward. Flagged by the Edge Case Hunter review pass on story 12-2's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a binary file that contains the anchor fails the viz normalize (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-12-2-6: `normalize_viz_build.py`'s anchor-strip uses a literal `str.replace()` substring match with no path-boundary check — a f
 - source_spec: `spec-11-2-publish-the-real-dag-continuously-fr-62.md`
   summary: `normalize_viz_build.py`'s anchor-strip uses a literal `str.replace()` substring match with no path-boundary check — a future sibling directory under `src/shared/packages/` whose name shares the `pyforge-atlas` prefix (e.g. a hypothetical `pyforge-atlas-legacy`) would have its own unrelated absolute paths partially mangled into `<PYFORGE_ATLAS_ROOT>-legacy/...` if it were ever built by the same mechanism.
   evidence: Verified no such sibling exists today (`ls src/shared/packages/ | grep pyforge-atlas` returns only `pyforge-atlas` itself) — currently inert. A boundary-safe fix would need a regex (e.g. `re.escape(anchor) + r'(?=[/"])'`), which reintroduces the exact path-escaping fragility `str.replace()` was deliberately chosen over `sed`/regex to avoid for arbitrary filesystem paths — not fixed here as a result. Flagged by the Blind Hunter review pass on story 12-2's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the viz anchor is replaced only on a path boundary (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 1/1 present; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-12-2-7: The live `sprint-status.yaml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for E
 - source_spec: `spec-11-2-publish-the-real-dag-continuously-fr-62.md`
   summary: The live `sprint-status.yaml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for Epic 5's stories, even though PR #322 (2026-08-08) renamed the corresponding `development_status` keys to the current `5-1-`/`5-2-` Epic.Story convention — so any future code resolving `depends_on` entries against `development_status` keys would silently fail to match.
@@ -2346,27 +2346,27 @@ resolution: 2026-11-29 — fixed: kedro-viz publish also watches the registry, s
   summary: `parse_trending_html`'s `article.find("h2")`/`article.find("p")` grab the FIRST matching tag anywhere in a repo card's subtree rather than a scoped selector — an unrelated heading/paragraph earlier in the card (e.g. a future sponsored-listing badge GitHub might add) would silently misattribute `repo_full_name`/`description` rather than failing loudly.
   evidence: No live GitHub markup was fetched to verify current card structure exhaustively (offline dev environment); the risk is real but low-probability given GitHub's trending page has used a stable `article.Box-row` > `h2` > `a` structure for years. Flagged by the Blind Hunter review pass on story 13.1's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: trending cards read the title link and the description paragraph (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-13-1-4: Row dicts mix Python `int` and `None` for `stars_total`/`stars_today`/`forks_total`; `pd.DataFrame(rows)` upcasts any su
 - source_spec: `spec-12-1-trending-ingest-fr-64.md`
   summary: Row dicts mix Python `int` and `None` for `stars_total`/`stars_today`/`forks_total`; `pd.DataFrame(rows)` upcasts any such column to `float64` the moment one `None` appears in a batch, so the persisted Parquet schema for these count columns can flip between `int64` and `float64` day to day depending on whether every row happened to parse cleanly that run — a downstream consumer (Story 13.2's classifier) reading this column across multiple days could hit an unexpected dtype.
   evidence: `TrendingSnapshotDataset._write` does not coerce dtypes before `frame.to_parquet(...)`; pandas' well-documented int-with-NaN-upcasts-to-float64 behavior applies directly to the `stars_total`/`stars_today`/`forks_total` columns as constructed. A fix (pandas nullable `Int64` extension dtype) is a real but non-trivial design call, not a one-line patch. Flagged by the Blind Hunter review pass on story 13.1's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: trending counts are written as nullable integers (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-13-1-5: `parse_trending_html`'s `repo_full_name` is built by stripping slashes off the scraped `href`, assuming it is always a r
 - source_spec: `spec-12-1-trending-ingest-fr-64.md`
   summary: `parse_trending_html`'s `repo_full_name` is built by stripping slashes off the scraped `href`, assuming it is always a relative path (`/owner/repo`); an absolute href (`https://github.com/owner/repo`) would double-prefix into a broken `repo_url` (`https://github.com/https://github.com/owner/repo`) with no detection.
@@ -2400,14 +2400,14 @@ resolution: 2026-11-29 — fixed: a cadence of zero or less falls back to the de
   summary: `_STARS_DELTA_RE` searches the WHOLE card's concatenated text (`article.get_text(" ", strip=True)`), not a scoped stars-delta element — if a repo's description text ever happens to contain a phrase matching "N stars this week/month/today", `stars_today` would be misattributed from the description rather than the actual stats row.
   evidence: `article_text = article.get_text(" ", strip=True)` then `_STARS_DELTA_RE.search(article_text)` has no element-scoping guard (unlike `stars_tag`/`forks_tag`, which use `article.select_one('a[href$="/stargazers"]')`-style scoped selectors). No fixture in the test suite exercises a description containing that exact phrase shape, so the risk is real but unverified either way. Distinct from the already-deferred first-`<h2>`/first-`<p>` mismatch (that one misattributes `repo_full_name`/`description`; this one misattributes `stars_today`). Flagged by the Edge Case Hunter follow-up review pass on story 13.1's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the stars delta is read from the stats span, not the description (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-13-1-8: `_parse_count`'s `_DIGITS_RE = re.compile(r"[\d,]+")` only captures digit/comma runs — an abbreviated count like "1.2k s
 - source_spec: `spec-12-1-trending-ingest-fr-64.md`
   summary: `_parse_count`'s `_DIGITS_RE = re.compile(r"[\d,]+")` only captures digit/comma runs — an abbreviated count like "1.2k stars" (if GitHub's markup ever renders one on the trending page, as it does elsewhere in its UI) would parse as `1` instead of `1200`, silently truncating rather than failing.
@@ -2427,14 +2427,14 @@ resolution: 2026-11-29 — fixed: a suffixed count such as 1.2k is left unparsed
   summary: `TrendingSnapshotDataset._write`'s malformed-frame guard checks only that `_REQUIRED_COLUMNS` are PRESENT, not that they contain non-null values row by row — a future refactor that bypassed the parser's own `if not repo_full_name: continue` guards could persist rows with blank identifiers and this check would not catch it.
   evidence: `missing = [c for c in self._REQUIRED_COLUMNS if c not in frame.columns]` is a columns-only check. This exactly mirrors `VDBStoreDataset._write`'s identical column-presence-only pattern in the same module (`refresh.py`) — an established, deliberate precedent this story's `_write` was told to mirror, not a gap unique to this story. Fixing it here alone would leave the sibling class inconsistently guarded; fixing both is a `refresh.py`-wide design decision, not a one-file patch. Flagged by the Blind Hunter follow-up review pass on story 13.1's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a blank repo name is refused (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
-
 ### DW-13-2-1: `_resolve_pypi_name` is fully implemented and tested but unused in `classify_trending_candidates`'s hot path, which inli
 - source_spec: `spec-12-2-tier-classification-fr-65.md`
   summary: `_resolve_pypi_name` is fully implemented and tested but unused in `classify_trending_candidates`'s hot path, which inlines the same normalize-and-lookup logic against a pre-built index for performance; a future refactor that naively swapped the inline logic for a per-row call to `_resolve_pypi_name` would silently reintroduce an O(rows × universe) index rebuild on every call, since `_resolve_pypi_name` rebuilds the full `pypi_universe` index from scratch each invocation.
@@ -4868,8 +4868,8 @@ resolution: 2026-11-29 — already fixed: spec-15-1 is tracked. (deferral burn-d
   origin: review finding, atlas Story 25.1 independent review iteration 6
   severity: low
   promoted: 2026-10-10 -- iteration-6 PASS triage
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: an emptied remote keeps a partial partition (deferral burn-down, Story 56.2)
 ### DW-atlas-25-1-4: A `local_path` source follows whatever branch the operator has checked out.
 
 - source_spec: `planning-artifacts/specs/spec-25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser.md`
@@ -4892,8 +4892,8 @@ resolution: 2026-11-29 — already fixed: spec-15-1 is tracked. (deferral burn-d
   origin: review finding, atlas Story 25.1 independent review iteration 6
   severity: low
   promoted: 2026-10-10 -- iteration-6 PASS triage
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a symlink under .git or .git/logs makes the clone unusable (deferral burn-down, Story 56.2)
 ### DW-atlas-25-1-6: Two story tests fail on hosts with `init.defaultBranch=main`, and the spec's Auto Run Result text is stale.
 
 - source_spec: `planning-artifacts/specs/spec-25-1-a-per-repo-dependency-history-dataset-from-git-pkgs-and-an-estate-pixi-parser.md`
@@ -5038,8 +5038,8 @@ resolution: 2026-11-29 — fixed: the local-recipes env scan is a live-tree test
   origin: review finding, atlas Story 34.6 independent review round 1
   severity: low
   promoted: 2026-10-18 -- implementer response to 34.6 review round 1
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: the bootstrap task no longer names three fetcher-less stores (deferral burn-down, Story 56.2)
 ### DW-atlas-34-6-2: No story owns the Basilisk package listing, which answers unauthenticated.
 
 - source_spec: `planning-artifacts/specs/spec-34-6-the-public-discovery-stores-refresh-themselves.md`
@@ -5086,8 +5086,8 @@ resolution: 2026-11-29 — fixed: the local-recipes env scan is a live-tree test
   origin: implementer finding, atlas Story 35.1 gate run
   severity: low
   promoted: 2026-10-18 -- atlas Story 35.1
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: a dead query-plane port is retried on a fresh port (deferral burn-down, Story 56.2)
 ### DW-atlas-36-1-1: The Basilisk advisories stay empty until the operator supplies a Basilisk token.
 
 - source_spec: `planning-artifacts/specs/spec-36-1-the-basilisk-population-runs.md`
@@ -5322,8 +5322,8 @@ resolution: 2026-11-29 — fixed: the local-recipes env scan is a live-tree test
   owner: atlas
   severity: low
   promoted: 2026-11-01 — EGM audit landing
-  status: open
-
+  status: resolved
+  resolution: 2026-11-29 — fixed: an empty repodata object does not replace last-good (deferral burn-down, Story 56.2)
 ### DW-atlas-egm-2026-11-05-1: Nothing runs `skf-verify-provenance-completeness`, so a compiled skill's citations can go stale unseen (ATL-R-F3)
 
 - source_spec: `planning-artifacts/specs/spec-pyforge-atlas/SPEC.md`; EGM audit 2026-11-05 (marshal Story 113.18)

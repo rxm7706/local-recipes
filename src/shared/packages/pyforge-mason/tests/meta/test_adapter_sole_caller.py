@@ -277,7 +277,7 @@ def _read_source(path: Path) -> str:
 def _parse_source(source: str, path: Path) -> ast.Module:
     try:
         return ast.parse(source, filename=str(path))
-    except SyntaxError as exc:
+    except (SyntaxError, ValueError) as exc:
         raise AssertionError(
             f"{path}: invalid Python syntax; the AD-3 sole-caller guard cannot AST-scan this file"
         ) from exc
@@ -371,7 +371,7 @@ def _normalized_path_text(text: str) -> str:
 def _names_a_cfe_path(text: str) -> bool:
     """True if `text` names the CFE wrapper directory, under any spelling
     `_normalized_path_text` folds together."""
-    return _CFE_PATH_SUBSTRING in _normalized_path_text(text)
+    return re.search(re.escape(_CFE_PATH_SUBSTRING) + r"(?:$|/)", _normalized_path_text(text)) is not None
 
 
 _PATH_CONSTRUCTOR_NAMES = frozenset(
@@ -1120,6 +1120,8 @@ def test_spawn_call_names_cover_the_required_process_spawning_surface():
     fixture -- making a one-line deletion the cheapest way to reopen the
     spawn seam."""
     missing = _REQUIRED_SPAWN_CALL_NAMES - _SUBPROCESS_CALL_NAMES
+    extra = _SUBPROCESS_CALL_NAMES - _REQUIRED_SPAWN_CALL_NAMES
+    assert not extra, f"spawn names with no floor fixture: {sorted(extra)}"
     assert not missing, (
         "the spawn detector no longer recognizes every process-spawning call "
         f"name this guard was specified with; missing: {sorted(missing)}. "

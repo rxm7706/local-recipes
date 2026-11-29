@@ -1180,3 +1180,25 @@ def test_the_flag_is_read_at_the_refresh_not_at_construction(tmp_path, monkeypat
     ds.save(RefreshRequest(store="aoss", force=True))
 
     assert requested == [] and ds.staleness().reason.startswith("refresh due but no refresher wired")
+
+
+def test_a_description_that_mentions_stars_does_not_set_the_delta():
+    html = """
+    <article class="Box-row">
+      <h2><a href="/owner/repo">owner/repo</a></h2>
+      <p class="col-9">gained 5 stars this week in the readme</p>
+      <span>12 stars today</span>
+    </article>
+    """
+    rows = parse_trending_html(html, period="daily")
+    assert rows[0]["repo_full_name"] == "owner/repo"
+    assert rows[0]["stars_today"] == 12
+
+
+def test_a_blank_repo_name_is_refused(tmp_path):
+    ds = _ds(tmp_path / "trend")
+    frame = pd.DataFrame(
+        [{"repo_full_name": "  ", "period": "daily", "source": "html_scrape", "fetched_at": 1, "stars_total": 1}]
+    )
+    with pytest.raises(ValueError, match="blank repo_full_name"):
+        ds._write(frame)

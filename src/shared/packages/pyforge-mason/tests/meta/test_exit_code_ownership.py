@@ -89,7 +89,7 @@ def _find_rogue_exit_code_owners(root: Path, owner: Path) -> list[Path]:
         if path.resolve() == owner:
             continue
         try:
-            source = path.read_text(encoding="utf-8")
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             # A file the scanner cannot even read (broken symlink,
             # permissions) is a file it cannot prove clean -- same rationale
@@ -126,7 +126,7 @@ def test_exit_codes_py_itself_defines_the_contract():
     # A guard that never actually fires on the owner file could be silently
     # vacuous (e.g. a typo in _owner_path). Prove the owner really does carry
     # EXIT_* names, so the exclusion above is excluding something real.
-    tree = ast.parse((PKG_ROOT / "exit_codes.py").read_text(encoding="utf-8"))
+    tree = ast.parse((PKG_ROOT / "exit_codes.py").read_text(encoding="utf-8-sig"))
     assert set(_module_level_exit_names(tree)) == {
         "EXIT_OK",
         "EXIT_FAILED",

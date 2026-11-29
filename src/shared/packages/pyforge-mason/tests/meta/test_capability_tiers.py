@@ -117,7 +117,7 @@ def _find_violators(root: Path, filenames: tuple[str, ...]) -> list[Path]:
         path = root / filename
         if not path.is_file():
             continue
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
         if _has_module_level_cfe_import(tree):
             violators.append(path)
     return violators

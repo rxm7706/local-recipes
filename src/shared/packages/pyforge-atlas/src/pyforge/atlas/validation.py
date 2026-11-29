@@ -73,6 +73,16 @@ logger = logging.getLogger(__name__)
 # EMPTY by default (see module docstring): ship the machinery + seam, nothing speculative.
 DEFAULT_CONTRACTS: dict[str, pa.DataFrameSchema] = {}
 
+
+def string_column(*, nullable: bool = True) -> pa.Column:
+    """A string column an empty frame can validate.
+
+    ``pa.Column(str)`` asks for ``string[pyarrow]``. An empty object series
+    fails that check, so a contract written before any rows exist rejects
+    the first empty refresh. Declare the column as ``object`` instead.
+    """
+    return pa.Column(object, nullable=nullable)
+
 # The single rule identifier a pandera breach reports (named, stable — feeds the alert).
 PANDERA_RULE = "pandera_schema"
 

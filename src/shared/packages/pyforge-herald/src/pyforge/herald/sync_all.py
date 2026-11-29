@@ -108,6 +108,7 @@ class DeckSyncReport:
     error: str | None = None
     exported: bool = False
     skipped: tuple[str, ...] = ()
+    facts_only: bool = False
     published: tuple[published.PublishedArtifact, ...] = ()
 
     @property
@@ -122,6 +123,8 @@ class DeckSyncReport:
         if self.error is not None:
             return ("failed",)
         if self.dry_run:
+            if self.facts_only:
+                return ("would-sync (facts)",)
             return ("would-sync",) if self.would_sync else ("unchanged",)
         out: list[str] = []
         if self.overrode:
@@ -304,7 +307,14 @@ def _sync_one_deck(
     record = published.read_record(repo_root, slug) or () if gated else ()
     if dry_run:
         would = not gated or bool(refresh.stale_steps(repo_root, slug))
-        return DeckSyncReport(slug=slug, dry_run=True, would_sync=would, published=record)
+        facts_only = False
+        checker = getattr(facts_refresher, "facts_would_move", None)
+        if callable(checker) and checker(slug=slug, repo_root=repo_root):
+            facts_only = not would
+            would = True
+        return DeckSyncReport(
+            slug=slug, dry_run=True, would_sync=would, facts_only=facts_only, published=record
+        )
     overrode = facts_refresher.refresh(slug=slug, repo_root=repo_root)
     try:
         if gated:

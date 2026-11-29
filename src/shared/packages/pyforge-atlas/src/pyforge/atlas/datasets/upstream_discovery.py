@@ -141,8 +141,7 @@ def parse_trending_html(html: str, *, period: str) -> list[dict]:
     fetched_at = int(time.time())
     rows: list[dict[str, Any]] = []
     for article in articles:
-        h2 = article.find("h2")
-        link = h2.find("a", href=True) if h2 is not None else None
+        link = article.select_one("h2 a[href]")
         if link is None:
             continue
         href = link.get("href")
@@ -152,7 +151,9 @@ def parse_trending_html(html: str, *, period: str) -> list[dict]:
         if not repo_full_name or not _REPO_FULL_NAME_RE.fullmatch(repo_full_name):
             continue
 
-        desc_tag = article.find("p")
+        desc_tag = article.select_one("p.col-9")
+        if desc_tag is None:
+            desc_tag = article.find("p", recursive=False)
         description = desc_tag.get_text(strip=True) if desc_tag is not None else None
 
         lang_tag = article.find(None, {"itemprop": "programmingLanguage"})
@@ -160,8 +161,12 @@ def parse_trending_html(html: str, *, period: str) -> list[dict]:
 
         stars_tag = article.select_one('a[href$="/stargazers"]')
         forks_tag = article.select_one('a[href$="/forks"]')
-        article_text = article.get_text(" ", strip=True)
-        today_match = _STARS_DELTA_RE.search(article_text)
+        delta_scope = " ".join(
+            span.get_text(" ", strip=True)
+            for span in article.select("span")
+            if _STARS_DELTA_RE.search(span.get_text(" ", strip=True))
+        )
+        today_match = _STARS_DELTA_RE.search(delta_scope)
 
         rows.append(
             {
@@ -368,9 +373,15 @@ class TrendingSnapshotDataset(ExternalRefreshDataset):
         frame = fetched if isinstance(fetched, pd.DataFrame) else pd.DataFrame(fetched)
         missing = [c for c in self._REQUIRED_COLUMNS if c not in frame.columns]
         if missing:
-            # A malformed refresh must not silently persist a store that reads as "no
-            # candidates" downstream — reject it so save() keeps last-good + marks stale.
             raise ValueError(f"trending refresh frame missing required columns: {missing}")
+        if "repo_full_name" in frame.columns:
+            names = frame["repo_full_name"].astype("string")
+            blank = names.isna() | names.str.strip().eq("")
+            if bool(blank.any()):
+                raise ValueError("trending refresh frame has a blank repo_full_name")
+        for column in ("stars_total", "stars_today", "forks_total"):
+            if column in frame.columns:
+                frame[column] = pd.to_numeric(frame[column], errors="coerce").astype("Int64")
         self._atomic_write(self._store_path, lambda p: frame.to_parquet(p, index=False))
 
     def load(self) -> pd.DataFrame:

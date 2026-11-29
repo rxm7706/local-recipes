@@ -732,6 +732,9 @@ def _ship_target_result_from_cfe_result(
     """
     body = result.json_body if isinstance(result.json_body, dict) else None
     message = body.get("message", body.get("error")) if body else None
+    if message is None and body is None:
+        excerpt = (getattr(result, "stdout", None) or getattr(result, "stderr", None) or "").strip()
+        message = excerpt[:240] or None
 
     if not confirm:
         return ShipTargetResult(

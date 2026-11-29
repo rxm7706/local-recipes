@@ -261,15 +261,13 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
         described = dataset._describe()
         protocol = described.get("protocol")
         if protocol not in (None, "", "file", "local"):
-            # ``_describe()["filepath"]`` is protocol-STRIPPED — a local stat
-            # on it would either fail (a FALSE "not found" for data that
-            # exists remotely) or, worse, stat an unrelated local path and
-            # report its mtime as the data's. Degrade honestly instead.
             return ProvenanceInfo(
                 kind="unavailable",
                 build_stamp=None,
                 reason=f"non-local protocol {protocol!r}: cannot stat the backing file locally",
             )
+        if described.get("version"):
+            return ProvenanceInfo(kind="unavailable", build_stamp=None, reason="versioned dataset")
         return resolve_for_file(described["filepath"])
     marked = (
         JSONSourceDataset,
@@ -309,7 +307,8 @@ def resolve_for_catalog_dataset(catalog: Any, name: str, loaded_value: Any) -> P
             reason = "not fetched this load: the copy as last fetched"
         return ProvenanceInfo(kind=copy.kind, build_stamp=copy.build_stamp, reason=reason)
     api_dataset = _api_dataset_cls()
-    if api_dataset is not None and isinstance(dataset, api_dataset):
+    inner = getattr(dataset, "_inner", None)
+    if api_dataset is not None and (isinstance(dataset, api_dataset) or isinstance(inner, api_dataset)):
         # The read IS the fetch — "now" is the genuine provenance, not a
         # fabricated stand-in (the one kind where wall-clock-now is correct).
         return ProvenanceInfo(

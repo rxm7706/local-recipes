@@ -86,7 +86,7 @@ def _find_stdout_writers(root: Path, allowed: set[Path]) -> list[Path]:
         if path.resolve() in allowed:
             continue
         try:
-            source = path.read_text(encoding="utf-8")
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             raise AssertionError(
                 f"{path}: unreadable ({exc}); the AD-8 stdout-write guard cannot AST-scan this file"

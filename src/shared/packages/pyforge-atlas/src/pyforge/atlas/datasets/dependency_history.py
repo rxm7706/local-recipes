@@ -744,6 +744,14 @@ class RepoDependencyHistoryDataset(AbstractDataset):
         git_dir = dest / ".git"
         if git_dir.is_symlink() or not git_dir.is_dir():
             return False
+        for entry in git_dir.iterdir():
+            if entry.is_symlink():
+                return False
+        logs = git_dir / "logs"
+        if logs.is_dir() and not logs.is_symlink():
+            for entry in logs.iterdir():
+                if entry.is_symlink():
+                    return False
         res = _git_in(
             process,
             dest,
@@ -896,7 +904,7 @@ class RepoDependencyHistoryDataset(AbstractDataset):
                 # The remote has commits but its HEAD names no branch: nothing to check out. Keep the
                 # last-good partition and head; the clone is kept too (``_follow_upstream``).
                 return _RepoOutcome(UNRESOLVED, "remote HEAD names no branch")
-            if prior_head:
+            if prior_head or self._partition_head(source.full_name) is not None:
                 # Built before, its remote now has no branch: keep the last-good history, never wipe it.
                 return _RepoOutcome(UNRESOLVED, "the remote has no branches any more")
             # Reachable, with no branch at all yet: an explicit empty history (nothing to re-clone).

@@ -384,7 +384,7 @@ def _read_source(path: Path) -> str:
 def _parse_source(source: str, path: Path) -> ast.Module:
     try:
         return ast.parse(source, filename=str(path))
-    except SyntaxError as exc:
+    except (SyntaxError, ValueError) as exc:
         raise AssertionError(
             f"{path}: invalid Python syntax; the AD-1 recipe-knowledge guard cannot AST-scan this file"
         ) from exc
@@ -693,6 +693,8 @@ def test_deny_list_covers_the_required_v1_field_names():
     satisfied by the single survivor."""
     present = {entry.name for entry in _DENY_LIST if entry.category == CATEGORY_V1_FIELD}
     missing = _REQUIRED_V1_FIELD_NAMES - present
+    extra = present - _REQUIRED_V1_FIELD_NAMES
+    assert not extra, f"v1 field names with no floor fixture: {sorted(extra)}"
     assert not missing, (
         "the deny list no longer covers every v1 field name this guard was "
         f"specified with; missing: {sorted(missing)}. Widening the list is free; "

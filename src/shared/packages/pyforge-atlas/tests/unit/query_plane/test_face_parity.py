@@ -183,16 +183,20 @@ def _http_rows(endpoint: str, sql: str) -> list[dict[str, Any]]:
         return reader.read_all().to_pylist()
 
 
+class _PortNotReady(RuntimeError):
+    """The bound port died or never answered. The caller may try another port."""
+
+
 def _wait_until_ready(process: Any, endpoint: str) -> None:
     for _ in range(150):
         if process.poll() is not None:
-            pytest.fail(f"duckdb-server exited at startup (rc={process.returncode})")
+            raise _PortNotReady(f"duckdb-server exited at startup (rc={process.returncode})")
         try:
             _post_query(endpoint, "SELECT 1")
             return
         except urllib.error.URLError, ConnectionError, OSError:
             time.sleep(0.2)
-    pytest.fail("HTTP/Arrow endpoint never became reachable")
+    raise _PortNotReady("HTTP/Arrow endpoint never became reachable")
 
 
 def _shutdown_boot(boot: PlaneBoot) -> None:
@@ -304,16 +308,26 @@ def _run_face_parity(path: Path, queries: tuple[tuple[str, str], ...], *, stack_
     it — sequential snapshots of the SAME fixture, per the module docstring's
     sequencing note."""
     library_results = {name: _library_rows(path, sql) for name, sql in queries}
-    port = _ephemeral_port()
-    boot = boot_query_plane(path, stack_up=stack_up, port=port, launcher=_launcher_on_port(port))
-    try:
-        if boot.http is None:
-            notice = next(n for n in boot.notices if n["event"] == "http-face-not-raised")
-            return {name: _compare(rows, None, reason=notice["reason"]) for name, rows in library_results.items()}
-        _wait_until_ready(boot.http.process, boot.http.endpoint)
-        return {name: _compare(library_results[name], _http_rows(boot.http.endpoint, sql)) for name, sql in queries}
-    finally:
-        _shutdown_boot(boot)
+    attempts = 1 if not stack_up else 3
+    last_error = "HTTP/Arrow endpoint never became reachable"
+    for attempt in range(attempts):
+        port = _ephemeral_port()
+        boot = boot_query_plane(path, stack_up=stack_up, port=port, launcher=_launcher_on_port(port))
+        try:
+            if boot.http is None:
+                notice = next(n for n in boot.notices if n["event"] == "http-face-not-raised")
+                return {name: _compare(rows, None, reason=notice["reason"]) for name, rows in library_results.items()}
+            try:
+                _wait_until_ready(boot.http.process, boot.http.endpoint)
+            except _PortNotReady as exc:
+                last_error = str(exc)
+                if attempt + 1 == attempts:
+                    pytest.fail(last_error)
+                continue
+            return {name: _compare(library_results[name], _http_rows(boot.http.endpoint, sql)) for name, sql in queries}
+        finally:
+            _shutdown_boot(boot)
+    pytest.fail(last_error)
 
 
 # --- I/O row: HAPPY_PATH + EMPTY_RESULT (one real boot; both faces up) -------
