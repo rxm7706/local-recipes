@@ -57,3 +57,4 @@ Ledger key: `134-1-the-ledger-closes-the-rows-the-burn-down-found-done`. Type / 
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
+- 2026-11-29: the 47 close-list rows are marked. Already-fixed rows are resolved. Obsolete and duplicate rows are closed.
