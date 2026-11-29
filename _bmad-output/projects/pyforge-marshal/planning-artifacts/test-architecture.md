@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: ca2ec50d1f363411
+source_fingerprint: f5f92d25053df6b8
 story_count: 570
-test_file_count: 307
+test_file_count: 309
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-marshal`
 - **Stories parsed:** 570
 - **Epics parsed:** 132
-- **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
+- **Test files inventoried:** 309 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ca2ec50d1f363411`
+- **Source fingerprint:** `f5f92d25053df6b8`
 
 ## Risk Assessment
 
@@ -243,6 +243,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_surface_stamp.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_spin_state_contract.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_supervisor_run_path_agreement.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py` | meta | none observed |
@@ -271,6 +272,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_context.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_context_bundle.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_cursor_launch_config.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_deferral_batch_2026_11_29.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deferred_work.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_live_tree.py` | unit | none observed |

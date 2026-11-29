@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: atlas
-source_fingerprint: 23fe9d00afd006f5
+source_fingerprint: f02367b958775df9
 story_count: 179
-test_file_count: 190
+test_file_count: 191
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-atlas`
 - **Stories parsed:** 179
 - **Epics parsed:** 55
-- **Test files inventoried:** 190 under `src/shared/packages/pyforge-atlas/tests/`
+- **Test files inventoried:** 191 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `23fe9d00afd006f5`
+- **Source fingerprint:** `f02367b958775df9`
 
 ## Risk Assessment
 
@@ -183,6 +183,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/mcp/test_read_surface.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/mcp/test_trigger_surface.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/nl/test_query_vizro_ai_dryrun.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/observability/test_hook_deepcopy_keys.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/observability/test_observability_fixtures.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_definitions_dryrun.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/orchestration/test_fleet_inventory_sensor.py` | unit | none observed |

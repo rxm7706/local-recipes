@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: ea8326a1a3a22f11
+source_fingerprint: 5dcc096f51495e87
 story_count: 576
-test_file_count: 178
+test_file_count: 179
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-steward`
 - **Stories parsed:** 576
 - **Epics parsed:** 154
-- **Test files inventoried:** 178 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 179 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ea8326a1a3a22f11`
+- **Source fingerprint:** `5dcc096f51495e87`
 
 ## Risk Assessment
 
@@ -264,6 +264,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_middleware.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_navigation.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_views.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_deferral_flatten.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_perimeter.py` | unit | none observed |

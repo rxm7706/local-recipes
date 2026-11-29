@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: mason
-source_fingerprint: 500d262810db5b61
+source_fingerprint: a5c58c4ae35dcabd
 story_count: 152
-test_file_count: 48
+test_file_count: 49
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-mason`
 - **Stories parsed:** 152
 - **Epics parsed:** 50
-- **Test files inventoried:** 48 under `src/shared/packages/pyforge-mason/tests/`
+- **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `500d262810db5b61`
+- **Source fingerprint:** `a5c58c4ae35dcabd`
 
 ## Risk Assessment
 
@@ -112,6 +112,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_portal_last_diagnose.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py` | meta | none observed |
+| `src/shared/packages/pyforge-mason/tests/meta/test_recipe_floor_matches_scripts.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_render_ownership.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/unit/test_airgap_contract.py` | unit | none observed |
