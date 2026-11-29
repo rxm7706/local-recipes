@@ -600,7 +600,11 @@ def _provenance_line(provenance: ProvenanceInfo) -> str:
     dashboard's build/render time standing in for it (C6)."""
     if provenance.kind == "unavailable":
         return f"**Data build stamp (AD-17):** unavailable — {provenance.reason}"
-    line = f"**Data build stamp (AD-17):** `{provenance.build_stamp}` ({provenance.kind})"
+    stamp = provenance.build_stamp
+    newest = getattr(provenance, "build_stamp_newest", None)
+    if newest:
+        stamp = f"{provenance.build_stamp} .. {newest}"
+    line = f"**Data build stamp (AD-17):** `{stamp}` ({provenance.kind})"
     # Story 37.13: a stamp that is not current says why (the cve-watcher's stale snapshot store)
     return f"{line} — {provenance.reason}" if provenance.reason else line
 

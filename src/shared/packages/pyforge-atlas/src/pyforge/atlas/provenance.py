@@ -211,7 +211,7 @@ def _resolve_row_fetched_at(loaded_value: Any, column: str) -> ProvenanceInfo:
     col = loaded_value[column]
     if pd.api.types.is_datetime64_any_dtype(col):
         col = _datetime_to_epoch_seconds(col)
-    seconds = IncrementalParquetDataset._to_epoch_seconds(col).dropna()
+    seconds = IncrementalParquetDataset._to_epoch_seconds(col, warn=False).dropna()
     if seconds.empty and not pd.api.types.is_numeric_dtype(col):
         with warnings.catch_warnings():
             # This parse is a SPECULATIVE probe on a column we already know is

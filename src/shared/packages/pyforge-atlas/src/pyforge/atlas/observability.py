@@ -196,10 +196,10 @@ class AtlasObservabilityHooks:
         namespace: str = DEFAULT_NAMESPACE,
     ) -> None:
         # The tracer is built LAZILY (see _tracer). A TracerProvider holds a thread
-        # lock, and C1's KedroProjectTranslator deep-copies the settings hooks at
-        # `to_dagster()` build time — a provider created eagerly here would make the
-        # instance un-deepcopyable. Building on first use keeps the freshly-imported
-        # instance (the deepcopy source) lock-free. No global side effect either: we
+        # lock, and the deepcopy/pickle contract below is defence, not a measured
+        # translator copy — kedro-dagster passes the hook manager by reference.
+        # A provider created eagerly here would make the instance un-deepcopyable.
+        # Building on first use keeps the freshly-imported instance lock-free. No global side effect either: we
         # never call otel_trace.set_tracer_provider, and the default provider has no
         # span processor, so spans are dropped (offline, no network).
         self._provider = tracer_provider
@@ -217,8 +217,8 @@ class AtlasObservabilityHooks:
         return self._tracer_cache
 
     def __deepcopy__(self, memo: dict[int, Any]) -> "AtlasObservabilityHooks":
-        # C1's KedroProjectTranslator DEEP-COPIES the settings HOOKS at to_dagster() build
-        # time, so the Dagster plane runs against a copy. Share the injected OTel provider
+        # Defence, not a measured translator copy: kedro-dagster passes the hook manager
+        # by reference. Share the injected OTel provider
         # AND the OpenLineage client BY REFERENCE into that copy: both planes must emit to
         # the SAME injected backends. Deep-copying them would (a) fail — an OTel
         # TracerProvider holds a thread lock and is un-deepcopyable — and (b) silently drop
@@ -237,7 +237,7 @@ class AtlasObservabilityHooks:
         return new
 
     def __getstate__(self) -> dict[str, Any]:
-        # Pickle fallback (multiprocess executors). Deep-copy — the C1 path — goes through
+        # Pickle fallback (multiprocess executors). Deep-copy goes through
         # __deepcopy__ above (which preserves the injected backends). Pickle can NOT carry a
         # live TracerProvider (thread lock) or an in-memory exporter across a process
         # boundary, so the provider is dropped and a child rebuilds from env-driven config;

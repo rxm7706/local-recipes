@@ -102,6 +102,8 @@ def _parse_count(text: str | None) -> int | None:
     m = _DIGITS_RE.search(text)
     if not m:
         return None
+    if text[m.end() : m.end() + 1].isalpha():
+        return None
     try:
         return int(m.group(0).replace(",", ""))
     except ValueError:  # pragma: no cover - _DIGITS_RE only matches digit/comma runs

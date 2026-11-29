@@ -25,7 +25,10 @@ on:
     branches: [main]
     paths:
       - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/**'
+      - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py'
+      - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/settings.py'
       - 'src/shared/packages/pyforge-atlas/conf/base/catalog.yml'
+      - 'src/shared/packages/pyforge-atlas/conf/base/parameters.yml'
       - 'src/shared/packages/pyforge-atlas/conf/base/globals.yml'
       - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/**'
       - 'src/shared/packages/pyforge-atlas/src/pyforge/atlas/dashboard/**'
@@ -63,7 +66,10 @@ jobs:
           BEFORE: ${{ github.event.before }}
           KEDRO_VIZ_PATHS: >-
             src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines
+            src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py
+            src/shared/packages/pyforge-atlas/src/pyforge/atlas/settings.py
             src/shared/packages/pyforge-atlas/conf/base/catalog.yml
+            src/shared/packages/pyforge-atlas/conf/base/parameters.yml
             src/shared/packages/pyforge-atlas/conf/base/globals.yml
             src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets
           VIZRO_PATHS: >-

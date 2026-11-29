@@ -122,7 +122,7 @@ def _init_fixture_repo(root: Path) -> Path:
     """Commits: init, add requests, bump requests, remove requests (pyproject), add pixi.toml."""
     repo = root / "fixture-repo"
     repo.mkdir()
-    _git(repo, "init", "-q")
+    _git(repo, "init", "-q", "-b", "master")
     _git(repo, "config", "user.email", "t@example.com")
     _git(repo, "config", "user.name", "t")
     _git(repo, "config", "commit.gpgsign", "false")

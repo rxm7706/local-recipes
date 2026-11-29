@@ -79,3 +79,4 @@ Ledger key: `56-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / medi
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
+- 2026-11-29: these stay open: DW-atlas-34-6-1, DW-atlas-egm-2026-11-1, DW-atlas-25-1-3, DW-atlas-25-1-5, DW-13-1-3, DW-13-1-4, DW-13-1-7, DW-13-1-9, DW-10-5-3, DW-10-5-6, DW-10-4-1, DW-10-6-1, DW-atlas-35-1-2, DW-12-2-5, DW-12-2-6, DW-10-4-3.

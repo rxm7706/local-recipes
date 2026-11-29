@@ -43,9 +43,10 @@ def _coerce_cadence(ttls: dict, key: str, default: int = DAILY_SECONDS) -> int:
     rather than crashing."""
     raw = ttls.get(key) if isinstance(ttls, dict) else None
     try:
-        return int(raw)
+        value = int(raw)
     except TypeError, ValueError:
         return default
+    return value if value > 0 else default
 
 
 def refresh_trending_candidates(ttls: dict) -> RefreshRequest:

@@ -193,18 +193,19 @@ class IncrementalParquetDataset(AbstractVersionedDataset[pd.DataFrame, pd.DataFr
         return bool((s.abs() >= cls._MS_EPOCH_THRESHOLD).any())
 
     @classmethod
-    def _to_epoch_seconds(cls, series: pd.Series) -> pd.Series:
+    def _to_epoch_seconds(cls, series: pd.Series, *, warn: bool = True) -> pd.Series:
         """Coerce to numeric and divide any ms-magnitude value by 1000 — the single
         dataset-boundary conversion (DW-A3-P10). Second-magnitude values pass
         through untouched; NaN survives as NaN."""
         s = series if pd.api.types.is_numeric_dtype(series) else pd.to_numeric(series, errors="coerce")
         ms = s.abs() >= cls._MS_EPOCH_THRESHOLD
         if ms.any():
-            logger.warning(
-                "normalizing %d ms-magnitude fetched_at value(s) to epoch seconds "
-                "at the dataset boundary (DW-A3-P10); Phase F/I write ms-source stamps.",
-                int(ms.sum()),
-            )
+            if warn:
+                logger.warning(
+                    "normalizing %d ms-magnitude fetched_at value(s) to epoch seconds "
+                    "at the dataset boundary (DW-A3-P10); Phase F/I write ms-source stamps.",
+                    int(ms.sum()),
+                )
             s = s.where(~ms, s // 1000)
         return s
 
