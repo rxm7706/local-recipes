@@ -1377,3 +1377,18 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   promoted: 2026-11-26 — Story 33.3
   resolution: 2026-11-26 — warden Story 33.4 (`33-4-the-warden-station-skill-cites-the-schema-s-urn-and-the-parser-s-prog`), branch `skill-citations-2026-11-26`, on the operator's ruling of that day: read against main, both citations were right (`report.py:192` is `REPORT_SCHEMA_VERSION`, `report.py:193` is `TOOL_NAME`; the check had counted one line off); the skill now also cites the schema's urn (`data/report-schema.json:3`) and `prog=TOOL_NAME` (`cli.py:446`), and every citation in it resolves, checked by hand at `afdc9099df`: the provenance verifier ignores a citation that matches no export, so nothing re-checks prose citations when the source moves. The provenance map holds API exports only, so a prose citation is not pinned by it, contrary to the row's assumption.
   status: closed
+
+### DW-warden-cap2-2026-11-28-1: CAP-2 says PyPI inputs reach the engines' native parsers, but discovery never finds requirements.txt or a PyPI lockfile
+
+- source_spec: `planning-artifacts/specs/spec-pyforge-warden/SPEC.md`
+  summary: CAP-2 says PyPI inputs reach the engines' native parsers, but discovery never finds requirements.txt or a PyPI lockfile.
+  evidence: `discovery.py` `_DISCOVERED_KINDS` lists pyproject.toml, pixi.toml, environment.yml/.yaml, meta.yaml, recipe.yaml, pixi.lock and conda-lock.yml only; `engines.py` gives osv-scanner a synthesized `-L requirements.txt:<tmp>` built from `[project]` dependencies; `pixi run -e pyforge-warden warden scan <dir holding only requirements.txt and app.py> --warn-only` exits 2 with `error:unparsable-manifest ... no recognized manifest found` (herald Epic 67 review, 2026-11-28; the warden deck now states what discovery reads).
+  location: src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py
+  origin: herald Epic 67 independent review and its retrospective, 2026-11-28 (branch `herald-currency-2026-11-28`)
+  fix: an operator decision through warden's own chain: either discover requirements.txt and the PyPI lockfiles (poetry.lock, pdm.lock, uv.lock, Pipfile.lock, pylock.toml) and hand them to the engines natively, or amend CAP-2's success clause to the manifests discovery reads.
+  owner: warden
+  severity: medium
+  promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
+  reason: operator decision
+  status: open
+

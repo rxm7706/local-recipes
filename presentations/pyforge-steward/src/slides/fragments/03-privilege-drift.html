@@ -4,11 +4,11 @@
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:3px solid #201e1d; flex:1;">
         <div style="padding:40px 40px 0 0; border-right:2px solid #d3d0cf;">
           <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">Privilege drift, unchecked</div>
-          <p style="font-size:29px; line-height:1.45; font-weight:500; margin:0;">Agents and services keep broad access long after the job ends. The live case: a registry API key that attaches to <b>every outbound request, regardless of host.</b></p>
+          <p style="font-size:29px; line-height:1.45; font-weight:500; margin:0;">Agents and services keep broad access long after the job ends. The case the Spec names: a registry API key attached to <b>every outbound request, regardless of host.</b></p>
         </div>
         <div style="padding:40px 0 0 40px;">
           <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">Steward's key lifecycle</div>
-          <p style="font-size:29px; line-height:1.45; font-weight:500; margin:0;">Issue <b>scoped</b>, rotate on schedule, <b style="color:#c22a10;">revoke on teardown</b> — audited for drift. Doctor finds; Steward remediates and owns the keys from then on.</p>
+          <p style="font-size:29px; line-height:1.45; font-weight:500; margin:0;">Issue <b>scoped</b>, encrypt at rest, rotate on risk, <b style="color:#c22a10;">revoke on teardown</b> — audited for drift, never printed. Doctor finds; Steward remediates and holds the keys.</p>
         </div>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Steward · the Provisioner</span><span>03 / 10</span></div>

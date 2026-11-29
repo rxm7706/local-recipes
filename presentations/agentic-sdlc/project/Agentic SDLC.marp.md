@@ -59,7 +59,7 @@ The road map. Six acts. First, why the augmented SDLC most teams run isn't enoug
 Why the AI-augmented SDLC most teams already run isn’t enough — and what *agentic* actually means.
 
 <!--
-Act one. Why the AI-augmented status quo isn't enough: the shift, what agentic AI-SDLC means, the maturity spectrum, and the core idea.
+Act one. Why the AI-augmented status quo isn't enough: the shift, what agentic AiDD means, the maturity spectrum, and the core idea.
 -->
 
 ---
@@ -109,7 +109,7 @@ Not a new lifecycle — the one you already know: **analyze → plan → design 
 - **New contract** — specs carry the state between phases, not meetings, memory, or chat scrollback.
 
 <!--
-Define the term before going further. The AI-SDLC is not a new lifecycle — it's the one you already know: analyze, plan, design, build, test, ship. What changes is who does the work and how state moves between phases. Specialized agents execute each phase, humans keep judgment and approval, and persistent specs — not meetings or chat memory — carry the state from one phase to the next.
+Define the term before going further. AiDD is not a new lifecycle — it's the one you already know: analyze, plan, design, build, test, ship. What changes is who does the work and how state moves between phases. Specialized agents execute each phase, humans keep judgment and approval, and persistent specs — not meetings or chat memory — carry the state from one phase to the next.
 -->
 
 ---
@@ -121,7 +121,7 @@ Define the term before going further. The AI-SDLC is not a new lifecycle — it'
 1. **Manual** — humans do everything; no AI in the loop.
 2. **AI-augmented** — humans execute, AI assists (autocomplete, generated tests, review hints). Plans and decisions stay in heads and meetings.
 3. **Agentic** *(this deck)* — specialist agents run each phase; humans direct and gate through specs and reviews.
-4. **Autonomous** — unattended loops (dev-auto): intent in, code out; humans set direction and review outcomes.
+4. **Autonomous** — unattended loops (`bmad-build-auto`): intent in, code out; humans set direction and review outcomes.
 
 The jump from 2 to 3 isn't better models — it's **where the context lives**: out of your head and chat history, into documents agents read and write.
 
@@ -329,7 +329,6 @@ Act four — the bridge into the concrete half of the deck. Of that landscape, w
 | Agent | Role | Phase | Owns |
 |---|---|---|---|
 | **Mary** | Business Analyst | Analysis | brainstorming, research, briefs, PRFAQs |
-| **Paige** | Technical Writer | Analysis | docs, diagrams, doc validation |
 | **John** | Product Manager | Planning | PRDs, epics & stories, readiness |
 | **Sally** | UX Designer | Planning | experience & design specs |
 | **Winston** | System Architect | Solutioning | technical architecture, alignment |
@@ -397,23 +396,28 @@ One reference slide before we walk the phases: the execution matrix. Each phase 
 
 ---
 
+<style scoped>
+table { font-size: 19px; }
+p { font-size: 21px; }
+</style>
+
 ###### THE SKILL ROSTER · V6
 
 # Every phase ships with skills, every skill has an owner
 
 | Phase | Owner(s) | Skills |
 |---|---|---|
-| **01 Analysis** | Mary *(Analyst)* · Paige *(Writer)* | brainstorming · forge-idea · market / domain / technical-research · product-brief · prfaq · document-project |
+| **01 Analysis** | Mary *(Analyst)* | brainstorming · forge-idea · deep-recon · product-brief · prfaq |
 | **02 Planning** | John *(PM)* · Sally *(UX)* | prd *(create / update / validate)* · ux |
-| **03 Solutioning** | Winston *(Architect)* | architecture · create-epics-and-stories · check-implementation-readiness |
-| **04 Implementation** | Amelia *(Developer)* | sprint-planning · create-story · dev-story · code-review · correct-course · sprint-status · retrospective · qa-generate-e2e-tests |
+| **03 Solutioning** | Winston *(Architect)* | architecture · create-epics-and-stories · sprint-planning *(readiness gate)* |
+| **04 Implementation** | Amelia *(Developer)* | sprint-planning · build · code-review · correct-course · retrospective · qa-generate-e2e-tests |
 
-**Cross-cutting** — help · party-mode · customize · generate-project-context · advanced-elicitation · quick-dev · dev-auto
+**Cross-cutting** — help · party-mode · customize · project-context · advanced-elicitation · build · build-auto
 
 *All skills invoked as `bmad-*` — directly, or from an agent's menu.*
 
 <!--
-The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary and Paige cover analysis, John and Sally planning, Winston solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — help, party-mode, customize, project-context generation — plus the quick-dev and dev-auto parallel track work across all phases.
+The full skill roster in the latest release, aligned to agents and phases. Every workflow ships as an installable skill — invoke it directly by its bmad- id, or through the owning agent's menu. Mary covers analysis, John and Sally planning, Winston solutioning, Amelia the whole implementation loop. And a set of cross-cutting skills — help, party-mode, customize, project-context generation — plus the build and build-auto parallel track work across all phases.
 -->
 
 ---
@@ -486,7 +490,7 @@ This is the map for the rest of the deck. Four phases: Analysis, Planning, Solut
 Think clearly about the product before committing to build it — attack the idea from four angles.
 
 - `bmad-brainstorming` — **Brainstorm**: coach-facilitated ideation; pulls ideas out of you, not for you.
-- `bmad-*-research` — **Research**: market, domain, and technical feasibility, grounded in reality.
+- `bmad-deep-recon` — **Deep Recon**: unified research — market, domain, technical, competitive, user-voice, academic-lit.
 - `bmad-product-brief` — **Product brief**: a 1–2 page vision when your concept is already clear.
 - `bmad-prfaq` — **PRFAQ**: Working Backwards — write the launch press release before the code.
 
@@ -503,14 +507,14 @@ Phase 1, Analysis, is optional but it makes everything downstream sharper. Four 
 | Your situation | Reach for |
 |---|---|
 | “I have a vague idea, not sure where to start.” | **Brainstorming** |
-| “I need to understand the market before deciding.” | **Research** |
+| “I need to understand the market before deciding.” | **Deep Recon** |
 | “I know what I want — just document it.” | **Product Brief** |
 | “Make sure this is actually worth building.” | **PRFAQ** |
 
 Brief and PRFAQ both feed the PRD — the brief is collaborative discovery; the PRFAQ is a gauntlet.
 
 <!--
-Practical guidance: which analysis tool fits your situation. Vague idea, brainstorm. Need market truth, research. Know what you want, brief. Want it stress-tested, PRFAQ. Both brief and PRFAQ feed the PRD — the difference is how much challenge you want.
+Practical guidance: which analysis tool fits your situation. Vague idea, brainstorm. Need market truth, deep recon. Know what you want, brief. Want it stress-tested, PRFAQ. Both brief and PRFAQ feed the PRD — the difference is how much challenge you want.
 -->
 
 ---
@@ -568,8 +572,7 @@ Concrete reason solutioning matters. Without shared architectural decisions, two
 Build it one story at a time — each with complete, focused context so the dev agent never guesses. Sprint planning sequences the cycle once; then repeat the loop.
 
 - `bmad-sprint-planning` — sequence the work
-- `bmad-create-story` — prep the story with full context
-- `bmad-dev-story` — working code + tests
+- `bmad-build` — story to working code + tests, with focused context
 - `bmad-code-review` — validate quality
 
 <!--
@@ -582,15 +585,15 @@ Phase 4, Implementation. Build one story at a time. Each story carries complete,
 
 # A tight loop, one story at a time
 
-- **Create story** — assemble focused context
-- **Dev story** — implement: code + tests
+- **Plan** — `bmad-build` clarifies the story and assembles focused context
+- **Build** — implement: code + tests
 - **Code review** — approve or revise
 - **Retrospective** — at each epic's end
 
 `correct-course` handles mid-sprint changes — and you choose how tight the automation runs.
 
 <!--
-Zoom into the loop. Create story, implement, review, and on to the next — with correct-course to handle mid-sprint changes and a retrospective at the end of each epic. Human stays in the loop; you choose how tight. This is the heartbeat of implementation.
+Zoom into the loop. Build plans the story and implements it, review approves it, and on to the next — with correct-course to handle mid-sprint changes and a retrospective at the end of each epic. Human stays in the loop; you choose how tight. This is the heartbeat of implementation.
 -->
 
 ---
@@ -649,18 +652,18 @@ Act six. Chapter break opening the final act: governance at scale, the module ec
 
 ###### SCALE-ADAPTIVE
 
-# Three tracks, sized to the work
+# Three planning tracks, sized to the work
 
 | Track | Best for | Documents created |
 |---|---|---|
-| **Quick Flow** | Bug fixes, clear scope · 1–15 stories | Tech-spec only |
+| **Build** | Bug fixes, clear scope · 1–15 stories | One spec (`bmad-build`) |
 | **BMad Method** | Products & platforms · 10–50+ stories | PRD + Architecture + UX |
 | **Enterprise** | Compliance, multi-tenant · 30+ stories | + Security + DevOps |
 
-Story counts are guidance, not rules — `bmad-help` recommends a track if you're unsure.
+Story counts are guidance, not rules — `bmad-help` recommends the next skill if you're unsure.
 
 <!--
-BMad v6 offers three planning tracks, and bmad-help picks one for you. Quick Flow for bug fixes and clear-scope work (1-15 stories) produces just a tech-spec. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Quick flow for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
+Plan to the depth the work needs: three tracks, and bmad-help recommends the next skill from what is already done. Build for bug fixes and clear-scope work (1-15 stories) produces one spec through bmad-build. BMad Method for products and platforms (10-50+ stories) produces a PRD, architecture, and UX. Enterprise for compliance and multi-tenant systems (30+ stories) adds security and DevOps. Story counts are guidance, not definitions — choose by planning need. Same primitives throughout, different depth. Build for a bug fix, simple for a small feature, complex when solutioning is required, enterprise when governance is. The process adjusts to complexity instead of forcing one-size-fits-all.
 -->
 
 ---
@@ -669,13 +672,13 @@ BMad v6 offers three planning tracks, and bmad-help picks one for you. Quick Flo
 
 # Small, well-understood work skips the ceremony
 
-- **Quick Dev** (`bmad-quick-dev`) — one unified flow: clarify intent, plan, implement, review, and present. Skips phases 1–3.
-- **Dev Auto** (`bmad-dev-auto`) — one unattended development-loop iteration — small intent in, code out.
+- **Build** (`bmad-build`) — one unified flow: clarify intent, plan, implement, review, and present. Skips phases 1–3.
+- **Build Auto** (`bmad-build-auto`) — one unattended development-loop iteration — small intent in, code out.
 
 *Rule of thumb: if multiple epics could be built by different agents, you need the full method. A single well-scoped change does not.*
 
 <!--
-Not everything needs four phases. For small, well-understood work there's a parallel track: quick-dev clarifies, plans, implements, reviews, and presents in one flow; dev-auto runs a single unattended iteration. Use the full method for the enterprise system, quick flow for the bug fix.
+Not everything needs four phases. For small, well-understood work there's a parallel track: bmad-build clarifies, plans, implements, reviews, and presents in one flow; bmad-build-auto runs a single unattended iteration. Use the full method for the enterprise system, bmad-build for the bug fix.
 -->
 
 ---
@@ -747,6 +750,10 @@ The vocabulary of the system, read as a constitution. Seven nouns, each a load-b
 
 ---
 
+<style scoped>
+table { font-size: 18px; }
+</style>
+
 ###### THE CHARTER, IMPLEMENTED
 
 # Lexicon → Charter → repo — a worked example
@@ -754,15 +761,15 @@ The vocabulary of the system, read as a constitution. Seven nouns, each a load-b
 | Noun | The law | In this repo |
 |---|---|---|
 | Charter | Tier 0; changed only by recorded amendment | `docs/dreams/pyforge-charter.md` |
-| Spec | The five-field contract every Dream distills to | `planning-artifacts/specs/spec-<slug>/SPEC.md` — 34 tracked |
-| Guild | One organization; bodies outlive rosters | `docs/dreams/` `owner:` frontmatter — 37 Dreams stamped |
+| Spec | The five-field contract every Dream distills to | `planning-artifacts/specs/spec-<slug>/SPEC.md` |
+| Guild | One organization; bodies outlive rosters | `docs/dreams/` `owner:` frontmatter on every Dream |
 | Smiths | Smith = agent = persona | `docs/dreams/pyforge-<name>.md` |
 | Stations | The hand that builds is never the gate that judges | `_bmad-output/projects/<slug>/` |
 | Skills | Wielded, never worn | `.claude/skills/bmad-*` · `_bmad/skf/` |
-| Guildhall | Refuses to publish an unowned row | `docs/dashboard/` → GitHub Pages |
+| Guildhall | Refuses to publish an unowned row | `/console/` on the Foundry Platform |
 
 <!--
-How the lexicon is actually implemented, using PyForge as the worked example. Read each row: the abstract unit, what the Charter's law says, and the concrete artifact in the repo. The Guild shows up as owner frontmatter on all thirty-seven Dreams. Each Smith has a persona Dream, with the branding law enforced down to PEP 503 package names. And the Guildhall is the Factory Console on GitHub Pages, derived from ledgers — it refuses to publish a row with no accountable owner.
+How the lexicon is actually implemented, using PyForge as the worked example. Read each row: the abstract unit, what the Charter's law says, and the concrete artifact in the repo. The Guild shows up as owner frontmatter on every Dream. Each Smith has a persona Dream, with the branding law enforced down to PEP 503 package names. And the Guildhall is the platform console at /console/, read from the tracked artifacts — the Charter's law is that it refuses to publish a row with no accountable owner.
 -->
 
 ---
@@ -862,7 +869,7 @@ How to actually try it. One install command, open your AI IDE, and if you're eve
 - **Structure beats prompting** — A process gets better output than a clever one-liner.
 - **Documents are context** — Each artifact grounds the next agent’s decisions.
 - **Decide hard things once** — Explicit architecture prevents agent conflicts.
-- **Match ceremony to scale** — Quick flow for small; full method for complex.
+- **Match ceremony to scale** — `bmad-build` for small; full method for complex.
 - **Keep a human in the loop** — You choose how tight the automation runs.
 - **Fix the doc, not the code** — Wrong output is an upstream spec flaw — correct it and rerun.
 

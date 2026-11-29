@@ -2,7 +2,7 @@
 title: '67.20: The agentic-sdlc deck uses the fleet''s current names'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names
 spec: spec-pyforge-herald
 difficulty: 'medium'
@@ -70,3 +70,6 @@ Ledger key: `67-20-the-agentic-sdlc-deck-uses-the-fleet-s-current-names`. Type /
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: vocabulary pass applied to `presentations/agentic-sdlc/` (names only; the narrative and the section count are unchanged); `deck-currency` reads `current` for the deck. In review.
+- 2026-11-28: review fixes (round 5, names only): the per-story loop reads Plan → Build (`bmad-build`) → Code review → Retrospective instead of the retired create-story / dev-story workflows; the small-work track is Build with one spec (`bmad-build`) instead of Quick Flow and a tech-spec; `bmad-help` recommends the next skill instead of picking a track; slides re-extracted. Left by the vocabulary-only ruling: the `Quick flow` slide label (its fragment id and deep link), `support.js`, the remote banners. Derived Marp standalone and pptx await re-derivation (`input-hash`).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

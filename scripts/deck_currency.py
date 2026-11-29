@@ -10,21 +10,29 @@ checkout with ``--json --root <target>``). Herald Story 67.4.
 The script imports only the standard library and PyYAML, reads only the tree at
 ``--root`` (its tracked files, listed by ``git ls-files`` when ``<path>`` is a git
 checkout), never runs a station CLI and never writes, so it runs from a blobless clone
-(``git clone --filter=blob:none``). It judges every deck under ``presentations/`` and
-herald's docs pages (``HERALD_PAGES``). A ``pyforge-*`` deck and the docs pages take every
-rule; any other deck (a worked example such as ``agentic-sdlc``) keeps its narrative and
+(``git clone --filter=blob:none``). The judged tree supplies data, never code: every
+``git`` call runs with ``core.fsmonitor`` and ``core.untrackedCache`` off and no optional
+locks, so a hook the judged repository configures never runs. It judges every deck under
+``presentations/`` and herald's docs pages (``HERALD_PAGES``). A ``pyforge-*`` deck and the
+docs pages take every rule; any other deck (a worked example such as ``agentic-sdlc``) keeps its narrative and
 is held to the fleet's current names only (``cited-verb``, ``cited-flag``, ``cited-task``)
 plus its stamps (``input-hash``).
 
 The verdict is ``drifted`` when any finding is reported, ``current`` otherwise, and only
 structural drift is a finding -- each names a deck, a surface and a line:
 
-    cited-verb      a station command cited in a code span whose verb (or sub-verb) is in
+    cited-verb      a station command cited in a code span, or in a prose segment (a
+                    paragraph, cell, ``<div>`` or SVG ``<text>``) that begins with a
+                    station program and a verb-shaped word, whose verb (or sub-verb) is in
                     neither the station's recorded verb list (its deck's ``<station>_verbs``
                     fact, recorded from its own ``--help`` at the refresh) nor its
                     ``contract.md``
-    cited-flag      a ``--flag`` in a cited station command that no station's
-                    ``contract.md`` names
+    cited-flag      a ``--flag`` in a cited station command that the cited station's own
+                    ``contract.md`` does not name for it: a flag on a verb's row belongs to
+                    that verb (and its sub-verbs), a flag the contract names anywhere else
+                    belongs to the whole station; ``--help``, ``--version`` and the kernel's
+                    ``--json``/``--format`` (``spec-pyforge-core``'s contract) are every
+                    station's
     cited-task      a ``pixi run`` citing an environment or a task ``pixi.toml`` does not
                     declare
     missing-path    a repository path cited in a code span that the tree does not hold
@@ -43,6 +51,14 @@ structural drift is a finding -- each names a deck, a surface and a line:
     input-hash      a derived file whose stamp (``<file>.stamp.json``) records
                     ``"inputs": {"<repo path>": "<sha256 hex>"}`` and an input that no
                     longer hashes to it (or is gone)
+    unclosed-ignore a ``deck-currency:ignore-start`` with no ``deck-currency:ignore-end``
+                    after it; such a region exempts nothing
+
+An author exempts a line with a ``deck-currency:ignore`` comment on it or on the line
+before, and a region between ``deck-currency:ignore-start`` and ``deck-currency:ignore-end``
+(the ``governance-currency:ignore`` precedent). An exemption never covers a
+``history-marker`` or a ``retired-cap`` finding: the present-tense rule (CAP-65) has no
+author override.
 
 A count that moves with every merge (stories, epics, capabilities by marker) is re-read
 from the tree and reported under ``volatile``; it never changes the verdict. What the
@@ -62,8 +78,9 @@ check could not judge (a stamp with no recorded input hashes) is listed under
 Without ``--json`` it prints one line per finding and a closing ``verdict`` line.
 
 Exit 0 on either verdict; exit 2 when it cannot run (a ``--root`` that is not a readable
-tree, a tree with no ``presentations/`` or guild roster, a usage error, or any error while
-reading). Advisory: never a pull-request gate, never in ``detectors``/``detectors-ci``.
+tree, a tree with no ``presentations/`` or guild roster, a ``--deck`` naming no deck, a
+usage error, or any error while reading). Advisory: never a pull-request gate, never in
+``detectors``/``detectors-ci``.
 """
 from __future__ import annotations
 
@@ -115,6 +132,9 @@ NON_TASK_PROGRAMS = frozenset({
     "pyforge-atlas", "validate-fast",
 })
 SKIP_WALK = frozenset({".git", ".pixi", "node_modules", "dist", "build_artifacts", "__pycache__"})
+# Every git call against the judged tree: its config may name a program to run (an
+# fsmonitor hook), and the judged tree supplies data, never code.
+GIT = ("git", "--no-optional-locks", "-c", "core.fsmonitor=false", "-c", "core.untrackedCache=false")
 
 _VERB = re.compile(r"[a-z][a-z0-9_-]*")
 _FLAG = re.compile(r"(?<![\w-])--[a-z0-9][a-z0-9-]*")
@@ -142,7 +162,7 @@ _VOID_TAGS = frozenset({"area", "base", "br", "col", "embed", "hr", "img", "inpu
 _BLOCK_TAGS = frozenset({"div", "p", "li", "td", "th", "tr", "h1", "h2", "h3", "h4", "h5", "h6",
                          "section", "header", "footer", "br", "table", "ul", "ol", "text", "tspan"})
 _CODE_TAGS = frozenset({"code", "pre", "kbd", "samp", "tt"})
-_SEPARATORS = re.compile(r"\s+(?:·|\||&&|;)\s+|[;,]\s+|\n")
+_SEPARATORS = re.compile(r"\s+(?:·|\||&&|;|→|⇒)\s+|[;,]\s+|\n")
 # A path token keeps `<`, `{` and `*` so a placeholder (`presentations/<slug>/`) is seen
 # whole and skipped, never judged by its prefix.
 _PATH_TOKEN = re.compile(r"[^\s`'\"()\[\],;|]+")
@@ -154,9 +174,11 @@ _PROSE_WORDS = frozenset({"is", "are", "was", "were", "be", "the", "a", "an", "a
                           "on", "of", "for", "with", "at", "by", "from", "as", "that", "this", "it"})
 # An author's exemption, written in a comment on (or on the line before) the line it
 # covers, or around a region -- the governance-currency:ignore precedent.
-_IGNORE_LINE = "deck-currency:ignore"
+_IGNORE_LINE = re.compile(r"deck-currency:ignore(?![-\w])")
 _IGNORE_START = "deck-currency:ignore-start"
 _IGNORE_END = "deck-currency:ignore-end"
+# The present-tense rule (CAP-65) has no author override.
+UNIGNORABLE = frozenset({"history-marker", "retired-cap"})
 
 
 class CannotRun(Exception):
@@ -185,7 +207,7 @@ class Tree:
     @staticmethod
     def _list(root: Path) -> tuple[set[str], str]:
         try:
-            proc = subprocess.run(["git", "-C", str(root), "ls-files", "-z"], capture_output=True, check=False)
+            proc = subprocess.run([*GIT, "-C", str(root), "ls-files", "-z"], capture_output=True, check=False)
         except OSError:
             proc = None
         if proc is not None and proc.returncode == 0:
@@ -219,7 +241,7 @@ class Tree:
         if self.listing != "git" or not paths:
             return set()
         try:
-            proc = subprocess.run(["git", "-C", str(self.root), "check-ignore", "--stdin", "-z"],
+            proc = subprocess.run([*GIT, "-C", str(self.root), "check-ignore", "--stdin", "-z"],
                                   input="\0".join(paths).encode("utf-8"), capture_output=True, check=False)
         except OSError:
             return set()
@@ -244,13 +266,20 @@ def capability_markers(text: str) -> dict[int, tuple[str, int]]:
     return found
 
 
-def contract_paths(text: str, programs: list[str]) -> tuple[set[tuple[str, ...]], set[str]]:
-    """(verb paths, flags) a station's ``contract.md`` lists, its retired sections skipped.
+def contract_paths(text: str, programs: list[str]) -> tuple[set[tuple[str, ...]], set[str],
+                                                         dict[tuple[str, ...], set[str]]]:
+    """(verb paths, station flags, row flags) a station's ``contract.md`` lists, its
+    retired sections skipped.
 
     A verb path is a table row whose first cell is a backticked command starting with one
-    of ``programs`` (``steward keys encrypt`` -> ``("keys", "encrypt")``)."""
+    of ``programs`` (``steward keys encrypt`` -> ``("keys", "encrypt")``; the program's own
+    row is ``()``). Each ``--flag`` named on such a row -- its first cell included
+    (``mason recipe new --from-pypi``) -- is that row's (``row flags``, by path); a
+    ``--flag`` named anywhere else -- an options section, a global-options table, prose --
+    is the whole station's (``station flags``)."""
     paths: set[tuple[str, ...]] = set()
     flags: set[str] = set()
+    rows: dict[tuple[str, ...], set[str]] = {}
     retired = False
     for ln in text.splitlines():
         h = _HEADING.match(ln)
@@ -259,22 +288,26 @@ def contract_paths(text: str, programs: list[str]) -> tuple[set[tuple[str, ...]]
             continue
         if retired:
             continue
-        flags.update(_FLAG.findall(ln))
         m = _ROW.match(ln)
-        if not m:
+        path: tuple[str, ...] | None = None
+        if m:
+            cmd = " ".join(m.group(1).split())
+            for prog in sorted(programs, key=len, reverse=True):
+                if cmd == prog or cmd.startswith(prog + " "):
+                    words: list[str] = []
+                    for w in cmd[len(prog):].split():
+                        if not _VERB.fullmatch(w):
+                            break
+                        words.append(w)
+                    path = tuple(words)
+                    break
+        if path is None:
+            flags.update(_FLAG.findall(ln))
             continue
-        cmd = " ".join(m.group(1).split())
-        for prog in sorted(programs, key=len, reverse=True):
-            if cmd == prog or cmd.startswith(prog + " "):
-                words: list[str] = []
-                for w in cmd[len(prog):].split():
-                    if not _VERB.fullmatch(w):
-                        break
-                    words.append(w)
-                if words:
-                    paths.add(tuple(words))
-                break
-    return paths, flags
+        if path:
+            paths.add(path)
+        rows.setdefault(path, set()).update(_FLAG.findall(ln))
+    return paths, flags, rows
 
 
 def console_entry(text: str) -> str | None:
@@ -325,7 +358,10 @@ class Fleet:
             raise CannotRun(f"{ROSTER} has no readable `stations` list: {exc}") from exc
         self.programs: dict[str, str] = {}      # program -> station
         self.paths: dict[str, set[tuple[str, ...]]] = {}
-        self.flags: set[str] = set(UNIVERSAL_FLAGS)
+        self.station_flags: dict[str, set[str]] = {}                      # station -> its flags
+        self.row_flags: dict[str, dict[tuple[str, ...], set[str]]] = {}   # station -> verb path -> flags
+        # Every station's: --help/--version, and the kernel's shared output flags.
+        self.common_flags: set[str] = set(UNIVERSAL_FLAGS)
         for st in self.roster:
             progs = [f"pyforge {st}"]
             entry = console_entry(tree.text(PACKAGE.format(st=st)) or "")
@@ -335,10 +371,10 @@ class Fleet:
                 self.programs[p] = st
             contract = tree.text(CONTRACT.format(st=st))
             if contract is not None:
-                self.paths[st], flags = contract_paths(contract, progs)
-                self.flags |= flags
+                self.paths[st], self.station_flags[st], self.row_flags[st] = contract_paths(contract, progs)
         for core in tree.glob(CORE_CONTRACT_GLOB):
-            self.flags |= contract_paths(tree.text(core) or "", ["pyforge"])[1]
+            _core_paths, core_flags, core_rows = contract_paths(tree.text(core) or "", ["pyforge"])
+            self.common_flags |= core_flags.union(*core_rows.values())
         self.tasks, self.envs = self._pixi()
         self._specs: dict[str, tuple[str, dict[int, tuple[str, int]]] | None] = {}
         self._program_rx = re.compile(
@@ -369,6 +405,23 @@ class Fleet:
     def station(self, program: str) -> str:
         return self.programs[" ".join(program.split())]
 
+    def allowed_flags(self, st: str, path: list[str]) -> tuple[set[str], tuple[str, ...] | None] | None:
+        """(the flags ``st``'s contract names for the cited verb ``path``, the verb they
+        were read from): the rows of the longest prefix of ``path`` the contract lists and
+        of each of its ancestors, the station's own flags and the common ones -- every
+        row's, read from no one verb (``None``), when no prefix is listed. ``None`` when the
+        station has no contract (its flags cannot be judged)."""
+        if st not in self.station_flags:
+            return None
+        rows = self.row_flags.get(st, {})
+        allowed = self.common_flags | self.station_flags[st]
+        depth = next((d for d in range(len(path), -1, -1) if tuple(path[:d]) in rows), None)
+        if depth is None:
+            return allowed.union(*rows.values()), None
+        for d in range(depth + 1):
+            allowed |= rows.get(tuple(path[:d]), set())
+        return allowed, tuple(path[:depth])
+
     def spec(self, name: str) -> tuple[str, dict[int, tuple[str, int]]] | None:
         """(path, capability markers) of ``spec-<name>``'s SPEC.md, or None."""
         if name not in self._specs:
@@ -383,14 +436,26 @@ class Fleet:
 
 # ---------------------------------------------------------------- surfaces
 
+_ENV_FLAG_BEFORE = re.compile(r"(?:^|\s)(?:-e|--environment)(?:\s+|=)$")
+_PROMPT = re.compile(r"^\$\s+")
+# A word a sentence puts after its subject (`herald renders`, `doctor reads`, `herald
+# stories done`): a third-person verb or a plural, ending in -s but not -ss. A prose
+# segment whose first word after the program is one is running text, unless the
+# station's own verbs name that word (`steward keys`, `marshal homes`).
+_RUNNING_TEXT = re.compile(r"(?<!s)s$")
+
+
 class Surface:
-    """One file's visible text by line: prose (no code, no marks), code spans, marks."""
+    """One file's visible text by line: prose (no code, no marks), code spans, marks, and
+    the prose segments -- the text of each block (a paragraph, a cell, a ``<div>``, an
+    SVG ``<text>``; a Markdown line or table cell), each with the line it starts on."""
 
     def __init__(self) -> None:
         self.prose: dict[int, list[str]] = {}
         self.full: dict[int, list[str]] = {}
         self.codes: list[tuple[int, str]] = []
         self.marks: list[tuple[int, str, str]] = []
+        self.segments: list[tuple[int, str]] = []
 
     def add(self, store: dict[int, list[str]], line: int, text: str) -> None:
         store.setdefault(line, []).append(text)
@@ -407,6 +472,14 @@ class _HTMLSurface(HTMLParser):
         self._skip = 0
         self._code: tuple[int, list[str]] | None = None
         self._mark: tuple[int, str, list[str]] | None = None
+        self._segment: tuple[int, list[str]] | None = None
+
+    def flush_segment(self) -> None:
+        if self._segment is not None:
+            text = " ".join("".join(self._segment[1]).split())
+            if text:
+                self.s.segments.append((self._segment[0], text))
+            self._segment = None
 
     def _boundary(self, tag: str) -> None:
         if tag in _BLOCK_TAGS and not self._skip:
@@ -414,7 +487,8 @@ class _HTMLSurface(HTMLParser):
             self.s.add(self.s.prose, line, " ")
             self.s.add(self.s.full, line, " ")
             if self._code:
-                self._code[1].append(" ")
+                self._code[1].append("\n")  # a <br> or a block inside code ends a command
+            self.flush_segment()
 
     def handle_starttag(self, tag, attrs):
         if tag in _SKIP_TAGS:
@@ -463,6 +537,10 @@ class _HTMLSurface(HTMLParser):
             self.s.add(self.s.full, line + i, piece)
             if self._code is None and self._mark is None:
                 self.s.add(self.s.prose, line + i, piece)
+                if self._segment is None and piece.strip():
+                    self._segment = (line + i, [])
+                if self._segment is not None:
+                    self._segment[1].append(piece + ("\n" if i < data.count("\n") else ""))
         if self._code is not None:
             self._code[1].append(data)
         if self._mark is not None:
@@ -474,6 +552,7 @@ def html_surface(text: str) -> Surface:
     p = _HTMLSurface(s)
     p.feed(text)
     p.close()
+    p.flush_segment()
     return s
 
 
@@ -481,6 +560,8 @@ _MD_BLOCKS = re.compile(r"<!--.*?-->|<style\b.*?</style>|<script\b.*?</script>",
 _MD_MARK = re.compile(r"""<(\w+)\b[^>]*\bdata-fact\s*=\s*["']([^"']*)["'][^>]*>(.*?)</\1>""")
 _MD_CODE = re.compile(r"(`+)(.+?)\1")
 _MD_TAG = re.compile(r"</?[A-Za-z][^>]*>")
+# What opens a Markdown line before its text: a heading, quote, list or task marker.
+_MD_LEAD = re.compile(r"^(?:#{1,6}\s+|>\s*|[-*+]\s+(?:\[[ xX]\]\s+)?|\d+[.)]\s+)+")
 
 
 def markdown_surface(text: str) -> Surface:
@@ -517,32 +598,40 @@ def markdown_surface(text: str) -> Surface:
             s.codes.append((n, m.group(2)))
         prose = _MD_CODE.sub(" ", prose)
         s.add(s.prose, n, _MD_TAG.sub(" ", prose))
+        for cell in _MD_TAG.sub(" ", prose).split("|"):
+            cell = _MD_LEAD.sub("", cell.strip())
+            if cell:
+                s.segments.append((n, " ".join(cell.split())))
     return s
 
 
-def ignored_lines(text: str) -> set[int]:
-    """Lines an author exempted: a ``deck-currency:ignore`` line and the one after it, and
-    every line from ``deck-currency:ignore-start`` through ``deck-currency:ignore-end``."""
+def ignored_lines(text: str) -> tuple[set[int], int | None]:
+    """(lines an author exempted, the line of an ``ignore-start`` left unclosed or None):
+    a ``deck-currency:ignore`` line and the one after it, and every line from
+    ``deck-currency:ignore-start`` through the next ``deck-currency:ignore-end``. A region
+    with no end exempts nothing; the caller names it (``unclosed-ignore``)."""
     out: set[int] = set()
-    region = False
+    start: int | None = None
+    region: list[int] = []
     for n, ln in enumerate(text.splitlines(), 1):
-        if _IGNORE_START in ln:
-            region = True
-        if region:
-            out.add(n)
-        elif _IGNORE_LINE in ln:
+        if start is None and _IGNORE_START in ln:
+            start, region = n, []
+        if start is not None:
+            region.append(n)
+        if _IGNORE_LINE.search(ln):
             out.update((n, n + 1))
-        if _IGNORE_END in ln:
-            region = False
-    return out
+        if start is not None and _IGNORE_END in ln:
+            out.update(region)
+            start = None
+    return out, start
 
 
-def read_surface(tree: Tree, rel: str) -> tuple[Surface, set[int]] | None:
+def read_surface(tree: Tree, rel: str) -> tuple[Surface, set[int], int | None] | None:
     text = tree.text(rel)
     if text is None:
         return None
     surface = markdown_surface(text) if rel.endswith(".md") else html_surface(text)
-    return surface, ignored_lines(text)
+    return (surface, *ignored_lines(text))
 
 
 def deck_surfaces(tree: Tree, slug: str) -> list[str]:
@@ -674,13 +763,17 @@ class Judge:
         if read is None:
             self.unjudged.append({"deck": deck, "surface": rel, "reason": "not readable as UTF-8 text"})
             return
-        surface, ignored = read
+        surface, ignored, unclosed = read
         before, candidates = len(self.findings), len(self._path_candidates)
         self._judge_surface(deck, rel, surface, own_spec, full_rules, bases)
         if ignored:
-            self.findings[before:] = [f for f in self.findings[before:] if f["line"] not in ignored]
+            self.findings[before:] = [f for f in self.findings[before:]
+                                      if f["line"] not in ignored or f["rule"] in UNIGNORABLE]
             self._path_candidates[candidates:] = [c for c in self._path_candidates[candidates:]
                                                   if c[2] not in ignored]
+        if unclosed is not None:
+            self.findings.append(finding(deck, rel, unclosed, "unclosed-ignore",
+                                         f"{_IGNORE_START} has no {_IGNORE_END} after it: the region exempts nothing"))
 
     def _judge_surface(self, deck: str, rel: str, surface: Surface, own_spec: str | None,
                        full_rules: bool, bases: tuple[str, ...]) -> None:
@@ -688,6 +781,8 @@ class Judge:
             self._commands(deck, rel, line, code)
             if full_rules:
                 self._paths(deck, rel, line, code, bases)
+        for line, text in surface.segments:
+            self._prose_command(deck, rel, line, text)
         if not full_rules:
             return
         self._marks(deck, rel, surface)
@@ -706,10 +801,36 @@ class Judge:
             self._pixi_run(deck, rel, line, segment)
             # The first program in a segment is the command; a later one is its argument
             # (`mason doctor --format json` cites mason, not doctor).
-            m = next(iter(self.fleet.match_programs(segment)), None)
+            # A pixi environment name (`pixi run -e pyforge-atlas …`) can spell a console entry; it is the
+            # value of -e/--environment, not a program.
+            m = next((c for c in self.fleet.match_programs(segment)
+                      if not _ENV_FLAG_BEFORE.search(segment[: c.start()])), None)
             if m is not None:
                 program = " ".join(m.group(1).split())
                 self._station_command(deck, rel, line, program, segment[m.end():])
+
+    def _prose_command(self, deck: str, rel: str, line: int, text: str) -> None:
+        """A prose segment outside code markup is judged as a command only when it begins
+        with a station program followed by a verb-shaped word (``<td>steward estate
+        refresh</td>``, an SVG ``<text>herald deck currency</text>``), each command of a
+        ``·``- or ``→``-joined run judged on its own -- running text that only names a
+        station is not a command."""
+        for i, piece in enumerate(_SEPARATORS.split(text.strip())):
+            piece = _PROMPT.sub("", piece.strip())
+            m = next(iter(self.fleet.match_programs(piece)), None)
+            words = piece[m.end():].split() if m is not None and m.start() == 0 else []
+            program = " ".join(m.group(1).split()) if m is not None else ""
+            if (not words or not _VERB.fullmatch(words[0]) or words[0] in _PROSE_WORDS
+                    # `herald renders …`: the station is the subject of a sentence, not a program
+                    or (_RUNNING_TEXT.search(words[0])
+                        and words[0] not in self._known_verbs(self.fleet.station(program)))):
+                if i == 0:
+                    return  # the segment does not begin with a station command
+                continue
+            self._station_command(deck, rel, line, program, piece[m.end():])
+
+    def _known_verbs(self, st: str) -> set[str]:
+        return set(self.recorded.get(st, [])) | {p[0] for p in self.fleet.paths.get(st, set())}
 
     def _pixi_run(self, deck: str, rel: str, line: int, segment: str) -> None:
         m = re.search(r"(?<![\w-])pixi\s+run\b(.*)", segment)
@@ -751,16 +872,24 @@ class Judge:
                 if tok.startswith("--"):
                     flags.append(tok.split("=", 1)[0])
                 continue
+            # `herald success validate: supply …` (a quoted message): the colon ends the command
+            ends = tok.endswith(":")
+            tok = tok.rstrip(":")
             if not tok:
                 continue
             if open_path and _VERB.fullmatch(tok) and tok not in _PROSE_WORDS:
                 path.append(tok)
             else:
                 open_path = False
+            if ends:
+                open_path = False
+        judged = self.fleet.allowed_flags(st, path)
         for flag in flags:
-            if flag not in self.fleet.flags:
+            if judged is not None and flag not in judged[0]:
+                verb = " ".join([program, *judged[1]]) if judged[1] is not None else program
+                where = f"for {verb}" if judged[1] is not None else "for any verb"
                 self.findings.append(finding(deck, rel, line, "cited-flag",
-                                             f"`{program} … {flag}`: no station's contract.md names {flag}"))
+                                             f"`{verb} … {flag}`: {st}'s contract.md names no {flag} {where}"))
         if not path:
             return
         recorded = self.recorded.get(st)
@@ -886,6 +1015,10 @@ def judge(root: Path, decks: list[str] | None = None) -> dict:
     all_decks = sorted({f.split("/")[1] for f in tree.files
                         if f.startswith(PRESENTATIONS + "/") and f.count("/") >= 2
                         and not f.split("/")[1].startswith(("_", "."))})
+    unknown = sorted({d for d in decks or () if d not in all_decks and d != HERALD_DOCS})
+    if unknown:
+        raise CannotRun(f"--deck {', '.join(unknown)}: no such deck under {PRESENTATIONS}/ "
+                        f"(a deck is {PRESENTATIONS}/<slug>/; {HERALD_DOCS} names herald's docs pages)")
     chosen = all_decks if decks is None else [d for d in all_decks if d in decks]
     # Every deck's facts are read first: a station deck's recorded verb list judges the
     # citations on every other deck, whichever decks this run judges.

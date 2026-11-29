@@ -1,0 +1,27 @@
+<div style="width:100%; height:100%; box-sizing:border-box; padding:88px 96px; display:flex; flex-direction:column; gap:30px; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="display:flex; align-items:baseline; gap:24px; border-bottom:3px solid #201e1d; padding-bottom:18px;"><span style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:30px; color:#ec3013;">07</span><h2 style="font-size:46px; margin:0; letter-spacing:-0.02em; font-weight:800;">One execution plane — every entry point, the same machinery</h2></div>
+      <div style="flex:1; display:grid; grid-template-columns:1fr 1.6fr; gap:40px; align-items:stretch;">
+        <div style="display:flex; flex-direction:column; gap:14px;">
+          <div style="border:2px solid #201e1d; padding:18px 22px;"><div style="font-size:24px; font-weight:800;">Scheduled tick</div><div style="font-size:17px; color:rgba(32,30,29,.72); margin-top:4px;">the Dagster cadence table</div></div>
+          <div style="border:2px solid #201e1d; padding:18px 22px;"><div style="font-size:24px; font-weight:800;">Sensor event</div><div style="font-size:17px; color:rgba(32,30,29,.72); margin-top:4px;">one upstream release → one run request</div></div>
+          <div style="border:2px solid #ec3013; background:#fbe4de; padding:18px 22px;"><div style="font-size:24px; font-weight:800; color:#c22a10;">MCP trigger</div><div style="font-family:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace; font-size:17px; color:rgba(32,30,29,.72); margin-top:4px;">run_&lt;pipeline&gt;_pipeline</div></div>
+          <div style="border:2px solid #201e1d; padding:18px 22px;"><div style="font-size:24px; font-weight:800;">CLI run</div><div style="font-family:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace; font-size:17px; color:rgba(32,30,29,.72); margin-top:4px;">pyforge atlas run --pipelines core</div></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:30px 34px; display:flex; flex-direction:column; gap:16px;">
+          <div style="font-family:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:#ff9783; font-weight:700;">The same named pipeline, the same machinery</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr 1fr; gap:12px;">
+            <div style="background:#f3f2f2; color:#201e1d; padding:14px 16px;"><b style="font-size:20px;">Run admission</b><div style="font-size:15px; color:rgba(32,30,29,.72);">one lock per output dataset</div></div>
+            <div style="background:#f3f2f2; color:#201e1d; padding:14px 16px;"><b style="font-size:20px;">Profile + budgets</b><div style="font-size:15px; color:rgba(32,30,29,.72);">maintainer · admin · consumer</div></div>
+            <div style="background:#f3f2f2; color:#201e1d; padding:14px 16px;"><b style="font-size:20px;">DAG order</b><div style="font-size:15px; color:rgba(32,30,29,.72);">resolved from declared edges</div></div>
+            <div style="background:#ec3013; padding:14px 16px;"><b style="font-size:20px;">Dataset load</b><div style="font-size:15px; color:#ffe0d9;">stale re-fetch · fresh skip</div></div>
+            <div style="background:#ec3013; padding:14px 16px;"><b style="font-size:20px;">Pure node</b><div style="font-size:15px; color:#ffe0d9;">DataFrame in → out</div></div>
+            <div style="background:#ec3013; padding:14px 16px;"><b style="font-size:20px;">After-node hook</b><div style="font-size:15px; color:#ffe0d9;">contract raises · halts · alerts</div></div>
+            <div style="background:#f3f2f2; color:#201e1d; padding:14px 16px;"><b style="font-size:20px;">Persist</b><div style="font-size:15px; color:rgba(32,30,29,.72);">Parquet · last-good kept</div></div>
+            <div style="background:#f3f2f2; color:#201e1d; padding:14px 16px;"><b style="font-size:20px;">Lineage + trace</b><div style="font-size:15px; color:rgba(32,30,29,.72);">OpenLineage · one OTel trace</div></div>
+            <div style="background:#f3f2f2; color:#201e1d; padding:14px 16px;"><b style="font-size:20px;">Release</b><div style="font-size:15px; color:rgba(32,30,29,.72);">on success and error alike</div></div>
+          </div>
+          <div style="font-size:18px; color:#bab6b6; margin-top:auto;">Offline, an unreachable endpoint skips, keeps the last-good dataset and stamps a staleness marker — never an empty write, never a raise.</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:center; border-top:2px solid #d3d0cf; padding-top:18px; font-family:'IBM Plex Mono',ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.04em; color:rgba(32,30,29,.55);"><span style="font-weight:700; color:#201e1d;">PYFORGE-ATLAS</span><span>one plane · per-node budgets</span><span>ACT III · 11</span></div>
+    </div>

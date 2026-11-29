@@ -329,7 +329,7 @@ def _build_parser() -> _HeraldArgumentParser:
     record_publish.add_argument("slug", help="deck slug, e.g. pyforge-herald")
     record_publish.add_argument("--artifact", required=True, help="the artifact's name in the deck, e.g. poster")
     record_publish.add_argument("--source", type=Path, required=True, help="the deck source that was published")
-    record_publish.add_argument("--url", required=True, help="the artifact's url")
+    record_publish.add_argument("--url", required=True, help="the artifact's plain https://claude.ai/<path> link")
     record_publish.add_argument("--version", required=True, help="the version id the publish created")
     record_publish.add_argument(
         "--repo-root",

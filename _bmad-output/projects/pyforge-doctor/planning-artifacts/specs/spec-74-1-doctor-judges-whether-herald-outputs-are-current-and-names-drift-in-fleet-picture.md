@@ -2,7 +2,7 @@
 title: '74.1: Doctor judges whether herald outputs are current and names drift in fleet-picture'
 type: 'feature'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'medium'
 story: 74-1-doctor-judges-whether-herald-outputs-are-current-and-names-drift-in-fleet-picture
 spec: spec-pyforge-doctor
@@ -235,3 +235,4 @@ Deps: feature / M / herald Story 67.4 (cross-station; a reading order, not a led
   --root`, exit 1 for drift) and would have read every drifted report as the OK row; revised to herald's contract. The
   Spec's CAP-101, the PRD's FR-34, the spine's reconciliation, the Epic's story and the memlog carry the same revision.
 - 2026-11-28: in review (integration after wave 3). `_Unavailable` is rooted at `PyforgeError` (pyforge-core's exception-root guard; `contract.md`'s import closure names `pyforge.core.errors`). `pyforge-doctor-test` and `pyforge-doctor-live-test` exit 0, `tests/scripts/test_fleet_picture_deck_currency.py` and the CFE `test_fleet_picture_main_attention.py` exit 0, `docs-currency-check` and `story-status-check` exit 0, `lint-types` exits 0. CAP-101's capability-ledger finding (`rebuild-never-built`, citing story not `done`) stays until the story lands.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

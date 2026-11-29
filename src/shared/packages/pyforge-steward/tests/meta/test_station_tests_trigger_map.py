@@ -1574,6 +1574,13 @@ _H: dict[str, tuple[tuple[str, ...], str]] = {
         "the chain, one-chain and status-body gatherers read every dream, spec, ledger and recipe under the root",
     ),
     "PLANNING": (_PLAN, "the gatherer reads the planning artifacts of every project under the root"),
+    "LIVE_PROOF_CATALOGUE": (
+        (*_PLAN, "Containerfile", ".dockerignore"),
+        "doctor Story 74.2 (spec-pyforge-doctor CAP-77): the catalogue guard reads doctor's live-proof catalogue and "
+        "matches every row's surface glob against `git ls-files` at the root, so each tracked path a glob names is a "
+        "read; the container row names the root Containerfile and .dockerignore (its other globs sit under scripts/ "
+        "and src/, which the job's own reads fire)",
+    ),
     "PRESENTATIONS": (
         ("presentations/**",),
         "the deck helpers read presentations/ (exports, Marp sources, the Modernist design system)",
@@ -1717,7 +1724,9 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_factory.py": _H["DOCTOR_FACTORY"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_general_docs_consistency.py": _H["DOCS_ALL"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_hygiene.py": _H["DOCTOR_PLANNING_AND_DOCS"],
-        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py": _H["PLANNING"],
+        "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_live_proof_surfaces.py": _H[
+            "LIVE_PROOF_CATALOGUE"
+        ],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain.py": _H["DOCTOR_CHAIN"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py": _H[
             "DOCTOR_CHAIN"

@@ -1484,8 +1484,8 @@ sections:
       - true
       - false
     - cells:
-      - guards, track, deck-drift
-      - 'Advisory checks: the guard library, one tracked record per run, and silent drift on a pulled deck.'
+      - guards, track
+      - 'Advisory checks: the guard library and one tracked record per run.'
       mono:
       - true
       - false

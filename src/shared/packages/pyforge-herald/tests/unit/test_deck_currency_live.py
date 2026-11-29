@@ -38,3 +38,13 @@ def test_a_root_that_is_not_a_readable_tree_passes_the_scripts_two_through(
     monkeypatch.chdir(_repo_root())
     assert cli.main(["deck", "currency", "-j", "--root", str(tmp_path / "nonexistent")]) == 2
     assert "cannot run" in capfd.readouterr().err
+
+
+def test_an_unknown_deck_passes_the_scripts_two_through_naming_the_slug(
+    monkeypatch: pytest.MonkeyPatch, capfd: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.chdir(_repo_root())
+    assert cli.main(["deck", "currency", "--json", "--deck", "pyforge-no-such-deck"]) == 2
+    captured = capfd.readouterr()
+    assert captured.out == ""
+    assert "pyforge-no-such-deck" in captured.err and "cannot run" in captured.err

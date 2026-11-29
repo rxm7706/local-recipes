@@ -27,20 +27,20 @@ SCRIBE · The Chronicler · `docs/dreams/pyforge-scribe.md`
 
 ### Hallucination is a context problem, not a model problem.
 
-Scribe owns the factory's memory: every decision captured where it happens, curated so the record stays true, compiled into a knowledge graph, and answerable — by humans and agents alike. Where Herald tells the world, Scribe tells the team. It inherits Sentinel's founding insight ("the graph is the product") and industrializes the compile loop for a whole crew.
+Scribe owns the team's memory: every decision captured as it is made into checked-in records under topic hubs, compiled nightly into a knowledge graph from the tools the team already uses, and recalled with a citation you can open — or an explicit "no grounded answer found". Where Herald tells the world, Scribe tells the team. `pyforge scribe` is air-gapped by construction.
 
 ---
 
 ## Why it matters — three outcomes
 
-**Handoffs stop dropping context**
-Decisions live in append-only logs at the source — memlogs, Dream realization logs, ADRs — and derived artifacts re-render from the record instead of drifting from it.
+**Decisions at the source**
+One command files a rule into team memory, committed with the code; an index of topic hubs loads into every session, and personal memory or raw transcripts are promoted only after a person confirms.
 
-**Agents answer from memory, not vibes**
-The shared memory layer means every agent session starts already knowing what the team knows — pins, conventions, past incidents, why things are the way they are.
+**A graph that is never edited**
+Memory, memlogs, retros, Specs, deck facts, git history and transcripts are rebuilt into one graph every night, unattended — derived, disposable, re-computable from the record.
 
-**Curation keeps it true**
-Accumulation without curation is a landfill. Scribe supersedes, dedups and links — and a wrong memory is corrected at the source, on the record.
+**Memory that stays true**
+One cited answer, the same for every operator and worktree. A superseded record ends and never vanishes (built into the compile; the capture flag is next); a node whose source moved since the compile is withheld rather than served stale.
 
 ---
 
@@ -48,10 +48,10 @@ Accumulation without curation is a landfill. Scribe supersedes, dedups and links
 
 | Metric | Value |
 | --- | --- |
-| Curated auto-memory entries (single-operator prototype) | **30+** |
-| Append-only memlogs across spec kernels | **10+** |
-| Dreams with realization logs on the board | **25** |
-| Handoffs where context is lost, by design | **0** |
+| Stories done on the tracked ledger | **<span data-fact="stories_done_total">76/77</span>** |
+| Epics done on the tracked ledger | **<span data-fact="epics_done_total">39/40</span>** |
+| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">35</span>** |
+| Command groups behind one written contract | **<span data-fact="scribe_verbs">5</span>** |
 
 ---
 
@@ -59,11 +59,11 @@ Accumulation without curation is a landfill. Scribe supersedes, dedups and links
 
 ## The promise
 
-Six months from now, "why did we do it this way?" has an answer in seconds — sourced, dated, and linked to the decision that made it so.
+"Why did we do it this way?" has an answer in seconds — cited, current, and linked to the record that made it so.
 
 **Capture the decision. Keep the graph. Answer from memory.**
 
-Scribe · pyforge crew · Dream to Code
+Scribe · PyForge Guild · Dream to Code
 
 <!-- herald-ledger-band -->
 
@@ -71,4 +71,4 @@ Scribe · pyforge crew · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

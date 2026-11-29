@@ -613,13 +613,13 @@ def test_deck_happy_path_first_run_writes_derived_deck(root, capsys):
 
     deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
     text = deck_path.read_text(encoding="utf-8")
-    # Boundaries & Constraints, Always #6: the established 14-file skeleton.
-    assert '<script src="./support.js"></script>' in text
+    # Boundaries & Constraints, Always #6: the family's skeleton -- with no support.js
+    # and no deck-stage.js in the deck's folder, no reference that would load nothing:
+    # the slides sit directly in <x-dc>.
+    assert "support.js" not in text
+    assert "deck-stage" not in text and "<x-import" not in text
     assert "<x-dc>" in text and "<helmet>" in text
-    assert (
-        '<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" '
-        'width="1920" height="1080" hint-size="100%,100%" data-uneditable="">' in text
-    )
+    assert text.index("</helmet>") < text.index("<section data-label=") < text.index("</x-dc>")
     # Acceptance: no masthead/closing content in this poster, so slide count ==
     # act-band count + numbered-section count, and every slide has a label.
     assert text.count("<section data-label=") == 5  # 2 acts + 3 sections
@@ -1356,9 +1356,79 @@ def test_deck_write_lands_a_stamp_sidecar(root):
             poster.read_bytes()
         ).hexdigest()
     }
-    assert set(stamp.tools) >= {"pyforge-herald", "deck_trio.py", "playwright-chromium-headless-shell"}
+    assert set(stamp.tools) >= {"pyforge.herald.refresh", "deck_trio.py", "playwright-chromium-headless-shell"}
+    assert "pyforge-herald" not in stamp.tools  # the package version is a constant; the module hash moves
     raw = json.loads(deck_path.with_name(deck_path.name + ".stamp.json").read_text(encoding="utf-8"))
-    assert not {"tree", "etag", "derived_at"} & set(raw)
+    assert not {"tree", "etag", "derived_at", "uncommitted"} & set(raw)
+
+
+def test_the_deck_s_stamp_covers_the_bundled_fonts_it_was_measured_with(root):
+    """The layout is measured with the bundled fonts inlined: each fonts.json and every
+    face it lists is an input, so a font change re-derives the Deck."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    _write(fonts / "fonts.json", '[{"family": "Archivo", "file": "a.woff2"}]')
+    (fonts / "a.woff2").write_bytes(b"wOF2")
+
+    deck_trio.main(["pyforge-zeta", "--deck"])
+
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    assert set(stamps.read_stamp(deck_path).inputs) == {
+        "presentations/pyforge-zeta/project/Zeta Infographic standalone.html",
+        "presentations/_design-systems/modernist/fonts/fonts.json",
+        "presentations/_design-systems/modernist/fonts/a.woff2",
+    }
+    assert "trio" not in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+    (fonts / "a.woff2").write_bytes(b"wOF2, hinted")
+    assert "trio" in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+
+
+def test_the_support_js_tag_is_written_only_when_the_deck_folder_ships_it(root):
+    """The x-dc runtime is loaded only from a folder that has it, and the file's presence
+    is an input of the stamp: the tag never names a file that is not there."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
+    _write(poster.parent / "support.js", "// x-dc runtime\n")
+
+    deck_trio.main(["pyforge-zeta", "--deck"])
+
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    assert '<script src="./support.js"></script>' in deck_path.read_text(encoding="utf-8")
+    assert "presentations/pyforge-zeta/project/support.js" in stamps.read_stamp(deck_path).inputs
+
+
+def test_the_deck_stage_import_is_written_only_when_the_deck_folder_ships_it(root):
+    """The slides are wrapped in the deck-stage import only for a folder that has
+    deck-stage.js, and the file is then an input of the stamp: the import never names a
+    file that is not there, and an edit to it re-derives the Deck."""
+    poster = root / "presentations/pyforge-zeta/project/Zeta Infographic standalone.html"
+    _write(poster, DECK_POSTER)
+    stage = poster.parent / "deck-stage.js"
+    _write(stage, "// deck-stage\n")
+
+    deck_trio.main(["pyforge-zeta", "--deck"])
+
+    deck_path = _deck_path_for(root, "pyforge-zeta", "Zeta")
+    text = deck_path.read_text(encoding="utf-8")
+    opening = (
+        '<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" '
+        'width="1920" height="1080" hint-size="100%,100%" data-uneditable="">'
+    )
+    assert text.count(opening) == 1 and text.count("</x-import>") == 1
+    assert (
+        text.index("</helmet>")
+        < text.index(opening)
+        < text.index("<section data-label=")
+        < text.index("</x-import>")
+        < text.index("</x-dc>")
+    )
+    inputs = stamps.read_stamp(deck_path).inputs
+    assert inputs["presentations/pyforge-zeta/project/deck-stage.js"] == hashlib.sha256(stage.read_bytes()).hexdigest()
+    assert "trio" not in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+    _write(stage, "// deck-stage, edited\n")
+    assert "trio" in deck_trio.refresh.stale_steps(root, "pyforge-zeta")
+
 
 def test_deck_trio_derives_poster_with_act_num_and_act_title_vocabulary(root):
     _write(

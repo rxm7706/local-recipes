@@ -1606,7 +1606,7 @@ So that the evidence survives the close of standalone Claude Design on 2026-12-1
 **And** the README names each file as repatriated and no row as left at the source; the screenshots and uploads are listed as not repatriated, with their size and the reason; the origin essay deck is pointed at `presentations/llm-knowledge-bases/`
 **And** `presentations/llm-knowledge-bases/README.md` no longer calls the Sentinel files unrelated to this repository and points at the Sentinel Dream
 **And** `test_sentinel_intake.py` exits 0 on the live tree and fails, naming the path, for each case CAP-37's success lists; the secrets audit exits 0
-**Status:** backlog
+**Status:** done
 
 ### Story 40.2: AGENTS.md follows herald's retired Design verbs
 
@@ -1622,4 +1622,4 @@ So that no session is sent to a `claude-design` MCP bridge or a Design verb that
 **When** herald Story 67.3 retires those verbs and herald's skill is rebuilt with `skf-update-skill` and exported
 **Then** the herald entry of the SKF block is the export's text for the rebuilt skill (the verbs herald keeps, no Design write or pull), never a hand edit, and the Read-on-trigger row names no `claude-design` MCP and no section that no longer exists
 **And** `test_instruction_surface_parity.py` and `test_cutover_wording.py` exit 0 and `governance-currency` exits 0 on `AGENTS.md`
-**Status:** backlog
+**Status:** done

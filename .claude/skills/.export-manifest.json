@@ -70,7 +70,7 @@
       }
     },
     "pyforge-herald": {
-      "active_version": "0.1.6",
+      "active_version": "0.1.9",
       "versions": {
         "0.1.0": {
           "ides": [
@@ -116,6 +116,27 @@
           "status": "archived"
         },
         "0.1.6": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-11-29",
+          "status": "archived"
+        },
+        "0.1.7": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-11-29",
+          "status": "archived"
+        },
+        "0.1.8": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-11-29",
+          "status": "archived"
+        },
+        "0.1.9": {
           "ides": [
             "other"
           ],
@@ -287,5 +308,5 @@
       }
     }
   },
-  "updated_at": "2026-11-29T00:10:01.126390+00:00"
+  "updated_at": "2026-11-29T04:01:12.033503+00:00"
 }

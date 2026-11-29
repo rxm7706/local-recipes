@@ -1,5 +1,5 @@
-// Extracts the 43 slides from the Claude Design handoff prototype into
-// per-slide HTML fragments + a manifest the React deck consumes.
+// Extracts the slides from the deck's slide prototype (project/PyForge Herald.dc.html)
+// into per-slide HTML fragments + a manifest the React deck consumes.
 //
 // Why a script: each slide is dense inline-styled HTML. Parsing it out
 // mechanically guarantees pixel-fidelity with the source (no hand
@@ -11,8 +11,7 @@ import { dirname, join } from 'node:path';
 
 const __dirname = dirname(fileURLToPath(import.meta.url));
 const root = join(__dirname, '..');
-// The Claude Design handoff export for this deck — drop it in ./project/ and
-// rename this to match (or rename the export to `PyForge Herald.dc.html`).
+// The slide prototype for this deck, tracked in ./project/ and authored in the repository.
 const SRC = join(root, 'project', 'PyForge Herald.dc.html');
 const FRAG_DIR = join(root, 'src', 'slides', 'fragments');
 const MANIFEST = join(root, 'src', 'slides', 'manifest.json');

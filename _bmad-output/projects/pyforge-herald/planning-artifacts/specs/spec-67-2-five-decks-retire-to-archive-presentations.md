@@ -2,7 +2,7 @@
 title: '67.2: Five decks retire to archive/presentations/'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 story: 67-2-five-decks-retire-to-archive-presentations
 spec: spec-pyforge-herald
 difficulty: 'medium'
@@ -86,3 +86,4 @@ Ledger key: `67-2-five-decks-retire-to-archive-presentations`. Type / Effort / D
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
 - 2026-11-28: implemented. The five decks moved to `archive/presentations/<slug>/` (195 tracked paths); readers updated: `presentations/README.md`, `docs-site/src/content/site.yml`, `tests/durations/pyforge-herald.json`, and `test_pptx_native_live_decks.py` (its typed count of 15 Marp decks became a non-empty assertion). Herald's two suites, the doctor pitch-roster test and the CFE `test_dashboard_resolve_project.py` pass; status `in-review`.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

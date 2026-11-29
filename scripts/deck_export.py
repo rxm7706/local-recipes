@@ -15,9 +15,15 @@ the three marp sources with a small marked-fact band from ``facts.yaml``, then
 dates the marp sources to the rebuild day so the Standard export set is current.
 
 Every export is gated on its inputs' hash (herald Story 67.5, spec-pyforge-herald
-CAP-22, CAP-33, CAP-66): its ``<artifact>.stamp.json`` records the Marp source's hash
-and the tool versions (``pyforge.herald.refresh``), and an export whose stamp still
-matches is not re-exported -- so a pptx re-exports only when its source moved, and a
+CAP-22, CAP-33, CAP-66): its ``<artifact>.stamp.json`` records its inputs' hashes and
+the tool versions (``pyforge.herald.refresh``: ``export_targets`` names the inputs,
+``target_tools`` the tools). Every Marp render -- the html and both pptx -- reads
+``offline_source``'s copy with the bundled fonts inlined, so each stamp's inputs are
+its Marp source and the bundled fonts (``refresh.marp_inputs``: each ``fonts.json``
+and the faces it lists) and its tools include the content hash of each herald module
+that rewrites its bytes (``pyforge.herald.refresh``; the html also
+``pyforge.herald.twins``). An export whose stamp still matches is not re-exported --
+so a pptx re-exports only when its source, a bundled font or a tool moved, and a
 second run on unchanged inputs writes nothing. A Marp source or the exec summary is
 rewritten only when its ledger band moved, never re-dated to the same bytes.
 
@@ -321,13 +327,12 @@ def main() -> None:
         os.environ.pop("CHROME_PATH", None)
     chrome_ok = chrome_available()
     root = Path(ROOT)
-    tools = refresh.export_tools(root)
     plan = {target.name: target for target in refresh.export_targets(root, args.slug)}
     produced: list[str] = []
 
     def current(name: str) -> bool:
         target = plan.get(name)
-        if args.force or target is None or not refresh.target_current(root, target, tools):
+        if args.force or target is None or not refresh.target_current(root, target, refresh.target_tools(root, name)):
             return False
         print(f"{args.slug}: unchanged {target.output.relative_to(root).as_posix()} (inputs and tools unchanged)")
         return True
@@ -349,7 +354,13 @@ def main() -> None:
             produced.append(out)
             out_path = Path(out)
             twins.vendor_standalone_html(out_path)
-            stamps.write_stamp(out_path, repo_root=root, slug=args.slug, inputs=(Path(info_md),), tools=tools)
+            stamps.write_stamp(
+                out_path,
+                repo_root=root,
+                slug=args.slug,
+                inputs=plan["html"].inputs,
+                tools=refresh.target_tools(root, "html"),
+            )
             deck_versions.retire_superseded(out_path)
     if "infographic-pptx" in targets:
         if not info_md:
@@ -362,7 +373,13 @@ def main() -> None:
                 render(["--pptx"], info_md, out)
                 produced.append(out)
                 out_path = Path(out)
-                stamps.write_stamp(out_path, repo_root=root, slug=args.slug, inputs=(Path(info_md),), tools=tools)
+                stamps.write_stamp(
+                    out_path,
+                    repo_root=root,
+                    slug=args.slug,
+                    inputs=refresh.marp_inputs(root, Path(info_md)),
+                    tools=refresh.target_tools(root, "infographic-pptx"),
+                )
                 deck_versions.retire_superseded(out_path)
     if "deck-pptx" in targets:
         if not deck_md:
@@ -375,7 +392,13 @@ def main() -> None:
                 render(["--pptx"], deck_md, out)
                 produced.append(out)
                 out_path = Path(out)
-                stamps.write_stamp(out_path, repo_root=root, slug=args.slug, inputs=(Path(deck_md),), tools=tools)
+                stamps.write_stamp(
+                    out_path,
+                    repo_root=root,
+                    slug=args.slug,
+                    inputs=refresh.marp_inputs(root, Path(deck_md)),
+                    tools=refresh.target_tools(root, "deck-pptx"),
+                )
                 deck_versions.retire_superseded(out_path)
 
     print(f"\n{args.slug}: regenerated {len(produced)} artifact(s):")

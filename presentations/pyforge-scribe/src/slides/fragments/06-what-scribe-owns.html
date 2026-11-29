@@ -3,17 +3,18 @@
       <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:76px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">What Scribe owns</h2>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
         <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
-          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">01 · team-memory</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">The shared, version-controlled <b>.claude/memory/</b> layer — team truth, not per-operator silos.</p></div>
-          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">02 · The knowledge graph</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">Sentinel's unbuilt core, inherited: <b>the graph is the product</b> — compiled nightly from the team's real tools.</p></div>
-          <div style="padding:28px 0;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">03 · Curation surfaces</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">The Dreams index, ADR/doc hygiene, wikis, catalogs — kept true, deduped, linked.</p></div>
+          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">01 · Team memory</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">Checked-in records under <b>.claude/memory/</b>, filed under topic hubs — team truth, not per-operator silos.</p></div>
+          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">02 · The knowledge graph</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">Sentinel's core, built: <b>the graph is derived</b> — compiled nightly from the team's real tools, through one storage port.</p></div>
+          <div style="padding:28px 0;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">03 · The surfaces every session reads</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">One <b>AGENTS.md</b> for every harness, and a derived picture of the BMAD estate — never hand-written.</p></div>
         </div>
         <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
-          <div style="color:rgba(243,242,242,.5);"># capture a decision into the team record</div>
-          <div>scribe capture --type decision --text "…"</div>
+          <div style="color:rgba(243,242,242,.5);"># file a rule into team memory, under a hub</div>
+          <div>scribe capture --type feedback --hub pixi-envs</div>
+          <div>&nbsp;&nbsp;--description "…" --text "…"</div>
           <div style="margin-top:22px; color:rgba(243,242,242,.5);"># compile the graph from real tools</div>
           <div>scribe graph compile --nightly</div>
           <div style="margin-top:22px; color:rgba(243,242,242,.5);"># answer from memory</div>
-          <div>scribe recall "why did we drop Kùzu?"</div>
+          <div>scribe recall --mode planning "why did we drop Kùzu?"</div>
         </div>
       </div>
       <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Scribe · the Chronicler</span><span>06 / 10</span></div>

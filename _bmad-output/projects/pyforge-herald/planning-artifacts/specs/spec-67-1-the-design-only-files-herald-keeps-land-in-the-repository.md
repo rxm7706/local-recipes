@@ -2,7 +2,7 @@
 title: '67.1: The Design-only files herald keeps land in the repository'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 story: 67-1-the-design-only-files-herald-keeps-land-in-the-repository
 spec: spec-pyforge-herald
 difficulty: 'medium'
@@ -77,3 +77,4 @@ Ledger key: `67-1-the-design-only-files-herald-keeps-land-in-the-repository`. Ty
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
 - 2026-11-28: scope widened on the operator's ruling of the same day ("Land them"): the three Design System artifacts' published project/ trees land under presentations/_design-systems/<name>/artifact/ (text only; photos stay in assets/), because the generator alone rebuilds only part of each artifact (Modernist 9/33, Broadsheet 7/39, Nocturne 21/41).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

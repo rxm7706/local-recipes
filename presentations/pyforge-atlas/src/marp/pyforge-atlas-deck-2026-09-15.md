@@ -2,7 +2,7 @@
 marp: true
 paginate: true
 size: 16:9
-title: Atlas — from monolith to DAG
+title: Atlas — the map that maintains itself
 style: |
   section { background:#f3f2f2; color:#201e1d; font-family:'Archivo',Arial,Helvetica,sans-serif; font-size:26px; }
   h1 { letter-spacing:-0.02em; color:#201e1d; }
@@ -23,15 +23,15 @@ style: |
 
 <!-- 01 · Cover -->
 
-ATLAS · The intelligence layer · PyForge family · BMAD project: `pyforge-atlas`
+ATLAS · The intelligence layer · PyForge family · `spec-pyforge-atlas`
 
-# from monolith<br>to DAG.
+# the map that<br>maintains itself.
 
-cf_atlas is the intelligence layer of an AI-assisted conda-forge packaging factory. This deck is the migration plan that **shipped 2026-07-18**: a 10k-LOC procedural orchestrator became declarative Kedro dataflow — so an **agent workforce** can maintain it.
+Atlas is the intelligence layer of the conda-forge packaging factory: **declarative Kedro dataflow over DuckDB and Parquet, scheduled by Dagster** — a DAG small enough, pure enough and contract-guarded enough that an **agent workforce** adds the next signal by declaring a node.
 
-| Scope | Executed via | Evidence |
+| Module | Faces | Contract |
 | --- | --- | --- |
-| 8 waves · 32 stories · 22 FRs | bmad-loop, graduated autonomy | PRs **#58–#105 merged**, all epics done |
+| `pyforge.atlas` · `pyforge-atlas` <span data-fact="package_version">0.1.0</span> | CLI · MCP · Vizro boards | Spec <span data-fact="spec_status">ready</span> · `contract.md` |
 
 ---
 
@@ -39,33 +39,36 @@ cf_atlas is the intelligence layer of an AI-assisted conda-forge packaging facto
 
 ## Act I
 
-# From monolith to DAG
+# The map nobody could redraw
 
-What the legacy orchestrator costs, and what declarative dataflow replaces it with.
+What a procedural orchestrator costs, and the declared dataflow Atlas is.
 
 ---
 
 ## The problem
 
-The legacy orchestrator **ships — but the cost is chronic.** Agents cannot safely extend a 10k-line procedural monolith.
+The legacy `cf_atlas` orchestrator — still in the conda-forge-expert skill until recorded parity retires it — **ships real signal, but the cost is chronic.** Every phase hand-wires its own checkpointing, TTL and backoff; lineage is implicit; a coarse timeout can drop a phase and still score the run green.
 
-That is the load-bearing justification for the whole migration.
-
----
-
-## Before and after
-
-Same factory, re-shaped: **pipes-and-filters over a declared Data Catalog.**
-
-**Pure nodes** · **catalog-owned IO** · **per-node timeouts** — six layers mapping every concern to exactly one place.
+Agents cannot safely extend a procedural monolith. **Agent-maintainability, not speed,** is why Atlas is a DAG.
 
 ---
 
-## Seven domain pipelines
+## A declared dataflow
 
-The 23 phases become nodes in **exactly seven fixed pipelines**.
+**Pure nodes** · **catalog-owned IO** · **host-scoped credentials** · **per-node timeouts** · **per-dataset TTLs** · DuckDB over partitioned Parquet as the one engine.
 
-**Producer owns the dataset** — no two pipelines write one artifact. New signals join their assigned pipeline, never a new ad-hoc one.
+The Kedro DAG is the single source of truth; Dagster, the Boring Semantic Layer, Vizro and the MCP face are replaceable glue around it.
+
+---
+
+## The pipelines
+
+| Triggered by an agent (one `run_*` MCP tool each) | Run by the CLI alone |
+| --- | --- |
+| `core` · `vcs_health` · `pypi_intelligence` · `vulnerability` | `artifactory_downloads` · `semantic_packages` (plain run) |
+| `seed_gaps` · `universal_sbom` · `derived_artifacts` · `upstream_discovery` | `query_plane_cache` (by name) · `catalog_index` (after a build) |
+
+**The producer owns the dataset** — no two pipelines write one artifact.
 
 ---
 
@@ -73,36 +76,17 @@ The 23 phases become nodes in **exactly seven fixed pipelines**.
 
 ## Act II
 
-# Node-shaped & agent-maintainable
+# The cast
 
-Why the node shape matters; what the migration buys; the verify-first gate that keeps it honest.
-
----
-
-## Add phase 24 without hand-wiring
-
-The load-bearing journey (**UJ-5**): **declare, write the node, contract it** — everything else is inherited.
-
-The new signals B8–B10 landed through exactly this path with **zero hand-written checkpoint code.**
+The Guild around Atlas, and who reaches Atlas through which door.
 
 ---
 
-## What the migration buys
+## The Guild
 
-The honest wins:
+**Atlas measures; Warden judges; Mason builds; Doctor screens; Marshal runs the line.** Herald tells, Scribe remembers, Steward hosts.
 
-- **Incremental re-materialization** (not cold-start speed)
-- a **DuckDB query surface**
-- a **universe SBOM**
-- **agent-legible feeds** — feeds beat pages
-
----
-
-## The verify-first gate
-
-The **frozen exit-code convention** and the four-axis ComplianceReport, plus **six deterministic gates** — each a wave's first deliverable.
-
-**Gates are never weakened to raise the autonomy share.**
+Personas reach Atlas through `pyforge atlas …` and `POST /stations/atlas/mcp` only — never `pyforge.atlas` internals, never a second MCP server, never the credentialed opt-in.
 
 ---
 
@@ -110,56 +94,41 @@ The **frozen exit-code convention** and the four-axis ComplianceReport, plus **s
 
 ## Act III
 
-# An agent workforce builds it
+# Running the line
 
-Who runs it, the graduated-autonomy execution model, the eight-wave plan.
-
----
-
-## Who runs it
-
-Four consumers: **the operator**, **CFE authoring agents**, **BMAD execution agents**, and **CI**.
-
-Internal and non-commercial — adoption means operator + agent usage across a **19,726-feedstock** population.
+One signal's journey, one execution plane, an autonomy gradient climbed by proof, and the relay to Mason.
 
 ---
 
-## Graduated autonomy
+## Add the next signal without hand-wiring
 
-| Mode | Stories |
-| --- | --- |
-| Attended (wave-boundary events) | 6 |
-| `bmad-dev-auto` | 4 |
-| Loop · per-story-spec approval | 11 |
-| Loop · per-epic approval | 11 |
+**Declare** the datasets → **write** the pure node → **contract** it → **pin** its failure mode.
 
-**~21 of 32 loop-drivable** — but gates are never weakened to raise that share.
+Inherited, zero code: TTL gating · resume · backoff · per-node budgets · run admission · lineage and tracing · an MCP trigger. Basilisk, velocity, readiness and the discovery engine all ride in this way.
 
 ---
 
-## Eight waves, 32 stories
+## One execution plane
 
-| Wave | Delivers |
-| --- | --- |
-| 0 | the SKF skill |
-| A | the scaffold |
-| B | node ports + parity + new signals |
-| C | orchestration |
-| D | read surface |
-| E | agent plane |
-| F | DuckDB consolidation |
-| G | portability |
-| H | the AI factory |
+A scheduled tick, a sensor event, an MCP trigger and `pyforge atlas run --pipelines core` execute **the identical named pipeline with identical machinery**. Admission comes first: one lock per output dataset.
 
-Legacy retires only **after B4 parity**. Shipped: all eight waves, PRs #58–#105.
+Offline, an unreachable endpoint **skips, keeps the last-good dataset and marks it stale** — never an empty write.
 
 ---
 
-## Which surface, when
+## The autonomy gradient
 
-The **BSL is the single semantic interface** — every read surface consumes it, never raw SQL.
+Gates are **fixtures, never credentials — and never weakened**. The loop's share rises by making the harness hold, never by demoting an attended event.
 
-Vizro pages, Vizro-AI, MCP tools, A2A, three CLI-first exceptions. Public page breadth stays at **one factory-status page**.
+Attended: credentialed parity and sign-off, the benchmark, the daemon, CMS and Artifactory bring-ups.
+
+---
+
+## The relay
+
+**Sense** trending repos → **classify** tier 1, tier 2 or skip → **ask** the `trending-candidates` task → **re-verify** current state → **screen** with Doctor's verdict → **hand off** one record to Mason.
+
+Atlas proposes, **never authors, never auto-submits**.
 
 ---
 
@@ -167,25 +136,37 @@ Vizro pages, Vizro-AI, MCP tools, A2A, three CLI-first exceptions. Public page b
 
 ## Act IV
 
-# New signals
+# The product
 
-Three committed signal sources — and the open questions, gated by wave.
-
----
-
-## Three new signals
-
-**Basilisk** — matches by package name, not the OSV tag; `fix_available` is tri-state.
-**Velocity** — restricts to releases under 90 days, computed against first availability.
-**Readiness** — partitions by upstream category lists; new migrations need **no code change**.
+One grammar, one MCP face, one plane behind both.
 
 ---
 
-## Open questions, gated
+## The surface
 
-**Six open questions**, each adopted at its spec default and re-checked at its gating wave. None block earlier work.
+| CLI | MCP face |
+| --- | --- |
+| `pyforge atlas run --pipelines <name>` | `run_<pipeline>_pipeline` for each agent-triggerable pipeline |
+| `pyforge atlas ipython` · `pyforge atlas package` | `read_atlas_dataset` · `list_atlas_pipelines` · `list_atlas_datasets` |
+| `pyforge atlas --version` | `query_vizro_ai` · `query_trending_candidates` · `start_run_pipeline` · `get_run` |
 
-Q5 was resolved into the AI-factory scope.
+A meta-test keeps the faces in parity; another holds `contract.md` to the code.
+
+---
+
+## Which surface, when
+
+**The BSL is the single semantic interface** — every read surface consumes it, never raw SQL.
+
+A standing metric → a Vizro board · the rows with their age → `read_atlas_dataset` · a question in English → `query_vizro_ai` · a verdict → not Atlas: `warden scan`.
+
+---
+
+## The gates and the exit convention
+
+`0` pass · `1` policy fail or indeterminate · `2` error · `130` interrupt.
+
+`kedro-catalog-check` · `parity-diff` · `dagster-dryrun` · `bsl-metric-check` · `duckdb-singularity` · `wasm-smoke` — non-credentialed, run frozen. **The verify set grows and never shrinks.**
 
 ---
 
@@ -193,35 +174,47 @@ Q5 was resolved into the AI-factory scope.
 
 ## Act V
 
-# The read surface inverts
+# Who it serves, where it runs
 
-On top of the DAG: five surfaces — and the PyForge family relationship.
-
----
-
-## Five surfaces
-
-**Semantic read** via BSL · the **agent plane** over MCP/A2A · **WASM portability** · the Wave-H **AI factory** · **quality + lineage** via pandera + OpenLineage/OTel.
+One operator and one agent workforce, by design — air-gap ready.
 
 ---
 
-## The PyForge family
+## Enterprise and air-gap
 
-Two workspace members in one `pyforge` namespace: **Atlas provides the data; Warden uses it.**
+Override points substitute a mirror without a code change; credentials attach to their own host only; extensions load from a provisioned cache. **A live fetch is a flag**, read per environment — production keeps every live source off.
 
-Exactly **one optional code edge · zero cycles** — both install and run independently.
+Atlas provides the data; Warden uses it. Atlas imports Warden through its optional `[gate]` extra; Scribe imports Atlas's writer.
+
+---
+
+<!-- _class: dark -->
+
+## Act VI
+
+# The road ahead
+
+Now, next and later — then the creed.
+
+---
+
+## Now · next · later
+
+**Now** — every registered pipeline on one plane; the MCP face; the boards and their static exports; public sources live in dev and staging; the kill switches on the older runtime capabilities retire on their cleanup date. <span data-fact="caps_shipped">53</span> capabilities shipped, <span data-fact="stories_done_total">173/177</span> stories done.
+
+**Next** — nothing queued. Blocked until the operator moves it: the one recorded run; a producer for the estate source; NFR citations. The attended events wait on an operator.
+
+**Later** — the legacy retires on signed parity; B rebuilds Atlas from its Dream and memlog with A as oracle; a new ecosystem arrives as a pipeline plus a module.
 
 ---
 
 <!-- _class: lead -->
 
-## The close
+## The creed
 
-# Never hand-wire story 33.
+Declare the node. Inherit the rest. Measure everything; judge nothing.
 
-The real deliverable is not speed — the cold rebuild is network-bound. It is **a DAG an autonomous agent can extend without hand-wiring a single checkpoint.**
-
-Atlas · PyForge family · Dream to Code
+**The deliverable is a DAG an agent can extend without hand-wiring a single checkpoint.**
 
 <!-- herald-ledger-band -->
 
@@ -229,4 +222,4 @@ Atlas · PyForge family · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

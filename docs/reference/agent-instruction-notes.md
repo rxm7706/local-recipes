@@ -16,7 +16,7 @@ Detail that `AGENTS.md` and `CLAUDE.md` stopped carrying on 2026-09-26 (scribe S
 `spec-python-foundry-cutover` fnd:CAP-15): the incident behind a rule, and the reference
 material that lived in `CLAUDE.md`. The rules themselves stay in `AGENTS.md`; read this file on
 the triggers in `AGENTS.md` § *Read on trigger*. The text below is moved verbatim, headings
-demoted one level, with two exceptions, both marked in square brackets where they stand: three
+demoted one level, with two exceptions, both marked in square brackets where they stand: five
 dated notes on pointers that no longer resolve, and two citations of one operator's
 home-directory auto-memory, which were removed because repo documents never cite a
 home-directory file. Where the text says "this file", it means the file it came from, as that
@@ -141,6 +141,8 @@ export/copy a Design file. Dream: `docs/dreams/pyforge-herald.md` (absorbed `des
   `deck-export`, commit.
 - **Discipline:** etags on every read/write; only the prototype crosses (never a mirrored app
   tree); `get_claude_design_prompt` before any write; share only `claude.ai/design/...` links.
+
+[the Claude Design bridge and `docs/how-to/presentation-deck.md` § *The MCP bridge* are no longer in the tree as of 2026-11-28: decks are authored in the repository and refreshed with `herald deck sync-all` (`docs/how-to/presentation-deck.md` § *The refresh run*)]
 
 ### Library catalog (what's available to import/run)
 
@@ -413,6 +415,7 @@ For extended architectural context, please reference the centralized `docs/` fol
 - **`docs/explanation/enterprise-deployment.md`** — Air-gapped environments and JFrog Artifactory integration.
 - **`docs/reference/developer-guide.md`** — Local testing and general recipe development guidelines.
 - **`docs/dreams/pyforge-herald.md`** + **`docs/how-to/presentation-deck.md`** § *The MCP bridge* — decks/prototypes round-trip between Claude Design and the repo via the `claude-design` MCP tools (seed → design visually → pull → extract/build/`deck-export`); no manual downloads. Piloted 2026-07-23 (Marshal deck). Same spec, § *Artifact dependency tree & editing surfaces* — **read before editing any deck artifact**: per-deck branch heads (deck prototype / infographic trio head / exec summary / marp exports), what derives from what, and the two propagation paths.
+  [the Claude Design bridge and `docs/how-to/presentation-deck.md` § *The MCP bridge* are no longer in the tree as of 2026-11-28: decks are authored in the repository and refreshed with `herald deck sync-all` (`docs/how-to/presentation-deck.md` § *The refresh run*)]
 - **`docs/reference/library-llms-full.md`** — LLM/agent-facing catalog of every library and CLI in the pixi environments: capabilities, version pins, import-name gotchas, env membership, and what is deliberately NOT installed. Derived from `pixi.toml` (regeneration prompt in its header [the header carries no regeneration prompt as of 2026-11-24: floors re-sync with `python scripts/llms_full_check.py --fix-floors`, the rest is reconciled by hand]) — consult before importing a library or proposing a new dependency. Drift detector: `pixi run -e pyforge-guild llms-full-check` (exits non-zero when the catalog is stale; reconcile by regenerating).
 
 <!-- governance-currency:ignore-start (the legacy intake tier, quoted as it stood; emptied 2026-10-10, its files now under archive/docs/specs/) -->

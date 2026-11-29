@@ -2,7 +2,7 @@
 title: '67.6: Each deck''s facts record its station''s roster, verbs and capabilities by marker'
 type: 'feature'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 story: 67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabilities-by-marker
 spec: spec-pyforge-herald
 difficulty: 'medium'
@@ -74,3 +74,4 @@ Ledger key: `67-6-each-deck-s-facts-record-its-station-s-roster-verbs-and-capabi
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

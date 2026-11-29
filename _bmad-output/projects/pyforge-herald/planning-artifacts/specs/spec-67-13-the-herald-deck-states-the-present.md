@@ -2,7 +2,7 @@
 title: '67.13: The Herald deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-13-the-herald-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,6 @@ Ledger key: `67-13-the-herald-deck-states-the-present`. Type / Effort / Deps: do
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refresh run done and the deck rewritten to the present (poster, slide prototype, executive summary, Marp sources, narration extracts, README); facts, slides, Infographic Deck and exports re-derived; `deck-currency` current with 0 findings once the new files are added, `deck-facts --check` 0 mismatch, the deck's strict xfail XPASSes; status in-review.
+- 2026-11-28: review fixes (verify round 2): README measurement re-taken — the poster measures 15,980 px at 1240 px.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

@@ -2,7 +2,7 @@
 title: "152.3: The Guild environment carries the pinned Playwright headless shell herald's refresh run needs, and herald drops its unused mcp dependency"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'small'
 story: 152-3-the-guild-environment-carries-the-pinned-playwright-headless-shell-herald-s-refresh-run-needs-and-herald-drops-its-unused-mcp-dependency
 spec: spec-pyforge-steward
@@ -96,3 +96,5 @@ Ledger key: `152-3-the-guild-environment-carries-the-pinned-playwright-headless-
 
 - 2026-11-28: minted in the PR's integration after wave 3, on herald's Dream entry of the same date and the operator ruling "Everything in one PR"; implemented the same day: `pixi lock` exit 0 (pyforge-guild and default gain `playwright-chromium-headless-shell` 156.0.8078.4 and `playwright-browsers-base`; pyforge-herald drops `mcp`, `mcp-types`, `jsonschema`, `pyjwt`, `sse-starlette` and what only they pulled), `pin-policy-check` exit 0 after the cap row named `pyforge-guild`, `estate reconcile` exit 0; `deck-trio pyforge-herald --deck` and `deck-export pyforge-herald deck-pptx`, run on a scratch copy of the deck against the worktree's Guild environment, derived with the shell and printed no `derive-skipped`.
 - 2026-11-28: in review. `pyforge-herald-test` and `pyforge-herald-live-test` exit 0; `pyforge-steward-test` exits 0 and `pyforge-steward-live-test` fails only the capability-ledger rows other stories carry; `lint-types` exits 0.
+- 2026-11-28: review follow-up (adversarial review). (1) The CAP-5 bound the operator raised the same day reaches the code: `estate_verify.py`'s `GUILD_SIZE_BOUND_MB = 2048` becomes `GUILD_SIZE_BOUND_MIB = 2560` (2.5 GiB as `du -sm` counts it), and `tests/unit/test_estate_verify.py` pins 2,560 and holds a Guild at 2,414 MiB and at the bound to `ok`; the Residual risk's "this Story does not restate the bound" is superseded by the ruling. (2) The tracked journal `.steward/estate-refresh/2026-10-14.json` recorded 22 home-directory paths (argv words and red rows' output tails) in a public repository: every estate verb now writes its journal through one writer, `estate.py` `_write_journal`, which records each `argv` word relative to the root (an interpreter in any pixi environment from `.pixi/envs/<env>/` on, any other absolute path as its basename) and cuts the root and the home directory out of `output_tail`, while the runners still get absolute paths (`estate.py`, `estate_reconcile.py`, `estate_verify.py`, `estate_realize.py`; tests in `test_estate_verify.py`, `test_estate.py`, `test_estate_reconcile.py`); a one-off script rewrote the tracked journal's existing entries the same way (`/home/` occurrences 22 before, 0 after).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

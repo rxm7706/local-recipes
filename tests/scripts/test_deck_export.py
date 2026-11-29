@@ -263,7 +263,51 @@ def test_html_target_produces_the_standalone_and_a_stamp(root, monkeypatch):
             src.read_bytes()
         ).hexdigest()
     }
-    assert {"pyforge-herald", "deck_export.py", "marp-cli", "playwright-chromium-headless-shell"} <= set(stamp.tools)
+    assert {"pyforge.herald.refresh", "pyforge.herald.twins", "deck_export.py", "marp-cli"} <= set(stamp.tools)
+    assert "pyforge-herald" not in stamp.tools  # the package version is a constant; the module hashes move
+
+
+def test_every_marp_render_s_stamp_covers_the_bundled_fonts_and_the_refresh_module(root, monkeypatch):
+    """The HTML and both pptx render from offline_source's copy, which inlines
+    refresh.bundled_font_css: each stamp's inputs are its Marp source, each fonts.json
+    and the faces it lists, and its tools record pyforge.herald.refresh by content hash
+    (the HTML also pyforge.herald.twins, which rewrites it), never the package version."""
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    _write(fonts / "fonts.json", '[{"family": "Archivo", "file": "a.woff2"}]')
+    (fonts / "a.woff2").write_bytes(b"wOF2")
+    _run(monkeypatch, ["pyforge-alpha"])
+    marp = "presentations/pyforge-alpha/src/marp"
+    pptx_dir = "presentations/pyforge-alpha/src/pptx"
+    font_inputs = {
+        "presentations/_design-systems/modernist/fonts/fonts.json",
+        "presentations/_design-systems/modernist/fonts/a.woff2",
+    }
+    html = stamps.read_stamp(root / f"{marp}/pyforge-alpha-infographic-standalone-2026-01-01.html")
+    assert set(html.inputs) == {f"{marp}/pyforge-alpha-infographic-2026-01-01.md", *font_inputs}
+    refresh_digest = html.tools["pyforge.herald.refresh"]
+    for name, source in (
+        ("pyforge-alpha_infographic_deck-2026-01-01.pptx", "pyforge-alpha-infographic-2026-01-01.md"),
+        ("pyforge-alpha-deck-2026-01-01.pptx", "pyforge-alpha-deck-2026-01-01.md"),
+    ):
+        pptx = stamps.read_stamp(root / pptx_dir / name)
+        assert set(pptx.inputs) == {f"{marp}/{source}", *font_inputs}, name
+        assert set(pptx.tools) == {
+            "pyforge.herald.refresh",
+            "deck_export.py",
+            "marp-cli",
+            "playwright-chromium-headless-shell",
+        }, name
+        assert pptx.tools["pyforge.herald.refresh"] == refresh_digest
+
+    (fonts / "a.woff2").write_bytes(b"wOF2, hinted")
+    calls = _run(monkeypatch, ["pyforge-alpha"])
+    assert sorted(call[-1] for call in calls) == sorted(
+        [
+            str(root / f"{marp}/pyforge-alpha-infographic-standalone-2026-01-01.html"),
+            str(root / pptx_dir / "pyforge-alpha_infographic_deck-2026-01-01.pptx"),
+            str(root / pptx_dir / "pyforge-alpha-deck-2026-01-01.pptx"),
+        ]
+    )
 
 
 def test_infographic_pptx_target_produces_a_pptx_and_a_stamp(root, monkeypatch):
@@ -490,7 +534,11 @@ def test_a_remote_font_import_renders_from_an_offline_copy(root, monkeypatch):
     assert "@font-face" in seen[0]
     assert not list(marp_dir.glob("*.deck-export-offline.md"))
     stamp = stamps.read_stamp(marp_dir / "pyforge-alpha-infographic-standalone-2026-01-01.html")
-    assert list(stamp.inputs) == ["presentations/pyforge-alpha/src/marp/pyforge-alpha-infographic-2026-01-01.md"]
+    assert list(stamp.inputs) == [
+        "presentations/_design-systems/modernist/fonts/a.woff2",
+        "presentations/_design-systems/modernist/fonts/fonts.json",
+        "presentations/pyforge-alpha/src/marp/pyforge-alpha-infographic-2026-01-01.md",
+    ]
 
 
 # ------------------------------------------------------------- steward Story 63.8

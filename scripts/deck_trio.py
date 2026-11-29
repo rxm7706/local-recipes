@@ -28,9 +28,12 @@ The Deck is a pure function of the standalone's current bytes and the tools that
 lay it out: an unchanged standalone produces byte-identical output on rerun, and
 the write is skipped (no rewrite, mtime untouched) when the derived bytes already
 match what's on disk. Its stamp (``<deck>.stamp.json``, ``pyforge.herald.stamps``)
-records the standalone's hash and the tool versions (``pyforge.herald.refresh``);
-when both still match, the run measures nothing and writes nothing (herald Story
-67.5, CAP-33, CAP-66). The layout is measured in the pinned Playwright headless
+records the hashes of its inputs (``refresh.trio_target``: the standalone, the
+bundled fonts the layout is measured with, and the deck folder's ``support.js``
+and ``deck-stage.js``, each when it ships one, and each referenced from the Deck
+only then) and the tools (``refresh.trio_tools``: this script's hash and the
+herald modules that rewrite the bytes); when both still match, the run
+measures nothing and writes nothing (herald Story 67.5, CAP-33, CAP-66). The layout is measured in the pinned Playwright headless
 shell the pixi lock installs into the Guild environment, never a system Chrome --
 absent, the run reports ``derive-skipped: no chrome`` and exits 0 -- with every
 remote request refused and the bundled fonts served inline (CAP-55). The verb
@@ -474,39 +477,52 @@ _SLIDE_STYLE = (
 )
 
 
-def render_deck(helmet_content: str, slides: list[tuple[str, str]]) -> str:
+def render_deck(
+    helmet_content: str, slides: list[tuple[str, str]], *, support_js: bool = False, deck_stage: bool = False
+) -> str:
     """The pure transform (Boundaries & Constraints, Always #4-#7, #34): given
     the already-collected ``<helmet>`` content and an ordered list of
     ``(label, content_html)`` slide tuples, the derived deck's full text --
-    matching the family's own established 14-file skeleton (``<x-import
-    component-from-global-scope="deck-stage" ...>`` inside ``<x-dc>``) and
-    laying every slide out at the family's own page frame so content renders
-    at the same width as the standalone -- no reflow, no redesign. Never
-    fabricates ``data-speaker-notes`` (Never #4): the attribute is simply
-    never emitted.
+    the family's own skeleton (the slides inside ``<x-dc>``) with every slide
+    laid out at the family's own page frame so content renders at the same
+    width as the standalone -- no reflow, no redesign. Never fabricates
+    ``data-speaker-notes`` (Never #4): the attribute is simply never emitted.
+    Neither reference names a file the deck's folder does not ship: the
+    ``<script src="./support.js">`` tag (the ``x-dc`` runtime) is written only
+    when ``support_js`` says the folder has that file (``refresh.SUPPORT_JS``),
+    and the slides are wrapped in ``<x-import component-from-global-scope=
+    "deck-stage" from="./deck-stage.js" ...>`` only when ``deck_stage`` says
+    the folder has ``refresh.DECK_STAGE_JS``; without it they sit directly in
+    ``<x-dc>``.
     """
     slide_markup = "\n\n".join(
         f'  <section data-label="{_escape_attr(label)}" style="{_SLIDE_STYLE}">\n'
         f'    <div style="{PAGE_FRAME_STYLE}">\n{content}\n    </div>\n  </section>'
         for label, content in slides
     )
+    stage_open = (
+        f'<x-import component-from-global-scope="deck-stage" from="./{refresh.DECK_STAGE_JS}" '
+        f'width="{SLIDE_WIDTH}" height="{SLIDE_HEIGHT}" hint-size="100%,100%" data-uneditable="">\n\n'
+        if deck_stage
+        else ""
+    )
+    stage_close = "</x-import>\n" if deck_stage else ""
     return (
         "<!DOCTYPE html>\n"
         "<html>\n"
         "<head>\n"
         '<meta charset="utf-8">\n'
         '<meta name="viewport" content="width=device-width, initial-scale=1">\n'
-        '<script src="./support.js"></script>\n'
-        "</head>\n"
+        + (f'<script src="./{refresh.SUPPORT_JS}"></script>\n' if support_js else "")
+        + "</head>\n"
         "<body>\n"
         "<x-dc>\n"
         "<helmet>\n"
         f"{helmet_content}\n"
         "</helmet>\n"
-        '<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" '
-        f'width="{SLIDE_WIDTH}" height="{SLIDE_HEIGHT}" hint-size="100%,100%" data-uneditable="">\n\n'
+        f"{stage_open}"
         f"{slide_markup}\n\n"
-        "</x-import>\n"
+        f"{stage_close}"
         "</x-dc>\n"
         "</body>\n"
         "</html>\n"
@@ -677,11 +693,19 @@ def main(argv: list[str] | None = None) -> int:
     persona = poster.name[: -len(POSTER_SUFFIX)]
     deck_path = poster.parent / f"{persona}{DECK_SUFFIX}"
     tools = refresh.trio_tools(root)
+    # The inputs are the derive plan's (refresh.trio_target): the standalone, the
+    # bundled fonts the layout is measured with, and the deck folder's support.js
+    # and deck-stage.js, each when it ships one -- so this side and herald deck
+    # sync-all agree on them.
+    target = refresh.trio_target(root, args.slug)
+    if target is None or target.output != deck_path:
+        ap.error(f"{rel_poster}: the derive plan names no Infographic Deck for this poster")
+    inputs = target.inputs
 
-    # The refresh run's gate (CAP-33, CAP-66): the Deck's stamp records the
-    # standalone's hash and the tools; when both still match, nothing is
-    # measured or written.
-    if not args.force and stamps.is_current(deck_path, repo_root=root, inputs=(poster,), tools=tools):
+    # The refresh run's gate (CAP-33, CAP-66): the Deck's stamp records its
+    # inputs' hashes and the tools; when both still match, nothing is measured or
+    # written.
+    if not args.force and stamps.is_current(deck_path, repo_root=root, inputs=inputs, tools=tools):
         print(f"{args.slug}: unchanged {deck_path.relative_to(root).as_posix()} (inputs and tools unchanged)")
         return 0
 
@@ -777,10 +801,14 @@ def main(argv: list[str] | None = None) -> int:
     closing = closing_raw if closing_raw.strip() else None
 
     slides = _build_deck_slides(deck_parser, poster_text, measurements, masthead, closing)
-    deck_bytes = render_deck(helmet_content, slides).encode("utf-8")
+    # Each reference is written only when its file is one of this derive's inputs
+    # (refresh.trio_target lists it only when the folder ships it).
+    support_js = (deck_path.parent / refresh.SUPPORT_JS) in inputs
+    deck_stage = (deck_path.parent / refresh.DECK_STAGE_JS) in inputs
+    deck_bytes = render_deck(helmet_content, slides, support_js=support_js, deck_stage=deck_stage).encode("utf-8")
 
     _write_if_changed(args.slug, root, deck_path, deck_bytes)
-    stamps.write_stamp(deck_path, repo_root=root, slug=args.slug, inputs=(poster,), tools=tools)
+    stamps.write_stamp(deck_path, repo_root=root, slug=args.slug, inputs=inputs, tools=tools)
     return 0
 
 

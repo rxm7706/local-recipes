@@ -2,7 +2,7 @@
 title: "40.2: AGENTS.md follows herald's retired Design verbs"
 type: 'docs'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'small'
 story: 40-2-agents-md-follows-herald-s-retired-design-verbs
 spec: spec-pyforge-scribe
@@ -69,3 +69,4 @@ Ledger key: `40-2-agents-md-follows-herald-s-retired-design-verbs`. Type / Effor
 
 - 2026-11-28: minted with Epic 40.
 - 2026-11-28: implemented (wave 3). `skf-export-skill` exported pyforge-herald 0.1.5 and pyforge-steward 0.1.4, which rewrote the SKF block's herald and steward entries (no hand edit inside the markers). The Read-on-trigger row now reads "Decks and infographics — repo-first: author and check them under `presentations/<slug>/`; no Claude Design round trip remains, and publishing one as an artifact is the operator's act" and cites `docs/how-to/presentation-deck.md` without a section: herald Story 67.9 rewrites that page in this PR and its surviving heading is not settled, so the row names the page alone (it resolves either way). AC1, AC2 (`governance-currency` exit 0) and AC3 (61 passed) hold.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

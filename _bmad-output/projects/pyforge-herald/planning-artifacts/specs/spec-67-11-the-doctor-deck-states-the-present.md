@@ -2,7 +2,7 @@
 title: '67.11: The Doctor deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-11-the-doctor-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,7 @@ Ledger key: `67-11-the-doctor-deck-states-the-present`. Type / Effort / Deps: do
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refresh run done; status `in-review`. The poster, prototype, executive summary, Marp sources and narration extracts state the present (checked against doctor's `SPEC.md`, `contract.md`, skill and `--help`); facts, React slides, Infographic Deck and exports re-derived. `deck-currency` reads `current` with 0 findings, `deck-facts --check` 0 unmarked and 0 mismatch (1 unshown: `poster_last_commit_date`), the deck's strict xfail in `test_deck_history.py` XPASSes (its mark leaves with the main session's change), `deck-qa` passes.
+- 2026-11-28: review fixes: the poster states the present rule in place of the `JFROG_API_KEY` and ownership-audit history (Steward scopes and rotates a credential Doctor finds sent to every host; the judging detectors read other stations' artifacts, so they run as Doctor sources; the credential check is Doctor's one instrument of its own); the Warden library call is named the one station-to-station edge, not the only cross-package edge (Doctor and Atlas both depend on `pyforge-core`), in the poster, the Marp infographic and its narration; the prototype and executive summary drop the `support.js` wrapper the folder does not ship and render standalone. `deck-facts --refresh` and `npm run extract` re-run; `deck-currency` reads 0 findings but the four `input-hash` stamps, re-derived by the integrating change.
+- 2026-11-28: review fixes (verify round 2): "the one station-to-station edge" is gone from the poster, the Marp infographic and its narration — Doctor's only import of another station is Warden, loaded lazily in `sources/warden.py` through the `gate` extra, and no station imports Doctor (the other code edges in the tree are Atlas → Warden and Scribe → Atlas). README byte count re-taken (250,403 B). Derived files re-derive in the integrating session (`input-hash`).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

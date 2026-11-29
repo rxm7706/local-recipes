@@ -2,7 +2,7 @@
 title: '74.2: docs-currency covers the herald pages and the roadmap, and the Design-bridge proofs retire'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'medium'
 story: 74-2-docs-currency-covers-the-herald-pages-and-the-roadmap-and-the-design-bridge-proofs-retire
 spec: spec-pyforge-doctor
@@ -185,3 +185,5 @@ Effort / Deps: chore / M / herald Stories 67.3 and 67.8 (cross-station; a readin
   rulings of that day. `type: chore`. The two Design rows of `live-proof-surfaces.md` were removed in the mint (a
   companion edited directly, memlog 2026-11-28); this story adds the guard that keeps a retired surface from leaving a
   row behind.
+- 2026-11-28: review follow-up (adversarial review). (1) The new catalogue guard reads every tracked path a catalogue glob names, and the container row names the root `Containerfile` and `.dockerignore`, which fired no doctor job: `.github/workflows/pyforge-station-tests.yml` adds both to `doctor_live_paths` and to the identical `on.pull_request.paths` / `on.push.paths`, and steward's `tests/meta/test_station_tests_trigger_map.py` declares the module under its own root-handoff group, `LIVE_PROOF_CATALOGUE` (the planning globs plus the two files), not `PLANNING`. (2) The two `deck_integrity.py` parameter keys of the module steward Story 152.1 deleted leave `tests/durations/pyforge-doctor-live.json` (shape and key order kept).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

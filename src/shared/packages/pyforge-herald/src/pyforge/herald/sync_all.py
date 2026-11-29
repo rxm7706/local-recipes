@@ -61,13 +61,6 @@ from pyforge.core.flags import read_boolean
 from . import errors, published, refresh
 from .deck_pipeline import DeckExporter, _discover_export_files, select_exporter
 
-_POSTER_SUFFIX = " Infographic standalone.html"
-"""Mirrors ``scripts/deck_trio.py``'s own ``POSTER_SUFFIX`` -- duplicated,
-not imported: that module lives under ``scripts/``, not this package, and
-this package has no scripts -> package dependency anywhere else either
-(``stamps.py``'s module docstring records the identical reasoning for its
-own duplicated ``tree`` computation)."""
-
 _SUMMARY_REFRESHED_RE = re.compile(r"^summary\s+\S+:\s+(\d+) refreshed", re.MULTILINE)
 """Matches ``scripts/deck_facts.py``'s own ``--refresh`` summary line
 (``f"summary   {slug}: {n_refreshed} refreshed, {n_skipped} skipped"``)."""
@@ -246,7 +239,7 @@ class PixiDeckDeriver:
         trio_changed = False
         skipped: list[str] = []
         project_dir = deck_dir / "project"
-        has_poster = project_dir.is_dir() and any(project_dir.glob(f"*{_POSTER_SUFFIX}"))
+        has_poster = project_dir.is_dir() and any(project_dir.glob(f"*{refresh.POSTER_SUFFIX}"))
         if has_poster and (steps is None or "trio" in steps):
             completed = _run_bounded(
                 [

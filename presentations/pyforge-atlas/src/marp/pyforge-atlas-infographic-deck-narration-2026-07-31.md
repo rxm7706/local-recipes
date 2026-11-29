@@ -1,31 +1,31 @@
 # Narration script — PyForge Atlas - Infographic Deck
 
-> Extracted from `PyForge Atlas - Infographic Deck.dc.html` speaker notes (regenerable — do not hand-edit; edit the deck's `data-speaker-notes` in Design and re-extract). 7 scenes.
+> The Infographic Deck is derived from the poster by the `deck-trio` task, and its slides carry no speaker notes, so this script narrates it one scene per act band. Rewrite it with the poster.
 
 ## Scene 01 — Cover
 
-Atlas: the 10k-LOC orchestrator became a Kedro DAG an agent workforce maintains.
+Atlas is the intelligence layer an agent workforce can maintain: Kedro dataflow over DuckDB and Parquet, scheduled by Dagster.
 
-## Scene 02 — The problem
+## Scene 02 — Act I · The map nobody could redraw
 
-Agents cannot safely extend a 10k-line procedural monolith.
+A procedural monolith makes every phase hand-wire its own machinery. Atlas is a declared dataflow instead, held by a Spec whose every capability carries its own marker.
 
-## Scene 03 — Before and after
+## Scene 03 — Act II · The cast
 
-Pipes-and-filters over a declared catalog.
+Atlas measures; Warden judges; Mason builds; Doctor screens; Marshal runs the line. Personas reach Atlas through the grammar and the MCP face only.
 
-## Scene 04 — Add phase 24 without hand-wiring
+## Scene 04 — Act III · Running the line
 
-UJ-5, the load-bearing journey — B8-B10 landed exactly this way.
+Declare the node and inherit the rest; every entry point rides one execution plane; the autonomy gradient is climbed by proof; discovery hands Mason a record, never a recipe.
 
-## Scene 05 — An agent workforce built it
+## Scene 05 — Act IV · The product
 
-Graduated autonomy; gates never weakened.
+One grammar, one MCP face, one plane behind both — the stack, which surface answers which question, the gates, and how Atlas degrades and exits.
 
-## Scene 06 — Shipped, verified
+## Scene 06 — Act V · Who it serves, where it runs
 
-The migration's evidence.
+The value each leader gets, an air-gap-ready station whose live fetches are flags per environment, and every seam named with its direction.
 
-## Scene 07 — The close
+## Scene 07 — Act VI · The road ahead
 
-Never hand-wire story 33.
+Now the plane, the faces and the boards run, and the kill switches retire on their cleanup date. Next nothing is queued: the open halves are blocked until the operator moves them, and the attended events wait on an operator. Later the legacy retires on signed parity and B rebuilds Atlas from its Dream and memlog.

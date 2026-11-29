@@ -1,86 +1,122 @@
 # Narration script — PyForge Marshal - Infographic Deck
 
-> Extracted from `PyForge Marshal - Infographic Deck.dc.html` speaker notes (regenerable — edit `data-speaker-notes` in Design and re-extract; never hand-edit). 20 scenes. Generation: the 2026-07-31 six-act rebuild.
+> The narration of `PyForge Marshal - Infographic Deck.dc.html`, the deck derived from the poster: one scene per act band and numbered section, in poster order. Hand-authored; edit it when the poster moves.
 
-## Scene 01 — Infographic — at a glance
+## Scene 01 — At a glance
 
-The one-pager as a deck. Marshal, the Commander: the factory line of the Dream-to-Code operating model. Spec in, gated loop, validated code out. Six commands shipped; the supervisor is the product. Ten verbs — six shipped, four charter — set the frame.
+The one-pager as a deck. Marshal, the Commander: the factory line of the Dream-to-Code operating model. Spec in, gated loop, validated code out. A deterministic harness that provisions loop homes, dispatches and supervises story sessions, evaluates gates, lands and drains the Guild's work, and hands the chain to a reviewer that reads it cold. The supervisor is the product; every number on the page is a ledger row.
 
-## Scene 02 — The problem
+## Scene 02 — Act I: the problem and the model
 
-Autonomous coding fails two ways: unattended agents ship plausible-but-wrong code, or humans review everything and the speed evaporates. Marshal's answer is structural — deterministic orchestration, spec gates before merge, scope checks on frozen surfaces, independent verification. Gates are never weakened to raise the autonomy share. The receipts: 128 stories shipped fleet-wide, zero frozen-surface violations reaching a merge.
+Act I names the problem and the shape of the answer: why a factory, what each tier of the pipeline holds, and the constraints the whole contract rests on.
 
-## Scene 03 — The Dream-to-Code pipeline
+## Scene 03 — The problem
 
-The operating model, tier by tier. The Dream is yours — raw aspiration in a markdown file. Herald renders the Pitch. Then the two tiers Marshal owns: the Spec, a five-field machine contract, and the Build, gated story loops. At the top: Realized — shipped and governed, patrolled by deterministic detectors. Every Dream shows at its furthest stage on the live console.
+Autonomous coding fails two ways: unattended agents ship plausible-but-wrong code, or humans review everything and the speed evaporates. Marshal's answer is structural — deterministic orchestration, spec gates before merge, scope checks on frozen surfaces, an outside supervisor and independent verification. The thing that governs the agent cannot be a thing the agent authors: Marshal is a harness, never a skill.
 
-## Scene 04 — The Guild — stations 01–04
+## Scene 04 — The Dream-to-Code pipeline
 
-The first four stations. Herald the Proclaimer — decks, infographics, broadcasts, and now video scripts for manticore. Marshal the Commander — this deck's subject, six CLI commands shipped. Atlas the Navigator — the dependency map, complete at 57 of 57. Warden the Guardian — the six-axis compliance gate, complete at 43 of 43, never false-green.
+The operating model, tier by tier. The Dream is yours. Herald renders the pitch. Then the four tiers Marshal owns: the Spec, a five-field machine contract; the stories that decompose it; the build, gated story sessions in isolated worktrees; and the landing, from pull request to promoted ledger. At the top, Realized — shipped and governed, patrolled by deterministic detectors.
 
-## Scene 05 — The Guild — stations 05–08
+## Scene 05 — The contract at a glance
 
-The second four. Mason the Artisan Builder — wheels and conda-forge in one deterministic pass, 769 feedstocks tended. Doctor the Physician — pre-flight and fleet vitals, and the verdict on Marshal's own conformance row. Scribe the Chronicler — team memory and the knowledge graph. Steward the Provisioner — the estate, the keys, the pager.
+The Spec's load-bearing constraints: wrap the engine, never absorb it; exactly one harness seam; harness, never skill; never false-green; a supervisor that observes from outside; the journal written before the act; truth partitioned by domain; allowlists that only narrow; and no destructive default, no AI attribution. One companion file, the public contract, lists every verb, flag and exit code, and a meta-test keeps it complete.
 
-## Scene 06 — The BMAD team
+## Scene 06 — Act II: the cast
 
-Two persona layers. The Guild are the factory's stations; the BMAD team are Marshal's inner workforce — six sub-agents his line mobilizes per story: Mary for analysis, John for product, Winston for architecture, Sally for UX, Amelia for development, Paige for documentation. Who decides: the human governs intent and answers escalations; Marshal owns execution; stations hold independent verdicts.
+Act II is the cast: the Guild's stations outside, the BMAD team on the floor.
 
-## Scene 07 — One story's journey
+## Scene 07 — The Guild
 
-Watch one story travel the line: spec drafted, gate pause for approval, build in an isolated worktree, the independent multi-lens review standing at every autonomy level, then a mechanical merge only after the full suite runs green. What ships is what was specified.
+Every station renders its own verdict, and Marshal alone owns execution, sequencing on verdicts it never authors. Herald owns the deck family and the moments; Atlas maps dependencies; Warden holds the compliance gate; Mason builds and ships packages; Doctor runs pre-flight and the fleet pulse and judges Marshal's own rows; Scribe keeps the team memory; Steward runs the estate. Each card carries the station's ledger chips and its own CLI verbs.
 
-## Scene 08 — Three ways work flows
+## Scene 08 — The BMAD team
 
-Three flows: one attended story for judgment-heavy work; an epic batch loop-gated — the workhorse that shipped Atlas and Warden; and the unattended fleet — eight concurrent homes overnight, gates still on, review pass still standing.
+Two persona layers. The Guild are the stations; the BMAD team are Marshal's inner workforce, installed as skills of the method core: Mary for analysis, John for product, Winston for architecture, Sally for UX, Amelia for development, Murat for test architecture. The review pass stands at every autonomy level, and implementation and review never run as one persona in one session.
 
-## Scene 09 — Graduated autonomy
+## Scene 09 — Act III: running the line
 
-The differentiator. L1 assistive through L5 self-governance; L3 — conditional autonomy inside context gates — is the production ceiling running here today. The supervisor watches from outside; every incident that built this slide was paid for in production: 25.8M tokens to a blind cap, three attempts to an idle strand, 13 of 31 specs to a teardown.
+Act III follows the work in time, from one story to the whole relay.
 
-## Scene 10 — The SDLC, staffed
+## Scene 10 — One story's journey
 
-Every pipeline stage has an owner and a skill set — today, shipped and running, and the frontier. Deployment and operations was the one orphaned stage until Steward joined the crew. Note the Build row: the marshal CLI is now in the today column.
+One story down the line: the spec, the dispatch into a fresh worktree, an optional cold readiness review, the gate, the build at the story's declared tier with team memory injected, the independent review, verification against the merged tree, the landing that promotes the ledger, and the fleet view that shows it — with the supervisor outside the whole chain.
 
-## Scene 11 — The Master Pipeline relay
+## Scene 11 — Three ways work flows
 
-The stations hand work along a relay: Doctor pre-flight, Herald captures the Dream, Marshal spins the factory, Atlas maps, Warden audits, Mason ships, Doctor watches, Herald proclaims. Supervised start to finish by Marshal — sequencing on verdicts it never authors; each hand-off is a durable, revision-pinned verdict artifact.
+One story through the measured front door, factory dispatch; an epic through a loop home, factory spin; the fleet through factory drain, one story per station in flight. Both supervisors publish run state over one hop, so a run is a fact the estate holds.
 
-## Scene 12 — Shipped — the marshal CLI
+## Scene 12 — Graduated autonomy
 
-This is no longer aspiration. Epic 1 landed 10 of 10 stories on 2026-07-31. Six commands, 785 fast tests plus 8 slow real-git tests. Every finding a coded MRS envelope; frozen exit domain; teardown refuses unmerged work; one harness seam enforced by import-linter. The cadence on the right is a real session.
+L1 assistive through L5 self-governance. L3 — conditional autonomy inside context gates — is the production ceiling where the fleet runs. At every rung the independent review, the escalation pause, the budget ceilings, the outside supervisor and the never-write guard stay on.
 
-## Scene 13 — The execution doctrine
+## Scene 13 — The SDLC, staffed
 
-Three laws at every autonomy level: skills are the unit of execution; the harness is the unit of governance and deliberately not a skill; station verdicts stay independent. And the 2026-07-31 ruling: Marshal sequences on verdicts it never authors — gating reads durable, revision-pinned verdict artifacts. Marshal never runs the judge.
+Every stage has an owner and a skill set, today and at the frontier: dream and pitch, plan and spec, build, map, audit, package and ship, deploy and operate, monitor and heal, proclaim — and Scribe remembering throughout.
 
-## Scene 14 — The stack Marshal drives
+## Scene 14 — The Master Pipeline relay
 
-Eleven bmad-code-org packages, one conda install: the method core, the engine wrapped never absorbed, builder, test architect, creative intelligence — and bmad-manticore, the AI video production pipeline that turns these very artifacts into marketing and demo videos. Plus Skill Forge and the ten detectors.
+Doctor pre-flight, Herald re-derives the deck family, Marshal dispatches, Atlas maps, Warden audits, Mason ships, Doctor watches, Herald proclaims. Supervised start to finish by Marshal; every hand-off a durable, revision-pinned verdict artifact.
 
-## Scene 15 — Which verb, when
+## Scene 15 — Act IV: the product
 
-The selection guide: init for a new line, preflight before every launch, homes to audit isolation, config for policy, dev-auto for judgment-heavy stories, the loop for epics, unattended for the fleet, gate evaluate for CI, deploy and land for the last mile, teardown to retire safely.
+Act IV is the product: the CLI and its contract, the doctrine, the challenger, the token economy, Genesis, the stack, the verb guide and the ledger.
 
-## Scene 16 — Escalation & the ledger
+## Scene 16 — The marshal CLI
 
-When the loop blocks it defers with a durable ledger entry or escalates to a named human — never a silent skip. What it writes: run journals with weighted token spend, ATTENTION files at gates, labeled merge commits, promoted story specs that survive teardown. The line is auditable end to end.
+Every top-level verb as the help lists it, grouped by what it does: provision, policy, gates, run, challenge, land, see, portability, the economy and Genesis. Coded envelopes, a frozen exit domain, one harness seam, the journal before the act, and teardown that refuses to destroy unmerged or unpreserved work.
 
-## Scene 17 — Who it serves, where it runs
+## Scene 17 — The challenger
 
-From a solo developer to an air-gapped enterprise. The solo dev gets a second shift; the team lead a review floor that never rubber-stamps; the manager a board that cannot lie; the CTO autonomy with an audit trail. Enterprise: three pure policy layers with site config materialized at install time, internal tooling mounting through adapter profiles and the declared tool surface, local-first with no hosted control plane.
+The detectors count and never read; the review lenses read but carry the house's own assumptions. The challenger reads one artifact cold, stage by stage — mint, decompose, readiness, drift and rules — and reports. It is off by default, never a gate, and an accepted finding travels the chain's only write path.
 
-## Scene 18 — The seed
+## Scene 18 — The token economy
 
-The operating model installs. Greenfield: a repo initialized Dream-first — tiers, crew charters, BMAD wiring, the deck family from day zero. Brownfield: adopt in place, backfilling Dreams and spec kernels over the existing surface — this repository was the first patient. Formerly Genesis's charge, now folding into Marshal, Epics 10 through 12.
+Context is declared as layers in policy and supplied once; recall brings each dev and review pass the team memory it needs, and a miss injects nothing; dispatch journals its token spend and the benchmark compares the wrapped and unwrapped legs per layer.
 
-## Scene 19 — Proof & road
+## Scene 19 — Genesis
 
-Act VI: the receipts, then the map. Atlas 57 of 57; Warden 43 of 43; Marshal's own Epic 1 built by the line it now runs; 128 of 333 fleet-wide. Ahead: gates as objects, the outside supervisor, the landing paper trail, fleet status, portability proven — then the four Dreams: pr-lifecycle, durable-runs, fidelity-enforcement, one-front-door, and the installer fold.
+The operating model installs. Greenfield, seed init builds a Dream-first repository; brownfield, seed adopt adopts in place, dry-run by default, and on this repository its plan is empty; later, seed update takes a newer model without hand edits. Genesis installs the machinery; Marshal operates it.
 
-## Scene 20 — Validated code, not vibes
+## Scene 20 — The stack Marshal drives
 
-Close on the creed: the Dream deserves better than vibes. Marshal ships exactly what was specified — enforced, contained, validated. Hand off to the Guild: Atlas charts, Warden clears, Mason builds, Doctor judges, Scribe records, Steward runs the estate, Herald tells the world. Write the Dream; the factory does the rest.
+The method core and its modules, the engine wrapped never absorbed, this harness, the conda-forge-expert craft, the builder, the test architect, the creative suite, the loop's own skills, Skill Forge and the shared floor — versions shown only where a ledger row derives them.
+
+## Scene 21 — Which mode, which verb
+
+The selection guide: init a station's line, preflight before launch, homes to audit isolation, config to see why a value is what it is, dispatch for a story, spin for an epic, drain for the fleet, challenge for a cold read, gate evaluate for CI, land for the last mile, status and watch to see, teardown and retire to clean up safely.
+
+## Scene 22 — Escalation and the ledger
+
+When the line blocks it defers with a ledger entry or escalates to a named human — never a silent skip. It writes journals before the act, merge subjects that name the story, promoted specs and promoted ledgers, and publishes run state to the platform host.
+
+## Scene 23 — Act V: who it serves, where it runs
+
+Act V is the value, by leader and by setting.
+
+## Scene 24 — What each leader gets
+
+A second shift for the solo developer; a review floor for the team lead; a board that cannot lie for the manager; autonomy with an audit trail for the executive — with throughput, adapter count and a falling escalation count deliberately tracked as counter-metrics.
+
+## Scene 25 — At enterprise scale
+
+Layered policy composed once with per-key provenance; internal tooling mounted through the declared tool surface and adapter profiles, never a fork; local-first and offline by default, with redaction at the port boundary, a ceiling on every run and detached execution.
+
+## Scene 26 — Integration surface
+
+The pluggable seams: the one harness seam, declarative adapter profiles, the governed tool surface, verdict-artifact reads, the station face on the platform host, and machine-readable everything.
+
+## Scene 27 — Act VI: the road ahead
+
+Act VI is now, next and later.
+
+## Scene 28 — Now, next and later
+
+Now: the harness the fleet runs on; in progress, every NFR naming the capabilities it bounds, the retrofit kill switches retiring on their dates, and the fleet view's deck scan following the retired decks. Next: nothing is queued; attribution that cannot be forged before the Track serves a second principal is blocked until the operator moves it. Later: the adapter layer on ACP, OpenTelemetry once its conventions are stable, and the foundry rebuilding each capability from the seed while this repository stays its oracle.
+
+## Scene 29 — The creed
+
+Write the Dream. The factory does the rest. Every artifact traces to an aspiration someone wrote down; every stage is owned, gated and visible.
 
 <!-- herald-ledger-band -->
 
@@ -88,4 +124,4 @@ Close on the creed: the Dream deserves better than vibes. Marshal ships exactly 
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

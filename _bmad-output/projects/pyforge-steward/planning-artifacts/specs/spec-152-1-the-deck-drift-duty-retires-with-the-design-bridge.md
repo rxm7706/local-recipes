@@ -2,7 +2,7 @@
 title: "152.1: The deck-drift duty retires with the Design bridge"
 type: 'chore'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'medium'
 story: 152-1-the-deck-drift-duty-retires-with-the-design-bridge
 spec: spec-pyforge-steward
@@ -104,3 +104,5 @@ Ledger key: `152-1-the-deck-drift-duty-retires-with-the-design-bridge`. Type / E
 - 2026-11-28: minted on the operator's rulings "Repo-first" and "Everything in one PR", with the CAP-135 and deck-carriage amendments.
 - 2026-11-28: the skill remainder (wave 3). `skf-update-skill` rebuilt the station skill as pyforge-steward 0.1.4 at Forge tier from the source at `fc2c3a45a6` (six `cli.py` exports moved, none added or removed; the provenance verifier passes on 86 entries) and `skf-export-skill` exported it with herald 0.1.5, so `.claude/skills/pyforge-steward/active` names 0.1.4, the export manifest records both, and AGENTS.md's steward block says 30 duties. The installed SKF shared scripts lag `.claude/skills/skf-update-skill`'s references (no `baseline-gaps`, and the newer `skf-new-file-diff.py` needs a `skf-classify-changed-files.py` under `.claude/skills/shared/scripts/`), so the run followed `_bmad/skf/skf-update-skill/references/` and applied the brief's `assets_intent: none` to the three detected assets by hand.
 - 2026-11-28: in review (integration after wave 3). `pyforge-steward-test` exits 0; `pyforge-steward-live-test` fails only `test_capability_ledger_live` on the four ledger rows whose stories land later (herald CAP-65, CAP-66, doctor CAP-101, scribe CAP-37), none of them this story's; `docs_station_cli.py --check` exits 0 and `lint-types` exits 0.
+- 2026-11-28: review follow-up (adversarial review). The retired duty's leftovers outside the package go: the 15 `tests/unit/test_deck_drift_duty.py` keys leave `tests/durations/pyforge-steward.json` (shape and key order kept), and the `.gitignore` comment above `.steward/deck-integrity-baseline.json` describes the retired duty in the past tense; the rule stays, because a machine that ran the duty may still hold the file (Residual risk).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

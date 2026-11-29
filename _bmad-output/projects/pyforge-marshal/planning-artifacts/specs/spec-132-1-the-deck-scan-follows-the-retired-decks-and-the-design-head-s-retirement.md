@@ -2,7 +2,7 @@
 title: "132.1: The deck scan follows the retired decks and the Design head's retirement"
 type: 'fix'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 difficulty: 'easy'
 story: 132-1-the-deck-scan-follows-the-retired-decks-and-the-design-head-s-retirement
 spec: spec-pyforge-marshal
@@ -115,3 +115,4 @@ Ledger key: `132-1-the-deck-scan-follows-the-retired-decks-and-the-design-head-s
 
 - 2026-11-28: minted from the station Dream's entry "fleet_scan reads the deck family as it now is" and the operator's rulings of the same date.
 - 2026-11-28: implemented. `scan_pitch()`'s infographic artifact is the Infographic Deck plus the standalone poster (the `- Infographic.dc.html` clause is gone); `_NOT_A_DECK` drops `six-quarter-roadmap`; the doctor roster test shrinks its twin list and gains five synthetic-tree cases. Before and after reads of `scan_pitch()` and `scan_fleet({}, scan_pitch())` on this tree (heads and five decks still present): `scan_fleet` identical; `scan_pitch()` differs by one card, `six-quarter-roadmap` (1 of 6, the prototype only), which the scan now scores because the directory is still under `presentations/` and no longer in `_NOT_A_DECK` until herald Story 67.2 moves it; every other card identical. On a scratch copy with the five retired decks moved under `archive/presentations/` and every `- Infographic.dc.html` head deleted, `scan_pitch()` returns 11 cards, each surviving card identical to its before read; the four retired decks that were cards (deckcraft, presenton-pixi-image, unity-data-stack, wasm-analytics-stack) leave by the move. Doctor roster test 8 passed; conda-forge-expert `test_dashboard_resolve_project.py` 17 passed, file untouched.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

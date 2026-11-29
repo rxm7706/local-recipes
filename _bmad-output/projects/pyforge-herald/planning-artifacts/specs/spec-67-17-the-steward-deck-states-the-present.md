@@ -2,7 +2,7 @@
 title: '67.17: The Steward deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-17-the-steward-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,7 @@ Ledger key: `67-17-the-steward-deck-states-the-present`. Type / Effort / Deps: d
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refreshed — poster, prototype, executive summary, Marp sources and narration rewritten to the present; facts re-derived; React slides, Infographic Deck and the Standard export set re-derived; deck-currency reads current with 0 findings, deck-facts --check 0 unmarked / 0 mismatch / 0 drifted; the deck's strict xfail in test_deck_history.py XPASSes (the mark leaves in the main session). Status moved to in-review.
+- 2026-11-28: review fixes (round 5): the retired product name "chrome" is gone from the poster and the Marp infographic and narration ("one interface", "shared interface"); the platform import-rule card states the carve-out by path and that stations arrive as pixi path dependencies, not published packages; `support.js` (prototype, Executive Summary) and `deck-stage.js` (prototype) references to files the folder does not ship are removed; slides re-extracted; README measurements re-taken. Derived Infographic Deck, Marp standalone and pptx await re-derivation (`input-hash`).
+- 2026-11-28: review fixes (verify round 2): the Executive Summary fits its 1920×1080 frame (its content ran 39 px past it): headline, paragraph, pillar and outcome-band spacing tightened, content and type unchanged; checked by a headless render at frame size.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

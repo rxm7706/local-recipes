@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PyForge Genesis (pyforge.genesis) \u2014 the master vision deck for the founding Dream: everything starts with a Dream; six personas carry it from vision to shipped code.",
+  "description": "PyForge Genesis (pyforge.genesis) \u2014 the Charter's deck for the founding Dream: everything starts with a Dream; one Smith per station carries it from vision to shipped code.",
   "scripts": {
     "extract": "node scripts/extract-slides.mjs",
     "dev": "vite",

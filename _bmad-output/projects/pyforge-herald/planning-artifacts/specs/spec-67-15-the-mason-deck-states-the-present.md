@@ -2,7 +2,7 @@
 title: '67.15: The Mason deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-15-the-mason-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,5 @@ Ledger key: `67-15-the-mason-deck-states-the-present`. Type / Effort / Deps: doc
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refresh run done; every surface rewritten to the present and re-derived. `deck_currency.py` reports no finding in `pyforge-mason`; `deck-facts pyforge-mason --check` reads 0 mismatch; the deck's strict `xfail` in `test_deck_history.py` now XPASSes (its removal is the integrating session's). Moved to `in-review`.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

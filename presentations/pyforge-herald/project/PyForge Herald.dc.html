@@ -3,187 +3,353 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<script src="./support.js"></script>
+<title>PyForge Herald — slide prototype</title>
+<style>
+/* The bundled Modernist faces, from the repository (no remote font). The React deck
+   bundles its own Archivo through @fontsource; this block serves the prototype on disk. */
+@font-face { font-family:"Archivo"; font-weight:400; src:url("../../_design-systems/modernist/fonts/archivo-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family:"Archivo"; font-weight:600; src:url("../../_design-systems/modernist/fonts/archivo-latin-600-normal.woff2") format("woff2"); }
+@font-face { font-family:"Archivo"; font-weight:800; src:url("../../_design-systems/modernist/fonts/archivo-latin-800-normal.woff2") format("woff2"); }
+@font-face { font-family:"IBM Plex Mono"; font-weight:400; src:url("../../_design-systems/modernist/fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2"); }
+@font-face { font-family:"IBM Plex Mono"; font-weight:600; src:url("../../_design-systems/modernist/fonts/ibm-plex-mono-latin-600-normal.woff2") format("woff2"); }
+/* Each section element is one 1920×1080 slide: data-label is its title, data-speaker-notes
+   its notes, the first background:#hex its background (scripts/extract-slides.mjs). */
+body { margin:0; background:#7d7979; }
+section { width:1920px; height:1080px; position:relative; overflow:hidden; margin:0 auto 24px; }
+</style>
 </head>
 <body>
-<x-dc>
-<helmet>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800;900&family=Archivo+Expanded:wght@700;800;900&display=swap" rel="stylesheet">
-</helmet>
-<x-import component-from-global-scope="deck-stage" from="./deck-stage.js" width="1920" height="1080" hint-size="100%,100%">
 
-  <section data-label="Cover" data-speaker-notes="One line: Herald is the visual media and communications engine of the PyForge Dream-to-Code factory — the first to touch the Dream and the last voice in the pipeline. Its first organ, the Design↔Code bridge, is already real." style="background:#f3f2f2">
+  <section data-label="Cover" data-speaker-notes="Herald is the voice and visual surface of the PyForge Dream-to-Code factory. It argues each Dream as a deck, keeps every deck true to the repository, and proclaims progress, success and operations with the evidence attached." style="background:#f3f2f2">
     <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#201e1d;">
-      <div style="display:flex; justify-content:space-between; align-items:baseline; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase;">
+      <div style="display:flex; justify-content:space-between; align-items:baseline; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase;">
         <span style="color:#c22a10; font-weight:600;">PyForge · Dream to Code · the PyForge Guild</span>
-        <span style="color:rgba(32,30,29,.55);">founding Dream · docs/dreams/pyforge-charter.md</span>
+        <span style="color:rgba(32,30,29,.55);">Dream · docs/dreams/pyforge-herald.md</span>
       </div>
       <div>
-        <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:22px; letter-spacing:0.34em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:26px;">Herald · the Proclaimer</div>
-        <h1 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:140px; line-height:0.9; letter-spacing:-0.03em; margin:0;">capture the dream.<br>proclaim the release.</h1>
-        <p style="font-size:34px; line-height:1.35; font-weight:500; margin:40px 0 0; max-width:1360px;">The visual media &amp; communications engine: <b>first to touch the Dream</b> — rendering it into decks and infographics — and the <b>last voice in the pipeline</b>, broadcasting how the factory brought it to life.</p>
+        <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.34em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:26px;">Herald · the Proclaimer</div>
+        <h1 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:140px; line-height:0.9; letter-spacing:-0.03em; margin:0;">capture the dream.<br>proclaim the release.</h1>
+        <p style="font-size:34px; line-height:1.35; font-weight:400; margin:40px 0 0; max-width:1400px;">The voice and visual surface of the factory: every Dream <b>argued as a deck</b>, every deck <b>derived from the repository and checked against it</b>, every ship <b>proclaimed with its evidence</b>.</p>
       </div>
       <div style="display:grid; grid-template-columns:repeat(4,1fr); border-top:3px solid #201e1d;">
-        <div style="padding:24px 24px 0 0; border-right:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">Module</div><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:24px; font-weight:600; margin-top:8px;">pyforge.herald</div></div>
-        <div style="padding:24px; border-right:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">Surfaces</div><div style="font-size:24px; font-weight:800; margin-top:8px;">Design ↔ Code</div></div>
-        <div style="padding:24px; border-right:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">First organ</div><div style="font-size:24px; font-weight:800; margin-top:8px;">The bridge · realized</div></div>
-        <div style="padding:24px 0 0 24px;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">Pipeline seat</div><div style="font-size:24px; font-weight:800; margin-top:8px;">Steps 1 &amp; 6 · bookends</div></div>
+        <div style="padding:24px 24px 0 0; border-right:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">Module</div><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:24px; font-weight:600; margin-top:8px;">pyforge.herald</div></div>
+        <div style="padding:24px; border-right:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">The source</div><div style="font-size:24px; font-weight:800; margin-top:8px;">The repository</div></div>
+        <div style="padding:24px; border-right:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">Where people see it</div><div style="font-size:24px; font-weight:800; margin-top:8px;">Claude Artifacts · Pages</div></div>
+        <div style="padding:24px 0 0 24px;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:14px; letter-spacing:0.06em; text-transform:uppercase; color:rgba(32,30,29,.55);">Its voice</div><div style="font-size:24px; font-weight:800; margin-top:8px;">Four Moments</div></div>
       </div>
     </div>
   </section>
 
-  <section data-label="Act I — The Proclaimer" data-speaker-notes="Act I: who Herald is. Herald bookends the pipeline — it renders the Dream into The Deck before the factory spins, and returns as the megaphone after the crew ships." style="background:#201e1d">
+  <section data-label="Act I — The Proclaimer" data-speaker-notes="Act I: who Herald is. Herald is the factory's outward voice. Its work is continuous — a Dream argued before the build, the build made legible while it runs, the ship proclaimed after it, the long tail announced." style="background:#201e1d">
     <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
-      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">I</div>
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act I</div>
+      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo',sans-serif; font-weight:800; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">I</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act I · the problem &amp; the model</div>
       <div style="position:relative;">
-        <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The Proclaimer</h2>
-        <p style="font-size:32px; line-height:1.4; font-weight:500; margin:36px 0 0; max-width:1300px;">Before the factory spins, Herald renders the Dream into <b>The Deck</b>. After the crew ships, Herald returns as <b>the megaphone.</b></p>
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The Proclaimer</h2>
+        <p style="font-size:32px; line-height:1.4; font-weight:400; margin:36px 0 0; max-width:1300px;">The factory ships constantly. Herald makes sure <b>anyone can see it</b> — and that what they see is <b>true today</b>.</p>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>02 / 10</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>02 / 18</span></div>
     </div>
   </section>
 
-  <section data-label="Invisible engineering is failed engineering" data-speaker-notes="Mindset one: high-impact visibility. Herald rejects dry, unreadable raw logs and distills pipeline telemetry into scannable, visually striking dashboards and briefings that reflect the original vision." style="background:#f3f2f2">
+  <section data-label="Invisible engineering is failed engineering" data-speaker-notes="The problem: the work is real and the story of it lives in commit logs and scrollback. A page written from memory is wrong by the next merge. Herald derives, never declares: every number a row in a ledger, every command one the station has today." style="background:#f3f2f2">
     <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Mindset 01</div>
-      <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:78px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 48px;">Invisible engineering is failed engineering</h2>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">The problem</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:78px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 48px;">Invisible engineering is failed engineering</h2>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:3px solid #201e1d; flex:1;">
         <div style="padding:40px 40px 0 0; border-right:2px solid #d3d0cf;">
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">What Herald rejects</div>
-          <p style="font-size:30px; line-height:1.45; font-weight:500; margin:0;">Dry, unreadable raw logs. Fragmented changelogs. Milestones buried in CI output nobody reads. Work that shipped but was never seen.</p>
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">What Herald rejects</div>
+          <p style="font-size:30px; line-height:1.45; font-weight:400; margin:0;">Dry, unreadable logs. Milestones buried in CI output nobody reads. A page that quotes a count that moved, or teaches a command its station no longer has.</p>
         </div>
         <div style="padding:40px 0 0 40px;">
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">What Herald renders</div>
-          <p style="font-size:30px; line-height:1.45; font-weight:500; margin:0;">Pipeline telemetry distilled into <b style="color:#c22a10;">scannable, visually striking</b> dashboards, decks and briefings — every artifact reflecting the original vision.</p>
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">What Herald renders</div>
+          <p style="font-size:30px; line-height:1.45; font-weight:400; margin:0;">Decks, posters and proclamations that are <b style="color:#c22a10;">scannable and true on the day they are refreshed</b> — every number a ledger row, every command one the station's contract lists.</p>
         </div>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>03 / 10</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>03 / 18</span></div>
     </div>
   </section>
 
-  <section data-label="Proactive synthesis" data-speaker-notes="Mindset two: Herald is a story-driven synthesizer. It aggressively pulls data from the rest of the crew and stitches fragmented changelogs, audit metrics and build statuses into one cohesive narrative." style="background:#f3f2f2">
+  <section data-label="Four Moments of Proclamation" data-speaker-notes="The model: four Moments, and every product passes through all of them. Pitch — a Dream must be argued: the deck family. Progress — a build in flight is not self-explaining: progress records. Success — shipping is not being known to have shipped: claims with evidence. Operations — the long tail nobody announces: notices." style="background:#f3f2f2">
     <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Mindset 02</div>
-      <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 48px;">Proactive synthesis</h2>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">The model</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 48px;">Four Moments, one continuous voice</h2>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:0; border-top:3px solid #201e1d; flex:1;">
+        <div style="padding:36px 28px 0 0; border-right:2px solid #d3d0cf;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:56px; color:#ec3013;">I</div>
+          <div style="font-size:34px; font-weight:800; margin:10px 0 14px;">Pitch</div>
+          <p style="font-size:24px; line-height:1.4; margin:0;">A Dream must be argued, not merely filed — the deck family.</p>
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:19px; color:#c22a10; margin-top:20px;">herald deck sync-all</div>
+        </div>
+        <div style="padding:36px 28px 0 28px; border-right:2px solid #d3d0cf;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:56px; color:#ec3013;">II</div>
+          <div style="font-size:34px; font-weight:800; margin:10px 0 14px;">Progress</div>
+          <p style="font-size:24px; line-height:1.4; margin:0;">A build in flight is not self-explaining — what changed, what it cost, what it unblocked.</p>
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:19px; color:#c22a10; margin-top:20px;">herald progress</div>
+        </div>
+        <div style="padding:36px 28px 0 28px; border-right:2px solid #d3d0cf;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:56px; color:#ec3013;">III</div>
+          <div style="font-size:34px; font-weight:800; margin:10px 0 14px;">Success</div>
+          <p style="font-size:24px; line-height:1.4; margin:0;">Shipping is not being known to have shipped — a claim with its evidence.</p>
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:19px; color:#c22a10; margin-top:20px;">herald success</div>
+        </div>
+        <div style="padding:36px 0 0 28px;">
+          <div style="font-family:'Archivo',sans-serif; font-weight:800; font-size:56px; color:#ec3013;">IV</div>
+          <div style="font-size:34px; font-weight:800; margin:10px 0 14px;">Operations</div>
+          <p style="font-size:24px; line-height:1.4; margin:0;">The long tail nobody announces — deprecations, fixes, end of life.</p>
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:19px; color:#c22a10; margin-top:20px;">herald notice</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>04 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="Act II — The cast" data-speaker-notes="Act II: the cast. Every station renders its own verdict; Herald renders none of them. It reads their ledgers and tells their story." style="background:#201e1d">
+    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
+      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo',sans-serif; font-weight:800; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">II</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act II · the actors</div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The cast</h2>
+        <p style="font-size:32px; line-height:1.4; font-weight:400; margin:36px 0 0; max-width:1300px;">Stations own the verdicts. <b>Herald owns the story.</b></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>05 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="One voice for the guild" data-speaker-notes="The guild: Marshal runs the line, Atlas maps the terrain, Warden holds the one pull-request gate, Mason builds and ships, Doctor checks the vitals, Scribe keeps the team's memory, Steward keeps the estate. Herald reads every ledger and proclaims from it, and Scribe is its inward twin: Herald tells the world, Scribe tells the team." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">The guild</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:78px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 40px;">One voice for every station</h2>
+      <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:22px; align-content:start;">
+        <div style="border:3px solid #ec3013; background:#fbe4de; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Herald</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">The decks, the Pages site, the proclamations.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Marshal</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">Gated story loops from Spec to landing.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Atlas</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">The dependency terrain, PyPI and conda together.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Warden</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">The one pull-request gate verdict.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Mason</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">Recipes, environments, packages shipped.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Doctor</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">Advisory health — and the verdict on herald's check.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Scribe</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">The team's memory: the inward voice.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px 28px 34px;"><div style="font-size:34px; font-weight:800;">Steward</div><p style="font-size:23px; line-height:1.4; margin:12px 0 0;">The estate: environments, keys, CI, the host.</p></div>
+      </div>
+      <div style="margin-top:auto; margin-bottom:36px; border-left:6px solid #ec3013; padding:8px 0 8px 28px; font-size:30px; line-height:1.4; font-weight:400; max-width:1500px;">Every station renders its own verdict; <b>Herald renders none of them.</b> It reads each station's tracked ledger and proclaims from it — and Scribe is its inward twin: Herald tells the world, Scribe tells the team.</div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>06 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="Act III — Running the line" data-speaker-notes="Act III: the mechanics. How a deck is authored, derived, checked, published and brought back current." style="background:#201e1d">
+    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
+      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo',sans-serif; font-weight:800; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">III</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act III · mechanics, in time</div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">Running the line</h2>
+        <p style="font-size:32px; line-height:1.4; font-weight:400; margin:36px 0 0; max-width:1300px;">Authored in the repository. Derived from hashed inputs. <b>Checked against the tree.</b></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>07 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="The repository is the source" data-speaker-notes="Every deck source is tracked under presentations. The operator publishes the deck as a Claude Slides artifact and the poster as an HTML artifact; people view, comment and edit there. At the next refresh each wanted edit is re-applied by hand to the source it was published from. Nothing copies an artifact over a repository file, and Herald never calls claude.ai." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">One source</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:76px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The repository is the source</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">01 · Author</div><p style="font-size:25px; line-height:1.4; margin:0;">The prototype, the poster, the summary and the Marp sources, tracked under the deck's folder.</p></div>
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">02 · Publish</div><p style="font-size:25px; line-height:1.4; margin:0;">The operator publishes the deck and the poster as Claude Artifacts, then records the url and version id.</p></div>
+          <div style="padding:26px 0;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">03 · Merge by hand</div><p style="font-size:25px; line-height:1.4; margin:0;">People comment and edit on the artifact; each wanted edit comes back by hand, into the source it was published from.</p></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:23px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+          <div style="color:rgba(243,242,242,.5);"># what changed since the last publish</div>
+          <div>herald deck hand-merge &lt;slug&gt; --fetched &lt;dir&gt;</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># after the operator publishes</div>
+          <div>herald deck record-publish &lt;slug&gt; --artifact &lt;name&gt;</div>
+          <div>&nbsp;&nbsp;--source &lt;path&gt; --url &lt;url&gt; --version &lt;id&gt;</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># where it is recorded</div>
+          <div>presentations/&lt;slug&gt;/published.json</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>08 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="The refresh run" data-speaker-notes="The refresh run: one command re-derives the facts, the Infographic Deck and the exports, each step only where an input hash moved. Every derived file carries a stamp naming its inputs' hashes and the tool versions, so a second run on unchanged inputs writes nothing and re-exports no PowerPoint. The browser is the pinned headless shell from the lock, and the fonts are bundled." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Idempotent on hashed inputs</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The refresh run</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Facts</div><p style="font-size:25px; line-height:1.4; margin:0;">Every shown count, version, status and date re-derived from tracked ledgers; every marked literal rewritten.</p></div>
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Derive</div><p style="font-size:25px; line-height:1.4; margin:0;">The Infographic Deck from the poster; the Marp HTML and both PowerPoints from their sources — only where a hash moved.</p></div>
+          <div style="padding:26px 0;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Report</div><p style="font-size:25px; line-height:1.4; margin:0;">One line per deck — derived, exported, overrode, or unchanged — and a line per published artifact.</p></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+          <div style="color:rgba(243,242,242,.5);"># every deck, or one</div>
+          <div>herald deck sync-all</div>
+          <div>herald deck sync-all --slug &lt;slug&gt;</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># the report, writing nothing</div>
+          <div>herald deck sync-all --dry-run</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># then look at the built deck</div>
+          <div>herald deck qa &lt;slug&gt;</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>09 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="The check" data-speaker-notes="The check judges structural drift only: a command, flag or path a page cites that the tree no longer has, a roster or verb list that moved, a retired capability shown live, a history marker, a derived file whose inputs changed. A count that moves with every merge is reported, never judged. It needs only the standard library and PyYAML, so it runs from a blobless clone; doctor runs it from its own checkout and holds the verdict." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Current or drifted</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The check</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Structural drift</div><p style="font-size:25px; line-height:1.4; margin:0;">Cited verbs, flags, tasks and paths; rosters and verb lists; retired capabilities; history markers; input hashes.</p></div>
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Volatile counts</div><p style="font-size:25px; line-height:1.4; margin:0;">Stories, epics and capability counts are reported and never change the verdict; the refresh rewrites them.</p></div>
+          <div style="padding:26px 0;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Doctor holds it</div><p style="font-size:25px; line-height:1.4; margin:0;">Advisory, never a pull-request gate. Doctor's deck-currency source runs the same script and reports the verdict.</p></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+          <div style="color:rgba(243,242,242,.5);"># the Guild task</div>
+          <div>pixi run -e pyforge-guild deck-currency</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># the author's wrapper</div>
+          <div>herald deck currency --json</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># exit 0 on either verdict; 2 when it cannot run</div>
+          <div>scripts/deck_currency.py</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>10 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="Act IV — The product" data-speaker-notes="Act IV: the product as it stands — the herald CLI and the surfaces of Moments two to four." style="background:#201e1d">
+    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
+      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo',sans-serif; font-weight:800; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">IV</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act IV · what it is today</div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The product</h2>
+        <p style="font-size:32px; line-height:1.4; font-weight:400; margin:36px 0 0; max-width:1300px;">One CLI is the contract. <b>Every verb it has is a row of that contract.</b></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>11 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="The herald CLI" data-speaker-notes="The herald CLI is the sole public contract; pyforge herald is the same grammar. Its top-level commands are deck, progress, success, notice and scheduler. The deck verbs derive, check, publish to object storage and export; none of them reaches claude.ai. Every verb and argument is a row of the contract, and a meta-test holds the parser to it." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">The contract</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The herald CLI</h2>
+      <div style="display:grid; grid-template-columns:1.1fr 1fr; gap:48px; flex:1;">
+        <div style="background:#201e1d; color:#f3f2f2; padding:40px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; line-height:1.7; align-self:stretch;">
+          <div style="color:rgba(243,242,242,.5);"># the deck family</div>
+          <div>herald deck sync-all · qa · currency</div>
+          <div>herald deck hand-merge · record-publish</div>
+          <div>herald deck publish · exports</div>
+          <div>herald deck pptx-spec · pptx-fill · pptx-native</div>
+          <div style="margin-top:18px; color:rgba(243,242,242,.5);"># Moments II to IV</div>
+          <div>herald progress</div>
+          <div>herald success create · review · publish</div>
+          <div>herald notice author · publish · close · archive</div>
+          <div>herald scheduler run</div>
+        </div>
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:24px 0; border-bottom:2px solid #d3d0cf;"><div style="font-size:28px; font-weight:800;">The sole contract</div><p style="font-size:23px; line-height:1.4; margin:8px 0 0;">Every verb, argument, flag key, error class and exit code is listed once, and a test fails when the code and the list disagree.</p></div>
+          <div style="padding:24px 0; border-bottom:2px solid #d3d0cf;"><div style="font-size:28px; font-weight:800;">Flag-gated, never hidden</div><p style="font-size:23px; line-height:1.4; margin:8px 0 0;">A verb whose flag is off stays in the help, marked disabled, and exits 2 naming its flag.</p></div>
+          <div style="padding:24px 0;"><div style="font-size:28px; font-weight:800;">The operator's writes</div><p style="font-size:23px; line-height:1.4; margin:8px 0 0;">Progress updates, success publishes and notice writes need a verified operator role.</p></div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>12 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="The megaphone" data-speaker-notes="After the crew ships, Herald proclaims. A signed landing becomes a progress record and a draft success claim; the operator reviews and publishes the claim with its evidence links; a notice carries its migration path and deadline. One scheduled pass revalidates evidence and writes the weekly progress snapshot. The Pages site and the dossier are built from the tree." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Moments II to IV · proclaim</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The megaphone</h2>
+      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
+        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Progress</div><p style="font-size:25px; line-height:1.4; margin:0;">What shipped, what it cost, what it unblocked — a record per effort and a weekly snapshot.</p></div>
+          <div style="padding:26px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Success</div><p style="font-size:25px; line-height:1.4; margin:0;">A claim with retrievable evidence — tests, metrics, adoption — published only after the operator reviews it.</p></div>
+          <div style="padding:26px 0;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Operations</div><p style="font-size:25px; line-height:1.4; margin:0;">Deprecation, fix and end-of-life notices with a migration path and a deadline, permanent and indexed.</p></div>
+        </div>
+        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:23px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
+          <div style="color:rgba(243,242,242,.5);"># a signed landing, by the operator</div>
+          <div>pixi run -e pyforge-herald herald-ship-local</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># review and publish the claim</div>
+          <div>herald success publish &lt;claim_id&gt;</div>
+          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># the weekly pass</div>
+          <div>herald scheduler run</div>
+        </div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>13 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="Act V — Who it serves" data-speaker-notes="Act V: who Herald serves and where it runs — offline by construction, on the Foundry Platform." style="background:#201e1d">
+    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
+      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo',sans-serif; font-weight:800; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">V</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act V · value, by reader</div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">Who it serves</h2>
+        <p style="font-size:32px; line-height:1.4; font-weight:400; margin:36px 0 0; max-width:1300px;">Everyone who was not in the room — <b>told the truth, with the proof attached.</b></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>14 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="What each reader gets" data-speaker-notes="The operator gets one command to refresh, one check to trust, and keeps the publish. The engineering lead gets decks that match the code. The reviewer gets a refresh as one readable change. The newcomer gets one deck per station in the same six acts. And it all runs offline: bundled fonts, a pinned browser, self-contained twins." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Value</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">What each reader gets</h2>
+      <div style="display:grid; grid-template-columns:repeat(2,1fr); gap:24px; flex:1; align-content:start;">
+        <div style="border:3px solid #ec3013; background:#fbe4de; padding:30px;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">The operator</div><div style="font-size:32px; font-weight:800; margin:8px 0;">One run, one check, the publish kept</div><p style="font-size:22px; line-height:1.4; margin:0;">One command re-derives every deck; one check names any drift by surface and line.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">The engineering lead</div><div style="font-size:32px; font-weight:800; margin:8px 0;">Decks that match the code</div><p style="font-size:22px; line-height:1.4; margin:0;">Every command a deck teaches is one its station's contract lists; every count names its row.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">The reviewer</div><div style="font-size:32px; font-weight:800; margin:8px 0;">A refresh is one readable change</div><p style="font-size:22px; line-height:1.4; margin:0;">Stamps name each derived file's inputs, so the diff shows only what moved.</p></div>
+        <div style="border:2px solid #201e1d; padding:30px;"><div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:15px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">Anywhere</div><div style="font-size:32px; font-weight:800; margin:8px 0;">Offline by construction</div><p style="font-size:22px; line-height:1.4; margin:0;">Bundled fonts, a browser pinned by the lock, HTML twins that name no other origin.</p></div>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>15 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="Act VI — The road ahead" data-speaker-notes="Act VI: what comes next — now, next and later, and the creed." style="background:#201e1d">
+    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
+      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo',sans-serif; font-weight:800; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">VI</div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act VI · what comes next</div>
+      <div style="position:relative;">
+        <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The road ahead</h2>
+        <p style="font-size:32px; line-height:1.4; font-weight:400; margin:36px 0 0; max-width:1300px;">Now, next and later — <b>as the Spec and the ledger have it.</b></p>
+      </div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>16 / 18</span></div>
+    </div>
+  </section>
+
+  <section data-label="Now, next, later" data-speaker-notes="Now: the refresh run and the check bring every station deck and herald's docs pages to the present. Next: the operator publishes each deck and poster as Claude Artifacts and records each publish, and a weekly routine runs the check. Later: the foundry root rebuilds herald from its Spec and regenerates the decks from these tracked sources; this repository stays the control plane." style="background:#f3f2f2">
+    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">The road</div>
+      <h2 style="font-family:'Archivo',sans-serif; font-weight:800; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">Now, next, later</h2>
       <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:3px solid #201e1d; flex:1;">
-        <div style="padding:40px 32px 0 0; border-right:2px solid #d3d0cf;">
-          <div style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:56px; margin-bottom:16px;">Pull</div>
-          <p style="font-size:26px; line-height:1.45; font-weight:500; margin:0;">Aggressively gather from the whole crew — Atlas graphs, Warden audits, Mason builds, Marshal run state.</p>
+        <div style="padding:40px 36px 0 0; border-right:2px solid #d3d0cf;">
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">Now</div>
+          <div style="font-size:38px; font-weight:800; margin:12px 0 16px; line-height:1.05;">The refresh run and the check</div>
+          <p style="font-size:24px; line-height:1.45; margin:0;">Every station deck and herald's docs pages brought to the present in one run, and held there by the check.</p>
         </div>
-        <div style="padding:40px 32px 0 32px; border-right:2px solid #d3d0cf;">
-          <div style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:56px; margin-bottom:16px;">Stitch</div>
-          <p style="font-size:26px; line-height:1.45; font-weight:500; margin:0;">Fragmented changelogs, audit metrics and build statuses become one cohesive narrative tapestry.</p>
+        <div style="padding:40px 36px 0 36px; border-right:2px solid #d3d0cf;">
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">Next</div>
+          <div style="font-size:38px; font-weight:800; margin:12px 0 16px; line-height:1.05;">Published, and checked weekly</div>
+          <p style="font-size:24px; line-height:1.45; margin:0;">The operator publishes each deck and poster as a Claude Artifact and records it; a weekly routine runs the check.</p>
         </div>
-        <div style="padding:40px 0 0 32px;">
-          <div style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:56px; margin-bottom:16px;">Tell</div>
-          <p style="font-size:26px; line-height:1.45; font-weight:500; margin:0;">A story humans actually follow — the dream, the work, the proof — in the audience's own channel.</p>
+        <div style="padding:40px 0 0 36px;">
+          <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:18px; letter-spacing:0.1em; text-transform:uppercase; color:#c22a10; font-weight:600;">Later</div>
+          <div style="font-size:38px; font-weight:800; margin:12px 0 16px; line-height:1.05;">The foundry regenerates</div>
+          <p style="font-size:24px; line-height:1.45; margin:0;">The foundry root rebuilds herald from its Spec and regenerates the decks from these tracked sources.</p>
         </div>
       </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>04 / 10</span></div>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>17 / 18</span></div>
     </div>
   </section>
 
-  <section data-label="Act II — The organs" data-speaker-notes="Act II: the working machinery. Herald is not all aspiration — its first organ, the Design↔Code bridge, is already realized and documented." style="background:#201e1d">
-    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
-      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">II</div>
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act II</div>
-      <div style="position:relative;">
-        <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The organs</h2>
-        <p style="font-size:32px; line-height:1.4; font-weight:500; margin:36px 0 0; max-width:1300px;">Not all aspiration — Herald's first organ is <b>already beating.</b></p>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>05 / 10</span></div>
-    </div>
-  </section>
-
-  <section data-label="The Design–Code bridge — realized" data-speaker-notes="The first organ, realized 2026-07-23: Claude Design and Claude Code as one continuous surface. Seed a Design project from the repo, design visually, pull the prototype back — extract, build, export. Zero downloads; etags catch conflicts. Piloted with the Marshal deck." style="background:#f3f2f2">
-    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">First organ · realized 2026-07-23</div>
-      <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:76px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The Design↔Code bridge</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
-        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
-          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">01 · Seed</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">A Design project per deck, bound to the Modernist system, pre-seeded with a contract-compliant starter prototype — proven by extract + build before it crosses.</p></div>
-          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">02 · Design</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">The human iterates visually at claude.ai/design — no repo mechanics, no file juggling.</p></div>
-          <div style="padding:28px 0;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">03 · Pull</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">"pull marshal" — the prototype lands in the repo, extracts, builds, and ships its export set. <b>Zero downloads, ever;</b> etags catch mid-edit conflicts.</p></div>
-        </div>
-        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
-          <div style="color:rgba(243,242,242,.5);"># the loop the pilot proved</div>
-          <div>seed  → Design project + starter deck</div>
-          <div>design → human refines visually</div>
-          <div>pull  → etag-checked read → repo</div>
-          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># then, automatically</div>
-          <div>extract → build → deck-export → commit</div>
-          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># Dream: docs/dreams/design-code-bridge.md</div>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>06 / 10</span></div>
-    </div>
-  </section>
-
-  <section data-label="Act III — The reach" data-speaker-notes="Act III: Herald's reach — one method carried to every surface, every agent, every audience." style="background:#201e1d">
-    <div style="position:relative; width:100%; height:100%; box-sizing:border-box; padding:96px; overflow:hidden; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
-      <div style="position:absolute; right:60px; top:-160px; font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:760px; line-height:1; color:rgba(243,242,242,0.10); pointer-events:none;">III</div>
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:22px; letter-spacing:0.16em; text-transform:uppercase; font-weight:600; position:relative;">Act III</div>
-      <div style="position:relative;">
-        <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:110px; line-height:0.95; letter-spacing:-0.02em; margin:0;">The reach</h2>
-        <p style="font-size:32px; line-height:1.4; font-weight:500; margin:36px 0 0; max-width:1300px;">One method — carried to <b>every repo, every agent, every audience.</b></p>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid rgba(243,242,242,.35); padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>07 / 10</span></div>
-    </div>
-  </section>
-
-  <section data-label="BMAD everywhere" data-speaker-notes="Herald ships the CLI that wires BMAD into monorepos and runs multiple projects simultaneously — registration, switching, per-project isolation. And it keeps the method tool-agnostic: Devin, GitHub Copilot and its agents, Claude, Cursor — never vendor-locked." style="background:#f3f2f2">
-    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Integration</div>
-      <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 48px;">BMAD everywhere</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:0; border-top:3px solid #201e1d; flex:1;">
-        <div style="padding:40px 40px 0 0; border-right:2px solid #d3d0cf;">
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">Monorepos · many Dreams in flight</div>
-          <p style="font-size:29px; line-height:1.45; font-weight:500; margin:0;">The CLI that wires BMAD into a repo and runs <b>multiple projects simultaneously</b> — project registration, switching, and per-project config &amp; artifact isolation.</p>
-        </div>
-        <div style="padding:40px 0 0 40px;">
-          <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; letter-spacing:0.08em; text-transform:uppercase; color:rgba(32,30,29,.55); margin-bottom:18px;">Cross-agent portability · never locked</div>
-          <p style="font-size:29px; line-height:1.45; font-weight:500; margin:0;">The method runs on whichever agent the team uses — <b>Devin, GitHub Copilot</b> (and its agents), <b>Claude, Cursor</b> — the spec kernel stays neutral; only decomposition and execution are per-framework.</p>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>08 / 10</span></div>
-    </div>
-  </section>
-
-  <section data-label="The megaphone" data-speaker-notes="Step 6: after the crew ships, Herald harvests the telemetry — Atlas and Warden outputs become infographics, commit deltas become weekly briefs, and the notables broadcast to every channel: Slack, email, wikis." style="background:#f3f2f2">
-    <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; font-family:'Archivo',sans-serif; color:#201e1d;">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:18px; letter-spacing:0.16em; text-transform:uppercase; color:#c22a10; font-weight:600; margin-bottom:34px;">Step 6 · proclaim</div>
-      <h2 style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:900; font-size:84px; line-height:0.98; letter-spacing:-0.02em; margin:0 0 44px;">The megaphone</h2>
-      <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px; flex:1;">
-        <div style="display:flex; flex-direction:column; border-top:3px solid #201e1d;">
-          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Telemetry infographics</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">Atlas dependency graphs and Warden audit metrics become clean, math-calculated vector graphics and timelines.</p></div>
-          <div style="padding:28px 0; border-bottom:2px solid #d3d0cf;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Update compilation</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">Commit deltas, pipeline milestones and metadata aggregated into crisp weekly updates and executive highlights.</p></div>
-          <div style="padding:28px 0;"><div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; color:#c22a10; font-weight:600; margin-bottom:8px;">Omnichannel broadcast</div><p style="font-size:25px; line-height:1.4; font-weight:500; margin:0;">Summaries delivered automatically where each audience lives — email briefs, Slack channels, internal wikis.</p></div>
-        </div>
-        <div style="background:#201e1d; color:#f3f2f2; padding:44px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:24px; line-height:1.75; align-self:stretch; display:flex; flex-direction:column; justify-content:center;">
-          <div style="color:rgba(243,242,242,.5);"># capture a dream → strategic vision deck</div>
-          <div>herald deck generate --prompt "…"</div>
-          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># compile the week: notables + infographics</div>
-          <div>herald updates compile --duration weekly</div>
-          <div style="margin-top:22px; color:rgba(243,242,242,.5);"># broadcast to the channels that matter</div>
-          <div>herald broadcast slack,email</div>
-        </div>
-      </div>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #d3d0cf; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · the Proclaimer</span><span>09 / 10</span></div>
-    </div>
-  </section>
-
-  <section data-label="Make the factory seen" data-speaker-notes="Close: invisible engineering is failed engineering. Herald exists so the dream is illustrated before the work, and the work is proclaimed after the ship." style="background:#ec3013">
+  <section data-label="Make the factory seen" data-speaker-notes="Close: invisible engineering is failed engineering. Herald exists so the Dream is argued before the work, the work is proclaimed after the ship, and every page about it is true on the day it was refreshed." style="background:#ec3013">
     <div style="width:100%; height:100%; box-sizing:border-box; padding:96px; display:flex; flex-direction:column; justify-content:space-between; font-family:'Archivo',sans-serif; color:#f3f2f2;">
-      <div style="font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; opacity:0.9;">Capture the dream · illustrate the telemetry · proclaim the release</div>
-      <p style="font-family:'Archivo Expanded','Archivo',sans-serif; font-weight:800; font-size:72px; line-height:1.08; letter-spacing:-0.02em; margin:0; max-width:1560px;">Invisible engineering is failed engineering. Herald makes the factory <span style="opacity:0.72;">seen — the dream illustrated, the release proclaimed.</span></p>
-      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #f3f2f2; padding-top:22px; font-family:ui-monospace,'SF Mono',Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · module pyforge.herald · dist pyforge-herald</span><span>docs/dreams/design-code-bridge.md</span></div>
+      <div style="font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:20px; letter-spacing:0.1em; text-transform:uppercase; font-weight:600; opacity:0.9;">Capture the dream · illustrate the telemetry · proclaim the release</div>
+      <p style="font-family:'Archivo',sans-serif; font-weight:800; font-size:72px; line-height:1.08; letter-spacing:-0.02em; margin:0; max-width:1560px;">Invisible engineering is failed engineering. Herald makes the factory <span style="opacity:0.72;">seen — and every claim about it true today.</span></p>
+      <div style="display:flex; justify-content:space-between; align-items:baseline; border-top:2px solid #f3f2f2; padding-top:22px; font-family:'IBM Plex Mono',ui-monospace,Menlo,monospace; font-size:16px; font-weight:600;"><span>Herald · module pyforge.herald · package pyforge-herald</span><span>docs/dreams/pyforge-herald.md</span></div>
     </div>
   </section>
 
-</x-import>
-</x-dc>
 </body>
 </html>

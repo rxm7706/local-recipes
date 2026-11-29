@@ -18,7 +18,7 @@ import yaml
 from pyforge.testing_kit import make_flag_provider_fixture
 from pyforge.testing_kit.flags import flag_states
 
-from pyforge.steward.estate import ESTATE_FLAG_KEY, EXIT_ESTATE_REFUSAL
+from pyforge.steward.estate import ESTATE_FLAG_KEY, EXIT_ESTATE_REFUSAL, _journal_portable
 from pyforge.steward.estate_reconcile import (
     ENV_MATRIX_DREAM,
     EXIT_RECONCILE_CHECKS,
@@ -368,14 +368,25 @@ def test_ac6_reconcile_journals_bmad_suite_report(tmp_path: Path) -> None:
             if "bmad_suite_metapackage.py" in " ".join(argv):
                 assert "--journal" in argv
                 assert "--json" in argv
+                self.calls.append(list(argv))
                 return FakeProc(argv, 0, json.dumps(report), "")
             return super().__call__(argv, cwd)
 
-    result = run_reconcile(_deps(root, BmadRunner()))
+    runner = BmadRunner()
+    result = run_reconcile(_deps(root, runner))
     assert result.ok
     saved = json.loads(jpath.read_text())
     assert saved["reconcile"]["bmad_suite"]["version"] == "2026.10.14"
     assert "bmad-method 6.12.0 -> 6.12.2 [batch-move]" in result.summary
+    # Story 152.3: the generator gets the absolute journal path; the tracked journal records it relative to the root
+    # and the interpreter from `.pixi` on (or its basename), never a path on the machine that ran it.
+    bmad_call = next(argv for argv in runner.calls if "bmad_suite_metapackage.py" in " ".join(argv))
+    assert bmad_call[bmad_call.index("--journal") + 1] == str(jpath)
+    assert str(tmp_path) not in jpath.read_text(encoding="utf-8")
+    bmad_row = next(g for g in saved["reconcile"]["generators"] if g["label"] == "generate-bmad-suite")
+    assert bmad_row["argv"][bmad_row["argv"].index("--journal") + 1] == ".steward/estate-refresh/2026-10-13.json"
+    words = [w for g in saved["reconcile"]["generators"] for w in g["argv"]]
+    assert not [w for w in words if Path(w).is_absolute()]
 
 
 def test_ac7_broken_generator_fails_reconcile(tmp_path: Path) -> None:
@@ -602,7 +613,8 @@ def test_108_1_ac4_a_failed_generator_reds_the_run_after_everything_else(tmp_pat
         *(name for name, _argv in WARN_CHECKS),
     ]
     saved = json.loads(_journal_path(root).read_text(encoding="utf-8"))
-    assert saved["reconcile"]["generators"] == block["generators"]
+    # Story 152.3: the journal records each generator's argv with no machine path; nothing else differs.
+    assert saved["reconcile"]["generators"] == _journal_portable(block, root)["generators"]
 
 
 def test_108_1_ac4_two_failed_generators_and_a_failed_check_are_all_named(tmp_path: Path) -> None:

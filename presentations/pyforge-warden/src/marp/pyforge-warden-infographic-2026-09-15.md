@@ -24,351 +24,271 @@ style: |
 
 <!-- _class: lead -->
 
-BMAD-METHOD Tech Spec · Full agentic AI-SDLC · Status: in progress, planning complete
+PYFORGE GUILD · THE GUARDIAN · `spec-pyforge-warden` · Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-28</span>
 
 # Warden
 
-`pyforge-warden`
+`pyforge-warden` · `pyforge.warden` · console script `warden`
 
-One CLI that guards both Python ecosystems — the **PyPI** world of applications and libraries, and the **conda / conda-forge** world of scientific computing, analytics and ML/AI data platforms. Warden runs pluggable engines across **six axes of dependency trust** — **four shipping in v1 with their gates** (hygiene, security, license, currency), provenance + maintenance on the vision roadmap — and returns **one consolidated report**.
-
-SCA · not SAST · CI/CD quality gate · family naming `<language>-<hygiene-engine>-<vuln-engine>`
-
----
-
-## At a glance
-
-| Owner | Language | CLI | Scope | Ecosystem |
-| --- | --- | --- | --- | --- |
-| rxm7706 | Python 3.12+ | argparse · stdlib-lean | 6 epics · 31 stories | PyPI + conda-forge |
-
-### Why Warden — one gate, both ecosystems, six axes of dependency trust
-
-**01** Hygiene · **02** Security · **03** License · **04** Currency · **05** Provenance · **06** Maintenance
+One CLI that guards both Python ecosystems — the **PyPI** world of applications and libraries, and the **conda / conda-forge** world of scientific computing, analytics and ML/AI data platforms. Warden runs pluggable engines across **six axes** of dependency trust — **hygiene**, **security**, **license** and **currency** live and gating today; **provenance** and **maintenance** named as the destination — and returns one schema-validated report behind one exit code. The soul of it is a promise stated in the negative: **Warden refuses to fake a pass.**
 
 ---
 
 <!-- _class: part -->
 
-## PART I — The tool
+## ACT I — Two engines, no gate
 
-Shipping in v1
+The problem and the model
 
 ---
 
 ## 01 · The problem
 
-Dependency hygiene and security compliance across enterprise infrastructure require **disjointed tools**. Teams run **deptry** and **osv-scanner** as separate pipelines — friction that grows in Conda- and Pixi-heavy environments where **neither engine natively understands those manifests**.
-
-- **2** disconnected pipelines developers maintain by hand
-- **0** native conda/pixi support in either engine (as of 2026-07)
+Dependency **hygiene** and dependency **security** are two disjointed tools and two disjointed pipelines — **deptry** and **osv-scanner** — stitched in CI by brittle glue that decides whether to fail the build. And conda / pixi projects are second-class in both: neither engine parses `environment.yml`, `meta.yaml`, `recipe.yaml` or `pixi.toml`, so a feedstock maintainer's only option is to hand-translate a recipe into a fictional `requirements.txt` — lossy, stale the instant the recipe changes, quietly wrong. **Every incumbent scanner requires an *installed* environment; nobody else serves pre-build source-manifest scanning, and nobody else brings dependency hygiene to conda at all.**
 
 ---
 
 ## 02 · Two ecosystems, one gate
 
-Python isn't one ecosystem. Warden is built for both — and treats the scanning engines as **pluggable**, not fixed.
-
-**Ecosystem 1 · PyPI — Application Python** — open upload, any license. Manifests (`pyproject.toml`, `requirements.txt`, lockfiles) read **natively** by the engines.
-
-**Ecosystem 2 · conda-forge — Scientific & Data Python** — curated FOSS-only. Manifests (`environment.yml`, `meta.yaml`, `recipe.yaml`, `pixi.toml`) — which **no engine parses**; Warden's manifest engine bridges them.
+Python isn't one ecosystem. Warden is built for both — and treats the scanning engines as **pluggable**, not fixed: an axis registers behind the existing engine seam with an axis string; there is no separate axis protocol.
 
 ---
 
-## 02 · The six axes
+## 03 · The manifests Warden discovers, plus lockfiles — resolved natively, never rendered
 
-| Axis | Engine | Question | Maturity |
-| --- | --- | --- | --- |
-| 1 · Hygiene | `deptry` | Is it actually used? | **v1 gate** |
-| 2 · Security | `osv-scanner` + CISA KEV | Any known / exploited CVE? | **v1 gate** |
-| 3 · License | `license-expression` | Legally allowed? | **v1 gate** (flag-activated) |
-| 4 · Currency | LTS · `endoflife.date` · N/N-1 | Supported / patchable? | **v1 gate** (flag-activated) |
-| 5 · Provenance | `Sigstore / SLSA` | Authentic & untampered? | vision |
-| 6 · Maintenance | `OpenSSF Scorecard` | Alive, funded, resilient? | vision |
-
-Engines are pluggable. **v1 runs all four axes with their gates** — hygiene + security gate by default (incl. the CISA-KEV **and EPSS** tiers); license + currency gates are **flag-activated** (unconfigured, their verdicts surface as visible `warn` — never a silent pass); provenance + maintenance are **vision**.
+The manifest engine is the wedge: neither scanning engine parses conda/pixi manifests. No untrusted input is ever executed — the extraction zone imports no execution primitive and renders no template; `yaml.safe_load` only, enforced by an AST-denylist meta-test. Rendering untrusted Jinja is forbidden, which rules out every authoritative renderer on the runtime path — they *evaluate*.
 
 ---
 
-## 03 · Six manifest formats — resolved natively
+## 04 · The spine — one `Component`, one `ResolvedInventory`
 
-The manifest engine is the wedge: neither scanning engine parses conda/pixi manifests. No untrusted input is ever executed — `yaml.safe_load` only.
-
-| Manifest | Notes | Parser |
-| --- | --- | --- |
-| `pyproject.toml` | PEP 621 · Poetry · PDM | tomllib |
-| `pixi.toml` | deps · pypi-deps · features | tomllib |
-| `requirements.txt` | one requirement per line | re / line-parse |
-| `environment.yml` | dependencies: + nested pip: | safe_load |
-| `meta.yaml` v0 | Jinja + `# [selector]` lines | neutralize → safe_load |
-| `recipe.yaml` v1 | requirements: run: block | safe_load |
+Discovery, routing and extraction **produce** the inventory; axis producers **annotate** it; report, SBOM and verdict **read** it. No stage reaches around it or redefines a parallel shape. Identity is `(ecosystem, name, concrete_version)`; the purl is derived and its non-identity qualifiers stripped before any comparison.
 
 ---
 
-## 04 · One invocation, one pipeline
+## 05 · The contract at a glance — every capability shipped
 
-1. **Discovery** — union coverage; every manifest found is scanned and reported per-manifest. No single winner.
-2. **Extraction** — flatten & de-dup dependency names; filter base packages. No execution of untrusted input.
-3. **Scan (parallel)** — A · Hygiene (deptry) · B · Security (osv-scanner).
-4. **Aggregation** — both branches merge into one `ComplianceReport` + human summary.
-5. **Teardown** — ephemeral files removed via `try/finally` — never mutate host or source.
+Every capability carries a success criterion written to fail when the capability is absent. The Spec reads <span data-fact="spec_status">ready</span> with <span data-fact="caps_shipped">29</span> capabilities shipped; the Dream reads <span data-fact="dream_status">specified</span>; the ledger reads <span data-fact="stories_done_total">97/97</span> stories across <span data-fact="epics_done_total">34/34</span> epics. The kernel contract first, then the capabilities that carry it into the estate.
 
----
-
-## 05 · What comes out
-
-- **ComplianceReport JSON** — the canonical artifact, schema-validated against a committed `report-schema.json` (JSON Schema 2020-12).
-- **Human summary** — a scannable stdout rollup for CI logs; the same data, never the source of truth.
-- **CycloneDX SBOM** — valid BOM with correct purls (`pkg:pypi` / `pkg:conda`) + honest per-manifest coverage.
-- **Actionable findings only** — package + location for hygiene; advisory ID + affected/fixed version for security. No theoretical noise.
-
----
-
-## 06 · The severity-tiered gate
-
-**Verdict lattice — highest wins:** `error` (exit 2) › `policy-violation` (exit 1, blocks) › `indeterminate` (exit 1, unproven) › `warn` › `bypassed` › `clean` › `not-applicable` (all exit 0). Frozen exit enum: `0` `1` `2` `130`.
-
-- **Default policy** — v1 blocks on CVSS-critical CVEs **and the CISA-KEV tier** (any KEV-listed advisory on a pinned version blocks regardless of CVSS); high/med/low warn (DEP001 missing-dependency blocks on a confident mapping); license + currency gate **when configured** (`--allow/--deny-licenses` · `--max-lag`/`--require-lts`/`--fail-on-eol`), else surface as `warn`. Configurable via `--fail-on`, `max_critical`, `--fail-on-kev`, `--min-epss` — **all v1**.
-- **Waivers as code** — `--bypass --reason` emits an expiring stanza (default 14 days) the team commits. The tool reads it, never writes the repo.
-- **Typed errors** — 9 `error_kind`s: `unparsable-manifest` · `engine-unavailable` · `engine-output-unrecognized`/`-unparseable` · `engine-execution-failed` · `engine-timeout` · `config-parse`/`config-validation` · `internal-error`.
-
----
-
-<!-- _class: part -->
-
-## PART II — In practice
-
-Running it today
-
----
-
-## 07 · Who runs it, at what scale
-
-- **Platform Engineers** — CI/CD pipelines
-- **DevSecOps Engineers** — compliance & SBOM data
-- **Python developers** — pip- + conda-sourced, any shape
-
-**20k+** repo fleet, concurrent (NFR1 scalability)
-
----
-
-## ◎ Three rings — scan the whole supply chain
-
-Warden runs at three depths. The further out it scans, the more it **prevents** rather than reports.
-
-- **Public upstream** *(vision)* — scan PyPI & conda-forge themselves: malicious packages, typosquats, name-squatting, stale/abandoned feedstocks. → *blocklists*
-- **Registry perimeter** *(v1.x)* — turn that intel into block / allow lists on Artifactory / JFrog; quarantine bad packages so they never cross the firewall. A census of everything that enters. → *clean pulls*
-- **Consumption edge** *(today)* — scan repos, desktops & CI: the four v1 axes on what apps actually pull. Precise per-project, but only sees what you scan.
-
-Scan the **edge** and you report what you found; scan the **supply** and you prevent what enters.
-
----
-
-## 08 · Local & workstation mode
-
-CI is the primary consumer — but the supported **first contact is a developer at a terminal**. Same CLI, same exit codes.
-
-- **First contact** — `--warn-only` at a terminal; trial the gate and clear a finding before wiring CI.
-- **Waiver authoring** — local-only by design; `--bypass` emits a stanza for the human to commit. The tool never writes the repo, so CI can't.
-- **Environment debugging** — chase an `engine-unavailable` exit 2 outside the runner image; a `doctor` self-check verifies the engines are present.
-
-Local mode never softens the gate — same verdict lattice, same exit codes, TTY-colour auto-detect, zero prompts.
-
----
-
-## 09 · Three ways a repo flows through the scanner
-
-**Path A · PyPI project (native)** — DETECT `pyproject.toml`/`requirements.txt`/`*.lock` → DELEGATE deptry reads source, osv-scanner reads native lockfile → UNIFY one ComplianceReport → OUTCOME `clean` / `warn` / `policy-violation`.
-
-**Path B · Conda / Pixi project (the E1 wedge)** — DETECT `environment.yml`/`meta.yaml`/`recipe.yaml`/`pixi.toml` → BRIDGE manifest engine synthesizes a version-pinned `requirements.txt` from `pixi.lock` / `conda-lock` → UNIFY deptry + osv-scanner run over it → OUTCOME a coverage-qualified `indeterminate` (name-only fallback never a silent pass).
-
-**Path C · Non-Python repo (out of scope)** — DETECT no supported manifest → SKIP both engines → REPORT honestly → OUTCOME `not-applicable`, `exit 0`.
-
----
-
-## 10 · Which tool, when
-
-Warden is the fleet edge — one of several scanning surfaces. It complements, not replaces, the atlas and container tooling.
-
-| What you have | Reach for |
+| Holds | What it means |
 | --- | --- |
-| Any repo, no atlas — a CI or terminal gate on pinned deps (hygiene + CVEs) | **Warden** (this tool) |
-| The atlas host — gap / version-lag buckets, freshness-percentile policy, worklists | `inventory-match --policy` |
-| Exotic — containers, K8s, live envs, third-party SBOMs, non-Python | `scan-project` |
-| The migrated Kedro pipeline (future) | the FR-18 unified gate |
+| **The kernel** (CAP-1 … CAP-12) | one command and one exit, source manifests pre-build, assessed versus present, the per-axis verdict, tunable policy, waivers and baselines, report and SBOM as data, typed failure routing, the on-ramp, determinism, air-gap, the fix-PR actuator |
+| **The estate half** (CAP-13 … CAP-29) | the eligibility union, the web face, the promotion gate, the TEA advisory, the fix that finishes, opengrep SAST, the fleet, the hook book, the public contract |
+
 
 ---
 
 <!-- _class: part -->
 
-## PART III — Where it's going
+## ACT II — The cast
 
-Roadmap · not yet shipped. Everything from here down is roadmap and vision — v1 is the gate described in Parts I–II.
-
----
-
-## 11 · Beyond v1 — now, next & later
-
-**SHIPPED IN v1 (re-baselined 2026-07-16)**
-- **License gate** (Axis 3) — SPDX via `license-expression`; `--allow-licenses`/`--deny-licenses` activate it — denied → policy-violation, unknown → indeterminate (unconfigured → visible `warn`).
-- **Currency gate** (Axis 4) — LTS · N / N-1 · endoflife; `--max-lag`/`--require-lts`/`--fail-on-eol` activate it (freshness-preconditioned).
-- **EPSS prioritization** — `--min-epss` joins the KEV gate on the security axis.
-- **Baseline & grandfathering** — accept existing debt, gate only **new** findings; **automated fix PRs** — opt-in `--open-fix-prs` opens remediation PRs via the forge API.
-
-**NOW · v1.x**
-- **Public PyPI + conda-forge publish** · **channel/index-provenance axis** · **SARIF output** · **vendor-support backlog**.
+The stations outside · the engines on the floor · the persona
 
 ---
 
-## 11 · Beyond v1 (cont.)
+## 06 · The Guild — <span data-fact="guild_stations">8</span> stations, one guardian
 
-**NEXT · v1.x (later) — the governance layer**
-- **Registry perimeter** — block / allow lists on Artifactory / JFrog; the strongest enforcement point (quarantine before the firewall).
-- **Pluggable scanners** — multiple security backends behind one report; engine-swappability.
-- **Allowlist enforcement** — check every dep against an approved-library registry; client provisioner.
-- **Vendor-support backlog** — auto-generate tracked work items (fix CVE, upgrade to 3.14 LTS, drop EOL deps).
+The station is the post, not the person: each is a lifecycle stage plus its independent verdict, under the doctrine's sharpest line — **the hand that builds is never the gate that judges.** Warden holds the one PR-gate verdict for the whole estate; every other station reads it and none re-derives it. Chips show each station's tracked sprint ledger, stories done over stories total.
 
-**LATER · Vision**
-- **Provenance** (Axis 5) — Sigstore / SLSA signing & attestation: is the artifact authentic and untampered?
-- **Maintenance & health** (Axis 6) — cadence, bus-factor, abandonment risk (OpenSSF Scorecard); feeds the OSS give-back loop.
-- **Malicious-package detection** — install-script / behavior signals, typosquat & name-squat catches (distinct from Axis 5 attestation).
-- **Reachability analysis** — flag a CVE only when vulnerable code is actually called. **Alternate-library suggestions**; **sibling ecosystems** (`js-depcheck-osv`, `go-<tool>-osv` share osv-scanner + the report schema).
+---
+
+## 07 · The engines on the floor — consumed, not authored
+
+Where Marshal has its sub-agents on the floor, Warden has its engines and feeds: each a conda run-dependency of the package's own `pixi.toml`, provisioned from conda-forge, pinned to a **tested version range** rather than an exact pin, failing loud when out of range. That range is the guard against silent upstream output-schema drift — and it is also the distribution gate. Every one is a named subprocess through a single normalization helper: machine output forced to a system-temp file, `NO_COLOR=1`, `stdin=DEVNULL`, explicit UTF-8 decode, undecodable output mapped to a typed error.
+
+---
+
+## 08 · Persona, grammar and the skills wielded
+
+Skills are wielded, never worn: the Smith authors and upgrades them, and the harness that governs the agent is deliberately not a skill. Warden's identity is a persona plus one content skill plus the advisory lenses it reaches for beside the gate — never as a second gate.
 
 ---
 
 <!-- _class: part -->
 
-## PART IV — At enterprise scale
+## ACT III — Running the line
 
-Vision · fleet & ecosystem
-
----
-
-## 12 · The control plane
-
-Governing a Python OSS footprint across thousands of repos needs more than a per-repo gate. Warden's report contract is the feed for a fleet-wide control plane.
-
-- **Fleet intelligence** — central estate dashboard · cross-repo dependency graph · risk-trend tracking · KEV/EPSS enrichment · peer benchmarking · historical SBOM diff · fix-at-source ledger · license-mix dashboard · sponsorship candidates.
-- **Policy & governance** — policy-as-code · golden-path catalog · waiver governance · typosquat detection · GRC sync · EOL calendar · establish an OSPO · license allow/deny families · outbound-OSS policy.
-- **Supply-chain integrity** — SBOM registry + VEX · provenance & signing · private-index enforcement · registry/Artifactory gate · upstream intel → blocklists · maintainer-risk signals · auditor evidence packs · data residency · repackaging patch provenance · source-fix registry · patch attribution & upstreaming.
+One invocation · the paths · the lattice · the gradient · the relay
 
 ---
 
-## 12 · The control plane (cont.)
+## 09 · One invocation, one pipeline
 
-- **Scale & operations** — incremental PR-diff scans · fleet-wide auto-remediation · SIEM/ticketing (Jira, ServiceNow, Splunk, Slack) · SSO/RBAC + evidence (SOC 2 / ISO, air-gapped DB) · API + webhooks + Terraform · notification routing · PyPI ↔ conda-forge tracking · auto NOTICE/attribution in CI · contribute-back PR automation.
-- **Program management** — remediation SLAs & MTTR · ownership & chargeback · campaign mode · auto-enrollment · conda-forge onboarding · Python 3.14 support · stewardship ownership · sponsorship & funding budget · contribution OKRs & burn-down.
-
----
-
-## 13 · Open-source policy, governance & sustainability
-
-Consuming OSS at scale is a stewardship responsibility, not just a risk to gate. Warden feeds the OSPO's practice.
-
-- **Policy (OSPO)** — usage & contribution policy · license allow/deny families · new-dependency intake review.
-- **Governance (compliance)** — license-obligation tracking · stewardship ownership · export-control & provenance.
-- **Sustainability (give back)** — upstream funding (Tidelift, Sponsors, Open Collective) · maintainer & community health · contribute-back tracking.
+**Stream discipline, and what is deliberately unstable.** The report goes to stdout; all diagnostics, progress and warnings to stderr; in machine mode stdout is a single valid document or empty, never partial. Human text output and stderr are **explicitly unstable** and may change any release — declaring non-contract is itself a stability statement. *Output* evolves by adding fields and bumping a version; *input* (config keys, the waiver and baseline schemas) evolves by accepting the old form forever, then deprecate → warn → remove, because those keys live across a fleet; an unknown or future waiver-file version is rejected with a typed error, never guessed. The exit enum is frozen.
 
 ---
 
-## 14 · What each leader gets
+## 10 · Three ways a repo flows through the scanner
 
-The same report feeds executive scorecards — each measured on a different outcome.
-
-- **CISO** — provable, board-ready risk reduction: fleet risk score & heatmap · MTTR & SLA compliance · audit evidence on demand · zero-day readiness.
-- **CDXO** — a gate developers don't route around: gate-friction metrics · shift-left ergonomics · auto-fix throughput · time-to-green.
-- **CIO** — one view of the OSS portfolio: inventory · modernization dashboard · cost & consolidation · policy conformance.
-- **CDAO** — governed, reproducible data stacks: data/ML dependency governance · model & pipeline SBOM lineage · diffable env reports · report as a data product.
+The same one invocation resolves differently by what it finds. Each discovered manifest travels one of these paths — reported per manifest under union coverage, with its resolution depth stated, never implied.
 
 ---
 
-## 14 · What each leader gets (cont.)
+## 11 · The verdict lattice and the exit projection — seven rungs, four codes
 
-- **DevSecOps Lead** — one gate to run across the fleet: runner provisioning (engines as declared deps) · fleet rollout config-as-code · gate tuning · engine upkeep.
-- **General Counsel** — license & IP exposure under control: license-obligation register · copyleft & unknown-license exposure · outbound-OSS clearance · audit-ready trail.
-- **CRO** — OSS risk in the enterprise register: aggregated risk posture · third-party & acquired-code risk · regulatory exposure mapping · risk-acceptance governance.
-- **OSPO Lead** — consume well, give back deliberately: stewardship ownership · upstream funding & contribute-back · source-fix ledger · community-health signals.
+Hygiene and security **gate by default**: DEP001 blocks on a high-confidence mapping; CVSS-critical **and** any CISA-KEV-listed advisory on a pinned version block regardless of CVSS. `--fail-on` lowers the severity bar; `--min-epss` adds an exploitability threshold. License and currency are **flag-activated** — unconfigured they feed a visible `warn`, never a silent clean. A minimum-coverage floor (`--fail-under-coverage`) exists but defaults off, so first contact is never gated on coverage.
 
----
+| Rung | Exit |
+| --- | --- |
+| `error` | 2 |
+| `policy-violation` · `indeterminate` | 1 |
+| `warn` | 0 — 1 under `--warn-as-error` |
+| `bypassed` · `clean` · `not-applicable` | 0 |
 
-## 15 · Integration surface — engines
-
-A producer-agnostic report contract (purl + CycloneDX) lets tools slot in as an **engine**, a **data / enrichment feed**, an **actuator**, or a downstream **consumer**.
-
-| Tool / source | Category | Slot | Status |
-| --- | --- | --- | --- |
-| `deptry` | Hygiene | Hygiene engine | **Current** |
-| `fawltydeps` · `pip-check-reqs` · `vulture` | Hygiene | Hygiene engine (`--engine`) | Candidate |
-| `uv` (Astral) | Resolver / lockfile | Manifest & lock source | Candidate |
-| `osv-scanner` | Vulnerability | Vuln engine | **Current** |
-| `osv-scalibr` · `vdb` · `Trivy` · `Grype` · `pip-audit` · `Capslock` | Vulnerability | Pluggable vuln engine | Candidate |
-| **`Basilisk` (prefix.dev)** | conda-forge advisory · OSV-compatible API | Conda-native vuln source (E2) | Candidate |
-| **`parselmouth` (prefix.dev)** | PyPI ↔ conda mapping | Conda purl bridge (unlocks OSV/vdb for E2) | Candidate |
-| `CycloneDX` | SBOM | SBOM emission | **Current** |
-| `cdxgen` · `Syft` | SBOM + reachability | SBOM engine · reachability · signing | Candidate |
-| `rattler-build` / `rattler` (prefix.dev) | conda build + metadata | Manifest / metadata source (E2) | Candidate |
 
 ---
 
-## 15 · Integration surface — data & feeds
+## 12 · The autonomy gradient — what the gate may decide, and where it stops
 
-| Tool / source | Category | Slot | Status |
-| --- | --- | --- | --- |
-| `OSV.dev` | Advisory DB | Vuln data source | **Current** |
-| `VulnerableCode` (AboutCode) | Open purl-native vuln DB | Vuln data source (offline) | Candidate |
-| `PyPA Advisory DB` | PyPI advisory | Enrichment feed (OSV-format) | Candidate |
-| `NVD / CVE (MITRE)` · GHSA · CWE | Advisory DB / taxonomy | Enrichment feed | Planned / Candidate |
-| `EUVD` (ENISA) | EU vulnerability DB | Enrichment feed | Planned |
-| `CISA KEV` | Exploit intel | **v1 gate tier** + enrichment | **v1** (`--fail-on-kev`, in the default) |
-| `FIRST EPSS` · `VulnCheck` | Exploit intel | Prioritization + gate | **v1** (`--min-epss`) / Planned |
-| `license-expression` · SPDX list | License (SPDX) | v1 license engine + data | **v1** (gate flag-activated) |
-| `conda about:` + `importlib.metadata` | License data | v1 license inputs (no scan) | **v1** |
-| `OSS Review Toolkit (ORT)` · `ClearlyDefined` · `ScanCode` | License + policy | Engine / feed / deep scan | Candidate / Planned |
-| `endoflife.date` · `Repology` | Currency / EOL | Currency feed | **v1** (tier 2 of the ladder) / Planned |
-| OpenSSF Scorecard · criticality_score · Libraries.io · Tidelift | Health / sustainability | Health & sponsorship feed | Candidate / Planned |
-| `Sigstore / SLSA` · `in-toto / GUAC` · PyPI Trusted Publishing (PEP 740) · `model-transparency` | Provenance | Signing · attestation · graph | Planned |
-| Google Assured OSS · Anaconda Defaults | Vetted base | Trusted base + provenance | Planned |
-| OpenSSF Package Analysis · GuardDog | Malware | Malicious-pkg feed / engine | Planned |
+Warden's autonomy is total inside its verdict and zero outside it. It extracts freely, assesses every registered axis, and decides one status and one exit that nobody else may recompute — and then it stops. Everything past the line belongs to a human commit, a forge API, or another station; the tool never writes the tree.
 
 ---
 
-## 15 · Integration surface — actuators, consumers & standards
+## 13 · Phase × persona × skills — where the guardian stands in the pipeline
 
-**Actuators & platforms:** Renovate (fix-PR actuator) · Allstar (org security-policy enforcement) · OWASP Dependency-Track (CycloneDX monitoring) · DefectDojo (vuln management) · `cf_atlas` (internal enrichment producer/consumer — shares CycloneDX + `cfe:*` purls).
-
-**Consumers (SCA / CNAPP):** Black Duck · Snyk · Nexus IQ · Mend · JFrog Xray · Wiz · Prisma Cloud · GitHub Advanced Security / Dependabot · Endor Labs · Semgrep Supply Chain.
-
-**Standards Warden speaks — the contracts that make it pluggable:**
-`purl` · `vers` · `OSV schema` · **CycloneDX** · `SPDX` · `OpenVEX / CSAF` · `SARIF` · `CVE 5.x` · `CVSS` · `EPSS` · `PEP 740` · `PEP 639` · `SLSA` · `in-toto`
-
-> **Ecosystem support** is tracked per source in the infographic matrix — each tagged **pip** · **conda** · **pixi** (conda-native: Basilisk, parselmouth, rattler-build, Anaconda Defaults).
+The Charter's master pipeline flow, read as a rota: which station holds each phase, what Warden does there, and which skill is wielded. Warden holds exactly one phase — the audit — and its verdict is read at the build, the promotion and the fleet.
 
 ---
 
-## → Start here — the on-ramp
+## 14 · The relay — the fourth baton, and the one verdict everyone reads
 
-Adoption starts at a terminal, not a pipeline. Three steps from first run to fleet gate.
+The crew hands configurations and assets to one another in sequence, supervised start to finish by Marshal and framed by Herald. Warden holds the baton once — the audit — and its verdict is the artifact the line sequences on before and after.
 
-1. **Try it locally** — run `warden scan . --warn-only` at your terminal; see findings and clear one, no CI wiring needed.
-2. **Make it pass, honestly** — lock (`pixi.lock`), file an expiring waiver, or fix the finding. Green is **earned**, never faked.
-3. **Gate in CI** — wire the same command; its exit code blocks risky merges. Same lattice, now running fleet-wide.
+---
+
+<!-- _class: part -->
+
+## ACT IV — The product
+
+The CLI · what comes out · the doctrine · the stack · which tool when · escalation
+
+---
+
+## 15 · The shipped CLI — <span data-fact="warden_verbs">1</span> verb, one contract, every knob a flag
+
+Console script <span data-fact="console_entry">warden</span>, package `pyforge-warden` <span data-fact="package_version">0.1.0</span>, run through the unified grammar `pyforge warden …`. `argparse`, not Click or Typer; `--version` is top-level only. One verb carries the whole Spec — `--self-check` is a flag on it, not a second subcommand — because a second verb would be a second contract to freeze. `--json` is another spelling of `--format json`.
+
+`warden scan [path]` · `--format text|json` · `--json` · `--sbom-output PATH` · `--self-check` · `--warn-only` · `--baseline PATH` · `--baseline-emit` · `--bypass --reason TEXT` · `--open-fix-prs` · `--fix-prs-dry-run` · `--pixi-environment NAME` · `--pixi-platform PLATFORM`
+
+
+---
+
+## 16 · What comes out
+
+The canonical artifact — schema-validated against a committed report schema, versioned, its producer **closed**. Coverage per axis with denominators and resolution depth; every withheld component and its reason; every applied suppression echoed once; the `actuation` section outside status and exit composition.
+
+---
+
+## 17 · The doctrine — nine lines the code is tested against
+
+Never false-green. · Indeterminate is the mechanism. · One owner of the verdict. · Engines are consumed, not authored. · No execution of untrusted input. · The tool never writes the repository. · No silent egress. · Coverage improves only by evidence. · Derive, never declare.
+
+---
+
+## 18 · Local & workstation mode
+
+CI is the primary consumer — but the supported **first contact is a developer at a terminal**. Same CLI, same lattice, same exit codes; local mode softens nothing.
+
+---
+
+## 19 · The stack — lean by doctrine
+
+A dedicated lean package in the parent pixi workspace: `no-default-feature`, so the `pyforge-warden` environment carries only the built package, its conda run-dependencies and a test runner. "Lightweight" means runtime footprint, not total cost — the fixture-maintenance tax on conda selectors and Jinja grammars is real. pixi is a build/dev-environment floor; the tool never invokes pixi at runtime, except the fix-PR actuator's real `--open-fix-prs` path, which runs the estate's solver in a throwaway copy.
+
+---
+
+## 20 · Which tool, when
+
+Warden is the fleet edge — one of several scanning surfaces in the estate. It complements, not replaces, the atlas and container tooling; each entry point answers a different question, and exactly one of them is a gate.
+
+---
+
+## 21 · Escalation and the ledger — how a finding becomes work, and whose
+
+A fleet operator routes every failure to its owner without reading a log: the exit code says which family, the typed error kind says which desk, and the report names the package, the finding, the manifest location and a remediation path. Each hop past the verdict is owned by someone other than Warden — which is the point.
+
+---
+
+<!-- _class: part -->
+
+## ACT V — Who it serves, where it runs
+
+Scale · the rings · value by leader · the control plane · air-gap · the seams
+
+---
+
+## 22 · Who runs it, at what scale
+
+**A fleet-level verdict stays a by-design non-capability.** The fleet run in `django-warden` is N `warden scan` verdicts, one per repo, under a job status that is never a verdict; no fleet-wide pass/fail, score or roll-up is composed, and nothing opens on a fleet repo without an operator's approval. Retention and retrieval of evidence — storage, indexing, query-over-time — belong to the CI system, precisely because the tool never writes the repository. The gate-disabled anti-metric is not measurable in-tool; it is defended by proxies: false-green = 0, a warn-only on-ramp, and an auditable, expiring bypass. Deployment cost holds at p95 over a pinned reference corpus with the engines stubbed — engine scan time scales with dependency count and is not ours to promise.
+
+---
+
+## 23 · Three rings — scan the whole supply chain
+
+Warden runs at three depths. The further out it scans, the more it **prevents** rather than reports. Scope today is the consumption edge — the first ring; within it there are **two modes, one identity**: edge mode with no data estate at runtime is the shipped differentiator; fleet mode, estate-backed, is roadmap. Both compose to the same lattice and the same exit codes.
+
+---
+
+## 24 · What each leader gets
+
+The same report feeds eight executive scorecards — each measured on a different outcome. What ships today is the per-repo gate and its data; the scorecards themselves are the control plane's vision, fed by a contract that already exists.
+
+---
+
+## 25 · At enterprise scale — the control plane
+
+Governing a Python OSS footprint across thousands of repos needs more than a per-repo gate. Warden's report contract is the feed for a fleet-wide control plane — **vision, deliberately unbuilt**: the fleet control plane, OSPO and leader scorecards sit in the vision bucket by the Spec's own non-goals. What the gate already emits is what every column below would read.
+
+---
+
+## 26 · Open-source policy, governance & sustainability
+
+Consuming OSS at scale is a stewardship responsibility, not just a risk to gate. Warden's report feeds the OSPO's policy, obligation and sustainability practice — the license and currency axes are the first two of its instruments already in the gate.
+
+---
+
+## 27 · Enterprise and air-gap — a gate that carries nothing in, and proves it
+
+An air-gapped or firewalled fleet can run the gate with **no network at all**, and know how fresh its data was. This is the strongest form of the claim — an outside-the-process observation, not an in-process promise: `strace -f -e trace=network` wraps the full `warden scan` process tree over the real corpus and asserts zero internet-family syscalls anywhere in the trace.
+
+---
+
+## 28 · Integration surface — the pluggable ecosystem
+
+A producer-agnostic report contract lets tools slot in as an **engine**, an **enrichment feed**, a **scanner plugin**, or a downstream **consumer**. Ecosystem badges — **pip** · **conda** · **pixi** (filled = natively supported by that tool).
+
+---
+
+<!-- _class: part -->
+
+## ACT VI — The road ahead
+
+Now, next, later · the on-ramp · the creed
+
+---
+
+## 29 · Now · next · later
+
+Everything under **NOW** is shipped and verified. **NEXT** is the Spec's own v1.x order and the release. **LATER** is the vision bucket by name: no owner, no trigger, and said so.
+
+---
+
+## 30 · Start here — the on-ramp
+
+Adoption starts at a terminal, not a pipeline. Three steps from first run to fleet gate — the same command each time.
 
 ---
 
 <!-- _class: lead -->
 
-Honest by design — no false greens
+## The creed
 
 # Warden refuses to fake a pass.
 
-If it can't prove your dependencies are safe, it fails — until you pin them, formally accept the risk, or explicitly run `--warn-only`. An honest "not verified" beats a false "all clear."
-
-**Warden** · module `pyforge.warden` · dist `pyforge-warden` · docs/specs/pyforge-warden.md
-
-<!-- herald-ledger-band -->
+If it can't prove your dependencies are safe, it fails — until you pin them, formally accept the risk on a clock, or explicitly run `--warn-only`. An honest "not verified" beats a false "all clear." Halt the threat. Clear the axes. Protect the perimeter — and never, ever write the tree.
 
 ---
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

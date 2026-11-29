@@ -5,10 +5,12 @@ as ``data:`` URIs, each deck's targets with their inputs, and which steps are st
 
 from __future__ import annotations
 
+import hashlib
 import json
 from pathlib import Path
 
-from pyforge.herald import __version__, refresh, registry, stamps
+import pyforge.herald.refresh as refresh_module
+from pyforge.herald import refresh, registry, stamps
 
 SLUG = "pyforge-demo"
 
@@ -52,12 +54,43 @@ def test_tool_versions_name_the_package_script_and_conda_packages(tmp_path: Path
     (tmp_path / "scripts" / "deck_trio.py").write_text("print('x')\n", encoding="utf-8")
     _conda_meta(refresh.guild_prefix(tmp_path), "playwright-python", "1.62.0")
     tools = refresh.trio_tools(tmp_path)
-    assert tools["pyforge-herald"] == __version__
     assert len(tools["deck_trio.py"]) == 16
     assert tools["playwright-python"] == "1.62.0"
     assert tools[refresh.HEADLESS_SHELL_PACKAGE] == "absent"
     assert refresh.export_tools(tmp_path)["deck_export.py"] == "absent"
     assert "x.py" not in refresh.tool_versions(tmp_path, script=None, packages=(), prefix=tmp_path / "other")
+
+
+def _digest(module: str) -> str:
+    path = Path(refresh_module.__file__).with_name(f"{module}.py")
+    return hashlib.sha256(path.read_bytes()).hexdigest()[:16]
+
+
+def test_the_trio_and_html_record_the_code_that_rewrites_their_bytes_not_the_package_version(tmp_path: Path) -> None:
+    """The package version is a constant that does not move when the code does: the
+    Infographic Deck records refresh.py's hash (its font inlining), the HTML refresh.py's
+    and twins.py's (vendor_standalone_html), each beside its script's own hash."""
+    trio = refresh.trio_tools(tmp_path)
+    assert "pyforge-herald" not in trio
+    assert trio["pyforge.herald.refresh"] == _digest("refresh")
+    assert refresh.target_tools(tmp_path, "deck") == trio
+    html = refresh.target_tools(tmp_path, "html")
+    assert "pyforge-herald" not in html
+    assert html["pyforge.herald.refresh"] == _digest("refresh")
+    assert html["pyforge.herald.twins"] == _digest("twins")
+    assert {"deck_export.py", "marp-cli"} <= set(html)
+    assert refresh.module_digest("no_such_module") == "absent"
+
+
+def test_a_pptx_records_the_code_that_rewrites_its_bytes_not_the_package_version(tmp_path: Path) -> None:
+    """A Marp pptx renders from the offline copy ``refresh.bundled_font_css`` is inlined
+    into, exactly as the HTML does: its tools record refresh.py's hash beside the script,
+    marp and the shell, and no constant package version."""
+    for name in ("infographic-pptx", "deck-pptx"):
+        tools = refresh.target_tools(tmp_path, name)
+        assert tools == refresh.export_tools(tmp_path)
+        assert set(tools) == {"pyforge.herald.refresh", "deck_export.py", *refresh.EXPORT_PACKAGES}
+        assert tools["pyforge.herald.refresh"] == _digest("refresh")
 
 
 def test_bundled_font_css_inlines_each_listed_face(tmp_path: Path) -> None:
@@ -93,6 +126,24 @@ def test_no_bundled_set_or_a_bad_manifest_is_no_css(tmp_path: Path) -> None:
     assert refresh.bundled_font_css(tmp_path) == ""
     (fonts / "fonts.json").write_text('{"family": "x"}', encoding="utf-8")
     assert refresh.bundled_font_css(tmp_path) == ""
+
+
+def _fonts(root: Path) -> Path:
+    fonts = root / "presentations/_design-systems/modernist/fonts"
+    fonts.mkdir(parents=True)
+    (fonts / "archivo.woff2").write_bytes(b"wOF2")
+    (fonts / "LICENSE.txt").write_text("OFL\n", encoding="utf-8")
+    (fonts / "fonts.json").write_text(
+        json.dumps([{"family": "Archivo", "file": "archivo.woff2"}, {"family": "Gone", "file": "gone.woff2"}]),
+        encoding="utf-8",
+    )
+    return fonts
+
+
+def test_the_bundled_font_inputs_are_each_manifest_and_the_faces_it_inlines(tmp_path: Path) -> None:
+    assert refresh.bundled_font_inputs(tmp_path) == ()
+    fonts = _fonts(tmp_path)
+    assert refresh.bundled_font_inputs(tmp_path) == (fonts / "fonts.json", fonts / "archivo.woff2")
 
 
 def _deck(root: Path) -> Path:
@@ -156,7 +207,11 @@ def test_stale_steps_follow_the_stamps(tmp_path: Path) -> None:
         target.output.parent.mkdir(parents=True, exist_ok=True)
         target.output.write_bytes(b"x")
         stamps.write_stamp(
-            target.output, repo_root=tmp_path, slug=SLUG, inputs=target.inputs, tools=refresh.export_tools(tmp_path)
+            target.output,
+            repo_root=tmp_path,
+            slug=SLUG,
+            inputs=target.inputs,
+            tools=refresh.target_tools(tmp_path, target.name),
         )
     assert refresh.stale_steps(tmp_path, SLUG) == frozenset()
     (deck / "src" / "marp" / f"{SLUG}-infographic-2026-02-02.md").write_text("# moved\n", encoding="utf-8")
@@ -164,6 +219,73 @@ def test_stale_steps_follow_the_stamps(tmp_path: Path) -> None:
     newer = deck / "src" / "marp" / f"{SLUG}-deck-2026-04-04.md"
     newer.write_text("# newer\n", encoding="utf-8")
     assert "deck-pptx" in refresh.stale_steps(tmp_path, SLUG)
+
+
+def _all_current(root: Path) -> None:
+    trio = refresh.trio_target(root, SLUG)
+    trio.output.write_text("deck", encoding="utf-8")
+    stamps.write_stamp(trio.output, repo_root=root, slug=SLUG, inputs=trio.inputs, tools=refresh.trio_tools(root))
+    for target in refresh.export_targets(root, SLUG):
+        target.output.parent.mkdir(parents=True, exist_ok=True)
+        target.output.write_bytes(b"x")
+        tools = refresh.target_tools(root, target.name)
+        stamps.write_stamp(target.output, repo_root=root, slug=SLUG, inputs=target.inputs, tools=tools)
+    assert refresh.stale_steps(root, SLUG) == frozenset()
+
+
+def test_a_bundled_font_change_stales_the_trio_and_every_marp_render(tmp_path: Path) -> None:
+    """The Infographic Deck is laid out with the bundled fonts, and the HTML and both Marp
+    pptx render from a source they are inlined into: a font or its manifest moving is an
+    input moving for each."""
+    _deck(tmp_path)
+    fonts = _fonts(tmp_path)
+    trio = refresh.trio_target(tmp_path, SLUG)
+    assert fonts / "fonts.json" in trio.inputs and fonts / "archivo.woff2" in trio.inputs
+    for target in refresh.export_targets(tmp_path, SLUG):
+        assert target.inputs == refresh.marp_inputs(tmp_path, target.inputs[0])
+        assert target.inputs[1:] == (fonts / "fonts.json", fonts / "archivo.woff2"), target.name
+    _all_current(tmp_path)
+    (fonts / "archivo.woff2").write_bytes(b"wOF2, hinted")
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio", "html", "infographic-pptx", "deck-pptx"}
+    _all_current(tmp_path)
+    (fonts / "fonts.json").write_text(json.dumps([{"family": "Archivo", "file": "archivo.woff2"}]), encoding="utf-8")
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio", "html", "infographic-pptx", "deck-pptx"}
+    _all_current(tmp_path)
+    (fonts / "LICENSE.txt").write_text("OFL 1.1\n", encoding="utf-8")  # not a face the set lists
+    assert refresh.stale_steps(tmp_path, SLUG) == frozenset()
+
+
+def test_the_deck_folder_s_support_js_is_a_trio_input_only_when_present(tmp_path: Path) -> None:
+    """The Infographic Deck loads ./support.js only when its folder ships one: adding or
+    removing the file moves the Deck's bytes, so either stales it."""
+    deck = _deck(tmp_path)
+    support = deck / "project" / refresh.SUPPORT_JS
+    assert support not in refresh.trio_target(tmp_path, SLUG).inputs
+    _all_current(tmp_path)
+    support.write_text("// runtime\n", encoding="utf-8")
+    assert support in refresh.trio_target(tmp_path, SLUG).inputs
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio"}
+    _all_current(tmp_path)
+    support.unlink()
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio"}
+
+
+def test_the_deck_folder_s_deck_stage_js_is_a_trio_input_only_when_present(tmp_path: Path) -> None:
+    """The Infographic Deck imports ./deck-stage.js only when its folder ships one: adding
+    or removing the file moves the Deck's bytes, so either stales it."""
+    deck = _deck(tmp_path)
+    stage = deck / "project" / refresh.DECK_STAGE_JS
+    assert stage not in refresh.trio_target(tmp_path, SLUG).inputs
+    _all_current(tmp_path)
+    stage.write_text("// deck-stage\n", encoding="utf-8")
+    assert stage in refresh.trio_target(tmp_path, SLUG).inputs
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio"}
+    _all_current(tmp_path)
+    stage.write_text("// deck-stage, edited\n", encoding="utf-8")
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio"}
+    _all_current(tmp_path)
+    stage.unlink()
+    assert refresh.stale_steps(tmp_path, SLUG) == {"trio"}
 
 
 def test_a_target_with_a_missing_input_is_never_current(tmp_path: Path) -> None:

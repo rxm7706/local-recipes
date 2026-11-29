@@ -1005,7 +1005,8 @@ deployment.
   severity: high — a real (if non-recipe) content-authoring defect now live in a shared external system, not just the repo
   promoted: 2026-09-17
   note: 2026-11-10 — Repo copy re-read clean in the 2026-11-10 audit; Design-side read-back pending the operator.
-  status: open
+  resolution: 2026-11-28, herald Stories 67.2 and 67.3 (branch `herald-currency-2026-11-28`) - `wasm-analytics-stack` retired to `archive/presentations/` and is not kept current (operator ruling 2026-11-28); the Claude Design project is retired with the bridge, so there is no live copy to correct.
+  status: resolved
 
   Follow-up needed (not done here — the fix is content-authoring work, out of a push-only story's scope, and per repo convention needs its own Dream/Spec/Story, not a freelance fix): (1) regenerate the standalone's corrupted sections from `facts.yaml` without the duplication-and-space-injection bug; (2) re-push the corrected file to Design to overwrite the contaminated copy at project `45c841c6-e807-4fee-a92a-f8e89cb890b4`; (3) check `deckcraft` (21.8) and `unity-data-stack` (21.6) standalone posters for the same root-commit damage before their own push stories complete; (4) consider whether `deck-facts --check` needs a prose-sanity/repeated-block detector so this class of defect cannot recur silently.
 
@@ -1134,7 +1135,8 @@ deployment.
   evidence: `.herald/sync-proof/pyforge-warden/report-20260919T201122485002Z-8ae6ca61.json` and `…201203451643Z-6b319b4d.json` (`labels: ['failed']`, same `error`); `presentations/pyforge-warden/README.md` push-and-prove ledger 2026-09-19.
   location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
   severity: medium
-  status: open
+  resolution: 2026-11-28, herald Story 67.3 (branch `herald-currency-2026-11-28`) - the Claude Design bridge retired (spec-pyforge-herald CAP-4): `herald deck sync-all` refreshes and derives only, with no push and no read-back, so the refused HTML push cannot recur.
+  status: resolved
   note: Missing live proof — a `deck sync-all --slug pyforge-warden` run reaching `unchanged` after HTML read-back is fixed. Story 35.2 removed the tautological content-hash branch from `_readback_matches_pushed_body` (`src/shared/packages/pyforge-herald/src/pyforge/herald/deck_pipeline.py:1863`); CRLF-only normalisation remains until byte evidence of Design's HTML mutation is captured or a server content hash is wired.
   raised: 2026-09-19 — Owner: herald. Found by the DW-FU-23-6 live proof.
   resolution: Story 35.1 (`35-1-the-deck-transport-sync-all-deck-tooling-and-docs-site-close-their-open-deferrals`) closed prematurely; reopened by Story 35.2.
@@ -1550,7 +1552,8 @@ deployment.
   fix: a steward deck refresh through the claude-design bridge: replace the retired verb with `steward pages build|deploy|status` (the Pages workflow builds and deploys; no verb commits to `main`) in the three Design files, pull, re-extract, and re-run `deck-export pyforge-steward` so the Marp sources, the poster and both PPTX follow. Operator-owned: it writes to the operator's Design project.
   severity: low
   promoted: 2026-10-15 — steward Story 102.3 review (Pages redesign chain)
-  status: open
+  resolution: 2026-11-28, herald Story 67.17 (branch `herald-currency-2026-11-28`) - the steward deck states the present in the repository: `git grep -n "deploy dashboard\|deploy status\|ledger refusal" -- presentations/pyforge-steward` returns nothing, and the deck names `steward pages build|deploy|status`.
+  status: resolved
 
 ### DW-herald-42-1-1: operator: set an absolute Lane 1 URL in `docs-site/src/content/site.yml` `lane1.href`
 
@@ -1575,7 +1578,8 @@ deployment.
   fix: an atlas deck refresh through the claude-design bridge: `pyforge atlas run --pipelines <name>` for the run verb, drop `catalog list` (or name MCP `list_atlas_datasets`), in the three Design files; pull, re-extract and re-run `deck-export pyforge-atlas`. Operator-owned: it writes to the operator's Design project.
   severity: low
   promoted: 2026-10-18 — atlas Story 33.1 review
-  status: open
+  resolution: 2026-11-28, herald Story 67.10 (branch `herald-currency-2026-11-28`) - the atlas deck states the present in the repository: `git grep -n -E "run --pipeline\b|catalog list" -- presentations/pyforge-atlas` returns nothing, and the deck cites `pyforge atlas run --pipelines`.
+  status: resolved
 
 ### DW-herald-egm-2026-11-01-1: operator: republish the claude.ai dossier artifact on a scheduled routine, and refresh `ci-status.json` at each CI pause and resume
 
@@ -1614,7 +1618,8 @@ deployment.
   fix: once DW-FU-23-6-1 is fixed, the operator runs `HERALD_LIVE_SYNC_PROOF=1 pixi run -e pyforge-herald deck-sync-proof -- --slug pyforge-warden` twice and records both reports; close this row citing them. Live Design credentials make it operator-owned.
   severity: low
   promoted: 2026-11-11 — herald Story 50.1 (cutover readiness)
-  status: open
+  resolution: 2026-11-28, herald Story 67.3 (branch `herald-currency-2026-11-28`) - the `deck-sync-proof` task and its opt-in live Design run retired with the bridge (spec-pyforge-herald CAP-4); CAP-51's success no longer names a live Design proof, so there is no clause left unproven.
+  status: resolved
 
 ### DW-herald-50-2-1: scripts/deck_facts.py names `-e local-recipes` though deck-facts and bmad-groundtruth are Guild tasks
 
@@ -1662,7 +1667,8 @@ deployment.
   fix: a feature story re-keys `registry.py:437`'s heading to spec-pyforge-herald:CAP-34 and migrates the README sections that carry it, moving `:447` with it; `base.py:117` and `mcp_transport.py:129` re-key when their module is next touched for code (CHAIN-STANDARD section 6); the three spec-pyforge-herald:CAP-4 sites close on review, since they already name the folded id.
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+  resolution: 2026-11-28, herald Story 67.3 (branch `herald-currency-2026-11-28`) - transport/base.py, transport/mcp_transport.py, state.py and watch.py were deleted with the Claude Design bridge, and registry.py was rewritten to its .potx section alone; `git grep -n spec-design-sync-loop -- src/shared/packages/pyforge-herald/src` returns nothing.
+  status: resolved
 
 ### DW-herald-52-1-1: Herald has no oracle on B: no src/packages/pyforge-herald and no herald row in the case list
 
@@ -1685,7 +1691,7 @@ deployment.
   location: src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py
   origin: spec-deferred 590e63ff44bb — written by herald's station closer, Story 50.2, from this spec's § Planned deferral (written at build); the build wrote no frontmatter row, and the fingerprint is the intake's over this summary and location, so a later frontmatter row dedupes against this one
   fix: pin a fixture flag tree for those two tests (`pyforge.testing_kit.flags.flagd_tree` or `PYFORGE_FLAGS_PATH`), then drop both modules' `live_tree` marker so they return to the package half; a herald story owns it, because it is a test-logic change and Story 52.1 forbade those.
-  note: `src/shared/packages/pyforge-herald/tests/unit/test_cli_watch.py` sits beside it, with the same fix
+  note: 2026-11-28 (herald Story 67.3, branch `herald-currency-2026-11-28`): `test_cli_watch.py` is gone with the `deck watch` verb, so only `test_cli_epic6.py` and its one tree-reading test remain
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
   status: open
@@ -1757,3 +1763,55 @@ deployment.
   reason: named blocker: an SKF-compiled skill is regenerated by its own tool, operator-attended
   resolution: 2026-11-25, steward Story 134.3 (branch `open-rows-and-onboarding-2026-11-25`) - the compiled station skill was regenerated with skf-update-skill and exported (pyforge-herald 0.1.2); [MANUAL] blocks are unchanged.
   status: resolved
+
+### DW-herald-67-5-1: `herald deck sync-all` gives each deck export a fixed 300 s cap, and a fleet run under load fails every deck yet exits 0
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+  summary: `herald deck sync-all` gives each deck export a fixed 300 s cap, and a fleet run under load fails every deck yet exits 0.
+  evidence: `sync_all.py` runs `deck-export` per deck with a 300 s timeout; on 2026-11-28, with another agent compiling a skill on the same machine, all eleven decks reported `failed` (deck-export exceeded 300.0s) and the run exited 0 as the fleet contract says. A re-run on an idle machine exported every deck.
+  location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
+  origin: herald Epic 67 retrospective, 2026-11-28 (branch `herald-currency-2026-11-28`)
+  fix: make the per-deck derive timeout configurable (a `--timeout` flag or a policy value) and scale it with the deck's target count, and print a fleet summary line that names how many decks failed so an exit 0 run with failures is visible.
+  owner: herald
+  severity: medium
+  promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
+  status: open
+
+### DW-herald-67-5-2: `herald deck sync-all --dry-run` reports a deck unchanged when only its facts would change
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+  summary: `herald deck sync-all --dry-run` reports a deck unchanged when only its facts would change.
+  evidence: the dry run asks each target's stamp whether its inputs moved; a ledger promotion moves a deck's marked counts (deck-facts --refresh would rewrite them), but no stamp records the ledgers, so the dry run said `unchanged` for every deck while the next real run rewrote twelve to sixteen counts per deck (herald Epic 67 retrospective, 2026-11-28).
+  location: src/shared/packages/pyforge-herald/src/pyforge/herald/sync_all.py
+  origin: herald Epic 67 retrospective, 2026-11-28 (branch `herald-currency-2026-11-28`)
+  fix: have the dry run also run `deck-facts <slug> --check` and report `would-sync (facts)` when a marked value would move.
+  owner: herald
+  severity: low
+  promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
+  status: open
+
+### DW-herald-67-5-3: Every edit to the stamp code or an export script re-exports all 22 pptx, about 55 MB of history per round
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+  summary: Every edit to the stamp code or an export script re-exports all 22 pptx, about 55 MB of history per round.
+  evidence: each pptx stamp records the deriving script's content hash and `pyforge.herald.refresh`'s, so a change to either (even one that cannot move a pptx byte) makes every pptx stale; the 2026-11-28 branch re-exported the 22 pptx three times (107.6 MB across two commits before the operator ruled to squash).
+  location: scripts/deck_export.py
+  origin: herald Epic 67 retrospective, 2026-11-28 (branch `herald-currency-2026-11-28`)
+  fix: record, per target, a hash of only the code path that shapes that target's bytes (or a declared render version bumped by hand when rendering changes), so stamp-only or html-only code changes leave pptx current; consider lower pptx slide image scale with the operator.
+  owner: herald
+  severity: low
+  promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
+  status: open
+
+### DW-herald-67-4-1: The currency check misses a stamp that lacks an input the current code would record
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`
+  summary: The currency check misses a stamp that lacks an input the current code would record.
+  evidence: `deck_currency.py`'s input-hash rule re-hashes only the inputs a stamp records; after the 2026-11-28 change that added the bundled fonts to the trio, html and pptx inputs, `deck-currency` read `current` with two findings while `sync-all --dry-run` called every deck stale.
+  location: scripts/deck_currency.py
+  origin: herald Epic 67 retrospective, 2026-11-28 (branch `herald-currency-2026-11-28`)
+  fix: teach the check the input set each target kind must record (stdlib only: the font manifest path and the target kind are enough) and report a stamp that lacks one as `input-hash`.
+  owner: herald
+  severity: low
+  promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
+  status: open

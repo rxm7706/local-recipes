@@ -2,7 +2,7 @@
 title: '67.18: The Unifying Strategy deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-18-the-unifying-strategy-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,6 @@ Ledger key: `67-18-the-unifying-strategy-deck-states-the-present`. Type / Effort
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refreshed; every surface rewritten to the present (poster, deck prototype, Story page, executive summary, three Marp sources, README); facts re-derived, Infographic Deck and exports re-derived; `deck_currency.py` reports no finding for the deck, `deck-facts --check` 0 unmarked / 0 mismatch / 0 drifted, and the deck's strict `xfail` in `test_deck_history.py` XPASSes (the mark is the main session's to remove). The deck has no React engine, so `npm run extract` and `deck-qa` (which needs `dist/`) do not apply; the narration extract does not exist for this deck. Status `in-review`.
+- 2026-11-28: review fixes (round 5): the host's import rule now states its one dated carve-out (`src/platform/ingest/github_projects/` imports `pyforge.steward.keys` and `.sync`, allow-listed file by file) on every head, and stations arrive from the workspace's own packages (pixi path dependencies), not published conda packages; the Story page says where stations call each other's code (Doctor and Atlas through Warden's `gate` extra, Scribe's plane store through Atlas) and is static HTML that renders with no script; the retired product name "chrome" is gone ("one interface", "shared interface"); `support.js` and `deck-stage.js` references to files the folder does not ship are removed; README measurements re-taken. Derived Infographic Deck, Marp standalone and pptx await re-derivation (`input-hash`).
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

@@ -10,6 +10,8 @@ e-mail-like string, and the intake README must say the files are here, not that 
 
 * a listed file is absent;
 * an image file is present;
+* a file is present that is neither listed nor one of the intake's own three (``README.md``, ``COMMIT_MSG.txt``,
+  ``PR_BODY.md``): nothing beyond the 23 files lands (on a checkout, the files present are the tracked ones);
 * a landed file carries a home-directory path (``/home/<name>``, ``/Users/<name>``) or an e-mail-like string;
 * the README says a file is "left at the source" or to "pull on activation".
 
@@ -59,6 +61,9 @@ LANDED_FILES: tuple[str, ...] = (
     "tokens/tokens.pptx.json",
 )
 
+#: The intake's own files, which were tracked before the 23 landed; with LANDED_FILES, every file the intake holds.
+INTAKE_OWN_FILES: tuple[str, ...] = ("README.md", "COMMIT_MSG.txt", "PR_BODY.md")
+
 IMAGE_SUFFIXES = frozenset({".png", ".jpg", ".jpeg", ".gif", ".webp", ".svg", ".avif", ".bmp", ".ico", ".tif", ".tiff"})
 
 #: The two patterns of the story's AC2 grep.
@@ -82,11 +87,14 @@ def intake_findings(intake_root: Path) -> list[str]:
     findings = [f"{rel}: listed file is absent" for rel in LANDED_FILES if not (intake_root / rel).is_file()]
 
     present = sorted(p for p in intake_root.rglob("*") if p.is_file()) if intake_root.is_dir() else []
+    allowed = frozenset((*LANDED_FILES, *INTAKE_OWN_FILES))
     for path in present:
         rel = path.relative_to(intake_root).as_posix()
         if path.suffix.lower() in IMAGE_SUFFIXES:
             findings.append(f"{rel}: image file is present; no image lands")
             continue
+        if rel not in allowed:
+            findings.append(f"{rel}: unlisted file is present; only the 23 listed files and the intake's own land")
         text = path.read_text(encoding="utf-8", errors="replace")
         for number, line in enumerate(text.splitlines(), start=1):
             if HOME_PATH.search(line):
@@ -127,6 +135,9 @@ def test_manifest_lists_the_23_text_files_once_and_no_image() -> None:
     assert len(LANDED_FILES) == 23
     assert len(set(LANDED_FILES)) == 23
     assert not [rel for rel in LANDED_FILES if Path(rel).suffix.lower() in IMAGE_SUFFIXES]
+    # The 23 and the intake's own three are the 26 files the story's AC1 counts with `git ls-files`.
+    assert not set(INTAKE_OWN_FILES) & set(LANDED_FILES)
+    assert len(LANDED_FILES) + len(INTAKE_OWN_FILES) == 26
 
 
 def test_the_live_intake_archive_holds_the_sentinel_text() -> None:
@@ -146,6 +157,16 @@ def _remove_listed_file(root: Path) -> str:
 def _add_image(root: Path) -> str:
     _write(root, "screenshots/shot.png")
     return "screenshots/shot.png"
+
+
+def _add_unlisted_file(root: Path) -> str:
+    _write(root, "notes/extra-draft.md", "# A draft the manifest does not list\n")
+    return "notes/extra-draft.md"
+
+
+def _add_unlisted_file_beside_a_listed_one(root: Path) -> str:
+    _write(root, "scripts/commit_v2.2.sh", "#!/bin/sh\n")
+    return "scripts/commit_v2.2.sh"
 
 
 def _add_upper_case_image(root: Path) -> str:
@@ -189,6 +210,10 @@ def _readme_pull_on_activation(root: Path) -> str:
         pytest.param(_remove_listed_file, "listed file is absent", id="a-listed-file-is-absent"),
         pytest.param(_add_image, "image file is present", id="an-image-is-present"),
         pytest.param(_add_upper_case_image, "image file is present", id="an-upper-case-image-is-present"),
+        pytest.param(_add_unlisted_file, "unlisted file is present", id="an-unlisted-file-is-present"),
+        pytest.param(
+            _add_unlisted_file_beside_a_listed_one, "unlisted file is present", id="an-unlisted-script-is-present"
+        ),
         pytest.param(_plant_home_path, "home-directory path", id="a-home-path-in-a-script"),
         pytest.param(_plant_users_path, "home-directory path", id="a-users-path-in-a-deck"),
         pytest.param(_plant_email, "e-mail-like string", id="an-email-in-the-build-spec"),

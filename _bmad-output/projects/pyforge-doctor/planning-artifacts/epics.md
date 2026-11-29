@@ -4533,7 +4533,7 @@ So that the hand that builds the decks is never the gate that judges them, and a
 **When** `python -m pyforge.doctor.sources deck-currency` or `fleet-picture` runs
 **Then** the source runs that script from Doctor's own checkout through `cli_bridge.run_argv` and yields one `deck-currency` OK row for a `current` report, one `deck-currency-drift` WARN naming the number of findings and the first by deck, surface and line for a `drifted` report, and one `deck-currency-unavailable` WARN with `unevaluable: true` on exit 2, any other exit, a traceback, a report it cannot read, an absent script or a timeout; every finding is the OK row or a WARN
 **And** fixture scripts under tmp_path each yield the stated verdict, the judged target's own copy of the script is never run, the module imports neither `pyforge.herald` nor `subprocess`, `fleet-picture` prints one line per WARN and `could not check deck currency` when the probe raises, `contract.md` names the source, its check codes and its inputs, `detectors-ci` and `doctor check --list` do not move, and `pyforge-doctor-test` is green
-**Status:** backlog
+**Status:** done
 
 ### Story 74.2: docs-currency covers the herald pages and the roadmap, and the Design-bridge proofs retire
 
@@ -4549,7 +4549,7 @@ So that a herald change that invalidates a page reds the PR that made it, and no
 **When** the roadmap's generated page is registered as a `kind: generated` row naming its `scripts/docs_*.py` generator, each herald page's `sources:` names herald's `contract.md`, the deck check script and the deck sources it describes with `verified:` at or after the rewrite, `docs/MAP.md` is re-rendered, and the live-tree half of the live-proof tests holds every remaining catalogue glob to a tracked path
 **Then** `pixi run --frozen -e pyforge-guild docs-currency-check` exits 0 with only the OK row; fixture trees show a herald page citing a removed `transport/` module and a source moved past `verified:` each red `docs-currency-authored-stale`, and the roadmap row's generator exiting 1 reds `docs-currency-generated-stale`
 **And** the catalogue holds no row for the Design bridge or `deck sync-all`, a catalogue row whose globs match no tracked path fails the live-tree test, `docs-map-hygiene-check` and `docs-currency-check` exit 0, and `pyforge-doctor-test` and `pyforge-doctor-live-test` are green
-**Status:** backlog
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

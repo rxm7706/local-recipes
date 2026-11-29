@@ -10597,7 +10597,7 @@ So that the duty count, the `estate reconcile` steps, the contract and the skill
 **And** the duty-count assertions read 30, and the citation and station-exclusion tests no longer name `deck_integrity.py`
 **And** the steward skill is rebuilt as 0.1.4 and AGENTS.md's steward block says 30 duties
 **And** steward's package and live-tree suites pass
-**Status:** backlog
+**Status:** done
 
 ### Story 152.2: The herald portal's home stops asking for a deck status
 
@@ -10614,7 +10614,7 @@ So that the page works on a tree where that verb is gone.
 **Then** `GET /stations/herald/` answers 200 for the `pyforge:station:herald` role and 403 without it, and renders no `herald-deck-status` section
 **And** no module under `src/shared/packages/django-herald/src/` names `DECK_STATUS_ARGV`, `PORTAL_DECK_SLUG` or a `deck status` argv, and the deck-export projection's `PortalClient` call is untouched
 **And** the platform suite's herald tests pass, with `src/platform/` importing no `pyforge.*`
-**Status:** backlog
+**Status:** done
 
 ### Story 152.3: The Guild environment carries the pinned Playwright headless shell herald's refresh run needs, and herald drops its unused mcp dependency
 
@@ -10631,7 +10631,7 @@ So that a refresh derives every deck and pptx without `derive-skipped: no chrome
 **Then** `deck-trio <slug> --deck` and `deck-export <slug>` under `-e pyforge-guild` find the shell and print no `derive-skipped: no chrome`
 **And** `pin-policy-check` and `estate reconcile` exit 0, and no module of the pyforge-herald environment imports `mcp`
 **And** herald's and steward's package and live-tree suites pass
-**Status:** backlog
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

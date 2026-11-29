@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PyForge Steward (pyforge.steward) \u2014 a field-guide deck for the Ecosystem Crew's Provisioner: provision the line, hold the keys, keep the lights on.",
+  "description": "PyForge Steward (pyforge.steward) \u2014 the station deck for the PyForge Guild's Provisioner: provision the line, hold the keys, keep the lights on.",
   "scripts": {
     "extract": "node scripts/extract-slides.mjs",
     "dev": "vite",

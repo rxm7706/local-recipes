@@ -1,5 +1,19 @@
 {
-  "derived_at": "2026-10-14T15:55:01.040419+00:00",
-  "etag": null,
-  "tree": "8ef404d388d1bdafac6aa0d96a8f626f97cad47a-dirty"
+  "inputs": {
+    "presentations/_design-systems/modernist/fonts/archivo-latin-400-normal.woff2": "07f9160163da2ec0f6376ef9d27a2bb8163f98019ba798da4baafb154e30056e",
+    "presentations/_design-systems/modernist/fonts/archivo-latin-600-normal.woff2": "d9e8c29fdd348edde2a4f9aae438e569dd165bbbdebda78495824a2d9aaa67e8",
+    "presentations/_design-systems/modernist/fonts/archivo-latin-800-normal.woff2": "c26cda2400b374eb1adb6e0973c86f455e2df17ca57c6755eb37d7bde47663fb",
+    "presentations/_design-systems/modernist/fonts/fonts.json": "80b2fa517b3d59c2c2f66ab079ebab4b007c4452f5e05ef362434cf443ced9e4",
+    "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
+    "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-500-normal.woff2": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
+    "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-600-normal.woff2": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
+    "presentations/pyforge-scribe/src/marp/pyforge-scribe-infographic-2026-09-15.md": "7922adbda229f6aed83cbdc08f4246689e28f65b1b954cd86203a4bf9bd823da"
+  },
+  "tools": {
+    "deck_export.py": "296ae8743f186f5b",
+    "marp-cli": "4.2.3",
+    "playwright-chromium-headless-shell": "156.0.8078.4",
+    "pyforge.herald.refresh": "bd4a552d200b3214",
+    "pyforge.herald.twins": "8dcd3b815a3a4b28"
+  }
 }

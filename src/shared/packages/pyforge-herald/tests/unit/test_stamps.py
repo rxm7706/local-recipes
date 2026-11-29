@@ -5,8 +5,8 @@ each input and the tool versions that derived it -- never a commit, an etag or a
 ``test_a_stamp_names_input_hashes_and_tools_never_a_commit_or_an_etag`` and
 ``test_a_stamp_does_not_change_on_unchanged_inputs`` are CAP-33's success clause: they
 fail by name when a stamp names a commit or an etag in place of an input hash, or
-changes on unchanged inputs. Cases that name uncommitted inputs run against a real,
-throwaway git repo under ``tmp_path``.
+changes on unchanged inputs. Cases that derive from an uncommitted input run against a
+real, throwaway git repo under ``tmp_path``: the stamp records no working-tree state.
 """
 
 from __future__ import annotations
@@ -95,35 +95,55 @@ def test_stamp_path_appends_stamp_json_to_the_full_filename(tmp_path: Path) -> N
     assert not artifact.with_suffix(".stamp.json").exists()
 
 
-def test_deriving_from_a_dirty_tree_is_reported_never_refused(tmp_path: Path) -> None:
-    """CAP-33: a tracked input left uncommitted at derive time is named in the stamp."""
+def test_deriving_from_a_dirty_tree_is_never_refused_and_names_no_working_tree_state(tmp_path: Path) -> None:
+    """A stamp names inputs and tools only: an input left uncommitted at derive time is
+    never refused and never recorded, so nothing in the stamp goes stale on a commit."""
     source, artifact = _deck(tmp_path)
     _init_git_repo(tmp_path)
     source.write_text("# Demo, uncommitted\n", encoding="utf-8")
 
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
 
-    assert read_stamp(artifact).uncommitted == ("presentations/pyforge-demo/src/marp/pyforge-demo-deck-2026-01-01.md",)
-
-
-def test_a_clean_input_names_nothing_uncommitted_and_needs_no_git(tmp_path: Path) -> None:
-    source, artifact = _deck(tmp_path)
-    write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)  # not a git repo
+    assert set(json.loads(_sidecar(artifact).read_text(encoding="utf-8"))) == {"inputs", "tools"}
     assert read_stamp(artifact).uncommitted == ()
-    _init_git_repo(tmp_path)
-    source.write_text("# Demo\n", encoding="utf-8")
-    assert "uncommitted" not in json.loads(_sidecar(artifact).read_text(encoding="utf-8"))
 
 
 def test_committing_an_uncommitted_input_does_not_rewrite_the_stamp(tmp_path: Path) -> None:
-    """A stamp changes only when an input or a tool version does -- not when the
-    uncommitted input it reported is committed."""
+    """A stamp changes only when an input or a tool version does -- not when an input
+    left uncommitted at derive time is committed."""
     source, artifact = _deck(tmp_path)
     _init_git_repo(tmp_path)
     source.write_text("# Demo, uncommitted\n", encoding="utf-8")
     write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
+    before = _sidecar(artifact).read_bytes()
     subprocess.run(["git", "commit", "-qam", "commit it"], cwd=tmp_path, check=True)
     assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is False
+    assert _sidecar(artifact).read_bytes() == before
+
+
+def test_an_older_stamp_carrying_uncommitted_reads_is_current_and_the_next_write_drops_it(tmp_path: Path) -> None:
+    source, artifact = _deck(tmp_path)
+    rel = "presentations/pyforge-demo/src/marp/pyforge-demo-deck-2026-01-01.md"
+    old = {"inputs": hash_inputs(tmp_path, (source,)), "tools": TOOLS, "uncommitted": [rel]}
+    _sidecar(artifact).write_text(json.dumps(old), encoding="utf-8")
+
+    assert read_stamp(artifact).uncommitted == (rel,)
+    assert is_current(artifact, repo_root=tmp_path, inputs=(source,), tools=TOOLS)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
+    assert set(json.loads(_sidecar(artifact).read_text(encoding="utf-8"))) == {"inputs", "tools"}
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is False
+
+
+def test_a_stamp_write_runs_no_git(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Nothing about the working tree is asked: a stamp write runs no subprocess at all."""
+    source, artifact = _deck(tmp_path)
+
+    def _no_subprocess(*_args, **_kwargs):
+        raise AssertionError("a stamp write ran a subprocess")
+
+    monkeypatch.setattr(subprocess, "run", _no_subprocess)
+    monkeypatch.setattr(subprocess, "Popen", _no_subprocess)
+    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
 
 
 def test_is_current_only_while_inputs_and_tools_match(tmp_path: Path) -> None:
@@ -261,16 +281,3 @@ def test_write_stamp_writes_atomically_leaving_no_temp_file(tmp_path: Path) -> N
     source, artifact = _deck(tmp_path)
     write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS)
     assert sorted(p.name for p in artifact.parent.iterdir()) == sorted([artifact.name, _sidecar(artifact).name])
-
-
-def test_a_hung_git_call_is_reported_as_nothing_uncommitted(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    """``git status`` names uncommitted inputs; when it hangs past its bound the stamp
-    still writes, reporting nothing uncommitted -- a stamp reports, it never refuses."""
-    source, artifact = _deck(tmp_path)
-
-    def _hang(*_args, **_kwargs):
-        raise subprocess.TimeoutExpired(cmd="git", timeout=30.0)
-
-    monkeypatch.setattr("pyforge.herald.stamps.subprocess.run", _hang)
-    assert write_stamp(artifact, repo_root=tmp_path, slug="pyforge-demo", inputs=(source,), tools=TOOLS) is True
-    assert read_stamp(artifact).uncommitted == ()

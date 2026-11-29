@@ -51,18 +51,7 @@ STATION_DECKS = (
 )
 HERALD_DOCS = "herald-docs"
 
-NOT_YET_REFRESHED = {
-    "pyforge-atlas": "Story 67.10 (the atlas deck states the present)",
-    "pyforge-doctor": "Story 67.11 (the doctor deck states the present)",
-    "pyforge-genesis": "Story 67.12 (the genesis deck states the present)",
-    "pyforge-herald": "Story 67.13 (the herald deck states the present)",
-    "pyforge-marshal": "Story 67.14 (the marshal deck states the present)",
-    "pyforge-mason": "Story 67.15 (the mason deck states the present)",
-    "pyforge-scribe": "Story 67.16 (the scribe deck states the present)",
-    "pyforge-steward": "Story 67.17 (the steward deck states the present)",
-    "pyforge-unifying-strategy": "Story 67.18 (the unifying-strategy deck states the present)",
-    "pyforge-warden": "Story 67.19 (the warden deck states the present)",
-}
+NOT_YET_REFRESHED: dict[str, str] = {}
 """Each surface group not yet refreshed, with the Story whose refresh removes its mark."""
 
 EXEMPT = ("docs/reference/roadmap.md",)
@@ -71,7 +60,7 @@ EXEMPT = ("docs/reference/roadmap.md",)
 RULES = frozenset({"history-marker", "retired-cap"})
 
 _HEADING = re.compile(
-    r"<h[1-6]\b[^>]*>(?P<html>.*?)</h[1-6]>|^\s{0,3}#{1,6}\s+(?P<md>.+)$|\bdata-label=\"(?P<label>[^\"]+)\"",
+    r"<h[1-6]\b[^>]*>(?P<html>.*?)</h[1-6]>|^[ \t]{0,3}#{1,6}[ \t]+(?P<md>[^\n]+)$|\bdata-label=\"(?P<label>[^\"]+)\"",
     re.IGNORECASE | re.MULTILINE | re.DOTALL,
 )
 _HISTORY_SECTION = re.compile(r"\bseed\b|\bprograms?\s+shipped\b|\breceipts?\b", re.IGNORECASE)
@@ -217,11 +206,29 @@ def test_a_planted_present_tense_deck_is_clean(tmp_path: Path) -> None:
     assert violations(root, "pyforge-demo") == []
 
 
-def test_the_roadmap_is_exempt(tmp_path: Path) -> None:
+@pytest.mark.parametrize("rel", EXEMPT)
+def test_the_roadmap_is_exempt(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, rel: str) -> None:
+    """Plant the roadmap among herald's judged docs pages, telling every kind of history:
+    without ``EXEMPT`` it is named, with it nothing is -- so the exemption is what clears it."""
     root = _planted_tree(
         tmp_path, "<p>present</p>", roadmap="# Roadmap\n\n## Programs shipped\n\nStory 1.2 on 2026-01-01.\n"
     )
-    for rel in ("docs/reference/roadmap.md",):
-        assert rel in EXEMPT
-        assert history_sections(rel, (root / rel).read_text(encoding="utf-8"))  # the section rule would fire
-    assert violations(root, "pyforge-demo") == []
+    assert (root / rel).is_file()
+    currency = _currency()
+    monkeypatch.setattr(currency, "HERALD_PAGES", (*currency.HERALD_PAGES, rel))
+    monkeypatch.setattr(sys.modules[__name__], "EXEMPT", ())
+    judged = violations(root, HERALD_DOCS)
+    assert {line.split(": ")[1] for line in judged if line.startswith(f"{rel}:")} == {
+        "history-marker",
+        "history-section",
+    }, judged
+    monkeypatch.setattr(sys.modules[__name__], "EXEMPT", (rel,))
+    assert [line for line in violations(root, HERALD_DOCS) if line.startswith(f"{rel}:")] == []
+
+
+def test_a_markdown_heading_does_not_swallow_the_text_after_it() -> None:
+    # The HTML branch needs DOTALL (a heading may span lines); the Markdown branch must stop at its own line,
+    # or a later body word such as "seed" would read as a history section.
+    text = "# The present\n\nThe seed is planted in the body, not in a heading.\n\n## Now, next, later\n"
+    assert history_sections("presentations/pyforge-demo/src/marp/demo.md", text) == []
+    assert history_sections("presentations/pyforge-demo/src/marp/demo.md", "## Programs shipped\n")

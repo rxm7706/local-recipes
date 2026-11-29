@@ -76,8 +76,8 @@ development_status:
   38-1-the-scribe-station-skill-is-rebuilt-with-skf-update-skill: done
   39-1-scribe-s-epics-cite-the-steward-ad-they-mean-and-its-skill-test-and-description-are-corrected: done
   4-1-register-graphstore-as-cap-18-plugins: done
-  40-1-the-sentinel-text-lands-in-the-intake-archive: backlog
-  40-2-agents-md-follows-herald-s-retired-design-verbs: backlog
+  40-1-the-sentinel-text-lands-in-the-intake-archive: done
+  40-2-agents-md-follows-herald-s-retired-design-verbs: done
   5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done
   5-2-first-portal-slice-one-recall-query: done
   6-1-the-graphify-ingest-extra-and-its-move-list-verbs: done
@@ -159,7 +159,7 @@ development_status:
   epic-39-retrospective: optional
   epic-4: done
   epic-4-retrospective: optional
-  epic-40: backlog
+  epic-40: done
   epic-40-retrospective: optional
   epic-5: done
   epic-5-retrospective: optional

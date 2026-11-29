@@ -370,3 +370,25 @@ def test_run_argv_timeout_raises(tmp_path: Path) -> None:
     )
     with pytest.raises(CliBridgeError, match="timed out"):
         run_argv([sys.executable, str(script)], cwd=tmp_path, timeout=0.2)
+
+
+def test_run_git_never_runs_a_hook_the_judged_repository_names_in_core_fsmonitor(tmp_path: Path) -> None:
+    """The judged tree supplies data, never code: a repository whose `core.fsmonitor` names a
+    script would have git run it on `ls-files`; ``run_git`` turns the monitor off, so the planted
+    hook leaves no marker (a bare `git ls-files` in the same repository does)."""
+    repo = tmp_path / "judged"
+    repo.mkdir()
+    marker = tmp_path / "hook-ran"
+    hook = tmp_path / "hook.sh"
+    hook.write_text(f"#!/bin/sh\ntouch {marker}\nexit 1\n", encoding="utf-8")
+    hook.chmod(0o755)
+    subprocess.run(["git", "init", "-q", str(repo)], check=True)
+    subprocess.run(["git", "-C", str(repo), "config", "core.fsmonitor", str(hook)], check=True)
+    (repo / "a.txt").write_text("a\n", encoding="utf-8")
+
+    run_git(repo, ["ls-files"])
+    run_git(repo, ["check-ignore", "-q", "a.txt"], ok_exit_codes=frozenset({0, 1}))
+    assert not marker.exists()
+
+    subprocess.run(["git", "-C", str(repo), "ls-files"], capture_output=True, check=False)
+    assert marker.exists(), "the planted hook must run under bare git, or this test proves nothing"

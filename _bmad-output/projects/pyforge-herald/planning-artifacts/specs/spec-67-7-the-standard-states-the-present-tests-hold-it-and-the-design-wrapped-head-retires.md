@@ -2,7 +2,7 @@
 title: '67.7: The standard states the present, tests hold it, and the Design-wrapped head retires'
 type: 'chore'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 story: 67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -81,3 +81,6 @@ Ledger key: `67-7-the-standard-states-the-present-tests-hold-it-and-the-design-w
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
 - 2026-11-28: implemented (wave 3, lane L1): `tests/unit/test_deck_history.py` holds the ten station decks' surfaces and herald's docs pages with the currency check's `history-marker` and `retired-cap` rules and its own `history-section` rule (seed, programs shipped, receipts), the roadmap exempt; each station deck is a strict `xfail` naming its refresh Story (67.10-67.19), herald's docs pages pass unmarked. `deck-trio --head` and the ten `- Infographic.dc.html` heads with their stamps leave the tree; `deck-facts` walks no head and `sync-all` runs `deck-trio --deck`. The deck READMEs that name the heads are rewritten by their refresh Stories. Status stays `ready-for-dev` until `pyforge-herald-live-test` exits 0 in the integration tree (it needs `pyforge.herald.deck_refresh` in `flags.json` and the docs-site fixes of the parallel lane).
 - 2026-11-28: in review (integration after wave 3). With `pyforge.herald.deck_refresh` in the flag tree, `pyforge-herald-live-test` exits 0 in the integration tree (831 passed, the ten station decks' strict xfails holding, then 5 passed), `pyforge-herald-test` exits 0, and `lint-types` exits 0.
+- 2026-11-28: adversarial review fixes (review w4, round 1). `test_the_roadmap_is_exempt` plants the roadmap among herald's judged docs pages and consults `EXEMPT` (named without it, clear with it); the currency check's author exemption no longer covers the `history-marker` and `retired-cap` rules this test holds (Story 67.4's fix).
+- 2026-11-28: adversarial review fixes (review w4, round 2). `deck-trio` no longer writes `<x-import ... from="./deck-stage.js">` into an Infographic Deck whose folder ships no `deck-stage.js` (nine of the ten station decks): the slides then sit directly in `<x-dc>`, and when the folder has the file it is a stamp input (Story 67.5's `refresh.trio_target`), as `support.js` already was.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

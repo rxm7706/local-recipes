@@ -23,15 +23,15 @@ style: |
 
 <!-- 01 · Cover -->
 
-MASON · The Artisan · PyForge Guild chapter · Dream: `docs/dreams/packaging-factory.md`
+MASON · The Artisan · PyForge Guild · Dream: `docs/dreams/pyforge-mason.md`
 
 # we forge the blocks.<br>we ship the structure.
 
-Mason is the **practical builder** of the factory — once Atlas has mapped the landscape and Warden has cleared the perimeter, Mason binds raw software ingredients into **concrete, production-ready structures**. Behind the persona stands a working forge: **769 feedstocks**.
+Mason is the **practical builder** of the factory — once Atlas has mapped the landscape and Warden has cleared the perimeter, Mason binds raw software ingredients into **concrete, production-ready structures**. Behind the persona stands an installable CLI, `pyforge mason`, over the `conda-forge-expert` craft.
 
-| Role | Motto | Toolchain | Scale |
+| Role | Motto | Grammar | The craft |
 | --- | --- | --- | --- |
-| Package artisan | "We forge the blocks. We bind the environment. We ship the structure." | rattler-build · pixi | 769 feedstocks |
+| Package artisan | "We forge the blocks. We bind the environment. We ship the structure." | <span data-fact="mason_verbs">recipe, package, environment, self-check</span> | `conda-forge-expert`, wrapped and never forked |
 
 ---
 
@@ -49,7 +49,7 @@ After the map and the perimeter comes the binding: **raw ingredients into unyiel
 
 **PyPI and Conda are complementary building blocks, not rivals.**
 
-PyPI for fast pure-Python agility; Conda for heavy analytics, compiled C-extensions, and hardware-accelerated platforms. Mason works both sides of the wall as one craft.
+PyPI for fast pure-Python agility — a wheel and sdist through PEP 517. Conda for heavy analytics, compiled C-extensions and hardware-accelerated platforms — a v1 `recipe.yaml` for conda-forge, a `.conda` from `pixi build` for a channel. Mason works both sides of the wall as one craft.
 
 ---
 
@@ -73,14 +73,14 @@ Recipes, releases, and environment binding.
 
 | Craft | What it is |
 | --- | --- |
-| **Recipe crafting** | v1 `recipe.yaml` — selectors, multi-outputs, skips, patches; the 10-step gated lifecycle |
-| **Library distribution** | one release → wheel **and** conda package, simultaneously |
-| **Environment binding** | unified lockfiles across pip and conda; one lockfile, every platform |
+| **Recipe crafting** | v1 `recipe.yaml` — generated, validated, built, diagnosed and submitted through the wrapped `conda-forge-expert` craft |
+| **Library distribution** | one manifest → wheel, sdist **and** conda package; shipped to TestPyPI, PyPI, a channel and conda-forge in one motion |
+| **Environment binding** | pip and conda dependencies resolved by conda-lock into one lockfile, with a staleness check for CI |
 
 ```
-mason recipe craft --source pypi:<pkg> --target conda-forge
-mason package --ship conda-forge
-mason env bind --lock pixi.lock --platforms linux-64,osx-arm64,win-64
+mason recipe build recipes/<name>
+mason package --ship pypi,conda-forge
+mason environment lock --output conda-lock.yml --platform linux-64,osx-arm64,win-64
 ```
 
 ---
@@ -91,19 +91,19 @@ mason env bind --lock pixi.lock --platforms linux-64,osx-arm64,win-64
 
 # The forge today
 
-Unlike most visions, Mason's forge **already runs at scale** — the AI-assisted conda-forge packaging factory behind this repo.
+Not a vision — an **installable CLI** over the AI-assisted conda-forge packaging factory behind this repo.
 
 ---
 
 ## A working forge
 
-**769 maintained feedstocks** · the full staged-recipes lifecycle from generation to PR submission · the modern **rattler-build + pixi** toolchain · 106 hard-won gotchas encoded in the conda-forge-expert skill · campaigns: bulk refresh, platform expansion, failure remediation.
+`pyforge mason` installs anywhere pixi does · the recipe verbs carry the staged-recipes lifecycle from generation to PR submission through the craft · engines found on PATH, never downloaded · gotchas numbered to G<span data-fact="groundtruth_gotcha_max">131</span> in `conda-forge-expert` <span data-fact="cfe_skill_version">8.106.6</span> · campaigns as parameterized waves: refresh, platform expansion, failure remediation.
 
 ---
 
 ## Ship to both worlds
 
-One release, two registries — the same library lands as **wheel and conda package** from one synchronized pipeline; one lockfile serves every platform. **Downstream usability, maximized.**
+One release, two registries — the wheel lands on PyPI after a TestPyPI rehearsal, the recipe goes to conda-forge as a pull request, and Mason reports it **pending** until the reviewers act. One lockfile serves every platform. **Downstream usability, maximized.**
 
 ---
 
@@ -113,7 +113,7 @@ One release, two registries — the same library lands as **wheel and conda pack
 
 # We forge the blocks. We bind the environment. We ship the structure.
 
-Then the pristine artifacts go to Herald — for the proclamation.
+The hand that builds is never the gate that judges: Warden decides whether shipping was allowed, and Herald proclaims what shipped.
 
 Mason · PyForge Guild · Dream to Code
 
@@ -123,4 +123,4 @@ Mason · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

@@ -2,7 +2,7 @@
 title: '67.12: The Genesis deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-12-the-genesis-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,6 @@ Ledger key: `67-12-the-genesis-deck-states-the-present`. Type / Effort / Deps: d
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refreshed (wave 4 lane): every surface rewritten to the present and re-derived; `deck-currency --deck pyforge-genesis` current with 0 findings, `deck-facts --check` 0 mismatch, the deck's strict xfail in `test_deck_history.py` XPASSes (its removal is the integrating change's); status `in-review`.
+- 2026-11-28: review fixes: the poster states the Guildhall as an open referent in the cover strip, § 03, § 07 (lede, topology box) and the human's seat (§ 09, § 22), and drops the `Guildhall → the human` seam row (charter `SPEC.md` open question); "the board derives what is happening from live build lines" (§ 11, § 12) now names the fleet report, which derives it from each station's ledger and the runs Marshal reports live, and the same sentence in `docs/dreams/README.md` names `fleet-picture`; the infographic-deck narration's Scene 10 follows the poster. `deck-facts --refresh` re-run; `deck-currency` reads 0 findings but the four `input-hash` stamps, re-derived by the integrating change.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

@@ -2,7 +2,7 @@
 title: '67.14: The Marshal deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-14-the-marshal-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,7 @@ Ledger key: `67-14-the-marshal-deck-states-the-present`. Type / Effort / Deps: d
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: implemented (wave 4 lane) — poster, React-deck prototype (27 slides, fragments re-extracted), executive summary, the three Marp sources, both narration extracts, the master script and the README rewritten to the present; bundled fonts inlined, no remote font; facts re-derived, Infographic Deck re-derived, Marp HTML and both pptx re-exported in place. `deck-currency --deck pyforge-marshal` current with 0 findings (75 before), `deck-facts --check` 0 unmarked / 0 mismatch / 0 drifted, the deck's strict xfail in `test_deck_history.py` XPASSes, `deck-qa` ok. Status → in-review.
+- 2026-11-28: review fixes. Now / Next match `docs/reference/roadmap.md`: every NFR naming its capabilities (Epic 108), the retrofit kill switches (Epic 110) and the fleet view's deck scan (already in the tree) are Now; attribution that cannot be forged is Blocked, not Next. Applied to the poster, the deck prototype (slides re-extracted), the Marp deck, infographic, both narrations and the master script; the README measurement row reads the measured 16,946 px. `deck-facts --check` 0 unmarked / 0 mismatch / 0 drifted; `deck-currency` shows only `input-hash` findings on the derived files, re-derived by the integrating session.
+- 2026-11-28: review fixes (verify round 2): the Executive Summary fits its 1920×1080 frame (its content ran 44 px past it): headline, paragraph, pillar and outcome-band spacing tightened, content and type unchanged; checked by a headless render at frame size.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

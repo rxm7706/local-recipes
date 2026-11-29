@@ -3,7 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "type": "module",
-  "description": "PyForge Scribe (pyforge.scribe) \u2014 a field-guide deck for the Ecosystem Crew's Chronicler: capture the decision, keep the graph, answer from memory.",
+  "description": "PyForge Scribe (pyforge.scribe) \u2014 the deck for the PyForge Guild's Chronicler: capture the decision, keep the graph, answer from memory.",
   "scripts": {
     "extract": "node scripts/extract-slides.mjs",
     "dev": "vite",

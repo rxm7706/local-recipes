@@ -2,7 +2,7 @@
 title: '67.16: The Scribe deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-16-the-scribe-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,7 @@ Ledger key: `67-16-the-scribe-deck-states-the-present`. Type / Effort / Deps: do
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refreshed (wave 4 lane): poster, prototype, Executive Summary, Marp sources, narration and README rewritten to the present; facts, slides, Infographic Deck and exports re-derived; `deck_currency.py` 0 findings for the deck, `deck-facts --check` 0 mismatch (165/165), the deck's strict xfail in `test_deck_history.py` XPASSes. `pyforge-herald-live-test` stays red until the main session removes the mark; status `in-review`.
+- 2026-11-28: review fixes (round 5): "Supersede, never delete" is qualified on every head that carries it — supersession is built into the compile, `scribe capture` has no flag for it yet (the capture flag is next) and a rule retired today is archived, never erased (Spec CAP-1, CAP-2; `scribe capture --help`); slides re-extracted; README measurement re-taken. Derived Infographic Deck, Marp standalone and pptx await re-derivation (`input-hash`).
+- 2026-11-28: review fixes (verify round 2): the Executive Summary fits its 1920×1080 frame (its content ran 27 px past it): headline, paragraph, pillar and outcome-band spacing tightened, content and type unchanged; checked by a headless render at frame size.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

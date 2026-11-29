@@ -5,20 +5,21 @@ Each derived trio and export file carries ``<artifact-path>.stamp.json`` beside 
 naming what it was made from and with what::
 
     {"inputs": {"<repo path>": "<sha256 hex>", ...},
-     "tools": {"<tool>": "<version>", ...},
-     "uncommitted": ["<repo path>", ...]}            # only when an input was
+     "tools": {"<tool>": "<version>", ...}}
 
 * ``inputs`` -- the hash of each input's bytes, keyed by its repository path; the
   shape ``scripts/deck_currency.py`` judges (its ``input-hash`` rule).
 * ``tools`` -- the versions of the tools that derived it (``refresh.tool_versions``).
-* ``uncommitted`` -- the inputs a tracked file left uncommitted at derive time was;
-  reported, never refused, and never a reason to rewrite a stamp.
 
-The stamp names no commit, no etag and no time: it changes only when an input or a
-tool version does, so ``write_stamp`` on unchanged inputs writes nothing and a refresh
-of an unchanged deck adds nothing to git. A stamp of the retired shape (``tree``,
-``etag``, ``derived_at``) still reads, as a ``legacy`` stamp recording no input hash:
-it is never current, so the next refresh re-derives its artifact and rewrites it.
+The stamp names no commit, no etag, no time and no working-tree state: it changes only
+when an input or a tool version does, so ``write_stamp`` on unchanged inputs writes
+nothing and a refresh of an unchanged deck adds nothing to git. A stamp written before
+herald's adversarial review of 2026-11-28 may still carry ``uncommitted`` (the inputs
+left uncommitted at derive time, a field that never cleared once they were committed):
+it still reads, the field is never written again, and the next write of that stamp
+drops it. A stamp of the retired shape (``tree``, ``etag``, ``derived_at``) still
+reads, as a ``legacy`` stamp recording no input hash: it is never current, so the next
+refresh re-derives its artifact and rewrites it.
 
 Every failure (an input that is missing, unreadable or outside the repository, a
 refused write, a corrupt sidecar) raises ``errors.HeraldError`` naming what failed,
@@ -29,7 +30,6 @@ from __future__ import annotations
 
 import hashlib
 import json
-import subprocess
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -38,19 +38,18 @@ from pyforge.core.atomic_write import atomic_write_text
 
 from . import errors
 
-_GIT_TIMEOUT_SECONDS = 30.0
-"""Bounds the one ``git status`` call that names uncommitted inputs: a hung ``git``
-(lock contention, a network-mounted ``.git``) must not block a stamp write."""
-
 _LEGACY_FIELDS = frozenset({"tree", "etag", "derived_at"})
-_FIELDS = frozenset({"inputs", "tools", "uncommitted"})
+_FIELDS = frozenset({"inputs", "tools"})
+_RETIRED_FIELDS = frozenset({"uncommitted"})
+"""Read from a stamp written before 2026-11-28's review, never written."""
 
 
 @dataclass(frozen=True)
 class Stamp:
-    """One artifact's provenance record: its inputs' hashes by repository path, the
-    tool versions that derived it, and the inputs left uncommitted at derive time.
-    ``legacy`` marks a stamp of the retired tree/etag shape, which records no input."""
+    """One artifact's provenance record: its inputs' hashes by repository path and the
+    tool versions that derived it. ``uncommitted`` is the retired field an older stamp
+    may still carry (never written; the next write drops it). ``legacy`` marks a stamp
+    of the retired tree/etag shape, which records no input."""
 
     inputs: Mapping[str, str]
     tools: Mapping[str, str]
@@ -83,29 +82,6 @@ def hash_inputs(repo_root: Path, inputs: Iterable[Path]) -> dict[str, str]:
     return dict(sorted(hashed.items()))
 
 
-def _uncommitted(repo_root: Path, rels: Iterable[str]) -> tuple[str, ...]:
-    """The tracked inputs with uncommitted changes, by ``git status``; ``()`` when git
-    cannot say (not a repository, no git): a stamp reports this, it never refuses."""
-    rels = list(rels)
-    if not rels:
-        return ()
-    try:
-        completed = subprocess.run(
-            ["git", "status", "--porcelain", "--untracked-files=no", "--", *rels],
-            cwd=repo_root,
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=_GIT_TIMEOUT_SECONDS,
-        )
-    except OSError, subprocess.TimeoutExpired:
-        return ()
-    if completed.returncode != 0:
-        return ()
-    dirty = {line[3:].strip().strip('"') for line in completed.stdout.splitlines() if len(line) > 3}
-    return tuple(rel for rel in rels if rel in dirty)
-
-
 def write_stamp(
     artifact_path: Path,
     *,
@@ -116,7 +92,8 @@ def write_stamp(
 ) -> bool:
     """Write ``<artifact_path>.stamp.json`` naming ``inputs``' hashes and ``tools``, and
     return whether it wrote: a stamp already recording the same hashes and tools is
-    left as it is. ``slug`` names the deck the artifact belongs to. Writes atomically
+    left as it is, unless it still carries the retired ``uncommitted`` field. ``slug``
+    names the deck the artifact belongs to. Writes atomically
     (``pyforge.core.atomic_write_text``), like every other write in this package.
 
     Raises ``errors.HeraldError`` naming what failed when an input cannot be hashed,
@@ -128,13 +105,15 @@ def write_stamp(
         raise errors.HeraldError(f"cannot stamp {artifact_path.name} ({slug}): a derived file names at least one input")
     tool_map = {str(k): str(v) for k, v in sorted(tools.items())}
     existing = read_stamp(artifact_path)
-    if existing is not None and not existing.legacy and dict(existing.inputs) == hashed:
-        if dict(existing.tools) == tool_map:
-            return False
+    if (
+        existing is not None
+        and not existing.legacy
+        and not existing.uncommitted
+        and dict(existing.inputs) == hashed
+        and dict(existing.tools) == tool_map
+    ):
+        return False
     payload: dict[str, object] = {"inputs": hashed, "tools": tool_map}
-    uncommitted = _uncommitted(repo_root, hashed)
-    if uncommitted:
-        payload["uncommitted"] = list(uncommitted)
     stamp_path = _stamp_path(artifact_path)
     try:
         atomic_write_text(stamp_path, json.dumps(payload, indent=2, sort_keys=True) + "\n")
@@ -155,8 +134,8 @@ def read_stamp(artifact_path: Path) -> Stamp | None:
 
     Raises ``errors.HeraldError`` naming the stamp path when it exists but is not valid
     JSON, does not hold a JSON object, lacks ``inputs`` or ``tools``, carries a field
-    beyond ``inputs``/``tools``/``uncommitted`` (an unknown field is a typo or a newer
-    schema, never silently ignored) or a field of the wrong type -- a present-but-corrupt
+    beyond ``inputs``/``tools`` and the retired ``uncommitted`` (an unknown field is a typo
+    or a newer schema, never silently ignored) or a field of the wrong type -- a present-but-corrupt
     stamp is corruption, not "no stamp yet". A stamp of the retired shape (``tree``
     with ``etag`` and ``derived_at``) reads as ``legacy``, recording no input."""
     stamp_path = _stamp_path(Path(artifact_path))
@@ -178,7 +157,7 @@ def read_stamp(artifact_path: Path) -> Stamp | None:
     missing = sorted({"inputs", "tools"} - keys)
     if missing:
         raise errors.HeraldError(f"stamp {stamp_path} is missing field(s) {', '.join(missing)}")
-    unknown = sorted(keys - _FIELDS)
+    unknown = sorted(keys - _FIELDS - _RETIRED_FIELDS)
     if unknown:
         raise errors.HeraldError(f"stamp {stamp_path} carries unknown field(s) {', '.join(map(repr, unknown))}")
     uncommitted = document.get("uncommitted", [])

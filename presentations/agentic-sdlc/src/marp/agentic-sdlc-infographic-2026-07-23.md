@@ -111,7 +111,6 @@ A team of named specialists — spec-driven, document-anchored, phase-gated.
 | Agent | Role | Phase | Owns |
 | --- | --- | --- | --- |
 | **Mary** | Business Analyst | Analysis | brainstorming, research, briefs, PRFAQs |
-| **Paige** | Technical Writer | Analysis | docs, diagrams, doc validation |
 | **John** | Product Manager | Planning | PRDs, epics & stories, readiness |
 | **Sally** | UX Designer | Planning | experience & design specs |
 | **Winston** | System Architect | Solutioning | technical architecture, alignment |
@@ -141,7 +140,7 @@ You don't talk to one monolithic AI — you talk to named teammates. *"Hey Mary,
 | Solutioning | Winston | `prd.md` | `architecture.md` · epics & stories |
 | Implementation | Amelia | `architecture.md` · story files | source code + tests |
 
-The per-story heartbeat: **create story → dev story → code review → (retro at each epic's end)**, with `correct-course` for mid-sprint changes. Everything lands in `_bmad-output/` in git — new chat, same artifacts.
+The per-story heartbeat: **plan → build (`bmad-build`) → code review → (retro at each epic's end)**, with `correct-course` for mid-sprint changes. Everything lands in `_bmad-output/` in git — new chat, same artifacts.
 
 ---
 
@@ -160,11 +159,11 @@ Sizing the method, building *for* agents, and the wider ecosystem.
 
 | Track | Best for | Documents created |
 | --- | --- | --- |
-| **Quick Flow** | Bug fixes, clear scope · 1–15 stories | Tech-spec only |
+| **Build** | Bug fixes, clear scope · 1–15 stories | One spec (`bmad-build`) |
 | **BMad Method** | Products & platforms · 10–50+ stories | PRD + Architecture + UX |
 | **Enterprise** | Compliance, multi-tenant · 30+ stories | + Security + DevOps |
 
-**Parallel track** — `bmad-quick-dev` (clarify → plan → implement → review in one flow) and `bmad-dev-auto` (one unattended iteration) skip phases 1–3 for small, well-understood work. *Rule of thumb: if multiple epics could be built by different agents, you need the full method.*
+**Parallel track** — `bmad-build` (clarify → plan → implement → review in one flow) and `bmad-build-auto` (one unattended iteration) skip phases 1–3 for small, well-understood work. *Rule of thumb: if multiple epics could be built by different agents, you need the full method.*
 
 ---
 
@@ -185,7 +184,7 @@ Sizing the method, building *for* agents, and the wider ecosystem.
 - **Structure beats prompting** — a process gets better output than a clever one-liner.
 - **Documents are context** — each artifact grounds the next agent's decisions.
 - **Decide hard things once** — explicit architecture prevents agent conflicts.
-- **Match ceremony to scale** — quick flow for small; full method for complex.
+- **Match ceremony to scale** — `bmad-build` for small; full method for complex.
 - **Keep a human in the loop** — you choose how tight the automation runs.
 - **Fix the doc, not the code** — wrong output is an upstream spec flaw; correct it and rerun.
 

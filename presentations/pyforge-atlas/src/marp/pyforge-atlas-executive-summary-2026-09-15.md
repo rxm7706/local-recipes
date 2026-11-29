@@ -21,37 +21,37 @@ style: |
 <!-- _class: lead -->
 
 ATLAS · The intelligence layer · BMAD project `pyforge-atlas`
-**cf_atlas — the data the whole factory reads**
+**The data the whole factory reads**
 
-# From monolith to DAG. Shipped.
+# A map maintained by agents.
 
-### Never hand-wire story 33.
+### Declare the node. Inherit the rest.
 
-cf_atlas is the intelligence layer of the AI-assisted conda-forge packaging factory. The migration re-shaped a 10k-LOC procedural orchestrator into declarative Kedro dataflow — 23 phases as pure nodes in seven fixed pipelines over a declared Data Catalog — executed wave-by-wave by an agent workforce under graduated autonomy, and **shipped 2026-07-18** (PRs #58–#105, all 32 stories done).
+Atlas is the intelligence layer of the AI-assisted conda-forge packaging factory: declarative Kedro dataflow over DuckDB and Parquet, scheduled by Dagster. Pure nodes, catalog-declared IO and one execution plane mean an agent adds the next signal by declaring a node — and the same plane answers the CLI, the MCP face and the Vizro boards.
 
 ---
 
 ## Why it matters — three outcomes
 
-**Agents can extend it without hand-wiring**
-The load-bearing journey: declare the dataset, write the pure node, contract it — checkpointing, IO, timeouts, lineage are all inherited. New signals B8–B10 landed exactly this way, with zero hand-written checkpoint code.
+**Agents extend it without hand-wiring**
+Declare the dataset, write the pure node, contract it — checkpointing, IO, timeouts, lineage and an MCP trigger are inherited. Every new signal rides in this way.
 
-**The gates never bent**
-Frozen exit-code convention, six deterministic gates (each a wave's first deliverable), verify-first discipline. ~21 of 32 stories ran loop-drivable — and no gate was ever weakened to raise that share.
+**The gates hold**
+A frozen exit convention, fixture gates as each capability's first deliverable, and a public contract (`contract.md`) the code is held to. Credentialed runs stay attended.
 
-**The read surface inverted**
-One semantic interface (the BSL) feeds every consumer — Vizro pages, Vizro-AI, MCP tools, A2A, CLI — plus a DuckDB query surface, a universe SBOM, and agent-legible feeds. Feeds beat pages.
+**The read surface is declared once**
+One semantic layer feeds every consumer — Vizro boards and their static exports, Vizro-AI, the MCP face, the A2A channel. Atlas proposes packaging candidates to Mason as records, never recipes.
 
 ---
 
-## The numbers
+## Where it stands
 
-| Metric | Value |
+| Measure | Value |
 | --- | --- |
-| Stories shipped (8 waves, 22 FRs) | **32 / 32** |
-| Merged PRs (bmad-loop, graduated autonomy) | **#58–#105** |
-| Domain pipelines owning all 23 phases | **7** |
-| Hand-wired checkpoints in the new DAG | **0** |
+| Capabilities shipped | **<span data-fact="caps_shipped">53</span>** of <span data-fact="spec_capabilities">CAP-1..73</span> (<span data-fact="caps_ready">2</span> ready, <span data-fact="caps_retired">18</span> retired) |
+| Stories done | **<span data-fact="stories_done_total">173/177</span>** (<span data-fact="epics_done_total">50/54</span> epics) |
+| Package | `pyforge-atlas` <span data-fact="package_version">0.1.0</span> |
+| Run it | `pyforge atlas run --pipelines core` · `POST /stations/atlas/mcp` |
 
 ---
 
@@ -59,7 +59,7 @@ One semantic interface (the BSL) feeds every consumer — Vizro pages, Vizro-AI,
 
 ## The promise
 
-The real deliverable is not speed — it is a DAG an autonomous agent can extend without hand-wiring a single checkpoint.
+The deliverable is not speed — it is a DAG an autonomous agent can extend without hand-wiring a single checkpoint.
 
 **Declare the node. Inherit the machinery.**
 
@@ -71,4 +71,4 @@ Atlas · PyForge family · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

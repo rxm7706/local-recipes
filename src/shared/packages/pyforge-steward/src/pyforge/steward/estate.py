@@ -657,7 +657,7 @@ def run_refresh(deps: EstateDeps, *, transitive: bool) -> DutyResult:
         journal = _refresh_journal(deps, base_sha, command, moves, converge, losses, transitive, steps, realize_due=[])
         journal["refused"] = str(refusal)
         journal_path = _next_journal_path(deps.root, today=deps.now().date())
-        journal_path.write_text(json.dumps(journal, indent=2) + "\n", encoding="utf-8")
+        _write_journal(journal_path, journal, deps.root)
         tail = "" if reset_ok else "; pixi.toml/pixi.lock could NOT be reset to the base commit"
         return DutyResult(
             ok=False,
@@ -694,7 +694,7 @@ def run_refresh(deps: EstateDeps, *, transitive: bool) -> DutyResult:
     journal["fan_out"] = {"ok": fan_ok, "findings": fan_findings}
     today = deps.now().date()
     journal_path = _next_journal_path(deps.root, today=today)
-    journal_path.write_text(json.dumps(journal, indent=2) + "\n", encoding="utf-8")
+    _write_journal(journal_path, journal, deps.root)
 
     summary_lines = [f"estate refresh: journal → {journal_path.relative_to(deps.root)}"]
     if realize_due:
@@ -816,3 +816,55 @@ class EstateDuty:
                 journal_path=Path(journal_arg) if journal_arg else None,
             )
         return DutyResult(ok=False, summary="estate: need plan, refresh, reconcile, verify, realize, or status")
+
+
+# A journal is tracked in a public repository, so it names no path on the machine that wrote it (Story 152.3): the
+# runners still get the absolute argv; only what the journal file records is made portable, at the one write path.
+
+
+def _journal_word(word: str, root: Path) -> str:
+    """One ``argv`` word as a journal records it: a path inside ``root`` relative to it, an interpreter in any pixi
+    environment from ``.pixi`` on (``.pixi/envs/<env>/bin/<name>``), any other absolute path as its basename, and
+    every word that is not an absolute path unchanged."""
+    path = Path(word)
+    if not path.is_absolute():
+        return word
+    for base in dict.fromkeys((root, root.resolve())):
+        if path.is_relative_to(base):
+            return path.relative_to(base).as_posix()
+    parts = path.parts
+    for index in range(len(parts) - 1):
+        if parts[index] == ".pixi" and parts[index + 1] == "envs":
+            return Path(*parts[index:]).as_posix()
+    return path.name or word
+
+
+def _journal_text(text: str, root: Path) -> str:
+    """Free text a journal keeps (a red row's ``output_tail``) with ``root`` cut to relative paths and the home
+    directory written as ``~``."""
+    for base in dict.fromkeys((str(root), str(root.resolve()))):
+        for sep in ("/", "\\"):
+            text = text.replace(base + sep, "")
+    home = Path.home()
+    if len(home.parts) > 1:
+        for sep in ("/", "\\"):
+            text = text.replace(str(home) + sep, "~" + sep)
+    return text
+
+
+def _journal_portable(value: Any, root: Path, key: str | None = None) -> Any:
+    """``value`` with every ``argv`` word and every ``output_tail`` made portable; nothing else changes."""
+    if isinstance(value, dict):
+        return {k: _journal_portable(v, root, k) for k, v in value.items()}
+    if isinstance(value, list):
+        if key == "argv":
+            return [_journal_word(word, root) if isinstance(word, str) else word for word in value]
+        return [_journal_portable(item, root) for item in value]
+    if isinstance(value, str) and key == "output_tail":
+        return _journal_text(value, root)
+    return value
+
+
+def _write_journal(path: Path, doc: dict[str, Any], root: Path) -> None:
+    """Write an estate journal: every verb that writes one writes it here, so no journal records a machine path."""
+    path.write_text(json.dumps(_journal_portable(doc, root), indent=2) + "\n", encoding="utf-8")

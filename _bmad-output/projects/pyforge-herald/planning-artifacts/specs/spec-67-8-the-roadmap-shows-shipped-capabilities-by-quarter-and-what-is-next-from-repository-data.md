@@ -2,7 +2,7 @@
 title: '67.8: The roadmap shows shipped capabilities by quarter and what is next, from repository data'
 type: 'docs'
 created: '2026-11-28'
-status: 'in-review'
+status: 'done'
 story: 67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -82,3 +82,4 @@ Ledger key: `67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

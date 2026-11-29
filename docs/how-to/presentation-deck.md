@@ -248,8 +248,9 @@ in the run's own change, and run `herald deck sync-all` again if a source moved.
 
 ### 4. Land the change
 
-One refresh run is one pull request. A change under `presentations/` is outside `recipes/`, so it takes the
-`maintenance` label, and the Pages build runs `pages-check` on it (see the checklist below).
+One refresh run is one pull request, and a human reviews it once: the reviewer reads the rewritten heads against
+the tree, not the derived files, before it merges. A change under `presentations/` is outside `recipes/`, so it
+takes the `maintenance` label, and the Pages build runs `pages-check` on it (see the checklist below).
 
 ## The check
 

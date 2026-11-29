@@ -22,13 +22,13 @@ style: |
 <!-- _class: lead -->
 
 WARDEN · `pyforge-warden`
-**Six-axis dependency governance gate — four axes shipping in v1, with their gates**
+**Six axes by identity · four live · one exit code**
 
 # Catch risky dependencies before they ship.
 
 ### One gate. Both Python ecosystems.
 
-A single CI gate for both Python worlds — **PyPI** applications and the **conda / conda-forge** scientific, analytics and ML/AI data stacks. v1 checks every dependency across four gated axes — unused code, unpatched CVEs (incl. known-exploited + exploit-likely), risky licenses and end-of-life components — and blocks risky merges automatically; provenance and maintenance axes follow on the roadmap.
+A single CI gate for both Python worlds — **PyPI** applications and the **conda / conda-forge** scientific, analytics and ML/AI data stacks. Four live axes — unused dependencies, known and exploited CVEs, risky licenses, unsupported versions — and one honest verdict: risky merges blocked, a pass never faked. Provenance and maintenance are named and unbuilt. As of <span data-fact="tree_commit_date">2026-11-28</span>.
 
 <!-- Executive one-slide summary. Warden is a CI dependency-trust gate covering both Python ecosystems. -->
 
@@ -37,13 +37,13 @@ A single CI gate for both Python worlds — **PyPI** applications and the **cond
 ## Why it matters — three outcomes
 
 **Cover both worlds · PyPI + conda-forge**
-Application Python **and** the scientific / ML / AI data stack — one gate covers both, with pluggable engines (deptry, osv-scanner + the KEV/EPSS feeds, license-expression, the EOL tiers) behind one report.
+Application Python **and** the scientific / ML / AI data stack — one gate covers both, with pluggable engines (deptry, osv-scanner with the KEV and EPSS feeds, license-expression, the end-of-life tiers) behind one report.
 
-**Six axes · every dependency risk**
-Hygiene, security, license and currency ship in v1 — checked in one pass, gated before merge, never silently green; provenance and maintenance complete the six on the vision roadmap.
+**Four live axes · every dependency risk**
+Hygiene and security gate by default; license and currency gate when configured and feed a visible `warn` when not. Anything unassessed reads `indeterminate` — never silently green.
 
 **Trust at scale · auditable, fleet-wide**
-Schema-validated reports and expiring, recorded waivers across a 20,000+ repo fleet — without ever mutating your source.
+Schema-validated reports, a CycloneDX SBOM and expiring, committed waivers — one verdict per repo across an operator-designated fleet, without ever writing your source.
 
 ---
 
@@ -51,10 +51,10 @@ Schema-validated reports and expiring, recorded waivers across a 20,000+ repo fl
 
 | Metric | Value |
 | --- | --- |
-| Governance axes (v1 · vision) | **4 · 6** |
-| Python ecosystems, one gate | **2** |
-| Consolidated report + SBOM | **1** |
-| Changes to your host or source | **0** |
+| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">29</span>** |
+| Stories done in the tracked ledger | **<span data-fact="stories_done_total">97/97</span>** |
+| Recipe manifests its extractor is held against | **<span data-fact="recipes_count">7872</span>** |
+| Writes to your host or source | **never** |
 
 ---
 
@@ -62,7 +62,7 @@ Schema-validated reports and expiring, recorded waivers across a 20,000+ repo fl
 
 ## Honest by design — no false greens
 
-Warden refuses to fake a pass. If it can't prove your dependencies are safe, it fails — until you pin them, formally accept the risk, or explicitly run `--warn-only`.
+Warden refuses to fake a pass. If it can't prove your dependencies are safe, it fails — until you pin them, formally accept the risk on a clock, or explicitly run `--warn-only`.
 
 **An honest "not verified" beats a false "all clear."**
 
@@ -74,4 +74,4 @@ Warden · module `pyforge.warden` · dist `pyforge-warden`
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

@@ -2,7 +2,7 @@
 title: '67.19: The Warden deck states the present'
 type: 'docs'
 created: '2026-11-28'
-status: 'ready-for-dev'
+status: 'done'
 story: 67-19-the-warden-deck-states-the-present
 spec: spec-pyforge-herald
 difficulty: 'hard'
@@ -74,3 +74,6 @@ Ledger key: `67-19-the-warden-deck-states-the-present`. Type / Effort / Deps: do
 ## Spec Change Log
 
 - 2026-11-28: minted with the Epic 67 chain on the operator rulings of 2026-11-28.
+- 2026-11-28: refresh run done; every surface rewritten to the present and re-derived (`--self-check` for the retired `--doctor` spelling; four live axes and two vision axes; the exit enum with a `warn` under `--warn-as-error`; CAP-1..29, all shipped). `deck_currency.py` reports no finding in `pyforge-warden`; `deck-facts pyforge-warden --check` reads 0 mismatch; the deck's strict `xfail` in `test_deck_history.py` now XPASSes (its removal is the integrating session's). Moved to `in-review`.
+- 2026-11-28: review fixes. The deck no longer claims `requirements.txt` and the PyPI lockfiles (poetry, pdm, uv, Pipfile, pylock) are read natively: it states the manifests `discovery._DISCOVERED_KINDS` holds (pyproject.toml, pixi.toml, environment.yml/.yaml, meta.yaml, recipe.yaml, pixi.lock, conda-lock.yml) plus the flag-gated non-Python lockfiles, that a pyproject.toml contributes its `[project]` dependencies (deptry reads the file natively; osv-scanner reads the pinned requirements Warden synthesizes), and that the PyPI files are not discovered; the uv integration row is dropped; the manifests slide is relabelled "The manifests" (fragment `15-the-manifests.html` replaces `15-six-manifests.html`). Applied to the poster, the deck prototype (slides re-extracted), the Marp deck, infographic and both narrations; the README measurement row reads the measured 34040 px. `deck-facts --check` 0 unmarked / 0 mismatch / 0 drifted; `deck-currency` shows only `input-hash` findings on the derived files, re-derived by the integrating session.
+- 2026-11-28: done. The branch was read by six independent adversarial reviewers; their findings were fixed in two rounds, each round verified by a separate reviewer, and every deck re-derived after the fixes.

@@ -597,7 +597,7 @@ class RealFilesDeriver:
                 repo_root=repo_root,
                 slug=slug,
                 inputs=target.inputs,
-                tools=refresh.export_tools(repo_root),
+                tools=refresh.target_tools(repo_root, target.name),
             )
             self.written.append(target.output.name)
             exported = True

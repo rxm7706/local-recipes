@@ -20,27 +20,27 @@ style: |
 
 <!-- _class: lead -->
 
-MASON · The Artisan · `docs/dreams/packaging-factory.md`
-**The working forge behind the persona**
+MASON · The Artisan · `docs/dreams/pyforge-mason.md`
+**The installable face of the packaging craft**
 
 # We forge the blocks. We ship the structure.
 
-### 769 feedstocks. One craft. Both ecosystems.
+### One craft. Both ecosystems. An honest state for every target.
 
-Mason binds raw software ingredients into deterministic, reproducible, cross-platform structures — PyPI for pure-Python agility, conda-forge for compiled scientific and ML/AI stacks, treated as one craft. Behind the persona stands the AI-assisted packaging factory that already runs this repo: the full recipe lifecycle from generation to merged PR, gated at every step.
+Mason binds raw software ingredients into deterministic, reproducible, cross-platform structures — PyPI for pure-Python agility, conda-forge for compiled scientific and ML/AI stacks, treated as one craft. `pyforge mason` wraps the `conda-forge-expert` craft through one port and never forks it, and builds the PyPI half natively.
 
 ---
 
 ## Why it matters — three outcomes
 
-**Dual-ecosystem, one pipeline**
-The same library ships as wheel **and** conda package from one synchronized release; one lockfile serves every platform. No more "works on pip, breaks on conda."
+**Dual-ecosystem, one motion**
+One command takes a library to TestPyPI, PyPI, a conda channel and conda-forge; a queued conda-forge review is reported **pending**, never done. One lockfile serves every platform.
 
 **Structural integrity by construction**
-rattler-build + pixi, deterministic builds, per-recipe gates (validate → scan → optimize → build → verify) — brittle environments rejected at the forge, not discovered in production.
+The craft's own gates — validate → scan → optimize → build → submit — run through Mason's recipe verbs; a wrapped tool that fails makes Mason exit 1, so a failure is never hidden.
 
 **A forge that learns**
-Every build failure becomes a recorded gotcha (106 and counting) in the conda-forge-expert skill — the craft compounds; the next recipe inherits every lesson.
+Every build failure becomes a recorded gotcha in the `conda-forge-expert` skill, and reaches every Mason install with no change to Mason — the craft compounds; the next recipe inherits every lesson.
 
 ---
 
@@ -48,10 +48,10 @@ Every build failure becomes a recorded gotcha (106 and counting) in the conda-fo
 
 | Metric | Value |
 | --- | --- |
-| Maintained feedstocks | **769** |
-| Local recipe mirrors under governance | **~900 (2,809 files)** |
-| Encoded packaging gotchas (skill) | **106** |
-| Platforms per expanded feedstock | **up to 5** |
+| Recipes in the local mirror | **<span data-fact="recipes_count">7872</span>** |
+| MCP tools on the conda-forge server | **<span data-fact="groundtruth_mcp_tools">46</span>** |
+| Highest-numbered gotcha in the craft | **G<span data-fact="groundtruth_gotcha_max">131</span>** |
+| Capabilities shipped in the Spec | **<span data-fact="caps_shipped">24</span>** |
 
 ---
 
@@ -59,7 +59,7 @@ Every build failure becomes a recorded gotcha (106 and counting) in the conda-fo
 
 ## The promise
 
-Anything the crew needs — PyPI, npm, CRAN, a Go binary, a Rust CLI — becomes an installable, reproducible conda artifact with a paper trail.
+Packaging a library should be a sentence, not an afternoon of YAML archaeology — and a queue should never be reported as a release.
 
 **We forge the blocks. We bind the environment. We ship the structure.**
 
@@ -71,4 +71,4 @@ Mason · the packaging factory · PyForge Guild
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-10-14</span> · <span data-fact="cfe_skill_version">8.100.3</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">384/389</span> · <span data-fact="fleet_stories_done_total">1422/1438</span>
+<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>

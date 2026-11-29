@@ -1,10 +1,10 @@
 # Narration script — PyForge Mason
 
-> Extracted from `PyForge Mason.dc.html` speaker notes (regenerable — do not hand-edit; edit the deck's `data-speaker-notes` in Design and re-extract). 10 scenes.
+> Narration for `PyForge Mason.dc.html`: each scene is that slide's `data-speaker-notes`, which `npm run extract` also carries into the React deck. Edit the notes in the prototype and this file together.
 
 ## Scene 01 — Cover
 
-One line: Mason is the practical builder of the PyForge factory — once Atlas has mapped the landscape and Warden has cleared the perimeter, Mason binds raw software ingredients into concrete, production-ready structures. Behind the persona stands a working forge: 769 feedstocks.
+One line: Mason is the practical builder of the PyForge factory — once Atlas has mapped the landscape and Warden has cleared the perimeter, Mason binds raw software ingredients into concrete, production-ready structures. Behind the persona stands an installable CLI, pyforge mason, over the conda-forge-expert craft.
 
 ## Scene 02 — Act I — The Artisan
 
@@ -24,20 +24,20 @@ Act II: the craft itself — recipes, releases, and environment binding.
 
 ## Scene 06 — The three crafts
 
-The three crafts and their CLI: recipe crafting (v1 recipe.yaml — selectors, multi-outputs, skips), library distribution (simultaneous wheel + conda release), environment binding (unified lockfiles across pip and conda).
+The three crafts and their CLI: recipe crafting through the wrapped conda-forge-expert craft (mason recipe), library distribution to PyPI and conda-forge in one motion (mason package), environment binding into one conda-lock lockfile (mason environment). Every verb has a dry run or writes only what it names.
 
 ## Scene 07 — Act III — The forge today
 
-Act III: unlike most visions, Mason's forge is already running at scale — the AI-assisted conda-forge packaging factory behind this repo.
+Act III: the forge today — an installable CLI over the AI-assisted conda-forge packaging factory behind this repo.
 
 ## Scene 08 — A working forge
 
-Mason's real grounding: the AI-assisted packaging factory — 769 maintained feedstocks, the full staged-recipes lifecycle from generation to PR submission, and the modern rattler-build + pixi toolchain.
+Mason's real grounding: pyforge mason installs anywhere pixi does; its recipe verbs carry the whole staged-recipes lifecycle from generation to PR submission through the craft; its engines are the modern conda and Python toolchain, found on PATH and never downloaded.
 
 ## Scene 09 — Ship to both worlds
 
-The payoff: one release, two registries — the same library lands as wheel and conda package from one synchronized pipeline; one lockfile serves every platform. Downstream usability maximized.
+The payoff: one release, two registries — the wheel lands on PyPI after a TestPyPI rehearsal and the recipe goes to conda-forge as a pull request, reported pending, never done, until the reviewers act. One lockfile serves every platform.
 
 ## Scene 10 — We ship the structure
 
-Close on the motto: we forge the blocks, we bind the environment, we ship the structure. Hand the pristine artifacts to Herald for the proclamation.
+Close on the motto: we forge the blocks, we bind the environment, we ship the structure. The hand that builds is never the gate that judges — Warden decides whether shipping was allowed, and Herald proclaims what shipped.

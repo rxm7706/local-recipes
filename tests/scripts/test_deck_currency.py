@@ -240,7 +240,7 @@ def test_a_retired_verb_is_drifted_with_its_deck_surface_and_line(tree):
                       "detail": "`alpha seed`: alpha has no verb seed (the recorded verb list or contract.md)"}]
     # --prove lives only under the contract's Retired verbs section
     assert [f["detail"] for f in _rules(report)["cited-flag"]] == [
-        "`alpha … --prove`: no station's contract.md names --prove"]
+        "`alpha … --prove`: alpha's contract.md names no --prove for alpha"]
 
 
 def test_a_retired_sub_verb_is_drifted(tree):
@@ -258,8 +258,60 @@ def test_a_verb_the_recorded_list_lacks_is_drifted_without_a_contract(tree):
 def test_a_flag_no_station_has_is_drifted(tree):
     _poster(tree, '<p><span class="code">alpha run --turbo</span></p>')
     flags = _rules(_judge(tree))["cited-flag"]
-    assert [f["detail"] for f in flags] == ["`alpha … --turbo`: no station's contract.md names --turbo"]
+    assert [f["detail"] for f in flags] == ["`alpha run … --turbo`: alpha's contract.md names no --turbo for alpha run"]
     assert flags[0]["line"] == _line_of(tree, POSTER_REL, "--turbo")
+
+
+BETA_CONTRACT = "# Beta\n\n## CLI verbs\n\n| Verb path | Flags |\n|---|---|\n| `beta scan` | `--deep` |\n"
+
+
+def test_a_flag_only_another_station_names_is_drifted(tree):
+    """A cited flag is judged against the cited station's own contract, never the union of
+    every station's: --deep is beta's, so alpha cannot take it."""
+    _write(tree, "_bmad-output/projects/pyforge-beta/planning-artifacts/specs/spec-pyforge-beta/contract.md",
+           BETA_CONTRACT)
+    _poster(tree, '<p><span class="code">alpha run --deep</span> and <span class="code">beta scan --deep</span></p>')
+    flags = _rules(_judge(tree))["cited-flag"]
+    assert [f["detail"] for f in flags] == ["`alpha run … --deep`: alpha's contract.md names no --deep for alpha run"]
+
+
+def test_a_flag_is_judged_against_the_cited_verb_s_own_row(tree):
+    """A flag on one verb's row is that verb's (and its sub-verbs'): `alpha show` takes --json
+    but not run's --format; `alpha show item` takes its own --depth and show's --json."""
+    _poster(tree, '<p><span class="code">alpha show --format</span>, <span class="code">alpha show item --json</span>, '
+                  '<span class="code">alpha show item --depth 2</span>, <span class="code">alpha run --depth</span></p>')
+    flags = _rules(_judge(tree))["cited-flag"]
+    assert sorted(f["detail"] for f in flags) == [
+        "`alpha run … --depth`: alpha's contract.md names no --depth for alpha run",
+        "`alpha show … --format`: alpha's contract.md names no --format for alpha show",
+    ]
+
+
+def test_a_flag_the_contract_names_outside_any_verb_row_is_the_whole_station_s(tree):
+    contract = tree / "_bmad-output/projects/pyforge-alpha/planning-artifacts/specs/spec-pyforge-alpha/contract.md"
+    contract.write_text(CONTRACT + "\n## Global options\n\n`--verbose` is taken by every verb.\n", encoding="utf-8")
+    _poster(tree, '<p><span class="code">alpha run --verbose</span></p>')
+    assert "cited-flag" not in _rules(_judge(tree))
+
+
+@pytest.mark.parametrize("cited, flag", [
+    ("herald deck sync-all --force", "--force"),
+    ("herald deck currency --dry-run", "--dry-run"),
+    ("herald deck record-publish pyforge-herald --yes", "--yes"),
+])
+def test_herald_s_own_contract_judges_a_flag_cited_for_herald(tree, cited, flag):
+    """Over herald's real contract.md: a flag its row for the cited verb does not name is a
+    finding, even where another herald verb takes it (--dry-run is sync-all's, not currency's)."""
+    herald = "_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/contract.md"
+    _write(tree, herald, (REPO_ROOT / herald).read_text(encoding="utf-8"))
+    _write(tree, "src/shared/packages/pyforge-herald/pyproject.toml",
+           '[project]\nname = "pyforge-herald"\n\n[project.scripts]\nherald = "pyforge.herald.cli:main"\n')
+    _write(tree, "docs/governance/guild-roster.json", '{"stations": ["alpha", "beta", "herald"]}')
+    _poster(tree, f'<p><span class="code">{cited}</span>, <span class="code">herald deck sync-all --dry-run</span>, '
+                  '<span class="code">herald deck currency --json --deck pyforge-herald</span></p>')
+    flags = [f["detail"] for f in _rules(_judge(tree)).get("cited-flag", [])]
+    assert len(flags) == 1 and flags[0].endswith(f"herald's contract.md names no {flag} for {cited.split(' ', 3)[0]} "
+                                                f"{cited.split(' ')[1]} {cited.split(' ')[2]}"), flags
 
 
 def test_a_missing_path_is_drifted(tree):
@@ -387,6 +439,92 @@ def test_an_author_exemption_covers_its_line_or_region(tree):
         "`alpha gone`: alpha has no verb gone (the recorded verb list or contract.md)"]
 
 
+def test_an_exemption_never_covers_a_history_marker_or_a_retired_capability(tree):
+    _poster(tree, '<!-- deck-currency:ignore-start -->\n<p>Story 4.2 shipped it.</p>\n<p>CAP-2 seeds every deck.</p>\n'
+                  '<p><span class="code">alpha bogus</span></p>\n<!-- deck-currency:ignore-end -->\n'
+                  '<!-- deck-currency:ignore -->\n<p>Epic 9 and <span class="code">alpha nope</span></p>')
+    rules = _rules(_judge(tree))
+    assert sorted(f["detail"] for f in rules["history-marker"]) == ["a Story id: Story 4.2", "an Epic id: Epic 9"]
+    assert [f["detail"].split(" is shown live")[0] for f in rules["retired-cap"]] == ["CAP-2"]
+    assert "cited-verb" not in rules  # what an exemption may cover, it still covers
+
+
+def test_an_ignore_start_without_an_end_is_a_finding_and_exempts_nothing(tree):
+    _write(tree, deck_currency.HERALD_PAGES[1],
+           "# Troubleshoot\n\n<!-- deck-currency:ignore-start -->\n`alpha bogus`\n\n`alpha gone`\n")
+    rules = _rules(_judge(tree))
+    assert rules["unclosed-ignore"] == [deck_currency.finding(
+        deck_currency.HERALD_DOCS, deck_currency.HERALD_PAGES[1], 3, "unclosed-ignore",
+        "deck-currency:ignore-start has no deck-currency:ignore-end after it: the region exempts nothing")]
+    assert sorted(f["detail"].split(":")[0] for f in rules["cited-verb"]) == ["`alpha bogus`", "`alpha gone`"]
+
+
+def test_an_ignore_end_alone_exempts_nothing(tree):
+    _write(tree, deck_currency.HERALD_PAGES[1], "# Troubleshoot\n\n<!-- deck-currency:ignore-end -->\n`alpha bogus`\n")
+    assert [f["detail"].split(":")[0] for f in _rules(_judge(tree))["cited-verb"]] == ["`alpha bogus`"]
+
+
+# ------------------------------------------------- commands outside code markup
+
+@pytest.mark.parametrize("markup", [
+    "<table><tr><td>alpha seed</td><td>gone</td></tr></table>",
+    '<svg viewBox="0 0 10 10"><text x="1" y="1">alpha seed</text></svg>',
+    "<div>alpha seed pyforge-alpha</div>",
+    "<p>$ pyforge alpha seed</p>",
+])
+def test_a_command_in_a_prose_segment_is_judged(tree, markup):
+    _poster(tree, markup)
+    verbs = _rules(_judge(tree))["cited-verb"]
+    assert [f["detail"].split(":")[0] for f in verbs] in (["`alpha seed`"], ["`pyforge alpha seed`"])
+    assert verbs[0]["line"] == _line_of(tree, POSTER_REL, "alpha seed")
+
+
+def test_a_flag_in_a_prose_segment_is_judged(tree):
+    _poster(tree, "<div>alpha run --turbo</div>")
+    assert [f["detail"] for f in _rules(_judge(tree))["cited-flag"]] == [
+        "`alpha run … --turbo`: alpha's contract.md names no --turbo for alpha run"]
+
+
+@pytest.mark.parametrize("markup", [
+    "<p>alpha is the station that runs.</p>",          # a prose word follows the program
+    "<p>Run alpha seed later.</p>",                    # the segment does not begin with the program
+    "<td>alpha</td>",                                  # a program alone
+    "<p>the alpha seed</p>",
+    "<table><tr><td>alpha renders</td><td>the page</td></tr></table>",   # the station as a sentence's subject
+    "<div>alpha stories done, from its ledger</div>",
+])
+def test_running_text_that_names_a_station_is_not_a_command(tree, markup):
+    _poster(tree, markup)
+    assert "cited-verb" not in _rules(_judge(tree))
+
+
+def test_a_markdown_prose_line_or_cell_is_a_segment(tree):
+    _write(tree, deck_currency.HERALD_PAGES[2],
+           "# Page\n\n| Command | What |\n|---|---|\n| alpha seed | gone |\n\n- alpha nope\n\nalpha runs fine.\n")
+    details = sorted(f["detail"].split(":")[0] for f in _rules(_judge(tree))["cited-verb"])
+    assert details == ["`alpha nope`", "`alpha seed`"]
+
+
+def test_each_command_of_a_joined_run_in_prose_is_judged_on_its_own(tree):
+    _poster(tree, "<div>alpha run --json · alpha show --depth → alpha seed</div>")
+    rules = _rules(_judge(tree))
+    assert [f["detail"] for f in rules["cited-flag"]] == [
+        "`alpha show … --depth`: alpha's contract.md names no --depth for alpha show"]
+    assert [f["detail"].split(":")[0] for f in rules["cited-verb"]] == ["`alpha seed`"]
+
+
+def test_a_br_inside_code_ends_a_command(tree):
+    """`<br>` lines in one code block are separate commands: a flag of the second is never
+    judged against the first (`alpha run … --depth` would be a false finding)."""
+    _poster(tree, '<p><span class="code">alpha run --json<br>alpha show item --depth 2</span></p>')
+    assert "cited-flag" not in _rules(_judge(tree))
+
+
+def test_a_quoted_message_s_colon_ends_the_command(tree):
+    _poster(tree, '<pre>alpha: Error: alpha show item: supply one of --depth</pre>')
+    assert "cited-flag" not in _rules(_judge(tree))
+
+
 def test_deck_filter_judges_only_the_named_decks(tree):
     _poster(tree, "<p>Story 1.2</p>")
     _write(tree, "presentations/pyforge-beta/project/Beta Infographic standalone.html", "<p>Epic 9</p>\n")
@@ -432,6 +570,17 @@ def test_a_tree_without_its_roster_exits_two(tree, capsys):
     (tree / "docs/governance/guild-roster.json").unlink()
     assert deck_currency.main(["--root", str(tree), "--json"]) == 2
     assert "guild-roster.json" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize("decks", [["pyforge-nope"], ["pyforge-alpha", "pyforge-nope"], ["_design-systems"]])
+def test_an_unknown_deck_exits_two_naming_the_slug(tree, capsys, decks):
+    argv = ["--root", str(tree), "--json"]
+    for deck in decks:
+        argv += ["--deck", deck]
+    assert deck_currency.main(argv) == 2
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "cannot run" in captured.err and decks[-1] in captured.err
 
 
 def test_usage_errors_exit_two():
@@ -495,3 +644,32 @@ def test_the_check_runs_from_a_blobless_clone(tree, tmp_path):
     report = json.loads(proc.stdout)
     assert report["listing"] == "git" and report["verdict"] == "drifted"
     assert [f["detail"] for f in report["findings"]] == ["an Epic id: Epic 4"]
+
+
+@git
+def test_the_judged_tree_supplies_data_never_code(tree, tmp_path):
+    """A hook the judged repository configures (core.fsmonitor) never runs, through
+    `git ls-files` or `git check-ignore`."""
+    _poster(tree, '<p>See <span class="code">scripts/gone.py</span>.</p>')
+    _commit(tree)
+    marker = tmp_path / "hook-ran"
+    hook = tmp_path / "fsmonitor-hook.sh"
+    hook.write_text(f"#!/bin/sh\necho ran >> '{marker}'\nexit 1\n", encoding="utf-8")
+    hook.chmod(0o755)
+    _git(tree, "config", "core.fsmonitor", str(hook))
+    _git(tree, "config", "core.untrackedCache", "true")
+    subprocess.run(["git", "-C", str(tree), "ls-files"], check=True, capture_output=True)
+    assert marker.exists(), "the planted hook does not run under a bare git call: the test proves nothing"
+    marker.unlink()
+    report = _judge(tree)
+    assert report["listing"] == "git"
+    assert [f["detail"] for f in _rules(report)["missing-path"]] == ["`scripts/gone.py`: the tree holds no such path"]
+    assert not marker.exists(), "a git call of the check ran the judged repository's fsmonitor hook"
+
+
+def test_a_pixi_environment_name_is_not_read_as_a_station_program() -> None:
+    # `pixi run -e pyforge-atlas atlas-build`: pyforge-atlas is the value of -e, not the atlas program.
+    segment = "pixi run -e pyforge-atlas atlas-build"
+    assert deck_currency._ENV_FLAG_BEFORE.search(segment[: segment.index("pyforge-atlas")])
+    assert deck_currency._ENV_FLAG_BEFORE.search("pixi run --environment=")
+    assert not deck_currency._ENV_FLAG_BEFORE.search("run the station cli: ")

@@ -2,61 +2,109 @@
   {
     "id": "01-cover",
     "label": "Cover",
-    "notes": "One line: Herald is the visual media and communications engine of the PyForge Dream-to-Code factory — the first to touch the Dream and the last voice in the pipeline. Its first organ, the Design↔Code bridge, is already real.",
+    "notes": "Herald is the voice and visual surface of the PyForge Dream-to-Code factory. It argues each Dream as a deck, keeps every deck true to the repository, and proclaims progress, success and operations with the evidence attached.",
     "bg": "#f3f2f2"
   },
   {
     "id": "02-act-i-the-proclaimer",
     "label": "Act I — The Proclaimer",
-    "notes": "Act I: who Herald is. Herald bookends the pipeline — it renders the Dream into The Deck before the factory spins, and returns as the megaphone after the crew ships.",
+    "notes": "Act I: who Herald is. Herald is the factory's outward voice. Its work is continuous — a Dream argued before the build, the build made legible while it runs, the ship proclaimed after it, the long tail announced.",
     "bg": "#201e1d"
   },
   {
     "id": "03-invisible-engineering-is-failed-engineering",
     "label": "Invisible engineering is failed engineering",
-    "notes": "Mindset one: high-impact visibility. Herald rejects dry, unreadable raw logs and distills pipeline telemetry into scannable, visually striking dashboards and briefings that reflect the original vision.",
+    "notes": "The problem: the work is real and the story of it lives in commit logs and scrollback. A page written from memory is wrong by the next merge. Herald derives, never declares: every number a row in a ledger, every command one the station has today.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "04-proactive-synthesis",
-    "label": "Proactive synthesis",
-    "notes": "Mindset two: Herald is a story-driven synthesizer. It aggressively pulls data from the rest of the crew and stitches fragmented changelogs, audit metrics and build statuses into one cohesive narrative.",
+    "id": "04-four-moments-of-proclamation",
+    "label": "Four Moments of Proclamation",
+    "notes": "The model: four Moments, and every product passes through all of them. Pitch — a Dream must be argued: the deck family. Progress — a build in flight is not self-explaining: progress records. Success — shipping is not being known to have shipped: claims with evidence. Operations — the long tail nobody announces: notices.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "05-act-ii-the-organs",
-    "label": "Act II — The organs",
-    "notes": "Act II: the working machinery. Herald is not all aspiration — its first organ, the Design↔Code bridge, is already realized and documented.",
+    "id": "05-act-ii-the-cast",
+    "label": "Act II — The cast",
+    "notes": "Act II: the cast. Every station renders its own verdict; Herald renders none of them. It reads their ledgers and tells their story.",
     "bg": "#201e1d"
   },
   {
-    "id": "06-the-design-code-bridge-realized",
-    "label": "The Design–Code bridge — realized",
-    "notes": "The first organ, realized 2026-07-23: Claude Design and Claude Code as one continuous surface. Seed a Design project from the repo, design visually, pull the prototype back — extract, build, export. Zero downloads; etags catch conflicts. Piloted with the Marshal deck.",
+    "id": "06-one-voice-for-the-guild",
+    "label": "One voice for the guild",
+    "notes": "The guild: Marshal runs the line, Atlas maps the terrain, Warden holds the one pull-request gate, Mason builds and ships, Doctor checks the vitals, Scribe keeps the team's memory, Steward keeps the estate. Herald reads every ledger and proclaims from it, and Scribe is its inward twin: Herald tells the world, Scribe tells the team.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "07-act-iii-the-reach",
-    "label": "Act III — The reach",
-    "notes": "Act III: Herald's reach — one method carried to every surface, every agent, every audience.",
+    "id": "07-act-iii-running-the-line",
+    "label": "Act III — Running the line",
+    "notes": "Act III: the mechanics. How a deck is authored, derived, checked, published and brought back current.",
     "bg": "#201e1d"
   },
   {
-    "id": "08-bmad-everywhere",
-    "label": "BMAD everywhere",
-    "notes": "Herald ships the CLI that wires BMAD into monorepos and runs multiple projects simultaneously — registration, switching, per-project isolation. And it keeps the method tool-agnostic: Devin, GitHub Copilot and its agents, Claude, Cursor — never vendor-locked.",
+    "id": "08-the-repository-is-the-source",
+    "label": "The repository is the source",
+    "notes": "Every deck source is tracked under presentations. The operator publishes the deck as a Claude Slides artifact and the poster as an HTML artifact; people view, comment and edit there. At the next refresh each wanted edit is re-applied by hand to the source it was published from. Nothing copies an artifact over a repository file, and Herald never calls claude.ai.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "09-the-megaphone",
+    "id": "09-the-refresh-run",
+    "label": "The refresh run",
+    "notes": "The refresh run: one command re-derives the facts, the Infographic Deck and the exports, each step only where an input hash moved. Every derived file carries a stamp naming its inputs' hashes and the tool versions, so a second run on unchanged inputs writes nothing and re-exports no PowerPoint. The browser is the pinned headless shell from the lock, and the fonts are bundled.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "10-the-check",
+    "label": "The check",
+    "notes": "The check judges structural drift only: a command, flag or path a page cites that the tree no longer has, a roster or verb list that moved, a retired capability shown live, a history marker, a derived file whose inputs changed. A count that moves with every merge is reported, never judged. It needs only the standard library and PyYAML, so it runs from a blobless clone; doctor runs it from its own checkout and holds the verdict.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "11-act-iv-the-product",
+    "label": "Act IV — The product",
+    "notes": "Act IV: the product as it stands — the herald CLI and the surfaces of Moments two to four.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "12-the-herald-cli",
+    "label": "The herald CLI",
+    "notes": "The herald CLI is the sole public contract; pyforge herald is the same grammar. Its top-level commands are deck, progress, success, notice and scheduler. The deck verbs derive, check, publish to object storage and export; none of them reaches claude.ai. Every verb and argument is a row of the contract, and a meta-test holds the parser to it.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "13-the-megaphone",
     "label": "The megaphone",
-    "notes": "Step 6: after the crew ships, Herald harvests the telemetry — Atlas and Warden outputs become infographics, commit deltas become weekly briefs, and the notables broadcast to every channel: Slack, email, wikis.",
+    "notes": "After the crew ships, Herald proclaims. A signed landing becomes a progress record and a draft success claim; the operator reviews and publishes the claim with its evidence links; a notice carries its migration path and deadline. One scheduled pass revalidates evidence and writes the weekly progress snapshot. The Pages site and the dossier are built from the tree.",
     "bg": "#f3f2f2"
   },
   {
-    "id": "10-make-the-factory-seen",
+    "id": "14-act-v-who-it-serves",
+    "label": "Act V — Who it serves",
+    "notes": "Act V: who Herald serves and where it runs — offline by construction, on the Foundry Platform.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "15-what-each-reader-gets",
+    "label": "What each reader gets",
+    "notes": "The operator gets one command to refresh, one check to trust, and keeps the publish. The engineering lead gets decks that match the code. The reviewer gets a refresh as one readable change. The newcomer gets one deck per station in the same six acts. And it all runs offline: bundled fonts, a pinned browser, self-contained twins.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "16-act-vi-the-road-ahead",
+    "label": "Act VI — The road ahead",
+    "notes": "Act VI: what comes next — now, next and later, and the creed.",
+    "bg": "#201e1d"
+  },
+  {
+    "id": "17-now-next-later",
+    "label": "Now, next, later",
+    "notes": "Now: the refresh run and the check bring every station deck and herald's docs pages to the present. Next: the operator publishes each deck and poster as Claude Artifacts and records each publish, and a weekly routine runs the check. Later: the foundry root rebuilds herald from its Spec and regenerates the decks from these tracked sources; this repository stays the control plane.",
+    "bg": "#f3f2f2"
+  },
+  {
+    "id": "18-make-the-factory-seen",
     "label": "Make the factory seen",
-    "notes": "Close: invisible engineering is failed engineering. Herald exists so the dream is illustrated before the work, and the work is proclaimed after the ship.",
+    "notes": "Close: invisible engineering is failed engineering. Herald exists so the Dream is argued before the work, the work is proclaimed after the ship, and every page about it is true on the day it was refreshed.",
     "bg": "#ec3013"
   }
 ]
