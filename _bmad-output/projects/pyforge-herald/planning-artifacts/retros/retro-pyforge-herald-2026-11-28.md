@@ -6,7 +6,7 @@ updated: '2026-11-28'
 epic: 67
 epics: [67]
 date: '2026-11-28'
-verdict: rejected
+verdict: accepted-with-open-items   # rejected at the headless run; amended by the close-out addendum below once its blocking items cleared
 criteria: declared
 headless: true
 scope: 'Epic 67 of the herald currency PR (branch herald-currency-2026-11-28): Stories 67.1 to 67.20, the Design-only files kept, five decks retired, the Design bridge retired, the currency check, the refresh run, the structural facts, the present-tense standard and its tests, the roadmap, herald''s docs pages and the ten station decks plus agentic-sdlc refreshed. Written by bmad-retrospective, headless. The herald package''s pyproject.toml and src moved on 2026-11-28 (the mcp dependency dropped, the bridge modules removed), so this is the code->retro retrospective the chain-currency sweep owes.'
@@ -19,6 +19,8 @@ evidence:
 ---
 
 # pyforge-herald — Retrospective, Epic 67 (2026-11-28)
+
+> **Squash note (2026-11-28, before landing).** Commits 7c52760c9b, 578609901e, 34c1da6b84 and 006d3afc42, named below as they stood when this retrospective was written, were squashed into a14e019905 before the branch was pushed (operator ruling "Squash before push", so only the final pptx bytes reach history); read each as that commit, whose tree is byte-identical to theirs combined.
 
 ## Epic summary
 
@@ -288,3 +290,7 @@ closes the failing criterion; a human may then override to **accepted-with-open-
 - The document lives at `planning-artifacts/retros/retro-pyforge-herald-2026-11-28.md`, the station's tracked retro
   home that the chain-currency sweep reads, not the skill's default Tier-3 path.
 - The working tree's uncommitted changes (the verify-round-2 fixes) were read as part of the epic's state.
+
+## Close-out addendum (2026-11-28, integrator)
+
+Action items 1 and 2 were done before landing: the generated pages (roadmap, pixi tasks, GitHub workflows, station cheat sheet) were regenerated from a clean tree, the decks were re-derived after the facts refresh (`deck-currency` current with 0 findings; `sync-all --dry-run` unchanged for every deck), the twenty Epic 67 `**Status:**` lines read done and Story 67.5's flag cleanup date reads 2027-02-26. Items 3 (DW-herald-50-4-1 resolved, DW-herald-52-1-2 narrowed), 4 (CAP-66 and the how-to name the one human review per run) and 9 (one final skill build after the last code edit) are done; items 5 to 8 are rows DW-herald-67-5-1, DW-herald-67-5-2, DW-herald-67-5-3, DW-herald-67-4-1 and DW-warden-cap2-2026-11-28-1. With the blocking criterion cleared, the decision reads accepted with open items.

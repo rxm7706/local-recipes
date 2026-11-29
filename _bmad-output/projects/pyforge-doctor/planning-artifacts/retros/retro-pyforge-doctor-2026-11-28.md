@@ -5,7 +5,7 @@ epic: 74
 date: '2026-11-28'
 created: '2026-11-28'
 updated: '2026-11-28'
-verdict: rejected
+verdict: accepted-with-open-items   # rejected at the headless run; amended by the close-out addendum below once its blocking items cleared
 criteria: declared
 headless: true
 scope: 'Epic 74, Stories 74.1 and 74.2 (done at retro time), built inside the one-PR herald currency effort of 2026-11-28 (branch herald-currency-2026-11-28, base main 34cec70dd2), beside herald Epic 67, steward Epic 152, scribe Epic 40 and marshal Epics 132 and 133. Read on the close-out working tree: the ledger, SPEC.md markers and story statuses are flipped there but not yet committed. Written as the reconciler half of chain currency: the doctor code is newer than the previous doctor retro (2026-10-26).'
@@ -20,6 +20,8 @@ evidence:
 ---
 
 # pyforge-doctor — Retrospective (Epic 74)
+
+> **Squash note (2026-11-28, before landing).** Commits 7c52760c9b, 578609901e, 34c1da6b84 and 006d3afc42, named below as they stood when this retrospective was written, were squashed into a14e019905 before the branch was pushed (operator ruling "Squash before push", so only the final pptx bytes reach history); read each as that commit, whose tree is byte-identical to theirs combined.
 
 ## Epic summary
 
@@ -274,3 +276,7 @@ retrospective (it resumes from this file) or an operator decision moves it.
 - The verdict was rendered without the operator: **rejected**, because a declared criterion is unmet with no human
   decision (rubric rule 2). Every action item above is proposed, none applied.
 - No session logs or dispatch journal exist for these stories.
+
+## Close-out addendum (2026-11-28, integrator)
+
+Action items 1 to 4 were done before landing: the three stale generated pages were regenerated from a clean tree, the Story 74.1 and 74.2 `**Status:**` lines read done, `epic-74-retrospective` reads done in the ledger, and `cli_bridge.run_git` runs every git call with core.fsmonitor and core.untrackedCache off (regression test `test_run_git_never_runs_a_hook_the_judged_repository_names_in_core_fsmonitor`) inside Story 74.1's surface, so no new Story was needed. Items 5 and 6 are operator rulings, rows DW-doctor-74-2-1 and DW-doctor-74-1-1; item 7 carries the prior retrospective's rows. With the blocking reds cleared, the decision reads accepted with open items.
