@@ -3768,7 +3768,8 @@ resolution: 2026-11-29 — fixed: REDIS_SSL stays, with a comment that nothing i
   origin: spec-deferred dae189bbb8f6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the redis cache aliases bound their socket connect and read timeouts. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/platformapp/front_door/lane1_runtime.py:18 sets IGNORE_EXCEPTIONS: True; grep for SOCKET_CONNECT_TIMEOUT / SOCKET_TIMEOUT in the file returns zero matches. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by exhaustive grep of the cited file — the thing this entry says is missing is still missing (zero matches). `SOCKET_CONNECT_TIMEOUT` returns **zero matches** in `lane1_runtime.py` — so `django_cache_aliases` still sets no socket timeouts and a partitioned redis-cache still stalls each limiter call for the kernel's TCP timeout instead of failing closed quickly.

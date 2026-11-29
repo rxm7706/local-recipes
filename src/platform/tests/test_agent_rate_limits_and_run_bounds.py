@@ -522,6 +522,9 @@ def test_limiter_state_lives_on_redis_cache_not_the_broker() -> None:
 
     assert rate_limit.CACHE_ALIAS in aliases
     assert aliases[rate_limit.CACHE_ALIAS]["LOCATION"] == cache_url
+    options = aliases[rate_limit.CACHE_ALIAS]["OPTIONS"]
+    assert options["SOCKET_CONNECT_TIMEOUT"] == 5
+    assert options["SOCKET_TIMEOUT"] == 5
     assert channel_layers_for_broker(broker_url)["default"]["CONFIG"]["hosts"] == [
         broker_url,
     ]

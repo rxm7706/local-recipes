@@ -4948,7 +4948,7 @@
    "src/platform/platformapp/front_door/celery_task_backend.py": "1627bc2aae65cb567bdc62c6beff0c342ef6bff9",
    "src/platform/platformapp/front_door/console_parity.py": "f3b0e086d570536eeb819c2f55503c9bc153f52d",
    "src/platform/platformapp/front_door/detector_jobs.py": "597433928c08b02849c1c9879cb1765aac88b142",
-   "src/platform/platformapp/front_door/lane1_runtime.py": "f7ce3cd5c3a23c9938d69ef0cbeb52d92bb3c25e",
+   "src/platform/platformapp/front_door/lane1_runtime.py": "0c7f95d6e2bf0a6b142fa2bc45805efed1098309",
    "src/platform/platformapp/front_door/lane1_seed.py": "c0e308e077904820d5798f6d754ccbf4f2a52ec9",
    "src/platform/platformapp/front_door/middleware.py": "2cec9cc2fd7fcbb86670e6840eee5fa0b6e4f029",
    "src/platform/platformapp/front_door/migrations/0001_homepage.py": "aa94fa68609fc7c1ebd2c1cfaa17c5afd8c3c576",
@@ -5038,7 +5038,7 @@
    "src/platform/tests/policy/test_test_databases_still_migrate.py": "2e7b1d80edb7035bc59582e8c58458db730b38b3",
    "src/platform/tests/policy/test_typing_policy.py": "e807c419113a07d8d840e32e4f728ddeb4d15fd6",
    "src/platform/tests/policy/test_warden_platform_env_import.py": "cab6530bd9f0c655225e8947db4d82f0e439c143",
-   "src/platform/tests/test_agent_rate_limits_and_run_bounds.py": "fdbd2cfa07f7e199d4fbd3b6fbee06cecbc097de",
+   "src/platform/tests/test_agent_rate_limits_and_run_bounds.py": "123b2685591603267682024ef45746152ec2aa14",
    "src/platform/tests/test_asgi_seam.py": "dd091680d9b2f942d22da6b1d4bbfb0dd57a4061",
    "src/platform/tests/test_atlas_mcp_host.py": "78280a839882331d3327fc2ae7c480e27c0b5f03",
    "src/platform/tests/test_atlas_portal_inventory_row.py": "b1b4a5c8ea45344fb61c1e9a29a77fd3514e7d3a",
@@ -5902,7 +5902,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "f32b01743d62bf7bfcc66e4e445a822479724881"
+  "memlog": "bea6370616ffb529eea2675da0853ef8a980a40a"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
