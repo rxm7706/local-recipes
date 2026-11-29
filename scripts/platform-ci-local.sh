@@ -471,7 +471,7 @@ run_platform_ci_local() {
     step test "Policy suite" "${py[@]}" -m pytest tests/policy -q -p no:cacheprovider &&
     step test "sqlmigrate extraction" "${py[@]}" -m db.sqlmigrate_extraction &&
     step test "Full test suite (platformapp app tests, the ASGI seam, and the import boundary)" \
-      "${py[@]}" -m pytest -q -p no:cacheprovider -n 4 --dist loadgroup
+      "${py[@]}" -m pytest -q -p no:cacheprovider
     popd >/dev/null || exit 2
   }
 

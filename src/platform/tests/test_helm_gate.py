@@ -159,6 +159,7 @@ def test_a_real_pytest_run_reports_each_branch(
         key: value
         for key, value in os.environ.items()
         if key not in {"CI", "DJANGO_SETTINGS_MODULE", "PYTEST_ADDOPTS"}
+        and not key.startswith(("PYTEST_", "_PYTEST"))
     }
     if ci is not None:
         env["CI"] = ci
