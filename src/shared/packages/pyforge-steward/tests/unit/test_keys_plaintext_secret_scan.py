@@ -306,3 +306,14 @@ def test_a_secret_inside_git_pixi_or_node_modules_is_not_scanned(tmp_path):
         (directory / "secret.txt").write_text(secret, encoding="utf-8")
     (tmp_path / "clean.txt").write_text("hello", encoding="utf-8")
     assert scan_directory_for_secrets(tmp_path) == []
+
+
+def test_a_file_over_the_scan_cap_is_an_oversize_finding(tmp_path, monkeypatch):
+    from pyforge.steward import keys as keys_module
+
+    target = tmp_path / "huge.bin"
+    target.write_bytes(b"x")
+    monkeypatch.setattr(keys_module, "_SCAN_MAX_BYTES", 0)
+    found = keys_module.scan_file_for_secrets(target)
+    assert [item.pattern_name for item in found] == ["oversize"]
+    assert found[0].line == 0

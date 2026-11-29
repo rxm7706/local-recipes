@@ -307,7 +307,8 @@ resolution: 2026-11-29 — fixed: age replaces the output only after a successfu
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `scan_file_for_secrets` slurps each file whole (`read_bytes()` + full-text decode, up to ~2-4x memory expansion) with no size cap or streaming, so a single multi-GB file anywhere in the scanned tree (build artifact, packfile, database dump) exhausts memory and can OOM-kill the audit mid-scan — and a SIGKILL bypasses even the primitive's fail-loud posture, since no Python exception reaches the caller. Harmless at this story's fixture scale; needs a size gate or chunked/streaming read before Story 1.6 points the scan at real repo trees. Distinct from the existing `.git`/`.pixi`-walk entry, which is about scan scope/speed/false positives, not memory exhaustion.
   evidence: Flagged independently by both review agents in Story 1.3's second follow-up review pass 2026-07-30; code-certain from `src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py` — `path.read_bytes()` materializes the full file and `scan_directory_for_secrets` feeds it every regular file in the walk with no size check.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a file over the 16 MiB scan cap is an oversize finding and is not read whole. (deferral burn-down, Story 154.2)
   severity: medium
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py:548-549 `text = path.read_bytes().decode(...)` still materializes the whole file with no size check, and `scan_directory_for_secrets` (keys.py:565-603) feeds it every regular file found in the walk with no size gate. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4836,7 +4837,8 @@ resolution: 2026-11-29 — fixed: a non-BMP TOML string stays a scalar, a false 
   origin: spec-deferred 04cfd91d5366 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: an empty setup-skill source and an empty conda share both raise RuntimeError. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — provision.py:948 _provision_setup_skill unchanged since 2026-09-20; branch remains unreachable given bmb's own registration per entry's own analysis. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. `_provision_setup_skill`'s empty-`skill_names` RuntimeError branch remains unreachable given bmb's own registration.
@@ -4908,7 +4910,8 @@ resolution: 2026-11-29 — duplicate (duplicate of DW-FU-46-4-3). (deferral burn
   origin: spec-deferred d95308717000 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: closed
+resolution: 2026-11-29 — closed: accepted. The skill copy is a shutil copy, and the row allows leaving the subprocess assertion off. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — tests/unit/test_provision_module.py:242-256 test_provision_module_never_invokes_cleanup_legacy_or_passes_legacy_dir is the argv-assertion test cited; it calls provision_module("bmb", ...) and does re-run against the current code (so it is live, not stale, coverage) but its own assertion text targets the cleanup-legacy guard, not the new copy step specifically. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. the cleanup-legacy guard still leans on the pre-existing Story 6.1 argv assertion rather than a story-owned assertion for the new copy path.

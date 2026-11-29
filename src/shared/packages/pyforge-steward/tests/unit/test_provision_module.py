@@ -953,3 +953,32 @@ def test_module_toml_skills_refuses_a_non_string_and_bad_toml(tmp_path):
     config.write_text("not toml [[[", encoding="utf-8")
     with pytest.raises(RuntimeError, match="not valid TOML"):
         _module_toml_skills("tea", cwd=tmp_path)
+
+
+def test_an_empty_skill_source_is_refused(tmp_path):
+    from pyforge.steward.provision import (
+        CondaInstallBackend,
+        SetupSkillBackend,
+        _provision_conda_install,
+        _provision_setup_skill,
+    )
+
+    setup = tmp_path / "setup" / "assets"
+    setup.mkdir(parents=True)
+    (setup / "module.yaml").write_text("code: bmb\n", encoding="utf-8")
+    (tmp_path / "skills").mkdir()
+    with pytest.raises(RuntimeError, match="no skills discovered"):
+        _provision_setup_skill(
+            "bmb",
+            SetupSkillBackend(skill_dir=Path("setup"), skills_source_dir=Path("skills")),
+            cwd=tmp_path,
+        )
+
+    share = tmp_path / ".pixi" / "envs" / "pyforge-guild" / "share" / "pkg"
+    share.mkdir(parents=True)
+    with pytest.raises(RuntimeError, match="no skills discovered"):
+        _provision_conda_install(
+            "tea",
+            CondaInstallBackend(installer="bmad-tea-install", share_package="pkg", skill_source_dirs=("skills",)),
+            cwd=tmp_path,
+        )

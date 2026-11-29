@@ -609,6 +609,7 @@ _MIN_REDACTED_LINE = 8
 # A resolved value shorter than this is not masked literally: a one-character value would mask
 # every occurrence of that character.
 _MIN_REDACTED_VALUE = 4
+_SCAN_MAX_BYTES = 16 * 1024 * 1024
 
 
 def scan_file_for_secrets(path: str | Path) -> list[PlaintextSecretFinding]:
@@ -626,6 +627,16 @@ def scan_file_for_secrets(path: str | Path) -> list[PlaintextSecretFinding]:
     numbering.
     """
     path = Path(path)
+    size = path.stat().st_size
+    if size > _SCAN_MAX_BYTES:
+        return [
+            PlaintextSecretFinding(
+                path=path,
+                line=0,
+                pattern_name="oversize",
+                message=f"{path} is {size} bytes, over the {_SCAN_MAX_BYTES}-byte scan cap",
+            )
+        ]
     return scan_text_for_secrets(path.read_bytes().decode("utf-8", errors="replace"), path)
 
 

@@ -109,3 +109,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the sprint-change sentence was re-checked against sync.py and left in place, and the static sealed brief digest is gone. An existence guard on the eval assets stays off: the row calls it speculative. The rest stay open.
 - 2026-11-29: the secret scan skips .git, .pixi, and node_modules, the dashboard role key is one constant, prove-landed can skip the native spot checks, and importing config pins the settings singleton in the docstring. The rest stay open.
 - 2026-11-29: age replaces the output only after a successful write, a decrypt is mode 0600, and bind_host plus a non-positive base port are refused. The rest stay open.
+- 2026-11-29: a file over the scan cap is an oversize finding, and an empty skill source is refused. A subprocess assertion on the skill copy stays off: the row allows that as accepted. The rest stay open.
