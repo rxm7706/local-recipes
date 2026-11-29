@@ -2130,7 +2130,7 @@
    "src/shared/packages/pyforge-core/tests/meta/test_preserve_refs_sole_grammar.py": "c7e7d1d64e6629952e45740be3af6c8ed0c25511",
    "src/shared/packages/pyforge-core/tests/meta/test_process_sole_ownership.py": "1d35fb9839624785ede882d440f5d9c542e1cc6a",
    "src/shared/packages/pyforge-core/tests/meta/test_public_contract.py": "180c1d15265a59702f6f8e1b9850e8f07a069d6b",
-   "src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py": "9e9fd2d4fcd3884ba499a1f97527f3c82a400d6e",
+   "src/shared/packages/pyforge-core/tests/meta/test_station_exclusions_only_shrink.py": "9537171b1e8274c8be78aba3b2246c468375983e",
    "src/shared/packages/pyforge-core/tests/meta/test_verdict_lattice_sole_ownership.py": "e502288446e323fc476eea579168f8ba438473e5",
    "src/shared/packages/pyforge-core/tests/unit/test_atomic_write.py": "92c9a92a30518db738a5b1ef1a16216466cf888b",
    "src/shared/packages/pyforge-core/tests/unit/test_cli_output.py": "0b8325e491231c0f1050558f38cb64f26e35e4d8",
@@ -2654,7 +2654,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "9cf4f8f9f2b2c87feb137988d4d2b101f013ba4f"
+  "memlog": "8350494a1373431323b97c28c6d55eff60d4bc31"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
