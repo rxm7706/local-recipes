@@ -3314,7 +3314,8 @@ resolution: 2026-11-29 — fixed: a failed fsync after an append is FsSyncError.
   summary: `FoldResult` has no analogue of `core.identity.FeedResolution.total` -- no field lets a caller cheaply confirm `len(entries) + len(quarantined) == len(lines)` without independently retaining the original line count.
   evidence: Flagged during Story 3.2's adversarial review (Blind Hunter), drawing the comparison to `resolve_feed`'s AD-38/F-13 precedent (a silently-dropped entry). Verified by code inspection: the invariant already holds structurally today -- `fold`'s loop unconditionally routes every raw line into either `parsed` or `quarantined`, no third path exists -- so this is an ergonomic/observability gap, not a live correctness bug. Not fixed in this story: adding a stored `total` field is a small, low-risk addition, but no consumer exists yet to say whether it should count raw `lines` (pre-parse) or something else; deferred for whichever future story (a fold consumer) actually needs to assert it rather than guessing the right shape unattended.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: closed
+resolution: 2026-11-29 — closed: speculative. No consumer reads a fold line count, so FoldResult does not grow one. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — core/journal.py:679-708 `FoldResult` dataclass fields are exactly `entries, open_intents, orphaned_outcomes, quarantined` -- no `total` field. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

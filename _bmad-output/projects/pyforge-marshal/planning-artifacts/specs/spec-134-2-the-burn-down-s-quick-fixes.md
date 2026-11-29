@@ -116,3 +116,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the four _Unevaluable classes subclass PyforgeError and leave the shrink pin. The rest stay open.
 - 2026-11-29: a policy serialization failure raises HarnessPolicyWriteError, a rebase merge omits the subject, and top_level_verbs is the parser registry. The rest stay open.
 - 2026-11-29: a gate verdict is named project-scoped, and a dot-form journal key shares its sid with the hyphen form. The rest stay open.
+- 2026-11-29: FoldResult gains no line count. Nothing reads one. The rest stay open.
