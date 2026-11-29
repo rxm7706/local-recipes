@@ -1736,6 +1736,11 @@ def _add_upgrade_subparsers(upgrade_parser: argparse.ArgumentParser) -> None:
         ),
     )
     prove.add_argument(
+        "--skip-native-spot-checks",
+        action="store_true",
+        help="skip the native-path spot checks inside prove-landed",
+    )
+    prove.add_argument(
         "--json",
         action="store_true",
         help="emit JSON instead of the human-readable report",
@@ -1764,6 +1769,11 @@ def _add_upgrade_subparsers(upgrade_parser: argparse.ArgumentParser) -> None:
             "skip bmad-loop init relay refresh (validate-only); "
             "default runs init — the only documented foreign-tree mutation"
         ),
+    )
+    verify.add_argument(
+        "--skip-native-spot-checks",
+        action="store_true",
+        help="skip the native-path spot checks inside prove-landed",
     )
     verify.add_argument(
         "--json",

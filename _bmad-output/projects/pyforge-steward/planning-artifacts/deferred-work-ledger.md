@@ -97,7 +97,8 @@ resolution: 2026-11-29 — already fixed, re-checked against the tree. (deferral
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `scan_directory_for_secrets`/`scan_file_for_secrets` recurse via unfiltered `Path.rglob("*")` — pointed at a real repo root (Story 1.6's eventual dogfood use case), this walks `.git`'s object store, `.pixi`, and any build/cache tree with no exclusion list, which is both slow and a plausible false-positive source (packfile bytes can coincidentally contain pattern-shaped substrings).
   evidence: Confirmed by reading `scan_directory_for_secrets` in `src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py` — no path filtering exists. Flagged by Story 1.3's adversarial review pass 2026-07-30. Out of this story's tested scope (only run against small fixture directories); must be addressed before Story 1.6 wires `steward keys audit --drift`'s dogfood task against the real repo.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the secret scan skips .git, .pixi, and node_modules, the dashboard role key is one constant, prove-landed can skip the native spot checks, and the observability docstring names the settings pin. (deferral burn-down, Story 154.2)
   severity: medium
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/keys.py:565-603 `scan_directory_for_secrets` walks with `directory.walk(on_error=_propagate, follow_symlinks=False)` and applies no dirname filtering at all before recursing — `.git`, `.pixi`, and any build/cache tree are still walked and scanned. The `Path.walk` switch (from the original `rglob`) was for symlink-traversal-consistency reasons, not scope filtering (see the docstring). `steward keys audit --secrets <path>` (Story 1.6, keys.py:1350-1363) now exists and would hit this cost/false-positive surface if ever pointed at the repo root, but the `pyforge-steward-dogfood` pixi task only runs `--drift`, not `--secrets`, against the r… Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -719,7 +720,8 @@ resolution: 2026-11-29 — fixed: the sentence matches sync.py (Jira to GitHub h
 - source_spec: `_bmad-output/projects/pyforge-steward/implementation-artifacts/spec-9-2-an-unauthorized-page-is-absent-not-hidden.md`
   summary: `middleware.py`'s `DashboardIdentityMiddleware.__call__` writes `scope["dashboard_role"] = ...` and `views.py`'s `navigation_view` independently reads `getattr(request, "scope", {}).get("dashboard_role")` — the string literal is typed out separately in both places with nothing tying them together, and every existing test for `build_navigation_view` hand-constructs the scope dict directly rather than running it through the real middleware.
   evidence: Raised by Blind Hunter in this story's review pass. Not patched here: `middleware.py` is Story 9.1's already-shipped file and is outside this story's frozen Code Map (`navigation.py`/`filtering.py`/`views.py`/tests only), so introducing a shared constant module or an integration test spanning both stories' files is a cross-story change, not a same-pass fix. The failure mode is fail-closed (a typo or rename in either module silently degrades to "no pages visible," never to over-exposure), so this is a maintainability/observability gap, not a security hole -- but it is a real one: nothing in the current suite would catch the drift.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the secret scan skips .git, .pixi, and node_modules, the dashboard role key is one constant, prove-landed can skip the native spot checks, and the observability docstring names the settings pin. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/dashboard/middleware.py:140,247 and dashboard/views.py:29,60 each still spell the literal string `"dashboard_role"` independently — no shared constant module exists. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-9-2` there) during the pre-shutdown deferred-work audit.
@@ -1444,7 +1446,8 @@ resolution: 2026-11-29 — fixed: a conda installer that exceeds 600s raises Run
   origin: spec-deferred 870ab68a8b44 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the secret scan skips .git, .pixi, and node_modules, the dashboard role key is one constant, prove-landed can skip the native spot checks, and the observability docstring names the settings pin. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py:3772-3781 `build_prove_landed_report(..., skip_native_spot_checks: bool = False, ...)` exists as a function parameter with no corresponding `add_argument` wiring it to argparse anywhere in the file. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -3414,7 +3417,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: spec-deferred f2ce97b91c74 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the secret scan skips .git, .pixi, and node_modules, the dashboard role key is one constant, prove-landed can skip the native spot checks, and the observability docstring names the settings pin. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/config/__init__.py:3 still does `from .celery_app import app as celery_app`. config/celery_app.py:8,18 calls configure_observability() at module scope, and config/observability/__init__.py:95-110 calls load_django_settings() (touching settings.INSTALLED_APPS, :71-92) before configure_telemetry's disabled-OTel early return. Importing any config.* module therefore materializes settings. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: the cited file is present and unchanged in the respect named — `configure_observability()` still materialises Django settings even when OTel is disabled, and `config/__init__.py` still imports `celery_app` at module scope.

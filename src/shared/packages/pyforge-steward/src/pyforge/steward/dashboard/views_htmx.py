@@ -19,6 +19,7 @@ import re
 from pathlib import Path
 from typing import Any, Optional
 
+from pyforge.steward.dashboard.middleware import DASHBOARD_ROLE_SCOPE_KEY
 from pyforge.steward.glass import GlassReading, compute_glass_reading
 from pyforge.steward.quarantine import list_quarantine_shelf
 from pyforge.steward.sprint_ledger_query import SprintLedgerQueryEngine
@@ -55,7 +56,7 @@ def _record_load(request: Any, row_count: int) -> None:
         actor = getattr(user, "username", None) if getattr(user, "is_authenticated", False) else None
     record_audit_entry(
         actor or "anonymous",
-        scope.get("dashboard_role"),
+        scope.get(DASHBOARD_ROLE_SCOPE_KEY),
         AuditAction.LOAD,
         row_count,
         target=_AUDIT_TARGET,

@@ -75,6 +75,36 @@ def test_trusted_ingress_with_identity_header_passes_through_and_sets_scope():
     ]
 
 
+def test_the_middleware_role_reaches_navigation_view():
+    from django.conf import settings
+
+    from pyforge.steward.dashboard.navigation import Page
+    from pyforge.steward.dashboard.views import build_navigation_view
+
+    if not settings.configured:
+        settings.configure(DEFAULT_CHARSET="utf-8")
+
+    seen: dict[str, bytes] = {}
+    view = build_navigation_view((Page(path="/home", label="Home", roles=("admin",)),))
+
+    class _Request:
+        def __init__(self, scope):
+            self.scope = scope
+
+    async def app(scope, receive, send):
+        seen["body"] = view(_Request(scope)).content
+        await send({"type": "http.response.start", "status": 200, "headers": []})
+        await send({"type": "http.response.body", "body": b""})
+
+    middleware = DashboardIdentityMiddleware(app, TRUSTED)
+    scope = _scope(
+        "10.0.0.1",
+        headers=[("X-Forwarded-User", "alice"), ("X-Forwarded-Role", "admin")],
+    )
+    asyncio.run(middleware(scope, _receive, _fake_send([])))
+    assert b"/home" in seen["body"]
+
+
 def test_trusted_ingress_matches_a_peer_inside_a_declared_cidr():
     """Story 84.3: membership is by network, not exact string equality."""
     ingress = TrustedIngress(

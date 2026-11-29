@@ -3905,6 +3905,7 @@ class UpgradeDuty:
             repo=repo,
             loops_home=loops,
             refresh_relays=refresh,
+            skip_native_spot_checks=bool(getattr(ns, "skip_native_spot_checks", False)),
         )
         return DutyResult(
             ok=report.verdict == "pass",

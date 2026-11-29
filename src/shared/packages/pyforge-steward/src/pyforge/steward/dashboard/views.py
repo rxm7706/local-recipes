@@ -20,6 +20,8 @@ from typing import Callable, Sequence
 
 from django.http import JsonResponse
 
+from pyforge.steward.dashboard.middleware import DASHBOARD_ROLE_SCOPE_KEY
+
 from .navigation import Page, build_navigation
 
 
@@ -57,7 +59,7 @@ def build_navigation_view(pages: Sequence[Page]) -> Callable:
         seen_paths[page.path] = page
 
     def navigation_view(request) -> JsonResponse:
-        role = getattr(request, "scope", {}).get("dashboard_role")
+        role = getattr(request, "scope", {}).get(DASHBOARD_ROLE_SCOPE_KEY)
         visible = build_navigation(role, pages)
         response = JsonResponse({"pages": [{"path": page.path, "label": page.label} for page in visible]})
         # This payload is role-scoped -- the entire point of CAP-111 is that a

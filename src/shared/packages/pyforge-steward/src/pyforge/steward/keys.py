@@ -660,6 +660,9 @@ def redact_secret_shapes(text: str, values: tuple[str, ...] = ()) -> str:
     return text
 
 
+_SCAN_PRUNE_DIRS = frozenset({".git", ".pixi", "node_modules"})
+
+
 def scan_directory_for_secrets(directory: str | Path) -> list[PlaintextSecretFinding]:
     """`scan_file_for_secrets` over every regular file under `directory`.
 
@@ -688,7 +691,7 @@ def scan_directory_for_secrets(directory: str | Path) -> list[PlaintextSecretFin
 
     findings: list[PlaintextSecretFinding] = []
     for dirpath, dirnames, filenames in directory.walk(on_error=_propagate, follow_symlinks=False):
-        dirnames.sort()
+        dirnames[:] = sorted(name for name in dirnames if name not in _SCAN_PRUNE_DIRS)
         for name in sorted(filenames):
             path = dirpath / name
             # stat(), not is_file(): is_file() swallows OSError, so a dangling
