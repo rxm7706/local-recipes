@@ -315,8 +315,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-11-29T03:33:22-06:00'
-      tree: db453087ec8a9312ebb742e3c65449bad2ba067e-dirty
+      derived_at: '2026-11-29T03:56:29-06:00'
+      tree: 9432faca80206a9136847e7056ae5d4148070934
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -336,8 +336,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-11-29T03:33:22-06:00'
-      tree: db453087ec8a9312ebb742e3c65449bad2ba067e-dirty
+      derived_at: '2026-11-29T03:56:29-06:00'
+      tree: 9432faca80206a9136847e7056ae5d4148070934
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet
