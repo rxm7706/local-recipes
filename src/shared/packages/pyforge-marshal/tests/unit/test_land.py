@@ -395,6 +395,24 @@ def test_already_landed_wave_branch_still_open_reports_warn(tmp_path, capsys, mo
     assert "subject" not in payload["data"]
 
 
+def test_already_landed_wave_with_a_different_pr_base_names_that_base(tmp_path, capsys, monkeypatch):
+    _patch_repo(monkeypatch, tmp_path)
+    vcs = _FakeVcs(
+        existing_branches=frozenset({"loop/acme"}),
+        wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+        base_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+    )
+    forge = _FakeForge(existing=PrInfo(number=5, url="https://example/pr/5", state="open", base="release"))
+
+    exit_code = land_module.run_land(_args(), vcs=vcs, fs=LocalFs(), forge=forge)
+
+    payload = _payload(capsys)
+    message = next(f["message"] for f in payload["findings"] if f["code"] == "MRS-LAND-003")
+    assert "targets 'release'" in message
+    assert payload["data"]["branch_retired"] is None
+    assert exit_code == 0
+
+
 def test_already_landed_wave_branch_gone_is_clean(tmp_path, capsys, monkeypatch):
     _patch_repo(monkeypatch, tmp_path)
     vcs = _FakeVcs(

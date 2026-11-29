@@ -4818,14 +4818,14 @@ resolution: 2026-11-29 — fixed: the local-import comments name the cli.spin to
   summary: `cli/land.py::run_land`'s "already landed, branch still exists" shortcut looks up the existing PR via `forge.find_open_pr` but, unlike the main PR-open/update path's own `existing.base != base` guard (`MRS-DEPLOY-018`), never checks the found PR's own base branch before reporting `MRS-LAND-003` -- an unrelated PR that happens to share the head branch name but targets a different base is reported identically to a real, policy-matching one.
   evidence: Adversarial review pass on Story 4.8 (Edge Case Hunter, finding #5). No write happens in this branch regardless (the WARN is purely informational, `branch_retired` stays `None` either way), so the practical impact is a slightly less precise WARN message, not a wrong action. Not fixed in this pass: no AC or reviewer flagged this as blocking, and the fix (threading the same base check into this second call site) is a small, low-risk follow-up better bundled with Story 4.10's fleet-wide retirement work, which already needs to reason about "is this really OUR PR" more generally.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: an already-landed wave whose open PR targets another base says so (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — `cli/land.py:567-590`: the 'already landed, branch still exists' shortcut still calls `forge.find_open_pr` and reports `_MRS_LAND_003` with no check of `existing.base`, unchanged from 2026-09-05. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-8-marshal-land-the-last-mile-lands-itself.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
   verified: 2026-09-05 — STANDS — `cli/land.py`'s `MRS-LAND-003` shortcut still checks no `existing.base` (grep in the 12 preceding lines empty).
-
 ### DW-FU-4-8-2: `cli/land.py::run_land` silently substitutes `()` if `vcs.commit_subjects(git_repo_root, base)` raises when computing `already_landed_keys`, with no finding recorded -- a genuine local-repo read failure (as opposed to "nothing has landed yet") is indistinguishable, and `already_landed_keys` degrading to empty routes the run down the fresh-PR-write path even if the wave may already be fully merged.
 
 - source_spec: `_bmad-output/projects/pyforge-marshal/implementation-artifacts/spec-4-8-marshal-land-the-last-mile-lands-itself.md`

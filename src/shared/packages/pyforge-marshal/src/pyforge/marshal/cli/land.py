@@ -707,7 +707,21 @@ def run_land(
             )
             data["branch_retired"] = None
         else:
-            if existing is not None:
+            if existing is not None and existing.base != base:
+                findings.append(
+                    Finding(
+                        code=_MRS_LAND_003,
+                        severity=Severity.WARN,
+                        message=(
+                            f"{head_branch!r}'s wave is already reachable in "
+                            f"{base!r}, but open PR #{existing.number} targets "
+                            f"{existing.base!r}, not this landing base -- branch "
+                            "retirement was not confirmed"
+                        ),
+                    )
+                )
+                data["branch_retired"] = None
+            elif existing is not None:
                 # The forge still shows an open PR for this head branch --
                 # ForgePort has no standalone "delete this branch"
                 # primitive (deliberately, see this story's own Design
