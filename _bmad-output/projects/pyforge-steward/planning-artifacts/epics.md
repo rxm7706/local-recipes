@@ -196,7 +196,7 @@ So that any secret Steward stores can be committed to Git safely, with no standi
 
 **Acceptance Criteria:**
 
-**Given** `age`/`age-keygen` declared as external `[feature.pyforge-steward.dependencies]` run-dependencies (never vendored — per AD-3/AD-1)
+**Given** `age`/`age-keygen` declared as package run-dependencies in `src/shared/packages/pyforge-steward/pixi.toml` (never vendored — per AD-3/AD-1)
 **When** `steward keys encrypt <file>` is run against a test fixture with a generated `age` identity
 **Then** the output file is `age`-encrypted and unreadable without the identity
 **And** `steward keys decrypt <file>` with the correct identity reproduces the original bytes exactly (round-trip test)

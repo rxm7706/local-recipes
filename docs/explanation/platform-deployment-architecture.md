@@ -185,6 +185,8 @@ CA into the OS trust store (`update-ca-certificates` and friends) or set
 `COMPONENT_BROKER_CA_BUNDLE` to a path the container can read; the whole
 posture is declared in `src/platform/config/broker_tls.py`.
 
+An absent `COMPONENT_RUNTIME` means the process is deployed (`src/platform/config/locality.py`). Only `COMPONENT_RUNTIME=local` is local development. `DJANGO_ADMIN_URL` rejects `/`, `admin`, `admin/`, `/admin`, and `/admin/`.
+
 ## OpenShift
 
 **Cluster bring-up** (CRC 2.63.0 / OpenShift 4.22.7, internal-registry image

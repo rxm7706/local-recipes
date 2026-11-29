@@ -76,3 +76,5 @@ runs on schedule {{ .Values.postgres.backup.schedule | quote }} using the
 platform image; WAL archives to {{ .Values.postgres.backup.mountPath }}/wal/.
 Monthly drill: pyforge steward restore --drill --backup-path <base/latest>.
 {{- end }}
+
+An absent COMPONENT_RUNTIME means deployed. DJANGO_ADMIN_URL rejects /, admin, admin/, /admin, and /admin/.

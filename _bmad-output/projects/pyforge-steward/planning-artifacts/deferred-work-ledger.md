@@ -219,7 +219,8 @@ resolution: 2026-11-29 — fixed: *.age is binary in .gitattributes. (deferral b
 - source_spec: `_bmad-output/implementation-artifacts/spec-1-3-secrets-steward-stores-live-encrypted-in-git-never-as-plaintext.md`
   summary: `planning-artifacts/epics.md` Story 1.3's ACs still promise a `steward keys audit` verb in this story and `age`/`age-keygen` declared in repo-root `[feature.pyforge-steward.dependencies]`, but the shipped story (deliberately, per its spec's Always/Never clauses) defers the audit verb to Story 1.6 and declares `age` in the package's own `[package.run-dependencies]` — the tracked Tier-2 epic contract now contradicts the shipped code and needs reconciling.
   evidence: `_bmad-output/projects/pyforge-steward/planning-artifacts/epics.md` § Story 1.3 vs `src/shared/packages/pyforge-steward/pixi.toml` and `cli.py`; verified 2026-07-30 (Story 1.3 follow-up review) that `steward keys audit` is rejected by argparse (exit 2). Both narrowings are recorded in the story spec's intent contract; the epic was never updated to match.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the age acceptance line names the package pixi.toml. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md Story 1.3's AC still literally reads "`age`/`age-keygen` declared as external `[feature.pyforge-steward.dependencies]` run-dependencies". Grepping pixi.toml:571-587 (`[feature.pyforge-steward.dependencies]`) shows no `age` entry; `age = ">=1.3.1,<1.4"` is declared instead in src/shared/packages/pyforge-steward/pixi.toml:32 under `[package.run-dependencies]`. The narrower half of the original complaint (audit verb deferred past Story 1.3) is now moot: `steward keys audit` (keys.py `_run_audit`, wired via Story 1.6/75.1) exists and covers both `DriftFinding` and `PlaintextSecretFinding`. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -1462,7 +1463,8 @@ resolution: 2026-11-29 — fixed: the platform workflow comments no longer cite 
   origin: spec-deferred 3d536d29639e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the deploy notes name an absent runtime and the rejected admin URLs. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/platform/deploy/README.md was moved to docs/explanation/platform-deployment-architecture.md by 3b02298785 (doctor 30.1, 2026-09-19). That doc names COMPONENT_RUNTIME only for the broker TLS opt-out (:125) and says nothing about the CAP-3 locality rule (config/locality.py:44-49: absent means deployed) or DJANGO_ADMIN_URL validity. templates/NOTES.txt mentions neither. values.yaml:91 lists only '/', 'admin', 'admin/', while config/startup/stage_one.py:105-113 also rejects '/admin' and '/admin/', case-insensitively (:125-126). Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -2183,7 +2185,8 @@ resolution: 2026-11-29 — fixed: the air-gap URL allow-pattern includes localho
   summary: `scripts/container-gates`'s aggregate `secrets-scan` summary ("FAILED -- see findings above") does not distinguish `steward keys audit --secrets` exiting 1 (`EXIT_FAILED`, a real finding) from any other nonzero exit (`EXIT_INTERNAL`=70 crash, `EXIT_USAGE`=2, `EXIT_INTERRUPTED`=130), so a build-tooling failure and a security finding both print the same banner.
   evidence: Confirmed by reading `steward`'s own `cli.py` exit-code contract (AD-8: `EXIT_OK=0, EXIT_FAILED=1, EXIT_USAGE=2, EXIT_INTERRUPTED=130, EXIT_INTERNAL=70`) against `container-gates`'s `_scan_target`, which only checks `returncode == 0`. Partially mitigated today: `steward`'s own `EXIT_INTERNAL` path prints a full traceback (visibly distinct from a `[secrets] ... matches ... pattern` finding line) to the same inherited stdout/stderr, so a human reading the build log can still tell the difference -- but `container-gates`'s own summary line cannot. Raised independently by both review agents in Story 7.3's review pass 2026-08-09.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a secrets scan names findings apart from a steward crash. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — scripts/container-gates:147-175 (`_scan_target` returns `result.returncode == 0`) and :216 (`print("container-gates: secrets-scan: FAILED -- see findings above", ...)`) — still a single boolean check, no exit-code-specific branching. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -4636,7 +4639,8 @@ resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (defer
   origin: spec-deferred 9d3a5cd6c744 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the adoption register says a row's own date governs. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-bmad-suite-lifecycle/adoption-register.md:3,11 still read 'Measured 2026-09-06' and 'Wired 2026-09-06' verbatim. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED as a dating inconsistency, unchanged: `adoption-register.md`'s column header ('Wired 2026-09-06') and its file-level 'Measured 2026-09-06' note still carry the older date while row 8's cell reflects a 2026-09-07 re-verification. Small, but exactly the class of stale-date drift that makes a register unreadable as evidence.
@@ -4949,7 +4953,8 @@ resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (defer
   origin: spec-deferred 1b1cb5e9a417 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the isolation procedure counts mc-* skills. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — Content relocated from docs/reference/manticore-studio.md (now a stub pointer) to docs/how-to/manticore-studio.md per Story 22.5. Section '## The isolation guarantee (checksum-proven)' (line 112) gives a rigorous byte-identical sha256 snapshot A/B for _bmad + _bmad-output, but line 135 ('This repo's own .claude/skills/ also stayed at zero mc-* directories, before and after') is asserted prose with no equivalent snapshot. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED against the live file — the symbol this entry names is present and unchanged in the respect it describes. the isolation guarantee's two halves still have uneven evidentiary rigor — the zero-mc-* claim still has no tight before/after snapshot of its own.

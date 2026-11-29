@@ -97,3 +97,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: the rest stay open, including the compose services, the Containerfile scan and chmod, the pixi.toml comments, and the remaining driver guards.
 - 2026-11-29: the redis cache aliases bound their socket connect and read timeouts. The rest stay open.
+- 2026-11-29: the age acceptance line names the package pixi.toml, the adoption register dates a row, the secrets scan names a steward crash, and the deploy notes name an absent runtime. The rest stay open.
