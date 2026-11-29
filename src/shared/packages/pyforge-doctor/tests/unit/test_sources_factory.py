@@ -1835,6 +1835,7 @@ def test_recall_feedback_pair_is_classified_and_gather_stays_clean(tmp_path: Pat
         "notes.query-ran",
         "session-advisories.md",
         "token-economy-benchmark.json",
+        "dispatch-runs-quarantine/stray.txt",
         "epic-x-continuity.md",
         "bmad-build-auto-result.md",
         "randomfile.txt",

@@ -264,9 +264,13 @@ _WRITER_TOKENS: dict[str, str | tuple[str, ...]] = {
     r"^implementation-artifacts/epic-\d+-continuity\.md": "-continuity.md",
     r"^implementation-artifacts/session-advisories/[A-Za-z0-9._-]+/.*": "_SESSION_ADVISORIES_DIRNAME",
     r"^implementation-artifacts/sessions/[A-Za-z0-9._-]+/.*": '/ "sessions" / session_id',
-    r"^implementation-artifacts/dispatch-runs-quarantine/.*": "implementation-artifacts/dispatch-runs-quarantine/",
+    r"^implementation-artifacts/dispatch-runs-quarantine/(README[^/]*|[^/]+/.+)": (
+        "implementation-artifacts/dispatch-runs-quarantine/"
+    ),
     r"^implementation-artifacts/egm/.*": "implementation-artifacts/egm/",
-    r"^implementation-artifacts/token-economy-benchmark-[A-Za-z0-9._-]+\.json": "token-economy-benchmark-{stamp}",
+    r"^implementation-artifacts/token-economy-benchmark-(?!per-layer-)[A-Za-z0-9._-]+\.json": (
+        "token-economy-benchmark-{stamp}"
+    ),
     r"^implementation-artifacts/token-economy-benchmark-per-layer-[A-Za-z0-9._-]+\.json": (
         "token-economy-benchmark-per-layer-{stamp}"
     ),

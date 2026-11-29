@@ -716,3 +716,15 @@ def test_prefetched_greps_fill_the_cache_as_serial_lookups_would(monkeypatch, tm
     calls.clear()
     capability_effect._prefetch_symbol_greps(tmp_path, ["alpha", "beta"], grep_cache=cache)
     assert calls == []
+
+
+def test_a_pycache_path_is_not_a_surface(tmp_path: Path) -> None:
+    """DW-doctor-34-4-1: a glob must not report a bytecode file as a surface."""
+    package = tmp_path / "pkg"
+    cache = package / "__pycache__"
+    cache.mkdir(parents=True)
+    (package / "mod.py").write_text("x = 1\n", encoding="utf-8")
+    (cache / "mod.cpython-314.pyc").write_bytes(b"pyc")
+    found = capability_effect._resolve_surface_paths(tmp_path, "`pkg/**`", project="other")
+    assert package / "mod.py" in found
+    assert all("__pycache__" not in path.parts for path in found)

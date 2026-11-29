@@ -428,7 +428,7 @@ TIER3_RUN_ARTIFACTS: tuple[Tier3RunArtifactRule, ...] = (
     ),
     # Stale dispatch runs the operator moves aside, as marshal's stale-run remedy names.
     _tier3_run_rule(
-        r"^implementation-artifacts/dispatch-runs-quarantine/.*",
+        r"^implementation-artifacts/dispatch-runs-quarantine/(README[^/]*|[^/]+/.+)",
         "local:run-journal",
         f"{_MARSHAL_SRC_REL}/core/dispatch_stale.py::_dispatch_stale_quarantine_remedy",
     ),
@@ -442,7 +442,7 @@ TIER3_RUN_ARTIFACTS: tuple[Tier3RunArtifactRule, ...] = (
     ),
     # `marshal benchmark` default artifact paths.
     _tier3_run_rule(
-        r"^implementation-artifacts/token-economy-benchmark-[A-Za-z0-9._-]+\.json",
+        r"^implementation-artifacts/token-economy-benchmark-(?!per-layer-)[A-Za-z0-9._-]+\.json",
         "local:benchmark",
         f"{_MARSHAL_SRC_REL}/cli/benchmark.py::default_artifact_path",
     ),

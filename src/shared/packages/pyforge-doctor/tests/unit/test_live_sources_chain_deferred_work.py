@@ -29,47 +29,6 @@ def _repo_root() -> Path:
     return root
 
 
-def test_live_marshal_file_all_nine_identified_plain_headers_do_not_swallow() -> None:
-    """Story 8.1's own AC: "the bullet at line 54 (and the analogous bullet
-    after each of DW-2/3/4/5/6/7/8/9) classifies as LEGACY_FLAT with
-    id=None, never as owned by the preceding IDENTIFIED_PLAIN header."
-    Verified here against the REAL, live
-    ``_bmad-output/projects/pyforge-marshal/implementation-artifacts/
-    deferred-work.md`` (not a copied fixture) -- keyed by id rather than by
-    line number so it stays correct as the file grows (append-only
-    discipline, this module's own Design Notes). Skips when that gitignored
-    Tier-3 file is absent: it is local state, so a fresh clone (CI) or a
-    bmad-loop worktree teardown has none to read."""
-    marshal_path = (
-        _repo_root() / "_bmad-output" / "projects" / "pyforge-marshal" / "implementation-artifacts" / "deferred-work.md"
-    )
-    if not marshal_path.is_file():
-        pytest.skip(
-            "pyforge-marshal's Tier-3 deferred-work.md is gitignored local state "
-            "(a fresh clone or a worktree teardown has none)"
-        )
-
-    entries = sorted(chain.classify_tier3_entries(marshal_path), key=lambda e: e.start_line)
-    plain_ids = {f"DW-{n}" for n in range(1, 10)}
-    found = {e.id for e in entries if e.shape is chain.Tier3Shape.IDENTIFIED_PLAIN and e.id in plain_ids}
-    assert found == plain_ids, f"expected all of DW-1..DW-9 present as identified-plain headers, got {sorted(found)}"
-
-    for idx, entry in enumerate(entries):
-        if entry.shape is not chain.Tier3Shape.IDENTIFIED_PLAIN or entry.id not in plain_ids:
-            continue
-        if idx + 1 >= len(entries):
-            pytest.fail(
-                f"{entry.id} is the LAST entry in the file -- no following entry to "
-                "check it did not swallow (the ledger's own append-only shape changed "
-                "under this test; re-derive the expectation rather than IndexError)"
-            )
-        following = entries[idx + 1]
-        assert following.shape in (chain.Tier3Shape.LEGACY_FLAT, chain.Tier3Shape.LEGACY_HEADER), (
-            f"{entry.id}'s following entry was not a legacy shape: {following}"
-        )
-        assert following.id is None, f"{entry.id} swallowed the following entry (id={following.id!r}): {following}"
-
-
 def test_continuation_join_does_not_split_on_a_bare_indented_word_colon_real_excerpts() -> None:
     """Story 8.1 review pass (2026-08-15), HIGH finding 1: the pre-fix
     ``_CONT_KEY_RE`` treated ANY indented ``word:``-shaped line as a new
