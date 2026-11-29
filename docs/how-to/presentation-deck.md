@@ -120,7 +120,8 @@ pptx render in the Playwright headless shell the pixi lock installs; without it 
 A deck whose README names a `.potx` template gets its deck pptx filled from
 `presentations/<slug>/src/content_plan.json` through `herald deck pptx-fill`, with real, editable text runs; the
 other two exports still come from Marp. `herald deck pptx-spec --template <path>` prints a template's layouts and
-placeholders.
+placeholders. `herald deck exports <slug> --json` prints the export manifest for one deck. `herald deck pptx-native
+<slug>` writes the native PowerPoint for a deck whose sources are already in the repository.
 
 Each export kind keeps one current dated file; older ones live in git history.
 `pixi run -e pyforge-herald python -m pyforge.herald.deck_versions` lists any superseded file and exits 1 when it

@@ -13,6 +13,8 @@ import pytest
 from django.conf import settings
 from django.contrib.sessions.backends.db import SessionStore
 from django.test import override_settings
+from django_herald_portal import portal_runner
+from django_herald_portal.deck_export_sync import sync_slug_exports
 from django_herald_portal.models import DeckExport
 from django_pyforge.assertion.client import PortalClient
 from django_pyforge.assertion.golden import GOLDEN_PRIVATE_PEM
@@ -447,3 +449,63 @@ def test_refresh_removes_stale_rows_for_slug(
     call_command("refresh_deck_exports", slug=["pyforge-herald"])
     assert not DeckExport.objects.filter(sha256="e" * 64).exists()
     assert DeckExport.objects.get(sha256="d" * 64).size == 9
+
+
+def test_sync_rejects_a_bad_row_before_any_upsert() -> None:
+    before = DeckExport.objects.count()
+    missing = json.dumps([{"kind": "html", "size": 1}])
+    with pytest.raises(ValueError, match="pyforge-herald export row 0 is missing"):
+        sync_slug_exports("pyforge-herald", missing)
+    bad_date = json.dumps(
+        [
+            {
+                "sha256": "a" * 64,
+                "date": "not-a-date",
+                "kind": "html",
+                "size": 1,
+                "content_type": "text/html",
+                "source_commit": "abc",
+            }
+        ]
+    )
+    with pytest.raises(ValueError, match="pyforge-herald export row 0 has a bad date"):
+        sync_slug_exports("pyforge-herald", bad_date)
+    assert DeckExport.objects.count() == before
+
+
+def test_deck_exports_runner_checks_argv_exit_and_json(
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    unused = "unused"
+    with pytest.raises(ValueError, match="unexpected argv"):
+        portal_runner.deck_exports_json_runner(
+            station="herald", argv=["nope"], token=unused
+        )
+
+    class _Result:
+        returncode = 1
+        stderr = "no"
+        stdout = ""
+
+    monkeypatch.setattr(portal_runner.shutil, "which", lambda _name: None)
+
+    def _run(cmd: list[str], **_kwargs: object) -> _Result:
+        _run.cmd = cmd
+        return _Result()
+
+    monkeypatch.setattr(portal_runner.subprocess, "run", _run)
+    with pytest.raises(RuntimeError, match="exited 1"):
+        portal_runner.deck_exports_json_runner(
+            station="herald", argv=["deck", "exports", "slug"], token=unused
+        )
+    _Result.returncode = 0
+    _Result.stdout = "not-json"
+    with pytest.raises(json.JSONDecodeError):
+        portal_runner.deck_exports_json_runner(
+            station="herald", argv=["deck", "exports", "slug"], token=unused
+        )
+    _Result.stdout = "[]"
+    portal_runner.deck_exports_json_runner(
+        station="herald", argv=["deck", "exports", "slug"], token=unused
+    )
+    assert _run.cmd == ["herald", "deck", "exports", "slug"]

@@ -22,10 +22,30 @@ def parse_export_records(payload: str) -> list[dict[str, Any]]:
     return out
 
 
+_REQUIRED_EXPORT_KEYS = ("sha256", "date", "kind", "size", "content_type", "source_commit")
+
+
+def _validate_export_rows(slug: str, records: list[dict[str, Any]]) -> None:
+    """Refuse a malformed row before any upsert, naming the slug and the row index."""
+    for index, row in enumerate(records):
+        missing = [key for key in _REQUIRED_EXPORT_KEYS if key not in row]
+        if missing:
+            raise ValueError(f"{slug} export row {index} is missing {missing[0]}")
+        try:
+            datetime.strptime(str(row["date"]), "%Y-%m-%d")
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{slug} export row {index} has a bad date") from exc
+        try:
+            int(row["size"])
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{slug} export row {index} has a bad size") from exc
+
+
 def sync_slug_exports(slug: str, payload: str, *, published_at: datetime | None = None) -> int:
     """Replace ``slug``'s projection rows with *payload*; return rows written."""
     when = published_at or datetime.now(tz=UTC)
     records = parse_export_records(payload)
+    _validate_export_rows(slug, records)
     seen_sha: set[str] = set()
     for row in records:
         sha = str(row["sha256"])

@@ -490,6 +490,7 @@ def create(
     now: Callable[[], datetime] = _default_now,
     today: Callable[[], date] = date.today,
     id_factory: Callable[[], str] = lambda: str(uuid.uuid4()),
+    if_absent: bool = False,
 ) -> Claim:
     """Create a draft ``Claim`` (Story 9.2, scaled down: a CLI command an
     operator runs by hand supplies exactly the fields the original spec's
@@ -515,8 +516,15 @@ def create(
     # by nothing else.
     with _write_transaction(claims_path):
         timestamp = now().isoformat()
+        claim_id = id_factory()
+        claims = read_all(claims_path)
+        existing = next((item for item in claims if item.id == claim_id), None)
+        if existing is not None:
+            if if_absent:
+                return existing
+            raise errors.HeraldError(f"claim id {claim_id!r} already exists")
         claim = Claim(
-            id=id_factory(),
+            id=claim_id,
             project_name=project_name,
             status="draft",
             thesis=None,
@@ -528,7 +536,6 @@ def create(
             evidence=tuple(evidence),
             edit_history=(),
         )
-        claims = read_all(claims_path)
         claims.append(claim)
         _write_all(claims_path, claims)
         return claim

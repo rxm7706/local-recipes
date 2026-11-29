@@ -4,7 +4,7 @@ type: 'feature'
 created: '2026-07-25'
 status: 'done'
 review_loop_iteration: 0
-followup_review_recommended: true
+followup_review_recommended: false
 context: []
 warnings: ['oversized']
 baseline_revision: '2f9c635f7b8ab74956d2e95f830349bf3f3a4491'

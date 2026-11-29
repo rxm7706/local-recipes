@@ -61,7 +61,7 @@ Exit code 1. Fix the URL at its source and re-run `herald success review <claim-
 
 ## Stale or broken evidence on a published claim
 
-`herald success validate` never fails loud on its own (its whole point is to surface breakage, not reject it). It updates each evidence item's `validated`/`validated_at` fields in place. `herald scheduler run` makes the same `claims.revalidate_all` call. There is no operator-alert delivery (email, Slack) in this repo.
+`herald success validate` never fails loud on its own (its whole point is to surface breakage, not reject it). It updates each evidence item's `validated`/`validated_at` fields in place. `herald scheduler run` makes the same `claims.revalidate_all` call, one link at a time, so a run grows with the number of links and a slow run is not a missed run. There is no operator-alert delivery (email, Slack) in this repo.
 
 ```
 $ herald success validate --all
@@ -139,6 +139,8 @@ imported: UNIQUE constraint failed: progress.station, progress.date
 ```
 
 Only on the one-time import of the older JSON stores, `.herald/{progress,claims,notices-index}.json`: the import hit data the database schema rejects (here, two `progress.json` records sharing a `(station, date)`). The whole migration rolls back, so nothing is half-imported and every later command retries it. Correct the offending legacy file, or move it aside to skip importing it. The database itself is fine.
+
+`attempt to write a readonly database` means `.herald/` (and `herald.db`, `-wal`, `-shm`) must be writable even for a read. Fix the directory's permissions; restoring a backup does not.
 
 ## Stale web snapshot
 

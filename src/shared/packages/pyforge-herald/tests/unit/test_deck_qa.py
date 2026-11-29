@@ -756,6 +756,22 @@ def _write_synthetic_fragments_deck(
             (fragments_dir / f"{slide_id}.html").write_text(html, encoding="utf-8")
 
 
+def test_image_slot_gate_disambiguates_a_repeated_id(tmp_path: Path) -> None:
+    manifest = [{"id": "cover"}, {"id": "cover"}]
+    fragments = {"cover": '<section><div class="image-slot"></div></section>'}
+    _write_synthetic_fragments_deck(tmp_path, "demo-deck", manifest, fragments)
+    result = deck_qa.image_slot_gate(deck_qa.GateContext(slug="demo-deck", repo_root=tmp_path))
+    assert [finding.slide_id for finding in result.findings] == ["cover", "cover-1"]
+
+
+def test_run_rejects_a_path_artifact(tmp_path: Path) -> None:
+    def gate(context: deck_qa.GateContext) -> deck_qa.GateResult:
+        return deck_qa.GateResult(status="ok", artifacts=[Path("slide.png")])
+
+    report = deck_qa.run("demo-deck", tmp_path, gates={"render": gate})
+    assert report.gates["render"].status == "error"
+
+
 def test_image_slot_gate_happy_path_one_unfilled_slide(tmp_path: Path):
     manifest = [{"id": "cover"}, {"id": "screenshots"}, {"id": "close"}]
     fragments = {

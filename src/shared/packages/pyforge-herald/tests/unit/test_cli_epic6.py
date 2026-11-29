@@ -12,14 +12,12 @@ no test blocks on stdin.
 from __future__ import annotations
 
 import json
+from pathlib import Path
 
 import pytest
+from pyforge.testing_kit.flags import flagd_tree
 
 from pyforge.herald import auth, claims, cli, evidence
-
-# Story 52.1 (spec-pyforge-steward:CAP-175): this module reads the live tree outside its package, so it runs in the
-# station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
-pytestmark = pytest.mark.live_tree
 
 # --- Story 6.1: dispatcher ---------------------------------------------
 
@@ -137,7 +135,18 @@ def test_date_range_empty_string_is_validated_not_treated_as_absent(capsys):
     assert "Invalid date format" in err
 
 
-def test_json_flag_renders_error_as_json_on_stderr(capsys):
+def test_json_flag_renders_error_as_json_on_stderr(capsys, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    tree = flagd_tree(
+        tmp_path,
+        {
+            "pyforge.herald.deck_publish": "off",
+            "pyforge.herald.deck_refresh": "off",
+            "pyforge.herald.deck_history": "off",
+            "pyforge.herald.deck_export_native": "off",
+        },
+        name="flags.json",
+    )
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(tree))
     """Regression: a ``--json`` caller got a plain-text error line on a
     ``HeraldError`` (e.g. a bad ``--date-range``), even though it asked
     for machine-readable output -- parsing stderr as JSON on failure would

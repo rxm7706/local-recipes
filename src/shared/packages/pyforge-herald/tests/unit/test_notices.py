@@ -33,6 +33,23 @@ def _author(repo_root: Path, *, component: str = "auth-api-v1", **overrides):
 # --- Story 10.1: data model & archive storage ------------------------------
 
 
+def test_markdown_write_replaces_a_temp_file(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    written: list[Path] = []
+    real_write = Path.write_text
+
+    def spy(self: Path, text: str, *args, **kwargs):
+        written.append(self)
+        return real_write(self, text, *args, **kwargs)
+
+    monkeypatch.setattr(Path, "write_text", spy)
+    notice = _author(tmp_path)
+    target = tmp_path / notice.path
+    assert written
+    assert all(path.name.startswith(".") and path.name.endswith(".tmp") for path in written)
+    assert target.is_file()
+    assert not target.with_name(f".{target.name}.tmp").exists()
+
+
 def test_author_writes_a_draft_and_the_markdown_mirror(tmp_path: Path):
     notice = _author(tmp_path)
     assert notice.status == "draft"

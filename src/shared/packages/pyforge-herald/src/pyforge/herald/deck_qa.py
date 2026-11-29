@@ -443,9 +443,12 @@ def image_slot_gate(context: GateContext) -> GateResult:
         raise RuntimeError(f"{fragments_dir} does not exist -- run the extractor first (npm run extract)")
 
     findings: list[Finding] = []
+    seen_ids: set[str] = set()
     for index, entry in enumerate(manifest):
-        slide_id = _slide_id(entry, index)
-        fragment_path = fragments_dir / f"{slide_id}.html"
+        raw_id = _slide_id(entry, index)
+        slide_id = f"{raw_id}-{index}" if raw_id in seen_ids else raw_id
+        seen_ids.add(raw_id)
+        fragment_path = fragments_dir / f"{raw_id}.html"
         try:
             html = fragment_path.read_text(encoding="utf-8")
         except (OSError, UnicodeDecodeError) as exc:
@@ -514,6 +517,8 @@ def run(slug: str, repo_root: Path, gates: Mapping[str, GateFn] | None = None) -
                 not isinstance(result, GateResult)
                 or result.status not in _GATE_STATUSES
                 or (result.status == "error") != (result.error is not None)
+                or not all(isinstance(artifact, str) for artifact in result.artifacts)
+                or not all(isinstance(finding, Finding) for finding in result.findings)
             ):
                 raise TypeError(
                     f"gate {gate_id!r} returned {result!r}, expected a "

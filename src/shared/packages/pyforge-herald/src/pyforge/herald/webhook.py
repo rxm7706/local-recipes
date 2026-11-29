@@ -986,6 +986,7 @@ def handle_on_pr_close(
             shipped_date=shipped_date,
             evidence=evidence,
             id_factory=lambda: claim_id,
+            if_absent=True,
         )
 
     try:

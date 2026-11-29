@@ -65,3 +65,4 @@ Ledger key: `70-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 ## Spec Change Log
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
+- 2026-11-29: DW-herald-67-4-1 and DW-herald-67-5-2 stay open. The currency stamp's required-input set and the dry-run facts check each need a new seam on the facts refresher, larger than this pass.

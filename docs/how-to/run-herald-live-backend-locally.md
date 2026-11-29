@@ -255,7 +255,7 @@ The JSON shows `records_aggregated` and a `snapshot_path` of `.herald/progress.j
 A weekly run is a local crontab line. Installing it is your choice:
 
 ```cron
-0 3 * * 1 cd /path/to/primary/checkout && pixi run --frozen -e pyforge-herald herald scheduler run --repo-root /path/to/primary/checkout --out-dir /path/to/primary/checkout/.herald --json >> .herald/scheduler.log 2>&1
+0 3 * * 1 cd /path/to/primary/checkout && flock -n /path/to/primary/checkout/.herald/scheduler.lock /home/you/.pixi/bin/pixi run --frozen -e pyforge-herald herald scheduler run --repo-root /path/to/primary/checkout --out-dir /path/to/primary/checkout/.herald --json >> .herald/scheduler.log 2>&1
 ```
 
 ## 7. Stop for good
@@ -274,7 +274,7 @@ Stop PostgreSQL as the tutorial says, if you want. The store, the secret and the
 realpath .herald/herald.db                  # under this checkout's .herald/, never .worktrees/, /tmp or $TMPDIR
 git check-ignore -q .herald/herald.db && git check-ignore -q .herald/webhook.env && echo ignored
 stat -c %a .herald/webhook.env              # 600
-git grep -qF -f <(sed -n 's/^HERALD_WEBHOOK_SECRET=//p' .herald/webhook.env) && echo LEAK || echo "no leak"
+test -s .herald/webhook.env && git grep --untracked -qF -f <(sed -n 's/^HERALD_WEBHOOK_SECRET=//p' .herald/webhook.env) && echo LEAK || echo "no leak"
 ```
 
 `git check-ignore -q` takes one path at a time; given two, it stops with `fatal: --quiet is only

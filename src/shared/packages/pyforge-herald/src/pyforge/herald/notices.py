@@ -17,8 +17,8 @@ always in lock-step:
   headings. This mirrors ``presentations/<slug>/`` as a top-level,
   git-tracked convention this repo already uses for durable generated
   content. Untouched by Story 13.3 -- this stays the git-tracked source of
-  truth for content, including its known non-atomicity (``_write_markdown``
-  is a plain ``write_text``, not temp-file-then-``os.replace``).
+  truth for content. ``_write_markdown`` writes a temp file in the same
+  directory and ``os.replace``s it into place.
 * A row in ``db.py``'s shared ``.herald/herald.db`` (table
   ``notices_index``, plus ``notices_redirects`` for renames) -- a local
   index for fast discovery (``list``/``get``/category and date-range
@@ -58,11 +58,8 @@ One limit on that, carried over from Story 13.1: two callers sharing a
 ``repo_root`` but passing *different* explicit ``index_path`` values
 serialize on nothing and can still race the same markdown file -- the
 guarantee above holds for callers sharing one index, which is every caller
-today. And ``_write_markdown`` is a plain ``write_text``
-(truncate-then-write, not the temp-file + ``os.replace`` used for the
-index before Story 13.3), so a concurrent *reader* can still observe a
-partially written markdown file; serializing writers does not make a
-non-atomic write atomic. Both are unchanged, out of this story's scope.
+today. ``_write_markdown`` replaces the file in one ``os.replace``, so a
+concurrent reader sees the previous file or the new one.
 
 **Edit history (Story 10.1's "versioning" AC).** Two complementary trails,
 deliberately not one: the index's own ``revisions`` list (a short
@@ -95,6 +92,7 @@ this module does not attempt to close.
 from __future__ import annotations
 
 import json
+import os
 import re
 import sqlite3
 from dataclasses import dataclass, replace
@@ -480,9 +478,11 @@ def _write_markdown(repo_root: Path, notice: Notice) -> None:
     notice with no markdown file would silently break the "git-diffable
     record" half of this module's contract."""
     full_path = repo_root / notice.path
+    temporary = full_path.with_name(f".{full_path.name}.tmp")
     try:
         full_path.parent.mkdir(parents=True, exist_ok=True)
-        full_path.write_text(_render_markdown(notice), encoding="utf-8")
+        temporary.write_text(_render_markdown(notice), encoding="utf-8")
+        os.replace(temporary, full_path)
     except OSError as exc:
         raise errors.HeraldError(f"notice markdown file {full_path} could not be written: {exc}") from exc
 
