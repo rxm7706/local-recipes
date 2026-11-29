@@ -1496,3 +1496,23 @@ def test_header_comment_never_carries_renderable_jinja(rw):
 def test_header_comment_creates_the_block_when_missing(rw):
     out = rw._append_header_comment("a: 1\n", "hello")
     assert out.endswith("# CFE comments\n# Header:\n#    # hello\n####\n")
+
+
+def test_a_missing_token_on_both_sides_is_named_missing(rw):
+    reason = rw._whitespace_only_change("a: 1\n", "a: 1\n")
+    assert reason is not None
+    assert "missing" in reason
+
+
+def test_a_context_rendered_version_is_not_baked(rw):
+    url = "https://pypi.org/packages/source/{{ name }}/{{ name }}-{{ version }}.tar.gz"
+    # The helper only treats a literal ${{ version }} or a rendered copy that
+    # contains the version and not the raw template text as templated.
+    problem = rw._url_problem(
+        "https://files.example/pkg-${{ name }}-${{ version }}.tar.gz",
+        "1.2.3",
+        {"name": "pkg", "version": "1.2.3"},
+    )
+    assert problem is None
+    baked = rw._url_problem("https://files.example/pkg-1.2.3.tar.gz", "1.2.3", {"version": "9.9.9"})
+    assert baked is not None and baked[0] == "url-version-baked"

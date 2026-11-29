@@ -225,9 +225,29 @@ _PLACEHOLDER_LICENSE_FILE_VALUES = (
 # graceful-fallback behaviour.
 _DEFAULT_CONDA_FORGE_PYTHON_FLOOR = "3.11"
 _PINNING_PYTHON_MIN_RE = re.compile(
-    r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?",
+    r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?(?![^\n]*\[)",
     re.MULTILINE,
 )
+
+
+def _unselected_python_min(text: str) -> str | None:
+    """The first ``python_min`` list item whose line is not selector-gated."""
+    lines = text.splitlines()
+    for index, line in enumerate(lines):
+        if line.strip() != "python_min:":
+            continue
+        for follower in lines[index + 1 :]:
+            stripped = follower.strip()
+            if not stripped or stripped.startswith("#"):
+                continue
+            if not stripped.startswith("-"):
+                return None
+            if "[" in follower:
+                continue
+            match = re.search(r"(\d+\.\d+)", stripped)
+            return match.group(1) if match else None
+        return None
+    return None
 
 
 def _read_conda_forge_python_floor() -> str:
@@ -248,10 +268,10 @@ def _read_conda_forge_python_floor() -> str:
         text = pinning.read_text(encoding="utf-8")
     except OSError:
         return _DEFAULT_CONDA_FORGE_PYTHON_FLOOR
-    m = _PINNING_PYTHON_MIN_RE.search(text)
+    m = _unselected_python_min(text)
     if m is None:
         return _DEFAULT_CONDA_FORGE_PYTHON_FLOOR
-    return m.group("value")
+    return m
 
 
 def analyze_about_section(data: Dict) -> List[OptimizationSuggestion]:

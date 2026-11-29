@@ -389,14 +389,18 @@ def _render_url(url: str, context: Any) -> str:
     return recipe_editor.render_source_url(url, context)
 
 
-def _url_problem(url: str, version: str) -> Optional[tuple[str, str]]:
+def _url_problem(url: str, version: str, context: Any = None) -> Optional[tuple[str, str]]:
     """``(code, detail)`` when a source URL cannot be refreshed by a version bump."""
-    if _HASHED_URL_RE.match(url):
+    rendered = _render_url(url, context) if context is not None else url
+    if _HASHED_URL_RE.match(rendered):
         return (
             "hashed-url",
             "source.url is a hashed files.pythonhosted.org URL; run refresh-wave --repair to restore the canonical pypi.org form",
         )
-    if not re.search(r"\$\{\{\s*version\b", url):
+    templated = re.search(r"\$\{\{\s*version\b", url) or (
+        context is not None and bool(version) and version in rendered and version not in url
+    )
+    if not templated:
         return (
             "url-version-baked",
             "source.url is not templated on ${{ version }}; run --repair for a hashed URL, otherwise edit it by hand",
@@ -914,7 +918,8 @@ def refresh_recipe(
         url = _first_url(node)
         if url is None:
             continue
-        problem = _url_problem(url, local_version) if node is sources[0][1] else (
+        ctx = data.get("context") if hasattr(data, "get") else None
+        problem = _url_problem(url, local_version, ctx) if node is sources[0][1] else (
             ("url-version-baked", "a secondary source bakes the current version in literally; edit it by hand")
             if local_version in re.sub(r"\$\{\{.*?\}\}", "", url) else None
         )
@@ -1101,6 +1106,8 @@ def _whitespace_only_change(before: str, after: str) -> Optional[str]:
     except Exception as exc:
         return f"does-not-parse: {type(exc).__name__}"
     for token in ("#### CFE metadata", "cfe-conda-name"):
+        if after.count(token) == 0:
+            return f"{token} missing"
         if after.count(token) != before.count(token) or after.count(token) != 1:
             return f"{token} count changed"
     if _fmt001_keys(after):

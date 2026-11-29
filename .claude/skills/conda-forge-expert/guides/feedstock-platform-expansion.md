@@ -292,7 +292,7 @@ either applies them or builds on them.
    pixi run -e local-recipes recipe-build recipes/<feedstock>
    ```
    Expect a `.conda` under `build_artifacts/<host-subdir>/<host-subdir>/`.
-   Per **G8b**: if `get_build_summary` returns `status: unknown`, check
+   Per **G8** (the Monitor Build false-negative caveat): if `get_build_summary` returns `status: unknown`, check
    the artifact directory directly — file existence overrides false-negatives.
 
 ### Wave B — Edit `conda-forge.yml` and rerender
@@ -540,7 +540,7 @@ of these surface during the workflow:
   `python_min`, `stdlib`, never-mix-formats
 - CFE `SKILL.md` § G1 — tree-sitter glibc 2.17 CFLAGS fix (Rust+PyO3
   recipes; relevant to cross-compile scaffolding)
-- CFE `SKILL.md` § G8b — `get_build_summary status: unknown`
+- CFE `SKILL.md` Monitor Build false-negative caveat — `get_build_summary status: unknown`
   false-negative workaround
 - CFE `SKILL.md` § G12 — `noarch_platforms` escape hatch (noarch:python
   only)
