@@ -2729,7 +2729,7 @@
    ".cursor/rules/bmad-build-auto.mdc": "9ddb55d39d327e20e2aea73512410064c065c08c",
    ".cursor/rules/bmad-build.mdc": "6425c633bd14353c56d0d6565b9edf5825ecbf8f",
    ".marshal/seed-state.yml": "cc18ef6760a2ea8a2f5ae16048f14c7300354b72",
-   "_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json": "145f927a95dae989ece5f1b06dda05c9bacacc39",
+   "_bmad-output/projects/pyforge-marshal/planning-artifacts/upstream-register.json": "64ad8be27299f5054982cd24dc25244970a6133e",
    "archive/docs/dreams/bmad-loop-baseline-drift.md": "303adc91dbacc2289f01ea0bc3b79e5d0f3b4f50",
    "archive/docs/dreams/bmad-loop-liveness-footgun.md": "b977b55b0bb125326b671f387cd68e0e43dc2e87",
    "docs/dashboard/README.md": "cb70e19c69f4e5ae6b82a1f72a12672a5d8b49d4",
@@ -3349,7 +3349,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "34a78343bc06bb9c893d4da24729e06da79650e4"
+  "memlog": "de781785be6f20ae66991341f111706b3ff7d786"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -4114,7 +4114,7 @@
    "evals/review-catches-planted-defect/arms/mutated.diff": "571ffd5a0a2a30c6bd1d83b0676f83ea741f6ca9",
    "evals/review-catches-planted-defect/contract.json": "188e5587c7a1c4fa5c5c01c4b1bc4610a3838013",
    "evals/review-catches-planted-defect/driver.py": "67acf2ada7ec07e3b70291d9f74aebe32c4ebaf3",
-   "evals/review-catches-planted-defect/evaluator-configuration.json": "f219e976bedbd3024ae1685211f2b0134fbd35b7",
+   "evals/review-catches-planted-defect/evaluator-configuration.json": "1ab6c419f051f9af6f78b10ac1e70e2783971fce",
    "evals/review-catches-planted-defect/findings-schema.json": "c2b4cfa0a909a5d171fbee48dbd2e63decd9c38f",
    "evals/review-catches-planted-defect/fixture-intent.md": "572b56b9a0b604f216cbafa8dbc14f6b53a80dbb",
    "evals/review-catches-planted-defect/isolation-manifest.json": "37aa677efe3be7b8265f653885ac672c8541b90b",
@@ -4123,7 +4123,7 @@
    "evals/review-catches-planted-defect/probes/clean-probe.json": "8cc73b1f4fceb1ddff1901f8bfeba739838789d3",
    "evals/review-catches-planted-defect/probes/mutated-probe.json": "9c3cce3d62357f08ef5fd76a625312997778f7ad",
    "evals/review-catches-planted-defect/scoring-policy.json": "18b8ff32419ccef507e68c659ed789fca0461102",
-   "evals/review-catches-planted-defect/test_driver.py": "385da3656b300393ec549ff40377bb1df25540b0",
+   "evals/review-catches-planted-defect/test_driver.py": "719f8073695dcc4554addbfe00864a6539a1bdce",
    "pixi.lock": "a635e7d14e98def72fccb7f8bca372c93ce828bf",
    "pixi.toml": "3e294e0ec309cd0d370ffd777c5d9b8be4dd0f45",
    "recipes/bmad-eval-quality/LICENSE": "55625f964b7ddb4580e8e3612d553a6cada606f7",
@@ -4524,7 +4524,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "105c74c992b8f93c5f619992e0dfbca293c6640e"
+  "memlog": "9116a6964fd83bff69cad0ffede8aceb4028768c"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

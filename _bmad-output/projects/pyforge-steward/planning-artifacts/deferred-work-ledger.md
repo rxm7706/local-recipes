@@ -691,7 +691,8 @@ resolution: 2026-11-29 — fixed: skill names are read with the csv parser, the 
 - source_spec: `_bmad-output/projects/pyforge-steward/implementation-artifacts/spec-8-6-explicit-status-vocabulary-translation.md`
   summary: The correct-course proposal's §2 explanation of which sync direction already hard-fails and which was the raw passthrough is reversed relative to both the original `epics.md` audit note and the actual shipped code.
   evidence: `sprint-change-proposal-2026-08-13.md` §2 states "the Jira→GitHub direction already hard-fails on an unmapped status ... but the GitHub→Jira direction is still 8.1's raw 1:1 passthrough ... exactly what 8.5 exists to replace." In reality `push_to_github` (writing a Jira status into GitHub) was the unvalidated passthrough this story fixed -- confirmed against pre-story `sync.py`, which called `update_project_item_field` with the raw `target_value` and zero validation -- while `push_to_jira` (writing a GitHub status into Jira, via `transition_jira_issue`) already hard-fails when no transition matches, unchanged by this story. That is the reverse of the proposal's claim; the original `epics.md` audit note the proposal was resolving states it correctly ("its GitHub direction is today a raw 1:1 pass-through"). No functional impact -- this story's own frozen intent-contract and the shipped code both correctly target `push_to_github` -- this is a prose-only error in a decision record inherited verbatim from `main`'s `073dfe0fd2` correct-course commit (authored outside this story's own scope), which could mislead a future reader auditing the RESPEC rationale. Not this story's to fix: editing another station's/process's already-ratified correct-course record is out of this story's code-focused intent-contract.
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the sentence matches sync.py (Jira to GitHub hard-fails; GitHub to Jira still uses the transition lookup). A dated note records the re-check. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-steward/planning-artifacts/sprint-change-proposal-2026-08-13.md:51-52 still reads "the Jira→GitHub direction already hard-fails on an unmapped status ... but the GitHub→Jira direction is still 8.1's raw 1:1 passthrough" — unchanged and still backwards per the entry's own analysis (transition_jira_issue, sync.py:959, already hard-fails; the status_mapping validation Story 8.6 added, sync.py:1436-1439, is what closed the actual passthrough). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-8-6-3` there) during the pre-shutdown deferred-work audit.
@@ -4520,7 +4521,8 @@ resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (defer
   origin: spec-deferred ad329dabeac7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: closed
+resolution: 2026-11-29 — closed: the row calls an existence guard on the four eval assets speculative. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — evals/review-catches-planted-defect/driver.py:156-158,164 read_text() calls (system_prompt, diff_text, claims_text, schema) have no preceding .exists() check, unlike lines 62/74/367/428/443 elsewhere in the same file. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: `evals/review-catches-planted-defect/driver.py` is present and unchanged in the respect this entry names — the static asset reads in `invoke_review` still have no existence/decode guard. This is eval-harness hardening with no owning story since; the deferral stands on its original reasoning.
@@ -4534,7 +4536,8 @@ resolution: 2026-11-29 — fixed: eval-quality calls time out after 300s. (defer
   origin: spec-deferred 2cad28bd785d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the static sealedBriefDigest is removed. The run writes the digest it computes. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — evals/review-catches-planted-defect/evaluator-configuration.json:5 carries a static sealedBriefDigest; driver.py:218 loads cfg but never reads cfg["sealedBriefDigest"] anywhere (grep confirms), instead recomputing its own digest at line 241 from live file contents -- the static field is never validated against it. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED: `evals/review-catches-planted-defect/driver.py` is present and unchanged in the respect this entry names — `evaluator-configuration.json`'s `sealedBriefDigest` is still a hand-computed constant nothing recomputes or validates at runtime. This is eval-harness hardening with no owning story since; the deferral stands on its original reasoning.

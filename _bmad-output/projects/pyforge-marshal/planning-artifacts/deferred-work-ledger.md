@@ -2269,7 +2269,8 @@ resolution: 2026-11-29 — obsolete. (deferral burn-down, Story 134.1)
   evidence: Edge-case hunter: single upstream_status on a dual-mode coordinated filing.
   origin: spec-deferred e50b56676a5b — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the note records issue 701 closed 2026-09-16. upstream_status stays open so the FR-189 workaround is not flagged for removal. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — specs/spec-20-3-the-gated-upstream-filing.md:89 still records this as explicitly deferred: 'deferred (not patched here): parent Spec CAP-3 memlog oracle sync; future partial-close of #701 requiring register split -- tracked in note.' No register split or note exists yet in the tracked artifacts. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

@@ -106,3 +106,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: the root Containerfile's secrets scan, cli-smoke, and volume line stay uncommented, the cli names are the container stations, and every runtime copy sits under a scan root. The rest stay open.
 - 2026-11-29: a conda installer that exceeds 600s raises RuntimeError, the rate limiter names its lost update, and the scribe changesets stay in number order. A fold line count stays off FoldResult: nothing reads one. The rest stay open.
 - 2026-11-29: skill names are read with the csv parser, the module census reads the skill tree only when a skill wire needs it, and the README names the three sync maps. The rest stay open.
+- 2026-11-29: the sprint-change sentence was re-checked against sync.py and left in place, and the static sealed brief digest is gone. An existence guard on the eval assets stays off: the row calls it speculative. The rest stay open.

@@ -68,3 +68,8 @@ def test_parse_review_envelope_unexpected_shape_is_distinguishable():
     findings, cost, parse_ok = parse_review_envelope(envelope)
     assert parse_ok is False
     assert findings == []
+
+
+def test_the_static_evaluator_config_has_no_sealed_brief_digest():
+    cfg = json.loads((Path(__file__).resolve().parent / "evaluator-configuration.json").read_text())
+    assert "sealedBriefDigest" not in cfg
