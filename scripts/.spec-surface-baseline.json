@@ -4492,7 +4492,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_sync_config.py": "3603e278d55e4b531923c7637ccb9103b67e0564",
    "src/shared/packages/pyforge-steward/tests/unit/test_sync_duty.py": "4674942f0f96aa72a3bb1ae8607d4bd9bb30c0b2",
    "src/shared/packages/pyforge-steward/tests/unit/test_sync_github_only_marker.py": "e9865f2ee765255e62c0828c462fd4dfcd04ecc4",
-   "src/shared/packages/pyforge-steward/tests/unit/test_sync_reconcile_propagation.py": "d7d00770543c304a3e7a3cd3fa054607f8ca7b4f",
+   "src/shared/packages/pyforge-steward/tests/unit/test_sync_reconcile_propagation.py": "f11bf1de531da76acec863db8a14a69387a7e846",
    "src/shared/packages/pyforge-steward/tests/unit/test_sync_retry.py": "b42f468f9f800f6618fac2fcecb44f8f312ed726",
    "src/shared/packages/pyforge-steward/tests/unit/test_target_version_check_surfaces.py": "47ff22ff18c4995f8ed6254a2fd02e014a24a097",
    "src/shared/packages/pyforge-steward/tests/unit/test_track.py": "0fe52e59536e6c417e07d317f6cede5210eff10d",
@@ -4524,7 +4524,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "140ab674c3b91143f9fac30de8b189129127fd73"
+  "memlog": "edb608005403488c1fab4fe4840ca968bf6fbefb"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

@@ -102,3 +102,4 @@ Ledger key: `154-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch. The rest stay open.
 - 2026-11-29: a module skills roster that is not a list of strings, or a config that is not TOML, raises RuntimeError. The rest stay open.
 - 2026-11-29: age encrypt and decrypt are bounded, a line can yield one finding per match, the adoption table keeps an escaped pipe, skill globs use fnmatch, and a stale routing carve-out fails. The workspace example stays open: a new tracked path needs a spec surface, and SPEC.md is not hand-edited. The rest stay open.
+- 2026-11-29: the sync reconcile tests cover N-round conflicts, an alternating identifier, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. The rest stay open.

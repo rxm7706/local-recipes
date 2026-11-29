@@ -2435,7 +2435,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: This story's N-round-trip zero-loop tests cover only single-change scenarios (GH-initiated, Jira-initiated, converged-same-value, and the baseline-refresh-failure path) per the frozen intent-contract's explicit "exactly one human-made change" scope — the real AD-4 conflict path (both sides genuinely diverge from their baseline to DIFFERENT values) has a single-round test (`test_real_conflict_github_wins_by_default_per_ad4`, `test_real_conflict_honors_field_overrides_jira_wins`) but no N-round-trip companion proving that after GitHub (or Jira, under `field_overrides`) "wins" once, repeated ticks don't keep re-asserting authority.
   evidence: Independently raised by both Blind Hunter (`bmad-review-adversarial-general`) and Edge Case Hunter (`bmad-review-edge-case-hunter`) during this story's review pass 1, from separate, context-isolated review angles. Confirmed against `sync.py:790-797`'s AD-4 conflict-authority branch and the existing single-round conflict tests in `test_sync_reconcile_propagation.py`. Out of this story's frozen scope (its `<intent-contract>` Approach names exactly three single-change scenarios), so not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — tests/unit/test_sync_reconcile_propagation.py:1799-1943 has exactly four zero-loop N-round tests (github_initiated, jira_initiated, convergent_same_value, survives_a_baseline_refresh_failure); no N-round test exists for `test_real_conflict_github_wins_by_default_per_ad4`/`test_real_conflict_honors_field_overrides_jira_wins` (only single-round, lines 381-405). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2447,7 +2448,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: None of this story's N-round-trip tests alternate which identifier (`github_item_id` vs. `jira_issue_key`) is used to re-enter `reconcile()` across rounds — every round in every test re-enters via the SAME identifier used in round 1. The real-world echo scenario CAP-2 defends against is a webhook firing from the side that was just written to, i.e. after `push_to_jira`, a more faithful simulation of "did our own write trigger a bounce-back" is a subsequent call keyed by `jira_issue_key`, not another call keyed by the original `github_item_id`.
   evidence: Raised by Edge Case Hunter (and independently, in weaker form, by Blind Hunter) during this story's review pass 1. Both reviewers confirmed the tests don't lose correctness on this point (both entry points read identical fresh state per AD-9's unconditional re-read), so this is a coverage gap, not a known defect. Out of this story's frozen scope (its `<intent-contract>` Boundaries specify only "the SAME FakeTransport instance across all N calls", not identifier consistency), so not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — All four N-round tests (test_sync_reconcile_propagation.py:1799-1895) call `reconcile()` in every round with the SAME identifier as round 1 (e.g. `github_item_id="ITEM_1"` repeated, or `jira_issue_key="PROJ-1"` repeated). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2459,7 +2461,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: No N-round-trip zero-loop test exists for the field-cleared-push scenario (`target_value=None`, exercised single-round by `test_field_cleared_on_jira_side_is_a_genuine_change_pushed_to_github`) — unproven that repeated ticks after a field is explicitly cleared on one side stay true no-ops.
   evidence: Raised by Edge Case Hunter during this story's review pass 1. Confirmed the existing single-round test covers only the decision logic, not repeated-tick stability. Out of this story's frozen scope (the `<intent-contract>` I/O & Edge-Case Matrix names exactly three scenarios, not this one), so not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — Only a single-round test exists (`test_field_cleared_on_jira_side_is_a_genuine_change_pushed_to_github`, line 584); none of the four N-round tests at lines 1799-1895 exercises a cleared-field scenario. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2471,7 +2474,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: No N-round-trip zero-loop test exists for the first-link (never-synced) scenario (exercised single-round by `test_first_link_no_baseline_and_differing_values_ad4_decides_and_writes_both_baselines`) — arguably the highest-risk moment for a loop (the baseline didn't exist a moment ago), yet unproven that ticks 2-N stay quiet once the first-ever baseline is in place.
   evidence: Raised by Blind Hunter during this story's review pass 1. Confirmed the existing single-round test covers only the first-write decision, not repeated-tick stability after the baseline is established. Out of this story's frozen scope (the `<intent-contract>` I/O & Edge-Case Matrix names exactly three scenarios, not this one), so not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — Only two single-round first-link tests exist (test_sync_reconcile_propagation.py:526,555); neither has an N-round companion among the four zero-loop tests at lines 1799-1895. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2483,7 +2487,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: `test_zero_loop_survives_a_baseline_refresh_failure` (Story 8.2) round-trips the non-atomic baseline-refresh failure only in the direction that fails Jira's tighter 255-char ceiling (`push_to_jira`); no mirrored test drives the same persistent-failure steady state via GitHub's 1024-char ceiling (`push_to_github`) instead.
   evidence: Raised by Edge Case Hunter during this story's review pass 2. The existing single-round precedent (`test_baseline_exceeding_the_field_size_ceiling_is_a_named_failure_after_the_value_push`) deliberately drives only the Jira direction too, per its own docstring ("Jira's ceiling ... is the tighter of the two, so it is the one this test drives over"), and the audit's dispatch note (`epics.md:664-665`) names the failure path generically, not per-direction — so this mirrors an existing, precedented scope choice rather than a new gap this story introduced. Not addressed in this pass; a legitimate future robustness addition.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — test_sync_reconcile_propagation.py:1898-1943 `test_zero_loop_survives_a_baseline_refresh_failure` uses `long_status = "X" * 300` sized specifically to exceed Jira's 255-char ceiling while staying under GitHub's 1024-char one (comment: "under GitHub's 1024") -- confirmed only the Jira direction is driven. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2495,7 +2500,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: No test anywhere in `test_sync_reconcile_propagation.py` (old or new) covers a first-link item whose CURRENT tracked status value is itself unset/`None` at read time — every existing "never synced" (first-link) test seeds a concrete current status on both sides, only the BASELINE key is absent. The `_MISSING`-vs-`None` sentinel distinction jira:AD-10 exists specifically to prevent collapsing (an absent baseline key means "never synced"; a present key holding `None` means "synced, then explicitly cleared") is therefore never exercised end-to-end for the case where the CURRENT value itself reads as unset on a first link.
   evidence: Raised by Blind Hunter during this story's review pass 2, explicitly flagged as adjacent to (not caused by) this story's diff. Confirmed by grep: every `test_first_link_*` fixture in the file sets a concrete `gh_status`/`status` current value; none omits it. Pre-existing gap in the whole file's coverage, surfaced incidentally by a review focused on loop-safety. Not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — test_sync_reconcile_propagation.py:526-579's two `test_first_link_*` fixtures both seed concrete current values ("In Progress"/"Blocked"); grep for `first_link` in the file confirms only these two tests exist. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2507,7 +2513,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: Entry-point symmetry (redelivery via the identifier opposite the one that made the first call) is proven in only one direction — Jira-initiated push, then GitHub-identifier redelivery. The mirror direction (GitHub-initiated push, then Jira-identifier redelivery) and the both-identifiers-given branch of `_read_both_sides` are untested under redelivery.
   evidence: Independently raised by both Blind Hunter and Edge Case Hunter during this story's review pass. The frozen `<intent-contract>` I/O & Edge-Case Matrix names exactly one row for this scenario, so the single direction satisfies the contract as literally written; the mirror direction is additional coverage, not a contract violation. Not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — test_sync_reconcile_propagation.py:2006-2042 `test_idempotent_redelivery_via_the_opposite_identifier_does_not_regress` is Jira-initiated (jira_issue_key) then redelivered via github_item_id -- confirmed the mirror direction is absent from the file. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2531,7 +2538,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: AD-4 conflict-path idempotent redelivery (both sides genuinely diverge to different values; GitHub-wins default and the `field_overrides` Jira-wins variant) is still untested — no test proves that after the conflict-authority decision propagates once, a redelivery stays a true no-op.
   evidence: Raised by Edge Case Hunter during this story's review pass; the same gap was independently raised by both reviewers during Story 8.3's review pass 1 (logged in that pass's Review Triage Log, but never previously appended to this ledger). Explicitly out of this story's frozen scope — the `<intent-contract>` Boundaries' "Never" section forbids re-scoping into "the conflict-path ... coverage 8.2's Spec Change Log explicitly deferred." Not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — No test name in test_sync_reconcile_propagation.py combines "conflict"/"ad4" with "idempotent"/"redelivery"; the idempotent-redelivery tests (lines 1966-2103) only cover push_to_jira/push_to_github one-sided-change decisions. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2543,7 +2551,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: The new byte-identical (full-dict-equality) idempotency proof still covers only 2 of the 4 `reconcile()` decision branches (`push_to_jira`/`push_to_github`). The convergent-same-value no-op (`test_both_diverged_to_the_same_value_is_a_no_op_...`) and the persistent baseline-refresh-failure steady state (`test_zero_loop_survives_a_baseline_refresh_failure`) remain checked by write-count only, the older 8.2 technique this story's Approach set out to supersede.
   evidence: Raised by Edge Case Hunter during this story's review pass; the same two gaps were independently raised during Story 8.3's review pass 1 (logged in that pass's Review Triage Log as two separate `[defer][low]` items, but never previously appended to this ledger). Out of this story's frozen scope (its `<intent-contract>` names exactly three scenarios). Not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — test_sync_reconcile_propagation.py:1966-2103's two byte-identical tests (`test_idempotent_redelivery_same_identifier_is_byte_identical`, `test_idempotent_redelivery_via_the_opposite_identifier_does_not_regress`) both exercise push_to_jira/push_to_github decisions only. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2555,7 +2564,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: No idempotent-redelivery coverage of the first-link (never-synced) scenario — every fixture in this story's new tests pre-seeds an existing baseline; the "never synced, first reconcile creates the baseline, then a duplicate delivery" case is unexercised.
   evidence: Raised by Edge Case Hunter during this story's review pass; the same gap was independently raised during Story 8.3's review pass 1 (logged in that pass's Review Triage Log, but never previously appended to this ledger). Out of this story's frozen scope. Not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — No first-link fixture appears among the idempotent-redelivery tests (lines 1966-2103); every fixture there pre-seeds an existing baseline. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2567,7 +2577,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: The AD-9 rule 2 test (`test_late_delivery_about_a_superseded_value_does_not_regress_state_ad9_rule2`) models only a single intervening state change (one hop: To Do -> In Progress -> Blocked) before the late redelivery. Multi-hop or alternating-direction sequences (matching this file's own `range(2, 6)` N-round-trip idiom used elsewhere) are untested for the stale-value-convergence property.
   evidence: Raised by Edge Case Hunter during this story's review pass. The frozen `<intent-contract>`'s Design Notes specify exactly the single-hop fixture shape implemented; more hops is additional robustness, not a contract gap. Not addressed in this pass.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: low
   verified: 2026-10-01 — STANDS — test_sync_reconcile_propagation.py:2045-2103 `test_late_delivery_about_a_superseded_value_does_not_regress_state_ad9_rule2` models exactly one intervening change (In Progress -> Blocked); no multi-hop variant exists in the file. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
@@ -2855,7 +2866,8 @@ resolution: 2026-11-29 — fixed: a mount of / or a .. segment is refused. (defe
   summary: Every baseline write now unconditionally includes an `"assignee"` key alongside `"status"` in the same JSON blob written to `_JIRA_BASELINE_FIELD_CEILING` (255 chars, hard-capped by Jira Cloud's "Text Field (single line)" type). A Jira accountId typically runs 24+ characters; no test or analysis in this story demonstrates that a realistic combined `status`+`assignee` baseline payload still fits comfortably, so an item that previously had ample margin could start failing with the existing named `SyncBaselineTooLargeError` purely as a side effect of this story, on a board this story's own author never tested against.
   evidence: Raised by Blind Hunter during Story 8.7's adversarial review pass. Not a NEW unhandled failure mode -- `SyncBaselineTooLargeError` (Story 8.1, AD-2/jira:AD-10's documented escape hatch to Mode B) already exists and already surfaces an oversized baseline as a named, graceful failure rather than a crash or silent truncation -- but this story never measured how much of that pre-existing 255-byte margin it consumes, so whether real boards with long field-override/status-vocabulary combinations will start hitting it more often is genuinely unverified. Worth a follow-up: compute/test a realistic worst-case combined baseline size (longest expected status name + a real Jira accountId) against the ceiling.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the reconcile tests cover N-round conflicts, alternating identifiers, a cleared field, a first link, the GitHub baseline ceiling, a missing current status, both redelivery directions, and a realistic Jira baseline. (deferral burn-down, Story 154.2)
   severity: medium
   verified: 2026-10-01 — STANDS — grep for worst-case/combined-ceiling measurement across sync.py and test_sync_reconcile_propagation.py returns nothing; `_persist_merged_baseline` (sync.py:1589-1619) unconditionally includes both `status` and `assignee` keys in the same JSON blob written against `_JIRA_BASELINE_FIELD_CEILING = 255` with no size analysis anywhere. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
