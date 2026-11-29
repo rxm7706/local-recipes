@@ -29,7 +29,7 @@ WARDEN · Dependency-trust gate · `spec-pyforge-warden`
 
 # never false-green
 
-A CI dependency-trust gate for **both Python ecosystems** — PyPI applications and the conda / conda-forge world of scientific, analytics & ML/AI computing. As of <span data-fact="tree_commit_date">2026-11-28</span>.
+A CI dependency-trust gate for **both Python ecosystems** — PyPI applications and the conda / conda-forge world of scientific, analytics & ML/AI computing. As of <span data-fact="tree_commit_date">2026-11-29</span>.
 
 Brand **Warden** · dist `pyforge-warden` · import `pyforge.warden` · CLI `warden`
 
@@ -85,7 +85,7 @@ Warden's manifest engine reads the conda and pixi manifests too — and marks an
 
 ## 04 · Two ecosystems, one blind spot
 
-**Ecosystem 1 · PyPI — Application Python.** Open upload, any license. deptry reads `pyproject.toml` **natively**; Warden extracts its `[project]` dependencies for osv-scanner. `requirements.txt` and the PyPI lockfiles are not discovered.
+**Ecosystem 1 · PyPI — Application Python.** Open upload, any license. deptry reads `pyproject.toml` **natively**; Warden extracts its `[project]` dependencies for osv-scanner. `requirements.txt` and the PyPI lockfiles go to osv-scanner's own parsers (flag `pyforge.warden.pypi_manifests`, on in every environment).
 
 **Ecosystem 2 · conda-forge — Scientific & Data Python.** Curated, FOSS-only feedstocks. `environment.yml`, `meta.yaml`, `recipe.yaml`, `pixi.toml`, `pixi.lock`, `conda-lock.yml` — no engine parses them; Warden **bridges** them.
 
@@ -201,7 +201,7 @@ Engines are external binaries. Warden runs each behind a strict seam so a misbeh
 | `meta.yaml` (v0) — jinja + `# [selector]` | neutralize → `safe_load` |
 | `recipe.yaml` (v1) | `safe_load` |
 
-`pixi.lock` and `conda-lock.yml` carry the locked closure. `requirements.txt` and the PyPI lockfiles are not discovered. No untrusted input is ever executed.
+`pixi.lock` and `conda-lock.yml` carry the locked closure. `requirements.txt` and the PyPI lockfiles (`poetry.lock` · `pdm.lock` · `uv.lock` · `Pipfile.lock` · `pylock.toml`) go to osv-scanner's own parsers, behind the flag `pyforge.warden.pypi_manifests`. No untrusted input is ever executed.
 
 ---
 
@@ -354,4 +354,4 @@ Warden · `spec-pyforge-warden` · `docs/dreams/pyforge-warden.md`
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

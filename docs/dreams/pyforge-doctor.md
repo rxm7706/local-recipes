@@ -940,6 +940,18 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   CAP-84 amended (herald's docs pages and the roadmap section of `/status/`), and the live-proof catalogue's
   Design-bridge rows retired; it decomposes as Epic 74. **Constraints:** advisory only, never a PR gate; the source
   runs the script and never imports `pyforge.herald`; one PR with herald's Epic 67. Owner `spec-pyforge-doctor`.
+- **2026-11-29 (doctor warns once per drifted deck) — Ruled:** the doctor Epic 74 retrospective left two questions for
+  the operator. The `deck-currency` source raises one `deck-currency-drift` warning for the whole run, so
+  `fleet-picture` shows one line naming the first finding however many decks drifted (`DW-doctor-74-1-1`); **ruled**
+  (operator, 2026-11-29: "One per drifted deck"): one warning per drifted deck, each naming the deck, its finding count
+  and its first finding. `docs-currency` dates a page's sources by their last commit, so a source edited and not yet
+  committed leaves the page current until the commit (`DW-doctor-74-2-1`); **ruled** (operator, 2026-11-29: "Keep
+  commit dating"): a page is judged against what landed, and nothing changes. **For doctor:** this entry binds
+  `spec-pyforge-doctor` CAP-101 (amended: one `deck-currency-drift` warning per drifted deck; its open question is
+  answered) and decomposes as Epic 75, one story (75.1); the second ruling closes its row with no code change, and CAP-84
+  does not move. **Constraints:** the script still decides what drift is, and the source groups its findings by deck
+  and filters none; the OK row and the could-not-run warning do not change; advisory only, never a PR gate. No flag (a
+  fix). Owner `spec-pyforge-doctor`.
 
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 

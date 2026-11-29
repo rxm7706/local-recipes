@@ -159,6 +159,7 @@ One CLI is the contract. **Every verb it has is a row of that contract.**
 | `herald deck hand-merge` | what changed on each published artifact |
 | `herald deck record-publish` | the url and version id of an operator publish |
 | `herald deck currency` | the structural check, once |
+| `herald deck history` | every version git holds of a deck's outputs, and one written out |
 | `herald deck qa` | the visual-QA gates, one JSON report |
 | `herald deck publish` | current exports into object storage |
 | `herald progress` · `herald success` · `herald notice` | Moments II to IV |
@@ -235,4 +236,4 @@ Herald · PyForge Guild · Dream to Code
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

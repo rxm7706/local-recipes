@@ -3533,7 +3533,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-11-28 — doctor Epic 74 retrospective (branch `herald-currency-2026-11-28`)
   reason: operator decision
-  status: open
+  resolution: 2026-11-29, operator ruling "Keep commit dating" - docs-currency keeps dating an authored page's sources by their last commit, so a page is judged against what landed and a source edited but not yet committed leaves the page current until the commit; no code changes and CAP-84 does not move (recorded on spec-pyforge-doctor's memlog, the 2026-11-29 decision, and the station Dream's 2026-11-29 entry; branch herald-followups-2026-11-29).
+  status: resolved
 
 ### DW-doctor-74-1-1: operator: should the deck-currency source warn once per drifted deck or once per run
 
@@ -3547,4 +3548,18 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-11-28 — doctor Epic 74 retrospective (branch `herald-currency-2026-11-28`)
   reason: operator decision
+  resolution: 2026-11-29, doctor Story 75.1 (branch herald-followups-2026-11-29) - on the operator's ruling of 2026-11-29, "One per drifted deck", CAP-101 is amended and the source groups a drifted report's findings by deck: one `deck-currency-drift` WARN per drifted deck, its message led by the deck, its finding count and its first finding by surface and line, its evidence carrying that deck's findings (the first 20); fleet-picture prints one line per drifted deck. The current OK row and every could-not-run WARN are unchanged; unit tests cover one deck, three decks, interleaved decks, a finding with no deck and a non-object finding.
+  status: resolved
+
+### DW-doctor-34-4-1: The flag inventory lists gitignored __pycache__ directories when it is generated in a working tree that holds them
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+  summary: The flag inventory lists gitignored __pycache__ directories when it is generated in a working tree that holds them.
+  evidence: `docs/governance/flag-inventory/pyforge-herald.md` regenerated on 2026-11-29 lists `src/shared/packages/pyforge-herald/tests/__pycache__` among CAP-8's code paths (herald 4, atlas 4, steward 20 such paths); a Spec's surface glob is expanded on the filesystem, not over `git ls-files`, so the output depends on the working tree, against the task's claim that a second run on the same tree is byte-identical (herald retrospective of 2026-11-29, finding 10, action 7).
+  location: scripts/flag_inventory.py
+  origin: herald Epics 68 and 69 retrospective, 2026-11-29 (branch `herald-followups-2026-11-29`)
+  fix: expand surface globs over tracked files only (`git ls-files`), so a generated inventory depends on the commit alone.
+  owner: doctor
+  severity: low
+  promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
   status: open

@@ -64,6 +64,14 @@ scope:
     checkout copy of herald's scripts/deck_currency.py with --json --root
     <target> and relays its verdict, never a FAIL, subject station herald, in
     neither doctor check nor detectors-ci; fleet-picture probes it.
+    Updated 2026-11-29 as 0.1.6 (after doctor Story 75.1, spec-pyforge-doctor
+    CAP-101 amended 2026-11-29). Carry: a drifted verdict is one
+    deck-currency-drift WARN per drifted deck, never one WARN for the run: the
+    report's findings grouped by deck, decks in report order; each message reads
+    `<deck>: <n> currency finding(s), first <surface>:<line> (<rule>)`; each
+    WARN's evidence is its deck's count and first 20 findings; a finding with no
+    readable deck is grouped under `?`; a drifted report whose findings list is
+    empty or holds a non-object is the deck-currency-unavailable WARN.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

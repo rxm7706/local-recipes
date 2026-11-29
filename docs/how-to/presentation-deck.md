@@ -17,10 +17,14 @@ sources:
   - src/shared/packages/pyforge-herald/src/pyforge/herald/refresh.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py
   - src/shared/packages/pyforge-herald/src/pyforge/herald/deck_versions.py
+  - src/shared/packages/pyforge-herald/src/pyforge/herald/history.py
+  - docs-site/src/lib/poster-history.ts
+  - docs-site/src/content/site.yml
+  - .github/workflows/pages.yml
   - presentations/pyforge-warden/package.json
   - presentations/pyforge-warden/scripts/extract-slides.mjs
   - pixi.toml
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # How to author, refresh and check a presentation deck
@@ -284,17 +288,22 @@ script exits 0 on either and 2 when it cannot run (a `--root` that is not a read
 `presentations/` or guild roster). It is advisory: never a pull-request gate, and not part of `detectors-ci`.
 
 Doctor holds the verdict. Its `deck-currency` source runs doctor's own copy of the script with `--json --root` on the
-tree it judges and reports one OK row when the verdict is `current`, a `deck-currency-drift` warning when it is
-`drifted`, and a `deck-currency-unavailable` warning when the script cannot run
+tree it judges and reports one OK row when the verdict is `current`, one `deck-currency-drift` warning per drifted
+deck when it is `drifted`, and a `deck-currency-unavailable` warning when the script cannot run
 (`pixi run -e pyforge-guild python -m pyforge.doctor.sources deck-currency`). An operator-owned scheduled routine runs
-the check weekly and keeps its last verdict in a private status artifact; nothing in the repository installs that
-schedule.
+the check weekly and keeps its last verdict in a private status artifact, republished when the verdict or its list
+of drifted decks changes; nothing in the repository installs that schedule. A `current` verdict does not mean nothing
+needs re-deriving: a tool version that moved, or a fact that changed since the last derive, shows only in
+`herald deck sync-all --dry-run`, and a published artifact whose recorded sha256 no longer matches its source shows
+only when the two are compared.
 
 ## The operator's publish
 
-Publishing to claude.ai is the operator's act, never a command's and never an agent's. The operator publishes each
-station deck as a Claude Slides artifact and each poster as an HTML artifact, from the sources a merged refresh run
-left, then records each publish where the next hand merge starts:
+Publishing to claude.ai is the operator's act, never a command's: the operator publishes, or a session does on the
+operator's explicit instruction, never an unattended run. Each station deck goes up as a Claude Slides artifact and
+each poster as an HTML artifact, from the bytes the refresh run's last derive left (after its last
+`herald deck sync-all`, so each record's sha256 names a file the tree holds), and each publish is recorded where the
+next hand merge starts:
 
 ```bash
 pixi run -e pyforge-herald herald deck record-publish <slug> --artifact <name> --source <path> --url <url> --version <id>
@@ -313,6 +322,33 @@ deploys.
 `herald deck publish <slug>` is a different act: behind `pyforge.herald.deck_publish`, it puts a deck's current
 exports (and, with `pyforge.herald.deck_viewer` on, its HTML twins) into object storage for the django-herald portal.
 It never writes to claude.ai.
+
+## Older versions
+
+A deck's current outputs state the present. Git keeps every earlier version, and nothing copies one back into the
+tree. Four places reach an older version:
+
+- **The History page on the site.** With `pyforge.herald.deck_history` on, each infographic in the gallery has a
+  History page at `https://rxm7706.github.io/local-recipes/herald/infographics/history/<page>/`, where `<page>` is
+  the name of the infographic's own page without `.html`. The genesis poster's page is `pyforge-genesis.html`, so its
+  History page is `herald/infographics/history/pyforge-genesis/`. The page lists every commit that changed the
+  poster, newest first, with its date, commit and subject. Each version opens under the back-bar at
+  `herald/infographics/history/<page>/<date>-<commit>.html`, and its Download link saves the file the site serves:
+  the poster as committed, with its font links pointed at the site's own fonts. The infographic's page and its
+  gallery card link to the History page. The Pages build reads git when it runs, so these pages are build output and
+  are never tracked.
+- **`herald deck history`.** `pixi run -e pyforge-herald herald deck history <slug>` lists every commit that changed
+  each of the deck's tracked outputs (the poster, the deck prototypes, the Executive Summary, the Infographic Deck,
+  the Marp sources and the pptx), following renames; `--kind` narrows it to one kind and `--json` prints it as JSON.
+  `herald deck history <slug> --at <commit> --out <dir>` writes the outputs as they were at that commit into
+  `<dir>`, byte for byte; `<dir>` cannot be under `presentations/`. With the flag off, the verb refuses with exit 2.
+- **GitHub's file history.** `https://github.com/rxm7706/local-recipes/commits/main/<path>` lists the commits that
+  changed one file, with spaces in `<path>` written as `%20`. GitHub shows an HTML file at a commit as text and does
+  not render it.
+- **The Claude Artifact versions.** `presentations/<slug>/published.json` records each artifact the operator
+  published: its name, its url, the version id that was published and the sha256 of the source it was published
+  from. Open the url on claude.ai to see the artifact's versions. The recorded version id is the one that matched the
+  repository's source when it was recorded.
 
 ## Verify
 

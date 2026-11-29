@@ -1,8 +1,8 @@
-"""Meta-test: ``deck_currency_findings()`` in fleet_picture.py (doctor Story 74.1, CAP-101).
+"""Meta-test: ``deck_currency_findings()`` in fleet_picture.py (doctor Stories 74.1 and 75.1, CAP-101).
 
 The probe runs ``python -m pyforge.doctor.sources deck-currency --json`` with the subprocess discipline of
-``pages_liveness_findings`` (``check=True``, WARN rows only); ``main()`` prints one ATTENTION watch line per WARN and
-``could not check deck currency`` when the probe raises.
+``pages_liveness_findings`` (``check=True``, WARN rows only); ``main()`` prints one ATTENTION watch line per WARN, so
+one per drifted deck (Story 75.1), and ``could not check deck currency`` when the probe raises.
 """
 
 from __future__ import annotations
@@ -31,10 +31,20 @@ _DRIFT = {
     "check": "deck-currency-drift",
     "status": "warn",
     "message": (
-        "940 deck currency findings, first herald-docs docs-site/README.md:3 (history-marker) "
+        "herald-docs: 12 currency findings, first docs-site/README.md:3 (history-marker) "
         "(herald's outputs no longer match the tree; deck_currency.py --root /repo)"
     ),
-    "evidence": {"finding_count": 940},
+    "evidence": {"deck": "herald-docs", "finding_count": 12},
+}
+_DRIFT_SECOND_DECK = {
+    "source": "deck-currency",
+    "check": "deck-currency-drift",
+    "status": "warn",
+    "message": (
+        "pyforge-steward: 928 currency findings, first presentations/pyforge-steward/executive-summary.html:41 "
+        "(cited-verb) (herald's outputs no longer match the tree; deck_currency.py --root /repo)"
+    ),
+    "evidence": {"deck": "pyforge-steward", "finding_count": 928},
 }
 _UNAVAILABLE = {
     "source": "deck-currency",
@@ -142,18 +152,26 @@ def _stub_fleet_main_ambient(fleet, monkeypatch, tmp_path):
 def test_main_prints_one_watch_line_per_warn(monkeypatch, capsys, tmp_path):
     mod = _load_fleet_picture()
     _stub_fleet_main_ambient(mod, monkeypatch, tmp_path)
-    monkeypatch.setattr(mod, "deck_currency_findings", lambda: [_DRIFT, _UNAVAILABLE])
+    monkeypatch.setattr(mod, "deck_currency_findings", lambda: [_DRIFT, _DRIFT_SECOND_DECK, _UNAVAILABLE])
     mod.main()
     out = capsys.readouterr().out
     lines = [line.strip() for line in out.splitlines() if "deck-currency" in line]
     assert lines == [
         f"- deck-currency-drift: {_DRIFT['message'][:110]}",
+        f"- deck-currency-drift: {_DRIFT_SECOND_DECK['message'][:110]}",
         f"- deck-currency-unavailable: {_UNAVAILABLE['message'][:110]}",
     ]
     assert "could not check deck currency" not in out
-    # The 110-character cut keeps the count and the first finding by deck, surface and line.
-    for evidence in ("940 deck currency findings", "herald-docs docs-site/README.md:3"):
-        assert evidence in lines[0]
+    # One line per drifted deck: the 110-character cut keeps the deck, its count and its first finding.
+    for line, evidence in (
+        (lines[0], ("herald-docs: 12 currency findings", "docs-site/README.md:3")),
+        (
+            lines[1],
+            ("pyforge-steward: 928 currency findings", "presentations/pyforge-steward/executive-summary.html:41"),
+        ),
+    ):
+        for needle in evidence:
+            assert needle in line
 
 
 def test_main_prints_no_deck_line_when_herald_is_current(monkeypatch, capsys, tmp_path):

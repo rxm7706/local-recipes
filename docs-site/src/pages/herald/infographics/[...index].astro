@@ -2,10 +2,13 @@
 /**
  * /herald/infographics/ -- the gallery (Story 43.2, CAP-61): site.yml's include list resolved in its
  * order, each infographic with its title and a lazy preview of its twin, linking the reader's page
- * (the wrapper that carries the back-bar, ./[page].html.ts).
+ * (the wrapper that carries the back-bar, ./[page].html.ts). With `pyforge.herald.deck_history` on, each card also
+ * links the poster's History page (Story 69.2, CAP-67; ./history/[slug]/index.astro).
  */
 import Shot from '../../../components/herald/Shot.astro';
 import HeraldLayout from '../../../layouts/HeraldLayout.astro';
+import { deckHistory } from '../../../lib/flags';
+import { historyPage } from '../../../lib/poster-history';
 import { loadHeraldPages } from '../../../loaders/herald-pages-loader';
 
 export function getStaticPaths() {
@@ -16,6 +19,7 @@ const pages = loadHeraldPages();
 const site = pages.site;
 const items = pages.infographics;
 const globs = site.infographics.include.length;
+const history = deckHistory();
 ---
 
 <HeraldLayout
@@ -40,13 +44,24 @@ const globs = site.infographics.include.length;
     {
       items.length ? (
         <div class="gallery">
-          {items.map((ig) => (
-            <Shot href={ig.outName} preview={`../${ig.twin}`} placeholder={ig.title}>
-              <h3>{ig.title}</h3>
-              {ig.description ? <p>{ig.description}</p> : null}
-              <span class="shot-file">{ig.source}</span>
-            </Shot>
-          ))}
+          {items.map((ig) =>
+            history ? (
+              <div class="shot-card">
+                <Shot href={ig.outName} preview={`../${ig.twin}`} placeholder={ig.title}>
+                  <h3>{ig.title}</h3>
+                  {ig.description ? <p>{ig.description}</p> : null}
+                  <span class="shot-file">{ig.source}</span>
+                </Shot>
+                <a class="shot-history" href={historyPage(ig.outName)}>History</a>
+              </div>
+            ) : (
+              <Shot href={ig.outName} preview={`../${ig.twin}`} placeholder={ig.title}>
+                <h3>{ig.title}</h3>
+                {ig.description ? <p>{ig.description}</p> : null}
+                <span class="shot-file">{ig.source}</span>
+              </Shot>
+            ),
+          )}
         </div>
       ) : (
         <div class="empty-state">

@@ -86,6 +86,12 @@ export const HERALD_CSP = cspWith([
 ]);
 
 const GOOGLE_FONT_LINK = /<link\b[^>]*\b(?:href|rel)=['"][^'"]*fonts\.(?:googleapis|gstatic)\.com[^'"]*['"][^>]*>\s*/gi;
+/**
+ * The same link inside a bundled page's JSON-escaped template (`href=\"…\"`, then a literal `\n`), which the bundle
+ * writes into the document when it runs. No current poster carries one; an older committed version can (Story 69.2:
+ * the warden poster of 2026-07-24), and its History copy drops it as a twin drops the plain form.
+ */
+const GOOGLE_FONT_LINK_ESCAPED = /<link\b[^>]*\b(?:href|rel)=\\["'][^"'\\]*fonts\.(?:googleapis|gstatic)\.com[^"'\\]*\\["'][^>]*>(?:\\n)?/gi;
 const GOOGLE_FONT_IMPORT = /@import\s+url\(['"]?https:\/\/fonts\.googleapis\.com[^)]+\)\s*;?\s*/gi;
 
 /**
@@ -94,7 +100,7 @@ const GOOGLE_FONT_IMPORT = /@import\s+url\(['"]?https:\/\/fonts\.googleapis\.com
  * names the @fontsource faces at `HERALD_FONTS`.
  */
 export function vendorFontLinks(html: string, stylesheetHref: string): string {
-  const out = html.replace(GOOGLE_FONT_LINK, '').replace(GOOGLE_FONT_IMPORT, '');
+  const out = html.replace(GOOGLE_FONT_LINK, '').replace(GOOGLE_FONT_LINK_ESCAPED, '').replace(GOOGLE_FONT_IMPORT, '');
   if (out.includes(stylesheetHref)) {
     return out;
   }
@@ -113,8 +119,12 @@ export function vendorFontLinks(html: string, stylesheetHref: string): string {
  * builtins only, so the herald tests judge every tracked twin without docs-site's `node_modules`.
  */
 export function publishedTwin(repoRoot: string, source: string, twin: string): string {
-  const fonts = `${'../'.repeat(twin.split('/').length - 1)}${HERALD_FONTS}`;
-  return vendorFontLinks(fs.readFileSync(path.join(repoRoot, source), 'utf8'), fonts);
+  return vendorFontLinks(fs.readFileSync(path.join(repoRoot, source), 'utf8'), twinFontsHref(twin));
+}
+
+/** The site's fonts (`HERALD_FONTS` at the `/herald/` mount's root) as a twin at `twin` under the mount links them. */
+export function twinFontsHref(twin: string): string {
+  return `${'../'.repeat(twin.split('/').length - 1)}${HERALD_FONTS}`;
 }
 
 /** The family views' published names, as the retired Jinja build's `_FAMILY_VIEW_OUT_NAMES`. */
@@ -625,14 +635,39 @@ body{padding-top:32px!important}
 
 /**
  * The infographic page's back-bar, as the retired Jinja build's `BACKBAR` (links relative to `/herald/infographics/`), plus a
- * link to the framed file itself (`twinHref`), to read or print it whole.
+ * link to the framed file itself (`twinHref`), to read or print it whole, and, with `pyforge.herald.deck_history` on,
+ * one to the poster's History page (`historyHref`, Story 69.2).
  */
-export function infographicBackbar(title: string, twinHref: string): string {
+export function infographicBackbar(title: string, twinHref: string, historyHref?: string): string {
+  const history = historyHref ? `\n  <a href="${escapeAttr(historyHref)}">History</a>` : '';
   return `<div class="ig-backbar">
   <a href="index.html">&larr; All infographics</a>
   <a href="../index.html">Overview</a>
   <a href="../dossier/index.html">Dossier</a>
+  <a href="${escapeAttr(twinHref)}">Full page</a>${history}
+  <span class="ig-title">${escapeText(title)}</span>
+</div>
+${BACKBAR_STYLE}`;
+}
+
+/**
+ * The back-bar of one committed version of a poster (Story 69.2, CAP-67), links relative to
+ * `/herald/infographics/history/<slug>/`: the History page, the current version's page (`currentHref`), the gallery,
+ * the framed copy itself (`twinHref`), and that copy as a download named `downloadName`.
+ */
+export function historyVersionBackbar(options: {
+  title: string;
+  currentHref: string;
+  twinHref: string;
+  downloadName: string;
+}): string {
+  const { title, currentHref, twinHref, downloadName } = options;
+  return `<div class="ig-backbar">
+  <a href="index.html">&larr; History</a>
+  <a href="${escapeAttr(currentHref)}">Current version</a>
+  <a href="../../index.html">All infographics</a>
   <a href="${escapeAttr(twinHref)}">Full page</a>
+  <a href="${escapeAttr(twinHref)}" download="${escapeAttr(downloadName)}">Download</a>
   <span class="ig-title">${escapeText(title)}</span>
 </div>
 ${BACKBAR_STYLE}`;

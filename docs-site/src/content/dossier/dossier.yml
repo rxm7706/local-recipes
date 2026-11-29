@@ -852,6 +852,7 @@ sections:
     - hand-merge
     - record-publish
     - currency
+    - history
     - pptx-spec
     - pptx-fill
     - pptx-native
@@ -863,7 +864,8 @@ sections:
       driver.
     - '`currency` runs the structural check, `scripts/deck_currency.py`, and exits with its code. `hand-merge` lists
       what changed on each published artifact since the version `presentations/<slug>/published.json` records, from
-      files an operator session saved, and `record-publish` records a publish there; neither calls claude.ai.'
+      files an operator session saved, and `record-publish` records a publish there; neither calls claude.ai.
+      `history` lists every version git holds of a deck''s outputs and writes a chosen one to a folder.'
     - 'Exit codes: 0 on success, 1 for an unmapped error or no command, 2 for a usage error or a verb whose flag
       is off, and 130 when interrupted.'
   - type: h3

@@ -397,7 +397,7 @@ class Source(StrEnum):
     # Story 74.1 (spec-pyforge-doctor CAP-101 / FR-34): whether herald's outputs state the
     # code as it is today. Runs herald's scripts/deck_currency.py from Doctor's own checkout
     # (never the judged tree's copy) with --json --root <target> and relays its verdict:
-    # `current` is the OK row, `drifted` one WARN, a script that cannot run one
+    # `current` is the OK row, `drifted` one WARN per drifted deck, a script that cannot run one
     # unevaluable WARN. Never a FAIL; not in `doctor check` or detectors-ci. Subject herald.
     # See sources/deck_currency.py.
     DECK_CURRENCY = "deck-currency"

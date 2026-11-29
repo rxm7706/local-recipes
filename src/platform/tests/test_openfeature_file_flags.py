@@ -905,6 +905,18 @@ _SHIPPED_BOOLEANS = {
         "staging": True,
         "production": False,
     },
+    # warden Story 36.1 (CAP-2): PyPI manifest discovery, a kill switch ON everywhere.
+    "pyforge.warden.pypi_manifests": {
+        "dev": True,
+        "staging": True,
+        "production": True,
+    },
+    # herald Story 69.1 (CAP-67): the deck history verb and the History pages, a kill switch ON everywhere.
+    "pyforge.herald.deck_history": {
+        "dev": True,
+        "staging": True,
+        "production": True,
+    },
     "pyforge.warden.sast_opengrep": {
         "dev": True,
         "staging": True,

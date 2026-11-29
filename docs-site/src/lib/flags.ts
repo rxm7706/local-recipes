@@ -42,3 +42,12 @@ export function marketplacePages(): boolean {
 export function siteShell(): boolean {
   return envFlagOn('PYFORGE_SITE_SHELL');
 }
+
+/**
+ * `pyforge.herald.deck_history` (Story 69.2, CAP-67), exported as `PYFORGE_DECK_HISTORY` beside the others: each
+ * gallery infographic's History page under `/herald/infographics/history/<slug>/`, every committed version of its
+ * poster rendered from git, and the History links on the infographic's page and gallery card. Off, none of them.
+ */
+export function deckHistory(): boolean {
+  return envFlagOn('PYFORGE_DECK_HISTORY');
+}

@@ -16,7 +16,7 @@ style: |
   th,td { border:1px solid #d3d0cf; padding:5px 9px; }
 ---
 
-ATLAS · the intelligence layer · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-28</span>
+ATLAS · the intelligence layer · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-29</span>
 
 # Declare the node. Inherit the rest.
 
@@ -42,4 +42,4 @@ Kedro dataflow over DuckDB and Parquet, scheduled by Dagster — **one plane** b
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

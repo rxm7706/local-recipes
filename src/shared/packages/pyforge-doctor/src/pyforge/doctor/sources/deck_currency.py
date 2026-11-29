@@ -1,4 +1,4 @@
-"""Story 74.1 (spec-pyforge-doctor CAP-101 / FR-34): whether herald's outputs are current.
+"""Stories 74.1 and 75.1 (spec-pyforge-doctor CAP-101 / FR-34): whether herald's outputs are current.
 
 Herald builds its decks, posters and docs pages, refreshes them, and ships the check that judges them,
 ``scripts/deck_currency.py`` (``spec-pyforge-herald:CAP-66``). Doctor holds the verdict (Charter §5: the hand that
@@ -10,9 +10,12 @@ decides what drift is; this module keeps no copy of herald's drift rules, deck r
 
 * Exit 0 with a JSON report whose ``verdict`` is ``current`` is one ``deck-currency`` OK row naming the script and the
   root.
-* Exit 0 with the verdict ``drifted`` is one ``deck-currency-drift`` WARN. Its message leads with the number of
-  findings and the first one by deck, surface and line (``fleet-picture`` prints the first 110 characters); its
-  evidence carries the script, the root, the count and the first 20 findings, unfiltered.
+* Exit 0 with the verdict ``drifted`` is one ``deck-currency-drift`` WARN per drifted deck (Story 75.1, the operator's
+  ruling of 2026-11-29: "One per drifted deck"): the report's findings grouped by their ``deck``, decks in the order
+  the report lists them. Each message leads with the deck, then its number of findings and its first finding by
+  surface, line and rule (``fleet-picture`` prints the first 110 characters, so the deck name comes first); its
+  evidence carries the script, the root, the deck, its count and its first 20 findings, unfiltered. A finding with no
+  readable ``deck`` (the script always names one) is grouped under ``?``.
 * Anything else is one ``deck-currency-unavailable`` WARN with ``evidence["unevaluable"] is True`` and no OK row
   (AD-15): the script absent from Doctor's checkout, a launch failure or a timeout, exit 2 (the script's "cannot
   run"), any other exit, a Python traceback, and an exit 0 whose standard output is not a JSON object with a verdict
@@ -62,8 +65,10 @@ _EXIT_CANNOT_RUN = 2
 
 #: Seconds the script may run; ``fleet-picture``'s probe allows 150, above this.
 _CHECK_TIMEOUT = 120.0
-#: Findings kept in the drift WARN's evidence.
+#: Findings kept in each drift WARN's evidence (one deck's findings).
 _EVIDENCE_FINDINGS_MAX = 20
+#: The group of a finding whose ``deck`` is missing or not a non-empty string.
+_NO_DECK = "?"
 _OUTPUT_TAIL = 2000
 _TRACEBACK = "Traceback (most recent call last)"
 
@@ -108,26 +113,40 @@ def _gather(target: Path) -> tuple[Finding, ...]:
             ),
         )
 
-    findings: list[Any] = report[_KEY_FINDINGS]
+    return tuple(
+        _drift(script, root, verdict, deck, findings) for deck, findings in _by_deck(report[_KEY_FINDINGS]).items()
+    )
+
+
+def _by_deck(findings: list[dict[str, Any]]) -> dict[str, list[dict[str, Any]]]:
+    """The report's findings grouped by their ``deck``, each deck where it first appears (the script sorts by deck)."""
+    groups: dict[str, list[dict[str, Any]]] = {}
+    for finding in findings:
+        deck = finding.get(_KEY_DECK)
+        groups.setdefault(deck if isinstance(deck, str) and deck else _NO_DECK, []).append(finding)
+    return groups
+
+
+def _drift(script: Path, root: str, verdict: str, deck: str, findings: list[dict[str, Any]]) -> Finding:
+    """One deck's ``deck-currency-drift`` WARN: the deck first, then its count and its first finding."""
     count = len(findings)
     noun = "finding" if count == 1 else "findings"
-    return (
-        Finding(
-            source=Source.DECK_CURRENCY,
-            check=_CHECK_DRIFT,
-            status=DoctorStatus.WARN,
-            message=(
-                f"{count} deck currency {noun}, first {_describe(findings[0])} "
-                f"(herald's outputs no longer match the tree; {_SCRIPT} --root {root})"
-            ),
-            evidence={
-                "script": str(script),
-                "root": root,
-                "verdict": verdict,
-                "finding_count": count,
-                "findings": findings[:_EVIDENCE_FINDINGS_MAX],
-            },
+    return Finding(
+        source=Source.DECK_CURRENCY,
+        check=_CHECK_DRIFT,
+        status=DoctorStatus.WARN,
+        message=(
+            f"{deck}: {count} currency {noun}, first {_describe(findings[0])} "
+            f"(herald's outputs no longer match the tree; {_SCRIPT} --root {root})"
         ),
+        evidence={
+            "script": str(script),
+            "root": root,
+            "verdict": verdict,
+            "deck": deck,
+            "finding_count": count,
+            "findings": findings[:_EVIDENCE_FINDINGS_MAX],
+        },
     )
 
 
@@ -187,14 +206,14 @@ def _read_report(stdout: str, tail: dict[str, Any]) -> dict[str, Any]:
         )
     if verdict == _VERDICT_DRIFTED:
         findings = report.get(_KEY_FINDINGS)
-        if not isinstance(findings, list) or not findings or not isinstance(findings[0], dict):
+        if not isinstance(findings, list) or not findings or not all(isinstance(f, dict) for f in findings):
             raise _Unavailable(f"{_SCRIPT} reported {_VERDICT_DRIFTED!r} with no readable findings list", **tail)
     return report
 
 
 def _describe(finding: dict[str, Any]) -> str:
-    """``<deck> <surface>:<line> (<rule>)``, the way the script's own text output names a finding."""
-    where = f"{finding.get(_KEY_DECK, '?')} {finding.get(_KEY_SURFACE, '?')}:{finding.get(_KEY_LINE, '?')}"
+    """``<surface>:<line> (<rule>)``, the way the script's own text output names a finding after its deck."""
+    where = f"{finding.get(_KEY_SURFACE, '?')}:{finding.get(_KEY_LINE, '?')}"
     rule = finding.get(_KEY_RULE)
     return f"{where} ({rule})" if rule else where
 

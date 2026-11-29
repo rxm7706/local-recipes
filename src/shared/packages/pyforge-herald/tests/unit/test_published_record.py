@@ -1,13 +1,11 @@
 """``presentations/<slug>/published.json`` and the hand merge (spec-pyforge-herald
 CAP-66; herald Story 67.5).
 
-``test_every_tracked_published_record_names_a_url_and_a_version`` is CAP-66's success
-clause over the real tree: it fails by name when a deck's ``published.json`` lacks a url
-or a version id, or records a url ``published.check_url`` refuses; planted records prove
-that check fails by name. The rest pin ``published.py`` over fixtures: a row without a url or a
-version is refused by name, ``record_publish`` writes the row the operator's publish
-made, and ``changes_since`` lists what changed on each artifact since its recorded
-version from files an operator session fetched -- herald never calls claude.ai.
+These pin ``published.py`` over fixtures: a row without a url or a version is refused by
+name, ``record_publish`` writes the row the operator's publish made, and ``changes_since``
+lists what changed on each artifact since its recorded version from files an operator
+session fetched -- herald never calls claude.ai. The check over the tree's own records is
+``test_published_record_live.py`` (live-tree half), since the tree holds them.
 """
 
 from __future__ import annotations
@@ -26,10 +24,6 @@ SLUG = "pyforge-demo"
 SOURCE = f"presentations/{SLUG}/project/Demo Infographic standalone.html"
 
 
-def _repo_root() -> Path:
-    return Path(__file__).resolve().parents[6]
-
-
 def _deck(tmp_path: Path, text: str = "<p>poster</p>\n") -> Path:
     source = tmp_path / SOURCE
     source.parent.mkdir(parents=True)
@@ -41,61 +35,6 @@ def _row(**overrides: str) -> dict[str, str]:
     row = {"name": "poster", "source": SOURCE, "url": "https://claude.ai/artifact/abc", "version": "v3"}
     row.update(overrides)
     return {k: v for k, v in row.items() if v is not None}
-
-
-def record_problems(root: Path) -> tuple[int, list[str]]:
-    """``(records read, problems)`` over every ``presentations/*/published.json`` under
-    ``root``: a record that does not parse (a row without a url or a version id among the
-    causes), a url ``published.check_url`` refuses, or a source the tree does not hold."""
-    problems: list[str] = []
-    paths = sorted((root / "presentations").glob("*/published.json"))
-    for path in paths:
-        try:
-            artifacts = published.parse_record(path.read_text(encoding="utf-8"), where=str(path))
-        except HeraldError as exc:
-            problems.append(str(exc))
-            continue
-        for artifact in artifacts:
-            try:
-                published.check_url(artifact.url)
-            except DeckUsageError as exc:
-                problems.append(f"{path}: {artifact.name}: {exc}")
-            if not (root / artifact.source).is_file():
-                problems.append(f"{path}: {artifact.name} names no tracked source")
-    return len(paths), problems
-
-
-@pytest.mark.live_tree
-def test_every_tracked_published_record_names_a_url_and_a_version() -> None:
-    _read, problems = record_problems(_repo_root())
-    assert problems == []
-
-
-@pytest.mark.parametrize(
-    ("row", "named"),
-    [
-        ({"url": None}, "lacks a url"),
-        ({"version": " "}, "lacks a version"),
-        ({"url": "https://claude.ai/artifact/abc?token=s3cret"}, "query string or a fragment"),
-        ({"url": "https://claude.ai/artifact/abc\ntoken"}, "whitespace or a control character"),
-        ({"source": f"presentations/{SLUG}/project/gone.html"}, "names no tracked source"),
-        ({"name": "poster/../../x"}, "is not lowercase letters, digits and -"),
-    ],
-)
-def test_the_tracked_record_check_fails_by_name_on_a_planted_record(tmp_path: Path, row: dict, named: str) -> None:
-    """The live check above reads whatever records the tree holds (none, until the operator's
-    first record-publish); these planted records prove the same check fails by name."""
-    _deck(tmp_path)
-    published.record_path(tmp_path, SLUG).write_text(json.dumps({"artifacts": [_row(**row)]}), encoding="utf-8")
-    read, problems = record_problems(tmp_path)
-    assert read == 1
-    assert len(problems) == 1 and named in problems[0], problems
-
-
-def test_the_tracked_record_check_passes_a_good_planted_record(tmp_path: Path) -> None:
-    _deck(tmp_path)
-    published.record_path(tmp_path, SLUG).write_text(json.dumps({"artifacts": [_row()]}), encoding="utf-8")
-    assert record_problems(tmp_path) == (1, [])
 
 
 @pytest.mark.parametrize("field", ["url", "version", "name", "source"])

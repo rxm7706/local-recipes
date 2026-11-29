@@ -1815,3 +1815,42 @@ deployment.
   severity: low
   promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
   status: open
+
+### DW-herald-68-1-1: Nothing shows a published artifact whose recorded sha256 no longer matches its poster, and the hand merge diffs an edited copy against the current source, not the published bytes
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+  summary: Nothing shows a published artifact whose recorded sha256 no longer matches its poster, and the hand merge diffs an edited copy against the current source, not the published bytes.
+  evidence: the 2026-11-29 review found nine of ten `published.json` records naming bytes a later derive had replaced, by hand; `test_published_record_live.py`'s `record_problems` reads a url, a version id and whether the source exists, never the hash; `scripts/deck_currency.py` reads no `published.json`; `published.changes_since` diffs a fetched copy against the current source, so after a re-derive the diff mixes the tree's changes into the operator's edits (retro findings 1 and 4, action 4).
+  location: src/shared/packages/pyforge-herald/src/pyforge/herald/published.py
+  origin: herald Epics 68 and 69 retrospective, 2026-11-29 (branch `herald-followups-2026-11-29`)
+  fix: report a record whose sha256 differs from its source (in the check's non-verdict report, or doctor's deck-currency source), and diff a fetched copy against the bytes the record names (`git show` of the commit that held them) rather than the current source.
+  owner: herald
+  severity: low
+  promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
+  status: open
+
+### DW-herald-68-1-2: A fact-only move re-exports every pptx, so each refresh run adds about 41 MB of pptx history
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+  summary: A fact-only move re-exports every pptx, so each refresh run adds about 41 MB of pptx history.
+  evidence: facts carry the fleet story counts and the tree's commit date, so a derive after any merge moves every deck's facts and every pptx stamp; `db453087ec` wrote 20 pptx (41.1 MB) and the branch's final derive wrote 20 more, squashed before push (retro finding 9, action 8). `DW-herald-67-5-3` covers stamp-code edits only.
+  location: scripts/deck_export.py
+  origin: herald Epics 68 and 69 retrospective, 2026-11-29 (branch `herald-followups-2026-11-29`)
+  fix: rule whether a fact-only move re-exports pptx; if not, keep volatile facts out of the pptx stamp's inputs (or render them as a field the pptx reads at open), so only a structural change re-exports.
+  owner: herald
+  severity: low
+  promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
+  status: open
+
+### DW-herald-69-1-1: Both history faces miss a version that only a merge commit holds, and their same-output rule is written twice with no shared cases
+
+- source_spec: `planning-artifacts/retros/retro-pyforge-herald-2026-11-29.md`
+  summary: Both history faces miss a version that only a merge commit holds, and their same-output rule is written twice with no shared cases.
+  evidence: a planted repository with a poster conflict resolved in a merge: `git log --follow`, which `history.py` and `poster-history.ts` both run, omits the merge, so `herald deck history` lists three versions and its newest is not HEAD's poster; no instance in the tree today (0 merges touch a deck output). `kind_of`/`series_key`/`same_output` in `history.py` and `outputKind`/`seriesKey`/`sameOutput` in `poster-history.ts` agree today, kept equal by comments (retro findings 5 and 6, actions 5 and 6).
+  location: src/shared/packages/pyforge-herald/src/pyforge/herald/history.py
+  origin: herald Epics 68 and 69 retrospective, 2026-11-29 (branch `herald-followups-2026-11-29`)
+  fix: rule which merges count as versions (every merge whose output differs from its first parent, or only merges whose bytes no parent holds), list them in both faces with a planted merge in both suites, and read one shared case table of `(candidate, path) -> same output` from both `test_history.py` and `test_poster_history.py`.
+  owner: herald
+  severity: low
+  promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
+  status: open

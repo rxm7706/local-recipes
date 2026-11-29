@@ -169,7 +169,7 @@ report. The schema is frozen at 1.1.0 (operator ruling 2026-11-10): no story wid
 
 ## 4. Feature flags
 
-The nine `pyforge.warden.*` keys: the value of each in `src/platform/config/flags.json` (its `defaultVariant`) and, per
+The ten `pyforge.warden.*` keys: the value of each in `src/platform/config/flags.json` (its `defaultVariant`) and, per
 environment, as `src/platform/config/flag-overlays.json` composes it; the modules that read it; what flag-off does.
 
 | Key | flags.json | dev | staging | production | Reader | Flag-off behaviour |
@@ -179,13 +179,14 @@ environment, as `src/platform/config/flag-overlays.json` composes it; the module
 | `pyforge.warden.fix_draft_pr_estate` | off | on | on | off | `pyforge/warden/actuator.py` | No draft pull request opens on an estate repo (CAP-24). |
 | `pyforge.warden.sast_opengrep` | off | on | on | off | `pyforge/warden/cli.py`, `pyforge/warden/sast.py` | `opengrep` is not a selectable optional scanner, even when `WARDEN_OPTIONAL_SCANNERS` names it (CAP-25). |
 | `pyforge.warden.non_python_ecosystems` | off | on | on | off | `pyforge/warden/cli.py`, `pyforge/warden/discovery.py` | Non-Python lockfiles (npm, Go, Cargo and the other ecosystems osv-scanner parses natively) are not discovered (CAP-26), and `discovered_manifest_names()` leaves their names out, so the compliance upload refuses them. |
+| `pyforge.warden.pypi_manifests` | on | on | on | on | `pyforge/warden/cli.py`, `pyforge/warden/discovery.py` | `requirements.txt` and the PyPI lockfiles osv-scanner parses natively (`poetry.lock`, `pdm.lock`, `uv.lock`, `Pipfile.lock`, `pylock.toml`) are not discovered, and `discovered_manifest_names()` leaves their names out, so the compliance upload refuses them (CAP-2; a kill switch, warden Story 36.1). |
 | `pyforge.warden.fleet_inventory` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_inventory.py`, `django_warden_fabric/views.py` | The portal action refuses (HTTP 403) and `warden_fleet_inventory` is listed as disabled and exits 2 (CAP-29). |
 | `pyforge.warden.fleet_scan` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_run.py` | `warden_fleet_run` is listed as disabled and exits 2: no fleet run starts (CAP-29). |
 | `pyforge.warden.fleet_fix_proposals` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_approve.py`, `django_warden_fabric/proposals.py`, `django_warden_fabric/views.py` | A fleet scan queues no proposal, an approve is refused (the portal action with HTTP 403), and `warden_fleet_approve` is listed as disabled and exits 2 (CAP-29). |
 | `pyforge.warden.fleet_project_items` | off | on | on | off | `django_warden_fabric/management/commands/warden_fleet_project_items.py`, `django_warden_fabric/views.py` | The portal action refuses (HTTP 403) and `warden_fleet_project_items` is listed as disabled and exits 2 (CAP-29). |
 
-`PYFORGE_ENVIRONMENT` unset means dev, so a run in this repository reads all nine on; staging reads them on and
-production off. Every reader passes default False, so a run that resolves no flag tree reads them off, with one named
+`PYFORGE_ENVIRONMENT` unset means dev, so a run in this repository reads all ten on; staging reads them on;
+production reads `pyforge.warden.pypi_manifests` on, a kill switch, and the other nine off. Every reader passes default False, so a run that resolves no flag tree reads them off, with one named
 WARN on stderr. Flags are read through `pyforge.core.flags.read_boolean`, whose contract (pyforge-core's) names
 `PYFORGE_FLAGS_PATH` and `PYFORGE_ENVIRONMENT`: the management commands reach it through `require` and `disabled_help`,
 and `proposals.py` calls it directly; the portal views evaluate the same composed tree through
@@ -217,7 +218,7 @@ names the reason and `PixiSourceBuildRefusedError` carries it into the run's fai
 | `NO_COLOR` | kernel | set for engine | `pyforge/warden/engines.py` | CAP-10: `1` for every engine subprocess, through the single subprocess helper |
 | `SEMGREP_SEND_METRICS` | kernel | set for engine | `pyforge/warden/engines.py` | CAP-25: `off` for opengrep |
 | `OPENGREP_ENABLE_VERSION_CHECK` | kernel | set for engine | `pyforge/warden/engines.py` | CAP-25: `0` for opengrep |
-| `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` | kernel | set for engine | `pyforge/warden/engines.py`, `pyforge/warden/native_lockfiles.py` | CAP-11, CAP-26: the resolved database root, handed to osv-scanner |
+| `OSV_SCANNER_LOCAL_DB_CACHE_DIRECTORY` | kernel | set for engine | `pyforge/warden/engines.py`, `pyforge/warden/native_lockfiles.py`, `pyforge/warden/pypi_manifests.py` | CAP-11, CAP-26: the resolved database root, handed to osv-scanner; CAP-2: an empty directory for the PyPI manifests' parse-only run, so osv-scanner matches nothing there |
 | `WARDEN_FLEET_TARGET_CONFIG` | django-warden | read | `django_warden_fabric/fleet_inventory.py` | CAP-29: the fleet target config, else `.warden/fleet-target.toml` under the checkout |
 | `WARDEN_FLEET_INVENTORY_PATH` | django-warden | read | `django_warden_fabric/fleet_inventory.py` | CAP-29: the inventory export, else `.warden/fleet-inventory.json` |
 | `WARDEN_FLEET_PROJECT_ITEMS_PATH` | django-warden | read | `django_warden_fabric/fleet_project_items.py` | CAP-29: the project-items export, else `.warden/fleet-project-items.json` |
@@ -425,7 +426,7 @@ tokens of the second (each must exist) and the Spec tokens of the third, against
 | CAP | Code | Code's governing Spec |
 |---|---|---|
 | CAP-1 | `pyforge/warden/cli.py`, `pyforge/warden/verdict.py`, `pyforge/warden/report.py` | `spec-pyforge-warden` |
-| CAP-2 | `pyforge/warden/extract/`, `pyforge/warden/discovery.py`, `pyforge/warden/routing.py`, `pyforge/warden/mapping.py`, `pyforge/warden/data/conda_pypi_map.json` | `spec-pyforge-warden` |
+| CAP-2 | `pyforge/warden/extract/`, `pyforge/warden/discovery.py`, `pyforge/warden/pypi_manifests.py`, `pyforge/warden/routing.py`, `pyforge/warden/mapping.py`, `pyforge/warden/data/conda_pypi_map.json` | `spec-pyforge-warden` |
 | CAP-3 | `pyforge/warden/discovery.py`, `pyforge/warden/inventory.py`, `pyforge/warden/report.py` | `spec-pyforge-warden` |
 | CAP-4 | `pyforge/warden/hygiene.py`, `pyforge/warden/vuln.py`, `pyforge/warden/license.py`, `pyforge/warden/currency.py`, `pyforge/warden/verdict.py` | `spec-pyforge-warden` |
 | CAP-5 | `pyforge/warden/config.py`, `pyforge/warden/interfaces.py`, `pyforge/warden/verdict.py` | `spec-pyforge-warden` |

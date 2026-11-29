@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: 036695af50378e88
-story_count: 196
-test_file_count: 106
+source_fingerprint: 962d31622b9f3397
+story_count: 199
+test_file_count: 102
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 196
-- **Epics parsed:** 67
-- **Test files inventoried:** 106 under `src/shared/packages/pyforge-herald/tests/`
+- **Stories parsed:** 199
+- **Epics parsed:** 69
+- **Test files inventoried:** 102 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `036695af50378e88`
+- **Source fingerprint:** `962d31622b9f3397`
 
 ## Risk Assessment
 
@@ -87,6 +87,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 64: Herald's site builds write Pagefind's files whole under load (spec-pyforge-steward:CAP-175)
 - Epic 65: Herald's glossary names the audit's vocabulary (no capability text moves)
 - Epic 66: Herald's skill citations are checked at their lines (no capability text moves)
+- Epic 68: The posters are published and a weekly check keeps watch (spec-pyforge-herald CAP-66, amended 2026-11-29)
+- Epic 69: Every version of a deck's outputs stays reachable (spec-pyforge-herald CAP-67)
 
 ### Low-risk epics
 
@@ -132,45 +134,43 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-herald/tests/meta/test_portal_deck_status.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_portal_herald_guard.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_portal_import_boundary.py` | meta | none observed |
+| `src/shared/packages/pyforge-herald/tests/meta/test_poster_history.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_pptx_native_driver_has_no_literals.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_pptx_native_live_decks.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_preflight_pages_lane.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_public_contract.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_release_comms_routing.py` | meta | none observed |
+| `src/shared/packages/pyforge-herald/tests/meta/test_roadmap.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_skf_skill_and_persona.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_slides_generator_routing.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_twins_zero_origin.py` | meta | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_agent_sdk_transport.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_auth.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_bridge.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_ci_surfaces_import_boundary.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_ci_surfaces_steward_schema_contract.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_ci_surfaces_tile_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_ci_surfaces_tile_flag_states.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_claims.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_cli_deck_currency.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_deck_qa.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic13.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_notice_epic10.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_progress.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_cli_pull.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_cli_push.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_cli_seed.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_cli_status.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_cli_refresh_verbs.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_success.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_cli_sync_all.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_cli_watch.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_db.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_deck_currency_live.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_exports_handlers.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_deck_history.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_pipeline.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_publish.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_publish_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_publish_twins.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_qa.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_deck_status.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_store.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_twins_handlers.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_deck_versions.py` | unit | none observed |
@@ -183,11 +183,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_export_plugins.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_export_progress_snapshot.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_export_web_snapshot.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_history.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_integration_epic11.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_live_design_spike.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_local_ship.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_locking.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_mcp_transport.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_notices.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_pages_astro_differences_report.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_performance_epic11.py` | unit | none observed |
@@ -195,6 +193,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_pptx_native_flag.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_pptx_pipeline.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_progress.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_published_record.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_published_record_live.py` | unit | none observed |
+| `src/shared/packages/pyforge-herald/tests/unit/test_refresh.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_registry.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_reliability_epic11.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_scheduler.py` | unit | none observed |
@@ -202,15 +203,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-herald/tests/unit/test_site_shell_flag_states.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_smoke.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_stamps.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_state.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_station_api.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_status_pages_flag_states.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_story_19_4_warden_deck.py` | unit | 19.4 |
 | `src/shared/packages/pyforge-herald/tests/unit/test_sync_all.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_transport_base.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_twins.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_verify_claims_emit.py` | unit | none observed |
-| `src/shared/packages/pyforge-herald/tests/unit/test_watch.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_webhook.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_webhook_host.py` | unit | none observed |
 | `src/shared/packages/pyforge-herald/tests/unit/test_webhook_live_smoke.py` | unit | none observed |
@@ -415,6 +413,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 67.18 | The Unifying Strategy deck states the present | none observed |
 | 67.19 | The Warden deck states the present | none observed |
 | 67.20 | The agentic-sdlc deck uses the fleet's current names | none observed |
+| 68.1 | The posters are published and a weekly check keeps watch | none observed |
+| 69.1 | herald deck history lists and writes every version of a deck's outputs | none observed |
+| 69.2 | Each published infographic has a History page on the site | none observed |
 
 ## Quality Gates
 

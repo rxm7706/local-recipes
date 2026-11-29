@@ -27,7 +27,7 @@ PYFORGE GUILD · THE CHARTER · THE MASTER DECK
 
 **Humans Dream, Agents Deliver — Governed. Auditable. Production-ready.**
 
-<span data-fact="guild_stations">8</span> stations · <span data-fact="dreams_total">181</span> Dreams on Tier 0 · as of <span data-fact="tree_commit_date">2026-11-28</span>
+<span data-fact="guild_stations">8</span> stations · <span data-fact="dreams_total">181</span> Dreams on Tier 0 · as of <span data-fact="tree_commit_date">2026-11-29</span>
 
 ---
 
@@ -71,7 +71,7 @@ Autonomy is a gradient: **L3, conditional with context gates**, is the productio
 
 ## Act IV — the product
 
-Fleet stories done: <span data-fact="fleet_stories_done_total">2017/2047</span> · fleet epics done: <span data-fact="fleet_epics_done_total">582/600</span> — read from the tracked ledgers with the real parser.
+Fleet stories done: <span data-fact="fleet_stories_done_total">2022/2052</span> · fleet epics done: <span data-fact="fleet_epics_done_total">586/604</span> — read from the tracked ledgers with the real parser.
 
 Every station is a real package: its own grammar, environment, station skill, portal and MCP face. **Never a green it did not earn.**
 
@@ -101,4 +101,4 @@ Every station is a real package: its own grammar, environment, station skill, po
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

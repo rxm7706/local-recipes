@@ -1083,6 +1083,25 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   pptx and marp pair stay; a pptx is re-exported only when its inputs change; no `pixi add` or `pixi update`.
   **Non-goals:** byte-identical derivation across machines; migrating the Design deck projects into Claude; a
   hand-kept roadmap. Owner `spec-pyforge-herald`.
+- **2026-11-29 (the posters are published and a weekly check keeps watch) — Ruled:** the herald currency PR
+  (rxm7706/local-recipes#2457) landed the repeatable loop, and left the operator's publish and the weekly check
+  undone. **Ruled** (operator, 2026-11-29: "complete remaining in one pr"; "Posters only"; "Sun 20:00 Chicago"): the
+  ten station posters are published as private Claude Artifacts on the operator's account, the session carrying out
+  the operator's act on that instruction, and each is recorded with `herald deck record-publish` in
+  `presentations/<slug>/published.json`; a weekly cloud routine on the operator's account (Sunday 20:00 Chicago) runs
+  `scripts/deck_currency.py --root . --json` on the default branch and republishes one private status artifact only
+  when the verdict or the drifted decks change. Nothing in the repository installs the routine. **For herald:** this
+  entry binds `spec-pyforge-herald` CAP-66 (realized, no text change) and decomposes as Epic 68. Owner
+  `spec-pyforge-herald`.
+- **2026-11-29 (every version of a deck stays reachable) — Found and ruled:** the operator asked how to view or
+  download an older version of an infographic, deck or poster, for example an older
+  `herald/infographics/pyforge-genesis.html`. Today one exists only in git (the genesis poster has 11 commits), GitHub
+  shows it as raw text, and Pages serves the newest build only; its deploy artifacts expire after 14 days. **Ruled**
+  (operator, 2026-11-29: "add to this pr itself", "Both", "Approve the render"): git stays the history and no older
+  version is tracked again; `herald deck history <slug>` lists every version of each of a deck's outputs and writes a
+  chosen one to a folder, and the Pages build gives each published infographic a History page that renders and offers
+  for download every committed version of its poster. **For herald:** this entry binds `spec-pyforge-herald` CAP-67
+  (minted) and decomposes as Epic 69. Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 

@@ -24,13 +24,13 @@ style: |
 
 <!-- _class: lead -->
 
-PYFORGE · STEWARD'S CHAIN · FOUNDRY PLATFORM · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-28</span>
+PYFORGE · STEWARD'S CHAIN · FOUNDRY PLATFORM · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-29</span>
 
 # Foundry Platform
 
 `pyforge-unifying-strategy` — the host at `src/platform/` mounts every PyForge station: one sign-in, one grammar, one event backbone, one query plane — auditable, controlled, contained, honest and recoverable.
 
-<span data-fact="guild_stations">8</span> stations on one host · <span data-fact="spec_capabilities">21</span> capabilities plus the host contract · Dream <span data-fact="dream_status">specified</span> · steward stories <span data-fact="steward_stories_done_total">553/571</span> done · fleet stories <span data-fact="fleet_stories_done_total">2017/2047</span> done
+<span data-fact="guild_stations">8</span> stations on one host · <span data-fact="spec_capabilities">21</span> capabilities plus the host contract · Dream <span data-fact="dream_status">specified</span> · steward stories <span data-fact="steward_stories_done_total">553/571</span> done · fleet stories <span data-fact="fleet_stories_done_total">2022/2052</span> done
 
 ---
 
@@ -80,12 +80,12 @@ Every station, every form
 
 | Station | Craft | Stories done | Epics done |
 | --- | --- | --- | --- |
-| Herald | decks, posters, notices; the fact ledgers behind them | <span data-fact="herald_stories_done_total">196/196</span> | <span data-fact="herald_epics_done_total">67/67</span> |
+| Herald | decks, posters, notices; the fact ledgers behind them | <span data-fact="herald_stories_done_total">199/199</span> | <span data-fact="herald_epics_done_total">69/69</span> |
 | Marshal | gated story loops; published run state | <span data-fact="marshal_stories_done_total">565/568</span> | <span data-fact="marshal_epics_done_total">128/131</span> |
 | Atlas | dependency maps, pipelines, the query-plane engine | <span data-fact="atlas_stories_done_total">173/177</span> | <span data-fact="atlas_epics_done_total">50/54</span> |
-| Warden | hygiene, security, licence, currency — one merge verdict | <span data-fact="warden_stories_done_total">97/97</span> | <span data-fact="warden_epics_done_total">34/34</span> |
+| Warden | hygiene, security, licence, currency — one merge verdict | <span data-fact="warden_stories_done_total">98/98</span> | <span data-fact="warden_epics_done_total">35/35</span> |
 | Mason | recipes, environments, releases | <span data-fact="mason_stories_done_total">146/150</span> | <span data-fact="mason_epics_done_total">46/49</span> |
-| Doctor | diagnostics; findings are advisory, another station remedies | <span data-fact="doctor_stories_done_total">211/211</span> | <span data-fact="doctor_epics_done_total">73/73</span> |
+| Doctor | diagnostics; findings are advisory, another station remedies | <span data-fact="doctor_stories_done_total">212/212</span> | <span data-fact="doctor_epics_done_total">74/74</span> |
 | Scribe | team memory, answered with citations | <span data-fact="scribe_stories_done_total">76/77</span> | <span data-fact="scribe_epics_done_total">39/40</span> |
 | Steward | platform, deployment, operations — owns this chain | <span data-fact="steward_stories_done_total">553/571</span> | <span data-fact="steward_epics_done_total">145/152</span> |
 
@@ -215,4 +215,4 @@ PyForge · Foundry Platform · `src/platform/`
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

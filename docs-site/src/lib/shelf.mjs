@@ -55,3 +55,8 @@ export function repositoryUrl(repoRelativePath, isDirectory = false) {
   const encoded = repoRelativePath.replace(/\\/g, '/').split('/').map(encodeURIComponent).join('/');
   return `${server}/${repo}/${isDirectory ? 'tree' : 'blob'}/main/${encoded}`;
 }
+
+/** The repository's commit history of a repo-relative path on main (herald Story 69.2: a poster's older versions). */
+export function repositoryCommitsUrl(repoRelativePath) {
+  return repositoryUrl(repoRelativePath).replace(/\/blob\/main\//, '/commits/main/');
+}
