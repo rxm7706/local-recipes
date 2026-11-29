@@ -779,7 +779,11 @@ def test_promotion_plan_is_regated_through_spec_status_corroboration(monkeypatch
     monkeypatch.setattr(mod, "_scan_promotions", lambda *a, **k: _Scan())
     monkeypatch.setattr(mod, "_promote_sprint_ledger", lambda *a, **k: ())
     monkeypatch.setattr(mod, "_resync_home_branch", lambda *a, **k: True)
-    monkeypatch.setattr(mod, "_execute_promotion_plan", lambda plan, **k: executed.extend(plan))
+    monkeypatch.setattr(
+        mod,
+        "_execute_promotion_plan",
+        lambda plan, **k: executed.extend(plan) or [str(c.story_key) for c in plan],
+    )
 
     def _spec_text(vcs, root, slug, key):
         if key == str(bad):
@@ -1625,6 +1629,29 @@ def test_a_key_the_tier3_route_promoted_this_run_is_not_promoted_again_as_a_trac
     assert _journaled_findings_79(tmp_path) == []
     assert feed.read_text(encoding="utf-8") == _FEED_DONE_79
     assert _promotion_flags_79(tmp_path) == (True, True, False)
+
+
+def test_a_failed_promotion_commit_still_offers_the_tracked_spec_step(tmp_path: Path, monkeypatch) -> None:
+    """A planned Tier-3 key whose commit fails is not promoted. The tracked-spec step still runs."""
+
+    class _RefusingCommit(_Tier3Vcs):
+        def commit_paths(self, repo_root: Path, paths: tuple[Path, ...], message: Redacted) -> str:
+            raise VcsCommandError("hook refused")
+
+    twin = tmp_path / "_bmad-output" / "projects" / _SLUG_79 / "implementation-artifacts" / _SPEC_NAME_79
+    twin.parent.mkdir(parents=True)
+    twin.write_text(_TRACKED_SPEC_79.replace("'backlog'", "'done'"), encoding="utf-8")
+    ledger = tmp_path / "_bmad-output" / "projects" / _SLUG_79 / "planning-artifacts" / "sprint-status-ledger.yaml"
+    ledger.parent.mkdir(parents=True)
+    ledger.write_text(_DONE_LEDGER_79, encoding="utf-8")
+    _write_feed_79(tmp_path)
+    vcs = _RefusingCommit(ledger_text=_DONE_LEDGER_79, spec_text=None)
+    _stub_real_scan_finalize(monkeypatch, tmp_path, vcs)
+
+    finalize_dispatch_land(_SLUG_79, "79.1")
+    messages = [f["message"] for f in _journaled_findings_79(tmp_path)]
+    assert any("nothing was promoted" in message for message in messages)
+    assert any(_SPEC_REL_79 in message for message in messages)
 
 
 def test_finalize_publishes_epics_for_a_tier3_promoted_key_when_the_line_is_still_backlog(

@@ -8049,7 +8049,8 @@ resolution: 2026-11-29 — fixed: the board comment names scripts/fleet_scan.py.
   origin: spec-deferred 94145d09d8f0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the tracked-spec step follows the keys the promotion commit actually returned. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-82-3-3: Doctor's `drift-presumed` remedy and AGENTS.md § Pre-PR item 5 name `--write-baseline --spec NAME` without `--accept`, which the scoped stamp now refuses when the memlog moved but does not name the path.
 

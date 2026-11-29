@@ -2393,7 +2393,7 @@
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_fleet_supervisor/__main__.py": "05903dd15463ce16774fbf4be4dec64229913257",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py": "e56926a075da7b8b0e0b01859555b14baf5c786b",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__init__.py": "8441fb279e6576254fe0a97ae0c9e40a0b67b5f0",
-   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py": "1083433360c6ff3234f5f370e573b2100edda27a",
+   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py": "d3fdb4a1914da5e5c8f52cdd36d649dd61f2c439",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py": "5c2205a965eec30cf09496786392724308bcb7ad",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__init__.py": "01f5122af0f350ff15543c0bb5da899b12b7235c",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py": "0a3ed313e53e6cbb0057a979a8eb5942f4a63d5a",
@@ -2674,7 +2674,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "93dc5977cafea8ecfd61da57ffa5891618817fae"
+  "memlog": "e850cae04dd476424a46e07a47dc2e62118fdc9e"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -2936,7 +2936,7 @@
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_fleet_supervisor/__main__.py": "05903dd15463ce16774fbf4be4dec64229913257",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land.py": "e56926a075da7b8b0e0b01859555b14baf5c786b",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__init__.py": "8441fb279e6576254fe0a97ae0c9e40a0b67b5f0",
-   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py": "1083433360c6ff3234f5f370e573b2100edda27a",
+   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_finalize/__main__.py": "d3fdb4a1914da5e5c8f52cdd36d649dd61f2c439",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_land_heal.py": "5c2205a965eec30cf09496786392724308bcb7ad",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__init__.py": "01f5122af0f350ff15543c0bb5da899b12b7235c",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py": "0a3ed313e53e6cbb0057a979a8eb5942f4a63d5a",
@@ -3157,7 +3157,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py": "322f1ce9d057ab6eb24005ed16657b4071a15a3d",
    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_harness_done.py": "5201f97c9eaab9df2f5e152e533e7cdbaef649e2",
    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_hotfix.py": "c0a44ab7fda3235421c284f2d6cb0c6eb29fd651",
-   "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize.py": "630f3bccc8f7a5a809714719b7ac069fd205f462",
+   "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize.py": "39a6d368d63a555849bbfee77a36e90be2a694c7",
    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_finalize_live_tree.py": "0d3b5dd5bf83034e5679ec8a33ec15f89e8e614b",
    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal.py": "92cfe24a3bc2b84df3ed7f468f0a7ddff3a86d4a",
    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_heal_live_tree.py": "e2ae75815252e4b99ef4008f197c94c5e55b5230",
@@ -3349,7 +3349,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "1612769fab779153cf26d365bb33cdaa93b42b1c"
+  "memlog": "0133f4972faad67459694e9d3e935a7dd0d9038f"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {

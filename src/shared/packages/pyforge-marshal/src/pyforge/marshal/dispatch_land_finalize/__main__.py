@@ -955,9 +955,10 @@ def finalize_dispatch_land(
         to_promote = tuple(candidate for candidate in scan.plan.to_promote if candidate.story_key in corroborated)
     else:
         to_promote = ()
+    committed: list[str] = []
     if to_promote:
         specs_dir = root / "_bmad-output" / "projects" / project_slug / "planning-artifacts" / "specs"
-        _execute_promotion_plan(
+        committed = _execute_promotion_plan(
             to_promote,
             project_slug=project_slug,
             fs=fs,
@@ -979,7 +980,7 @@ def finalize_dispatch_land(
     # read `done` there is an ERROR finding, which the exit rule below turns into exit 1.
     not_done = _landed_key_not_done_finding(vcs, root, project_slug, key)
     landing_corroborated = feed_row_promoted = tracked_spec_promoted = False
-    tier3_promoted_keys = frozenset(candidate.story_key for candidate in to_promote)
+    tier3_promoted_keys = frozenset(committed)
     if not_done is not None:
         findings.append(not_done)
     else:
@@ -1004,7 +1005,7 @@ def finalize_dispatch_land(
             # publish. That route owns the spec; the tracked-spec step is for the session that left no twin.
             # Story 22.15: epics still matches even when the spec step is skipped or the spec already reads
             # `done` on `origin/main`.
-            if key not in tier3_promoted_keys:
+            if str(key) not in tier3_promoted_keys:
                 tracked_spec_promoted, step_finding = _promote_tracked_spec(vcs, root, project_slug, key, worktree)
             else:
                 tracked_spec_promoted, step_finding = _promote_landed_story_epics_status(
