@@ -147,3 +147,11 @@ def test_duplicate_stations_do_not_inflate_total(tmp_path: Path):
     )
     assert report["total"] == 2
     assert report["ratio"] == "0/2"
+
+
+def test_marshal_repo_root_wins_over_the_walk(tmp_path: Path, monkeypatch) -> None:
+    root = tmp_path / "checkout"
+    (root / ".claude").mkdir(parents=True)
+    (root / "pixi.toml").write_text("[workspace]\n", encoding="utf-8")
+    monkeypatch.setenv("MARSHAL_REPO_ROOT", str(root))
+    assert resolve_repo_root(tmp_path / "elsewhere") == root

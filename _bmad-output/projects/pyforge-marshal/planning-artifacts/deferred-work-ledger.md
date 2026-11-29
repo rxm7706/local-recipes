@@ -2088,7 +2088,8 @@ resolution: 2026-11-29 — fixed: the acceptance line names the docs/specs/ dire
   origin: spec-deferred 6672ec85a061 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: MARSHAL_REPO_ROOT names the checkout. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/mcp/coverage.py:45-51 resolve_repo_root walks parents looking for (pixi.toml + .claude); no os.environ read anywhere in the file (grep for 'MARSHAL_REPO_ROOT' and 'os.environ' in coverage.py: no env-var match). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -6235,7 +6236,8 @@ resolution: 2026-11-29 — fixed: branch shape matches the station and dispatch 
   origin: spec-deferred 044a0679f529 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a bad dispatch slug returns before any command. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/core/gate.py's default_epic_surface docstring states explicitly: 'cli/gate.py::_run_scope_check guards on policy._is_valid_project_slug before its own scope check ever runs ... dispatch_verify.py::evaluate_dispatch_verification has NO such guard yet'. grep for '_is_valid_project_slug' in dispatch_verify.py: zero matches; cli/gate.py has 6 call sites (lines 553, 661, 748, 829, 968, 1002). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -6267,7 +6269,8 @@ resolution: 2026-11-29 — fixed: branch shape matches the station and dispatch 
   origin: spec-deferred 699f26404447 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the scope check carries the policy surface. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/pyforge/marshal/dispatch_verify.py:305-312 data['scope_check'] dict keys: checked, story, mode, effective_surface, changed_files, violations -- no policy_surface key. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -7450,7 +7453,8 @@ resolution: 2026-11-29 — fixed: the supervisor entry point names merge_subject
   origin: spec-deferred 3312f0b6f635 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the supervisor log path is documented as launcher compatibility. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — __main__.py:1920 parses log_path and :1922-1931 never forwards it; both spawners pass str(supervisor_log) as argv AND log_path=supervisor_log to process.spawn_detached (cli/dispatch.py:2735-2737, :2797-2799), so output always lands at the argv path anyway. Pinned by tests/unit/test_dispatch_supervisor_main_loop.py:2461. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-53-3-5: The touched-module coverage gate re-measures nothing on a branch that changes only tests, so a station's restored floor is defended by no lane that runs on the change most likely to break it.

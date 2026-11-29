@@ -3343,7 +3343,10 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("story_key")
     parser.add_argument("baseline_head_sha")
     parser.add_argument("merge_subject_template")
-    parser.add_argument("log_path")
+    parser.add_argument(
+        "log_path",
+        help="Accepted so the launcher argv stays stable. The spawner redirects output; this process does not open the path.",
+    )
     args = parser.parse_args(argv)
     return run_dispatch_supervisor(
         repo_root=Path(args.repo_root),

@@ -78,7 +78,7 @@ from .core.harness_profile import HarnessProfileError, load_profiles
 from .core.identity import StoryKey, render_feed_key
 from .core.journal import FoldResult, JournalEntry, resolve_scope_violation_advisories_from_payload
 from .core.model import Envelope, Finding, Severity, Status, build_envelope, status_for
-from .core.policy import EffectivePolicy
+from .core.policy import EffectivePolicy, _is_valid_project_slug
 from .core.refs import ORIGIN_MAIN
 from .core.spec_surface import SurfaceParseError, parse_declared_surface
 from .core.verdict import compute_verdict
@@ -802,6 +802,20 @@ def evaluate_dispatch_verification(
         "worktree": str(worktree),
         "scope": "dispatch-worktree",
     }
+    if not project_slug or not _is_valid_project_slug(project_slug):
+        findings.append(
+            Finding(
+                code="MRS-GATE-009",
+                severity=Severity.ERROR,
+                message="dispatch verify requires a resolvable project slug",
+            )
+        )
+        return build_envelope(
+            command="dispatch verify",
+            verdict=compute_verdict(findings),
+            data=data,
+            findings=tuple(findings),
+        )
 
     if committing_vcs is not None:
         intake_finding = run_pre_verification_deferred_work_intake(
@@ -957,6 +971,7 @@ def evaluate_dispatch_verification(
                 "story": str(story_key),
                 "mode": scope_violation_mode,
                 "effective_surface": list(effective_surface),
+                "policy_surface": list(policy_surface),
                 "changed_files": list(changed),
                 "violations": len(scope_findings),
             }
