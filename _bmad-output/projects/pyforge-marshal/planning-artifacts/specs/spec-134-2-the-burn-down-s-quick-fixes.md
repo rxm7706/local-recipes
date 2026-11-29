@@ -93,3 +93,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: DW-5-8-2's pid guard landed; start-time corroboration on the status path stays open. The rest of the 118 stay open.
 - 2026-11-29: landed the landing-base scope diff, the missing-cwd process error, the file-vs-directory create message, the negative lock timeout, and the epics/doctor wording rows named in this batch. The rest stay open.
+- 2026-11-29: the resolver guard uses the posix path, Story 28.15's title and warning match the shipped default, and architecture-bmad-infra records the refusal to retire FR-129 and FR-132. The rest stay open.

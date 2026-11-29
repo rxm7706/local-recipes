@@ -2159,7 +2159,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "b653b8e73a5e95b4401eb5e848a128670fb78607",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "7cab7a1860e7d9a663d62f594ab5463e117cd55e",
    "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "09af47f26f013b7290258927b7de332a83cfde3a",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "7c1cd089920a2001d4ce0f42bbc84c953a33ad8c",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "c3801abb205e242ad4faf6623e7b4a79ecff415f",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "115c10aa12674d205a1d76dc560c0fde5996d098",
    "src/shared/packages/pyforge-core/tests/unit/test_league_measure.py": "2b24d6ad8a75535b41f9bc2ea5ca89efbd454e04",
@@ -2674,7 +2674,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "ba7764aae76621e2c122530b7b17f1a28efe2c20"
+  "memlog": "93dc5977cafea8ecfd61da57ffa5891618817fae"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -2797,7 +2797,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "b653b8e73a5e95b4401eb5e848a128670fb78607",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "7cab7a1860e7d9a663d62f594ab5463e117cd55e",
    "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "09af47f26f013b7290258927b7de332a83cfde3a",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "7c1cd089920a2001d4ce0f42bbc84c953a33ad8c",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "c3801abb205e242ad4faf6623e7b4a79ecff415f",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "115c10aa12674d205a1d76dc560c0fde5996d098",
    "src/shared/packages/pyforge-core/tests/unit/test_league_measure.py": "2b24d6ad8a75535b41f9bc2ea5ca89efbd454e04",
@@ -3349,7 +3349,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "3b25e67540b29773c62d87e9c8c821a4e3c60235"
+  "memlog": "1612769fab779153cf26d365bb33cdaa93b42b1c"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -5829,7 +5829,7 @@
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains.py": "b653b8e73a5e95b4401eb5e848a128670fb78607",
    "src/shared/packages/pyforge-core/tests/unit/test_exit_domains_match_the_guild_roster.py": "7cab7a1860e7d9a663d62f594ab5463e117cd55e",
    "src/shared/packages/pyforge-core/tests/unit/test_flags.py": "09af47f26f013b7290258927b7de332a83cfde3a",
-   "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "7c1cd089920a2001d4ce0f42bbc84c953a33ad8c",
+   "src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py": "c3801abb205e242ad4faf6623e7b4a79ecff415f",
    "src/shared/packages/pyforge-core/tests/unit/test_hooks.py": "5ac71315e295d61831cd8b3794e2535cfcf11971",
    "src/shared/packages/pyforge-core/tests/unit/test_landing_evidence.py": "115c10aa12674d205a1d76dc560c0fde5996d098",
    "src/shared/packages/pyforge-core/tests/unit/test_league_measure.py": "2b24d6ad8a75535b41f9bc2ea5ca89efbd454e04",
@@ -5902,7 +5902,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "5a7ce1c0a467dfbd299a836dbf7a36853641189d"
+  "memlog": "03e658bae59b5a96cc857b28a89365151bfad16d"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},

@@ -11692,7 +11692,7 @@ So that the package half cannot skip into a false green on a root without the pl
 **Surface:** `src/shared/packages/pyforge-core/tests/unit/test_flags.py`, `src/shared/packages/pyforge-core/tests/unit/test_flags_reader.py` (new)
 **Spec:** `planning-artifacts/specs/spec-117-7-the-flag-reader-s-tests-run-from-the-package-alone.md`
 **Given** at `82a2b18828` `tests/unit/test_flags.py` mixes about 900 lines of hermetic reader tests with three groups that read `src/platform/config` and one tracked-path literal, and marshal's landing heal binds this path and its `_SHIPPED_CLOCKS` table
-**When** the hermetic tests move to `test_flags_reader.py`, and `test_flags.py` keeps the shipped-flag tables and gains `pytestmark = pytest.mark.live_tree`; the one changed line compares with `str(cutover_root.LOCAL_DEV_RELATIVE)`
+**When** the hermetic tests move to `test_flags_reader.py`, and `test_flags.py` keeps the shipped-flag tables and gains `pytestmark = pytest.mark.live_tree`; the one changed line compares with `cutover_root.LOCAL_DEV_RELATIVE.as_posix()`
 **Then** every test function keeps its body (that one literal excepted), the tables stay at the path marshal's heal binds to, and marshal's heal, landing and verify-fix tests pass
 **And** steward's derivation finds no unmarked core module reading outside the package, the package half passes from a copy of the package alone with no skip naming an outside path, the halves add up to the whole suite, and `pyforge-core-test` and `lint-types` exit 0
 **Status:** done

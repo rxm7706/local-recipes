@@ -1,5 +1,5 @@
 ---
-title: 'Scope-violation enforcement mode, policy-declared, default unchanged (Story 28.15, Epic 28)'
+title: 'Scope-violation enforcement mode, policy-declared, default warn (Story 28.15, Epic 28)'
 type: 'feature'
 created: '2026-08-31'
 status: 'done'
@@ -13,9 +13,9 @@ context:
   - docs/dreams/marshal-dependency-aware-dispatch.md
   - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
 warnings:
-  - pyforge-marshal is set to `off` immediately as an operational stopgap (2026-08-31) to
-    unblock the live Epic 28 drain — this story ships the real `hard`/`warn`/`off`
-    mechanism; the stopgap is not the long-term design.
+  - The 2026-08-31 stopgap widened epic 28's surface to a station-wide glob. No policy
+    toml set `scope_violation_mode` to `off`. This story ships the real `hard`/`warn`/`off`
+    mechanism; the widened surface is not the long-term design.
 deferred:
   - summary: >-
       The spec's own title and filename say "default unchanged" but the Approach/AC1

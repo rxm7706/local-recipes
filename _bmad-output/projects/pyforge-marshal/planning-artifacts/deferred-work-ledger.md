@@ -6267,7 +6267,8 @@ resolution: 2026-11-29 — fixed: epics.md says three adapter files and that CLA
   origin: spec-deferred 45b90f34673c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the story spec title says default warn. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-28-15-scope-violation-enforcement-mode-policy-declared-default-warn.md:2 title still reads '...default unchanged (Story 28.15, Epic 28)'; the same file's own frontmatter deferred: block (line ~21-26) and epics.md:4449 ('Story 28.15: ...default warn') both already document this exact mismatch. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -6283,7 +6284,8 @@ resolution: 2026-11-29 — fixed: epics.md says three adapter files and that CLA
   origin: spec-deferred 419b8bc6384a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the warning names the widened epic-28 surface. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — grep -rn 'scope_violation_mode' --include='*.toml' across the repo: matches only as a comment in marshal-policy.toml:188 (per the latest_verified note) -- no TOML ever declares the key with a value; confirmed no station's marshal-policy.toml sets scope_violation_mode today. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -6772,7 +6774,8 @@ resolution: 2026-11-29 — fixed: epics.md says three adapter files and that CLA
   origin: spec-deferred a2e974c9b3d2 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: architecture-bmad-infra records the refusal to retire FR-129 and FR-132. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — architecture-bmad-infra.md still carries no FR-129/FR-132 retirement gloss (per the prior pass's direct read, re-confirmed as stronger since `tea-playwright-all` was re-run to regenerate all eight station docs after that check). (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED. `architecture-bmad-infra.md` still carries no FR-129/FR-132 retirement gloss. The entry's reasoning holds and is now stronger, not weaker: the gloss was textually conditioned on 31.1's equivalence report passing 8/8, which did not happen, and the generator is demonstrably still in use -- this session re-ran `tea-playwright-all` to regenerate all eight documents, so glossing FR-129/FR-132 as 'retired' would now be false.
@@ -9469,7 +9472,8 @@ resolution: 2026-11-29 — fixed: drift-presumed tells the reader to name the pa
   origin: spec-deferred — recorded by hand in the cutover-readiness PR (2026-11-10)
   severity: low
   promoted: 2026-11-13 — written by hand at the cutover-readiness close (marshal Story 116.5, branch cutover-readiness-2026-11-10)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: the resolver guard compares the posix form. (deferral burn-down, Story 134.2)
 
 ### DW-marshal-118-1-1: `pyforge.testing_kit.cfe_surface` names this repository's conda-forge-expert layout inside a package routed `rebuild`.
 

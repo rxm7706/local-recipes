@@ -1330,3 +1330,7 @@ Rebuild order: Part 4 must exist for BMAD planning to happen at all, so it is th
 bootstrap on a clean repo even though Parts 1–3 are heavier in code. Steps 1–9 are the installation;
 steps 10–15 are what turns it from an installation into a governed factory, and skipping them is how
 a repo ends up with contracts nothing checks.
+
+FR-129 and FR-132 stay. Story 31.2's gloss would have recorded them as retired only if the
+equivalence report had passed 8/8, and it did not. The tea-playwright generator is still in
+use, so this file records the refusal to retire them.
