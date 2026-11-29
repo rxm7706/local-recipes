@@ -65,6 +65,8 @@ def test_page_object_worktree_lifecycle(worktree: MockWorktree) -> None:
     assert worktree.get_branch() == "marshal/19-2"
     assert page.close() is True
     assert page.is_valid() is False
+    assert page.open(branch="marshal/19-2") is True
+    assert page.is_valid() is True
 
 
 def test_base_page_validity(tmp_path: Path) -> None:
@@ -119,3 +121,5 @@ def test_auth_http_time_frozen_clock(clock: FrozenClock) -> None:
     assert (clock.now() - start).total_seconds() == clock.heartbeat_interval
     assert clock.is_idle(59) is False
     assert clock.is_idle(60) is True
+    with pytest.raises(ValueError, match="advance seconds must be >= 0"):
+        clock.advance(-1)

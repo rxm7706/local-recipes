@@ -111,3 +111,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: an interrupt during restore names the paths already unrestorable, the coverage-gate slugs match the script, a nudge fits in one tick, and a squash subject yields no story key. The rest stay open.
 - 2026-11-29: an import of build counts as the python-build engine. The rest stay open.
 - 2026-11-29: the wire-store ignore paths come from the packaged claude wrapper. The rest stay open.
+- 2026-11-29: a negative clock advance is refused, and creating a mock worktree clears a prior delete. A shared push id stays out because nothing reads it. The rest stay open.

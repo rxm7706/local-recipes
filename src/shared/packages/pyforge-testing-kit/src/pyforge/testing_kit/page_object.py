@@ -39,6 +39,7 @@ class MockWorktree:
     def create(self, branch: str | None = None) -> bool:
         """Simulate worktree creation."""
         self.created = True
+        self.deleted = False
         if branch:
             self.branch = branch
         return True

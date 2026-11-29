@@ -2109,7 +2109,8 @@ resolution: 2026-11-29 — fixed: MARSHAL_REPO_ROOT names the checkout. (deferra
   origin: spec-deferred dbdb7dc7a6b7 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-08-23 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a negative clock advance is refused, and create clears a prior delete. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/auth_http_time.py:95-123 FrozenClock.advance(seconds) has no guard against a negative seconds value (accepts and applies any float unconditionally) -- confirms at least the negative-clock-advance gap named in the entry still exists; the package's mock surface (auth_http_time.py, db_factory.py, cli_runner.py, page_object.py) shows no recreate-after-delete or journal-reload handling either. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -4369,7 +4370,8 @@ resolution: 2026-11-29 — fixed: one nudge's calls and settles fit inside one t
   summary: Station-branch and per-story-branch pushes triggered by the same boundary crossing are journaled as two independent `"stage-push"` observations with no shared correlation id, making it harder for a future consumer to reconstruct "these two pushes were one logical event" from the journal alone.
   evidence: `supervisor/__main__.py::_process_stage_pushes` calls `_push_branch` once for the station branch and, when `task.branch` is non-empty, a second time for the per-story branch -- each call appends its own `"stage-push"` entry (`story_key`, `boundary`, `branch`, `outcome`) with no field tying the two together beyond the shared `story_key`/`boundary` VALUES, which is not the same as an explicit correlation id and could collide with an unrelated later push carrying the same `story_key`/`boundary` pair (e.g. after a phase regression, see the sibling entry above). This is contract-compliant today (the spec's own I/O matrix names "two separate PushTrigger/stage-push observations" as expected for "two boundaries in one tick", and this is a variant of the same one-trigger-two-pushes shape), so this entry is about consumability, not correctness.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: closed
+resolution: 2026-11-29 — closed: no consumer reads a shared push id, so none is added. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — supervisor/__main__.py:1198-1230 `_push_branch` still appends one stage-push observation per call with no correlation/event-id field (grep 'correlation'/'push_group'/'event_id' in the module is empty). Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 

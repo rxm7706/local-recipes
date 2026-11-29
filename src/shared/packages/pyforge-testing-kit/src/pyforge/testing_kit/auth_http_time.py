@@ -116,6 +116,8 @@ class FrozenClock:
 
     def advance(self, seconds: float) -> datetime:
         """Advance the clock by ``seconds`` and return the new instant."""
+        if seconds < 0:
+            raise ValueError(f"advance seconds must be >= 0, got {seconds}")
         self._now = self._now + timedelta(seconds=seconds)
         return self._now
 
