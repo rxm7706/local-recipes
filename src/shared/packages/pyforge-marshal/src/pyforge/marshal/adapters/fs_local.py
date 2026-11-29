@@ -94,6 +94,11 @@ class DirectoryAlreadyExistsError(FsError):
     failure" split."""
 
 
+class FsSyncError(FsError):
+    """The line is on disk and the following ``fsync`` failed. A retry must
+    not append it again."""
+
+
 # Story 4.9: fcntl.flock has no timeout parameter, so
 # acquire_advisory_lock polls with a short sleep between LOCK_NB attempts
 # instead -- mirrors this package's own "never an unbounded block"
@@ -357,7 +362,10 @@ class LocalFs:
                         "never retried (see this method's own docstring)"
                     )
                 if fsync:
-                    os.fsync(fd)
+                    try:
+                        os.fsync(fd)
+                    except OSError as exc:
+                        raise FsSyncError(f"{path} written but not synced") from exc
             finally:
                 os.close(fd)
         except OSError as exc:

@@ -98,3 +98,4 @@ Ledger key: `134-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / med
 - 2026-11-29: a failed promotion commit does not count the key as promoted, so the tracked-spec step still runs. The rest stay open.
 - 2026-11-29: a merge-subject template without exactly one {key} falls back to the default in both doctor readers. The rest stay open.
 - 2026-11-29: a branch shape matches its station and dispatch prefix in any case. The rest stay open.
+- 2026-11-29: a failed fsync after an append is FsSyncError, and the line stays written. The rest stay open.

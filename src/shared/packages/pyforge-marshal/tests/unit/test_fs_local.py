@@ -16,6 +16,7 @@ import pytest
 from pyforge.marshal.adapters.fs_local import (
     DirectoryAlreadyExistsError,
     FsError,
+    FsSyncError,
     LocalFs,
 )
 from pyforge.marshal.core.egress import Redacted
@@ -517,6 +518,17 @@ def test_append_line_with_fsync_true_still_appends(fs, tmp_path):
     (the actual fsync CALL is verified separately below via monkeypatch)."""
     target = tmp_path / "journal.jsonl"
     fs.append_line(target, '{"a": 1}', fsync=True)
+    assert target.read_text(encoding="utf-8") == '{"a": 1}\n'
+
+
+def test_append_line_names_a_failed_sync_without_hiding_the_write(fs, tmp_path, monkeypatch):
+    def _fail(fd):
+        raise OSError("sync failed")
+
+    monkeypatch.setattr(os, "fsync", _fail)
+    target = tmp_path / "journal.jsonl"
+    with pytest.raises(FsSyncError, match="written but not synced"):
+        fs.append_line(target, '{"a": 1}', fsync=True)
     assert target.read_text(encoding="utf-8") == '{"a": 1}\n'
 
 

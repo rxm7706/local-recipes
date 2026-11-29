@@ -3255,7 +3255,8 @@ resolution: 2026-11-29 — fixed: a file collision says it is a file, not a run 
   summary: `adapters.fs_local.LocalFs.append_line` wraps an `os.fsync` failure (occurring AFTER a successful `os.write`) into the same generic `FsError` message as a write failure, so a future caller that catches `FsError` and naively retries the whole append on ANY failure would duplicate an already-physically-written line -- fsync failing after a successful write is not equivalent to "nothing happened."
   evidence: Flagged during Story 3.1's adversarial review (Edge Case Hunter). Verified by code inspection: both `os.write`'s short-write path and `os.fsync`'s own `OSError` are caught by the same outer `except OSError as exc: raise FsError(...)`, with no field distinguishing "the write itself failed/was incomplete" from "the write succeeded but fsync did not." Not fixed in this story: no real caller retries on `FsError` yet (no CLI wiring exists -- see the CLI-wiring entry above), so this is a latent hazard for whichever future story (Story 3.3's launch, or Story 3.4's supervisor) builds retry logic around this primitive; that story must account for write-succeeded-fsync-failed as a distinct outcome, not invent a distinguishing signal unattended here with no real caller to validate the design against.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: a failed fsync after an append is FsSyncError. (deferral burn-down, Story 134.2)
   severity: low
   verified: 2026-10-01 — STANDS — adapters/fs_local.py:296-342 `append_line` -- both the short-write check (`written != len(data)`) and `os.fsync(fd)` sit inside the same `try`, caught by one `except OSError as exc: raise FsError(...)` with no distinguishing field. Severity assessed 2026-10-01 (none recorded). (2026-09-30 deferral burn-down triage)
 
