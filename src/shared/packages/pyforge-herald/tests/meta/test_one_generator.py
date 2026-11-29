@@ -13,6 +13,10 @@ Story 43.5's measured-dossier tests moved here from the retired parity test; Sto
 figure (the stories / epics tiles, the hero's four, the scale table's rows) shows what was planted, and that a typed
 stat fails the build. Story 42.4 pins, over the same build, the lines that say the status pages serve a snapshot: the
 guild page's capture time and not-live sentence, and the tile's capture time on the dossier and in its artifact build.
+Story 69.2 (CAP-67) builds the tracked tree with ``pyforge.herald.deck_history`` on: the genesis poster's History page
+lists every commit ``git log --follow`` names, newest first, each version frames ``git show``'s file (its font links
+vendored) under the back-bar and downloads it, every infographic's page and gallery card link their History page, the
+build passes ``pages-check``, and with the flag off (``built``) none of it is there.
 """
 
 from __future__ import annotations
@@ -22,6 +26,7 @@ import gzip
 import hashlib
 import html
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -48,6 +53,7 @@ from pages_astro import (
     ts,
     write,
 )
+from pages_astro import page as parse_page
 
 # Story 52.1 (spec-pyforge-steward:CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.
@@ -861,3 +867,161 @@ def test_43_4_the_built_pages_share_one_theme(built: Path) -> None:
         built / "herald/twins/infographics/atlas.html"
     ).read_text("utf-8")
     assert '<link rel="stylesheet" href="../theme.css">' in reader.read_text(encoding="utf-8")
+
+
+# --- Story 69.2 (CAP-67): each gallery infographic's History page -------------------------------------------------
+
+GENESIS = "presentations/pyforge-genesis/project/PyForge Genesis Infographic standalone.html"
+HISTORY_ENV = {"PYFORGE_DECK_HISTORY": "1"}
+HISTORY = "herald/infographics/history"
+HISTORY_TWINS = "herald/twins/infographics/history"
+
+
+def _git(*args: str) -> subprocess.CompletedProcess[bytes]:
+    """git over the tracked tree, without a hook's ``GIT_*`` variables."""
+    env = {k: v for k, v in os.environ.items() if not k.startswith("GIT_")}
+    return subprocess.run(
+        ["git", "-c", "core.fsmonitor=false", *args], cwd=REPO_ROOT, env=env, capture_output=True, check=True
+    )
+
+
+def _require_full_history() -> None:
+    """Fail, naming the checkout, on a shallow clone: the History build refuses one, and its log stops at the fetched
+    commits. CI's herald live job and the Pages build check out every commit and tree, no blob (``fetch-depth: 0``,
+    ``filter: blob:none``)."""
+    if _git("rev-parse", "--is-shallow-repository").stdout.strip() == b"true":
+        pytest.fail(
+            f"{REPO_ROOT} is a shallow clone: Story 69.2's History tests read every commit of the genesis poster; "
+            "check out with fetch-depth: 0 and filter: blob:none (spec-pyforge-herald CAP-67)",
+            pytrace=False,
+        )
+
+
+def _genesis_log() -> list[tuple[str, str, str]]:
+    """The story's oracle: ``git log --follow --format=%H%x09%cs%x09%s -- <poster>``, newest first."""
+    _require_full_history()
+    out = _git("log", "--follow", "--format=%H%x09%cs%x09%s", "--", GENESIS).stdout.decode("utf-8")
+    return [tuple(line.split("\t", 2)) for line in out.splitlines() if line]  # type: ignore[misc]
+
+
+@pytest.fixture(scope="module")
+def built_with_history(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """The tracked tree built with ``pyforge.herald.deck_history`` on, every input present, under CI's variables."""
+    _require_full_history()
+    tmp = tmp_path_factory.mktemp("one-generator-history")
+    out = tmp / "site"
+    done = astro_build(out, history=True, inputs=_inputs(tmp / "inputs"), extra_env=_CI)
+    assert done.returncode == 0, done.stdout[-3000:] + done.stderr[-3000:]
+    return out
+
+
+def _download_links(path: Path) -> list[tuple[str, str]]:
+    """``(href, download)`` of each anchor of the page at ``path`` that carries a ``download`` attribute."""
+    text = path.read_text(encoding="utf-8")
+    return [
+        (html.unescape(href), html.unescape(name))
+        for href, name in re.findall(r'<a\b[^>]*\bhref="([^"]*)"[^>]*\bdownload="([^"]*)"', text)
+    ]
+
+
+@needs_astro
+def test_69_2_the_genesis_history_lists_every_committed_version_newest_first(built_with_history: Path) -> None:
+    log = _genesis_log()
+    assert len(log) >= 2, log
+    index = built_with_history / HISTORY / "pyforge-genesis" / "index.html"
+    text = index.read_text(encoding="utf-8")
+    listed = re.findall(r'<a href="(\d{4}-\d\d-\d\d-[0-9a-f]{10})\.html">', text)
+    assert listed == [f"{date}-{sha[:10]}" for sha, date, _ in log]
+    shown = html.unescape(text)
+    for sha, _, subject in log:
+        assert f">{sha[:10]}</code>" in text and subject in shown, sha
+    assert f"{len(log)} committed versions" in shown
+    downloads = _download_links(index)
+    assert [href for href, _ in downloads] == [
+        f"../../../twins/infographics/history/pyforge-genesis/{date}-{sha[:10]}.html" for sha, date, _ in log
+    ]
+    assert [name for _, name in downloads] == [
+        f"PyForge Genesis Infographic standalone {date} {sha[:10]}.html" for sha, date, _ in log
+    ]
+
+
+@needs_astro
+def test_69_2_each_genesis_version_frames_git_show_under_the_back_bar(built_with_history: Path) -> None:
+    """A version's page is the current page's form -- the back-bar around a frame -- and the frame is the version's
+    twin: ``git show <commit>:<path>`` changed only in its font links (the retired assembler's oracle)."""
+    for sha, date, _ in _genesis_log():
+        stem = f"{date}-{sha[:10]}"
+        twin = built_with_history / HISTORY_TWINS / "pyforge-genesis" / f"{stem}.html"
+        committed = _git("show", f"{sha}:{GENESIS}").stdout
+        assert font_vendoring_only(twin.read_bytes(), committed) == [], stem
+        assert b"fonts.googleapis.com" not in twin.read_bytes(), stem
+        reader = built_with_history / HISTORY / "pyforge-genesis" / f"{stem}.html"
+        parsed = parse_page(reader)
+        assert [(reader.parent / frame["src"]).resolve() for frame in parsed.frames] == [twin.resolve()], stem
+        text = reader.read_text(encoding="utf-8")
+        assert text.count('<div class="ig-backbar">') == 1 and text.count("data-pages-built-from") == 1, stem
+        backbar = re.search(r'<div class="ig-backbar">(.*?)</div>', text, re.S).group(1)
+        own = f"../../../twins/infographics/history/pyforge-genesis/{stem}.html"
+        assert re.findall(r'href="([^"]*)"', backbar) == [
+            "index.html",
+            "../../pyforge-genesis.html",
+            "../../index.html",
+            own,
+            own,
+        ], stem
+        name = f"PyForge Genesis Infographic standalone {date} {sha[:10]}.html"
+        assert _download_links(reader) == [(own, name)], stem
+
+
+@needs_astro
+def test_69_2_every_infographic_page_and_gallery_card_link_their_history(built_with_history: Path) -> None:
+    gallery = (built_with_history / "herald/infographics/index.html").read_text(encoding="utf-8")
+    readers = sorted(p for p in (built_with_history / "herald/infographics").glob("*.html") if p.name != "index.html")
+    assert len(readers) == 10
+    for reader in readers:
+        link = f'href="history/{reader.stem}/index.html"'
+        assert (built_with_history / HISTORY / reader.stem / "index.html").is_file(), reader.name
+        assert link in reader.read_text(encoding="utf-8") and link in gallery, reader.name
+    assert sorted(p.name for p in (built_with_history / HISTORY).iterdir()) == sorted(r.stem for r in readers)
+
+
+@needs_astro
+def test_69_2_the_history_build_passes_pages_check_and_names_no_cdn(built_with_history: Path) -> None:
+    assert pages_check(built_with_history, env=HISTORY_ENV, repo_root=REPO_ROOT) == []
+    assert _cdn_names(built_with_history) == []
+
+
+@needs_astro
+def test_69_2_without_its_flag_no_history_page_or_link_is_built(built: Path) -> None:
+    assert not (built / HISTORY).exists() and not (built / HISTORY_TWINS).exists()
+    for reader in (built / "herald/infographics").glob("*.html"):
+        assert 'href="history/' not in reader.read_text(encoding="utf-8"), reader.name
+
+
+@pytest.mark.parametrize(
+    ("workflow", "job"), [("pages.yml", "build"), ("pyforge-station-tests.yml", "herald-live-test")]
+)
+def test_69_2_the_jobs_that_build_the_history_check_out_every_commit_and_no_blob(workflow: str, job: str) -> None:
+    """The History pages read every commit, so each job that builds them -- the Pages build, and the herald live job
+    whose built-site tests build with the flag on -- checks out the whole history (CAP-67): every commit and tree, and
+    no blob up front (``git show`` fetches a version's blob from the promisor remote)."""
+    document = yaml.safe_load((REPO_ROOT / ".github/workflows" / workflow).read_text(encoding="utf-8"))
+    checkout = next(
+        step
+        for step in document["jobs"][job]["steps"]
+        if isinstance(step, dict) and str(step.get("uses", "")).startswith("actions/checkout@")
+    )
+    assert checkout["with"]["fetch-depth"] == 0 and checkout["with"]["filter"] == "blob:none", checkout
+
+
+@needs_node
+def test_69_2_the_history_flag_reaches_the_build_through_the_one_export() -> None:
+    """``pyforge.herald.deck_history`` reaches the build as ``PYFORGE_DECK_HISTORY``, one line of the Guild step's
+    export (``python -m pyforge.herald.pages_env``), and ``flags.ts`` ``deckHistory()`` reads it."""
+    from pyforge.herald import pages_env
+
+    assert "PYFORGE_DECK_HISTORY" in dict(pages_env.BUILD_FLAGS)
+    flags = DOCS_SITE / "src" / "lib" / "flags.ts"
+    for value, on in (("1", True), ("0", False), ("", False)):
+        script = f"process.env.PYFORGE_DECK_HISTORY = {json.dumps(value)}; return m.deckHistory();"
+        assert ts(flags, script) is on, value

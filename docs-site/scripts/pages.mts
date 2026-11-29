@@ -13,7 +13,8 @@
  * `npm run build` in `docs-site/`, and records the site URL in the artifact for the check.
  *
  * **check** reads `docs-site/build/site/` (`--root` names another): every path the site must hold (AC7) and every
- * family page the decks index links, the dashboard mount exactly the build input's, the Kedro-Viz and Vizro mounts
+ * family page the decks index links, the History pages exactly with `pyforge.herald.deck_history` (Story 69.2), the
+ * dashboard mount exactly the build input's, the Kedro-Viz and Vizro mounts
  * when present, the frozen legacy redirects, one CSP per page that allows every inline script and `on*=` handler the
  * page carries, one built-from line per page (all naming one build), the machine-read documents, every local link of
  * every page, a non-empty body on every shelf page (and at least one shelf page), one menu on every navigable page,
@@ -316,6 +317,8 @@ export const REQUIRED = [
   'changes/rss.xml',
 ];
 export const STATUS_PAGES = ['status/index.html', 'status/ci/index.html', 'status/runs/index.html'];
+/** What `pyforge.herald.deck_history` adds (Story 69.2): the History pages and the versions' twins. */
+const HISTORY_ROOTS = ['herald/infographics/history/', 'herald/twins/infographics/history/'];
 const DECKS_INDEX = 'herald/decks/index.html';
 
 /** The attributes that take a URL a browser would run as script when it names the `javascript:` scheme. */
@@ -432,6 +435,19 @@ export function check(root: string, options: CheckOptions = {}): string[] {
   }
   if (!statusOn && all.some((rel) => rel.startsWith('status/'))) {
     out.push('status/ exists in the artifact but pyforge.herald.status_pages is off');
+  }
+  // Story 69.2 (CAP-67): the History pages exactly with pyforge.herald.deck_history -- on, one beside each
+  // infographic's page; off, none of them and none of their twins.
+  const historyOn = envFlagOn('PYFORGE_DECK_HISTORY', env);
+  if (historyOn) {
+    for (const rel of all.filter((r) => /^herald\/infographics\/[^/]+\.html$/.test(r) && r !== 'herald/infographics/index.html')) {
+      const page = `herald/infographics/history/${path.posix.basename(rel, '.html')}/index.html`;
+      if (!has(page)) {
+        out.push(`pyforge.herald.deck_history is on but ${page} is missing`);
+      }
+    }
+  } else if (all.some((rel) => HISTORY_ROOTS.some((root) => rel.startsWith(root)))) {
+    out.push(`${HISTORY_ROOTS.join(' or ')} exists in the artifact but pyforge.herald.deck_history is off`);
   }
 
   // The dashboard mount is exactly the build input's (AD-21 rule 1), its exports well formed.

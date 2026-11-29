@@ -11,7 +11,7 @@ sources:
   - src/shared/packages/pyforge-herald/web/package.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy.py
   - docs/governance/guild-roster.json
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # Herald's Four Moments

@@ -3,8 +3,8 @@
 # Shape + source catalog: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/facts-ledger.md
 deck: pyforge-genesis
 persona: "PyForge Genesis"
-derived_at: "2026-11-28T21:01:25-06:00"
-tree: "a14e0199051219c2e723c1720c569272e6fb13b0"
+derived_at: "2026-11-29T03:33:22-06:00"
+tree: "f60dbfa348909594280618ccdd0be05abe1cfbcf"
 facts:
   - id: atlas_epics_done_total
     value: "50/54"
@@ -32,15 +32,15 @@ facts:
     method: "frontmatter version"
     shown_as: ["8.106.6"]
   - id: doctor_epics_done_total
-    value: "73/73"
+    value: "74/74"
     source: "_bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status-ledger.yaml"
     method: "done/total epic-N keys (parse_sprint_status; -retrospective keys excluded)"
-    shown_as: ["73/73", "73 of 73"]
+    shown_as: ["74/74", "74 of 74"]
   - id: doctor_stories_done_total
-    value: "211/211"
+    value: "212/212"
     source: "_bmad-output/projects/pyforge-doctor/planning-artifacts/sprint-status-ledger.yaml"
     method: "done/total story keys (parse_sprint_status; epic-* keys excluded)"
-    shown_as: ["211/211", "211 of 211"]
+    shown_as: ["212/212", "212 of 212"]
   - id: dream_status
     value: "specified"
     source: "archive/docs/dreams/pyforge-genesis.md"
@@ -62,15 +62,15 @@ facts:
     method: "count of Dreams with a frontmatter status (live by status; archive-only slugs toward archived)"
     shown_as: ["181"]
   - id: fleet_epics_done_total
-    value: "582/600"
+    value: "586/604"
     source: "_bmad-output/projects/pyforge-*/planning-artifacts/sprint-status-ledger.yaml"
     method: "sum over the guild-roster stations of done/total epic-N keys (parse_sprint_status; -retrospective keys excluded)"
-    shown_as: ["582/600", "582 of 600"]
+    shown_as: ["586/604", "586 of 604"]
   - id: fleet_stories_done_total
-    value: "2017/2047"
+    value: "2022/2052"
     source: "_bmad-output/projects/pyforge-*/planning-artifacts/sprint-status-ledger.yaml"
     method: "sum over the guild-roster stations of done/total story keys (parse_sprint_status; epic-* keys excluded)"
-    shown_as: ["2017/2047", "2017 of 2047"]
+    shown_as: ["2022/2052", "2022 of 2052"]
   - id: groundtruth_atlas_phases
     value: "22"
     source: "pixi run -e pyforge-guild bmad-groundtruth"
@@ -107,15 +107,15 @@ facts:
     method: "the roster's stations, in roster order (structural)"
     shown_as: ["herald, marshal, atlas, warden, mason, doctor, scribe, steward", "8"]
   - id: herald_epics_done_total
-    value: "67/67"
+    value: "69/69"
     source: "_bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml"
     method: "done/total epic-N keys (parse_sprint_status; -retrospective keys excluded)"
-    shown_as: ["67/67", "67 of 67"]
+    shown_as: ["69/69", "69 of 69"]
   - id: herald_stories_done_total
-    value: "196/196"
+    value: "199/199"
     source: "_bmad-output/projects/pyforge-herald/planning-artifacts/sprint-status-ledger.yaml"
     method: "done/total story keys (parse_sprint_status; epic-* keys excluded)"
-    shown_as: ["196/196", "196 of 196"]
+    shown_as: ["199/199", "199 of 199"]
   - id: marshal_epics_done_total
     value: "128/131"
     source: "_bmad-output/projects/pyforge-marshal/planning-artifacts/sprint-status-ledger.yaml"
@@ -137,10 +137,10 @@ facts:
     method: "done/total story keys (parse_sprint_status; epic-* keys excluded)"
     shown_as: ["146/150", "146 of 150"]
   - id: poster_last_commit_date
-    value: "2026-11-28"
+    value: "2026-11-29"
     source: "presentations/pyforge-genesis/project/PyForge Genesis Infographic standalone.html"
     method: "git log -1 --format=%cs -- <poster> (last commit touching the poster)"
-    shown_as: ["2026-11-28"]
+    shown_as: ["2026-11-29"]
   - id: recipes_count
     value: "7872"
     source: "recipes/ (git ls-files)"
@@ -167,17 +167,17 @@ facts:
     method: "done/total story keys (parse_sprint_status; epic-* keys excluded)"
     shown_as: ["553/571", "553 of 571"]
   - id: tree_commit_date
-    value: "2026-11-28"
+    value: "2026-11-29"
     source: "git log -1 --format=%cs"
     method: "HEAD commit date (YYYY-MM-DD)"
-    shown_as: ["2026-11-28"]
+    shown_as: ["2026-11-29"]
   - id: warden_epics_done_total
-    value: "34/34"
+    value: "35/35"
     source: "_bmad-output/projects/pyforge-warden/planning-artifacts/sprint-status-ledger.yaml"
     method: "done/total epic-N keys (parse_sprint_status; -retrospective keys excluded)"
-    shown_as: ["34/34", "34 of 34"]
+    shown_as: ["35/35", "35 of 35"]
   - id: warden_stories_done_total
-    value: "97/97"
+    value: "98/98"
     source: "_bmad-output/projects/pyforge-warden/planning-artifacts/sprint-status-ledger.yaml"
     method: "done/total story keys (parse_sprint_status; epic-* keys excluded)"
-    shown_as: ["97/97", "97 of 97"]
+    shown_as: ["98/98", "98 of 98"]

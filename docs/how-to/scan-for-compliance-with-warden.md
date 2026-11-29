@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # How to scan for compliance with warden
@@ -69,6 +69,8 @@ pixi run -e pyforge-warden pyforge warden scan <path>
 ```
 
 `path` defaults to the current directory. The default output is one summary line; diagnostics go to stderr.
+
+A scan reads `pyproject.toml`, `pixi.toml`, `environment.yml` and `environment.yaml`, `meta.yaml`, `recipe.yaml`, `pixi.lock` and `conda-lock.yml`. With flag `pyforge.warden.pypi_manifests`, on in every environment, it also reads `requirements.txt` and the PyPI lockfiles (`poetry.lock`, `pdm.lock`, `uv.lock`, `Pipfile.lock`, `pylock.toml`), each through osv-scanner's own parser. A `requirements.txt` version counts only where a line pins it exactly; every other package is listed with its version withheld, never guessed. A `-r` or `-c` include that resolves outside the scanned tree refuses the whole file and the scan exits `2`.
 
 When a `pixi.lock` holds more than one environment, warden extracts the union of top-level packages and says so. Scope the scan with `--pixi-environment NAME` and `--pixi-platform PLATFORM`.
 

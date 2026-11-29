@@ -62,7 +62,10 @@ def test_pages_yml_trigger_shape() -> None:
     assert "17 6 * * 1" not in cron
 
 
-def test_pages_yml_build_checkout_is_shallow_and_keeps_the_deck_downloads() -> None:
+def test_pages_yml_build_checkout_holds_full_history_and_keeps_the_deck_downloads() -> None:
+    """Not sparse (the deck downloads), and the whole history since herald Story 69.2 (spec-pyforge-herald CAP-67):
+    the History pages render every committed version of each gallery poster from git at build time. Every commit and
+    tree, no blob up front (``filter: blob:none``): ``git show`` fetches an older poster's blob when the build asks."""
     document = _load()
     checkout = next(
         step
@@ -70,7 +73,8 @@ def test_pages_yml_build_checkout_is_shallow_and_keeps_the_deck_downloads() -> N
         if isinstance(step, dict) and step.get("uses", "").startswith("actions/checkout@")
     )
     with_block = checkout["with"]
-    assert with_block["fetch-depth"] == 1
+    assert with_block["fetch-depth"] == 0
+    assert with_block["filter"] == "blob:none"
     assert "sparse-checkout" not in with_block
 
 
@@ -170,9 +174,10 @@ def test_pages_yml_writes_the_fleet_board_input_before_the_build() -> None:
 
 def test_pages_yml_writes_the_changes_input_before_the_build() -> None:
     """Story 130.1 (part 1 of DW-steward-43-6-1): a Guild step writes the changes page's input
-    (docs-site/src/content/changes.json, gitignored) after the fleet board's and before pages-check, having fetched
-    the commits the 30-day window needs into the shallow checkout. The step passes the script no date: the window
-    and generated_at come from the built commit, so the deploy skip of an unmoved tree holds."""
+    (docs-site/src/content/changes.json, gitignored) after the fleet board's and before pages-check, with the commits
+    the 30-day window needs: the full-history checkout holds them (herald Story 69.2), and a shallow one is fetched
+    whole first. The step passes the script no date: the window and generated_at come from the built commit, so the
+    deploy skip of an unmoved tree holds."""
     steps = [s for s in _load()["jobs"]["build"]["steps"] if isinstance(s, dict)]
     runs = [str(s.get("run", "")) for s in steps]
     fleet = next(i for i, run in enumerate(runs) if "scripts/pages_fleet_status.py" in run)

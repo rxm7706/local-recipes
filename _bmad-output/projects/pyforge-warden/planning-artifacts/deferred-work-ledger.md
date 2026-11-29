@@ -1390,5 +1390,38 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   severity: medium
   promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
   reason: operator decision
+  resolution: 2026-11-29, warden Story 36.1 (branch herald-followups-2026-11-29) - the operator ruled "Build the discovery": behind the kill switch `pyforge.warden.pypi_manifests` (on in every environment), `discovery.py` reads `requirements.txt`, `poetry.lock`, `pdm.lock`, `uv.lock`, `Pipfile.lock` and `pylock.toml`, and `pypi_manifests.py` hands each to osv-scanner 2.4.0's own parser (`-L <file name>:<path>`, parse-only); a `requirements.txt` version is kept only where a line pins it exactly and a line osv-scanner drops stays visible, withheld. CAP-2's text does not move. The probe (`requirements.txt` + `app.py`, `--warn-only`) exits 0 with the flag on and 2 with it off (`tests/unit/test_pypi_manifests.py::test_requirements_only_folder_exits_2_with_the_flag_off_and_scans_with_it_on`).
+  status: resolved
+
+### DW-warden-36-1: A non-canonically spelled unused dependency in a root requirements.txt draws deptry's DEP002 twice.
+
+- source_spec: `planning-artifacts/specs/spec-36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles.md`
+  summary: A non-canonically spelled unused dependency in a root requirements.txt draws deptry's DEP002 twice.
+  evidence: deptry reads the root requirements.txt natively (zope.interface) and the synthesized front-door carries the PEP 503 name (zope-interface); a scan of requirements.txt holding an unused `zope.interface==5.0` reports both hygiene:DEP002:zope.interface and hygiene:DEP002:zope-interface (measured 2026-11-29). Both warn-tier; no verdict moves.
+  location: src/shared/packages/pyforge-warden/src/pyforge/warden/hygiene.py
+  origin: spec-deferred 903e3288b245 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-11-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
 
+### DW-warden-36-1-2: osv-scanner lists a uv.lock project's own editable root package as a dependency.
+
+- source_spec: `planning-artifacts/specs/spec-36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles.md`
+  summary: osv-scanner lists a uv.lock project's own editable root package as a dependency.
+  evidence: A uv.lock `[[package]]` with `source = { editable = "." }` comes back from `-L uv.lock:<path>` with its version (a `virtual` source and a pylock.toml `directory` entry are filtered); Warden keeps osv-scanner's listing as is, so the root reaches the axes as a PyPI component of that name.
+  location: src/shared/packages/pyforge-warden/src/pyforge/warden/pypi_manifests.py
+  origin: spec-deferred d841d34d2303 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-11-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-warden-36-1-3: The native-lockfile scan still lets osv-scanner read an osv-scanner.toml beside the lockfile, which can be a symlink out of the target.
+
+- source_spec: `planning-artifacts/specs/spec-36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles.md`
+  summary: The native-lockfile scan still lets osv-scanner read an osv-scanner.toml beside the lockfile, which can be a symlink out of the target.
+  evidence: Story 36.1's review fix hands the PyPI parse run an empty `--config` of Warden's own, because a target's `osv-scanner.toml` is read beside each file osv-scanner parses (measured under strace, osv-scanner 2.4.0): through a symlink that is a file outside the target, and its `PackageOverrides` can drop a locked package from the listing. Story 16.4's native-lockfile run in `native_lockfiles.py` passes no `--config`, so it still reads the target's file. Whether a target's own osv-scanner config may shape Warden's verdict is a ruling, not a mechanical fix.
+  location: src/shared/packages/pyforge-warden/src/pyforge/warden/native_lockfiles.py
+  origin: spec-deferred ef47e18a1a6e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-11-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

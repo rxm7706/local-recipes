@@ -50,8 +50,8 @@ Run journals written before the act, run state published over one hop, sprint le
 | --- | --- |
 | Marshal's own stories, built by the line it runs | <span data-fact="marshal_stories_done_total">565/568</span> |
 | Capabilities shipped on the Marshal Spec | <span data-fact="caps_shipped">300</span> |
-| Stories done fleet-wide, every Guild station | <span data-fact="fleet_stories_done_total">2017/2047</span> |
-| Epics done fleet-wide | <span data-fact="fleet_epics_done_total">582/600</span> |
+| Stories done fleet-wide, every Guild station | <span data-fact="fleet_stories_done_total">2022/2052</span> |
+| Epics done fleet-wide | <span data-fact="fleet_epics_done_total">586/604</span> |
 
 ---
 
@@ -71,4 +71,4 @@ Marshal · bmad-loop + `bmad-build-auto` · PyForge Guild
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

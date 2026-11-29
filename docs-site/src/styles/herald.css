@@ -340,6 +340,18 @@ a.shot:hover { border-color: var(--amber); transform: translateY(-2px); }
 .download-list a:hover { color: var(--sl-color-text-accent); }
 .dl-meta { font-family: var(--sl-font-mono); font-size: 0.72rem; color: var(--rail); }
 
+/* ---- a poster's History (Story 69.2): the gallery card's link, the page's list ---- */
+.shot-card { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.shot-card > .shot { flex: 1; }
+.shot-history {
+  align-self: flex-start; font-family: var(--sl-font-mono); font-size: 0.78rem;
+  color: var(--ink-soft); text-decoration: none; border-bottom: 1px solid var(--border);
+}
+.shot-history:hover { color: var(--sl-color-text-accent); border-bottom-color: currentColor; }
+.history-list .history-subject { flex: 1 1 24ch; font-size: 0.9rem; color: var(--ink-soft); }
+.history-list .history-download { margin-left: auto; font-weight: 500; font-size: 0.85rem; }
+.history-note { margin-top: 28px; }
+
 .empty-state {
   border: 1px dashed var(--border); border-radius: 6px; padding: 30px 26px;
   margin: 28px 0; background: var(--paper-raised); max-width: 70ch;

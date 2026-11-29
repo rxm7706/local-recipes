@@ -13,6 +13,7 @@ import path from 'node:path';
 
 import { parse as parseYaml } from 'yaml';
 
+import { deckHistory } from '../lib/flags.ts';
 import {
   collectFamilies,
   collectInfographics,
@@ -22,6 +23,7 @@ import {
   type Infographic,
   type SiteConfig,
 } from '../lib/herald-pages.ts';
+import { posterHistories, type PosterHistory } from '../lib/poster-history.ts';
 
 /** The site's configuration (the infographics to publish, the overview's tiles, the artifact URL), from the root. */
 export const SITE_YML = 'docs-site/src/content/site.yml';
@@ -79,4 +81,18 @@ export function loadHeraldPages(): HeraldPages {
     families: collectFamilies(infographics, repoRoot, (slug) => readFacts(repoRoot, slug)),
   };
   return loaded;
+}
+
+let histories: PosterHistory[] | null = null;
+
+/**
+ * Each gallery infographic's poster history, read from git once per build (Story 69.2, CAP-67;
+ * `src/lib/poster-history.ts`): with `pyforge.herald.deck_history` off, none, and the build writes no History page.
+ */
+export function loadPosterHistories(): PosterHistory[] {
+  if (histories) {
+    return histories;
+  }
+  histories = deckHistory() ? posterHistories(loadHeraldPages().infographics, heraldPagesRoot()) : [];
+  return histories;
 }

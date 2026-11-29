@@ -24,7 +24,7 @@ Second false-green mode: the unassessable dependency. deptry and osv-scanner don
 
 ## Scene 06 — Two ecosystems
 
-The blind spot has structure. Python is really two ecosystems: PyPI — open upload, any license, the world of applications and libraries — and conda-forge — curated, FOSS-only feedstocks, the world of scientific, analytics and ML/AI stacks. The engines read the PyPI half natively; nothing reads the conda half. Warden reads both: deptry reads a project's pyproject.toml natively and Warden extracts its dependencies for osv-scanner, and Warden bridges the conda and pixi manifests itself. requirements.txt and the PyPI lockfiles are not discovered; a tree holding only them is never scored clean.
+The blind spot has structure. Python is really two ecosystems: PyPI — open upload, any license, the world of applications and libraries — and conda-forge — curated, FOSS-only feedstocks, the world of scientific, analytics and ML/AI stacks. The engines read the PyPI half natively; nothing reads the conda half. Warden reads both: deptry reads a project's pyproject.toml natively and Warden extracts its dependencies for osv-scanner, and Warden bridges the conda and pixi manifests itself. Behind the flag pyforge.warden.pypi_manifests, on in every environment, Warden also discovers requirements.txt and the PyPI lockfiles — poetry.lock, pdm.lock, uv.lock, Pipfile.lock and pylock.toml — and hands each to osv-scanner's own parser; a requirements.txt version counts only where a line pins it exactly.
 
 ## Scene 07 — Act II
 
@@ -60,7 +60,7 @@ The engines are external binaries, so Warden isolates each behind a hardened sub
 
 ## Scene 15 — The manifests
 
-The manifest engine is the wedge: neither stock engine parses conda or pixi. Warden discovers and reads pyproject.toml and pixi.toml via tomllib, environment.yml and environment.yaml, meta.yaml v0 with jinja and selector neutralization, and recipe.yaml v1 via yaml.safe_load — plus pixi.lock and conda-lock.yml, the locked closure. requirements.txt and the PyPI lockfiles are not discovered. No untrusted input is ever executed.
+The manifest engine is the wedge: neither stock engine parses conda or pixi. Warden discovers and reads pyproject.toml and pixi.toml via tomllib, environment.yml and environment.yaml, meta.yaml v0 with jinja and selector neutralization, and recipe.yaml v1 via yaml.safe_load — plus pixi.lock and conda-lock.yml, the locked closure. Behind the flag pyforge.warden.pypi_manifests, requirements.txt and the PyPI lockfiles — poetry.lock, pdm.lock, uv.lock, Pipfile.lock and pylock.toml — go to osv-scanner's own parsers. No untrusted input is ever executed.
 
 ## Scene 16 — Three rings
 

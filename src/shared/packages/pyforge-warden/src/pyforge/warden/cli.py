@@ -1123,8 +1123,23 @@ def _run_scan(args: argparse.Namespace) -> int:
         for warning in config_warnings:
             _stderr(f"{TOOL_NAME}: {warning}")
     non_python_lockfiles_enabled = read_boolean(NON_PYTHON_ECOSYSTEMS_FLAG, default=False)
+    # Story 36.1 (CAP-2): requirements.txt and the PyPI lockfiles, parsed by osv-scanner's
+    # own parsers. Imported here, not at the top, so no line above moves.
+    from .pypi_manifests import (
+        PYPI_LOCKFILE_KINDS,
+        PYPI_MANIFESTS_FLAG,
+        PypiManifestParse,
+        is_pypi_manifest_kind,
+        parse_pypi_manifest,
+    )
+
+    pypi_manifests_enabled = read_boolean(PYPI_MANIFESTS_FLAG, default=False)
     try:
-        manifests = discover(target, include_non_python_lockfiles=non_python_lockfiles_enabled)
+        manifests = discover(
+            target,
+            include_non_python_lockfiles=non_python_lockfiles_enabled,
+            include_pypi_manifests=pypi_manifests_enabled,
+        )
     except OSError as exc:
         # Discovery propagates non-absence stat failures: a permission-denied
         # target must never read as "no manifest" (a false green). Report
@@ -1175,6 +1190,35 @@ def _run_scan(args: argparse.Namespace) -> int:
     router = DefaultRouter()
     native_scans: list = []
     for manifest in manifests:
+        if is_pypi_manifest_kind(manifest.kind):
+            try:
+                parsed = parse_pypi_manifest(target, manifest)
+            except (SystemExit, Exception) as exc:  # noqa: BLE001 — the extractor seam's doctrine
+                parsed = PypiManifestParse(
+                    components=(),
+                    errors=(
+                        ErrorRecord(
+                            kind=ErrorKind.INTERNAL_ERROR,
+                            owner="pypi-manifests",
+                            message=f"internal error parsing {manifest.path}: {exc!r}",
+                        ),
+                    ),
+                )
+            for record in parsed.errors:
+                _record_error(
+                    errors,
+                    rungs,
+                    kind=record.kind,
+                    owner=record.owner,
+                    subject=manifest.path,
+                    message=record.message,
+                    axis=AXIS_INGESTION,
+                )
+            if not parsed.errors:
+                components.extend(parsed.components)
+                manifests_parsed += 1
+                parsed_kinds.add(manifest.kind)
+            continue
         if is_native_lockfile_kind(manifest.kind):
             if not non_python_lockfiles_enabled:
                 continue
@@ -1719,7 +1763,9 @@ def _run_scan(args: argparse.Namespace) -> int:
         vuln_data=vuln_data,
         engine_results=engine_results,
         has_locked_closure=bool(
-            parsed_kinds & {PIXI_LOCK_KIND, CONDA_LOCK_KIND} or parsed_kinds.intersection(set(NATIVE_LOCKFILE_KINDS))
+            parsed_kinds & {PIXI_LOCK_KIND, CONDA_LOCK_KIND}
+            or parsed_kinds.intersection(set(NATIVE_LOCKFILE_KINDS))
+            or parsed_kinds.intersection(set(PYPI_LOCKFILE_KINDS))
         ),
         hygiene_applicable=hygiene_applicable,
         allow_empty=args.allow_empty,

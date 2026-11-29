@@ -5,6 +5,9 @@
  * - each twin the herald pages frame, at `herald/twins/...`, with Story 31.3's font-link vendoring as its one change
  *   (AD-21; the ruling of 2026-10-15 on Story 43.2), the link naming the @fontsource faces at `/herald/fonts.css`
  *   (Story 43.4);
+ * - with `pyforge.herald.deck_history` on (`PYFORGE_DECK_HISTORY`, herald Story 69.2, CAP-67), each committed version
+ *   of each gallery poster as git holds it, at `herald/twins/infographics/history/<slug>/<date>-<sha10>.html`, with
+ *   the same one change (`src/lib/poster-history.ts`); off, none;
  * - each family download, byte for byte, at `herald/decks/<slug>/downloads/<name>`;
  * - every entry of the tracked `docs/dashboard/` tree but its `README.md`, byte for byte, at `dashboard/` -- the tree
  *   AD-21 gives `/dashboard/`: steward's `deploy static` boards, and the two exports, `kedro-viz/` (Story 42.2) and
@@ -33,7 +36,8 @@ import { marketplacePages } from '../src/lib/flags.ts';
 import { publishedTwin } from '../src/lib/herald-pages.ts';
 import { MARKETPLACE_DIR, marketplaceMount } from '../src/lib/marketplace.ts';
 import { DASHBOARD_EXPORTS, holdsAFile } from '../src/lib/nav.ts';
-import { heraldPagesRoot, loadHeraldPages } from '../src/loaders/herald-pages-loader.ts';
+import { versionTwin } from '../src/lib/poster-history.ts';
+import { heraldPagesRoot, loadHeraldPages, loadPosterHistories } from '../src/loaders/herald-pages-loader.ts';
 
 export { DASHBOARD_EXPORTS };
 
@@ -66,6 +70,11 @@ export function populatePublic(publicDir: string, repoRoot: string = heraldPages
   const pages = loadHeraldPages();
   for (const ig of pages.infographics) {
     twin(ig.source, ig.twin);
+  }
+  for (const history of loadPosterHistories()) {
+    for (const version of history.versions) {
+      put(`herald/${version.twin}`, versionTwin(repoRoot, version));
+    }
   }
   for (const family of pages.families) {
     for (const view of family.views) {

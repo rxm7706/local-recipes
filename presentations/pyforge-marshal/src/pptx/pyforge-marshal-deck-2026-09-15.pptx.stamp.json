@@ -7,7 +7,7 @@
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-400-normal.woff2": "08949f728dc52d528e69b1667d15c89a5686a4ee9a296ff90983985f99c380f7",
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-500-normal.woff2": "01d285447409c8a588692162439a038b8cbd7871309ee20267b0d2d91c6e8e22",
     "presentations/_design-systems/modernist/fonts/ibm-plex-mono-latin-600-normal.woff2": "0d1f0b8d0722224e32e9f28261bdc86c79115be73444ae5eceb73976a1bcdf83",
-    "presentations/pyforge-marshal/src/marp/pyforge-marshal-deck-2026-09-15.md": "1cc1408fea78296ffbea750e526d6bdafe1266a2af243af6ab2a93960b6e50ee"
+    "presentations/pyforge-marshal/src/marp/pyforge-marshal-deck-2026-09-15.md": "c76d10cbf2d92125142a3473af5cff499cf101a189f82298cc1fad44fb916678"
   },
   "tools": {
     "deck_export.py": "296ae8743f186f5b",

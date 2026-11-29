@@ -585,6 +585,36 @@
         "cleanup_by": ""
       }
     },
+    "pyforge.warden.pypi_manifests": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "warden",
+        "story": "36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles",
+        "created": "2026-11-29",
+        "on_everywhere": "2026-11-29",
+        "cleanup_by": "2027-02-27"
+      }
+    },
+    "pyforge.herald.deck_history": {
+      "state": "ENABLED",
+      "variants": {
+        "on": true,
+        "off": false
+      },
+      "defaultVariant": "on",
+      "metadata": {
+        "owner": "herald",
+        "story": "69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs",
+        "created": "2026-11-29",
+        "on_everywhere": "2026-11-29",
+        "cleanup_by": "2027-02-27"
+      }
+    },
     "pyforge.warden.sast_opengrep": {
       "state": "ENABLED",
       "variants": {

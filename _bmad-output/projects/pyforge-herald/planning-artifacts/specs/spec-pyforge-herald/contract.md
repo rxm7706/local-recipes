@@ -33,6 +33,7 @@ names.
 | `herald deck record-publish` | `<slug>` `--artifact` `--source` `--url` `--version` `--repo-root` | CAP-66 |
 | `herald deck qa` | `<slug>` `--repo-root` | CAP-26..CAP-28 |
 | `herald deck currency` | `--deck` `--root` `--json/-j` `--format` | CAP-66 |
+| `herald deck history` | `<slug>` `--kind` `--at` `--out` `--repo-root` `--json/-j` `--format` | CAP-67 |
 | `herald deck pptx-spec` | `--template` `-o/--out` | CAP-41 |
 | `herald deck pptx-fill` | `<content_plan>` `--template` `-o/--out` | CAP-40, CAP-41 |
 | `herald deck pptx-native` | `<slug>` `--repo-root` | CAP-57 |
@@ -59,7 +60,14 @@ verdict and `2` when the check cannot run; a script that cannot be found, or exi
 `HeraldError` (exit `1`). `herald deck hand-merge` and `herald deck record-publish` read and write
 `presentations/<slug>/published.json` (the url and last published version id of each artifact the operator
 published) and never call claude.ai; with `pyforge.herald.deck_refresh` off they stay listed, marked disabled, and
-refuse with exit `2`, and `deck sync-all` re-derives every step on every run. `herald deck` and `herald scheduler` take a verb and run nothing alone. `herald success` and `herald notice` with no
+refuse with exit `2`, and `deck sync-all` re-derives every step on every run. `herald deck history <slug>` lists, for
+each output of the deck of `--kind` (`poster`, `deck`, `summary`, `infographic-deck`, `marp`, `pptx`; default `all`),
+every commit that changed it, newest first, with its short sha, date, subject and the output's path at that commit
+(renames followed, earlier dated files of the same stem included); `--at <commit> --out <dir>` writes the outputs the
+deck folder held at that commit, byte for byte, into `<dir>` under their own file names. It reads git only, through
+`pyforge.core.process`, and refuses with exit `2` (`DeckUsageError`) an unknown slug, a commit git cannot resolve, an
+`--out` inside `presentations/`, a kind with no output at that commit, and `--at` without `--out` or the reverse; with
+`pyforge.herald.deck_history` off it stays listed, marked disabled, and refuses with exit `2`. `herald deck` and `herald scheduler` take a verb and run nothing alone. `herald success` and `herald notice` with no
 verb list, as `herald success list` and `herald notice list` do. `deck publish`, `deck exports` and `deck pptx-native`
 stay listed in `--help` when their flag is off, marked disabled, and refuse with exit `2`.
 
@@ -91,6 +99,7 @@ names no key.
 | `pyforge.herald.deck_export_native` | `pptx_native.py` `DECK_EXPORT_NATIVE_FLAG` (gates `deck pptx-native`) |
 | `pyforge.herald.deck_viewer` | `twins.py` `DECK_VIEWER_FLAG` (`deck publish` uploads the HTML twins when it is on) |
 | `pyforge.herald.deck_refresh` | `refresh.py` `DECK_REFRESH_FLAG` (`deck sync-all` derives only where an input hash moved; gates `deck hand-merge` and `deck record-publish`) |
+| `pyforge.herald.deck_history` | `history.py` `DECK_HISTORY_FLAG` (gates `deck history`); `flags.ts` `deckHistory()` (the History pages) |
 | `pyforge.steward.marketplace_pages` | `flags.ts` `marketplacePages()`, as `PYFORGE_MARKETPLACE_PAGES` |
 
 ## Repository keys
@@ -132,6 +141,7 @@ the argument of `envFlagOn('X', …)`. Astro's build constants under `import.met
 | `PYFORGE_SITE_SHELL` | docs-site `src/lib/flags.ts`, `scripts/pages.mts` | `envFlagOn` argument |
 | `PYFORGE_CI_SURFACES_TILE` | docs-site `src/lib/flags.ts` | `envFlagOn` argument |
 | `PYFORGE_MARKETPLACE_PAGES` | docs-site `src/lib/flags.ts`, `scripts/pages.mts` | `envFlagOn` argument |
+| `PYFORGE_DECK_HISTORY` | docs-site `src/lib/flags.ts`, `scripts/pages.mts` | `envFlagOn` argument |
 | `PAGES_REUSE_RENDERED_DOCS` | docs-site `src/loaders/shelf-docs-loader.ts`, `astro.config.mjs` | `envFlagOn` argument; herald's test builds set it, the Pages build does not (Story 61.1) |
 | `PAGES_BUILD_INPUTS_DIR` | docs-site `src/lib/agent-surface.ts` | `process.env[INPUTS_DIR_ENV]` |
 | `SITE_URL` | docs-site `src/lib/site-url.mjs` | `process.env.X` |

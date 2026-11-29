@@ -368,6 +368,23 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
   boundary (S56, S58); 35.2 a vanished or renamed repository goes inactive (S54); 35.3 the epics, skill test and skill
   description say what is true (S55, S59, S60). **Constraints:** no flag (fixes and chores). Owner
   `spec-pyforge-warden`.
+- **2026-11-29 (warden discovers requirements.txt and the PyPI lockfiles) — Found:** CAP-2's success says "Six formats
+  plus lockfiles are supported; PyPI inputs delegate to the engines' native parsers", but discovery's fixed kinds are
+  `pyproject.toml`, `pixi.toml`, `environment.yml`/`.yaml`, `meta.yaml`, `recipe.yaml`, `pixi.lock` and `conda-lock.yml`:
+  osv-scanner only ever reads a requirements projection Warden synthesizes from the inventory, and a folder holding only
+  `requirements.txt` and `app.py` exits 2 (`unparsable-manifest`, "no recognized manifest found"). Found by herald Epic
+  67's review on 2026-11-28 and written as `DW-warden-cap2-2026-11-28-1`. **Ruled** (operator ruling of 2026-11-29:
+  "Build the discovery"). **For warden:** behind a new kill switch, `pyforge.warden.pypi_manifests` (on in dev, staging
+  and production from mint day; its cleanup clock is due 2027-02-27), discovery reads `requirements.txt` and the five
+  PyPI lockfiles osv-scanner 2.4.0 parses natively (`poetry.lock`, `pdm.lock`, `uv.lock`, `Pipfile.lock`, `pylock.toml`)
+  and hands each to osv-scanner's own parser; the components it lists reach every axis through the engines that already
+  run. osv-scanner reads `requirements.txt` loosely (a single `>=`, `~=` or `<=` bound comes back as the version; a
+  dotted name, a `>` bound and a URL requirement are dropped), so a `requirements.txt` version is kept only where a line
+  pins it exactly, and a line it dropped stays visible and withheld: never a guessed version, never a silent drop. This
+  entry binds `spec-pyforge-warden` CAP-2 (realized, no text change) and decomposes as Epic 36: 36.1 warden discovers
+  requirements.txt and the PyPI lockfiles. **Constraints:** flag off keeps today's report byte-identical; a
+  `pyproject.toml` project keeps its path; `extract/` gains no parser; no capability text, FR or AD moves. Owner
+  `spec-pyforge-warden`.
 
 ## 2026-10-26 — A web face for the compliance factory — upload a manifest, watch warden and atlas analyze it (folded from compliance-factory-web-face)
 

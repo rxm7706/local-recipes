@@ -57,12 +57,22 @@ _SCANNED_REPORT = json.dumps(
 _SBOM = json.dumps({"bomFormat": "CycloneDX", "components": []})
 _FLAGS_JSON = Path(__file__).resolve().parents[1] / "config" / "flags.json"
 _NON_PYTHON_FLAG = "pyforge.warden.non_python_ecosystems"
+_PYPI_MANIFESTS_FLAG = "pyforge.warden.pypi_manifests"
 
 
-def _set_non_python_lockfiles(tmp_path: Path, monkeypatch, *, enabled: bool) -> None:
-    """Point the flag tree at a copy of the shipped one, the lockfile flag set."""
+def _set_non_python_lockfiles(
+    tmp_path: Path, monkeypatch, *, enabled: bool, pypi_manifests: bool = False
+) -> None:
+    """Point the flag tree at a copy of the shipped one, the lockfile flags set.
+
+    The PyPI manifest flag (warden Story 36.1) ships on; it is off here unless a
+    test asks, so ``requirements.txt`` and ``poetry.lock`` stay unread names."""
     tree = json.loads(_FLAGS_JSON.read_text(encoding="utf-8"))
     tree["flags"][_NON_PYTHON_FLAG]["defaultVariant"] = "on" if enabled else "off"
+    pypi = tree["flags"][_PYPI_MANIFESTS_FLAG]
+    pypi["defaultVariant"] = "on" if pypi_manifests else "off"
+    if not pypi_manifests:  # its cleanup clock runs only while it reads on
+        pypi["metadata"]["on_everywhere"] = pypi["metadata"]["cleanup_by"] = ""
     path = tmp_path / f"flags-{enabled}.json"
     path.write_text(json.dumps(tree), encoding="utf-8")
     monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(path))
@@ -183,6 +193,33 @@ def test_upload_of_a_native_lockfile_follows_the_flag(
 
     _set_non_python_lockfiles(blob_root.parent, monkeypatch, enabled=True)
     accepted = client.post(UPLOAD_URL, {"manifest": SimpleUploadedFile(name, b"{}")})
+    assert accepted.status_code == HTTPStatus.ACCEPTED, accepted.content
+    assert enqueued == [str(ComplianceJob.objects.get().id)]
+
+
+@pytest.mark.django_db
+@pytest.mark.parametrize("name", ["requirements.txt", "poetry.lock", "uv.lock"])
+def test_upload_of_a_pypi_manifest_follows_the_flag(
+    client,
+    settings,
+    blob_root: Path,
+    monkeypatch,
+    name: str,
+):
+    """requirements.txt and the PyPI lockfiles are admitted only while warden's
+    flag has discovery read them (warden Story 36.1)."""
+    enqueued: list[str] = []
+    monkeypatch.setattr(views.run_compliance_job, "delay", enqueued.append)
+    _authed(client, settings)
+    body = b"requests==2.31.0\n"
+    refused = client.post(UPLOAD_URL, {"manifest": SimpleUploadedFile(name, body)})
+    assert refused.status_code == HTTPStatus.BAD_REQUEST, refused.content
+    assert enqueued == []
+
+    _set_non_python_lockfiles(
+        blob_root.parent, monkeypatch, enabled=False, pypi_manifests=True
+    )
+    accepted = client.post(UPLOAD_URL, {"manifest": SimpleUploadedFile(name, body)})
     assert accepted.status_code == HTTPStatus.ACCEPTED, accepted.content
     assert enqueued == [str(ComplianceJob.objects.get().id)]
 

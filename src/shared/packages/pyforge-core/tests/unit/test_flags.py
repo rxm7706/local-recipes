@@ -181,6 +181,10 @@ _SHIPPED_CLOCKS = {
         "",
         "",
     ),
+    # warden Story 36.1 (CAP-2): the PyPI manifest discovery; a kill switch ON everywhere from mint day, due 2027-02-27.
+    "pyforge.warden.pypi_manifests": ("warden", "36-1-", "2026-11-29", "2026-11-29", "2027-02-27"),
+    # herald Story 69.1 (CAP-67): the deck history verb and the Pages History pages; a kill switch ON everywhere from mint day.
+    "pyforge.herald.deck_history": ("herald", "69-1-", "2026-11-29", "2026-11-29", "2027-02-27"),
     "pyforge.warden.sast_opengrep": (
         "warden",
         "15-1-",
@@ -309,6 +313,8 @@ _LATER_KILL_SWITCHES = {
     "pyforge.steward.cutover_ledger_write": "2027-02-08",  # steward Stories 121.1 / 121.2 (fnd:CAP-9), 2026-11-10
     "pyforge.herald.site_shell": "2027-02-20",  # herald Story 53.1 (CAP-63), ON everywhere from mint, 2026-11-22
     "pyforge.herald.deck_refresh": "2027-02-26",  # herald Story 67.5 (CAP-66), ON everywhere from mint, 2026-11-28
+    "pyforge.warden.pypi_manifests": "2027-02-27",  # warden Story 36.1 (CAP-2), ON everywhere from mint, 2026-11-29
+    "pyforge.herald.deck_history": "2027-02-27",  # herald Story 69.1 (CAP-67), ON everywhere from mint, 2026-11-29
 }
 
 
@@ -441,6 +447,8 @@ def test_the_shipped_tree_reads_the_same_values_in_every_environment_as_before_t
         "pyforge.warden.fleet_fix_proposals": {"dev": True, "staging": True, "production": False},
         "pyforge.warden.fleet_project_items": {"dev": True, "staging": True, "production": False},
         "pyforge.warden.non_python_ecosystems": {"dev": True, "staging": True, "production": False},
+        "pyforge.warden.pypi_manifests": {"dev": True, "staging": True, "production": True},
+        "pyforge.herald.deck_history": {"dev": True, "staging": True, "production": True},
         "pyforge.warden.sast_opengrep": {"dev": True, "staging": True, "production": False},
     }
     assert {k for k, e in payload["flags"].items() if all(isinstance(v, bool) for v in e["variants"].values())} == set(

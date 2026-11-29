@@ -28,7 +28,7 @@ WARDEN · `pyforge-warden`
 
 ### One gate. Both Python ecosystems.
 
-A single CI gate for both Python worlds — **PyPI** applications and the **conda / conda-forge** scientific, analytics and ML/AI data stacks. Four live axes — unused dependencies, known and exploited CVEs, risky licenses, unsupported versions — and one honest verdict: risky merges blocked, a pass never faked. Provenance and maintenance are named and unbuilt. As of <span data-fact="tree_commit_date">2026-11-28</span>.
+A single CI gate for both Python worlds — **PyPI** applications and the **conda / conda-forge** scientific, analytics and ML/AI data stacks. Four live axes — unused dependencies, known and exploited CVEs, risky licenses, unsupported versions — and one honest verdict: risky merges blocked, a pass never faked. Provenance and maintenance are named and unbuilt. As of <span data-fact="tree_commit_date">2026-11-29</span>.
 
 <!-- Executive one-slide summary. Warden is a CI dependency-trust gate covering both Python ecosystems. -->
 
@@ -52,7 +52,7 @@ Schema-validated reports, a CycloneDX SBOM and expiring, committed waivers — o
 | Metric | Value |
 | --- | --- |
 | Capabilities shipped in the Spec | **<span data-fact="caps_shipped">29</span>** |
-| Stories done in the tracked ledger | **<span data-fact="stories_done_total">97/97</span>** |
+| Stories done in the tracked ledger | **<span data-fact="stories_done_total">98/98</span>** |
 | Recipe manifests its extractor is held against | **<span data-fact="recipes_count">7872</span>** |
 | Writes to your host or source | **never** |
 
@@ -74,4 +74,4 @@ Warden · module `pyforge.warden` · dist `pyforge-warden`
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

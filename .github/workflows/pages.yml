@@ -91,11 +91,19 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          # Shallow, not sparse: the deck family pages publish each deck's PPTX (src/pptx/) and Marp
+          # Not sparse: the deck family pages publish each deck's PPTX (src/pptx/) and Marp
           # (src/marp/) files and its stamp sidecars (project/*.stamp.json), which is 77.6 MB of the
           # 84.9 MB tracked under presentations/ (2026-10-14). A sparse set that drops them still
           # passes pages-check, because an absent download directory lists nothing.
-          fetch-depth: 1
+          # Full history (spec-pyforge-herald CAP-67, herald Story 69.2): each gallery infographic's
+          # History page renders every committed version of its poster from git at build time
+          # (git log --follow, git show), and the build refuses a shallow clone. Every commit and
+          # tree but no blob up front: the checkout fetches the blobs of the built commit only, and
+          # `git show` fetches an older poster's blob from the promisor remote when the build asks
+          # for it. Never filter: tree:0 (the changes step below says why). The changes step's
+          # unshallow fetch finds nothing shallow and is skipped.
+          fetch-depth: 0
+          filter: blob:none
 
       # Story 117.18 (spec-pyforge-steward CAP-175): a pull request restores the cache main wrote and writes none. A cache
       # written from a PR ref can be read by that PR alone, and 14.9 GB of them had filled the repository's 40 GB limit.
@@ -174,9 +182,11 @@ jobs:
       # Herald's changes page and its feed read this input (herald Story 43.6; Story 130.1, part 1 of
       # DW-steward-43-6-1): the merges on main's first-parent line in the 30 days before the built commit.
       # generated_at and the window are that commit's, never the clock's, so a scheduled build of an
-      # unmoved tree writes the same file, hashes the same and skips its deploy. The checkout is shallow,
-      # and a shallow commit hides whether it is a merge, so the step first fetches every commit of the
-      # built commit's history with its trees and no blob (--filter=blob:none; about 13 s). Never
+      # unmoved tree writes the same file, hashes the same and skips its deploy. The checkout already holds
+      # every commit of the built commit's history with its trees and no blob (fetch-depth: 0, filter:
+      # blob:none, herald Story 69.2), the fetch this step made itself while the checkout was shallow
+      # (about 13 s, now spent in the checkout), so the merges are there to read; a shallow commit hides
+      # whether it is a merge, so on a shallow checkout the step still makes that fetch first. Never
       # --filter=tree:0: the Astro build that follows runs `git log --name-status` over the docs
       # (Starlight), and on a clone with no trees that log fetches each one lazily and does not finish
       # inside the job's 20 minutes (both builds of PR 2378, 2026-11-22). A date-bounded fetch (--shallow-since) would cut the line at a merged branch whose tip is

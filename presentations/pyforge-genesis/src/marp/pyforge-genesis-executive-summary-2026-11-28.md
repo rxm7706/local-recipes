@@ -52,8 +52,8 @@ A greenfield repo born Dream-first, or the model adopted in place by Marshal's i
 | Measure | Value |
 | --- | --- |
 | Stations in the Guild, each with a chapter deck | <span data-fact="guild_stations">8</span> |
-| Fleet stories done | <span data-fact="fleet_stories_done_total">2017/2047</span> |
-| Fleet epics done | <span data-fact="fleet_epics_done_total">582/600</span> |
+| Fleet stories done | <span data-fact="fleet_stories_done_total">2022/2052</span> |
+| Fleet epics done | <span data-fact="fleet_epics_done_total">586/604</span> |
 | Dreams at *specified* on Tier 0 | <span data-fact="dreams_specified">15</span> |
 
 ---
@@ -74,4 +74,4 @@ Genesis · `docs/dreams/` · write yours
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

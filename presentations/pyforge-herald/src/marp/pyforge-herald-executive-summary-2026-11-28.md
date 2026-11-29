@@ -50,8 +50,8 @@ Progress records, success claims with their evidence, notices with a migration p
 | --- | --- |
 | Stations in the guild, one voice | <span data-fact="guild_stations">8</span> |
 | Top-level herald commands, one contract | <span data-fact="herald_verbs">5</span> |
-| Capabilities marked shipped in herald's Spec | <span data-fact="caps_shipped">54</span> |
-| Herald stories done, from its tracked ledger | <span data-fact="stories_done_total">196/196</span> |
+| Capabilities marked shipped in herald's Spec | <span data-fact="caps_shipped">55</span> |
+| Herald stories done, from its tracked ledger | <span data-fact="stories_done_total">199/199</span> |
 
 ---
 
@@ -71,4 +71,4 @@ Herald · PyForge Guild
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

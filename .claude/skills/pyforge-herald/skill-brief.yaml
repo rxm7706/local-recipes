@@ -30,6 +30,7 @@ scope:
     - src/pyforge/herald/currency.py
     - src/pyforge/herald/refresh.py
     - src/pyforge/herald/published.py
+    - src/pyforge/herald/history.py
     - README.md
   exclude:
     - tests/**
@@ -106,6 +107,19 @@ scope:
     the trio stamp also hashes the deck folder's support.js and deck-stage.js when the
     deck ships them; and the currency wrapper exits with the script's own 0 (current
     or drifted) or 2 (cannot run), and 1 when the script exits anything else.
+    Updated 2026-11-29 as 0.1.9 (herald Story 69.1, spec-pyforge-herald CAP-67):
+    history.py joins scope.include. Carry: everything the 0.1.8 note carries, plus
+    the eleven deck verbs (publish, exports, sync-all, qa, hand-merge,
+    record-publish, currency, history, pptx-spec, pptx-fill, pptx-native); herald
+    deck history <slug> [--kind poster|deck|summary|infographic-deck|marp|pptx|all]
+    [--json|--format json] [--repo-root DIR] lists every commit that changed each
+    tracked output, newest first, and --at COMMIT --out DIR writes the outputs as
+    they were at that commit, bytes unchanged; it exits 2 when the flag
+    pyforge.herald.deck_history is off, the slug or the commit is unknown, --out
+    lies inside presentations/, the kind has no output at that commit, or --at is
+    given without --out, and 1 when git fails; it reaches git only through the
+    pyforge.core.process seam; deck_history_enabled is what pages_env exports to
+    the site build as PYFORGE_DECK_HISTORY, its fourth build flag.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

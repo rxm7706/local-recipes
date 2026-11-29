@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: herald
-# stories: 330
+# stories: 337
 development_status:
   1-1-package-scaffold-for-pyforge-herald: done
   1-2-transport-port-primary-mcp-client-adapter-the-transport-spike: done
@@ -199,6 +199,9 @@ development_status:
   67-7-the-standard-states-the-present-tests-hold-it-and-the-design-wrapped-head-retires: done
   67-8-the-roadmap-shows-shipped-capabilities-by-quarter-and-what-is-next-from-repository-data: done
   67-9-herald-s-docs-pages-state-the-present: done
+  68-1-the-posters-are-published-and-a-weekly-check-keeps-watch: done
+  69-1-herald-deck-history-lists-and-writes-every-version-of-a-deck-s-outputs: done
+  69-2-each-published-infographic-has-a-history-page-on-the-site: done
   7-1-design-implement-web-layout-header-tabs-sidebar-responsive: done
   7-2-implement-web-tooltips-inline-help: done
   8-1-implement-progress-data-model-database-schema: done
@@ -338,6 +341,10 @@ development_status:
   epic-66-retrospective: optional
   epic-67: done
   epic-67-retrospective: done
+  epic-68: done
+  epic-68-retrospective: done
+  epic-69: done
+  epic-69-retrospective: done
   epic-7: done
   epic-7-retrospective: optional
   epic-8: done

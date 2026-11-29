@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: 4f1b0fe92649ef09
-story_count: 211
-test_file_count: 132
+source_fingerprint: 98fd7e6519e77c29
+story_count: 212
+test_file_count: 133
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 211
-- **Epics parsed:** 73
-- **Test files inventoried:** 132 under `src/shared/packages/pyforge-doctor/tests/`
+- **Stories parsed:** 212
+- **Epics parsed:** 74
+- **Test files inventoried:** 133 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4f1b0fe92649ef09`
+- **Source fingerprint:** `98fd7e6519e77c29`
 
 ## Risk Assessment
 
@@ -109,6 +109,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 72: The sample's skill-description finding reaches doctor (no capability text moves)
 - Epic 73: Doctor's skill citations are checked at their lines (no capability text moves)
 - Epic 74: Doctor judges whether herald's outputs are current (spec-pyforge-doctor CAP-101; CAP-84 amended)
+- Epic 75: Doctor warns once per drifted deck (spec-pyforge-doctor CAP-101 amended)
 
 ## Test Inventory
 
@@ -214,6 +215,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_source_spec_resolution.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ci_pause_drift.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_deck_currency.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_deps_forward_dependency.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` | unit | none observed |
@@ -462,6 +464,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 73.1 | Doctor's skill citations are checked at their lines | none observed |
 | 74.1 | Doctor judges whether herald outputs are current and names drift in fleet-pic... | none observed |
 | 74.2 | docs-currency covers the herald pages and the roadmap, and the Design-bridge ... | none observed |
+| 75.1 | Doctor warns once per drifted deck | none observed |
 
 ## Quality Gates
 

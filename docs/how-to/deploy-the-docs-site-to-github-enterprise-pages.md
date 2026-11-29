@@ -13,7 +13,7 @@ sources:
   - src/platform/config/flag-overlays.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # Deploy the docs site to GitHub Enterprise Pages
@@ -41,7 +41,7 @@ git merge upstream/main
 git push origin main
 ```
 
-Repeat the fetch, merge, and push whenever you want the internal site to pick up upstream doc changes. The enterprise repo runs the same `.github/workflows/pages.yml` as upstream, unchanged: nothing in it is specific to either host.
+Repeat the fetch, merge, and push whenever you want the internal site to pick up upstream doc changes. The enterprise repo runs the same `.github/workflows/pages.yml` as upstream, unchanged: nothing in it is specific to either host. Its `build` job checks out the full history (`fetch-depth: 0` with `filter: blob:none`), because the gallery's History pages list every committed version of each infographic poster from git and the build refuses a shallow clone. The runner fetches an older poster's blob from the enterprise repository when the build asks for it, so that host must serve partial clones.
 
 ## 2. Enable GitHub Enterprise Pages with GitHub Actions as the source
 

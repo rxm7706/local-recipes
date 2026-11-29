@@ -167,7 +167,7 @@
     "tests/meta/test_oracle_map.py::test_the_control_plane_modules_are_on_the_cutover_row": 0.01,
     "tests/meta/test_oracle_map.py::test_the_map_and_the_tree_are_read_not_empty": 0.85,
     "tests/meta/test_pages_workflow.py::test_a_dispatch_bypasses_only_the_pause_switches_of_the_deploy": 0.03,
-    "tests/meta/test_pages_workflow.py::test_pages_yml_build_checkout_is_shallow_and_keeps_the_deck_downloads": 0.02,
+    "tests/meta/test_pages_workflow.py::test_pages_yml_build_checkout_holds_full_history_and_keeps_the_deck_downloads": 0.02,
     "tests/meta/test_pages_workflow.py::test_pages_yml_build_job_has_no_extra_if_beyond_pause_fragment": 0.03,
     "tests/meta/test_pages_workflow.py::test_pages_yml_concurrency_and_timeouts": 0.03,
     "tests/meta/test_pages_workflow.py::test_pages_yml_deploy_if_conjoins_skip_conditions": 0.03,

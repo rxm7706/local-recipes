@@ -4,7 +4,7 @@ sources:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-46-6-heralds-manticore-studio-has-a-root-and-a-proven-native-path.md
   - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-18-1-the-first-station-video-renders-from-heralds-studio.md
   - presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # Herald's manticore studio
@@ -113,7 +113,7 @@ Both snapshots were `d6619ecbb6b081f9b4ad2e5cd06fe02df525730e547700e10ca377aa762
 
 ### The render (herald Story 18.1)
 
-The pipeline ran end to end on project `warden-never-false-green` (format `voiceover-explainer`), narrating the Warden deck's speaker notes, `presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md`. `ffmpeg` was supplied on that machine by hand.
+The pipeline ran end to end on project `warden-never-false-green` (format `voiceover-explainer`), narrating the Warden deck's speaker notes as they stood on that date, `presentations/pyforge-warden/src/marp/warden-deck-narration-2026-07-31.md`; the file has been edited since, so the figures below are the render's, not the current text's. `ffmpeg` was supplied on that machine by hand.
 
 | Stage | What happened |
 | --- | --- |

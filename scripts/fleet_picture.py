@@ -570,10 +570,11 @@ def pages_liveness_findings(
 def deck_currency_findings(
     repo: pathlib.Path = REPO, timeout: int = 150
 ) -> list[dict]:
-    """WARN Findings from ``pyforge.doctor``'s deck-currency source (Story
-    74.1, spec-pyforge-doctor CAP-101): whether herald's outputs still match
-    the tree, judged by Doctor's checkout copy of ``scripts/deck_currency.py``
-    (one ``deck-currency-drift`` WARN, or one ``deck-currency-unavailable``
+    """WARN Findings from ``pyforge.doctor``'s deck-currency source (Stories
+    74.1 and 75.1, spec-pyforge-doctor CAP-101): whether herald's outputs still
+    match the tree, judged by Doctor's checkout copy of
+    ``scripts/deck_currency.py`` (one ``deck-currency-drift`` WARN per drifted
+    deck, its message led by the deck, or one ``deck-currency-unavailable``
     WARN when the script cannot run). Same subprocess discipline as
     ``pages_liveness_findings``; the 150 s bound stays above the source's own
     120 s (``_CHECK_TIMEOUT``), so a hung script reaches ATTENTION as the

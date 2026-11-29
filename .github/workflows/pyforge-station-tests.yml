@@ -1205,7 +1205,12 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 2  # Story 117.11: the merge commit and its parents; a gate's three-dot diff needs no more
+          # Herald Story 69.2 (spec-pyforge-herald CAP-67): the built-site tests build the History pages, which read
+          # every commit of each gallery poster (git log --follow), and the build refuses a shallow clone; so every
+          # commit and tree, not Story 117.11's two commits. No blob up front: the checkout fetches the tested
+          # commit's, and `git show` fetches an older poster's from the promisor remote when a test asks for it.
+          fetch-depth: 0
+          filter: blob:none
       - uses: prefix-dev/setup-pixi@v0.11.3
         with:
           pixi-version: v0.85.0

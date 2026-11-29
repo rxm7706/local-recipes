@@ -1,11 +1,12 @@
-"""Story 74.1 (spec-pyforge-doctor CAP-101 / FR-34): ``deck-currency`` relays herald's currency verdict.
+"""Stories 74.1 and 75.1 (spec-pyforge-doctor CAP-101 / FR-34): ``deck-currency`` relays herald's currency verdict.
 
 Every case runs a fixture script under ``tmp_path`` in place of Doctor's checkout copy of ``scripts/deck_currency.py``
-(the lookup is replaced on the module), so this half reads nothing outside the package. The I/O matrix of the story
-spec, row by row: a ``current`` report is the one OK row; a ``drifted`` report is one WARN naming the count and the
-first finding; exit 2, an unreadable report, an unknown verdict, a traceback, a timeout, a launch failure and an
-absent script are each one unevaluable WARN and no OK row; the judged tree's own ``scripts/deck_currency.py`` never
-runs; and ``python -m pyforge.doctor.sources deck-currency --json`` exits 0 on every one of them with no FAIL.
+(the lookup is replaced on the module), so this half reads nothing outside the package. The I/O matrices of the two
+story specs, row by row: a ``current`` report is the one OK row; a ``drifted`` report is one WARN per drifted deck,
+each led by the deck and naming its count and its first finding (Story 75.1); exit 2, an unreadable report, an unknown
+verdict, a traceback, a timeout, a launch failure and an absent script are each one unevaluable WARN and no OK row; the
+judged tree's own ``scripts/deck_currency.py`` never runs; and ``python -m pyforge.doctor.sources deck-currency
+--json`` exits 0 on every one of them with no FAIL.
 """
 
 from __future__ import annotations
@@ -27,10 +28,11 @@ _DRIFT = "deck-currency-drift"
 _UNAVAILABLE = "deck-currency-unavailable"
 
 
-def _finding(n: int) -> dict:
+def _finding(n: int, deck: str | None = None) -> dict:
+    deck = deck or f"pyforge-deck-{n}"
     return {
-        "deck": f"pyforge-deck-{n}",
-        "surface": f"presentations/pyforge-deck-{n}/index.html",
+        "deck": deck,
+        "surface": f"presentations/{deck}/index.html",
         "line": 10 + n,
         "rule": "cited-verb",
         "detail": f"`steward old-verb-{n}` is in neither the recorded verbs nor contract.md",
@@ -55,8 +57,10 @@ def _printing(payload: object, exit_code: int = 0) -> str:
     return f"import json, sys\nprint(json.dumps({payload!r}))\nsys.exit({exit_code})\n"
 
 
+_ONE_DECK = "pyforge-steward"
 _CURRENT = _printing(_report("current", []))
-_DRIFTED = _printing(_report("drifted", [_finding(1), _finding(2), _finding(3)]))
+_DRIFTED = _printing(_report("drifted", [_finding(n, _ONE_DECK) for n in (1, 2, 3)]))
+_DRIFTED_THREE_DECKS = _printing(_report("drifted", [_finding(1), _finding(2), _finding(3)]))
 _CANNOT_RUN = (
     "import sys\nprint('deck_currency: cannot run: --root /x holds no tracked presentations/ tree', file=sys.stderr)\n"
     "sys.exit(2)\n"
@@ -131,40 +135,79 @@ def test_the_volatile_counts_never_reach_a_finding(tmp_path: Path, monkeypatch: 
 # --- AC2: drift -------------------------------------------------------------------------------------------------
 
 
-def test_a_drifted_report_is_one_warn_naming_the_count_and_the_first_finding(
+def test_one_drifted_deck_is_one_warn_led_by_the_deck_naming_its_count_and_first_finding(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     finding = _only(_gather(tmp_path, monkeypatch, _DRIFTED))
     assert finding.check == _DRIFT
     assert finding.status is DoctorStatus.WARN
-    assert finding.message.startswith("3 deck currency findings, first ")
-    first = _finding(1)
-    assert f"{first['deck']} {first['surface']}:{first['line']}" in finding.message
+    first = _finding(1, _ONE_DECK)
+    assert finding.message.startswith(f"{_ONE_DECK}: 3 currency findings, first {first['surface']}:{first['line']} ")
     assert finding.evidence["script"] == str(tmp_path / "checkout" / "scripts" / "deck_currency.py")
+    assert finding.evidence["root"] == str((tmp_path / "judged").resolve())
+    assert finding.evidence["deck"] == _ONE_DECK
     assert finding.evidence["finding_count"] == 3
-    assert finding.evidence["findings"] == [_finding(1), _finding(2), _finding(3)]
+    assert finding.evidence["findings"] == [_finding(n, _ONE_DECK) for n in (1, 2, 3)]
     assert not is_gather_failure(finding)
 
 
-def test_the_drift_line_keeps_the_count_and_first_finding_inside_fleet_pictures_cut(
+def test_three_drifted_decks_are_three_warns_in_the_reports_order(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    findings = _gather(tmp_path, monkeypatch, _DRIFTED_THREE_DECKS)
+    assert [f.check for f in findings] == [_DRIFT, _DRIFT, _DRIFT]
+    assert all(f.status is DoctorStatus.WARN and not is_gather_failure(f) for f in findings)
+    assert [f.evidence["deck"] for f in findings] == ["pyforge-deck-1", "pyforge-deck-2", "pyforge-deck-3"]
+    for n, finding in zip((1, 2, 3), findings, strict=True):
+        own = _finding(n)
+        assert finding.message.startswith(f"{own['deck']}: 1 currency finding, first {own['surface']}:{own['line']} ")
+        assert finding.evidence["finding_count"] == 1
+        assert finding.evidence["findings"] == [own]
+
+
+def test_findings_that_interleave_two_decks_are_grouped_by_deck(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    a1, b1, a2 = _finding(1, "pyforge-deck-a"), _finding(2, "pyforge-deck-b"), _finding(3, "pyforge-deck-a")
+    findings = _gather(tmp_path, monkeypatch, _printing(_report("drifted", [a1, b1, a2])))
+    assert [(f.evidence["deck"], f.evidence["findings"]) for f in findings] == [
+        ("pyforge-deck-a", [a1, a2]),
+        ("pyforge-deck-b", [b1]),
+    ]
+    assert findings[0].message.startswith("pyforge-deck-a: 2 currency findings, first ")
+
+
+def test_a_finding_with_no_deck_is_grouped_under_the_placeholder(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # The script names a deck on every finding; the source does not depend on it.
+    loose = {k: v for k, v in _finding(1).items() if k != "deck"}
+    findings = _gather(tmp_path, monkeypatch, _printing(_report("drifted", [loose, _finding(2)])))
+    assert [f.evidence["deck"] for f in findings] == ["?", "pyforge-deck-2"]
+    assert findings[0].message.startswith(f"?: 1 currency finding, first {loose['surface']}:{loose['line']} ")
+    assert findings[0].evidence["findings"] == [loose]
+
+
+def test_the_drift_line_keeps_the_deck_count_and_first_finding_inside_fleet_pictures_cut(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:
     finding = _only(_gather(tmp_path, monkeypatch, _DRIFTED))
-    first = _finding(1)
-    assert f"{first['deck']} {first['surface']}:{first['line']}" in finding.message[:110]
+    first = _finding(1, _ONE_DECK)
+    assert finding.message[:110].startswith(f"{_ONE_DECK}: 3 currency findings, first ")
+    assert f"{first['surface']}:{first['line']}" in finding.message[:110]
 
 
 def test_the_drift_evidence_keeps_the_first_twenty_findings(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
-    many = [_finding(n) for n in range(25)]
+    many = [_finding(n, _ONE_DECK) for n in range(25)]
     finding = _only(_gather(tmp_path, monkeypatch, _printing(_report("drifted", many))))
-    assert finding.message.startswith("25 deck currency findings")
+    assert finding.message.startswith(f"{_ONE_DECK}: 25 currency findings")
     assert finding.evidence["finding_count"] == 25
     assert finding.evidence["findings"] == many[:20]
 
 
 def test_one_finding_reads_singular(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     finding = _only(_gather(tmp_path, monkeypatch, _printing(_report("drifted", [_finding(7)]))))
-    assert finding.message.startswith("1 deck currency finding, first pyforge-deck-7 ")
+    assert finding.message.startswith("pyforge-deck-7: 1 currency finding, first presentations/pyforge-deck-7/")
 
 
 def test_the_verdict_is_read_from_the_report_not_the_exit_code(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -209,6 +252,11 @@ def test_an_unknown_verdict_is_unavailable_naming_it(tmp_path: Path, monkeypatch
 
 def test_a_drifted_report_with_no_findings_is_unavailable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     body = _printing(_report("drifted", []))
+    _assert_unavailable(_only(_gather(tmp_path, monkeypatch, body)), "no readable findings list")
+
+
+def test_a_finding_that_is_not_an_object_is_unavailable(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    body = _printing(_report("drifted", [_finding(1), "not a finding"]))
     _assert_unavailable(_only(_gather(tmp_path, monkeypatch, body)), "no readable findings list")
 
 
@@ -324,6 +372,7 @@ def test_the_marker_appears_when_the_lookup_resolves_from_the_target(
 _EVERY_FIXTURE = {
     "current": _CURRENT,
     "drifted": _DRIFTED,
+    "drifted-three-decks": _DRIFTED_THREE_DECKS,
     "exit-2": _CANNOT_RUN,
     "not-json": _NOT_JSON,
     "unknown-verdict": _UNKNOWN_VERDICT,
@@ -339,9 +388,20 @@ def test_the_dispatcher_exits_0_with_no_fail(
     monkeypatch.chdir(_judged(tmp_path))
     assert dispatch.main(["deck-currency", "--json"]) == 0
     rows = json.loads(capsys.readouterr().out)
-    assert isinstance(rows, list) and len(rows) == 1
-    assert rows[0]["source"] == "deck-currency"
-    assert rows[0]["status"] in {"ok", "warn"}
+    assert isinstance(rows, list) and len(rows) == (3 if case == "drifted-three-decks" else 1)
+    assert all(row["source"] == "deck-currency" for row in rows)
+    assert all(row["status"] in {"ok", "warn"} for row in rows)
+
+
+def test_the_dispatcher_prints_one_warn_per_drifted_deck(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _use(monkeypatch, _checkout(tmp_path, _DRIFTED_THREE_DECKS))
+    monkeypatch.chdir(_judged(tmp_path))
+    assert dispatch.main(["deck-currency", "--json"]) == 0
+    rows = json.loads(capsys.readouterr().out)
+    assert [(row["check"], row["status"]) for row in rows] == [(_DRIFT, "warn")] * 3
+    assert [row["evidence"]["deck"] for row in rows] == ["pyforge-deck-1", "pyforge-deck-2", "pyforge-deck-3"]
 
 
 def test_the_dispatcher_exits_0_on_a_timeout(

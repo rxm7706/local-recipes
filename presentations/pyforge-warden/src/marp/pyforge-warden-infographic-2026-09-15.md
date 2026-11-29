@@ -24,7 +24,7 @@ style: |
 
 <!-- _class: lead -->
 
-PYFORGE GUILD · THE GUARDIAN · `spec-pyforge-warden` · Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-28</span>
+PYFORGE GUILD · THE GUARDIAN · `spec-pyforge-warden` · Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-29</span>
 
 # Warden
 
@@ -68,7 +68,7 @@ Discovery, routing and extraction **produce** the inventory; axis producers **an
 
 ## 05 · The contract at a glance — every capability shipped
 
-Every capability carries a success criterion written to fail when the capability is absent. The Spec reads <span data-fact="spec_status">ready</span> with <span data-fact="caps_shipped">29</span> capabilities shipped; the Dream reads <span data-fact="dream_status">specified</span>; the ledger reads <span data-fact="stories_done_total">97/97</span> stories across <span data-fact="epics_done_total">34/34</span> epics. The kernel contract first, then the capabilities that carry it into the estate.
+Every capability carries a success criterion written to fail when the capability is absent. The Spec reads <span data-fact="spec_status">ready</span> with <span data-fact="caps_shipped">29</span> capabilities shipped; the Dream reads <span data-fact="dream_status">specified</span>; the ledger reads <span data-fact="stories_done_total">98/98</span> stories across <span data-fact="epics_done_total">35/35</span> epics. The kernel contract first, then the capabilities that carry it into the estate.
 
 | Holds | What it means |
 | --- | --- |
@@ -291,4 +291,4 @@ If it can't prove your dependencies are safe, it fails — until you pin them, f
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

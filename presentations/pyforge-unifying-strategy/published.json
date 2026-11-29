@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "ecd614956c82788568f2eb1cf9a776db07bebb8d40d2ab246921027a425f92eb",
+      "source": "presentations/pyforge-unifying-strategy/project/PyForge Unifying Strategy Infographic standalone.html",
+      "url": "https://claude.ai/artifact/CKSTVjeqZVu49g8EYriMKz",
+      "version": "1795945148-9ef8"
+    }
+  ]
+}

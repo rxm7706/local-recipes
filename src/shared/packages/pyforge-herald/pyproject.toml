@@ -131,7 +131,7 @@ disable_error_code = ["assignment"]
 
 [[tool.mypy.overrides]]
 module = "pyforge.herald.cli"
-disable_error_code = ["arg-type", "assignment", "list-item", "override"]
+disable_error_code = ["assignment", "list-item", "override"]
 
 [[tool.mypy.overrides]]
 module = "pyforge.herald.db"

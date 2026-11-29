@@ -27,7 +27,7 @@ SCRIBE · The Chronicler · `spec-pyforge-scribe`
 
 # Capture the decision. Keep the graph. Answer from memory.
 
-The inward voice: `scribe capture` files a decision the moment it is made into memory the whole team commits, `scribe graph compile` rebuilds the record nightly into a knowledge graph, and `scribe recall` answers from it — one cited answer, or an explicit "no grounded answer found". As of <span data-fact="tree_commit_date">2026-11-28</span>.
+The inward voice: `scribe capture` files a decision the moment it is made into memory the whole team commits, `scribe graph compile` rebuilds the record nightly into a knowledge graph, and `scribe recall` answers from it — one cited answer, or an explicit "no grounded answer found". As of <span data-fact="tree_commit_date">2026-11-29</span>.
 
 ---
 
@@ -110,4 +110,4 @@ The doctrine: append-only is the single source of truth; supersede, never delete
 
 ## Ledger
 
-<span data-fact="tree_commit_date">2026-11-28</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">582/600</span> · <span data-fact="fleet_stories_done_total">2017/2047</span>
+<span data-fact="tree_commit_date">2026-11-29</span> · <span data-fact="cfe_skill_version">8.106.6</span> · <span data-fact="bmad_core_version">6.12.2</span> · <span data-fact="fleet_epics_done_total">586/604</span> · <span data-fact="fleet_stories_done_total">2022/2052</span>

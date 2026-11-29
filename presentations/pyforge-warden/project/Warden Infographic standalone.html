@@ -146,7 +146,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
   <header style="border-bottom:3px solid var(--color-text); padding-bottom:28px;">
     <div style="display:flex; justify-content:space-between; align-items:baseline; font-size:12px; letter-spacing:0.09em; text-transform:uppercase; font-weight:700; margin-bottom:22px;">
       <span style="color:var(--color-accent-700);">PYFORGE GUILD · THE GUARDIAN · WARDEN CHAIN · SPEC-PYFORGE-WARDEN</span>
-      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-28</span></span>
+      <span style="color:color-mix(in srgb, var(--color-text) 55%, transparent);">Dream <span data-fact="dream_status">specified</span> · Spec <span data-fact="spec_status">ready</span> · as of <span data-fact="tree_commit_date">2026-11-29</span></span>
     </div>
     <h1 class="xp" style="font-weight:900; font-size:86px; line-height:0.94; letter-spacing:-0.02em; margin:0;">Warden</h1>
     <div class="code" style="font-size:15px; font-weight:700; margin-top:10px; color:color-mix(in srgb, var(--color-text) 62%, transparent);">pyforge-warden · module pyforge.warden · console script <span data-fact="console_entry">warden</span> · spec-pyforge-warden <span data-fact="spec_capabilities">CAP-1..29</span></div>
@@ -165,11 +165,11 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
   <div style="display:grid; grid-template-columns:repeat(5,1fr); border-bottom:2px solid var(--color-divider);">
     <div style="padding:20px 20px 20px 0; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Stories shipped</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">97/97</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="stories_done_total">98/98</span> done</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Epics closed</div>
-      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="epics_done_total">34/34</span> done</div>
+      <div style="font-size:19px; font-weight:700; margin-top:6px;"><span data-fact="epics_done_total">35/35</span> done</div>
     </div>
     <div style="padding:20px; border-right:2px solid var(--color-divider);">
       <div style="font-size:11px; letter-spacing:0.08em; text-transform:uppercase; font-weight:700; color:color-mix(in srgb, var(--color-text) 55%, transparent);">Capabilities</div>
@@ -248,7 +248,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
         <div style="font-size:23px; font-weight:800; letter-spacing:-0.01em; line-height:1.05;">Application Python</div>
         <div style="font-size:12.5px; margin-top:6px; color:color-mix(in srgb, var(--color-text) 60%, transparent);">open upload · any license, including commercial · the world of apps, services, CLIs and libraries</div>
         <div style="font-size:14px; font-weight:700; margin-top:12px; color:var(--color-accent-700);">Read the pyproject, let deptry read it natively, then unify</div>
-        <p style="font-size:14.5px; line-height:1.5; margin:12px 0 0; color:color-mix(in srgb, var(--color-text) 78%, transparent);">Manifest — <span class="code">pyproject.toml</span>: Warden reads its <span class="code">[project]</span> dependencies through stdlib <span class="code">tomllib</span> and <span class="code">packaging.requirements</span> only, and deptry reads the file <b>natively</b>. <span class="code">requirements.txt</span> and the PyPI lockfiles (<span class="code">poetry.lock</span> · <span class="code">pdm.lock</span> · <span class="code">uv.lock</span> · <span class="code">Pipfile.lock</span> · <span class="code">pylock.toml</span>) are <b>not discovered</b>: a tree holding only them has no manifest to scan, and beside Python source the scan refuses with exit 2 (<span class="code">unparsable-manifest</span>), never a clean.</p>
+        <p style="font-size:14.5px; line-height:1.5; margin:12px 0 0; color:color-mix(in srgb, var(--color-text) 78%, transparent);">Manifest — <span class="code">pyproject.toml</span>: Warden reads its <span class="code">[project]</span> dependencies through stdlib <span class="code">tomllib</span> and <span class="code">packaging.requirements</span> only, and deptry reads the file <b>natively</b>. <span class="code">requirements.txt</span> and the PyPI lockfiles (<span class="code">poetry.lock</span> · <span class="code">pdm.lock</span> · <span class="code">uv.lock</span> · <span class="code">Pipfile.lock</span> · <span class="code">pylock.toml</span>) go to <b>osv-scanner's own parsers</b>, behind the flag <span class="code">pyforge.warden.pypi_manifests</span> (on in every environment): a lockfile's versions are exact, a <span class="code">requirements.txt</span> version counts only where a line pins it exactly, and a line the parser drops stays visible, withheld.</p>
       </div>
       <div style="border:2px solid var(--color-accent); padding:28px; display:flex; flex-direction:column;">
         <div style="display:flex; align-items:center; gap:12px; margin-bottom:14px;">
@@ -483,7 +483,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
       <span class="num">05</span>
       <h2>The contract at a glance — every capability shipped</h2>
     </div>
-    <p class="lede">Every capability carries a success criterion written to fail when the capability is absent. The Spec reads <span data-fact="spec_status">ready</span> with <span data-fact="caps_shipped">29</span> capabilities shipped; the Dream reads <span data-fact="dream_status">specified</span>; the ledger reads <span data-fact="stories_done_total">97/97</span> stories across <span data-fact="epics_done_total">34/34</span> epics. The kernel contract first, then the capabilities that carry it into the estate.</p>
+    <p class="lede">Every capability carries a success criterion written to fail when the capability is absent. The Spec reads <span data-fact="spec_status">ready</span> with <span data-fact="caps_shipped">29</span> capabilities shipped; the Dream reads <span data-fact="dream_status">specified</span>; the ledger reads <span data-fact="stories_done_total">98/98</span> stories across <span data-fact="epics_done_total">35/35</span> epics. The kernel contract first, then the capabilities that carry it into the estate.</p>
     <div style="display:grid; grid-template-columns:repeat(3,1fr); gap:0; border-top:2px solid var(--color-divider); border-left:2px solid var(--color-divider);">
       <div style="border-right:2px solid var(--color-divider); border-bottom:2px solid var(--color-divider); padding:14px 16px;">
         <div style="display:flex; gap:6px; align-items:center;"><span style="font-size:11px; font-weight:800; color:var(--color-accent-700);">CAP-1</span><span class="chip">one command</span></div>
@@ -614,7 +614,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
     <p class="lede">The station is the post, not the person: each is a lifecycle stage plus its independent verdict, under the doctrine's sharpest line — <b>the hand that builds is never the gate that judges.</b> Warden holds the one PR-gate verdict for the whole estate; every other station reads it and none re-derives it. Chips show each station's tracked sprint ledger, stories done over stories total.</p>
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:14px; margin-top:18px;">
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">196/196</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">01 · The Proclaimer</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="herald_stories_done_total">199/199</span></span></div>
         <h3>Herald</h3>
         <div class="role">Visual Media Engine &amp; System Messenger</div>
         <div class="motto">"Capture the dream. Illustrate the telemetry. Proclaim the release."</div>
@@ -638,7 +638,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
         <div class="verbs code">pyforge atlas run --pipelines &lt;name&gt; · package · ipython</div>
       </div>
       <div class="station me">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">97/97</span> · <span data-fact="warden_epics_done_total">34/34</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">04 · The Guardian</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="warden_stories_done_total">98/98</span> · <span data-fact="warden_epics_done_total">35/35</span></span></div>
         <h3>Warden</h3>
         <div class="role">Multi-Axis Dependency Compliance Gate</div>
         <div class="motto">"Halt the threat. Clear the axes. Protect the perimeter."</div>
@@ -656,7 +656,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
         <div class="verbs code">mason recipe build · package ship · environment lock · self-check</div>
       </div>
       <div class="station">
-        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">211/211</span></span></div>
+        <div style="display:flex; justify-content:space-between; align-items:baseline;"><span class="kicker">06 · The Physician</span><span class="tag tag-outline" style="font-size:11px; padding:3px 8px;"><span data-fact="doctor_stories_done_total">212/212</span></span></div>
         <h3>Doctor</h3>
         <div class="role">Ecosystem Health &amp; Diagnostics Officer</div>
         <div class="motto">"Check the vitals. Diagnose the fault. Keep the ecosystem alive."</div>
@@ -680,7 +680,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
         <div class="verbs code">steward provision · keys rotate · estate plan · ci status · deploy · cutover plan</div>
       </div>
     </div>
-    <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>Fleet, from the tracked ledgers:</b> <span data-fact="fleet_stories_done_total">2017/2047</span> stories and <span data-fact="fleet_epics_done_total">582/600</span> epics done across the guild-roster stations — read with the real sprint-status parser, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">epics: herald <span data-fact="herald_epics_done_total">67/67</span> · marshal <span data-fact="marshal_epics_done_total">128/131</span> · atlas <span data-fact="atlas_epics_done_total">50/54</span> · warden <span data-fact="warden_epics_done_total">34/34</span> · mason <span data-fact="mason_epics_done_total">46/49</span> · doctor <span data-fact="doctor_epics_done_total">73/73</span> · scribe <span data-fact="scribe_epics_done_total">39/40</span> · steward <span data-fact="steward_epics_done_total">145/152</span></span></div>
+    <div class="box" style="margin-top:18px; display:flex; justify-content:space-between; gap:24px; align-items:baseline;"><span><b>Fleet, from the tracked ledgers:</b> <span data-fact="fleet_stories_done_total">2022/2052</span> stories and <span data-fact="fleet_epics_done_total">586/604</span> epics done across the guild-roster stations — read with the real sprint-status parser, never a regex, never a prior poster.</span><span class="muted" style="white-space:nowrap;">epics: herald <span data-fact="herald_epics_done_total">69/69</span> · marshal <span data-fact="marshal_epics_done_total">128/131</span> · atlas <span data-fact="atlas_epics_done_total">50/54</span> · warden <span data-fact="warden_epics_done_total">35/35</span> · mason <span data-fact="mason_epics_done_total">46/49</span> · doctor <span data-fact="doctor_epics_done_total">74/74</span> · scribe <span data-fact="scribe_epics_done_total">39/40</span> · steward <span data-fact="steward_epics_done_total">145/152</span></span></div>
   </section>
 
   <!-- 07 · THE ENGINES ON THE FLOOR -->
@@ -807,12 +807,12 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
         <div style="padding:20px; display:flex; flex-direction:column; flex:1;">
           <div style="border:2px solid var(--color-divider); padding:12px 14px;">
             <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:var(--color-accent);">DETECT</div>
-            <div style="font-size:13px; line-height:1.4; margin-top:5px;"><span class="code">pyproject.toml</span> — its <span class="code">[project]</span> dependencies; <span class="code">requirements.txt</span> and the PyPI lockfiles are not discovered</div>
+            <div style="font-size:13px; line-height:1.4; margin-top:5px;"><span class="code">pyproject.toml</span> — its <span class="code">[project]</span> dependencies; <span class="code">requirements.txt</span> and the PyPI lockfiles, behind the flag <span class="code">pypi_manifests</span></div>
           </div>
           <div style="text-align:center; font-size:18px; color:var(--color-accent); font-weight:800; line-height:1.9;">↓</div>
           <div style="border:2px solid var(--color-divider); padding:12px 14px;">
             <div style="font-size:11px; font-weight:700; letter-spacing:0.06em; color:var(--color-accent);">DELEGATE</div>
-            <div style="font-size:13px; line-height:1.4; margin-top:5px;"><b>deptry</b> reads the source tree and <span class="code">pyproject.toml</span> natively · <b>osv-scanner</b> reads the pinned requirements Warden synthesizes from it · <span class="code">[tool.deptry]</span> ignores honored</div>
+            <div style="font-size:13px; line-height:1.4; margin-top:5px;"><b>deptry</b> reads the source tree and <span class="code">pyproject.toml</span> natively · <b>osv-scanner</b> reads the pinned requirements Warden synthesizes from it, and parses <span class="code">requirements.txt</span> and each PyPI lockfile with its own parser · <span class="code">[tool.deptry]</span> ignores honored</div>
           </div>
           <div style="text-align:center; font-size:18px; color:var(--color-accent); font-weight:800; line-height:1.9;">↓</div>
           <div style="border:2px solid var(--color-divider); padding:12px 14px;">
@@ -1843,7 +1843,7 @@ table.tbl tr.dim td { color:color-mix(in srgb, var(--color-text) 62%, transparen
     <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px;">
       <div class="roadband">
         <span class="lbl" style="background:var(--color-accent); color:var(--color-bg);">NOW</span>
-        <span class="ttl">shipped and verified — <span data-fact="spec_capabilities">CAP-1..29</span>, <span data-fact="stories_done_total">97/97</span> stories</span>
+        <span class="ttl">shipped and verified — <span data-fact="spec_capabilities">CAP-1..29</span>, <span data-fact="stories_done_total">98/98</span> stories</span>
         <span class="ln"></span>
       </div>
       <div class="road done">

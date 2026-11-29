@@ -1,0 +1,11 @@
+{
+  "artifacts": [
+    {
+      "name": "poster",
+      "sha256": "75603baa6e9a47633eb690191417168a6ffcc22ff8594337e0dccf69d11c8082",
+      "source": "presentations/pyforge-warden/project/Warden Infographic standalone.html",
+      "url": "https://claude.ai/artifact/EHqpqW2X7bGVZ9oTksYHyN",
+      "version": "1795945178-0db6"
+    }
+  ]
+}

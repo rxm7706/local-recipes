@@ -5,7 +5,7 @@ sources:
   - scripts/flag_gate_check.py
   - docs/governance/flag-rule-baseline.json
   - src/shared/packages/pyforge-core/tests/unit/test_flags.py
-verified: 2026-11-28
+verified: 2026-11-29
 ---
 
 # The story-spec flag block

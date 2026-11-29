@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: warden
-# stories: 165
+# stories: 168
 development_status:
   1-1-frozen-contract-verdict-lattice-projection-safety: done
   1-2-interfaces-null-engine-regression-harness-socket-deny: done
@@ -90,6 +90,7 @@ development_status:
   35-1-the-fleet-clone-and-solver-run-inside-a-stated-trust-boundary: done
   35-2-a-vanished-or-renamed-repository-goes-inactive-in-the-fleet-inventory: done
   35-3-warden-s-epics-skill-test-and-skill-description-say-what-is-true: done
+  36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles: done
   4-1-cyclonedx-sbom-emission: done
   5-1-actionable-diagnostics-safe-by-default-posture: done
   5-2-fleet-scale-validation-corpus-oracle-maturation: done
@@ -167,6 +168,8 @@ development_status:
   epic-34-retrospective: optional
   epic-35: done
   epic-35-retrospective: optional
+  epic-36: done
+  epic-36-retrospective: optional
   epic-4: done
   epic-4-retrospective: done
   epic-5: done

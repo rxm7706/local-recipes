@@ -73,6 +73,7 @@ from . import (
     deck_qa,
     deck_store,
     errors,
+    history,
     notices,
     pptx_native,
     pptx_pipeline,
@@ -361,6 +362,37 @@ def _build_parser() -> _HeraldArgumentParser:
         action="store_true",
         help="print the check's one JSON report",
     )
+    _history_help = disabled_help(
+        "list every version git holds of a deck's outputs, or write them as they were at one commit (CAP-67)",
+        history.DECK_HISTORY_FLAG,
+    )
+    history_parser = deck_subparsers.add_parser("history", help=_history_help, description=_history_help)
+    history_parser.add_argument("slug", help="deck slug, e.g. pyforge-genesis")
+    history_parser.add_argument(
+        "--kind",
+        choices=history.KIND_CHOICES,
+        default=history.ALL,
+        help="the outputs to list or write (default: all)",
+    )
+    history_parser.add_argument(
+        "--at",
+        default=None,
+        metavar="COMMIT",
+        help="write the outputs as they were at this commit (with --out)",
+    )
+    history_parser.add_argument(
+        "--out",
+        type=Path,
+        default=None,
+        help="directory --at writes into, keeping file names; never inside presentations/",
+    )
+    history_parser.add_argument(
+        "--repo-root",
+        type=Path,
+        default=None,
+        help="repo root containing presentations/<slug>/ (default: cwd)",
+    )
+    history_parser.add_argument("--json", "-j", action="store_true", help="machine-readable JSON output")
     pptx_spec = deck_subparsers.add_parser(
         "pptx-spec",
         help=("parse a .pptx/.potx template into spec.json -- layouts + placeholders (Story 15.1, CAP-41)"),
@@ -763,6 +795,8 @@ def _route(args: argparse.Namespace) -> int:
         return _run_deck_qa(args)
     if args.command == "deck" and args.deck_command == "currency":
         return _run_deck_currency(args)
+    if args.command == "deck" and args.deck_command == "history":
+        return _run_deck_history(args)
     if args.command == "deck" and args.deck_command == "hand-merge":
         return _run_deck_hand_merge(args)
     if args.command == "deck" and args.deck_command == "record-publish":
@@ -1011,6 +1045,45 @@ def _run_deck_currency(args: argparse.Namespace) -> int:
 
     code = dispatch(operation, json_output=args.json)
     return code if code != 0 else outcome.get("code", 0)
+
+
+def _run_deck_history(args: argparse.Namespace) -> int:
+    """``herald deck history <slug> [--kind KIND] [--json]`` and ``herald deck history <slug>
+    --at COMMIT --out DIR [--kind KIND]`` (CAP-67): list every commit that changed each of the
+    deck's outputs, renames followed, or write the outputs as they were at one commit, byte for
+    byte, into a directory outside ``presentations/``. Git is read through ``pyforge.core.process``.
+    With ``pyforge.herald.deck_history`` off it refuses with exit 2."""
+    try:
+        require(history.DECK_HISTORY_FLAG)
+    except FlagOff as exc:
+        print(f"{TOOL_NAME}: {exc}", file=sys.stderr)
+        return 2
+    repo_root = args.repo_root if args.repo_root is not None else Path.cwd()
+
+    def operation() -> None:
+        if (args.at is None) != (args.out is None):
+            raise errors.DeckUsageError("--at and --out go together: --at COMMIT --out DIR")
+        if args.at is not None:
+            commit, written = history.write_at(repo_root, args.slug, args.at, args.out, kind=args.kind)
+            if args.json:
+                payload = {"slug": args.slug, "kind": args.kind, "commit": commit, "written": written}
+                print(json.dumps(payload, default=lambda row: row.to_dict(), indent=2))
+                return
+            for row in written:
+                print(f"{args.slug}: wrote {row.file} ({row.path} at {commit[:10]}, {row.bytes} bytes)")
+            return
+        listing = history.deck_history(repo_root, args.slug, kind=args.kind)
+        if args.json:
+            print(json.dumps(listing.to_dict(), indent=2))
+            return
+        if not listing.outputs:
+            print(f"{args.slug}: no {args.kind} output in git")
+            return
+        for output in listing.outputs:
+            for version in output.versions:
+                print(f"{output.kind}  {version.sha}  {version.date}  {version.path}  {version.subject}")
+
+    return dispatch(operation, json_output=args.json)
 
 
 def _run_deck_pptx_spec(args: argparse.Namespace) -> int:

@@ -422,16 +422,19 @@ def astro_build(
     root: Path | None = None,
     status: bool = False,
     tile: bool = False,
+    history: bool = False,
     inputs: Path | None = None,
     extra_env: dict[str, str] | None = None,
 ) -> subprocess.CompletedProcess[str]:
     """``astro build`` into ``out`` for the public site URL (``SITE_URL``, recorded in ``out`` as ``pages-build``
     records it, so ``pages_check`` reads the same base path), over ``root`` when given, with
-    ``pyforge.herald.status_pages`` (``status``) and ``pyforge.herald.ci_surfaces_tile`` (``tile``) as the Guild step
-    would export them, and the build inputs from ``inputs`` when given."""
+    ``pyforge.herald.status_pages`` (``status``), ``pyforge.herald.ci_surfaces_tile`` (``tile``) and
+    ``pyforge.herald.deck_history`` (``history``, Story 69.2) as the Guild step would export them, and the build inputs
+    from ``inputs`` when given."""
     require_astro()
     env = {k: v for k, v in node_env().items() if k not in BUILT_FROM_ENV}
     env.update({"PYFORGE_STATUS_PAGES": "1" if status else "0", "PYFORGE_CI_SURFACES_TILE": "1" if tile else "0"})
+    env["PYFORGE_DECK_HISTORY"] = "1" if history else "0"
     env["SITE_URL"] = SITE_URL
     env[REUSE_RENDERED_ENV] = "1"
     env.update(extra_env or {})
