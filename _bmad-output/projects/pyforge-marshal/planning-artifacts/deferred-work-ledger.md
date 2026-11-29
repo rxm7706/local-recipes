@@ -7842,7 +7842,8 @@ resolution: 2026-11-29 — fixed: architecture-bmad-infra records the refusal to
   origin: spec-deferred 983a51df3e4f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-09-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+status: resolved
+resolution: 2026-11-29 — fixed: fleet scan progress goes to stderr, so the board payload stays JSON. (deferral burn-down, Story 134.2)
   verified: 2026-10-01 — STANDS — pyforge-doctor sources/board.py:1274 calls gen.scan_fleet({}, None); scripts/fleet_scan.py:1704, :1707, :1908, :1919, :2058 print '[fleet] WARN' lines to stdout. The one consumer, scripts/chain_currency_sweep_check.py:56-72, works around it by scanning for a line that is exactly '['. (2026-09-30 deferral burn-down triage)
 
 ### DW-marshal-75-1-4: Comments in doctor's board.py still say the loader imports `docs/dashboard/generate.py`, but the code loads `scripts/fleet_scan.py`.

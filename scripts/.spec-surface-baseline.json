@@ -611,7 +611,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/backlog_intake.py": "e358154551e49424ea40980b7de3167727cde589",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py": "ad99e8101bce8eb61053ea1760b4387f9f69a2ac",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py": "6819d12aae140e48b43fe452c5ac7de1817d58ee",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py": "b540653e86a2c7d236ae71c45d5ef0f6e1caee1a",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py": "a72c220aa4d5f364fb4a13b6f2242b58c1482130",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py": "57004fdc1438af26cd959094a2dc6c476d25fc10",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py": "3f4a65c19e210e5fa3eac34a494066c7a945be18",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
@@ -781,7 +781,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_bmad_method.py": "553cfa55f255b0a7157c4616888bb2cf76e6fa38",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board.py": "375f0d1bd713a9518c323f07e6f58ce894e156e7",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_completeness.py": "b89c3ebaa92bf6d5e951644d7b8174289a71003d",
-   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py": "5837e8f72b36b25be935f17d0174b75f21d17555",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py": "0ba2c5154e321687c7f18780ef3a47d1706789d4",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_check_layout.py": "ed9f4d5fe0c933e39d4dc3ba838d81b311378ad2",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_dashboard_drift.py": "5baec4453fcc1cabce94da352895dbead2896701",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py": "31bd39b3d3e19fdf5dc7f38a19316f1cf6b49109",
@@ -829,7 +829,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "7a452f9a88db4624b1328a28ba4c5a1924d7034e"
+  "memlog": "a9c0e2643c632640aba8acb6ca199e438dd64297"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
