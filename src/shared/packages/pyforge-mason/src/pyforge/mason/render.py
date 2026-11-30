@@ -75,9 +75,11 @@ def render_text(
     """Render a human-readable, explicitly NON-CONTRACT summary.
 
     One summary line (``<command>: <status>``), then one line per ``data``
-    key (sorted, for the same determinism reason ``render_json`` sorts),
-    then one line per error. Never schema-validated -- only
-    ``render_json``'s document is the contract.
+    key (sorted, for the same determinism reason ``render_json`` sorts; a
+    nested dict, list or tuple is indented one element per line under its
+    key; the raw ``stdout``/``stderr`` are left out once ``json_body`` parsed
+    to a dict, so the same payload prints once), then one line per error.
+    Never schema-validated -- only ``render_json``'s document is the contract.
     """
     lines = [f"{command}: {status}"]
     skip = {"stdout", "stderr"} if isinstance(data.get("json_body"), dict) else set()
@@ -86,7 +88,7 @@ def render_text(
             continue
         value = data[key]
         if isinstance(value, (dict, list, tuple)):
-            rendered = json.dumps(value, sort_keys=True, default=str)
+            rendered = json.dumps(value, sort_keys=True, indent=2, default=str)
             lines.append(f"  {key}:")
             lines.extend(f"    {part}" for part in rendered.splitlines())
         else:
@@ -124,5 +126,10 @@ def write(
     ``MasonError`` taxonomy yet (Story 1.3) to raise a typed error instead.
     """
     text = render_json(command, status, data, errors) if fmt == "json" else render_text(command, status, data, errors)
-    stream.write(text + "\n")
-    stream.flush()
+    try:
+        stream.write(text + "\n")
+        stream.flush()
+    except OSError:
+        # A consumer that closed the pipe early (`mason ... | head -1`) is not an
+        # internal error: drop the write, as cli.py's `_safe_stderr` does (DW-1-4-1).
+        return

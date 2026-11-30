@@ -164,6 +164,46 @@ def test_relative_start_directory_still_reaches_the_real_filesystem_root(tmp_pat
     assert result == ResolvedCfeRoot(root=tmp_path.resolve(), step=STEP_CWD_WALK)
 
 
+def test_flag_root_expands_a_leading_tilde(tmp_path, monkeypatch):
+    """DW-3-6-2: a `~`-prefixed flag root reaches every child process as a real path."""
+    monkeypatch.setenv("HOME", str(tmp_path))
+    result = resolve_cfe_root("~/my-cfe", {}, tmp_path)
+    assert result == ResolvedCfeRoot(root=tmp_path / "my-cfe", step=STEP_FLAG)
+
+
+def test_env_root_expands_a_leading_tilde(tmp_path, monkeypatch):
+    monkeypatch.setenv("HOME", str(tmp_path))
+    result = resolve_cfe_root(None, {_ENV_KEY: "~/my-cfe"}, tmp_path)
+    assert result == ResolvedCfeRoot(root=tmp_path / "my-cfe", step=STEP_ENVIRONMENT)
+
+
+@pytest.mark.parametrize(
+    ("explicit", "environ", "step"),
+    [
+        ("~nosuchuser9/cfe", {}, STEP_FLAG),
+        (None, {_ENV_KEY: "~nosuchuser9/cfe"}, STEP_ENVIRONMENT),
+    ],
+)
+def test_a_tilde_that_cannot_expand_is_returned_unexpanded_not_raised(tmp_path, explicit, environ, step):
+    """`Path.expanduser()` raises `RuntimeError` for a `~user` naming no user; the resolver
+    keeps its never-raises promise and hands the verbatim root to its caller."""
+    result = resolve_cfe_root(explicit, environ, tmp_path)
+    assert result == ResolvedCfeRoot(root=Path("~nosuchuser9/cfe"), step=step)
+
+
+def test_a_deleted_start_directory_is_not_found_not_an_oserror(tmp_path, monkeypatch):
+    """DW-3-6-3: with the process cwd removed, `Path(".").resolve()` raises `FileNotFoundError`;
+    the walk reports `STEP_NOT_FOUND` instead of letting it escape."""
+    gone = tmp_path / "gone"
+    gone.mkdir()
+    monkeypatch.chdir(gone)
+    gone.rmdir()
+
+    result = resolve_cfe_root(None, {}, Path("."))
+
+    assert result.step == STEP_NOT_FOUND
+
+
 def test_resolved_cfe_root_is_frozen():
     """`ResolvedCfeRoot` is `@dataclass(frozen=True)` -- immutable once
     constructed, matching every other shared shape in this codebase."""

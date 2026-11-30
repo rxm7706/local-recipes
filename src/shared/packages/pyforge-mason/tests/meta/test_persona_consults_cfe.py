@@ -362,27 +362,22 @@ def test_conda_forge_expert_not_replaced_or_skf_nested():
 
 
 _MASON_SOURCE = "src/shared/packages/pyforge-mason/src"
-# Story 11.1's own landing touched the persona and its story spec, not the mason package.
-# A later burn-down that edits mason source and platform tests is not that story.
-_STORY_11_1_PATHS = (
-    ".claude/skills/bmad-agent-mason",
-    "_bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-11-1-persona-consults-conda-forge-expert.md",
-)
 
 
-def _mason_commits_touching(*paths: str, story_paths: str | tuple[str, ...] = _MASON_SOURCE) -> list[str]:
+def _mason_commits_touching(*paths: str) -> list[str]:
     """Files under ``paths`` edited by a commit on this branch that ALSO edits
-    ``story_paths``. The Wave A / 11.1 invariants below are story-scoped ("a mason
-    story must not mint these"), so they are checked per commit, not as a
-    whole-branch diff: a fleet branch that also carries platform or context-file
-    work is not a mason story editing the platform (2026-09-04, PR #1043)."""
+    mason's own source tree -- i.e. by a mason story. The Wave A / 11.1
+    invariants below are story-scoped ("a mason story must not mint these"),
+    so they are checked per commit, not as a whole-branch diff: a fleet branch
+    that also carries platform or context-file work is not a mason story
+    editing the platform (2026-09-04, PR #1043)."""
 
     def _under(rel: str) -> bool:
         return any(rel == p or rel.startswith(f"{p}/") for p in paths)
 
     root = _repo_root()
     hits: list[str] = []
-    for sha in commits_since(root, pathspec=story_paths, no_merges=True):
+    for sha in commits_since(root, pathspec=_MASON_SOURCE, no_merges=True):
         files = [f for f in commit_files(root, sha) if _under(f)]
         hits.extend(f"{sha[:10]} {f}" for f in files)
     return hits
@@ -470,16 +465,27 @@ def test_agent_instruction_notes_name_pyforge_mason_as_an_skf_skill():
     assert not notes_name_mason_as_skf_skill(text.replace("`pyforge-mason`", "the station skill"))
 
 
+#: Commits that edit mason's source and the platform in one commit but are not mason stories, each with its
+#: reason (operator ruling 2026-11-29, PR #2460). Only this test skips them; never name a mason story here.
+_NOT_MASON_STORIES = {
+    "54de38fab4": "deferral burn-down 'clear the red preflight lanes': every station's lane repairs in one commit",
+    "ce17df0200": "deferral burn-down 'the last eleven quick fixes': steward platform tests beside mason fixes",
+}
+
+
 def test_does_not_mint_01_portal_mcp_or_persona():
     root = _repo_root()
     skills = root / ".claude" / "skills"
     for name in WORK_CLASS_01_PERSONAS:
         assert not (skills / name).exists()
-    named = _mason_commits_touching(
-        "src/shared/packages/django-mason",
-        "src/platform",
-        story_paths=_STORY_11_1_PATHS,
-    )
+    named = [
+        hit
+        for hit in _mason_commits_touching(
+            "src/shared/packages/django-mason",
+            "src/platform",
+        )
+        if hit.split(" ", 1)[0] not in _NOT_MASON_STORIES
+    ]
     assert not named, f"11.1 must not mint 01 portal/MCP/persona or edit platform: {named}"
 
 

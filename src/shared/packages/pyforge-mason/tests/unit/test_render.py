@@ -5,6 +5,10 @@ from __future__ import annotations
 
 import io
 import json
+from datetime import datetime
+from pathlib import Path
+
+import pytest
 
 from pyforge.mason import render
 
@@ -117,3 +121,74 @@ def test_errors_render_one_line_each_in_text():
     # One line per error -- not folded onto a shared line.
     assert sum(1 for line in lines if "x:y" in line) == 1
     assert sum(1 for line in lines if "a:b" in line) == 1
+
+
+def test_render_json_stringifies_a_path_and_a_datetime():
+    """DW-1-4-2: a `Path` or `datetime` in `data` renders as its `str()`, not a TypeError."""
+    data = {"where": Path("/opt/cfe"), "when": datetime(2026, 11, 29, 8, 30, 15)}
+    doc = json.loads(render.render_json("recipe build", "ok", data, []))
+    assert doc["data"] == {"where": "/opt/cfe", "when": "2026-11-29 08:30:15"}
+
+
+def test_render_text_indents_a_nested_tuple_of_dicts_one_element_per_line():
+    """DW-1-8-1: `self-check`'s `engines` tuple-of-dicts is not one raw `repr()` line."""
+    engines = ({"name": "pixi", "available": True}, {"name": "twine", "available": False})
+    lines = render.render_text("self-check", "ok", {"engines": engines, "mason_version": "1"}, []).splitlines()
+    assert "  engines:" in lines
+    assert not any("({" in line or "'name'" in line for line in lines)
+    # One element's fields per line, indented under the key.
+    assert '        "name": "pixi"' in lines
+    assert '        "available": false,' in lines
+    assert "  mason_version: 1" in lines
+
+
+def test_render_text_indents_a_nested_dict():
+    lines = render.render_text("x", "ok", {"report": {"b": [1, 2], "a": {"c": 3}}}, []).splitlines()
+    assert "  report:" in lines
+    assert '        "c": 3' in lines
+    assert len(lines) > 6
+
+
+def test_render_text_omits_raw_stdout_and_stderr_once_json_body_parsed():
+    """DW-2-8-1: the parsed `json_body` is printed once; its raw `stdout` copy is not repeated."""
+    data = {"returncode": 0, "stdout": '{"hits": 1}', "stderr": "noise", "json_body": {"hits": 1}}
+    text = render.render_text("recipe scan", "ok", data, [])
+    assert "json_body:" in text
+    assert "stdout" not in text
+    assert "stderr" not in text
+    assert "returncode: 0" in text
+
+
+def test_render_text_keeps_raw_stdout_when_json_body_did_not_parse():
+    data = {"stdout": "plain output", "stderr": "warn", "json_body": None}
+    text = render.render_text("recipe scan", "ok", data, [])
+    assert "stdout: plain output" in text
+    assert "stderr: warn" in text
+
+
+@pytest.mark.parametrize("failing", ["write", "flush"])
+@pytest.mark.parametrize("fmt", ["json", "text"])
+def test_write_drops_a_broken_pipe_instead_of_raising(failing, fmt):
+    """DW-1-4-1: `mason ... | head -1` closes the pipe; the write must not escape."""
+
+    class _ClosedPipe(io.StringIO):
+        def write(self, text):
+            if failing == "write":
+                raise BrokenPipeError(32, "Broken pipe")
+            return super().write(text)
+
+        def flush(self):
+            if failing == "flush":
+                raise BrokenPipeError(32, "Broken pipe")
+            super().flush()
+
+    render.write(fmt, _ClosedPipe(), "doctor", "ok", {"message": "hi"}, [])
+
+
+def test_write_does_not_swallow_a_non_oserror_stream_failure():
+    class _Broken(io.StringIO):
+        def write(self, text):
+            raise ValueError("I/O operation on closed file.")
+
+    with pytest.raises(ValueError, match="closed file"):
+        render.write("json", _Broken(), "doctor", "ok", {"message": "hi"}, [])

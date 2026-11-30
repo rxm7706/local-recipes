@@ -727,13 +727,19 @@ def _ship_target_result_from_cfe_result(
     `body` treats a `json_body` that parsed to something other than a
     `dict` (or didn't parse at all, `None`) identically -- neither shape
     has fields to read, so both fall back to the `result.returncode`
-    stand-in and a `None` reference/message, matching FR-4's "a parsed body
-    is present when one is present" (never invented when absent).
+    stand-in and a `None` reference, matching FR-4's "a parsed body is
+    present when one is present" (never invented when absent). The message
+    is then a truncated (240 characters) excerpt of the raw `stdout`, else
+    `stderr`, or `None` when both are empty -- raw output, never authored
+    text.
     """
     body = result.json_body if isinstance(result.json_body, dict) else None
-    # An unparseable body has no message to read. stdout is not a stand-in (the
-    # returncode is the success stand-in; message stays None).
     message = body.get("message", body.get("error")) if body else None
+    if message is None and body is None:
+        # An unparseable body has no message to read: keep a truncated excerpt of the
+        # raw output so a broken wrapped script is not silently discarded (DW-2-9-1).
+        excerpt = (getattr(result, "stdout", None) or "").strip() or (getattr(result, "stderr", None) or "").strip()
+        message = excerpt[:240] or None
 
     if not confirm:
         return ShipTargetResult(

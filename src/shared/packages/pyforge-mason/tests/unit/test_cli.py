@@ -272,8 +272,7 @@ def test_doctor_text_mode_reports_real_report_fields(monkeypatch, capsys):
     assert "self-check: ok" in out.out
     assert "mason_version: 1.2.3+test" in out.out
     assert "cfe_root_step: not-found" in out.out
-    assert "unavailable_verbs:" in out.out
-    assert '["recipe"]' in out.out
+    assert '  unavailable_verbs:\n    [\n      "recipe"\n    ]' in out.out
     assert not out.out.lstrip().startswith("{")
     with pytest.raises(json.JSONDecodeError):
         json.loads(out.out)
@@ -2588,6 +2587,27 @@ class TestResolveOptionalFloat:
         mirroring `_parse_finite_float`'s flag-side guard."""
         monkeypatch.setenv("MASON_CFE_TIMEOUT", raw)
         assert _resolve_optional_float(None, "MASON_CFE_TIMEOUT") is None
+
+    @pytest.mark.parametrize("raw", ["not-a-number", "nan", "inf", "0", "-1"])
+    def test_unusable_env_value_logs_a_warning_naming_the_variable(self, raw, monkeypatch, caplog):
+        """DW-2-7-1: an unusable environment value falls back to `None` as before, but no
+        longer silently -- one warning names the variable."""
+        monkeypatch.setenv("MASON_CFE_TIMEOUT", raw)
+        with caplog.at_level(logging.WARNING, logger="pyforge.mason.cli"):
+            assert _resolve_optional_float(None, "MASON_CFE_TIMEOUT") is None
+        warnings = [r for r in caplog.records if r.levelno == logging.WARNING]
+        assert len(warnings) == 1
+        assert "MASON_CFE_TIMEOUT" in warnings[0].getMessage()
+
+    @pytest.mark.parametrize("raw", [None, "   ", "12.5"])
+    def test_unset_blank_or_usable_env_value_logs_nothing(self, raw, monkeypatch, caplog):
+        if raw is None:
+            monkeypatch.delenv("MASON_CFE_TIMEOUT", raising=False)
+        else:
+            monkeypatch.setenv("MASON_CFE_TIMEOUT", raw)
+        with caplog.at_level(logging.WARNING, logger="pyforge.mason.cli"):
+            _resolve_optional_float(None, "MASON_CFE_TIMEOUT")
+        assert caplog.records == []
 
 
 # --- Story 1.10: `_configure_logging` -- verbosity -> root logger level, ---

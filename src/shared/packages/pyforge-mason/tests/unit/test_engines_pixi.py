@@ -349,6 +349,43 @@ def test_upload_invokes_pixi_upload_prefix_with_the_documented_argv():
     assert "timeout" in kwargs
 
 
+@pytest.mark.parametrize(
+    "conda_path,channel",
+    [
+        ("dist-conda/pkg-0.1.0-abc123_0.conda", "-evil"),
+        ("dist-conda/pkg-0.1.0-abc123_0.conda", "--channel"),
+        ("-dist-conda/pkg-0.1.0-abc123_0.conda", "myorg"),
+    ],
+)
+def test_upload_rejects_a_leading_dash_before_any_subprocess_spawns(conda_path, channel):
+    """DW-3-5-1: pixi's clap parser reads a leading-dash value as a flag
+    (`error: unexpected argument '-e' found`); `upload` refuses it first."""
+    with (
+        patch("pyforge.mason.engines.pixi.require_engine", return_value="pixi 0.76.2"),
+        patch("pyforge.mason.engines.pixi.subprocess.run") as mock_run,
+    ):
+        with pytest.raises(ValueError, match="must not start with"):
+            pixi.upload(conda_path, channel)
+
+    mock_run.assert_not_called()
+
+
+def test_upload_puts_the_package_path_after_a_double_dash_separator():
+    """DW-3-5-1: `--` ends option parsing, so the trailing path is never read as a flag."""
+    with (
+        patch("pyforge.mason.engines.pixi.require_engine", return_value="pixi 0.76.2"),
+        patch(
+            "pyforge.mason.engines.pixi.subprocess.run",
+            return_value=_fake_completed(),
+        ) as mock_run,
+    ):
+        pixi.upload("dist-conda/pkg.conda", "myorg")
+
+    argv = mock_run.call_args.args[0]
+    assert argv[-2:] == ["--", "dist-conda/pkg.conda"]
+    assert argv.index("--") > argv.index("--channel")
+
+
 def test_upload_uses_the_default_timeout_when_none_given():
     with (
         patch("pyforge.mason.engines.pixi.require_engine", return_value="pixi 0.76.2"),

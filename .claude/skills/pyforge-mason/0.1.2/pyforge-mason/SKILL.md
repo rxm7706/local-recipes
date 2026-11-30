@@ -73,7 +73,7 @@ Use the `pyforge mason …` grammar: it is the one public grammar and reaches ev
 verb [SRC:README.md:L22-L25]. The argparse program name is `mason`, so help and
 usage text print `mason …` [SRC:src/pyforge/mason/cli.py:L577-L582]. Run from the
 repository root: CFE auto-discovery and manifest discovery start at the current
-directory [SRC:src/pyforge/mason/cli.py:L1186-L1191] [SRC:src/pyforge/mason/cli.py:L1596-L1599].
+directory [SRC:src/pyforge/mason/cli.py:L1194-L1199] [SRC:src/pyforge/mason/cli.py:L1608-L1611].
 Run it in Mason's own environment, `-e pyforge-mason`: the session default
 `pyforge-guild` carries the Mason CLI but not CFE's import floor
 (`conda-forge-metadata`), so there `self-check` lists `recipe` under
@@ -88,7 +88,7 @@ pixi run -e pyforge-mason pyforge mason package build PROJECT_PATH --target libr
 pixi run -e pyforge-mason pyforge mason environment check [MANIFEST_PATH ...] --lockfile PATH
 ```
 
-**self-check** [SRC:src/pyforge/mason/cli.py:L1173-L1193] — diagnoses the
+**self-check** [SRC:src/pyforge/mason/cli.py:L1181-L1201] — diagnoses the
 installed Mason: version, CFE resolution, engine presence
 [SRC:src/pyforge/mason/cli.py:L118]. It never raises and always exits
 `EXIT_OK`; a missing CFE or engine is data in the degradation report, not a
@@ -161,11 +161,11 @@ no `environment` and no `self-check`.
 
 **Health check before any CFE-dependent verb:**
 `pyforge mason self-check` → read CFE resolution in the report → then a `recipe` verb
-[SRC:src/pyforge/mason/cli.py:L1179-L1184].
+[SRC:src/pyforge/mason/cli.py:L1187-L1192].
 
 **Recipe gate in CI:** `pyforge mason recipe validate RECIPE_PATH` — the wrapped
 validator's outcome is the exit code (`EXIT_OK` on pass, else `EXIT_FAILED`)
-[SRC:src/pyforge/mason/cli.py:L1293-L1318], as the wrapped tool's is for `recipe build`, `diagnose`,
+[SRC:src/pyforge/mason/cli.py:L1303-L1328], as the wrapped tool's is for `recipe build`, `diagnose`,
 `optimize`, `scan` and `update` (§ *Dispatch rules*).
 
 **Rehearse, then ship:** `pyforge mason package build PROJECT_PATH` →
@@ -262,10 +262,10 @@ and a verb never calls `sys.exit()` [SRC:src/pyforge/mason/exit_codes.py:L1-L13]
 | `EXIT_INTERRUPTED` | 130 | A keyboard interrupt (128 + SIGINT) |
 
 [SRC:src/pyforge/mason/exit_codes.py:L17-L40] An unresolved CFE root maps to
-`EXIT_CFE_UNAVAILABLE` [SRC:src/pyforge/mason/cli.py:L1689-L1698]; any other
-`MasonError` maps to `EXIT_FAILED` [SRC:src/pyforge/mason/cli.py:L1699-L1704];
+`EXIT_CFE_UNAVAILABLE` [SRC:src/pyforge/mason/cli.py:L1701-L1710]; any other
+`MasonError` maps to `EXIT_FAILED` [SRC:src/pyforge/mason/cli.py:L1711-L1716];
 argparse's own `SystemExit` passes its code through (0 for `--help` and
-`--version`, 2 for a usage error) [SRC:src/pyforge/mason/cli.py:L1682-L1688].
+`--version`, 2 for a usage error) [SRC:src/pyforge/mason/cli.py:L1694-L1700].
 
 **JSON output** — under `--format json` stdout carries exactly one JSON document or
 nothing, and every diagnostic goes to stderr. The envelope has exactly five keys,
@@ -282,7 +282,7 @@ rendered with sorted keys [SRC:src/pyforge/mason/render.py:L20-L24]
   and each verb that wraps a CFE script; `package build` carries
   `data.pep517_returncode` and `data.pixi_returncode`). A non-zero one leaves
   `status` `ok` and `errors` `[]`, and makes the process exit 1
-  [SRC:src/pyforge/mason/cli.py:L1358-L1364] [SRC:src/pyforge/mason/cli.py:L1567]. `package ship` puts its results in
+  [SRC:src/pyforge/mason/cli.py:L1368-L1374] [SRC:src/pyforge/mason/cli.py:L1579]. `package ship` puts its results in
   `data.targets[]`, each `{target, state, reference, message}`
   [SRC:src/pyforge/mason/cli.py:L1110-L1118]; `recipe submit` returns one such result
   as `data`. `self-check` puts `mason_version`, `cfe_root`, `cfe_root_step`,
@@ -291,7 +291,7 @@ rendered with sorted keys [SRC:src/pyforge/mason/render.py:L20-L24]
   version}`), `conda_forge_ship_ready` and `conda_forge_ship_blockers`
   [AST:src/pyforge/mason/models.py:L142-L162]. An error envelope has `data` `{}`.
 - `errors`: `[]`, or `[{"identifier": …, "message": …}]` for the `MasonError` raised;
-  stderr also carries `identifier: message` [SRC:src/pyforge/mason/cli.py:L1121-L1144].
+  stderr also carries `identifier: message` [SRC:src/pyforge/mason/cli.py:L1129-L1152].
 
 `--format text` is a human summary and is not a contract.
 
@@ -305,7 +305,7 @@ reached its end state: uploaded, or the version was already there) and `failed` 
 confirmed attempt did not succeed, or a precondition refused it). `package ship` exits
 1 only when a target is `failed`, and `recipe submit` exits 1 only when its one result
 is `failed`; `not_attempted`, `pending` and `terminal` all exit 0
-[SRC:src/pyforge/mason/cli.py:L1118] [SRC:src/pyforge/mason/cli.py:L1502]. **Exit 0 does not mean shipped**: read
+[SRC:src/pyforge/mason/cli.py:L1118] [SRC:src/pyforge/mason/cli.py:L1514]. **Exit 0 does not mean shipped**: read
 `data.targets[].state` (or `data.state` for `recipe submit`). `pending` is never
 rendered as success.
 
@@ -347,22 +347,22 @@ MCP: `POST /stations/mason/mcp` runs `recipe build` only [SRC:README.md:L27-L33]
 ### Dispatch rules
 
 - A bare `pyforge mason` prints help and exits `EXIT_OK`
-  [SRC:src/pyforge/mason/cli.py:L1167-L1171].
+  [SRC:src/pyforge/mason/cli.py:L1175-L1179].
 - A noun with no verb prints that noun's help on stderr and exits `EXIT_USAGE`
-  [SRC:src/pyforge/mason/cli.py:L1244-L1251]. The one exception is
+  [SRC:src/pyforge/mason/cli.py:L1254-L1261]. The one exception is
   `package --ship TARGETS`, the bare-noun alias of `package ship --to`
   [SRC:src/pyforge/mason/cli.py:L886-L895].
 - `--ship` together with an explicit `package` verb is a usage error
-  [SRC:src/pyforge/mason/cli.py:L1195-L1216].
+  [SRC:src/pyforge/mason/cli.py:L1203-L1226].
 - A delegated tool's non-zero return code is data on the result, not a raised
-  error; the envelope `status` stays `ok` [SRC:src/pyforge/mason/cli.py:L1358-L1364], and the exit code
+  error; the envelope `status` stays `ok` [SRC:src/pyforge/mason/cli.py:L1368-L1374], and the exit code
   projects it, without interpreting it: `EXIT_FAILED` for `recipe validate`
-  [SRC:src/pyforge/mason/cli.py:L1318], `build` [SRC:src/pyforge/mason/cli.py:L1364], `diagnose`
-  [SRC:src/pyforge/mason/cli.py:L1412], `optimize` [SRC:src/pyforge/mason/cli.py:L1441], `scan`
-  [SRC:src/pyforge/mason/cli.py:L1467] and `update` [SRC:src/pyforge/mason/cli.py:L1549], `package build`
-  when either engine failed [SRC:src/pyforge/mason/cli.py:L1567], `environment lock`
-  [SRC:src/pyforge/mason/cli.py:L1618] and `environment check` (stale or failed)
-  [SRC:src/pyforge/mason/cli.py:L1666]. `recipe submit` [SRC:src/pyforge/mason/cli.py:L1502] and `package ship`
+  [SRC:src/pyforge/mason/cli.py:L1328], `build` [SRC:src/pyforge/mason/cli.py:L1374], `diagnose`
+  [SRC:src/pyforge/mason/cli.py:L1424], `optimize` [SRC:src/pyforge/mason/cli.py:L1453], `scan`
+  [SRC:src/pyforge/mason/cli.py:L1479] and `update` [SRC:src/pyforge/mason/cli.py:L1561], `package build`
+  when either engine failed [SRC:src/pyforge/mason/cli.py:L1579], `environment lock`
+  [SRC:src/pyforge/mason/cli.py:L1630] and `environment check` (stale or failed)
+  [SRC:src/pyforge/mason/cli.py:L1678]. `recipe submit` [SRC:src/pyforge/mason/cli.py:L1514] and `package ship`
   [SRC:src/pyforge/mason/cli.py:L1118] exit `EXIT_FAILED` on a `failed` ship state; a dry run
   (`not_attempted`) exits `EXIT_OK` whatever its wrapped script returned.
 
@@ -372,12 +372,12 @@ MCP: `POST /stations/mason/mcp` runs `recipe build` only [SRC:README.md:L27-L33]
 |---|---|---|
 | `new` | `--from-pypi PACKAGE` / `--from-github OWNER/REPO` / `--from-cran PACKAGE` / `--from-npm PACKAGE` (exactly one, required); `--output/-o PATH` (required) | [SRC:src/pyforge/mason/cli.py:L636-L668] |
 | `validate` | `recipe_path` — recipe file or its directory | exit code follows the validator [SRC:src/pyforge/mason/cli.py:L688-L691] |
-| `build` | `RECIPE_PATH` (a file or directory, or `factory/recipes/<r>`); `--docker`; `--config CONFIG` | `--docker` and `--config` require each other; a blank `--config` counts as absent [SRC:src/pyforge/mason/cli.py:L1329-L1342] |
-| `diagnose` | `log_path` | `-` (stdin) is refused with `EXIT_USAGE` [SRC:src/pyforge/mason/cli.py:L1386-L1391] |
+| `build` | `RECIPE_PATH` (a file or directory, or `factory/recipes/<r>`); `--docker`; `--config CONFIG` | `--docker` and `--config` require each other; a blank `--config` counts as absent [SRC:src/pyforge/mason/cli.py:L1339-L1352] |
+| `diagnose` | `log_path` | `-` (stdin) is refused with `EXIT_USAGE` [SRC:src/pyforge/mason/cli.py:L1396-L1403] |
 | `optimize` | `recipe_path` | passed through to CFE unchecked [SRC:src/pyforge/mason/cli.py:L733-L747] |
 | `scan` | `recipe_path` | scans exact pins only; calls `api.osv.dev` by default [SRC:src/pyforge/mason/cli.py:L131-L135] |
 | `submit` | `recipe_path` (the recipe directory, not a file); `--yes`; `--prepare-only` | dry run unless `--yes` [SRC:src/pyforge/mason/cli.py:L773-L789] |
-| `update` | `recipe_path`; `--dry-run`; `--github`; `--repo OWNER/REPO`; `--pre` | writes unless `--dry-run`; `--repo`/`--pre` are ignored with a warning unless `--github` [SRC:src/pyforge/mason/cli.py:L1523-L1524] |
+| `update` | `recipe_path`; `--dry-run`; `--github`; `--repo OWNER/REPO`; `--pre` | writes unless `--dry-run`; `--repo`/`--pre` are ignored with a warning unless `--github` [SRC:src/pyforge/mason/cli.py:L1535-L1536] |
 
 `update`'s `recipe_path` must be a v1 `recipe.yaml`; with `--github` a
 directory is also accepted [SRC:src/pyforge/mason/cli.py:L806-L811].
@@ -386,7 +386,7 @@ directory is also accepted [SRC:src/pyforge/mason/cli.py:L806-L811].
 
 | Verb | Arguments | Constraints |
 |---|---|---|
-| `build` | `PROJECT_PATH`; `--target {library}` (default `library`) | never reads CFE flags [SRC:src/pyforge/mason/cli.py:L1551-L1571] |
+| `build` | `PROJECT_PATH`; `--target {library}` (default `library`) | never reads CFE flags [SRC:src/pyforge/mason/cli.py:L1563-L1583] |
 | `ship` | `--to TARGETS` (required); `--yes`; `--target library`; `--recipe-path RECIPE_PATH` | targets: `pypi`, `pypi-test`, `conda-forge`, `channel:NAME`, comma-separated in one value; a repeated `--to` is a usage error [SRC:src/pyforge/mason/cli.py:L551-L558] |
 
 `pypi-test` named alongside `pypi` always runs first and gates it
@@ -406,7 +406,7 @@ CFE root becomes a `failed` target, not exit 3
 Manifests: `pyproject.toml`, `environment.yml`, `requirements*.txt`,
 `pixi.toml`; omit them to auto-discover in the current directory, and the
 discovered list prints to stderr [SRC:src/pyforge/mason/cli.py:L928-L929]
-[SRC:src/pyforge/mason/cli.py:L1596-L1599]. Pass `check` the same
+[SRC:src/pyforge/mason/cli.py:L1608-L1611]. Pass `check` the same
 `--platform` list the lockfile was locked with; conda-lock's own default
 reports a narrower lockfile as stale [SRC:src/pyforge/mason/cli.py:L985-L995].
 
@@ -414,7 +414,7 @@ reports a narrower lockfile as stale [SRC:src/pyforge/mason/cli.py:L985-L995].
 
 Mason assumes this layout and creates none of it (`contract.md` § *Layout*). A
 factory-island build, `recipe build factory/recipes/<r>` (or `./factory/recipes/<r>`;
-never `../factory/…` or an absolute path) [AST:src/pyforge/mason/resolve.py:L282-L290],
+never `../factory/…` or an absolute path) [AST:src/pyforge/mason/resolve.py:L271-L279],
 needs `<foundry>/factory/pixi.toml`, `<foundry>/factory/pixi.lock` and
 `<foundry>/factory/recipes/<r>`, with `<foundry>` from `MASON_FOUNDRY_ROOT` or the
 walk up from the current directory [AST:src/pyforge/mason/resolve.py:L313-L326]; a
@@ -428,7 +428,7 @@ build's under `build_artifacts/<config>`.
 - `main(argv: Sequence[str] | None = None) -> int` — parses, configures
   logging, dispatches, maps outcomes to exit codes; catches
   `KeyboardInterrupt`, `SystemExit`, `CfeUnresolvedError`, `MasonError` and any
-  other exception [AST:src/pyforge/mason/cli.py:L1155-L1717]. It replaces root
+  other exception [AST:src/pyforge/mason/cli.py:L1155-L1721]. It replaces root
   logging handlers (`force=True`), so it is not safe to call in-process from a
   host that owns the root logger [SRC:src/pyforge/mason/cli.py:L361-L371].
 - `build_parser() -> argparse.ArgumentParser` — the full noun → verb tree

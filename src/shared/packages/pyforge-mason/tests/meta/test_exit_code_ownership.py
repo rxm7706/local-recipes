@@ -255,6 +255,18 @@ def test_bindings_inside_functions_classes_and_lambdas_are_not_flagged(tmp_path)
     assert violators == []
 
 
+def test_a_utf8_bom_file_is_scanned_not_reported_as_unparseable(tmp_path):
+    """DW-2-2-6: a BOM-prefixed module is runnable Python and is scanned like any other."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "exit_codes.py").write_text("EXIT_OK = 0\n", encoding="utf-8")
+    (root / "rogue.py").write_bytes(b"\xef\xbb\xbfEXIT_ROGUE = 9\n")
+
+    violators = {p.resolve() for p in _find_rogue_exit_code_owners(root, _owner_path(root))}
+
+    assert (root / "rogue.py").resolve() in violators
+
+
 def test_non_utf8_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()

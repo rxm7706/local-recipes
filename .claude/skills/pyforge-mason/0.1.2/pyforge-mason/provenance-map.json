@@ -226,7 +226,7 @@
       ],
       "return_type": "None",
       "source_file": "src/shared/packages/pyforge-mason/src/pyforge/mason/render.py",
-      "source_line": 101,
+      "source_line": 103,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",

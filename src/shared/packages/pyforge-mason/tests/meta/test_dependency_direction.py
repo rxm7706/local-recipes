@@ -135,6 +135,18 @@ def test_detection_fires_on_a_violation_and_permits_allowed_files(tmp_path):
     assert (engines / "pixi.py").resolve() not in violators
 
 
+def test_a_utf8_bom_file_is_scanned_not_reported_as_unparseable(tmp_path):
+    """DW-2-2-6: a BOM-prefixed module is runnable Python and is scanned like any other."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "cli.py").write_text("import subprocess\n", encoding="utf-8")
+    (root / "sneaky.py").write_bytes(b"\xef\xbb\xbfimport subprocess\n")
+
+    violators = {p.resolve() for p in _find_subprocess_importers(root, _allowed_paths(root))}
+
+    assert (root / "sneaky.py").resolve() in violators
+
+
 def test_non_utf8_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
@@ -300,6 +312,25 @@ def test_importlib_detection_fires_on_the_attribute_form(tmp_path):
     violators = {p.resolve() for p in _find_importlib_or_exec_callers(root)}
 
     assert (root / "sneaky.py").resolve() in violators
+
+
+def test_a_utf8_bom_file_is_scanned_for_importlib_and_exec(tmp_path):
+    """DW-2-2-6: the `import_module`/`exec` scanner reads `utf-8-sig` too."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "sneaky.py").write_bytes(b"\xef\xbb\xbfimport importlib\nimportlib.import_module('x')\n")
+
+    violators = {p.resolve() for p in _find_importlib_or_exec_callers(root)}
+
+    assert (root / "sneaky.py").resolve() in violators
+
+
+def test_a_utf8_bom_models_file_is_scanned_by_the_leaf_detector(tmp_path):
+    """DW-2-2-6: the `models.py` leaf scanner reads `utf-8-sig` too."""
+    models = tmp_path / "models.py"
+    models.write_bytes(b"\xef\xbb\xbffrom .doctor import DoctorReport\n")
+
+    assert _find_models_leaf_violations(models)
 
 
 def test_importlib_detection_fires_on_the_bare_name_form(tmp_path):
