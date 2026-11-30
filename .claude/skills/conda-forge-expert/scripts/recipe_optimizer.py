@@ -224,17 +224,17 @@ _PLACEHOLDER_LICENSE_FILE_VALUES = (
 # pixi env's pinning file isn't materialised — both implement the same
 # graceful-fallback behaviour.
 _DEFAULT_CONDA_FORGE_PYTHON_FLOOR = "3.11"
-_PINNING_PYTHON_MIN_RE = re.compile(
-    r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?(?![^\n]*\[)",
-    re.MULTILINE,
-)
 
 
 def _unselected_python_min(text: str) -> str | None:
-    """The first ``python_min`` list item whose line is not selector-gated."""
+    """The first top-level ``python_min`` list item that is not selector-gated.
+
+    Only a column-0 ``python_min:`` key counts, so an indented key nested in an
+    earlier block is never taken for the pinning's own.
+    """
     lines = text.splitlines()
     for index, line in enumerate(lines):
-        if line.strip() != "python_min:":
+        if line.rstrip() != "python_min:":
             continue
         for follower in lines[index + 1 :]:
             stripped = follower.strip()
