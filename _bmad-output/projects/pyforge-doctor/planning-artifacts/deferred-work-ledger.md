@@ -3644,3 +3644,14 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: medium
   status: open
+
+### DW-doctor-78-2: `ledger-regression` has the lost-base hole this story closes for `hunk-survival`: an unresolvable base or head is a cannot-evaluate WARN, which exits 0 in its blocking Detectors step.
+
+- source_spec: `planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: `ledger-regression` has the lost-base hole this story closes for `hunk-survival`: an unresolvable base or head is a cannot-evaluate WARN, which exits 0 in its blocking Detectors step.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:513-532` returns one WARN for an unresolvable base (`:534-549` for head), and `.github/workflows/detectors.yml:297-298` runs the source bare in its blocking step (ruling 2026-09-14). This story makes `--fail-unevaluable` valid for `hunk-survival` only. The planner's call recorded with ruling D30 of 2026-11-30 keeps the hole out of this story: it is recorded as a deferred row in a later Story.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
+  origin: spec-deferred a494a19f3cbc — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

@@ -1,0 +1,297 @@
+---
+title: '136.1: the loop-home root resolves in one leaf function'
+type: 'refactor'
+created: '2026-11-30'
+status: 'draft'
+story: 136-1-the-loop-home-root-resolves-in-one-leaf-function
+spec: spec-pyforge-core
+difficulty: 'medium'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - 'src/shared/packages/pyforge-core/src/pyforge/core/loop_home.py'
+  - 'src/shared/packages/pyforge-core/tests/unit/test_loop_home.py'
+  - 'src/shared/packages/pyforge-core/README.md'
+  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/contract.md'
+  - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py'
+  - 'src/shared/packages/pyforge-marshal/tests/unit/'
+  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py'
+  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py'
+  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/estate_realize.py'
+  - 'src/shared/packages/pyforge-steward/tests/unit/'
+  - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py'
+  - 'src/shared/packages/pyforge-doctor/tests/unit/'
+  - 'src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py'
+  - 'scripts/bmad_loop_baseline_drift_check.py'
+  - 'scripts/fleet_picture.py'
+  - 'scripts/fleet_scan.py'
+  - 'scripts/index_freshness_check.py'
+  - 'scripts/loop_stall_check.py'
+  - 'scripts/missing_preserve_check.py'
+  - 'scripts/seed_claude_consent.py'
+  - 'scripts/worktree_sweep.py'
+  - 'tests/scripts/test_loop_home_has_one_resolver.py'
+  - 'tests/scripts/test_loop_home_scripts_follow_the_resolver.py'
+  - 'tests/scripts/scripts-lib-test.txt'
+  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md'
+  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md'
+context:
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/SPEC.md
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/contract.md
+  - _bmad-output/projects/pyforge-marshal/planning-artifacts/epics.md
+  - docs/dreams/pyforge-marshal.md
+  - AGENTS.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** Where bmad-loop homes live is decided in fourteen files, four different ways (measured at `61a9c63eeb`
+with an AST scan for a string constant that holds `.bmad-loops` with no whitespace, or that equals
+`BMAD_LOOP_HOME_ROOT`; the gap analysis, section 5 item 7, and its research note 03, line 48, found the split):
+
+- **The override, anchored.** Marshal: `cli/init.py:276` (`ENV_LOOP_HOME_ROOT`) and `:362-374` (`_loop_home_root`:
+  the variable, `~` expanded, a relative value anchored at the working directory). Its callers import
+  `_loop_home_root` or `_home_path` (`cli/watch.py:38`, `cli/adapters.py:139`, `cli/gate.py:219`, `cli/spin.py:353`,
+  `cli/checkpoint.py:19`, `cli/land.py:466`, `cli/deploy.py:2054`).
+- **The override, not anchored.** Steward: `cutover.py:175-182` (`LOOP_HOME_ROOT_ENV`, `_loop_home_root`: stripped,
+  expanded, left relative). `scripts/fleet_scan.py:516` (the variable with a `~/.bmad-loops` default, not expanded).
+- **The override only, no home default.** django-pyforge: `assertion/client.py:19` and `:172-185` (the front door
+  never scrapes laptop state, guarded by `src/platform/tests/test_supervisor_tables.py:200-238`).
+- **No override at all.** Steward `upgrade.py:3037` (`_enumerate_loop_home_relays`) and `:3761`
+  (`build_prove_landed_report`), steward `estate_realize.py:475` (`default_loop_homes`), doctor
+  `sources/marshal.py:731` (`gather_story_status`), and seven scripts: `bmad_loop_baseline_drift_check.py:84`,
+  `fleet_picture.py:57`, `index_freshness_check.py:40`, `loop_stall_check.py:71`, `missing_preserve_check.py:74`,
+  `seed_claude_consent.py:82`, `worktree_sweep.py:105` (and its station pattern at `:362`).
+
+So with `BMAD_LOOP_HOME_ROOT` set, `marshal init` provisions homes under the override while steward's relay gate, its
+estate realize, doctor's story-status gather and seven runtime scripts look in `~/.bmad-loops` and find nothing.
+Steward Story 158.6's loop-homes `init` row needs one answer to report.
+
+Four more sites hold the name where the leaf cannot reach, and stay, pinned:
+
+- `scripts/bmad-loop-worktree:87-93`: a `copied-managed` seed artifact
+  (`pyforge-marshal/src/pyforge/marshal/seed/templates/manifest.yaml:188-192`) that runs in adopting repositories
+  with no pyforge-core.
+- `scripts/fleet-poll-hourly.sh:7`: a shell script.
+- `scripts/guild_image_ci.sh:64`: the Guild image's own mount point inside the container (`/root/.bmad-loops`), not a
+  host resolution.
+- `.claude/hooks/pre-shell.py:1251` (read at `:1480`): steward's session hook. Its loop-home guard is a
+  `session_denials` trigger whose text names `~/.bmad-loops/` (`docs/governance/guild-roster.json:531`), so moving it
+  is a governance act. This Story pins it. Steward Story 158.6 later moves the guard to this resolver (the planner's
+  call of 2026-11-30) and removes the pin in the same change, since the pins only shrink.
+
+**Approach:** A new leaf module, `pyforge.core.loop_home`, stdlib only, mypy strict:
+
+- `ENV_LOOP_HOME_ROOT = "BMAD_LOOP_HOME_ROOT"` and `LOOP_HOME_DIRNAME = ".bmad-loops"`.
+- `loop_home_root_override(environ: Mapping[str, str] | None = None) -> Path | None`: the variable from `environ`
+  (default `os.environ`), stripped. Empty or unset returns `None`. Otherwise `~` is expanded and a relative value is
+  anchored at `Path.cwd()` (marshal's rule, `cli/init.py:366-373`).
+- `loop_home_root(environ: Mapping[str, str] | None = None) -> Path`: the override, else
+  `Path.home() / LOOP_HOME_DIRNAME`. When neither resolves, `Path.home()`'s `RuntimeError` passes through unchanged,
+  as doctor already expects (`sources/marshal.py:728-733`).
+
+Every caller above moves to it in this Story (AD-67):
+
+- Marshal's `_loop_home_root()` returns `loop_home_root()`. `_home_path` is unchanged.
+- Steward's `cutover._loop_home_root(home)` returns `home` when given, else `loop_home_root()`.
+- Steward's `upgrade.py:3037` and `:3761` use `loops_home`, else `loop_home_root()`.
+- Steward's `estate_realize.default_loop_homes` uses `loop_home_root()`.
+- Doctor's `gather_story_status` calls `loop_home_root()` inside its existing `RuntimeError` guard.
+- django-pyforge's `_loop_home_root` returns `loop_home_root_override()`, so it still never reads a home directory.
+- Six scripts bind their root from `loop_home_root()`:
+  - `bmad_loop_baseline_drift_check.py`, `fleet_picture.py`, `index_freshness_check.py`, `loop_stall_check.py`,
+    `missing_preserve_check.py` and `worktree_sweep.py`;
+  - `fleet_scan._discover_loop_homes` too: its first root;
+  - a script that does not yet import the leaf puts its source on `sys.path` the way
+    `missing_preserve_check.py:66-72` does;
+  - `worktree_sweep.station_of` (`:362`) matches under the resolved root, not a `.bmad-loops` pattern.
+- `seed_claude_consent.py` keeps the scope of the operator decision of 2026-07-31 (pixi task
+  `seed-claude-consent`): it calls `loop_home_root(environ={})`, the default root alone. An override never widens what
+  it pre-approves.
+- The tests that import the variable's name from marshal or steward import it from the leaf:
+  - `pyforge-marshal/tests/unit/conftest.py:22`;
+  - `pyforge-marshal/tests/unit/test_init_teardown_preserve.py:15`;
+  - `pyforge-steward/tests/unit/test_cutover.py:21`.
+
+A stdlib test in `tests/scripts/` holds that nothing else resolves the root. It runs on every pull request through
+the Detectors workflow, which has no path filter (`.github/workflows/detectors.yml:65-69`); the core lane would miss a
+change under `scripts/` or `.claude/hooks/`. It uses the same AST rule as the measurement, plus a non-comment
+`.bmad-loops` line in a `scripts/*.sh`. Pinned paths each carry a reason, and the pins only shrink (the Story 117.6
+pattern). The leaf's `contract.md` and README gain the module. Tests first, shown red.
+
+Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (steward
+Story 158.6 then reads the resolver for its loop-homes `init` row; same PR, hand order). Flag: none (`type: refactor`:
+an extraction that retires every copy it replaces; `spec-feature-flag-governance` Q1 flags `feature` only, and a kill
+switch would keep two live paths, AD-67).
+
+### Living CAP citations
+
+- spec-pyforge-core:CAP-15, minted 2026-11-30 (FR-256); spec-pyforge-core:CAP-12 (the companion contract) and
+  spec-pyforge-core:CAP-1 (the leaf), realized with no text change; AD-66, AD-67 and AD-68 as written; no AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- Keep the leaf a leaf: stdlib only, no `pyforge.<station>` import, mypy strict clean.
+- Keep every answer the same with `BMAD_LOOP_HOME_ROOT` unset: `~/.bmad-loops` for every moved caller, and none for
+  django-pyforge. Show it per caller by test.
+- Keep each caller's own enumeration: which children of the root count as homes, and what is done in them. Only
+  where the root comes from moves.
+- Re-point any station skill citation that these edits move, so each station's skill-citation test passes:
+  - marshal's skill cites `cli/init.py` at L301, L326, L349, L630, L1057 and L1253
+    (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md:78`, `:217-218`, `:309`, `:453-458`);
+  - steward's skill cites `cutover.py` at L110, L185 and L271
+    (`.claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md:147-154`, `:255`, `:449-450`).
+- Run both suites of each station whose `src/` this Story changes before each commit; read every verdict from its
+  exit code, never through a pipe.
+- Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
+
+**Never:**
+- Never widen `seed_claude_consent.py`'s scope past `~/.bmad-loops` (the operator decision of 2026-07-31).
+- Never give django-pyforge a home-directory default.
+- Never edit `.claude/hooks/pre-shell.py`, `docs/governance/guild-roster.json`, `scripts/bmad-loop-worktree` or the
+  two shell scripts in this Story. They are pinned.
+- Never add an exception class, a kill switch or an environment variable.
+- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+
+## Acceptance Criteria
+
+**Given** fourteen files at `61a9c63eeb` resolve the loop-home root four different ways, ten of them ignoring
+`BMAD_LOOP_HOME_ROOT`, and four more hold the name where the leaf cannot reach
+**When** `pyforge.core.loop_home` gains `loop_home_root` and `loop_home_root_override`, the fourteen move to it
+(`seed_claude_consent.py` asking for the default root alone, django-pyforge for the override alone), and a stdlib test
+in `tests/scripts/` reds any other file that holds the name or the variable outside four reasoned pins
+**Then** with the variable set every moved caller reads the override, with it unset every caller answers as before,
+and the guard exits 1 naming the file on a new literal and on a stale pin
+**And** `contract.md` and the README list the module, and the core, marshal, steward and doctor suites, the scripts
+suites, Platform CI's local twin and `lint-types` exit 0
+
+- **AC1 — The resolver's cases pass, from the package alone.** Expected: exit 0, at least nine tests, red first
+  (recorded with its exit code, 2 for the missing module):
+  1. an absolute override;
+  2. a `~` override expanded;
+  3. a relative override anchored at the working directory;
+  4. an empty value reads as unset;
+  5. a whitespace-only value reads as unset;
+  6. unset reads `HOME/.bmad-loops`;
+  7. `environ={}` ignores the process environment;
+  8. `loop_home_root_override` returns `None` when unset;
+  9. a `RuntimeError` from `Path.home()` passes through when unset, and the override wins when no home resolves.
+
+  ```bash
+  pixi run -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/unit/test_loop_home.py -q
+  ```
+
+- **AC2 — One resolver holds the name.** Expected: exit 0. On the tree before the callers move, it exits 1 and names
+  the fourteen files; record that in the Spec Change Log. At least three `fires` tests pass on synthetic input:
+  - a `.bmad-loops` path in a station `src/` file;
+  - `BMAD_LOOP_HOME_ROOT` in a script;
+  - a stale pin.
+
+  At least two `scope` tests pass:
+  - a docstring or help text with spaces is not flagged;
+  - nothing under a `tests/` directory is scanned.
+
+  ```bash
+  pixi run -e pyforge-guild python -m pytest tests/scripts/test_loop_home_has_one_resolver.py -q
+  ```
+
+- **AC3 — The contract lists the module, its four public names, `LOOP_HOME_DIRNAME` as an estate-bound constant
+  and `BMAD_LOOP_HOME_ROOT` (`read`).** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/meta/test_public_contract.py -q
+  ```
+
+- **AC4 — The core suite passes, both halves.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-core pyforge-core-test
+  ```
+
+- **AC5 — Each moved station caller reads the override when set and `~/.bmad-loops` when unset.** These are new tests
+  with `loop_home` in their names. They cover marshal's `_loop_home_root`, steward's `running_loop_states`,
+  `_enumerate_loop_home_relays`, `build_prove_landed_report` and `default_loop_homes`, and doctor's
+  `gather_story_status`. Expected: exit 0 for each.
+
+  ```bash
+  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit -q -k loop_home
+  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit -q -k loop_home
+  pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit -q -k loop_home
+  ```
+
+- **AC6 — Each moved script follows the resolver.** `tests/scripts/test_loop_home_scripts_follow_the_resolver.py` is
+  listed in `tests/scripts/scripts-lib-test.txt` and imports each script fresh. It checks:
+  - with the variable set to a temporary directory, each root reads it;
+  - `seed_claude_consent.LOOP_ROOT` still reads `HOME/.bmad-loops`;
+  - with the variable unset, each root reads `HOME/.bmad-loops`.
+
+  Expected: exit 0 for each command.
+
+  ```bash
+  pixi run -e pyforge-guild scripts-lib-test
+  pixi run -e pyforge-guild python -m pytest tests/scripts -q -n auto --dist loadgroup
+  ```
+
+- **AC7 — The touched stations' suites pass.** Expected: exit 0 for each.
+
+  ```bash
+  pixi run -e pyforge-marshal pyforge-marshal-test
+  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run -e pyforge-steward pyforge-steward-test
+  pixi run -e pyforge-steward pyforge-steward-live-test
+  pixi run -e pyforge-doctor pyforge-doctor-test
+  pixi run -e pyforge-doctor pyforge-doctor-live-test
+  ```
+
+- **AC8 — The portal still lists loop homes from the override alone, and never scrapes a home directory.**
+  `src/platform/tests/test_marshal_loop_homes_portal.py` and `test_supervisor_tables.py` run in Platform CI's local
+  twin. Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild platform-ci-local-test
+  ```
+
+- **AC9 — Lint and types pass.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild lint-types
+  ```
+
+</intent-contract>
+
+## Binding
+
+- Capabilities: spec-pyforge-core:CAP-15 (minted 2026-11-30; FR-256); spec-pyforge-core:CAP-1 and
+  spec-pyforge-core:CAP-12 (realized); AD-66, AD-67 and AD-68 as written; no AD moves.
+- Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort
+  (`spec-pyforge-core` is hosted in the marshal project, as Epics 14, 52, 63, 71 and 117 were).
+- Rulings: the operator's rulings of 2026-11-29 and 2026-11-30 (D21, D30, D31), recorded in section 1 of the Tier-3
+  gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
+  Its section 5 item 7 and its section 6 Phase 3 item 20 name this work.
+- Epic: Epic 136, minted with this story.
+- Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`.
+- Cross-station: steward Story 158.6 reads `pyforge.core.loop_home` for its loop-homes `init` row, moves the session
+  hook's loop-home guard (`pre-shell.py:1251`) to the resolver as a governance act, and removes that pin from this
+  Story's guard; hand order 136.1, then 158.6.
+- Landing: branch `harness-parity-phase3`, one PR for all of Phase 3 (ruling D30); one writer at a time.
+- Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
+  scoped stamp (AGENTS.md pre-PR checklist item 5). That includes `spec-pyforge-core` as co-governor of every station's
+  `src/`.
+
+## Verification
+
+**Commands:** the Acceptance Criteria above, each read from its exit code.
+
+## Spec Change Log
+
+- 2026-11-30: minted in the planning commit of branch `harness-parity-phase3`. It comes from the station Dream's
+  entry of that date and the operator's rulings it names. The measurement at `61a9c63eeb` found 24 hits in 18 files:
+  14 files move and 4 are pinned; steward Story 158.6 later removes the session hook's pin. Status `draft` until the
+  Fable planning review (ruling D30) passes it, then `ready-for-dev` (ruling D31). Nothing is implemented.

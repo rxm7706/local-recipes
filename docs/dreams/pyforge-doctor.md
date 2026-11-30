@@ -1002,6 +1002,39 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   ledgers; hunk survival reads plain git only; no flag (a detector, `flag-exempt: detector-or-gate`); no hand edit of
   `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
 
+- **2026-11-30 (the Cursor pilot's audit closes doctor's four gate gaps) — Ruled:** the Cursor pilot (warden Story
+  38.1, PR #2465, merged as `61a9c63eeb`) passed its independent audit. That audit found four holes in doctor's gates,
+  now rows `DW-doctor-cursor-pilot-2026-11-30-1` to `-4` (warden's `spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  § Audit, findings D1 to D4). A fabricated citation passes both blocking gates: `deferred-work` judges only a
+  citation's shape, and `hunk-survival` passes a `fixed:` line that a planning-only commit wrote. `hunk-survival` misses
+  the revert of one site of a fix line that repeats elsewhere in the file, because it tests membership. It exits 0 in
+  the blocking Detectors step when it cannot read its range, because that finding is a WARN. And no gate holds a
+  burn-down story to its independent audit before it reads `done`. Operator rulings of 2026-11-30 (the gap analysis,
+  section 1): D30 ("One PR for all": Phase 3, the eight pilot gate rows and the parity rollout, is one planning
+  commit, one review, one branch and one PR) and D31 ("Mint all, others blocked": a Story that needs a harness missing
+  on this machine is minted `blocked`). D32 keeps the SKF index in `AGENTS.md`, so the doctor skill's re-export moves
+  its SKF line there before scribe Story 43.1's cut. The planner's calls for doctor, recorded with those rulings:
+  `burn-down-audit` blocks in CI in ruling D1's shape; `--fail-unevaluable` amends AD-15 by one clause;
+  `ledger-regression`'s same lost-base hole is a deferred row for a later Story, not widened here; an amended shipped
+  CAP keeps `shipped` and adds "amended 2026-11-30". **For doctor:** this entry binds `spec-pyforge-doctor` CAP-29
+  (amended: a resolution line a branch writes cites only a path, line, symbol, test and commit that exist at the
+  branch's head, judged once when the line is written, so a file that moves later never reds `main`), CAP-102
+  (amended: `hunk-survival` counts each fix line's copies against the fix commit, so the revert of one site of a
+  repeated line is caught and a refactor that folds two copies into one is not; a `fixed:` line written in a commit
+  that changes no code must name the commit that did; the blocking step runs the source with `--fail-unevaluable`, so
+  a lost base fails there while the sweep keeps its warning) and CAP-103 (minted, FR-36: a new `burn-down-audit`
+  source fails a burn-down story spec that reads `done` with no complete row in its `## Audit` table, in a blocking
+  step of ruling D1's shape). It decomposes as Epic 78: Story 78.1 (citations exist; CAP-29 and CAP-102), Story 78.2
+  (the counted undone rule and `--fail-unevaluable`; CAP-102) and Story 78.3 (the burn-down audit; CAP-103), built in
+  that order in the one Phase 3 PR on branch `harness-parity-phase3` (D30). None is blocked: doctor needs no harness
+  that is missing on this machine (D31). **Constraints:** every source stays read-only and keeps Doctor's verdict
+  model; a step that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range
+  that writes it; a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the landing date) is counted, never
+  failed. The 2026-11-29 membership rule stays the floor, so no Story 77.2 verdict is lost. `--fail-unevaluable`
+  belongs to the blocking CI step alone. No check of whether the audit ran in a fresh session (no file records it).
+  No flag (`flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
+  `spec-pyforge-doctor`.
+
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1). The body below is `docs/dreams/bmad-drift-new-artifact-shape.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/bmad-drift-new-artifact-shape.md`.*

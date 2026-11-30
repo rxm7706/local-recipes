@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: scribe
-# stories: 167
+# stories: 174
 development_status:
   1-1-package-scaffold-direct-capture-into-team-memory: done
   1-2-claude-md-wiring-team-memory-loads-automatically: done
@@ -84,6 +84,11 @@ development_status:
   42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers: done
   42-3-agents-md-opens-with-its-non-negotiable-rules: done
   42-4-the-legacy-instruction-files-and-the-export-debris-retire: done
+  43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap: backlog
+  43-2-a-compact-invariants-card-is-re-injected-after-compaction: backlog
+  43-3-the-curated-skills-reach-every-harness-through-one-generator: backlog
+  43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks: backlog
+  43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted: backlog
   5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done
   5-2-first-portal-slice-one-recall-query: done
   6-1-the-graphify-ingest-extra-and-its-move-list-verbs: done
@@ -171,6 +176,8 @@ development_status:
   epic-41-retrospective: optional
   epic-42: done
   epic-42-retrospective: optional
+  epic-43: backlog
+  epic-43-retrospective: optional
   epic-5: done
   epic-5-retrospective: optional
   epic-6: done

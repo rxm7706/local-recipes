@@ -520,7 +520,7 @@
    "docs/explanation/platform-deployment-architecture.md": "4f2a1e0b03220f4dbfefaead40bddcf547681020",
    "docs/explanation/platform-requirements.md": "f5e2f462b595f120143675b6724d262c3e5de703",
    "docs/explanation/pyforge-ecosystem-architecture.md": "b509fc3744de265bd3696afcf77143042f5869e1",
-   "docs/explanation/pyforge-estate-overview.md": "68c8ea2891a964147655a18c339eafb7ee1efe7b",
+   "docs/explanation/pyforge-estate-overview.md": "f6ca511584eb939d393f4344c2cf44ad1c525a13",
    "docs/explanation/the-detector-framework.md": "72c70af102bab6cc350173ddd888cffcf4afe2f2",
    "docs/explanation/the-tier-model-and-data-flow.md": "90b5109f1acea060aa75e4cdf18c97462a35e293",
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
@@ -563,7 +563,7 @@
    "docs/how-to/run-and-understand-detectors.md": "3c8fd78555538200adca02aa3999b76a3b7c4b05",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "2d01a1b8d8c495aa3a7c4ebcd6cd405320ff4426",
    "docs/how-to/run-herald-live-backend-locally.md": "7b92c527930d37d5db1452122ac75b65ec11a32d",
-   "docs/how-to/scan-for-compliance-with-warden.md": "72d8e4363b3208b885de641efc1c15d38b06f94d",
+   "docs/how-to/scan-for-compliance-with-warden.md": "cce95495d440cafcc75b6d98a1ab5384e6716859",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "56db7842260ba4ce748450680b21e1f3bfa9545c",
    "docs/how-to/station-cli-operations.md": "909eeb0283373a244b2a4b261524ac79bd360434",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "9cff817c695b4580a8645d7a16692b4369602240",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "8e43166b262fa9885d0d81dbe0373f16b295c2e8",
-   "docs/map.yaml": "84404f88a5965028bbc46c36204c3b1cbdeba3da",
+   "docs/map.yaml": "9d023cc4bd39687a94159b02ce95e8ff6cae2fcc",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "4d285175737e73667b6f29c50e9300c6d8765c42",
    "docs/tutorials/local-platform-development.md": "63925ca1ebab922c9090204de4df641a32f5628d",
@@ -835,7 +835,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "4ee8918f5d27db6f20ea330d80d6462d1efea960"
+  "memlog": "5c9ebc3c24206d5be23a65b2ae7856111aa99fff"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -2683,7 +2683,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "d7a922cf5dd743da1ca0f3c17cbb83b4e48fa2c3"
+  "memlog": "921c2aef52299036ffc172ccfc8253a36282aba9"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -3363,7 +3363,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "aa18238446a384dae3b5f99bbcb0a6c795cf2102"
+  "memlog": "d6be59bec9ae487a0584af68b93f9205133e76bb"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -4057,7 +4057,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "1a88abea89dc691ed5df2f857ba40d1d296aa87f"
+  "memlog": "cbe5ad294b525104ff4ccacd0fe6ad842bc5e7b2"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
@@ -4551,7 +4551,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "5ff5f4e895c2009055698ba463bec1a95815fbdc"
+  "memlog": "d4eb362e73cc6cee65febc84a3aa85bad2438f8a"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

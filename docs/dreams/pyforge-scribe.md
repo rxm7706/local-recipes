@@ -449,6 +449,51 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   no flag (chores and documentation, `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
 
+- **2026-11-30 (every harness reads the whole contract, its card and its skills) — Ruled:** the Cursor pilot of
+  2026-11-30 (warden Epic 38, PR #2465, merged) passed its independent audit. Its eight gate findings are doctor's and
+  steward's rows, none of them scribe's. Its 24-minute run had no compaction, so it did not test whether rules decay
+  under compaction, and the invariants card is still unproven. Phase 3 starts here: `AGENTS.md` is 61,856 bytes and
+  553 lines; its `bmad:context` block alone is 20,365 bytes, past the 16 KiB cap, and its SKF block 7,117 bytes;
+  nothing is tracked under `.agents/skills`, the only skill path of Antigravity and Codex; the parity meta-test checks
+  no harness window, skill path or hook file; and 85 team-relevant rules and three operator-only items live only in
+  one operator's personal memory (gap analysis, Tier 3,
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
+  section 1). Operator rulings of 2026-11-30: D30 (Phase 3, the eight pilot gate rows plus the parity rollout, is one
+  planning commit, one Fable review, then one branch and one PR), D31 (only `cursor-agent` and `agy` are installed
+  here; the Codex, Copilot cloud agent and Devin Stories are minted `blocked`, each naming what unblocks it, and only
+  the operator flips a blocked key), D32 (keep the SKF index at the root: the `bmad:context` block shrinks through
+  `bmad-project-context`, compact SKF snippets are re-exported, and the root lands near 13.5 KB under the 16 KiB cap;
+  the 10 KiB figure is a target, not a gate) and D33 (`bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep`
+  join D11's curated set, so an Antigravity or Codex dispatch finds the skill its prompt names). The planner's calls
+  of the same day: `AGENTS.md` § Session guardrails drops its typed rule count and points at the roster's
+  `session_denials`; D13's stale deletions are 16, not 19, since Story 42.1 promoted the three D2 and D2a records and
+  CAP-1 never deletes a promoted stub. **For scribe:** this entry binds `spec-pyforge-scribe` CAP-27 (amended: the
+  contract fits every first-class harness whole, an invariants card is re-injected after compaction, the curated
+  skills reach `.agents/skills`, and the parity meta-test checks each harness's window, skills, hooks and shadow
+  files) and CAP-29 (amended: its harness table is read on trigger from `docs/reference/agents-md-on-trigger.md`). It
+  realizes CAP-1 (one `scribe capture --promote` pass) and CAP-36 (each new record under one topic hub) with no text
+  change. No CAP and no FR is minted. It decomposes as Epic 43. Story 43.1 cuts `AGENTS.md` under the 16 KiB cap and
+  200 lines: the block through `bmad-project-context` with the operator, the SKF block through `skf-export-skill`,
+  and the rest read on trigger. Story 43.2 writes an invariants card of at most 2,048 bytes that Claude Code (a
+  `SessionStart` hook on `compact`), Cursor (an `alwaysApply` rule) and Antigravity (an `always_on` rule) re-inject;
+  a deferred-work row names Copilot, Codex and Devin cloud, which document no such mechanism. Story 43.3 links the 18
+  curated skills into `.agents/skills/` as tracked per-skill links that one generator writes, force-added under the
+  unchanged `/.agents/` ignore; marshal Story 136.4, which lets a loop home complete such a tree, lands first or in
+  the same commit. Story 43.4 extends the parity meta-test to each harness's window, skill discovery, hook
+  registration for every live-verified harness, and the files that shadow `AGENTS.md`. Story 43.5 promotes the 85
+  remaining rules and the three operator-only items in one confirmed pass, and deletes the 16 stale entries on the
+  operator's yes in the session. No scribe Story is blocked. The clauses of 43.2 and 43.4 that touch Codex, Copilot
+  and Devin assert nothing until steward's blocked Stories 158.3, 158.4 and 158.5 land their records: Codex unblocks
+  when its binary is installed, the Copilot cloud agent when the operator starts a session, Devin when it is
+  installed. One PR with doctor Epic 78, steward Epics 157 and 158 and marshal Epic 136. **Constraints:** the
+  `bmad:context` block moves only through `bmad-project-context`, and the SKF block only through `skf-export-skill`;
+  inside the PR, `AGENTS.md` is edited in the order 157.3, 157.4, 158.x, 43.2, then the 43.1 cut, and 43.3 lands
+  before 43.2; `/.agents/` stays ignored and the tracked links are force-added; no new nested `AGENTS.md`; capture
+  hygiene holds (no secrets, decision-grade facts only, one rule per record, each with `--description`), and a
+  personal file is deleted only on the operator's yes in the session; no flag on the docs and chore Stories, and
+  `flag-exempt: detector-or-gate` on the generator, the card's hook and the meta-test; no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
+
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/pyforge-scribe-team-memory.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pyforge-scribe-team-memory.md`.*

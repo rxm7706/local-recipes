@@ -6,7 +6,7 @@
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
 updated: "2026-11-30"
-source_sha: "bef08a57fbdc7f11750be81dfd755c3207795806"
+source_sha: "61a9c63eeb4853012b64da3980986df55c9cce0b"
 extract: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1199,6 +1199,13 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-30"
+  - id: pyforge-doctor:CAP-103
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: a burn-down story reads done only after its independent audit is written
+    path: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md
+    mode: B-only
+    note: never built; doctor Story 78.3 (backlog) carries it (rule 7)
   - id: pyforge-herald:CAP-1
     spec: pyforge-herald
     station: pyforge-herald
@@ -1759,6 +1766,13 @@ capabilities:
     path: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/SPEC.md
     mode: rebuild
     state: planned
+  - id: pyforge-core:CAP-15
+    spec: pyforge-core
+    station: pyforge-marshal
+    heading: the loop-home root resolves in one leaf function
+    path: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/SPEC.md
+    mode: B-only
+    note: never built; marshal Story 136.1 (backlog) carries it (rule 7)
   - id: pyforge-marshal:CAP-1
     spec: pyforge-marshal
     station: pyforge-marshal

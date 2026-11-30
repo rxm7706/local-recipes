@@ -14141,6 +14141,42 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   is not gated; no flag (a gate, `flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
+- **2026-11-30 (Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked
+  files) — Ruled:** the Cursor pilot ran on 2026-11-30 (warden Story 38.1, PR #2465, merged as `61a9c63eeb`), and its
+  independent audit passed it. Its eight gate rows are doctor's and steward's; none is marshal's. Operator rulings of
+  2026-11-30: D30 ("One PR for all": Phase 3, the eight gate rows and the parity rollout, is one planning commit, one
+  Fable review, then one branch and one PR); D31 ("Mint all, others blocked": only `cursor-agent` and `agy` are
+  installed here, so Antigravity Stories are minted ready to build, and Codex, Copilot and Devin Stories are minted
+  blocked, each naming the install or session that unblocks it); D33 (`bmad-build-auto`, `bmad-loop-resolve` and
+  `bmad-loop-sweep` join the curated `.agents/skills` set, so an Antigravity or Codex dispatch finds the skill its
+  prompt names); D34 ("Yes, dispatch worktrees only": marshal writes agy workspace trust only for worktrees under loop
+  homes it creates, journaled, as `seed-claude-consent` does for Claude; the same rule holds for Codex when its Story
+  unblocks). Three facts were found at `61a9c63eeb`. The loop-home root is resolved in fourteen files, four ways, and
+  ten of them ignore `BMAD_LOOP_HOME_ROOT`, so marshal can provision homes where steward's gates, doctor's gather and
+  the watchdogs never look. No marshal profile launches `agy` (the `gemini` profile is the Gemini CLI's), and Codex has
+  none. Once scribe Story 43.3 tracks `.agents/skills/<name>` links and steward Story 158.1 tracks a root `.mcp.json`
+  without `marshal`, a loop home's fast-forward silently replaces marshal's derived skill link and its rendered
+  `.mcp.json`, and sync, conform and preflight go red. **For marshal:** this entry binds four capabilities and
+  decomposes as Epic 136, four Stories. `spec-pyforge-core` CAP-15 is minted (this file is the core Spec's owner
+  Dream): the loop-home root resolves in one leaf function, `pyforge.core.loop_home`, and no other file holds the
+  directory name or the variable outside reasoned pins (Story 136.1, which moves all fourteen callers and pins the
+  session hook's guard, `pre-shell.py:1251`, until steward Story 158.6 moves it and removes the pin).
+  `spec-pyforge-marshal` CAP-306 is amended: Antigravity gets its own profile, `antigravity.toml`, launching `agy`;
+  Codex gets `codex.toml`; each ships without the hook record and stays refused until steward's live verification
+  writes it from an observed denial (158.2, 158.3); marshal writes a harness's workspace trust only as D34 says; the
+  success names the recorded profiles by rule (Story 136.2, ready, and Story 136.3, blocked by D31 until the operator
+  installs the `codex` CLI, 0.139 or later, on the dispatch `PATH` and signs it in). CAP-6 is amended: a tracked
+  per-skill tree is completed beside its links, never replaced, and only the links the projection made are removed.
+  CAP-133 is amended: refresh restores marshal's own merged `.mcp.json` before a fast-forward and re-merges it after,
+  and refuses a hand edit it did not write (both Story 136.4). Copilot and Devin keep their profiles; steward 158.4
+  and 158.5 write their records, and marshal changes no code for them. **Constraints:** no new exit code; with
+  `BMAD_LOOP_HOME_ROOT` unset every caller answers as before; `seed_claude_consent.py` keeps its `~/.bmad-loops`
+  scope; the tracked `.mcp.json` never lists `marshal`, which marshal merges inside loop homes only; no user setting
+  of any harness is written except D34's exact-path trust entry, journaled; no flag (the resolver is a refactor, the
+  profiles are a gate's input, and 136.4 is a fix); one PR for all of Phase 3 (D30), with doctor Epic 78, steward
+  Epics 157 and 158 and scribe Epic 43; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owners
+  `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.4).
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
