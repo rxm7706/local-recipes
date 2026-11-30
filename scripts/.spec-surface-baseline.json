@@ -4176,6 +4176,7 @@
    "scripts/platform_object_storage.py": "4b44d5fb99b6a5672c98586fd2df701d2ddfe7a1",
    "scripts/pre_push_preflight.sh": "45961474b2a983438697cb278ee0a74a751cb0e6",
    "scripts/precommit_config_check.py": "5ccaa5009bfa9120ee883ebaa63c85f11e1f1ee1",
+   "scripts/preflight_receipt_check.py": "4ddb0f9150b6c0526ee0550038c4d458d1057a08",
    "scripts/protected_refs_ruleset_check.py": "252941bea461b52ae2d7cbc6defde1f0c0690a03",
    "scripts/realization_register_check.py": "87a9e1043018310b88d8f617e51057f4cb19cd52",
    "scripts/realization_register_lib.py": "b66625cddef0a12c99f90fed47d0e2df67335f2d",
@@ -4550,7 +4551,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "e9c01e658e4a1ad8dc3008f5557ec8f43c187827"
+  "memlog": "1a1d74a1cb229a80d52d7635cb0eb7bae348ded3"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
