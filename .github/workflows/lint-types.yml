@@ -28,25 +28,12 @@
 name: Lint and types
 
 on:
+  # Steward Story 155.5 (spec-pyforge-steward CAP-165, ruling D20 of 2026-11-29): the ruleset
+  # docs/governance/rulesets/required-checks.json requires this check on main, and a path-filtered workflow reports
+  # no check on a pull request its filter skips, which would hold a recipes-only or docs-only PR for good. So every
+  # pull request runs this workflow; the `changes` job below carries the old path list and the lint-types job is
+  # skipped when none of those paths changed (GitHub counts a skipped job as a passing check).
   pull_request:
-    paths:
-      - "src/shared/packages/**"
-      - "pixi.toml"
-      - "pixi.lock"
-      - "scripts/lint_types.py"
-      # Steward Story 93.2: the ruff verbs also check the repository's own scripts in _bmad/scripts/, picked by the
-      # installer's manifest.
-      - "_bmad/scripts/**"
-      - "_bmad/_config/files-manifest.csv"
-      # Steward Story 153.1: the ruff verbs also check src/platform with its own [tool.ruff].
-      - "src/platform/**"
-      - "scripts/target_version_check.py"
-      - "scripts/precommit_config_check.py"
-      - "scripts/run_named_tests.py"
-      - "scripts/commit_msg_hook.py"
-      - "scripts/pre_push_preflight.sh"
-      - ".pre-commit-config.yaml"
-      - ".github/workflows/lint-types.yml"
   push:
     branches: [main]
   workflow_dispatch:
@@ -59,10 +46,61 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
+  changes:
+    # ci-surfaces: lint-types.changes
+    # render: python scripts/ci_surface_gates.py --render
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_LINT_TYPES != 'true') }}
+    runs-on: ubuntu-latest
+    outputs:
+      run: ${{ steps.filter.outputs.run }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          # Two commits: on a pull_request HEAD is the merge commit and its first parent is the base tip (the
+          # station-tests `changes` job's own reasoning, Story 117.11).
+          fetch-depth: 2
+      - name: Did a path the lint gate reads change?
+        id: filter
+        env:
+          GITHUB_BASE_REF: ${{ github.base_ref || 'main' }}
+        run: |
+          set -euo pipefail
+          if [ "${{ github.event_name }}" != "pull_request" ]; then
+            # A push to main and a manual run always lint, as before Story 155.5.
+            echo "run=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # spec-pyforge-core CAP-10: never a name a local ref or tag can wear; the local twin (preflight_ci) keeps a
+          # real remote-tracking ref, and the two-commit CI checkout has the merge commit's first parent.
+          if git rev-parse -q --verify "refs/remotes/origin/${GITHUB_BASE_REF}" >/dev/null; then
+            BASE="refs/remotes/origin/${GITHUB_BASE_REF}"
+          else
+            BASE="$(git rev-parse HEAD^1)"
+          fi
+          # The paths the lint gate reads (the list on.pull_request.paths carried until Story 155.5):
+          # the ten pyforge-* and nine django-* packages, pixi.toml and its lock, the runner and its checks,
+          # the repository's own _bmad/scripts (Story 93.2), src/platform (Story 153.1), the pre-commit set
+          # and this workflow. The scripts are one brace expansion, so this step's text never reads as running a
+          # lane whose whole command is `python scripts/<name>.py` (pr-preflight's reader, preflight_ci).
+          if git diff --quiet "$BASE"...HEAD -- \
+              src/shared/packages \
+              pixi.toml pixi.lock \
+              scripts/{lint_types,target_version_check,precommit_config_check,run_named_tests,commit_msg_hook}.py \
+              scripts/pre_push_preflight.sh \
+              _bmad/scripts _bmad/_config/files-manifest.csv \
+              src/platform \
+              .pre-commit-config.yaml \
+              .github/workflows/lint-types.yml; then
+            echo "run=false" >> "$GITHUB_OUTPUT"
+          else
+            echo "run=true" >> "$GITHUB_OUTPUT"
+          fi
+
   lint-types:
     # ci-surfaces: lint-types.lint-types
     # render: python scripts/ci_surface_gates.py --render
-    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_LINT_TYPES != 'true') }}
+    if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_LINT_TYPES != 'true' && (needs.changes.outputs.run == 'true')) }}
+    needs: changes
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:

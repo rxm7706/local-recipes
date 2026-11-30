@@ -7749,3 +7749,16 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2026-11-29 - steward Story 153.2's independent review
   reason: named blocker: a change to pyforge-core's flag reader is outside Epic 153's surface and needs its own Story under spec-pyforge-core.
   status: open
+
+### DW-steward-155-5-1: operator: apply the required-checks ruleset on GitHub
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind.md`
+  summary: operator: apply `docs/governance/rulesets/required-checks.json` to `rxm7706/local-recipes`, so the `detectors` and `lint-types` checks are required on `main` and the blocking steps of rulings 2026-09-14 and D1 bind a merge.
+  evidence: steward Story 155.5 writes the document and validates it (`python3 scripts/protected_refs_ruleset_check.py --skip-live` exit 0), and the session hook denies `gh pr merge --admin` (`gh-pr-merge-admin` in `docs/governance/guild-roster.json`). No agent applies a ruleset: until the operator does, nothing on GitHub requires the checks, and a merge past a red Detectors or lint-types run is still possible.
+  location: docs/governance/rulesets/required-checks.json
+  origin: steward Story 155.5 (branch `harness-parity-gates`), operator ruling D20 of 2026-11-29
+  fix: the operator creates the ruleset from the document (repository Settings, Rules, or `gh api -X POST repos/rxm7706/local-recipes/rulesets --input` the document's one ruleset), keeps the admin role's bypass for marshal finalize's direct promote pushes, and then closes this row with the ruleset's id. Do it after this branch merges: the lint-types `changes` job must be on `main` first, or a recipes-only pull request waits for a check that never reports.
+  owner: steward
+  severity: medium
+  reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
+  status: open

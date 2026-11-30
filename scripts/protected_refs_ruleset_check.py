@@ -6,8 +6,10 @@ WHY scope=runtime: the check calls ``gh api`` against repository rulesets and
 as a vacuous pass (steward CAP-165 / Story 85.2).
 
 Exit 0 when the declared document matches the roster render, marshal policy
-branch entries match the roster, and (unless ``--fixture``) live rulesets match
-the document. Exit 1 naming each drift. Exit 2 when GitHub is unauthenticated,
+branch entries match the roster, the required-checks document
+(``docs/governance/rulesets/required-checks.json``, steward Story 155.5) names
+the operator bypass and checks that tracked workflows report on every pull
+request, and (unless ``--fixture``) live rulesets match the document. Exit 1 naming each drift. Exit 2 when GitHub is unauthenticated,
 rate-limited, or any API call fails — never pass on an unobservable read (AD-8).
 
 When a declared ruleset names a ``DeployKey`` bypass actor (``refs/heads/gitops/**``, steward
@@ -140,15 +142,33 @@ def check_document_freshness(
     return diffs
 
 
+def check_required_checks(
+    *,
+    required_path: Path | None = None,
+    workflows_dir: Path | None = None,
+) -> list[str]:
+    """steward Story 155.5: the required-checks ruleset document validates (offline; never applied by this check)."""
+    path = required_path or lib.REQUIRED_CHECKS_PATH
+    if not path.is_file():
+        return [f"missing declared document {path}"]
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        return [f"{path}: unreadable ({exc})"]
+    return lib.required_checks_findings(doc, workflows_dir or lib.WORKFLOWS_DIR)
+
+
 def run_check(
     *,
     roster: dict[str, Any],
     fixture_live: dict[str, dict[str, Any]] | None,
     repo: str,
     skip_live: bool,
+    required_path: Path | None = None,
+    workflows_dir: Path | None = None,
 ) -> tuple[list[str], int | None]:
     """Return (findings, exit_code_override). exit_code_override 2 = could not observe live."""
-    diffs: list[str] = []
+    diffs: list[str] = check_required_checks(required_path=required_path, workflows_dir=workflows_dir)
     try:
         declared_doc = lib.render_document(roster)
     except ValueError as exc:
@@ -201,6 +221,18 @@ def main() -> int:
         help="write docs/governance/rulesets/protected-refs.json from the roster",
     )
     parser.add_argument("--repo", default=DEFAULT_REPO, help="owner/repo for live gh api")
+    parser.add_argument(
+        "--required-checks",
+        type=Path,
+        default=None,
+        help="the required-checks ruleset document to validate (default docs/governance/rulesets/required-checks.json)",
+    )
+    parser.add_argument(
+        "--workflows-dir",
+        type=Path,
+        default=None,
+        help="the workflows a required check must be a job of (default .github/workflows)",
+    )
     args = parser.parse_args()
 
     roster = lib.load_roster()
@@ -234,6 +266,8 @@ def main() -> int:
         fixture_live=fixture_live,
         repo=args.repo,
         skip_live=args.skip_live or args.write_document,
+        required_path=args.required_checks,
+        workflows_dir=args.workflows_dir,
     )
 
     if args.json:

@@ -1054,6 +1054,41 @@ def match_gh_pr_merge_squash(ctx: Context, rule: dict[str, Any]) -> Optional[str
     return None
 
 
+def _is_gh_pr_merge(tokens: list[str]) -> bool:
+    """`gh pr merge`, with gh's own `-R`/`--repo` (and `--repo=`) before `pr` allowed (`gh -R o/r pr merge 1`)."""
+    if _contains(tokens, ["gh", "pr", "merge"]):
+        return True
+    for i, tok in enumerate(tokens):
+        if tok != "gh":
+            continue
+        j = i + 1
+        while j < len(tokens) and tokens[j].startswith("-"):
+            j += 2 if tokens[j] in ("-R", "--repo") else 1
+        if tokens[j : j + 2] == ["pr", "merge"]:
+            return True
+    return False
+
+
+_FALSE_FLAG_VALUES = frozenset({"false", "0", "f", "no", "off"})
+
+
+def _admin_flag_on(raw: str) -> bool:
+    """`--admin`, `--admin=<true>`, or an abbreviation of it (`--adm`), a redirect or subshell glued on stripped."""
+    tok = re.split(r"[)(;<>|&]", raw, maxsplit=1)[0]
+    if tok.startswith("--admin="):
+        return tok.split("=", 1)[1].strip("'\"").lower() not in _FALSE_FLAG_VALUES
+    return tok == "--admin" or (len(tok) >= 4 and tok.startswith("--ad") and "--admin".startswith(tok))
+
+
+def match_gh_pr_merge_admin(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """steward Story 155.5 (ruling D20 of 2026-11-29): an admin merge bypasses the checks the ruleset
+    docs/governance/rulesets/required-checks.json requires on main, the blocking steps of ruling D1 among them."""
+    for tokens in ctx.subcommands:
+        if _is_gh_pr_merge(tokens) and any(_admin_flag_on(tok) for tok in tokens):
+            return str(rule["reason"])
+    return None
+
+
 def match_gh_pr_create_missing_repo(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     for tokens in ctx.subcommands:
         if not _contains(tokens, ["gh", "pr", "create"]):
@@ -2320,6 +2355,7 @@ MATCHERS: dict[str, Callable[[Context, dict[str, Any]], Optional[str]]] = {
     "bmad-switch-unsafe": match_bmad_switch_unsafe,
     "git-commit-guardrail": match_git_commit_guardrail,
     "gh-pr-merge-squash": match_gh_pr_merge_squash,
+    "gh-pr-merge-admin": match_gh_pr_merge_admin,
     "gh-pr-create-missing-repo": match_gh_pr_create_missing_repo,
     "uv-run-outside-repo-root": match_uv_run_outside_repo_root,
     "spec-surface-bare-write-baseline": match_spec_surface_bare_write_baseline,

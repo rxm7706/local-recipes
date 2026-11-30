@@ -596,6 +596,39 @@ def test_gh_pr_merge_dashmerge_allowed(fake_repo: Path) -> None:
 
 
 # --------------------------------------------------------------------------
+# Rule 6b: gh-pr-merge-admin (steward Story 155.5, ruling D20 of 2026-11-29)
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "gh pr merge 1 --admin",
+        "gh pr merge --admin 1 --merge",
+        "gh pr merge 1 --merge --admin=true",
+        "gh -R rxm7706/local-recipes pr merge 1 --merge --admin",
+    ],
+)
+def test_gh_pr_merge_admin_denied(fake_repo: Path, command: str) -> None:
+    """An admin merge bypasses the required checks the ruleset names; the sanctioned form is `--merge` once green."""
+    result = _run(_claude_bash(command, fake_repo), fake_repo)
+    assert result.returncode == 0
+    assert _claude_deny_reason(result) == _real_rule_reason("gh-pr-merge-admin")
+
+
+@pytest.mark.parametrize("command", ["gh pr merge 1 --merge", "gh pr merge 1 --merge --admin=false", "gh pr view 1 --admin"])
+def test_gh_pr_merge_without_admin_allowed(fake_repo: Path, command: str) -> None:
+    result = _run(_claude_bash(command, fake_repo), fake_repo)
+    assert result.returncode == 0
+    assert result.stdout.strip() == ""
+
+
+def test_gh_pr_merge_admin_reason_names_the_sanctioned_form() -> None:
+    reason = _real_rule_reason("gh-pr-merge-admin")
+    assert "gh pr merge <n> --merge" in reason and "--admin" in reason
+
+
+# --------------------------------------------------------------------------
 # Rule 7: gh-pr-create-missing-repo
 # --------------------------------------------------------------------------
 
@@ -2368,3 +2401,9 @@ def test_a_failed_import_exits_2_naming_the_hook_and_the_module(tmp_path: Path) 
     assert "pre-shell.py" in lines[0]
     assert "tomllib" in lines[0]
 
+
+@pytest.mark.parametrize("prefix_id", _PREFIX_IDS_134_2)
+def test_155_5_prefixed_gh_pr_merge_admin_denied(fake_repo: Path, prefix_id: str) -> None:
+    result = _run(_claude_bash(_prefixed(prefix_id, "gh pr merge 1 --merge --admin"), fake_repo), fake_repo)
+    assert result.returncode == 0
+    assert _claude_deny_reason(result) == _real_rule_reason("gh-pr-merge-admin")

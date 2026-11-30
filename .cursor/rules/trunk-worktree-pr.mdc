@@ -19,8 +19,9 @@ not commit on the shared checkout.
    from a parallel agent.
 3. **Land with a PR** to `rxm7706/local-recipes`: `gh pr create --repo
    rxm7706/local-recipes`. Prove locally (`detectors-ci`, station tests,
-   `platform-ci-local` if platform). Merge `--merge` (admin if Actions is
-   still red). Add `maintenance` if the PR leaves `recipes/`. If `pixi.toml`
+   `platform-ci-local` if platform). Merge `--merge` once the checks are
+   green, never `--admin` (the hook denies it). Add `maintenance` if the PR
+   leaves `recipes/`. If `pixi.toml`
    changed, regenerate `environment.yaml` in the same PR.
 4. **Close the session:** run `scribe capture` — the session-close ritual for
    every harness (`AGENTS.md` § *Team memory*), not a Cursor-specific step.

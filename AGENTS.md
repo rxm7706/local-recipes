@@ -23,7 +23,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - `src/platform/` never imports `pyforge.*`; reach station code through `pyforge.core.station_port`. One dated carve-out, which only shrinks: `src/platform/ingest/github_projects/` (DW-steward-74-1), allowlisted file by file in steward's `tests/meta/test_object_store_seam_boundaries.py`. No `services/` or `:800x` process tree.
 - Any PR touching a path outside `recipes/` gets the `maintenance` label. A `pixi.toml` change regenerates `environment.yaml` in the same PR through `pixi run -e pyforge-steward pyforge steward estate reconcile` (or the exporter it wraps); that check ignores the label.
 - Never raise a `postgresql`/`libpq` pin to 18 or lift a psycopg/psycopg2/pgvector cap to clear a solve; the estate holds PostgreSQL 17 (fnd:CAP-12).
-- Merge with `gh pr merge --merge`, never `--rebase` (squash is disabled in the repository settings; a rebase merge leaves no merge subject for landing evidence either). Create with `gh pr create --repo rxm7706/local-recipes`.
+- Merge with `gh pr merge --merge`, never `--rebase` (squash is disabled in the repository settings; a rebase merge leaves no merge subject for landing evidence either), and never `--admin` (it bypasses the checks `docs/governance/rulesets/required-checks.json` requires on `main`; ruling D20). Create with `gh pr create --repo rxm7706/local-recipes`.
 - Commit messages carry no `Co-Authored-By` line and no AI attribution; the `commit-msg` hook in `.pre-commit-config.yaml` refuses them (`steward setup` installs it; `precommit-config-check` reds the file going missing).
 - Never open a feedstock, staged-recipes or upstream PR without an explicit ask; a green local build ends the task.
 - Never flip a ledger `blocked` key, and never dispatch outward work (a new repo, an upstream PR, disabling CI) without operator confirmation.
@@ -168,10 +168,10 @@ Agentic frameworks (BMAD, Agno, CrewAI, LangGraph) start from the Dream in `docs
 
 ## Session guardrails (enforced, not asserted)
 
-Seventeen of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
+Eighteen of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
 install, a live `pixi add`/`pixi update`, `scripts/bmad-switch` from a worktree or with
 `BMAD_ACTIVE_PROJECT` set, a `git commit` on `main`/the primary checkout or carrying
-`Co-Authored-By`/AI attribution, `gh pr merge --squash`, a `gh pr create` missing `--repo
+`Co-Authored-By`/AI attribution, `gh pr merge --squash` or `--admin`, a `gh pr create` missing `--repo
 rxm7706/local-recipes`, `uv run` off the repo root, a bare `spec_surface_check.py
 --write-baseline`, a direct write to `SPEC.md` / `sprint-status-ledger.yaml` / a tracked
 `implementation-artifacts/` path, an Edit or Write to a Dream, a Frame, a Spec folder, a governance Spec or the
@@ -194,7 +194,7 @@ script asserts its matchers are exactly that list at every run (a drift between 
 failure, not a silent gap) and never denies anything not on the list.
 
 **Gemini CLI, GitHub Copilot CLI, and Devin have no verified deny surface for this hook.** For
-them these seventeen rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
+them these eighteen rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
 assume they are enforced there.
 
 **Cursor** registers the same script on `beforeShellExecution` (deny) and `afterFileEdit` (warn); it

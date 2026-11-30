@@ -169,5 +169,14 @@ def test_the_real_platform_tree_carries_its_own_ruff_table_at_88_columns() -> No
 
 
 def test_the_lint_and_types_workflow_fires_on_src_platform() -> None:
-    text = (ROOT / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8")
-    assert '- "src/platform/**"' in text
+    assert "src/platform" in _lint_types_changes_pathspecs(ROOT)
+
+
+def _lint_types_changes_pathspecs(root: Path) -> list[str]:
+    """steward Story 155.5: lint-types.yml reports on every pull request; its `changes` job carries the paths the lint
+    gate reads, as the git pathspecs of one `git diff --quiet` (the list `on.pull_request.paths` held before)."""
+    import yaml  # noqa: PLC0415
+
+    workflow = yaml.safe_load((root / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
+    run = next(step["run"] for step in workflow["jobs"]["changes"]["steps"] if "run" in step)
+    return run.replace("\\\n", " ").split()

@@ -2,7 +2,7 @@
 title: '155.5: a required-check ruleset and an admin-merge denial make the blocking steps bind'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -162,3 +162,15 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the lint-types workflow moves its path filter into a `changes` job so its required check reports on every PR (a required check that never reports blocks a recipes-only PR for good), with AC9 and AC10; the rulesets check reds a path-filtered required workflow; the pause how-to says a pause also pauses the gates (AC11); AC1 split so the denial-forms file runs where it does not skip.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first, on the unchanged code: AC3 exit 1 (5 failed), the admin-merge forms exit 1 (23 failed; the three allow cases pass either way), and AC10 exit 1 (the package-change case read `on.pull_request.paths`). Green: AC1 exit 0 (625 passed), AC1b exit 0 (17 passed, no `SKIPPED`), AC2 exit 0, AC3 exit 0 (31 passed), AC4 prints 0, AC5 exit 0, AC6 exit 0 (52 passed), AC7 exit 0, AC9 exit 0, AC10 exit 0 (2 passed), AC11 prints 1. Status `in-review` until the independent code review (Step 4).
+  - The ruleset requires the checks `detectors` and `lint-types` (each job's id, as GitHub reports an unnamed job). Its bypass is the admin repository role (`actor_id` 5, `RepositoryRole`).
+  - The check reads the workflows without PyYAML, because AC3 runs in the stdlib-only `pyforge-ci`: top-level `on:` and `jobs:` blocks by indentation, job ids and job `name:` values, and whether `on.pull_request` carries `paths` or `paths-ignore`.
+  - The matcher denies `--admin`, `--admin=<true>` and abbreviations from `--ad`, with gh's `-R`/`--repo` before `pr` allowed. It allows `--admin=false`.
+  - `lint-types.yml`'s `changes` job runs `git diff --quiet` over the old path list and always answers `run=true` off a pull request, so a push to `main` and a manual run lint as before.
+    - Its script paths are one brace expansion. Written out, `scripts/target_version_check.py` and `scripts/precommit_config_check.py` read as running those lanes to `preflight_ci` (whose step matcher takes a step whose text holds a lane's whole command), and every touched preflight would have run them.
+    - The CI-surfaces registry gains `lint-types.changes`.
+    - Three steward meta-tests that pinned the old `on.pull_request.paths` text now read the `changes` job's pathspecs.
+    - `docs/reference/github-workflows.md` is regenerated.
+  - `AGENTS.md`'s Policy merge rule adds "never `--admin`", and § Session guardrails counts eighteen rules; the roster's `$comment_session_denials` says eighteen too. With the three steward denials, that is the 21 ids of `session_denials`.
+  - DW-steward-155-5-1 holds the operator's act: apply the ruleset on GitHub after this branch merges, so that the `changes` job is on `main` first.
+  - AC8 `pyforge-steward-live-test` exit 1, on the three causes named in Story 155.2's log only.
