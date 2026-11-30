@@ -565,7 +565,8 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
   summary: The literal argv `["deptry", "--version"]` / `["osv-scanner", "--version"]` now exists independently at three call sites (`DeptryEngine.run`'s own pre-flight, `OsvEngine.run`'s own pre-flight, and the new `run_doctor_checks`) with no shared constant — a future rename or flag change to either pre-flight invocation has to be applied at all three by hand. Pre-existing duplication pattern between the two engines' own pre-flights (Story 6.6) that this story's doctor aggregation extends to a third site rather than introduces fresh; low value to fix in isolation without also touching the two already-shipped, already-tested engine call sites.
   evidence: `engines.py` — `DeptryEngine.run`'s pre-flight, `OsvEngine.run`'s pre-flight, and the new `run_doctor_checks` each declare the same two argv literals locally. Raised by the Blind Hunter review pass.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: one DEPTRY_VERSION_ARGV / OSV_SCANNER_VERSION_ARGV module constant per engine; all four --version call sites read it (src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:177); test `tests/unit/test_engine_version_argv.py::test_version_argv_constants_reach_self_check_and_engine_preflight` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 
