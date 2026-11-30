@@ -4475,7 +4475,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_pilot_skills.py": "757ef81a69416010e501660b60376c74909f18fd",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py": "8e3bede97db35df6a7e0ae090a6fa5ec7a3a8537",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py": "da23eec4c817ced948f755a0727c024fbb6721a8",
-   "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py": "fe494b1d7abd2bc0f61b36d1a4520767074021ed",
+   "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py": "f722e3e73af167a1f28b6a3925a66e9ae7ee0aec",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py": "2e41545b21918ca122d50f776fbd65565e0a0828",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py": "9f361e21785050222201621fb9b490a52d3cb92a",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_budget.py": "2b383b6bb8c3ec6a942b531b74dfce3d671f8486",
@@ -4551,7 +4551,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "1a1d74a1cb229a80d52d7635cb0eb7bae348ded3"
+  "memlog": "8ff9dacf51287c83e2fb7b18016ae3d27ea0063e"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

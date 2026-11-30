@@ -437,11 +437,15 @@ def test_platform_ci_local_still_refuses_a_postgres_whose_data_lies_elsewhere(st
 
 
 @pytest.mark.skipif(not Path("/proc/self").is_dir(), reason="the reclaim reads /proc; without it the port is refused")
-def test_platform_ci_local_refuses_a_preflight_postgres_a_live_process_still_names(stub_root: tuple[Path, Path]) -> None:
+def test_platform_ci_local_refuses_a_preflight_postgres_a_live_process_still_names(
+    stub_root: tuple[Path, Path],
+) -> None:
     root, bin_dir = stub_root
     env = _env_base(root, bin_dir, lock=root / "lock", work=root / "work")
     scratch = root / "pyforge-preflight-live1234"
-    leftover = _plant_postgres(root, scratch / "lane" / "platform-ci-local" / "pg", int(env["PLATFORM_CI_LOCAL_PG_PORT"]))
+    leftover = _plant_postgres(
+        root, scratch / "lane" / "platform-ci-local" / "pg", int(env["PLATFORM_CI_LOCAL_PG_PORT"])
+    )
     lane = subprocess.Popen(
         ["sleep", "60"], env={**os.environ, **_marker_env(root), "TMPDIR": str(scratch / "lane")}, cwd=root
     )
