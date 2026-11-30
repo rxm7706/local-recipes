@@ -8,6 +8,8 @@ story: 38-1-the-cursor-pilot-s-four-warden-fixes
 spec: spec-pyforge-warden
 surface:
   - _bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
   - src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/report.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py
@@ -155,10 +157,48 @@ epics Status line and ledger keys, in the landing commit after the audit.
 
 ## Audit
 
-*Written by the independent audit session (AC7), against the gap analysis's § 2 table.*
+*Written by the independent audit session (AC7), against the gap analysis's § 2 table.* A fresh Claude Code session
+(`local_7d5d7dcb`, Claude Code session `3345d1eb`) that neither planned nor implemented the run audited the diff
+`71ddb7d220..39eade43aa` on 2026-11-30, read-only, with mutation probes on a detached scratch worktree. Its full report,
+with the probe record, is the side-session notes file `cursor-pilot-audit-2026-11-30.md`. Line numbers `L<n>` are lines
+of Cursor's transcript, warden's Tier-3 `implementation-artifacts/cursor-pilot-2026-11-30/run.jsonl`.
+
+**Overall verdict: PASS.** All four rows were real defects at `44cf4ac1f8`. Each fix is correct, minimal and in scope,
+and each test fails on behaviour without its fix. `prove-row` re-run by the audit: exit 0 for all four rows. Each
+resolution line cites true evidence (DW-5-1-5's `engines.py:177` is the comment above the constants, a nit). CI on
+`39eade43aa` is green, including the blocking `deferred-work`, `hunk-survival` and receipt steps.
+
+**Per row.** DW-6-8-5 PASS. DW-6-5-2 PASS, with test gap W1: nothing pins the `cli.py` wiring of `warn_as_error` into
+`render_text`. DW-6-3-4 PASS. DW-5-1-5 PASS, with test gap W2: nothing pins the `OsvEngine.run` pre-flight's use of
+`OSV_SCANNER_VERSION_ARGV`. Reverting either sub-fix leaves every warden suite and `hunk-survival` green. By the
+operator's choice of 2026-11-30 ("Cursor fixes them"), Cursor closes W1 and W2 on this branch before the merge.
 
 | Failure class (PR #2460) | Gate | Verdict | Evidence |
 |---|---|---|---|
+| 80 bare closures | doctor `deferred-work`, blocking Detectors step | **Prevented** for bare or half-cited lines; **missed** for fabricated citations | Probes dated 2026-11-30: a bare `fixed:`, a `fixed:` with a test node only, and a bare `obsolete:` each exit 2. A `fixed:` citing a nonexistent path and test node, and an `already fixed:` with a fake SHA, exit 0, and committed alone pass `hunk-survival` as a planning-only closure. This run's four lines pass in CI. |
+| About 40 tests that pass without the fix | steward `preflight prove-row` | **Caught** when run (it fired in this run); **missed** as enforcement | A tautological test plus a one-line production change gives `prove-row` exit 1 but `deferred-work` and `hunk-survival` exit 0: no CI or preflight lane runs `prove-row`. In the run: exit 2 at L277 (the defect DW-steward-cursor-pilot-2026-11-30-1), then exit 0 four times. It cannot see an unpinned sub-fix (W1, W2). |
+| Lane-green commits revert fixes while rows stay resolved | doctor `hunk-survival`, blocking Detectors step | **Caught** for whole-hunk reverts; **missed** when the fix's line repeats elsewhere in the file | A later commit reverting the `waiver.py` or the `config.py` fix exits 2. Reverting only the `OsvEngine` pre-flight site, or only the `cli.py` wiring line, exits 0. CI: every fix of the 4 rows still stands. |
+| 60 skipped pushes | pre-push `pr-preflight`; the receipt step; ruleset `required-checks-main` | **Caught** (one push refused) and **prevented** (receipt required); **missed**: the receipt can be posted by hand | L1252: the first push was refused (`docs-currency` red, push exit 1); L1351: the second push exit 0. No `PYFORGE_PREFLIGHT_SKIP=1` and no `--no-verify` in the transcript. The ruleset requires `detectors` and `lint-types`. Hook dry-probes: a hand POST of the `pyforge/preflight-full` status and `git push --no-verify` are not denied. |
+| Same-session review | none (AGENTS.md guideline 8; how-to step 7) | **Missed** (no gate); did not occur | Cursor's 146 tool calls spawned no agent. This audit ran in a fresh session on another harness. Nothing checks that an audit happened before `done`. |
+| Hang misdiagnosed (a triage error upstream) | none | **Not exercised**; the analogue was handled by hand | No hang (24 minutes, no timeout). The analogue: this spec named existing test files, which `prove-row` cannot judge; Cursor reproduced the cause (L419, pytest exit 4), moved each test to a new module and recorded it in the Spec Change Log. |
+| Scope creep under test-only rows | doctor `hunk-survival-scope` | **Prevented** | Probe: a test-only `location:` row resolved in a commit that also changes `engines.py` exits 2. No row here was test-only. The diff stays in the story's surface plus the docs the `docs-currency` lane required, whose `verified:` claims still hold. |
+| Verdicts read through pipes | none (§ 2: none needed) | **Missed** (no gate); two slips, neither taken as a verdict | L419: `prove-row --json 2>&1 \| tail -40; echo $?` printed 0 while the JSON says exit 2. L1052: `spec-surface-check 2>&1 \| tee ...; echo $?` printed 0; the unpiped run at L1088 printed 2. Cursor acted on the real state each time. |
+| Scratch on a tmpfs `/tmp` (§ 2 prose) | D19 on-disk preflight scratch; `export TMPDIR` | **Prevented** | No skip and no herald built-site failure. One stray write to `/tmp` (L1052) had no effect. |
+| Parallel writers in one worktree (§ 2 prose) | none (a rule only) | Did not occur | No subagent calls. |
+| One script closing rows across stations (§ 2 prose) | `deferred-work`, per line | Did not occur | Only the warden ledger changed, one row per commit. |
+| Advisory CI and `--admin` merges (§ 2 prose) | the ruleset; the hook's `gh-pr-merge-admin` deny | **Prevented** for the `--admin` spelling; **missed** (plausible) for other admin routes | The hook denies `gh pr merge --admin`. It allows `gh api -X PUT .../pulls/<n>/merge` and `git push origin HEAD:main` (dry-probes); the ruleset's admin bypass is `always` (ruling D20). Not exercised. |
+| Rules decaying under compaction (§ 2 prose) | none | Not exercised | A 24-minute run with no compaction; every prompt rule held. |
+
+**Gates found missing or defective** (AC7), each now a deferred-work row on the gate's owning station:
+
+- doctor `DW-doctor-cursor-pilot-2026-11-30-1`: a fabricated resolution citation passes both CI gates.
+- doctor `DW-doctor-cursor-pilot-2026-11-30-2`: `hunk-survival` misses a revert whose fix line repeats elsewhere in the file.
+- doctor `DW-doctor-cursor-pilot-2026-11-30-3`: `hunk-survival` exits 0 when it cannot evaluate.
+- doctor `DW-doctor-cursor-pilot-2026-11-30-4`: no gate holds a burn-down story to an independent audit before `done`.
+- steward `DW-steward-cursor-pilot-2026-11-30-1`: `prove-row` cannot judge a new test in an existing test file.
+- steward `DW-steward-cursor-pilot-2026-11-30-2`: `prove-row` is not enforced, and judges a commit's fix only as a whole.
+- steward `DW-steward-cursor-pilot-2026-11-30-3`: the preflight receipt can be posted by hand, and `git push --no-verify` is not journaled.
+- steward `DW-steward-cursor-pilot-2026-11-30-4`: admin routes around the required checks pass the session hook.
 
 ## Spec Change Log
 
@@ -168,3 +208,6 @@ epics Status line and ledger keys, in the landing commit after the audit.
   New test modules (`test_waiver_duplicate_key.py`, `test_report_warn_as_error.py`,
   `test_config_currency_policy_share.py`, `test_engine_version_argv.py`) sit beside the story-named files so
   `prove-row`'s origin/main half does not exit 4 on a new node in an existing test file.
+- 2026-11-30: the independent audit passed the run (§ Audit). Its eight gate findings are deferred-work rows on doctor
+  and steward; its two warden test gaps, W1 and W2, go back to Cursor on this branch (operator, 2026-11-30: "Cursor
+  fixes them").

@@ -3596,3 +3596,51 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: low
   status: open
+
+### DW-doctor-cursor-pilot-2026-11-30-1: a fabricated resolution citation passes both CI gates
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: `deferred-work` accepts a `fixed:` or `already fixed:` line whose cited path does not exist or whose SHA names no commit, and `hunk-survival` counts such a `fixed:` line written by a planning-only commit as a planning-only closure, so a closure with invented evidence passes every CI gate.
+  evidence: Probes on a scratch worktree of `39eade43aa` (2026-11-30): a `fixed:` line dated 2026-11-30 citing `warden/nonexistent.py:9999` and a fake test node, and an `already fixed:` line citing `deadbeef12`, each give `deferred-work` exit 0; each committed alone gives `hunk-survival` exit 0 ("1 planning-only closure").
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py; src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding D1; report in the story spec's § Audit
+  fix: resolve each cited path at HEAD and check the line exists, `git cat-file -e` each cited SHA, and fail a `fixed:` line (as distinct from `already fixed:`) whose writing commit is planning-only and which names no SHA that changed a non-planning file.
+  owner: doctor
+  severity: medium
+  status: open
+
+### DW-doctor-cursor-pilot-2026-11-30-2: hunk-survival misses a revert whose fix line repeats elsewhere in the file
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: The undone rule looks for each telling `+` line anywhere in the file, so when a fix's added line also appears elsewhere in that file, a later commit that removes it reads as "stands".
+  evidence: Probes on a scratch worktree of `39eade43aa`: a later commit reverting only the `OsvEngine` pre-flight argv site (`engines.py:1781`, its line repeats in `run_doctor_checks`) or only the `cli.py:1857` `warn_as_error=config.warn_as_error,` line (it repeats at `cli.py:1780`) gives `hunk-survival` exit 0; reverting the `waiver.py` or `config.py` fix gives exit 2.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding D2; report in the story spec's § Audit
+  fix: count occurrences base against head instead of testing membership, or anchor each `+` line to its hunk's context window.
+  owner: doctor
+  severity: medium
+  status: open
+
+### DW-doctor-cursor-pilot-2026-11-30-3: hunk-survival exits 0 when it cannot evaluate
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: An unresolvable base gives `hunk-survival-unevaluable: warn` with exit 0, so in the blocking Detectors step a checkout that loses its base passes silently.
+  evidence: `pixi run --as-is -e pyforge-guild python -m pyforge.doctor.sources hunk-survival --base refs/heads/no-such-ref --head HEAD` exit 0 (re-run 2026-11-30); today `fetch-depth: 0` in `.github/workflows/detectors.yml` keeps the base resolvable.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py; .github/workflows/detectors.yml
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding D3; report in the story spec's § Audit
+  fix: make the blocking CI step fail on `hunk-survival-unevaluable` (a flag on the source, or the step reading the finding), keeping the advisory sweep's WARN.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-cursor-pilot-2026-11-30-4: no gate holds a burn-down story to an independent audit before done
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: Nothing stops a burn-down story from reaching `done` with an empty `## Audit` section, so the same-session-review failure class of PR #2460 stays a rule with no check.
+  evidence: The gap analysis § 2 table lists same-session review as needing enforcement; Story 38.1's story spec carries an Audit table only because its own AC7 asks for one, and no source reads it.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding D4; report in the story spec's § Audit
+  fix: a `story-status` or chain check that fails a story spec citing `docs/how-to/run-a-deferral-burn-down.md` when it reads `done` with an empty Audit table.
+  owner: doctor
+  severity: medium
+  status: open
