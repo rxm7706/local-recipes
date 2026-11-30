@@ -132,11 +132,39 @@ def test_claude_md_imports_the_team_memory_index_as_a_bare_line() -> None:
     assert (root / ".claude" / "memory" / "MEMORY.md").is_file()
 
 
+BMAD_ESTATE_CATALOG = "docs/reference/bmad-estate-llms-full.md"
+
+
+def _read_on_trigger_rows(agents_text: str) -> list[str]:
+    """The table rows between the `## Read on trigger` heading and the next `## ` heading.
+
+    The catalog path also appears in other AGENTS.md sections, so a bare substring test passes
+    with the row deleted; only a row inside this section is the pointer."""
+    lines = agents_text.splitlines()
+    try:
+        start = lines.index("## Read on trigger") + 1
+    except ValueError:
+        return []
+    end = next((i for i in range(start, len(lines)) if lines[i].startswith("## ")), len(lines))
+    return [line for line in lines[start:end] if line.startswith("|")]
+
+
 def test_agents_md_read_on_trigger_names_the_bmad_estate_catalog() -> None:
     """DW-scribe-egm-2026-11-05-1: deleting the catalog's Read-on-trigger row fails."""
     text = (_repo_root() / "AGENTS.md").read_text(encoding="utf-8")
-    assert "## Read on trigger" in text
-    assert "docs/reference/bmad-estate-llms-full.md" in text
+    rows = [row for row in _read_on_trigger_rows(text) if BMAD_ESTATE_CATALOG in row]
+    assert rows, f"AGENTS.md `## Read on trigger` table must carry a row that names {BMAD_ESTATE_CATALOG}"
+
+
+def test_the_read_on_trigger_check_fails_when_only_the_row_is_removed() -> None:
+    """The row guard reads the section: the catalog path elsewhere in AGENTS.md does not stand in for the row."""
+    text = (_repo_root() / "AGENTS.md").read_text(encoding="utf-8")
+    kept = text.splitlines()
+    without_row = "\n".join(line for line in kept if not (line.startswith("|") and BMAD_ESTATE_CATALOG in line))
+    assert len(without_row.splitlines()) < len(kept), "the live Read-on-trigger row is the one this test removes"
+    assert BMAD_ESTATE_CATALOG in without_row, "the path must still appear outside the table for this test to bite"
+    assert not [row for row in _read_on_trigger_rows(without_row) if BMAD_ESTATE_CATALOG in row]
+    assert not _read_on_trigger_rows("## Elsewhere\n| a | b |\n")
 
 
 def test_gemini_settings_name_agents_md_first() -> None:

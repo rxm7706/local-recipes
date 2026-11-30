@@ -286,7 +286,7 @@ def _build_parser() -> _HeraldArgumentParser:
     sync_all_parser.add_argument(
         "--dry-run",
         action="store_true",
-        help="list the decks a run would sync (per deck: would-sync) without writing anything",
+        help="list the decks a run would sync (per deck: would-sync, or would-sync (facts)) without writing anything",
     )
     qa = deck_subparsers.add_parser(
         "qa",

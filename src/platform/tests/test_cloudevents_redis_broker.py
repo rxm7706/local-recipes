@@ -22,6 +22,7 @@ from types import SimpleNamespace
 from typing import Any
 
 import pytest
+import redis
 from celery import shared_task
 from django.core.management import call_command
 from django.core.management.base import CommandError
@@ -847,6 +848,144 @@ def test_run_passes_stops_after_pass_harvests_on_schedule_and_waits_only_when_id
         ("consume", 0),
         ("harvest", None),
     ]
+
+
+class _OutageFabric(_TracingFabric):
+    """A fabric whose broker is down for its first ``failures`` calls to ``where``."""
+
+    def __init__(
+        self, broker: Any, failures: list[Exception], where: str = "consume"
+    ) -> None:
+        super().__init__(broker)
+        self._failures = failures
+        self._where = where
+
+    def _maybe_fail(self) -> None:
+        if self._failures:
+            self.trace.append(("down", self._where))
+            raise self._failures.pop(0)
+
+    def consume(self, *args: Any, **kwargs: Any) -> int:
+        if self._where == "consume":
+            self._maybe_fail()
+        return super().consume(*args, **kwargs)
+
+    def harvest_poison(self, *args: Any, **kwargs: Any) -> int:
+        if self._where == "harvest":
+            self._maybe_fail()
+        return super().harvest_poison(*args, **kwargs)
+
+
+def test_run_passes_backs_off_a_lost_broker_and_keeps_consuming() -> None:
+    """DW-FU-42-3-16: a redis ConnectionError or TimeoutError in the loop is a wait, not the end."""
+    broker = MemoryRedis()
+    fabric = _OutageFabric(
+        broker,
+        [
+            redis.exceptions.ConnectionError("down"),
+            redis.exceptions.TimeoutError("slow"),
+        ],
+    )
+    fabric.ensure_group("doctor")
+    fabric.publish(_envelope(data={"package": "p", "reason": "r"}))
+    stop = _RecordingStop(fabric, stop_on_wait=3)
+    result = run_passes(
+        fabric,
+        "doctor",
+        "doctor-1",
+        lambda event: None,
+        interval=0.5,
+        harvest_every=0,
+        once=False,
+        stop=stop,
+    )
+    assert result == (5, 1, 0)
+    # The wait doubles per consecutive failure (0.5, 1.0), resets once a pass
+    # reaches the broker, and the event published before the outage is handled.
+    assert fabric.trace == [
+        ("down", "consume"),
+        ("wait", 0.5),
+        ("down", "consume"),
+        ("wait", 1.0),
+        ("consume", 1),
+        ("consume", 0),
+        ("wait", 0.5),
+        ("consume", 0),
+    ]
+
+
+def test_run_passes_backs_off_a_lost_broker_during_harvest() -> None:
+    broker = MemoryRedis()
+    fabric = _OutageFabric(
+        broker, [redis.exceptions.ConnectionError("down")], where="harvest"
+    )
+    fabric.ensure_group("doctor")
+    stop = _RecordingStop(fabric, stop_on_wait=1)
+    result = run_passes(
+        fabric,
+        "doctor",
+        "doctor-1",
+        lambda event: None,
+        interval=0.5,
+        harvest_every=1,
+        once=False,
+        stop=stop,
+    )
+    assert result == (2, 0, 0)
+    # The harvest that lost the broker is retried on the next pass.
+    assert fabric.trace == [
+        ("consume", 0),
+        ("down", "harvest"),
+        ("wait", 0.5),
+        ("consume", 0),
+        ("harvest", None),
+    ]
+
+
+@pytest.mark.parametrize("where", ["consume", "harvest"])
+@pytest.mark.parametrize(
+    "error", [redis.exceptions.ConnectionError, redis.exceptions.TimeoutError]
+)
+def test_run_passes_once_raises_when_the_broker_is_lost(
+    where: str, error: type[Exception]
+) -> None:
+    """DW-FU-42-3-16: ``--once`` has no loop to retry in; it must not report a clean pass."""
+    fabric = _OutageFabric(MemoryRedis(), [error("down")], where=where)
+    fabric.ensure_group("doctor")
+    stop = _RecordingStop(fabric)
+    with pytest.raises(error, match="down"):
+        run_passes(
+            fabric,
+            "doctor",
+            "doctor-1",
+            lambda event: None,
+            interval=0.5,
+            harvest_every=0,
+            once=True,
+            stop=stop,
+        )
+    assert stop.waits == 0
+
+
+def test_consume_events_once_fails_when_the_broker_is_down() -> None:
+    _ensure_django()
+
+    class DownBroker(MemoryRedis):
+        def xreadgroup(self, *args: Any, **kwargs: Any) -> Any:
+            msg = "broker unreachable"
+            raise redis.exceptions.ConnectionError(msg)
+
+    broker = DownBroker()
+    out = StringIO()
+    with pytest.raises(redis.exceptions.ConnectionError, match="broker unreachable"):
+        call_command(
+            "consume_events",
+            station="doctor",
+            client=broker,
+            once=True,
+            stdout=out,
+        )
+    assert "passes=" not in out.getvalue()
 
 
 def test_parse_traceparent_rejects_version_ff_and_zero_ids() -> None:

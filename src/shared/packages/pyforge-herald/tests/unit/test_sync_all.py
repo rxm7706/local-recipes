@@ -59,9 +59,14 @@ def refresh_flag_on(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
 class FakeFactsRefresher:
     def __init__(self, *, overrode: int = 0, fails: HeraldError | None = None, fails_for: str | None = None):
         self.calls: list[tuple[str, Path]] = []
+        self.checks: list[tuple[str, Path]] = []
         self._overrode = overrode
         self._fails = fails
         self._fails_for = fails_for
+
+    def facts_would_move(self, *, slug: str, repo_root: Path) -> bool:
+        self.checks.append((slug, repo_root))
+        return False
 
     def refresh(self, *, slug: str, repo_root: Path) -> int:
         self.calls.append((slug, repo_root))
@@ -411,6 +416,70 @@ def test_pixi_facts_refresher_raises_on_a_nonzero_exit(monkeypatch, tmp_path: Pa
         PixiFactsRefresher().refresh(slug="pyforge-warden", repo_root=tmp_path)
 
 
+def _check_summary(*, mismatch: int = 0, drifted: int = 0, unmarked: int = 0) -> str:
+    return (
+        f"summary   pyforge-warden: {unmarked} unmarked, {mismatch} mismatch, {drifted} drifted, "
+        "0 unsourced, 0 unshown; facts 5/5\n"
+    )
+
+
+@pytest.mark.parametrize(
+    ("summary", "moves"),
+    [
+        (_check_summary(), False),
+        (_check_summary(unmarked=3), False),
+        (_check_summary(drifted=2), True),
+        (_check_summary(mismatch=1), True),
+    ],
+)
+def test_pixi_facts_refresher_reads_the_check_summary_not_the_exit_code(
+    monkeypatch, tmp_path: Path, summary: str, moves: bool
+):
+    """``deck-facts --check`` exits 0 whatever it finds; the summary line is the verdict (herald 67-5-2)."""
+    _deck_with_facts(tmp_path)
+    calls: list[list[str]] = []
+
+    def fake_run(cmd, **kwargs):
+        calls.append(cmd)
+        return _FakeCompleted(returncode=0, stdout='drifted   x  ledger "1", fresh "2"\n' + summary)
+
+    monkeypatch.setattr(sync_all_module.subprocess, "run", fake_run)
+
+    assert PixiFactsRefresher().facts_would_move(slug="pyforge-warden", repo_root=tmp_path) is moves
+    assert calls == [["pixi", "run", "-e", "pyforge-guild", "deck-facts", "pyforge-warden", "--check"]]
+
+
+def test_pixi_facts_refresher_check_skips_a_deck_with_no_facts_ledger(monkeypatch, tmp_path: Path):
+    _make_deck_dir(tmp_path, "agentic-sdlc")
+
+    def fake_run(cmd, **kwargs):
+        raise AssertionError(f"deck-facts must not run for a deck with no facts.yaml: {cmd}")
+
+    monkeypatch.setattr(sync_all_module.subprocess, "run", fake_run)
+
+    assert PixiFactsRefresher().facts_would_move(slug="agentic-sdlc", repo_root=tmp_path) is False
+
+
+def test_pixi_facts_refresher_check_raises_when_the_summary_line_is_absent(monkeypatch, tmp_path: Path):
+    _deck_with_facts(tmp_path)
+    monkeypatch.setattr(sync_all_module.subprocess, "run", lambda cmd, **kw: _FakeCompleted(stdout=""))
+
+    with pytest.raises(HeraldError, match="printed no summary line"):
+        PixiFactsRefresher().facts_would_move(slug="pyforge-warden", repo_root=tmp_path)
+
+
+def test_pixi_facts_refresher_check_raises_on_a_nonzero_exit(monkeypatch, tmp_path: Path):
+    _deck_with_facts(tmp_path)
+    monkeypatch.setattr(
+        sync_all_module.subprocess,
+        "run",
+        lambda cmd, **kw: _FakeCompleted(returncode=2, stderr="no ledger"),
+    )
+
+    with pytest.raises(HeraldError, match="deck-facts --check failed"):
+        PixiFactsRefresher().facts_would_move(slug="pyforge-warden", repo_root=tmp_path)
+
+
 class _NoopExporter:
     """A ``DeckExporter`` double that touches nothing -- injected via
     ``PixiDeckDeriver(exporter_factory=...)`` so these tests never reach
@@ -716,6 +785,24 @@ def test_a_facts_only_dry_run_is_named(tmp_path: Path, refresh_flag_on: None) ->
     _real_deck(tmp_path)
     sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=RealFilesDeriver())
     report = sync_all(repo_root=tmp_path, dry_run=True, facts_refresher=_Facts(), deriver=FakeDeriver())
+    assert report.decks[0].labels() == ("would-sync (facts)",)
+
+
+def test_the_default_dry_run_names_a_facts_only_move_through_the_real_refresher(
+    monkeypatch, tmp_path: Path, refresh_flag_on: None
+) -> None:
+    """The row's defect: the dry run's default refresher never asked, so a facts-only move read ``unchanged``."""
+    _real_deck(tmp_path)
+    sync_all(repo_root=tmp_path, facts_refresher=FakeFactsRefresher(), deriver=RealFilesDeriver())
+    (tmp_path / "presentations" / "pyforge-warden" / "facts.yaml").write_text("facts: []\n", encoding="utf-8")
+    monkeypatch.setattr(
+        sync_all_module.subprocess,
+        "run",
+        lambda cmd, **kw: _FakeCompleted(stdout=_check_summary(drifted=1)),
+    )
+
+    report = sync_all(repo_root=tmp_path, dry_run=True, deriver=FakeDeriver())
+
     assert report.decks[0].labels() == ("would-sync (facts)",)
 
 

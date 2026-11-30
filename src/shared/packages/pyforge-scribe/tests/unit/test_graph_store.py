@@ -202,9 +202,7 @@ def test_the_plugin_calls_next_when_one_is_supplied(tmp_path: Path) -> None:
         seen["store"] = context["store"]
         return "went"
 
-    result = FlatFileGraphStorePlugin().call(
-        "around", {"store_path": tmp_path / "graph.json", "next": nxt}
-    )
+    result = FlatFileGraphStorePlugin().call("around", {"store_path": tmp_path / "graph.json", "next": nxt})
     assert result == "went"
     assert isinstance(seen["store"], FlatFileGraphStore)
 
