@@ -5084,7 +5084,7 @@
    "src/platform/tests/test_idp_revoke_next_request.py": "ec194ada87405925c736a5c0a2e039184f6cd4d5",
    "src/platform/tests/test_import_gate.py": "5d65fed268087341b3b9c360608e928f6d2ed0a9",
    "src/platform/tests/test_isolation_and_statelessness.py": "27daec7921a7186c314954374fc4220f058908ba",
-   "src/platform/tests/test_jwks_fetch.py": "f8be3a765c3fb84fd4b9fe06cdccbfc39f61f86c",
+   "src/platform/tests/test_jwks_fetch.py": "8909327fe6a187e940a221be8072ece265c73b2b",
    "src/platform/tests/test_langflow_auth_posture.py": "34f3e9383dc09290047f8fc4551e1e03be5e160b",
    "src/platform/tests/test_langflow_mount.py": "9c419510f8bbf091965edf36be4a365fd35454c0",
    "src/platform/tests/test_liquibase_update.py": "16aafe403b2c8a278d9a3b6ef188461725c9c341",
@@ -5916,7 +5916,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "1d66d7b95252a090b63e5ac0e244ed0d99e789e9"
+  "memlog": "2b57fe163ac43b43dab52eed1221138a50a48ffd"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
