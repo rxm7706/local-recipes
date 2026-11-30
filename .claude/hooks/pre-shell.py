@@ -8,16 +8,18 @@ session rules that were previously prose only (the seventeenth is the writer
 lock's chain-write denial, steward Story 121.4), plus three steward
 operator-consent denials. Registered on `Bash` and on
 `Edit`/`Write`/`NotebookEdit` in `.claude/settings.json` (Claude Code) and on
-`beforeShellExecution` / `afterFileEdit` in `.cursor/hooks.json` (Cursor) --
+`beforeShellExecution` and `preToolUse` (edits, deletes and MCP calls) in `.cursor/hooks.json` (Cursor) --
 THE SAME FILE serves both harnesses; each hook config just points its own
 harness's event(s) at this one script, and this script tells the two apart by
-the shape of the JSON on stdin (see `detect()`).
+the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it imports from
+`.claude/settings.json`, with its own `preToolUse` payload (`Shell` for `Bash`, `MCP:<tool>` for an
+`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5).
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in
 AGENTS.md (see AGENTS.md's own "Session guardrails" section; do not assume
-this script runs there). Cursor has no before-MCP deny; MCP submission there
-stays instruction-only (Story 85.8).
+this script runs there). Cursor's `preToolUse` denies an MCP submission call as Claude Code's
+`PreToolUse` does (Story 156.5; Story 85.8 had found no before-MCP deny there).
 
 THE CLOSED LIST. `docs/governance/guild-roster.json`'s `session_denials`
 array is the ONE declared source of what this hook denies and the one-line
@@ -29,13 +31,17 @@ silent skip) on any drift between the two. The roster is read from the tree
 the hook script lives in, so the matchers and the roster always come from one
 revision whatever the tool call's cwd.
 
-Cursor's `afterFileEdit` has no permission/deny or message-injection output
-in its current schema (checked live against https://cursor.com/docs/agent/hooks,
-2026-09-20), and Cursor has no "before write" event for file edits at all --
-so the file rules there are necessarily a post-hoc WARN: a clear message on
-stderr plus a non-zero exit (visible in Cursor's own hook log), not a block.
-On Claude Code, by contrast, `Edit`/`Write`/`NotebookEdit` are `PreToolUse`-gated,
-so this script denies the edit outright before it lands.
+Cursor's `preToolUse` (captured live from cursor-agent 2026.10.22 on 2026-11-30; the scrubbed payloads are
+`tests/scripts/fixtures/cursor_hooks/`) fires before `Write` (a create and an edit alike), `StrReplace`, `Delete`,
+`Shell` and `MCP:<tool>`, and takes `permission: deny`, so the file rules deny an edit before it lands, as on Claude
+Code. `afterFileEdit` is still read (a post-hoc WARN: stderr plus a non-zero exit, since that event cannot deny) for a
+configuration that registers it; this repository's `.cursor/hooks.json` no longer does.
+
+FAIL CLOSED ON A PAYLOAD IT DOES NOT KNOW (Story 156.5, ruling D8). A payload whose harness or event this script does
+not recognise, on a gated tool (a shell, an edit or delete, or an MCP submission tool, in any harness's spelling), is
+denied with a message naming this file: exit 2 and a `permission: deny` line, which Claude Code and Cursor both read as
+a block. A non-gated tool on such a payload is allowed. This is the hook's failure posture, outside the closed list:
+it adds no `session_denials` id, like the import failure below.
 
 FAIL LOUD, NEVER SILENT SKIP. A governance-file integrity problem (a missing
 `session_denials` list, a rule id with no matcher or a matcher with no rule
@@ -100,18 +106,56 @@ class Context:
     mcp_tool_input: dict[str, Any] = field(default_factory=dict)
 
 
+#: The edit tools, in Claude Code's and Cursor's spellings (Cursor's `Write` is a create and an edit alike).
+_EDIT_TOOLS = frozenset({"Edit", "Write", "NotebookEdit", "MultiEdit", "StrReplace", "Delete"})
+_SHELL_TOOLS = frozenset({"Bash", "Shell"})
+#: The conda_forge_server tools whose call is outward work (`outward-mcp-submission`).
+_MCP_SUBMISSION_SERVER = "conda_forge_server"
+_MCP_SUBMISSION_SHORT = frozenset({"submit_pr", "prepare_submission_branch", "migrate_to_v1"})
+
+
+def _mcp_full_name(tool_name: str, server: Optional[str] = None) -> Optional[str]:
+    """`mcp__<server>__<tool>` for an MCP tool in any harness's spelling, or None when it is not one.
+
+    Cursor's `preToolUse` names an MCP tool `MCP:<tool>` with no server, so a short name that is one of
+    conda_forge_server's submission tools reads as that tool: a same-named tool of another server is held to the
+    same rule, which only ever over-denies.
+    """
+    if tool_name.startswith("mcp__"):
+        return tool_name
+    if tool_name.startswith("MCP:"):
+        short = tool_name[len("MCP:"):]
+        return f"mcp__{_MCP_SUBMISSION_SERVER}__{short}" if short in _MCP_SUBMISSION_SHORT else f"mcp__?__{short}"
+    if server:
+        return f"mcp__{server}__{tool_name}"
+    return None
+
+
+def _is_gated_tool(payload: dict[str, Any]) -> bool:
+    """Whether a payload names a tool a session denial can apply to, in any harness's spelling."""
+    tool_name = payload.get("tool_name")
+    if not isinstance(tool_name, str):
+        return False
+    if tool_name in _SHELL_TOOLS or tool_name in _EDIT_TOOLS:
+        return True
+    server = payload.get("mcp_server_name")
+    full = _mcp_full_name(tool_name, server if isinstance(server, str) else None)
+    return full is not None and full.rsplit("__", 1)[-1] in _MCP_SUBMISSION_SHORT
+
+
 def detect(payload: dict[str, Any]) -> tuple[str, str]:
     """Return (harness, kind) for the hook payload on stdin.
 
-    Claude Code's `PreToolUse` wraps everything in `tool_name`/`tool_input`;
-    Cursor's `beforeShellExecution`/`afterFileEdit` are flat, keyed off
-    `hook_event_name`. `kind` is "other" for anything neither harness's
-    session-guardrail surface covers (e.g. Claude's Read, Cursor's
-    sessionStart) -- `main()` no-ops on "other" without evaluating any rule.
+    Claude Code's `PreToolUse` wraps everything in `tool_name`/`tool_input`. Cursor's `preToolUse` does too (the
+    same payload reaches a hook Cursor imports from `.claude/settings.json`), while its `beforeShellExecution`,
+    `beforeMCPExecution` and `afterFileEdit` are flat, keyed off `hook_event_name`. `kind` is "other" for anything
+    neither harness's session-guardrail surface covers (Claude's Read, Cursor's sessionStart) -- `main()` no-ops on
+    "other" -- and "gated-unknown" for a payload this script does not recognise on a gated tool, which `main()`
+    denies (fail closed, Story 156.5).
     """
     event = payload.get("hook_event_name")
+    tool_name = payload.get("tool_name")
     if event == "PreToolUse":
-        tool_name = payload.get("tool_name")
         if tool_name == "Bash":
             return "claude", "bash"
         if tool_name in ("Edit", "Write", "NotebookEdit"):
@@ -119,10 +163,22 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
         if isinstance(tool_name, str) and tool_name.startswith("mcp__"):
             return "claude", "mcp"
         return "claude", "other"
+    if event == "preToolUse":
+        if tool_name in _SHELL_TOOLS:
+            return "cursor", "bash"
+        if tool_name in _EDIT_TOOLS:
+            return "cursor", "edit_write"
+        if isinstance(tool_name, str) and tool_name.startswith("MCP:"):
+            return "cursor", "mcp"
+        return "cursor", "other"
     if event == "beforeShellExecution":
         return "cursor", "bash"
+    if event == "beforeMCPExecution":
+        return "cursor", "mcp"
     if event == "afterFileEdit":
         return "cursor", "edit_write"
+    if _is_gated_tool(payload):
+        return "unknown", "gated-unknown"
     return "unknown", "other"
 
 
@@ -140,11 +196,14 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
             file_path = tool_input.get("file_path") or tool_input.get("notebook_path")
     else:  # cursor
         roots = payload.get("workspace_roots") or []
-        cwd = payload.get("cwd") or (roots[0] if roots else os.getcwd())
+        tool_input = payload.get("tool_input")
+        nested = tool_input if isinstance(tool_input, dict) else {}
+        # Cursor sends `cwd: ""` on some events: fall back to the tool's own cwd, then the first workspace root.
+        cwd = payload.get("cwd") or nested.get("cwd") or (roots[0] if roots else os.getcwd())
         if kind == "bash":
-            command = payload.get("command")
-        else:
-            file_path = payload.get("file_path")
+            command = payload.get("command") or nested.get("command")
+        elif kind == "edit_write":
+            file_path = payload.get("file_path") or nested.get("file_path")
 
     subcommands = normalised_subcommands(command) if command else []
     repo_root = find_repo_root(cwd)
@@ -153,6 +212,21 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
     if harness == "claude" and kind == "mcp":
         mcp_tool_name = payload.get("tool_name")
         raw_input = payload.get("tool_input")
+        if isinstance(raw_input, dict):
+            mcp_tool_input = raw_input
+    elif harness == "cursor" and kind == "mcp":
+        # preToolUse: `MCP:<tool>` with an object input; beforeMCPExecution: the bare tool name, `mcp_server_name`
+        # and the input as a JSON string.
+        name = payload.get("tool_name")
+        server = payload.get("mcp_server_name")
+        if isinstance(name, str):
+            mcp_tool_name = _mcp_full_name(name, server if isinstance(server, str) else None)
+        raw_input = payload.get("tool_input")
+        if isinstance(raw_input, str):
+            try:
+                raw_input = json.loads(raw_input)
+            except json.JSONDecodeError:
+                raw_input = {}
         if isinstance(raw_input, dict):
             mcp_tool_input = raw_input
     return Context(
@@ -2424,7 +2498,9 @@ def emit_deny(harness: str, kind: str, reason: str) -> None:
             )
         )
         return
-    if harness == "cursor" and kind == "bash":
+    if harness == "cursor":
+        # beforeShellExecution, beforeMCPExecution and preToolUse all take `permission: deny` (afterFileEdit never
+        # reaches here; see emit_warn).
         print(
             json.dumps(
                 {
@@ -2461,6 +2537,17 @@ def main() -> int:
         return 0
 
     harness, kind = detect(payload)
+    if kind == "gated-unknown":
+        # Story 156.5 (ruling D8): fail closed. Exit 2 blocks in Claude Code and in Cursor alike; the JSON line is
+        # Cursor's deny shape, for a harness that reads stdout.
+        reason = (
+            ".claude/hooks/pre-shell.py does not recognise this hook payload "
+            f"(event {payload.get('hook_event_name')!r}, tool {payload.get('tool_name')!r}) on a gated tool, so it "
+            "denies the call (fail closed); teach detect() the harness's payload, with a captured fixture"
+        )
+        print(json.dumps({"permission": "deny", "user_message": reason, "agent_message": reason}))
+        print(f"[pre-shell guardrail] {reason}", file=sys.stderr)
+        return 2
     if kind not in ("bash", "edit_write", "mcp"):
         return 0
 
@@ -2474,7 +2561,7 @@ def main() -> int:
         reason = matcher(ctx, rule)
         if not reason:
             continue
-        if harness == "cursor" and kind == "edit_write":
+        if harness == "cursor" and kind == "edit_write" and payload.get("hook_event_name") == "afterFileEdit":
             emit_warn(reason)
             return 1
         emit_deny(harness, kind, reason)

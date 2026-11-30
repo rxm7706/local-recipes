@@ -41,6 +41,10 @@ authcheck_args = ["status"]
 authcheck_ok_pattern = "Logged in as"
 verified = true
 notes = "Verified 2026-08-27: authenticated, smoke-tested --trust -p shape; binary corrected cursor->cursor-agent."
+# steward Story 156.5 (spec-pyforge-marshal CAP-306): the date a live session of this harness was denied by the
+# session hook, and where that denial is recorded. Written only from a live denial; an overlay may clear it.
+hook_live_verified = 2026-11-30
+hook_live_verified_evidence = "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know.md, Spec Change Log 2026-11-30: in a live cursor-agent 2026.10.22-27dcf5f session (headless -p) in this repository, .claude/hooks/pre-shell.py, through .cursor/hooks.json's preToolUse and beforeShellExecution and the hooks Cursor imports from .claude/settings.json, denied a Write to a SPEC.md path (direct-write-governed-path), the shell command `pixi add no-such-package-hook-live-probe-156-5` (pixi-add-or-update), and the conda_forge_server MCP tool submit_pr for the recipe no-such-recipe-hook-live-probe-156-5 without dry_run (outward-mcp-submission); an ordinary write was allowed."
 
 # Story 85.1 (CAP-286): verification fix turn. Story 85.3: fix-only, prompt on stdin (`{prompt_stdin}`: the
 # launch feeds the 0600 prompt file), never argv -- verified live 2026-10-04 on cursor-agent 2026.10.01:

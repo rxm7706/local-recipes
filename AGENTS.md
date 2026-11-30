@@ -179,7 +179,7 @@ capability ledger in a checkout that is not the root of record `pyforge.cutover_
 (`chain-write-off-the-writer`), deleting every protected ref form and any `~/.bmad-loops/` loop home, deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
 `.claude/hooks/pre-shell.py`. It is registered on `Bash`, on `Edit`/`Write`/`NotebookEdit`, and on the three
 conda_forge_server MCP submission tools in `.claude/settings.json` (Claude Code) and on
-`beforeShellExecution` (deny) / `afterFileEdit` (warn — Cursor has no before-edit deny) in
+`beforeShellExecution` and on `preToolUse` for edits, deletes and MCP calls, both of which deny, in
 `.cursor/hooks.json` (Cursor). **One script serves both harnesses.** The same hook also denies three
 steward operator-consent actions, and these are rules too: never run `pyforge steward estate refresh
 --transitive` (`pixi update` is operator-only; run `estate refresh` without it, in a worktree that
@@ -191,15 +191,18 @@ The closed list of what it denies, and the one-line reason it gives for each —
 sanctioned form — lives in `docs/governance/guild-roster.json`'s `session_denials` array, the ONE
 declared source; adding to it is a governance act, never a bare code change to the hook alone. The
 script asserts its matchers are exactly that list at every run (a drift between the two is a loud
-failure, not a silent gap) and never denies anything not on the list.
+failure, not a silent gap) and never denies anything not on the list, outside its failure posture,
+which adds no id: it fails closed on a hook payload it does not recognise on a gated tool, and when
+it cannot import what it needs, denying the call with a message naming the hook.
 
 **Gemini CLI, GitHub Copilot CLI, and Devin have no verified deny surface for this hook.** For
 them these eighteen rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
 assume they are enforced there.
 
-**Cursor** registers the same script on `beforeShellExecution` (deny) and `afterFileEdit` (warn); it
-has no before-MCP deny, so MCP submission and `gh api graphql` stay instruction-only on Cursor, as
-do `curl`, scripts that call GitHub's API directly, git aliases, and harnesses with no hook.
+**Cursor** registers the same script on `beforeShellExecution` and `preToolUse` (edits, deletes and
+MCP calls), both of which deny, and runs the hooks it imports from `.claude/settings.json` through
+the same script (steward Story 156.5); `gh api graphql` stays instruction-only on Cursor, as do
+`curl`, scripts that call GitHub's API directly, git aliases, and harnesses with no hook.
 
 The hook matchers are a command-line denylist only — git config such as `fetch.pruneTags=true` can
 still prune protected tags without passing through Bash, so the server rulesets in
