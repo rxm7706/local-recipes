@@ -61,7 +61,7 @@ def test_sidecar_base_url_strips_slash(monkeypatch: pytest.MonkeyPatch) -> None:
     assert sidecar_base_url() == "http://mcp-host:8090"
 
 
-@pytest.fixture
+@pytest.fixture(scope="module")
 def mcp_client():
     with TestClient(mcp_host_app) as client:
         yield client
