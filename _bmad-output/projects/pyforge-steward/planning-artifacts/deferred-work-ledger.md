@@ -6490,6 +6490,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-10-11 — Story 87.5 landing review
   status: open
+  note: 2026-11-30 — a pin test now keeps the fixture module-scoped: `src/platform/tests/test_mcp_host_sidecar.py::test_mcp_client_fixture_stays_module_scoped` (steward Story 156.3) reads the scope pytest registered and fails when it is changed to `function`, the change that hung at teardown (`496601f322`, restored by `f6e92c548e`). A pin is not a fix: the hang is open.
 
 ### DW-steward-90-1-1: Three load-sensitive assertions in doctor, marshal and atlas fail under a 28-lane `pr-preflight` and pass alone; out of scope for Story 90.1
 

@@ -5112,7 +5112,7 @@
    "src/platform/tests/test_marshal_station_mint.py": "9cbf68e55fbe1635aad0c4b567d666e7922998b9",
    "src/platform/tests/test_mason_portal_last_diagnose.py": "226bf0c8452e0335925415e3c8d63cff02af7aad",
    "src/platform/tests/test_mcp_disconnect_start_get.py": "8e7684d6d71d3cff768b9b4509c12087e32e8d0f",
-   "src/platform/tests/test_mcp_host_sidecar.py": "424e34ddc51afa2726212d3d6fbf5faf6e38e268",
+   "src/platform/tests/test_mcp_host_sidecar.py": "050978eab7653376d0f641a0c2e07e0bce865502",
    "src/platform/tests/test_mcp_transport_auth.py": "877adb4c83bb352b48f7141999e20692139c65c1",
    "src/platform/tests/test_media_renditions_cache.py": "0a3b846711900e6f7ab64b9421eb66d5391db4cc",
    "src/platform/tests/test_object_storage_client.py": "a003db224a1f827e52de7d6ebc1c13cb88b5dbb2",
@@ -5935,7 +5935,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "8383f5d03fd6688e408600f7ccd338c728acfbb8"
+  "memlog": "0b2936059b5460949717e8a8ec60ed3ccf320854"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
