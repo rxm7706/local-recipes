@@ -2,7 +2,7 @@
 title: '155.2: the preflight scratch lands on disk and the session hook fails closed on a bad interpreter'
 type: 'fix'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -148,3 +148,4 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
   - AC4 `pyforge-steward-test` exit 0. AC5 `pyforge-steward-live-test` exit 1, with three causes that later work in this PR closes:
     - The two chain findings named in Story 155.1's log.
     - `test_skf_steward_skill.py`: the compiled steward skill cites lines of `machine.py` that moved. It is re-anchored once, after the last steward story, as doctor's was in Story 77.2.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

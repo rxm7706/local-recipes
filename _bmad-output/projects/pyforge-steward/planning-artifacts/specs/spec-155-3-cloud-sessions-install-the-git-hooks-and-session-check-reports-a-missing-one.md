@@ -2,7 +2,7 @@
 title: '155.3: cloud sessions install the git hooks and session check reports a missing one'
 type: 'fix'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -115,3 +115,4 @@ Ledger key: `155-3-cloud-sessions-install-the-git-hooks-and-session-check-report
   - The finding calls `machine._probe_git_hooks` with a `_Run` over `production_deps(root)`, so the probe stays one function, and a test spies on it to prove so.
   - The session check now composes eight findings: the module docstring, the CLI help, the contract's session check row and the bootstrap how-to say so.
   - AC4 `pyforge-steward-live-test` exit 1, on the three causes named in Story 155.2's log only (the two chain findings and the steward skill's moved citations).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

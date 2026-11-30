@@ -2,7 +2,7 @@
 title: '155.5: a required-check ruleset and an admin-merge denial make the blocking steps bind'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -174,3 +174,4 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
   - `AGENTS.md`'s Policy merge rule adds "never `--admin`", and § Session guardrails counts eighteen rules; the roster's `$comment_session_denials` says eighteen too. With the three steward denials, that is the 21 ids of `session_denials`.
   - DW-steward-155-5-1 holds the operator's act: apply the ruleset on GitHub after this branch merges, so that the `changes` job is on `main` first.
   - AC8 `pyforge-steward-live-test` exit 1, on the three causes named in Story 155.2's log only.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

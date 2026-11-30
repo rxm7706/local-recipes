@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 5dcc096f51495e87
-story_count: 576
-test_file_count: 179
+source_fingerprint: 3d8c6c1de0e4d926
+story_count: 587
+test_file_count: 187
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 576
-- **Epics parsed:** 154
-- **Test files inventoried:** 179 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 587
+- **Epics parsed:** 156
+- **Test files inventoried:** 187 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `5dcc096f51495e87`
+- **Source fingerprint:** `3d8c6c1de0e4d926`
 
 ## Risk Assessment
 
@@ -175,6 +175,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 152: The Design tier leaves the estate (spec-pyforge-steward CAP-135, amended; spec-python-foundry-cutover deck-carriage, amended)
 - Epic 153: A push that touches the platform runs Platform CI's checks first (spec-pyforge-steward CAP-153 and CAP-159, amended)
 - Epic 154: The deferral burn-down closes what is done and fixes what is small
+- Epic 155: The gates bind every machine and every PR (spec-pyforge-steward CAP-154, CAP-159, CAP-165 and CAP-183, amended)
+- Epic 156: The Cursor pilot runs under the same gates (spec-pyforge-steward CAP-186; CAP-159, CAP-165 and CAP-183 amended)
 
 ### Low-risk epics
 
@@ -200,11 +202,15 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/integration/test_nkp_landing_signin.py` | integration | none observed |
 | `src/shared/packages/pyforge-steward/tests/integration/test_nkp_probes_offline.py` | integration | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_adoption_register.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_bootstrap_installs_hooks.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_cursor_mcp_config.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_exit_codes_match_the_exit_declaration.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_first_portal_slice_provision_list.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_five_tier_check.py` | meta | none observed |
@@ -239,6 +245,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_remedies.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_bootstrap_setup.py` | unit | none observed |
@@ -322,8 +329,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_inherited_pytest_addopts.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch_root.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_selection.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_stranded_lane.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_suite_reduction.py` | unit | none observed |
@@ -955,6 +965,17 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 153.3 | The platform's JWKS loader reads a file URL's decoded path | none observed |
 | 154.1 | the ledger closes the rows the burn-down found done | none observed |
 | 154.2 | the burn-down's quick fixes | none observed |
+| 155.1 | the detectors workflow blocks on the citation and hunk-survival verdicts | none observed |
+| 155.2 | the preflight scratch lands on disk and the session hook fails closed on a ba... | none observed |
+| 155.3 | cloud sessions install the git hooks and session check reports a missing one | none observed |
+| 155.4 | a durable how-to says how a deferral burn-down runs | none observed |
+| 155.5 | a required-check ruleset and an admin-merge denial make the blocking steps bind | none observed |
+| 156.1 | steward preflight prove-row proves a fixed row's test fails without its fix | none observed |
+| 156.2 | a full green preflight posts its receipt and CI requires it | none observed |
+| 156.3 | a pin test keeps the mcp_client fixture module-scoped | none observed |
+| 156.4 | platform-ci-local reclaims a Postgres left by an older preflight scratch | none observed |
+| 156.5 | the session hook covers Cursor's before-tool events and fails closed on a pay... | none observed |
+| 156.6 | a tracked Cursor MCP config lists no submission tool | none observed |
 
 ## Quality Gates
 

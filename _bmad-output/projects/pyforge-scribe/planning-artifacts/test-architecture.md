@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: be59ce5ff0efac8a
-story_count: 79
+source_fingerprint: 9ed832137fe27872
+story_count: 83
 test_file_count: 33
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-scribe`
-- **Stories parsed:** 79
-- **Epics parsed:** 41
+- **Stories parsed:** 83
+- **Epics parsed:** 42
 - **Test files inventoried:** 33 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `be59ce5ff0efac8a`
+- **Source fingerprint:** `9ed832137fe27872`
 
 ## Risk Assessment
 
@@ -70,6 +70,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 39: The sample's remaining scribe findings are fixed (no capability text moves)
 - Epic 40: The Sentinel text comes home (spec-pyforge-scribe CAP-37; CAP-27 realized)
 - Epic 41: The deferral burn-down closes what is done and fixes what is small
+- Epic 42: The rulings and the lessons reach every harness (spec-pyforge-scribe CAP-27 amended; CAP-1 realized)
 
 ### Low-risk epics
 
@@ -200,6 +201,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 40.2 | AGENTS.md follows herald's retired Design verbs | none observed |
 | 41.1 | the ledger closes the rows the burn-down found done | none observed |
 | 41.2 | the burn-down's quick fixes | none observed |
+| 42.1 | the burn-down rules and the operator's rulings reach team memory | none observed |
+| 42.2 | the audit's minors and reopened rows are written into their stations' ledgers | none observed |
+| 42.3 | AGENTS.md opens with its non-negotiable rules | none observed |
+| 42.4 | the legacy instruction files and the export debris retire | none observed |
 
 ## Quality Gates
 

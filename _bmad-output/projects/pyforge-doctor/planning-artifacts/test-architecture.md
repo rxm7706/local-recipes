@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: bbe8ba10391c67ff
-story_count: 214
-test_file_count: 133
+source_fingerprint: f5a05bec3c8c92ab
+story_count: 216
+test_file_count: 134
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 214
-- **Epics parsed:** 75
-- **Test files inventoried:** 133 under `src/shared/packages/pyforge-doctor/tests/`
+- **Stories parsed:** 216
+- **Epics parsed:** 76
+- **Test files inventoried:** 134 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `bbe8ba10391c67ff`
+- **Source fingerprint:** `f5a05bec3c8c92ab`
 
 ## Risk Assessment
 
@@ -33,6 +33,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 1: Pre-flight Check (walking skeleton)
 - Epic 11: Tracked deferred-work entries get periodically re-verified against live code
 - Epic 59: Every registered page is read, and the documentation currency checks fail (spec-pyforge-doctor CAP-84)
+- Epic 77: A resolved row carries its proof, and its fix survives the branch (spec-pyforge-doctor CAP-29 amended; CAP-102)
 
 ### Medium-risk epics
 
@@ -227,6 +228,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_frozen_path.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_general_docs_consistency.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_honest_reads_41_2.py` | unit | 41.2 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hygiene.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger_direction.py` | unit | none observed |
@@ -468,6 +470,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 75.1 | Doctor warns once per drifted deck | none observed |
 | 76.1 | the ledger closes the rows the burn-down found done | none observed |
 | 76.2 | the burn-down's quick fixes | none observed |
+| 77.1 | deferred-work-check holds a resolution line to the evidence its verdict needs | none observed |
+| 77.2 | a resolved row's fix survives the branch and a test-only row touches only tests | none observed |
 
 ## Quality Gates
 

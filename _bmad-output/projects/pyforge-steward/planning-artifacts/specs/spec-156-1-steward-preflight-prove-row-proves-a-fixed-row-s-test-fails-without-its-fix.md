@@ -2,7 +2,7 @@
 title: '156.1: steward preflight prove-row proves a fixed row''s test fails without its fix'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix
 spec: spec-pyforge-steward
 difficulty: 'hard'
@@ -127,3 +127,4 @@ Ledger key: `156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-w
   - **origin/main.** The node runs there only when its file exists on `origin/main` and the fix commit is not already on `origin/main`; after a merge, `main` carries the fix and would read as a false exit 1.
   - **Repeated ids.** Row ids repeat across stations' ledgers (`DW-1-4-2` is herald's and mason's), so `--station` names the ledger; without it, the one row with a `fixed` line is taken, and more than one is exit 2.
   - AC5 `pyforge-steward-live-test` exit 1, on two causes this PR closes later: the ledger keys not yet `done`, and the steward skill's moved citations. The contract finding Story 155.1 named is gone.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

@@ -2,7 +2,7 @@
 title: '156.2: a full green preflight posts its receipt and CI requires it'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -136,3 +136,4 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
   - **The waiter.** `python -m pyforge.steward preflight receipt post --sha <sha> --wait 1800`, started in its own session with no inherited stdio (its output appends to `~/.cache/pyforge-preflight-tmp/receipts/waiter.log`), polls `repos/rxm7706/local-recipes/commits/<sha>` every 10 s. A smoke run with an unrecorded SHA exits 2.
   - **The CI step.** The Detectors job's last step runs only on `pull_request`, with `GH_TOKEN` and `PREFLIGHT_RECEIPT_WAIT=600`; the job gains `permissions: {contents: read, statuses: read}` and a 25-minute timeout (12 minutes of detectors plus the wait). The changed paths come from `git diff --name-only base...head` (the job checks out with `fetch-depth: 0`); a diff it cannot read is not recipes-only, so the receipt is required.
   - AC5 `pyforge-steward-live-test` exit 1, on the two causes this PR closes later: the ledger keys not yet `done` (`test_capability_ledger_live`), and the steward skill's moved citations (`test_skf_steward_skill`).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

@@ -2,7 +2,7 @@
 title: '156.6: a tracked Cursor MCP config lists no submission tool'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -114,3 +114,4 @@ Ledger key: `156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool`. Type /
   - **The meta-test** (`tests/meta/test_cursor_mcp_config.py`, live-tree) reds the file when it is untracked, names a submission tool, carries an absolute or home path or an undocumented field, or when marshal's packaged Cursor profile has no `hook_live_verified` with evidence naming a denied `conda_forge_server` submission call (`outward-mcp-submission`); its two pure checkers have fixture cases for each.
   - **The how-to.** `docs/how-to/configure-your-coding-agent.md` names the file, why it lists the full tool set, and that the first launch materializes the large `local-recipes` environment; re-verified 2026-11-30 with `cursor.toml` and `.cursor/hooks.json` among its sources. `docs/how-to/launch-a-cost-saving-interactive-session.md` is re-verified against `claude.toml`, which Story 156.5 changed.
   - **CI trigger.** The meta-test reads `.cursor/mcp.json` and the server script at the root, so `.github/workflows/pyforge-station-tests.yml`'s `steward_live` paths gain both, and steward's `test_station_tests_trigger_map.py` declares the test in `ROOT_HANDOFF_INPUTS` (its `git ls-files` runs there); `docs/reference/github-workflows.md` is regenerated; the CAP-165 oracle row names the test. AC5 `pyforge-steward-live-test` exit 1 on the two causes this PR closes later (the ledger keys not yet `done`; the steward skill's moved citations).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

@@ -10760,7 +10760,7 @@ So that no harness, machine or skipped push can land one.
 **When** two steps in the same shape follow `:281`: `python -m pyforge.doctor.sources deferred-work` (Story 77.1's citation rule) and `python -m pyforge.doctor.sources hunk-survival` (Story 77.2), neither gated on a ledger diff
 **Then** a replay of each step's command against a fixture with a bare post-cutoff closure, and against the range `29ed526669..870b8c6437`, exits non-zero, and each exits 0 on this branch
 **And** the workflow's header comment names ruling D1 beside the two earlier rulings, and a meta-test pins both new steps after the `ledger-regression` step
-**Status:** backlog
+**Status:** done
 
 ### Story 155.2: the preflight scratch lands on disk and the session hook fails closed on a bad interpreter
 
@@ -10776,7 +10776,7 @@ So that one machine setting never turns into 60 skipped pushes or 20 silent deni
 **When** `docs/governance/machine-readiness.yaml` gains the rows `tmpdir-on-disk` and `hook-python` (a `command` probe, or a new probe kind for the tmpfs read), the scratch root defaults to `~/.cache/pyforge-preflight-tmp` when `TMPDIR` is unset or on tmpfs, and the hook exits 2 when an import fails
 **Then** `steward init` on a tmpfs `TMPDIR` reports `tmpdir-on-disk` not ok with an agent remedy, and a unit test shows the hook exiting 2 when `tomllib` cannot be imported
 **And** the scratch-root tests show tmpfs and unset `TMPDIR` choosing the on-disk default and an on-disk `TMPDIR` kept, and steward's suites and the hook's tests pass
-**Status:** backlog
+**Status:** done
 
 ### Story 155.3: cloud sessions install the git hooks and session check reports a missing one
 
@@ -10792,7 +10792,7 @@ So that a fresh clone is held to the same hooks as the primary checkout.
 **When** each bootstrap installs the set before its session check, and `session.py` gains a `git-hooks` finding that reuses `machine._probe_git_hooks` (`machine.py:794`)
 **Then** a `steward session check` on a checkout without the hooks reports the `git-hooks` finding not ok, and one with all three reports it ok
 **And** a meta-test reds a bootstrap that names no install step, and steward's suites pass
-**Status:** backlog
+**Status:** done
 
 ### Story 155.4: a durable how-to says how a deferral burn-down runs
 
@@ -10808,7 +10808,7 @@ So that the rules of the run live in the repository, not in one machine's Tier-3
 **When** `docs/how-to/run-a-deferral-burn-down.md` states ruling D14's run shape (one station per session, with a hard stop after that station's two suites; both suites before each commit; one writer per worktree, no parallel writer subagents; no batch closures across stations; no push with `PYFORGE_PREFLIGHT_SKIP=1` on the PR branch), that closures cite evidence (Story 77.1's rule), that each `fixed:` row proves its test fails without its hunk (by hand until `steward preflight prove-row`, Story 156.1), that the reviewer is a fresh session or another harness fed the triage list, that `TMPDIR` is on disk before any push, that the last mile is `ruff-format-fix` then `lint-types`, and the merge bar, and links `docs/how-to/bootstrap-a-machine-with-steward.md`
 **Then** the page has its `docs/map.yaml` row with `sources:` and `verified:`, and `docs-currency-check` exits 0
 **And** no rule in the page contradicts `AGENTS.md`; the dated specifics of the 2026-11-29 run stay in Tier 3
-**Status:** backlog
+**Status:** done
 
 ### Story 155.5: a required-check ruleset and an admin-merge denial make the blocking steps bind
 
@@ -10824,7 +10824,7 @@ So that the blocking steps of Story 155.1 bind every PR, not only the ones whose
 **When** `docs/governance/rulesets/required-checks.json` requires the Detectors and lint-types checks on `refs/heads/main` with a bypass for the operator role (kept for marshal finalize's direct promote pushes), `session_denials` gains `gh-pr-merge-admin` with its matcher in `pre-shell.py`, the `.mdc` loses the admin wording, and `.github/workflows/lint-types.yml` moves its path list from `on.pull_request.paths` into a `changes` job, so the lint-types check reports on every pull request (a skipped job counts as passing) and never leaves a recipes-only or docs-only PR waiting
 **Then** the hook's tests deny `gh pr merge 1 --admin` and allow `gh pr merge 1 --merge`, the hook's matchers equal the 21 ids of `session_denials`, the rulesets check exits 0 on the tracked document and 1 on a fixture with no operator bypass, a check no workflow runs, or a check whose workflow filters `pull_request` by path, and `pr-preflight`'s lane selection still runs lint-types for a `src/shared/packages/` change and skips it for a recipes-only change
 **And** `AGENTS.md` § Session guardrails names the new denial in its count, and a deferred-work row with `operator act open` holds the operator's application of the ruleset on GitHub until it is applied, and `docs/how-to/pause-ci.md` says that pausing the Detectors or lint-types jobs (`PAUSE_ALL_CI`, `PAUSE_DETECTORS`, `PAUSE_LINT_TYPES`) also pauses the gates this ruleset requires, since GitHub counts a skipped job as a passing check
-**Status:** backlog
+**Status:** done
 
 
 ## Epic 156: The Cursor pilot runs under the same gates (spec-pyforge-steward CAP-186; CAP-159, CAP-165 and CAP-183 amended)
@@ -10852,7 +10852,7 @@ So that a test that passes without its fix cannot close a row.
 **When** `steward preflight prove-row <DW-id>` finds the commit that wrote the row's resolution line, reverts its hunks outside tests and planning files in a scratch worktree, runs the row's test node in its station environment, restores, and runs again, and also runs the node on `origin/main` when it exists there
 **Then** it exits 0 only for fail-without and pass-with; 1, naming the row and the half that failed, for a test that passes without its fix or passes on `origin/main`; 2 for a row it cannot judge
 **And** no exit leaves a worktree, a branch or a changed file behind; the verb is in `contract.md`; steward's duty count does not move; steward's suites pass
-**Status:** backlog
+**Status:** done
 
 ### Story 156.2: a full green preflight posts its receipt and CI requires it
 
@@ -10868,7 +10868,7 @@ So that a branch pushed with every preflight skipped cannot merge.
 **When** a full `pr-preflight` that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` (state `success`) on the `HEAD` it ran through `gh api`, at once when that commit is on `origin` and through a detached waiter that posts once the push lands when it is not (the `pre-push` case), a blocking step in `.github/workflows/detectors.yml` waits a bounded time for that status on the PR's head and reds a PR that changes a path outside `recipes/` when none arrives, and `steward init` gains the `gh-status-write` row
 **Then** a faked `gh` shows a green full run on a clean tree posting once on the exact `HEAD`, a run whose `HEAD` is not yet on `origin` (the faked `gh` answering 422) posting once after the faked push lands, `receipt post` refusing a SHA no green full run recorded, and a touched run, a red run, a dirty tree and `PYFORGE_PREFLIGHT_SKIP=1` posting nothing; with a fake clock the step's script exits 0 when the status appears inside the bound, non-zero when none appears by it, and 0 at once on a recipes-only diff
 **And** `steward init` reports `gh-status-write` not ok for an account without push permission, and steward's suites pass
-**Status:** backlog
+**Status:** done
 
 ### Story 156.3: a pin test keeps the mcp_client fixture module-scoped
 
@@ -10884,7 +10884,7 @@ So that the 87-5-2 hang cannot be reintroduced from a row's own fix text.
 **When** a test in the same module asserts that the `mcp_client` fixture is module-scoped, citing `DW-steward-87-5-2` in its docstring
 **Then** the test fails when the scope is changed to `function` and passes on the module scope
 **And** the row stays `open` and gains a dated line naming the pin test; Platform CI's local twin passes
-**Status:** backlog
+**Status:** done
 
 ### Story 156.4: platform-ci-local reclaims a Postgres left by an older preflight scratch
 
@@ -10900,7 +10900,7 @@ So that a leftover never becomes a refused run that a session then skips.
 **When** the predicate also recognises a Postgres whose `-D` lies under any `pyforge-preflight-*` scratch dir (the prefix at `preflight.py:62`) of this user, whose directory is no longer held by a live preflight
 **Then** a unit test with a planted leftover under an older scratch dir shows it reclaimed and the run started, and one whose `-D` lies elsewhere is still refused
 **And** a process is never killed by its port alone, and steward's suites pass
-**Status:** backlog
+**Status:** done
 
 ### Story 156.5: the session hook covers Cursor's before-tool events and fails closed on a payload it does not know
 
@@ -10917,7 +10917,7 @@ So that a Cursor session meets the same denials a Claude session meets.
 **Then** the hook's tests deny a Cursor `preToolUse` Write, StrReplace or Delete on a governed path, a Cursor `preToolUse` MCP call of a `conda_forge_server` submission tool without `dry_run`, a Cursor-shaped imported-hook payload on a gated tool and an unknown payload on a gated tool, each naming the hook, and allow the same tools on an ungoverned path
 **And** one live Cursor session (headless `cursor-agent -p`, or the operator's IDE) is denied a governed write, a gated shell command and a `conda_forge_server` submission call (ruling D29), and only then are the date and the evidence of all three written as `hook_live_verified` and `hook_live_verified_evidence` into marshal's packaged Cursor profile; Claude's are written the same way from a live denial in the implementing session; no other profile gains the field; and a marshal live-tree test holds that the packaged Claude and Cursor profiles carry the field with its evidence (spec-pyforge-marshal:CAP-306's success)
 **And** `AGENTS.md` § Session guardrails and `docs/governance/guild-roster.json`'s `$comment_session_denials` (the governance act ruling D8 names) no longer say Cursor has no before-edit deny, both name the fail-closed refusals as the hook's failure posture outside the closed list, `session_denials` keeps its 21 ids, and the counts match the roster
-**Status:** backlog
+**Status:** done
 
 ### Story 156.6: a tracked Cursor MCP config lists no submission tool
 
@@ -10933,7 +10933,7 @@ So that Cursor can read the recipe factory but cannot submit outward before its 
 **When** a tracked `.cursor/mcp.json` (force-added under the ignored `.cursor/`) registers `conda_forge_server` with repo-relative paths and its full tool set, written only after Story 156.5 has recorded a live-verified Cursor denial of a `conda_forge_server` submission call (rulings D10 and D29)
 **Then** a meta-test reds the file when it names a submission tool or carries an absolute or home-directory path, and when it is tracked while marshal's packaged Cursor profile has no `hook_live_verified` evidence naming an MCP submission denial
 **And** the agent-configuration how-to names the file, and steward's suites pass
-**Status:** backlog
+**Status:** done
 
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)

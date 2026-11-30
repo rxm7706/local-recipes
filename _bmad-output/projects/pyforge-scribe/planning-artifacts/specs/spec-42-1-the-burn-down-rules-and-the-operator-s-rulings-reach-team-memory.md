@@ -2,7 +2,7 @@
 title: '42.1: the burn-down rules and the operator''s rulings reach team memory'
 type: 'chore'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory
 spec: spec-pyforge-scribe
 difficulty: 'easy'
@@ -127,3 +127,4 @@ Ledger key: `42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memo
   - **D15.** Held open: its project record, and the steward row `DW-steward-harness-parity-2026-11-29-1` with `operator act open`; the Cursor pilot (D22) waits on it.
   - **Green.** AC1 exit 0 (`scribe graph compile` exit 0; `scribe recall "merge own PRs" --mode memory` cites `.claude/memory/feedback/merge-own-prs-when-green.md`, which names D2). AC2 exit 0 (18 passed). AC3 prints 0. AC4 `pyforge-scribe-test` exit 0. AC6 exit 0. Status `in-review` until the independent code review (Step 4).
   - AC5 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` finds the scribe, marshal and steward Specs behind their memlogs, from the Step 2 planning review's event and decision entries of 2026-11-29 and the operator's D27 render ruling of 2026-11-30. Those renders are the effort's last step (D27, asked of the operator before the push).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

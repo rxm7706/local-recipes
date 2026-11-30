@@ -2,7 +2,7 @@
 title: '156.3: a pin test keeps the mcp_client fixture module-scoped'
 type: 'fix'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -89,3 +89,4 @@ Ledger key: `156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped`. Type 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
 - 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). The pin test `test_mcp_client_fixture_stays_module_scoped` sits in `src/platform/tests/test_mcp_host_sidecar.py` beside the fixture and cites `DW-steward-87-5-2`. It reads the scope pytest registered: `_fixture_function_marker` (pytest 8.4 and later) or `_pytestfixturefunction` (earlier). Red first, with the fixture's scope flipped to `function`: the test exit 1. Restored to `module`: the whole module exit 0 (15 passed). AC1 `platform-ci-local -- --test` exit 0 (ruff, format, mypy, the policy suite and the full suite: 1626 passed, 23 skipped). AC2 exit 0: the row stays `open` and gains a dated `note:` line naming the pin test. Status `in-review` until the independent code review (Step 4).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

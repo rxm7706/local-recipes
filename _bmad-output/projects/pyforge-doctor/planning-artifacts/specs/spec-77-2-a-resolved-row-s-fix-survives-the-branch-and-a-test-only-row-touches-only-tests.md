@@ -2,7 +2,7 @@
 title: '77.2: a resolved row''s fix survives the branch and a test-only row touches only tests'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests
 spec: spec-pyforge-doctor
 difficulty: 'hard'
@@ -168,3 +168,4 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
   - The compiled doctor skill moves to 0.1.7: the 6 exports `models.py` and `sources/__main__.py` hold moved, re-anchored line by line. `test_skf_domain_skill.py` read the old anchors (exit 1) and passes on 0.1.7. The `--base`/`--head` prose names `hunk-survival`. AGENTS.md's SKF block and `.claude/skills/.export-manifest.json` follow.
   - Registered as the Approach lists: the `Source` member, the `REGISTRY` row, `DISPATCH`, `--base`/`--head`, the report-schema enum, `_DOCTOR_SOURCE_TASKS`, the `hunk-survival-check` task, the regenerated `docs/reference/detectors.md` and `docs/how-to/pixi-tasks.md`, the contract rows, and the five source meta-tests. `tests/scripts/test_detectors_doctor_sources.py` gains the registry test (AC5).
   - `test_read_only_guard.py` needs no exemption: the source writes nothing.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

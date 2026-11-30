@@ -4642,7 +4642,7 @@ So that a closure no one can check fails the pull request that wrote it.
 **When** a `resolution:` line dated on or after `RESOLUTION_CITATION_CUTOFF` (the landing date) is held to its verdict: `fixed:` a path:line or a commit SHA plus a test node; `already fixed:` a path:line or a commit SHA; `obsolete:` a path:line, a commit SHA or a backticked command with its exit code; `duplicate of DW-<id>` an existing target id plus one cited fact; any other verdict word one cited fact
 **Then** a fixture ledger with a bare "re-checked against the tree" resolution line FAILs as `resolution-line-uncited`, naming the row, its verdict and what is missing, and the evidence-carrying lines of commit `7782858300` pass
 **And** older resolution lines are grandfathered and counted in the OK finding, `deferred-work-check` exits 0 on `main`, and the doctor package and live-tree suites exit 0
-**Status:** backlog
+**Status:** done
 
 ### Story 77.2: a resolved row's fix survives the branch and a test-only row touches only tests
 
@@ -4659,7 +4659,7 @@ So that a ledger that reads `resolved` means the fix is still on the branch.
 **Then** `python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 870b8c6437` FAILs naming the three reverted fixes and the scope of `DW-marshal-87-14`, and a tiny-git-repo fixture takes a surviving hunk, a reverted hunk, an out-of-scope test-only row, a re-cited row, a reopened row and a planning-only closure each to its verdict
 **And** replaying `--base 29ed526669 --head 3bc0160e1d` passes, or each finding is explained in this story's Spec Change Log
 **And** the source is registered, dispatched, in the report schema, in `detectors-ci` as `hunk-survival-check`, and in the contract, and the doctor package and live-tree suites exit 0
-**Status:** backlog
+**Status:** done
 
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)

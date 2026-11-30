@@ -2,7 +2,7 @@
 title: '42.4: the legacy instruction files and the export debris retire'
 type: 'chore'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 42-4-the-legacy-instruction-files-and-the-export-debris-retire
 spec: spec-pyforge-scribe
 difficulty: 'easy'
@@ -138,3 +138,4 @@ Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Ty
   - The parity module adds `.cursorrules` to `POINTER_FILES` and asserts the retirement (`RETIRED_PATHS` untracked; `.cursorrules` at most 8 lines, naming `AGENTS.md` and not `CLAUDE.md`).
   - Green: AC1 exit 0 (59 passed), AC2, AC3 and AC8 exit 0, AC4 exit 0 (5 passed), AC5 `governance-currency` exit 0, AC6 `pyforge-scribe-test` exit 0. Status `in-review` until the independent code review (Step 4).
   - AC7 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` (the scribe, marshal and steward Specs are behind their memlogs until the D27 renders at the effort's end). `docs/how-to/troubleshoot-herald-moments.md` is re-verified (2026-11-30): its source, herald's ledger, gained rows in Story 42.2, and the page only points at that ledger.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

@@ -2,7 +2,7 @@
 title: '42.2: the audit''s minors and reopened rows are written into their stations'' ledgers'
 type: 'chore'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers
 spec: spec-pyforge-scribe
 difficulty: 'medium'
@@ -115,3 +115,4 @@ Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-st
   - **The 11 reopened rows** (atlas DW-13-5-1, DW-12-2-5, DW-12-2-6, DW-atlas-egm-2026-11-1, DW-10-5-9, DW-10-6-4, DW-13-3-7; marshal DW-FU-53-3, DW-FU-28-3-14; mason DW-5-5-4; steward DW-steward-87-5-2) each gain a dated `note:` after their `status: open` line, citing the finding that reopened them.
   - **Owed by doctor Stories 77.1 and 77.2.** `DW-atlas-hunk-survival-2026-11-30-1` names the fifteen atlas rows whose batch hunks `6ede74dcbb` reverted; `DW-steward-duplicate-target-2026-11-30-1` names `DW-FU-7-2-2`'s duplicate target, which no ledger holds. Their origins name the replay and the scan, not the audit, so AC2 counts 74.
   - **Green.** AC1 `deferred-work-check` exit 0; AC2 prints 74, exit 0; AC3 `docs-currency-check` exit 0 after `docs-roadmap` regenerated `docs/reference/roadmap.md`; AC4 prints 11, exit 0; `hunk-survival` exit 0. Status `in-review` until the independent code review (Step 4).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

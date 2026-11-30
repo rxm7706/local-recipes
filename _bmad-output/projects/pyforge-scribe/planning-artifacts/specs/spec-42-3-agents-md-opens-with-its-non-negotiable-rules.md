@@ -2,7 +2,7 @@
 title: '42.3: AGENTS.md opens with its non-negotiable rules'
 type: 'docs'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 42-3-agents-md-opens-with-its-non-negotiable-rules
 spec: spec-pyforge-scribe
 difficulty: 'medium'
@@ -113,3 +113,4 @@ Ledger key: `42-3-agents-md-opens-with-its-non-negotiable-rules`. Type / Effort 
   - **The parity rule.** `test_instruction_surface_parity.py` gains `first_read_gaps()` (the clauses missing from the first 16 KiB), its live assertion, and one mutation case per clause that moves it to the file's end and expects exactly that clause reported. Red first: AC1's new cases exit 1 (3 failed), AC2 exit 1.
   - **Green.** AC1 exit 0 (63 passed), AC2 exit 0, AC3 `governance-currency` exit 0, AC4 `pyforge-scribe-test` exit 0. Status `in-review` until the independent code review (Step 4).
   - AC5 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` (the D27 renders at the effort's end).
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

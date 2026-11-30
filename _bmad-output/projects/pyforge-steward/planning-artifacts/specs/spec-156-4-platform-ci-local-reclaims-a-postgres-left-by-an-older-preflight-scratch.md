@@ -2,7 +2,7 @@
 title: '156.4: platform-ci-local reclaims a Postgres left by an older preflight scratch'
 type: 'fix'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -101,3 +101,4 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
   - **The live check.** No preflight holds a lock file on its scratch directory; its lanes carry `TMPDIR` under it, so a live process whose `TMPDIR` or working directory lies there is what "a live preflight names that directory" reads as.
   - **The stop.** `kill -INT` (Postgres's fast shutdown), up to 30 s, then `kill -KILL`; the port is read again and refused if anything still holds it.
   - AC3 `pyforge-steward-live-test` exit 1, on the two causes this PR closes later: the ledger keys not yet `done`, and the steward skill's moved citations.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.

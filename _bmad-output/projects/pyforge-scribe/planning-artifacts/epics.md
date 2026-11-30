@@ -1691,7 +1691,7 @@ So that they survive outside one operator's personal memory.
 **When** `scribe capture --promote` promotes `your_own_prior_claim_is_not_evidence`, `verify_the_detector_not_just_the_artifact`, `parallel_adversarial_review_validated`, `reviewer_in_a_shared_worktree_commit_first`, `pre_push_hook_stashes_dirty_tree`, `exit_zero_is_not_a_verdict`, `a_green_build_does_not_license_a_recipe_fix`, `negative_claims_need_the_systems_own_listing` and the D2 cluster (`merge_own_prs_when_green`, `open_landing_prs_proactively`, `check_open_prs_every_event`), each with a `--description` and a hub, and `scribe capture --type project --hub project` records D1, D2 and every later ruling of 2026-11-29 (D29 among them), and D15, the Cursor attribution switch (`attributeCommitsToAgent` and `attributePRsToAgent` false in `~/.cursor/cli-config.json`), is held as an open operator act: its project record and a steward deferred-work row with `operator act open`, which the Cursor pilot (D22) waits on
 **Then** `scribe recall "merge own PRs" --mode memory`, on a store compiled from this checkout, cites a `.claude/memory/` record that names D2, and each promoted rule has one hub line
 **And** `merge-only-after-the-operator-says-merge-it` leaves the index by the pruning rule (moved to `archive/.claude/memory/feedback/`, its hub line removed), reworded in its successor as "quote the standing ruling when the permission check asks"; scribe's team-memory meta-tests pass
-**Status:** backlog
+**Status:** done
 
 ### Story 42.2: the audit's minors and reopened rows are written into their stations' ledgers
 
@@ -1707,7 +1707,7 @@ So that no open finding lives only in a gitignored file on one machine.
 **When** each minor becomes a row in its owning station's ledger (a branch-wide or cross-station finding in the ledger of the station whose code it names first, or steward's for the branch-wide one), with the finding's problem, evidence, `location:`, fix and severity written into the row and `origin:` naming the audit of 2026-11-29 and the finding, and each reopened row gains a dated line that reads `reopened by the audit of 2026-11-29` and cites its audit finding
 **Then** `deferred-work-check` exits 0, the count of rows whose `origin:` names the audit of 2026-11-29 is 74, and the count of rows carrying `reopened by the audit of 2026-11-29` is 11
 **And** every new row's `location:` resolves (the intake guard), no row cites a Tier-3 path as its only evidence, and the roadmap is regenerated if the open counts move it
-**Status:** backlog
+**Status:** done
 
 ### Story 42.3: AGENTS.md opens with its non-negotiable rules
 
@@ -1723,7 +1723,7 @@ So that the cut falls in reference material, not in the Dream-first workflow or 
 **When** the sections are reordered, with no text cut: Policy, the Dream-first workflow, the behavioural guidelines, the merge bar and the pre-PR checklist essentials first, the reference sections after
 **Then** the first 16,384 bytes of `AGENTS.md` hold the `## Policy` heading, the `## Dream-first workflow` heading and the merge-bar sentence, and a parity meta-test asserts it, with a mutation case naming each clause
 **And** the `bmad:context` block is restructured only through `bmad-project-context`, the parity module and `governance-currency` pass, and the byte count of `AGENTS.md` moves only by the headings and pointers the move needs
-**Status:** backlog
+**Status:** done
 
 ### Story 42.4: the legacy instruction files and the export debris retire
 
@@ -1739,5 +1739,5 @@ So that every harness starts from `AGENTS.md`.
 **When** `.windsurfrules` and `.junie/guidelines.md` are deleted, `.cursorrules` is reduced to a pointer to `AGENTS.md`, the 22 export results and `.cursor/pyforge-fleet-drain/` are deleted, `.gitignore` ignores `.claude/skills/export-skill-result-*.json` so an export cannot re-track one, and each live reference is removed or reworded (dated history, the two `marshal-policy.toml` touch allowlists among it, stays)
 **Then** `git grep` finds no live reference to a deleted file outside history (archive, memlogs, dated story specs), the parity module reds a tracked `.windsurfrules` or `.junie/guidelines.md` or a `.cursorrules` that is not a pointer, and `git check-ignore -q .claude/skills/export-skill-result-latest.json` exits 0
 **And** the SKF export checks pass (mason's `test_agents_skf_managed_section_well_formed` and each station's `test_context_files_not_hand_edited`), since `_bmad/skf/config.yaml` keeps `ides: [other]` and no SKF export writes `.cursorrules`
-**Status:** backlog
+**Status:** done
 

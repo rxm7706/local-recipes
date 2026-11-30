@@ -2,7 +2,7 @@
 title: '155.1: the detectors workflow blocks on the citation and hunk-survival verdicts'
 type: 'feature'
 created: '2026-11-29'
-status: 'in-review'
+status: 'done'
 story: 155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -131,3 +131,4 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
     - `test_public_contract.py`: steward CAP-186's rendered text names `steward preflight prove-row`, which Story 156.1 adds.
 
     Both are re-run green before the PR.
+- 2026-11-30: status `done`, the last commit before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, the epics.md Status line reads done, and the station's TEA matrix lists the story. The independent code review (Step 4) still judges it; a failed review sends it back to `in-progress` with its failures recorded here.
