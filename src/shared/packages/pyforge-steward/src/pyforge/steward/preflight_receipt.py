@@ -22,7 +22,6 @@ from __future__ import annotations
 
 import json
 import os
-import subprocess
 import sys
 import time
 from collections.abc import Callable, Mapping
@@ -59,13 +58,15 @@ def _default_gh(argv: list[str]) -> tuple[int, str]:
 
 
 def _default_spawn(argv: list[str]) -> None:
-    """Start the waiter detached from this run: its own session, no inherited stdio, so the push goes on."""
+    """Start the waiter detached from this run (``pyforge.core.process``), so the push goes on; its output goes to
+    ``waiter.log`` beside the receipts."""
     log = Path.home() / RECEIPTS_RELATIVE / "waiter.log"
     log.parent.mkdir(parents=True, exist_ok=True)
-    with log.open("a", encoding="utf-8") as sink:
-        subprocess.Popen(  # noqa: S603 -- our own interpreter and verb, never shell text
-            argv, stdin=subprocess.DEVNULL, stdout=sink, stderr=sink, start_new_session=True, close_fds=True
-        )
+    PosixProcess().spawn_detached(argv, cwd=Path.home(), log_path=log)
+
+
+def _git(repo_root: Path, *args: str) -> str:
+    return PosixProcess().run(["git", *args], cwd=repo_root, timeout_s=_GH_TIMEOUT_S).stdout or ""
 
 
 @dataclass
@@ -193,15 +194,11 @@ def _last_journal_record(repo_root: Path) -> Mapping[str, object] | None:
 def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | None = None) -> str | None:
     """``pr-preflight``'s last act (``preflight.main``): post the receipt when this run earns one. Never raises."""
     try:
-        porcelain = subprocess.run(
-            ["git", "status", "--porcelain"], cwd=repo_root, capture_output=True, text=True, check=False
-        ).stdout
+        porcelain = _git(repo_root, "status", "--porcelain")
         reason = why_not(scope=scope, exit_code=exit_code, porcelain=porcelain, environ=os.environ)
         if reason is not None:
             return None
-        head = subprocess.run(
-            ["git", "rev-parse", "HEAD"], cwd=repo_root, capture_output=True, text=True, check=False
-        ).stdout.strip()
+        head = _git(repo_root, "rev-parse", "HEAD").strip()
         last = _last_journal_record(repo_root) or {}
         # The journal's last run must be this one: green, full, on HEAD, with the tree unchanged while it ran.
         if not head or last.get("head_sha") != head or last.get("verdict") != "ok" or last.get("mode") != scope:

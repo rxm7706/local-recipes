@@ -1823,6 +1823,12 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
     },
     "scribe_live": {
         "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": _H["GIT_PLATFORM_DIFF"],
+        "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": (
+            (".cursorrules",),
+            "scribe Story 42.4 (spec-pyforge-scribe:CAP-27): git ls-files at the root proves the retired legacy "
+            "instruction files and SKF export results stay untracked (they match nothing tracked by design), and "
+            ".cursorrules is read there",
+        ),
         "src/shared/packages/pyforge-scribe/tests/meta/test_skf_skill_ownership.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py": (
             (*_H["LIVE_SPECS"][0], "scripts/fleet_scan.py"),

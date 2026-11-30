@@ -121,7 +121,8 @@ def _repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
 
 def _fake_runner(worktree: Path, station: str, node: str) -> int:
     package = worktree / "src" / "shared" / "packages" / station
-    env = {**os.environ, "PYTHONPATH": str(package / "src")}
+    env = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
+    env["PYTHONPATH"] = str(package / "src")
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", node, "-q", "-p", "no:cacheprovider", "-o", "addopts="],
         cwd=package,

@@ -42,6 +42,7 @@ from collections.abc import Callable
 from dataclasses import dataclass, field
 from pathlib import Path, PurePosixPath
 
+from pyforge.core.errors import PyforgeError
 from pyforge.core.process import PosixProcess, ProcessError
 
 from .root_layout import STATION_PACKAGES, STATION_PACKAGES_DIR
@@ -102,7 +103,7 @@ class Report:
         }
 
 
-class _Unjudged(Exception):
+class _Unjudged(PyforgeError, Exception):
     """The row cannot be judged: exit 2, with the reason."""
 
 
@@ -268,10 +269,10 @@ def _production_runner(root: Path) -> Callable[[Path, str, str], int]:
 
     def run(worktree: Path, station: str, node: str) -> int:
         sources = sorted(str(p) for p in (worktree / STATION_PACKAGES_DIR).glob("*/src"))
-        env = {
-            **os.environ,
-            "PYTHONPATH": os.pathsep.join(sources + [os.environ.get("PYTHONPATH", "")]).rstrip(os.pathsep),
-        }
+        # The caller's PYTEST_ADDOPTS is not the node's: under a preflight lane it carries that lane's --basetemp,
+        # which the node's own pytest would wipe and share, and options a bare node run rejects (exit 4).
+        env = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
+        env["PYTHONPATH"] = os.pathsep.join(sources + [os.environ.get("PYTHONPATH", "")]).rstrip(os.pathsep)
         argv = [
             "pixi", "run", "--manifest-path", str(root / "pixi.toml"), "--as-is", "-e", station,
             "python", "-m", "pytest", node, "-q", "-p", "no:cacheprovider",

@@ -2614,11 +2614,11 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py": "bb3d0e5c66f836c2306944644e2d669e1428c380",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py": "d431fe91d49c1ceb0cf2c2b1c1c567f3122c8dbd",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "84d24cb52d82409033f4c3f74eb1935d5a820b0c",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "6d4c012fc6c2ae70b7a644b092576c77c4f90637",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "818828c0752c70fa31e27e07b8f9fe84fbf4efb8",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py": "cfb83a522cdfdb7fbfd652e6ea66f3f6532b49d2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "99fc50b76ae3ab7c70b1501be93beed188feb779",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "d61fd85b3068b5031f94ed45776f694fc8aad8da",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "eb35ad7dc4e5df61fa121d077f2b80dd53c1c2ed",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "7bf945306fe0debebc0ef87d48a2077071a52b9f",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py": "55b6d6377a6ee5b409bb8ad594789fd38a30a906",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/restore.py": "b6ff637acdce646a37e6f65cf1280ab7da14d2bf",
@@ -2683,7 +2683,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "4e6f8395fb7b80b04f10c57d25bd589550700104"
+  "memlog": "6f432e188fd5e256e0a2983ab760746ea3f64ea7"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -3118,7 +3118,7 @@
    "src/shared/packages/pyforge-marshal/tests/meta/test_seed_no_bare_exception.py": "5de66958273afdc16990ea0f777ea0caba5201a6",
    "src/shared/packages/pyforge-marshal/tests/meta/test_skf_domain_skill.py": "4e4c44f24e341c961d518b9c812b91c747dfa88c",
    "src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py": "51da471692e7819644666e2607b5ee3e8aa77b17",
-   "src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py": "8e757ec09090eef865aba6256c6a130c7f829b39",
+   "src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py": "5a02a5c063faf92dec11e7658c1edd54a75899dd",
    "src/shared/packages/pyforge-marshal/tests/meta/test_spec_surface_stamp.py": "08e144eebe7b947c472d826b4a51416f377e046c",
    "src/shared/packages/pyforge-marshal/tests/meta/test_spin_state_contract.py": "823aad3c3e809ef502118e697efb48acc83ed9f0",
    "src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py": "0f13bd9a04bf63c1b4e4105c9a828e2b1a284eda",
@@ -3363,7 +3363,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "4f5458caa12167a152d6ff0299d38ac64c87f029"
+  "memlog": "aa18238446a384dae3b5f99bbcb0a6c795cf2102"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -4323,11 +4323,11 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py": "bb3d0e5c66f836c2306944644e2d669e1428c380",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py": "d431fe91d49c1ceb0cf2c2b1c1c567f3122c8dbd",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "84d24cb52d82409033f4c3f74eb1935d5a820b0c",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "6d4c012fc6c2ae70b7a644b092576c77c4f90637",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "818828c0752c70fa31e27e07b8f9fe84fbf4efb8",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py": "cfb83a522cdfdb7fbfd652e6ea66f3f6532b49d2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "99fc50b76ae3ab7c70b1501be93beed188feb779",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "d61fd85b3068b5031f94ed45776f694fc8aad8da",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py": "eb35ad7dc4e5df61fa121d077f2b80dd53c1c2ed",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py": "7bf945306fe0debebc0ef87d48a2077071a52b9f",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/quarantine.py": "55b6d6377a6ee5b409bb8ad594789fd38a30a906",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/restore.py": "b6ff637acdce646a37e6f65cf1280ab7da14d2bf",
@@ -4394,7 +4394,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": "d501cc0c684ed752b51a93b8775216f4837fb95c",
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": "3cb3a3620e86ed930e64cfcc3e1722de3f0a96f7",
    "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": "5569f2520aeb3799fd20f75f64444b350e026dda",
-   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "dc7dc26729e846aff9b168efedcdb8e8a69a3c38",
+   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "0256aaef7544594de0995464a97b97c74f656aba",
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "b6460351d368c841b069015f3dca7f2dde587f38",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
@@ -4485,7 +4485,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py": "86fe56238659eb92b9c96af3f338b20bb8ba6d0a",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_inherited_pytest_addopts.py": "cfc9a3e9ef05171b9e3fecf32750f60c09b04598",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py": "ce49d67e7e1bb1e8597aaf59e5b2aef947301881",
-   "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py": "5f1eaa8debe2eac70dda0b2d4df4b5149b5b6bb2",
+   "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py": "fcdc30f2cdef4db1fadb66e079fecf6f15331a37",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py": "77d397bc6ed102154de5acfa354aea292738328e",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py": "a9512ffa69f30c5f2e57571e0b7457d30ae54898",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py": "1ef261d4735715999550c86213c27285761bca0c",
@@ -4551,7 +4551,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "8ff9dacf51287c83e2fb7b18016ae3d27ea0063e"
+  "memlog": "cdb21dba49419ea8016c1ad4104b87a9b20871f0"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
