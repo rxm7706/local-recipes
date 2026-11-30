@@ -1,0 +1,103 @@
+---
+title: '42.2: the audit''s minors and reopened rows are written into their stations'' ledgers'
+type: 'chore'
+created: '2026-11-29'
+status: 'draft'
+story: 42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers
+spec: spec-pyforge-scribe
+difficulty: 'medium'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - '_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-mason/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
+  - '_bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md'
+  - 'docs/reference/roadmap.md'
+  - 'docs/map.yaml'
+  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md'
+context:
+  - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
+  - _bmad-output/projects/pyforge-scribe/planning-artifacts/epics.md
+  - docs/dreams/pyforge-scribe.md
+  - AGENTS.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** Ruling D7: mint all in Phase 1, each row in its station's ledger, citing its `AUDIT-FINDINGS.md` entry, under the new citation rule. The ledger is station-owned, so this Story is the carrier (gap analysis section 6). The memory lane found the 11 reopened rows already in their ledgers (`harness-parity-research/04-memory-classification.md`); they need the audit citation, not a second row.
+
+**Approach:** Read `AUDIT-FINDINGS.md` in the primary checkout (Tier 3). For each MINOR, re-read its file and line against `HEAD`; a finding the tree no longer shows becomes a row closed `already fixed:` with its path:line, never a silent drop. Mint ids by each station's convention (`DW-<station>-audit-2026-11-29-<n>`, or the station's own form where it has one). Write the problem and evidence into the row, so the row stands on its own in a fresh clone; the Tier-3 file is named as provenance only. Then run each station's `deferred-work-check`.
+
+Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers`. Type / Effort / Deps: chore / M / doctor 77.1 (the citation rule the rows follow). Flag: none (`type: chore`, `spec-feature-flag-governance` Q1).
+
+### Living CAP citations
+
+- spec-pyforge-doctor:CAP-29 (the rows follow the citation rule) and spec-pyforge-doctor:CAP-34 (each row cites a resolvable `location:`), each realized with no text change; no AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- One row per finding; the row stands on its own.
+- Re-read each finding against `HEAD` before writing it.
+- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
+- Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
+
+**Never:**
+- Never drop a finding because it is minor.
+- Never write a row into a ledger the finding's code does not belong to.
+- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+
+## Acceptance Criteria
+
+**Given** the audit of PR #2460 left 74 minor findings with no ledger row (atlas 7, herald 6, marshal 28, mason 11, scribe 3, steward 16, one branch-wide, one across five stations, one across steward and marshal) in the Tier-3 `AUDIT-FINDINGS.md`, and 11 reopened rows already in their ledgers
+**When** each minor becomes a row in its owning station's ledger (a branch-wide or cross-station finding in the ledger of the station whose code it names first, or steward's for the branch-wide one), with the finding's problem, evidence, `location:`, fix and severity written into the row and `origin:` naming the audit of 2026-11-29 and the finding, and each reopened row gains a dated line citing its audit finding
+**Then** `deferred-work-check` exits 0, and the count of rows whose `origin:` names the audit of 2026-11-29 is 74
+**And** every new row's `location:` resolves (the intake guard), no row cites a Tier-3 path as its only evidence, and the roadmap is regenerated if the open counts move it
+
+- **AC1 — The ledgers are clean.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild deferred-work-check
+  ```
+
+- **AC2 — Every minor has its row.** Expected: prints 74, exit 0.
+
+  ```bash
+  python3 -c "import glob,re,sys; n=sum(len(re.findall(r'origin: .*audit of 2026-11-29', open(p).read())) for p in glob.glob('_bmad-output/projects/pyforge-*/planning-artifacts/deferred-work-ledger.md')); print(n); sys.exit(0 if n == 74 else 1)"
+  ```
+
+- **AC3 — The roadmap is current.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild docs-currency-check
+  ```
+
+</intent-contract>
+
+## Binding
+
+- Capabilities: spec-pyforge-doctor:CAP-29 (amended 2026-11-29) and spec-pyforge-doctor:CAP-34 (the intake guard), each realized; no AD moves.
+- Dream: `docs/dreams/pyforge-scribe.md`, the 2026-11-29 entry "the rulings and the lessons reach every harness".
+- Rulings: the operator's rulings of 2026-11-29, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (its section 6 names this item and its done-criteria).
+- Epic: Epic 42, minted with this story.
+- Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers`.
+- Landing: branch `harness-parity-gates`, one PR for Phases 1 and 2 (rulings D5 and D25); one writer at a time.
+- Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
+
+## Verification
+
+**Commands:** the Acceptance Criteria above, each read from its exit code.
+
+## Spec Change Log
+
+- 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.

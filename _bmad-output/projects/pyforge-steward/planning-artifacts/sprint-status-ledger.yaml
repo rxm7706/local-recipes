@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 883
+# stories: 898
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -262,6 +262,17 @@ development_status:
   153-3-the-platform-s-jwks-loader-reads-a-file-url-s-decoded-path: done
   154-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   154-2-the-burn-down-s-quick-fixes: done
+  155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts: backlog
+  155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter: backlog
+  155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one: backlog
+  155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs: backlog
+  155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind: backlog
+  156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix: backlog
+  156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it: backlog
+  156-3-a-pin-test-keeps-the-mcp-client-fixture-module-scoped: backlog
+  156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch: backlog
+  156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know: backlog
+  156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool: backlog
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done
@@ -713,6 +724,10 @@ development_status:
   epic-153: done
   epic-154: done
   epic-154-retrospective: optional
+  epic-155: backlog
+  epic-155-retrospective: optional
+  epic-156: backlog
+  epic-156-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional
   epic-17: done

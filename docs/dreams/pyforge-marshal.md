@@ -14114,6 +14114,33 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner
   `spec-pyforge-marshal`.
 
+- **2026-11-29 (an unattended dispatch waits for a live-verified hook) — Ruled:** every station's
+  `marshal-policy.toml` sets `harness_preference = ["cursor"]`, and marshal holds dispatch profiles for Claude, Cursor,
+  Copilot, Gemini and Devin. On four of the six first-class harnesses the session hook fails open or is not registered
+  at all, and in Cursor it denies shell commands but only warns after an edit lands (the gap analysis of that date,
+  Tier 3, `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
+  section 4), so an unattended dispatch to most harnesses runs with no deny surface. Operator rulings of 2026-11-29: D9
+  ("Only after the hook is live-verified": marshal refuses `--harness X` until X's hook is recorded as live-verified in
+  readiness data; Cursor stays allowed; Codex gets a profile once its hook lands), with D8 (hook coverage is staged and
+  fails closed), D17 (Codex is first-class, its dispatch profile following D9) and D21 (all six harnesses are
+  first-class). **For marshal:** this entry binds `spec-pyforge-marshal` CAP-306 (minted: each dispatch profile may carry
+  `hook_live_verified` and its evidence, written only by the live-verification step; before a dispatch launches a
+  session, the harness walk skips a profile without it with a structured finding and refuses with `MRS-DISP-003` when
+  none is left; a record it cannot parse fails closed; a repo overlay may clear the field, never set it) and decomposes
+  as Epic 135, one story (135.1), in Phase 2 of the effort. The live verification is steward's
+  (`spec-pyforge-steward:CAP-165` as amended that day; steward Story 156.5 runs it and writes the field, Claude and
+  Cursor first). (The record was first planned as an array of `docs/governance/guild-roster.json`; the operator's
+  corrections D28 of the same day put it in marshal's own profile, where `verified` and its dated notes already live.)
+  **The effort's three phases** (rulings D4, D5, D25 and D26; one branch, `harness-parity-gates`, one PR for Phases 1 and
+  2): Phase 1, the gates (doctor Epic 77, steward Epic 155, scribe Epic 42); Phase 2, the prerequisites of the Cursor
+  pilot (steward Epic 156 and this Epic 135); Phase 3, after the pilot, its Stories minted then: the hooks for
+  Antigravity, Copilot, Codex and Devin, one at a time, each live-verified, then their dispatch profiles here (Codex's
+  is new), with the rest of the parity rollout on steward and scribe. **Constraints:** the gate reads marshal's own
+  profiles; no new exit code (the refusal is `MRS-DISP-003`'s); the existing
+  binary and authcheck walk and `--harness` precedence (CAP-165, CAP-246) are otherwise unchanged; an interactive session
+  is not gated; no flag (a gate, `flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream

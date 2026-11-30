@@ -1,0 +1,97 @@
+---
+title: '155.4: a durable how-to says how a deferral burn-down runs'
+type: 'docs'
+created: '2026-11-29'
+status: 'draft'
+story: 155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs
+spec: spec-pyforge-steward
+difficulty: 'easy'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - 'docs/how-to/run-a-deferral-burn-down.md'
+  - 'docs/map.yaml'
+  - 'docs/MAP.md'
+  - 'docs/how-to/README.md'
+  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs.md'
+context:
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
+  - docs/dreams/pyforge-steward.md
+  - AGENTS.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** The run rules of the burn-down lived in `CURSOR-RUNBOOK.md` (Tier 3, gap analysis section 3, item 4) and in prose the Cursor run lost to compaction (section 2). Ruling D14 adopts the run shape and says it is written into the new how-to.
+
+**Approach:** Write the page in the how-to quadrant, in the style of `docs/how-to/bootstrap-a-machine-with-steward.md`: frontmatter `sources:` (doctor's `chain.py`, `hunk_survival.py`, steward's `preflight.py`, `docs/governance/machine-readiness.yaml`, `AGENTS.md`) and `verified: <date>`; numbered steps; the commands exactly as they run. Register it in `docs/map.yaml` (quadrant how-to, owner steward, kind authored) and re-render `docs/MAP.md` with `docs-map-render`. Name `prove-row` as the command for the revert-test once Story 156.1 lands, and the by-hand form until then.
+
+Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / Effort / Deps: docs / S / doctor 77.1 (the citation rule it teaches). Flag: none (`spec-feature-flag-governance` Q1: documentation).
+
+### Living CAP citations
+
+- spec-pyforge-doctor:CAP-84, realized with no text change (the page is authored and verified); no AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- Commands exactly as they run, each with the exit code that means pass.
+- Point to `AGENTS.md` for a rule it states; do not copy it.
+- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
+- Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
+
+**Never:**
+- Never move the dated Tier-3 specifics into the page.
+- Never document a skip as a normal step.
+- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+
+## Acceptance Criteria
+
+**Given** the only burn-down runbook (`CURSOR-RUNBOOK.md`) is Tier 3, gitignored and on one machine, and no `docs/how-to` page covers a burn-down
+**When** `docs/how-to/run-a-deferral-burn-down.md` states ruling D14's run shape (one station per session; both suites before each commit; one writer per worktree, no parallel writer subagents; no batch closures across stations), that closures cite evidence (Story 77.1's rule), that each `fixed:` row proves its test fails without its hunk (by hand until `steward preflight prove-row`, Story 156.1), that the reviewer is a fresh session or another harness fed the triage list, that `TMPDIR` is on disk before any push, that the last mile is `ruff-format-fix` then `lint-types`, and the merge bar, and links `docs/how-to/bootstrap-a-machine-with-steward.md`
+**Then** the page has its `docs/map.yaml` row with `sources:` and `verified:`, and `docs-currency-check` exits 0
+**And** no rule in the page contradicts `AGENTS.md`; the dated specifics of the 2026-11-29 run stay in Tier 3
+
+- **AC1 — The page is current.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild docs-currency-check
+  ```
+
+- **AC2 — The map renders.** Expected: exit 0, and `git diff --exit-code docs/MAP.md` exit 0 after commit.
+
+  ```bash
+  pixi run -e pyforge-guild docs-map-render
+  ```
+
+- **AC3 — The page names every rule of D14.** Expected: prints 7 or more, exit 0.
+
+  ```bash
+  grep -c -E 'one station|both suites|one writer|fresh session|TMPDIR|ruff-format-fix|prove-row' docs/how-to/run-a-deferral-burn-down.md
+  ```
+
+</intent-contract>
+
+## Binding
+
+- Capabilities: spec-pyforge-doctor:CAP-84 (documentation currency, realized); it teaches spec-pyforge-doctor:CAP-29 and CAP-102 and spec-pyforge-steward CAP-186; no AD moves.
+- Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-29 entry "the gates bind every machine and every PR, and the Cursor pilot runs under them".
+- Rulings: the operator's rulings of 2026-11-29, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (its section 6 names this item and its done-criteria).
+- Epic: Epic 155, minted with this story.
+- Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`.
+- Landing: branch `harness-parity-gates`, one PR for Phases 1 and 2 (rulings D5 and D25); one writer at a time.
+- Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
+
+## Verification
+
+**Commands:** the Acceptance Criteria above, each read from its exit code.
+
+## Spec Change Log
+
+- 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.

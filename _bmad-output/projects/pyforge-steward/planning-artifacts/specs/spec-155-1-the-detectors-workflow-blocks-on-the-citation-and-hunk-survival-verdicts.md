@@ -1,0 +1,116 @@
+---
+title: '155.1: the detectors workflow blocks on the citation and hunk-survival verdicts'
+type: 'feature'
+created: '2026-11-29'
+status: 'draft'
+story: 155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts
+spec: spec-pyforge-steward
+difficulty: 'easy'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+flag-exempt: detector-or-gate   # a check, gate or hook that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list)
+surface:
+  - '.github/workflows/detectors.yml'
+  - 'src/shared/packages/pyforge-steward/tests/meta/'
+  - 'tests/scripts/'
+  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts.md'
+context:
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
+  - docs/dreams/pyforge-steward.md
+  - AGENTS.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** Every gate that existed during the burn-down of PR #2460 was local and could be skipped (gap analysis section 2). CI's sweep posts warnings only (`.github/workflows/detectors.yml`, the `Run repo-scope detectors` step, `exit 0`). Ruling D1: the citation check and hunk survival, with its row-scope test, become blocking steps on all PRs, after the two ruled steps, each source re-run after the advisory sweep with its exit code standing, not gated on a ledger diff.
+
+**Approach:** Add the two steps after the `Doctor's durability verdict on Marshal` step, each a single `run:` of the source through `${{ steps.py.outputs.cmd }}`, with a comment naming ruling D1 of 2026-11-29 and the source's exit domain. The job already fetches full history (`fetch-depth: 0`), which `hunk-survival` needs. Add a meta-test that reads the workflow and asserts both steps exist, run those exact commands, and come after the `ledger-regression` step. Prove each step by running its command locally against a red fixture and on this branch (no `act`).
+
+Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts`. Type / Effort / Deps: feature / S / doctor 77.1, doctor 77.2 (same PR; hand order). Flag: `flag-exempt: detector-or-gate` (a CI job, a test task or a preflight report).
+
+### Living CAP citations
+
+- spec-pyforge-doctor:CAP-29 and spec-pyforge-doctor:CAP-102, each realized for the CI clause its success names; spec-pyforge-marshal:CAP-97 unchanged; no AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- Keep the sweep advisory and its `exit 0`.
+- Let each new step's exit code stand: no `|| true`, no `continue-on-error`.
+- Read every verdict from its exit code, never through a pipe.
+- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
+- Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
+
+**Never:**
+- Never gate the steps on a path filter or a ledger diff.
+- Never push to see what CI says; replay the step commands locally.
+- Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+
+## Acceptance Criteria
+
+**Given** `.github/workflows/detectors.yml` runs the repo-scope sweep as advisory and blocks only on two ruled steps, the CFE rebuild guard (`:260`) and `ledger-regression` (`:281`), each re-running its source after the sweep and letting its exit code stand
+**When** two steps in the same shape follow `:281`: `python -m pyforge.doctor.sources deferred-work` (Story 77.1's citation rule) and `python -m pyforge.doctor.sources hunk-survival` (Story 77.2), neither gated on a ledger diff
+**Then** a replay of each step's command against a fixture with a bare post-cutoff closure, and against the range `29ed526669..870b8c6437`, exits non-zero, and each exits 0 on this branch
+**And** the workflow's header comment names ruling D1 beside the two earlier rulings, and a meta-test pins both new steps after the `ledger-regression` step
+
+- **AC1 — The steps are where the ruling puts them.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta -q -k detectors_blocking
+  ```
+
+- **AC2 — The citation step is green on this branch.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild python -m pyforge.doctor.sources deferred-work
+  ```
+
+- **AC3 — The hunk-survival step is green on this branch.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-guild python -m pyforge.doctor.sources hunk-survival
+  ```
+
+- **AC4 — The step reds the burn-down range.** Expected: exit 2.
+
+  ```bash
+  pixi run -e pyforge-guild python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 870b8c6437
+  ```
+
+- **AC5 — Steward's suites pass.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-steward pyforge-steward-test
+  ```
+
+- **AC6 — Steward's suites pass.** Expected: exit 0.
+
+  ```bash
+  pixi run -e pyforge-steward pyforge-steward-live-test
+  ```
+
+</intent-contract>
+
+## Binding
+
+- Capabilities: spec-pyforge-doctor:CAP-29 (amended 2026-11-29) and spec-pyforge-doctor:CAP-102 (minted 2026-11-29), each realized for its CI clause; spec-pyforge-marshal:CAP-97 unchanged (the sweep stays advisory); no AD moves.
+- Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-29 entry "the gates bind every machine and every PR, and the Cursor pilot runs under them".
+- Rulings: the operator's rulings of 2026-11-29, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (its section 6 names this item and its done-criteria).
+- Epic: Epic 155, minted with this story.
+- Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts`.
+- Landing: branch `harness-parity-gates`, one PR for Phases 1 and 2 (rulings D5 and D25); one writer at a time.
+- Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
+
+## Verification
+
+**Commands:** the Acceptance Criteria above, each read from its exit code.
+
+## Spec Change Log
+
+- 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.

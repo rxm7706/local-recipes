@@ -8942,3 +8942,53 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
   open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner
   `spec-pyforge-steward`.
+
+- **2026-11-29 (the gates bind every machine and every PR, and the Cursor pilot runs under them) — Ruled:** the
+  deferral burn-down of 2026-11-29 (PR #2460, merged; a Cursor run on Grok 4.7) skipped the preflight on 60 of its 72
+  pushes, 54 of them with the same boilerplate reason, from one machine-setup root: a `TMPDIR` on tmpfs, which nothing
+  on the machine and no `steward init` row flags. Every gate that existed was local and could be skipped: CI's
+  detectors sweep is advisory, and only the CFE rebuild guard and `ledger-regression` block there, each by an operator
+  ruling. Cloud sessions install no git hooks; the session hook exits 1 (non-blocking) when its interpreter cannot
+  import `tomllib`, fails open on a payload it does not recognise, and in Cursor warns only after an edit lands; the
+  Cursor rule tells a session to merge with `--admin` while Actions is red (the gap analysis of that date, Tier 3,
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
+  sections 2, 4 and 5). Operator rulings of 2026-11-29: D1 (the new doctor gates block in CI on all PRs), D3 (the proof
+  of a full preflight is a commit-status receipt, `pyforge/preflight-full`, that a CI step requires on non-recipe PRs),
+  D8 and D18 (hook coverage is staged one harness at a time and fails closed, on an unknown payload and on an import
+  failure alike, a governance act on `docs/governance/guild-roster.json`), D10 (a tracked MCP config stays read-only
+  until its harness's MCP denial is live-verified), D14 (the burn-down run shape: one station per session, a hard stop
+  after each station's two suites, no batch closures, a reviewer in a fresh session or another harness fed the triage
+  list, no skipped push on the PR branch), D19 (preflight scratch on disk), D20 (a required-check ruleset on `main` with
+  an operator bypass, plus a hook denial of `gh pr merge --admin`), D21 (all six harnesses are first-class, Cursor
+  first), and D22 and D24 to D26 (one Cursor pilot, a small real burn-down of warden or doctor, after Phases 1 and 2
+  merge; one branch and one PR for both). **For steward:** this entry binds `spec-pyforge-steward` CAP-154 (amended: the
+  cloud bootstraps install the git hooks and `session check` reports a missing one), CAP-159 (amended: scratch on disk,
+  and the preflight receipt with its CI step), CAP-165 (amended: the required-checks ruleset; the session hook, which
+  enforces `session_denials`, fails closed on an import failure and on a payload it does not know, denies
+  `gh pr merge --admin` and covers Cursor's `preToolUse` events; a harness's denials count as live-verified only from a
+  live denial, recorded in marshal's dispatch profile for that harness; a tracked MCP config omits the submission
+  tools), CAP-183 (amended: the `tmpdir-on-disk`, `hook-python` and `gh-status-write` rows) and CAP-186 (minted:
+  `steward preflight prove-row <DW-id>` proves a fixed row's test fails without its fix), and realizes CAP-5 and CAP-162
+  (the session check), CAP-69, CAP-152 and `spec-pyforge-doctor:CAP-84` with no text change. (The hook clauses were
+  first written under CAP-5; the operator's corrections D28 of the same day put them under CAP-165, which holds the
+  hook, and the live-verification record in marshal's profiles.) It decomposes as two Epics (planner's call, one per phase):
+  Epic 155, Phase 1, the gates (Stories 155.1 to 155.5: the two blocking steps that run doctor's Epic 77 sources,
+  machine readiness and the hook's exit 2, git hooks in cloud sessions, `docs/how-to/run-a-deferral-burn-down.md`, the
+  ruleset and the `--admin` denial); and Epic 156, Phase 2, the prerequisites of the Cursor pilot (Stories 156.1 to
+  156.6: `prove-row`, the receipt, the `mcp_client` module-scope pin test citing `DW-steward-87-5-2`, the
+  leftover-Postgres reclaim in `scripts/platform-ci-local.sh`, Cursor's fail-closed hook coverage, a tracked read-only
+  `.cursor/mcp.json`). Doctor's Epic 77, scribe's Epic 42 and marshal's Epic 135 land in the same PR. **Phase 3**,
+  after the Cursor pilot, its Stories minted then so the pilot's findings shape them (D26): deny hooks for Antigravity
+  (`.agents/hooks.json`), Copilot (`.github/hooks/`), Codex (`.codex/hooks.json`) and Devin (`.devin/hooks.v1.json`), one
+  at a time, each live-verified, then their dispatch profiles (CAP-165 with marshal); tracked MCP config for the other
+  harnesses, the full tool set per harness once its MCP denial is verified, and an MCP matcher tolerant of server names
+  (CAP-165 with mason); one loop-home resolver in `pyforge-core` and `init` rows for `instructionFiles`, MCP, the CFE data
+  set, credentials presence, loop homes and tmux (CAP-183 with core); and scribe's `AGENTS.md` cut, invariants card,
+  `.agents/skills` projection and parity meta-test extension. **Constraints:** the operator applies the ruleset on
+  GitHub, never an agent, and a deferred-work row holds that act until then; adding `gh-pr-merge-admin` to
+  `session_denials` is a governance act landed with its PR, and the hook still asserts its matchers equal the list;
+  `steward init` still installs nothing and writes nothing; `prove-row` works in a scratch worktree and never writes a
+  row; the receipt is posted only by a full green run on a clean tree, never by a skip; Cursor's live verification is
+  recorded only from a live denial; no `pixi add` or `pixi update`; flags: the gates, the hook and the checks carry
+  `flag-exempt: detector-or-gate`, the how-to is documentation, the fixes carry none; no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-steward`.
