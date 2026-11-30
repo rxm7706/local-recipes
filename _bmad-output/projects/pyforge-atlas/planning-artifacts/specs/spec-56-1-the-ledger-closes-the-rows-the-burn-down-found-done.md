@@ -58,3 +58,4 @@ Ledger key: `56-1-the-ledger-closes-the-rows-the-burn-down-found-done`. Type / E
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: status done. The twenty atlas closures that were still open were confirmed and closed.
+- 2026-11-29: the audit reopened DW-10-5-9, DW-10-6-4 and DW-13-3-7: they are owed follow-up reviews (`origin: review-budget-followup`), which only the operator can waive, and later commits to the same files are not that review.

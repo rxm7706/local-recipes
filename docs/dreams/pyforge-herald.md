@@ -1113,8 +1113,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   realized with no text change — and decomposes as Epic 70. **Constraints:** confirm each closure in
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
-  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`
-  .
+  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 

@@ -66,3 +66,4 @@ Ledger key: `41-2-the-burn-down-s-quick-fixes`. Type / Effort / Deps: fix / easy
 
 - 2026-11-29: minted from the station Dream's entry "the deferral burn-down closes what is done and fixes what is small" and the operator ruling of the same date ("closures + all 327"). No row is closed and no fix is made in the chain commit.
 - 2026-11-29: status done. The station's quick-fix list is closed.
+- 2026-11-29: an independent audit found DW-scribe-egm-2026-11-05-1's test passed with the table row deleted (the path is named twice elsewhere in AGENTS.md); it now slices the Read-on-trigger section and a second test proves deleting the row fails. DW-scribe-1-1-2's `origin:` line is main's text again.

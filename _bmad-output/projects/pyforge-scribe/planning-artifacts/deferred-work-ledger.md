@@ -416,7 +416,7 @@ sibling ledgers and the detector both use.
   summary: No CLI test that capture without .claude/memory/ exits 2 and writes nothing.
   evidence: test_missing_memory_root_fails_loudly_instead_of_auto_creating covers capture() only; graph compile has a CLI missing-root test on a different subcommand.
   location: src/shared/packages/pyforge-scribe/tests/unit/test_capture.py:162
-  origin: spec-deferred e884592a0536 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  origin: spec-deferred e884592a0536 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-08 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
@@ -470,7 +470,7 @@ sibling ledgers and the detector both use.
   promoted: 2026-11-05 — EGM audit landing (marshal Story 113.18)
   reason: deferred by triage: a test gap with no running failure.
   status: resolved
-  resolution: 2026-11-29 — fixed: the parity test requires the Read-on-trigger row that names the estate catalog (deferral burn-down, Story 41.2)
+  resolution: 2026-11-29 — fixed: the parity test slices AGENTS.md from `## Read on trigger` to the next `## ` heading and requires a table row naming `docs/reference/bmad-estate-llms-full.md` there (`test_instruction_surface_parity.py::_read_on_trigger_rows`); `test_the_read_on_trigger_check_fails_when_only_the_row_is_removed` proves deleting the row fails it. (deferral burn-down, Story 41.2)
 
 ### DW-scribe-egm-2026-11-05-2: Four of the seven digested catalog sections have no drift test (SCR-M-F3)
 
