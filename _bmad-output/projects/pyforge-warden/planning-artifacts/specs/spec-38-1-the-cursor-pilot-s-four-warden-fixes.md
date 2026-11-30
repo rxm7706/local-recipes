@@ -2,7 +2,7 @@
 title: "38.1: the Cursor pilot's four warden fixes"
 type: 'fix'
 created: '2026-11-30'
-status: 'ready-for-dev'
+status: 'in-review'
 difficulty: 'easy'
 story: 38-1-the-cursor-pilot-s-four-warden-fixes
 spec: spec-pyforge-warden
@@ -15,9 +15,13 @@ surface:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/config.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py
   - src/shared/packages/pyforge-warden/tests/unit/test_waiver.py
+  - src/shared/packages/pyforge-warden/tests/unit/test_waiver_duplicate_key.py
   - src/shared/packages/pyforge-warden/tests/unit/test_report.py
+  - src/shared/packages/pyforge-warden/tests/unit/test_report_warn_as_error.py
   - src/shared/packages/pyforge-warden/tests/unit/test_config.py
+  - src/shared/packages/pyforge-warden/tests/unit/test_config_currency_policy_share.py
   - src/shared/packages/pyforge-warden/tests/unit/test_cli_doctor.py
+  - src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md
 review_loop_iteration: 0
 followup_review_recommended: false
@@ -160,3 +164,7 @@ epics Status line and ledger keys, in the landing commit after the audit.
 
 - 2026-11-30: minted from the station Dream's entry "a Cursor pilot burns down four small warden rows under the new
   gates" and operator ruling D22 of 2026-11-29. No row is fixed in the chain commit.
+- 2026-11-30: each of the four rows was still real at burn-down start; each is now `resolved` with a fail-first test.
+  New test modules (`test_waiver_duplicate_key.py`, `test_report_warn_as_error.py`,
+  `test_config_currency_policy_share.py`, `test_engine_version_argv.py`) sit beside the story-named files so
+  `prove-row`'s origin/main half does not exit 4 on a new node in an existing test file.
