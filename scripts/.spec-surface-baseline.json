@@ -4394,7 +4394,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": "d501cc0c684ed752b51a93b8775216f4837fb95c",
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": "3cb3a3620e86ed930e64cfcc3e1722de3f0a96f7",
    "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": "5569f2520aeb3799fd20f75f64444b350e026dda",
-   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "0256aaef7544594de0995464a97b97c74f656aba",
+   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "1301d88da009718513fb4d951b8e50c66d64aaa7",
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "b6460351d368c841b069015f3dca7f2dde587f38",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
@@ -4551,7 +4551,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "5ff5f4e895c2009055698ba463bec1a95815fbdc"
+  "memlog": "cac506cfb61319e81e3040814e7bdd3751f26231"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
