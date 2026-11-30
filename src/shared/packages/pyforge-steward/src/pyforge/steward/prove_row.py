@@ -273,6 +273,9 @@ def _production_runner(root: Path) -> Callable[[Path, str, str], int]:
         # which the node's own pytest would wipe and share, and options a bare node run rejects (exit 4).
         env = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
         env["PYTHONPATH"] = os.pathsep.join(sources + [os.environ.get("PYTHONPATH", "")]).rstrip(os.pathsep)
+        # A revert and its restore can land in the same second at the same size: a .pyc the first run wrote would
+        # then pass for the second run's source, and both halves would judge the same code.
+        env["PYTHONDONTWRITEBYTECODE"] = "1"
         argv = [
             "pixi", "run", "--manifest-path", str(root / "pixi.toml"), "--as-is", "-e", station,
             "python", "-m", "pytest", node, "-q", "-p", "no:cacheprovider",

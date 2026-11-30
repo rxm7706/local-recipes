@@ -123,6 +123,7 @@ def _fake_runner(worktree: Path, station: str, node: str) -> int:
     package = worktree / "src" / "shared" / "packages" / station
     env = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
     env["PYTHONPATH"] = str(package / "src")
+    env["PYTHONDONTWRITEBYTECODE"] = "1"  # as the production runner: no .pyc outlives a revert
     proc = subprocess.run(
         [sys.executable, "-m", "pytest", node, "-q", "-p", "no:cacheprovider", "-o", "addopts="],
         cwd=package,
