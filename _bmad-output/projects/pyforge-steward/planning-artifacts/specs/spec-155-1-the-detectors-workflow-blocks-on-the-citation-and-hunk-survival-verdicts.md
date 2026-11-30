@@ -30,7 +30,7 @@ deferred: []
 
 **Problem:** Every gate that existed during the burn-down of PR #2460 was local and could be skipped (gap analysis section 2). CI's sweep posts warnings only (`.github/workflows/detectors.yml`, the `Run repo-scope detectors` step, `exit 0`). Ruling D1: the citation check and hunk survival, with its row-scope test, become blocking steps on all PRs, after the two ruled steps, each source re-run after the advisory sweep with its exit code standing, not gated on a ledger diff.
 
-**Approach:** Add the two steps after the `Doctor's durability verdict on Marshal` step, each a single `run:` of the source through `${{ steps.py.outputs.cmd }}`, with a comment naming ruling D1 of 2026-11-29 and the source's exit domain. The job already fetches full history (`fetch-depth: 0`), which `hunk-survival` needs. Add a meta-test that reads the workflow and asserts both steps exist, run those exact commands, and come after the `ledger-regression` step. Prove each step by running its command locally against a red fixture and on this branch (no `act`).
+**Approach:** Add the two steps after the `Doctor's durability verdict on Marshal` step, each a single `run:` of the source through `${{ steps.py.outputs.cmd }}`, with a comment naming ruling D1 of 2026-11-29 and the source's exit domain. The job already fetches full history (`fetch-depth: 0`), which `hunk-survival` needs. Add a meta-test that reads the workflow and asserts both steps exist, run those exact commands, and come after the `ledger-regression` step. Prove each step by running its exact `run:` command, the interpreter substituted, in `tests/scripts/test_detectors_blocking_steps.py`: in a scratch git repository holding a bare post-cutoff closure (Story 77.1's fixture) the citation step exits 2 naming `resolution-line-uncited`, and against the range `29ed526669..870b8c6437` the hunk-survival step exits 2 naming the four rows; on this branch both exit 0 (no `act`).
 
 Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts`. Type / Effort / Deps: feature / S / doctor 77.1, doctor 77.2 (same PR; hand order). Flag: `flag-exempt: detector-or-gate` (a CI job, a test task or a preflight report).
 
@@ -77,10 +77,10 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
   pixi run -e pyforge-guild python -m pyforge.doctor.sources hunk-survival
   ```
 
-- **AC4 — The step reds the burn-down range.** Expected: exit 2.
+- **AC4 — The step reds the burn-down range.** Expected: exit 0: the source exits 2 with a JSON findings array naming DW-atlas-egm-2026-11-1, DW-FU-53-3, DW-2-9-1 and DW-marshal-87-14 (an argparse refusal of an unknown source also exits 2 but prints no JSON, and fails this check).
 
   ```bash
-  pixi run -e pyforge-guild python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 870b8c6437
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); ids=('DW-atlas-egm-2026-11-1','DW-FU-53-3','DW-2-9-1','DW-marshal-87-14'); ok=p.returncode==2 and isinstance(json.loads(p.stdout or 'null'),list) and all(i in p.stdout for i in ids); sys.exit(0 if ok else 1)"
   ```
 
 - **AC5 — Steward's suites pass.** Expected: exit 0.
@@ -93,6 +93,12 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
 
   ```bash
   pixi run -e pyforge-steward pyforge-steward-live-test
+  ```
+
+- **AC7 — Each step's exact command reds its fixture.** Expected: exit 0, and no `SKIPPED` line: the citation step exits 2 on a bare post-cutoff closure, naming `resolution-line-uncited`, and the hunk-survival step exits 2 on the burn-down range (the done-criterion "reds on a bare closure and on a reverted hunk").
+
+  ```bash
+  pixi run --frozen -e pyforge-doctor python -m pytest tests/scripts/test_detectors_blocking_steps.py -q -rs
   ```
 
 </intent-contract>
@@ -114,3 +120,4 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC7 added (the citation step's own command reds a bare closure, which no AC showed); AC4 asserts the JSON findings, since an argparse refusal also exits 2.

@@ -18,10 +18,8 @@ surface:
   - '.cursor/pyforge-fleet-drain/'
   - 'scripts/spec_surface_allowlist.txt'
   - 'scripts/.spec-surface-baseline.json'
-  - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md'
   - 'src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py'
-  - '_bmad-output/projects/pyforge-mason/planning-artifacts/marshal-policy.toml'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/marshal-policy.toml'
+  - '.gitignore'
   - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-4-the-legacy-instruction-files-and-the-export-debris-retire.md'
 context:
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
@@ -38,7 +36,7 @@ deferred: []
 
 **Problem:** Contradictory legacy files are tracked (gap analysis section 4): `.windsurfrules` says read `CLAUDE.md` first, `.cursorrules` says read `AGENTS.md` first, `.junie/guidelines.md` points at a missing file. Ruling D12, with its check: the SKF export must not write a managed section into `.cursorrules` (it does not: `_bmad/skf/config.yaml` `ides: [other]`, and the tracked `.cursorrules` carries no `SKF:BEGIN` marker).
 
-**Approach:** Delete the files with `git rm`. Rewrite `.cursorrules` as a pointer of a few lines (name `AGENTS.md`, say nothing else). Remove the allowlist lines for the deleted files, the scribe Spec surface entries that name them (through the memlog, then the render), and the `export-skill-result-*.json` globs in the two `marshal-policy.toml` files; leave dated story specs and memlogs as history. Add `.cursorrules` to the parity module's pointer files and the retirement assertions. Check the marshal mentions of `.cursor/pyforge-fleet-drain/queues.yaml` (`cli/dispatch.py:15`, `core/dispatch_fleet.py:56` and `:638`) are comments only and reword them to say the directory was retired on its date.
+**Approach:** Delete the files with `git rm`. Before deleting `export-skill-result-latest.json`, list its readers (`git grep -n export-skill-result-latest -- ':!*.md'` and the SKF scripts under `_bmad/skf/`; on 2026-11-29 no code outside the SKF docs names it). SKF documents it as the stable path its pipelines read after an export (`.claude/skills/skf-export-skill/references/summary.md:142`), and every real export rewrites it with its timestamped twin, so it is a per-machine output: add `.claude/skills/export-skill-result-*.json` to `.gitignore` (herald's surface; its memlog line rides this Story) so the next export cannot re-track one, and stop with the reader named if a reader needs it from a fresh clone. Rewrite `.cursorrules` as a pointer of a few lines (name `AGENTS.md`, say nothing else). Remove the allowlist lines for the deleted files (`scripts/spec_surface_allowlist.txt:75` and `:89`); no Spec's `SPEC.md` lists them in its surface, so no render is needed (a render would need a new approval, ruling D27). Leave as dated history: the `export-skill-result-*.json` globs in the two `marshal-policy.toml` files (the touch allowlists of landed stories, and the export still writes those paths), the marshal mentions of `.cursor/pyforge-fleet-drain/` (`cli/dispatch.py:15`, `core/dispatch_fleet.py:56` and `:638`, `tests/unit/test_dispatch_fleet.py:2039`, `spec-pyforge-marshal` `SPEC.md:729`), dated story specs and memlogs. Add `.cursorrules` to the parity module's pointer files and the retirement assertions.
 
 Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Type / Effort / Deps: chore / S / —. Flag: none (`type: chore`, `spec-feature-flag-governance` Q1).
 
@@ -62,8 +60,8 @@ Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Ty
 ## Acceptance Criteria
 
 **Given** `.windsurfrules` calls `CLAUDE.md` the master source of truth, `.junie/guidelines.md` points at a missing file, `.cursorrules` carries more than a pointer, 22 `export-skill-result*` files and `.cursor/pyforge-fleet-drain/` (5 files) are tracked debris
-**When** `.windsurfrules` and `.junie/guidelines.md` are deleted, `.cursorrules` is reduced to a pointer to `AGENTS.md`, the 22 export results and `.cursor/pyforge-fleet-drain/` are deleted, and each live reference is removed or reworded
-**Then** `git grep` finds no live reference to a deleted file outside history (archive, memlogs, dated story specs), and the parity module reds a tracked `.windsurfrules` or `.junie/guidelines.md` or a `.cursorrules` that is not a pointer
+**When** `.windsurfrules` and `.junie/guidelines.md` are deleted, `.cursorrules` is reduced to a pointer to `AGENTS.md`, the 22 export results and `.cursor/pyforge-fleet-drain/` are deleted, `.gitignore` ignores `.claude/skills/export-skill-result-*.json` so an export cannot re-track one, and each live reference is removed or reworded (dated history, the two `marshal-policy.toml` touch allowlists among it, stays)
+**Then** `git grep` finds no live reference to a deleted file outside history (archive, memlogs, dated story specs), the parity module reds a tracked `.windsurfrules` or `.junie/guidelines.md` or a `.cursorrules` that is not a pointer, and `git check-ignore -q .claude/skills/export-skill-result-latest.json` exits 0
 **And** the SKF export checks pass (mason's `test_agents_skf_managed_section_well_formed` and each station's `test_context_files_not_hand_edited`), since `_bmad/skf/config.yaml` keeps `ides: [other]` and no SKF export writes `.cursorrules`
 
 - **AC1 — The parity module holds the retirement.** Expected: exit 0.
@@ -108,6 +106,12 @@ Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Ty
   pixi run -e pyforge-scribe pyforge-scribe-live-test
   ```
 
+- **AC8 — The export debris cannot come back.** Expected: exit 0.
+
+  ```bash
+  git check-ignore -q .claude/skills/export-skill-result-latest.json
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -127,3 +131,4 @@ Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Ty
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): `export-skill-result-latest.json` is SKF's documented pipeline path and every export rewrites it, so the Story checks its readers and adds a `.gitignore` rule (herald's co-governor line; AC8) instead of only deleting; the `marshal-policy.toml` globs and the marshal comments stay as dated history, so no marshal file is in its surface; no `SPEC.md` names the deleted files, so the render and the scribe `SPEC.md` leave the surface.

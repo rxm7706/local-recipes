@@ -991,7 +991,7 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   scribe Epic 42 (the rulings and lessons reach team memory, the audit rows are written, `AGENTS.md` is reordered, the
   legacy instruction files retire). Phase 2, the prerequisites of the Cursor pilot: steward Epic 156
   (`steward preflight prove-row`, the preflight receipt, the hang pin test, the leftover-Postgres reclaim, Cursor's
-  fail-closed hook coverage, a tracked read-only `.cursor/mcp.json`) and marshal Epic 135 (an unattended dispatch waits
+  fail-closed hook coverage, a tracked `.cursor/mcp.json`, read-only until Cursor's MCP denial is live-verified, which ruling D29 of the same day has Story 156.5 do) and marshal Epic 135 (an unattended dispatch waits
   for a live-verified hook). Phase 3, after the Cursor pilot (D22, D24), its Stories minted then so the pilot's
   findings shape them: `AGENTS.md` cut to about 10 KiB under a 16 KiB cap, deny hooks for Antigravity, Copilot, Codex
   and Devin one at a time with their dispatch profiles, a compact invariants card, the curated skills under

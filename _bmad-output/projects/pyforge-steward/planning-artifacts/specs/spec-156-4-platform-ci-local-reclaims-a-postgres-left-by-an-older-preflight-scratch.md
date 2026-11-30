@@ -35,7 +35,7 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 
 ### Living CAP citations
 
-- spec-pyforge-steward CAP-152, realized with no text change; no AD moves.
+- spec-pyforge-steward CAP-175 (the preflight answers; Story 125.1's port refusal, which this widens), realized with no text change; no AD moves.
 
 ## Boundaries & Constraints
 
@@ -78,7 +78,7 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 
 ## Binding
 
-- Capabilities: spec-pyforge-steward CAP-152 (realized, no text change); no AD moves.
+- Capabilities: spec-pyforge-steward CAP-175 (realized, no text change); no AD moves.
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-29 entry "the gates bind every machine and every PR, and the Cursor pilot runs under them".
 - Rulings: the operator's rulings of 2026-11-29, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (its section 6 names this item and its done-criteria).
 - Epic: Epic 156, minted with this story.
@@ -93,3 +93,4 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the binding moves from CAP-152 (no station code assumes the `local-recipes` environment) to CAP-175, the capability under which Story 125.1 added the port refusal this widens.

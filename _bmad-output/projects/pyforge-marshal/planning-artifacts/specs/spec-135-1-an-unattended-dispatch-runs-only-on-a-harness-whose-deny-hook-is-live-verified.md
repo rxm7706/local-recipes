@@ -62,7 +62,7 @@ Ledger key: `135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook
 **Given** every station's `harness_preference` is `["cursor"]`, marshal holds profiles for Claude, Cursor, Copilot, Gemini and Devin, and on four of the six first-class harnesses the hook fails open or is not registered
 **When** each dispatch profile may carry `hook_live_verified` (a date) and `hook_live_verified_evidence`, a repo overlay may clear them but never set them, and the harness walk (`cli/dispatch.py`, before `build_harness.binary_present`, and its planning copy in `cli/drain_plan.py`) skips a profile with no `hook_live_verified` with a structured finding
 **Then** with fixture profiles, `--harness copilot` refuses with `MRS-DISP-003` naming the missing record, `--harness cursor` and `--harness claude` proceed to the existing walk, a preference `[copilot, cursor]` skips copilot with its finding and resolves cursor, an overlay that sets the field is rejected, and an unparseable date refuses
-**And** a live-tree test holds that every packaged profile parses with or without the field, the packaged Claude and Cursor records are steward Story 156.5's to write, and marshal's suites pass
+**And** a test holds that every packaged profile parses with or without the field; the packaged Claude and Cursor records, and the live-tree test that holds them (CAP-306's success), are steward Story 156.5's to write; and marshal's suites pass
 
 - **AC1 — The walk refuses and allows as the CAP says.** Expected: exit 0.
 
@@ -113,3 +113,4 @@ Ledger key: `135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the live-tree test that CAP-306's success names (the packaged Claude and Cursor profiles carry the field with its evidence) is steward Story 156.5's, which writes those records; this Story's own test holds that every profile parses with or without the field.

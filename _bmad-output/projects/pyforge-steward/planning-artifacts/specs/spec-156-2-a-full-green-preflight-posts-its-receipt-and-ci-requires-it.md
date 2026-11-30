@@ -21,6 +21,7 @@ surface:
   - 'src/shared/packages/pyforge-steward/tests/meta/'
   - 'tests/scripts/'
   - 'AGENTS.md'
+  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md'
   - 'docs/how-to/run-a-deferral-burn-down.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it.md'
 context:
@@ -38,7 +39,7 @@ deferred: []
 
 **Problem:** Ruling D3: a commit-status receipt, not a local `gh pr create` refusal (the skip log exists only where the hook runs; gap analysis section 3, item 5). Every machine then needs gh auth that can post a status: a `steward init` row.
 
-**Approach:** After the verdict of a full run (scope `full`, exit 0, `git status --porcelain` empty, no skip), post `repos/<owner>/<repo>/statuses/<HEAD sha>` with `state=success`, `context=pyforge/preflight-full` and a description naming the lane count, through `pyforge.core.process`; a failed post is a warning, never a red verdict. The CI step's script reads `commits/<head sha>/statuses` with the workflow's token and the PR's changed paths, and exits 1 when a non-recipe PR has no success status from that context. The row `gh-status-write` is a `command` probe (`gh api repos/<repo> --jq .permissions.push` prints `true`). Tests with a faked `gh` first.
+**Approach:** After the verdict of a full run (scope `full`, exit 0, `git status --porcelain` empty, no skip), the run records its receipt for the exact `HEAD` (`~/.cache/pyforge-preflight-tmp/receipts/<sha>.json`, on disk and outside the checkout) and posts `repos/<owner>/<repo>/statuses/<HEAD sha>` with `state=success`, `context=pyforge/preflight-full` and a description naming the lane count, through `pyforge.core.process`. The order matters, because GitHub refuses a status on a commit it does not have (HTTP 422): the full run in the `pre-push` hook runs before the push, so when `HEAD` is not yet on `origin` the run hands the post to a detached waiter, `pyforge steward preflight receipt post --sha <sha> --wait <seconds>` (a verb of the existing `preflight` duty, so the duty count does not move), which polls `repos/<repo>/commits/<sha>` until the push lands, posts once, and writes a timeout beside its receipt; the same verb, run by hand after a push, posts a recorded receipt and refuses with exit 2 when no green full run recorded that exact SHA. A failed post is a warning, never a red verdict. The CI step's script runs last in its Detectors job and waits for the receipt: it polls `commits/<pull_request.head.sha>/statuses` (the PR head, never the merge ref `GITHUB_SHA`) with the workflow's token (`statuses: read`) for a bounded time (`PREFLIGHT_RECEIPT_WAIT`, default 600 s), passes as soon as a success status from that context appears, passes at once on a recipes-only diff, and exits 1 at the bound. A receipt posted after the bound needs a re-run of that job (`gh run rerun <run-id> --failed --repo rxm7706/local-recipes`), which the how-to and `contract.md` name. The row `gh-status-write` is a `command` probe (`gh api repos/<repo> --jq .permissions.push` prints `true`). Tests with a faked `gh` and a fake clock first.
 
 Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`. Type / Effort / Deps: feature / M / 155.1, 155.2. Flag: `flag-exempt: detector-or-gate` (a CI job, a test task or a preflight report).
 
@@ -62,8 +63,8 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
 ## Acceptance Criteria
 
 **Given** the skip journal `.steward/preflight-skips.log` is gitignored and per checkout, so nothing on a PR says whether a full preflight passed, and PR #2460 merged with 60 skipped pushes
-**When** a full `pr-preflight` that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` (state `success`) on the `HEAD` it ran through `gh api`, a blocking step in `.github/workflows/detectors.yml` reds a PR that changes a path outside `recipes/` when its head has no such status, and `steward init` gains the `gh-status-write` row
-**Then** a faked `gh` shows a green full run on a clean tree posting once on the exact `HEAD` and a touched run, a red run, a dirty tree and `PYFORGE_PREFLIGHT_SKIP=1` posting nothing; the step's script exits non-zero on a fixture head with no status, 0 with one, and 0 on a recipes-only diff
+**When** a full `pr-preflight` that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` (state `success`) on the `HEAD` it ran through `gh api`, at once when that commit is on `origin` and through a detached waiter that posts once the push lands when it is not (the `pre-push` case), a blocking step in `.github/workflows/detectors.yml` waits a bounded time for that status on the PR's head and reds a PR that changes a path outside `recipes/` when none arrives, and `steward init` gains the `gh-status-write` row
+**Then** a faked `gh` shows a green full run on a clean tree posting once on the exact `HEAD`, a run whose `HEAD` is not yet on `origin` (the faked `gh` answering 422) posting once after the faked push lands, `receipt post` refusing a SHA no green full run recorded, and a touched run, a red run, a dirty tree and `PYFORGE_PREFLIGHT_SKIP=1` posting nothing; with a fake clock the step's script exits 0 when the status appears inside the bound, non-zero when none appears by it, and 0 at once on a recipes-only diff
 **And** `steward init` reports `gh-status-write` not ok for an account without push permission, and steward's suites pass
 
 - **AC1 — The receipt posts only when it should.** Expected: exit 0.
@@ -72,10 +73,10 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
   pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit -q -k receipt
   ```
 
-- **AC2 — The CI step's script judges both ways.** Expected: exit 0.
+- **AC2 — The CI step's script judges both ways, and waits.** Expected: exit 0, and no `SKIPPED` line (keep the script stdlib-only, or run it where CI runs it).
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts -q -k preflight_receipt
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts -q -rs -k preflight_receipt
   ```
 
 - **AC3 — The row is listed.** Expected: exit 0, listing gh-status-write.
@@ -102,6 +103,12 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
   pixi run -e pyforge-guild lint-types
   ```
 
+- **AC7 — The post-after-push verb is in the contract.** Expected: prints 1 or more.
+
+  ```bash
+  grep -c 'receipt post' _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -121,3 +128,4 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the receipt's order is specified: GitHub refuses a status on a commit it does not have, and the full run in the `pre-push` hook runs before the push, so a detached `receipt post` waiter posts once the push lands and the CI step waits a bounded time for the status on the PR head; without this every non-recipe PR, this one included, would red. CAP-159's text holds as rendered.

@@ -48,13 +48,13 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
 
 **Never:**
 - Never move the dated Tier-3 specifics into the page.
-- Never document a skip as a normal step.
+- Never document a skip as a normal step; state the no-skip push rule as a rule, not by omission.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
 **Given** the only burn-down runbook (`CURSOR-RUNBOOK.md`) is Tier 3, gitignored and on one machine, and no `docs/how-to` page covers a burn-down
-**When** `docs/how-to/run-a-deferral-burn-down.md` states ruling D14's run shape (one station per session; both suites before each commit; one writer per worktree, no parallel writer subagents; no batch closures across stations), that closures cite evidence (Story 77.1's rule), that each `fixed:` row proves its test fails without its hunk (by hand until `steward preflight prove-row`, Story 156.1), that the reviewer is a fresh session or another harness fed the triage list, that `TMPDIR` is on disk before any push, that the last mile is `ruff-format-fix` then `lint-types`, and the merge bar, and links `docs/how-to/bootstrap-a-machine-with-steward.md`
+**When** `docs/how-to/run-a-deferral-burn-down.md` states ruling D14's run shape (one station per session, with a hard stop after that station's two suites; both suites before each commit; one writer per worktree, no parallel writer subagents; no batch closures across stations; no push with `PYFORGE_PREFLIGHT_SKIP=1` on the PR branch), that closures cite evidence (Story 77.1's rule), that each `fixed:` row proves its test fails without its hunk (by hand until `steward preflight prove-row`, Story 156.1), that the reviewer is a fresh session or another harness fed the triage list, that `TMPDIR` is on disk before any push, that the last mile is `ruff-format-fix` then `lint-types`, and the merge bar, and links `docs/how-to/bootstrap-a-machine-with-steward.md`
 **Then** the page has its `docs/map.yaml` row with `sources:` and `verified:`, and `docs-currency-check` exits 0
 **And** no rule in the page contradicts `AGENTS.md`; the dated specifics of the 2026-11-29 run stay in Tier 3
 
@@ -70,10 +70,10 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
   pixi run -e pyforge-guild docs-map-render
   ```
 
-- **AC3 — The page names every rule of D14.** Expected: prints 7 or more, exit 0.
+- **AC3 — The page names every rule of D14 and of section 6.** Expected: prints `[]`, exit 0; each missing rule is printed by name (a line count could pass on seven lines that all say TMPDIR).
 
   ```bash
-  grep -c -E 'one station|both suites|one writer|fresh session|TMPDIR|ruff-format-fix|prove-row' docs/how-to/run-a-deferral-burn-down.md
+  python3 -c "import sys; t=open('docs/how-to/run-a-deferral-burn-down.md').read(); need=('one station per session','hard stop','both suites','one writer','batch closure','PYFORGE_PREFLIGHT_SKIP=1','fresh session','triage list','resolution:','prove-row','TMPDIR','ruff-format-fix','lint-types','merge bar','bootstrap-a-machine-with-steward.md'); miss=[n for n in need if n not in t]; print(miss); sys.exit(1 if miss else 0)"
   ```
 
 </intent-contract>
@@ -95,3 +95,4 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the page also states D14's hard stop after each station's two suites and its no-skip push rule; AC3 checks each rule by name instead of counting matching lines.

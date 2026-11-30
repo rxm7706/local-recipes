@@ -60,8 +60,8 @@ Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-st
 ## Acceptance Criteria
 
 **Given** the audit of PR #2460 left 74 minor findings with no ledger row (atlas 7, herald 6, marshal 28, mason 11, scribe 3, steward 16, one branch-wide, one across five stations, one across steward and marshal) in the Tier-3 `AUDIT-FINDINGS.md`, and 11 reopened rows already in their ledgers
-**When** each minor becomes a row in its owning station's ledger (a branch-wide or cross-station finding in the ledger of the station whose code it names first, or steward's for the branch-wide one), with the finding's problem, evidence, `location:`, fix and severity written into the row and `origin:` naming the audit of 2026-11-29 and the finding, and each reopened row gains a dated line citing its audit finding
-**Then** `deferred-work-check` exits 0, and the count of rows whose `origin:` names the audit of 2026-11-29 is 74
+**When** each minor becomes a row in its owning station's ledger (a branch-wide or cross-station finding in the ledger of the station whose code it names first, or steward's for the branch-wide one), with the finding's problem, evidence, `location:`, fix and severity written into the row and `origin:` naming the audit of 2026-11-29 and the finding, and each reopened row gains a dated line that reads `reopened by the audit of 2026-11-29` and cites its audit finding
+**Then** `deferred-work-check` exits 0, the count of rows whose `origin:` names the audit of 2026-11-29 is 74, and the count of rows carrying `reopened by the audit of 2026-11-29` is 11
 **And** every new row's `location:` resolves (the intake guard), no row cites a Tier-3 path as its only evidence, and the roadmap is regenerated if the open counts move it
 
 - **AC1 — The ledgers are clean.** Expected: exit 0.
@@ -80,6 +80,12 @@ Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-st
 
   ```bash
   pixi run -e pyforge-guild docs-currency-check
+  ```
+
+- **AC4 — Every reopened row cites its finding.** Expected: prints 11, exit 0.
+
+  ```bash
+  python3 -c "import glob,sys; n=sum(sum(1 for b in open(p).read().split('\n### ') if 'reopened by the audit of 2026-11-29' in b) for p in glob.glob('_bmad-output/projects/pyforge-*/planning-artifacts/deferred-work-ledger.md')); print(n); sys.exit(0 if n == 11 else 1)"
   ```
 
 </intent-contract>
@@ -101,3 +107,4 @@ Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-st
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the 11 reopened rows' dated lines carry a fixed phrase and AC4 counts them (D7).

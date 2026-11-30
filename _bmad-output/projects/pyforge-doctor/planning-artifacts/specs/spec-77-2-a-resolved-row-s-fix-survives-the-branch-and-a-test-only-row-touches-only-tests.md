@@ -77,10 +77,10 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
   pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit -q -k hunk_survival
   ```
 
-- **AC2 — The burn-down range is caught.** Expected: exit 2, the output naming DW-atlas-egm-2026-11-1, DW-FU-53-3, DW-2-9-1 and DW-marshal-87-14.
+- **AC2 — The burn-down range is caught.** Expected: exit 0: the source exits 2 with a JSON findings array naming DW-atlas-egm-2026-11-1, DW-FU-53-3, DW-2-9-1 and DW-marshal-87-14 (an argparse refusal of an unknown source also exits 2 but prints no JSON, and fails this check).
 
   ```bash
-  pixi run -e pyforge-guild python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 870b8c6437
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); ids=('DW-atlas-egm-2026-11-1','DW-FU-53-3','DW-2-9-1','DW-marshal-87-14'); ok=p.returncode==2 and isinstance(json.loads(p.stdout or 'null'),list) and all(i in p.stdout for i in ids); sys.exit(0 if ok else 1)"
   ```
 
 - **AC3 — The audited range is clean or explained.** Expected: exit 0, or each finding named in the Spec Change Log.
@@ -95,10 +95,10 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
   pixi run -e pyforge-guild hunk-survival-check
   ```
 
-- **AC5 — The detectors registry carries it.** Expected: exit 0.
+- **AC5 — The detectors registry carries it.** Expected: exit 0, and no `SKIPPED` line. The file's registry tests skip under the stdlib-only `pyforge-ci` (`importorskip` of yaml, jsonschema and `pyforge.doctor`); the Detectors job runs it under `pyforge-doctor` (`pyforge-doctor-aggregate-scripts-test`).
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_detectors_doctor_sources.py -q
+  pixi run --frozen -e pyforge-doctor python -m pytest tests/scripts/test_detectors_doctor_sources.py -q -rs
   ```
 
 - **AC6 — Doctor's suites pass.** Expected: exit 0.
@@ -138,3 +138,4 @@ Ledger key: `77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-t
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC2 now asserts the JSON findings name the four rows, since an argparse refusal of a not-yet-registered source also exits 2; AC5 runs `test_detectors_doctor_sources.py` under `pyforge-doctor`, where CI runs it, since it skips under `pyforge-ci`.

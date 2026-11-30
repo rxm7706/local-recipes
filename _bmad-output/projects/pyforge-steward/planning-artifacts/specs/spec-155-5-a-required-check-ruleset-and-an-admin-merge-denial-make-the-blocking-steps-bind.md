@@ -20,6 +20,9 @@ surface:
   - 'tests/scripts/test_pre_shell_hook.py'
   - 'tests/scripts/test_session_denial_forms.py'
   - '.cursor/rules/trunk-worktree-pr.mdc'
+  - '.github/workflows/lint-types.yml'
+  - 'src/shared/packages/pyforge-steward/tests/unit/'
+  - 'docs/how-to/pause-ci.md'
   - 'AGENTS.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind.md'
@@ -38,7 +41,7 @@ deferred: []
 
 **Problem:** Ruling D1 makes two steps block, but a step blocks a merge only if a ruleset requires its check, and an admin merge bypasses both (gap analysis section 1, D20). The Cursor rule `.cursor/rules/trunk-worktree-pr.mdc:22-23` invites it.
 
-**Approach:** Write `required-checks.json` in the GitHub ruleset shape of `protected-refs.json` (target branch, `refs/heads/main`, a `required_status_checks` rule naming the Detectors job's check and the lint-types check exactly as GitHub reports them, a `bypass_actors` entry for the operator role). Extend the rulesets check (its lib) to validate the document's shape and that each required check names a job of a tracked workflow; it never applies anything. Add the `gh-pr-merge-admin` entry to `session_denials` with a reason naming the sanctioned form (`gh pr merge <n> --merge`, after the checks are green) and its matcher reading every form the hook's normaliser produces (`--admin` anywhere, its abbreviations, the prefixes). Remove the admin wording from the `.mdc`. Mint the operator-act row on the steward ledger. Tests first.
+**Approach:** Write `required-checks.json` in the GitHub ruleset shape of `protected-refs.json` (target branch, `refs/heads/main`, a `required_status_checks` rule naming the Detectors job's check and the lint-types check exactly as GitHub reports them, a `bypass_actors` entry for the operator role). Extend the rulesets check (its lib) to validate the document's shape and that each required check names a job of a tracked workflow; it never applies anything. A required check that never reports holds a PR for good, and `lint-types.yml` fires only for the paths under its `on.pull_request.paths` (`:31-49`), so a recipes-only or docs-only PR would wait forever: move that list into a `changes` job (plain `git diff --name-only` against the base, the shape `preflight_ci` already evaluates through `needs.<job>.outputs.<x>`), drop `on.pull_request.paths`, and give the `lint-types` job `needs: changes` and `if: needs.changes.outputs.run == 'true'`, so it reports on every PR and a skipped job counts as passing. The rulesets check also reds a required check whose workflow carries `on.pull_request.paths` or `paths-ignore`. A CI pause skips the required jobs, and GitHub counts a skipped job as passing, so `docs/how-to/pause-ci.md` says a pause also pauses these gates. Add the `gh-pr-merge-admin` entry to `session_denials` with a reason naming the sanctioned form (`gh pr merge <n> --merge`, after the checks are green) and its matcher reading every form the hook's normaliser produces (`--admin` anywhere, its abbreviations, the prefixes). Remove the admin wording from the `.mdc`. Mint the operator-act row on the steward ledger. Tests first.
 
 Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind`. Type / Effort / Deps: feature / M / 155.1. Flag: `flag-exempt: detector-or-gate` (a ruleset, a hook denial and its check).
 
@@ -62,14 +65,20 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
 ## Acceptance Criteria
 
 **Given** no ruleset requires the Detectors or lint-types checks on `main`, the hook allows `gh pr merge --admin`, and `.cursor/rules/trunk-worktree-pr.mdc` tells a session to merge "admin if Actions is still red"
-**When** `docs/governance/rulesets/required-checks.json` requires the Detectors and lint-types checks on `refs/heads/main` with a bypass for the operator role (kept for marshal finalize's direct promote pushes), `session_denials` gains `gh-pr-merge-admin` with its matcher in `pre-shell.py`, and the `.mdc` loses the admin wording
-**Then** the hook's tests deny `gh pr merge 1 --admin` and allow `gh pr merge 1 --merge`, the hook's matchers equal the 21 ids of `session_denials`, and the rulesets check exits 0 on the tracked document and 1 on a fixture with no operator bypass or a check no workflow runs
-**And** `AGENTS.md` § Session guardrails names the new denial in its count, and a deferred-work row with `operator act open` holds the operator's application of the ruleset on GitHub until it is applied
+**When** `docs/governance/rulesets/required-checks.json` requires the Detectors and lint-types checks on `refs/heads/main` with a bypass for the operator role (kept for marshal finalize's direct promote pushes), `session_denials` gains `gh-pr-merge-admin` with its matcher in `pre-shell.py`, the `.mdc` loses the admin wording, and `.github/workflows/lint-types.yml` moves its path list from `on.pull_request.paths` into a `changes` job, so the lint-types check reports on every pull request (a skipped job counts as passing) and never leaves a recipes-only or docs-only PR waiting
+**Then** the hook's tests deny `gh pr merge 1 --admin` and allow `gh pr merge 1 --merge`, the hook's matchers equal the 21 ids of `session_denials`, the rulesets check exits 0 on the tracked document and 1 on a fixture with no operator bypass, a check no workflow runs, or a check whose workflow filters `pull_request` by path, and `pr-preflight`'s lane selection still runs lint-types for a `src/shared/packages/` change and skips it for a recipes-only change
+**And** `AGENTS.md` § Session guardrails names the new denial in its count, and a deferred-work row with `operator act open` holds the operator's application of the ruleset on GitHub until it is applied, and `docs/how-to/pause-ci.md` says that pausing the Detectors or lint-types jobs (`PAUSE_ALL_CI`, `PAUSE_DETECTORS`, `PAUSE_LINT_TYPES`) also pauses the gates this ruleset requires, since GitHub counts a skipped job as a passing check
 
 - **AC1 — The denial is real.** Expected: exit 0.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py tests/scripts/test_session_denial_forms.py -q
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs
+  ```
+
+- **AC1b (the denial forms, where CI runs them).** Expected: exit 0, and no `SKIPPED` line. The file skips whole under the stdlib-only `pyforge-ci` (its module-level `importorskip("yaml")`); CI's `scripts-lib-test` runs it in `pyforge-guild`.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_session_denial_forms.py -q -rs
   ```
 
 - **AC2 — The hook still matches the list.** Expected: exit 0.
@@ -114,6 +123,24 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
   pixi run -e pyforge-steward pyforge-steward-live-test
   ```
 
+- **AC9 — The lint-types check reports on every pull request.** Expected: exit 0 (no `paths` or `paths-ignore` under `on.pull_request`).
+
+  ```bash
+  pixi run --frozen -e pyforge-guild python -c "import sys,yaml; w=yaml.safe_load(open('.github/workflows/lint-types.yml')); on=w.get(True, w.get('on')) or {}; pr=on.get('pull_request') or {}; sys.exit(1 if ('paths' in pr or 'paths-ignore' in pr) else 0)"
+  ```
+
+- **AC10 — The preflight still selects lint-types as CI does.** Expected: exit 0: a `src/shared/packages/` diff selects the lint-types lanes and a recipes-only diff skips them, through the new `changes` job.
+
+  ```bash
+  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit -q -k "preflight_ci and lint_types"
+  ```
+
+- **AC11 — The pause how-to names what a pause does to the gates.** Expected: prints 1 or more.
+
+  ```bash
+  grep -c 'skipped job' docs/how-to/pause-ci.md
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -133,3 +160,4 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the lint-types workflow moves its path filter into a `changes` job so its required check reports on every PR (a required check that never reports blocks a recipes-only PR for good), with AC9 and AC10; the rulesets check reds a path-filtered required workflow; the pause how-to says a pause also pauses the gates (AC11); AC1 split so the denial-forms file runs where it does not skip.

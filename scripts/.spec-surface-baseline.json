@@ -3354,7 +3354,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "4d232bcaf81bf53836de649b16fe1ebc0f7cf648"
+  "memlog": "6dd0888cced04abc675949841e8dbb562409794b"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -4048,7 +4048,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "2078745214cd8699200cd9314cdd73a65932864a"
+  "memlog": "2ee31b41dafaf4b07f5ce59afe77acd18d60ba08"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
@@ -4532,7 +4532,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "a1bdd4fdd5d741a9476b2eba5fae2aab537f8d28"
+  "memlog": "321af12d57cf1ffbdfa4e2647de4446050d8eb74"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

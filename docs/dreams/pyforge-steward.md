@@ -8969,15 +8969,16 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   live denial, recorded in marshal's dispatch profile for that harness; a tracked MCP config omits the submission
   tools), CAP-183 (amended: the `tmpdir-on-disk`, `hook-python` and `gh-status-write` rows) and CAP-186 (minted:
   `steward preflight prove-row <DW-id>` proves a fixed row's test fails without its fix), and realizes CAP-5 and CAP-162
-  (the session check), CAP-69, CAP-152 and `spec-pyforge-doctor:CAP-84` with no text change. (The hook clauses were
+  (the session check), CAP-69, CAP-175 and `spec-pyforge-doctor:CAP-84` with no text change. (The hook clauses were
   first written under CAP-5; the operator's corrections D28 of the same day put them under CAP-165, which holds the
   hook, and the live-verification record in marshal's profiles.) It decomposes as two Epics (planner's call, one per phase):
   Epic 155, Phase 1, the gates (Stories 155.1 to 155.5: the two blocking steps that run doctor's Epic 77 sources,
   machine readiness and the hook's exit 2, git hooks in cloud sessions, `docs/how-to/run-a-deferral-burn-down.md`, the
   ruleset and the `--admin` denial); and Epic 156, Phase 2, the prerequisites of the Cursor pilot (Stories 156.1 to
   156.6: `prove-row`, the receipt, the `mcp_client` module-scope pin test citing `DW-steward-87-5-2`, the
-  leftover-Postgres reclaim in `scripts/platform-ci-local.sh`, Cursor's fail-closed hook coverage, a tracked read-only
-  `.cursor/mcp.json`). Doctor's Epic 77, scribe's Epic 42 and marshal's Epic 135 land in the same PR. **Phase 3**,
+  leftover-Postgres reclaim in `scripts/platform-ci-local.sh`, Cursor's fail-closed hook coverage, a tracked
+  `.cursor/mcp.json`, read-only until Cursor's MCP denial is live-verified: ruling D29 of the same day has Story 156.5
+  verify it, so the file lists the full tool set). Doctor's Epic 77, scribe's Epic 42 and marshal's Epic 135 land in the same PR. **Phase 3**,
   after the Cursor pilot, its Stories minted then so the pilot's findings shape them (D26): deny hooks for Antigravity
   (`.agents/hooks.json`), Copilot (`.github/hooks/`), Codex (`.codex/hooks.json`) and Devin (`.devin/hooks.v1.json`), one
   at a time, each live-verified, then their dispatch profiles (CAP-165 with marshal); tracked MCP config for the other

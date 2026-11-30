@@ -74,7 +74,13 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
 - **AC2 — The hook fails closed on an import failure.** Expected: exit 0.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py tests/scripts/test_session_denial_forms.py -q
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs
+  ```
+
+- **AC2b (the denial forms, where CI runs them).** Expected: exit 0, and no `SKIPPED` line. The file skips whole under the stdlib-only `pyforge-ci` (its module-level `importorskip("yaml")`); CI's `scripts-lib-test` runs it in `pyforge-guild`.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_session_denial_forms.py -q -rs
   ```
 
 - **AC3 — The rows are listed.** Expected: exit 0, listing tmpdir-on-disk and hook-python.
@@ -101,6 +107,18 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
   pixi run -e pyforge-guild lint-types
   ```
 
+- **AC7 — The tmpfs and scratch-root cases are tested.** Expected: exit 0: with a faked mount table a tmpfs `TMPDIR` reports `tmpdir-on-disk` not ok with its agent remedy and an on-disk one ok; the scratch root picks `~/.cache/pyforge-preflight-tmp` for a tmpfs or unset `TMPDIR` and keeps an on-disk one.
+
+  ```bash
+  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit -q -k "tmpdir_on_disk or scratch_root"
+  ```
+
+- **AC8 — `steward init` names a tmpfs `TMPDIR` on a real machine (Linux, where `/dev/shm` is tmpfs).** Expected: exit 0 (the row reports a status other than ok).
+
+  ```bash
+  TMPDIR=/dev/shm pixi run --frozen -e pyforge-guild pyforge steward init --json --class configuration > /tmp/steward-init-tmpfs.json; python3 -c "import json,sys; c=[x for x in json.load(open('/tmp/steward-init-tmpfs.json'))['checks'] if x['id']=='tmpdir-on-disk']; sys.exit(0 if c and c[0]['status']!='ok' else 1)"
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -120,3 +138,4 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC2 split so `test_session_denial_forms.py` runs in `pyforge-guild`, where it does not skip; AC7 and AC8 added for the done-criterion "`steward init` on a tmpfs `TMPDIR` reports the row" and for the scratch-root default (D19).
