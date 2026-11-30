@@ -695,6 +695,7 @@ def render_text(
     expired_baseline: Sequence[BaselineNotice] = (),
     warn_only: bool = False,
     warn_only_downgraded: int = 0,
+    warn_as_error: bool = False,
     actuation: object | None = None,
     advisory: object | None = None,
     manifest_locations: Mapping[str, tuple[str, ...]] = MappingProxyType({}),
@@ -835,4 +836,6 @@ def render_text(
             "enforced while --warn-only is set -- drop --warn-only to "
             "re-enable enforcement"
         )
+    if warn_as_error and status["value"] == "warn" and document["exit_code"] == 1:
+        lines.append("  [warn-as-error] exit is 1 because warn-as-error is set")
     return "\n".join(lines)

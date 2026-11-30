@@ -310,7 +310,8 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
   summary: The `warn-as-error` exit projection leaves no trace anywhere in the output — the report persists `status: warn` alongside `exit_code: 1` with nothing (no report field, no text-render line, no stderr note) explaining the divergence, unlike `--warn-only` (which gets a dedicated FR19 graduate-to-enforcing render nudge) and unlike the gating booleans (surfaced via `AxisCoverage.gating` per FR37). A repo that sets `warn-as-error = true` in TOML reds a teammate's CI with an empty stderr and a report whose findings are all warn-level; a JSON consumer that re-derives exit from status disagrees with the recorded `exit_code`. The frozen schema bars a new report field (post-6.1 no-schema-widening rule), so the fix is a render/stderr transparency line or a deliberate schema amendment — an exit-code-provenance design decision, not a review-pass patch.
   evidence: `report.assemble_report` threads `warn_as_error` ONLY into `exit_code_for(warn_is_error=…)`; `render_text` has the `--warn-only` nudge (report.py) but no warn-as-error counterpart. Raised independently by BOTH the Blind Hunter and the Edge Case Hunter this pass. Pre-existing angle: `verdict.exit_code_for`'s `warn_is_error` knob shipped (tested) in 1.1/1.2 with no surfaced provenance; 6.5 only made it CLI/TOML-reachable.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: render_text prints a [warn-as-error] nudge when warn_as_error is set, status is warn and exit_code is 1 (src/shared/packages/pyforge-warden/src/pyforge/warden/report.py:840); test `tests/unit/test_report_warn_as_error.py::test_render_text_warn_as_error_prints_nudge_when_status_warn_exits_1` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 

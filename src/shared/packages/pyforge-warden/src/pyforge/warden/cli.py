@@ -1854,6 +1854,7 @@ def _run_scan(args: argparse.Namespace) -> int:
                     expired_baseline=expired_baseline,
                     warn_only=args.warn_only,
                     warn_only_downgraded=warn_only_downgraded,
+                    warn_as_error=config.warn_as_error,
                     actuation=actuation_payload,
                     advisory=advisory_payload,
                     manifest_locations=manifest_locations,
