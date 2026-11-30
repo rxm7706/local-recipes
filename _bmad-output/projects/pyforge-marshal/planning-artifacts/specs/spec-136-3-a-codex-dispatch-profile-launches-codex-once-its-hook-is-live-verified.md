@@ -17,7 +17,7 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_codex.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py'
-  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified.md'
 context:
   - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
@@ -179,22 +179,22 @@ observed, and marshal's suites pass
   Red first (exit 1, recorded with the failing assertion's text).
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit -q -k codex
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit -q -k codex
   ```
 
 - **AC3 — The packaged set is seven profiles, and no profile but those recorded carries a record.** Expected: exit 0
   for each.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py -q
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py -q
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q
   ```
 
 - **AC4 — Live smoke of the launch shape, attended, recorded only as observed.**
   1. Make a fresh worktree:
 
      ```bash
-     pixi run -e pyforge-steward pyforge steward workspace start codex-smoke-136-3
+     pixi run --frozen -e pyforge-steward pyforge steward workspace start codex-smoke-136-3
      ```
 
   2. From that worktree's root, run:
@@ -211,19 +211,19 @@ observed, and marshal's suites pass
 - **AC5 — Marshal's suites pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   ```
 
 - **AC6 — Marshal's suites pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
 - **AC7 — Lint and types pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild lint-types
+  pixi run --frozen -e pyforge-guild lint-types
   ```
 
 </intent-contract>
@@ -279,3 +279,7 @@ the one attended step.
   lock across read, write and read-back, the re-check right before the launch, and a prefix read as a path-component
   ancestor). D46: CAP-306's Codex clauses and CAP-165's `codex` entry read `(unbuilt; Story 136.3, blocked)` until this
   Story lands. Nothing is implemented.
+- 2026-11-30, after the third look at `61b3b08a40` and the operator's ruling D50 of that day: the trust write's lock
+  is Story 136.7's corrected primitive, reached through Story 136.2, which depends on 136.7, so this Story's Deps do
+  not move. The surface names the tracked skill version directory, not the `active` link, which marshal's surface
+  gate (`MRS-GATE-007`) cannot match, and every command carries `--frozen`. Nothing is implemented.

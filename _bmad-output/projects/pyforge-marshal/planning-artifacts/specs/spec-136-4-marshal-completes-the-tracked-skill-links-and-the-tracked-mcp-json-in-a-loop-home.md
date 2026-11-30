@@ -17,7 +17,7 @@ surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/'
   - 'src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py'
-  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home.md'
 context:
@@ -192,7 +192,7 @@ Guards that must stay green unchanged:
 - **AC1 — Sync completes a per-skill tree.** Each named node passes. Expected: exit 0, 7 passed.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_sync_completes_a_tree_of_tracked_per_skill_links" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_sync_converts_a_recorded_directory_projection_to_per_skill_links" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_sync_removes_only_links_it_created_when_the_tree_goes_stale" \
@@ -205,7 +205,7 @@ Guards that must stay green unchanged:
 - **AC2 — Conform checks each skill.** Expected: exit 0, 3 passed.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_conform_per_skill_tree_completed_reports_confirmed" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_conform_per_skill_link_retargeted_reports_drift" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_conform_per_skill_link_missing_reports_drift"
@@ -214,14 +214,14 @@ Guards that must stay green unchanged:
 - **AC3 — The migration on real git, home clean.** Expected: exit 0, 1 passed.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py::test_adapters_sync_completes_tracked_per_skill_links_and_leaves_home_clean"
   ```
 
 - **AC4 — The guards and the projection meta-tests stay green.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_first_sync_creates_symlink_for_non_canonical_tree" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_create_conflict_real_file_at_tree_path_is_refused" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py::test_conform_modified_real_content_reports_drift" \
@@ -232,19 +232,19 @@ Guards that must stay green unchanged:
 - **AC5 — Marshal's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   ```
 
 - **AC6 — Marshal's live-tree suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
 - **AC7 — Lint and types pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild lint-types
+  pixi run --frozen -e pyforge-guild lint-types
   ```
 
 - **AC8 — The operator's migration is a deferred-work row, scribe's** (M7). Scribe Story 43.3 lands after this Story,
@@ -253,7 +253,7 @@ Guards that must stay green unchanged:
   passes. Expected: exit 0 from each command.
 
   ```bash
-  python3 -c "import sys; t=open('_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md').read(); b=[x for x in t.split('\n### ') if x.startswith('DW-scribe-43-3-1')]; sys.exit(0 if b and all(k in b[0] for k in ('marshal adapters sync','MRS-CONFORM-001')) else 1)"
+  python3 -c "import sys; t=open('_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md').read(); b=[x for x in t.split('\n### ') if x.startswith('DW-scribe-43-3-1:')]; sys.exit(0 if b and all(k in b[0] for k in ('marshal adapters sync','MRS-CONFORM-001')) else 1)"
   ! grep -q 'DW-marshal-136-4-' _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
   pixi run --frozen -e pyforge-guild deferred-work-check
   ```
@@ -313,3 +313,9 @@ Guards that must stay green unchanged:
   than minting a marshal row, so the act has one row and one record. D46: CAP-6
   keeps `shipped` for its built part, and the clauses its 2026-11-30 amendment added read `(unbuilt; Story 136.4)`
   until this Story lands (a memlog decision of that day, for the lead's render). Nothing is implemented.
+- 2026-11-30, after the third look at `61b3b08a40` (rulings D49 to D53 of that day; none moves CAP-6): three low
+  findings. AC8 found scribe's row with `startswith('DW-scribe-43-3-1')`, which also matches `DW-scribe-43-3-10`; it
+  now matches `startswith('DW-scribe-43-3-1:')`, the fix scribe Story 43.3 takes. The surface names the tracked skill
+  version directory, not the `active` link, which marshal's surface gate (`MRS-GATE-007`) cannot match. Every command
+  carries `--frozen`. Story 136.7 (ruling D50) also edits `adapters/fs_local.py`, `ports/fs.py` and
+  `tests/unit/test_fs_local.py`, different methods, one writer at a time. Nothing is implemented.

@@ -506,7 +506,14 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   18,300). D48 ("One index pointer row") rules the outcome: the root keeps the table's nine rows and one pointer row
   to the index of `docs/reference/agents-md-on-trigger.md`, which carries each section's trigger, about 15.9 KB in
   all, about 490 bytes under the cap. The cost is accepted and stated: an agent must choose to open the index. If the
-  measured draft still passes the cap, the cut stops and asks the operator. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
+  measured draft still passes the cap, the cut stops and asks the operator. The third look at the fix commit, the same
+  day, brought D49 to D53; D49, D50 and D51 touch no scribe Story. D52 words D48 as Story 43.1 implements it: the
+  table keeps its nine rows, the test-pinned estate-catalog row among them, plus one pointer row; it never becomes one
+  row. D53 approves the render of the text the third look's fixes move, and the scribe fixes move no CAP text. Two
+  rows of the cut were drafted tersely and re-budgeted, so the root sums to about 16.2 KB. The cut also keeps 256
+  bytes for the blocked steward Stories' status lines, so it stops and asks above 16,128 bytes, and a check reads that
+  the draft was recorded before the Story was ready. The observed `/compact` keeps its scrubbed transcript as a tracked
+  fixture, and 43.1's cap test stays beside 43.4's window row. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
   SKF block only through `skf-export-skill`; inside the PR, `AGENTS.md` is edited in the order steward 157.3, 157.4,
   158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2's and 78.3's SKF-line
   edits before 43.3, and so before 43.1's cut, and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are

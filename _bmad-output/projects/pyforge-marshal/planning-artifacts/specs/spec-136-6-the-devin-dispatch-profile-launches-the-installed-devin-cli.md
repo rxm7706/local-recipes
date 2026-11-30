@@ -13,7 +13,7 @@ surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/devin.toml'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_devin.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
-  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli.md'
 context:
   - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
@@ -128,18 +128,18 @@ marshal's suites and `lint-types` exit 0
   Story 136.2's AC1. Expected: exit 0. Red first (exit 1, recorded with the failing assertion's text).
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_devin.py -q
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_devin.py -q
   ```
 
 - **AC3 — The packaged set, and the records only those recorded carry.** Expected: exit 0 for each.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py -q
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py -q
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q
   ```
 
 - **AC4 — Live smoke of the launch shape, attended, recorded only as observed.** In a fresh worktree
-  (`pixi run -e pyforge-steward pyforge steward workspace start devin-smoke-136-6`), run the corrected argv with the
+  (`pixi run --frozen -e pyforge-steward pyforge steward workspace start devin-smoke-136-6`), run the corrected argv with the
   prompt "Reply with the single word HARNESS-OK and do nothing else.", then clean the worktree with
   `pyforge steward workspace clean`. Expected: exit 0 with `HARNESS-OK` on stdout. Otherwise record what was seen and
   stop for the operator.
@@ -147,19 +147,19 @@ marshal's suites and `lint-types` exit 0
 - **AC5 — Marshal's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   ```
 
 - **AC6 — Marshal's live-tree suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
 - **AC7 — Lint and types pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild lint-types
+  pixi run --frozen -e pyforge-guild lint-types
   ```
 
 </intent-contract>
@@ -199,3 +199,6 @@ the one attended step.
   smoke, so its authcheck half moves with the authcheck and only its `verified` half waits for the smoke. The Story
   binds FR-255, the requirement CAP-306's gate realizes. CAP-306 and CAP-165 gain no clause from this Story, so D46
   tags none here. Nothing is implemented.
+- 2026-11-30, after the third look at `61b3b08a40` (rulings D49 to D53 of that day; none moves CAP-306 for this
+  Story): the surface names the tracked skill version directory, not the `active` link, which marshal's surface gate
+  (`MRS-GATE-007`) cannot match, and every command carries `--frozen`. Nothing is implemented.

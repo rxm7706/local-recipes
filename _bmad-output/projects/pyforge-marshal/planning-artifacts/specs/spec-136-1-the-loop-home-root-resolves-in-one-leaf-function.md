@@ -35,8 +35,8 @@ surface:
   - 'tests/scripts/test_loop_home_has_one_resolver.py'
   - 'tests/scripts/test_loop_home_scripts_follow_the_resolver.py'
   - 'tests/scripts/scripts-lib-test.txt'
-  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
-  - '.claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md'
+  - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-steward/*/pyforge-steward/SKILL.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md'
 context:
   - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/SPEC.md
@@ -154,6 +154,9 @@ switch would keep two live paths, AD-67).
     (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md:78`, `:217-218`, `:309`, `:453-458`);
   - steward's skill cites `cutover.py` at L110, L185 and L271
     (`.claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md:147-154`, `:255`, `:449-450`).
+  - Git tracks each skill under the version directory `active` names, so the surface lists
+    `.claude/skills/pyforge-<station>/*/pyforge-<station>/SKILL.md`, the path marshal's surface gate (`MRS-GATE-007`)
+    compares, never the `active` link.
 - Run both suites of each station whose `src/` this Story changes before each commit; read every verdict from its
   exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
@@ -191,7 +194,7 @@ suites, Platform CI's local twin and `lint-types` exit 0
   9. a `RuntimeError` from `Path.home()` passes through when unset, and the override wins when no home resolves.
 
   ```bash
-  pixi run -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/unit/test_loop_home.py -q
+  pixi run --frozen -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/unit/test_loop_home.py -q
   ```
 
 - **AC2 — One resolver holds the name.** Expected: exit 0. On the tree before the callers move, it exits 1 and names
@@ -208,30 +211,31 @@ suites, Platform CI's local twin and `lint-types` exit 0
 
   The guard is not in `tests/scripts/scripts-lib-test.txt`, so CI runs it only in the Detectors scripts-suite step,
   `pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test` (`.github/workflows/detectors.yml:124-126`). Run it in
-  that environment, with skips reported: exit 0 and no `SKIPPED` line proves it stays stdlib-only and really runs
-  there (Fable review of `5018d3cb6f`, B13).
+  that environment: pytest's own exit 0, and a JUnit report with at least six tests and no skip, prove it stays
+  stdlib-only and really runs there (Fable review of `5018d3cb6f`, B13). Expected: exit 0 from each command, each read
+  from its own exit code.
 
   ```bash
   mkdir -p "$HOME/.cache/pyforge-preflight-tmp"
   pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_loop_home_has_one_resolver.py -q -rs \
-    > "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log" 2>&1; echo "exit=$?"
-  ! grep -q SKIPPED "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log"; echo "no-skip=$?"   # expected: no-skip=0
+    --junitxml="$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.xml"
+  python3 -c "import sys, xml.etree.ElementTree as E; r=E.parse(sys.argv[1]).getroot(); s=r if r.tag=='testsuite' else r.find('testsuite'); sys.exit(0 if int(s.get('tests','0'))>=6 and int(s.get('skipped','0'))==0 and int(s.get('failures','0'))+int(s.get('errors','0'))==0 else 1)" "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.xml"
   ```
 
-  (`grep -c` with no match prints 0 and exits 1, so it read as a failure on success; `! grep -q` exits 0 only when no
-  `SKIPPED` line is there. The re-review of `ee376d331d`, a low finding.)
+  (The block once ended each command with `; echo "exit=$?"`, so the block itself always exited 0 and the verdict was
+  only printed; the third look at `61b3b08a40`, a low finding. Neither command now has a trailing `echo` or a pipe.)
 
 - **AC3 — The contract lists the module, its four public names, `LOOP_HOME_DIRNAME` as an estate-bound constant
   and `BMAD_LOOP_HOME_ROOT` (`read`).** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/meta/test_public_contract.py -q
+  pixi run --frozen -e pyforge-core python -m pytest src/shared/packages/pyforge-core/tests/meta/test_public_contract.py -q
   ```
 
 - **AC4 — The core suite passes, both halves.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-core pyforge-core-test
+  pixi run --frozen -e pyforge-core pyforge-core-test
   ```
 
 - **AC5 — Each moved station caller reads the override when set and `~/.bmad-loops` when unset.** These are new tests
@@ -240,9 +244,9 @@ suites, Platform CI's local twin and `lint-types` exit 0
   `gather_story_status`. Expected: exit 0 for each.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit -q -k loop_home
-  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit -q -k loop_home
-  pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit -q -k loop_home
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit -q -k loop_home
+  pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit -q -k loop_home
+  pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit -q -k loop_home
   ```
 
 - **AC6 — Each moved script follows the resolver.** `tests/scripts/test_loop_home_scripts_follow_the_resolver.py` is
@@ -263,12 +267,12 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - **AC7 — The touched stations' suites pass.** Expected: exit 0 for each.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-test
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
-  pixi run -e pyforge-steward pyforge-steward-test
-  pixi run -e pyforge-steward pyforge-steward-live-test
-  pixi run -e pyforge-doctor pyforge-doctor-test
-  pixi run -e pyforge-doctor pyforge-doctor-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-steward pyforge-steward-test
+  pixi run --frozen -e pyforge-steward pyforge-steward-live-test
+  pixi run --frozen -e pyforge-doctor pyforge-doctor-test
+  pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test
   ```
 
 - **AC8 — The portal still lists loop homes from the override alone, and never scrapes a home directory.**
@@ -281,13 +285,13 @@ suites, Platform CI's local twin and `lint-types` exit 0
   exit 0.
 
   ```bash
-  pixi run -e pyforge-guild platform-ci-local-test
+  pixi run --frozen -e pyforge-guild platform-ci-local-test
   ```
 
 - **AC9 — Lint and types pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild lint-types
+  pixi run --frozen -e pyforge-guild lint-types
   ```
 
 </intent-contract>
@@ -336,3 +340,8 @@ suites, Platform CI's local twin and `lint-types` exit 0
   AC2's skip check read `grep -c SKIPPED … # expected: 0`, which exits 1 when nothing matches; it now reads
   `! grep -q SKIPPED`. Story 136.2 now depends on this Story and reads the loop-home root through `loop_home_root()`.
   CAP-15 reads `ready`, so ruling D46 tags nothing here. Nothing is implemented.
+- 2026-11-30, after the third look at `61b3b08a40` (rulings D49 to D53 of that day; none moves CAP-15): two low
+  findings. AC2 ended each command with `; echo "exit=$?"`, so it only printed its verdict; it now runs pytest with a
+  JUnit report and checks the report's test, skip and failure counts by exit code. The surface names the tracked
+  skill version directories (`.claude/skills/pyforge-<station>/*/pyforge-<station>/SKILL.md`), not the `active` link,
+  which marshal's surface gate cannot match. Every command carries `--frozen`. Nothing is implemented.

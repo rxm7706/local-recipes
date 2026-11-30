@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: d2853fdaf89ab078
-story_count: 577
+source_fingerprint: a0ef56a99b8d5950
+story_count: 578
 test_file_count: 312
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 577
+- **Stories parsed:** 578
 - **Epics parsed:** 134
 - **Test files inventoried:** 312 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d2853fdaf89ab078`
+- **Source fingerprint:** `a0ef56a99b8d5950`
 
 ## Risk Assessment
 
@@ -1069,6 +1069,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 136.4 | marshal completes the tracked skill links in a loop home | none observed |
 | 136.5 | marshal merges its MCP entry into the tracked .mcp.json in a loop home | none observed |
 | 136.6 | the Devin dispatch profile launches the installed Devin CLI | none observed |
+| 136.7 | the advisory lock holds against every contender | none observed |
 
 ## Quality Gates
 

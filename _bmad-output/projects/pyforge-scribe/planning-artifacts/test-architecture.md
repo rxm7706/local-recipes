@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: 1d5b97d5c5a18b45
+source_fingerprint: b50dce919064c3c4
 story_count: 88
 test_file_count: 33
 coverage_target_unit: ">=80%"
@@ -24,7 +24,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Test files inventoried:** 33 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1d5b97d5c5a18b45`
+- **Source fingerprint:** `b50dce919064c3c4`
 
 ## Risk Assessment
 
@@ -206,7 +206,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 42.2 | the audit's minors and reopened rows are written into their stations' ledgers | none observed |
 | 42.3 | AGENTS.md opens with its non-negotiable rules | none observed |
 | 42.4 | the legacy instruction files and the export debris retire | none observed |
-| 43.1 | the AGENTS.md root is cut to about 10 KiB under a 16 KiB cap | none observed |
+| 43.1 | the AGENTS.md root is cut under a 16 KiB cap | none observed |
 | 43.2 | a compact invariants card is re-injected after compaction | none observed |
 | 43.3 | the curated skills reach every harness through one generator | none observed |
 | 43.4 | the parity meta-test checks each harness's caps and skills and hooks | none observed |

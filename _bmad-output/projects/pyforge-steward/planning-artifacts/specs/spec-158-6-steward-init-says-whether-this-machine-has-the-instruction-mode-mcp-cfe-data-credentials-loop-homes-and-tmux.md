@@ -118,6 +118,12 @@ Ledger key: `158-6-steward-init-says-whether-this-machine-has-the-instruction-mo
   python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
+  CI's own form of the step, `-n auto --dist loadgroup` (third look, Lows). Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test
+  ```
+
 - **AC4b — The roster's trigger names the resolver's root, `AGENTS.md` names both roots, and 136.1's pin on the hook is gone.** The first command reads the roster and `AGENTS.md` at the commit that put `BMAD_LOOP_HOME_ROOT` into the roster, this Story's (`git show <commit>:<path>`), since scribe Story 43.1 later moves the session-guardrails list out of `AGENTS.md`; it checks the new two-root text is there, not only that the old phrase is gone (re-review, 158.x Lows). Expected: exit 0 from each; the third exits 1 on any skipped test; the hook's run-time assertion that its matchers equal `session_denials` still holds (AC4's run).
 
   ```bash
@@ -171,7 +177,7 @@ Ledger key: `158-6-steward-init-says-whether-this-machine-has-the-instruction-mo
 - Rulings (re-review): D46 (CAP-183's clauses of 2026-11-30 read unbuilt until this Story lands) and D47 (the re-review's fixes and their render).
 - Epic: Epic 158, minted with this story.
 - Ledger key: `158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux`.
-- Landing: branch `harness-parity-phase3`, one PR for Phase 3's ready Stories (ruling D30, as amended by D37); one writer at a time. Hand order: after marshal Story 136.1 and Story 158.1. Its `AGENTS.md` edit lands after Story 158.2's and before scribe Story 43.3's, then 43.2, 43.1 and 43.4 (review finding B1).
+- Landing: branch `harness-parity-phase3`, one PR for Phase 3's ready Stories (ruling D30, as amended by D37); one writer at a time. Hand order: after marshal Story 136.1 and Story 158.1. Its `AGENTS.md` edit lands after Story 158.2's and before doctor 78.2's and 78.3's SKF-line edits, then scribe 43.3, 43.2, 43.1 and 43.4 (review finding B1; third look, Lows).
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
 - Co-governors: the resolver's call site is `spec-pyforge-core`'s contract (the Spec lives in the marshal project, `specs/spec-pyforge-core/`), which gets a memlog line naming the two callers this Story adds; `AGENTS.md` is `spec-pyforge-scribe`'s surface (a memlog line).
 
@@ -184,3 +190,4 @@ Ledger key: `158-6-steward-init-says-whether-this-machine-has-the-instruction-mo
 - 2026-11-30: minted in the planning commit of branch `harness-parity-phase3` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the Fable review passes it, then `ready-for-dev`. The planning review (ruling D30, a Fable session that did not plan) still judges it; nothing is implemented. The resolver's module and function name are marshal Story 136.1's; this spec writes them as that Story lands them.
 - 2026-11-30, later: the Fable planning review of `5018d3cb6f` and the operator's rulings D37 to D42. The hook's guard covers both roots the resolver names, the default always, so an override never unguards `~/.bmad-loops` (B6); the roster trigger and `AGENTS.md:235` say so, and `AGENTS.md` joins the surface. The `claude-instruction-mode` row declares an exit note for each non-zero exit, so its detail never quotes the setting. Deny tests assert `protected-ref-deletion`'s reason and AC4 names its functions (C2); `tests/scripts` files run in `pyforge-ci` (B13); the hand order is the one list (B1). Still `draft`.
 - 2026-11-30, re-review of `ee376d331d` and the operator's rulings D45 to D47. The instruction-mode row declares notes for 124 and 127 too, and a command probe killed by a signal reads "killed by signal <n>" with no output, since an exit note cannot name a negative code (Low). AC4b reads `AGENTS.md` and the roster at this Story's commit and checks the two-root text is there, not only that the old phrase is gone (Low). AC2 names each test function instead of `-k` (C2); the pytest ACs run `--frozen` and read skips from their JUnit reports (B13, Lows). CAP-183's clauses of 2026-11-30 read unbuilt until this Story lands (D46). Still `draft`.
+- 2026-11-30, third look at `61b3b08a40`. The `AGENTS.md` landing order names doctor 78.2's and 78.3's SKF-line edits before scribe 43.3, as the PR's one list does, and AC4 also runs `pyforge-doctor-scripts-test`, CI's parallel form of the hook's suite (158.x Lows). No CAP text moves. Still `draft`.

@@ -1047,11 +1047,19 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   `name-error` on its source files. D46 ("Mark the unbuilt clauses"): CAP-29 and CAP-102 keep `shipped`, and each
   2026-11-30 clause reads `(unbuilt; Story 78.n)` until its Story lands. D47 ("Apply all and render"): Story 78.1's fix
   commit is the PR's first pilot-row closure, so all eight pilot rows are judged on the final head; the raised-gather
-  path joins `DW-doctor-78-3`; `pr-preflight`'s scripts lane is named where it runs `--fail-unevaluable`.
+  path joins `DW-doctor-78-3`; `pr-preflight`'s scripts lane is named where it runs `--fail-unevaluable`. The third
+  look at the fixes (`61b3b08a40`) adds D49 of 2026-11-30 ("Unjudged"): a node that crashes through the entry point
+  is `unjudged`, a doctor subprocess child that exits with a traceback included. Each row node first asserts that its
+  child did not crash, with the fixed message `crash: <exception line>`; `prove-row` parses it and D45 decides. For
+  doctor a crash is also a gather that raised, which `degrade_on_exception` turns into a WARN. A subprocess therefore
+  does not escape a missing name, so each doctor story adds every name or registration another hunk reaches in a
+  preparatory commit. Its fix commit holds the hunks that make the check live, each failed by a node's assertion.
+  D50 to D52 do not touch doctor, and no doctor CAP text moves, so D53's render takes nothing from doctor.
   **Constraints:** every source stays read-only and keeps Doctor's verdict model; a step
   that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range that writes it;
-  a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the committer date of Story 78.1's source commit, so
-  this PR's own closures are judged) is counted, never failed. The 2026-11-29 membership rule stays the floor, so no
+  a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the committer date of the commit that adds it, Story
+  78.1's preparatory commit, made the same day as its fix commit, so this PR's own closures are judged) is counted,
+  never failed. The 2026-11-29 membership rule stays the floor, so no
   Story 77.2 verdict is lost. `--fail-unevaluable` belongs to the blocking CI step, and runs elsewhere only as that
   step's own command in `tests/scripts/test_detectors_blocking_steps.py`. No check of whether the audit
   ran in a fresh session (no file records it). No flag (`flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or

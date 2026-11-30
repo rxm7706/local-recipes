@@ -17,7 +17,7 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/unit/'
   - 'src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py'
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py'
-  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home.md'
 context:
@@ -195,7 +195,7 @@ Guards that must stay green unchanged:
 - **AC1 — The merge, its record, and preflight.** Expected: exit 0, 5 passed.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py::test_render_merges_declared_servers_into_a_tracked_mcp_json" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py::test_render_never_changes_an_existing_entry_of_a_tracked_mcp_json" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py::test_render_leaves_a_malformed_tracked_mcp_json_untouched" \
@@ -207,7 +207,7 @@ Guards that must stay green unchanged:
   exit 0, 3 passed.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_refresh.py::test_refresh_restores_a_merged_mcp_json_before_fast_forward_and_re_merges" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_refresh.py::test_refresh_refuses_a_hand_edit_hidden_by_skip_worktree" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_refresh.py::test_refresh_keeps_a_home_whose_declared_servers_changed_after_init"
@@ -216,7 +216,7 @@ Guards that must stay green unchanged:
 - **AC3 — Both paths on real git, home clean.** Expected: exit 0, 2 passed.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py::test_init_merges_marshal_into_a_tracked_mcp_json_and_leaves_home_clean" \
     "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py::test_refresh_fast_forwards_past_an_upstream_mcp_json_change"
   ```
@@ -225,7 +225,7 @@ Guards that must stay green unchanged:
   writes under the home, and `run_preflight` makes no `VcsPort` write. Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest -q \
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py::test_render_skips_when_mcp_json_already_present" \
     "src/shared/packages/pyforge-marshal/tests/unit/test_init.py::test_init_second_run_does_not_overwrite_hand_edited_mcp_json" \
     "src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py::test_init_rendered_root_mcp_json_leaves_home_clean" \
@@ -235,19 +235,19 @@ Guards that must stay green unchanged:
 - **AC5 — Marshal's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   ```
 
 - **AC6 — Marshal's live-tree suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
 - **AC7 — Lint and types pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild lint-types
+  pixi run --frozen -e pyforge-guild lint-types
   ```
 
 </intent-contract>
@@ -305,3 +305,7 @@ Guards that must stay green unchanged:
   - Low: the unblock act names every act that unblocks 158.4, the recorded Devin answer included, not Copilot's alone.
 
   Nothing is implemented.
+- 2026-11-30, after the third look at `61b3b08a40` (rulings D49 to D53 of that day; none moves CAP-133): two low
+  findings. Every command carries `--frozen`, and the surface names the tracked skill version directory
+  (`.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md`), not the `active` link, which marshal's surface gate
+  (`MRS-GATE-007`) cannot match. Nothing is implemented.
