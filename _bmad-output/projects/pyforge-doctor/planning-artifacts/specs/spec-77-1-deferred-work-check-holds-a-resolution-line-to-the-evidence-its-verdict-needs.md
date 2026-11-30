@@ -2,7 +2,7 @@
 title: '77.1: deferred-work-check holds a resolution line to the evidence its verdict needs'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -118,3 +118,11 @@ Ledger key: `77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-it
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first, on the unchanged `chain.py`: `pytest tests/unit/test_sources_chain_deferred_work.py -k resolution` exit 1 (24 failed) and AC1's `pytest tests/unit/test_live_sources_chain_deferred_work.py -k resolution` exit 1 (1 failed; the main-green case passes vacuously before the check exists). Green: both exit 0. AC2 `deferred-work-check` exit 0 (539 pre-cutoff resolution lines grandfathered); AC4 `pyforge-doctor-test` exit 0 (2847 passed); AC5 `pyforge-doctor-live-test` exit 0 (1546 passed). Status `in-review` until the independent code review (Step 4).
+  - Where the cases live: the synthetic fixture cases are in the package half, `test_sources_chain_deferred_work.py`, because `tests/meta/test_package_half_is_the_oracle.py` requires an unmarked module to name every check code. AC1's live-tree file holds the two cases that read the repository: the audit commit's 80 evidence lines (copied into `tests/fixtures/chain/resolution-lines-7782858300.txt`) and `main`'s own ledgers.
+  - The cutoff is 2026-11-30. Measured with the shipped rule, 373 of the lines dated 2026-11-29 would fail. Undated resolution lines are neither failed nor counted, as undated `verified:` lines are.
+  - `fixed:` needs a path:line or SHA plus a test node. A full test node also matches the `path::symbol` form, so the location is judged on the text with every test node taken out: one test node is not two citations. A test file without a node is not a node.
+  - A `duplicate of` target is looked up in every station's tracked ledger. When a ledger cannot be read, no target is judged, so a partial id set never reports a target as missing.
+  - One of the 80 audit lines is a real catch: steward `DW-FU-7-2-2` reads `duplicate of DW-FU-10-2-3`, and no tracked row has that heading. `DW-FU-10-2-3` was the Tier-3 id of steward `DW-10-2-3`, a different finding, before promotion. The line is dated 2026-11-29, so it is grandfathered. Story 42.2 carries a steward row for it. No ledger line was rewritten.
+  - `report-schema.json` is unchanged. Its `check` is an open string with no list of codes, and `verified-line-uncited` is not listed there either. The code is registered in `contract.md`.
+  - The doctor live suite also showed a chain gap: the chain's three new CAPs (doctor CAP-102, steward CAP-186, marshal CAP-306) had no rows in `docs/foundry/capability-ledger.yaml` (`test_capability_ledger_reports_no_fail_on_the_regenerated_ledger`). The rows were added by `pyforge steward cutover plan --append`, mode `rebuild`, defaulted 2026-11-30.
