@@ -2030,6 +2030,9 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-DISP-066",
         # Story 113.3 (CAP-300): the EGM readiness challenge reported findings, or could not run — WARN, launch proceeds.
         "MRS-DISP-067",
+        # Story 135.1 (CAP-306): the harness walk skipped a profile with no live-verified deny-hook record (or one
+        # that cannot be parsed) -- WARN; a walk left with no candidate is MRS-DISP-003.
+        "MRS-DISP-068",
         # Story 28.2, the same layer on the OTHER engine: `marshal factory
         # spin` launches `bmad-loop run`, and bmad-loop -- not marshal --
         # launches the coding CLI, so marshal's harness-seam wrapper has no

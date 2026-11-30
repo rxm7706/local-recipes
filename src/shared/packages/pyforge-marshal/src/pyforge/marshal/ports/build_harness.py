@@ -30,6 +30,9 @@ class HarnessCandidateSkip:
 
     profile: str
     reason: str
+    #: The finding code the walk's caller reports the skip under: ``MRS-DISP-027`` (unknown name, no binary, a failed
+    #: authcheck) or ``MRS-DISP-068`` (no live-verified deny-hook record; Story 135.1, CAP-306).
+    code: str = "MRS-DISP-027"
 
 
 @dataclass(frozen=True)

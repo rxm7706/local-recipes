@@ -2,7 +2,7 @@
 title: '135.1: an unattended dispatch runs only on a harness whose deny hook is live-verified'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified
 spec: spec-pyforge-marshal
 difficulty: 'medium'
@@ -115,3 +115,9 @@ Ledger key: `135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the live-tree test that CAP-306's success names (the packaged Claude and Cursor profiles carry the field with its evidence) is steward Story 156.5's, which writes those records; this Story's own test holds that every profile parses with or without the field.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first: AC1 exit 1 (19 failed in `tests/unit/test_harness_hook_live_verified.py`: no field, no filter, no code). Green: AC1 exit 0 (with `findings` and `verdict`, 384 passed), AC2 exit 0 (60 passed). Status `in-review` until the independent code review (Step 4). The gate does not land without steward Story 156.5's Claude and Cursor records: both ride this PR, and until 156.5 writes them every dispatch on this branch refuses with `MRS-DISP-003`.
+  - **Where the filter runs.** In the walk itself, `BmadBuildHarness.binary_present` (`adapters/harness_bmadbuild.py`), before the binary check, rather than in `cli/dispatch.py` ahead of the call. Dispatch, the drain planner's `--check-env` copy (`cli/drain_plan.py`) and spin's preflight all call that one walk, so one filter covers all three and no caller can skip it; the callers' fakes in the dispatch tests stay valid. `HarnessCandidateSkip` (`ports/build_harness.py`) gains `code` (`MRS-DISP-027` by default, `MRS-DISP-068` for a missing record), and both callers report each skip under its own code; the `MRS-DISP-003` refusal names every skip, the missing record included.
+  - **A malformed record fails closed without raising.** A date that is not ISO, a date without evidence, or evidence without a date reads as no record and carries `hook_record_error`, which the walk names when it skips the profile (`MRS-DISP-068`, then `MRS-DISP-003` when nothing is left). Raising would have stopped every dispatch for one bad profile; the gate stays closed on that profile alone.
+  - **Overlays.** An overlay that omits the record clears it. One whose record differs from the packaged profile's, or that names one where the packaged profile has none, is a recorded load error (`MRS-DISP-028`) and the packaged profile stands. An overlay that repeats the packaged record exactly loads.
+  - `MRS-DISP-068` is registered in `core/findings.py`, classified `WARN` in `core/verdict.py`, and listed in `contract.md`. `tests/unit/test_harness_bmadbuild.py` gains an autouse fixture that gives its overlay fakes a test record, since those tests exercise the binary, authcheck and wrapper half of the walk.
+  - AC4 `pyforge-marshal-live-test` exit 1 on one cause this PR closes later: the marshal domain skill's cited lines moved (`test_skf_domain_skill`).

@@ -457,9 +457,11 @@ def _check_environment(
     for profile_error in resolution.profile_errors:
         findings.append(Finding(code="MRS-DISP-028", severity=Severity.WARN, message=profile_error))
     for skip in resolution.skipped:
+        # Story 135.1 (CAP-306): the walk names each skip's code -- MRS-DISP-027 (no binary, a failed authcheck, an
+        # unknown name) or MRS-DISP-068 (no live-verified deny-hook record).
         findings.append(
             Finding(
-                code="MRS-DISP-027",
+                code=skip.code,
                 severity=Severity.WARN,
                 message=f"harness profile {skip.profile!r} skipped: {skip.reason}",
             )

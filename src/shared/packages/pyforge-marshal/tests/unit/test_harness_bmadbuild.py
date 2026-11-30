@@ -16,6 +16,8 @@ own PATH would prove nothing about the degradation path."""
 
 from __future__ import annotations
 
+import dataclasses
+import datetime as dt
 import os
 import sys
 import time
@@ -23,11 +25,13 @@ from pathlib import Path
 
 import pytest
 
+from pyforge.marshal.adapters import harness_bmadbuild
 from pyforge.marshal.adapters.harness_bmadbuild import (
     _SPEC_SURFACE_OBLIGATION,
     BmadBuildHarness,
     BuildHarnessError,
 )
+from pyforge.marshal.core.harness_profile import HarnessProfile
 from pyforge.marshal.ports.build_harness import HarnessResolution
 
 #: Story 28.2: the ENABLED `[context]` wire layer, in exactly the shape
@@ -59,6 +63,31 @@ def _write_overlay(repo_root: Path, name: str, text: str) -> Path:
     path = overlay / f"{name}.toml"
     path.write_text(text, encoding="utf-8")
     return path
+
+
+@pytest.fixture(autouse=True)
+def _every_profile_live_verified(monkeypatch: pytest.MonkeyPatch) -> None:
+    """Story 135.1 (spec-pyforge-marshal CAP-306): the walk skips a profile with no live-verified deny-hook record
+    before its binary check, and an overlay may never set one. This module's profiles are overlay fakes that exercise
+    the binary, authcheck and wrapper half of the walk, so each loaded profile gains a test record here; the gate
+    itself is ``test_harness_hook_live_verified.py``'s."""
+    real = harness_bmadbuild.load_profiles
+
+    def recorded(repo_root: Path | None) -> tuple[dict[str, HarnessProfile], tuple[str, ...]]:
+        profiles, errors = real(repo_root)
+        return {
+            name: profile
+            if profile.hook_live_verified is not None
+            else dataclasses.replace(
+                profile,
+                hook_live_verified=dt.date(2026, 11, 30),
+                hook_live_verified_evidence="test fixture",
+                hook_record_error="",
+            )
+            for name, profile in profiles.items()
+        }, errors
+
+    monkeypatch.setattr(harness_bmadbuild, "load_profiles", recorded)
 
 
 @pytest.fixture()
