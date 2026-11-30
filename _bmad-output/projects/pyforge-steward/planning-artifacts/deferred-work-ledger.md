@@ -3563,7 +3563,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-09-02 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-11-29 — fixed: a 401 refusal carries WWW-Authenticate and a JSON-RPC error body (deferral burn-down, Story 154.2)
+  resolution: 2026-11-29 — fixed: a 401 refusal carries `WWW-Authenticate: Bearer ...` and a JSON-RPC error body (`django_pyforge/mcp_auth.py:57-77`); `src/platform/tests/test_mcp_host_sidecar.py::test_mcp_host_refuses_a_call_with_no_assertion` asserts the header and the envelope. (deferral burn-down, Story 154.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/django-pyforge/src/django_pyforge/mcp_auth.py:45-68 `TransportRefusal.body()` still returns `{"error": self.error, ...}` and `.headers()` still only emits `Retry-After`; grep for `WWW-Authenticate` in the file returns nothing. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-08 — still-open — CONFIRMED by exhaustive grep of the cited file — the thing this entry says is missing is still missing (zero matches). `WWW-Authenticate` returns **zero matches** in `mcp_auth.py` — so 401/403 refusals still carry no challenge header and the body is still not JSON-RPC-shaped.

@@ -5351,8 +5351,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   owner: atlas
   severity: low
   promoted: 2026-11-01 — EGM audit landing
-  status: resolved
-  resolution: 2026-11-29 — fixed: with a filepath, a subdir whose `current_repodata.json` holds no packages raises while other subdirs returned rows, so a smaller universe never replaces last-good (`datasets/core_sources.py:744-774`); an all-empty body keeps its existing marker; `tests/unit/datasets/test_core_sources_last_good.py::test_a_repodata_subdir_with_no_packages_serves_the_whole_copy`. (deferral burn-down, Story 56.2)
+  status: open
 
 ### DW-atlas-egm-2026-11-05-1: Nothing runs `skf-verify-provenance-completeness`, so a compiled skill's citations can go stale unseen (ATL-R-F3)
 

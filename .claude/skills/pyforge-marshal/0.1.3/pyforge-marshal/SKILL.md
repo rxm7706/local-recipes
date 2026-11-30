@@ -441,7 +441,7 @@ stations call the `marshal` CLI, never these names.
 - `wave_held_stories(cycle: StationCyclePlan) -> tuple[str, ...]` — Every story a parallel wave holds out of this cycle (pure, Story 81.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5667]
 - `skip_basis(*, story: str, reason: str, station_skips: Mapping[str, str], block_classes: Mapping[str, dispatch_fleet.FleetBlockClass], mode: dispatch_fleet.FleetCampaignMode) -> str` — Why ``plan_station_queue`` stepped past ``story`` -- the wording the cycle's ``MRS-DRAIN-004`` names and ``factory drain --plan`` reports. [AST:src/pyforge/marshal/cli/dispatch.py:L5684]
 - `execute_fleet_cycle(*, repo_root: Path, mode: dispatch_fleet.FleetCampaignMode, leave_remaining: int, campaign_blocked: dict[str, dict[str, str]], fs: FsPort, vcs: CommittingVcs, build_harness: BuildHarnessPort, process: ProcessPort, harness: HarnessPort, station: str | None = None, explicit_stories: tuple[str, ...] | None = None, policy_flags: dict[str, object] | None = None, max_in_flight: int | None = None, retry_environment_blocks: bool = False, followups_launched: frozenset[tuple[str, StoryKey]] = frozenset()) -> FleetCycleReport` — One fleet-drain cycle: plan every station, dispatch the eligible ones. [AST:src/pyforge/marshal/cli/dispatch.py:L5707]
-- `run_fleet_drain(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, harness: HarnessPort | None = None, context: MarshalContext | None = None) -> int` — ``marshal factory drain`` -- the one documented fleet-drain command. [AST:src/pyforge/marshal/cli/dispatch.py:L6408]
+- `run_fleet_drain(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, harness: HarnessPort | None = None, context: MarshalContext | None = None) -> int` — ``marshal factory drain`` -- the one documented fleet-drain command. [AST:src/pyforge/marshal/cli/dispatch.py:L6419]
 
 ### `cli/init.py`
 
@@ -452,8 +452,8 @@ stations call the `marshal` CLI, never these names.
 - `run_homes(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L1057]
 - `add_preflight_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``preflight`` subcommand (Story 1.7, FR-7/FR-47/FR-52). [AST:src/pyforge/marshal/cli/init.py:L1253]
 - `run_preflight(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None, harness: HarnessPort | None = None, kit_probe=None, kit_index_builder=None, mcp_probe: McpProbePort | None = None) -> int` — Story 28.3 adds two more DI seams alongside ``vcs``/``fs``/``harness``: ``kit_probe`` (a ``seed.detect.kit.probe_instrument``-shaped callable deciding whether an instrument is available) and ``kit_index_builder`` (a … [AST:src/pyforge/marshal/cli/init.py:L1406]
-- `add_teardown_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``teardown`` subcommand (Story 1.8, NFR-6/AD-29). [AST:src/pyforge/marshal/cli/init.py:L2110]
-- `run_teardown(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L2333]
+- `add_teardown_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``teardown`` subcommand (Story 1.8, NFR-6/AD-29). [AST:src/pyforge/marshal/cli/init.py:L2111]
+- `run_teardown(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L2334]
 
 ### `cli/main.py`
 

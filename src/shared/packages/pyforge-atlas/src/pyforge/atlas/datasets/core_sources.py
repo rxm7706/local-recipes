@@ -744,7 +744,6 @@ class CondaRepodataDataset(LastGoodFrameDataset):
     def _fetch(self) -> list[dict[str, Any]]:
         # each subdir's body is flattened as it arrives, so only one subdir's payload is held at a time
         rows: list[dict[str, Any]] = []
-        empty: list[str] = []
         for subdir in self._subdirs:
             fetch_url = f"{self._base_url}/{subdir}/current_repodata.json"
             inner = APIDataset(
@@ -756,21 +755,15 @@ class CondaRepodataDataset(LastGoodFrameDataset):
             payload = inner.load()
             repodata = _api_json(payload)
             if repodata is not None:
-                added = repodata_json_to_rows(repodata, subdir)
-                if not added:
-                    empty.append(subdir)
-                rows.extend(added)
+                # An empty index is a body with no rows, not a failed fetch. A non-object body
+                # below is the failed fetch: skipping it would let other subdirs replace last-good.
+                rows.extend(repodata_json_to_rows(repodata, subdir))
             elif self._dir is not None:
                 # a 200 whose body is no JSON object (a gateway page, a truncated body) is this subdir's failed fetch,
                 # as a refused one is: skipping it would let the other subdirs' rows replace last-good
                 raise ValueError(f"subdir {subdir} current_repodata.json is not a JSON object")
             else:
                 logger.warning("subdir %s repodata was not JSON dict — skipped", subdir)
-        if self._dir is not None and rows and empty:
-            # a JSON object with no packages is that subdir's failed fetch when the others answered: keeping it
-            # would let a smaller universe replace last-good. Every subdir empty is the whole body holding no rows
-            # (``load``), which keeps that verdict.
-            raise ValueError(f"subdir {empty[0]} current_repodata.json has no packages")
         return rows
 
     def _parse(self, payload: list[dict[str, Any]]) -> pd.DataFrame:
