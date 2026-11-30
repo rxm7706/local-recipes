@@ -20,14 +20,7 @@ surface:
   - 'src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py'
   - '_bmad/custom/skf-export-skill.toml'
   - '_bmad/custom/skf-snippet-format.md'
-  - '.claude/skills/pyforge-atlas/active/pyforge-atlas/context-snippet.md'
-  - '.claude/skills/pyforge-doctor/active/pyforge-doctor/context-snippet.md'
-  - '.claude/skills/pyforge-herald/active/pyforge-herald/context-snippet.md'
-  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/context-snippet.md'
-  - '.claude/skills/pyforge-mason/active/pyforge-mason/context-snippet.md'
-  - '.claude/skills/pyforge-scribe/active/pyforge-scribe/context-snippet.md'
-  - '.claude/skills/pyforge-steward/active/pyforge-steward/context-snippet.md'
-  - '.claude/skills/pyforge-warden/active/pyforge-warden/context-snippet.md'
+  - '.claude/skills/pyforge-*/*/pyforge-*/context-snippet.md'
   - '.claude/skills/.export-manifest.json'
   - 'pixi.toml'
   - 'docs/how-to/pixi-tasks.md'
@@ -49,19 +42,20 @@ deferred: []
 
 ## Intent
 
-**Problem:** `AGENTS.md` is 61,856 bytes and 553 lines (`wc -c -l AGENTS.md`, 2026-11-30, at `61a9c63eeb`). Ruling D6 sets the root at about 10 KiB and under 200 lines, with a hard cap of 16 KiB in the parity meta-test. Ruling D32 (2026-11-30, "Keep SKF index") keeps the SKF index at the root, so the root lands near 13.5 KB: the 10 KiB figure is a target, not a gate. Story 42.3 only reordered it. Codex still stops adding files at 32 KiB, Antigravity truncates each file at 24,000 bytes and Devin at 16 KiB (`harness-parity-research/01-harness-capability-matrix.md:366`, `:433-436`, `:282-286`). Two managed blocks hold 44% of the file, and no hand edit may touch either:
+**Problem:** `AGENTS.md` is 61,856 bytes and 553 lines (`wc -c -l AGENTS.md`, 2026-11-30, at `61a9c63eeb`). Ruling D6 sets the root at about 10 KiB and under 200 lines, with a hard cap of 16 KiB in the parity meta-test. Ruling D32 (2026-11-30, "Keep SKF index") keeps the SKF index at the root and estimated the root near 13.5 KB: the 10 KiB figure is a target, not a gate. The measurements below put the root higher, and ruling D48 settles the Read-on-trigger table (§ *The ruled outcome: one index pointer row*). Story 42.3 only reordered it. Codex still stops adding files at 32 KiB, Antigravity truncates each file at 24,000 bytes and Devin at 16 KiB (`harness-parity-research/01-harness-capability-matrix.md:366`, `:433-436`, `:282-286`). Two managed blocks hold 44% of the file, and no hand edit may touch either:
 
 - the `bmad:context` block (`AGENTS.md:61-136`, bytes 4,853 to 25,218): **20,365 bytes, 76 lines**. On its own it is 124% of the 16,384-byte cap. The cap cannot be met unless this block shrinks, and it moves only through `bmad-project-context`.
 - the SKF block (`AGENTS.md:493-553`): **7,117 bytes, 61 lines**, written only by `skf-export-skill` (mason's `test_persona_consults_cfe.py:395-412`).
 
 So 34,374 bytes are hand-editable prose. Even with all of it cut to nothing, the root would stay at 27,482 bytes.
 
-**Approach:** Before `ready-for-dev` (review B10, 2026-11-30): draft the cut in a scratch copy of `AGENTS.md`, per the table below, and record its measured size in the Spec Change Log as a bullet of its own, `- root measured (draft): <bytes> bytes, <lines> lines` (AC3 reads it, and the final size the same way). The table's budgets are estimates; the review measured a realistic root of 15.5 to 17 KB. If the draft passes 16,384 bytes, stop and ask the operator before any edit; the levers are named in step 4. 16,384 bytes and 199 lines are the only gate (D6); about 10 KiB is a target (D32).
+**Approach:** Before `ready-for-dev` (review B10, 2026-11-30): draft the cut in a scratch copy of `AGENTS.md`, per the table below, and record its measured size in the Spec Change Log as a bullet of its own, `- root measured (draft): <bytes> bytes, <lines> lines` (AC3 reads it, and the final size the same way). The table's budgets are estimates, except the `## Read on trigger` row, which the re-review measured (M1). One root row per relocated section put the root over the cap, so ruling D48 keeps one pointer row at the root to an index in the on-trigger doc, about 15.9 KB in all (§ *The ruled outcome* below). If the draft still passes 16,384 bytes, stop and ask the operator before any edit; the levers that remain are named in that section. 16,384 bytes and 199 lines are the only gate (D6); about 10 KiB is a target (D32).
 
 Red first: add `test_agents_md_root_fits_the_d6_cap` (at most 16,384 bytes and under 200 lines) to the parity module. Its failure message reads `AGENTS.md is <n> bytes and <m> lines; ruling D6 caps the root at 16384 bytes and 199 lines`. Show it fails on today's file (AC1). Then:
 
-1. Create `docs/reference/agents-md-on-trigger.md`, with a `docs/map.yaml` row and the generated `docs/MAP.md` registry line. Each section that leaves the root lands there under its own heading, verbatim, behind a `## Read on trigger` row with an observable trigger (`best-practices.md:51`). An incident note goes to `docs/reference/agent-instruction-notes.md` § *Moved from AGENTS.md* instead (the AGENTS.md rule on incident notes).
+1. Create `docs/reference/agents-md-on-trigger.md`, with a `docs/map.yaml` row and the generated `docs/MAP.md` registry line. Each section that leaves the root lands there under its own heading, verbatim, behind a row of the page's `## Index` that names an observable trigger (`best-practices.md:51`). The root's `## Read on trigger` gains one pointer row to that index (ruling D48). An incident note goes to `docs/reference/agent-instruction-notes.md` § *Moved from AGENTS.md* instead (the AGENTS.md rule on incident notes). Red first, add `test_agents_md_points_once_at_the_on_trigger_index` to the parity module (ruling D48). It asserts that exactly one row of the root's `## Read on trigger` table names `docs/reference/agents-md-on-trigger.md`, and that the page's `## Index` table names each of the page's other `## ` sections. Before the page exists, its failure reads `docs/reference/agents-md-on-trigger.md is missing`; a section with no index row is named (AC18).
 2. Cut the prose outside the managed blocks by hand, per the table below. § Session guardrails drops its typed rule count ("Eighteen of this file's own rules", "these eighteen rules") and points at the roster's `session_denials` for the list, so a later id needs no `AGENTS.md` edit (the planner's call of 2026-11-30).
+   - 2b (review M3). The section splits in two, and each half has one home. The root's § Session guardrails keeps the hook, the roster pointer and one status line per harness (the hook denies there, live-verified; or the rules are instruction-only there). The on-trigger doc's § *Session guardrails* takes the enumerated list and its prose, verbatim. A later Story that brings a harness under the hook (steward 158.3, 158.4 and 158.5, blocked; D37) edits two places only: that harness's status line at the root, and, for any prose, the on-trigger doc's § *Session guardrails*. `docs/reference/agents-md-on-trigger.md` is in scribe's Spec surface (CAP-27), so such a Story lists it in its surface and carries a `spec-pyforge-scribe` co-governor memlog line.
 3. Run `bmad-project-context` (intent `refresh`, a block exists) with the operator. Its ledger relocates the lines the table names, each one approved (`SKILL.md:35`, `:85`). If the operator declines relocations and the block stays above about 4.3 KB, stop and ask: no hand edit crosses the markers.
 4. Shrink the SKF block through `skf-export-skill`; it stays at the root (ruling D32). Set a house-style snippet in `_bmad/custom/skf-export-skill.toml` `snippet_format_path` (`customize.toml:82`), keeping the lines the scripts parse (`snippet-format.md:11`): line 1 with `root:`, the `|IMPORTANT:` line, and the `|gotchas:` label with its `[CARRIED]` marker. The kept lines measure about 5.0 KB today, 2,609 bytes of it the eight `|gotchas:` lines (review B10), which each skill's evidence report derives (`references/generate-snippet.md` § 3a). So the house style caps each `|gotchas:` line at two items and about 160 bytes, which brings the block to about 3,700. If a skill's gotchas resist the cap, its evidence report changes only through `skf-update-skill`: that skill's package files join this Story's surface, with a memlog line on the station Spec that governs them; past that, stop and ask. Then re-export the eight station skills in multi-skill mode, so the shared helper rebuilds the block and `.claude/skills/.export-manifest.json` (review C13). Moving the SKF index out of the root is not an option (D32). After the re-export, `python scripts/harness_projection.py` still exits 0: the export keeps the eight depth-1 `SKILL.md` links Story 43.3 tracks (ruling D39).
 5. Add `docs/reference/agents-md-on-trigger.md` to `governance-currency`'s governed documents (`scripts/governance_currency_check.py:57-64`), so a path that left `AGENTS.md` is still checked. This is marshal's surface: a co-governor memlog line on `spec-pyforge-marshal`. The `governance-currency` task's description in `pixi.toml` (`[feature.guild-tasks.tasks.governance-currency]`) lists the governed documents, so it gains the page in the same commit, and `pixi run --frozen -e pyforge-guild docs-pixi-tasks` regenerates `docs/how-to/pixi-tasks.md`. A `pixi.toml` edit also runs `pixi run -e pyforge-steward pyforge steward estate reconcile` (AGENTS.md § Policy); a description changes no environment, so `environment.yaml` should not move.
@@ -71,11 +65,11 @@ Red first: add `test_agents_md_root_fits_the_d6_cap` (at most 16,384 bytes and u
 
 No new nested `AGENTS.md`: Antigravity reads none below the workspace (`01:282-283`) and Codex reads only the root-to-cwd chain (`01:433-435`), so loading is not verified for every harness (`best-practices.md:53`). A package-scoped rule stays at the root as one path-qualified line. No scoped-rule files either: each harness's format (`.cursor/rules`, `.agents/rules`, `.github/instructions`, `.devin/rules`, `.claude/rules`) would need its own copy.
 
-Ledger key: `43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap`. Type / Effort / Deps: docs / L / doctor 78.2 and 78.3 (each re-exports the doctor skill, which moves the SKF block's doctor line), steward 157.3, 157.4, 158.1, 158.2 and 158.6, scribe 43.3 and 43.2. Every ready Phase 3 Story that edits `AGENTS.md` lands first, so this cut is the last `AGENTS.md` edit of the PR but 43.4 (review B1). The PR's one hand order: 157.3, 157.4, 158.1, 158.2, 158.6, then 43.3, 43.2, this cut, 43.4; doctor 78.2 and 78.3 land before this cut. The blocked steward Stories 158.3, 158.4 and 158.5 are not Deps: under ruling D37 each lands later in its own PR, onto the cut file. Each edits § Session guardrails at its post-cut home (the root's one status line per harness, or the moved list in the on-trigger doc), under the window test of Story 43.4. Flag: none (`spec-feature-flag-governance` Q1: documentation).
+Ledger key: `43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap`. Type / Effort / Deps: docs / L / doctor 78.2 and 78.3 (each re-exports the doctor skill, which moves the SKF block's doctor line), steward 157.3, 157.4, 158.1, 158.2 and 158.6, scribe 43.3 and 43.2. Every ready Phase 3 Story that edits `AGENTS.md` lands first, so this cut is the last `AGENTS.md` edit of the PR but 43.4 (review B1). The PR's one hand order: 157.3, 157.4, 158.1, 158.2, 158.6, then 43.3, 43.2, this cut, 43.4; doctor 78.2's and 78.3's SKF-line edits land before 43.3, and so before 43.1's cut (doctor's phrasing). The blocked steward Stories 158.3, 158.4 and 158.5 are not Deps: under ruling D37 each lands later in its own PR, onto the cut file. Each edits § Session guardrails at the post-cut homes step 2b names (its harness's status line at the root; any prose in the on-trigger doc's § *Session guardrails*, with a `spec-pyforge-scribe` co-governor line), under the window test of Story 43.4. Flag: none (`spec-feature-flag-governance` Q1: documentation).
 
-### Disposition, section by section (bytes measured 2026-11-30; budget estimated, re-estimated after the review of 2026-11-30)
+### Disposition, section by section (bytes measured 2026-11-30; budget estimated, re-estimated after the review of 2026-11-30; the Read-on-trigger row measured in the re-review, M1)
 
-A row that names a test keeps at the root what that test reads (review C14). Story 43.2's mapping test also pins each line the invariants card maps to, so those lines stay at the root too.
+A row that names a test keeps at the root what that test reads (review C14). Story 43.2's mapping test also pins each phrase its `CARD_ANCHORS` table names, one or more per card clause (re-review M2), so those phrases stay at the root too.
 
 | Section today | Lines | Bytes | Managed | Disposition | Root budget | Moved text goes to |
 |---|---|---|---|---|---|---|
@@ -86,12 +80,12 @@ A row that names a test keeps at the root what that test reads (review C14). Sto
 | `## Policy` (with the ignore-marker pair) | 68-89 | 4,337 | block | one line per prohibition; line 73 goes (it repeats Dream-first item 1); the cutover clauses stay (`test_cutover_wording.py`) | 1,800 | on-trigger doc § Policy detail |
 | `## Where things are` | 90-104 | 4,274 | block | pointers only; keeps `docs-site/src/content/dossier/dossier.yml` § A→B (herald `test_one_generator.py:147-149`) and `docs/reference/bmad-estate-llms-full.md` outside the table (`test_instruction_surface_parity.py:167`) | 600 | on-trigger doc § Where things are |
 | `## Running and verifying` | 105-119 | 6,286 | block | keeps the merge-bar sentence verbatim and once (42.3 test), the session-default env, one preflight per machine | 900 | lint-types (line 111, 1,617 B), push and preflight scope (113, 1,122 B), env roster (114, 885 B), estate catalog (116, 424 B) → on-trigger doc |
-| `## Known pitfalls` | 120-135 | 4,002 | block | keeps the two most general (`uv run` from the root; the `implementation-artifacts/` symlink) | 250 | the other twelve → on-trigger doc, one Read-on-trigger row per trigger |
+| `## Known pitfalls` | 120-135 | 4,002 | block | keeps the two most general (`uv run` from the root; the `implementation-artifacts/` symlink) | 250 | the other twelve → on-trigger doc, one `## Index` row per trigger (D48) |
 | block end marker | 136-137 | 24 | block | stays | 24 | — |
 | `## Behavioural guidelines (every harness)` | 138-171 | 2,866 | no | eight one-line principles, each bold (`test_instruction_surface_parity.py:314-339` needs at least 8); item 4 keeps the two clauses Story 43.2 adds for the card (the test fails before the fix; evidence read in this session) | 850 | item 3's rulings → on-trigger doc |
 | `## Team memory — read at session start, every harness` | 172-206 | 2,626 | no | keeps the five tested phrases (`:225-240`) and one memory path | 450 | the five "entries every PR author hits" leave (their hubs index them) |
 | `## How each harness loads this file` | 207-224 | 2,127 | no | one line naming `@AGENTS.md`, `context.fileName`, `chat.useAgentsMdFile`, `copilot-setup-steps.yml` (`:272-277`), and Story 43.2's line naming the invariants card and its mechanisms (43.2's parity test pins it) | 350 | the table → on-trigger doc; its Claude-row test moves with it |
-| `## Session guardrails (enforced, not asserted)` | 225-266 | 3,822 | no | the hook, its one declared list (`docs/governance/guild-roster.json` `session_denials`) and one status line per harness; no typed rule count | 550 | the enumerated list and its prose → on-trigger doc |
+| `## Session guardrails (enforced, not asserted)` | 225-266 | 3,822 | no | the hook, its one declared list (`docs/governance/guild-roster.json` `session_denials`) and one status line per harness; no typed rule count (step 2b: a later harness edits its own status line here) | 550 | the enumerated list and its prose → on-trigger doc § *Session guardrails* |
 | `## Trunk, worktrees, PRs (session path)` | 267-277 | 660 | no | stays, cut | 250 | — |
 | `## Scribe recall (session path)` | 278-293 | 797 | no | two lines, keeping the four phrases `tests/unit/test_navigation_owner.py:17-20` reads outside the block: "Marshal `codegraph`", "`.codegraph/codegraph.db`", "owns symbol navigation" and "Do not use `scribe recall --mode code` for symbols" (review C14) | 300 | rest → on-trigger doc |
 | `## Portability contract (why this stays framework-neutral)` | 294-313 | 1,237 | no | heading and one line | 120 | body → on-trigger doc |
@@ -99,17 +93,42 @@ A row that names a test keeps at the root what that test reads (review C14). Sto
 | `## Pre-PR Pre-flight Checklist & Station Invariants` | 333-436 | 9,146 | no | ten one-line items; item 10 keeps "so `detectors-ci` and" and "and a full-scope `pr-preflight` run" (`:543-625`); item 2 keeps the on-disk `TMPDIR` clause Story 43.2 adds for the card | 1,350 | each item's detail → on-trigger doc § Pre-PR item n |
 | `## Dates, tags and versions (...)` | 437-468 | 2,321 | no | heading and two lines | 200 | table and rationale → on-trigger doc |
 | `## Keeping the BMAD planning docs accurate` | 469-476 | 506 | no | heading and one line | 120 | — |
-| `## Read on trigger` | 477-492 | 1,869 | no | one row per relocated section (about 20 new rows); keeps the estate-catalog row (`:140-169`) | 2,300 | — |
+| `## Read on trigger` | 477-492 | 1,869 | no | keeps its nine rows (the estate-catalog row among them, `:140-169`) and gains one pointer row to the on-trigger doc's `## Index` (ruling D48) | 2,030, measured | each relocated section's trigger → on-trigger doc § *Index* |
 | SKF block | 493-553 | 7,117 | SKF | stays at the root (D32): compact snippets through `skf-export-skill`; the kept lines measure about 5.0 KB, and the house style's gotchas cap (step 4) brings them to about 3,700 | 3,700 | quick-start, api and key-types lines stay in each skill's `SKILL.md` |
-| **Total** | **553** | **61,856** | | | **about 16,200** | |
+| **Total** | **553** | **61,856** | | | **15,894 summed, about 15.9 KB: about 490 under the 16,384 cap (D48)** | |
 
-The `bmad:context` block goes from 20,365 bytes to about 4,400. Ruling D32 estimated the root near 13.5 KB; the review of 2026-11-30 (B10) measured the kept SKF lines and the read-on-trigger rows, and these budgets now total about 16,200, about 200 bytes under the 16 KiB cap. That margin is too thin to trust an estimate, so the draft's measured size, recorded before `ready-for-dev`, decides. About 10 KiB stays a target, not a gate (D32).
+The `bmad:context` block goes from 20,365 bytes to about 4,400. Ruling D32 estimated the root near 13.5 KB. The review of 2026-11-30 (B10) measured the kept SKF lines and put the total at about 16,200 (16,164 summed), with the Read-on-trigger table at 2,300 bytes. About 10 KiB stays a target, not a gate (D32).
+
+#### The ruled outcome: one index pointer row (re-review M1; ruling D48, 2026-11-30)
+
+**Why a ruling was needed.** The 2,300-byte Read-on-trigger budget was an estimate, and the measurement did not support it:
+
+- Today the table is 1,869 bytes with its trailing blank line: the heading, intro line and table head 139 bytes, and nine rows 1,729 bytes (192 bytes a row).
+- One row per relocated section or pitfall trigger would add 21 rows. They were drafted at the terse width in a scratch copy on 2026-11-30, with the nine kept rows unchanged:
+  - with the full target path in each row, they average 122 bytes, and the table measures 4,437 bytes;
+  - with a `§`-only target under one intro line that names the page, they average 81 bytes, and the table measures 3,663 bytes.
+- With every other row at its estimate, the root then sums to about 18,300 or 17,500 bytes, 1,917 or 1,143 bytes over the 16,384-byte cap. No honest cut found fit while it kept one observable-trigger row per relocated section.
+
+**The ruling.** Ruling D48 (2026-11-30, "One index pointer row") takes the first of the levers the re-review named:
+
+- At the root, `## Read on trigger` keeps its nine rows, the estate-catalog row among them (`test_instruction_surface_parity.py:140-169`).
+- It gains one pointer row to the index in `docs/reference/agents-md-on-trigger.md`. The row the measurement used (162 bytes), which the implementer may reword within that size: `` | A section above that names no other target: its detail before the one-line summary | `docs/reference/agents-md-on-trigger.md`, whose index lists each trigger | ``.
+- That page opens with `## Index`, a `When | Read` table with one row per relocated section or pitfall trigger. Each row carries the observable trigger the root row would have carried and names the section of the page that holds the text.
+- Measured table: 2,030 bytes. With every other row at its estimate, the root sums to 15,894 bytes, about 15.9 KB: about 490 bytes under 16,384. About 10 KiB stays a target, not a gate (D32).
+- The parity module holds the shape (AC18): one root row names the page, and the page's index names each of its sections.
+
+**The cost, stated.** The triggers of the relocated sections leave the always-loaded file. An agent must choose to open the index before it sees them, and `best-practices.md` § Retrieval says an index the agent must choose to fetch gets skipped. The operator accepted that cost to fit every harness's window (D48). The nine kept rows and each section's one-line summary at the root stay in context.
+
+**The stop-and-ask rule holds.** The 490-byte margin sits within the error of the other rows' estimates. So the draft's measured size, recorded before `ready-for-dev` (AC3), still decides. If the measured draft passes 16,384 bytes even with the one pointer row, stop and ask the operator before any edit: D48 does not raise the cap. The levers that remain are:
+
+- a deeper cut of another section, each deletion carried by one of the four grounds in `best-practices.md`;
+- an operator ruling on the cap (D6) or the SKF block's place (D32).
 
 Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X" (`Policy` 62 times, `Pre-PR item` 22, `Behavioural guidelines` 15, `Running and verifying` 12; `git grep`, 2026-11-30), so no inbound link breaks.
 
 ### Living CAP citations
 
-- spec-pyforge-scribe CAP-27, amended 2026-11-30 (the root fits every harness's window); CAP-29, amended 2026-11-30 (its harness table and Claude Code row are read on trigger from `docs/reference/agents-md-on-trigger.md`; SPEC.md:303-304 name `AGENTS.md`'s row today); CAP-30 and CAP-32 (the managed block states present truth and types no derived count), realized with no text change; no AD moves.
+- spec-pyforge-scribe CAP-27, amended 2026-11-30 (the root fits every harness's window); CAP-29, amended 2026-11-30 (its harness table and Claude Code row are read on trigger from `docs/reference/agents-md-on-trigger.md`; SPEC.md:303-304 name `AGENTS.md`'s row today); CAP-30 and CAP-32 (the managed block states present truth and types no derived count), realized with no text change; no AD moves. Under ruling D46 both CAPs stay `shipped` for their built part, and each clause this Story builds is tagged `(unbuilt; Story 43.1)` until it lands (the memlog decisions of 2026-11-30 that follow D46).
 
 ## Boundaries & Constraints
 
@@ -132,9 +151,9 @@ Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X"
 ## Acceptance Criteria
 
 **Given** `AGENTS.md` is 61,856 bytes and 553 lines, its `bmad:context` block alone is 20,365 bytes and its SKF block 7,117 bytes, and Devin reads 16 KiB, Antigravity 24,000 bytes and Codex 32 KiB
-**When** the measured draft is recorded before `ready-for-dev`, every other ready Phase 3 `AGENTS.md` edit has landed, the prose outside the managed blocks is cut by hand, the block is cut through `bmad-project-context` and the SKF block, kept at the root (D32), through `skf-export-skill`, every relocated section lands verbatim in `docs/reference/agents-md-on-trigger.md` behind a Read-on-trigger row, and `governance-currency` reads that doc
+**When** the measured draft is recorded before `ready-for-dev`, every other ready Phase 3 `AGENTS.md` edit has landed, the prose outside the managed blocks is cut by hand, the block is cut through `bmad-project-context` and the SKF block, kept at the root (D32), through `skf-export-skill`, every relocated section lands verbatim in `docs/reference/agents-md-on-trigger.md` behind a row of that doc's `## Index`, which one pointer row of the root's Read-on-trigger table names (ruling D48), and `governance-currency` reads that doc
 **Then** the root is at most 16,384 bytes and under 200 lines, the parity module asserts it, with a mutation case for each clause, and Story 42.3's first-read mutation still reds a clause pushed past the first 16,384 bytes
-**And** every H2 another file cites survives, § Session guardrails points at the roster's `session_denials` with no typed rule count, every station's tests that read `AGENTS.md` pass, and `governance-currency`, the docs map, the pixi-tasks page, steward's trigger-map test and spec-surface checks pass
+**And** every H2 another file cites survives, the root's Read-on-trigger table names the on-trigger index in one row and that index names each relocated section (D48), § Session guardrails points at the roster's `session_denials` with no typed rule count, every station's tests that read `AGENTS.md` pass, and `governance-currency`, the docs map, the pixi-tasks page, steward's trigger-map test and spec-surface checks pass
 
 - **AC1 — The parity module holds the cap.** Red first, on today's file: the named test exits 1 and its failure text names the D6 cap. Expected: exit 0 from the whole line.
 
@@ -154,10 +173,10 @@ Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X"
   python3 -c "import sys; b=open('AGENTS.md','rb').read(); sys.exit(0 if len(b)<=16384 and b.count(b'\n')<200 else 1)"
   ```
 
-- **AC3 — The measured size is recorded, the SKF block present (ruling D32: about 10 KiB is a target, not a gate; review B10).** The Spec Change Log carries two bullets of their own: `- root measured (draft): <bytes> bytes, <lines> lines`, written before `ready-for-dev`, and `- root measured (final): <bytes> bytes, <lines> lines`, which equals the landed file. Expected: exit 0.
+- **AC3 — The measured size is recorded, the SKF block present (ruling D32: about 10 KiB is a target, not a gate; review B10).** The Spec Change Log carries two bullets of their own: `- root measured (draft): <bytes> bytes, <lines> lines`, written before `ready-for-dev`, and `- root measured (final): <bytes> bytes, <lines> lines`, written in the commit that lands the cut. The final bullet equals `AGENTS.md` as that commit left it, read with `git show`, never the live file: the blocked steward Stories edit `AGENTS.md` later (D37), so the live file is allowed to move (re-review, Low). Expected: exit 0.
 
   ```bash
-  python3 -c "import re,sys; b=open('AGENTS.md','rb').read(); t=open('_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md').read(); d=re.search(r'^- root measured \(draft\): \d+ bytes, \d+ lines$',t,re.M); f=re.search(r'^- root measured \(final\): (\d+) bytes, (\d+) lines$',t,re.M); sys.exit(0 if b'<!-- SKF:BEGIN' in b and b'<!-- SKF:END -->' in b and d and f and (int(f.group(1)),int(f.group(2)))==(len(b),b.count(b'\n')) else 1)"
+  S=_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md; T="$HOME/.cache/pyforge-preflight-tmp"; mkdir -p "$T" && c=$(git log -1 --format=%H -S'root measured (final)' -- "$S") && test -n "$c" && git show "$c:AGENTS.md" > "$T/43-1-agents-at-cut.md" && python3 -c "import re,sys; b=open(sys.argv[1],'rb').read(); t=open(sys.argv[2]).read(); d=re.search(r'^- root measured \(draft\): \d+ bytes, \d+ lines$',t,re.M); f=re.search(r'^- root measured \(final\): (\d+) bytes, (\d+) lines$',t,re.M); sys.exit(0 if b'<!-- SKF:BEGIN' in b and b'<!-- SKF:END -->' in b and d and f and (int(f.group(1)),int(f.group(2)))==(len(b),b.count(b'\n')) else 1)" "$T/43-1-agents-at-cut.md" "$S"
   ```
 
 - **AC4 — Every cited heading survives.** Expected: exit 0.
@@ -184,10 +203,10 @@ Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X"
   pixi run --frozen -e pyforge-mason python -m pytest src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py -q -k skf
   ```
 
-- **AC8 — Every station suite that reads `AGENTS.md` passes** (atlas, doctor, herald, marshal, mason, scribe and steward read it). Expected: exit 0.
+- **AC8 — Every station suite that reads `AGENTS.md` passes** (atlas, doctor, herald, marshal, mason, scribe and steward read it), PostgreSQL up first for scribe's live leg (re-review, Low). Expected: exit 0.
 
   ```bash
-  pixi run --frozen -e pyforge-guild pyforge-station-tests
+  pixi run --frozen -e pyforge-scribe-pg scribe-pg-up && pixi run --frozen -e pyforge-guild pyforge-station-tests
   ```
 
 - **AC9 — Scribe's package suite passes.** Expected: exit 0.
@@ -250,16 +269,28 @@ Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X"
   pixi run --frozen -e pyforge-guild python scripts/harness_projection.py
   ```
 
+- **AC18 — One pointer row at the root, and an index that names every relocated section (ruling D48).** Red first, before the page exists: the named test exits 1, and its failure text names the missing page. Expected: exit 0 from the whole line.
+
+  ```bash
+  T="$HOME/.cache/pyforge-preflight-tmp"; mkdir -p "$T" && pixi run --frozen -e pyforge-scribe python -m pytest "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py::test_agents_md_points_once_at_the_on_trigger_index" -q -p no:cacheprovider > "$T/43-1-ac18-red.txt" 2>&1; test $? -eq 1 && grep -q 'docs/reference/agents-md-on-trigger.md is missing' "$T/43-1-ac18-red.txt"
+  ```
+
+  Expected after the cut: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-scribe python -m pytest "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py::test_agents_md_points_once_at_the_on_trigger_index" -q -p no:cacheprovider
+  ```
+
 </intent-contract>
 
 ## Binding
 
 - Capabilities: spec-pyforge-scribe CAP-27 and CAP-29 (each amended 2026-11-30); CAP-30 and CAP-32 realized; no AD moves.
 - Dream: `docs/dreams/pyforge-scribe.md`, the 2026-11-30 entry (Phase 3 of "the rulings and the lessons reach every harness").
-- Rulings: D6 (about 10 KiB, under 200 lines, 16 KiB cap), D21, D30 as amended by D37, D31, D32 (the SKF index stays at the root; about 10 KiB is a target, not a gate) and D39 (the SKF re-export keeps the depth-1 station links), and the planner's call of 2026-11-30 (§ Session guardrails types no rule count and points at `session_denials`), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 12).
+- Rulings: D6 (about 10 KiB, under 200 lines, 16 KiB cap), D21, D30 as amended by D37, D31, D32 (the SKF index stays at the root; about 10 KiB is a target, not a gate), D39 (the SKF re-export keeps the depth-1 station links), D46 (CAP-27 and CAP-29 stay `shipped`, each 2026-11-30 clause tagged `(unbuilt; Story 43.n)`), D47 (the re-review's fixes) and D48 ("One index pointer row": the root's Read-on-trigger table keeps its nine rows and gains one pointer row to the on-trigger doc's index), and the planner's call of 2026-11-30 (§ Session guardrails types no rule count and points at `session_denials`), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 12).
 - Epic: Epic 43, minted with this story.
 - Ledger key: `43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap`.
-- Landing: one branch and one PR for the ready Phase 3 Stories (ruling D30 as amended by D37: steward 158.3, 158.4 and 158.5 and marshal 136.3 each land later in their own PR). Inside the PR, the `AGENTS.md` edits land in this order: steward 157.3, 157.4, 158.1, 158.2 and 158.6, then scribe 43.3, 43.2, this cut, and 43.4; doctor 78.2 and 78.3 land before this cut.
+- Landing: one branch and one PR for the ready Phase 3 Stories (ruling D30 as amended by D37: steward 158.3, 158.4 and 158.5 and marshal 136.3 each land later in their own PR). Inside the PR, the `AGENTS.md` edits land in this order: steward 157.3, 157.4, 158.1, 158.2 and 158.6, then scribe 43.3, 43.2, this cut, and 43.4; doctor 78.2's and 78.3's SKF-line edits land before 43.3, and so before 43.1's cut (doctor's phrasing).
 - Co-governors: `spec-pyforge-marshal` (`scripts/governance_currency_check.py`), `spec-pyforge-doctor` (`docs/MAP.md`), `spec-pyforge-steward` (`.github/workflows/pyforge-station-tests.yml`), `spec-pyforge-unifying-strategy` (the parity module and the eight `context-snippet.md` files), and every Spec `spec-surface-check` names for `pixi.toml`, `docs/how-to/pixi-tasks.md` and `.claude/skills/.export-manifest.json`; each gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
 
 ## Verification
@@ -270,3 +301,5 @@ Every H2 above stays as a heading. Tracked files cite them as "`AGENTS.md` § X"
 
 - 2026-11-30: minted in the Phase 3 planning commit from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the Fable review passes it, then `ready-for-dev`. The ledger key starts at `backlog`; the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4). Ruling D32 (2026-11-30, "Keep SKF index") settles the SKF question: the block stays at the root, the root lands near 13.5 KB under the 16 KiB cap, and AC3 bounds it with the block present.
 - 2026-11-30: the Fable review of the Phase 3 chain (`5018d3cb6f`), fixes applied with the operator's rulings D37 and D39 of that day. B1: Deps and the hand order now name doctor 78.2 and 78.3, steward 157.3, 157.4, 158.1, 158.2 and 158.6, and scribe 43.3 and 43.2; the blocked 158.3 to 158.5 land later onto the cut file (D37). B9: step 6b and AC14 keep Story 42.3's mutation red-capable under 16 KiB. B10: the budget is re-estimated at about 16,200 bytes; AC3 no longer gates at 14,336 bytes (D32 makes 10 KiB a target, so 16,384 is the only gate); the draft is measured and recorded before `ready-for-dev`; the house-style gotchas cap is the named lever. B11: step 7 and AC15 put the new page in CI's scribe trigger list. C13: the SKF re-export's `.claude/skills/.export-manifest.json` joins the surface. C14: the table keeps the phrases `test_cutover_wording.py` and `test_navigation_owner.py` read, and Story 43.2's card line. C17: AC1 names its test and greps its failure text. D items: the `governance-currency` task description and `docs/how-to/pixi-tasks.md` follow the new page (AC16); ACs run `--frozen`; the live suite starts PostgreSQL first. D39: AC17 holds Story 43.3's depth-1 links across the SKF re-export.
+- 2026-11-30: the re-review of the fix commit (`ee376d331d`), fixes applied under the operator's rulings D46 and D47 of that day. M1: the Read-on-trigger table was drafted at the terse width in a scratch copy and measured. With one observable-trigger row per relocated section it measures 3,663 to 4,437 bytes, not the 2,300 estimated. The root then sums to about 17,500 to 18,300 bytes, over the cap. The Spec now says plainly that no honest cut found fits under 16,384 bytes with a row per trigger. It keeps the stop-and-ask rule and lists the three levers with their measured costs. No saving is assumed. M3: step 2b gives each half of § Session guardrails one post-cut home. The blocked steward Stories edit a harness's status line at the root, and prose in the on-trigger doc under a `spec-pyforge-scribe` co-governor line. M4: the surface names the snippets by the tracked version-directory glob `.claude/skills/pyforge-*/*/pyforge-*/context-snippet.md`, not the `active` link path, so marshal's surface gate (`MRS-GATE-007`) passes a dispatched 43.1. M2: the table pins each phrase of Story 43.2's per-clause `CARD_ANCHORS`. Lows: AC3 reads `AGENTS.md` at the commit that lands the cut, through `git show`, so a later D37 edit cannot red it; AC8 starts PostgreSQL first. D46: CAP-27 and CAP-29 keep `shipped`, and the clauses this Story builds read `(unbuilt; Story 43.1)` until it lands.
+- 2026-11-30: operator ruling D48 ("One index pointer row") on the re-review's M1. Lever 1 is adopted: the root's `## Read on trigger` keeps its nine rows and gains one pointer row to the `## Index` of `docs/reference/agents-md-on-trigger.md`, whose rows carry each relocated section's trigger. Measured table 2,030 bytes; the root sums to 15,894 bytes, about 15.9 KB, about 490 under 16,384. The cost is stated: an agent must choose to open the index, and `best-practices.md` § Retrieval says such an index gets skipped. The stop-and-ask rule holds, since the margin sits within the estimates' error. § *The measured budget does not fit* becomes § *The ruled outcome: one index pointer row*; the table row, the Total, step 1, the Known-pitfalls row, the When and And lines, and the Binding follow; AC18 and its parity test `test_agents_md_points_once_at_the_on_trigger_index` hold the shape. D48 moves no CAP text: CAP-27 says what left the root "is read on trigger from `docs/reference/agents-md-on-trigger.md`", and CAP-29 that `AGENTS.md` names that doc in its Read-on-trigger table; both hold under one pointer row. The hand order now uses doctor's phrasing: doctor 78.2's and 78.3's SKF-line edits land before 43.3, and so before 43.1's cut.

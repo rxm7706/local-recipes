@@ -86,8 +86,12 @@ notes = "..."
 - **Workspace trust (ruling D34, restated by D38).** The rule Story 136.2 builds for agy holds for Codex when this
   Story unblocks: marshal writes Codex's project trust only for exactly the path `dispatch_worktree_path()` returns for
   the run, once, journaled, as `seed-claude-consent` does for Claude, and the dispatch refuses with `MRS-DISP-003`,
-  the reason named, when that path is not trusted after the write. D34 covers workspace trust only. Codex's per-hook
-  review ("Hooks need review: trust all") is not workspace trust, and bypassing it stays the operator's ruling.
+  the reason named, when that path is not trusted after the write. The step is 136.2's: it runs after the run's
+  intent is journaled and before the launch, holds `FsPort.acquire_advisory_lock` on the settings file across its
+  read, write and read-back, re-reads the list right before the launch, and refuses a path-component ancestor, never
+  a string prefix (the re-review of `ee376d331d`, R4, M5 and a low finding). D34 covers workspace trust only.
+  Codex's per-hook review ("Hooks need review: trust all") is not workspace trust, and bypassing it stays the
+  operator's ruling.
 - **Codex's trust store may not fit 136.2's table** (Fable review of `5018d3cb6f`, finding C13). 136.2's
   `[workspace_trust]` names a JSON settings file and the key of a list of paths. The review reports that Codex keeps
   project trust in its user config, `~/.codex/config.toml`, as a TOML table keyed by path
@@ -110,8 +114,10 @@ hand order 136.3 then 158.3. Flag: `flag-exempt: detector-or-gate`.
 ### Living CAP citations
 
 - spec-pyforge-marshal CAP-306, amended 2026-11-30: Codex gets a new profile, `codex.toml`, and its workspace trust
-  follows D34 as restated by D38. CAP-165 and CAP-246 are realized with no text change. AD-11's write target (e)
-  (amended 2026-11-30, restated for D38) covers the trust write; no other AD moves.
+  follows D34 as restated by D38. CAP-306's Codex clauses and CAP-165's `codex` entry read
+  `(unbuilt; Story 136.3, blocked)` until this Story lands (ruling D46). CAP-246 is realized with no text change.
+  AD-11's write target (e) (amended 2026-11-30, restated for D38, with its lock for R4) covers the trust write; no
+  other AD moves.
 
 ## Boundaries & Constraints
 
@@ -129,6 +135,8 @@ hand order 136.3 then 158.3. Flag: `flag-exempt: detector-or-gate`.
   the Guild environment (CAP-197's matrix; the `gemini.toml:53-58` precedent).
 - Re-point the marshal skill's citations that the change moves
   (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`).
+- At landing, append one memlog `decision` to `spec-pyforge-marshal` that drops the `(unbuilt; Story 136.3, blocked)`
+  tags from CAP-306 and CAP-165, with each CAP's full new text, for the render (ruling D46).
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on the branch.
 
@@ -222,8 +230,9 @@ observed, and marshal's suites pass
 
 ## Binding
 
-- Capabilities: spec-pyforge-marshal CAP-306 (amended 2026-11-30; FR-255 amended with it); CAP-165 and CAP-246
-  (realized); no AD moves.
+- Capabilities: spec-pyforge-marshal CAP-306 (amended 2026-11-30; FR-255 amended with it; its Codex clauses read
+  `(unbuilt; Story 136.3, blocked)`, ruling D46); CAP-165 (its `codex` entry tagged the same way) and CAP-246
+  (realized); AD-11's write target (e) as Story 136.2 leaves it; no AD moves in this Story.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
 - Rulings: D8, D9, D17, D21, D30 (as amended by D37), D31, D33, D34 and D38, recorded in section 1 of the Tier-3 gap
   analysis
@@ -265,3 +274,8 @@ the one attended step.
   matches 158.3's, with the 0.139 floor (a low finding); C13: AC2's trust tests need `core/harness_profile.py`,
   `adapters/workspace_trust.py`, `tests/unit/test_workspace_trust.py` and the marshal skill in the surface, and a TOML
   trust table would be a schema change to stop on. Nothing is implemented.
+- 2026-11-30, after the re-review of the fix commit `ee376d331d` and the operator's rulings D46 and D47 of that day:
+  the Codex trust write reuses 136.2's step as the re-review fixed it (its slot after the intent journal, the advisory
+  lock across read, write and read-back, the re-check right before the launch, and a prefix read as a path-component
+  ancestor). D46: CAP-306's Codex clauses and CAP-165's `codex` entry read `(unbuilt; Story 136.3, blocked)` until this
+  Story lands. Nothing is implemented.

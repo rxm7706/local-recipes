@@ -9980,3 +9980,15 @@ status: open
   fix: Add a non-ancestor case and a tagged-commit case.
   severity: low
   status: open
+
+### DW-marshal-phase3-review-2026-11-30-1: releasing an advisory lock unlinks its file, so two writers can hold the lock at once
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md`
+  summary: `FsLocal.release_advisory_lock` unlocks, closes and then unlinks the lock file. A waiter already blocked on the old inode takes the lock on the unlinked file, while a third caller creates a new file at the same path and locks it at once, so two holders run together.
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py:525-540` (re-read 2026-11-30) unlinks `lock.path` after `fcntl.flock(fd, LOCK_UN)` and `os.close(fd)`; the docstring above it says the remove is safe for a concurrent acquirer, which holds for the blocked waiter but not for a later caller that opens the path after the unlink. Found by the Phase 3 planning review's marshal fixer while designing 136.2's trust-write lock (re-review finding R4).
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py
+  origin: the Phase 3 planning chain's second review round, 2026-11-30 (branch harness-parity-phase3); Story 136.2 names the race as residual risk and its pre-launch re-check turns it into a refusal, not a hang
+  fix: keep the lock file (never unlink on release), or re-check after flock that the held fd's inode still matches the path (`os.fstat(fd).st_ino == os.stat(path).st_ino`) and retry otherwise; the primitive is shared by deploy promote, the ledger lock and the kit, so it takes its own Story.
+  owner: marshal
+  severity: medium
+  status: open

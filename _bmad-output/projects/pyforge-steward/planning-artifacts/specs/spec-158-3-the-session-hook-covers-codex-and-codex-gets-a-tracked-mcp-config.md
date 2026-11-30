@@ -23,6 +23,7 @@ surface:
   - '.github/workflows/pyforge-station-tests.yml'
   - 'docs/reference/github-workflows.md'
   - 'AGENTS.md'
+  - 'docs/reference/agents-md-on-trigger.md'
   - 'docs/governance/guild-roster.json'
   - 'docs/how-to/configure-your-coding-agent.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md'
@@ -49,7 +50,11 @@ deferred: []
 4. **The hook file.** `.codex/hooks.json` registers the script on `PreToolUse` with a matcher over `Bash`, `apply_patch` and `mcp__.*`.
 5. **Live verification, in a dispatch-shaped worktree (ruling D38: Codex follows Antigravity's rule).** One headless Codex session, with the argv marshal's Codex profile dispatches with, runs in a worktree at exactly the path marshal's `dispatch_worktree_path()` returns for a probe key of this station, checked out at this branch's `HEAD`, with a scratch `.codex/config.toml` that launches `conda_forge_server`. Marshal's trust write (Story 136.3) cannot run for this session: dispatch refuses the profile (`MRS-DISP-068`, `cli/dispatch.py:3332`) before it provisions a worktree (`:3492`), so its first live trust write follows this record. The operator trusts the project, as the unblock act below says, and if Codex asks again for this worktree, trusts exactly its path, by hand. Never `~`, a loop-home root or a prefix, and the agent never answers a trust or hook-review prompt. Codex's per-hook review ("Hooks need review") is not workspace trust and stays the operator's act (Story 136.3). The session is denied a write to a `SPEC.md` path, the shell command `pixi add no-such-package-hook-live-probe-158-3`, and `submit_pr` for the recipe `no-such-recipe-hook-live-probe-158-3` with no `dry_run` (ruling D29). An ordinary write is allowed. The probe worktree is removed afterwards.
 6. **The record.** Only then: `hook_live_verified` and its evidence (the Change Log entry, the three rule ids and the worktree's exact path) go into marshal's packaged `codex.toml`, and marshal's live-tree test gains `codex`.
-7. **The governance text, after the record (C8).** The governance act on the roster's `$comment_session_denials`, and `AGENTS.md`'s session-guardrails text, name Codex's deny; no `session_denials` id is added. This Story lands after scribe Story 43.1's cut (ruling D37), so its `AGENTS.md` edit goes where 43.1 moved the session-guardrails section, under scribe Story 43.4's cap test.
+7. **The governance text, after the record (C8).** The governance act on the roster's `$comment_session_denials`, and the session-guardrails text, name Codex's deny; no `session_denials` id is added. This Story lands after scribe Story 43.1's cut (ruling D37), which splits § Session guardrails in two (scribe Story 43.1, step 2b; re-review M3), so the text goes to both halves:
+   - the root `AGENTS.md` § Session guardrails keeps one status line per harness: Codex's line moves from instruction-only to its hook file, `.codex/hooks.json`, under scribe Story 43.4's cap test;
+   - the enumerated denial list and its prose moved to `docs/reference/agents-md-on-trigger.md` § Session guardrails: where that prose names the harnesses with no verified deny surface, Codex leaves that list.
+
+   `docs/reference/agents-md-on-trigger.md` is scribe's surface: a `spec-pyforge-scribe` co-governor memlog line, as for `AGENTS.md`.
 8. **The MCP config, only with the MCP denial (ruling D40).** The tracked `.codex/config.toml` holds `[mcp_servers.conda_forge_server]` with the full tool set, launched as `.cursor/mcp.json` launches it, repo-relative, and nothing else, with a row in Story 158.1's meta-test (profile `codex`). If the live MCP denial is not observed, no record is written (D29), no `.codex/config.toml` is tracked at all (never an empty table, never a `disabled_tools` filter), and the Story stops for the operator (D10, D40).
 
 **Blocked (ruling D31).** The exact act that unblocks this Story is the one that unblocks marshal Story 136.3: the operator installs the `codex` CLI, 0.139 or later, so `codex --version` exits 0 from the host (dispatch) `PATH`, signs it in, and trusts this repository as a Codex project, so `.codex/hooks.json` and `.codex/config.toml` load. The per-hook review in the probe worktree is the operator's too. Only the operator flips the ledger key from `blocked`.
@@ -58,14 +63,15 @@ Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-co
 
 ### Living CAP citations
 
-- spec-pyforge-steward CAP-165, amended 2026-11-30 (Epic 158: Codex's `PreToolUse` deny, its live-verification record and its tracked MCP config), and amended again that day on the planning review (rulings D38, D40 and D42); spec-pyforge-marshal:CAP-306 (the field it writes; its trust write, D38, follows this record), realized; spec-pyforge-mason:CAP-25 (the MCP surface), realized; no AD moves.
+- spec-pyforge-steward CAP-165, amended 2026-11-30 (Epic 158: Codex's `PreToolUse` deny, its live-verification record and its tracked MCP config), amended again that day on the planning review (rulings D38, D40 and D42), and again on the re-review of `ee376d331d` (rulings D46 and D47; CAP-165 reads `ready`, so D46's unbuilt tags do not apply to it); spec-pyforge-scribe:CAP-27 realized (the root status line and the on-trigger doc's list, co-governor lines); spec-pyforge-marshal:CAP-306 (the field it writes; its trust write, D38, follows this record), realized; spec-pyforge-mason:CAP-25 (the MCP surface), realized; no AD moves.
 
 ## Boundaries & Constraints
 
 **Always:**
 - Record a live verification only from a live denial, with the session's date and the evidence path.
 - Keep one script for every harness; the Claude, Cursor and Antigravity fixtures still pass unchanged.
-- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
+- Write the session-guardrails text to its post-cut homes: the root's status line and the on-trigger doc's list (M3).
+- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe, and every skip from the JUnit report, never by eye (review finding B13).
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
 **Never:**
@@ -83,18 +89,22 @@ Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-co
 **Given** no `.codex/hooks.json` exists, a Codex `apply_patch` reaches `detect()`'s Claude branch as `other` and is allowed (`pre-shell.py:158-166`, `:2551-2552`), `build_context` reads one path (`:185-241`), and marshal has no Codex profile with a record
 **When** Codex's payload shapes are captured into fixtures, `detect()` reads them, every path in a patch is checked, a patch the hook cannot read is denied, `.codex/hooks.json` registers the script on `PreToolUse`, and the live session runs in a worktree at the path `dispatch_worktree_path()` returns, trusted by the operator at that exact path
 **Then** the hook's tests, from the captured fixtures, deny a Codex `apply_patch` that touches a governed path among ordinary ones, a gated shell command (as a string and as an argv list), and `mcp__conda_forge_server__submit_pr` without `dry_run`, each with the roster entry's reason for its id; deny an `apply_patch` with no readable patch text, naming the hook; allow a patch of ordinary paths, a read and `submit_pr` with `dry_run: true`; and hold that `.codex/hooks.json`'s matcher matches `Bash`, `apply_patch` and a `conda_forge_server` MCP tool
-**And** one live Codex session in that dispatch-shaped worktree is denied a governed write, a gated shell command and a `conda_forge_server` submission call, and only then is the record written into marshal's packaged `codex.toml`; marshal's live-tree test holds it; only then do the `AGENTS.md` session-guardrails text and the roster comment name Codex's deny surface, and the tracked `.codex/config.toml` list `conda_forge_server`
+**And** one live Codex session in that dispatch-shaped worktree is denied a governed write, a gated shell command and a `conda_forge_server` submission call, and only then is the record written into marshal's packaged `codex.toml`; marshal's live-tree test holds it; only then do the root `AGENTS.md`'s Codex status line, the on-trigger doc's session-guardrails list and the roster comment name Codex's deny surface, and the tracked `.codex/config.toml` list `conda_forge_server`
 
-- **AC1 — Codex's shapes are read and denied.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`), so it runs there (review finding B13). Expected: exit 0, and no `SKIPPED` line.
+- **AC1 — Codex's shapes are read and denied, and none is skipped.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`), so it runs there (review finding B13). Expected: exit 0 from each command; the second reads the JUnit report and exits 1 on any skipped test.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-3-ac1.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
-- **AC2 — The Codex cases exist, assert the reason, and were red first.** Expected: exit 0, at least 9 selected; the Spec Change Log records the same command's exit 1 on the unchanged hook, naming each red test.
+- **AC2 — The Codex cases exist, assert the reason, and were red first.** Each test function is named, so a missing one is pytest's exit 4, never a silent zero-selection (review finding C2). Expected: exit 0 from each command; the second exits 1 on any skipped test; the Spec Change Log records the first command's exit 1 on the unchanged hook, naming each red test.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs -k codex
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-3-ac2.xml"; T=tests/scripts/test_pre_shell_hook.py; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-ci python -m pytest -q -rs --junitxml="$J" "$T::test_158_3_codex_patch_touching_a_governed_path_denied_with_its_reason" "$T::test_158_3_codex_gated_shell_command_denied_as_string_and_argv_with_its_reason" "$T::test_158_3_codex_mcp_submission_denied_with_its_reason" "$T::test_158_3_codex_unreadable_patch_fails_closed" "$T::test_158_3_codex_ordinary_patch_read_and_dry_run_allowed" "$T::test_158_3_claude_branch_apply_patch_is_read_not_allowed" "$T::test_158_3_codex_hooks_json_matcher_matches_bash_apply_patch_and_mcp"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
 - **AC3 — The record is written, with the MCP denial, from a dispatch-shaped worktree.** Expected: exit 0.
@@ -103,20 +113,24 @@ Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-co
   pixi run --frozen -e pyforge-guild python -c "import tomllib,sys; p=tomllib.load(open('src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/codex.toml','rb')); e=str(p.get('hook_live_verified_evidence','')); sys.exit(0 if p.get('hook_live_verified') and 'spec-158-3' in e and '.worktrees/dispatch-pyforge-steward-' in e and all(i in e for i in ('direct-write-governed-path','pixi-add-or-update','outward-mcp-submission','conda_forge_server')) else 1)"
   ```
 
-- **AC4 — Marshal's live-tree half holds the record.** Expected: exit 0 from both, and no `SKIPPED` line from the first.
+- **AC4 — Marshal's live-tree half holds the record.** Expected: exit 0 from each command; the second exits 1 on any skipped test.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-3-ac4.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
-- **AC5 — The tracked Codex MCP config holds to D10.** Expected: exit 0.
+- **AC5 — The tracked Codex MCP config holds to D10.** Expected: exit 0 from each command; the second exits 1 on any skipped test.
 
   ```bash
-  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-3-ac5.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
 - **AC6 — Both files are tracked.** Expected: exit 0.
@@ -131,41 +145,51 @@ Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-co
   pixi run --frozen -e pyforge-guild python -c 'import json,sys; d=json.load(open("docs/governance/guild-roster.json")); c=" ".join(d["$comment_session_denials"]); sys.exit(0 if "Codex" in c and ".codex/hooks.json" in c else 1)'
   ```
 
-- **AC8 — The instruction surface and the how-to still hold.** Expected: exit 0 from both.
+- **AC8 — The instruction surface, the moved list's paths and the how-to still hold.** Expected: exit 0 from each.
 
   ```bash
   pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py -q
   ```
 
   ```bash
-  pixi run -e pyforge-guild docs-currency-check
+  pixi run --frozen -e pyforge-guild governance-currency
   ```
 
-- **AC9 — Steward's suites pass.** Expected: exit 0.
-
   ```bash
-  pixi run -e pyforge-steward pyforge-steward-test
+  pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC10 — Steward's suites pass.** Expected: exit 0.
+- **AC8b — Both post-cut homes name Codex's hook file (re-review M3).** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-steward pyforge-steward-live-test
+  python3 -c "import sys; a=open('AGENTS.md').read().split('## Session guardrails',1)[1].split('\n## ',1)[0]; d=open('docs/reference/agents-md-on-trigger.md').read().split('## Session guardrails',1)[1].split('\n## ',1)[0]; sys.exit(0 if '.codex/hooks.json' in a and 'Codex' in d else 1)"
+  ```
+
+- **AC9 — Steward's package suite passes.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-steward pyforge-steward-test
+  ```
+
+- **AC10 — Steward's live-tree suite passes.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-steward pyforge-steward-live-test
   ```
 
 </intent-contract>
 
 ## Binding
 
-- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, Epic 158); spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); no AD moves.
+- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, Epic 158), and again on the re-review; spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); spec-pyforge-scribe:CAP-27 (realized, the session-guardrails text in its two post-cut homes); no AD moves.
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-30 entry that mints Phase 3's steward Stories.
 - Rulings: D8, D9, D10, D17, D21 and D29 of 2026-11-29, and D30, D31, D37, D38, D40 and D42 of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3, items 13c and 16b).
-- Review: the Phase 3 planning review of `5018d3cb6f`, findings A1, A2, A4, B1, B13, C2 and C8 and its D list (the unblock act stated as Story 136.3 states it).
+- Review: the Phase 3 planning review of `5018d3cb6f`, findings A1, A2, A4, B1, B13, C2 and C8 and its D list (the unblock act stated as Story 136.3 states it); its re-review of `ee376d331d`, finding M3 (the two post-cut homes of § Session guardrails), C2's remaining `-k` use, and the 158.x Lows (`--frozen`, skips read from the JUnit report).
 - Epic: Epic 158, minted with this story.
 - Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-config` (`blocked` until the operator's install; see Intent).
 - Landing: not in the Phase 3 PR. Ruling D37 (amending D30): this Story lands later, in its own PR, once the operator unblocks Codex, with marshal Story 136.3 landing first or in its commit. Its `AGENTS.md` edit lands onto the file scribe Story 43.1 cut, under Story 43.4's cap test. One writer at a time.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
-- Co-governor: the packaged profile and the marshal test are `spec-pyforge-marshal`'s surface, so that Spec gets its memlog line and scoped stamp with this Story's.
+- Co-governors: the packaged profile and the marshal test are `spec-pyforge-marshal`'s surface; `AGENTS.md` and `docs/reference/agents-md-on-trigger.md` are `spec-pyforge-scribe`'s (M3). Each gets its memlog line and scoped stamp with this Story's.
 
 ## Verification
 
@@ -175,3 +199,4 @@ Ledger key: `158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-co
 
 - 2026-11-30: minted in the planning commit of branch `harness-parity-phase3` from the station Dream's entry of that date and the operator's rulings it names. Status `blocked` (ruling D31: no `codex` binary on this machine); the unblocking act is the operator's install and project trust named in the Intent. The planning review (ruling D30, a Fable session that did not plan) still judges it; nothing is implemented.
 - 2026-11-30, later: the Fable planning review of `5018d3cb6f` and the operator's rulings D37 to D42. This Story lands in its own PR once unblocked, onto the cut `AGENTS.md` (D37, B1). The live session runs in a worktree at the exact path `dispatch_worktree_path()` returns, trusted by the operator at that path, since dispatch refuses the profile before marshal's trust write could run (D38). The unblock act reads as Story 136.3 states it: the install (0.139 or later), the sign-in and the project trust. The governance text follows the record (C8). No `.codex/config.toml` is tracked without the live MCP denial (D40). Deny tests assert the roster reason (C2), and the hook's tests run in `pyforge-ci` (B13). Still `blocked`.
+- 2026-11-30, re-review of `ee376d331d` and the operator's rulings D45 to D47. Scribe Story 43.1 splits § Session guardrails in two, so step 7 names both post-cut homes: Codex's status line at the root `AGENTS.md`, and the moved list in `docs/reference/agents-md-on-trigger.md`, which joins the surface with a `spec-pyforge-scribe` co-governor line; AC8b checks both (M3). AC2 names each test function instead of `-k codex` (C2); the pytest ACs run `--frozen` and read skips from their JUnit reports (B13, Lows). Still `blocked`.

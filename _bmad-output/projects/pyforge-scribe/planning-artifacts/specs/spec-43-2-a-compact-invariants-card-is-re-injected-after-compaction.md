@@ -53,7 +53,39 @@ deferred: []
 
 Those three Stories are blocked (D31: 158.3, 158.4, 158.5); under ruling D37 each lands later in its own PR. Their gap is a deferred-work row, re-checked when each unblocks.
 
-**The card and scribe's Constraint (review C15).** Scribe's Constraint *Managed block and per-tool files (CAP-27)* (`SPEC.md:357`) says no instruction content that belongs in `AGENTS.md` is authored into a per-tool file. The card restates twelve rules in a per-tool file, and three of them (items 3, 5 and 7 below: the test fails before the fix; evidence read in this session; `TMPDIR` on disk) have no line in `AGENTS.md` today. The memlog decision of 2026-11-30 under ruling D42 records the carve-out: the card is the one per-tool restatement, it adds no rule `AGENTS.md` does not state, and each line maps to the `AGENTS.md` section that states it. So this Story adds the three missing clauses to `AGENTS.md` (step 5), outside the `bmad:context` block, and a parity test maps every card line.
+**The card and scribe's Constraint (review C15).** Scribe's Constraint *Managed block and per-tool files (CAP-27)* (`SPEC.md:357`) says no instruction content that belongs in `AGENTS.md` is authored into a per-tool file. The card restates twelve rules in a per-tool file, and three of them (items 3, 5 and 7 below: the test fails before the fix; evidence read in this session; `TMPDIR` on disk) have no line in `AGENTS.md` today. The memlog decision of 2026-11-30 under ruling D42 records the carve-out: the card is the one per-tool restatement, it adds no rule `AGENTS.md` does not state, and each line maps to the `AGENTS.md` section that states it. So this Story adds the three missing clauses to `AGENTS.md` (step 5), outside the `bmad:context` block, and a parity test maps every card clause.
+
+**Every clause, not every item (re-review M2).** The re-review found three more card clauses `AGENTS.md` lacks. A one-phrase-per-item check passed each of them, because the item's other clause was anchored:
+
+- item 4's "read the report a tool prints";
+- item 6's opt-out wording ("never `PYFORGE_PREFLIGHT_SKIP=1` past a red lane"). `AGENTS.md` states no such rule, and the opt-out line it does carry moves off the root in Story 43.1;
+- item 10's general no-secret rule. `AGENTS.md` states "no secrets" only as capture hygiene.
+
+Each is cut from the card, not added to `AGENTS.md`: the root has no bytes to spare (Story 43.1, re-review M1). The no-secret rule stays where `AGENTS.md` states it, so it moves to item 12, the capture line. Two items also change their words to match `AGENTS.md`: item 2 says "the shared checkout", and item 11 splits into its two clauses. `CARD_ANCHORS` now holds one row per clause. A clause is the text between `; ` separators of a card item. Each row names one or more `(H2, phrase)` pairs, and each phrase must occur in that H2's section of `AGENTS.md`, matched after runs of whitespace collapse to one space. The rows the implementer starts from, each phrase checked against `AGENTS.md` on 2026-11-30 or added by step 5:
+
+| Card clause | `AGENTS.md` H2 | Phrase(s) |
+|---|---|---|
+| 1a no code without Dream, Spec and Story | Dream-first workflow | "No work without a Dream + Spec"; "Spec → Story before code" |
+| 1b the `recipes/` carve-out | Behavioural guidelines | "a standalone `recipes/` change is the one carve-out" |
+| 2a own worktree, land through a PR | Trunk, worktrees, PRs | "works in its own worktree and lands through a PR" |
+| 2b never commit on the shared checkout | Trunk, worktrees, PRs | "Never commit on the shared checkout" |
+| 3a test first, red before the fix | Behavioural guidelines (step 5) | "shown red first" |
+| 3b a test that passes with the fix reverted proves nothing | Behavioural guidelines (step 5) | "fails with its fix reverted" |
+| 4a verdict from the exit code, never a pipe | Pre-PR Pre-flight Checklist | "every verdict from the exit code"; "never through a pipe" |
+| 5a file:line evidence read in this session | Behavioural guidelines (step 5) | "file:line evidence read in this session" |
+| 5b an earlier claim is not evidence | Behavioural guidelines (step 5) | "your own earlier claim is not evidence" |
+| 6a full local preflight before any push | Pre-PR Pre-flight Checklist | "before any push"; "PYFORGE_PREFLIGHT_SCOPE=full" |
+| 7a a station's two suites in its own env | Pre-PR Pre-flight Checklist | "Run both halves of the station's suite"; "-e pyforge-<station>" |
+| 7b `TMPDIR` on disk | Pre-PR Pre-flight Checklist (step 5) | "~/.cache/pyforge-preflight-tmp" |
+| 8a no hand edit of `SPEC.md`, the ledger or the block | Policy; Pre-PR Pre-flight Checklist | "Never hand-edit a `SPEC.md`"; "Never hand-edit `sprint-status-ledger.yaml`"; "refresh it with the skill, never by hand" |
+| 8b memlog, then re-derive | Policy | "re-derive with `bmad-spec`" |
+| 9a review in another session | Behavioural guidelines | "never run as one persona in one session" |
+| 9b a failed review sends the story back | Behavioural guidelines | "a failed review sends the story back" |
+| 10a no `Co-Authored-By`, no AI attribution | Policy | "no `Co-Authored-By` line and no AI attribution" |
+| 11a no outward PR without an explicit ask | Policy | "feedstock, staged-recipes or upstream PR without an explicit ask" |
+| 11b no `blocked` key flip | Policy | "Never flip a ledger `blocked` key" |
+| 12a `scribe capture` before the session ends | Team memory | "The session-close ritual, in every harness, is `scribe capture`" |
+| 12b decision-grade facts only, no secrets | Team memory | "no secrets, decision-grade facts only" |
 
 **Approach:** One source, `.agents/rules/invariants-card.md`. It is Antigravity's native always-on rule: frontmatter `trigger: always_on` and a `description`, since a rule with missing frontmatter is silently discarded (`01:296-297`). Its whole file is at most 2,048 bytes. The steps:
 
@@ -62,14 +94,14 @@ Those three Stories are blocked (D31: 158.3, 158.4, 158.5); under ruling D37 eac
    - `test_cursor_invariants_rule_is_the_card_with_always_apply`: `.cursor/rules/invariants-card.mdc` has `alwaysApply: true` and the same body byte for byte;
    - `test_claude_compact_hook_prints_the_invariants_card`: `.claude/settings.json` `hooks.SessionStart` holds an entry with `"matcher": "compact"` whose command, run with `CLAUDE_PROJECT_DIR` set to the root, prints the card and exits 0;
    - `test_invariants_card_repeats_no_agents_md_heading`: the card carries no `## ` heading that `AGENTS.md` also carries (the duplicate guard already reads every `.mdc`, `test_instruction_surface_parity.py:199-211`);
-   - `test_every_invariants_card_line_maps_to_an_agents_md_anchor` (review C15): one table in the test, `CARD_ANCHORS`, maps each card item to the `AGENTS.md` H2 that states it and a key phrase that section carries; a card item with no row, or a row whose phrase is not in its section, is named;
+   - `test_every_invariants_card_clause_maps_to_an_agents_md_anchor` (review C15, re-review M2): one table in the test, `CARD_ANCHORS`, maps each card clause (the text between `; ` separators of an item) to one or more `(H2, phrase)` pairs, each phrase carried by that `AGENTS.md` section after whitespace collapses. It names a card clause with no row, and a row whose phrase is not in its section. Its two mutation cases add an unanchored clause to an item, and remove a pinned phrase from its section;
    - `test_agents_md_names_the_invariants_card` (review C14): `AGENTS.md`, outside the managed block, names `.agents/rules/invariants-card.md`, so Story 43.1's cut cannot drop the line.
 2. Extend `scripts/harness_projection.py` (Story 43.3) to render the Cursor rule from the card. Its check reds drift, and `--write` regenerates it.
 3. Register the Claude hook: `cat "$CLAUDE_PROJECT_DIR"/.agents/rules/invariants-card.md`, beside the two `SessionStart` entries that exist (`.claude/settings.json`, today unmatched: `session-start.sh` and the bmad-loop hook).
 4. Force-add both rule files (`/.agents/` and `.cursor/` stay ignored).
 5. Edit `AGENTS.md`, outside the `bmad:context` block (one edit, in the hand order of the Binding):
    - one line under § *How each harness loads this file* naming the card and its mechanisms: Claude Code's `compact` hook, the documented one; Cursor's and Antigravity's always-on rules, unverified after compaction;
-   - the three clauses the card needs and `AGENTS.md` lacks: items 3 and 5 under § *Behavioural guidelines* item 4 (a new test fails with its fix reverted, shown red first; a row closes only on evidence read in this session, and an earlier claim is not evidence), and item 7 under § *Pre-PR Pre-flight Checklist* item 2 (`TMPDIR` on disk, `~/.cache/pyforge-preflight-tmp`, before a full preflight). Story 43.1's table keeps all four at the root.
+   - the three clauses the card needs and `AGENTS.md` lacks: items 3 and 5 under § *Behavioural guidelines* item 4 (a new test fails with its fix reverted, shown red first; a row closes only on file:line evidence read in this session, and your own earlier claim is not evidence), and item 7's second clause under § *Pre-PR Pre-flight Checklist* item 2 (`TMPDIR` on disk, `~/.cache/pyforge-preflight-tmp`, before a full preflight). Story 43.1's table keeps all four at the root, and every phrase `CARD_ANCHORS` pins.
 6. Add two scribe deferred-work rows, each naming the invariants card: one for Copilot, Codex and Devin cloud (no documented mechanism), re-checked when 158.3, 158.4 and 158.5 unblock; one for Cursor, Antigravity and Devin CLI (an always-on rule whose survival of compaction no vendor document states; review B12), re-checked by a live observation.
 7. Live observation that gates `done` (review B12): in a Claude Code session in this repository, run `/compact`, then confirm the card is in the context (the hook's output, or the agent quoting a card item). Record it in the Spec Change Log as one line: `observed: Claude Code <version> /compact re-injected the card: "<card item, quoted verbatim>"` (AC11).
 8. Live observations, recorded in the Spec Change Log, never as a gate:
@@ -77,7 +109,7 @@ Those three Stories are blocked (D31: 158.3, 158.4, 158.5); under ruling D37 eac
    - Cursor: if `cursor-agent` has no on-demand compaction, record that.
 9. Add each path scribe's live-tree tests now read (`.agents/rules/invariants-card.md`, `scripts/harness_projection.py`) to `scribe_live_paths` and the `on.pull_request.paths` and `on.push.paths` lists in `.github/workflows/pyforge-station-tests.yml`, and, where a test hands the repository root to the generator, its `ROOT_HANDOFF_INPUTS` row in steward's `test_station_tests_trigger_map.py` (review B11). That test must exit 0 (AC12). This is steward's surface: a co-governor memlog line on `spec-pyforge-steward`.
 
-The card's proposed text, which the implementer finalizes (about 1,500 bytes):
+The card's proposed text, which the implementer finalizes (about 1,460 bytes; each `; ` separates two clauses, and each clause has its `CARD_ANCHORS` row):
 
 ```markdown
 ---
@@ -88,30 +120,30 @@ description: The invariants every session keeps after compaction; AGENTS.md is t
 # Invariants card (re-read after every compaction; AGENTS.md is the full contract)
 
 1. No code without a Dream entry, its Spec and a numbered Story; a standalone `recipes/` change is the one carve-out.
-2. Work in your own worktree and land through a PR; never commit on `main` or the primary checkout.
-3. Write the test first and run it red before the fix; a test that passes without the fix proves nothing.
-4. Read every verdict from its exit code, never through a pipe, and read the report a tool prints.
-5. Close a row only with file:line evidence read in this session; your own earlier claim is not evidence.
-6. Before a push: a full local `pr-preflight` exit 0 (`PYFORGE_PREFLIGHT_SCOPE=full`); never `PYFORGE_PREFLIGHT_SKIP=1` past a red lane.
-7. Run a station's two suites in its own env (`-e pyforge-<station>`), with `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`).
+2. Work in your own worktree and land through a PR; never commit on the shared checkout.
+3. Write the test first and run it red before the fix; a test that passes with its fix reverted proves nothing.
+4. Read every verdict from its exit code, never through a pipe.
+5. Close a row only on file:line evidence read in this session; your own earlier claim is not evidence.
+6. Before any push, run the full local `pr-preflight` (`PYFORGE_PREFLIGHT_SCOPE=full`) to exit 0.
+7. Run a station's two suites in its own env (`-e pyforge-<station>`); put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`) before a full preflight.
 8. Never hand-edit `SPEC.md`, `sprint-status-ledger.yaml` or the `bmad:context` block; append a memlog line and re-derive.
 9. Review in a session other than the one that implemented; a failed review sends the story back.
-10. No secret in any file, record or message; no AI attribution in a commit.
-11. No feedstock, staged-recipes or upstream PR, and no `blocked` key flip, without the operator's explicit ask.
-12. Before the session ends, `scribe capture` each decision made (decision-grade facts only).
+10. No `Co-Authored-By` line and no AI attribution in a commit.
+11. No feedstock, staged-recipes or upstream PR without an explicit ask; no ledger `blocked` key flip without the operator.
+12. Before the session ends, `scribe capture` each decision made; decision-grade facts only, no secrets.
 ```
 
 Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Type / Effort / Deps: feature / M / 43.3 (the generator); in the `AGENTS.md` hand order it follows steward 157.3, 157.4, 158.1, 158.2 and 158.6 and precedes the 43.1 cut. Flag: `flag-exempt: detector-or-gate`.
 
 ### Living CAP citations
 
-- spec-pyforge-scribe CAP-27, amended 2026-11-30 and again the same day under ruling D42 (one invariants card of at most 2,048 bytes that restates only rules `AGENTS.md` states, each line mapped to its section; Claude Code's `compact` hook re-injects it, documented and observed; Cursor and Antigravity carry it as always-on rules, unverified after compaction; the harnesses with no mechanism are named); no AD moves.
+- spec-pyforge-scribe CAP-27, amended 2026-11-30 and again the same day under ruling D42 (one invariants card of at most 2,048 bytes that restates only rules `AGENTS.md` states, each clause mapped to its section; Claude Code's `compact` hook re-injects it, documented and observed; Cursor and Antigravity carry it as always-on rules, unverified after compaction; the harnesses with no mechanism are named); no AD moves. Under ruling D46, CAP-27 stays `shipped` for its built part, and each clause this Story builds is tagged `(unbuilt; Story 43.2)` until it lands. The re-review's M2 (each clause mapped, not each line) is in the same memlog decision.
 
 ## Boundaries & Constraints
 
 **Always:**
 - One source: the card. The Cursor rule is generated from it, and the Claude hook prints it.
-- Each card line is a rule `AGENTS.md` states, mapped in `CARD_ANCHORS`; the card adds no rule of its own. A card rule `AGENTS.md` lacks gets its clause in `AGENTS.md` first (step 5), or leaves the card.
+- Each card clause is a rule `AGENTS.md` states, mapped in `CARD_ANCHORS` (one row per clause, re-review M2); the card adds no rule of its own. A card rule `AGENTS.md` lacks gets its clause in `AGENTS.md` first (step 5), or leaves the card.
 - Claim re-injection only where it is documented or observed; say "unverified" otherwise.
 - Record a live observation only as seen, with the harness and its version.
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
@@ -126,14 +158,14 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
 ## Acceptance Criteria
 
 **Given** compaction dropped "the test fails before the change" from the burn-down's last summary, and the harnesses differ in what they keep after compaction
-**When** the card is written at `.agents/rules/invariants-card.md` (at most 2,048 bytes, `trigger: always_on`), each of its lines maps to the `AGENTS.md` section that states it, the Cursor rule is generated from it with `alwaysApply: true`, and Claude Code prints it from a `SessionStart` hook matched on `compact`
-**Then** the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, a missing or failing `compact` hook, a card line with no `AGENTS.md` anchor, and an `AGENTS.md` that stops naming the card, each with a mutation case
+**When** the card is written at `.agents/rules/invariants-card.md` (at most 2,048 bytes, `trigger: always_on`), each of its clauses maps to the `AGENTS.md` section that states it, the Cursor rule is generated from it with `alwaysApply: true`, and Claude Code prints it from a `SessionStart` hook matched on `compact`
+**Then** the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, a missing or failing `compact` hook, a card clause with no `AGENTS.md` anchor, and an `AGENTS.md` that stops naming the card, each with a mutation case
 **And** `AGENTS.md` names the card and its mechanisms in one line, the Change Log records one observed Claude Code `/compact` that re-injected the card, and two scribe deferred-work rows name Copilot, Codex and Devin cloud (no documented mechanism) and Cursor, Antigravity and Devin CLI (always-on, unverified after compaction)
 
 - **AC1 — The parity module holds the card.** Red first, before the card exists: the six named tests exit 1, and the failure text names the missing card. Expected: exit 0 from the whole line.
 
   ```bash
-  M=src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py; mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && pixi run --frozen -e pyforge-scribe python -m pytest "$M::test_invariants_card_fits_with_always_on_frontmatter" "$M::test_cursor_invariants_rule_is_the_card_with_always_apply" "$M::test_claude_compact_hook_prints_the_invariants_card" "$M::test_invariants_card_repeats_no_agents_md_heading" "$M::test_every_invariants_card_line_maps_to_an_agents_md_anchor" "$M::test_agents_md_names_the_invariants_card" -q -p no:cacheprovider > "$HOME/.cache/pyforge-preflight-tmp/43-2-ac1-red.txt" 2>&1; test $? -eq 1 && grep -q 'the invariants card .agents/rules/invariants-card.md is missing' "$HOME/.cache/pyforge-preflight-tmp/43-2-ac1-red.txt"
+  M=src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py; mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && pixi run --frozen -e pyforge-scribe python -m pytest "$M::test_invariants_card_fits_with_always_on_frontmatter" "$M::test_cursor_invariants_rule_is_the_card_with_always_apply" "$M::test_claude_compact_hook_prints_the_invariants_card" "$M::test_invariants_card_repeats_no_agents_md_heading" "$M::test_every_invariants_card_clause_maps_to_an_agents_md_anchor" "$M::test_agents_md_names_the_invariants_card" -q -p no:cacheprovider > "$HOME/.cache/pyforge-preflight-tmp/43-2-ac1-red.txt" 2>&1; test $? -eq 1 && grep -q 'the invariants card .agents/rules/invariants-card.md is missing' "$HOME/.cache/pyforge-preflight-tmp/43-2-ac1-red.txt"
   ```
 
   Expected after: exit 0, the mutation cases included.
@@ -214,7 +246,7 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
 
 - Capabilities: spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under ruling D42 the same day); no AD moves. The carve-out from scribe's Constraint *Managed block and per-tool files (CAP-27)* is recorded in the same D42 memlog decision.
 - Dream: `docs/dreams/pyforge-scribe.md`, the 2026-11-29 entry (its Phase 3 clause on the card) and the 2026-11-30 entry.
-- Rulings: D6, D21, D31, D37 (the blocked 158.3 to 158.5 land later, each in its own PR) and D42 (the CAP-27 render of the review's fixes), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 14).
+- Rulings: D6, D21, D31, D37 (the blocked 158.3 to 158.5 land later, each in its own PR), D42 (the CAP-27 render of the review's fixes), D46 (CAP-27 stays `shipped`, each 2026-11-30 clause tagged `(unbuilt; Story 43.n)`) and D47 (the re-review's fixes, M2 here), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 14).
 - Epic: Epic 43, minted with this story.
 - Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`.
 - Landing: one branch and one PR for the ready Phase 3 Stories (ruling D30 as amended by D37). After 43.3; its `AGENTS.md` edit (step 5) lands after steward 157.3, 157.4, 158.1, 158.2 and 158.6 and before the 43.1 cut.
@@ -228,3 +260,4 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
 
 - 2026-11-30: minted in the Phase 3 planning commit from the station Dream's entries of 2026-11-29 and 2026-11-30 and the operator's rulings they name. Status `draft` until the Fable review passes it, then `ready-for-dev`. The ledger key starts at `backlog`; the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
 - 2026-11-30: the Fable review of the Phase 3 chain (`5018d3cb6f`), fixes applied with the operator's rulings D37 and D42 of that day. B11: step 9 and AC12 put the card and the generator in CI's scribe trigger list. B12: the evidence table says what is proven after compaction; only Claude Code's `compact` hook is documented, and its observation now gates `done` (step 7, AC11); a second deferred-work row names Cursor, Antigravity and Devin CLI as unverified; CAP-27's text follows in the D42 memlog decision. C14: a parity test pins `AGENTS.md`'s card line, so Story 43.1's cut keeps it. C15: the card is recorded as the one carve-out from the Constraint *Managed block and per-tool files*, each line mapped to its `AGENTS.md` section (`CARD_ANCHORS`), and the three rules `AGENTS.md` lacked gain their clauses there (step 5). C17: AC1 names its six tests and greps the failure text. D items: ACs run `--frozen`; the live suite starts PostgreSQL first. B1 and D37: the hand order and the landing line name the ready Stories only.
+- 2026-11-30: the re-review of the fix commit (`ee376d331d`), fixes applied under the operator's rulings D46 and D47 of that day. M2: three card clauses had no `AGENTS.md` rule, and a one-phrase-per-item table passed them: item 4's "read the report a tool prints", item 6's opt-out wording (which Story 43.1 moves off the root) and item 10's general no-secret rule. Each is cut from the card, because the root has no bytes to spare (43.1, M1). "No secrets" moves to item 12, where `AGENTS.md` states it as capture hygiene. Items 2 and 11 take `AGENTS.md`'s words. `CARD_ANCHORS` now holds one row per clause (21 rows for the card's 21 clauses, each phrase checked against `AGENTS.md`). The test is renamed `test_every_invariants_card_clause_maps_to_an_agents_md_anchor`, with a mutation case for an unanchored clause. Step 5's evidence clause reads "file:line evidence", so item 5 anchors verbatim. D46: CAP-27 stays `shipped`, and the clauses this Story builds read `(unbuilt; Story 43.2)` until it lands.

@@ -69,7 +69,7 @@ Ledger key: `43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and
 
 ### Living CAP citations
 
-- spec-pyforge-scribe CAP-27, amended 2026-11-30 and again under ruling D42 the same day (the success names each new clause and its mutation case, and one source file per curated skill); no AD moves.
+- spec-pyforge-scribe CAP-27, amended 2026-11-30 and again under ruling D42 the same day (the success names each new clause and its mutation case, and one source file per curated skill); no AD moves. Under ruling D46, CAP-27 stays `shipped` for its built part, and each clause this Story builds is tagged `(unbuilt; Story 43.4)` until it lands.
 
 ## Boundaries & Constraints
 
@@ -160,7 +160,7 @@ The guard tests are named: `test_harness_window_guard_names_each_broken_row`, `t
 
 - Capabilities: spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under ruling D42 the same day); no AD moves.
 - Dream: `docs/dreams/pyforge-scribe.md`, the 2026-11-29 entry (its Phase 3 clause on the parity meta-test) and the 2026-11-30 entry.
-- Rulings: D6, D8, D9, D21, D31, D37 (the blocked Stories land later, onto the cut file) and D39 (the depth-1 station links; one source file, reached by every harness), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 21).
+- Rulings: D6, D8, D9, D21, D31, D37 (the blocked Stories land later, onto the cut file), D39 (the depth-1 station links; one source file, reached by every harness) and D46 (CAP-27 stays `shipped`, each 2026-11-30 clause tagged `(unbuilt; Story 43.n)`), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 21).
 - Epic: Epic 43, minted with this story.
 - Ledger key: `43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks`.
 - Landing: one branch and one PR for the ready Phase 3 Stories (ruling D30 as amended by D37); the last `AGENTS.md`-reading Story of the hand order, after 43.1.
@@ -174,3 +174,4 @@ The guard tests are named: `test_harness_window_guard_names_each_broken_row`, `t
 
 - 2026-11-30: minted in the Phase 3 planning commit from the station Dream's entries of 2026-11-29 and 2026-11-30 and the operator's rulings they name. Status `draft` until the Fable review passes it, then `ready-for-dev`. The ledger key starts at `backlog`; the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
 - 2026-11-30: the Fable review of the Phase 3 chain (`5018d3cb6f`), fixes applied with the operator's rulings D37, D39 and D42 of that day. A3 and D39: `skill_discovery_breaks` checks Claude Code at depth 1 of `.claude/skills` (the eight station links of Story 43.3), and "one source in each harness" becomes "one source file, reached by every harness": every hit for a curated name resolves to one `SKILL.md`. B1 and D37: the window row holds the blocked Stories' later edits to the cut file. B11: step 5 and AC8 put the files the clauses read in CI's scribe trigger list. C17: AC1 and AC2 take their red from fixtures run against a stub, named by test id with the failure text grepped; `-k` filters gave way to named tests. D items: test comments cite the vendor URL and read date, not the gitignored research file; ACs run `--frozen`; the live suite starts PostgreSQL first.
+- 2026-11-30: the re-review of the fix commit (`ee376d331d`), under the operator's rulings D46 and D47 of that day. No 43.4 finding was open. D46: CAP-27 stays `shipped`, and the clauses this Story builds (the window, skill-discovery, hook-registration and shadow-file clauses) read `(unbuilt; Story 43.4)` until it lands. Story 43.1's step 2b (re-review M3) names where the blocked steward Stories edit § Session guardrails after the cut. This Story's window row holds those later edits to the cap.

@@ -58,8 +58,16 @@ clone of this repository. Only the operator flips the ledger key from `blocked`.
   `[workspace_trust]` table, and the trust write follows ruling D38 (exactly the path `dispatch_worktree_path()`
   returns for the run; `MRS-DISP-003` when it is not trusted after the write). If Devin's trust store does not fit the
   table's settings-file-and-list shape, that is a schema change and a CAP-306 text change: stop for the operator.
-- **Tests first, shown red.** New tests named with `devin` pin the corrected argv and render. The two stub tests
-  change only when the smoke passes.
+- **Tests first, shown red.** New tests named with `devin` pin the corrected argv and render.
+- **The two stub tests move on two triggers** (the re-review of `ee376d331d`, a low finding).
+  `test_packaged_devin_is_a_declared_untested_stub` (`tests/unit/test_harness_profile.py:231-235`) asserts both
+  `verified is False` and `authcheck_args == ()`. So an authcheck written from the live probe would red it before the
+  smoke.
+  - Its authcheck assertions (`:234-235`) change in the commit that writes the authcheck, and only if the probe shows an
+    auth-status subcommand. They then assert the probed `authcheck_args` and pattern, and the test is renamed
+    `test_packaged_devin_authcheck_matches_the_live_probe`.
+  - Its `verified` assertion (`:233`) and `test_packaged_devin_stays_an_unverified_stub` (`:605-609`) change only when
+    the smoke passes.
 - **Then one attended live smoke** in a fresh worktree, with a one-word, no-tool prompt. `verified = true`, with the
   date in `notes`, only on exit 0 with the word.
 
@@ -71,8 +79,9 @@ refuses until recorded).
 
 ### Living CAP citations
 
-- spec-pyforge-marshal CAP-306 (the profile its gate reads; Devin becomes dispatchable when 158.5 records it) and
-  CAP-165 (the profile list), realized with no text change. AD-19 and AD-27 as written. No new CAP and no new FR.
+- spec-pyforge-marshal CAP-306 (the profile its gate reads; Devin becomes dispatchable when 158.5 records it), with
+  FR-255, and CAP-165 (the profile list), realized with no text change. AD-19 and AD-27 as written. No new CAP and no
+  new FR.
 
 ## Boundaries & Constraints
 
@@ -157,8 +166,9 @@ marshal's suites and `lint-types` exit 0
 
 ## Binding
 
-- Capabilities: spec-pyforge-marshal CAP-306 and CAP-165 (realized, no text change); AD-19 and AD-27 as written; no
-  new CAP and no new FR.
+- Capabilities: spec-pyforge-marshal CAP-306 and CAP-165 (realized, no text change); FR-255 (realized: the record
+  CAP-306's gate reads lands on a profile whose launch has been seen to work); AD-19 and AD-27 as written; no new CAP
+  and no new FR.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
 - Rulings: D9, D21, D31, D37 and D38, recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
@@ -184,3 +194,8 @@ the one attended step.
   records onto `devin.toml`, a stub with a guessed argv, and leaves its argv and `verified` to marshal, which no marshal
   Story corrected). Status `blocked` (ruling D31: the Devin CLI is not on this machine); it lands later in its own PR
   with 158.5 (D37). Nothing is implemented.
+- 2026-11-30, after the re-review of the fix commit `ee376d331d` and the operator's rulings D46 and D47 of that day:
+  two low findings. The stub test that pins `authcheck_args == ()` would red when a probed authcheck lands, before the
+  smoke, so its authcheck half moves with the authcheck and only its `verified` half waits for the smoke. The Story
+  binds FR-255, the requirement CAP-306's gate realizes. CAP-306 and CAP-165 gain no clause from this Story, so D46
+  tags none here. Nothing is implemented.

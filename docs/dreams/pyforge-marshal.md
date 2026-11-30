@@ -14161,7 +14161,17 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   (a generated depth-1 projection of the eight station skills under `.claude/skills/`, from scribe Story 43.3's
   generator, so a tracked station link may point below a versioned skill directory); D40 (no tracked `.mcp.json` until
   the Copilot CLI's record exists, steward Story 158.4, so marshal's `.mcp.json` half of Story 136.4 waits with it as
-  Story 136.5). Three facts were found at `61a9c63eeb`. The loop-home root is resolved in fourteen files, four ways, and
+  Story 136.5). The re-review of the fix commit `ee376d331d` brought two more that touch marshal, both 2026-11-30:
+  D46 (an amended CAP that reads `shipped` keeps it for its built part, and each clause a 2026-11-30 amendment added
+  reads `(unbuilt; Story n.m)`, or `(unbuilt; Story n.m, blocked)`, until that Story lands; for marshal, CAP-6,
+  CAP-133, CAP-165 and CAP-306, with CAP-133's comparison corrected to HEAD's tracked content plus the entries `init`
+  recorded); D47 (the re-review's fixes applied: 43.3 need only land before the first live Antigravity dispatch, so
+  136.2 no longer waits for it; marshal's trust write holds the settings file's advisory lock across its read, write
+  and read-back, runs after the run's intent is journaled, and is re-read right before the launch, with agy's own
+  unlocked writes named as residual risk in AD-11; the per-home `adapters sync` after 43.3's merge is scribe's
+  deferred-work row `DW-scribe-43-3-1` and a team-memory record, which Story 136.4 cites). Three facts were found at
+  `61a9c63eeb`. The loop-home root is resolved in fourteen
+  files, four ways, and
   ten of them ignore `BMAD_LOOP_HOME_ROOT`, so marshal can provision homes where steward's gates, doctor's gather and
   the watchdogs never look. No marshal profile launches `agy` (the `gemini` profile is the Gemini CLI's), and Codex has
   none. Once scribe Story 43.3 tracks `.agents/skills/<name>` links and steward Story 158.4 (D40) tracks a root

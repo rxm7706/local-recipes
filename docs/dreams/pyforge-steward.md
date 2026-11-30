@@ -9047,7 +9047,17 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   counted in the receipt; D42 approves the render of CAP-165 and CAP-186 these fixes move. The review's other fixes
   ride the same Stories: a row is judged at its own fix commit, a failure is read from the node's JUnit XML and never
   from a missing name, the receipt is posted only from a green full journal record, the hook-skip denial reads git's
-  environment, and the loop-home guard covers both roots. **Constraints:** one script serves
+  environment, and the loop-home guard covers both roots. **Amended again the same day after the re-review of the fix
+  commit `ee376d331d`** (operator rulings D45 to D47, the gap analysis section 1): D45 narrows the `name-error` case, so a
+  hunk is set aside only when it does nothing but add top-level definitions and every test errors on one of their names;
+  every other such hunk, the mixed case included, is unpinned and blocks, and doctor's row tests run as subprocesses.
+  D46 keeps CAP-159, CAP-183 and CAP-186 `shipped` for what is built and marks each clause added on 2026-11-30 unbuilt
+  until its Story lands; CAP-165 reads `ready`, so it needs no mark. D47 applies the re-review's other fixes: a test
+  errors only on a name the reversal removes, a row is judged with its own tests, the lane's report outlives its scratch,
+  a hand-written journal is named instruction-only, a deletion of `main` keeps its own denial, the live Claude denial
+  runs as marshal dispatches it, Devin's own capture answers whether it reads `.mcp.json`, the blocked Stories write
+  where scribe's cut moves the session-guardrails text, and scribe alone rewrites the `/.agents/` ignore comment.
+  Doctor's citation check lands before the first steward closure, so it judges every one. **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
   `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after
   the live MCP denial of every harness that reads it, and none before (D40); each `session_denials` change, a `trigger` text included, is a

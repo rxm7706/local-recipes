@@ -59,17 +59,20 @@ through.
 
 This was the `.mcp.json` half of Story 136.4 as minted; ruling D40 moved it here, blocked with 158.4.
 
-**Blocked (rulings D31, D37 and D40).** The act that unblocks this Story is the one that unblocks steward Story 158.4:
-the operator's Copilot cloud agent session and the Copilot CLI's install and sign-in, named in 158.4's Intent. This
-Story lands in 158.4's PR, before 158.4's tracked `.mcp.json` or in its commit, once the operator unblocks Copilot. It
-does not land in the Phase 3 PR (D37). Only the operator flips the ledger key from `blocked`.
+**Blocked (rulings D31, D37 and D40).** This Story unblocks on every act that unblocks steward Story 158.4, which its
+Intent names: the operator's Copilot cloud agent session, that session's environment and the Copilot CLI's install
+and sign-in, and the recorded Devin answer 158.4 waits for (whether Devin reads the root `.mcp.json`; the re-review
+of `ee376d331d`, M17 and a low finding), since the tracked file reaches every harness that reads it. This Story lands
+in 158.4's PR, before 158.4's tracked `.mcp.json` or in its commit, once the operator unblocks 158.4. It does not land
+in the Phase 3 PR (D37). Only the operator flips the ledger key from `blocked`.
 
-**Before it starts, one render.** The refresh rule below compares the merged file with HEAD's tracked content plus
-the entries `init` recorded as merged (Fable review of `5018d3cb6f`, finding C11: comparing with the servers the
-policy declares now would refuse a home forever after a policy change). CAP-133's rendered intent says "equals the
-tracked content plus the declared servers". Moving that clause to the recorded entries is a CAP-133 text change, and
-CAP-133 is not among the renders ruling D42 approved. Its memlog decision and render wait for the operator's approval,
-in 158.4's PR, before this Story's code.
+**The comparison clause is rendered, tagged unbuilt.** The refresh rule below compares the merged file with HEAD's
+tracked content plus the entries `init` recorded as merged (Fable review of `5018d3cb6f`, finding C11: comparing with
+the servers the policy declares now would refuse a home forever after a policy change). CAP-133 read "equals the
+tracked content plus the declared servers" (the re-review of `ee376d331d`, M6). Rulings D46 and D47 (2026-11-30)
+approve the render that corrects it to "equals HEAD's tracked content plus the entries init recorded": CAP-133 keeps
+`shipped` for its built part, and each clause its 2026-11-30 amendment added reads
+`(unbuilt; Story 136.5, blocked)` until this Story lands (the memlog decision of that day).
 
 **Approach (AD-43 amended, CAP-133 amended).** `_render_mcp_json` takes the `VcsPort`, and its behaviour depends on
 the file:
@@ -116,14 +119,16 @@ lacks `marshal`, and no `marshal init` runs there. A session in it reaches marsh
 **Tests first, shown red.** No new finding code and no new exit code.
 
 Ledger key: `136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home`, `blocked`. Type / Effort /
-Deps: fix / M / steward Story 158.4 (blocked) carries the tracked `.mcp.json`; this Story lands in its PR, first or in
-the same commit. Flag: none (`type: fix`, `spec-feature-flag-governance` Q1: it keeps a loop home working once the file
+Deps: fix / M / none; it unblocks with steward Story 158.4 (blocked), which carries the tracked `.mcp.json`, depends
+on this Story, and lands after it, or in its commit, in one PR (the re-review's M17: the two Stories no longer depend
+on each other). Flag: none (`type: fix`, `spec-feature-flag-governance` Q1: it keeps a loop home working once the file
 is tracked; a flag would keep the breakage reachable).
 
 ### Living CAP citations
 
 - spec-pyforge-marshal CAP-133 (amended 2026-11-30: refresh restores and re-merges marshal's own merged `.mcp.json`
-  around the fast-forward; its comparison clause awaits the render named above), with FR-134 amended with it. CAP-1
+  around the fast-forward, comparing it with HEAD's tracked content plus the entries `init` recorded; each added clause
+  reads `(unbuilt; Story 136.5, blocked)` until this Story lands, ruling D46), with FR-134 amended with it. CAP-1
   (FR-5, preflight) is realized with no text change. AD-43 is amended. No new CAP and no new FR.
 
 ## Boundaries & Constraints
@@ -137,6 +142,8 @@ is tracked; a flag would keep the breakage reachable).
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
 - Before a push: `mkdir -p "$HOME/.cache/pyforge-preflight-tmp"` and `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`;
   never `PYFORGE_PREFLIGHT_SKIP=1` on the branch.
+- At landing, append one memlog `decision` to `spec-pyforge-marshal` that drops CAP-133's
+  `(unbuilt; Story 136.5, blocked)` tags, with its full new text, for the render (ruling D46).
 
 **Never:**
 - Never start this Story while its ledger key reads `blocked`, and never flip that key: the operator does.
@@ -145,7 +152,8 @@ is tracked; a flag would keep the breakage reachable).
 - Never commit, stage or push a loop home's merged `.mcp.json` or its merge record.
 - Never discard a hand edit: refresh refuses instead.
 - Never add a finding code, an exit code or a `.gitignore` line.
-- Never land the CAP-133 clause change without its own render approval.
+- Never compare the merged file with the servers the policy declares now; the comparison is with HEAD's tracked
+  content plus the entries `init` recorded, as CAP-133 reads.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
@@ -246,22 +254,27 @@ Guards that must stay green unchanged:
 
 ## Binding
 
-- Capabilities: spec-pyforge-marshal CAP-133 (amended 2026-11-30; FR-134 amended with it; the comparison clause
-  awaits its render); CAP-1 (FR-5, realized); AD-43 amended. No new CAP and no new FR. Moved here from Story 136.4 with
-  the `.mcp.json` half (ruling D40).
+- Capabilities: spec-pyforge-marshal CAP-133 (amended 2026-11-30; FR-134 amended with it; its added clauses, the
+  corrected comparison among them, read `(unbuilt; Story 136.5, blocked)`, rulings D46 and D47); CAP-1 (FR-5,
+  realized); AD-43 amended. No new CAP and no new FR. Moved here from Story 136.4 with the `.mcp.json` half (ruling
+  D40).
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
 - Rulings:
   - D10 (tracked MCP config), D31 (harnesses not on this machine are minted blocked), D37 (blocked Stories land later
     in their own PRs) and D40 (no tracked `.mcp.json` until Copilot's record; 136.4's `.mcp.json` half waits with it);
+  - D46 (an amended shipped CAP tags each added clause unbuilt until its Story lands) and D47 (the re-review's fixes
+    and their render);
   - the planner's call of 2026-11-30 that the tracked `.mcp.json` does not list `marshal`, and that bmad-loop
     isolation worktrees reach marshal through its CLI;
   - the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
     section 1 and section 6, Phase 3 item 16b.
 - Epic: Epic 136.
 - Ledger key: `136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home`, `blocked` (D40). It
-  unblocks with steward Story 158.4. Only the operator flips the key.
-- Cross-station: steward Story 158.4 carries the tracked root `.mcp.json` (D40) and lands after this Story, or in its
-  commit, in one PR. Steward's tracked-MCP-config meta-test needs to read the index copy (`git show :.mcp.json`; the
+  unblocks with steward Story 158.4, on every act 158.4 names (its Copilot acts and the recorded Devin answer). Only
+  the operator flips the key.
+- Cross-station: steward Story 158.4 carries the tracked root `.mcp.json` (D40), depends on this Story, and lands after
+  it, or in its commit, in one PR. This Story depends on nothing. Steward's tracked-MCP-config meta-test needs to read
+  the index copy (`git show :.mcp.json`; the
   Fable review's low finding on 158.1), or a loop home's merged, flagged copy reds it; that test is steward's. The
   `.gitignore` lines stay as they are.
 - Landing: steward Story 158.4's PR, after the operator unblocks Copilot (D37); one writer at a time.
@@ -282,3 +295,13 @@ Guards that must stay green unchanged:
   CAP-133 render before code; a test keeps a home whose policy changed; the malformed-file test, green today, is a
   guard, and the never-changes test now also asserts the merge; live homes migrate with one `init` each; the bmad-loop
   isolation worktree's missing `marshal` entry is recorded here and in AD-43. Nothing is implemented.
+- 2026-11-30, after the re-review of the fix commit `ee376d331d` and the operator's rulings D46 and D47 of that day:
+  - M6: the render waits no more. CAP-133's comparison clause reads "equals HEAD's tracked content plus the entries
+    init recorded", and each clause its 2026-11-30 amendment added reads `(unbuilt; Story 136.5, blocked)` until this
+    Story lands (a memlog decision of that day, for the lead's render). The Never rule on a separate render approval
+    becomes a rule on the comparison itself.
+  - M17: Deps read none; steward Story 158.4 depends on this Story and unblocks it, so the two no longer depend on each
+    other.
+  - Low: the unblock act names every act that unblocks 158.4, the recorded Devin answer included, not Copilot's alone.
+
+  Nothing is implemented.

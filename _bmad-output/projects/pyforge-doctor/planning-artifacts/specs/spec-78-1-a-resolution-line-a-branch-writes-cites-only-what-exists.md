@@ -130,7 +130,13 @@ their verdicts, because every line and commit in them predates the cutoff.
 operator ruling D35) judges this row's fix commit hunk by hunk. Under ruling D41 a judged hunk is a `.py` hunk outside
 tests and planning files whose revert changes the AST; every other hunk (this story's `pixi.toml` and docs edits) is
 listed as not judged. So the row's `fixed:` line names, in backticks, a test node for each judged hunk of the fix
-commit, and reverting any one of them alone fails at least one named node.
+commit, and reverting any one of them alone fails at least one named node. Under ruling D45 a hunk is `not-judged`
+(`name-error`) only when its AST change purely adds top-level defs and the node's error names one of them; any other
+hunk that no node fails by assertion is `unpinned` and blocks. `hunk_survival.py` imports `chain` at load
+(`hunk_survival.py:79`), so reverting the `chain.py` hunk that adds `resolution_line_citations` and
+`RESOLUTION_EVIDENCE_CUTOFF` turns every in-process node into an `ImportError`. The row's nodes therefore run the source
+as a subprocess (Boundaries), where the same revert fails the node's assertion and the hunk reads `pinned`. AC9 asserts
+the report's JSON, not only its exit code.
 
 Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`. Type / Effort / Deps: feature / L / none
 in this station (cross-station, same PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land).
@@ -140,7 +146,8 @@ Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a si
 
 - spec-pyforge-doctor CAP-29, amended 2026-11-30 (a cited fact must exist when its line is written); CAP-102, amended
   2026-11-30 (the source judges the citations of the lines its range writes, and a planning-only `fixed:` closure
-  must name its code commit); CAP-78 (the range), realized with no text change. No AD moves.
+  must name its code commit); CAP-78 (the range), realized with no text change. No AD moves. Under ruling D46 each
+  keeps `shipped`, and each clause this story builds reads `(unbuilt; Story 78.1)` until it lands.
 - The blocking step that runs `hunk-survival` in CI is steward Story 155.1's. Its command does not change in this story.
 
 ## Boundaries & Constraints
@@ -151,9 +158,14 @@ Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a si
   that on the unchanged source each case fails on its own (exit 1) instead of the module failing at collection
   (exit 2). Run it on the unchanged source; each case's red goes in the Spec Change Log. The row's nodes are new test
   functions of this module, never a new id in an existing parametrized list (a parametrize id `origin/main` lacks is
-  exit 2 to `prove-row`, steward Story 157.1). Prefer nodes that reach the fix through `hunk_survival.gather` or
-  `python -m pyforge.doctor.sources`, so a hunk reverted alone fails an assertion, not an import. The module names
-  both new check codes, which `tests/meta/test_package_half_is_the_oracle.py` requires of the package half.
+  exit 2 to `prove-row`, steward Story 157.1). Each node the row's `fixed:` line names runs the source as a
+  subprocess, `[sys.executable, "-m", "pyforge.doctor.sources", "hunk-survival", ..., "--json"]` on a fixture repo,
+  inheriting the test's environment, and asserts on its exit code and JSON (ruling D45). Never an in-process call
+  (`hunk_survival.gather`, or a lazily imported name): a reverted `chain.py` hunk would fail it on a missing name,
+  not an assertion. The node's assertion message names the child's exit code and findings, never the child's stderr
+  traceback, so `prove-row` reads a failure there as an assertion and not as a missing name. The in-process AC1 cases
+  are not row nodes. The module names both new check codes, which
+  `tests/meta/test_package_half_is_the_oracle.py` requires of the package half.
 - Put the audit's probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module. CI
   runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
   (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
@@ -166,13 +178,18 @@ Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a si
   `resolution:` line dated that day reading `fixed:` with a path:line of the fix and a backticked test node for each
   judged hunk of that commit (ruling D41). Keep the fix commit to hunks a named node pins: move an unpinned refactor
   to an earlier commit, or pin it. The new check judges that line in this same PR (AC5).
+- Commit order (re-review M18): this story's fix commit is the first commit of the Phase 3 PR that writes a
+  `resolution:` line on any of the eight pilot gate rows (`DW-doctor-cursor-pilot-2026-11-30-1` to `-4` and
+  `DW-steward-cursor-pilot-2026-11-30-1` to `-4`). The cutoff is that commit's date, so a steward closure (Stories
+  157.1 to 157.4) committed on an earlier day would be grandfathered, never judged. Every other pilot closure commits
+  after it, and AC5b proves on the PR's final HEAD that all eight are judged.
 - Re-read `docs/how-to/run-a-deferral-burn-down.md` against the change. Step 4 (`:108-116`) says that `hunk-survival`
   also checks that each line the branch writes cites a path, line, test and commit that exist, and that a `fixed:` line
   written in a commit that changes no code names the commit that did. Its `sources:` already list `chain.py` and
   `hunk_survival.py`, so `verified:` moves to the day of the change.
 - Update the `hunk-survival-check` task description (`pixi.toml:1638-1640`) to name the two new FAILs. Then regenerate
-  `docs/how-to/pixi-tasks.md` (`pixi run -e pyforge-guild docs-pixi-tasks`), which also re-stamps `docs/map.yaml`.
-  Then run `pixi run -e pyforge-steward pyforge steward estate reconcile`. `environment.yaml` changes only if it reports
+  `docs/how-to/pixi-tasks.md` (`pixi run --frozen -e pyforge-guild docs-pixi-tasks`), which also re-stamps `docs/map.yaml`.
+  Then run `pixi run --frozen -e pyforge-steward pyforge steward estate reconcile`. `environment.yaml` changes only if it reports
   drift.
 - Run both doctor suites before each commit, and read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
@@ -201,8 +218,9 @@ line written by a planning-only commit that names no commit that changed code, f
 the SHA, and as `hunk-survival-unbacked-fix` for the `fixed:` line committed alone; a URL and an all-digit run id are not
 judged
 **And** older lines are grandfathered and counted, Story 77.2's calibrated replays keep their verdicts,
-`hunk-survival-check` and `deferred-work-check` exit 0 on this branch with this story's own closure judged, the row is
-proved hunk by hunk, and the doctor package and live-tree suites exit 0
+`hunk-survival-check` and `deferred-work-check` exit 0 on this branch with this story's own closure judged (and all
+eight pilot rows judged on the PR's final head), the row is proved hunk by hunk with no `unpinned` or `name-error`
+hunk on its source files, and the doctor package and live-tree suites exit 0
 
 - **AC1: the fixture cases fail before and pass after.** Expected: exit 0 (and, on the unchanged source, exit 1 with
   each case failing on its own, recorded). The cases: a nonexistent path; a real path past its last line; a missing
@@ -213,7 +231,7 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
   `grandfathered`, not failed); a backdated line in a commit dated on the cutoff (judged).
 
   ```bash
-  pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py -q
+  pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py -q
   ```
 
 - **AC2: the audit's probes fail, in the file CI runs with the full history.** Expected: exit 0 for each. A new test,
@@ -226,15 +244,17 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
   `RESOLUTION_EVIDENCE_CUTOFF`, so the commit date is what judges them. The second command is the CI lane's own task.
 
   ```bash
-  pixi run -e pyforge-guild python -m pytest "tests/scripts/test_detectors_blocking_steps.py::test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes" -q
-  pixi run -e pyforge-guild scripts-lib-test
+  pixi run --frozen -e pyforge-guild python -m pytest "tests/scripts/test_detectors_blocking_steps.py::test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes" -q
+  pixi run --frozen -e pyforge-guild scripts-lib-test
   ```
 
-- **AC3: the calibrated replay keeps its verdict.** Expected: exit 0. The source exits 2 with a JSON array that names
-  the four rows of Story 77.2's AC2 and holds no `hunk-survival-citation` or `hunk-survival-unbacked-fix` FAIL.
+- **AC3: the calibrated replay keeps its verdict, by id.** Expected: exit 0. The source exits 2; its `hunk-survival`
+  FAILs are exactly the 15 rows Story 77.2's rule reads there (the set Story 78.2's AC3 also asserts), its
+  `hunk-survival-scope` FAILs include `DW-marshal-87-14`, and it holds no `hunk-survival-citation` or
+  `hunk-survival-unbacked-fix` FAIL.
 
   ```bash
-  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ids=('DW-atlas-egm-2026-11-1','DW-FU-53-3','DW-2-9-1','DW-marshal-87-14'); ok=p.returncode==2 and isinstance(f,list) and all(i in p.stdout for i in ids) and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') and x['status']=='fail' for x in f); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null') or []; ids={x['evidence'].get('id') for x in f if x['check']=='hunk-survival' and x['status']=='fail'}; want={'DW-2-2-10','DW-2-2-6','DW-2-2-7','DW-2-3-3','DW-2-9-1','DW-3-7-3','DW-3-8-1','DW-5-5-4','DW-5-9-1','DW-FU-4-10','DW-FU-53-3','DW-atlas-egm-2026-11-1','DW-mason-25-4-2','DW-mason-25-4-4','DW-mason-egm-2026-11-2'}; scope={x['evidence'].get('id') for x in f if x['check']=='hunk-survival-scope' and x['status']=='fail'}; ok=p.returncode==2 and ids==want and 'DW-marshal-87-14' in scope and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') and x['status']=='fail' for x in f); sys.exit(0 if ok else 1)"
   ```
 
 - **AC4: the replay that holds the planning-only closures grandfathers them.** Expected: exit 0. Over
@@ -243,7 +263,7 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
   citation pass's OK finding counts `grandfathered` above 0.
 
   ```bash
-  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','3bc0160e1d','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==2 and isinstance(f,list) and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') and x['status']=='fail' for x in f) and any(x['check']=='hunk-survival-citation' and x['status']=='ok' and x['evidence'].get('grandfathered',0)>0 for x in f); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','3bc0160e1d','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==2 and isinstance(f,list) and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') and x['status']=='fail' for x in f) and any(x['check']=='hunk-survival-citation' and x['status']=='ok' and x['evidence'].get('grandfathered',0)>0 for x in f); sys.exit(0 if ok else 1)"
   ```
 
 - **AC5: this branch is green, and its own closure is judged, not grandfathered.** Expected: exit 0 for each. The
@@ -251,14 +271,23 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
   `judged_rows`.
 
   ```bash
-  pixi run -e pyforge-guild hunk-survival-check
-  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==0 and isinstance(f,list) and any(x['check']=='hunk-survival-citation' and x['status']=='ok' and 'DW-doctor-cursor-pilot-2026-11-30-1' in x['evidence'].get('judged_rows',[]) for x in f); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e pyforge-guild hunk-survival-check
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==0 and isinstance(f,list) and any(x['check']=='hunk-survival-citation' and x['status']=='ok' and 'DW-doctor-cursor-pilot-2026-11-30-1' in x['evidence'].get('judged_rows',[]) for x in f); sys.exit(0 if ok else 1)"
+  ```
+
+- **AC5b: the closing citation proof, on the PR's final HEAD (re-review M18).** Run again after the last Story of the
+  Phase 3 PR lands, before the push; the PR bar repeats it beside steward Story 157.2's AC2b. Expected: exit 0. The
+  source exits 0, and its citation pass's OK finding lists all eight pilot gate rows in `judged_rows`, none of them
+  grandfathered (the commit order in the Boundaries).
+
+  ```bash
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null') or []; want={f'DW-{s}-cursor-pilot-2026-11-30-{n}' for s in ('doctor','steward') for n in (1,2,3,4)}; judged=set().union(*[set(x['evidence'].get('judged_rows',[])) for x in f if x['check']=='hunk-survival-citation' and x['status']=='ok']); ok=p.returncode==0 and want<=judged; sys.exit(0 if ok else 1)"
   ```
 
 - **AC6: the citation shape rule still holds.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild deferred-work-check
+  pixi run --frozen -e pyforge-guild deferred-work-check
   ```
 
 - **AC7: the codes and the constant are in the contract.** Expected: exit 0.
@@ -271,39 +300,40 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
 
   ```bash
   python3 -c "import sys; t=open('docs/how-to/run-a-deferral-burn-down.md').read(); sys.exit(0 if all(n in t for n in ('hunk-survival-citation','hunk-survival-unbacked-fix')) else 1)"
-  pixi run -e pyforge-guild docs-currency-check
+  pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC9: the row is proved, hunk by hunk.** Expected: exit 0: the whole-commit proof holds and no judged hunk of the
-  fix commit reads `unpinned` (rulings D35 and D41; the full preflight's `prove-rows --per-hunk` lane judges it the
-  same way).
+- **AC9: the row is proved, hunk by hunk, by its JSON.** Expected: exit 0 (rulings D35, D41 and D45; the full
+  preflight's `prove-rows --per-hunk` lane judges it the same way). The command runs `prove-row --per-hunk --json` and
+  asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at least one hunk `pinned`, no hunk
+  `unpinned`, and no hunk of `sources/chain.py` or `sources/hunk_survival.py` `not-judged` with `why` `name-error`.
 
   ```bash
-  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-1 --station doctor --per-hunk
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-1','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; src=('sources/chain.py','sources/hunk_survival.py'); ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'unpinned' not in v and not any(x['file'].endswith(src) and x.get('why')=='name-error' for x in h); sys.exit(0 if ok else 1)"
   ```
 
 - **AC10: doctor's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-doctor pyforge-doctor-test
+  pixi run --frozen -e pyforge-doctor pyforge-doctor-test
   ```
 
 - **AC11: doctor's coverage floor holds.** Expected: exit 0, after AC10 (which writes the coverage file it judges).
 
   ```bash
-  pixi run -e pyforge-doctor pyforge-doctor-coverage-gate
+  pixi run --frozen -e pyforge-doctor pyforge-doctor-coverage-gate
   ```
 
 - **AC12: doctor's live-tree suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-doctor pyforge-doctor-live-test
+  pixi run --frozen -e pyforge-doctor pyforge-doctor-live-test
   ```
 
 - **AC13: lint and types pass.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild lint-types
+  pixi run --frozen -e pyforge-guild lint-types
   ```
 
 ## Binding
@@ -315,15 +345,20 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
 - Dream: `docs/dreams/pyforge-doctor.md`, the 2026-11-30 entry on the Cursor pilot's audit.
 - Rulings: D30 ("One PR for all"), as amended by D37 ("Land without them"), and D31 of 2026-11-30; D35 ("Block": the
   per-hunk lane of the full preflight) and D41 (per-hunk judges `.py` hunks with an AST change only, and lists the
-  rest) of 2026-11-30; D1 of 2026-11-29 (the blocking step, unchanged here). All are recorded in section 1 of the
-  Tier-3 gap analysis
+  rest) of 2026-11-30; D45 (a hunk is `name-error` only when it purely adds top-level defs and the error names one;
+  doctor's row nodes run as subprocesses; each `--per-hunk` AC asserts the JSON), D46 (CAP-29 and CAP-102 keep
+  `shipped`, each 2026-11-30 clause tagged `(unbuilt; Story 78.n)` until its Story lands) and D47 (the re-review's
+  other fixes) of 2026-11-30; D1 of 2026-11-29 (the blocking step, unchanged here). All are recorded in section 1 of
+  the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Epic: Epic 78, minted with this story.
 - Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`.
 - Deferred: `DW-doctor-78-1`, the unbacked-fix rule accepts any code commit (this spec's `deferred:`).
 - Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs). Hand order 78.1, then 78.2, then 78.3,
-  since all three edit `hunk_survival.py` or the how-to. AC9 waits for steward's `--per-hunk` on the branch.
+  since all three edit `hunk_survival.py` or the how-to. This story's fix commit is also the PR's first pilot-row
+  closure, before steward Stories 157.1 to 157.4 close theirs (re-review M18). AC9 waits for steward's `--per-hunk` on
+  the branch; AC5b runs on the PR's final HEAD.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). `tests/scripts/test_detectors_blocking_steps.py` is in no Spec's
   surface today (the baseline lists it under none), so it needs no stamp.
@@ -348,3 +383,10 @@ proved hunk by hunk, and the doctor package and live-tree suites exit 0
   all-digit, host-prefixed and dotted tokens, and imports the new names lazily. The row names a node per judged hunk
   and is proved `--per-hunk` (AC9). AC11 runs the coverage floor. The `7782858300` count is re-measured as 45. The
   unbacked-fix rule's any-commit acceptance is deferred, since closing it would amend CAP-102.
+- 2026-11-30: the re-review of `ee376d331d` (R2, M18 and the 78.x Lows) and rulings D45 to D47. The row's nodes run
+  the source as a subprocess, since `hunk_survival.py:79` imports `chain` at load and an in-process node would fail a
+  reverted `chain.py` hunk on a missing name (D45). AC9 asserts the `--per-hunk --json` report: `pinned` present,
+  `unpinned` absent, no `name-error` on `chain.py` or `hunk_survival.py`. This story's fix commit is the PR's first
+  pilot-row closure, and AC5b asserts all eight pilot rows in `judged_rows` on the final HEAD (M18). AC3 asserts the
+  replay's FAIL ids as a set, not as substrings. Every `pixi run` carries `--frozen`. CAP-29's and CAP-102's
+  2026-11-30 clauses read `(unbuilt; Story 78.n)` in the next render (D46). Still `draft`.

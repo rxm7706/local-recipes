@@ -72,7 +72,7 @@ CLI, `agy`. Facts read on 2026-11-30:
   writes agy trust only for worktrees under loop homes it creates, journaled, as `seed-claude-consent` does for Claude
   (`scripts/seed_claude_consent.py`, the operator decision of 2026-07-31: exact paths only; never `~`, never the main
   checkout, never a prefix; the previous file kept). The Fable review of `5018d3cb6f` (finding A2) showed that rule can
-  never fire: every loop home is a linked worktree of the primary checkout, `cli/dispatch.py:3180` takes the root from
+  never fire: every loop home is a linked worktree of the primary checkout, `cli/dispatch.py:3181` takes the root from
   `vcs.repo_common_root(Path.cwd())`, and `dispatch_worktree_path()` (`core/dispatch.py:600-607`) puts the worktree at
   `<primary>/.worktrees/dispatch-<slug>-<key>`, so no dispatch worktree is under a loop home. D38 (operator,
   2026-11-30): marshal trusts exactly the path `dispatch_worktree_path()` returns for this run, never `~`, the primary
@@ -82,7 +82,14 @@ CLI, `agy`. Facts read on 2026-11-30:
 - **The skill.** The dispatch prompt names `bmad-build-auto` (`adapters/harness_bmadbuild.py:434-442`), and agy reads
   skills from `.agents/skills` (bmad-loop's `antigravity` profile, `skill_tree`). A dispatch worktree is a fresh
   checkout, so it holds only the tracked links. Ruling D33 adds `bmad-build-auto` to the curated set scribe Story 43.3
-  tracks there, so this Story relies on 43.3 for the skill.
+  tracks there, so a live Antigravity dispatch relies on 43.3 for the skill. This Story's code and tests do not, and
+  steward Story 158.2's live probe is not a dispatch, so 43.3 need only land before the first live Antigravity
+  dispatch (the re-review of `ee376d331d`, finding R1).
+- **Two writers share agy's settings file** (the re-review of `ee376d331d`, finding R4). Parallel dispatches
+  (`max_parallel`, CAP-166's drains) and agy itself rewrite `~/.gemini/antigravity-cli/settings.json` by
+  read-modify-rename. If dispatch A writes and reads back its entry, and dispatch B, which read the file before A's
+  write, then renames over it, A's entry is gone. A's read-back passed before B's rename, so A launches, and `agy -p`
+  blocks on the trust dialog until `--print-timeout` (24 h).
 
 **Approach:** A new packaged profile, `data/harness_profiles/antigravity.toml`. The `gemini` profile is not repointed,
 for three reasons:
@@ -123,27 +130,53 @@ list_key = "trustedWorkspaces"
     live denial (`adapters/harness_bmadbuild.py:125-134`, `:358-365`).
 - **The profile loads with no loader change.** The loader reads every `*.toml` in the directory
   (`core/harness_profile.py:788-800`), and the wheel force-includes it (`pyforge-marshal/pyproject.toml:68-69`).
-- **Workspace trust (D34, D38).** The profile declares where its harness keeps workspace trust, in a
-  `[workspace_trust]` table: the settings file and its list key (`~/.gemini/antigravity-cli/settings.json` and
-  `trustedWorkspaces` for agy 1.1.19). `core/harness_profile.py` parses it, so no code branches on a harness name
-  (AD-19). A repo overlay may clear the table, never set or change it (AD-27). When dispatch provisions this run's
-  worktree (`_ensure_dispatch_worktree`, `cli/dispatch.py:1774-1801`) for a profile that declares the table, a new
-  adapter, `adapters/workspace_trust.py`, adds exactly the resolved path
-  `dispatch_worktree_path(repo_root, slug, story_key)` returns for this run to the list:
-  - once, and never when it is already there;
-  - atomically, keeping the previous file beside it, as `seed_claude_consent.py` does;
-  - never changing or removing an entry already there;
-  - leaving a missing or malformed settings file untouched, and saying so in the journal.
+- **Workspace trust (D34, D38; the re-review of `ee376d331d`, findings R4 and M5).** The profile declares where its
+  harness keeps workspace trust, in a `[workspace_trust]` table: the settings file and its list key
+  (`~/.gemini/antigravity-cli/settings.json` and `trustedWorkspaces` for agy 1.1.19). `core/harness_profile.py` parses
+  it, so no code branches on a harness name (AD-19). A repo overlay may clear the table, never set or change it
+  (AD-27). For a profile that declares the table, a new adapter, `adapters/workspace_trust.py`, runs the trust step:
+  - **Where it runs.** In `cli/dispatch.py`, after the run's intent entry is journaled (`_append_entry(fs, run_dir,
+    intent_entry, fsync=True)`, `:3892`) and before `build_harness.dispatch` (`:3909`). It cannot run inside
+    `_ensure_dispatch_worktree` (`:1774-1801`, called at `:3492`): the run directory and its journal exist only from
+    `:3807-3811`.
+  - **What it trusts.** Exactly the resolved path `dispatch_worktree_path(repo_root, slug, story_key)` returns for
+    this run. When `provisioned.worktree` (`:3528`) resolves to another path (`_ensure_dispatch_worktree` returns an
+    existing worktree for the branch, `:1795-1797`), the step refuses before any write.
+  - **What it refuses with no write.** `~`; the primary checkout; the loop-home root that
+    `pyforge.core.loop_home.loop_home_root()` returns (Story 136.1; the step holds neither the directory name nor the
+    variable name); and a prefix, meaning any path-component ancestor of the run's worktree (an element of
+    `Path.parents`), never a string prefix. So `…/dispatch-pyforge-marshal-136-2` neither is a prefix of
+    `…/dispatch-pyforge-marshal-136-20` nor matches it. Every membership test compares resolved paths for equality.
+  - **The write, under a lock.** The step takes `FsPort.acquire_advisory_lock(settings_file, timeout_s=…)`
+    (`ports/fs.py:304`; its sidecar, `settings.json.lock`, sits beside the file and is removed on release) and holds it
+    across the read, the write and the read-back, releasing it in `finally`. Under the lock it adds the path once, and
+    never when it is already there. It writes atomically, keeping the previous file beside it, as
+    `seed_claude_consent.py` does. It never changes or removes an entry already there. It leaves a missing or
+    malformed settings file untouched. Then it reads the list back. Marshal's writers can then no longer lose each
+    other's entry through read-modify-rename.
+  - **The journal.** A new journal kind in `core/dispatch.py` records, in the run's journal, the worktree path, the
+    settings file, and whether the path was added or already present, or why the step refused.
+  - **The re-check.** As the last step before `build_harness.dispatch`, with no write in between, the step reads the
+    list once more, without the lock.
+  - **It fails closed.** The dispatch refuses with `MRS-DISP-003`, the reason named, and launches nothing, when:
+    - the provisioned worktree is at another path;
+    - the lock is not acquired within its timeout;
+    - the settings file is missing or malformed;
+    - the path is not in the list after the write;
+    - or the re-check no longer finds it.
 
-  The write is journaled in that dispatch run's journal (the worktree path, the settings file, and whether it was
-  added or already present), under a new journal kind in `core/dispatch.py`. `~`, the primary checkout, a loop-home
-  root and a prefix of other paths are refused with no write. Then the adapter reads the list back. When the path the
-  session will run in is not in it (the settings file missing or malformed, or `_ensure_dispatch_worktree` returning
-  an existing worktree at another path), the dispatch refuses with `MRS-DISP-003`, the reason named, before any
-  launch: an untrusted folder would load no hook, so the trust step fails closed as CAP-306's gate does. This is
-  AD-11's write target (e), as amended 2026-11-30 and restated for D38. Today's walk refuses this profile with
-  `MRS-DISP-068` before the worktree is provisioned (`cli/dispatch.py:3332` precedes `:3492`), so the first live trust
-  write follows steward Story 158.2's record.
+    It journals a launch outcome `{"ok": false, "error": <reason>}` after the intent, as the `BuildHarnessError` path
+    does (`:3925-3946`), so the run reads closed. An untrusted folder would load no hook, so the trust step fails
+    closed as CAP-306's gate does.
+  - **Residual risk.** The lock serializes only writers that take it. agy rewrites its own settings file without it,
+    and the Story 4.9 primitive's sidecar unlink can let two waiting writers hold it at once when three contend. The
+    re-check turns a loss before it into a refusal. A loss after it remains: a running agy session can rename a copy
+    without the entry between the re-check and the new session's own read, and that session then blocks on the
+    trust dialog until `--print-timeout` or the supervisor's ceiling. AD-11's target (e) names this risk.
+
+  This is AD-11's write target (e), as amended 2026-11-30, restated for D38 and given its lock for R4. Today's walk
+  refuses this profile with `MRS-DISP-068` before the worktree is provisioned (`cli/dispatch.py:3332` precedes
+  `:3492`), so the first live trust write follows steward Story 158.2's record.
 - **Tests first, shown red.** The packaged-set tests (`tests/unit/test_harness_profile.py:115-117`, `:312-315`) name
   six profiles, and the trust tests name `workspace_trust`.
 - **Then one attended live smoke** of the launch shape, in a fresh worktree agy has never trusted, recorded only as
@@ -152,17 +185,22 @@ list_key = "trustedWorkspaces"
   158.2's denial is observed in a worktree the operator trusts by hand.
 
 Ledger key: `136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified`. Type / Effort / Deps:
-feature / M / scribe Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`, the skill the
-dispatch prompt names); steward Story 158.2 then writes the record into this profile from a live denial; same PR,
-hand order. Flag: `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded).
+feature / M / Story 136.1 (the trust step refuses the loop-home root through `loop_home_root()`); scribe Story 43.3
+before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set carries
+`bmad-build-auto`, the skill the dispatch prompt names; the re-review of `ee376d331d`, finding R1); steward Story 158.2
+then writes the record into this profile from a live denial; same PR, hand order 136.1, 136.2, then 158.2. Flag:
+`flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded).
 
 ### Living CAP citations
 
 - spec-pyforge-marshal CAP-306, amended 2026-11-30: Antigravity gets its own profile, marshal writes its workspace
-  trust only for exactly the path `dispatch_worktree_path()` returns for the run and refuses with `MRS-DISP-003` when
-  that path is not trusted after the write (D34 restated by D38), and the success test names the recorded profiles by
-  rule. CAP-165 and CAP-246 are realized with no text change. AD-11 gains write target (e), amended 2026-11-30 for D34
-  and restated for D38.
+  trust only for exactly the path `dispatch_worktree_path()` returns for the run, under an advisory lock held across
+  the read, the write and the read-back, and refuses with `MRS-DISP-003` when that path is not trusted after the
+  write or at a re-read right before the launch (D34 restated by D38; R4), and the success test names the recorded
+  profiles by rule. CAP-306 keeps `shipped` for Story 135.1's part, and each clause this Story builds reads
+  `(unbuilt; Story 136.2)` until it lands (ruling D46). CAP-165's profile list reads `antigravity` the same way.
+  CAP-246 is realized with no text change. AD-11 gains write target (e), amended 2026-11-30 for D34, restated for D38
+  and given its lock and residual risk for R4.
 
 ## Boundaries & Constraints
 
@@ -180,8 +218,14 @@ hand order. Flag: `flag-exempt: detector-or-gate` (the gate's input, refused by 
   `verified = false`, write the observation in `notes` and the Spec Change Log, and stop for the operator.
 - Write agy's trust only as D38 says: exactly the resolved path `dispatch_worktree_path()` returns for this run,
   once, atomically, with the previous file kept, and journaled in that run's journal. Show by test that `~`, the
-  primary checkout, a loop-home root and a prefix are refused with no write, and that a run whose worktree is not in
-  the list after the write refuses with `MRS-DISP-003`, the reason named.
+  primary checkout, the loop-home root and a path-component ancestor are refused with no write, and that a run whose
+  worktree is not in the list after the write refuses with `MRS-DISP-003`, the reason named.
+- Run the trust step after the intent entry is journaled and before `build_harness.dispatch`, hold
+  `FsPort.acquire_advisory_lock` on the settings file across its read, write and read-back, and re-read the list as
+  the last step before the launch (R4, M5).
+- Read the loop-home root only through `pyforge.core.loop_home.loop_home_root()` (Story 136.1's guard reds a literal).
+- At landing, append one memlog `decision` to `spec-pyforge-marshal` that drops the `(unbuilt; Story 136.2)` tags from
+  CAP-306 and CAP-165, with each CAP's full new text, for the lead's render (ruling D46).
 - Re-point the marshal skill's citations of `cli/dispatch.py`, `core/dispatch.py` and `core/harness_profile.py` that
   the inserted lines move (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`; its
   `test_ast_anchors_land_on_a_def_or_class` reds a stale anchor).
@@ -196,7 +240,8 @@ hand order. Flag: `flag-exempt: detector-or-gate` (the gate's input, refused by 
   a loop-home root, the primary checkout or a prefix. Never change or remove an entry already in
   `trustedWorkspaces`, and never write any other user setting of the harness.
 - Never launch a session for a profile that declares `[workspace_trust]` when the run's worktree is not in the list
-  after the write.
+  after the write, or no longer in it at the re-check right before the launch.
+- Never write agy's settings file without the advisory lock, and never compare paths as strings.
 - Never let a repo overlay set or change `[workspace_trust]` (AD-27).
 - Never guess a model map or an authcheck pattern.
 - Never run a governed action in the smoke.
@@ -210,12 +255,15 @@ refuses an unattended dispatch to any profile without a live-verified hook recor
 **When** a packaged `antigravity` profile launches `agy` with `--dangerously-skip-permissions`,
 `--print-timeout 24h` and `-p {prompt}`, with no model flags, no wrapper, no fix templates and no hook record, and
 declares agy's workspace-trust file and key, which marshal writes only for exactly the path
-`dispatch_worktree_path()` returns for the run (D34 restated by D38)
+`dispatch_worktree_path()` returns for the run (D34 restated by D38), after the run's intent is journaled and before
+the launch, under the settings file's advisory lock, with a re-read right before the launch (R4, M5)
 **Then** `--harness antigravity` refuses with `MRS-DISP-003` and its skip reads `MRS-DISP-068`. A preference
 `[antigravity, cursor]` resolves `cursor`. With a fixture record, the walk reaches `agy`'s binary check. The rendered
 launch ends with `-p` and the prompt, and every flag comes before them. The run's dispatch worktree gets its exact
-path trusted once, journaled; `~`, the primary checkout, a loop-home root and a prefix are refused with no write; and
-a run whose worktree is not in the list after the write refuses with `MRS-DISP-003`, on a real git fixture too
+path trusted once, journaled; `~`, the primary checkout, the loop-home root and a path-component ancestor are refused
+with no write, and `…-136-2` is not taken for a prefix of `…-136-20`; two writers keep both entries; and a run whose
+worktree is elsewhere, not in the list after the write, or gone at the re-check refuses with `MRS-DISP-003` and
+launches nothing, on a real git fixture too
 **And** `gemini.toml` and the bmad-loop adapter map are unchanged, the packaged set is six, the attended live smoke is
 recorded as observed, and marshal's suites pass
 
@@ -243,7 +291,7 @@ recorded as observed, and marshal's suites pass
   pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py -q
   ```
 
-- **AC3 — Marshal writes agy's trust only as D38 says, and fails closed.** New tests in
+- **AC3 — Marshal writes agy's trust only as D38 says, under a lock, and fails closed.** New tests in
   `tests/unit/test_workspace_trust.py`, on a fixture settings file:
   - `test_workspace_trust_adds_exactly_the_dispatch_worktree_path_once`: the resolved path
     `dispatch_worktree_path()` returns is added to `trustedWorkspaces` once, and a second dispatch to it writes
@@ -252,28 +300,50 @@ recorded as observed, and marshal's suites pass
     existing entry is unchanged;
   - `test_workspace_trust_is_journaled_in_the_run_journal`: the journal names the worktree path, the settings file and
     whether the path was added or already present;
-  - `test_workspace_trust_refuses_home_primary_checkout_loop_home_root_and_prefix`: each is refused with no write;
+  - `test_workspace_trust_refuses_home_primary_checkout_loop_home_root_and_prefix`: `~`, the primary checkout, the
+    root `loop_home_root()` returns (with `BMAD_LOOP_HOME_ROOT` set to a temporary directory, and unset) and a
+    path-component ancestor of the run's worktree are each refused with no write;
+  - `test_workspace_trust_prefix_is_a_path_component_ancestor_not_a_string_prefix`: with `…-136-20` already listed,
+    the run at `…-136-2` is not found by the read-back and is added beside it, and neither path is refused as a prefix
+    of the other;
   - `test_workspace_trust_missing_or_malformed_settings_refuses_dispatch`: the file is left untouched, the journal
     says so, and the dispatch refuses with `MRS-DISP-003`, the reason named;
   - `test_workspace_trust_run_worktree_elsewhere_refuses_dispatch`: when `_ensure_dispatch_worktree` returns an
-    existing worktree at another path, it is not in the list after the write, and the dispatch refuses with
-    `MRS-DISP-003`, the reason named, before any launch;
+    existing worktree at another path, the step refuses with `MRS-DISP-003`, the reason named, before any write;
+  - `test_workspace_trust_two_writers_keep_both_entries`: two processes, each with the real `FsPort`, add different
+    dispatch worktree paths to one settings file at once, both read before either writes (a barrier), and the file
+    then holds both entries and every earlier one; red without the lock, since the second rename drops the first
+    entry;
+  - `test_workspace_trust_lock_not_acquired_refuses_dispatch`: a lock another holder keeps past the timeout refuses
+    with `MRS-DISP-003`, the reason named, and nothing is written;
   - `test_workspace_trust_profile_without_table_writes_nothing`;
   - `test_workspace_trust_overlay_may_clear_never_set_or_change`.
 
-  And one test that drives `_ensure_dispatch_worktree` on a real git fixture (a repository with an `origin/main`, as
-  `tests/unit/test_dispatch.py` already builds), then the trust step against a fixture settings file under a
-  temporary `HOME`: `tests/unit/test_dispatch.py::test_workspace_trust_on_real_git_trusts_the_provisioned_worktree_and_no_other`.
-  The list then holds `dispatch_worktree_path(repo_root, slug, key).resolve()`, the worktree exists at that path, and
-  no other entry is added. AD-11's write-boundary meta-test admits target (e) and nothing wider.
+  And three tests in `tests/unit/test_dispatch.py`:
+  - `test_workspace_trust_on_real_git_trusts_the_provisioned_worktree_and_no_other`: it drives
+    `_ensure_dispatch_worktree` on a real git fixture (a repository with an `origin/main`, as the file already builds),
+    then the trust step against a fixture settings file under a temporary `HOME`. The list then holds
+    `dispatch_worktree_path(repo_root, slug, key).resolve()`, the worktree exists at that path, and no other entry is
+    added.
+  - `test_workspace_trust_runs_after_the_intent_journal_and_a_refusal_launches_nothing`: with the launch spy
+    `FakeBuildHarness` (`:182`), a refusal leaves `harness.calls` empty and the run's journal holding the intent, the
+    trust entry and a launch outcome `{"ok": false}` naming the reason, in that order. On success the trust entry sits
+    after the intent and before the launch outcome.
+  - `test_workspace_trust_recheck_right_before_launch_refuses_a_dropped_entry`: after the trust step writes and reads
+    back the entry, a writer that takes no lock (agy's own read-modify-rename) replaces the file with a copy without
+    it. The re-check refuses with `MRS-DISP-003`, the reason named, and `harness.calls` stays empty.
 
-  Expected: exit 0 for each command, 9 passed for the first. Red first (exit 1, recorded with the failing assertion's
+  AD-11's write-boundary meta-test admits target (e), the settings file's sidecar lock file and nothing wider.
+
+  Expected: exit 0 for each command, 14 passed for the first. Red first (exit 1, recorded with the failing assertion's
   text).
 
   ```bash
   pixi run -e pyforge-marshal python -m pytest -q \
     src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_workspace_trust_on_real_git_trusts_the_provisioned_worktree_and_no_other"
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_workspace_trust_on_real_git_trusts_the_provisioned_worktree_and_no_other" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_workspace_trust_runs_after_the_intent_journal_and_a_refusal_launches_nothing" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_workspace_trust_recheck_right_before_launch_refuses_a_dropped_entry"
   pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py -q
   ```
 
@@ -335,12 +405,14 @@ recorded as observed, and marshal's suites pass
 
 ## Binding
 
-- Capabilities: spec-pyforge-marshal CAP-306 (amended 2026-11-30, and again for D38; FR-255 amended with it);
-  CAP-165 and CAP-246 (realized); AD-11 amended 2026-11-30 (write target (e), D34 restated by D38); AD-19 and AD-27
-  as written.
+- Capabilities: spec-pyforge-marshal CAP-306 (amended 2026-11-30, again for D38, and for R4's lock; FR-255 amended
+  with it; its clauses this Story builds read `(unbuilt; Story 136.2)`, ruling D46); CAP-165 (its profile list's
+  `antigravity`, tagged the same way) and CAP-246 (realized); spec-pyforge-core:CAP-15 (realized: the trust step reads
+  the loop-home root through it); AD-11 amended 2026-11-30 (write target (e), D34 restated by D38, with its lock and
+  residual risk for R4); AD-19 and AD-27 as written.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
-- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34 and D38, recorded in section 1 of the Tier-3 gap
-  analysis
+- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46 and D47, recorded in section 1 of the
+  Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
   (section 6, Phase 3 item 13c).
 - Epic: Epic 136.
@@ -353,9 +425,13 @@ recorded as observed, and marshal's suites pass
   runs for that observation; its trust is the operator's own answer to agy's dialog, as in AC6.
 - Cross-station: scribe Story 43.3 tracks the curated `.agents/skills` set, which carries `bmad-build-auto` by ruling
   D33, so a dispatch worktree holds the skill the prompt names. Hand order: 43.3 lands before any live Antigravity
-  dispatch.
+  dispatch, which is not a dependency of this Story or of steward Story 158.2's probe (R1). It keeps the `AGENTS.md`
+  order 157.3, 157.4, 158.1, 158.2, 158.6, then 43.3, 43.2, 43.1, 43.4.
+- Within marshal: Story 136.1 adds `pyforge.core.loop_home`, which the trust step calls. Hand order: 136.1, then this
+  Story.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
-  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.2 before steward 158.2.
+  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.1, 136.2, then steward
+  158.2.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -378,3 +454,17 @@ recorded as observed, and marshal's suites pass
   AC3 names its tests and gains one that drives `_ensure_dispatch_worktree` on a real git fixture. AD-11 (e) and
   CAP-306 move with it (a memlog decision for the render ruling D42 approved). C13: the marshal skill and
   `tests/unit/test_dispatch.py` join the surface. D37: landing reads the Phase 3 PR. Nothing is implemented.
+- 2026-11-30, after the re-review of the fix commit `ee376d331d` and the operator's rulings D46 and D47 of that day:
+  - R1: scribe Story 43.3 is needed before the first live Antigravity dispatch, not before this Story, so the Deps no
+    longer put it first and the `AGENTS.md` hand order stands.
+  - R4: the trust step holds `FsPort.acquire_advisory_lock` on the settings file across its read, write and
+    read-back, and re-reads the list right before `build_harness.dispatch`. AC3 gains a two-writer test, a lock-timeout
+    test and a re-check test. agy's own writes are named as residual risk here and in AD-11 (e).
+  - M5: the step runs after the intent entry is journaled (`:3892`) and before the launch (`:3909`), and a launch-spy
+    test proves a refusal launches nothing.
+  - Lows: `:3180` reads `:3181`; the Story depends on 136.1 and reads the root through `loop_home_root()`; a prefix is
+    a path-component ancestor; a provisioned worktree at another path refuses before any write.
+  - D46: CAP-306's and CAP-165's clauses this Story builds read `(unbuilt; Story 136.2)` until it lands (memlog
+    decisions of that day, for the lead's render).
+
+  Nothing is implemented.

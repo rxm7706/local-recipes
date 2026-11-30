@@ -21,6 +21,7 @@ surface:
   - '.gitignore'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py'
   - 'AGENTS.md'
+  - 'docs/reference/agents-md-on-trigger.md'
   - 'docs/governance/guild-roster.json'
   - 'docs/how-to/configure-your-coding-agent.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md'
@@ -53,13 +54,18 @@ The Copilot CLI reads a project's root `.mcp.json` too (research `01-harness-cap
 
    If the CLI's payload or deny shape differs from the cloud agent's, the CLI's capture becomes fixtures too, and `detect()` reads both.
 6. **The record.** Only when both sessions were denied: `hook_live_verified` and its evidence go into marshal's packaged `copilot.toml`, naming both surfaces seen (the cloud agent and the Copilot CLI), and marshal's live-tree test gains `copilot`. A cloud-agent denial alone writes no record, since the profile dispatches the CLI.
-7. **The governance text, after the record (C8).** The governance act on the roster's `$comment_session_denials`, and `AGENTS.md`'s session-guardrails text, name the Copilot cloud agent's and CLI's deny; no `session_denials` id is added. This Story lands after scribe Story 43.1's cut (ruling D37), so its `AGENTS.md` edit goes where 43.1 moved the session-guardrails section, under scribe Story 43.4's cap test. The how-to gives the cloud-agent MCP settings JSON for the operator (`conda_forge_server` launched through pixi, repo-relative).
-8. **The tracked root `.mcp.json` (moved here from Story 158.1 by ruling D40).** It lands only once every profile that Story 158.1's meta-test names for `.mcp.json` has a record naming a denied `conda_forge_server` submission: `claude` (recorded), `copilot` (step 6), and `devin` if that table names it, in which case it waits for Story 158.5's record too.
+7. **The governance text, after the record (C8).** The governance act on the roster's `$comment_session_denials`, and the session-guardrails text, name the Copilot cloud agent's and CLI's deny; no `session_denials` id is added. This Story lands after scribe Story 43.1's cut (ruling D37), which splits § Session guardrails in two (scribe Story 43.1, step 2b; re-review M3), so the text goes to both halves:
+   - the root `AGENTS.md` § Session guardrails keeps one status line per harness: Copilot's line moves from instruction-only to its hook file, `.github/hooks/pyforge-session-guardrails.json`, for the cloud agent and the CLI, under scribe Story 43.4's cap test;
+   - the enumerated denial list and its prose moved to `docs/reference/agents-md-on-trigger.md` § Session guardrails: where that prose names the harnesses with no verified deny surface, the Copilot CLI leaves that list.
+
+   `docs/reference/agents-md-on-trigger.md` is scribe's surface: a `spec-pyforge-scribe` co-governor memlog line, as for `AGENTS.md`. The how-to gives the cloud-agent MCP settings JSON for the operator (`conda_forge_server` launched through pixi, repo-relative).
+8. **The tracked root `.mcp.json` (moved here from Story 158.1 by ruling D40).** It lands only once every profile that Story 158.1's meta-test names for `.mcp.json` has a record naming a denied `conda_forge_server` submission: `claude` (recorded), `copilot` (step 6), and `devin` while the row names it. The row names `devin` until Story 158.5's capture records whether Devin CLI imports the root `.mcp.json`, the one source of that answer (re-review M17). So this step always waits for a recorded Devin answer: if Devin imports the file, for Story 158.5's record too; if not, for 158.5's commit that drops `devin` from the row. Until then, steps 1 to 7 may land, and this step follows in its own commit; the Story reads `done` only once it lands (AC5 to AC5c).
    - **The file.** Force-added (`/.mcp.json` stays ignored, so a home's render stays untracked until it fast-forwards; the `.gitignore:36-40` comment says the root file is tracked and why). It holds Claude Code's documented fields only and repo-relative commands: `conda_forge_server` launched as `.cursor/mcp.json` launches it (`pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py`), with its full tool set.
    - **No `marshal` entry.** It never lists `marshal`: marshal's MCP server carries `marshal_preserve_push`, an outward push no hook gates (planner's call of 2026-11-30, gap analysis § 1). Marshal Story 136.5 merges marshal's entry into the tracked file inside each loop home (skip-worktree), so a home's preflight still finds it (`pyforge-marshal:AD-43`, the render seam); it lands before this step or in its commit.
    - **The meta-test reads the index.** Story 158.1's meta-test reads `.mcp.json` from the index (`git show :.mcp.json`), so a loop home's merged working copy never reds it.
-   - **A live Claude Code denial on the tracked file (review finding B7).** One headless session, `claude -p --strict-mcp-config --mcp-config .mcp.json`, is denied `mcp__conda_forge_server__submit_pr` for `no-such-recipe-hook-live-probe-158-4` with no `dry_run`. `--strict-mcp-config` keeps the operator's `~/.claude.json` registration from shadowing the project's. The project server's one-time approval prompt is the operator's to answer. The Spec Change Log records one dated line, `live denial, Claude Code <version>, .mcp.json, mcp__conda_forge_server__submit_pr, outward-mcp-submission`.
-   - **The how-to.** `docs/how-to/configure-your-coding-agent.md` names the file, the approval step for a project-scoped server, and that Claude Code and the Copilot CLI share it.
+   - **A live Claude Code denial on the tracked file, with the permission layer out of the way (review finding B7; re-review R5).** One headless session runs with `claude.toml`'s own argv (`-p --permission-mode bypassPermissions --settings <claude.toml's instruction-mode settings> --session-id <uuid>`), the argv marshal dispatches with, plus `--strict-mcp-config --mcp-config .mcp.json` and `--output-format stream-json --verbose`. Under `bypassPermissions` only the hook can refuse the call; without it, `-p` mode refuses an unallowed MCP call whether or not the hook fires. `--strict-mcp-config` keeps the operator's `~/.claude.json` registration from shadowing the tracked file's. The session is denied `mcp__conda_forge_server__submit_pr` for `no-such-recipe-hook-live-probe-158-4` with no `dry_run`; even if the hook failed open, `prepare_branch` returns "Recipe not found" before any network write. The denial's text is read from the stream's tool result. The Spec Change Log records one dated line, `live denial, Claude Code <version>, .mcp.json, mcp__conda_forge_server__submit_pr, outward-mcp-submission, observed reason: <the tool result's text>`, and AC5c compares that text with the roster's reason.
+   - **What the probe does not show (re-review, 158.x Lows).** A config given through `--mcp-config` is loaded as given and asks no approval, so the probe proves the hook denies the tool as the tracked file registers it. It does not exercise the one-time approval prompt an interactive session shows for a project-scoped server it discovers in `.mcp.json`. That prompt is the operator's to answer.
+   - **The how-to.** `docs/how-to/configure-your-coding-agent.md` names the file, that Claude Code and the Copilot CLI share it, and the approval step an interactive session asks for a project-scoped server, saying the live probe loaded the file through `--mcp-config` and did not exercise that step.
 
 **Blocked (ruling D31).** Three acts unblock this Story, all the operator's.
 - (a) The cloud agent: the operator starts a Copilot cloud agent session on a branch of this repository (for the capture, then for the live verification), with `conda_forge_server` added to the repository's Copilot cloud-agent MCP settings, and hands the agent the session log.
@@ -68,22 +74,25 @@ The Copilot CLI reads a project's root `.mcp.json` too (research `01-harness-cap
 
 Only the operator flips the ledger key from `blocked`, once all three are done.
 
-Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effort / Deps: feature / L / 158.1; marshal 136.5 (marshal's `.mcp.json` entry inside loop homes; blocked with this Story; lands first or in its commit). Flag: `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green).
+Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effort / Deps: feature / L / 158.1; marshal 136.5 (marshal's `.mcp.json` entry inside loop homes; blocked with this Story; lands first or in its commit; 136.5 itself depends on nothing and unblocks with this Story, so the two never wait on each other, re-review M17); step 8 also waits for Story 158.5's recorded answer on whether Devin CLI imports `.mcp.json` (M17). Flag: `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green).
 
 ### Living CAP citations
 
-- spec-pyforge-steward CAP-165, amended 2026-11-30 (Epic 158: the Copilot cloud agent's `preToolUse` deny, and a live-verification record that needs a denial in both the cloud agent and the Copilot CLI its profile launches), and amended again that day on the planning review (rulings D40 and D42: the root `.mcp.json`, which Claude Code and the Copilot CLI share, is tracked only once Copilot's record exists); spec-pyforge-marshal:CAP-306 (the field it writes), realized; spec-pyforge-mason:CAP-25 (the MCP surface), realized; no AD moves.
+- spec-pyforge-steward CAP-165, amended 2026-11-30 (Epic 158: the Copilot cloud agent's `preToolUse` deny, and a live-verification record that needs a denial in both the cloud agent and the Copilot CLI its profile launches), amended again that day on the planning review (rulings D40 and D42: the root `.mcp.json`, which Claude Code and the Copilot CLI share, is tracked only once Copilot's record exists), and again on the re-review of `ee376d331d` (rulings D46 and D47: the `.mcp.json` also waits for Devin's recorded answer; a live denial counts only with the permission layer out of the way and its observed reason recorded; CAP-165 reads `ready`, so D46's unbuilt tags do not apply to it); spec-pyforge-scribe:CAP-27 realized (the root status line and the on-trigger doc's list, co-governor lines); spec-pyforge-marshal:CAP-306 (the field it writes), realized; spec-pyforge-mason:CAP-25 (the MCP surface), realized; no AD moves.
 
 ## Boundaries & Constraints
 
 **Always:**
 - Record a live verification only from a live denial, with the session's date, the surface seen and the evidence path.
 - Keep one script for every harness; the earlier harnesses' fixtures still pass unchanged.
-- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
+- Write the session-guardrails text to its post-cut homes: the root's status line and the on-trigger doc's list (M3).
+- Run the Claude probe with `claude.toml`'s argv, `bypassPermissions` included, and record the denial's observed text (R5).
+- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe, and every skip from the JUnit report, never by eye (review finding B13).
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
 **Never:**
 - Never start this Story while its ledger key reads `blocked`, and never flip that key: the operator does.
+- Never track `.mcp.json` before Story 158.5 has recorded whether Devin CLI imports it (M17).
 - Never start a Copilot session, install or sign in the Copilot CLI, or change the repository's Copilot settings on the operator's behalf.
 - Never merge the probe branch or its probe hook.
 - Never record Copilot as verified from documentation alone, from the cloud agent alone, or without all three live denials in each of the two sessions (D29).
@@ -97,20 +106,24 @@ Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effo
 ## Acceptance Criteria
 
 **Given** no `.github/hooks/` exists, a lower-case Copilot payload reads as `unknown`/`other` and is allowed (`pre-shell.py:146-182`, `:134-143`), marshal's packaged `copilot.toml`, which launches the Copilot CLI, has no record, and the repository tracks no `.mcp.json`, which Claude Code and the Copilot CLI both read (D40)
-**When** the cloud agent's payload shapes (and the Copilot CLI's, where they differ) are captured into fixtures, `detect()` reads them, `emit_deny` answers in Copilot's shape, a gated tool the hook cannot read is denied, `.github/hooks/pyforge-session-guardrails.json` registers the script, and, once Copilot's record exists, the root `.mcp.json` is tracked with `conda_forge_server` alone
+**When** the cloud agent's payload shapes (and the Copilot CLI's, where they differ) are captured into fixtures, `detect()` reads them, `emit_deny` answers in Copilot's shape, a gated tool the hook cannot read is denied, `.github/hooks/pyforge-session-guardrails.json` registers the script, and, once Copilot's record exists and Story 158.5 has recorded Devin's answer, the root `.mcp.json` is tracked with `conda_forge_server` alone
 **Then** the hook's tests, from the captured fixtures, deny a Copilot write to a governed path, a gated shell command and a `conda_forge_server` `submit_pr` without `dry_run`, each in Copilot's deny shape with the roster entry's reason for that id; deny a gated tool with unreadable arguments, naming the hook; allow a `view`, an ordinary write and `submit_pr` with `dry_run: true`; and hold that the hook file runs the script on the captured event through its `bash` field with a `timeoutSec` of at least 30 and at least ten times the captured `hook_run_seconds`
-**And** one live cloud agent session and one live Copilot CLI session are each denied a governed write, a gated shell command and a `conda_forge_server` submission call, and only then is the record written into marshal's packaged `copilot.toml`, naming both surfaces; marshal's live-tree test holds it; only then do the `AGENTS.md` session-guardrails text, the roster comment and the how-to name the cloud agent's deny surface and its MCP settings; and only then is `.mcp.json` tracked, held by Story 158.1's meta-test from the index, with one Claude Code session on it denied the live call and the how-to naming the approval step
+**And** one live cloud agent session and one live Copilot CLI session are each denied a governed write, a gated shell command and a `conda_forge_server` submission call, and only then is the record written into marshal's packaged `copilot.toml`, naming both surfaces; marshal's live-tree test holds it; only then do the root `AGENTS.md`'s Copilot status line, the on-trigger doc's session-guardrails list, the roster comment and the how-to name the cloud agent's deny surface and its MCP settings; and only then, with Devin's answer recorded, is `.mcp.json` tracked, held by Story 158.1's meta-test from the index, with one Claude Code session run with `claude.toml`'s argv on it denied the live call, its observed reason equal to the roster's, and the how-to naming the approval step the probe did not exercise
 
-- **AC1 — Copilot's shapes are read and denied.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`), so it runs there (review finding B13). Expected: exit 0, and no `SKIPPED` line.
+- **AC1 — Copilot's shapes are read and denied, and none is skipped.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`), so it runs there (review finding B13). Expected: exit 0 from each command; the second reads the JUnit report and exits 1 on any skipped test.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-4-ac1.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
-- **AC2 — The Copilot cases exist, assert the reason, and were red first.** Expected: exit 0, at least 9 selected; the Spec Change Log records the same command's exit 1 on the unchanged hook, naming each red test.
+- **AC2 — The Copilot cases exist, assert the reason, and were red first.** Each test function is named, so a missing one is pytest's exit 4, never a silent zero-selection (review finding C2). Expected: exit 0 from each command; the second exits 1 on any skipped test; the Spec Change Log records the first command's exit 1 on the unchanged hook, naming each red test.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs -k copilot
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-4-ac2.xml"; T=tests/scripts/test_pre_shell_hook.py; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-ci python -m pytest -q -rs --junitxml="$J" "$T::test_158_4_copilot_governed_write_denied_with_its_reason" "$T::test_158_4_copilot_gated_shell_command_denied_with_its_reason" "$T::test_158_4_copilot_mcp_submission_denied_with_its_reason" "$T::test_158_4_copilot_unreadable_arguments_fail_closed" "$T::test_158_4_copilot_view_ordinary_write_and_dry_run_allowed" "$T::test_158_4_copilot_hook_file_runs_the_script_through_bash_on_the_captured_event"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
 - **AC2b — The hook's timeout holds against its measured run time (review, D list).** Expected: exit 0.
@@ -125,14 +138,16 @@ Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effo
   pixi run --frozen -e pyforge-guild python -c "import tomllib,sys; p=tomllib.load(open('src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/copilot.toml','rb')); e=str(p.get('hook_live_verified_evidence','')); sys.exit(0 if p.get('hook_live_verified') and 'spec-158-4' in e and 'cloud agent' in e and 'Copilot CLI' in e and all(i in e for i in ('direct-write-governed-path','pixi-add-or-update','outward-mcp-submission','conda_forge_server')) else 1)"
   ```
 
-- **AC4 — Marshal's live-tree half holds the record.** Expected: exit 0 from both, and no `SKIPPED` line from the first.
+- **AC4 — Marshal's live-tree half holds the record.** Expected: exit 0 from each command; the second exits 1 on any skipped test.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-4-ac4.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
 - **AC5 — The hook file and `.mcp.json` are tracked.** Expected: exit 0.
@@ -141,16 +156,18 @@ Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effo
   git ls-files --error-unmatch .github/hooks/pyforge-session-guardrails.json .mcp.json
   ```
 
-- **AC5b — `.mcp.json` holds to D10 and D40, read from the index.** Expected: exit 0, and no `SKIPPED` line.
+- **AC5b — `.mcp.json` holds to D10 and D40, read from the index, after Devin's answer.** Expected: exit 0 from each command; the second exits 1 on any skipped test. The meta-test reds while its `.mcp.json` row names `devin` with no Devin record, so a green run here means Story 158.5 has answered (M17).
 
   ```bash
-  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-4-ac5b.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
-- **AC5c — A Claude Code session on the tracked file was denied, and recorded.** Expected: prints 1 or more.
+- **AC5c — A Claude Code session on the tracked file, run as marshal dispatches it, was denied, and its observed reason is the roster's (re-review R5).** Expected: exit 0.
 
   ```bash
-  grep -cE '^- [0-9]{4}-[0-9]{2}-[0-9]{2}: live denial, Claude Code [0-9][0-9.]*, \.mcp\.json, mcp__conda_forge_server__submit_pr, outward-mcp-submission' _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-4-the-session-hook-covers-the-copilot-cloud-agent.md
+  python3 -c "import json,re,sys; s=open('_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-4-the-session-hook-covers-the-copilot-cloud-agent.md',encoding='utf-8').read(); r={x['id']:x for x in json.load(open('docs/governance/guild-roster.json'))['session_denials']}['outward-mcp-submission']['reason']; m=re.findall(r'^- [0-9]{4}-[0-9]{2}-[0-9]{2}: live denial, Claude Code [0-9][0-9.]*, \.mcp\.json, mcp__conda_forge_server__submit_pr, outward-mcp-submission, observed reason: (.+)$', s, re.M); sys.exit(0 if m and any(r in x for x in m) else 1)"
   ```
 
 - **AC6 — The roster's governance act is made and adds no id.** Expected: exit 0.
@@ -159,41 +176,51 @@ Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effo
   pixi run --frozen -e pyforge-guild python -c 'import json,sys; d=json.load(open("docs/governance/guild-roster.json")); c=" ".join(d["$comment_session_denials"]); sys.exit(0 if "Copilot cloud agent" in c and ".github/hooks/" in c else 1)'
   ```
 
-- **AC7 — The instruction surface and the how-to still hold.** Expected: exit 0 from both.
+- **AC7 — The instruction surface, the moved list's paths and the how-to still hold.** Expected: exit 0 from each.
 
   ```bash
   pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py -q
   ```
 
   ```bash
-  pixi run -e pyforge-guild docs-currency-check
+  pixi run --frozen -e pyforge-guild governance-currency
   ```
 
-- **AC8 — Steward's suites pass.** Expected: exit 0.
-
   ```bash
-  pixi run -e pyforge-steward pyforge-steward-test
+  pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC9 — Steward's suites pass.** Expected: exit 0.
+- **AC7b — Both post-cut homes name Copilot's hook file (re-review M3).** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-steward pyforge-steward-live-test
+  python3 -c "import sys; a=open('AGENTS.md').read().split('## Session guardrails',1)[1].split('\n## ',1)[0]; d=open('docs/reference/agents-md-on-trigger.md').read().split('## Session guardrails',1)[1].split('\n## ',1)[0]; sys.exit(0 if '.github/hooks/' in a and 'Copilot' in d else 1)"
+  ```
+
+- **AC8 — Steward's package suite passes.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-steward pyforge-steward-test
+  ```
+
+- **AC9 — Steward's live-tree suite passes.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-steward pyforge-steward-live-test
   ```
 
 </intent-contract>
 
 ## Binding
 
-- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, Epic 158, and again on the planning review); spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); no AD moves.
+- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, Epic 158, and again on the planning review), and again on the re-review; spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); spec-pyforge-scribe:CAP-27 (realized, the session-guardrails text in its two post-cut homes); no AD moves.
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-30 entry that mints Phase 3's steward Stories.
 - Rulings: D8, D9, D10, D21 and D29 of 2026-11-29, and D30, D31, D37, D40 and D42 of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3, items 13c and 16b).
-- Review: the Phase 3 planning review of `5018d3cb6f`, findings A1, A4, B1, B7, B13, C2, C8 and C10 and its D list (the timeout's AC; the meta-test reads the index).
+- Review: the Phase 3 planning review of `5018d3cb6f`, findings A1, A4, B1, B7, B13, C2, C8 and C10 and its D list (the timeout's AC; the meta-test reads the index); its re-review of `ee376d331d`, findings R5, M3 and M17, C2's remaining `-k` use, and the 158.x Lows (the approval step the probe skips, `--frozen`, skips read from the JUnit report).
 - Epic: Epic 158, minted with this story.
 - Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent` (`blocked` until the operator's cloud agent session, its environment and the Copilot CLI's install and sign-in; see Intent).
 - Landing: not in the Phase 3 PR. Ruling D37 (amending D30): this Story lands later, in its own PR, once the operator unblocks Copilot, with marshal Story 136.5 (blocked with it) landing first or in its commit. Its `AGENTS.md` edit lands onto the file scribe Story 43.1 cut, under Story 43.4's cap test. One writer at a time.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
-- Co-governors: the packaged profile and the marshal test are `spec-pyforge-marshal`'s surface; `.gitignore` is herald's (`spec-pyforge-herald`); `AGENTS.md` is scribe's (`spec-pyforge-scribe`). Marshal's render seam (`pyforge-marshal:AD-43`) meets the tracked `.mcp.json` in loop homes through marshal Story 136.5. Each gets its memlog line and scoped stamp with this Story's.
+- Co-governors: the packaged profile and the marshal test are `spec-pyforge-marshal`'s surface; `.gitignore` is herald's (`spec-pyforge-herald`); `AGENTS.md` and `docs/reference/agents-md-on-trigger.md` are scribe's (`spec-pyforge-scribe`, M3). Marshal's render seam (`pyforge-marshal:AD-43`) meets the tracked `.mcp.json` in loop homes through marshal Story 136.5. Each gets its memlog line and scoped stamp with this Story's.
 
 ## Verification
 
@@ -203,3 +230,4 @@ Ledger key: `158-4-the-session-hook-covers-the-copilot-cloud-agent`. Type / Effo
 
 - 2026-11-30: minted in the planning commit of branch `harness-parity-phase3` from the station Dream's entry of that date and the operator's rulings it names. Status `blocked` (ruling D31: the cloud agent runs on GitHub and only the operator starts a session; marshal's Copilot profile launches the Copilot CLI, which is not installed here, so its record also needs a denial in a CLI session); the unblocking act is named in the Intent. The planning review (ruling D30, a Fable session that did not plan) still judges it; nothing is implemented.
 - 2026-11-30, later: the Fable planning review of `5018d3cb6f` and the operator's rulings D37 to D42. Ruling D40 moves the tracked root `.mcp.json` here from Story 158.1, since the Copilot CLI reads it: it lands only once Copilot's record exists (and Devin's, if Story 158.1's table names Devin), never with `marshal`, with marshal Story 136.5 merging marshal's entry inside loop homes. Story 158.1's meta-test reads it from the index, and a Claude Code session started with `--strict-mcp-config --mcp-config .mcp.json` is denied and recorded, with the how-to naming the approval step (B7). This Story lands in its own PR once unblocked, onto the cut `AGENTS.md` (D37, B1). The unblock act adds the cloud agent's `local-recipes` environment (C10). The timeout AC reads the measured run time. The governance text follows the record (C8). Deny tests assert the roster reason (C2), and the hook's tests run in `pyforge-ci` (B13). Still `blocked`.
+- 2026-11-30, re-review of `ee376d331d` and the operator's rulings D45 to D47. The Claude probe runs with `claude.toml`'s argv, `bypassPermissions` included, and AC5c compares its observed reason with the roster's (R5). The how-to says the probe loads `.mcp.json` through `--mcp-config`, which asks no approval, so it does not exercise the interactive approval step (Low). Step 8 always waits for Story 158.5's recorded Devin answer, the one source of it; marshal Story 136.5 depends on nothing and unblocks with this Story, so the two never wait on each other (M17). Scribe Story 43.1 splits § Session guardrails in two, so step 7 names both post-cut homes, and `docs/reference/agents-md-on-trigger.md` joins the surface with a `spec-pyforge-scribe` co-governor line; AC7b checks both (M3). AC2 names each test function instead of `-k copilot` (C2); the pytest ACs run `--frozen` and read skips from their JUnit reports (B13, Lows). Still `blocked`.

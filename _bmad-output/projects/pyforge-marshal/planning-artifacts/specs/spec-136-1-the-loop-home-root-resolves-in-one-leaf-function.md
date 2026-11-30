@@ -130,8 +130,9 @@ the one such file under `scripts/` or `.claude/hooks/` that holds the name today
 `scripts/container-gates` hold neither). Pinned paths each carry a reason, and the pins only shrink (the Story 117.6
 pattern). The leaf's `contract.md` and README gain the module. Tests first, shown red.
 
-Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (steward
-Story 158.6 then reads the resolver for its loop-homes `init` row; same PR, hand order). Flag: none (`type: refactor`:
+Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (Story
+136.2's trust step then reads the loop-home root through it; steward Story 158.6 then reads the resolver for its
+loop-homes `init` row; same PR, hand order). Flag: none (`type: refactor`:
 an extraction that retires every copy it replaces; `spec-feature-flag-governance` Q1 flags `feature` only, and a kill
 switch would keep two live paths, AD-67).
 
@@ -214,8 +215,11 @@ suites, Platform CI's local twin and `lint-types` exit 0
   mkdir -p "$HOME/.cache/pyforge-preflight-tmp"
   pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_loop_home_has_one_resolver.py -q -rs \
     > "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log" 2>&1; echo "exit=$?"
-  grep -c SKIPPED "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log"   # expected: 0
+  ! grep -q SKIPPED "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log"; echo "no-skip=$?"   # expected: no-skip=0
   ```
+
+  (`grep -c` with no match prints 0 and exits 1, so it read as a failure on success; `! grep -q` exits 0 only when no
+  `SKIPPED` line is there. The re-review of `ee376d331d`, a low finding.)
 
 - **AC3 — The contract lists the module, its four public names, `LOOP_HOME_DIRNAME` as an estate-bound constant
   and `BMAD_LOOP_HOME_ROOT` (`read`).** Expected: exit 0.
@@ -302,8 +306,11 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - Cross-station: steward Story 158.6 reads `pyforge.core.loop_home` for its loop-homes `init` row, moves the session
   hook's loop-home guard (`pre-shell.py:1251`) to the resolver as a governance act, and removes that pin from this
   Story's guard; hand order 136.1, then 158.6.
+- Within marshal: Story 136.2's workspace-trust step reads the loop-home root through `loop_home_root()` to refuse it
+  (the re-review of `ee376d331d`, a low finding); hand order 136.1, then 136.2.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
-  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.1 before steward 158.6.
+  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.1 before marshal 136.2 and
+  steward 158.6.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). That includes `spec-pyforge-core` as co-governor of every station's
   `src/`.
@@ -325,3 +332,7 @@ suites, Platform CI's local twin and `lint-types` exit 0
   `-e pyforge-ci`, the environment CI runs it in, and fails on a skip; AC6 runs CI's scripts-suite step itself. D37:
   landing reads the Phase 3 PR.
   CAP-15's text already says "a Python file", so no render moves. Nothing is implemented.
+- 2026-11-30, after the re-review of the fix commit `ee376d331d` (rulings D46 and D47 of that day): two low findings.
+  AC2's skip check read `grep -c SKIPPED … # expected: 0`, which exits 1 when nothing matches; it now reads
+  `! grep -q SKIPPED`. Story 136.2 now depends on this Story and reads the loop-home root through `loop_home_root()`.
+  CAP-15 reads `ready`, so ruling D46 tags nothing here. Nothing is implemented.

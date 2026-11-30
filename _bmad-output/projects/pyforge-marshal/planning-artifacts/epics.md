@@ -12286,8 +12286,10 @@ So that an unattended session never runs where the session guardrails fail open.
 
 Minted 2026-11-30 from the station Dream's entry of the same date, on Phase 3 of the harness parity effort. The
 operator's rulings are D8, D9, D16, D17 and D21 of 2026-11-29, and D30, D31, D33 and D34 of 2026-11-30, with D37,
-D38, D39 and D40 of the same day from the Fable planning review of `5018d3cb6f`. They are recorded in the Tier-3 gap
-analysis
+D38, D39 and D40 of the same day from the Fable planning review of `5018d3cb6f`, and D46 and D47 from its re-review of
+the fix commit `ee376d331d` (an amended shipped CAP keeps `shipped` for its built part, and each clause the
+amendment added reads `(unbuilt; Story n.m)` until that Story lands; the re-review's fixes applied). They are recorded
+in the Tier-3 gap analysis
 `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
 sections 1 and 5 (item 7) and section 6, Phase 3 items 13c, 14a, 16b and 20. `spec-pyforge-core` is hosted here, as
 Epics 14, 52, 63, 71 and 117 were.
@@ -12314,9 +12316,10 @@ D37).
   set it (AD-27).
 - `gemini.toml`, `BMADLOOP_ADAPTER_BY_PROFILE` and the default `harness_preference` are unchanged. The one user
   setting of a harness marshal writes is D34's, restated by D38: the workspace trust of exactly the path
-  `dispatch_worktree_path()` returns for the run, once, journaled, never changing an existing entry; a profile with
-  `[workspace_trust]` whose run worktree is not in the list after the write refuses with `MRS-DISP-003` (AD-11's write
-  target (e), amended 2026-11-30). No other user setting of any harness, hook trust included, is written.
+  `dispatch_worktree_path()` returns for the run, once, journaled, never changing an existing entry, under the
+  settings file's advisory lock and re-read right before the launch; a profile with `[workspace_trust]` whose run
+  worktree is not in the list after the write or at that re-read refuses with `MRS-DISP-003` (AD-11's write target
+  (e), amended 2026-11-30). No other user setting of any harness, hook trust included, is written.
 - A loop home never commits, stages or pushes its own skill links or its merged `.mcp.json`. The tracked `.mcp.json`
   never lists `marshal`. A tracked entry is never changed or removed, a hidden hand edit is refused, never discarded,
   and the home's `git status --porcelain` stays empty (AD-12, AD-36 and AD-43 as amended).
@@ -12330,7 +12333,7 @@ I want every station, portal and script to read the loop-home root from one leaf
 So that `marshal init`, steward's gates, doctor's gather and the runtime watchdogs look in the same place, and steward's
 `init` can report it.
 
-**Type:** refactor • **Effort:** L • **Deps:** — (steward Story 158.6 then reads the resolver for its loop-homes `init` row, moves the session hook's loop-home guard to it and removes that pin; same PR, hand order) • **FR/AD:** spec-pyforge-core:CAP-15 (minted 2026-11-30); FR-256 registered with it; spec-pyforge-core:CAP-1 and spec-pyforge-core:CAP-12 (realized); AD-66, AD-67 and AD-68 as written; no AD moves
+**Type:** refactor • **Effort:** L • **Deps:** — (Story 136.2's trust step then reads the loop-home root through it; steward Story 158.6 then reads the resolver for its loop-homes `init` row, moves the session hook's loop-home guard to it and removes that pin; same PR, hand order) • **FR/AD:** spec-pyforge-core:CAP-15 (minted 2026-11-30); FR-256 registered with it; spec-pyforge-core:CAP-1 and spec-pyforge-core:CAP-12 (realized); AD-66, AD-67 and AD-68 as written; no AD moves
 **Flag:** none (`type: refactor`: an extraction that retires every copy it replaces; `spec-feature-flag-governance` Q1 flags `feature` only, and a kill switch would keep two live paths, AD-67)
 **Surface:** `src/shared/packages/pyforge-core/src/pyforge/core/loop_home.py` (new), `src/shared/packages/pyforge-core/tests/unit/test_loop_home.py` (new), `src/shared/packages/pyforge-core/README.md`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-core/contract.md`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py`, `src/shared/packages/pyforge-marshal/tests/unit/`, `src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/upgrade.py`, `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_realize.py`, `src/shared/packages/pyforge-steward/tests/unit/`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`, `src/shared/packages/pyforge-doctor/tests/unit/`, `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py`, `src/platform/tests/test_marshal_loop_homes_portal.py`, `scripts/bmad_loop_baseline_drift_check.py`, `scripts/fleet_picture.py`, `scripts/fleet_scan.py`, `scripts/index_freshness_check.py`, `scripts/loop_stall_check.py`, `scripts/missing_preserve_check.py`, `scripts/seed_claude_consent.py`, `scripts/worktree_sweep.py`, `tests/scripts/test_loop_home_has_one_resolver.py` (new), `tests/scripts/test_loop_home_scripts_follow_the_resolver.py` (new), `tests/scripts/scripts-lib-test.txt`, `.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`, `.claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md`
 **Spec:** `planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md`
@@ -12358,7 +12361,7 @@ As an operator who dispatches stories unattended,
 I want a dispatch profile that launches the Antigravity CLI and stays refused until its deny hook is live-verified,
 So that Antigravity becomes dispatchable the day steward records its hook, and never before.
 
-**Type:** feature • **Effort:** M • **Deps:** scribe Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`, the skill the dispatch prompt names); steward Story 158.2 then writes the record into this profile from a live denial; the Phase 3 PR, hand order 136.2 then 158.2 • **FR/AD:** spec-pyforge-marshal:CAP-306 (amended 2026-11-30, and for D38); FR-255 (amended with it); CAP-165 and CAP-246 (realized); AD-11 (amended 2026-11-30: write target (e), D34 restated by D38); AD-19 and AD-27 as written
+**Type:** feature • **Effort:** M • **Deps:** S-136.1 (the trust step reads the loop-home root through `loop_home_root()`); scribe Story 43.3 before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`, the skill the dispatch prompt names; re-review R1); steward Story 158.2 then writes the record into this profile from a live denial; the Phase 3 PR, hand order 136.1, 136.2, then 158.2 • **FR/AD:** spec-pyforge-marshal:CAP-306 (amended 2026-11-30, for D38 and for R4's lock; its clauses this Story builds tagged `(unbuilt; Story 136.2)`, D46); FR-255 (amended with it); CAP-165 (its `antigravity` entry tagged the same way) and CAP-246 (realized); spec-pyforge-core:CAP-15 (realized); AD-11 (amended 2026-11-30: write target (e), D34 restated by D38, with its lock and residual risk); AD-19 and AD-27 as written
 **Flag:** `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py`, `.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`
 **Spec:** `planning-artifacts/specs/spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md`
@@ -12369,15 +12372,19 @@ record.
 **When** a new packaged `antigravity` profile launches `agy` with `--dangerously-skip-permissions`,
 `--print-timeout 24h` and `-p {prompt}`, every flag before the prompt. It has no model flags, no wrapper, no fix
 templates and no hook record, and it declares agy's trust file and key in `[workspace_trust]`. `gemini.toml` stays as
-it is. When dispatch provisions this run's worktree, marshal adds exactly the path `dispatch_worktree_path()` returns
-for the run to agy's trust list once, journaled, and refuses the run with `MRS-DISP-003`, the reason named, when that
-path is not in the list after the write (D34 restated by D38).
+it is. After the run's intent is journaled (`cli/dispatch.py:3892`) and before `build_harness.dispatch` (`:3909`),
+marshal adds exactly the path `dispatch_worktree_path()` returns for the run to agy's trust list once, journaled,
+holding `FsPort.acquire_advisory_lock` on the settings file across the read, the write and the read-back, and re-reads
+the list right before the launch. It refuses the run with `MRS-DISP-003`, the reason named, when that path is not in
+the list after the write or at the re-check (D34 restated by D38; re-review R4 and M5). agy's own writes take no lock,
+a residual risk AD-11 (e) names.
 **Then** `--harness antigravity` refuses with `MRS-DISP-003`, its skip reading `MRS-DISP-068`. A preference
 `[antigravity, cursor]` resolves `cursor`. With a fixture record, the walk reaches `agy`'s binary check. The packaged
-set is six. `~`, the primary checkout, a loop-home root and a prefix are refused with no trust write; a missing or
-malformed settings file, or a run worktree at another path, refuses the run; a test drives `_ensure_dispatch_worktree`
-on a real git fixture and finds that worktree's path, and no other, in the list; and an overlay may clear
-`[workspace_trust]`, never set it.
+set is six. `~`, the primary checkout, the loop-home root and a path-component ancestor are refused with no trust
+write, and `…-136-2` is not taken for a prefix of `…-136-20`; a missing or malformed settings file, a lock not
+acquired, or a run worktree at another path refuses the run; two writers keep both entries; a launch spy shows a
+refusal, the re-check's included, launches nothing; a test drives `_ensure_dispatch_worktree` on a real git fixture
+and finds that worktree's path, and no other, in the list; and an overlay may clear `[workspace_trust]`, never set it.
 **And** an attended live smoke, in a fresh worktree agy has never trusted, is recorded only as observed (exit 0 with
 the word, or the trust prompt as seen). `verified` follows it. The marshal skill's moved citations are re-pointed.
 Marshal's suites and `lint-types` exit 0.
@@ -12389,7 +12396,7 @@ As an operator who dispatches stories unattended,
 I want a dispatch profile for the Codex CLI that stays refused until its deny hook is live-verified,
 So that Codex, a first-class harness, becomes dispatchable the day steward records its hook.
 
-**Type:** feature • **Effort:** M • **Deps:** S-136.2 (the `[workspace_trust]` table and the trust write, D34 restated by D38); scribe Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`); the operator's unblock act (below) unblocks it; steward Story 158.3, blocked on the same act, then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.3 then 158.3 • **FR/AD:** spec-pyforge-marshal:CAP-306 (amended 2026-11-30, and for D38); FR-255 (amended with it); CAP-165 and CAP-246 (realized); AD-11's write target (e) (amended 2026-11-30, restated for D38); no other AD moves
+**Type:** feature • **Effort:** M • **Deps:** S-136.2 (the `[workspace_trust]` table and the trust write, D34 restated by D38, with its lock and re-check); scribe Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`); the operator's unblock act (below) unblocks it; steward Story 158.3, blocked on the same act, then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.3 then 158.3 • **FR/AD:** spec-pyforge-marshal:CAP-306 (amended 2026-11-30, and for D38; its Codex clauses tagged `(unbuilt; Story 136.3, blocked)`, D46); FR-255 (amended with it); CAP-165 (its `codex` entry tagged the same way) and CAP-246 (realized); AD-11's write target (e) (amended 2026-11-30, restated for D38, with its lock); no other AD moves
 **Flag:** `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/codex.toml` (new), `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_codex.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`, `src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py`, `.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`
 **Spec:** `planning-artifacts/specs/spec-136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified.md`
@@ -12413,13 +12420,13 @@ As an operator whose loop homes are worktrees of a repository that now tracks `.
 I want `adapters sync`, `adapters conform` and `preflight` to complete and check that tracked tree in the home instead of refusing it,
 So that every skill stays reachable for the `.agents/skills` harnesses and the home stays clean.
 
-**Type:** fix • **Effort:** L • **Deps:** — (scribe Story 43.3 then tracks the links; hand order: this Story lands before 43.3, or in its commit, in the Phase 3 PR) • **FR/AD:** spec-pyforge-marshal:CAP-6 (amended 2026-11-30); FR-41 and FR-42 (amended with it); AD-36 (amended); no CAP or FR minted. The `.mcp.json` half (CAP-133, FR-134, CAP-1 / FR-5, AD-43) moved to Story 136.5 (ruling D40); the ledger key keeps its minted slug.
+**Type:** fix • **Effort:** L • **Deps:** — (scribe Story 43.3 then tracks the links; hand order: this Story lands before 43.3, or in its commit, in the Phase 3 PR) • **FR/AD:** spec-pyforge-marshal:CAP-6 (amended 2026-11-30; the clauses the amendment added tagged `(unbuilt; Story 136.4)`, D46); FR-41 and FR-42 (amended with it); AD-36 (amended); no CAP or FR minted. The `.mcp.json` half (CAP-133, FR-134, CAP-1 / FR-5, AD-43) moved to Story 136.5 (ruling D40); the ledger key keeps its minted slug.
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it restores a working loop home; a flag would keep the breakage reachable)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/adapters.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/conformance.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/fs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py`, `src/shared/packages/pyforge-marshal/tests/unit/`, `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md`
 **Spec:** `planning-artifacts/specs/spec-136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home.md`
 **Given** a loop home's fast-forward to a `main` that tracks per-skill links (reproduced 2026-11-30, git 2.53.0). It silently replaces marshal's ignored directory symlink (`.gitignore:953-957`). Then `adapters sync` refuses with `MRS-ADP-007` (`cli/adapters.py:850-862`) and preflight reds with `MRS-CONFORM-001`. The eight station links point below a versioned directory (`../../.claude/skills/pyforge-<s>/active/pyforge-<s>`), not at `<canonical>/<same name>`.
 **When** sync and conform decide a tree's layout from its live state: a real directory holding at least one skill's link is per-skill, where a skill's link resolves to `<canonical>/<name>` or inside the canonical tree to a directory whose `SKILL.md` names that skill. Sync then adds ignored links for the skills it lacks, records only its own links, and removes only those. Conform checks each skill.
-**Then** sync, conform and preflight pass on such a home, every canonical skill resolves under `.agents/skills`, a tracked versioned `pyforge-x` link is confirmed, and `git status --porcelain` is empty. The eleven named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal adapters sync <slug>` each after the refresh past 43.3's merge.
+**Then** sync, conform and preflight pass on such a home, every canonical skill resolves under `.agents/skills`, a tracked versioned `pyforge-x` link is confirmed, and `git status --porcelain` is empty. The eleven named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal adapters sync <slug>` each after the refresh past 43.3's merge; that operator act is scribe Story 43.3's deferred-work row `DW-scribe-43-3-1` and its `scribe capture --type project` record, which this Story cites and checks on the PR's final HEAD rather than minting a row of its own (re-review M7).
 **And** today's behaviour stands for an absent or symlinked tree and an empty or foreign real directory, with the existing tests at `test_adapters_cli.py:239`, `:304` and `:568` unchanged. No finding code or exit code is added. Marshal's suites and `lint-types` exit 0.
 **Status:** backlog
 
@@ -12429,7 +12436,7 @@ As an operator whose loop homes are worktrees of a repository that will track a 
 I want `marshal init`, `preflight` and `refresh` to merge marshal's entry into that tracked file in the home and keep it there,
 So that marshal's MCP entry stays present and the home stays clean.
 
-**Type:** fix • **Effort:** M • **Deps:** steward Story 158.4 (blocked) carries the tracked `.mcp.json` (ruling D40); this Story lands in 158.4's PR, before the tracked file or in its commit, after the operator unblocks Copilot (D37) • **FR/AD:** spec-pyforge-marshal:CAP-133 (amended 2026-11-30; its comparison clause awaits a render the operator has not yet approved); FR-134 (amended with it); CAP-1 / FR-5 (realized); AD-43 (amended); no CAP or FR minted
+**Type:** fix • **Effort:** M • **Deps:** — (it unblocks with steward Story 158.4, blocked, which carries the tracked `.mcp.json`, ruling D40, depends on this Story, and lands after it or in its commit, in 158.4's own PR once the operator unblocks 158.4, D37; re-review M17) • **FR/AD:** spec-pyforge-marshal:CAP-133 (amended 2026-11-30; its comparison reads HEAD's tracked content plus the entries init recorded, and each added clause is tagged `(unbuilt; Story 136.5, blocked)`, D46 and D47); FR-134 (amended with it); CAP-1 / FR-5 (realized); AD-43 (amended); no CAP or FR minted
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it keeps a loop home working once the file is tracked; a flag would keep the breakage reachable)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/init.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/refresh.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/vcs.py`, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/vcs_git.py`, `src/shared/packages/pyforge-marshal/tests/unit/`, `src/shared/packages/pyforge-marshal/tests/integration/test_init_worktree.py`, `src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py`, `.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md`
 **Spec:** `planning-artifacts/specs/spec-136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home.md`
@@ -12437,7 +12444,7 @@ So that marshal's MCP entry stays present and the home stays clean.
 **When** `init` merges each declared server a tracked `.mcp.json` lacks, never changing an existing entry, records what it added, and sets skip-worktree on it in that home. `refresh` restores and re-merges that file around a fast-forward, comparing it with HEAD's tracked content plus the recorded entries, and refuses a hidden hand edit with `MRS-REFRESH-003`.
 **Then** `.mcp.json` lists its tracked servers and `marshal`, `git status --porcelain` is empty, preflight passes, a fast-forward past an upstream `.mcp.json` change succeeds, and a policy change after `init` does not refuse the home. The nine named tests in the story spec go from red to green, each AC naming its nodes. Live homes migrate with one `marshal init <slug>` each, which preflight names. A bmad-loop isolation worktree sees the tracked file without `marshal` and reaches marshal through its CLI.
 **And** an untracked `.mcp.json` keeps its behaviour, with the existing tests at `test_mcp_registration.py:68`, `test_init.py:687` and `test_init_worktree.py:377` unchanged. No finding code or exit code is added. Marshal's suites and `lint-types` exit 0.
-**Status:** blocked (D40: no tracked `.mcp.json` until the Copilot CLI's record exists; unblocks with steward Story 158.4, on the operator's Copilot cloud agent session and the Copilot CLI's install and sign-in; lands later in 158.4's PR, D37)
+**Status:** blocked (D40: no tracked `.mcp.json` until the Copilot CLI's record exists; unblocks with steward Story 158.4, on every act 158.4 names: the operator's Copilot cloud agent session, its environment, the Copilot CLI's install and sign-in, and the recorded Devin answer; lands later in 158.4's PR, D37)
 
 ### Story 136.6: the Devin dispatch profile launches the installed Devin CLI
 
@@ -12445,7 +12452,7 @@ As an operator who dispatches stories unattended,
 I want marshal's Devin profile corrected from the installed Devin CLI before steward records its hook,
 So that the record CAP-306's gate reads admits a launch someone has seen work, not a guessed argv.
 
-**Type:** fix • **Effort:** S • **Deps:** the operator's install and sign-in of the Devin CLI (the act steward Story 158.5 names) unblocks it; Story 136.2 (the `[workspace_trust]` table, if Devin needs it); steward Story 158.5, blocked on the same act, depends on this Story and then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.6 then 158.5's record • **FR/AD:** spec-pyforge-marshal:CAP-306 and CAP-165 (realized, no text change); AD-19 and AD-27 as written; no CAP or FR minted
+**Type:** fix • **Effort:** S • **Deps:** the operator's install and sign-in of the Devin CLI (the act steward Story 158.5 names) unblocks it; Story 136.2 (the `[workspace_trust]` table, if Devin needs it); steward Story 158.5, blocked on the same act, depends on this Story and then writes the record into this profile; their own PR, not the Phase 3 PR (D37), hand order 136.6 then 158.5's record • **FR/AD:** spec-pyforge-marshal:CAP-306 and CAP-165 (realized, no text change); FR-255 (realized); AD-19 and AD-27 as written; no CAP or FR minted
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1: it corrects a stub profile that CAP-306's gate already refuses until recorded)
 **Surface:** `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/devin.toml`, `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_devin.py` (new), `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py`, `.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`
 **Spec:** `planning-artifacts/specs/spec-136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli.md`

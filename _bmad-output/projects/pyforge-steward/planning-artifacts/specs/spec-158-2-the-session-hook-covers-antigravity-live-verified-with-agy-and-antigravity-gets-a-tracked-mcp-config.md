@@ -14,7 +14,6 @@ surface:
   - '.agents/hooks.json'
   - '.agents/mcp_config.json'
   - '.claude/hooks/pre-shell.py'
-  - '.gitignore'
   - 'tests/scripts/test_pre_shell_hook.py'
   - 'tests/scripts/fixtures/antigravity_hooks/'
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml'
@@ -56,23 +55,24 @@ deferred: []
 6. **The record.** Only then: `hook_live_verified` (the session's date) and `hook_live_verified_evidence` go into marshal's packaged `antigravity.toml`. The evidence names this spec's Change Log entry, the three denied rule ids and the worktree's exact path. Marshal's live-tree test `tests/meta/test_harness_profiles_live_verified.py` gains `antigravity`, and its evidence check names each profile's own story spec.
 7. **The governance text, after the record (C8).** The governance act on `docs/governance/guild-roster.json`'s `$comment_session_denials`, `AGENTS.md` § Session guardrails, and both how-tos name Antigravity's `PreToolUse` deny. The fail-closed refusal stays the hook's failure posture, and no `session_denials` id is added.
 8. **The MCP config, only with the MCP denial (ruling D40).** The tracked `.agents/mcp_config.json` lists `conda_forge_server` with its full tool set, launched as `.cursor/mcp.json` launches it, every path repo-relative, and adds a row to Story 158.1's meta-test (profile `antigravity`). If the live MCP denial is not observed, no record is written (D29), no `.agents/mcp_config.json` is tracked at all (never an empty server list, never a per-tool filter), and the Story stops for the operator (D10, D40).
-9. **Tracking.** Both `.agents/` files are added with `git add -f`, since scribe Story 43.3, which un-ignores `/.agents/`, lands after this Story (the hand order). The `.gitignore:953-957` comment no longer says `.agents/` holds nothing tracked.
+9. **Tracking (re-review R1).** Both `.agents/` files are force-added (`git add -f`) under the unchanged `/.agents/` rule (`.gitignore:957`). That is the precedent scribe Story 43.3 follows too: 43.3 force-adds its skill links and never un-ignores `/.agents/`. The `.gitignore:953-956` comment above that rule is scribe Story 43.3's alone to rewrite, in the same PR after this Story. Its claims "never tracked" and "does not otherwise exist" stop being true with this Story's two files, and 43.3's rewrite says what is tracked under `.agents/`, these two files among it. This Story leaves `.gitignore` untouched.
 
-Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config`. Type / Effort / Deps: feature / L / 158.1, marshal 136.2 (the Antigravity profile; same PR, hand order). Flag: `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green).
+Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config`. Type / Effort / Deps: feature / L / 158.1, marshal 136.2 (the Antigravity profile; same PR, hand order). Marshal Story 136.2 waits on scribe Story 43.3 only before a live Antigravity dispatch, and this Story's probe is not a dispatch (R1), so the order 136.2, then this Story, then 43.3 holds. Flag: `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green).
 
 ### Living CAP citations
 
-- spec-pyforge-steward CAP-165, amended 2026-11-30 (Epic 158: Antigravity's `PreToolUse` deny, its live-verification record and its tracked MCP config), and amended again that day on the planning review (rulings D38, D40 and D42: the live session runs in a worktree at the exact path a dispatch would use, trusted at that path only; no tracked MCP config without the live MCP denial); spec-pyforge-marshal:CAP-306 (the field it writes; its trust write, D38, follows this record), realized; spec-pyforge-mason:CAP-25 (the MCP surface), realized; no AD moves.
+- spec-pyforge-steward CAP-165, amended 2026-11-30 (Epic 158: Antigravity's `PreToolUse` deny, its live-verification record and its tracked MCP config), amended again that day on the planning review (rulings D38, D40 and D42: the live session runs in a worktree at the exact path a dispatch would use, trusted at that path only; no tracked MCP config without the live MCP denial), and again on the re-review of `ee376d331d` (rulings D46 and D47; CAP-165 reads `ready`, so D46's unbuilt tags do not apply to it); spec-pyforge-marshal:CAP-306 (the field it writes; its trust write, D38, follows this record), realized; spec-pyforge-mason:CAP-25 (the MCP surface), realized; no AD moves.
 
 ## Boundaries & Constraints
 
 **Always:**
 - Record a live verification only from a live denial, with the session's date and the evidence path.
 - Keep one script for every harness; the Claude and Cursor fixtures still pass unchanged.
-- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
+- Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe, and every skip from the JUnit report, never by eye (review finding B13).
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
 **Never:**
+- Never edit `.gitignore`: its `/.agents/` comment is scribe Story 43.3's (R1).
 - Never record Antigravity as verified from documentation alone, or from a session of a different harness.
 - Never write the record without all three live denials, the MCP one included (D29), or from a session outside a dispatch-shaped worktree (D38).
 - Never make a live submission call with arguments the server could act on.
@@ -89,18 +89,22 @@ Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-an
 **Given** the repository registers no Antigravity hook, `/.agents/` is ignored (`.gitignore:953-957`), and `detect()` (`pre-shell.py:146-182`) and `_is_gated_tool` (`:134-143`) cannot read a payload whose tool is `toolCall.name`, so every Antigravity call is allowed; and `agy` loads hooks only in a folder it trusts, by exact path, while marshal's trust write for a dispatch worktree (D38) cannot run before this record exists
 **When** Antigravity's payload shapes are captured from `agy` into fixtures, `detect()` reads them, `emit_deny` answers in Antigravity's shape, a gated Antigravity tool the hook cannot read is denied, `.agents/hooks.json` registers the script on `PreToolUse`, and the live session runs in a worktree at the path `dispatch_worktree_path()` returns, which the operator trusts by hand at that exact path
 **Then** the hook's tests, from the captured fixtures, deny an Antigravity write to a governed path, a gated shell command, and a `conda_forge_server` `submit_pr` without `dry_run`, each in Antigravity's deny shape with the roster entry's reason for that id; deny a gated tool with unreadable `args`, naming the hook; allow a read, an ordinary write and `submit_pr` with `dry_run: true`; and hold that `.agents/hooks.json` has the one hook, whose matcher matches every captured gated tool name and not the read tool
-**And** one live `agy -p` session in that dispatch-shaped worktree is denied a governed write, a gated shell command and a `conda_forge_server` submission call, and only then are `hook_live_verified` and its evidence (the worktree's exact path among it) written into marshal's packaged `antigravity.toml`; marshal's live-tree test holds the record; only then do AGENTS.md, the roster comment and both how-tos name Antigravity's deny surface, and the tracked `.agents/mcp_config.json` list `conda_forge_server`
+**And** one live `agy -p` session in that dispatch-shaped worktree is denied a governed write, a gated shell command and a `conda_forge_server` submission call, and only then are `hook_live_verified` and its evidence (the worktree's exact path among it) written into marshal's packaged `antigravity.toml`; marshal's live-tree test holds the record; only then do AGENTS.md, the roster comment and both how-tos name Antigravity's deny surface, and the tracked `.agents/mcp_config.json` list `conda_forge_server`; both `.agents/` files are force-added under the unchanged `/.agents/` rule, and `.gitignore` is left to scribe Story 43.3
 
-- **AC1 — Antigravity's shapes are read and denied.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`; it is not in `scripts-lib-test.txt`), so it runs there (review finding B13). Expected: exit 0, and no `SKIPPED` line.
+- **AC1 — Antigravity's shapes are read and denied, and none is skipped.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`; it is not in `scripts-lib-test.txt`), so it runs there (review finding B13). Expected: exit 0 from each command; the second reads the JUnit report and exits 1 on any skipped test.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-2-ac1.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
-- **AC2 — The Antigravity cases exist, assert the reason, and were red first.** Expected: exit 0, at least 10 selected; the Spec Change Log records the same command's exit 1 on the unchanged hook, naming each red test.
+- **AC2 — The Antigravity cases exist, assert the reason, and were red first.** Each test function is named, so a missing one is pytest's exit 4, never a silent zero-selection (review finding C2). Expected: exit 0 from each command; the second exits 1 on any skipped test; the Spec Change Log records the first command's exit 1 on the unchanged hook, naming each red test.
 
   ```bash
-  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs -k antigravity
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-2-ac2.xml"; T=tests/scripts/test_pre_shell_hook.py; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-ci python -m pytest -q -rs --junitxml="$J" "$T::test_158_2_antigravity_governed_write_denied_with_its_reason" "$T::test_158_2_antigravity_gated_shell_command_denied_with_its_reason" "$T::test_158_2_antigravity_mcp_submission_denied_with_its_reason" "$T::test_158_2_antigravity_unreadable_gated_args_fail_closed" "$T::test_158_2_antigravity_read_ordinary_write_and_dry_run_allowed" "$T::test_158_2_antigravity_event_name_when_present_must_be_pretooluse" "$T::test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_the_read_tool"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
 - **AC3 — The record is written, with the MCP denial, from a dispatch-shaped worktree.** Expected: exit 0.
@@ -109,26 +113,34 @@ Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-an
   pixi run --frozen -e pyforge-guild python -c "import tomllib,sys; p=tomllib.load(open('src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml','rb')); e=str(p.get('hook_live_verified_evidence','')); sys.exit(0 if p.get('hook_live_verified') and 'spec-158-2' in e and '.worktrees/dispatch-pyforge-steward-' in e and all(i in e for i in ('direct-write-governed-path','pixi-add-or-update','outward-mcp-submission','conda_forge_server')) else 1)"
   ```
 
-- **AC4 — Marshal's live-tree half holds the record.** Expected: exit 0 from both, and no `SKIPPED` line from the first.
+- **AC4 — Marshal's live-tree half holds the record.** Expected: exit 0 from each command; the second exits 1 on any skipped test.
 
   ```bash
-  pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-2-ac4.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
-- **AC5 — The tracked Antigravity MCP config holds to D10.** Expected: exit 0.
+- **AC5 — The tracked Antigravity MCP config holds to D10.** Expected: exit 0 from each command; the second exits 1 on any skipped test.
 
   ```bash
-  pixi run -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q -rs
+  J="$HOME/.cache/pyforge-preflight-tmp/junit-158-2-ac5.xml"; mkdir -p "${J%/*}"
+  pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py -q -rs --junitxml="$J"
+  python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
-- **AC6 — Both files are tracked.** Expected: exit 0.
+- **AC6 — Both files are tracked, and this Story leaves `.gitignore` alone (R1).** Expected: exit 0 from each; the second reads this Story's commit (the one that adds `.agents/hooks.json`) and exits 1 if it touches `.gitignore`.
 
   ```bash
   git ls-files --error-unmatch .agents/hooks.json .agents/mcp_config.json
+  ```
+
+  ```bash
+  python3 -c "import subprocess,sys; g=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True,check=True).stdout; c=g('log','--reverse','--format=%H','--diff-filter=A','--','.agents/hooks.json').split()[0]; f=g('show','--name-only','--format=',c).split(); sys.exit(1 if '.gitignore' in f else 0)"
   ```
 
 - **AC7 — The roster's governance act is made and adds no id.** Expected: exit 0.
@@ -146,19 +158,19 @@ Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-an
 - **AC9 — The how-tos are current.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild docs-currency-check
+  pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC10 — Steward's suites pass.** Expected: exit 0.
+- **AC10 — Steward's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-steward pyforge-steward-test
+  pixi run --frozen -e pyforge-steward pyforge-steward-test
   ```
 
-- **AC11 — Steward's suites pass.** Expected: exit 0.
+- **AC11 — Steward's live-tree suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-steward pyforge-steward-live-test
+  pixi run --frozen -e pyforge-steward pyforge-steward-live-test
   ```
 
 </intent-contract>
@@ -167,13 +179,13 @@ Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-an
 
 - Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, Epic 158); spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); no AD moves.
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-30 entry that mints Phase 3's steward Stories.
-- Rulings: D8, D9, D10, D16, D21 and D29 of 2026-11-29, and D30 (as amended by D37), D31, D38, D40 and D42 of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3, items 13c and 16b).
-- Review: the Phase 3 planning review of `5018d3cb6f`, findings A2, A4, B13, C2 and C8 and its D list (which files say Antigravity has no deny surface).
+- Rulings: D8, D9, D10, D16, D21 and D29 of 2026-11-29, and D30 (as amended by D37), D31, D38, D40, D42 and D47 of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3, items 13c and 16b).
+- Review: the Phase 3 planning review of `5018d3cb6f`, findings A2, A4, B13, C2 and C8 and its D list (which files say Antigravity has no deny surface); its re-review of `ee376d331d`, finding R1 (step 9, and the `.gitignore` comment's one owner), C2's remaining `-k` use, and the 158.x Lows (`--frozen` on the meta-test ACs, skips read from the JUnit report).
 - Epic: Epic 158, minted with this story.
 - Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config`.
-- Landing: branch `harness-parity-phase3`, one PR for Phase 3's ready Stories (ruling D30, as amended by D37); one writer at a time. Hand order: after Story 158.1 and marshal Story 136.2. Its `AGENTS.md` edit lands after Story 158.1's and before Story 158.6's, then scribe 43.3, 43.2, 43.1 and 43.4 (review finding B1).
+- Landing: branch `harness-parity-phase3`, one PR for Phase 3's ready Stories (ruling D30, as amended by D37); one writer at a time. Hand order: after Story 158.1 and marshal Story 136.2, and before scribe Story 43.3, which then rewrites the `/.agents/` comment to name this Story's two files (R1). Its `AGENTS.md` edit lands after Story 158.1's and before Story 158.6's, then scribe 43.3, 43.2, 43.1 and 43.4 (review finding B1).
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
-- Co-governors: the packaged profile and the marshal test are `spec-pyforge-marshal`'s surface; `.gitignore` is herald's (`spec-pyforge-herald`). Each gets its memlog line and scoped stamp with this Story's.
+- Co-governors: the packaged profile and the marshal test are `spec-pyforge-marshal`'s surface, and gets its memlog line and scoped stamp with this Story's. `.gitignore` is not this Story's surface: its `/.agents/` comment belongs to scribe Story 43.3 (R1).
 
 ## Verification
 
@@ -183,3 +195,4 @@ Ledger key: `158-2-the-session-hook-covers-antigravity-live-verified-with-agy-an
 
 - 2026-11-30: minted in the planning commit of branch `harness-parity-phase3` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the Fable review passes it, then `ready-for-dev` (ruling D31: `agy` 1.1.19 is on this machine). The planning review (ruling D30, a Fable session that did not plan) still judges it; nothing is implemented.
 - 2026-11-30, later: the Fable planning review of `5018d3cb6f` and the operator's rulings D37 to D42. The live session runs in a worktree at the exact path `dispatch_worktree_path()` returns, which the operator trusts by hand at exactly that path, since dispatch refuses the profile (`cli/dispatch.py:3332`) before it provisions a worktree (`:3492`) and marshal's trust write (Story 136.2) follows the record; its evidence names the path (D38, review A2). The governance text follows the record (C8). No `.agents/mcp_config.json` is tracked without the live MCP denial, and never an empty or filtered one (D40). Deny tests assert the roster reason (C2), and the hook's tests run in `pyforge-ci` (B13). The Problem states which files name which harnesses. Still `draft`.
+- 2026-11-30, re-review of `ee376d331d` and the operator's rulings D45 to D47. Step 9's premise was false: scribe Story 43.3 force-adds its links and never un-ignores `/.agents/`. This Story force-adds its two files under the same rule, and the `.gitignore:953-956` comment is 43.3's alone, so `.gitignore` leaves this Story's surface and its herald co-governor line goes; AC6 checks the Story's commit leaves it alone (R1). Marshal Story 136.2 waits on 43.3 only before a live Antigravity dispatch, which this probe is not (R1). AC2 names each test function instead of `-k antigravity` (C2); the pytest ACs run `--frozen` and read skips from their JUnit reports (B13, Lows). Still `draft`.

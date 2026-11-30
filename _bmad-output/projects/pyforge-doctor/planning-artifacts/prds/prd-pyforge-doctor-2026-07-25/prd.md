@@ -943,13 +943,14 @@ each row resolved or closed in the range, judges the diff of its fix commit outs
 `HEAD`. A hunk is undone when its added lines are gone and its removed lines are back. It also counts copies against the
 fix commit's own post-image (amended 2026-11-30 from CAP-102, Story 78.2; before, it read membership in the whole file
 only, which stays the floor), so the revert of one site of a repeated line is undone and a refactor that folds two
-copies into one is not. A row whose `location:` names test paths only must be resolved by a commit that touches test
-paths only. A miss is a FAIL naming the row, the commit and the gone hunk or the out-of-scope path, unless the row is
-re-cited or reopened. A planning-only closure passes and is counted, unless its line reads `fixed:` and names no commit
-that changed code (amended 2026-11-30, Story 78.1). Each resolution line the range writes cites only a path, line, test
-and commit that exist at `HEAD` (CAP-29's rule, judged here once, when written; amended 2026-11-30, Story 78.1). A range
-the source cannot read is a WARN, or a FAIL with `--fail-unevaluable`, as the blocking step runs it (amended
-2026-11-30, Story 78.2). Replaying the burn-down range `29ed526669..870b8c6437` names the three reverted fixes and the
+copies into one is not (unbuilt; Story 78.2). A row whose `location:` names test paths only must be resolved by a
+commit that touches test paths only. A miss is a FAIL naming the row, the commit and the gone hunk or the out-of-scope
+path, unless the row is re-cited or reopened. A planning-only closure passes and is counted, unless its line reads
+`fixed:` and names no commit that changed code (amended 2026-11-30, Story 78.1) (unbuilt; Story 78.1). Each resolution
+line the range writes cites only a path, line, test and commit that exist at `HEAD` (CAP-29's rule, judged here once,
+when written; amended 2026-11-30, Story 78.1) (unbuilt; Story 78.1). A range the source cannot read is a WARN, or a
+FAIL with `--fail-unevaluable`, as the blocking step runs it (amended 2026-11-30, Story 78.2) (unbuilt; Story 78.2).
+Replaying the burn-down range `29ed526669..870b8c6437` names the three reverted fixes and the
 out-of-scope row. The source reads plain git only. Doctor's report stays advisory; the step that blocks a PR on it is
 steward's, by the operator's ruling.
 
@@ -1599,6 +1600,9 @@ and CAP-102 (the counted undone rule, `--fail-unevaluable`, the citation and unb
 - **Rulings applied.** The three checks block a PR only through steward's Detectors steps, in ruling D1's shape;
   Doctor's own report stays advisory. One PR for all of Phase 3 (D30).
 - **Decomposition.** Epic 78, Stories 78.1, 78.2 and 78.3, on the one branch `harness-parity-phase3`, each `backlog`.
+- **Unbuilt clauses (operator ruling D46 of 2026-11-30, on the re-review of `ee376d331d`).** CAP-102 keeps `shipped`
+  for its built part, and each clause its 2026-11-30 amendment added reads `(unbuilt; Story 78.n)` until that Story
+  lands. FR-35 restates those clauses, so its dated notes carry the same tags. No FR is added, renumbered or removed.
 
 **The FR space now FR-1..FR-36** (FR-37 is the next free id).
 

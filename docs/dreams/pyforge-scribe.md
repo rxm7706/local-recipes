@@ -496,10 +496,20 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   its meta-test; CAP-27's "one source in each harness" becomes "one source file, reached by every harness". D42
   approves the CAP-27 render of the review's fixes: D39, the card's re-injection claimed only where documented or
   observed, and the card as the one per-tool restatement, each line mapped to an `AGENTS.md` section. D38, D40 and D41
-  touch no scribe Story. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
+  touch no scribe Story. The re-review of the fix commit, the same day, brought D45 to D48; D45 touches no scribe
+  Story. D46: CAP-27 and CAP-29 stay shipped for their built part, and each clause added on 2026-11-30 reads
+  "(unbuilt; Story 43.n)" until its Story lands. D47 applies the re-review's fixes. The card is mapped to `AGENTS.md`
+  clause by clause, and three clauses `AGENTS.md` does not state leave it. Story 43.3 alone owns the `/.agents/`
+  comment in `.gitignore`, carries steward's SKF test that its atlas link would red, and records each loop home's
+  `marshal adapters sync` as an operator act, the one record of it. Story 43.1 measured its Read-on-trigger table: a
+  root with one observable-trigger row per relocated section does not fit under 16,384 bytes (about 17,500 to
+  18,300). D48 ("One index pointer row") rules the outcome: the root keeps the table's nine rows and one pointer row
+  to the index of `docs/reference/agents-md-on-trigger.md`, which carries each section's trigger, about 15.9 KB in
+  all, about 490 bytes under the cap. The cost is accepted and stated: an agent must choose to open the index. If the
+  measured draft still passes the cap, the cut stops and asks the operator. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
   SKF block only through `skf-export-skill`; inside the PR, `AGENTS.md` is edited in the order steward 157.3, 157.4,
-  158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2 and 78.3 before the cut,
-  and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are
+  158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2's and 78.3's SKF-line
+  edits before 43.3, and so before 43.1's cut, and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are
   force-added; no new nested `AGENTS.md`; capture hygiene holds (no secrets, decision-grade facts only, one rule per
   record, each with a description of at most 120 characters), and a
   personal file is deleted only on the operator's yes in the session; no flag on the docs and chore Stories, and

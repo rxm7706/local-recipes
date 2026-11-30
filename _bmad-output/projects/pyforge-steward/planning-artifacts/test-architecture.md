@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 895da81c5da65e54
+source_fingerprint: 4b8c5473451f869e
 story_count: 597
 test_file_count: 187
 coverage_target_unit: ">=80%"
@@ -24,7 +24,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Test files inventoried:** 187 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `895da81c5da65e54`
+- **Source fingerprint:** `4b8c5473451f869e`
 
 ## Risk Assessment
 
@@ -982,7 +982,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 157.2 | a full preflight proves every fixed row the branch resolves and its receipt s... | none observed |
 | 157.3 | the receipt names its preflight run and a session can neither hand-post it no... | none observed |
 | 157.4 | the session hook denies an API merge and a direct push to main | none observed |
-| 158.1 | the session hook knows a submission tool under any server-name prefix, and Cl... | none observed |
+| 158.1 | the session hook knows a submission tool under any server-name prefix, and on... | none observed |
 | 158.2 | the session hook covers Antigravity, live-verified with agy, and Antigravity ... | none observed |
 | 158.3 | the session hook covers Codex, and Codex gets a tracked MCP config | none observed |
 | 158.4 | the session hook covers the Copilot cloud agent | none observed |

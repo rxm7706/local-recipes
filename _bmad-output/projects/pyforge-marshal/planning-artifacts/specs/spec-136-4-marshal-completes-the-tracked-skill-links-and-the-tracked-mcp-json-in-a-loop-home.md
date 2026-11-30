@@ -98,6 +98,17 @@ home's directory symlink with the tracked links, and preflight then reds with `M
 per-skill record (`test_sync_converts_a_recorded_directory_projection_to_per_skill_links`, and the real-git test of
 AC3). The Phase 3 PR's description names that step for the operator.
 
+That step is the operator's, and it falls due when the PR merges, so it is also written where it outlives the PR
+(the re-review of `ee376d331d`, finding M7; AGENTS.md § Team memory). Scribe Story 43.3, whose merge causes the act,
+writes both records (its step 11), and this Story cites them rather than minting its own:
+- **The deferred-work row** `DW-scribe-43-3-1`, in scribe's `deferred-work-ledger.md`. It names the trigger (the first
+  refresh past the merge), the command (`marshal adapters sync <slug>`, once for each loop home `marshal homes`
+  lists), `MRS-CONFORM-001`, and the closing evidence (each home's preflight exits without `MRS-CONFORM-001`).
+- **The team-memory record**, a `scribe capture --type project` record under `.claude/memory/project/`, naming the
+  same act.
+
+This Story's line in the PR description points at both; it is no longer the only record.
+
 **C. Tests first, shown red.** No new finding code and no new exit code.
 
 Ledger key: `136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home`. Type / Effort /
@@ -108,7 +119,9 @@ home; a flag would keep the breakage reachable).
 ### Living CAP citations
 
 - spec-pyforge-marshal CAP-6 (amended 2026-11-30: a tracked per-skill tree is completed beside its links, never
-  replaced), with FR-41 and FR-42 amended with it. AD-36 is amended. No new CAP and no new FR.
+  replaced), with FR-41 and FR-42 amended with it. CAP-6 keeps `shipped` for its built part, and each clause the
+  amendment added reads `(unbuilt; Story 136.4)` until this Story lands (ruling D46). AD-36 is amended. No new CAP
+  and no new FR.
 
 ## Boundaries & Constraints
 
@@ -122,6 +135,10 @@ home; a flag would keep the breakage reachable).
 - Keep the home clean: `git status --porcelain` is empty after `adapters sync`.
 - Re-point the marshal skill's citations of `cli/adapters.py`, `core/skill_projection.py` and `core/conformance.py`
   that move (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`).
+- Cite scribe's `DW-scribe-43-3-1` and its team-memory record for the per-home migration, in the PR description
+  and AC8; write no deferred-work row or team record of this Story's own for it (Approach B; M7).
+- At landing, append one memlog `decision` to `spec-pyforge-marshal` that drops CAP-6's `(unbuilt; Story 136.4)` tags,
+  with its full new text, for the lead's render (ruling D46).
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
 - Before a push: `mkdir -p "$HOME/.cache/pyforge-preflight-tmp"` and `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`;
   never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
@@ -143,7 +160,8 @@ pointing below a versioned directory. A loop home's fast-forward then silently r
 reading a link's identity from its target's `SKILL.md` when the path is not `<canonical>/<same name>`
 **Then** sync, conform and preflight pass on such a home, every canonical skill resolves under `.agents/skills`, a
 tracked `pyforge-x` → `…/pyforge-x/active/pyforge-x` link is confirmed, and `git status --porcelain` is empty
-**And** the old paths keep their behaviour, marshal's suites and `lint-types` exit 0, and AD-36 reads as amended
+**And** the old paths keep their behaviour, marshal's suites and `lint-types` exit 0, AD-36 reads as amended, and the
+operator's per-home `adapters sync` is scribe's `DW-scribe-43-3-1` row and a team-memory record, not only a PR line
 
 Tests that are red today, written first. Record each with its exit code (1) and the failing assertion's text in the
 Spec Change Log. Import a name that does not exist yet inside the test, so the red is an assertion or
@@ -229,6 +247,17 @@ Guards that must stay green unchanged:
   pixi run -e pyforge-guild lint-types
   ```
 
+- **AC8 — The operator's migration is a deferred-work row, scribe's** (M7). Scribe Story 43.3 lands after this Story,
+  so run this on the PR's final HEAD, once 43.3 has landed. Scribe's ledger holds `DW-scribe-43-3-1`, naming
+  `marshal adapters sync` and `MRS-CONFORM-001`; marshal's ledger mints no row for the act; and the ledger check
+  passes. Expected: exit 0 from each command.
+
+  ```bash
+  python3 -c "import sys; t=open('_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md').read(); b=[x for x in t.split('\n### ') if x.startswith('DW-scribe-43-3-1')]; sys.exit(0 if b and all(k in b[0] for k in ('marshal adapters sync','MRS-CONFORM-001')) else 1)"
+  ! grep -q 'DW-marshal-136-4-' _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  pixi run --frozen -e pyforge-guild deferred-work-check
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -277,3 +306,10 @@ Guards that must stay green unchanged:
   test); every red row states why it is red; the two drift tests assert the skill they name, which today's tree-level
   check cannot; live homes migrate by one `adapters sync` each. Hand order: before scribe Story 43.3 only (B1).
   Finding 0: the Binding no longer names an unminted CAP id. Nothing is implemented.
+- 2026-11-30, after the re-review of the fix commit `ee376d331d` and the operator's rulings D46 and D47 of that day:
+  M7: the operator's per-home `marshal adapters sync <slug>` after the merge is recorded beyond the PR's description.
+  Scribe Story 43.3, whose merge causes the act, writes the deferred-work row `DW-scribe-43-3-1` and a
+  `scribe capture --type project` record (its step 11), and this Story cites them (AC8, on the PR's final HEAD) rather
+  than minting a marshal row, so the act has one row and one record. D46: CAP-6
+  keeps `shipped` for its built part, and the clauses its 2026-11-30 amendment added read `(unbuilt; Story 136.4)`
+  until this Story lands (a memlog decision of that day, for the lead's render). Nothing is implemented.
