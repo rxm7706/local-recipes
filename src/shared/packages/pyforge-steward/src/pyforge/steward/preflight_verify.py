@@ -247,17 +247,66 @@ def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult:
 
 
 class PreflightDuty:
-    """``steward preflight`` -- one verb, ``verify-deferred``."""
+    """``steward preflight`` -- three verbs: ``verify-deferred``, ``prove-row`` (Story 156.1) and ``receipt post``
+    (Story 156.2)."""
 
     name = "preflight"
 
     def run(self, ns: argparse.Namespace) -> DutyResult:
         verb = getattr(ns, "preflight_verb", None)
+        if verb == "prove-row":
+            return _prove_row(ns)
+        if verb == "receipt":
+            return _receipt(ns)
         if verb != "verify-deferred":
-            return DutyResult(ok=False, summary="preflight: need verify-deferred")
+            return DutyResult(ok=False, summary="preflight: need verify-deferred, prove-row or receipt post")
         deps: VerifyDeps | None = getattr(ns, "_preflight_deps", None)
         if deps is None:
             from .bootstrap import repo_root
 
             deps = VerifyDeps(root=repo_root())
         return verify_deferred(deps, since=getattr(ns, "since", None))
+
+
+def _prove_row(ns: argparse.Namespace) -> DutyResult:
+    """``steward preflight prove-row <DW-id>``: exit 0 proved, 1 not proved, 2 cannot be judged (spec-pyforge-steward
+    CAP-186). The report goes to stdout whatever the verdict, so ``--json`` is one document a reviewer can read."""
+    from . import prove_row  # noqa: PLC0415 -- only this verb needs it
+
+    deps = getattr(ns, "_prove_row_deps", None)
+    if deps is None:
+        from .bootstrap import repo_root  # noqa: PLC0415
+
+        deps = prove_row.ProveRowDeps(root=repo_root())
+    report = prove_row.prove_row(deps, ns.row, station=getattr(ns, "station", None))
+    return DutyResult(
+        ok=report.exit_code == prove_row.EXIT_PROVED,
+        summary=prove_row.render(report, as_json=bool(getattr(ns, "json", False))),
+        details={"exit_code": report.exit_code, "summary_stream": "stdout", **report.payload()},
+    )
+
+
+def _receipt(ns: argparse.Namespace) -> DutyResult:
+    """``steward preflight receipt post --sha <sha> [--wait <s>]``: post a green full run's recorded receipt
+    (``pyforge/preflight-full``) once the commit is on ``origin`` -- exit 0 posted, 1 not posted, 2 no green full run
+    recorded that SHA (spec-pyforge-steward CAP-159; Story 156.2). The detached waiter a pre-push run starts is this
+    verb; run by hand, it posts the receipt a push outran."""
+    from . import preflight_receipt  # noqa: PLC0415 -- only this verb needs it
+
+    if getattr(ns, "receipt_verb", None) != "post":
+        return DutyResult(ok=False, summary="preflight receipt: need post", details={"exit_code": 2})
+    deps = getattr(ns, "_receipt_deps", None) or preflight_receipt.ReceiptDeps()
+    sha = str(ns.sha)
+    code = preflight_receipt.post_recorded(deps, sha, wait_s=int(getattr(ns, "wait", 0) or 0))
+    summary = {
+        preflight_receipt.EXIT_POSTED: f"preflight receipt: posted {preflight_receipt.CONTEXT} on {sha[:12]}",
+        preflight_receipt.EXIT_NOT_POSTED: (
+            f"preflight receipt: {preflight_receipt.CONTEXT} was not posted on {sha[:12]} "
+            "(the post failed, or the commit did not reach origin within --wait)"
+        ),
+        preflight_receipt.EXIT_NO_RECEIPT: (
+            f"preflight receipt: no green full run recorded {sha[:12]}; run "
+            "PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight on a clean tree at that commit"
+        ),
+    }[code]
+    return DutyResult(ok=code == preflight_receipt.EXIT_POSTED, summary=summary, details={"exit_code": code})

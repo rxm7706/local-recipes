@@ -1,0 +1,200 @@
+#!/usr/bin/env python3
+"""The Detectors job's last step: a pull request's head carries the full preflight's receipt.
+
+steward Story 156.2 (spec-pyforge-steward CAP-159, amended 2026-11-29; operator ruling D3). A full ``pr-preflight``
+that exits 0 on a clean tree posts the commit status ``pyforge/preflight-full`` (state ``success``) on the exact HEAD it
+ran (``pyforge.steward.preflight_receipt``). The ``pre-push`` hook runs that preflight before the push, so the status
+can land a little after the pull request's checks start: this step polls the statuses of the pull request's head
+commit -- ``pull_request.head.sha``, never the merge ref ``GITHUB_SHA`` -- for a bounded time
+(``PREFLIGHT_RECEIPT_WAIT``, default 600 s), passes as soon as a success status from that context appears, and exits 1
+at the bound. A pull request whose diff touches only ``recipes/`` needs no receipt and passes at once; so does any run
+that is not on a pull request.
+
+A receipt posted after the bound is not seen by this run: re-run the failed job once it is posted
+(``gh run rerun <run-id> --failed --repo rxm7706/local-recipes``).
+
+Stdlib only: ``GITHUB_EVENT_PATH`` for the pull request, ``git diff --name-only base...head`` (the job checks out with
+``fetch-depth: 0``) for its paths, and the REST API with the workflow's token (``statuses: read``) for the statuses.
+Exit codes: 0 receipt present, or none needed; 1 no receipt by the bound.
+"""
+
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.request
+from collections.abc import Callable, Iterable, Mapping
+from pathlib import Path
+from typing import Any
+
+# Not a detector (scripts/detectors.py): a step of one CI job that reads a pull request event and the GitHub API, so no
+# repo-scope or runtime sweep can run it; the Detectors workflow names it as its own blocking step.
+DETECTOR = None
+
+CONTEXT = "pyforge/preflight-full"
+DEFAULT_BOUND_S = 600
+DEFAULT_INTERVAL_S = 20
+DEFAULT_REPOSITORY = "rxm7706/local-recipes"
+_API = "https://api.github.com"
+
+Fetch = Callable[[str], list[dict[str, Any]]]
+
+
+def bound_from(environ: Mapping[str, str]) -> int:
+    """``PREFLIGHT_RECEIPT_WAIT`` seconds, else the default; a value that is not a positive integer is the default."""
+    raw = environ.get("PREFLIGHT_RECEIPT_WAIT", "").strip()
+    try:
+        value = int(raw)
+    except ValueError:
+        return DEFAULT_BOUND_S
+    return value if value > 0 else DEFAULT_BOUND_S
+
+
+def _has_receipt(statuses: Iterable[Mapping[str, Any]]) -> bool:
+    return any(
+        s.get("context") == CONTEXT and s.get("state") == "success" for s in statuses
+    )
+
+
+def wait_for_receipt(
+    sha: str,
+    *,
+    fetch: Fetch,
+    clock: Callable[[], float] = time.monotonic,
+    sleep: Callable[[float], None] = time.sleep,
+    bound_s: int = DEFAULT_BOUND_S,
+    interval_s: int = DEFAULT_INTERVAL_S,
+) -> int:
+    deadline = clock() + bound_s
+    while True:
+        if _has_receipt(fetch(sha)):
+            print(
+                f"preflight-receipt: {CONTEXT} is on {sha[:12]}: a full pr-preflight passed on this commit"
+            )
+            return 0
+        if clock() >= deadline:
+            break
+        sleep(interval_s)
+    print(
+        f"::error::no {CONTEXT} receipt on {sha[:12]} within {bound_s} s. Run "
+        "`PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` on a clean tree at that commit (the "
+        "pre-push hook posts the receipt once the push lands; `pyforge steward preflight receipt post --sha <sha>` "
+        "posts a recorded one by hand), then re-run this job: "
+        "`gh run rerun <run-id> --failed --repo rxm7706/local-recipes`."
+    )
+    return 1
+
+
+def _recipes_only(changed: Iterable[str]) -> bool:
+    paths = [p for p in changed if p]
+    return bool(paths) and all(p.startswith("recipes/") for p in paths)
+
+
+def main_with(
+    *,
+    event: Mapping[str, Any],
+    changed: list[str],
+    fetch: Fetch,
+    clock: Callable[[], float],
+    sleep: Callable[[float], None],
+    bound_s: int,
+) -> int:
+    pull_request = event.get("pull_request")
+    if not isinstance(pull_request, Mapping):
+        print("preflight-receipt: not a pull request; no receipt is required")
+        return 0
+    if _recipes_only(changed):
+        print(
+            "preflight-receipt: the diff touches recipes/ only; no receipt is required"
+        )
+        return 0
+    head = str((pull_request.get("head") or {}).get("sha") or "")
+    if not head:
+        print("::error::preflight-receipt: the pull request event names no head SHA")
+        return 1
+    return wait_for_receipt(
+        head, fetch=fetch, clock=clock, sleep=sleep, bound_s=bound_s
+    )
+
+
+def _changed_paths(base: str, head: str) -> list[str]:
+    done = subprocess.run(
+        ["git", "diff", "--name-only", f"{base}...{head}"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if done.returncode != 0:
+        # Fail closed: a diff that cannot be read is not a recipes-only diff, so the receipt is required.
+        print(
+            f"preflight-receipt: warning: git diff {base[:12]}...{head[:12]} exited {done.returncode}"
+        )
+        return []
+    return [line.strip() for line in done.stdout.splitlines() if line.strip()]
+
+
+def _api_fetch(repository: str, token: str) -> Fetch:
+    def fetch(sha: str) -> list[dict[str, Any]]:
+        request = urllib.request.Request(
+            f"{_API}/repos/{repository}/commits/{sha}/statuses?per_page=100",
+            headers={
+                "Accept": "application/vnd.github+json",
+                "Authorization": f"Bearer {token}",
+                "X-GitHub-Api-Version": "2022-11-28",
+            },
+        )
+        try:
+            with urllib.request.urlopen(request, timeout=30) as response:
+                payload = json.load(response)
+        except (urllib.error.URLError, TimeoutError, json.JSONDecodeError) as exc:
+            print(
+                f"preflight-receipt: warning: reading the statuses of {sha[:12]} failed: {exc}"
+            )
+            return []
+        return (
+            [s for s in payload if isinstance(s, dict)]
+            if isinstance(payload, list)
+            else []
+        )
+
+    return fetch
+
+
+def main() -> int:
+    event_path = os.environ.get("GITHUB_EVENT_PATH", "")
+    try:
+        event = (
+            json.loads(Path(event_path).read_text(encoding="utf-8"))
+            if event_path
+            else {}
+        )
+    except (OSError, json.JSONDecodeError) as exc:
+        print(
+            f"::error::preflight-receipt: cannot read the event payload {event_path!r}: {exc}"
+        )
+        return 1
+    pull_request = event.get("pull_request") if isinstance(event, dict) else None
+    changed: list[str] = []
+    if isinstance(pull_request, dict):
+        base = str((pull_request.get("base") or {}).get("sha") or "")
+        head = str((pull_request.get("head") or {}).get("sha") or "")
+        if base and head:
+            changed = _changed_paths(base, head)
+    token = os.environ.get("GH_TOKEN") or os.environ.get("GITHUB_TOKEN") or ""
+    repository = os.environ.get("GITHUB_REPOSITORY") or DEFAULT_REPOSITORY
+    return main_with(
+        event=event if isinstance(event, dict) else {},
+        changed=changed,
+        fetch=_api_fetch(repository, token),
+        clock=time.monotonic,
+        sleep=time.sleep,
+        bound_s=bound_from(os.environ),
+    )
+
+
+if __name__ == "__main__":
+    sys.exit(main())

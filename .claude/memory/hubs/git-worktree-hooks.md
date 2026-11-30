@@ -12,3 +12,5 @@ Read when: committing, merging, deleting a branch or running shell in a worktree
 - [commit-staged-renames-before-merging-main](../feedback/commit-staged-renames-before-merging-main.md) — Commit staged renames before git merge origin/main; they block the merge even when main changed none of the files
 - [use-absolute-paths-and-subshells-for-cd](../feedback/use-absolute-paths-and-subshells-for-cd.md) — Use absolute paths and subshells (cd x && …); a broken && chain can run a later cd .. from the wrong root
 - [never-run-pixi-manifest-path-of-the-primary-from-a-worktree](../feedback/never-run-pixi-manifest-path-of-the-primary-from-a-worktree.md) — Never run pixi run --manifest-path <primary>/pixi.toml from a worktree; the task runs from the primary root
+- [pre-push-hook-stashes-dirty-tree](../feedback/pre-push-hook-stashes-dirty-tree.md) — A push from a dirty worktree stashes unstaged changes while the hook runs; push a committed tip from a clean tree
+- [reviewer-in-a-shared-worktree-commit-first](../feedback/reviewer-in-a-shared-worktree-commit-first.md) — Commit everything before a reviewer runs in a worktree, and do not edit that tree while it runs

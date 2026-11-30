@@ -405,7 +405,11 @@ def test_project_with_no_tier3_ledger_reports_ok(tmp_path: Path) -> None:
     assert finding.source is Source.DEFERRED_WORK
     assert finding.check == "deferred-work"
     assert finding.status is DoctorStatus.OK
-    assert finding.evidence == {"projects_scanned": 0, "grandfathered_uncited_verified_lines": 0}
+    assert finding.evidence == {
+        "projects_scanned": 0,
+        "grandfathered_uncited_verified_lines": 0,
+        "grandfathered_uncited_resolution_lines": 0,
+    }
 
 
 def test_target_with_no_projects_tree_reports_unevaluable_warn(
@@ -437,7 +441,11 @@ def test_fully_promoted_project_reports_ok(tmp_path: Path) -> None:
     assert len(findings) == 1
     finding = findings[0]
     assert finding.status is DoctorStatus.OK
-    assert finding.evidence == {"projects_scanned": 1, "grandfathered_uncited_verified_lines": 0}
+    assert finding.evidence == {
+        "projects_scanned": 1,
+        "grandfathered_uncited_verified_lines": 0,
+        "grandfathered_uncited_resolution_lines": 0,
+    }
 
 
 # --- Multi-project isolation ------------------------------------------------------
@@ -3022,3 +3030,215 @@ def test_parse_followup_review_carried_source_specs_matches_marshal_fixture_shap
         assert spec_name in carried
     wrong = f"# Ledger\n\n### DW-X-1: x\n\n- source_spec: `{spec_name}`\n  origin: spec-deferred fp1\n"
     assert spec_name not in chain.parse_followup_review_carried_source_specs(wrong)
+
+
+# --- Story 77.1: a `resolution:` line written from now on carries its verdict's evidence --------
+#
+# CAP-29, amended 2026-11-29. The burn-down of PR #2460 wrote 486 resolution lines dated 2026-11-29;
+# 365 cite neither a path:line nor a commit. The deferred-work source now FAILs a `resolution:` line
+# dated on or after `chain.RESOLUTION_CITATION_CUTOFF` that lacks the evidence its verdict needs, as
+# `resolution-line-uncited`; earlier lines are grandfathered and counted on the OK finding.
+
+
+def _res_post() -> str:
+    """The cutoff date itself, the first day a resolution line is judged (read at call time, so a
+    missing constant fails each test rather than the module's collection)."""
+    return chain.RESOLUTION_CITATION_CUTOFF.isoformat()
+
+
+def _res_pre() -> str:
+    return (chain.RESOLUTION_CITATION_CUTOFF - timedelta(days=1)).isoformat()
+
+
+def _resolution_uncited(findings: tuple) -> list:
+    return [f for f in findings if f.check == "resolution-line-uncited"]
+
+
+def _gather_resolution(tmp_path: Path, ledger: str) -> tuple:
+    """Gather the deferred-work source over one ``proj`` whose tracked ledger is ``ledger``."""
+    _write_baseline(tmp_path, {})
+    _write_tracked(tmp_path, "proj", ledger)
+    return chain.gather_deferred_work(tmp_path)
+
+
+def _one_row(resolution: str, ident: str = "DW-x-1") -> str:
+    return f"## {ident}\nstatus: closed\nresolution: {resolution}\n"
+
+
+def test_resolution_citation_cutoff_is_the_landing_date() -> None:
+    """Pinned so that moving it is a reviewed act: every resolution line on ``main`` is dated
+    2026-11-29 or earlier, and 365 of that day's lines cite nothing, so a 2026-11-29 cutoff would
+    red ``main`` at once."""
+    assert date(2026, 11, 30) == chain.RESOLUTION_CITATION_CUTOFF
+
+
+def test_a_bare_post_cutoff_resolution_line_fails_naming_its_row_verdict_and_what_is_missing(
+    tmp_path: Path,
+) -> None:
+    findings = _gather_resolution(tmp_path, _one_row(f"{_res_post()} — already fixed: re-checked against the tree"))
+
+    uncited = _resolution_uncited(findings)
+    assert len(uncited) == 1
+    finding = uncited[0]
+    assert finding.source is Source.DEFERRED_WORK
+    assert finding.status is DoctorStatus.FAIL
+    assert finding.evidence["project"] == "proj"
+    assert finding.evidence["id"] == "DW-x-1"
+    assert finding.evidence["verdict"] == "already fixed"
+    assert finding.evidence["missing"] == "a path:line or a commit SHA"
+    assert finding.evidence["cutoff"] == _res_post()
+    assert "proj/DW-x-1" in finding.message
+    assert "already fixed" in finding.message
+    assert "a path:line or a commit SHA" in finding.message
+
+
+@pytest.mark.parametrize(
+    ("body", "missing"),
+    [
+        # fixed: a path:line or SHA, plus a test node.
+        ("fixed: `render.py:65`; `tests/unit/test_render.py::test_render_json_stringifies_a_path`", None),
+        ("fixed: landed in 2b332228b6; `test_render_json_stringifies_a_path`", None),
+        ("fixed (test only): `tests/x.py:40` pins it; `tests/x.py::TestA::test_b[case-1]`", None),
+        ("fixed: `render.py:65` stringifies a Path", "a test node"),
+        (
+            "fixed: the warning names the widened epic-28 surface. (deferral burn-down, Story 134.2)",
+            "a path:line or a commit SHA, and a test node",
+        ),
+        # One test node is not also the fix's location: the path:line or SHA is a second citation.
+        ("fixed: `tests/unit/test_render.py::test_render_json_stringifies_a_path`", "a path:line or a commit SHA"),
+        # A test FILE is not a test node.
+        ("fixed: `render.py:65`; three tests in `tests/unit/test_render.py`", "a test node"),
+        ("fixed: `render.py:65`; `test_render.py` covers it", "a test node"),
+        # already fixed: a path:line or SHA; a command with its exit code is not enough.
+        ("already fixed: ci.py:321 reads conventions.master", None),
+        ("already fixed: merged as a6cf663539", None),
+        ("already fixed: `pixi run -e pyforge-guild lint-types` exit 0", "a path:line or a commit SHA"),
+        # obsolete: a path:line, a SHA or a command with its exit code.
+        ("obsolete: `git grep -n REDIS_SSL` exits 1", None),
+        ("obsolete: the Design bridge left in 5e7549297e", None),
+        (
+            "obsolete: the Design-project registry left with the Design bridge.",
+            "a path:line, a commit SHA or a backticked command with its exit code",
+        ),
+        # any other verdict word: one cited fact.
+        ("closed: the operator ruled it out; docs/how-to/pause-ci.md:12", None),
+        ("closed: the operator ruled it out.", "one cited fact"),
+    ],
+)
+def test_each_resolution_verdict_is_held_to_its_own_evidence(tmp_path: Path, body: str, missing: str | None) -> None:
+    findings = _gather_resolution(tmp_path, _one_row(f"{_res_post()} — {body}"))
+
+    uncited = _resolution_uncited(findings)
+    if missing is None:
+        assert not uncited, uncited[0].message
+        assert findings[0].status is DoctorStatus.OK
+    else:
+        assert len(uncited) == 1, findings
+        assert uncited[0].evidence["missing"] == missing
+
+
+def test_a_duplicate_resolution_names_an_existing_row_and_one_cited_fact(tmp_path: Path) -> None:
+    post = _res_post()
+    findings = _gather_resolution(
+        tmp_path,
+        "## DW-x-9\nstatus: open\n"
+        + _one_row(f"{post} — duplicate of DW-x-9: same fault (`workspace.py:637-638`)", "DW-x-1")
+        + _one_row(f"{post} — duplicate of DW-x-404: same fault (`workspace.py:637-638`)", "DW-x-2")
+        + _one_row(f"{post} — duplicate of DW-x-9: the same follow-up recommendation.", "DW-x-3")
+        + _one_row(f"{post} — duplicate of DW-x-404: the same follow-up recommendation.", "DW-x-4"),
+    )
+
+    missing = {f.evidence["id"]: f.evidence["missing"] for f in _resolution_uncited(findings)}
+    assert missing == {
+        "DW-x-2": "an existing target row",
+        "DW-x-3": "one cited fact",
+        "DW-x-4": "an existing target row, and one cited fact",
+    }
+    assert {f.evidence["verdict"] for f in _resolution_uncited(findings)} == {
+        "duplicate of DW-x-404",
+        "duplicate of DW-x-9",
+    }
+
+
+def test_a_duplicate_resolution_may_name_a_row_of_another_station_s_ledger(tmp_path: Path) -> None:
+    _write_tracked(tmp_path, "other", "## DW-other-1\nstatus: open\n")
+    findings = _gather_resolution(
+        tmp_path, _one_row(f"{_res_post()} — duplicate of DW-other-1: same posture, checked at 29ed526669")
+    )
+
+    assert not _resolution_uncited(findings)
+
+
+def test_a_resolution_line_s_continuation_lines_count_toward_its_evidence(tmp_path: Path) -> None:
+    findings = _gather_resolution(
+        tmp_path,
+        f"## DW-x-1\n- source_spec: `s.md`\n  status: closed\n  resolution: {_res_post()} — fixed: the consume loop backs off\n"
+        "    (`consume_events.py:98-118`), pinned by\n    `test_cloudevents_redis_broker.py::test_once_reraises`\n"
+        "  severity: low\n",
+    )
+
+    assert not _resolution_uncited(findings)
+
+
+def test_a_resolution_line_s_continuation_stops_at_the_next_field(tmp_path: Path) -> None:
+    """The next field's citation is not the resolution's evidence."""
+    findings = _gather_resolution(
+        tmp_path,
+        f"## DW-x-1\n- source_spec: `s.md`\n  status: closed\n  resolution: {_res_post()} — already fixed: re-checked\n"
+        "  location: `chain.py:5054`\n",
+    )
+
+    assert len(_resolution_uncited(findings)) == 1
+
+
+def test_every_resolution_line_of_a_row_is_judged_and_the_preamble_too(tmp_path: Path) -> None:
+    post = _res_post()
+    findings = _gather_resolution(
+        tmp_path,
+        f"# Deferred work\n\nresolution: {post} — fixed: it works now\n\n"
+        f"## DW-x-1\n- source_spec: `s.md`\n  status: closed\n  resolution: {post} — already fixed: re-checked\n"
+        f"  resolution: {post} — already fixed: `chain.py:5054` reads it\n",
+    )
+
+    assert sorted(f.evidence["id"] for f in _resolution_uncited(findings)) == ["(before the first entry)", "DW-x-1"]
+
+
+def test_a_pre_cutoff_bare_resolution_line_is_grandfathered_and_counted_on_the_ok_finding(tmp_path: Path) -> None:
+    pre = _res_pre()
+    findings = _gather_resolution(
+        tmp_path,
+        _one_row(f"{pre} — fixed: MARSHAL_REPO_ROOT names the checkout.", "DW-x-1")
+        + _one_row(f"{pre} — obsolete: the registry left with the bridge.", "DW-x-2")
+        + _one_row(f"{pre} — already fixed: `chain.py:5054` reads it", "DW-x-3")
+        + _one_row("Story 27.2 closed it", "DW-x-4"),
+    )
+
+    assert not _resolution_uncited(findings)
+    assert len(findings) == 1
+    finding = findings[0]
+    assert finding.check == "deferred-work"
+    assert finding.status is DoctorStatus.OK
+    assert finding.evidence["grandfathered_uncited_resolution_lines"] == 2
+    assert "2 pre-cutoff resolution: lines" in finding.message
+
+
+def test_an_unreadable_ledger_leaves_a_duplicate_target_unjudged_never_reported_missing(tmp_path: Path) -> None:
+    """Story 77.1: the target of a ``duplicate of`` line may sit in a ledger that cannot be read; a partial id set
+    must not report it as no such row. The unreadable project is reported by its own scan."""
+    _write_tracked(tmp_path, "other", "## DW-other-1\nstatus: open\n")
+    findings = _gather_resolution(tmp_path, _one_row(f"{_res_post()} — duplicate of DW-other-1: checked at 29ed526669"))
+    assert not _resolution_uncited(findings)
+
+    other_dir = _project_dir(tmp_path, "other") / "planning-artifacts"
+    other_dir.chmod(0o000)
+    try:
+        findings = chain.gather_deferred_work(tmp_path)
+    finally:
+        other_dir.chmod(0o755)
+
+    assert not _resolution_uncited(findings)
+    assert chain.resolution_line_gap(f"{_res_post()} — duplicate of DW-nowhere-1: checked at 29ed526669", None) is None
+    assert chain.resolution_line_gap(f"{_res_post()} — duplicate of DW-nowhere-1.", None) == (
+        "duplicate of DW-nowhere-1",
+        "one cited fact",
+    )

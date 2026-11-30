@@ -409,6 +409,46 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   needs a ruling, a governance file, a Spec text change or an outward act, stays open; no hand edit of
   `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-scribe`.
 
+- **2026-11-29 (the rulings and the lessons reach every harness) — Ruled:** the deferral burn-down of 2026-11-29 (PR
+  #2460, merged; a Cursor run on Grok 4.7) had the rules and lost them: each of its seven compaction segments
+  re-injected the same 137,721-character block, yet "the test fails before the change" was gone from the last summary,
+  the team record on an on-disk `TMPDIR` was never opened, and the richer personal rules on independent review were
+  never promoted. `AGENTS.md` is 61,100 bytes; Antigravity, Codex and Devin truncate it (24,000 B, 32 KiB and 16 KiB),
+  so Codex loses everything after the opening of the Dream-first workflow (byte 32,658) and Devin and Antigravity lose
+  it whole. The tracked legacy files contradict each other
+  (`.windsurfrules` says read `CLAUDE.md` first, `.cursorrules` says read `AGENTS.md` first), and the audit's 74 minors
+  live only in a gitignored Tier-3 file (gap analysis of that date, Tier 3,
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
+  sections 2 and 4). Operator rulings of 2026-11-29: D2 and D2a (an agent merges its own PR after an independent review
+  and one full `pr-preflight` exit 0 on `HEAD`; `open_landing_prs_proactively` and `check_open_prs_every_event` go with
+  it; the team record `merge-only-after-the-operator-says-merge-it` is superseded, reworded as "quote the standing
+  ruling when the permission check asks"), D6 (reorder `AGENTS.md` now so the non-negotiable rules come first, then cut
+  it to about 10 KiB under a 16 KiB cap), D7 (the 74 audit minors and the 11 reopened rows are written into their own
+  stations' ledgers, each citing its audit entry), D11 (a curated skill set on `.agents/skills`), D12 (retire
+  `.windsurfrules` and `.junie/guidelines.md`, reduce `.cursorrules` to a pointer, delete the `export-skill-result*`
+  debris and `.cursor/pyforge-fleet-drain/`) and D13 (promote the burn-down rules now, the rest in one later pass).
+  **For scribe:** this entry binds `spec-pyforge-scribe` CAP-27 (amended: the contract is read whole where a harness
+  truncates it, since Policy, the Dream-first workflow, the behavioural guidelines, the merge bar and the pre-PR
+  checklist essentials come first and the parity meta-test holds the first 16 KiB to them; and the legacy instruction
+  files that contradict it are retired) and realizes CAP-1 (`scribe capture --promote`) with no text change; it
+  decomposes as Epic 42 (Stories 42.1 to 42.4), Phase 1 of the effort. Story 42.2 is the carrier of rows each station
+  owns, under `spec-pyforge-doctor:CAP-29` as that date amends it. **The effort's three phases** (rulings D4, D5, D25
+  and D26; one branch, `harness-parity-gates`, one PR for Phases 1 and 2): Phase 1, the gates (doctor Epic 77, steward
+  Epic 155, scribe Epic 42); Phase 2, the prerequisites of the Cursor pilot (steward Epic 156, marshal Epic 135); Phase
+  3, after the pilot, its Stories minted then: `AGENTS.md` cut to about 10 KiB and under 200 lines with a 16 KiB hard
+  cap in the parity meta-test (CAP-27), a compact always-on invariants card of 2 KB or less that every harness
+  re-injects after compaction (CAP-27), the curated skills reaching `.agents/skills/` through a generator and a
+  meta-test (CAP-27) as tracked per-skill links or generated pointer directories, never by un-ignoring `/.agents/`
+  whole, since `.gitignore:950-952` makes it an untracked directory symlink to `.claude/skills` that
+  `marshal adapters sync` creates in loop homes (the design is chosen in that Story, which carries a
+  `spec-pyforge-herald` co-governor line for `.gitignore`; the operator's corrections D28 of the same day), the remaining personal rules promoted in one pass and the 19 stale entries deleted (CAP-1), and the
+  parity meta-test extended to the byte cap, skill discovery, hook registration per harness and the legacy files.
+  **Constraints:** Story 42.3 cuts no text (that is Phase 3); the `bmad:context` block moves only through
+  `bmad-project-context`; nested `AGENTS.md` files hold package-scoped rules only; capture hygiene holds (no secrets,
+  decision-grade facts only, one rule per record); a row written for another station lands in that station's ledger;
+  no flag (chores and documentation, `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
+
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/pyforge-scribe-team-memory.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pyforge-scribe-team-memory.md`.*

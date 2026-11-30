@@ -7,10 +7,11 @@
         "type": "command"
       }
     ],
-    "afterFileEdit": [
+    "preToolUse": [
       {
         "command": "python3 .claude/hooks/pre-shell.py",
-        "type": "command"
+        "type": "command",
+        "matcher": "Write|StrReplace|Delete|MCP:"
       }
     ]
   },
@@ -21,13 +22,17 @@
     "PreToolUse hooks), not a copy. The closed deny list + one-line reasons",
     "live in docs/governance/guild-roster.json's `session_denials`.",
     "",
-    "`beforeShellExecution` can truly deny (permission: deny). `afterFileEdit`",
-    "has no permission/message-injection output in Cursor's hooks schema",
-    "(checked live 2026-09-20 against https://cursor.com/docs/agent/hooks) and",
-    "Cursor has no before-edit event at all -- so the file-write rule",
-    "(direct-write-governed-path) is necessarily a post-hoc WARN there: the",
-    "script prints to stderr and exits non-zero, visible in Cursor's own hook",
-    "log, after the edit has already landed. Force-tracked: `.cursor/` is",
-    "otherwise gitignored (see .gitignore's own comment on that pattern)."
+    "`beforeShellExecution` and `preToolUse` both truly deny (permission: deny).",
+    "`preToolUse` fires before Write (a create and an edit alike), StrReplace,",
+    "Delete and MCP:<tool> calls (captured live from cursor-agent 2026.10.22 on",
+    "2026-11-30, steward Story 156.5; the scrubbed payloads are",
+    "tests/scripts/fixtures/cursor_hooks/), so the file-write rules and the MCP",
+    "submission rule deny before the call lands; it replaces the post-hoc",
+    "afterFileEdit warn this file registered when Cursor had no before-edit",
+    "event (checked 2026-09-20). Cursor also runs the hooks it imports from",
+    ".claude/settings.json with its own preToolUse payload; the script reads",
+    "both, and denies (fails closed) a payload it does not recognise on a",
+    "gated tool. Force-tracked: `.cursor/` is otherwise gitignored (see",
+    ".gitignore's own comment on that pattern)."
   ]
 }

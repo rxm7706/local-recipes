@@ -6490,6 +6490,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-10-11 — Story 87.5 landing review
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 1 (`.steward/preflight-skips.log:1`: the branch's skipped preflights, the last two naming the platform suite's hang, which the `mcp_client` fixture's move to function scope in `496601f322` caused) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
+  note: 2026-11-30 — a pin test now keeps the fixture module-scoped: `src/platform/tests/test_mcp_host_sidecar.py::test_mcp_client_fixture_stays_module_scoped` (steward Story 156.3) reads the scope pytest registered and fails when it is changed to `function`, the change that hung at teardown (`496601f322`, restored by `f6e92c548e`). A pin is not a fix: the hang is open.
 
 ### DW-steward-90-1-1: Three load-sensitive assertions in doctor, marshal and atlas fail under a 28-lane `pr-preflight` and pass alone; out of scope for Story 90.1
 
@@ -7748,4 +7750,253 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-11-29 - steward Story 153.2's independent review
   reason: named blocker: a change to pyforge-core's flag reader is outside Epic 153's surface and needs its own Story under spec-pyforge-core.
+  status: open
+
+### DW-steward-155-5-1: operator: apply the required-checks ruleset on GitHub
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind.md`
+  summary: operator: apply `docs/governance/rulesets/required-checks.json` to `rxm7706/local-recipes`, so the `detectors` and `lint-types` checks are required on `main` and the blocking steps of rulings 2026-09-14 and D1 bind a merge.
+  evidence: steward Story 155.5 writes the document and validates it (`python3 scripts/protected_refs_ruleset_check.py --skip-live` exit 0), and the session hook denies `gh pr merge --admin` (`gh-pr-merge-admin` in `docs/governance/guild-roster.json`). No agent applies a ruleset: until the operator does, nothing on GitHub requires the checks, and a merge past a red Detectors or lint-types run is still possible.
+  location: docs/governance/rulesets/required-checks.json
+  origin: steward Story 155.5 (branch `harness-parity-gates`), operator ruling D20 of 2026-11-29
+  fix: the operator creates the ruleset from the document (repository Settings, Rules, or `gh api -X POST repos/rxm7706/local-recipes/rulesets --input` the document's one ruleset), keeps the admin role's bypass for marshal finalize's direct promote pushes, and then closes this row with the ruleset's id. Do it after this branch merges: the lint-types `changes` job must be on `main` first, or a recipes-only pull request waits for a check that never reports.
+  owner: steward
+  severity: medium
+  reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
+  status: open
+
+### DW-steward-harness-parity-2026-11-29-1: operator: switch off Cursor's commit and PR attribution
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory.md`
+  summary: operator: set `attributeCommitsToAgent` and `attributePRsToAgent` to false in Cursor's CLI configuration (`cli-config.json` in the operator's Cursor home), so a Cursor session's commits and pull requests carry no agent attribution, as AGENTS.md § Policy requires of every commit.
+  evidence: operator ruling D15 of 2026-11-29 (recorded in team memory by scribe Story 42.1, hub `project`). The file is per machine and outside the repository, so no agent writes it; the `commit-msg` hook in `.pre-commit-config.yaml` refuses an attribution line in a message, but Cursor can attribute a PR or a commit outside that hook.
+  location: AGENTS.md
+  origin: scribe Story 42.1 (branch `harness-parity-gates`), operator ruling D15 of 2026-11-29
+  fix: the operator sets both keys to false and closes this row with the date; the Cursor pilot (ruling D22) waits on it.
+  owner: steward
+  severity: medium
+  reason: operator act open — a per-machine setting in the operator's own Cursor configuration
+  status: open
+
+### DW-steward-audit-2026-11-29-1: The .2 Spec Change Logs keep early 'stays open' lines that contradict the final ledger state
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The Spec Change Logs of the .2 stories are an append-only per-commit narrative whose earlier lines contradict the final ledger. Marshal 134.2 has 38 lines saying 'The rest stay open', steward 154.2 has 22; herald 70.2 line 68 says DW-herald-67-4-1 and DW-herald-67-5-2 'stay open ... larger than this pass' while both ledger rows are resolved (fixed in the next line); steward 154.2 line 104 says 'The workspace example stays open: a new tracked path needs a spec surface' while DW-FU-13-1-4 is resolved (the fix landed as a steward contract.md section). In total all 494 triaged rows (167 closures, 327 fixes) were moved; none is left open or named in a Spec Change Log, despite the runbook's 30-line / ruling escape and the triage's 1-in-8 error rate on closures, and the 134.1/154.1 logs never record the 'file:line or commit that was opened' that AC1 requires. The finding names all; it is filed with steward, which owns the fleet's ledgers rules.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Herald spec-70-2 line 68 still says the two rows 'stay open' (line 71 adds a final-state note that supersedes it); marshal spec-134-2 still has 38 and steward spec-154-2 22 'stay open' lines, and 154-2 line 104 still says the workspace example stays open. The logs were appended to, not rewritten. The audit's evidence: python diff of ledgers: moved rows per station atlas 56, doctor 9, herald 35, marshal 165, mason 56, scribe 16, steward 150, warden 7 = 494; triage close+fix = 167+327 = 494; set difference empty in both directions. grep -ci 'stays? open|rest stay' on spec-134-2 = 38, spec-154-2 = 22.
+  location: _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-70-2-the-burn-down-s-quick-fixes.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 1 of 74 (row -, `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-70-2-the-burn-down-s-quick-fixes.md:68`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Rewrite each Spec Change Log to the final state (what landed, which rows were looked at and left open, if any), and record per station the closure evidence the 134.1/154.1/NN.1 AC1 asks for.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-2: About 294 status and resolution lines were dedented to column 0 across five ledgers
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: 294 rows had their status: line moved from 2-space indent to column 0, and the added resolution: line sits at column 0 too (atlas 20, herald 31, marshal 115, mason 34, steward 94). Every other field of those rows stays at two spaces, so the pair now dedents out of the row's field block (and in rows such as atlas DW-A1-7 sits between blank lines). The other 201 moved rows (all of doctor, scribe, warden, plus parts of the five stations) kept the 2-space shape. The parsers match '^\s*status:' so detectors stay green, but this is an unrequested format change on 294 rows. The runbook allows only the status: and resolution: lines to change. The finding names atlas,herald,marshal,mason,steward; it is filed with steward, which owns the fleet's ledgers rules.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): At HEAD every ledger has the same count of column-0 status lines as the pre-PR main (atlas 1, herald 5, marshal 4, mason 2, steward 3); resolution lines sit at two spaces (atlas 151, marshal 345, steward 313); atlas lines 1870-1871 read ' status: resolved' / ' resolution: ...'. The audit's evidence: git show origin/main:<atlas ledger> line 1870 is ' status: open'; HEAD line 1870 is 'status: resolved' and 1871 'resolution: 2026-11-29 — already fixed: ...'. Counts by diffing each ledger base vs head (script scratchpad audit/r6/ledger_diff.py, indent_changed.json).
+  location: _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 9 of 74 (row -, `_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md:1870`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Re-indent the status: and resolution: lines of the 294 rows to two spaces (mechanically), matching their sibling fields.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md:1870` — At HEAD every ledger has the same count of column-0 status lines as the pre-PR main (atlas 1, herald 5, marshal 4, mason 2, steward 3); resolution lines sit at two spaces (atlas 151, marshal 345, steward 313); atlas lines 1870-1871 read ' status: resolved' / ' resolution: ...'.
+
+### DW-steward-audit-2026-11-29-3: The scoped doctor stamp accepted pre-existing drift on governed files its memlog entries do not name
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The scoped doctor stamp re-hashed 20 governed files the PR did not change (14 docs/*.md pages, doctor models.py, sources/deck_currency.py, test_sources_deck_currency.py ...). On main their stored hashes already differed from the files; the stamp accepted that pre-existing drift and the new doctor memlog entries do not name those paths.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): For pyforge-doctor/spec-pyforge-doctor, seven governed files unchanged since the pre-PR main (five docs pages, deck_currency.py, test_sources_deck_currency.py) have a baseline hash that differs from main's and equals the file now; none of those paths appears in the doctor memlog lines added since. The audit's evidence: For each of the 20 paths: file bytes equal on origin/main and HEAD, sha1(file)==baseline.head, sha1(file)!=baseline.main (python check over scripts/.spec-surface-baseline.json).
+  location: scripts/.spec-surface-baseline.json
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 58 of 74 (row -, `scripts/.spec-surface-baseline.json (pyforge-doctor/spec-pyforge-doctor)`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Name the 20 paths in a reconcile memlog entry (the older pause-ci/getting-started reconciles exist) or leave them unstamped.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-4: A pixi.toml comment says langflow and dbgpt are not published for win-64, but they are noarch
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The added comment gives a false-looking rationale: 'langflow, dbgpt and dbgpt-serve are not published for win-64 on conda-forge'. All three are noarch on conda-forge (installable on win-64); the row asked to confirm via lookup_feedstock, and no evidence of that is recorded. The reason the feature cannot solve on win-64 is therefore not what the comment says.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The comment still reads 'win-64 is omitted: langflow, dbgpt and dbgpt-serve are not published for win-64 on conda-forge at these pins'. The audit's evidence: curl https://api.anaconda.org/package/conda-forge/{langflow,dbgpt,dbgpt-serve} -> files only in subdir 'noarch' (langflow 1.13.4, dbgpt/dbgpt-serve 0.8.3).
+  location: pixi.toml
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 59 of 74 (row DW-10-2-1, `pixi.toml:206-207`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Name the real blocking transitive dependency (solve for win-64 and read the failure), or word the comment as unverified.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-5: A pixi.toml comment still says psycopg3 here versus psycopg2 in the image, contradicting the closure
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The closure is right (Django 5.2.17 picks psycopg 3.2.10 in the python-agent-platform env, checked by execution), but a comment 400 lines into pixi.toml still says 'psycopg3 here vs image psycopg2', which contradicts the closure and was left.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Line 425 still reads '# Stays a separate solve from the image (psycopg3 here vs image psycopg2).' The audit's evidence: .pixi/envs/python-agent-platform/bin/python: django.db.backends.postgresql.base.Database -> psycopg 3.2.10; pixi.toml:425 '# Stays a separate solve from the image (psycopg3 here vs image psycopg2).'
+  location: pixi.toml
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 60 of 74 (row DW-10-3-1, `pixi.toml:425`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Fix the comment in the same pixi.toml edit batch.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-6: DW-8-6-3 is marked fixed though the sentence was left unchanged after a re-check
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Marked 'fixed' though the sentence was left unchanged: the 154.2 Change Log says it 'was re-checked against sync.py and left in place', and only a dated note was added. The row claimed the sentence was backwards against the code of that day; the re-check was against today's sync.py. This is a closure (not a defect) or a still-open history question, not a fix.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-8-6-3 (line 696) still resolves 'fixed: the sentence matches sync.py ... A dated note records the re-check', with the sentence itself unchanged. The audit's evidence: sprint-change-proposal-2026-08-13.md diff adds 5 note lines only; resolution reads 'fixed: the sentence matches sync.py ...'.
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 61 of 74 (row DW-8-6-3, `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md:701`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Label it closed with the evidence, or correct the sentence for the code state the proposal described.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-7: clean_workspaces holds the exclusive bookkeeping lock across an interactive prompt and the archive work
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: clean_workspaces holds the exclusive flock across the interactive confirm_fn (input()) and the archive/tar work. Another 'workspace start' or 'clean' blocks in LOCK_EX with no timeout until the operator answers or the archive ends.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): clean_workspaces still holds 'with _locked_bookkeeping(bookkeeping):' (line 1823, an LOCK_EX flock without timeout) across confirm_fn(record.slug) (line 1881) and _archive_worktree. The audit's evidence: The 'with _locked_bookkeeping(bookkeeping):' block at :1823 encloses the whole loop incl. confirm_fn(record.slug) (_confirm_archive calls input() at :1574) and _archive_worktree.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 62 of 74 (row DW-FU-13-1, `src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py:1823-1919`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Take the lock only around load/save, or decide eligibility and prompt before locking; add a lock timeout.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-8: The SKF-compiled steward skill's line anchors were edited by hand, not regenerated
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The SKF-compiled steward skill and its provenance-map.json were edited by hand to shift six AST line anchors (cli.py main/resolve_duty, preflight_verify) after the source moved. The new anchors are correct (checked), but the compiled skill is regenerated by skf-update-skill, not edited.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The hand-edited AST anchors (L1997, L1855, L249) are still in SKILL.md and provenance-map.json, not regenerated, and are stale again (cli.py main is now at line 2032, resolve_duty at 1890); the memlog does not record a hand sync as a decision. The audit's evidence: git diff origin/main..HEAD -- .claude/skills/pyforge-steward shows only L-number changes; grep -n 'def main' cli.py -> 1997, resolve_duty -> 1855, PreflightDuty -> 249, verify_deferred -> 192.
+  location: .claude/skills/pyforge-steward/0.1.4/pyforge-steward/SKILL.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 63 of 74 (row DW-FU-15-4-2 (and the line anchors of the SKF skill), `.claude/skills/pyforge-steward/0.1.4/pyforge-steward/SKILL.md; provenance-map.json`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Regenerate with skf-update-skill (or record the hand sync as a Spec memlog decision).
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-9: Two steward tests assert a fixed list or sit in a new file calling a private helper
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Two tests sit in odd places or are brittle: the scribe include-order test asserts numbers == [1,2,3,4] (not 'ascending'), so the next changeset reds it and the row's 'ascending by seq' intent is not what is checked; and the DW-FU-8-1-2 sync refusal is tested in test_deferral_flatten.py (a new file that needs a 'no capability claims' exemption in oracle-map.md) by calling the private helper with a SimpleNamespace, not through get_project_item.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Line 59 still asserts 'numbers == [1, 2, 3, 4]'; the sync refusal test is still in test_deferral_flatten.py:62-71 calling _refuse_single_select_where_text_is_configured with a SimpleNamespace. The audit's evidence: test_containerfile_gates_present.py: 'assert numbers == [1, 2, 3, 4]'; oracle-map.md diff adds the unclaimed-test row for unit/test_deferral_flatten.py.
+  location: tests/packaging/test_containerfile_gates_present.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 64 of 74 (row DW-FU-41-3-11, DW-FU-8-1-2, `tests/packaging/test_containerfile_gates_present.py:56-59; src/shared/packages/pyforge-steward/tests/unit/test_deferral_flatten.py:60-71`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Assert sorted(numbers)==numbers and uniqueness; move the sync test into test_sync_get_project_item.py and drive get_project_item.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-10: Thirty-eight steward fix rows share nine pasted resolution lines listing other rows' fixes
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: 38 fix rows in 9 groups share one pasted resolution line that lists other rows' fixes, so a row's own line does not say what was done for it (e.g. docstring-only DW-FU-41-4-5 reads 'the secret scan skips .git, .pixi, and node_modules, the dashboard role key is one constant, prove-landed can skip ...'). The 12 sync-test rows (DW-FU-8-2 .. DW-FU-8-7-2) all carry the same 8-clause sentence.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): A count of identical 2026-11-29 resolution lines gives steward 9 duplicate groups covering 38 rows (12, 5, 4, 3, 3, 3, 3, 3, 2); e.g. DW-1-3-1, DW-9-2-1, DW-FU-41-4-5 and DW-FU-15-4-2 share the 'secret scan skips .git' sentence. The audit's evidence: collections.Counter of resolution text over the 117 fix rows: groups of 4,3,3,3,5,3,2,12,3 identical lines.
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 65 of 74 (row DW-FU-41-4-5, DW-9-2-1, DW-1-3-1, DW-FU-15-4-2 (+ 34 more), `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md:101`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: One clause per row, naming only what that row changed.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-11: The 401 WWW-Authenticate header and JSON-RPC error body had no test
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: 401 refusals now carry WWW-Authenticate and a JSON-RPC error body, a client-visible protocol change, with no test. The row said 'update the transport tests'; the existing tests (test_mcp_transport_auth.py) only assert the status code.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The 401 test now asserts response.headers['www-authenticate'] starts with 'Bearer ' and the exact JSON-RPC error body with code -32001 (lines 134-145). The audit's evidence: git diff origin/main..HEAD -- src/platform/tests src/shared/packages/django-pyforge/tests shows no assertion on www-authenticate or the -32001 body.
+  location: src/platform/tests/test_mcp_host_sidecar.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 66 of 74 (row DW-FU-42-1-6, `src/shared/packages/django-pyforge/src/django_pyforge/mcp_auth.py:57-77`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a test asserting the header and envelope for a 401 (and that a 429 keeps {error, retry_after}).
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/platform/tests/test_mcp_host_sidecar.py:134` — The 401 test now asserts response.headers['www-authenticate'] starts with 'Bearer ' and the exact JSON-RPC error body with code -32001 (lines 134-145).
+
+### DW-steward-audit-2026-11-29-12: Six steward code or chart fixes still carry no test that fails before the change
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Six code or chart fixes carry no test, against the runbook rule 'add or extend a test that fails before the change when the fix is code': provision --env/--runner error rendering (--json shape) ; verify-deferred 'does not cover this commit' note (_commit_covered_by_head); 'installer wrote unexpected skill directories'; chart WAGTAILADMIN_BASE_URL (row asked for a helm-template assertion and docs); graph_store_pg InsufficientPrivilege path (row asked for two pg tests, only the UndefinedColumn test was adjusted); claude --help flag check in the eval driver.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): grep of tests finds nothing for 'wrote unexpected skill directories' (provision.py:1186), 'does not cover this commit' (preflight_verify.py:208) or WAGTAILADMIN_BASE_URL (chart _helpers.tpl); test_provision_runner.py:118 still has the old substring assertion. The audit's evidence: grep of the PR diff: no test names/strings for 'wrote unexpected skill', 'does not cover this commit', 'WAGTAILADMIN_BASE_URL', InsufficientPrivilege; tests/unit/test_provision_runner.py:118 is the old substring assertion.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/provision.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 67 of 74 (row DW-FU-6-1, DW-steward-103-6-3, DW-FU-46-3-3, DW-FU-20-1, DW-FU-41-3-10, DW-FU-45-2-3, `(several)`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add the six tests, or record in the 154.2 Spec Change Log why each is exempt.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-13: A duplicate closure points at DW-FU-10-2-3, a Tier-3 id with no ledger row
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Closed as 'duplicate of DW-FU-10-2-3', but no ledger row has that id: DW-FU-10-2-3 is the Tier-3 id, and the ledger row is DW-10-2-3 ('promoted ... id DW-FU-10-2-3 there'). The duplicate pointer dangles for anyone grepping the ledger. The triage's own fix text for this row was 'fold into DW-FU-10-2-3: both twins change together', a fold rather than a clean duplicate.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-FU-7-2-2 still resolves 'duplicate of DW-FU-10-2-3'; no '### DW-FU-10-2-3' heading exists (DW-10-2-3 at line 430 is the ledger row, open). The audit's evidence: grep -n '^### DW-FU-10-2-3' steward ledger: no match; line 437 'promoted: ... (id DW-FU-10-2-3 there)' sits under '### DW-10-2-3'. Same shape for marshal DW-14-1-1 -> DW-1-1-2 and atlas DW-A2-1 -> DW-B5-3, which do resolve (older '## DW-...' heading form).
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 68 of 74 (row DW-FU-7-2-2, `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md:2196`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Point the resolution at DW-10-2-3 and say what the two rows share; keep DW-10-2-3 open (it is).
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-14: Three duplicate closures cite a legacy alias or a different verb and leave the surviving row unchanged
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Three duplicate closures lose information: DW-FU-7-2-2 cites 'DW-FU-10-2-3', a legacy Tier-3 alias (the ledger row is DW-10-2-3); DW-FU-41-4-12 (LANGFLOW_REDIS_URL is a third consumer) is closed against DW-FU-41-4-2 whose text still names two consumers and was not updated; DW-FU-13-2 (workspace status never fetches) is closed against DW-FU-13-1-2 (start does not fetch), a different verb.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-FU-7-2-2 (line 2200), DW-FU-41-4-12 (line 4355, against DW-FU-41-4-2) and DW-FU-13-2 (line 1296, against DW-FU-13-1-2) keep the same duplicate resolutions; DW-FU-10-2-3 is still not a ledger heading. The audit's evidence: grep '^### DW-FU-10-2-3' -> no heading (promoted line names it as the Tier-3 id of DW-10-2-3); DW-FU-41-4-2 not among the 150 moved rows.
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 69 of 74 (row DW-FU-7-2-2, DW-FU-41-4-12, DW-FU-13-2, `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md:2196`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Cite ledger row ids, and append the third consumer / the status verb to the surviving row.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-15: A missing secrets-scan root prints 'steward crashed', and the volume-prefix env var is undocumented
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: A missing scan root now prints 'steward crashed (exit 2)' (it returns 2 into _worse); and the volume-prefix env var PYFORGE_ROUNDTRIP_VOLUME_PREFIX is a new, undocumented interface read from the script.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _scan_root still returns 2 for a missing root (line 196-198), cmd_secrets_scan still prints 'steward crashed (exit N)' for any worst other than 0 or 1 (line 223), and PYFORGE_ROUNDTRIP_VOLUME_PREFIX (line 333) appears nowhere in docs or usage text. The audit's evidence: _scan_root: 'root does not exist' returns 2; cmd_secrets_scan prints 'steward crashed (exit N)' for any worst not in (0,1).
+  location: scripts/container-gates
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 70 of 74 (row DW-FU-7-3 / DW-FU-7-4-3, `scripts/container-gates:196-200,334`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Return 1 (a finding) for a missing root, or print a distinct message; mention the env var in the script's usage text.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-16: Portal recall no longer passes SCRIBE_GRAPH_DSN, and the test never checks the passed environment
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: _grammar_recall now passes only PATH + ENVIRONMENT_ALLOWLIST. The sibling station verb for the same CLI (station_cli.py:279) passes SCRIBE_GRAPH_DSN as well, and scribe recall reads SCRIBE_GRAPH_DSN or DATABASE_URL (graph_store_plugins.py:68), so a deployment that sets either now silently loses the durable graph store for portal recall. The added test ignores the env kwarg, so the row's acceptance ('a test asserting a secret var is absent') is untested.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _grammar_recall still builds env from PATH plus ENVIRONMENT_ALLOWLIST only (line 73) while station_cli.py:279 passes SCRIBE_GRAPH_DSN; the test's _run(argv, **_kwargs) ignores env. The audit's evidence: station_cli.py:279 passthrough=('SCRIBE_GRAPH_DSN',); test_portal_client_call_runs_scribe_recall: 'def _run(argv, **_kwargs)' never reads env.
+  location: src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 71 of 74 (row DW-steward-119-2-2, `src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py:73`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add SCRIBE_GRAPH_DSN to the passed names and assert in the test that a secret var is absent and the DSN is present.
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-17: A locked-worktree test lost the Tier-3 fact from the skip reason it asserts
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The existing assertion in test_a_locked_worktree_moves_nothing was rewritten from the Tier-3 message 'Tier-3 work: <dir> (the worktree is locked)' to 'locked'. The fix is right (a locked worktree is now refused by name), but the skip reason no longer tells the operator the locked worktree also holds Tier-3 work.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The assertion is still result['skipped'][0]['reason'] == 'locked' (line 229), not the 'Tier-3 work: <dir> (the worktree is locked)' form. The audit's evidence: git diff -- test_workspace_delete_tier3.py: '- assert result["skipped"][0]["reason"] == f"Tier-3 work: {tier3_dir} (the worktree is locked)"' / '+ ... == "locked"'.
+  location: src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete_tier3.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 72 of 74 (row DW-steward-13-6-3, `src/shared/packages/pyforge-steward/tests/unit/test_workspace_delete_tier3.py:224-231`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Keep both facts in the reason (e.g. 'locked; Tier-3 work: <dir>').
+  severity: low
+  status: open
+
+### DW-steward-audit-2026-11-29-18: All 150 steward resolution lines and 94 status lines were written at column 0
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: All 150 'resolution:' lines and 94 of the 'status:' lines are written at column 0; the rest of every entry (and every earlier resolved row) uses a two-space field indent. Parsers tolerate it (chain.py _STATUS_RE is ^\s*status:) but the ledger is now mixed-format.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Steward ledger at HEAD has 3 column-0 status lines (same as pre-PR main) and 0 column-0 resolution lines (313 two-space ones); line 101 reads ' resolution: 2026-11-29 -- ...'. The audit's evidence: git diff origin/main..HEAD -- _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md: 82 '+status: resolved' and 12 '+status: closed' at col 0; 56 '+ status: resolved' indented.
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 73 of 74 (row all 150 moved rows, `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md:59-61`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Re-indent the 94 status lines and the 150 resolution lines to two spaces (normalize_deferred_ledgers.py).
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md:101` — Steward ledger at HEAD has 3 column-0 status lines (same as pre-PR main) and 0 column-0 resolution lines (313 two-space ones); line 101 reads ' resolution: 2026-11-29 -- ...'.
+
+### DW-steward-audit-2026-11-29-19: Forty-six fixed rows share copy-pasted resolution sentences listing several fixes
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: 46 fixed rows share a copy-pasted resolution sentence listing several fixes, so a row's resolution does not say what was done for that row (steward: 12 rows share one 'reconcile tests cover ...' line, 5 share one, 4 share one, five groups of 3, one of 2; marshal: 3, 2, 3). Example: DW-8-6-1, DW-FU-13-1-3 and DW-FU-46-2-6 each read 'a non-BMP TOML string stays a scalar, a false mapping section is an error, and --merged-only names a fresh branch.' The finding names steward,marshal; it is filed with steward, which owns the fleet's ledgers rules.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Identical 2026-11-29 resolution lines still group 38 steward rows (9 groups) and 8 marshal rows (3 groups, of 3, 3 and 2 rows), including DW-8-6-1, DW-FU-13-1-3 and DW-FU-46-2-6. The audit's evidence: python grouping of resolution lines for Story N.2 rows (scratchpad audit/r6): steward groups of 12, 5, 4, 3, 3, 3, 3, 3, 2; marshal groups 3, 2, 3.
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 74 of 74 (row -, `_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Give each row its own fix sentence (runbook: 'fixed: <what>'), at least naming the file or test that covers that row.
+  severity: low
+  status: open
+
+### DW-steward-duplicate-target-2026-11-30-1: DW-FU-7-2-2 is closed as a duplicate of a row id no ledger holds
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: steward's `DW-FU-7-2-2` reads `duplicate of DW-FU-10-2-3`, and no tracked row has that heading: `DW-FU-10-2-3` was the Tier-3 id of steward `DW-10-2-3`, a different finding, before promotion.
+  evidence: doctor Story 77.1's citation scan of the 80 audit lines (its Spec Change Log) found it; the line is dated 2026-11-29, before the cutoff, so `deferred-work-check` grandfathers it and does not fail it.
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md
+  origin: doctor Story 77.1's resolution-line citation scan (2026-11-30); carried by scribe Story 42.2
+  fix: re-read DW-FU-7-2-2 against DW-10-2-3 and the code; close it as `duplicate of DW-10-2-3` only if the two are one finding, else reopen it or close it with its own evidence.
+  severity: low
   status: open

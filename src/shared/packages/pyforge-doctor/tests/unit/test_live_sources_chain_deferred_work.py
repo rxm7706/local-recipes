@@ -1,7 +1,7 @@
 """Doctor Story 58.1 (spec-pyforge-doctor:CAP-97) -- the live-tree half of
 ``test_sources_chain_deferred_work.py``.
 
-These four tests read this repository's own deferred-work ledgers (the
+These tests read this repository's own deferred-work ledgers (the
 tracked ``deferred-work-ledger.md`` files and marshal's Tier-3
 ``deferred-work.md``), so they run in the station's live-tree half. Every
 other ``gather_deferred_work`` test builds its own tree and stays in
@@ -13,7 +13,7 @@ from __future__ import annotations
 from pathlib import Path
 
 import pytest
-from test_sources_chain_deferred_work import _uncited
+from test_sources_chain_deferred_work import _res_post, _resolution_uncited, _uncited
 
 from pyforge.doctor.sources import chain
 
@@ -156,5 +156,47 @@ def test_the_live_tracked_ledgers_carry_no_uncited_post_cutoff_verified_line() -
     assert (repo_root / "_bmad-output" / "projects").is_dir(), "the _bmad-output/projects tree is missing"
 
     uncited = _uncited(chain.gather_deferred_work(repo_root))
+
+    assert not uncited, [(f.evidence["project"], f.evidence["id"]) for f in uncited]
+
+
+# --- Story 77.1: the live-tree half of the `resolution:` citation rule ----------------------------
+#
+# The synthetic fixture cases build their own tree and live in test_sources_chain_deferred_work.py (the
+# package half names every check code: tests/meta/test_package_half_is_the_oracle.py). These two read this
+# repository: the audit commit's own lines, and main's ledgers.
+
+_RESOLUTION_FIXTURE = Path(__file__).resolve().parents[1] / "fixtures" / "chain" / "resolution-lines-7782858300.txt"
+
+
+def test_the_evidence_carrying_resolution_lines_of_7782858300_pass() -> None:
+    """The 80 lines the burn-down audit (commit 7782858300) rewrote to carry evidence, re-dated to the
+    cutoff and judged against this repository's own tracked rows (their ``duplicate of`` targets
+    must exist), carry their verdicts' evidence: each names the tree it checked by its SHA."""
+    lines = [
+        line
+        for line in _RESOLUTION_FIXTURE.read_text(encoding="utf-8").splitlines()
+        if line.startswith("resolution: 2026-11-29 — ")
+    ]
+    assert len(lines) == 80
+    known = chain.tracked_ledger_entry_ids(_repo_root())
+
+    gaps = {}
+    for line in lines:
+        value = line.removeprefix("resolution: ").replace("2026-11-29", _res_post(), 1)
+        gap = chain.resolution_line_gap(value, known)
+        if gap is not None:
+            gaps[value.split(":", 1)[0]] = gap
+    # One of the 80 is a real catch, not a miss: steward's DW-FU-7-2-2 is closed as a duplicate of
+    # DW-FU-10-2-3, an id no tracked row heads (it was the Tier-3 id of steward's DW-10-2-3, a different
+    # finding, before promotion). Dated 2026-11-29, it is grandfathered on ``main``.
+    assert gaps == {
+        f"{_res_post()} — duplicate of DW-FU-10-2-3": ("duplicate of DW-FU-10-2-3", "an existing target row"),
+    }
+
+
+def test_the_live_tracked_ledgers_carry_no_uncited_post_cutoff_resolution_line() -> None:
+    """``deferred-work-check`` exits 0 on ``main`` for this check: the cutoff rewrites no committed line."""
+    uncited = _resolution_uncited(chain.gather_deferred_work(_repo_root()))
 
     assert not uncited, [(f.evidence["project"], f.evidence["id"]) for f in uncited]

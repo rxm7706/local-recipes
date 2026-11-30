@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: f5f92d25053df6b8
-story_count: 570
-test_file_count: 309
+source_fingerprint: 1d2c4043e5b3ce7a
+story_count: 571
+test_file_count: 312
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 570
-- **Epics parsed:** 132
-- **Test files inventoried:** 309 under `src/shared/packages/pyforge-marshal/tests/`
+- **Stories parsed:** 571
+- **Epics parsed:** 133
+- **Test files inventoried:** 312 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f5f92d25053df6b8`
+- **Source fingerprint:** `1d2c4043e5b3ce7a`
 
 ## Risk Assessment
 
@@ -153,6 +153,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 132: fleet_scan reads the deck family as it now is (spec-pyforge-marshal CAP-60 amended)
 - Epic 133: The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)
 - Epic 134: The deferral burn-down closes what is done and fixes what is small
+- Epic 135: An unattended dispatch waits for a live-verified hook (spec-pyforge-marshal CAP-306)
 
 ### Low-risk epics
 
@@ -213,6 +214,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_fleet_picture_stranded_work.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_followup_review_carried.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_gate_record_write_path.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_kit_artifacts_ignored_not_the_tracked_skills.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_local_branch_refs_are_full_refnames.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_manifest_sync.py` | meta | none observed |
@@ -353,6 +355,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_stop_resume.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_usage_snapshot.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_bmadloop_wire.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_harness_hook_live_verified.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py` | unit | none observed |
@@ -390,6 +393,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_observer_mux.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_oidc_pkce.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_pkce.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_planning_cli.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_policy_live_tree.py` | unit | none observed |
@@ -1057,6 +1061,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 133.1 | The policy rule names the four layers the code folds | none observed |
 | 134.1 | the ledger closes the rows the burn-down found done | none observed |
 | 134.2 | the burn-down's quick fixes | none observed |
+| 135.1 | an unattended dispatch runs only on a harness whose deny hook is live-verified | none observed |
 
 ## Quality Gates
 

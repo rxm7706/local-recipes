@@ -99,6 +99,7 @@ _PROBE_KEYS: dict[str, tuple[tuple[tuple[str, ...], ...], frozenset[str]]] = {
     "env-or-file": ((("var", "file"),), frozenset({"var", "file", "key"})),
     "file": ((("path",),), frozenset({"path"})),
     "sysctl": ((("key", "min"),), frozenset({"key", "min"})),
+    "tmpdir-on-disk": ((), frozenset()),
 }
 PROBE_KINDS: tuple[str, ...] = tuple(_PROBE_KEYS)
 #: (kind, the group's keys) -> every key that group allows: a `tool` with `any_of` takes no top-level `version_argv`.
@@ -152,6 +153,51 @@ def host_platform(system: str | None = None, machine: str | None = None) -> str:
 
 
 # ── the composed duties (production seams) ──────────────────────────────────────────────────────────────────────
+
+
+#: Where the kernel lists this process's mounts (Linux). Absent elsewhere: the tmpfs row is then not applicable.
+_MOUNTS_FILE = Path("/proc/self/mounts")
+#: Filesystems held in memory: a preflight scratch there fills RAM and the lanes that build a site fail.
+_MEMORY_FILESYSTEMS = frozenset({"tmpfs", "ramfs"})
+#: The temporary directory's environment variables, in ``tempfile.gettempdir()``'s own order, and its POSIX fallback.
+_TEMP_VARIABLES = ("TMPDIR", "TEMP", "TMP")
+_POSIX_TEMP = "/tmp"  # noqa: S108 -- the name tempfile falls back to, read, never written
+
+
+def read_mounts() -> str | None:
+    """The mount table as ``/proc/self/mounts`` prints it, or ``None`` where there is none."""
+    try:
+        return _MOUNTS_FILE.read_text(encoding="utf-8", errors="replace")
+    except OSError:
+        return None
+
+
+def temporary_directory(environ: Mapping[str, str]) -> str:
+    """The directory ``tempfile`` would use for ``environ``: the first of ``TMPDIR``, ``TEMP`` and ``TMP`` that is set,
+    else ``/tmp`` (read from the variables, so a test can fake them; nothing is created or written)."""
+    return next((environ[name] for name in _TEMP_VARIABLES if environ.get(name)), _POSIX_TEMP)
+
+
+def mount_of(path: str, mounts: str) -> tuple[str, str] | None:
+    """``(mount point, filesystem type)`` of the mount that holds ``path`` (resolved), from a ``/proc/self/mounts``
+    text: the longest mount point that is ``path`` or one of its parents. ``None`` when no line parses."""
+    target = os.path.realpath(path)
+    best: tuple[str, str] | None = None
+    for line in mounts.splitlines():
+        fields = line.split()
+        if len(fields) < 3:
+            continue
+        point = fields[1].replace("\\040", " ").replace("\\011", "\t").replace("\\134", "\\")
+        inside = target == point or target.startswith(point.rstrip("/") + "/")
+        if inside and (best is None or len(point) > len(best[0])):
+            best = (point, fields[2])
+    return best
+
+
+def on_memory_filesystem(path: str, mounts: str | None) -> bool:
+    """Is ``path`` on tmpfs or ramfs? ``False`` when the mount table is absent or names no mount for it."""
+    found = mount_of(path, mounts) if mounts is not None else None
+    return found is not None and found[1] in _MEMORY_FILESYSTEMS
 
 
 def _session_findings(root: Path, names: Sequence[str]) -> dict[str, tuple[bool, str]]:
@@ -226,6 +272,7 @@ class MachineDeps:
     env_sync: Callable[[Path], tuple[bool, str]] = _env_sync
     lane_environments: Callable[[Path], dict[str, list[str]]] = _lane_environments
     pixi_floor: Callable[[Path], str] = _pixi_floor
+    mounts: Callable[[], str | None] = read_mounts
 
 
 def production_deps(root: Path) -> MachineDeps:
@@ -889,6 +936,23 @@ def _probe_sysctl(run: _Run, probe: Mapping[str, Any]) -> Outcome:
     return Outcome(OK, f"{probe['key']} is {text} (at least {minimum})", found=text, required=str(minimum))
 
 
+def _probe_tmpdir(run: _Run, probe: Mapping[str, Any]) -> Outcome:
+    """The temporary directory a preflight's scratch would use is on disk (Story 155.2): read from the environment's
+    temporary-directory variables and the mount table, never by creating a file. Not applicable without a mount table
+    (a machine that is not Linux)."""
+    path = temporary_directory(run.deps.environ)
+    mounts = run.deps.mounts()
+    if mounts is None:
+        return Outcome(NA, f"not applicable here: no mount table at {_MOUNTS_FILE} to read {path}'s filesystem from")
+    found = mount_of(path, mounts)
+    if found is None:
+        return Outcome(FAIL, f"no mount in {_MOUNTS_FILE} holds the temporary directory {path}")
+    point, kind = found
+    if kind in _MEMORY_FILESYSTEMS:
+        return Outcome(FAIL, f"the temporary directory {path} is on {kind} ({point}), held in memory", found=kind)
+    return Outcome(OK, f"the temporary directory {path} is on {kind} ({point})", found=kind)
+
+
 _PROBE_RUNNERS: dict[str, Callable[[_Run, Mapping[str, Any]], Outcome]] = {
     "tool": _probe_tool,
     "command": _probe_command,
@@ -902,6 +966,7 @@ _PROBE_RUNNERS: dict[str, Callable[[_Run, Mapping[str, Any]], Outcome]] = {
     "env-or-file": _probe_env_or_file,
     "file": _probe_file,
     "sysctl": _probe_sysctl,
+    "tmpdir-on-disk": _probe_tmpdir,
 }
 
 

@@ -85,6 +85,16 @@ def test_the_scripts_are_checked_with_the_shared_pyforge_rules() -> None:
 
 
 def test_the_lint_and_types_workflow_fires_on_the_scripts_and_the_manifest() -> None:
-    text = (ROOT / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8")
-    assert '- "_bmad/scripts/**"' in text
-    assert '- "_bmad/_config/files-manifest.csv"' in text
+    pathspecs = _lint_types_changes_pathspecs(ROOT)
+    assert "_bmad/scripts" in pathspecs
+    assert "_bmad/_config/files-manifest.csv" in pathspecs
+
+
+def _lint_types_changes_pathspecs(root: Path) -> list[str]:
+    """steward Story 155.5: lint-types.yml reports on every pull request; its `changes` job carries the paths the lint
+    gate reads, as the git pathspecs of one `git diff --quiet` (the list `on.pull_request.paths` held before)."""
+    import yaml  # noqa: PLC0415
+
+    workflow = yaml.safe_load((root / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
+    run = next(step["run"] for step in workflow["jobs"]["changes"]["steps"] if "run" in step)
+    return run.replace("\\\n", " ").split()

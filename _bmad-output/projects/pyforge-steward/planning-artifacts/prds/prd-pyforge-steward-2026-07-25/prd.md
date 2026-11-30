@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-11-29"   # AMENDED 2026-11-29 (steward Epic 153, spec->PRD after CAP-153 and CAP-159 were amended that day, the operator rulings "how to fix this so it doesnt happen again" and "Own PR, after #2458"): FR-32 gains the registered-twin clause; no FR added or renumbered, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-28, later still (steward Story 152.1, spec->PRD after CAP-135's amendment of the same day, the operator rulings "Repo-first" and "Everything in one PR"): no FR, arrow or AD moves, because none cited the clause that left; see the section below. Earlier the same day: AMENDED 2026-11-28, later (steward Story 151.1 review round 1, spec->PRD after CAP-176's second amendment of the day, the operator ruling "Widen to all platforms"): FR-50's nic clause adds "on every platform the feature solves"; no FR added or renumbered, no arrow moves. Earlier the same day: AMENDED 2026-11-28 (steward Story 151.1, spec->PRD after CAP-176's amendment of the same day): FR-50 names conda-forge and the floor >=0.18.0 for nic; no FR added or renumbered, no arrow moves. Prior "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
+updated: "2026-11-29"   # AMENDED 2026-11-29, later (steward Epics 155 and 156, spec->PRD after CAP-154, CAP-159, CAP-165 and CAP-183 were amended and CAP-186 minted that day, the operator rulings of 2026-11-29 on harness parity and the burn-down gates): FR-32, FR-38 and FR-57 gain dated clauses; FR-60 registered, citing CAP-186; FR-61 is the next free id; no FR renumbered or removed; see the section of that date. Earlier: AMENDED 2026-11-29 (steward Epic 153, spec->PRD after CAP-153 and CAP-159 were amended that day, the operator rulings "how to fix this so it doesnt happen again" and "Own PR, after #2458"): FR-32 gains the registered-twin clause; no FR added or renumbered, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-28, later still (steward Story 152.1, spec->PRD after CAP-135's amendment of the same day, the operator rulings "Repo-first" and "Everything in one PR"): no FR, arrow or AD moves, because none cited the clause that left; see the section below. Earlier the same day: AMENDED 2026-11-28, later (steward Story 151.1 review round 1, spec->PRD after CAP-176's second amendment of the day, the operator ruling "Widen to all platforms"): FR-50's nic clause adds "on every platform the feature solves"; no FR added or renumbered, no arrow moves. Earlier the same day: AMENDED 2026-11-28 (steward Story 151.1, spec->PRD after CAP-176's amendment of the same day): FR-50 names conda-forge and the floor >=0.18.0 for nic; no FR added or renumbered, no arrow moves. Prior "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
 # 2026-11-13  # RE-STAMPED 2026-11-13 (steward Story 122.5, the chain close): chain-currency cascade (spec -> PRD) for the re-derive of spec-pyforge-steward that flips the markers of CAP-153, CAP-166, CAP-179, CAP-181 and CAP-182 to shipped; no FR registered, renumbered, removed or amended. See § Currency reconciliation — 2026-11-13 (Story 122.5). Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (steward Story 122.1): chain-currency cascade (spec -> PRD) for this PR's one re-derive of spec-pyforge-steward and the 2026-11-11 re-derives of spec-python-foundry-cutover, spec-foundry-regenerate-not-fold and spec-foundry-capability-ledger; FR delta FR-53..FR-56 (registered at mint); pointers on the UJ-2, FR-8..FR-11, In Scope, SM-2, D6 and 2026-08-26 lines; FR-49's driver line corrected; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-11 (Story 122.1). Prior "2026-11-11"   # AMENDED 2026-11-11 (fix pass of the cutover-readiness mint): FR-54's Consequence follows CAP-180's corrected success (exit 1, never 70, the host command's own error; no message names --python); no FR registered, renumbered or removed. Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover-readiness mint, steward-station unit): FR-53 <- CAP-179, FR-54 <- CAP-180, FR-55 <- CAP-181 and FR-56 <- CAP-182 registered, each traced from its capability; no FR renumbered or removed. See § Currency reconciliation — 2026-11-10 (CAP-179..CAP-182). Story 122.1 writes the rest of the cascade (pointers, the driver line). Prior "2026-11-06"   # RE-STAMPED 2026-11-06 (CAP-20, Epic 119): chain-currency cascade (spec -> PRD); canopy:FR-51 registered, no other FR moves.
 # 2026-11-05  # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-04"   # RE-STAMPED 2026-11-04: chain-currency cascade (spec -> PRD) (the Surface reconcile of Stories 118.7 and 118.8 on spec-pyforge-steward and spec-pyforge-unifying-strategy); no CAP, FR, AD, epic or story moved. See § Currency reconciliation — 2026-11-04.
 # 2026-11-01  # RE-STAMPED 2026-11-01 (steward Stories 118.7 and 118.8): chain-currency cascade (spec -> PRD) for spec-pyforge-steward's amendments of CAP-176, CAP-177 and CAP-178; FR-50, FR-51 and FR-52 amended in place; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-01 (Stories 118.7 and 118.8). Prior "2026-11-01"
@@ -2327,7 +2327,11 @@ journaled. **Consequences:** on a single-station branch the verdict arrives in u
 clock on the 16-core reference laptop, and a budget check reading the journal reds a run that does
 not; a shared-surface branch still runs every lane, bounded by its slowest; verdicts stay each
 lane's exit code; `PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out; the not-covered list
-does not grow. Stories 71.1–71.7.
+does not grow. Stories 71.1–71.7. (Amended 2026-11-29 from CAP-159, Stories 155.2 and 156.2: the scratch lands on
+disk, `~/.cache/pyforge-preflight-tmp` when `TMPDIR` is unset or on tmpfs; a full run that exits 0 on a clean tree
+posts the commit status `pyforge/preflight-full` on the `HEAD` it ran, and a touched run, a red run, a dirty tree or a
+skip posts none; a blocking CI step reds a pull request that changes a path outside `recipes/` when its head carries
+no such status.)
 
 **ONE kernel FR space now FR-1..FR-32** (FR-33 = next free id; the `canopy:`, `suite:` and other
 prefixed satellite FR spaces are unchanged).
@@ -2548,6 +2552,14 @@ the server rulesets — enforces that one list, while a reachability guard cover
   which shows only the first ref, it needs the pushing tool's proof (CAP-156 as amended).
 - `workspace clean` parks an unlanded worktree's commits as a `preserve/` tag before removing it; a local tag is enough,
   and an undelivered push is reported as debt; behind `pyforge.steward.workspace_preserve_tag` (CAP-157 as amended).
+- (Amended 2026-11-29 from CAP-165, Stories 155.2, 155.5, 156.5 and 156.6.) A second ruleset document,
+  `docs/governance/rulesets/required-checks.json`, requires the Detectors and lint-types checks on `refs/heads/main` with
+  a bypass for the operator role, so the blocking CI steps bind; the operator applies it; the rulesets check validates
+  its shape and that each required check names a job of a tracked workflow. The session hook fails closed: an
+  interpreter that cannot import what it needs exits 2, and a payload it does not recognise on a gated tool is denied
+  naming the hook; `gh pr merge --admin` is a denial; Cursor's `preToolUse` events carry the hook before an edit or an
+  MCP call lands; a harness's denials count as live-verified only from a live denial, recorded in marshal's dispatch
+  profile for it; a tracked MCP config omits the submission tools until that harness's MCP denial is verified.
 
 Decomposes into **Epic 85** (Stories 85.2–85.5, beside the already-chained fix Story 85.1, amended to the roster key's
 new shape). Story 85.5 is minted `blocked` on marshal's Story 87.3, which ships `pyforge.core.preserve_refs`.
@@ -3289,7 +3301,7 @@ and `updated:`.
 
 #### FR-57: One read-only verb says whether this machine can do desktop, container or pod work, from a tracked list of checks ← CAP-183
 
-A developer or an agent on a machine that has never built this repository can run `steward init [--profile NAME ...]` and read, for the desktop, container, pod, ocp and nkp profiles, whether the machine is ready for that kind of work, from the rows of `docs/governance/machine-readiness.yaml` (required software, required configuration, environments, usable); each row that is not ok names its remedy as an exact command and says whether an agent may run it or it is the operator's, and the verb installs nothing and writes nothing. Consequence: `test_machine.py` and `test_machine_readiness_data.py` exit 0 and fail when a row names an environment, register package or session finding that does not exist, a remedy without `who`, or a floor that differs from its declared file; `steward init --profile container` exits 1 with an operator remedy when no container engine is on PATH while `steward init` and `steward validate-fast` exit 0 on that machine; `--profile nkp` reports `unsupported` off linux-64; a missing or schema-invalid data file exits 3 and an unknown profile 2.
+A developer or an agent on a machine that has never built this repository can run `steward init [--profile NAME ...]` and read, for the desktop, container, pod, ocp and nkp profiles, whether the machine is ready for that kind of work, from the rows of `docs/governance/machine-readiness.yaml` (required software, required configuration, environments, usable); each row that is not ok names its remedy as an exact command and says whether an agent may run it or it is the operator's, and the verb installs nothing and writes nothing. Consequence: `test_machine.py` and `test_machine_readiness_data.py` exit 0 and fail when a row names an environment, register package or session finding that does not exist, a remedy without `who`, or a floor that differs from its declared file; `steward init --profile container` exits 1 with an operator remedy when no container engine is on PATH while `steward init` and `steward validate-fast` exit 0 on that machine; `--profile nkp` reports `unsupported` off linux-64; a missing or schema-invalid data file exits 3 and an unknown profile 2. (Amended 2026-11-29 from CAP-183, Stories 155.2 and 156.2: the desktop rows also report `tmpdir-on-disk`, `hook-python` and `gh-status-write`, so a temp dir on tmpfs, a host Python the session hook cannot run on, and an account that cannot post the preflight receipt are each a named row with its remedy.)
 
 **Content changed:** this section added; FR-57 registered, derived from its CAP; no FR renumbered or removed. `updated:` bumped.
 
@@ -3332,6 +3344,18 @@ The declaration also names the exit codes of the mason, herald, steward, scribe 
 A caller can ask any station verb that prints JSON for it with either `--json` or `--format json`, and gets the same result from both. Each of the six stations with an `argparse` command line (doctor, herald, marshal, mason, steward, warden) gives every parser that accepts one spelling the other, through one kernel helper, and its public contract lists the added spelling. Nothing is renamed or removed, and a twin is matched only when spelled in full, so no abbreviation that resolved before turns ambiguous. A `--format` that names anything but `text` and `json` is left alone. Scribe and atlas are named as not aligned, with the reason; atlas's module entry points keep `--json` alone.
 
 **Content changed:** this section added; FR-59 registered, derived from its CAP; no FR renumbered or removed.
+
+#### FR-60: A fixed row's test is proved to fail without its fix ← CAP-186
+
+A reviewer or a burn-down session can run `steward preflight prove-row <DW-id>` on a deferred-work row resolved as
+`fixed:` and learn whether its named test node actually tests the fix: the verb reverts the fix's hunks in a scratch
+worktree, runs the node in the row's station environment, restores them and runs it again, and also runs the node on
+`origin/main`. **Consequences (testable):** exit 0 only when the node fails with the fix reverted, passes with it
+restored and does not pass on `origin/main`; exit 1 naming the row and the half that failed; exit 2 for a row it cannot
+judge; no run leaves a worktree, a branch or a changed file behind, and the verb writes no row; it is a verb of the
+existing `preflight` duty, so the duty count does not move.
+
+**Content changed:** this section added; FR-60 registered, derived from its CAP; no FR renumbered or removed.
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
@@ -3379,3 +3403,16 @@ clause (the ruff legs also cover `src/platform`) has no FR of its own to move: n
 grep of this file on 2026-11-29). No FR is added, renumbered or removed and no arrow moves.
 
 **Content changed:** FR-32's body; this section added; the `updated:` note extended.
+
+## Currency reconciliation — 2026-11-29, later (the gates bind every machine and every PR)
+
+*`spec→prd` edge: on 2026-11-29 the station Dream's entry "the gates bind every machine and every PR, and the Cursor
+pilot runs under them" and the operator's rulings of that day (D1, D3, D8, D10, D14, D18-D21, and the corrections D28)
+amended CAP-154, CAP-159, CAP-165 and CAP-183 and minted CAP-186; Epics 155 and 156 decompose them.*
+
+**FR delta.** FR-60 registered (← CAP-186), traced from the capability's intent and success. FR-32 (← CAP-159) gains the
+on-disk scratch and the preflight receipt; FR-38 (← CAP-165) gains the required-checks ruleset and the session hook's
+fail-closed coverage; FR-57 (← CAP-183) gains the three desktop rows. CAP-154's new clause has no FR of its own to move:
+no FR arrow names CAP-154 (checked by grep of this file on 2026-11-29); CAP-5 does not move. No FR is renumbered or removed; FR-61 is the next free id.
+
+**Content changed:** FR-32's, FR-38's and FR-57's bodies; FR-60 and this section added; the `updated:` note extended.

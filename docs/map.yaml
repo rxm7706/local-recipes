@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-29T07:25:20-06:00'
-      tree: 590b8750de5f7a88b98d06f13f699078315a180a
+      derived_at: '2026-11-30T00:24:25-06:00'
+      tree: 0f5b30e041e7b37fb285ee34da2a87de7246c558-dirty
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -190,6 +190,10 @@ pages:
     quadrant: how-to
     owner: steward
     kind: authored
+  - path: how-to/run-a-deferral-burn-down.md
+    quadrant: how-to
+    owner: steward
+    kind: authored
   - path: how-to/run-atlas-pipelines-and-read-datasets.md
     quadrant: how-to
     owner: atlas
@@ -255,8 +259,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-11-26T11:17:19-06:00'
-      tree: 4c72fc94de16c164a787a908b2f868075042f12a
+      derived_at: '2026-11-30T02:02:17-06:00'
+      tree: ee5d87b2f92d3e6f64a6e994d481742f89d813c6
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
@@ -279,8 +283,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-11-29T14:10:51-06:00'
-      tree: a3be19c825cd4f08809296ea88cbca3ac08e8ba5
+      derived_at: '2026-11-30T03:20:26-06:00'
+      tree: 0116135b8aa38b1e61995b7b5b2f4083fae9fd29-dirty
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -315,8 +319,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-11-29T20:24:45-06:00'
-      tree: c150fbcbc643ba469416c0606aff11ae961e79a3-dirty
+      derived_at: '2026-11-30T03:17:02-06:00'
+      tree: 0a0caa8ac65baa60a193db20f937d97112d572a8-dirty
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward

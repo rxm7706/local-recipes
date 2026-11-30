@@ -337,6 +337,7 @@ _DEGRADE_CALL_SITES = {
     "status_body_consistency": 1,
     "writer_lock": 1,
     "deck_currency": 1,
+    "hunk_survival": 1,
 }
 
 

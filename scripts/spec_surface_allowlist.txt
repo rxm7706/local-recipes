@@ -72,7 +72,6 @@ pre-commit-config.yaml   # inherited staged-recipes hooks config (upstream-owned
 helm/lasuite-docs/values.yaml  # stray inherited file — archive candidate, flagged 2026-07-23
 .github/**               # CI: inherited staged-recipes + dashboard workflow
 .cursor/**               # thin per-tool pointer files (AGENTS.md family)
-.windsurfrules           # thin per-tool pointer (AGENTS.md family)
 .scripts/**              # inherited staged-recipes helper scripts (upstream-owned)
 # AGENTS.md removed 2026-09-13 — spec-scribe-knowledge-layers CAP-5
 # (surface) now governs it. GEMINI.md removed 2026-09-19 — spec-pyforge-scribe
@@ -86,7 +85,6 @@ LICENSE*                 # license
 .ci_support/**           # inherited staged-recipes CI support (upstream-owned)
 .appveyor.yml.notused    # inherited staged-recipes remnant (upstream-owned)
 .vscode/**               # IDE metadata (settings.json is tracked); .idea/** removed 2026-09-05, untracked entirely (gitignored) rather than allowlisted
-.junie/**                # per-tool pointer (AGENTS.md family)
 .prettierignore          # repo plumbing
 .pixi/**                 # tracked pixi shim files (env itself is gitignored)
 src/sentinel/**          # sentinel-lineage prototype (the knowledge-graph core [[pyforge-scribe]] inherited); not the scribe package spec-pyforge-scribe describes — govern it when Scribe absorbs it

@@ -582,12 +582,22 @@ def _oracle_outputs(repo: Path, workflow: str, tmp_path: Path) -> dict[str, str]
     return dict(line.split("=", 1) for line in output.read_text(encoding="utf-8").splitlines() if "=" in line)
 
 
+def _oracle_lint_types_runs(repo: Path, tmp_path: Path, changed: list[str]) -> bool:
+    """Story 155.5: lint-types.yml reports on every pull request and decides in its own `changes` job whether the
+    lint job runs (its old `on.pull_request.paths` list moved there, so a required check never waits). A workflow
+    copy that still filters by path keeps the old reading."""
+    data = yaml.safe_load((repo / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
+    if "changes" not in data.get("jobs", {}):
+        return _oracle_fires(repo, "lint-types.yml", changed)
+    return _oracle_outputs(repo, "lint-types.yml", tmp_path).get("run") == "true"
+
+
 def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
     """The lanes the workflows' own rules run for the committed diff. The job -> lane pairs
     below are the TEST's reading of the workflows; steward holds none of them."""
     changed = [p for p in _git(repo, "diff", "--name-only", "refs/remotes/origin/main...HEAD").splitlines() if p]
     chosen: set[str] = set()
-    if _oracle_fires(repo, "lint-types.yml", changed):
+    if _oracle_lint_types_runs(repo, tmp_path, changed):
         chosen |= LINT
     chosen |= {
         "detectors-ci",
@@ -1357,3 +1367,29 @@ def test_a_run_without_the_twin_installs_none_of_its_environments(tmp_path: Path
     events = _install_order(make_repo(tmp_path, MARSHAL_ONLY))
     assert f"run {PLATFORM_TWIN}" not in events
     assert not {"install platform-ci-test", "install platform-dev"} & set(events)
+
+
+# ---------------------------------------------------------------------------
+# Story 155.5 (spec-pyforge-steward CAP-165, amended 2026-11-29; ruling D20): lint-types reports on every pull request
+# ---------------------------------------------------------------------------
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+def test_preflight_ci_selects_lint_types_through_its_changes_job_for_a_package_change(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path, {"src/shared/packages/pyforge-marshal/src/x.py": "x\n"})
+
+    selection = select(repo)
+
+    assert LINT <= selected_tasks(selection)
+    data = yaml.safe_load((repo / ".github" / "workflows" / "lint-types.yml").read_text(encoding="utf-8"))
+    assert "paths" not in (data[True].get("pull_request") or {}), "lint-types.yml still filters pull_request by path"
+
+
+@pytest.mark.usefixtures("workflow_changes_bash")
+def test_preflight_ci_skips_lint_types_through_its_changes_job_for_a_recipes_only_change(tmp_path: Path) -> None:
+    repo = make_repo(tmp_path, {"recipes/example/recipe.yaml": "package: {name: x}\n"})
+
+    selection = select(repo)
+
+    assert not (LINT - {"target-version-check", "precommit-config-check"}) & selected_tasks(selection)
+    assert oracle_selection(repo, tmp_path) == selected_tasks(selection) - NO_CI_COUNTERPART

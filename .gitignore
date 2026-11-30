@@ -814,6 +814,11 @@ data.locks/
 .claude/.headroom_wrap_marker.json
 .claude/.headroom_wrap_owners.json
 
+# SKF export results (scribe Story 42.4, ruling D12): every `skf-export-skill` run writes
+# export-skill-result-<YYYYMMDD-HHmmss>.json and its copy export-skill-result-latest.json beside
+# the skills, the per-machine output SKF's own pipelines read after an export. Never tracked.
+.claude/skills/export-skill-result-*.json
+
 # pyforge-marshal: advisory-lock sidecar files (Story 4.9, AD-42) --
 # `marshal deploy promote`'s FsPort.acquire_advisory_lock creates
 # `planning-artifacts/specs.lock` to serialize concurrent promotions;

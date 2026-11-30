@@ -72,6 +72,14 @@ scope:
     WARN's evidence is its deck's count and first 20 findings; a finding with no
     readable deck is grouped under `?`; a drifted report whose findings list is
     empty or holds a non-object is the deck-currency-unavailable WARN.
+    Updated 2026-11-30 as 0.1.7 (after doctor Stories 77.1 and 77.2,
+    spec-pyforge-doctor CAP-29 amended 2026-11-29 and CAP-102). Carry: the
+    hunk-survival Source judges each deferred-work row resolved in
+    merge-base(--base, --head)..--head, a FAIL per row whose fix is undone at
+    HEAD and per test-only row whose commit also changes production code; it
+    takes --base and --head. deferred-work FAILs a resolution line dated
+    2026-11-30 or later that lacks its verdict's evidence
+    (resolution-line-uncited).
   rationale:
     recommended: specific-modules
     chosen: specific-modules

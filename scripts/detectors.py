@@ -366,6 +366,11 @@ _DOCTOR_SOURCE_TASKS: tuple[tuple[str, str], ...] = (
     # roster, the merge base and the flag tree at it, all read from git.
     # The `writer-lock-check` pixi task is steward Story 124.1's.
     ("writer-lock", "writer-lock-check"),
+    # doctor Story 77.2 (spec-pyforge-doctor CAP-102): each deferred-work row
+    # resolved on the branch keeps its fix at HEAD, and a test-only row's
+    # commit touches tests only. Offline: plain git over the merge-base range.
+    # steward Story 155.1 re-runs it as a blocking step of the Detectors job.
+    ("hunk-survival", "hunk-survival-check"),
 )
 
 

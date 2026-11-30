@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-11-29"
-source_sha: "6591bea0c00cea25c571bea067469b69f5fc1c43"
+updated: "2026-11-30"
+source_sha: "bef08a57fbdc7f11750be81dfd755c3207795806"
 extract: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -1191,6 +1191,14 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-28"
+  - id: pyforge-doctor:CAP-102
+    spec: pyforge-doctor
+    station: pyforge-doctor
+    heading: a resolved row's fix survives the branch, and a test-only row touches only tests
+    path: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-30"
   - id: pyforge-herald:CAP-1
     spec: pyforge-herald
     station: pyforge-herald
@@ -3892,6 +3900,14 @@ capabilities:
     path: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
     mode: rebuild
     state: planned
+  - id: pyforge-marshal:CAP-306
+    spec: pyforge-marshal
+    station: pyforge-marshal
+    heading: an unattended dispatch runs only on a harness whose deny hook is live-verified
+    path: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-30"
   - id: pyforge-testing-charter:CAP-1
     spec: pyforge-testing-charter
     station: pyforge-marshal
@@ -5812,6 +5828,14 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-26"
+  - id: pyforge-steward:CAP-186
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: a fixed row's test is proved to fail without its fix
+    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+    mode: rebuild
+    state: planned
+    defaulted: "2026-11-30"
   - id: pyforge-unifying-strategy:CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward

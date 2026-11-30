@@ -8,7 +8,7 @@ sources:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
   - docs/governance/ci-surfaces.yaml
   - scripts/platform-ci-local.sh
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # How to run and read the pre-push preflight

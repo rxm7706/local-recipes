@@ -3572,3 +3572,27 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
   status: resolved
   resolution: 2026-11-29 — fixed: `_resolve_surface_paths` drops any path with `__pycache__` in its parts. (deferral burn-down, Story 76.2)
+
+### DW-doctor-77-2-1: hunk-survival reads a refined one-line addition as undone
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests.md`
+  summary: A fix hunk that only adds lines is judged undone when none of its added lines is left in the file, so a later commit that edits the one added line in place (an annotation, a default) reads as a revert.
+  evidence: Replaying `python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 3bc0160e1d --json` (exit 2) fails marshal DW-5-9-1 and DW-FU-4-10 on `ffa622265c`'s `cli/retire.py`: its added `worktree_path: str | None = None` reads `worktree_path: Path | None = None` at `3bc0160e1d` (`src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/retire.py:424`). Exact line matching cannot tell that edit from a revert; fuzzy matching made real reverts (the atlas `core_sources.py` one) pass in the measurement of doctor Story 77.2.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: doctor Story 77.2 (branch `harness-parity-gates`), the replay its AC3 names
+  fix: a remedy the source can prove on both cases: an edited added line that keeps its left-hand name, or the row re-cited by a line naming the commit that edited it (the documented remedy today).
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-77-2-2: hunk-survival reads a re-derived generated stamp as undone
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests.md`
+  summary: A row resolved by regenerating a generated file whose stamp lines (`derived_at`, `tree`) a later regeneration rewrites reads as undone.
+  evidence: The same replay fails DW-FU-42-1-6 on `d4f1acc9f4`'s `docs/map.yaml`, whose `derived_at` and `tree` stamp lines `8cec5ab552` re-derived; the generator is `scripts/docs_pixi_tasks.py` (and its siblings that stamp `docs/map.yaml`).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: doctor Story 77.2 (branch `harness-parity-gates`), the replay its AC3 names
+  fix: treat a generator's stamp lines as inert, read from the generators' own stamp keys, or re-cite such a row with the commit that re-derived it (the documented remedy today).
+  owner: doctor
+  severity: low
+  status: open

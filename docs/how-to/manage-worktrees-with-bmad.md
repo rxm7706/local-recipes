@@ -5,7 +5,7 @@ sources:
   - scripts/worktree_sweep.py
   - scripts/bmad-switch
   - _bmad/scripts/resolve_config.py
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # How to Manage Worktrees with BMAD

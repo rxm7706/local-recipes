@@ -100,6 +100,17 @@ error string the caller reports as ``MRS-DISP-028``, never a crash --
 the same packaged-strict/overlay-tolerant split ``bmad_loop``'s own loader
 applies.
 
+**The live-verified hook record** (Story 135.1, spec-pyforge-marshal CAP-306): a profile may carry
+``hook_live_verified`` (an ISO date: the day a live session of that harness was denied by the session hook) and
+``hook_live_verified_evidence`` (where that denial is recorded). Only the live-verification step writes them into a
+packaged profile (spec-pyforge-steward CAP-165, steward Story 156.5). The harness walk skips a profile without the
+record (``MRS-DISP-068``), so an unattended dispatch never launches a harness whose deny hook nobody has seen deny. A
+malformed record (a date that does not parse, a date without evidence, evidence without a date) never raises: it reads
+as no record and carries ``hook_record_error``, which the walk names when it skips the profile -- one bad record must
+not stop every other harness, and the gate stays closed. A repo overlay may clear the record (omit it), never set or
+change it: an overlay whose record differs from the packaged profile's is a recorded load error, and the packaged
+profile stands (AD-27).
+
 **bmad-loop translation** (``BMADLOOP_ADAPTER_BY_PROFILE``): a CODE
 constant, deliberately not a TOML field -- it keeps
 ``render_policy_toml``'s derivation free of file I/O and the translation
@@ -110,6 +121,7 @@ through to the next preference entry.
 
 from __future__ import annotations
 
+import datetime as dt
 import hashlib
 import re
 import tomllib
@@ -203,6 +215,9 @@ _PROFILE_KEYS: frozenset[str] = frozenset(
         "fix_only_argv",
         # Story 84.1 (CAP-285): optional live model-list source declaration.
         "model_list",
+        # Story 135.1 (CAP-306): the live-verified deny-hook record, written only by steward Story 156.5.
+        "hook_live_verified",
+        "hook_live_verified_evidence",
     }
 )
 
@@ -411,6 +426,10 @@ class HarnessProfile:
     resume_argv: tuple[str, ...] = ()
     fix_only_argv: tuple[str, ...] = ()
     model_list: ModelListSource | None = None
+    hook_live_verified: dt.date | None = None
+    hook_live_verified_evidence: str = ""
+    #: Why a declared record does not count, or ``""``; the walk names it when it skips the profile.
+    hook_record_error: str = ""
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "model_map", MappingProxyType(dict(self.model_map)))
@@ -592,6 +611,33 @@ def parse_wrapper(data: Mapping[str, object], *, source: str) -> HarnessWrapper:
     )
 
 
+def _parse_hook_record(data: Mapping[str, object], source: str) -> tuple[dt.date | None, str, str]:
+    """``(hook_live_verified, hook_live_verified_evidence, hook_record_error)`` (Story 135.1, CAP-306). A malformed
+    record never raises: it reads as no record, with the reason in the third slot, so the walk fails closed on that
+    profile alone."""
+    raw_date = data.get("hook_live_verified")
+    raw_evidence = data.get("hook_live_verified_evidence")
+    if raw_date is None and raw_evidence is None:
+        return None, "", ""
+    if raw_date is None:
+        return None, "", f"{source}: 'hook_live_verified_evidence' is set without 'hook_live_verified'"
+    when: dt.date | None = None
+    if isinstance(raw_date, dt.datetime):
+        when = None
+    elif isinstance(raw_date, dt.date):
+        when = raw_date
+    elif isinstance(raw_date, str):
+        try:
+            when = dt.date.fromisoformat(raw_date)
+        except ValueError:
+            when = None
+    if when is None:
+        return None, "", f"{source}: 'hook_live_verified' {raw_date!r} is not an ISO date (YYYY-MM-DD)"
+    if not isinstance(raw_evidence, str) or not raw_evidence.strip():
+        return None, "", f"{source}: 'hook_live_verified' needs a non-empty 'hook_live_verified_evidence'"
+    return when, raw_evidence.strip(), ""
+
+
 def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
     """Validate one already-parsed profile document into a
     ``HarnessProfile``; raises ``HarnessProfileError`` naming ``source`` on
@@ -703,6 +749,7 @@ def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
                 f"{_PROMPT_FILE_TOKEN!r}"
             )
 
+    hook_live_verified, hook_live_verified_evidence, hook_record_error = _parse_hook_record(data, source)
     return HarnessProfile(
         name=name,
         binary=binary,
@@ -721,6 +768,9 @@ def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
         resume_argv=resume_argv,
         fix_only_argv=fix_only_argv,
         model_list=model_list,
+        hook_live_verified=hook_live_verified,
+        hook_live_verified_evidence=hook_live_verified_evidence,
+        hook_record_error=hook_record_error,
     )
 
 
@@ -758,6 +808,24 @@ def _inherit_packaged_model_list(base: HarnessProfile, overlay: HarnessProfile) 
     return replace(overlay, model_list=base.model_list)
 
 
+def _overlay_hook_record_error(base: HarnessProfile | None, overlay: HarnessProfile, source: str) -> str | None:
+    """An overlay may clear the live-verified hook record, never set or change it (Story 135.1, CAP-306; AD-27)."""
+    declared = overlay.hook_live_verified is not None or bool(overlay.hook_record_error)
+    if not declared:
+        return None
+    if (
+        base is not None
+        and not overlay.hook_record_error
+        and (overlay.hook_live_verified, overlay.hook_live_verified_evidence)
+        == (base.hook_live_verified, base.hook_live_verified_evidence)
+    ):
+        return None
+    return (
+        f"{source}: an overlay may clear 'hook_live_verified', never set it -- only the live-verification step "
+        "writes the record into the packaged profile"
+    )
+
+
 def load_profiles(
     repo_root: Path | None,
 ) -> tuple[dict[str, HarnessProfile], tuple[str, ...]]:
@@ -779,6 +847,9 @@ def load_profiles(
             text = path.read_text(encoding="utf-8")
             overlay = _parse_profile_toml(text, source=f"overlay profile {path}", expected_name=path.stem)
             base = profiles.get(path.stem)
+            record_error = _overlay_hook_record_error(base, overlay, f"overlay profile {path}")
+            if record_error is not None:
+                raise HarnessProfileError(record_error)
             if base is not None:
                 overlay = _inherit_packaged_model_list(base, overlay)
             profiles[path.stem] = overlay

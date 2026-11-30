@@ -49,6 +49,7 @@ on:
       - 'pixi.lock'
       - '.claude/**'
       - '.cursor/**'
+      - '.cursorrules'
       - '.dockerignore'
       - '.gemini/**'
       - '.github/copilot-instructions.md'
@@ -106,6 +107,7 @@ on:
       - 'pixi.lock'
       - '.claude/**'
       - '.cursor/**'
+      - '.cursorrules'
       - '.dockerignore'
       - '.gemini/**'
       - '.github/copilot-instructions.md'
@@ -451,6 +453,7 @@ jobs:
             .cursor/rules/scribe-recall.mdc
             .cursor/rules/specs.mdc
             .cursor/rules/trunk-worktree-pr.mdc
+            .cursorrules
             .gemini/settings.json
             .github/copilot-instructions.md
             .vscode/settings.json
@@ -503,7 +506,9 @@ jobs:
             .claude/memory/MEMORY.md
             .claude/settings.json
             .claude/skills
+            .claude/tools/conda_forge_server.py
             .cursor/environment.json
+            .cursor/mcp.json
             .github/workflows
             .gitignore
             .pre-commit-config.yaml

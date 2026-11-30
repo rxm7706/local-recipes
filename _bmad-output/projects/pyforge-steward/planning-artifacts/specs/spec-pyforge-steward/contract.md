@@ -124,7 +124,7 @@ root. `main()` is the sole owner of the exit code (canopy:AD-8): a duty returns 
 | `steward quarantine` | `--json`, `--corridor`, `--format` | — | CAP-143 | The shelf for inbound rows without a passport. |
 | `steward quarantine admit` | `--vendor-id`, `--jira-key`, `--github-item-id`, `--title`, `--arrived-at` | — | CAP-143 | Admits an inbound row without a passport; mints during the configured window, then refuses to mint. |
 | `steward quarantine shelf` | `--include-linked` | — | CAP-143 | Lists the unlinked rows on the shelf. |
-| `steward session check` | `--repo`, `--project`, `--json`, `--format` | — | CAP-5, CAP-162 | One verdict over the seven session preconditions; the bmad-method finding is `bmad-drift-check`'s exit, read by command (spec-pyforge-steward:CAP-182). |
+| `steward session check` | `--repo`, `--project`, `--json`, `--format` | — | CAP-5, CAP-162, CAP-154 | One verdict over the eight session preconditions; the bmad-method finding is `bmad-drift-check`'s exit, read by command (spec-pyforge-steward:CAP-182); the git-hooks finding is `steward init`'s `git-hooks` probe (Story 155.3). |
 | `steward estate plan` | `--json`, `--due`, `--format` | — | CAP-167 | Dry-runs the pin upgrade through the pin policy; `--due` exits non-zero when the last journal is older than 30 days or absent; exits 3 when the pixi dry run fails. |
 | `steward estate refresh` | `--transitive` | — | CAP-167 | Runs the upgrade, restores losses, re-locks and journals. `--transitive` (`pixi update`) is operator-only, denied to agents by the session hook. |
 | `steward estate reconcile` | — | — | CAP-167 | Regenerates the derived surfaces, runs the gating checks, reconciles spec-surface drift. |
@@ -139,6 +139,8 @@ root. `main()` is the sole owner of the exit code (canopy:AD-8): a duty returns 
 | `steward pages deploy` | `--dry-run`, `--wait` | — | CAP-168 | Triggers one `pages.yml` run on `main` and names it. |
 | `steward pages status` | `--json`, `--site-url`, `--format` | — | CAP-168 | The live root, the last `pages.yml` run and the registry verdict. Every `pages` verb sits behind `pyforge.steward.pages_duty`. |
 | `steward preflight verify-deferred` | `--since` | — | CAP-159 | Lists the runs that left lanes to CI and the pushes that skipped the preflight, then runs the full preflight on HEAD: exit 0 green, 1 red, 3 could not run. |
+| `steward preflight prove-row` | `--station`, `--json`, `--format` | `<row>` | CAP-186 | Proves one fixed deferred-work row: reverts its fix commit's hunks outside tests and planning files in a detached scratch worktree of `HEAD`, runs the row's test node in its station environment (`pixi run --as-is`), restores and runs it again, and runs it on `origin/main` when the node's file is there and the fix is not: exit 0 proved, 1 not proved (the half that failed is named), 2 cannot be judged. It writes no row, creates no branch, and removes every scratch worktree on every exit (Story 156.1). |
+| `steward preflight receipt post` | `--sha`, `--wait` | — | CAP-159 | Posts a green full run's recorded receipt, the commit status `pyforge/preflight-full` (state `success`), on that exact SHA of `rxm7706/local-recipes` once the commit is on `origin`, polling up to `--wait` seconds: exit 0 posted, 1 not posted (the post failed, or the commit did not arrive; the waiter writes `<sha>.timeout` beside the receipt), 2 no green full run recorded that SHA. A full `pr-preflight` that exits 0 on a clean tree records the receipt under `~/.cache/pyforge-preflight-tmp/receipts/` and posts at once, or, when `HEAD` is not yet on `origin` (the `pre-push` case), starts this verb detached. The Detectors job's last step (`scripts/preflight_receipt_check.py`) waits for the status on the pull request's head; a receipt posted after its bound needs `gh run rerun <run-id> --failed --repo rxm7706/local-recipes` (Story 156.2). |
 
 `five_tier.py` is a check library with no verb (canopy:AD-14's five-tier completeness, read by
 `tests/meta/test_five_tier_check.py` and `.github/workflows/pyforge-pip-install.yml`); it is not part of the CLI.
@@ -218,12 +220,13 @@ Steward also hands its whole environment to some children (minus named scrubs); 
 name and is not listed. Names steward sets for a child and never reads: `GH_HOST` and `GH_ENTERPRISE_TOKEN` (`steward
 keys exec`, after removing the ambient GitHub token variables), `KUBECONFIG` (the pack step), the names of the config's
 `.env` secrets (`steward deploy nic`; the config chooses them), `PIXI_FROZEN` (`steward session check`'s
-`bmad-drift-check` child), `TMPDIR`, `COVERAGE_FILE`, `PYTEST_XDIST_AUTO_NUM_WORKERS` and the `GITHUB_*` step
+`bmad-drift-check` child), `COVERAGE_FILE`, `PYTEST_XDIST_AUTO_NUM_WORKERS` and the `GITHUB_*` step
 variables (the preflight's lanes and its CI-rule evaluator), and the git identity (`GIT_AUTHOR_*`, `GIT_COMMITTER_*`)
 with `GIT_DIR` and `GIT_WORK_TREE` of the preflight's snapshot git. Names steward sets for a child that it also reads
 (each a row below): `CONDA_PREFIX` (`steward provision`'s installer child), `PATH` (`steward upgrade bmad-core
 --apply`'s installer), `BMAD_ACTIVE_PROJECT` (`steward upgrade bmad-core`'s config-layer probe), `GIT_INDEX_FILE`
-(the snapshot index) and `PYFORGE_PREFLIGHT_SCOPE` (`steward preflight verify-deferred`'s child). `steward shell-init`
+(the snapshot index), `PYFORGE_PREFLIGHT_SCOPE` (`steward preflight verify-deferred`'s child) and `TMPDIR` (each
+preflight lane's, set to its scratch directory). `steward shell-init`
 sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's shell to export.
 
 | Variable | Read by | Effect | Capability |
@@ -237,12 +240,15 @@ sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's s
 | `PATH` | `bootstrap.py`, `upgrade.py` | `steward shell-init` prepends `~/.pixi/bin`; `steward upgrade bmad-core --apply` prepends the pixi bin to the installer's `PATH` and looks the installer up there. | CAP-48, CAP-14 |
 | `PIXI_ENVIRONMENT_NAME` | `preflight.py` | The invoking environment of a lane whose dependency names none (default `pyforge-guild`). | CAP-159 |
 | `PIXI_PROJECT_ROOT` | `preflight.py`, `preflight_budget.py` | The repository root of `python -m pyforge.steward.preflight` and of its `--budget` report (default `.`). | CAP-159, CAP-175 |
-| `PYTHONDONTWRITEBYTECODE` | `preflight.py` | Removed from every lane's environment: a lane writes bytecode beside its sources (`__pycache__/`, gitignored) whatever its caller set, so its workers do not compile every module again on every run. | CAP-175 |
+| `PYTHONPATH` | `prove_row.py` | `steward preflight prove-row` prepends the scratch worktree's package sources (`src/shared/packages/*/src`) for the test node's run, so the code under test is the worktree's, ahead of the environment's editable installs. | CAP-186 |
+| `PYTHONDONTWRITEBYTECODE` | `preflight.py`, `prove_row.py` | Removed from every lane's environment: a lane writes bytecode beside its sources (`__pycache__/`, gitignored) whatever its caller set, so its workers do not compile every module again on every run. `steward preflight prove-row` sets it to `1` for the test node's run, so a revert and its restore in the same second never share a stale `.pyc` (Story 156.1). | CAP-175, CAP-186 |
 | `PYFORGE_PREFLIGHT_REUSE` | `preflight.py` | `0` runs every selected lane again; unset, a clean checkout whose journal holds a green run of the same commit, tree, base, local day and gate variables (`PYFORGE_*`, `HERALD_*`, `CI*`, `PYTEST_ADDOPTS`, whether a GitHub token is set) that ended no more than half an hour ago and passed every selected lane, with no later run of that state that was not green, runs nothing and journals a `reuse` record. | CAP-175 |
+| `PYFORGE_PREFLIGHT_SKIP` | `preflight_receipt.py` | `1` (the `pre-push` hook's one opt-out, journaled by the hook) means the run posts no receipt: only a full, green run on a clean tree posts `pyforge/preflight-full` (Story 156.2). | CAP-159 |
 | `PYFORGE_PREFLIGHT_SCOPE` | `preflight.py` | `touched` or `full`; unset follows `pyforge.steward.preflight_ci_arbitrates`. `steward preflight verify-deferred` sets it to `full` for its child. | CAP-159 |
 | `PYFORGE_REPO_ROOT` | `dashboard/views_htmx.py` | The repository root the HTMX ledger views read when the Django setting of the same name is absent. | CAP-146 |
 | `PYFORGE_STUDIO_ROOT` | `suite.py` | The Manticore studio root the wired-or-not probe reads (default under the home directory). | CAP-21, CAP-34 |
-| `PYTEST_ADDOPTS` | `preflight.py`, `preflight_suite_reduction.py` | A lane's own pytest options are kept and the lane's basetemp and cache flags appended; a reduced suite strips the inherited ones. | CAP-159, CAP-175 |
+| `PYTEST_ADDOPTS` | `preflight.py`, `preflight_suite_reduction.py`, `prove_row.py` | A lane's own pytest options are kept and the lane's basetemp and cache flags appended; a reduced suite strips the inherited ones. `steward preflight prove-row` removes it from the test node's run, whose pytest would otherwise share and wipe the caller's `--basetemp` (Story 156.1). | CAP-159, CAP-175, CAP-186 |
+| `TMPDIR` | `preflight.py`, `machine.py` | The preflight's scratch root: kept when set and on disk; unset or on tmpfs or ramfs (read from `/proc/self/mounts`), the scratch goes under `~/.cache/pyforge-preflight-tmp` (ruling D19). `steward init`'s row `tmpdir-on-disk` reads it, then `TEMP` and `TMP`, then `/tmp`, as `tempfile` does. | CAP-159, CAP-183 |
 | `SOPS_AGE_KEY_FILE` | `deploy_nic.py` | The age identity that decrypts the config's `.env` when the config names an `env:` secret. | CAP-176 |
 | `PYFORGE_ASSERTION_PUBLIC_KEY` | `dashboard/consumers.py` | The public key the `/ws/events/` consumer verifies an assertion with, when the Django setting is absent. | spec-pyforge-unifying-strategy:CAP-8 |
 | `REDIS_BROKER_URL` | `dashboard/consumers.py` | The broker the `/ws/events/` consumer streams from, when the Django setting is absent. | spec-pyforge-unifying-strategy:CAP-8 |
@@ -277,6 +283,12 @@ One row is a `WorkspaceRecord`: `slug`, `path`, `branch`, `source`, `created_at`
 | `3` | `ci.EXIT_CI_REFUSAL` | `steward` | `steward ci`: `pyforge.steward.ci_pause_control` is off, or gh cannot read. | CAP-166 |
 | `3` | `pages_duty.EXIT_PAGES_REFUSAL` | `steward` | `steward pages`: `pyforge.steward.pages_duty` is off; refused before any subprocess. | CAP-168 |
 | `3` | `estate.EXIT_ESTATE_REFUSAL` | `steward` | `steward estate plan` refuses when its pixi upgrade dry run fails, on every path and ahead of `--due` (Story 123.3); every estate verb when `pyforge.steward.estate_refresh` is off; `steward estate refresh` on a dirty tree, on `main`, or when a step refuses (the files reset to the base commit). | CAP-167 |
+| `0` | `prove_row.EXIT_PROVED` | `steward` | `steward preflight prove-row`: the row's test fails without its fix, passes with it, and does not pass on `origin/main`. | CAP-186 |
+| `1` | `prove_row.EXIT_NOT_PROVED` | `steward` | `steward preflight prove-row`: the test passes without its fix, fails with it, or already passes on `origin/main`. | CAP-186 |
+| `2` | `prove_row.EXIT_UNJUDGED` | `steward` | `steward preflight prove-row`: the row cannot be judged (no such row or an ambiguous id, no `fixed` line, no test node, no fix commit, hunks that do not revert at `HEAD`, a node pytest does not collect, or a station environment that is not materialized). | CAP-186 |
+| `0` | `preflight_receipt.EXIT_POSTED` | `steward` | `steward preflight receipt post`: the receipt is posted on the SHA. | CAP-159 |
+| `1` | `preflight_receipt.EXIT_NOT_POSTED` | `steward` | `steward preflight receipt post`: the post failed, or the commit did not reach `origin` within `--wait`. | CAP-159 |
+| `2` | `preflight_receipt.EXIT_NO_RECEIPT` | `steward` | `steward preflight receipt post`: no green full run recorded that SHA, so there is nothing to post. | CAP-159 |
 | `3` | `preflight_verify.EXIT_CANNOT_RUN` | `steward` | `steward preflight verify-deferred`: the full preflight could not run (no pixi, or its configuration error). | CAP-159 |
 | `70` | `cli.EXIT_INTERNAL` | `steward` | An internal error: an exception escaped a duty (EX_SOFTWARE). | CAP-179 (canopy:AD-8) |
 | `130` | `cli.EXIT_INTERRUPTED`, `preflight_verify.EXIT_INTERRUPTED` | `steward` | Interrupted (128 + SIGINT); `steward preflight verify-deferred` when its child was. | CAP-179 (canopy:AD-8), CAP-159 |

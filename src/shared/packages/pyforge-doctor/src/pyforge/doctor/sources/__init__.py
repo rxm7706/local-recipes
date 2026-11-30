@@ -590,6 +590,15 @@ REGISTRY: tuple[SourceRegistration, ...] = (
     # paths are every station's Dreams, Frames, Specs and the capability
     # ledger (same rationale as CHAIN_SPRAWL above). CAN FAIL.
     SourceRegistration(
+        source=Source.HUNK_SURVIVAL,
+        scope="repo",
+        subject_station="fleet",
+        owning_station="doctor",
+    ),  # Story 77.2 (spec-pyforge-doctor CAP-102) -- sources/hunk_survival.py.
+    # A resolved row's fix survives the branch and a test-only row touches only
+    # tests. Fleet subject: the rows are every station's tracked ledger. Plain
+    # git, offline; CAN FAIL. steward Story 155.1 makes its CI step block.
+    SourceRegistration(
         source=Source.DECK_CURRENCY,
         scope="repo",
         subject_station="herald",
@@ -661,7 +670,7 @@ def degrade_on_exception(
     ``frontmatter_duplicate_keys``, ``general_docs_consistency``,
     ``live_proof_surfaces``, ``one_chain``, ``pixi_currency``, ``sibling_dreams``,
     ``ci_pause_drift``, ``pages_liveness``, ``status_body_consistency``,
-    ``writer_lock`` and ``deck_currency`` (all in ``sources/``).
+    ``writer_lock``, ``deck_currency`` and ``hunk_survival`` (all in ``sources/``).
     Any other source module does not call it; an exception
     escaping such a ``gather()`` is a real bug in a module that promises never
     to raise, and keeps propagating to ``main()``'s top-level exception net

@@ -122,6 +122,18 @@ def _resolve_binary(binary: str, fallback_bin_dirs: Sequence[str], repo_root: Pa
     return None
 
 
+def _hook_not_live_verified(profile: HarnessProfile) -> str | None:
+    """Why ``profile`` may not run an unattended dispatch, or ``None`` when its deny hook is live-verified."""
+    if profile.hook_record_error:
+        return f"its hook_live_verified record cannot be parsed ({profile.hook_record_error}), so it reads as none"
+    if profile.hook_live_verified is None:
+        return (
+            "no hook_live_verified record: its session hook has not been seen to deny a governed write, a gated "
+            "shell command and a submission call in a live session (spec-pyforge-steward CAP-165)"
+        )
+    return None
+
+
 def _authcheck_failure(profile: HarnessProfile, binary_path: str) -> str | None:
     """Run the profile's declared authcheck; ``None`` on pass, else the
     skip reason. No declared authcheck passes vacuously (the profile's
@@ -344,6 +356,12 @@ class BmadBuildHarness:
                         ),
                     )
                 )
+                continue
+            # Story 135.1 (CAP-306): an unattended dispatch runs only on a harness whose deny hook is live-verified.
+            # Checked before the binary, so a harness nobody has seen deny is never probed or launched.
+            unverified = _hook_not_live_verified(profile)
+            if unverified is not None:
+                skipped.append(HarnessCandidateSkip(profile=name, reason=unverified, code="MRS-DISP-068"))
                 continue
             binary_path = _resolve_binary(profile.binary, profile.fallback_bin_dirs, repo_root)
             if binary_path is None:

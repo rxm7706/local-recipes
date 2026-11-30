@@ -67,6 +67,7 @@ from . import (
     frontmatter_duplicate_keys,
     frozen_path,
     general_docs_consistency,
+    hunk_survival,
     hygiene,
     ledger,
     live_proof_surfaces,
@@ -194,7 +195,15 @@ DISPATCH: dict[str, Callable[[Path], tuple[Finding, ...]]] = {
     # chain-write guard: a chain path changed off the writer; same shape as
     # FROZEN_PATH_CHANGED above, repo-scope, offline.
     Source.WRITER_LOCK.value: writer_lock.gather,
+    # Story 77.2 (spec-pyforge-doctor CAP-102) -- a resolved row's fix survives
+    # the branch, and a test-only row touches only tests; repo-scope, plain git,
+    # offline, over the same merge-base range as LEDGER_REGRESSION.
+    Source.HUNK_SURVIVAL.value: hunk_survival.gather,
 }
+
+#: The sources that read a revision range: ``--base`` and ``--head`` are theirs.
+_BASE_SOURCES = (Source.LEDGER_REGRESSION.value, Source.LEDGER_DIRECTION.value, Source.HUNK_SURVIVAL.value)
+_HEAD_SOURCES = (Source.LEDGER_REGRESSION.value, Source.HUNK_SURVIVAL.value)
 
 # `--groundtruth` is bmad-drift-only -- it prints `factory.ground_truth`'s six
 # live-fact keys (the `bmad-groundtruth` pixi task's replacement), not a
@@ -263,13 +272,13 @@ def _build_parser() -> argparse.ArgumentParser:
         "--base",
         metavar="REV",
         default=None,
-        help=f"base revision for {Source.LEDGER_REGRESSION.value!r} / {Source.LEDGER_DIRECTION.value!r} (default {ORIGIN_MAIN!r})",
+        help=f"base revision for {' / '.join(repr(s) for s in _BASE_SOURCES)} (default {ORIGIN_MAIN!r})",
     )
     parser.add_argument(
         "--head",
         metavar="REV",
         default=None,
-        help=f"head revision for {Source.LEDGER_REGRESSION.value!r} only (default HEAD)",
+        help=f"head revision for {' / '.join(repr(s) for s in _HEAD_SOURCES)} only (default HEAD)",
     )
     parser.add_argument(
         "--inv",
@@ -304,13 +313,14 @@ def main(argv: list[str] | None = None) -> int:
     if args.project and not args.layers:
         parser.error("argument --project: only valid together with --layers")
 
-    if args.base and args.source not in (Source.LEDGER_REGRESSION.value, Source.LEDGER_DIRECTION.value):
+    if args.base and args.source not in _BASE_SOURCES:
         parser.error(
-            f"argument --base: only valid for {Source.LEDGER_REGRESSION.value!r} or "
-            f"{Source.LEDGER_DIRECTION.value!r}, got {args.source!r}"
+            f"argument --base: only valid for {', '.join(repr(s) for s in _BASE_SOURCES)}, got {args.source!r}"
         )
-    if args.head and args.source != Source.LEDGER_REGRESSION.value:
-        parser.error(f"argument --head: only valid for {Source.LEDGER_REGRESSION.value!r}, got {args.source!r}")
+    if args.head and args.source not in _HEAD_SOURCES:
+        parser.error(
+            f"argument --head: only valid for {', '.join(repr(s) for s in _HEAD_SOURCES)}, got {args.source!r}"
+        )
     if args.inv is not None and args.source not in (Source.DREAM_CHAIN.value, Source.CHAIN_COMPLETENESS.value):
         parser.error(
             f"argument --inv: only valid for {Source.DREAM_CHAIN.value!r} or "
@@ -345,6 +355,12 @@ def main(argv: list[str] | None = None) -> int:
         findings = board.gather_chain_layers_audit(target, args.project)
     elif args.source == Source.LEDGER_REGRESSION.value and (args.base is not None or args.head is not None):
         findings = ledger.gather(
+            target,
+            base=args.base or ORIGIN_MAIN,
+            head=args.head or "HEAD",
+        )
+    elif args.source == Source.HUNK_SURVIVAL.value and (args.base is not None or args.head is not None):
+        findings = hunk_survival.gather(
             target,
             base=args.base or ORIGIN_MAIN,
             head=args.head or "HEAD",

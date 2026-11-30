@@ -401,6 +401,12 @@ class Source(StrEnum):
     # unevaluable WARN. Never a FAIL; not in `doctor check` or detectors-ci. Subject herald.
     # See sources/deck_currency.py.
     DECK_CURRENCY = "deck-currency"
+    # Story 77.2 (spec-pyforge-doctor CAP-102): each deferred-work row resolved in
+    # merge-base(origin/main, HEAD)..HEAD keeps its fix at HEAD (every hunk of the
+    # resolving commit's non-planning files still there), and a test-only row's
+    # commit touches test paths only. Plain git, read-only; FAIL per reverted fix
+    # and per out-of-scope row. See sources/hunk_survival.py.
+    HUNK_SURVIVAL = "hunk-survival"
 
 
 class Partition(StrEnum):

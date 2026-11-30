@@ -6256,6 +6256,7 @@ status: open
   severity: low
   promoted: 2026-08-31 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 14 (`seed/detect/kit.py:410`) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/model/kit.py:68,101,175 -- `CAVEMAN_SKILL_RELPATH = ".claude/skills/caveman/SKILL.md"` is a bare module constant with no adapter parameter or branch. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: .claude/skills/caveman/SKILL.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
@@ -7499,6 +7500,7 @@ status: open
   severity: low
   promoted: 2026-09-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 19 (`dispatch_supervisor/__main__.py:3294`) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/dispatch_supervisor/__main__.py:1901-1907 -- `if supervisor_should_exit(...): return 0` is immediately followed by a bare `return 0`; both arms return the identical value, confirmed via direct read. (2026-09-30 deferral burn-down triage)
 
 ### DW-FU-53-3-2: `verdict = DispatchSessionVerdict.FAILED` under `should_terminalize_verify_refusal` in the LIVE branch is unreachable dead defensive code, and therefore permanently uncoverable in the module whose floor this story restored.
@@ -9667,3 +9669,314 @@ status: open
   reason: a code, tooling or Spec change outside a documentation story's surface; each needs its own Story under the owning Spec (operator ruling 2026-09-29).
   resolution: RESOLVED 2026-11-25 — Story 121.1 (`spec-121-1-teardown-compares-tips-a-bad-environment-is-a-usage-error-and-a-required-check-is-read-on-every-page`, branch `review-defects-2026-11-25`). (1) Reproduced and fixed: on the unchanged tree `test_scan_reports_home_branch_on_origin_whose_local_tip_origin_does_not_hold`, `test_scan_resolve_ref_failure_reports_branch_as_unpreserved` and the real-git `test_teardown_force_refuses_home_branch_ahead_of_origin` failed (`teardown --force` deleted a branch one commit ahead of origin); `scan_teardown_unpreserved` now runs its commit-level check on every branch and reports a tip it cannot resolve as unpreserved. The check reads local refs only and fails closed: a tip is safe only when a local remote-tracking ref, `origin/main` ancestry or a preserve tag holds it, and the `MRS-TEARDOWN-006` refusal names `git fetch origin` or `--force --abandon <branch>`. (2) Reproduced and fixed: `PYFORGE_ENVIRONMENT=bogus marshal status` exited 1 under a traceback; `main()` now returns the usage code 2 with one stderr line for a `FlagConfigError` and the ERROR rung for any other exception. (3) Reproduced and fixed: `check_run_status` read `None` for a failed run on page 2; it now reads every page through the reader `check_runs()` uses and raises when a later page fails. No defect was closed as not a defect and none is left open.
   status: resolved
+
+### DW-marshal-audit-2026-11-29-1: The marshal ledger lost blank separator lines and mixed status indentation beyond status and resolution edits
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Collateral edits to the ledger beyond status/resolution: 34 blank separator lines before '### DW-' headings were deleted (headings now abut the previous row's last line), and status/resolution were written at column 0 in some rows and at two-space indent in others, where main had every status at two spaces.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): git diff of the marshal ledger against the pre-PR main shows only status:/resolution: edits plus new rows; the count of '###/## DW-' headings abutting a non-blank line is 2 at both base and HEAD, and column-0 status count is 4 at both. The audit's evidence: grep -c '^-$' r1/ledger.diff -> 34, e.g. the blank line before '### DW-10-3-4'; ext.py shows 'status: resolved' at col 0 for the '- source_spec' rows closed in 134.1/the doc rows and ' status: resolved' for others.
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 16 of 74 (row -, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Restore the blank lines and keep the original two-space indent.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md:1196` — git diff of the marshal ledger against the pre-PR main shows only status:/resolution: edits plus new rows; the count of '###/## DW-' headings abutting a non-blank line is 2 at both base and HEAD, and column-0 status count is 4 at both.
+
+### DW-marshal-audit-2026-11-29-2: spawn_detached injects -P on a false comment, and the removed rationale was not restored
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Commit 0e0e367c38 (a red-lane repair, no row) rewrote spawn_detached: it deleted the long comment explaining PYTHONUNBUFFERED/PYTHONSAFEPATH, injects '-P' into any python -c/-m argv, and strips empty PYTHONPATH entries. Its comment 'PYTHONSAFEPATH does not drop cwd from python -c. -P does.' is false; the real cause was an empty PYTHONPATH entry. No new test; the existing test_spawn_detached_child_does_not_import_from_its_cwd is the only cover.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): spawn_detached still inserts '-P' into any python -c/-m argv (lines 464-472) under the comment 'PYTHONSAFEPATH does not drop cwd from `python -c`. -P does.', and the PYTHONPATH sanitising is still there; no new test beyond the existing one. The audit's evidence: In r1/pt: PYTHONSAFEPATH=1 python -c 'import shadowmod' -> ModuleNotFoundError (cwd already dropped); PYTHONSAFEPATH=1 PYTHONPATH='/x:' python -c 'import shadowmod' -> prints SHADOW.
+  location: src/shared/packages/pyforge-core/src/pyforge/core/process.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 17 of 74 (row -, `src/shared/packages/pyforge-core/src/pyforge/core/process.py:460-493`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Drop the '-P' injection and the false comment, keep the PYTHONPATH sanitising, restore the removed rationale, and add a test with a trailing-empty PYTHONPATH.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-3: run.py's docstring still says rollback loses file mode, which the closed row fixed
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Closed as 'already fixed' although the triage evidence for this row named residue: the run.py module docstring still says rollback leaves the mode at '0o666 & ~umask' and that 'fs.write exposes no mode= passthrough'. fs.py:448-467 now preserves the mode, so the docstring states the defect the row closes. AGENTS.md behavioural guideline 3: a stale doc line in what you touch is fixed now.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The module docstring at lines 57-61 still says rollback mode is '0o666 & ~umask' and that 'fs.write exposes no mode= passthrough', while fs.py now passes mode=_mode_to_preserve(path). The audit's evidence: run.py:57-61 reads '(1) the restored file's MODE is whatever atomic_write_bytes produces (0o666 & ~umask) ... fs.write exposes no mode= passthrough to fix this from here'; fs.py:467 'atomic_write_bytes(path, data, mode=_mode_to_preserve(path))'; triage marshal-close.md row: 'Residue: run.py docstring lines 57-61 still says ... (stale text)'.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/apply/run.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 18 of 74 (row DW-10-3-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/apply/run.py:57`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Fix the docstring in the same Story (or leave the row open until it is fixed).
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-4: run.py's docstring contradicts the rollback code, and a NeverWriteViolation escapes the new ancestor loop
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Row resolved although half of it stays open, and the docstring now contradicts the code. The row's own progress note listed two residues (parent dirs; a file replaced by a directory); only parent dirs are fixed. The module docstring still says empty parent dirs survive and that fs.write cannot preserve mode (lines 57-70), and the new sentence was appended to the 'Never in this module' list (line 105), so it reads as a prohibition. A NeverWriteViolation from fs.remove_empty_directory (a SeedError, not OSError) escapes the new rollback loop at run.py:~407.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Docstring lines 57-70 still say empty parent dirs and the mode survive; the ancestor-removal sentence sits at lines 105-106 inside the 'Never in this module' list; the rollback loop at line 408-409 catches only OSError, while fs.remove_empty_directory calls _guard, which raises a SeedError. The audit's evidence: sed -n 55,70p and 95,106p run.py; `grep -n 'except OSError' run.py` near the remove_empty_directory loop; seed/fs.py remove_empty_directory calls _guard which raises NeverWriteViolation.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/apply/run.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 19 of 74 (row DW-10-3-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/apply/run.py:57`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Rewrite the residue paragraph for the new behavior (and the mode residue closed by DW-10-3-2), move the sentence out of the Never list, name the 'file replaced by a directory' residue in the resolution or keep a row for it.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-5: The launch_pid and supervisor_pid positive-pid checks have no unit test
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The two journal pid validations (launch_pid, supervisor_pid) gained 'candidate > 0' with no test; only PosixProcess.is_alive(0/-1) is tested (core test_process.py). The row asked for unit tests of both.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The 'candidate > 0' checks are at lines 663 and 687; no test in marshal tests/ feeds a journaled pid of 0 or a negative pid through _gather_run_journal_facts (grep for pid 0/-1 is empty). The audit's evidence: git diff origin/main..HEAD -- src/shared/packages/pyforge-marshal/tests shows no test feeding pid 0 or a negative pid through _gather_run_journal_facts; grep '"pid": 0' in test_status.py is empty.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 20 of 74 (row DW-5-8-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:663,687`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a _gather_run_journal_facts test with a journaled pid of 0 and -1 asserting launch_pid/supervisor_pid stay None.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-6: DW-5-8-2's start-time follow-up existed only in a resolution sentence with no ledger row
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Resolved with 'Start-time corroboration on the status path stays a follow-up.' The triage fix said 'File a follow-up for start-time corroboration on the status path.' No ledger row was added in the PR (rows added: 0 in all eight ledgers), so the follow-up exists only in a resolution sentence.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The DW-5-8-2 resolution now reads 'fixed (the pid-0 half) ... The start-time half stays open as DW-FU-5-1', and DW-FU-5-1 exists as an open row at ledger line 4912. The audit's evidence: resolution: 2026-11-29 — fixed: a non-positive pid is refused. Start-time corroboration on the status path stays a follow-up. (deferral burn-down, Story 134.2); marshal-fix.md: '... File a follow-up for start-time corroboration on the status path.'; ledger_diff.json added=[] for marshal.
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 21 of 74 (row DW-5-8-2, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md:1613`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Mint the follow-up row (Tier-3 feed then intake) or name the existing row (DW-FU-5-1 is the story-sized pid start-time row).
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md:1615` — The DW-5-8-2 resolution now reads 'fixed (the pid-0 half) ... The start-time half stays open as DW-FU-5-1', and DW-FU-5-1 exists as an open row at ledger line 4912.
+
+### DW-marshal-audit-2026-11-29-7: gate evaluate reads repo policy defaults but no test shows a verify_commands override reaching it
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: gate evaluate now reads read_repo_policy_defaults() and passes repo_defaults= to compose, but no test shows a repo-wide policy-defaults.toml verify_commands override reaching gate evaluate; the row said 'add test'.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): gate evaluate still calls read_repo_policy_defaults() and passes repo_defaults= to compose (lines 886-892); no test in test_gate.py or test_cli.py plants a repo policy-defaults.toml with verify_commands for gate evaluate. The audit's evidence: grep for read_repo_policy_defaults/policy-defaults in the diffed tests: only pre-existing helper uses in test_cli.py:509-607 (not in the diff); test_gate.py/test_cli.py gained only the landing_base tests and the text render test.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/gate.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 22 of 74 (row DW-FU-2-1-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/gate.py:886-894`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a gate-evaluate test with a repo defaults file declaring verify_commands and assert it is composed.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-8: Only two of seven new secret bare names are tested, and only through is_secret_key
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Only 'password' and 'token' are asserted (2 of the 7 new bare names) and only through is_secret_key; the row asked for tests of policy.redact and egress.to_redacted.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_secret_redaction_via_synthetic_field_name still asserts only is_secret_key('password') and ('token'); no test parametrizes over _SECRET_BARE_NAMES (policy.py:742) or covers egress.to_redacted for them. The audit's evidence: git diff test_policy.py shows two added asserts; no test_egress change.
+  location: src/shared/packages/pyforge-marshal/tests/unit/test_policy.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 23 of 74 (row DW-FU-2-6-5, `src/shared/packages/pyforge-marshal/tests/unit/test_policy.py:265-266`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Parametrize over _SECRET_BARE_NAMES and add an egress.to_redacted case.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-9: Unrelated marshal rows share one pasted resolution line, and a test-only row is labelled fixed
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Resolution lines are shared across unrelated rows: DW-FU-23-1-2 and DW-FU-5-2-2 both read 'a gate verdict is named project-scoped, and a dot-form journal key shares its sid'; DW-3-12-4, DW-5-10-3 and DW-FU-18-2-2 all read 'policy serialization failures raise HarnessPolicyWriteError, a rebase merge omits the subject, and top_level_verbs is the parser registry'. Each row's own change is a third of that. DW-FU-23-1-2 is labelled 'fixed' though it added only a test that passes with no code change (sid already handled dot-form).
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-FU-23-1-2 (line 2416) and DW-FU-5-2-2 (line 4976) still carry the identical resolution text; DW-3-12-4 (1515), DW-5-10-3 (1583) and DW-FU-18-2-2 (2092) still share one; DW-FU-23-1-2 is still worded 'fixed'. The audit's evidence: python3 -I r1/ext.py r1/slice.txt prints the identical resolution text for those row groups.
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 24 of 74 (row DW-FU-23-1-2, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md (resolution lines)`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Give each row its own one-line resolution; word 23-1-2 as 'covered by a test, no defect'.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-10: Three max_parallel comments in policy.py still cite bmad_loop 0.9.0
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Row lists the stale '0.9.0' citations in core/policy.py at 100, 352, 599; only the finding message and one docstring (~1797/1805), findings.py, verdict.py and schema were changed. Three max_parallel citations still say bmad_loop 0.9.0.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): git grep of 0.9.0 in core/policy.py still hits lines 100, 352 and 599 (max_parallel citations), plus 1594. The audit's evidence: git grep -n '0.9.0' -- core/policy.py: lines 100 ('max_parallel: bmad_loop 0.9.0's'), 352 ('Story 3.13's 11th key... 0.9.0's own Phase 5'), 599 ('0.9.0's own ScmPolicy.max_parallel default'). tests/unit/test_findings.py:58 also.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 25 of 74 (row DW-FU-25-4-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/policy.py:100`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Update the three comments/docstrings, or narrow the resolution to say which citations moved.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-11: A gate.py docstring still says evaluate_dispatch_verification has no slug guard, though one was added
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The row named core/gate.py:370-373 ('evaluate_dispatch_verification has NO such guard yet -- a known gap'). The guard was added but that docstring was left, now false.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The docstring at lines 370-373 still says 'evaluate_dispatch_verification has NO such guard yet -- a pre-existing gap'. The audit's evidence: core/gate.py:370-373 still reads 'evaluate_dispatch_verification has NO such guard yet'; dispatch_verify.py:805 now has the guard.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 26 of 74 (row DW-FU-28-14-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/gate.py:370`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Reword the docstring.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-12: policy_surface was added to scope_check with no test, and a docstring still says it is never exposed
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: `policy_surface` was added to data['scope_check'] with no test, and an existing docstring still says data['scope_check'] never exposes policy_surface. The runbook and the row ask for a test that fails before the change.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The docstring at lines 1086-1089 still says data['scope_check'] never exposes policy_surface; dispatch_verify.py:974 emits it and no test mentions policy_surface in scope_check (grep is empty). The audit's evidence: `git diff origin/main..HEAD -- tests | grep policy_surface` is empty; test_dispatch_verification_live_tree.py:1086-1089 text unchanged.
+  location: src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 27 of 74 (row DW-FU-28-14-5, `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py:1088`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Assert `envelope.data['scope_check']['policy_surface']` in an existing scope-check test and fix the docstring.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-13: The observer-mux nudge budget test counts three process calls and omits the capture-pane call
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The new budget assertion counts `nudge_process_calls = 3` (list-windows + 2 send-keys) and omits the capture-pane call the row's evidence lists (a nudge tick is list-windows + capture + 2 send-keys). It passes either way (5*5+0.6 < 60) but names the wrong count.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The budget assertion still reads '# list-windows plus the two send-keys of one nudge. nudge_process_calls = 3'; the capture-pane call is not counted. The audit's evidence: test_observer_mux.py:430-434; observer_mux.py: send_text = _resolve_window + 2 send-keys, pane_content = _resolve_window + capture-pane.
+  location: src/shared/packages/pyforge-marshal/tests/unit/test_observer_mux.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 28 of 74 (row DW-FU-3-5-13, `src/shared/packages/pyforge-marshal/tests/unit/test_observer_mux.py:430`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Count the capture call (and its own window lookup) or derive the count from the code.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-14: Three loop-home cutover rows were closed as obsolete only because their doc moved to archive
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: DW-FU-31-5, -31-5-2 and -31-5-3 closed as obsolete only because the readiness doc moved to archive/. That doc defines the not-yet-run cutover flip (AGENTS.md: the estate has not moved) and architecture-bmad-infra.md:893 still cites it, so the sign-off-log / rollback / field-name asks still apply to the future flip.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-FU-31-5, -31-5-2 and -31-5-3 are still 'status: closed' as obsolete because the readiness doc moved to archive/; the archived doc still exists and architecture-bmad-infra.md:893 still cites it. The audit's evidence: `git ls-files archive | grep loop-home-cutover-readiness` -> archive/.../loop-home-cutover-readiness.md exists; architecture-bmad-infra.md:893 cites the archive path; no replacement live doc.
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 29 of 74 (row DW-FU-31-5, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Keep the three rows open (or fold them into the steward cutover stories) rather than 'obsolete'.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-15: The land WARN for dropped follow-up blocks has no test, and its code is reused from lock contention
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The land half (new MRS-LAND-010 WARN on dropped follow-up blocks) has no test; only the count helper is asserted. MRS-LAND-010's documented meaning is lock contention/commit failure, now reused for a different cause.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The MRS-LAND-010 WARN 'follow-up deferral block(s) dropped' is at lines 1290-1296; no test in marshal tests/ contains that message. The audit's evidence: tests: only test_deferred_work.py:166 `followup_deferral_malformed_count(malformed) == 1`; no test_land case asserts the message 'follow-up deferral block(s) dropped'.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 30 of 74 (row DW-FU-4-13-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py:1290`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a land test with a malformed block and assert the WARN; consider its own code.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-16: The PRD still quotes the stale patch-count measurement that only epics.md had corrected
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The ledger row says the stale '7 patches, 26 KB-205 KB' figure lives in prd.md and epics.md; only epics.md got the 2026-08-10 re-measurement. The PRD still quotes the old numbers.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): prd.md line 429 still reads 'measured 2026-08-09: **7 patches on disk, 26 KB to 205 KB**'; the row's resolution says only epics.md was re-measured. The audit's evidence: grep -n '7 patches' prd.md -> line 429 ('measured 2026-08-09: **7 patches on disk, 26 KB to 205 KB**').
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 31 of 74 (row DW-FU-4-14-6, `_bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md:429`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Annotate the PRD line the same way, or keep the row open for it.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-17: The remote-branch probe sits under the hygiene-preflight comment, and has_remote is duck-typed, not on VcsPort
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The new remote_branch_exists probe was inserted between the '# Hygiene preflight, BEFORE any PR write ...' comment and the _evaluate_hygiene call it describes, orphaning the comment. The probe is reached by getattr(vcs, 'remote_branch_exists'), and _note_push_route_skipped uses getattr(vcs, 'has_remote'); has_remote exists only on GitVcs, not on VcsPort, so the port seam does not declare what production relies on.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The '# Hygiene preflight, BEFORE any PR write' comment (2947-2949) still sits directly above the remote_branch_exists probe (2952), not the _evaluate_hygiene call; probes still use getattr (has_remote at line 1674) and ports/vcs.py has no has_remote. The audit's evidence: deploy.py:2949-2952 comment directly above 'probe = getattr(vcs, "remote_branch_exists", None)'; ports/vcs.py has no has_remote (grep).
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 32 of 74 (row DW-FU-4-4-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py:2949-2975`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Move the probe above the comment; add has_remote to VcsPort (and the fakes) instead of getattr duck-typing.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-18: The deploy.py import-cycle comment names cli.spin instead of cli.gate
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The row asks for the comment to state the cli.gate -> cli.init cycle. The new comment still names cli.spin ('cli.spin imports cli.init, and cli.init imports cli.deploy'), though cli/gate.py:219 imports cli.init directly.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The comment still reads 'Local import: cli.spin imports cli.init, and cli.init imports cli.deploy'; gate.py:219 imports cli.init directly. The audit's evidence: gate.py:219 'from .init import _home_path'; init.py:267 'from . import deploy'.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 33 of 74 (row DW-FU-4-5-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py:3355-3356`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Say: cli.gate imports cli.init, cli.init imports cli.deploy, so deploy imports cli.gate locally.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-19: The MRS-LAND-003 WARN on a failed commit-subjects read has no test
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The new MRS-LAND-003 WARN on a failed commit_subjects read has no test; _FakeVcs already has base_subjects_raises but no test sets it.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The MRS-LAND-003 WARN 'could not read commit subjects' is at lines 667-675; test_land.py has base_subjects_raises only in the fake (lines 49, 70, 109) and no test sets it, and the message appears in no test. The audit's evidence: git grep 'base_subjects_raises' in tests/unit/test_land.py: constructor and fake only; git grep 'could not read commit subjects' finds only the src line.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 34 of 74 (row DW-FU-4-8-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/land.py:667-675`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a test with base_subjects_raises=True asserting the MRS-LAND-003 finding text and that landing still proceeds.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-20: The negative-timeout guard runs after the lock file is opened, leaking a descriptor
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The negative-timeout guard sits after os.open(lock_path) and the mkdir, so a rejected call leaks the file descriptor and leaves the .lock file behind.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): In acquire_advisory_lock the 'if timeout_s < 0' guard (line 488) comes after the mkdir and os.open of the lock file (lines 484-486), so a rejected call still leaks the fd and the .lock file. The audit's evidence: r1/scratch/fdleak.py: acquire_advisory_lock(tmp/'specs', timeout_s=-1) raised FsError but /proc/self/fd count went 4 -> 5 and specs.lock still existed.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 35 of 74 (row DW-FU-4-9-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/fs_local.py:489-492`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Validate timeout_s before opening the lock file.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-21: Three argv assertions were deleted from the network-use bootstrap test
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: (First-half row, noticed while verifying.) The PR deleted three assertions from test_the_network_use_is_announced_and_recorded: the `gh release download <default tag>` and `--repo rxm7706/local-recipes` argv checks. Nothing else asserts the default-tag argv or --repo.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_the_network_use_is_announced_and_recorded again has 'gh = fake.calls[0]' with the gh release download default-tag and --repo rxm7706/local-recipes assertions (lines 207-212). The audit's evidence: `git diff origin/main..HEAD -- test_cli_context_bootstrap.py` shows `-gh = fake.calls[0]` and the two asserts removed. Restoring them in a copy of the test on HEAD passes, so the removal was not needed.
+  location: src/shared/packages/pyforge-marshal/tests/unit/test_cli_context_bootstrap.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 36 of 74 (row DW-FU-46-1-2, `src/shared/packages/pyforge-marshal/tests/unit/test_cli_context_bootstrap.py:207`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Restore the assertions.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-marshal/tests/unit/test_cli_context_bootstrap.py:207` — test_the_network_use_is_announced_and_recorded again has 'gh = fake.calls[0]' with the gh release download default-tag and --repo rxm7706/local-recipes assertions (lines 207-212).
+
+### DW-marshal-audit-2026-11-29-22: The inserted scoping note left the _run_detail docstring list as a sentence fragment
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The inserted scoping note replaced the comma that continued the _run_detail docstring list with a period, so the docstring now reads '...both are that project-scoped value.\n escalation/deferral state (...)' - the rest of the list is a sentence fragment.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The _run_detail docstring still ends the scoping note with a period ('both are that project-scoped value.') and the list continues with a fragment 'escalation/deferral state ...' on line 2450. The audit's evidence: sed -n 2443,2452p cli/status.py shows 'reused verbatim -- ... already calls).' then the note, then a line starting 'escalation/deferral state'.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 37 of 74 (row DW-FU-5-2-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/status.py:2443-2452`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Move the note after the list, or restore the list punctuation.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-23: The detector registry run still has a 900 s ceiling over sequential 300 s detectors, so the defect stands
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The registry run still has a 900 s ceiling around a one-process, --jobs 1, 300 s-per-detector run, so the row's defect (a full sequential registry can be killed by the outer ceiling) is unchanged: the PR passes the same values the script already defaulted to (300, 1), does not raise the ceiling or parallelise, and says outright that the hung detector 'is not named'. Only the comment and the argv changed.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _CHECK_TIMEOUT_S is still 900.0 with _DETECTOR_TIMEOUT_S='300' and _DETECTOR_JOBS='1' (lines 70-76), and the comment still says a full sequential registry can outlast the ceiling. The audit's evidence: check.py:70-76 comment: 'a full sequential registry can outlast this 900s ceiling'; _DETECTOR_TIMEOUT_S='300', _DETECTOR_JOBS='1' equal scripts/detectors.py defaults (607-609). Resolution says 'fixed: the detector timeout and job count are passed explicitly'.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/check.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 38 of 74 (row DW-FU-5-6, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/check.py:70-76`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Raise the ceiling or pass --jobs N so ceiling >= detectors x timeout / jobs, or leave the row open as partially done.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-24: The MarshalContext docstring claims status.py reads the context, but it deletes it
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: New docstring says `cli/check.py` and `cli/status.py` read --project through MarshalContext. status.py accepts `context` and immediately does `del context` (documented as deliberately unused), so only check.py reads it.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The docstring still says 'cli/check.py and cli/status.py read --project through this context'; status.py (line 1750) still does 'del context'. The audit's evidence: cli/status.py:1744-1750: `context: MarshalContext | None = None` ... `del context`; cli/check.py:204 uses context.slug.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/context.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 39 of 74 (row DW-FU-5-6-2, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/context.py:14`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Say 'cli/check.py reads --project through this context; cli/status.py accepts it and ignores it; spin and land do not receive it'.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-25: Compose findings are stored on MarshalContext but nothing reads them, so they are still dropped
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: compose findings are now stored on MarshalContext.findings but nothing reads them (check.py and status.py render envelope.findings only), so they are still dropped; the row's alternative was 'surface _findings'. Resolution claims they 'ride on MarshalContext instead of being discarded'.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): MarshalContext.findings (core/context.py:65) is set from compose findings at main.py:353-361, but grep finds no context.findings or ctx.findings consumer in cli/ or core/. The audit's evidence: grep for context/ctx .findings consumers in cli/check.py, cli/status.py, cli/main.py: none. Only test_context.py asserts the field.
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 40 of 74 (row DW-FU-5-6-3, `src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/main.py:353-361`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Surface context.findings in the check/status envelopes, or drop the redundant compose.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-26: The PRD and extraction manifest still say four agent-adapter files and list CLAUDE.md as derived
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The row names the PRD and epics.md. epics.md was fixed; the PRD GENERATED-DERIVED table still lists CLAUDE.md as a derived adapter and still says 'The four agent-adapter files' (also extraction-manifest.md:92). Row marked resolved.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): prd.md:1417 still reads 'The four agent-adapter files' with CLAUDE.md in the derived table; extraction-manifest.md:92 says the same. The audit's evidence: grep -n 'four agent-adapter' prd.md extraction-manifest.md -> prd.md:1417 and extraction-manifest.md:92; prd.md table at ~1408 still has the CLAUDE.md row.
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 41 of 74 (row DW-FU-7-5-3, `_bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md:1417`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Reword both to three adapter files and move CLAUDE.md to HYBRID, or leave the row open.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-27: The story-spec flag-block docs page lacks the two-state shape line the row asked for
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Row asked for a docs line next to the prompt hint; the docs page is untouched. The prompt hint itself is accurate (flag_states is a decorator; flagd_tree calls).
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): git diff of the page against the pre-PR main is empty; the two-state shape line the row asked for was not added and the resolution does not say it was skipped. The audit's evidence: `git diff origin/main..HEAD --stat -- docs/reference/story-spec-flag-block.md` is empty.
+  location: docs/reference/story-spec-flag-block.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 42 of 74 (row DW-marshal-85-7, `docs/reference/story-spec-flag-block.md`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add the two-state shape to the page, or say in the resolution that the doc line was skipped.
+  severity: low
+  status: open
+
+### DW-marshal-audit-2026-11-29-28: The real-git tests assert one outcome of is_commit_ancestor and tag containment, so constant mutants survive
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Weak real-git tests: is_commit_ancestor is only asserted True, and commit_contained_in_tag_prefixes only False, so a constant-returning mutation of either survives.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_merge_base_and_tag_containment_use_the_cloned_origin still asserts is_commit_ancestor(...) is True and commit_contained_in_tag_prefixes(...) is False only. The audit's evidence: test_merge_base_and_tag_containment_use_the_cloned_origin asserts `is_commit_ancestor(...) is True` and `commit_contained_in_tag_prefixes(..., ('refs/tags/',)) is False` only.
+  location: src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 43 of 74 (row DW-marshal-87-6-2, `src/shared/packages/pyforge-marshal/tests/unit/test_vcs_git.py:3216`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a non-ancestor case and a tagged-commit case.
+  severity: low
+  status: open

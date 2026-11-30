@@ -10,3 +10,4 @@ Read when: rebuilding a station skill, upgrading BMAD, closing a conda-forge eff
 - [lint-one-file-the-way-lint-types-does](../feedback/lint-one-file-the-way-lint-types-does.md) — Lint one file as lint-types does: package code from its package dir, _bmad/scripts with --config from the root
 - [keep-line-counts-when-rewording-cited-source](../feedback/keep-line-counts-when-rewording-cited-source.md) — When a compiled skill cites source lines, reword comments and docstrings keeping their line counts
 - [remove-a-packages-mypy-overrides-together](../feedback/remove-a-packages-mypy-overrides-together.md) — Remove all of a package's mypy overrides together to see its real debt; one removal shows only that module
+- [a-green-build-does-not-license-a-recipe-fix](../feedback/a-green-build-does-not-license-a-recipe-fix.md) — A green recipe build does not make a fix permitted; read the conda-forge-expert rule and the recipe's comments first

@@ -96,6 +96,19 @@ checks:
       command: gh auth login
       who: operator
 
+  - id: gh-status-write
+    profile: desktop
+    class: configuration
+    severity: required
+    needs: [gh-auth]
+    what: the signed-in gh account can push to rxm7706/local-recipes, so a full green pr-preflight can post its receipt, the commit status pyforge/preflight-full, that the Detectors job requires on a pull request.
+    probe: {kind: command, argv: [gh, api, repos/rxm7706/local-recipes, --jq, .permissions.push], stdout_match: "(?m)^true$", miss_note: "the account has no push permission on the repository, so it cannot post a commit status"}
+    remedy:
+      command: gh auth login
+      who: operator
+      note: sign in with an account that has push access to rxm7706/local-recipes (steward Story 156.2, CAP-159, CAP-183); a receipt the account cannot post is a warning on the run and a red Detectors job on the pull request
+      doc: docs/how-to/run-a-deferral-burn-down.md
+
   - id: git-identity
     profile: desktop
     class: configuration
@@ -132,6 +145,29 @@ checks:
       command: export LANG=en_US.UTF-8
       who: operator
       note: add the line to the shell profile so every new shell has it
+
+  - id: tmpdir-on-disk
+    profile: desktop
+    class: configuration
+    severity: required
+    what: the temporary directory (TMPDIR, else TEMP or TMP, else /tmp) is on disk, not tmpfs or ramfs; a tmpfs /tmp failed herald's built-site preflight lane on 2026-11-29 and began a run of skipped pushes.
+    probe: {kind: tmpdir-on-disk}
+    remedy:
+      command: mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && export TMPDIR="$HOME/.cache/pyforge-preflight-tmp"
+      who: agent
+      note: add the export to the shell profile; pr-preflight puts its own scratch there whenever TMPDIR is unset or on tmpfs
+      doc: docs/how-to/bootstrap-a-machine-with-steward.md
+
+  - id: hook-python
+    profile: desktop
+    class: configuration
+    severity: required
+    what: the python3 on PATH runs the session hook .claude/hooks/pre-shell.py (Python 3.11 or newer, for tomllib); an older one stops every session denial.
+    probe: {kind: command, argv: [python3, -c, "import ast, tomllib; ast.parse(open('.claude/hooks/pre-shell.py', encoding='utf-8').read())"]}
+    remedy:
+      command: install a Python 3.11 or newer and put its python3 first on PATH
+      who: operator
+      note: the hook runs as python3 outside any pixi environment, in every harness that registers it
 
   - id: env-guild
     profile: desktop

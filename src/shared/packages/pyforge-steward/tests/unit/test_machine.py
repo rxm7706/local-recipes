@@ -115,7 +115,9 @@ def _deps(
     **seams: Any,
 ) -> MachineDeps:
     present = set(on_path)
+    extra = {"mounts": seams["mounts"]} if "mounts" in seams else {}
     return MachineDeps(
+        **extra,
         root=root,
         runner=runner or FakeRunner(),
         which=lambda name: f"/bin/{name}" if name in present else None,
@@ -769,6 +771,72 @@ def test_the_locale_is_read_from_its_variables(tmp_path: Path, environ: dict[str
     result = _status(_one(tmp_path, doc, _deps(tmp_path, environ=environ)), "locale")
     assert result.status == status
     assert "LANG=" in result.detail
+
+
+# Story 155.2 (spec-pyforge-steward CAP-183, amended 2026-11-29): the temporary directory a preflight's scratch would
+# use is on disk. A tmpfs /tmp was the root of the 2026-11-29 skip cascade, and no row named it.
+_MOUNTS = (
+    "proc /proc proc rw,nosuid 0 0\n"
+    "/dev/nvme0n1p2 / ext4 rw,relatime 0 0\n"
+    "tmpfs /tmp tmpfs rw,nosuid,nodev 0 0\n"
+    "tmpfs /dev/shm tmpfs rw,nosuid,nodev 0 0\n"
+    "/dev/nvme0n1p3 /home ext4 rw,relatime 0 0\n"
+    "/dev/sdb1 /mnt/with\\040space xfs rw 0 0\n"
+)
+_AGENT_REMEDY = {
+    "command": 'mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && export TMPDIR="$HOME/.cache/pyforge-preflight-tmp"',
+    "who": "agent",
+}
+
+
+@pytest.mark.parametrize(
+    ("environ", "status", "mount"),
+    [
+        ({"TMPDIR": "/dev/shm"}, FAIL, "/dev/shm"),
+        ({}, FAIL, "/tmp"),  # unset: /tmp, tmpfs here
+        ({"TMPDIR": "/tmp/pyforge/x"}, FAIL, "/tmp"),
+        ({"TMPDIR": "/home/u/.cache/pyforge-preflight-tmp"}, OK, "/home"),
+        ({"TMPDIR": "/var/tmp"}, OK, "/"),
+        ({"TMPDIR": "/mnt/with space/t"}, OK, "/mnt/with space"),
+        ({"TMP": "/home/u/t"}, OK, "/home"),  # tempfile's own order: TMPDIR, TEMP, TMP
+    ],
+)
+def test_tmpdir_on_disk_reads_the_mount_of_the_temporary_directory(
+    tmp_path: Path, environ: dict[str, str], status: str, mount: str
+) -> None:
+    doc = _doc(
+        _row("tmpdir-on-disk", {"kind": "tmpdir-on-disk"}, remedy=dict(_AGENT_REMEDY), **{"class": "configuration"})
+    )
+    deps = _deps(tmp_path, platform="linux-64", environ=environ, mounts=lambda: _MOUNTS)
+
+    result = _status(_one(tmp_path, doc, deps), "tmpdir-on-disk")
+
+    assert result.status == status, result.detail
+    assert f"({mount})" in result.detail
+    if status == FAIL:
+        assert "tmpfs" in result.detail
+
+
+def test_tmpdir_on_disk_fails_with_the_agent_remedy_in_the_report(tmp_path: Path) -> None:
+    doc = _doc(
+        _row("tmpdir-on-disk", {"kind": "tmpdir-on-disk"}, remedy=dict(_AGENT_REMEDY), **{"class": "configuration"})
+    )
+    deps = _deps(tmp_path, platform="linux-64", environ={"TMPDIR": "/dev/shm"}, mounts=lambda: _MOUNTS)
+
+    report = _one(tmp_path, doc, deps)
+
+    payload = machine.report_payload(report)
+    check = next(c for c in payload["checks"] if c["id"] == "tmpdir-on-disk")  # type: ignore[union-attr]
+    assert check["status"] == "fail"
+    assert check["remedy"]["who"] == "agent"
+    assert "pyforge-preflight-tmp" in check["remedy"]["command"]
+
+
+def test_tmpdir_on_disk_is_not_applicable_without_a_mount_table(tmp_path: Path) -> None:
+    doc = _doc(_row("tmpdir-on-disk", {"kind": "tmpdir-on-disk"}, **{"class": "configuration"}))
+    deps = _deps(tmp_path, platform="osx-arm64", environ={}, mounts=lambda: None)
+
+    assert _status(_one(tmp_path, doc, deps), "tmpdir-on-disk").status == NA
 
 
 SECRET = "hunter2-do-not-print"

@@ -360,3 +360,106 @@ def test_normal_run_cleans_up(stub_root: tuple[Path, Path]) -> None:
     )
     assert bad.returncode == 1
     assert _standins_alive(root / "fail-work") == []
+
+
+# Story 156.4 (spec-pyforge-steward CAP-175): a Postgres an older preflight's run of this script left listening on the
+# port is reclaimed when its data directory lies under a pyforge-preflight-* scratch directory of this user that no live
+# process still names; any other listener is refused as before (Story 125.1). Never by its port alone.
+_LISTENER = """
+import pathlib, signal, socket, sys, time
+signal.signal(signal.SIGTERM, lambda *_: sys.exit(0))
+sock = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+sock.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+sock.bind(("127.0.0.1", int(sys.argv[1])))
+sock.listen(1)
+pathlib.Path(sys.argv[2]).write_text("ready")
+try:
+    while True:
+        time.sleep(0.2)
+except KeyboardInterrupt:
+    sys.exit(0)
+"""
+
+
+def _plant_postgres(root: Path, data_dir: Path, port: int) -> subprocess.Popen[bytes]:
+    """A stand-in postgres listening on ``port`` whose command line names ``-D data_dir``, as a real postmaster's does."""
+    data_dir.mkdir(parents=True, exist_ok=True)
+    ready = root / f"listener-{port}.ready"
+    proc = subprocess.Popen(
+        [f"postgres -D {data_dir}", "-c", _LISTENER, str(port), str(ready)],
+        executable=sys.executable,
+        env={**os.environ, **_marker_env(root)},
+        cwd=root,
+        start_new_session=True,
+    )
+    deadline = time.monotonic() + 10
+    while not ready.exists():
+        assert proc.poll() is None, "the stand-in postgres exited before it listened"
+        assert time.monotonic() < deadline, "the stand-in postgres never listened"
+        time.sleep(0.05)
+    return proc
+
+
+def _stop(proc: subprocess.Popen[bytes]) -> None:
+    if proc.poll() is None:
+        proc.kill()
+    proc.wait(timeout=10)
+
+
+@pytest.mark.skipif(not Path("/proc/self").is_dir(), reason="the reclaim reads /proc; without it the port is refused")
+def test_platform_ci_local_reclaims_a_postgres_left_by_an_older_preflight_scratch(stub_root: tuple[Path, Path]) -> None:
+    root, bin_dir = stub_root
+    work = root / "work"
+    env = _env_base(root, bin_dir, lock=root / "lock", work=work)
+    old = root / "pyforge-preflight-k2j39abc" / "steward-live" / "platform-ci-local" / "pg"
+    leftover = _plant_postgres(root, old, int(env["PLATFORM_CI_LOCAL_PG_PORT"]))
+    try:
+        proc = _run_platform_ci_local(root, bin_dir, stub_log=root / "reclaim.log", env={**env, "TMPDIR": str(root)})
+        assert proc.returncode == 0, proc.stdout + proc.stderr
+        assert "RESULT: PASS" in proc.stdout
+        assert "reclaiming postgres" in proc.stderr and str(root / "pyforge-preflight-k2j39abc") in proc.stderr
+        leftover.wait(timeout=10)
+    finally:
+        _stop(leftover)
+
+
+def test_platform_ci_local_still_refuses_a_postgres_whose_data_lies_elsewhere(stub_root: tuple[Path, Path]) -> None:
+    root, bin_dir = stub_root
+    env = _env_base(root, bin_dir, lock=root / "lock", work=root / "work")
+    stranger = _plant_postgres(root, root / "someone-elses" / "pg", int(env["PLATFORM_CI_LOCAL_PG_PORT"]))
+    try:
+        proc = _run_platform_ci_local(root, bin_dir, stub_log=root / "stranger.log", env={**env, "TMPDIR": str(root)})
+        assert proc.returncode == 2, proc.stdout + proc.stderr
+        assert env["PLATFORM_CI_LOCAL_PG_PORT"] in proc.stderr
+        assert stranger.poll() is None, "a postgres outside a preflight scratch was signalled"
+    finally:
+        _stop(stranger)
+
+
+@pytest.mark.skipif(not Path("/proc/self").is_dir(), reason="the reclaim reads /proc; without it the port is refused")
+def test_platform_ci_local_refuses_a_preflight_postgres_a_live_process_still_names(
+    stub_root: tuple[Path, Path],
+) -> None:
+    root, bin_dir = stub_root
+    env = _env_base(root, bin_dir, lock=root / "lock", work=root / "work")
+    scratch = root / "pyforge-preflight-live1234"
+    leftover = _plant_postgres(
+        root, scratch / "lane" / "platform-ci-local" / "pg", int(env["PLATFORM_CI_LOCAL_PG_PORT"])
+    )
+    lane = subprocess.Popen(
+        ["sleep", "60"], env={**os.environ, **_marker_env(root), "TMPDIR": str(scratch / "lane")}, cwd=root
+    )
+    try:
+        proc = _run_platform_ci_local(root, bin_dir, stub_log=root / "live.log", env={**env, "TMPDIR": str(root)})
+        assert proc.returncode == 2, proc.stdout + proc.stderr
+        assert leftover.poll() is None, "a postgres whose preflight is live was signalled"
+    finally:
+        _stop(lane)
+        _stop(leftover)
+
+
+def test_platform_ci_local_never_reclaims_on_scribe_s_shared_port() -> None:
+    assert _SCRIPT is not None
+    text = _SCRIPT.read_text(encoding="utf-8")
+    body = text.split("_is_leftover_preflight_postgres() {", 1)[1].split("\n}\n", 1)[0]
+    assert '"$port" = 5433' in body, "the reclaim must refuse scribe's shared cluster on 5433 by name"

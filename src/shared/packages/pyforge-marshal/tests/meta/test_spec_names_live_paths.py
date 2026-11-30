@@ -105,6 +105,11 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("CAP-134", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
     ("CAP-164", "changes.patch", "a bmad-loop run output, named as the analog dispatch keeps"),
     ("CAP-165", "policy.toml", "a loop home's rendered bmad-loop policy, a runtime file never tracked"),
+    (
+        "CAP-166",
+        ".cursor/pyforge-fleet-drain/",
+        "the interim oracle's coordination kit, retired by scribe Story 42.4; named as history",
+    ),
     ("CAP-171", ".bmad-loop/runs/", "bmad-loop's runtime run directory, gitignored"),
     ("CAP-172", ".bmad-loop/runs/", "bmad-loop's runtime run directory, gitignored"),
     ("CAP-227", ".bmad-loop/runs", "bmad-loop's runtime run directory, the literal the guard matches"),

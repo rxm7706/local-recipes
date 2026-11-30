@@ -242,6 +242,9 @@ def test_source_taxonomy_is_exactly_this_closed_set():
         # Story 74.1 (spec-pyforge-doctor CAP-101): herald's outputs judged by
         # Doctor's checkout copy of scripts/deck_currency.py.
         "deck-currency",
+        # Story 77.2 (spec-pyforge-doctor CAP-102): a resolved row's fix survives
+        # the branch, and a test-only row touches only tests.
+        "hunk-survival",
     }
 
 

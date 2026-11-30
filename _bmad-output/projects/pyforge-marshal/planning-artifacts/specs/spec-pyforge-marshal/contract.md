@@ -391,6 +391,7 @@ registered code has a member (Story 126.1 gave the last three, `MRS-CHAIN-005`, 
 | `MRS-DISP-065` | `warn` |
 | `MRS-DISP-066` | `warn` |
 | `MRS-DISP-067` | `warn` |
+| `MRS-DISP-068` | `warn` |
 | `MRS-DRAIN-001` | `error` |
 | `MRS-DRAIN-002` | `error` |
 | `MRS-DRAIN-003` | `warn` |

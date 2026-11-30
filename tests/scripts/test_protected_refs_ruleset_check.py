@@ -454,3 +454,94 @@ def test_fetch_live_rulesets_follows_each_listed_id() -> None:
     assert gh.call_args_list[1].args[0] == ["repos/o/r/rulesets/7"]
     assert live["protected-refs"]["rules"] == ["deletion"]
     assert live["protected-refs"]["conditions"]["ref_name"]["include"] == ["refs/heads/main"]
+
+
+# --- steward Story 155.5 (CAP-165 amended 2026-11-29, ruling D20): the required-checks ruleset --------------------
+#
+# A blocking step blocks a merge only when a ruleset requires its check. The document names the Detectors and lint-types
+# checks on main, with a bypass for the operator's repository role (marshal finalize's direct promote pushes). The
+# check validates its shape and that each required check is a job of a tracked workflow that reports on every pull
+# request: a path-filtered workflow reports no check on a PR its filter skips, and a required check that never
+# reports holds that PR for good. The check never applies anything.
+
+REQUIRED_PATH = REPO_ROOT / "docs" / "governance" / "rulesets" / "required-checks.json"
+WORKFLOWS = REPO_ROOT / ".github" / "workflows"
+
+
+def _required_doc() -> dict:
+    return json.loads(REQUIRED_PATH.read_text(encoding="utf-8"))
+
+
+def _contexts(doc: dict) -> list[str]:
+    (ruleset,) = doc["rulesets"]
+    (rule,) = [r for r in ruleset["rules"] if r["type"] == "required_status_checks"]
+    return [c["context"] for c in rule["parameters"]["required_status_checks"]]
+
+
+def test_required_checks_document_requires_detectors_and_lint_types_on_main() -> None:
+    doc = _required_doc()
+    (ruleset,) = doc["rulesets"]
+
+    assert ruleset["target"] == "branch"
+    assert ruleset["enforcement"] == "active"
+    assert ruleset["conditions"]["ref_name"]["include"] == ["refs/heads/main"]
+    assert _contexts(doc) == ["detectors", "lint-types"]
+    assert {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"} in ruleset["bypass_actors"]
+    assert _load_lib().required_checks_findings(doc, WORKFLOWS) == []
+
+
+def test_required_checks_without_an_operator_bypass_is_a_finding() -> None:
+    doc = _required_doc()
+    doc["rulesets"][0]["bypass_actors"] = []
+
+    findings = _load_lib().required_checks_findings(doc, WORKFLOWS)
+
+    assert any("operator" in f for f in findings), findings
+
+
+def test_a_required_check_no_workflow_runs_is_a_finding() -> None:
+    doc = _required_doc()
+    rule = next(r for r in doc["rulesets"][0]["rules"] if r["type"] == "required_status_checks")
+    rule["parameters"]["required_status_checks"].append({"context": "no-such-job"})
+
+    findings = _load_lib().required_checks_findings(doc, WORKFLOWS)
+
+    assert any("no-such-job" in f for f in findings), findings
+
+
+def test_a_required_check_whose_workflow_filters_pull_request_by_path_is_a_finding(tmp_path: Path) -> None:
+    workflows = tmp_path / "workflows"
+    workflows.mkdir()
+    (workflows / "detectors.yml").write_text(
+        "name: Detectors\non:\n  pull_request:\n  push:\n    branches: [main]\njobs:\n  detectors:\n    runs-on: x\n",
+        encoding="utf-8",
+    )
+    (workflows / "lint-types.yml").write_text(
+        "name: Lint\non:\n  pull_request:\n    paths:\n      - 'src/**'\njobs:\n  lint-types:\n    runs-on: x\n",
+        encoding="utf-8",
+    )
+
+    findings = _load_lib().required_checks_findings(_required_doc(), workflows)
+
+    assert any("lint-types" in f and "paths" in f for f in findings), findings
+    assert not any("detectors" in f for f in findings), findings
+
+
+def test_the_check_exits_0_on_the_tracked_documents_and_1_on_a_bad_required_checks_fixture(tmp_path: Path) -> None:
+    ok = subprocess.run(
+        [sys.executable, str(DETECTOR_PATH), "--skip-live"], capture_output=True, text=True, check=False
+    )
+    assert ok.returncode == 0, ok.stdout + ok.stderr
+
+    bad = _required_doc()
+    bad["rulesets"][0]["bypass_actors"] = []
+    fixture = tmp_path / "required-checks.json"
+    fixture.write_text(json.dumps(bad), encoding="utf-8")
+    red = subprocess.run(
+        [sys.executable, str(DETECTOR_PATH), "--skip-live", "--required-checks", str(fixture)],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert red.returncode == 1, red.stdout + red.stderr
+    assert "operator" in red.stdout

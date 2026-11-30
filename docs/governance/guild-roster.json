@@ -366,9 +366,10 @@
     "session guardrails, enforced rather than merely asserted in AGENTS.md/",
     "CLAUDE.md prose (steward Story 63.3, spec-pyforge-steward CAP-5). ONE",
     "script serves both harnesses (Claude Code's `PreToolUse` on `Bash` and on",
-    "`Edit`/`Write`/`NotebookEdit`; Cursor's `beforeShellExecution` deny and `afterFileEdit`",
-    "warn -- Cursor has no before-edit deny). Gemini CLI, GitHub Copilot CLI",
-    "and Devin have no verified deny surface for this hook; the seventeen rules (the",
+    "`Edit`/`Write`/`NotebookEdit`; Cursor's `beforeShellExecution` deny and its `preToolUse`",
+    "deny on edits, deletes and MCP calls, which also covers the hooks Cursor imports from",
+    "`.claude/settings.json` -- steward Story 156.5, ruling D8). Gemini CLI, GitHub Copilot CLI",
+    "and Devin have no verified deny surface for this hook; the eighteen rules (the",
     "writer lock's `chain-write-off-the-writer` among them) and three steward denials stay",
     "instruction-only there, as written in AGENTS.md.",
     "",
@@ -387,7 +388,11 @@
     "CHANGING THIS LIST IS A GOVERNANCE ACT, same as `stations`/`guild_dreams`",
     "above: adding, removing or reshaping a denial is a deliberate decision,",
     "never a drive-by code edit to pre-shell.py alone. The hook never denies",
-    "anything not named here."
+    "anything not named here, outside its failure posture, which adds no id: it",
+    "fails closed on a hook payload it does not recognise on a gated tool (a shell,",
+    "an edit or delete, or an MCP submission tool), and when it cannot import what",
+    "it needs (steward Stories 156.5 and 155.2), denying the call with a message",
+    "naming the hook."
   ],
   "protected_refs": [
     {
@@ -485,6 +490,12 @@
       "applies_to": "bash",
       "trigger": "gh pr merge --squash",
       "reason": "Merge with `gh pr merge --merge`, never `--squash` -- squash is disabled in repository settings and a squash subject orphans landing-evidence detection."
+    },
+    {
+      "id": "gh-pr-merge-admin",
+      "applies_to": "bash",
+      "trigger": "gh pr merge --admin",
+      "reason": "Merge with `gh pr merge <n> --merge` once the checks are green, never `--admin` -- an admin merge bypasses the Detectors and lint-types checks the ruleset docs/governance/rulesets/required-checks.json requires on main (ruling D20 of 2026-11-29)."
     },
     {
       "id": "gh-pr-create-missing-repo",

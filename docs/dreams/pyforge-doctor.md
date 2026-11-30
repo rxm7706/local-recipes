@@ -965,6 +965,43 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   needs a ruling, a governance file, a Spec text change or an outward act, stays open; no hand edit of
   `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-doctor`.
 
+- **2026-11-29 (a resolved row carries its proof, and its fix survives the branch) — Ruled:** the deferral burn-down
+  of 2026-11-29 (PR #2460, merged; a Cursor run on Grok 4.7) resolved rows its audit of the same day could not
+  confirm: 80 `resolution:` lines cite no file, line or commit; about 40 new tests pass with their fix reverted; three
+  fixes were reverted by later "clear the red lanes" commits while their rows stayed `resolved`; and a test-only row
+  (`DW-marshal-87-14`) shipped a production change to `worktree_sweep.py`. Nothing mechanical stood in the way:
+  `deferred-work-check` reads `verified:` lines only, and nothing ties a later commit to a resolved row whose hunk it
+  reverts. The gap analysis of that date (Tier 3,
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`)
+  found that text rules do not survive a long, compacted run in any harness; what survives is a check the run cannot
+  skip. Operator rulings of 2026-11-29: D1 ("Block on all PRs": the `resolution:` citation check and hunk survival,
+  with its row-scope test, become blocking steps in `.github/workflows/detectors.yml` after the two ruled steps there,
+  each source re-run after the advisory sweep with its exit code standing, not gated on a ledger diff) and D7 (the
+  audit's 74 minors and 11 reopened rows are written under the new citation rule). **For doctor:** this entry binds
+  `spec-pyforge-doctor` CAP-29 (amended: a `resolution:` line dated on or after the landing date cites its evidence by
+  verdict: `fixed:` a path:line or a commit plus a test node; `already fixed:` a path:line or a commit; `obsolete:` a
+  path:line, a commit or a backtick command with its exit code; `duplicate of DW-x` a target id that exists plus one
+  cited fact; older lines are grandfathered and counted in the OK finding) and CAP-102 (minted: each row resolved on
+  the branch keeps the non-ledger hunk of the commit that wrote its resolution line, which still reverse-applies at
+  `HEAD`, and a test-only row's resolving commit touches test paths only; a miss fails unless the row is re-cited or
+  reopened; plain git, no station environment, so it runs on the runner); it decomposes as Epic 77 (Stories 77.1 and
+  77.2). **The effort's three phases** (rulings D4, D5, D25 and D26: one branch, `harness-parity-gates`, and one PR for
+  Phases 1 and 2): Phase 1, the gates: doctor Epic 77; steward Epic 155 (the two blocking steps, machine readiness,
+  git hooks in cloud sessions, the burn-down how-to, the required-check ruleset and the `gh pr merge --admin` denial);
+  scribe Epic 42 (the rulings and lessons reach team memory, the audit rows are written, `AGENTS.md` is reordered, the
+  legacy instruction files retire). Phase 2, the prerequisites of the Cursor pilot: steward Epic 156
+  (`steward preflight prove-row`, the preflight receipt, the hang pin test, the leftover-Postgres reclaim, Cursor's
+  fail-closed hook coverage, a tracked `.cursor/mcp.json`, read-only until Cursor's MCP denial is live-verified, which ruling D29 of the same day has Story 156.5 do) and marshal Epic 135 (an unattended dispatch waits
+  for a live-verified hook). Phase 3, after the Cursor pilot (D22, D24), its Stories minted then so the pilot's
+  findings shape them: `AGENTS.md` cut to about 10 KiB under a 16 KiB cap, deny hooks for Antigravity, Copilot, Codex
+  and Devin one at a time with their dispatch profiles, a compact invariants card, the curated skills under
+  `.agents/skills`, tracked MCP config for the other harnesses, the remaining personal-memory promotion, one loop-home
+  resolver with its `init` rows, and the parity meta-test extended. **Constraints:** both sources stay read-only and
+  their verdict model does not move: the CI step reads the source's exit code by operator ruling, as
+  `ledger-regression`'s step already does; the citation cutoff is the landing date, so `main` stays green on its own
+  ledgers; hunk survival reads plain git only; no flag (a detector, `flag-exempt: detector-or-gate`); no hand edit of
+  `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
+
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1). The body below is `docs/dreams/bmad-drift-new-artifact-shape.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/bmad-drift-new-artifact-shape.md`.*

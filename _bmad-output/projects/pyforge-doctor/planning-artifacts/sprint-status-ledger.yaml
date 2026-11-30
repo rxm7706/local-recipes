@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: doctor
-# stories: 364
+# stories: 368
 development_status:
   1-1-package-scaffold-frozen-finding-doctorreport-contract-exit-code-module: done
   1-2-wrap-warden-s-engine-availability-self-check-fr-1: done
@@ -217,6 +217,8 @@ development_status:
   75-1-doctor-warns-once-per-drifted-deck: done
   76-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   76-2-the-burn-down-s-quick-fixes: done
+  77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs: done
+  77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests: done
   8-1-the-parser-reads-every-legacy-tier-3-shape: done
   8-2-minting-picks-the-next-free-suffix-per-station-convention: done
   8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision: done
@@ -374,6 +376,8 @@ development_status:
   epic-75-retrospective: optional
   epic-76: done
   epic-76-retrospective: optional
+  epic-77: done
+  epic-77-retrospective: optional
   epic-8: done
   epic-8-retrospective: optional
   epic-9: done

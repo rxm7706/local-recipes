@@ -751,7 +751,9 @@ def test_scribe_reachability_finding_always_ok_even_when_unreachable(
 # --------------------------------------------------------------------------
 
 
-def test_gather_session_findings_returns_all_seven_in_order(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+def test_gather_session_findings_returns_all_eight_in_order_with_git_hooks_last(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
     monkeypatch.setattr("pyforge.steward.session.shutil.which", lambda _name: None)
     monkeypatch.setattr(
         "pyforge.steward.session._run_seed_check",
@@ -770,7 +772,64 @@ def test_gather_session_findings_returns_all_seven_in_order(tmp_path: Path, monk
         "codegraph-index",
         "tier3-feed",
         "scribe-recall",
+        "git-hooks",
     ]
+
+
+# --------------------------------------------------------------------------
+# Story 155.3 (spec-pyforge-steward CAP-154, amended 2026-11-29): the session check reports the git hooks. A cloud
+# session's fresh clone had none, so it never ran the commit-msg attribution refusal or the pre-push preflight, and
+# nothing said so. The finding is machine._probe_git_hooks, the same probe as `steward init`'s row `git-hooks`.
+# --------------------------------------------------------------------------
+
+
+def _git_checkout(root: Path, hooks: Sequence[str]) -> Path:
+    subprocess.run(["git", "init", "-q", str(root)], check=True, capture_output=True)
+    hooks_dir = root / ".git" / "hooks"
+    for sample in hooks_dir.glob("*.sample"):
+        sample.unlink()
+    for kind in hooks:
+        (hooks_dir / kind).write_text("#!/bin/sh\n", encoding="utf-8")
+    return root
+
+
+def test_git_hooks_finding_is_not_ok_on_a_checkout_without_the_hooks(tmp_path: Path) -> None:
+    from pyforge.steward.session import _git_hooks_finding
+
+    finding = _git_hooks_finding(_git_checkout(tmp_path / "repo", ["pre-commit"]))
+
+    assert finding.name == "git-hooks"
+    assert finding.ok is False
+    assert "commit-msg" in finding.detail and "pre-push" in finding.detail
+    assert finding.remedy == "pixi run -e pyforge-guild pyforge steward setup --env pyforge-guild"
+
+
+def test_git_hooks_finding_is_ok_with_all_three_hooks(tmp_path: Path) -> None:
+    from pyforge.steward.session import _git_hooks_finding
+
+    finding = _git_hooks_finding(_git_checkout(tmp_path / "repo", ["pre-commit", "commit-msg", "pre-push"]))
+
+    assert finding.ok is True, finding.detail
+    assert finding.remedy is None
+
+
+def test_git_hooks_finding_is_the_readiness_rows_own_probe(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """spec-pyforge-steward CAP-183: a check another verb makes is composed, never written twice."""
+    from pyforge.steward import machine
+    from pyforge.steward.session import _git_hooks_finding
+
+    seen: list[object] = []
+    real = machine._probe_git_hooks
+
+    def spy(run: object, probe: dict[str, object]) -> object:
+        seen.append(probe)
+        return real(run, probe)  # type: ignore[arg-type]
+
+    monkeypatch.setattr(machine, "_probe_git_hooks", spy)
+
+    _git_hooks_finding(_git_checkout(tmp_path / "repo", []))
+
+    assert seen == [{"kind": "git-hooks", "types": ["pre-commit", "commit-msg", "pre-push"]}]
 
 
 def test_format_session_report_text_includes_remedy_for_failures() -> None:

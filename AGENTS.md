@@ -2,6 +2,62 @@
 
 The framework-neutral contract for every agent and harness (§ *How each harness loads this file*).
 
+## Dream-first workflow (MANDATORY — every agent, every framework)
+
+1. **No work without a Dream + Spec — a small fix included; item 5 names the one carve-out.**
+   Before implementing a feature, migration, packaging effort, fix or refactor, a **Dream** (the
+   raw, pre-technical aspiration) must exist as a dated entry on the owning station's Dream,
+   `docs/dreams/pyforge-<station>.md` (a standalone `docs/dreams/<slug>.md` needs a
+   `fold-exemption:`, § Pre-PR checklist item 6), and **`bmad-spec`** must have distilled it
+   into **the Spec** (five fields + companions) — the unit of contract everything downstream
+   binds to. For product / platform scope the planning chain (`bmad-product-brief` → `bmad-prd` →
+   `bmad-architecture` → `bmad-create-epics-and-stories`) then decomposes that Spec; it is not a
+   substitute for it (Charter § The Lexicon §2). Spec and planning artifacts live in
+   `_bmad-output/projects/<slug>/planning-artifacts/`.
+2. **Keep status current, whoever does the work** (Claude, Cursor, Gemini, Devin, Copilot, a human,
+   any framework). A Spec moves `draft → ready → shipped`; a station Spec stays `ready`, and its
+   CAPs carry the dates (`(ready <date>)`, then `(shipped <date>)` once met;
+   `docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md` § 4); a story spec moves as
+   § *Behavioural guidelines* item 6 says.
+3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-build-auto`) can watch
+   `docs/dreams/`, run `bmad-spec` on a new Dream, and drive the build unattended — so "a Dream is
+   written" can trigger "BMAD creates the spec" with no human in the loop. The default way to run
+   a story is `marshal factory dispatch` (single story) or `marshal factory spin` (multi-story):
+   both journal the run and benchmark it against the shared substrate/compression layers.
+   Invoking `bmad-build-auto` bare is a sanctioned but unmeasured path — it forgoes those layers,
+   the journal entry, and the per-harness savings benchmark that reads it.
+4. **Gap-closure and realization work are not exempt.** Closing a realization gap, realizing a
+   capability, or fixing an effort whose stories already exist still starts with a **Dream seed**
+   (a dated entry on the owning station's Dream that names every chain it binds) and `bmad-spec`
+   deriving the Spec from it — never with "draft the story specs and dispatch". Operator ruling
+   2026-09-12, minted on the CAP-17 run-state gap; that seed,
+   [`archive/docs/dreams/run-state-one-publisher.md`](archive/docs/dreams/run-state-one-publisher.md),
+   is the archived pre-fold form (a standalone `status: dreamt` file, which now needs a
+   `fold-exemption:`).
+5. **Spec → Story before code.** A `ready` Spec is a contract, not a work order. Once `bmad-spec`
+   produces it inside a BMAD project, decompose its capabilities into a numbered Story (or
+   Stories) in that project's `epics.md` and reflect it in the ledger (the Tier-3 feed, then
+   `sprint-ledger-sync`) — via
+   `bmad-sprint-planning` / `bmad-create-epics-and-stories`, or by hand mirroring the project's
+   own established numbering convention when those skills aren't invoked directly — **before**
+   touching any file outside `docs/dreams/` or the Spec folder itself. A mechanically
+   well-understood, single-CAP fix is not an exemption: skipping the Story skips the one place
+   the dev/review loop and retro triggers this repo relies on actually fire. The one carve-out
+   (operator ruling 2026-11-01): a standalone `recipes/` add or version bump, and its CFE retro,
+   end at a green local build with no Dream entry or Story; a change to a CFE script, test or MCP
+   tool takes the full chain (ruling 2026-09-29).
+6. **Address BMAD projects deliberately.** Before a BMAD skill that writes artifacts, know which
+   project it targets (ask, or `scripts/bmad-switch --current`, and heed its desync warning). From
+   a worktree or as a parallel agent, never switch: set `BMAD_ACTIVE_PROJECT=<slug>` and write
+   physical `_bmad-output/projects/<slug>/` paths (§ Policy). Here `<slug>` is the long form,
+   `pyforge-<station>`, never the short `<station>` that `sprint-ledger-sync --project` takes.
+   On the primary checkout, switch only with `scripts/bmad-switch <slug>` — it re-points the two
+   planning symlinks and the marker together; never hand-edit `_bmad/custom/.active-project`.
+   After a BMAD write, check the file landed under the intended slug (`readlink -f`); a wrong
+   target is silent, never an error.
+   Config layers: `_bmad-output/PROJECTS.md`; the marker-and-symlink mechanism:
+   `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern*.
+
 <!-- bmad:context -->
 <!-- Verified 2026-11-11 against 72f3e3158f (cutover-readiness refresh, scribe Story 32.1, from the operator's rulings of 2026-11-10). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
@@ -23,7 +79,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - `src/platform/` never imports `pyforge.*`; reach station code through `pyforge.core.station_port`. One dated carve-out, which only shrinks: `src/platform/ingest/github_projects/` (DW-steward-74-1), allowlisted file by file in steward's `tests/meta/test_object_store_seam_boundaries.py`. No `services/` or `:800x` process tree.
 - Any PR touching a path outside `recipes/` gets the `maintenance` label. A `pixi.toml` change regenerates `environment.yaml` in the same PR through `pixi run -e pyforge-steward pyforge steward estate reconcile` (or the exporter it wraps); that check ignores the label.
 - Never raise a `postgresql`/`libpq` pin to 18 or lift a psycopg/psycopg2/pgvector cap to clear a solve; the estate holds PostgreSQL 17 (fnd:CAP-12).
-- Merge with `gh pr merge --merge`, never `--rebase` (squash is disabled in the repository settings; a rebase merge leaves no merge subject for landing evidence either). Create with `gh pr create --repo rxm7706/local-recipes`.
+- Merge with `gh pr merge --merge`, never `--rebase` (squash is disabled in the repository settings; a rebase merge leaves no merge subject for landing evidence either), and never `--admin` (it bypasses the checks `docs/governance/rulesets/required-checks.json` requires on `main`; ruling D20). Create with `gh pr create --repo rxm7706/local-recipes`.
 - Commit messages carry no `Co-Authored-By` line and no AI attribution; the `commit-msg` hook in `.pre-commit-config.yaml` refuses them (`steward setup` installs it; `precommit-config-check` reds the file going missing).
 - Never open a feedstock, staged-recipes or upstream PR without an explicit ask; a green local build ends the task.
 - Never flip a ledger `blocked` key, and never dispatch outward work (a new repo, an upstream PR, disabling CI) without operator confirmation.
@@ -54,7 +110,7 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - To open a landing worktree, prefer `pyforge steward workspace start` / `status` / `clean` over hand-run `git worktree add` (see `spec-scratch-worktree-lifecycle`).
 - Lint and types: `pixi run -e pyforge-guild lint-types` (ruff and `ruff format --check` over the ten `pyforge-*` packages and the nine `django-*` portal packages — each from its own `[tool.ruff]` — over the repository's own scripts in `_bmad/scripts/`, the ones the BMAD installer's manifest does not list, and over `src/platform` from inside it, read with its own `[tool.ruff]` as Platform CI runs it; the `NOT_YET_CLEAN` list in `scripts/lint_types.py` is empty today and stays empty — plus mypy over the ten `pyforge-*` packages from each package's `[tool.mypy]` on py314, mypy strict for `pyforge-core`; `target-version-check` reds a target or `requires-python` floor drifting from the interpreter across the ten `pyforge-*` packages, nine django-* portal packages, and `src/platform`) — the same task `.github/workflows/lint-types.yml` and `pr-preflight`'s first leg run. The 2026-09-20 mypy baseline is disabled per module, per error code (`[[tool.mypy.overrides]]`), never `ignore_errors`; tighten the entry when you touch its module. `src/platform`'s mypy, system checks and suite stay with its own `platform-ci` lane, whose registered local twin `platform-ci-local-test` is a `pr-preflight` lane: a full run runs it whenever Platform CI's own rules would run its `checks` and `test` jobs (a `src/platform`, `pixi.toml`, steward, core or django-* diff); a touched run keeps it, and the `lint-types` legs, only when the diff touches `src/platform` (the jobs' working directory) and leaves a steward, core or django-* diff's twin to CI. (ruff and mypy read `py314` / `3.14` from its `pyproject.toml`.)
 - BMAD skill renders need `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` in this shell.
-- Pushes run `pr-preflight` through the `pre-push` hook (`.pre-commit-config.yaml`); `pyforge-station-tests` + `detectors-ci` alone miss the touched-module coverage floors (PR #1551 went red that way on 2026-09-20). `PYFORGE_PREFLIGHT_SKIP=1` is the one opt-out, journaled to `.steward/preflight-skips.log`, and it comes first; `dispatch/*` branches are supervisor-gated and skip it, journaled. `PYFORGE_PREFLIGHT_SCOPE=touched` (`full` is every lane CI selects for the diff; unset follows the flag `pyforge.steward.preflight_ci_arbitrates`, on in dev) runs only the lanes the diff touches and five planning detectors, and journals the rest as deferred: CI arbitrates them. `pyforge steward preflight verify-deferred [--since YYYY-MM-DD]` lists what was deferred or skipped and runs the full preflight on HEAD.
+- Pushes run `pr-preflight` through the `pre-push` hook (`.pre-commit-config.yaml`); `pyforge-station-tests` + `detectors-ci` alone miss the touched-module coverage floors (PR #1551 went red that way on 2026-09-20). `PYFORGE_PREFLIGHT_SKIP=1` is the one opt-out, journaled to `.steward/preflight-skips.log`, and it comes first; `dispatch/*` branches are supervisor-gated and skip it, journaled. `PYFORGE_PREFLIGHT_SCOPE=touched` (`full` is every lane CI selects for the diff; unset follows the flag `pyforge.steward.preflight_ci_arbitrates`, on in dev) runs only the lanes the diff touches and five planning detectors, and journals the rest as deferred: CI arbitrates them. `pyforge steward preflight verify-deferred [--since YYYY-MM-DD]` lists what was deferred or skipped and runs the full preflight on HEAD. A full run that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` on HEAD, and the Detectors job's last step requires it on every pull request that touches a path outside `recipes/` (ruling D3; `pyforge steward preflight receipt post --sha <sha>` posts a recorded receipt a push outran).
 - `pyforge-guild` is the session default: station code, the tasks it shells to, and docs name `-e pyforge-guild`, never `-e local-recipes` (the 10 GB recipe factory) — steward's `test_no_station_assumes_local_recipes.py` reds a station `src/` that does. It carries core, doctor, marshal, steward, herald, scribe and mason; atlas and warden run only in `-e pyforge-atlas` and `-e pyforge-warden`, and each station's suite runs in its own `-e pyforge-<station>`. On a laptop install `pyforge-foundry-full`, the SBOM and default laptop install (fnd:CAP-12): every station feature plus `build`/`grayskull`, on linux-64, osx-arm64 and win-64; add `pyforge-foundry-full-stack` for the platform's local stack (PostgreSQL 17, redis-server, object storage; linux-64). Its conda-recipe-manager resolves only to 0.5.0 and it has no feedrattler: run current crm/feedrattler with `-e grayskull`.
 - Recipe-factory work is the one exception to the line above and runs in `-e local-recipes`; `-e pyforge-scribe` is only for `scribe graph compile` with its graphify / cocoindex / postgres extras. `pixi run -e pyforge-guild llms-full-check` exits non-zero when the library catalog drifts from `pixi.toml`.
 - `bmad-estate-check` (repo scope, in `detectors-ci`) reds when `docs/reference/bmad-estate-llms-full.md` no longer matches its sources — reconcile with `pixi run -e pyforge-guild scribe catalog bmad-estate --write`, never by hand; `bmad-method-version-drift-check` (installed core vs the `pixi.toml` floor and upstream, warn-only) runs alone by name; `tea-test-review` (advisory, never a gate) is a `local-recipes` task.
@@ -168,10 +224,10 @@ Agentic frameworks (BMAD, Agno, CrewAI, LangGraph) start from the Dream in `docs
 
 ## Session guardrails (enforced, not asserted)
 
-Seventeen of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
+Eighteen of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
 install, a live `pixi add`/`pixi update`, `scripts/bmad-switch` from a worktree or with
 `BMAD_ACTIVE_PROJECT` set, a `git commit` on `main`/the primary checkout or carrying
-`Co-Authored-By`/AI attribution, `gh pr merge --squash`, a `gh pr create` missing `--repo
+`Co-Authored-By`/AI attribution, `gh pr merge --squash` or `--admin`, a `gh pr create` missing `--repo
 rxm7706/local-recipes`, `uv run` off the repo root, a bare `spec_surface_check.py
 --write-baseline`, a direct write to `SPEC.md` / `sprint-status-ledger.yaml` / a tracked
 `implementation-artifacts/` path, an Edit or Write to a Dream, a Frame, a Spec folder, a governance Spec or the
@@ -179,7 +235,7 @@ capability ledger in a checkout that is not the root of record `pyforge.cutover_
 (`chain-write-off-the-writer`), deleting every protected ref form and any `~/.bmad-loops/` loop home, deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
 `.claude/hooks/pre-shell.py`. It is registered on `Bash`, on `Edit`/`Write`/`NotebookEdit`, and on the three
 conda_forge_server MCP submission tools in `.claude/settings.json` (Claude Code) and on
-`beforeShellExecution` (deny) / `afterFileEdit` (warn — Cursor has no before-edit deny) in
+`beforeShellExecution` and on `preToolUse` for edits, deletes and MCP calls, both of which deny, in
 `.cursor/hooks.json` (Cursor). **One script serves both harnesses.** The same hook also denies three
 steward operator-consent actions, and these are rules too: never run `pyforge steward estate refresh
 --transitive` (`pixi update` is operator-only; run `estate refresh` without it, in a worktree that
@@ -191,15 +247,18 @@ The closed list of what it denies, and the one-line reason it gives for each —
 sanctioned form — lives in `docs/governance/guild-roster.json`'s `session_denials` array, the ONE
 declared source; adding to it is a governance act, never a bare code change to the hook alone. The
 script asserts its matchers are exactly that list at every run (a drift between the two is a loud
-failure, not a silent gap) and never denies anything not on the list.
+failure, not a silent gap) and never denies anything not on the list, outside its failure posture,
+which adds no id: it fails closed on a hook payload it does not recognise on a gated tool, and when
+it cannot import what it needs, denying the call with a message naming the hook.
 
 **Gemini CLI, GitHub Copilot CLI, and Devin have no verified deny surface for this hook.** For
-them these seventeen rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
+them these eighteen rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
 assume they are enforced there.
 
-**Cursor** registers the same script on `beforeShellExecution` (deny) and `afterFileEdit` (warn); it
-has no before-MCP deny, so MCP submission and `gh api graphql` stay instruction-only on Cursor, as
-do `curl`, scripts that call GitHub's API directly, git aliases, and harnesses with no hook.
+**Cursor** registers the same script on `beforeShellExecution` and `preToolUse` (edits, deletes and
+MCP calls), both of which deny, and runs the hooks it imports from `.claude/settings.json` through
+the same script (steward Story 156.5); `gh api graphql` stays instruction-only on Cursor, as do
+`curl`, scripts that call GitHub's API directly, git aliases, and harnesses with no hook.
 
 The hook matchers are a command-line denylist only — git config such as `fetch.pruneTags=true` can
 still prune protected tags without passing through Bash, so the server rulesets in
@@ -231,62 +290,6 @@ Marshal planning-graph) also admits that slug's
 `presentations/<slug>/facts.yaml`. Marshal `codegraph`
 (`.codegraph/codegraph.db`) owns symbol navigation. Do not use `scribe recall --mode code` for symbols. Do not treat the
 compiled graph as a substitute for this file or a station `SKILL.md`.
-
-## Dream-first workflow (MANDATORY — every agent, every framework)
-
-1. **No work without a Dream + Spec — a small fix included; item 5 names the one carve-out.**
-   Before implementing a feature, migration, packaging effort, fix or refactor, a **Dream** (the
-   raw, pre-technical aspiration) must exist as a dated entry on the owning station's Dream,
-   `docs/dreams/pyforge-<station>.md` (a standalone `docs/dreams/<slug>.md` needs a
-   `fold-exemption:`, § Pre-PR checklist item 6), and **`bmad-spec`** must have distilled it
-   into **the Spec** (five fields + companions) — the unit of contract everything downstream
-   binds to. For product / platform scope the planning chain (`bmad-product-brief` → `bmad-prd` →
-   `bmad-architecture` → `bmad-create-epics-and-stories`) then decomposes that Spec; it is not a
-   substitute for it (Charter § The Lexicon §2). Spec and planning artifacts live in
-   `_bmad-output/projects/<slug>/planning-artifacts/`.
-2. **Keep status current, whoever does the work** (Claude, Cursor, Gemini, Devin, Copilot, a human,
-   any framework). A Spec moves `draft → ready → shipped`; a station Spec stays `ready`, and its
-   CAPs carry the dates (`(ready <date>)`, then `(shipped <date>)` once met;
-   `docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md` § 4); a story spec moves as
-   § *Behavioural guidelines* item 6 says.
-3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-build-auto`) can watch
-   `docs/dreams/`, run `bmad-spec` on a new Dream, and drive the build unattended — so "a Dream is
-   written" can trigger "BMAD creates the spec" with no human in the loop. The default way to run
-   a story is `marshal factory dispatch` (single story) or `marshal factory spin` (multi-story):
-   both journal the run and benchmark it against the shared substrate/compression layers.
-   Invoking `bmad-build-auto` bare is a sanctioned but unmeasured path — it forgoes those layers,
-   the journal entry, and the per-harness savings benchmark that reads it.
-4. **Gap-closure and realization work are not exempt.** Closing a realization gap, realizing a
-   capability, or fixing an effort whose stories already exist still starts with a **Dream seed**
-   (a dated entry on the owning station's Dream that names every chain it binds) and `bmad-spec`
-   deriving the Spec from it — never with "draft the story specs and dispatch". Operator ruling
-   2026-09-12, minted on the CAP-17 run-state gap; that seed,
-   [`archive/docs/dreams/run-state-one-publisher.md`](archive/docs/dreams/run-state-one-publisher.md),
-   is the archived pre-fold form (a standalone `status: dreamt` file, which now needs a
-   `fold-exemption:`).
-5. **Spec → Story before code.** A `ready` Spec is a contract, not a work order. Once `bmad-spec`
-   produces it inside a BMAD project, decompose its capabilities into a numbered Story (or
-   Stories) in that project's `epics.md` and reflect it in the ledger (the Tier-3 feed, then
-   `sprint-ledger-sync`) — via
-   `bmad-sprint-planning` / `bmad-create-epics-and-stories`, or by hand mirroring the project's
-   own established numbering convention when those skills aren't invoked directly — **before**
-   touching any file outside `docs/dreams/` or the Spec folder itself. A mechanically
-   well-understood, single-CAP fix is not an exemption: skipping the Story skips the one place
-   the dev/review loop and retro triggers this repo relies on actually fire. The one carve-out
-   (operator ruling 2026-11-01): a standalone `recipes/` add or version bump, and its CFE retro,
-   end at a green local build with no Dream entry or Story; a change to a CFE script, test or MCP
-   tool takes the full chain (ruling 2026-09-29).
-6. **Address BMAD projects deliberately.** Before a BMAD skill that writes artifacts, know which
-   project it targets (ask, or `scripts/bmad-switch --current`, and heed its desync warning). From
-   a worktree or as a parallel agent, never switch: set `BMAD_ACTIVE_PROJECT=<slug>` and write
-   physical `_bmad-output/projects/<slug>/` paths (§ Policy). Here `<slug>` is the long form,
-   `pyforge-<station>`, never the short `<station>` that `sprint-ledger-sync --project` takes.
-   On the primary checkout, switch only with `scripts/bmad-switch <slug>` — it re-points the two
-   planning symlinks and the marker together; never hand-edit `_bmad/custom/.active-project`.
-   After a BMAD write, check the file landed under the intended slug (`readlink -f`); a wrong
-   target is silent, never an error.
-   Config layers: `_bmad-output/PROJECTS.md`; the marker-and-symlink mechanism:
-   `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern*.
 
 ## Portability contract (why this stays framework-neutral)
 
@@ -499,8 +502,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — PIPELINE_NAMES, AtlasMCPError
 |gotchas: run from repo root under -e pyforge-atlas; --version is first-token only; unknown MCP pipeline → AtlasMCPError; freshness is the envelope's build_stamp; never set PYFORGE_ATLAS_CREDENTIALED
 |
-|[pyforge-doctor v0.1.6]|root: .claude/skills/pyforge-doctor/
-|IMPORTANT: pyforge-doctor v0.1.6 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
+|[pyforge-doctor v0.1.7]|root: .claude/skills/pyforge-doctor/
+|IMPORTANT: pyforge-doctor v0.1.7 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — check · monitor · diagnose · backlog-intake · flags kill-switch; python -m pyforge.doctor.sources <source>
 |key-types:{SKILL.md#key-types} — Finding (advisory signal), DoctorReport
@@ -513,8 +516,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — TOOL_NAME (herald), TOP_LEVEL_COMMANDS (deck|progress|success|notice|scheduler)
 |gotchas: run from repo root; Path B grammar is pyforge herald …; no Claude Design verbs, decks derive from presentations/<slug>/; sync-all exits 0 with a failed deck on its line and derives only where an input hash moved (pyforge.herald.deck_refresh); currency exits 0/2 as scripts/deck_currency.py does; herald never calls claude.ai; record-publish takes a plain https://claude.ai/<path> url and a [a-z0-9-] slug and artifact name (else exit 2); history reads git through pyforge.core.process and --at COMMIT --out DIR never writes under presentations/ (else exit 2); deck exports needs --json; exits 0/1/2; MCP face runs notice get only; Lane 1 CMS stays steward
 |
-|[pyforge-marshal v0.1.3]|root: .claude/skills/pyforge-marshal/
-|IMPORTANT: pyforge-marshal v0.1.3 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
+|[pyforge-marshal v0.1.4]|root: .claude/skills/pyforge-marshal/
+|IMPORTANT: pyforge-marshal v0.1.4 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — factory {dispatch,spin,challenge} · context {advisory,retrieve} · status · homes · check · seed
 |key-types:{SKILL.md#key-types} — MarshalContext (--project front door); exit domain {0,1,2,3,4,130}, seed adds 5 and 10
@@ -534,8 +537,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — CaptureType (feedback|project|reference), RecallAnswer (grounded miss is explicit)
 |gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; capture appends to a hub (--hub), never MEMORY.md; --description max 120 chars; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
 |
-|[pyforge-steward v0.1.4]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.4 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.5]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.5 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |quick-start:{SKILL.md#quick-start}
 |api: build_parser(), resolve_duty(), main() — 30 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
 |key-types:{SKILL.md#key-types} — DutyResult is frozen evidence; duties never sys.exit (steward AD-8)

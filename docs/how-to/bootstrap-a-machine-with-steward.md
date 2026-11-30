@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # How to bootstrap a machine with steward
@@ -35,7 +35,7 @@ Use steward's bootstrap duties to check that a machine is ready for a kind of wo
 | `steward init` | No | Reports whether the machine is ready, one verdict per profile (`desktop`, `container`, `pod`, `ocp`, `nkp`), each failing check with its remedy. |
 | `steward shell-init` | No | Prints a shell snippet for `eval`. |
 | `steward validate-fast` | No | The fast gate: the desktop software checks (`pixi`, `git`, `gh`), `environment.yaml` sync, a steward CLI smoke. |
-| `steward session check` | No | One verdict over the seven session preconditions. |
+| `steward session check` | No | One verdict over the eight session preconditions. |
 | `steward setup` | Yes | Clones when the destination is missing, runs `pixi install`, installs the pre-commit hooks. |
 | `steward initrepo` | Yes | Scaffolds `pyforge.toml` when absent, materializes the environment, runs `validate-fast`. |
 
@@ -131,7 +131,7 @@ steward session check: gate report
 steward session check: FAIL
 ```
 
-The seven findings are `pixi-guild`, `bmad-method`, `token-kit`, `gh-auth`, `codegraph-index`, `tier3-feed` and `scribe-recall`. Each failing one prints a `remedy:` line with the command to run. `--project SLUG` names the BMAD project whose Tier-3 sprint feed is checked; without it the duty reads `BMAD_ACTIVE_PROJECT`, then the marker file, and checks nothing when neither names a project. Add `--json` for a machine-readable report.
+The eight findings are `pixi-guild`, `bmad-method`, `token-kit`, `gh-auth`, `codegraph-index`, `tier3-feed`, `scribe-recall` and `git-hooks` (the pre-commit, commit-msg and pre-push hooks, the same probe as `init`'s row `git-hooks`; its remedy is `steward setup`). Each failing one prints a `remedy:` line with the command to run. `--project SLUG` names the BMAD project whose Tier-3 sprint feed is checked; without it the duty reads `BMAD_ACTIVE_PROJECT`, then the marker file, and checks nothing when neither names a project. Add `--json` for a machine-readable report.
 
 ## How to tell it worked
 
@@ -149,5 +149,7 @@ A machine is ready for desktop work when `init`, `validate-fast` and `session ch
 
 - `setup` and `initrepo` were not executed for this page; their behaviour is taken from the station contract and `--help`. `init` (every profile) and `validate-fast` were run on 2026-11-25; `validate-fast` exited `0` on a laptop with no container engine.
 - A failing `gh-auth` also means GitHub probes elsewhere may fail open. Fix it before you trust a drift verdict.
+- `tmpdir-on-disk` fails when the temporary directory (`TMPDIR`, else `TEMP` or `TMP`, else `/tmp`) is on tmpfs or ramfs. Its remedy is yours to run as an agent: `mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && export TMPDIR="$HOME/.cache/pyforge-preflight-tmp"`. `pr-preflight` already puts its own scratch there when `TMPDIR` is unset or on tmpfs; the export also covers the commands you run yourself. A tmpfs `/tmp` failed a preflight lane on 2026-11-29 and started a run of skipped pushes. Checked on 2026-11-30 with `TMPDIR=/dev/shm`: the row reads `fail`, naming `/dev/shm` as tmpfs.
+- `hook-python` runs the session hook's own imports and parse with the `python3` on `PATH`. The hook needs Python 3.11 or newer (for `tomllib`). With an older one, the hook exits `2` with a one-line message, so every guarded tool call stops until you install a newer `python3` and put it first on `PATH`.
 - The full laptop install, with every station, is `pixi install -e pyforge-foundry-full`; [`environments.md`](../reference/environments.md) lists what each environment carries.
 - Every flag and exit code is a row of the station contract, `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md`.

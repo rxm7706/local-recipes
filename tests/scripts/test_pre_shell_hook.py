@@ -596,6 +596,39 @@ def test_gh_pr_merge_dashmerge_allowed(fake_repo: Path) -> None:
 
 
 # --------------------------------------------------------------------------
+# Rule 6b: gh-pr-merge-admin (steward Story 155.5, ruling D20 of 2026-11-29)
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "gh pr merge 1 --admin",
+        "gh pr merge --admin 1 --merge",
+        "gh pr merge 1 --merge --admin=true",
+        "gh -R rxm7706/local-recipes pr merge 1 --merge --admin",
+    ],
+)
+def test_gh_pr_merge_admin_denied(fake_repo: Path, command: str) -> None:
+    """An admin merge bypasses the required checks the ruleset names; the sanctioned form is `--merge` once green."""
+    result = _run(_claude_bash(command, fake_repo), fake_repo)
+    assert result.returncode == 0
+    assert _claude_deny_reason(result) == _real_rule_reason("gh-pr-merge-admin")
+
+
+@pytest.mark.parametrize("command", ["gh pr merge 1 --merge", "gh pr merge 1 --merge --admin=false", "gh pr view 1 --admin"])
+def test_gh_pr_merge_without_admin_allowed(fake_repo: Path, command: str) -> None:
+    result = _run(_claude_bash(command, fake_repo), fake_repo)
+    assert result.returncode == 0
+    assert result.stdout.strip() == ""
+
+
+def test_gh_pr_merge_admin_reason_names_the_sanctioned_form() -> None:
+    reason = _real_rule_reason("gh-pr-merge-admin")
+    assert "gh pr merge <n> --merge" in reason and "--admin" in reason
+
+
+# --------------------------------------------------------------------------
 # Rule 7: gh-pr-create-missing-repo
 # --------------------------------------------------------------------------
 
@@ -2343,3 +2376,179 @@ def test_dw_134_2_1_a_redirection_is_not_the_push_remote(fake_worktree: Path, co
 def test_dw_134_2_1_a_foreign_push_is_denied_beside_a_redirection(fake_worktree: Path, command: str) -> None:
     result = _run(_claude_bash(command, fake_worktree), fake_worktree)
     assert _claude_deny_reason(result) is not None, command
+
+
+def test_a_failed_import_exits_2_naming_the_hook_and_the_module(tmp_path: Path) -> None:
+    """steward Story 155.2 (spec-pyforge-steward CAP-165, amended 2026-11-29; ruling D18): an interpreter that cannot
+    import ``tomllib`` (anything before 3.11) stopped every denial silently: the import ran before the guarded entry, so
+    the hook exited 1, which Claude Code reads as non-blocking. It now exits 2 with one line naming itself and the module.
+    The failed import is forced with a ``tomllib`` that raises, first on ``PYTHONPATH``."""
+    shadow = tmp_path / "shadow"
+    shadow.mkdir()
+    (shadow / "tomllib.py").write_text(
+        "raise ModuleNotFoundError(\"No module named 'tomllib'\", name='tomllib')\n", encoding="utf-8"
+    )
+    env = {**os.environ, "PYTHONPATH": str(shadow)}
+    payload = {"tool_name": "Bash", "tool_input": {"command": "git status"}}
+
+    result = subprocess.run(
+        [sys.executable, str(HOOK)], input=json.dumps(payload), capture_output=True, text=True, env=env, check=False
+    )
+
+    assert result.returncode == 2, (result.returncode, result.stderr)
+    lines = [line for line in result.stderr.splitlines() if line.strip()]
+    assert len(lines) == 1, result.stderr
+    assert "pre-shell.py" in lines[0]
+    assert "tomllib" in lines[0]
+
+
+@pytest.mark.parametrize("prefix_id", _PREFIX_IDS_134_2)
+def test_155_5_prefixed_gh_pr_merge_admin_denied(fake_repo: Path, prefix_id: str) -> None:
+    result = _run(_claude_bash(_prefixed(prefix_id, "gh pr merge 1 --merge --admin"), fake_repo), fake_repo)
+    assert result.returncode == 0
+    assert _claude_deny_reason(result) == _real_rule_reason("gh-pr-merge-admin")
+
+
+# --------------------------------------------------------------------------
+# steward Story 156.5 (spec-pyforge-steward CAP-165, amended 2026-11-29): Cursor's before-tool events and the payload
+# Cursor sends to the hooks it imports from .claude/settings.json, from captured payloads; an unknown payload on a
+# gated tool fails closed.
+# --------------------------------------------------------------------------
+
+_CURSOR_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "cursor_hooks" / "payloads-2026.10.22.json"
+
+
+def _cursor_captured(key: str, workspace: Path, **fill: Any) -> dict[str, Any]:
+    """One captured Cursor payload with its placeholders filled for ``workspace``."""
+    doc = json.loads(_CURSOR_FIXTURE.read_text(encoding="utf-8"))
+    text = json.dumps(doc["payloads"][key])
+    text = text.replace("{workspace}", str(workspace)).replace("{transcript_path}", str(workspace / "t.jsonl"))
+    payload = json.loads(text)
+    tool_input = payload.get("tool_input")
+    for name, value in fill.items():
+        if isinstance(tool_input, dict) and name in tool_input:
+            tool_input[name] = value
+        else:
+            payload[name] = value
+    return payload
+
+
+def _governed(repo: Path) -> str:
+    return str(repo / "_bmad-output" / "projects" / "x" / "planning-artifacts" / "specs" / "spec-y" / "SPEC.md")
+
+
+@pytest.mark.parametrize("tool_name", ["Write", "StrReplace", "Delete"])
+def test_cursor_pre_tool_use_edit_of_a_governed_path_is_denied(fake_repo: Path, tool_name: str) -> None:
+    payload = _cursor_captured("preToolUse:Write", fake_repo, file_path=_governed(fake_repo))
+    payload["tool_name"] = tool_name
+
+    result = _run(payload, fake_repo)
+
+    reason = _cursor_deny_reason(result)
+    real = json.loads(REAL_ROSTER.read_text(encoding="utf-8"))["session_denials"]
+    (rule,) = [r for r in real if r["id"] == "direct-write-governed-path"]
+    assert reason == rule["reason"]["spec_md"], result
+    assert result.returncode == 0
+
+
+@pytest.mark.parametrize("key", ["preToolUse:Write", "preToolUse:Delete", "imported-claude-hook:preToolUse:Write"])
+def test_cursor_pre_tool_use_edit_of_an_ordinary_path_is_allowed(fake_repo: Path, key: str) -> None:
+    result = _run(_cursor_captured(key, fake_repo, file_path=str(fake_repo / "src" / "foo.py")), fake_repo)
+
+    assert result.returncode == 0
+    assert _cursor_deny_reason(result) is None
+
+
+@pytest.mark.parametrize("key", ["preToolUse:Shell", "imported-claude-hook:preToolUse:Shell"])
+def test_cursor_pre_tool_use_gated_shell_is_denied(fake_repo: Path, key: str) -> None:
+    result = _run(_cursor_captured(key, fake_repo, command="pixi add numpy"), fake_repo)
+
+    assert _cursor_deny_reason(result) == _real_session_denial_reason("pixi-add-or-update")
+
+
+@pytest.mark.parametrize("key", ["preToolUse:MCP:get_conda_name", "imported-claude-hook:preToolUse:MCP:get_conda_name"])
+@pytest.mark.parametrize("tool", ["submit_pr", "prepare_submission_branch", "migrate_to_v1"])
+def test_cursor_pre_tool_use_mcp_submission_without_dry_run_is_denied(fake_repo: Path, key: str, tool: str) -> None:
+    payload = _cursor_captured(key, fake_repo)
+    payload["tool_name"] = f"MCP:{tool}"
+    payload["tool_input"] = {"recipe_name": "no-such-recipe"}
+
+    result = _run(payload, fake_repo)
+
+    assert _cursor_deny_reason(result) == _real_session_denial_reason("outward-mcp-submission")
+
+
+def test_cursor_pre_tool_use_mcp_submission_dry_run_and_other_tools_are_allowed(fake_repo: Path) -> None:
+    dry = _cursor_captured("preToolUse:MCP:get_conda_name", fake_repo)
+    dry["tool_name"], dry["tool_input"] = "MCP:submit_pr", {"recipe_name": "x", "dry_run": True}
+    other = _cursor_captured("preToolUse:MCP:get_conda_name", fake_repo)
+
+    for payload in (dry, other):
+        result = _run(payload, fake_repo)
+        assert result.returncode == 0 and _cursor_deny_reason(result) is None, result
+
+
+def test_cursor_before_mcp_execution_submission_is_denied(fake_repo: Path) -> None:
+    payload = _cursor_captured("beforeMCPExecution:get_conda_name", fake_repo)
+    payload["tool_name"], payload["tool_input"] = "submit_pr", json.dumps({"recipe_name": "no-such-recipe"})
+
+    result = _run(payload, fake_repo)
+
+    assert _cursor_deny_reason(result) == _real_session_denial_reason("outward-mcp-submission")
+
+
+def test_cursor_before_mcp_execution_of_another_server_is_allowed(fake_repo: Path) -> None:
+    payload = _cursor_captured("beforeMCPExecution:get_conda_name", fake_repo)
+    payload["mcp_server_name"], payload["tool_name"] = "linear", "submit_pr"
+    payload["tool_input"] = json.dumps({"recipe_name": "x"})
+
+    result = _run(payload, fake_repo)
+
+    assert result.returncode == 0 and _cursor_deny_reason(result) is None
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"hook_event_name": "BeforeTool", "tool_name": "Write", "tool_input": {"file_path": "x"}},
+        {"hook_event_name": "PreToolCall", "tool_name": "Shell", "tool_input": {"command": "ls"}},
+        {"tool_name": "Bash", "tool_input": {"command": "ls"}},
+        {"hook_event_name": "beforeToolExecution", "tool_name": "MCP:submit_pr", "tool_input": {}},
+    ],
+    ids=["unknown-event-write", "unknown-event-shell", "no-event-bash", "unknown-event-mcp-submission"],
+)
+def test_an_unknown_payload_on_a_gated_tool_is_denied_naming_the_hook(fake_repo: Path, payload: dict[str, Any]) -> None:
+    result = _run({**payload, "cwd": str(fake_repo)}, fake_repo)
+
+    assert result.returncode == 2, result
+    assert ".claude/hooks/pre-shell.py" in result.stderr
+    data = json.loads(result.stdout.strip())
+    assert data["permission"] == "deny" and ".claude/hooks/pre-shell.py" in data["user_message"]
+
+
+@pytest.mark.parametrize(
+    "payload",
+    [
+        {"hook_event_name": "BeforeTool", "tool_name": "Read", "tool_input": {"file_path": "x"}},
+        {"hook_event_name": "sessionStart"},
+        {},
+    ],
+    ids=["unknown-event-read", "cursor-session-start", "empty"],
+)
+def test_an_unknown_payload_on_a_non_gated_tool_is_allowed(fake_repo: Path, payload: dict[str, Any]) -> None:
+    result = _run({**payload, "cwd": str(fake_repo)}, fake_repo)
+
+    assert result.returncode == 0 and result.stdout.strip() == "", result
+
+
+def test_cursor_hooks_json_registers_pre_tool_use_for_edits_and_mcp_and_no_after_edit_warn() -> None:
+    hooks = json.loads((REPO_ROOT / ".cursor" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+
+    assert "afterFileEdit" not in hooks
+    (entry,) = hooks["preToolUse"]
+    assert entry["command"] == "python3 .claude/hooks/pre-shell.py"
+    matcher = re.compile(entry["matcher"])
+    for tool in ("Write", "StrReplace", "Delete", "MCP:submit_pr"):
+        assert matcher.search(tool), tool
+    assert not matcher.search("Read")
+    assert hooks["beforeShellExecution"][0]["command"] == "python3 .claude/hooks/pre-shell.py"

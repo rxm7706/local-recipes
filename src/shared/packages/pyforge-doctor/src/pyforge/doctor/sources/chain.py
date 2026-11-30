@@ -50,7 +50,7 @@ import json
 import os
 import re
 import stat
-from collections.abc import Mapping, Sequence, Set
+from collections.abc import Iterator, Mapping, Sequence, Set
 from dataclasses import dataclass, field
 from datetime import date
 from enum import StrEnum
@@ -4566,11 +4566,12 @@ def _check_project_deferred_work(
             )
 
 
-def _deferred_work_findings(target: Path) -> tuple[list[dict], int]:
-    """``(findings, grandfathered)``: every project's deferred-work findings,
-    plus the fleet-wide count of pre-cutoff ``verified:`` lines that cite
-    nothing (Story 38.1 -- never failed, carried on the OK finding's
-    evidence). Each project is evaluated
+def _deferred_work_findings(target: Path) -> tuple[list[dict], int, int]:
+    """``(findings, grandfathered, resolution_grandfathered)``: every project's
+    deferred-work findings, plus the fleet-wide count of pre-cutoff
+    ``verified:`` lines that cite nothing (Story 38.1) and of pre-cutoff
+    ``resolution:`` lines that lack their verdict's evidence (Story 77.1) --
+    never failed, carried on the OK finding's evidence. Each project is evaluated
     inside its own try/except: one project's unreadable Tier-3/tracked
     ledger must not discard another, ALREADY-COMPUTED project's real
     findings -- the same isolation discipline as ``_sharded_findings`` above,
@@ -4584,9 +4585,11 @@ def _deferred_work_findings(target: Path) -> tuple[list[dict], int]:
     rather than guessing count 0."""
     findings: list[dict] = []
     grandfathered = 0
+    resolution_grandfathered = 0
     projects_dir = target / "_bmad-output" / "projects"
     if not _is_dir(projects_dir):
-        return findings, grandfathered
+        return findings, grandfathered, resolution_grandfathered
+    known_ids = tracked_ledger_entry_ids(target)
     baseline, baseline_finding = _load_deferred_work_baseline(target)
     if baseline_finding is not None:
         findings.append(baseline_finding)
@@ -4594,6 +4597,7 @@ def _deferred_work_findings(target: Path) -> tuple[list[dict], int]:
         try:
             _check_project_deferred_work(target, proj, findings, baseline)
             grandfathered += _check_project_verified_citations(target, proj, findings)
+            resolution_grandfathered += _check_project_resolution_citations(target, proj, findings, known_ids)
         except Exception as exc:  # noqa: BLE001 -- one project's unreadable
             # ledger must not discard findings already appended for a
             # different project.
@@ -4606,7 +4610,7 @@ def _deferred_work_findings(target: Path) -> tuple[list[dict], int]:
                     "warn": True,
                 }
             )
-    return findings, grandfathered
+    return findings, grandfathered, resolution_grandfathered
 
 
 def _deferred_work_message(item: dict) -> str:
@@ -4674,6 +4678,12 @@ def _deferred_work_message(item: dict) -> str:
             f"code — a verdict written from now on says what it read "
             f"(spec-deferred-work-resolution-sweep CAP-4)"
         )
+    if kind == "resolution-line-uncited":
+        return (
+            f"{item['project']}/{item['id']}: the `resolution:` line at {item['tracked']}:{item['line']}, "
+            f"dated {item['dated']} ({item['verdict']}), lacks {item['missing']} — a resolution written on "
+            f"or after {item['cutoff']} carries the evidence its verdict needs (spec-pyforge-doctor CAP-29)"
+        )
     if kind == "stale-deferred-work-baseline":
         return (
             f"{item['project']}: {item['baseline']} stamps "
@@ -4701,7 +4711,7 @@ def gather_deferred_work(target: Path) -> tuple[Finding, ...]:
 
 
 def _gather_deferred_work(target: Path) -> tuple[Finding, ...]:
-    raw, grandfathered = _deferred_work_findings(target)
+    raw, grandfathered, resolution_grandfathered = _deferred_work_findings(target)
     if not raw:
         projects_dir = target / "_bmad-output" / "projects"
         # No projects tree at all: `target` is not a monorepo root (same
@@ -4727,6 +4737,11 @@ def _gather_deferred_work(target: Path) -> tuple[Finding, ...]:
         message = "every Tier-3 deferral has a tracked twin"
         if grandfathered:
             message += f" ({grandfathered} pre-cutoff verified: lines cite nothing; grandfathered)"
+        if resolution_grandfathered:
+            message += (
+                f" ({resolution_grandfathered} pre-cutoff resolution: lines lack their verdict's evidence;"
+                f" grandfathered)"
+            )
         return (
             Finding(
                 source=Source.DEFERRED_WORK,
@@ -4736,6 +4751,7 @@ def _gather_deferred_work(target: Path) -> tuple[Finding, ...]:
                 evidence={
                     "projects_scanned": len(scanned),
                     "grandfathered_uncited_verified_lines": grandfathered,
+                    "grandfathered_uncited_resolution_lines": resolution_grandfathered,
                 },
             ),
         )
@@ -5113,6 +5129,222 @@ def _check_project_verified_citations(target: Path, proj: Path, findings: list[d
                 "tracked": str(tracked_path.relative_to(target)),
                 "uncited_lines": count,
                 "cutoff": VERIFIED_CITATION_CUTOFF.isoformat(),
+                "generic_id": False,
+            }
+        )
+    return grandfathered
+
+
+# --- Story 77.1: a `resolution:` line written from now on carries its verdict's evidence ----
+#
+# CAP-29, amended 2026-11-29. Story 38.1 holds a `verified:` line to a citation, but nothing read
+# a `resolution:` line: the deferral burn-down of PR #2460 wrote 486 of them dated 2026-11-29, and
+# 365 cite neither a path:line nor a commit. This section is the reader. Each verdict needs its own
+# evidence (the gap analysis's section 3, item 1); a line dated before the cutoff is grandfathered
+# and counted, never failed, the way Story 38.1 treats a `verified:` line.
+
+#: The first date a `resolution:` line must carry its verdict's evidence: the day this check
+#: landed. Every resolution line on `main` then is dated 2026-11-29 or earlier, and 365 of that
+#: day's lines cite nothing, so a 2026-11-29 cutoff would red `main` at once. A module constant,
+#: not a policy knob; moving it is a reviewed act (a unit test pins it).
+RESOLUTION_CITATION_CUTOFF = date(2026, 11, 30)
+
+#: A `resolution:` field's first line, bulleted (`- resolution:`) or not, at any indent.
+_RESOLUTION_START_RE = re.compile(r"^[ \t]*(?:-[ \t]+)?resolution:[ \t]*(.*)$")
+
+#: A line that ends a `resolution:` value: a blank line, a heading, a bullet, or the next
+#: `<key>:` field. Anything else is the value wrapping onto its next line.
+_RESOLUTION_STOP_RE = re.compile(r"^\s*$|^#|^\s*-\s|^\s*[A-Za-z_][\w-]*:(?:\s|$)")
+
+#: The leading date of a resolution value, and the separator after it (`— `, `, `, `: `).
+_RESOLUTION_DATE_RE = re.compile(r"(\d{4}-\d{2}-\d{2})(?!\d)[\s—–,:;-]*")
+
+#: The verdict that opens a resolution value after its date. `duplicate of` captures its target
+#: id when it names one; a verdict that is none of these is held to one cited fact.
+_RESOLUTION_VERDICT_RE = re.compile(
+    r"(?P<verdict>already[ \t]+fixed|fixed|obsolete|duplicate[ \t]+of)\b"
+    r"(?:[ \t]+(?P<target>DW-[A-Za-z0-9]+(?:-[A-Za-z0-9]+)*))?",
+    re.I,
+)
+_RESOLUTION_WORD_RE = re.compile(r"[A-Za-z][\w-]*")
+
+#: A commit SHA: 10 to 40 lower-case hex characters standing alone (not inside a longer hash, a
+#: path or a word). An all-digit run of that length also reads as one; no ledger line cites such a
+#: number otherwise.
+_RESOLUTION_SHA_RE = re.compile(r"(?<![\w./-])[0-9a-f]{10,40}(?![\w/-])")
+
+#: A test node, backticked: `` `tests/x.py::test_y` `` (any path, any `Class::` chain, a
+#: parametrize id or a `*` after the name), `` `::test_y` ``, or a bare `` `test_y` ``. A test FILE
+#: alone (`` `tests/x.py` ``, `` `test_x.py` ``) is not a node.
+_RESOLUTION_TEST_NODE_RE = re.compile(r"`(?:[^`\n]*?::(?:[A-Za-z_]\w*::)*test_\w+[^`\n]*|test_\w+(?:\[[^\]`\n]*\])?)`")
+
+_MISSING_WHERE = "a path:line or a commit SHA"
+_MISSING_NODE = "a test node"
+_MISSING_OBSOLETE = "a path:line, a commit SHA or a backticked command with its exit code"
+_MISSING_TARGET = "an existing target row"
+_MISSING_FACT = "one cited fact"
+
+
+def _cites_where(text: str) -> bool:
+    """A path:line (``path:n-m``, ``path::symbol``) or a commit SHA: where the fix or the fact is."""
+    return bool(_VERIFIED_PATH_LINE_RE.search(text) or _RESOLUTION_SHA_RE.search(text))
+
+
+def _cites_fact(text: str) -> bool:
+    """One cited fact: a path:line, a commit SHA, a backticked command with its exit code, or a
+    test node."""
+    return bool(verified_line_cites(text) or _RESOLUTION_SHA_RE.search(text) or _RESOLUTION_TEST_NODE_RE.search(text))
+
+
+def resolution_line_gap(value: str, known_ids: Set[str] | None) -> tuple[str, str] | None:
+    """``(verdict, missing)`` when a ``resolution:`` value lacks the evidence its verdict needs,
+    else ``None`` (Story 77.1). The date is not judged here; the caller applies the cutoff.
+
+    - ``fixed`` (``fixed (test only)`` too): a path:line or a commit SHA, plus a test node. A test
+      node names a ``path::symbol`` too, but it is not also the fix's location: the path:line or
+      SHA is judged on the text with every test node taken out.
+    - ``already fixed``: a path:line or a commit SHA.
+    - ``obsolete``: a path:line, a commit SHA, or a backticked command with its exit code.
+    - ``duplicate of DW-<id>``: the target heads an entry in ``known_ids``, plus one cited fact
+      (``known_ids`` ``None``: the ids could not all be read, so the target is not judged).
+    - any other verdict word: one cited fact (a path:line, a commit SHA, a command with its exit
+      code, or a test node).
+
+    PUBLIC for the reason ``verified_line_cites`` is: a writer of resolution lines must refuse a
+    line this would FAIL, so the two share one definition. It reuses that predicate's own
+    path:line and command patterns."""
+    dated = _RESOLUTION_DATE_RE.match(value)
+    body = value[dated.end() :] if dated else value
+    verdict_match = _RESOLUTION_VERDICT_RE.match(body)
+    if verdict_match is None:
+        word = _RESOLUTION_WORD_RE.match(body)
+        verdict = word.group(0).lower() if word else "(no verdict word)"
+        return None if _cites_fact(body) else (verdict, _MISSING_FACT)
+    kind = " ".join(verdict_match.group("verdict").lower().split())
+    missing: list[str] = []
+    if kind == "fixed":
+        verdict = "fixed"
+        if not _cites_where(_RESOLUTION_TEST_NODE_RE.sub(" ", body)):
+            missing.append(_MISSING_WHERE)
+        if not _RESOLUTION_TEST_NODE_RE.search(body):
+            missing.append(_MISSING_NODE)
+    elif kind == "already fixed":
+        verdict = kind
+        if not _cites_where(body):
+            missing.append(_MISSING_WHERE)
+    elif kind == "obsolete":
+        verdict = kind
+        if not (_cites_where(body) or _VERIFIED_COMMAND_EXIT_RE.search(body)):
+            missing.append(_MISSING_OBSOLETE)
+    else:
+        target = verdict_match.group("target")
+        verdict = f"duplicate of {target}" if target else "duplicate of"
+        if target is None or (known_ids is not None and target not in known_ids):
+            missing.append(_MISSING_TARGET)
+        if not _cites_fact(body[verdict_match.end() :]):
+            missing.append(_MISSING_FACT)
+    return (verdict, ", and ".join(missing)) if missing else None
+
+
+def tracked_ledger_entry_ids(target: Path) -> frozenset[str] | None:
+    """Every ``DW-`` id that heads an entry in a project's tracked ledger under ``target``, fleet
+    wide: a ``duplicate of`` resolution may name a row of another station's ledger (Story 77.1).
+
+    ``None`` when any project's tracked ledger cannot be read: a target missing from a partial
+    set may be in the unread ledger, so no target is judged, and that project's own scan reports
+    the unreadable ledger (never a confident "no such row")."""
+    ids: set[str] = set()
+    try:
+        projects_dir = target / "_bmad-output" / "projects"
+        if not _is_dir(projects_dir):
+            return frozenset()
+        for proj in projects_dir.iterdir():
+            path = proj / TRACKED_REL
+            if not _is_file(path):
+                continue
+            text = path.read_text(encoding="utf-8", errors="replace")
+            ids.update(m.group(1) for m in _ENTRY_RE.finditer(text))
+    except OSError:
+        return None
+    return frozenset(ids)
+
+
+def _resolution_values(span: str, offset_line: int) -> Iterator[tuple[int, str]]:
+    """``(line_number, value)`` for each ``resolution:`` field in ``span``, its wrapped
+    continuation lines joined on a space. ``offset_line`` is the span's first line number."""
+    lines = span.splitlines()
+    i = 0
+    while i < len(lines):
+        start = _RESOLUTION_START_RE.match(lines[i])
+        if start is None:
+            i += 1
+            continue
+        parts = [start.group(1).strip()]
+        j = i + 1
+        while j < len(lines) and not _RESOLUTION_STOP_RE.match(lines[j]):
+            parts.append(lines[j].strip())
+            j += 1
+        yield offset_line + i, " ".join(p for p in parts if p)
+        i = j
+
+
+def _resolution_citation_scan(
+    path: Path, known_ids: frozenset[str] | None
+) -> tuple[list[tuple[str, int, str, str, str]], int]:
+    """``([(id, line, dated, verdict, missing)], grandfathered)`` for a tracked ledger.
+
+    Every ``resolution:`` line of every entry is judged, and the span before the first ``DW-``
+    heading too (under ``(before the first entry)``), as ``_verified_citation_scan`` does. A line
+    whose value does not open with a ``YYYY-MM-DD`` date is neither failed nor counted: its date
+    cannot be read, the way an undated ``verified:`` line is not judged."""
+    if not _is_file(path):
+        return [], 0
+    text = path.read_text(encoding="utf-8", errors="replace")
+    marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]
+    if not marks or marks[0][0] > 0:
+        marks.insert(0, (0, "(before the first entry)"))
+    uncited: list[tuple[str, int, str, str, str]] = []
+    grandfathered = 0
+    for i, (pos, ident) in enumerate(marks):
+        end = marks[i + 1][0] if i + 1 < len(marks) else len(text)
+        for line_no, value in _resolution_values(text[pos:end], text.count("\n", 0, pos) + 1):
+            dated = _RESOLUTION_DATE_RE.match(value)
+            if dated is None:
+                continue
+            try:
+                resolved_on = date.fromisoformat(dated.group(1))
+            except ValueError:
+                continue
+            gap = resolution_line_gap(value, known_ids)
+            if gap is None:
+                continue
+            if resolved_on >= RESOLUTION_CITATION_CUTOFF:
+                uncited.append((ident, line_no, resolved_on.isoformat(), gap[0], gap[1]))
+            else:
+                grandfathered += 1
+    return uncited, grandfathered
+
+
+def _check_project_resolution_citations(
+    target: Path, proj: Path, findings: list[dict], known_ids: frozenset[str] | None
+) -> int:
+    """Append one ``resolution-line-uncited`` finding per post-cutoff ``resolution:`` line of
+    ``proj``'s tracked ledger that lacks its verdict's evidence (Story 77.1); return the project's
+    grandfathered (pre-cutoff, short) line count for the OK finding's evidence."""
+    tracked_path = proj / TRACKED_REL
+    uncited, grandfathered = _resolution_citation_scan(tracked_path, known_ids)
+    for entry_id, line_no, dated, verdict, missing in uncited:
+        findings.append(
+            {
+                "kind": "resolution-line-uncited",
+                "project": proj.name,
+                "id": entry_id,
+                "tracked": str(tracked_path.relative_to(target)),
+                "line": line_no,
+                "dated": dated,
+                "verdict": verdict,
+                "missing": missing,
+                "cutoff": RESOLUTION_CITATION_CUTOFF.isoformat(),
                 "generic_id": False,
             }
         )

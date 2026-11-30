@@ -45,10 +45,17 @@ for env in $ENVS; do
   pixi install --frozen -e "$env"
 done
 
+# The git hooks (steward Story 155.3, spec-pyforge-steward CAP-154): a remote clone has none, so a cloud session
+# never ran the commit-msg attribution refusal or the pre-push preflight. `steward setup` installs the set (its pixi
+# install is a no-op here, the environment being current). Surfaced, never fatal, like the session check below.
+if ! pixi run --frozen -e pyforge-guild pyforge steward setup --env pyforge-guild; then
+  echo "[session-start] steward setup did not install the git hooks (see above)" >&2
+fi
+
 # One verdict for the session preconditions (Story 63.4, spec-pyforge-steward
 # CAP-5): pixi/pyforge-guild, bmad-method drift, the token-economy kit +
 # codegraph index, gh auth/rate-limit, the Tier-3 sprint-status feed, scribe
-# reachability. Surfaced, never fatal -- `set -euo pipefail` means a non-ok
+# reachability, the git hooks. Surfaced, never fatal -- `set -euo pipefail` means a non-ok
 # verdict must not abort the hook.
 if ! pixi run --frozen -e pyforge-guild steward session check; then
   echo "[session-start] steward session check reported findings (see above)" >&2

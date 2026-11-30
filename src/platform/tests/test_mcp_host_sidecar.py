@@ -67,6 +67,32 @@ def mcp_client():
         yield client
 
 
+def _fixture_scope(fixture: object) -> str:
+    """The scope pytest registered for ``fixture``, read from pytest's own definition.
+
+    pytest 8.4 and later wrap a fixture in a ``FixtureFunctionDefinition`` that
+    carries ``_fixture_function_marker``; earlier releases set
+    ``_pytestfixturefunction`` on the function. Either carries ``scope``.
+    """
+    marker = getattr(fixture, "_fixture_function_marker", None) or getattr(
+        fixture, "_pytestfixturefunction", None
+    )
+    assert marker is not None, "pytest exposes no fixture definition to read"
+    return str(marker.scope)
+
+
+def test_mcp_client_fixture_stays_module_scoped() -> None:
+    """Pin test for DW-steward-87-5-2 (steward Story 156.3).
+
+    The row is open: a module-scoped ``TestClient(mcp_host_app)`` hangs at
+    teardown when it is set up twice in one process. The burn-down's fix line
+    recommended function scope; that change (``496601f322``) hung at teardown,
+    and ``f6e92c548e`` restored module scope. A pin is not a fix, so the row
+    stays open; this test keeps the scope from moving again until it is fixed.
+    """
+    assert _fixture_scope(mcp_client) == "module"
+
+
 def test_mcp_host_health(mcp_client: TestClient) -> None:
     response = mcp_client.get("/health")
     assert response.status_code == HTTPStatus.OK

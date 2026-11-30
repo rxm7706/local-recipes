@@ -2297,6 +2297,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   evidence: Verified every file under `build/` in this repo's real DAG is UTF-8 JSON/text today (`file` reports "JSON text data" or similar on every `build/api/*` entry; `build/assets/*.js`/`*.css` are plain text) — currently inert, not a live leak, but the code doesn't enforce or check for this property going forward. Flagged by the Edge Case Hunter review pass on story 12-2's diff (2026-08-09, review pass 3).
 
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 4 (`tools/normalize_viz_build.py:108`) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2310,6 +2311,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   evidence: Verified no such sibling exists today (`ls src/shared/packages/ | grep pyforge-atlas` returns only `pyforge-atlas` itself) — currently inert. A boundary-safe fix would need a regex (e.g. `re.escape(anchor) + r'(?=[/"])'`), which reintroduces the exact path-escaping fragility `str.replace()` was deliberately chosen over `sed`/regex to avoid for arbitrary filesystem paths — not fixed here as a result. Flagged by the Blind Hunter review pass on story 12-2's diff (2026-08-09, review pass 3).
 
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 4 (`tools/normalize_viz_build.py:108`) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2651,6 +2653,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   evidence: Confirmed by direct comparison of the two files' `except` blocks. `handoff_main.py` is the MORE correct of the two against `project-context.md`'s own binding NFR-6 convention ("Exit code 1 = policy fail... 2 = error... 130 = interrupted... never use other exit codes"); `__main__.py` predates that convention's application here and was out of this story's scope to change (Never list: no touches to `query.py`/`__main__.py`'s own filter/exit semantics). A consumer (Mason, or any script) gating uniformly on `pyforge.atlas.trending_candidates`'s CLI exit codes across BOTH entrypoints would get different answers from the two for the same failure class today. Flagged by the Blind Hunter on story 13.5's diff (2026-08-10, review pass 1).
 
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 6 (`trending_candidates/__main__.py:232`) and MINOR finding 6 in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2692,6 +2695,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   reason: The follow-up-review damping cap (limits.max_followup_reviews = 1) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260728-201438-15bd; this entry preserves the lingering recommendation for a deliberate later review.
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MINOR finding 3 (the review-budget closures) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-1` there, review-budget-followup) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2705,6 +2709,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   reason: The follow-up-review damping cap (limits.max_followup_reviews = 1) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260729-112237-3139; this entry preserves the lingering recommendation for a deliberate later review.
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MINOR finding 3 (the review-budget closures) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-2` there, review-budget-followup) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2718,6 +2723,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260809-184330-203b; this entry preserves the lingering recommendation for a deliberate later review.
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MINOR finding 3 (the review-budget closures) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-3` there, review-budget-followup) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -5352,6 +5358,7 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   promoted: 2026-11-01 — EGM audit landing
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MAJOR finding 7 (`datasets/core_sources.py:758`) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
 ### DW-atlas-egm-2026-11-05-1: Nothing runs `skf-verify-provenance-completeness`, so a compiled skill's citations can go stale unseen (ATL-R-F3)
 
@@ -5527,3 +5534,95 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   reason: named blocker: a `bmad:context` block is written only by its skill.
   resolved: 2026-11-25 (steward Story 134.4, branch `open-rows-and-onboarding-2026-11-25`: the bmad:context block of src/shared/packages/pyforge-atlas/AGENTS.md was refreshed by bmad-project-context and names kedro-test as the whole suite, pyforge-atlas-test the package half and pyforge-atlas-live-test the live-tree half)
   status: closed
+
+### DW-atlas-audit-2026-11-29-1: string_column rejected a real string[pyarrow] column, accepted integers, and had no empty-frame test
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: string_column() declares object, so it rejects a real string[pyarrow] column and accepts integers as 'strings'; nothing uses it and no test pins the empty-frame behavior the row asked for.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): string_column() now declares no dtype and checks values with _holds_only_strings (empty, object, str and string[pyarrow] pass; an int column fails); test_validation_hook.py:348-370 pins the empty-frame and filled-frame behavior. The audit's evidence: script (pandas 3.0.6): schema with string_column(): string[pyarrow] column -> FAIL 'expected type object, got string'; object column of ints [1,2] -> OK.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 2 of 74 (row DW-10-4-1, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py:77`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Document or test the intended contract; prefer a check that accepts empty frames and string dtypes.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-atlas/src/pyforge/atlas/validation.py:82` — string_column() now declares no dtype and checks values with _holds_only_strings (empty, object, str and string[pyarrow] pass; an int column fails); test_validation_hook.py:348-370 pins the empty-frame and filled-frame behavior.
+
+### DW-atlas-audit-2026-11-29-2: Three review-budget follow-up rows were closed as obsolete without evidence the owed review ran
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: These are origin: review-budget-followup rows (an owed independent follow-up review), the family that rulings.md routes to the operator ('waive with a reason, or run a review sweep'). They were closed as 'obsolete: review-budget nag' on the strength of later commits touching the same files; that is not evidence the owed review ran, so the closure is an agent-made waiver.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-10-5-9, DW-10-6-4 and DW-13-3-7 read 'status: open' again at HEAD (lines 2689, 2702, 2715), so the obsolete-review-budget closure was reverted. The audit's evidence: Each row: 'origin: review-budget-followup ... this entry preserves the lingering recommendation for a deliberate later review'; resolution cites only later commits/other DW rows.
+  location: _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 3 of 74 (row DW-10-5-9 / DW-10-6-4 / DW-13-3-7, `_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md (rows DW-10-5-9, DW-10-6-4, DW-13-3-7)`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Reopen, or get the operator's waiver recorded in the resolution line.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md:2689` — DW-10-5-9, DW-10-6-4 and DW-13-3-7 read 'status: open' again at HEAD (lines 2689, 2702, 2715), so the obsolete-review-budget closure was reverted.
+
+### DW-atlas-audit-2026-11-29-3: The pinned baseline in the viz export test was edited to include new workflow paths
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The workflow fix is right, but the test's BASELINE_ON_BLOCK, pinned to the shape at baseline_revision e134549afc, was edited to include the new paths so the test stays green; the baseline no longer is that revision's shape.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): BASELINE_ON_BLOCK still lists pipeline_registry.py, settings.py and parameters.yml; a comment was added saying they joined the original set, but the pinned baseline is still the edited shape, not the old one plus an explicit superset. The audit's evidence: diff adds pipeline_registry.py, settings.py and parameters.yml entries to BASELINE_ON_BLOCK.
+  location: src/shared/packages/pyforge-atlas/tests/unit/test_viz_export_artifact.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 4 of 74 (row DW-12-2-1, `src/shared/packages/pyforge-atlas/tests/unit/test_viz_export_artifact.py:23`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Keep the old baseline and assert the new paths as an explicit superset.
+  severity: low
+  status: open
+
+### DW-atlas-audit-2026-11-29-4: TrendingSnapshotDataset._write mutated the caller's frame and raised TypeError for a fractional count
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: TrendingSnapshotDataset._write mutates the caller's frame (assigns Int64 columns in place) and a non-integer float count raises TypeError, not the ValueError the other checks raise. No test for the stable dtype.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _write now does frame = frame.copy() before the Int64 coercion and catches the TypeError into ValueError('... non-integer ...'); test_upstream_discovery.py:1266-1291 covers the stable dtype and the non-integer error. The audit's evidence: script: _write(frame with stars_total 1.5) -> TypeError 'cannot safely cast non-equivalent object to int64'; after _write(g) g['stars_total'].dtype went float64 -> Int64.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/upstream_discovery.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 5 of 74 (row DW-13-1-4, `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/upstream_discovery.py:381`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Copy the frame before coercing and catch the cast error into ValueError; add the mixed int/None dtype test.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/upstream_discovery.py:381` — _write now does frame = frame.copy() before the Int64 coercion and catches the TypeError into ValueError('... non-integer ...'); test_upstream_discovery.py:1266-1291 covers the stable dtype and the non-integer error.
+
+### DW-atlas-audit-2026-11-29-5: Test names say exits_1 while asserting exit code 2
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Test names still say 'exits_1' after asserting 2.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The test named ..._exits_1_... now asserts main(['--json']) == 1 (lines 293 and 267), so name and assertion agree; the exit-2 change was reverted. The audit's evidence: test_a_buffered_broken_pipe_exits_1_and_spares_the_hosts_own_stdout_fd asserts main([...]) == 2.
+  location: src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 6 of 74 (row DW-13-5-1, `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py:273`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Rename with the contract resolution.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py:273` — The test named ..._exits_1_... now asserts main(['--json']) == 1 (lines 293 and 267), so name and assertion agree; the exit-2 change was reverted.
+
+### DW-atlas-audit-2026-11-29-6: DW-13-5-2 was closed as fixed but the stamp still hashes working-tree bytes, and the resolution omits it
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Closed as already fixed on the strength of the flock and the memlog cross-check, but the row's first complaint (a stamp hashes working-tree bytes, not the committed blob) is still true (AGENTS.md Known pitfalls says so). The resolution line omits the residual.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-13-5-2 still resolves 'already fixed: the spec-surface stamp is flocked and names every drifted path' with no word on the working-tree-bytes residual; AGENTS.md Known pitfalls still states that --write-baseline reads the working tree. The audit's evidence: AGENTS.md: '--write-baseline reads the working tree; a dirty checkout bakes uncommitted content into the baseline.'
+  location: _bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 7 of 74 (row DW-13-5-2, `_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md (DW-13-5-2)`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: State the residual in the resolution line or split it into its own row.
+  severity: low
+  status: open
+
+### DW-atlas-audit-2026-11-29-7: Two face-parity tests still race on an ephemeral port with no retry
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Only _run_face_parity retries on a fresh port; the two other users of _ephemeral_port (lines 370-377 and 433-437) keep the race, and _wait_until_ready now raises _PortNotReady (a RuntimeError) there instead of failing the test cleanly.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _wait_until_ready is still called bare at lines 377 and 437; only _run_face_parity (line 321) has the retry on a fresh port, and _PortNotReady is still a RuntimeError. The audit's evidence: grep: _wait_until_ready called at 321, 377, 437; retry loop only around 321.
+  location: src/shared/packages/pyforge-atlas/tests/unit/query_plane/test_face_parity.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 8 of 74 (row DW-atlas-35-1-2, `src/shared/packages/pyforge-atlas/tests/unit/query_plane/test_face_parity.py:377`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Route the other two launches through the same retry helper.
+  severity: low
+  status: open
+
+### DW-atlas-hunk-survival-2026-11-30-1: Fifteen resolved atlas rows rest on batch hunks the audit's commit reverted
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: doctor's `hunk-survival` replay of PR #2460 (`--base 29ed526669 --head 3bc0160e1d`) finds two atlas batch commits whose hunks `6ede74dcbb` ("atlas fixes completed or reverted") reverted while the rows they closed stay resolved as fixed: `b7a9d747ab` (`tests/integration/publish/test_emit_range.py`, `tools/normalize_viz_build.py`: the `COALESCE` projection and the anchor argument), owned by the station rule by DW-10-4-1, DW-10-4-3, DW-10-5-3, DW-10-5-6, DW-13-1-3, DW-13-1-4, DW-13-1-7 and DW-13-1-9; and `fcfff17244` (`trending_candidates/__main__.py` and its test: the closed-pipe exit), owned by DW-10-5-4, DW-10-5-8, DW-10-6-3, DW-12-2-1, DW-13-1-6, DW-13-1-8 and DW-atlas-retro-2026-10-15-5.
+  evidence: doctor Story 77.2's AC3 replay (`python -m pyforge.doctor.sources hunk-survival --base 29ed526669 --head 3bc0160e1d`, exit 2) reports both groups; its Spec Change Log lists the rows. None of the fifteen names a file of its batch, so the replay cannot tell which row a hunk served; each row's own resolution line names no commit that fixes it now.
+  location: src/shared/packages/pyforge-atlas/tools/normalize_viz_build.py
+  origin: doctor Story 77.2's hunk-survival replay of PR #2460 (2026-11-30); carried by scribe Story 42.2
+  fix: for each of the fifteen rows, re-cite the commit and path:line that fixes it at HEAD, or reopen it; then `pixi run -e pyforge-guild hunk-survival-check` holds the range.
+  severity: medium
+  status: open

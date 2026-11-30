@@ -13,7 +13,7 @@ sources:
   - src/platform/config/flag-overlays.json
   - src/platform/config/optional_components.py
   - pixi.toml
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # Run Herald's live backend locally

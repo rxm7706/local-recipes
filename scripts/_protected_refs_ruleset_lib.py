@@ -14,6 +14,7 @@ repository's write-enabled deploy keys.
 from __future__ import annotations
 
 import json
+import re
 from pathlib import Path
 from typing import Any
 
@@ -303,3 +304,127 @@ def deploy_key_findings(keys: list[dict[str, Any]]) -> list[str]:
             "DeployKey bypass admits it, so it must be nic's deploy key, titled so"
         ]
     return []
+
+
+# --- steward Story 155.5 (spec-pyforge-steward CAP-165, amended 2026-11-29; ruling D20): required checks on main ----
+#
+# A blocking step blocks a merge only when a ruleset requires its check. ``required-checks.json`` names those checks
+# on ``refs/heads/main`` with a bypass for the operator's repository role (admin, id 5), which marshal finalize's
+# direct promote pushes use. This module validates the document and never applies it: the operator does, on GitHub.
+# The workflows are read without PyYAML (this check runs in the stdlib-only ``pyforge-ci``): job ids and ``name:``
+# values, and whether ``on.pull_request`` is there and filtered by ``paths`` or ``paths-ignore``.
+
+REQUIRED_CHECKS_PATH = ROOT / "docs" / "governance" / "rulesets" / "required-checks.json"
+WORKFLOWS_DIR = ROOT / ".github" / "workflows"
+REQUIRED_CHECKS_REF = "refs/heads/main"
+#: The operator's bypass: GitHub's repository role ``admin``.
+OPERATOR_BYPASS = {"actor_id": 5, "actor_type": "RepositoryRole", "bypass_mode": "always"}
+
+_TOP_KEY = re.compile(r"^([A-Za-z_\"'][^:#]*?)\s*:(.*)$")
+
+
+def _unquote(text: str) -> str:
+    text = text.split(" #", 1)[0].strip()
+    return text[1:-1] if len(text) >= 2 and text[0] == text[-1] and text[0] in "'\"" else text
+
+
+def workflow_facts(text: str) -> dict[str, Any]:
+    """``{"checks": set of job ids and job names, "pull_request": bool, "pr_path_filter": bool}`` of a workflow's
+    YAML, read by indentation: the top-level ``on:`` and ``jobs:`` blocks in the shape this repository writes them."""
+    lines = text.splitlines()
+    checks: set[str] = set()
+    pull_request = False
+    path_filter = False
+    section = None
+    job_indent = None
+    in_job = False
+    pr_indent = None
+    for raw in lines:
+        if not raw.strip() or raw.lstrip().startswith("#"):
+            continue
+        indent = len(raw) - len(raw.lstrip())
+        stripped = raw.strip()
+        if indent == 0:
+            match = _TOP_KEY.match(stripped)
+            key = _unquote(match.group(1)) if match else ""
+            value = match.group(2).strip() if match else ""
+            section = key if key in ("on", "jobs") else None
+            if section == "on" and value:
+                names = [_unquote(v) for v in value.strip("[]").split(",")]
+                pull_request = pull_request or "pull_request" in names
+            job_indent = None
+            pr_indent = None
+            continue
+        if section == "on":
+            key = _unquote(stripped.split(":", 1)[0]) if ":" in stripped else _unquote(stripped.lstrip("- "))
+            if pr_indent is not None and indent > pr_indent:
+                if key in ("paths", "paths-ignore"):
+                    path_filter = True
+                continue
+            pr_indent = None
+            if key == "pull_request":
+                pull_request = True
+                pr_indent = indent
+        elif section == "jobs":
+            if job_indent is None:
+                job_indent = indent
+            if indent == job_indent and stripped.endswith(":"):
+                checks.add(_unquote(stripped[:-1]))
+                in_job = True
+            elif in_job and indent == job_indent + 2 and stripped.startswith("name:"):
+                checks.add(_unquote(stripped.split(":", 1)[1]))
+    return {"checks": checks, "pull_request": pull_request, "pr_path_filter": path_filter}
+
+
+def required_checks_findings(doc: Any, workflows_dir: Path = WORKFLOWS_DIR) -> list[str]:
+    """Every way ``doc`` (``required-checks.json``) is not a ruleset GitHub can apply and keep green: its shape, the
+    operator's bypass, and each required check being a job of a tracked workflow that reports on every pull request."""
+    where = "docs/governance/rulesets/required-checks.json"
+    if not isinstance(doc, dict) or not isinstance(doc.get("rulesets"), list) or not doc["rulesets"]:
+        return [f"{where}: no `rulesets` list"]
+    facts = {
+        path.name: workflow_facts(path.read_text(encoding="utf-8"))
+        for path in sorted(workflows_dir.glob("*.yml")) + sorted(workflows_dir.glob("*.yaml"))
+    }
+    findings: list[str] = []
+    for ruleset in doc["rulesets"]:
+        name = ruleset.get("name") if isinstance(ruleset, dict) else None
+        label = f"{where}: ruleset {name!r}"
+        if not isinstance(ruleset, dict) or not name:
+            findings.append(f"{where}: a ruleset has no name")
+            continue
+        if ruleset.get("target") != "branch" or ruleset.get("enforcement") != "active":
+            findings.append(f"{label} is not an active branch ruleset")
+        include = (((ruleset.get("conditions") or {}).get("ref_name") or {}).get("include")) or []
+        if include != [REQUIRED_CHECKS_REF]:
+            findings.append(f"{label} targets {include!r}, not [{REQUIRED_CHECKS_REF!r}]")
+        if OPERATOR_BYPASS not in (ruleset.get("bypass_actors") or []):
+            findings.append(
+                f"{label} has no bypass for the operator role ({OPERATOR_BYPASS}): marshal finalize's direct "
+                "promote pushes to main would be refused"
+            )
+        rules = [r for r in ruleset.get("rules") or [] if isinstance(r, dict) and r.get("type") == "required_status_checks"]
+        contexts = [
+            str(c.get("context"))
+            for r in rules
+            for c in ((r.get("parameters") or {}).get("required_status_checks") or [])
+            if isinstance(c, dict) and c.get("context")
+        ]
+        if not contexts:
+            findings.append(f"{label} requires no status check")
+        for context in contexts:
+            owners = [wf for wf, fact in facts.items() if context in fact["checks"]]
+            if not owners:
+                findings.append(f"{label} requires {context!r}, a check no tracked workflow's job reports")
+                continue
+            for wf in owners:
+                fact = facts[wf]
+                if not fact["pull_request"]:
+                    findings.append(f"{label} requires {context!r}, but .github/workflows/{wf} does not run on pull_request")
+                elif fact["pr_path_filter"]:
+                    findings.append(
+                        f"{label} requires {context!r}, but .github/workflows/{wf} filters pull_request by paths: "
+                        "a pull request its filter skips reports no check and waits for good"
+                    )
+    return findings
+

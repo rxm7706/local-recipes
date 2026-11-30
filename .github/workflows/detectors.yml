@@ -24,7 +24,7 @@ name: Detectors
 # observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
 # here is that gap, surfacing as a deployment constraint.
 #
-# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH TWO SCOPED
+# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH FOUR SCOPED
 # EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
 # (1) Story 12.2, pyforge-mason, 2026-08-27: `cfe_rebuild_guard_check`. The
 # CFE-rebuild campaign's re-scope gate named CI enforcement as pre-condition (a)
@@ -35,9 +35,20 @@ name: Detectors
 # the judge's verdict is the one with force; but this sweep was advisory while
 # marshal's own coverage gate (coverage-gates.yml) blocks, so the judge
 # annotated and the judged station's gate red the PR. The ruling reverses that
-# for exactly ONE row, not fleet-wide. Every other detector's findings still
-# surface as GitHub warning annotations and a job summary; the advisory sweep
-# itself always succeeds, so their findings never block a merge.
+# for exactly ONE row, not fleet-wide. (3) Operator ruling D1 of 2026-11-29
+# (the harness-parity and burn-down-gates effort, steward Story 155.1): the
+# deferral burn-down of PR #2460 wrote 365 resolution lines that cite nothing
+# and reverted fixes while their rows stayed resolved, and every gate it met
+# was local and skippable. Two Doctor sources block on every pull request:
+# `deferred-work` (a resolution line carries its verdict's evidence, doctor
+# Story 77.1) and `hunk-survival` (a resolved row's fix survives the branch and
+# a test-only row touches only tests, doctor Story 77.2). (4) Operator ruling
+# D3 of 2026-11-29 (steward Story 156.2): the job's last step waits for the
+# full preflight's receipt, the `pyforge/preflight-full` commit status, on the
+# pull request's head. Every other
+# detector's findings still surface as GitHub warning annotations and a job
+# summary; the advisory sweep itself always succeeds, so their findings never
+# block a merge.
 #
 # State that plainly rather than letting the green tick imply more than it means:
 # this is FAST FEEDBACK, not a gate. archive/docs/dreams/fidelity-enforcement.md holds
@@ -144,7 +155,12 @@ jobs:
     # render: python scripts/ci_surface_gates.py --render
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # 12 minutes of detectors plus the receipt step's bounded wait (PREFLIGHT_RECEIPT_WAIT, 600 s; Story 156.2).
+    timeout-minutes: 25
+    # statuses: read lets the last step read the pull request head's commit statuses (the preflight receipt).
+    permissions:
+      contents: read
+      statuses: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -280,3 +296,41 @@ jobs:
       # stay advisory; widening is a further ruling, not a drift.
       - name: Doctor's durability verdict on Marshal (blocking — ruling 2026-09-14)
         run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources ledger-regression
+
+      # Operator ruling D1 of 2026-11-29 (steward Story 155.1): the citation rule
+      # and hunk survival block every pull request. Same shape as the two steps
+      # above -- each source re-runs after the advisory sweep and its exit code
+      # stands, projected through pyforge.doctor.verdict ({0, 2, 130}: 0 ok, warn
+      # included; 2 a FAIL). Neither is gated on a path filter or a ledger diff: a
+      # branch that resolves no row is judged too, and passes.
+      #
+      # `deferred-work` FAILs a `resolution:` line dated on or after its cutoff
+      # that lacks the evidence its verdict needs (resolution-line-uncited; doctor
+      # Story 77.1, spec-pyforge-doctor CAP-29), beside the source's other
+      # durability checks.
+      - name: A resolution line carries its evidence (blocking — ruling D1, 2026-11-29)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources deferred-work
+
+      # `hunk-survival` judges each row resolved in merge-base(origin/main,
+      # HEAD)..HEAD (HEAD^..HEAD on a push to main): its fix still stands at HEAD,
+      # and a test-only row's commit touches test paths only (doctor Story 77.2,
+      # spec-pyforge-doctor CAP-102). Plain git; fetch-depth: 0 above makes the
+      # range resolvable.
+      - name: A resolved row's fix survives the branch (blocking — ruling D1, 2026-11-29)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival
+
+      # Operator ruling D3 of 2026-11-29 (steward Story 156.2, spec-pyforge-steward
+      # CAP-159): a pull request's head carries the full preflight's receipt. A full
+      # `pr-preflight` that exits 0 on a clean tree posts the commit status
+      # `pyforge/preflight-full` on the exact HEAD it ran; the pre-push hook runs it
+      # before the push, so a detached waiter posts once the push lands. This step
+      # runs LAST, waits up to PREFLIGHT_RECEIPT_WAIT seconds for that status on
+      # pull_request.head.sha (never the merge ref), passes at once on a
+      # recipes-only diff, and exits 1 at the bound. A receipt posted later needs
+      # `gh run rerun <run-id> --failed --repo rxm7706/local-recipes`.
+      - name: The pull request's head carries the full preflight's receipt (blocking — ruling D3, 2026-11-29)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFLIGHT_RECEIPT_WAIT: "600"
+        run: python3 scripts/preflight_receipt_check.py

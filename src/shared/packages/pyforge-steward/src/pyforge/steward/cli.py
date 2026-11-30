@@ -1454,6 +1454,41 @@ def _add_preflight_subparsers(preflight_parser: argparse.ArgumentParser) -> None
         metavar="YYYY-MM-DD",
         help="list only runs and pushes on or after this UTC date (default: every one journaled)",
     )
+    prove = preflight_subs.add_parser(
+        "prove-row",
+        help=(
+            "prove a fixed deferred-work row's test fails without its fix and passes with it, in scratch worktrees "
+            "(exit 0 proved, 1 not proved, 2 cannot be judged; Story 156.1 / CAP-186)"
+        ),
+    )
+    prove.add_argument("row", metavar="DW-ID", help="the row's id, as its tracked ledger heading names it")
+    prove.add_argument(
+        "--station",
+        metavar="NAME",
+        default=None,
+        help="the station whose ledger holds the row (row ids repeat across stations' ledgers)",
+    )
+    prove.add_argument("--json", action="store_true", help="print the report as one JSON document")
+    receipt = preflight_subs.add_parser(
+        "receipt",
+        help="the full preflight's receipt, the commit status pyforge/preflight-full (Story 156.2 / CAP-159)",
+    )
+    receipt_subs = receipt.add_subparsers(dest="receipt_verb", required=True)
+    post = receipt_subs.add_parser(
+        "post",
+        help=(
+            "post a green full run's recorded receipt once the commit is on origin "
+            "(exit 0 posted, 1 not posted, 2 no green full run recorded that SHA)"
+        ),
+    )
+    post.add_argument("--sha", required=True, metavar="SHA", help="the full commit SHA the green full run recorded")
+    post.add_argument(
+        "--wait",
+        type=int,
+        default=0,
+        metavar="SECONDS",
+        help="poll up to this long for the commit to reach origin before giving up (default: 0, one look)",
+    )
 
 
 def _add_estate_subparsers(estate_parser: argparse.ArgumentParser) -> None:
@@ -1543,7 +1578,7 @@ def _add_session_subparsers(session_parser: argparse.ArgumentParser) -> None:
 
     check = session_subs.add_parser(
         "check",
-        help="gather the seven session-precondition findings and report one verdict",
+        help="gather the eight session-precondition findings and report one verdict",
     )
     check.add_argument(
         "--repo",
