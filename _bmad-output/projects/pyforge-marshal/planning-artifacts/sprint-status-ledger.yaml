@@ -167,7 +167,7 @@ development_status:
   134-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   134-2-the-burn-down-s-quick-fixes: done
   135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified: done
-  137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay: backlog
+  137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay: done
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
   14-3-one-lattice-one-envelope-one-exception-root: done
@@ -668,7 +668,7 @@ development_status:
   epic-134-retrospective: optional
   epic-135: done
   epic-135-retrospective: optional
-  epic-137: backlog
+  epic-137: done
   epic-137-retrospective: optional
   epic-14: done
   epic-14-retrospective: optional

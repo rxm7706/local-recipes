@@ -12307,4 +12307,4 @@ So that the harness walk stops refusing every Cursor dispatch from this reposito
 **When** the packaged 2026-11-30 Cursor record (`hook_live_verified` and `hook_live_verified_evidence`) is copied into the overlay verbatim, and `_overlay_hook_record_error` accepts an overlay record identical to the packaged one and refuses any other
 **Then** a live-tree test, shown red before the copy, holds that `load_profiles(repo_root)` reports no overlay error and gives each live-verified profile its packaged record, and the unit tests that refuse an overlay which sets or changes a record still pass
 **And** a deferred-work row records the live refusal and its fix, and marshal's package and live-tree suites pass
-**Status:** backlog
+**Status:** done

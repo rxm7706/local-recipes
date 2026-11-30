@@ -2,7 +2,7 @@
 title: '137.1: dispatch reads the Cursor hook record through the repo overlay'
 type: 'fix'
 created: '2026-11-30'
-status: 'ready-for-dev'
+status: 'done'
 story: 137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay
 spec: spec-pyforge-marshal
 difficulty: 'easy'
@@ -109,3 +109,8 @@ Ledger key: `137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overla
 ## Spec Change Log
 
 - 2026-11-30: minted from the station Dream's entry of that date on operator ruling D60, which names the fix exactly; status `ready-for-dev`. The ledger key is `backlog`.
+- 2026-11-30: implemented on the story's own branch off `origin/main` (`61a9c63eeb`). Red first: AC1 exit 1 at commit `835eccfb17` (`test_harness_profiles_live_verified_dispatch_reads_the_packaged_record_through_the_repo_overlay[cursor]` failed, `None != datetime.date(2026, 11, 30)`; 1 failed, 5 passed). Green after the overlay copy: AC1 exit 0 (6 passed), AC2 exit 0 (4 passed), AC3 exit 0, AC4 `pyforge-marshal-test` exit 0 (13920 passed, 17 skipped; integration 27 passed, 4 skipped), AC5 `pyforge-marshal-live-test` exit 0 (522 passed).
+  - **The overlay check needed no code change.** `_overlay_hook_record_error` (`core/harness_profile.py`) already accepts an overlay whose record equals the packaged one and refuses one that sets or changes a record, as Story 135.1's Spec Change Log says; `test_hook_live_verified_overlay_that_keeps_the_packaged_record_loads` and the two refusal tests hold it (AC2). So the fix is the overlay alone: the two record lines copied byte for byte from the packaged profile, under a comment naming this story, with `argv`, `fix_only_argv` and every other field unchanged (`--force` stays the live posture).
+  - **The walk, end to end.** `BmadBuildHarness().binary_present(("cursor",), repo_root=...)`, the real walk with the installed `cursor-agent` and its authcheck: with this worktree's overlay it resolves Cursor with no skip; with the overlay as it was at `61a9c63eeb` it resolves nothing and skips Cursor with `MRS-DISP-068`.
+  - **The Tier-3 feed.** This worktree has no backlink, and the shared primary feed already carries the unmerged Phase 3 keys, so the feed here is a worktree-local copy seeded from the tracked twin plus this story's keys; `sprint-ledger-sync -- --project marshal` then wrote exactly the three new keys. The shared feed is not touched, so no unmerged key reaches `main` through another landing.
+- 2026-11-30: status `done`, the last change before the PR (the team record `flip-the-story-to-done-before-asking-to-merge`): the ledger key is promoted through the Tier-3 feed and `sprint-ledger-sync`, and the epics.md Status line reads done. The independent review, in a fresh session, still judges it before merge; a failed review sends it back to `in-progress` with its failures recorded here.

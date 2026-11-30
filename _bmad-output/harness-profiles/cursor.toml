@@ -19,6 +19,12 @@ authcheck_args = ["status"]
 authcheck_ok_pattern = "Logged in as"
 verified = true
 notes = "Overlay 2026-09-02: packaged shape plus --force so drain sessions do not wait on Smart Mode."
+# marshal Story 137.1 (operator ruling D60, 2026-11-30; spec-pyforge-marshal CAP-306): this overlay replaces the
+# packaged profile whole, so it repeats the packaged live-verified hook record verbatim, or dispatch reads no record
+# and refuses Cursor (MRS-DISP-068). An overlay may repeat the packaged record, never set or change it (AD-27):
+# update both files together.
+hook_live_verified = 2026-11-30
+hook_live_verified_evidence = "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know.md, Spec Change Log 2026-11-30: in a live cursor-agent 2026.10.22-27dcf5f session (headless -p) in this repository, .claude/hooks/pre-shell.py, through .cursor/hooks.json's preToolUse and beforeShellExecution and the hooks Cursor imports from .claude/settings.json, denied a Write to a SPEC.md path (direct-write-governed-path), the shell command `pixi add no-such-package-hook-live-probe-156-5` (pixi-add-or-update), and the conda_forge_server MCP tool submit_pr for the recipe no-such-recipe-hook-live-probe-156-5 without dry_run (outward-mcp-submission); an ordinary write was allowed."
 
 # Story 85.3: fix-only, prompt on stdin (`{prompt_stdin}`), never argv -- the packaged profile's shape plus
 # `--force`. No `resume_argv`: the launch records no Cursor session id to resume (see the packaged profile).
