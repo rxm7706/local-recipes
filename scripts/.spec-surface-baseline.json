@@ -1991,7 +1991,7 @@
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/basilisk.py": "b9e9263bab0815c8d7dc357eee9b72974cfa2a96",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/catalog_index.py": "6ec4f6e59172be3ce87c89834c564ed2603b8bc3",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/clickhouse_downloads.py": "c096e2f534ae917a9452a1519aeb3535d895b04d",
-   "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py": "b3d1d1a2ae1fd5d3a97ffebb546ab0b1e2ff0e7a",
+   "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/core_sources.py": "f96cc0e002605dec834ca64be8abde79529ed1cf",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/credentials.py": "292793ecd503b9816d963c3216682815ad4e5ebf",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degraded_json.py": "1e02aaa3cc00d14c0d98b9a495420a64243555cb",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degrading_parquet.py": "b29e11eb6daf153b930f41dfc35c5d5d4501ac59",
@@ -2676,7 +2676,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "ad212521b163be72c56a949676dae761931e2281"
+  "memlog": "89eade0d58d61ee69df7263a0c802aa89d9ff188"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
