@@ -11,6 +11,20 @@ from django_pyforge.assertion.exceptions import AssertionRefusedError
 from django_pyforge.assertion.jwks import JWKSKeySet
 
 
+@pytest.fixture(autouse=True)
+def _keep_truststore_out_of_ssl(monkeypatch) -> None:
+    """``_fetch_https`` injects truststore into ``ssl`` for the whole process.
+
+    Left behind, a later SSL context in the same worker (botocore's, in
+    ``test_object_store_seam.py``) recurses in ``ssl.SSLContext.options``.
+    """
+    try:
+        truststore = importlib.import_module("truststore")
+    except ImportError:
+        return
+    monkeypatch.setattr(truststore, "inject_into_ssl", lambda: None)
+
+
 def test_fetch_https_sends_accept_and_a_ten_second_timeout(monkeypatch) -> None:
     seen: dict[str, object] = {}
 
