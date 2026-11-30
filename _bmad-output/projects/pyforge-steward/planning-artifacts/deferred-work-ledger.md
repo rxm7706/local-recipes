@@ -7763,7 +7763,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: medium
   reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — applied on the operator's instruction ("apply the required-checks ruleset", after PR #2461 merged as 166aabea53, so the lint-types `changes` job is on main): ruleset `required-checks-main`, id 28382682, is active on `refs/heads/main`, requiring the `detectors` and `lint-types` checks with the admin role's bypass, posted unchanged from `docs/governance/rulesets/required-checks.json:20`; `python3 scripts/protected_refs_ruleset_check.py` exit 1 names no finding for it, only the older missing `protected-refs-gitops-branches` (DW-steward-protected-refs-gitops-2026-11-30-1)
 
 ### DW-steward-harness-parity-2026-11-29-1: operator: switch off Cursor's commit and PR attribution
 
@@ -7999,4 +8000,17 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: doctor Story 77.1's resolution-line citation scan (2026-11-30); carried by scribe Story 42.2
   fix: re-read DW-FU-7-2-2 against DW-10-2-3 and the code; close it as `duplicate of DW-10-2-3` only if the two are one finding, else reopen it or close it with its own evidence.
   severity: low
+  status: open
+
+### DW-steward-protected-refs-gitops-2026-11-30-1: operator: the gitops/** ruleset is declared but not live on GitHub
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind.md`
+  summary: operator: `docs/governance/rulesets/protected-refs.json` declares `protected-refs-gitops-branches` (creation, update, deletion and non_fast_forward on `refs/heads/gitops/**`, its only bypass the repository's deploy keys, steward Story 118.8), and no ruleset of that name exists on `rxm7706/local-recipes`.
+  evidence: on 2026-11-30, after `required-checks-main` was applied, `python3 scripts/protected_refs_ruleset_check.py` exit 1 with the one finding "missing live ruleset named 'protected-refs-gitops-branches'"; `gh api repos/rxm7706/local-recipes/rulesets` lists the other four protected-refs rulesets and `required-checks-main` only.
+  location: docs/governance/rulesets/protected-refs.json
+  origin: the live ruleset check run while closing DW-steward-155-5-1 (2026-11-30)
+  fix: the operator creates the ruleset from its document once the gitops deploy key (`GITOPS_DEPLOY_KEY`, docs/how-to/host-nebari.md) is the intended writer of `gitops/**`, then re-runs the live check to exit 0 and closes this row with the ruleset id.
+  owner: steward
+  severity: medium
+  reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
   status: open
