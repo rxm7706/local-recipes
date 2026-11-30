@@ -2514,7 +2514,7 @@
    "src/shared/packages/pyforge-mason/src/pyforge/mason/package.py": "c3dbac3d1f9eb6ee1ee973c31b653423d5178815",
    "src/shared/packages/pyforge-mason/src/pyforge/mason/pypi_index.py": "3b0fbc6ccf9326b3de9fd234d9a4732cef891534",
    "src/shared/packages/pyforge-mason/src/pyforge/mason/recipe.py": "ede7eb9b29d49050e6ce2ce380706a37448875a8",
-   "src/shared/packages/pyforge-mason/src/pyforge/mason/render.py": "76951faba2e7d17e914c129feb40d4505737106e",
+   "src/shared/packages/pyforge-mason/src/pyforge/mason/render.py": "c9e3637175cb6e1ab9bd0994597de5942db7d139",
    "src/shared/packages/pyforge-mason/src/pyforge/mason/resolve.py": "eeae22d9cdee8e03ed2e7d3a255499d0ede6a609",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/__init__.py": "30b230e19ab41d64352581f389d8e744e8990834",
    "src/shared/packages/pyforge-scribe/src/pyforge/scribe/capture.py": "9cfc9356fb0fd44d5388b6e7fd7f0428d84bd468",
@@ -2676,7 +2676,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
   },
-  "memlog": "89eade0d58d61ee69df7263a0c802aa89d9ff188"
+  "memlog": "fe182d67b62f12d5e5ef24a44e23d83019100ac3"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
