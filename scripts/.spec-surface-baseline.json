@@ -8192,7 +8192,7 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_eligibility_rederive.py": "37a15f3eb90530622d82c5b6a2c94a0e865e98b6",
    "src/shared/packages/pyforge-warden/tests/unit/test_eligibility_sbom.py": "8aa73d4b2d9ac50d01864583e750f82f4bffbeee",
    "src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py": "86db7220bbb051ee5edcb1ebd21376f7a648cbde",
-   "src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py": "076da14f8accefb47249ce8e7c661e662b7a3e58",
+   "src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py": "0d14ba9fecdc99112daf451b2f92c017fa5db54e",
    "src/shared/packages/pyforge-warden/tests/unit/test_environment_yml_extractor.py": "eb51d91102777af19c633ccb067b71dc761a6cc4",
    "src/shared/packages/pyforge-warden/tests/unit/test_feeds.py": "ed476d0bcee090088ba814efeee49e8e81992da2",
    "src/shared/packages/pyforge-warden/tests/unit/test_fix_solver_seam.py": "f50ba72d50c7bbd2c05a641cd187cbea8cca8339",
@@ -8222,7 +8222,7 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_refresh_epss_feed.py": "bacb5140076ddfd85af95206fd3e6e0c70e192ce",
    "src/shared/packages/pyforge-warden/tests/unit/test_refresh_kev_feed.py": "31c42493e2517190e700ec4791ea6fec88113799",
    "src/shared/packages/pyforge-warden/tests/unit/test_report.py": "03a804e6c978183e0e319067fd9eb837228e8aeb",
-   "src/shared/packages/pyforge-warden/tests/unit/test_report_warn_as_error.py": "625d3fa27eb6f75ee04bf41d69764f9abbac5767",
+   "src/shared/packages/pyforge-warden/tests/unit/test_report_warn_as_error.py": "aaa90d2895151875b3d6f868a29b2e7a5d4e0de2",
    "src/shared/packages/pyforge-warden/tests/unit/test_sast_opengrep.py": "3ae669082494c24c3b5a3ae77f7cc9aa2d306232",
    "src/shared/packages/pyforge-warden/tests/unit/test_sbom.py": "de9a98aa53652d5fb60ec03b094a1aab954287cb",
    "src/shared/packages/pyforge-warden/tests/unit/test_scanner_plugins.py": "a3f19e579c26c282c29ca78dfa992d592c7d8499",
@@ -8234,6 +8234,6 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_waiver.py": "7fe1a886458dd61ba73fb6c41c51b1eb99df09bd",
    "src/shared/packages/pyforge-warden/tests/unit/test_waiver_duplicate_key.py": "ceb88d6c4d3e6fdf7bf43b5d5db435d60a4637e3"
   },
-  "memlog": "6bbdb4ac980d32bee2c0e05a3837d4d094de327f"
+  "memlog": "2ef7499551d18157c12ae8e92438584a19dd3e5f"
  }
 }

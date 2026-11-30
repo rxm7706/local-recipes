@@ -2,7 +2,7 @@
 title: "38.1: the Cursor pilot's four warden fixes"
 type: 'fix'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 difficulty: 'easy'
 story: 38-1-the-cursor-pilot-s-four-warden-fixes
 spec: spec-pyforge-warden
@@ -213,3 +213,6 @@ operator's choice of 2026-11-30 ("Cursor fixes them"), Cursor closes W1 and W2 o
   fixes them").
 - 2026-11-30: W1 and W2 closed by Cursor: `tests/unit/test_report_warn_as_error.py::test_cli_warn_as_error_wires_nudge_into_text_output`
   and `tests/unit/test_engine_version_argv.py::test_osv_engine_run_preflight_uses_version_argv_constant`; each fails with its production line reverted (exit 1) and passes with it.
+- 2026-11-30: status done. The session that opened PR #2465 reproduced W1 and W2's hand-proofs on `8beeca2717` (each
+  test exit 1 on its assertion with its production line reverted, exit 0 restored) and re-ran `prove-row` for the four
+  rows (exit 0 each). The independent audit's PASS stands; the merge follows a green full preflight and CI.

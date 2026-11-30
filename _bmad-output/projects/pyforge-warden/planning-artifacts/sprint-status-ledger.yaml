@@ -93,7 +93,7 @@ development_status:
   36-1-warden-discovers-requirements-txt-and-the-pypi-lockfiles: done
   37-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   37-2-the-burn-down-s-quick-fixes: done
-  38-1-the-cursor-pilot-s-four-warden-fixes: ready-for-dev
+  38-1-the-cursor-pilot-s-four-warden-fixes: done
   4-1-cyclonedx-sbom-emission: done
   5-1-actionable-diagnostics-safe-by-default-posture: done
   5-2-fleet-scale-validation-corpus-oracle-maturation: done
@@ -175,7 +175,7 @@ development_status:
   epic-36-retrospective: optional
   epic-37: done
   epic-37-retrospective: optional
-  epic-38: in-progress
+  epic-38: done
   epic-38-retrospective: optional
   epic-4: done
   epic-4-retrospective: done
