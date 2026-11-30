@@ -218,12 +218,13 @@ Steward also hands its whole environment to some children (minus named scrubs); 
 name and is not listed. Names steward sets for a child and never reads: `GH_HOST` and `GH_ENTERPRISE_TOKEN` (`steward
 keys exec`, after removing the ambient GitHub token variables), `KUBECONFIG` (the pack step), the names of the config's
 `.env` secrets (`steward deploy nic`; the config chooses them), `PIXI_FROZEN` (`steward session check`'s
-`bmad-drift-check` child), `TMPDIR`, `COVERAGE_FILE`, `PYTEST_XDIST_AUTO_NUM_WORKERS` and the `GITHUB_*` step
+`bmad-drift-check` child), `COVERAGE_FILE`, `PYTEST_XDIST_AUTO_NUM_WORKERS` and the `GITHUB_*` step
 variables (the preflight's lanes and its CI-rule evaluator), and the git identity (`GIT_AUTHOR_*`, `GIT_COMMITTER_*`)
 with `GIT_DIR` and `GIT_WORK_TREE` of the preflight's snapshot git. Names steward sets for a child that it also reads
 (each a row below): `CONDA_PREFIX` (`steward provision`'s installer child), `PATH` (`steward upgrade bmad-core
 --apply`'s installer), `BMAD_ACTIVE_PROJECT` (`steward upgrade bmad-core`'s config-layer probe), `GIT_INDEX_FILE`
-(the snapshot index) and `PYFORGE_PREFLIGHT_SCOPE` (`steward preflight verify-deferred`'s child). `steward shell-init`
+(the snapshot index), `PYFORGE_PREFLIGHT_SCOPE` (`steward preflight verify-deferred`'s child) and `TMPDIR` (each
+preflight lane's, set to its scratch directory). `steward shell-init`
 sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's shell to export.
 
 | Variable | Read by | Effect | Capability |
@@ -243,6 +244,7 @@ sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's s
 | `PYFORGE_REPO_ROOT` | `dashboard/views_htmx.py` | The repository root the HTMX ledger views read when the Django setting of the same name is absent. | CAP-146 |
 | `PYFORGE_STUDIO_ROOT` | `suite.py` | The Manticore studio root the wired-or-not probe reads (default under the home directory). | CAP-21, CAP-34 |
 | `PYTEST_ADDOPTS` | `preflight.py`, `preflight_suite_reduction.py` | A lane's own pytest options are kept and the lane's basetemp and cache flags appended; a reduced suite strips the inherited ones. | CAP-159, CAP-175 |
+| `TMPDIR` | `preflight.py`, `machine.py` | The preflight's scratch root: kept when set and on disk; unset or on tmpfs or ramfs (read from `/proc/self/mounts`), the scratch goes under `~/.cache/pyforge-preflight-tmp` (ruling D19). `steward init`'s row `tmpdir-on-disk` reads it, then `TEMP` and `TMP`, then `/tmp`, as `tempfile` does. | CAP-159, CAP-183 |
 | `SOPS_AGE_KEY_FILE` | `deploy_nic.py` | The age identity that decrypts the config's `.env` when the config names an `env:` secret. | CAP-176 |
 | `PYFORGE_ASSERTION_PUBLIC_KEY` | `dashboard/consumers.py` | The public key the `/ws/events/` consumer verifies an assertion with, when the Django setting is absent. | spec-pyforge-unifying-strategy:CAP-8 |
 | `REDIS_BROKER_URL` | `dashboard/consumers.py` | The broker the `/ws/events/` consumer streams from, when the Django setting is absent. | spec-pyforge-unifying-strategy:CAP-8 |

@@ -54,19 +54,32 @@ installed or loaded from this tree's core source (see `_cutover_root()`).
 
 from __future__ import annotations
 
-import bisect
-import importlib.util
-import json
-import os
-import re
-import shlex
-import subprocess
 import sys
-import tomllib
-import traceback
-from dataclasses import dataclass, field
-from pathlib import Path
-from typing import Any, Callable, Optional
+
+# An import that fails here would end the hook before the guarded entry at the bottom of this file maps a crash to
+# exit 2, and any other exit is non-blocking: an interpreter older than 3.11 (no tomllib) would stop every denial
+# silently (steward Story 155.2, ruling D18). So the imports fail closed, with one line naming the hook and the module;
+# `steward init`'s row hook-python reads the same interpreter.
+try:
+    import bisect
+    import importlib.util
+    import json
+    import os
+    import re
+    import shlex
+    import subprocess
+    import tomllib
+    import traceback
+    from dataclasses import dataclass, field
+    from pathlib import Path
+    from typing import Any, Callable, Optional
+except ImportError as _import_error:
+    sys.stderr.write(
+        f"[pre-shell guardrail] .claude/hooks/pre-shell.py cannot import {_import_error.name or _import_error} on "
+        f"Python {sys.version.split()[0]}: every session denial is off until a python3 of 3.11 or newer is first on "
+        "PATH (steward init: hook-python)\n"
+    )
+    sys.exit(2)
 
 # --------------------------------------------------------------------------
 # Context: the normalized view of "what is this tool call" both harnesses'

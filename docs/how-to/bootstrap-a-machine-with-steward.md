@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/session.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # How to bootstrap a machine with steward
@@ -149,5 +149,7 @@ A machine is ready for desktop work when `init`, `validate-fast` and `session ch
 
 - `setup` and `initrepo` were not executed for this page; their behaviour is taken from the station contract and `--help`. `init` (every profile) and `validate-fast` were run on 2026-11-25; `validate-fast` exited `0` on a laptop with no container engine.
 - A failing `gh-auth` also means GitHub probes elsewhere may fail open. Fix it before you trust a drift verdict.
+- `tmpdir-on-disk` fails when the temporary directory (`TMPDIR`, else `TEMP` or `TMP`, else `/tmp`) is on tmpfs or ramfs. Its remedy is yours to run as an agent: `mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && export TMPDIR="$HOME/.cache/pyforge-preflight-tmp"`. `pr-preflight` already puts its own scratch there when `TMPDIR` is unset or on tmpfs; the export also covers the commands you run yourself. A tmpfs `/tmp` failed a preflight lane on 2026-11-29 and started a run of skipped pushes. Checked on 2026-11-30 with `TMPDIR=/dev/shm`: the row reads `fail`, naming `/dev/shm` as tmpfs.
+- `hook-python` runs the session hook's own imports and parse with the `python3` on `PATH`. The hook needs Python 3.11 or newer (for `tomllib`). With an older one, the hook exits `2` with a one-line message, so every guarded tool call stops until you install a newer `python3` and put it first on `PATH`.
 - The full laptop install, with every station, is `pixi install -e pyforge-foundry-full`; [`environments.md`](../reference/environments.md) lists what each environment carries.
 - Every flag and exit code is a row of the station contract, `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md`.

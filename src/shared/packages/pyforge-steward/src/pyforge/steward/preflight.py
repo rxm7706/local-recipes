@@ -887,12 +887,39 @@ def _git_head(repo_root: Path) -> tuple[str, str]:
         return "unknown", "unknown"
 
 
-def _mk_scratch_root(scratch_parent: Path | None) -> Path:
-    kwargs: dict[str, str] = {"prefix": SCRATCH_DIR_PREFIX}
-    if scratch_parent is not None:
-        scratch_parent.mkdir(parents=True, exist_ok=True)
-        kwargs["dir"] = str(scratch_parent)
-    return Path(tempfile.mkdtemp(**kwargs))
+#: Where the scratch goes when ``TMPDIR`` is unset or in memory (ruling D19): on disk, under the user's cache.
+SCRATCH_DEFAULT_RELATIVE = Path(".cache") / "pyforge-preflight-tmp"
+
+
+def _scratch_parent(environ: Mapping[str, str], home: Path, mounts: Callable[[], str | None] | None) -> Path:
+    """``TMPDIR`` when it is set and on disk; otherwise ``~/.cache/pyforge-preflight-tmp`` (Story 155.2, ruling D19).
+
+    A tmpfs ``/tmp`` was the root of the 2026-11-29 skip cascade: herald's built-site lane failed with its scratch
+    there, and the run's lanes inherit their ``TMPDIR`` from this root. The mount table is ``steward init``'s
+    reader (``machine.mount_of``), so the row ``tmpdir-on-disk`` and this default judge the same filesystem."""
+    from pyforge.steward import machine  # noqa: PLC0415 -- the pre-push path pays for the readiness module only here
+
+    tmpdir = environ.get("TMPDIR")
+    read = mounts if mounts is not None else machine.read_mounts
+    if tmpdir and not machine.on_memory_filesystem(tmpdir, read()):
+        return Path(tmpdir)
+    return home / SCRATCH_DEFAULT_RELATIVE
+
+
+def _mk_scratch_root(
+    scratch_parent: Path | None,
+    *,
+    environ: Mapping[str, str] | None = None,
+    home: Path | None = None,
+    mounts: Callable[[], str | None] | None = None,
+) -> Path:
+    """A new scratch directory: under ``scratch_parent`` when the caller names one, else under ``_scratch_parent``."""
+    if scratch_parent is None:
+        scratch_parent = _scratch_parent(
+            os.environ if environ is None else environ, Path.home() if home is None else home, mounts
+        )
+    scratch_parent.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix=SCRATCH_DIR_PREFIX, dir=str(scratch_parent)))
 
 
 def _scratch_inside_repo(scratch_root: Path, repo_root: Path) -> bool:

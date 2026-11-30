@@ -133,6 +133,29 @@ checks:
       who: operator
       note: add the line to the shell profile so every new shell has it
 
+  - id: tmpdir-on-disk
+    profile: desktop
+    class: configuration
+    severity: required
+    what: the temporary directory (TMPDIR, else TEMP or TMP, else /tmp) is on disk, not tmpfs or ramfs; a tmpfs /tmp failed herald's built-site preflight lane on 2026-11-29 and began a run of skipped pushes.
+    probe: {kind: tmpdir-on-disk}
+    remedy:
+      command: mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && export TMPDIR="$HOME/.cache/pyforge-preflight-tmp"
+      who: agent
+      note: add the export to the shell profile; pr-preflight puts its own scratch there whenever TMPDIR is unset or on tmpfs
+      doc: docs/how-to/bootstrap-a-machine-with-steward.md
+
+  - id: hook-python
+    profile: desktop
+    class: configuration
+    severity: required
+    what: the python3 on PATH runs the session hook .claude/hooks/pre-shell.py (Python 3.11 or newer, for tomllib); an older one stops every session denial.
+    probe: {kind: command, argv: [python3, -c, "import ast, tomllib; ast.parse(open('.claude/hooks/pre-shell.py', encoding='utf-8').read())"]}
+    remedy:
+      command: install a Python 3.11 or newer and put its python3 first on PATH
+      who: operator
+      note: the hook runs as python3 outside any pixi environment, in every harness that registers it
+
   - id: env-guild
     profile: desktop
     class: environment

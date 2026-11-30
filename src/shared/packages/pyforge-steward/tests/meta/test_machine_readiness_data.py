@@ -37,7 +37,8 @@ pytestmark = pytest.mark.live_tree
 REGISTER = "docs/governance/realization-register.yaml"
 PROFILES = ("desktop", "container", "pod", "ocp", "nkp")
 DESKTOP_ROWS = (
-    "pixi", "git", "gh", "gh-auth", "git-identity", "git-hooks", "locale-utf8", "env-guild", "env-preflight-lanes",
+    "pixi", "git", "gh", "gh-auth", "git-identity", "git-hooks", "locale-utf8", "tmpdir-on-disk", "hook-python",
+    "env-guild", "env-preflight-lanes",
     "env-yaml-sync", "bmad-method", "station-clis", "station-clis-own-env", "warden-doctor", "mason-recipe",
     "token-kit", "scribe-pg", "platform-servers", "playwright-chromium", "manticore-studio", "estate-verified",
 )  # fmt: skip
@@ -747,6 +748,7 @@ def _everything_present(
         env_sync=lambda _root: (True, "in sync"),
         lane_environments=lambda _root: {"pyforge-guild": ["lint-types"]},
         pixi_floor=lambda _root: "0.80.0",
+        mounts=lambda: "/dev/sda1 / ext4 rw,relatime 0 0\n",
     )
     return deps, recorder
 
@@ -844,3 +846,21 @@ def test_the_listing_names_all_five_profiles_and_probes_nothing(repo_root: Path)
     for name in PROFILES:
         assert f"\n{name} - " in result.summary
     assert "nkp - `steward deploy nic` on kind (requires container; only on linux-64)" in result.summary
+
+
+def test_the_tmpdir_and_hook_python_rows_say_what_and_who(doc: dict[str, Any]) -> None:
+    """Story 155.2 (spec-pyforge-steward CAP-183, amended 2026-11-29): a tmpfs temporary directory is the agent's to
+    move (the preflight's own default), and an interpreter too old for the session hook is the operator's to install."""
+    rows = {row["id"]: row for row in doc["checks"]}
+
+    tmpdir = rows["tmpdir-on-disk"]
+    assert (tmpdir["profile"], tmpdir["class"], tmpdir["severity"]) == ("desktop", "configuration", "required")
+    assert tmpdir["probe"] == {"kind": "tmpdir-on-disk"}
+    assert tmpdir["remedy"]["who"] == "agent"
+    assert "TMPDIR=" in tmpdir["remedy"]["command"] and "pyforge-preflight-tmp" in tmpdir["remedy"]["command"]
+
+    hook = rows["hook-python"]
+    assert (hook["profile"], hook["class"], hook["severity"]) == ("desktop", "configuration", "required")
+    assert hook["probe"]["kind"] == "command" and hook["probe"]["argv"][0] == "python3"
+    assert "tomllib" in hook["probe"]["argv"][-1] and ".claude/hooks/pre-shell.py" in hook["probe"]["argv"][-1]
+    assert hook["remedy"]["who"] == "operator"

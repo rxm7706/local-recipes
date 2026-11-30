@@ -206,6 +206,10 @@
           "properties": { "kind": { "const": "locale-utf8" } }
         },
         {
+          "additionalProperties": false,
+          "properties": { "kind": { "const": "tmpdir-on-disk" } }
+        },
+        {
           "required": ["kind", "var", "file"],
           "additionalProperties": false,
           "properties": {

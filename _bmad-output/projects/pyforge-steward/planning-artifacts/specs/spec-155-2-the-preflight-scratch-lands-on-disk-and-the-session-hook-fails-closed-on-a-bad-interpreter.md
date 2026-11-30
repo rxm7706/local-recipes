@@ -2,7 +2,7 @@
 title: '155.2: the preflight scratch lands on disk and the session hook fails closed on a bad interpreter'
 type: 'fix'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -140,3 +140,11 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC2 split so `test_session_denial_forms.py` runs in `pyforge-guild`, where it does not skip; AC7 and AC8 added for the done-criterion "`steward init` on a tmpfs `TMPDIR` reports the row" and for the scratch-root default (D19).
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first, on the unchanged code: AC7 `-k "tmpdir_on_disk or scratch_root"` exit 1 (13 failed), the hook's new test exit 1 (the shadowed `tomllib` ended the hook with a traceback and exit 1, the non-blocking code this story closes), and `test_machine_readiness_data.py` exit 1 (5 failed). Green: AC1 exit 0 (225 passed), AC2 exit 0 (599 passed), AC2b exit 0 (17 passed, no `SKIPPED`), AC3 exit 0 (lists both rows), AC6 `lint-types` exit 0, AC7 exit 0 (15 passed), AC8 exit 0: with `TMPDIR=/dev/shm` the row reads `fail`, "the temporary directory /dev/shm is on tmpfs (/dev/shm), held in memory". Status `in-review` until the independent code review (Step 4).
+  - `tmpdir-on-disk` is a new probe kind, as the Approach allows, because a `command` probe cannot read a mount type portably. It reads `TMPDIR`, then `TEMP`, then `TMP`, then `/tmp`, as `tempfile` does, and the longest matching mount point in `/proc/self/mounts`, with escaped spaces decoded. It is not applicable where there is no mount table. The scratch root uses the same reader (`machine.on_memory_filesystem`), so `steward init` and `pr-preflight` judge the same filesystem.
+  - `hook-python` probes more than `import tomllib`: it also parses `.claude/hooks/pre-shell.py` with the `python3` on `PATH` (`ast.parse`). A syntax the interpreter cannot read would also end the hook before its guarded entry, so this catches the whole class the row names.
+  - The hook guards every import, not only `tomllib`, and exits 2 with one line naming itself and the module. Only `from __future__` and `sys` stay outside the guard.
+  - `contract.md` now lists `TMPDIR` as read (`test_public_contract.py` found the new read); the oracle map names `unit/test_preflight_scratch_root.py` under CAP-159; `docs/how-to/bootstrap-a-machine-with-steward.md` gains a tip for each row and is re-verified.
+  - AC4 `pyforge-steward-test` exit 0. AC5 `pyforge-steward-live-test` exit 1, with three causes that later work in this PR closes:
+    - The two chain findings named in Story 155.1's log.
+    - `test_skf_steward_skill.py`: the compiled steward skill cites lines of `machine.py` that moved. It is re-anchored once, after the last steward story, as doctor's was in Story 77.2.

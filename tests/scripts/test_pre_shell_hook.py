@@ -2343,3 +2343,28 @@ def test_dw_134_2_1_a_redirection_is_not_the_push_remote(fake_worktree: Path, co
 def test_dw_134_2_1_a_foreign_push_is_denied_beside_a_redirection(fake_worktree: Path, command: str) -> None:
     result = _run(_claude_bash(command, fake_worktree), fake_worktree)
     assert _claude_deny_reason(result) is not None, command
+
+
+def test_a_failed_import_exits_2_naming_the_hook_and_the_module(tmp_path: Path) -> None:
+    """steward Story 155.2 (spec-pyforge-steward CAP-165, amended 2026-11-29; ruling D18): an interpreter that cannot
+    import ``tomllib`` (anything before 3.11) stopped every denial silently: the import ran before the guarded entry, so
+    the hook exited 1, which Claude Code reads as non-blocking. It now exits 2 with one line naming itself and the module.
+    The failed import is forced with a ``tomllib`` that raises, first on ``PYTHONPATH``."""
+    shadow = tmp_path / "shadow"
+    shadow.mkdir()
+    (shadow / "tomllib.py").write_text(
+        "raise ModuleNotFoundError(\"No module named 'tomllib'\", name='tomllib')\n", encoding="utf-8"
+    )
+    env = {**os.environ, "PYTHONPATH": str(shadow)}
+    payload = {"tool_name": "Bash", "tool_input": {"command": "git status"}}
+
+    result = subprocess.run(
+        [sys.executable, str(HOOK)], input=json.dumps(payload), capture_output=True, text=True, env=env, check=False
+    )
+
+    assert result.returncode == 2, (result.returncode, result.stderr)
+    lines = [line for line in result.stderr.splitlines() if line.strip()]
+    assert len(lines) == 1, result.stderr
+    assert "pre-shell.py" in lines[0]
+    assert "tomllib" in lines[0]
+
