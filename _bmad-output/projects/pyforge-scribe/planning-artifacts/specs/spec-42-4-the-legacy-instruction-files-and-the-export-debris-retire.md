@@ -2,7 +2,7 @@
 title: '42.4: the legacy instruction files and the export debris retire'
 type: 'chore'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 42-4-the-legacy-instruction-files-and-the-export-debris-retire
 spec: spec-pyforge-scribe
 difficulty: 'easy'
@@ -133,3 +133,8 @@ Ledger key: `42-4-the-legacy-instruction-files-and-the-export-debris-retire`. Ty
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): `export-skill-result-latest.json` is SKF's documented pipeline path and every export rewrites it, so the Story checks its readers and adds a `.gitignore` rule (herald's co-governor line; AC8) instead of only deleting; the `marshal-policy.toml` globs and the marshal comments stay as dated history, so no marshal file is in its surface; no `SPEC.md` names the deleted files, so the render and the scribe `SPEC.md` leave the surface.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first: AC1 exit 1 (5 failed: the four retired paths still tracked, and `.cursorrules` not a pointer). Readers checked first: `git grep -n export-skill-result-latest -- ':!*.md'` names only `_bmad/skf/shared/scripts/schemas/skf-export-result-envelope.v1.json`, a schema description of what the export writes, not a reader; no code under `_bmad/skf/` reads the file from a clone.
+  - `git rm`: `.windsurfrules`, `.junie/guidelines.md`, `.cursor/pyforge-fleet-drain/` (5 files) and the 22 `.claude/skills/export-skill-result-*.json`. `.gitignore` gains `.claude/skills/export-skill-result-*.json` beside the other `.claude/` runtime outputs (herald's surface; its memlog line rides this Story). `.cursorrules` is three lines naming `AGENTS.md` only. `scripts/spec_surface_allowlist.txt` drops its `.windsurfrules` and `.junie/**` lines. The marshal mentions of `.cursor/pyforge-fleet-drain/` and the `marshal-policy.toml` globs stay as dated history.
+  - The parity module adds `.cursorrules` to `POINTER_FILES` and asserts the retirement (`RETIRED_PATHS` untracked; `.cursorrules` at most 8 lines, naming `AGENTS.md` and not `CLAUDE.md`).
+  - Green: AC1 exit 0 (59 passed), AC2, AC3 and AC8 exit 0, AC4 exit 0 (5 passed), AC5 `governance-currency` exit 0, AC6 `pyforge-scribe-test` exit 0. Status `in-review` until the independent code review (Step 4).
+  - AC7 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` (the scribe, marshal and steward Specs are behind their memlogs until the D27 renders at the effort's end). `docs/how-to/troubleshoot-herald-moments.md` is re-verified (2026-11-30): its source, herald's ledger, gained rows in Story 42.2, and the page only points at that ledger.

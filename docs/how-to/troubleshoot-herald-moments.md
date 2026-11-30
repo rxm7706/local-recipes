@@ -12,7 +12,7 @@ sources:
   - src/shared/packages/pyforge-herald/web/package.json
   - src/shared/packages/pyforge-herald/web/src
   - _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # How to troubleshoot Herald's progress, claims and notices

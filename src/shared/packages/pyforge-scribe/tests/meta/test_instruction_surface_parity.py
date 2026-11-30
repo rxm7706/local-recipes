@@ -56,6 +56,8 @@ POINTER_FILES = (
     "GEMINI.md",
     ".github/copilot-instructions.md",
     ".cursor/rules/specs.mdc",
+    # Story 42.4 (CAP-27 amended 2026-11-29, ruling D12): Cursor's legacy rules file is a pointer of a few lines.
+    ".cursorrules",
 )
 # Every Cursor rule is loaded beside AGENTS.md, so none may repeat one of its sections.
 CURSOR_RULES = _cursor_rules()
@@ -620,3 +622,33 @@ def test_skf_end_state_guard_names_each_broken_clause(mutate, clause: str) -> No
     assert mutated != live, "the mutation did not change its input; the planted text drifted"
     breaks = _skf_end_state_breaks(*mutated)
     assert len(breaks) == 1 and clause in breaks[0], breaks
+
+
+#: Story 42.4 (CAP-27 amended 2026-11-29, ruling D12): the legacy instruction files that contradicted AGENTS.md, and
+#: the export debris, are retired. `.windsurfrules` said to read CLAUDE.md first and `.junie/guidelines.md` pointed at a
+#: missing file; `.cursor/pyforge-fleet-drain/` and the SKF export results are per-run output.
+RETIRED_PATHS = (".windsurfrules", ".junie", ".cursor/pyforge-fleet-drain", ".claude/skills/export-skill-result")
+#: `.cursorrules` stays as a pointer: at most this many lines, naming AGENTS.md and nothing else of the contract.
+CURSORRULES_MAX_LINES = 8
+
+
+def _tracked(prefix: str) -> list[str]:
+    import subprocess  # noqa: PLC0415 -- only the retirement checks read the index
+
+    done = subprocess.run(
+        ["git", "ls-files", "--", f"{prefix}*"], cwd=_repo_root(), capture_output=True, text=True, check=True
+    )
+    return done.stdout.split()
+
+
+@pytest.mark.parametrize("prefix", RETIRED_PATHS)
+def test_retired_legacy_instruction_files_and_export_debris_are_not_tracked(prefix: str) -> None:
+    assert _tracked(prefix) == [], f"{prefix} is retired (Story 42.4) and still tracked"
+
+
+def test_cursorrules_is_a_pointer_of_a_few_lines_to_agents_md() -> None:
+    text = (_repo_root() / ".cursorrules").read_text(encoding="utf-8")
+
+    assert "AGENTS.md" in text
+    assert len(text.splitlines()) <= CURSORRULES_MAX_LINES, text
+    assert "CLAUDE.md" not in text, ".cursorrules names AGENTS.md only"
