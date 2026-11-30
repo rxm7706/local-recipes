@@ -12301,7 +12301,7 @@ So that the harness walk stops refusing every Cursor dispatch from this reposito
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal CAP-306 (realized, no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `_bmad-output/harness-profiles/cursor.toml`, `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md`
+**Surface:** `_bmad-output/harness-profiles/cursor.toml`, `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`
 **Spec:** `planning-artifacts/specs/spec-137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay.md`
 **Given** the tracked overlay `_bmad-output/harness-profiles/cursor.toml` carries no hook record and `load_profiles` replaces the packaged Cursor profile with it whole, so `load_profiles(repo_root)` gives Cursor no `hook_live_verified` and every unattended Cursor dispatch from this repository is refused with `MRS-DISP-068`
 **When** the packaged 2026-11-30 Cursor record (`hook_live_verified` and `hook_live_verified_evidence`) is copied into the overlay verbatim, and `_overlay_hook_record_error` accepts an overlay record identical to the packaged one and refuses any other
