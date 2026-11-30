@@ -2,7 +2,7 @@
 title: '77.1: deferred-work-check holds a resolution line to the evidence its verdict needs'
 type: 'feature'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -117,3 +117,4 @@ Ledger key: `77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-it
 ## Spec Change Log
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

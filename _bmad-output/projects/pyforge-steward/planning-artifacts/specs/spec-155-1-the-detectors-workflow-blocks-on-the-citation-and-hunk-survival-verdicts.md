@@ -2,7 +2,7 @@
 title: '155.1: the detectors workflow blocks on the citation and hunk-survival verdicts'
 type: 'feature'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -121,3 +121,4 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC7 added (the citation step's own command reds a bare closure, which no AC showed); AC4 asserts the JSON findings, since an argparse refusal also exits 2.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

@@ -2,7 +2,7 @@
 title: '135.1: an unattended dispatch runs only on a harness whose deny hook is live-verified'
 type: 'feature'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified
 spec: spec-pyforge-marshal
 difficulty: 'medium'
@@ -114,3 +114,4 @@ Ledger key: `135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the live-tree test that CAP-306's success names (the packaged Claude and Cursor profiles carry the field with its evidence) is steward Story 156.5's, which writes those records; this Story's own test holds that every profile parses with or without the field.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

@@ -2,7 +2,7 @@
 title: '155.2: the preflight scratch lands on disk and the session hook fails closed on a bad interpreter'
 type: 'fix'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fails-closed-on-a-bad-interpreter
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -139,3 +139,4 @@ Ledger key: `155-2-the-preflight-scratch-lands-on-disk-and-the-session-hook-fail
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC2 split so `test_session_denial_forms.py` runs in `pyforge-guild`, where it does not skip; AC7 and AC8 added for the done-criterion "`steward init` on a tmpfs `TMPDIR` reports the row" and for the scratch-root default (D19).
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

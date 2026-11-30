@@ -2,7 +2,7 @@
 title: '156.5: the session hook covers Cursor''s before-tool events and fails closed on a payload it does not know'
 type: 'feature'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know
 spec: spec-pyforge-steward
 difficulty: 'hard'
@@ -142,3 +142,4 @@ Ledger key: `156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): D8's governance act lands on `guild-roster.json`'s `$comment_session_denials` (the fail-closed refusals are the hook's failure posture outside the closed list, which keeps its 21 ids; AC7); the live check also denies a `conda_forge_server` submission call (D29); this Story writes the marshal live-tree test spec-pyforge-marshal:CAP-306's success names (AC3), which Story 135.1 did not; AC1 split so the denial-forms file runs where it does not skip; the marshal co-governor is named.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

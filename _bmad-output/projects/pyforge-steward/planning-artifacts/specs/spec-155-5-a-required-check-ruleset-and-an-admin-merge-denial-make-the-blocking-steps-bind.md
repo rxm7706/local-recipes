@@ -2,7 +2,7 @@
 title: '155.5: a required-check ruleset and an admin-merge denial make the blocking steps bind'
 type: 'feature'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-blocking-steps-bind
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -161,3 +161,4 @@ Ledger key: `155-5-a-required-check-ruleset-and-an-admin-merge-denial-make-the-b
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the lint-types workflow moves its path filter into a `changes` job so its required check reports on every PR (a required check that never reports blocks a recipes-only PR for good), with AC9 and AC10; the rulesets check reds a path-filtered required workflow; the pause how-to says a pause also pauses the gates (AC11); AC1 split so the denial-forms file runs where it does not skip.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

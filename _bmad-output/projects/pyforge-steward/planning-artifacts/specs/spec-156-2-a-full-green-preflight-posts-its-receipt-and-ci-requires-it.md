@@ -2,7 +2,7 @@
 title: '156.2: a full green preflight posts its receipt and CI requires it'
 type: 'feature'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -129,3 +129,4 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the receipt's order is specified: GitHub refuses a status on a commit it does not have, and the full run in the `pre-push` hook runs before the push, so a detached `receipt post` waiter posts once the push lands and the CI step waits a bounded time for the status on the PR head; without this every non-recipe PR, this one included, would red. CAP-159's text holds as rendered.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

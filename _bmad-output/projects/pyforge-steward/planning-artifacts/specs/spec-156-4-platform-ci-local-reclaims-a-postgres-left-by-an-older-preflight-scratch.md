@@ -2,7 +2,7 @@
 title: '156.4: platform-ci-local reclaims a Postgres left by an older preflight scratch'
 type: 'fix'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -94,3 +94,4 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the binding moves from CAP-152 (no station code assumes the `local-recipes` environment) to CAP-175, the capability under which Story 125.1 added the port refusal this widens.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).

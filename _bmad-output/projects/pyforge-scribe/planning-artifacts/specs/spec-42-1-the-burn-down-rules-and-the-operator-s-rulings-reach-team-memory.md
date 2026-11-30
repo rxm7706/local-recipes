@@ -2,7 +2,7 @@
 title: '42.1: the burn-down rules and the operator''s rulings reach team memory'
 type: 'chore'
 created: '2026-11-29'
-status: 'draft'
+status: 'ready-for-dev'
 story: 42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory
 spec: spec-pyforge-scribe
 difficulty: 'easy'
@@ -119,3 +119,4 @@ Ledger key: `42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memo
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): D15, an open operator act the Cursor pilot needs (Cursor's co-author trailer would meet the `commit-msg` hook), gets its project record and a steward deferred-work row (AC6); AC1 compiles the store and asserts a cited record names D2, since recall exits 0 on a miss.
+- 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
