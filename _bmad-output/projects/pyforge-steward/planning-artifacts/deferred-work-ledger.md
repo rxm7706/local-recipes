@@ -7777,7 +7777,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: medium
   reason: operator act open — a per-machine setting in the operator's own Cursor configuration
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — done on the operator's instruction ("switch off Cursor attribution"): in the operator's Cursor CLI configuration, `attribution.attributeCommitsToAgent` and `attribution.attributePRsToAgent` now read false, no other setting changed, and the original is kept as a dated backup beside it; a Cursor commit or pull request now carries no agent attribution, as `AGENTS.md:83` requires of every commit. The Cursor pilot (ruling D22) no longer waits on it.
 
 ### DW-steward-audit-2026-11-29-1: The .2 Spec Change Logs keep early 'stays open' lines that contradict the final ledger state
 
