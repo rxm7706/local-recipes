@@ -1889,3 +1889,70 @@ deployment.
   severity: low
   promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
   status: open
+
+### DW-herald-audit-2026-11-29-1: The herald Dream entry ended with a stray line holding only a period
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The herald Dream entry ends with a line holding only '.', after 'Owner `spec-pyforge-herald`' wrapped onto the previous line (cosmetic wrap defect in the minted prose).
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The entry now ends 'Owner `spec-pyforge-herald`.' on its own line (1115); no line holding only '.' remains in the file. The audit's evidence: docs/dreams/pyforge-herald.md:1116-1117: '... no flag. Owner `spec-pyforge-herald`' then ' .'
+  location: docs/dreams/pyforge-herald.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 10 of 74 (row -, `docs/dreams/pyforge-herald.md:1117`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Join the period to the preceding line.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `docs/dreams/pyforge-herald.md:1115` — The entry now ends 'Owner `spec-pyforge-herald`.' on its own line (1115); no line holding only '.' remains in the file.
+
+### DW-herald-audit-2026-11-29-2: DW-1 is closed but its two nested findings still read status open
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: DW-1 is closed as covering its nested findings, but the two nested blocks `## DW-1-5-1` (line 352) and `## DW-1-6-1` (line 363) still read `status: open` inside the closed row, so a reader or a status grep still counts two open items for code that is gone.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): DW-1 (line 340) is 'status: closed', but the nested '## DW-1-5-1' (line 357) and '## DW-1-6-1' (line 368) blocks still read 'status: open'. The audit's evidence: grep -n '^## DW-1-5-1\|^## DW-1-6-1' and the `status: open` line under each.
+  location: _bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 11 of 74 (row DW-1, `_bmad-output/projects/pyforge-herald/planning-artifacts/deferred-work-ledger.md:352`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Set both nested blocks to closed with the same resolution line.
+  severity: low
+  status: open
+
+### DW-herald-audit-2026-11-29-3: The webhook if_absent=True path has no test with two interleaved deliveries
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The webhook half of the fix is untested: the row asked for 'one test with two interleaved deliveries' in test_webhook.py; test_webhook.py is untouched. The duplicate itself is prevented (and tested) by claims.create's in-transaction check, but nothing exercises attempt() passing if_absent=True.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): attempt() still passes if_absent=True at line 989 and test_webhook.py has no test with a competing create after a read_one miss (only the redelivery and committed-then-raised tests at lines 449-520). The audit's evidence: Deleted the `if_absent=True,` line in a scratch copy of webhook.py on PYTHONPATH and ran tests/unit/test_webhook.py -> 147 passed.
+  location: src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 12 of 74 (row DW-13-4-2, `src/shared/packages/pyforge-herald/src/pyforge/herald/webhook.py:989`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a webhook test where read_one misses, a competing create lands, then attempt()'s create returns the existing claim instead of raising.
+  severity: low
+  status: open
+
+### DW-herald-audit-2026-11-29-4: image_slot_gate records the raw slide id, not the disambiguated one, so renamed ids can collide
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: image_slot_gate's disambiguation adds the raw id to seen_ids, not the disambiguated one (render_gate adds the renamed id, deck_qa.py:329). Ids ['a','a','a-1'] give two findings with slide_id 'a-1'. Cosmetic, same class as the row.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): image_slot_gate still does seen_ids.add(raw_id) (line 450) after computing slide_id from raw_id, whereas render_gate adds the renamed id; ids a, a, a-1 still yield two findings with slide_id a-1. The audit's evidence: Read of lines 446-451 against 321-330.
+  location: src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 13 of 74 (row DW-14-3-1, `src/shared/packages/pyforge-herald/src/pyforge/herald/deck_qa.py:446`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: seen_ids.add(slide_id) after the rename, as render_gate does.
+  severity: low
+  status: open
+
+### DW-herald-audit-2026-11-29-5: The leak-check one-liner prints 'no leak' when webhook.env is missing or empty
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The leak-check guard does not guard. `test -s webhook.env && git grep ... && echo LEAK || echo "no leak"` falls through to `echo "no leak"` when webhook.env is missing or empty, which is the false green the row names ('line prints no leak' when the file is absent). The cron half (flock -n, absolute pixi path) and `--untracked` are right. Resolution line says 'the leak check is guarded'.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Line 277 is unchanged: 'test -s .herald/webhook.env && git grep ... && echo LEAK || echo "no leak"', which prints 'no leak' when the file is missing or empty. The audit's evidence: Ran the line in a scratch git repo with no .herald/webhook.env -> prints `no leak`; with a secret present and a copy in an untracked file -> `LEAK`.
+  location: docs/how-to/run-herald-live-backend-locally.md
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 14 of 74 (row DW-herald-19-2-2, `docs/how-to/run-herald-live-backend-locally.md:277`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Branch the missing/empty case to its own message, e.g. `test -s .herald/webhook.env || { echo 'no webhook.env, nothing checked'; false; }` before the grep.
+  severity: low
+  status: open
+
+### DW-herald-audit-2026-11-29-6: The flag-tree setup sits above the docstring, turning the regression text into a bare string
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The new flag-tree setup was inserted above the docstring of test_json_flag_renders_error_as_json_on_stderr, so the 'Regression: a --json caller ...' text is now a bare string expression after two statements, not the test's docstring. The explanation of the regression is lost from pytest -v and help().
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_json_flag_renders_error_as_json_on_stderr still has flagd_tree(...) and monkeypatch.setenv(...) at lines 139-149 above the triple-quoted Regression text (line 150), so the text is a bare string expression, not the docstring. The audit's evidence: sed -n 138,155p the file: `tree = flagd_tree(...)`, `monkeypatch.setenv(...)`, then the triple-quoted text. On base the text is the docstring.
+  location: src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 15 of 74 (row DW-herald-52-1-2, `src/shared/packages/pyforge-herald/tests/unit/test_cli_epic6.py:138`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Move the docstring back to the first line of the function.
+  severity: low
+  status: open

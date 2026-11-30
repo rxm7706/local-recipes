@@ -1408,6 +1408,7 @@ status: open
   evidence: The v8.82.0 retro fixed `_read_conda_forge_python_floor()`'s parent-walk depth, so a code path that had never once found its input now runs for real — and it was never reviewed against the file's actual shape. Verified live: `.pixi/envs/local-recipes/conda_build_config.yaml:980` reads `python_min:` / `- '3.10'  # [not (win and arm64)]` / `- '3.14'  # [win and arm64]`, while `_PINNING_PYTHON_MIN_RE` takes the first list entry and has no notion of selectors — so the optimizer now confidently reports a 3.10 floor for a win-arm64 recipe whose true floor is 3.14, and emits a SEL-004 suggestion from it. The new `test_recipe_optimizer_python_floor.py` fixture writes a single-entry `python_min:\n  - 3.13\n`, so it never exercises the selector-bearing shape the real file has. Separately, that file lives under `.pixi/` (confirmed gitignored at `.gitignore:697`), so on a fresh clone, an external consumer of this standalone-portable skill, or a lean CI job the repaired path still silently returns the hardcoded default — the exact behaviour the retro described as the bug. Neither the selector blindness nor the gitignored-input caveat is documented anywhere.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
   status: open
+  note: 2026-11-30 — reopened by the audit of 2026-11-29: MINOR finding 53 (`recipe_optimizer.py:227`) in the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; the row stays open until its fix lands with a test that failed first (scribe Story 42.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/projects/pyforge-mason/implementation-artifacts/spec-5-5-rule-2-conda-forge-expert-retrospective.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -2364,3 +2365,128 @@ status: open
   promoted: 2026-11-26 — Story 46.1
   resolution: 2026-11-26 — mason Story 46.3 (`46-3-the-mason-station-skill-documents-mason-self-check`), branch `broken-windows-2026-11-26`: the skill regenerated with `skf-update-skill` and re-exported; its meta-test pins `pyforge mason self-check`
   status: closed
+
+### DW-mason-audit-2026-11-29-1: The cfe spawn-failed error is a base MasonError whose message gives no actionable next step
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Raises the base MasonError('cfe:spawn-failed', 'could not spawn <argv0>'): the message says what failed, not what to do next (NFR-14), no typed subclass or errors-table entry, and the _invoke_captured site (line 869) is untested.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): Both spawn sites (cfe.py:540 and :870) still raise the base MasonError('cfe:spawn-failed', 'could not spawn <argv0>'), a message with no next step and no typed subclass; the _invoke_captured site now has a test (test_cfe.py:1184). The audit's evidence: cfe.py:538-540 and 869-870; test_recipe.py only changes the run_streamed site's expectation.
+  location: src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 44 of 74 (row DW-1-10-6, `src/shared/packages/pyforge-mason/src/pyforge/mason/cfe.py:538`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add a typed subclass with an actionable message and tests for both sites.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-2: The symlink-loop tests pass on the unchanged code, yet the row is closed as fixed
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The new symlink-loop tests pass on the unchanged code: on Python 3.14 Path.resolve() of a self-symlink does not raise, and read_text already raised OSError inside the try. The row was not a live defect; the resolution line 'a symlink loop is reported as an assertion' was already true.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_a_symlink_loop_is_an_assertion_not_a_raw_oserror is still present and the DW-1-3-2 resolution still reads 'fixed: a symlink loop is reported as an assertion by both scanners' (mason ledger line 47), not already-fixed/obsolete. The audit's evidence: script: origin/main's test_exit_code_ownership._find_rogue_exit_code_owners on a tmp tree with `loop.py -> loop.py` already raises AssertionError ('OLD code already raises AssertionError'); Path('loop.py').resolve() returns the path, read_text raises OSError.
+  location: src/shared/packages/pyforge-mason/tests/meta/test_exit_code_ownership.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 45 of 74 (row DW-1-3-2, `src/shared/packages/pyforge-mason/tests/meta/test_exit_code_ownership.py:283`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Close the row as already-fixed/obsolete rather than fixed, and drop or reshape the two vacuous tests.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-3: render_text put a nested dict or tuple on one line instead of one line per engine
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: render_text puts a nested dict/list/tuple on ONE json.dumps line under its key; the 'one line per engine' the row asked for is not produced and the splitlines loop is dead (json.dumps has no indent).
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): render_text now uses json.dumps(value, sort_keys=True, indent=2) and prints each line under the key; test_render.py:133 asserts one element's fields per line. The audit's evidence: render_text('c','ok',{'engines':({'a':1},{'b':2})},[]) prints ' engines:' then a single line '[{"a": 1}, {"b": 2}]'.
+  location: src/shared/packages/pyforge-mason/src/pyforge/mason/render.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 46 of 74 (row DW-1-8-1, `src/shared/packages/pyforge-mason/src/pyforge/mason/render.py:89`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Use indent=2 (or one line per element) and test it.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-mason/src/pyforge/mason/render.py:86` — render_text now uses json.dumps(value, sort_keys=True, indent=2) and prints each line under the key; test_render.py:133 asserts one element's fields per line.
+
+### DW-mason-audit-2026-11-29-4: The reverse floor assertion was added to two floor tests, not the remaining ones
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: Reverse assertion added to two floor tests only (spawn call names, v1 field names); the row says three, and other floor tests (check-code prefixes at test_no_recipe_knowledge.py:709, the _REQUIRED_* sets in test_credential_isolation.py) still assert one direction.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): test_deny_list_covers_the_required_check_code_prefixes still checks only 'missing = _REQUIRED_CHECK_CODE_PREFIXES - set(_CHECK_CODE_PREFIXES)'; the reverse check exists only at line 695 (v1 fields) and in test_adapter_sole_caller.py. The audit's evidence: diff adds `extra = ...` at test_adapter_sole_caller.py:1123 and test_no_recipe_knowledge.py:695 only.
+  location: src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 47 of 74 (row DW-2-2-10, `src/shared/packages/pyforge-mason/tests/meta/test_no_recipe_knowledge.py:709`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Add the reverse check to the remaining floor tests or name them in the Spec Change Log.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-5: The path-boundary regex stopped matching a CFE path followed by whitespace and had no sibling fixture
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The path-boundary regex `(?:$|/)` fixes the sibling-path false positive but also stops matching a CFE path followed by a space or newline, which the guard used to catch. No sibling-path negative fixture was added as the row asked.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _names_a_cfe_path now uses a lookahead (?![\w-]) so a path followed by a space or quote still matches; positive and sibling-negative parametrized fixtures were added for both cases. The audit's evidence: script: _names_a_cfe_path('cd .claude/scripts/conda-forge-expert && ls') -> False; 'python .claude/scripts/conda-forge-expert --help' -> False; '.claude/scripts/conda-forge-expert-notes.md' -> False.
+  location: src/shared/packages/pyforge-mason/tests/meta/test_adapter_sole_caller.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 48 of 74 (row DW-2-2-7, `src/shared/packages/pyforge-mason/tests/meta/test_adapter_sole_caller.py:374`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Use a lookahead such as (?=$|[/\s'"\\]) and add both a positive and a sibling-negative fixture.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-mason/tests/meta/test_adapter_sole_caller.py:378` — _names_a_cfe_path now uses a lookahead (?![\w-]) so a path followed by a space or quote still matches; positive and sibling-negative parametrized fixtures were added for both cases.
+
+### DW-mason-audit-2026-11-29-6: A leading-dash channel or conda_path raises a bare ValueError, not a MasonError
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: A leading-dash channel/conda_path raises a bare ValueError (AD-7: every anticipated failure is a MasonError), which reaches main()'s broad handler as a traceback. The '--' separator alone covers conda_path; clap rejects a dash-led --channel value.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): upload() still raises a bare ValueError('channel and conda_path must not start with ...') at lines 299-301 though '--' already precedes conda_path. The audit's evidence: pixi.py:299-301; pixi upload prefix --help shows [PACKAGE_FILES]... after options, so '--' is valid.
+  location: src/shared/packages/pyforge-mason/src/pyforge/mason/engines/pixi.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 49 of 74 (row DW-3-5-1, `src/shared/packages/pyforge-mason/src/pyforge/mason/engines/pixi.py:300`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Raise a typed MasonError (or drop the check) and test it.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-7: Callers evaluate Path.cwd() before the resolver, so a deleted working directory still tracebacks
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The guard does not cover the deleted-cwd case the row names: every caller evaluates Path.cwd() first (cli.py:1108, 1198, 1288), which raises before resolve_cfe_root runs. `mason self-check` run from a deleted directory still ends in a traceback.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): resolve.py:141-146 now handles a deleted start directory, but every caller still evaluates Path.cwd() first (cli.py lines 1108, 1198, 1288 and others), so self-check from a deleted directory still raises before resolve_cfe_root. The audit's evidence: script: cd into a removed temp dir; main(['self-check']) -> Traceback ... cli.py line 1198 `Path.cwd()` ... FileNotFoundError; rc 1.
+  location: src/shared/packages/pyforge-mason/src/pyforge/mason/cli.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 50 of 74 (row DW-3-6-3, `src/shared/packages/pyforge-mason/src/pyforge/mason/resolve.py:145`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Guard the Path.cwd() call sites (or catch OSError in main) and add the deleted-cwd test.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-8: A wheel and sdist mismatch returns failure with no stated reason and a stale docstring
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: A wheel/sdist mismatch returns returncode=1 with all paths None and no message of why, and the Pep517BuildResult docstring still says this module does not compare the sdist version.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): A wheel/sdist name or version mismatch still returns returncode=1 with all paths None and no reason (lines 197-212), and the Pep517BuildResult docstring at lines 92-96 still says the module does not compare the sdist version. The audit's evidence: pep517.py:197-212; docstring at lines 92-96 ('this module does not itself compare it against the sdist's own parsed version').
+  location: src/shared/packages/pyforge-mason/src/pyforge/mason/engines/pep517.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 51 of 74 (row DW-3-7-3, `src/shared/packages/pyforge-mason/src/pyforge/mason/engines/pep517.py:198`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Put the reason in the result (e.g. a note field or stdout line) and update the docstring.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-9: The data-directory ratchet lives in tests/unit, which the PR lane skips, and keys on a literal name
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: The ratchet lives in tests/unit, which the PR lane (test-ci-meta runs only tests/meta) never runs, and it keys on the literal text 'def _get_data_dir', so a new script that hand-rolls the walk under another name passes.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): The ratchet is still in tests/unit (no tests/meta copy exists) and still matches the literal 'def _get_data_dir' (line 97); test-ci-meta runs only tests/meta. The audit's evidence: pixi.toml test-ci-meta cmd: pytest .claude/skills/conda-forge-expert/tests/meta ...; test body: `'def _get_data_dir' in path.read_text()`.
+  location: .claude/skills/conda-forge-expert/tests/unit/test_data_dir_consistency.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 52 of 74 (row DW-5-5-1, `.claude/skills/conda-forge-expert/tests/unit/test_data_dir_consistency.py:93`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Move it to tests/meta and match the Path(__file__)...parents walk to data/conda-forge-expert.
+  severity: low
+  status: open
+
+### DW-mason-audit-2026-11-29-10: The recipe optimizer's python_min selector skip had no test, a dead regex and a nested-key flaw
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: No test for the selector-skip (row asked for one; CHANGELOG 8.106.8 lists no optimizer test). The edited _PINNING_PYTHON_MIN_RE is now dead code. _unselected_python_min matches an indented nested `python_min:` key, so a nested block before the top-level one wins.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): _PINNING_PYTHON_MIN_RE is gone; _unselected_python_min matches only a column-0 'python_min:' key; test_recipe_optimizer_python_floor.py:96-137 covers selector-gated items (the ledger row is open again). The audit's evidence: grep: the regex is defined at 227 and used nowhere in recipe_optimizer.py; script: _unselected_python_min('foo:\n python_min:\n - 3.7\npython_min:\n - 3.10\n') -> '3.7'.
+  location: .claude/skills/conda-forge-expert/scripts/recipe_optimizer.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 53 of 74 (row DW-5-5-4, `.claude/skills/conda-forge-expert/scripts/recipe_optimizer.py:227`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Delete the dead regex, anchor the key at column 0, add the selector-shape test.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `.claude/skills/conda-forge-expert/scripts/recipe_optimizer.py:229` — _PINNING_PYTHON_MIN_RE is gone; _unselected_python_min matches only a column-0 'python_min:' key; test_recipe_optimizer_python_floor.py:96-137 covers selector-gated items (the ledger row is open again).
+
+### DW-mason-audit-2026-11-29-11: The 'backend missing contract keys' branch was unreachable and untested
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers.md`
+  summary: `provided` is now read off the backend, but the three explicit falsy checks above it (lines 60-70) raise first and a missing attribute raises AttributeError earlier, so 'backend missing contract keys' is still unreachable. No test.
+  evidence: At HEAD on 2026-11-30 (re-read by scribe Story 42.2): provided is read off the backend per AIRGAP_CONTRACT key and test_airgap_contract.py:60-100 reaches the 'backend missing contract keys' branch with a contract extended by signing_key; for the shipped three-key contract the explicit checks above still run first. The audit's evidence: airgap_contract.py:60-75: each AIRGAP_CONTRACT key is validated before the new set is built.
+  location: src/shared/packages/pyforge-mason/src/pyforge/mason/airgap_contract.py
+  origin: the PR #2460 audit of 2026-11-29, MINOR finding 54 of 74 (row DW-mason-37-1, `src/shared/packages/pyforge-mason/src/pyforge/mason/airgap_contract.py:71`); the Tier-3 `AUDIT-FINDINGS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only; minted by scribe Story 42.2
+  fix: Delete the dead branch or restructure so the contract-keys check runs first; add the test.
+  severity: low
+  status: resolved
+  resolution: 2026-11-30 — already fixed: `src/shared/packages/pyforge-mason/src/pyforge/mason/airgap_contract.py:71` — provided is read off the backend per AIRGAP_CONTRACT key and test_airgap_contract.py:60-100 reaches the 'backend missing contract keys' branch with a contract extended by signing_key; for the shipped three-key contract the explicit checks above still run first.

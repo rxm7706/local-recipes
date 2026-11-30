@@ -2,7 +2,7 @@
 title: '42.2: the audit''s minors and reopened rows are written into their stations'' ledgers'
 type: 'chore'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-stations-ledgers
 spec: spec-pyforge-scribe
 difficulty: 'medium'
@@ -109,3 +109,9 @@ Ledger key: `42-2-the-audit-s-minors-and-reopened-rows-are-written-into-their-st
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the 11 reopened rows' dated lines carry a fixed phrase and AC4 counts them (D7).
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3), after doctor Story 77.1's citation rule.
+  - **Re-read.** Each of the 74 MINOR findings in `AUDIT-FINDINGS.md` was re-read against its file and line at `HEAD` by a read-only pass (a Sonnet subagent, no repository writes; its JSONL report kept in the session scratch): 57 still present, 17 fixed, none unclear.
+  - **Rows.** One row per finding, id `DW-<station>-audit-2026-11-29-<n>`, in the station the finding names: marshal 28, steward 19 (16 of its own, plus the three findings that name several stations or the branch as a whole, filed with steward), mason 11, atlas 7 of the 74 (plus the replay row below), herald 6, scribe 3. Each row states the problem, the HEAD re-read and the audit's evidence, so it stands without the Tier-3 file, which is named as provenance only (`origin: the PR #2460 audit of 2026-11-29, MINOR finding <n> of 74 ...`). The 57 present are `open`; the 17 fixed are `resolved` with `already fixed:` and the HEAD path:line, as the citation rule asks.
+  - **The 11 reopened rows** (atlas DW-13-5-1, DW-12-2-5, DW-12-2-6, DW-atlas-egm-2026-11-1, DW-10-5-9, DW-10-6-4, DW-13-3-7; marshal DW-FU-53-3, DW-FU-28-3-14; mason DW-5-5-4; steward DW-steward-87-5-2) each gain a dated `note:` after their `status: open` line, citing the finding that reopened them.
+  - **Owed by doctor Stories 77.1 and 77.2.** `DW-atlas-hunk-survival-2026-11-30-1` names the fifteen atlas rows whose batch hunks `6ede74dcbb` reverted; `DW-steward-duplicate-target-2026-11-30-1` names `DW-FU-7-2-2`'s duplicate target, which no ledger holds. Their origins name the replay and the scan, not the audit, so AC2 counts 74.
+  - **Green.** AC1 `deferred-work-check` exit 0; AC2 prints 74, exit 0; AC3 `docs-currency-check` exit 0 after `docs-roadmap` regenerated `docs/reference/roadmap.md`; AC4 prints 11, exit 0; `hunk-survival` exit 0. Status `in-review` until the independent code review (Step 4).

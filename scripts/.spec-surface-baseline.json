@@ -2,7 +2,7 @@
  "pyforge-atlas/spec-pyforge-atlas": {
   "files": {
    ".github/workflows/kedro-viz-publish.yml": "e85e9bb005f33085c958d3a94fb9bc513d6bf938",
-   "_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md": "bbbd16499fb6773d0f65aeba6d93108d71a919be",
+   "_bmad-output/projects/pyforge-atlas/planning-artifacts/deferred-work-ledger.md": "9d863bf10014e743905480231275fc953ddaf849",
    "conf/conda-forge-packaging-inventory-operations.local.env.example": "e55c099b03392fa21a2ebd9aec433a0252024656",
    "conf/conda-forge-packaging-inventory-operations_curated_groups.json": "07c799631537e1ff4e9b3c81770ad2082a0060fb",
    "scripts/conda-forge-packaging-inventory-operations_metrics.py": "be74945eb4937c831e11f146630485f6779a1193",
@@ -505,7 +505,7 @@
    "src/shared/packages/pyforge-atlas/wasm/index.html": "d9d52e8471e2e10c8e77e73d95ceb1445bf629fd",
    "src/shared/packages/pyforge-atlas/wasm/package.json": "e8ec7eef8dff664e2910f4fee67ada79e4105d93"
   },
-  "memlog": "e004fdd797d130a68f5f31e5969085994f76c93c"
+  "memlog": "0dbef11a2720d4c0ed5a520b77cc9c1eef2da6d4"
  },
  "pyforge-doctor/spec-pyforge-doctor": {
   "files": {
@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "9cff817c695b4580a8645d7a16692b4369602240",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "8e43166b262fa9885d0d81dbe0373f16b295c2e8",
-   "docs/map.yaml": "64f328a38de1fce91b7325baf3526d5dc45a5f5a",
+   "docs/map.yaml": "84404f88a5965028bbc46c36204c3b1cbdeba3da",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "4d285175737e73667b6f29c50e9300c6d8765c42",
    "docs/tutorials/local-platform-development.md": "63925ca1ebab922c9090204de4df641a32f5628d",
@@ -835,7 +835,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "c9a3463f44d422d72b6164ae1efb818ecfa1631e"
+  "memlog": "07374da591b11d5566749f32a265c11ef5dc846f"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
