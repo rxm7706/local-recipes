@@ -1765,6 +1765,18 @@ def test_commit_paths_raises_on_empty_paths(vcs, repo):
         vcs.commit_paths(repo, (), to_redacted_text("marshal: promote 0 story spec(s)"))
 
 
+def test_commit_paths_unstages_the_earlier_paths_when_a_later_add_fails(vcs, repo):
+    """The add loop stages one named path at a time; a failing second add must not leave the first one staged
+    behind the raised error (a stray index entry the next commit would sweep in)."""
+    (repo / "a.txt").write_text("a\n", encoding="utf-8")
+
+    with pytest.raises(VcsCommandError, match="git add -- "):
+        vcs.commit_paths(repo, (repo / "a.txt", repo / "missing.txt"), to_redacted_text("marshal: promote 2"))
+
+    assert _git(repo, "diff", "--cached", "--name-only").stdout.strip() == ""
+    assert _git(repo, "log", "-1", "--format=%s").stdout.strip() == "initial"
+
+
 def test_commit_paths_returns_the_new_commit_sha(vcs, repo):
     (repo / "c.txt").write_text("c\n", encoding="utf-8")
 

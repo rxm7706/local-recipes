@@ -2368,6 +2368,47 @@ def test_a_later_dispatch_clears_the_refused_story_block(tmp_path: Path) -> None
     assert recovered.get("pyforge-marshal", {}) == {}
 
 
+@pytest.mark.parametrize(
+    "later_status",
+    [
+        StationCycleStatus.BLOCKED,
+        StationCycleStatus.HELD,
+        StationCycleStatus.IN_FLIGHT,
+        StationCycleStatus.ALL_SKIPPED,
+        StationCycleStatus.LEFT_REMAINING,
+    ],
+)
+def test_a_later_row_that_is_not_an_attempt_keeps_the_refused_story_block(
+    tmp_path: Path, later_status: StationCycleStatus
+) -> None:
+    """A campaign-blocked head story is journaled the next cycle as a BLOCKED row naming it; that row is not a
+    dispatch attempt, so it must not clear the block (else the refused story flaps every other tick)."""
+    from pyforge.marshal.cli.dispatch import FleetCycleReport, _campaign_blocked_from_journal, _journal_fleet_cycle
+
+    fs = FakeFs()
+    run_dir = tmp_path / "campaign"
+    run_dir.mkdir()
+    story = "1-1-a-story-key"
+    detail = "MRS-DISP-005: no tracked spec"
+
+    def report(status: StationCycleStatus) -> FleetCycleReport:
+        return FleetCycleReport(
+            results=(
+                dispatch_fleet.StationCycleResult(
+                    slug="pyforge-marshal", status=status, remaining=1, story=story, detail=detail
+                ),
+            ),
+            findings=(),
+            data={"mode": "drain"},
+        )
+
+    _journal_fleet_cycle(fs, run_dir, "camp", report(StationCycleStatus.REFUSED), [])
+    time.sleep(0.02)
+    _journal_fleet_cycle(fs, run_dir, "camp", report(later_status), [])
+    recovered, _predicates = _campaign_blocked_from_journal(fs, run_dir, "camp")
+    assert recovered.get("pyforge-marshal", {}) == {story: detail}
+
+
 def test_a_cycle_outcome_records_finding_code_and_message(tmp_path: Path) -> None:
     from pyforge.marshal.cli.dispatch import FleetCycleReport, _journal_fleet_cycle
     from pyforge.marshal.core.model import Finding

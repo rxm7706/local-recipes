@@ -207,6 +207,9 @@ class TestFetchServesAll:
         assert source["source_commit"] == "feedface"
         assert "gh release download" in err and "(network)" in err
         assert "rxm7706/local-recipes" in err
+        gh = fake.calls[0]
+        assert gh[:4] == ("gh", "release", "download", substrate.DEFAULT_TAG)
+        assert gh[4:6] == ("--repo", "rxm7706/local-recipes")
 
     def test_a_pack_whose_commit_is_not_head_is_reported_and_left_in_place(self, clone, release, capsys):
         present = {".codegraph/codegraph.db": b"the clone's own index"}

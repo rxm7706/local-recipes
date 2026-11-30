@@ -1766,11 +1766,21 @@ def test_update_leaves_what_sits_beneath_a_directory_entry_to_its_own_class(clea
     assert {"dreams-dir", "project-subtree", "project-config"} <= {record.id for record in state_after.managed}
 
 
-def test_force_skips_an_opted_out_hybrid_whose_markers_will_not_parse(clean_repo):
+@pytest.mark.parametrize(
+    "body",
+    [
+        # MarkerError: a begin marker whose sha is not exactly 8 lowercase hex characters.
+        "<!-- marshal-seed:begin region=tiers model-version=1.0.0 sha=abc -->\nx\n<!-- marshal-seed:end region=tiers -->\n",
+        # RegionParseError: a well-formed begin marker that is never closed.
+        "<!-- marshal-seed:begin region=tiers model-version=1.0.0 sha=deadbeef -->\nx\n",
+    ],
+    ids=["malformed-marker", "unclosed-region"],
+)
+def test_force_skips_an_opted_out_hybrid_whose_markers_will_not_parse(clean_repo, body):
     from pyforge.marshal.seed.state.store import opt_out_key
 
     manifest = _manifest(_hybrid("whole", "WHOLE.md", "tiers"))
-    (clean_repo / "WHOLE.md").write_text("<!-- marshal-seed:begin region=tiers\nno closing marker\n", encoding="utf-8")
+    (clean_repo / "WHOLE.md").write_text(body, encoding="utf-8")
     write_state(
         _seed_state(
             opted_out=(opt_out_key("whole", "tiers"),),

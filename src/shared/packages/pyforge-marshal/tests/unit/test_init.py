@@ -2534,6 +2534,42 @@ def test_preflight_maps_a_missing_kit_item_to_warn_not_info(repo_root, tmp_path,
     assert f"{INDEX_TIMEOUT_S:.0f}s" in payload["data"]["token_economy_kit_note"]
 
 
+def test_preflight_reports_an_output_layer_on_a_non_claude_adapter(repo_root, tmp_path, capsys, monkeypatch):
+    """DW-FU-28-3-14 through its production caller: the home's resolved adapter reaches `kit_checks`, so an
+    `output` layer on a home whose adapter is not claude (the skill lands under `.claude/`, where that adapter
+    never looks) is reported as an info finding instead of being called conformant."""
+    from pyforge.marshal.seed.detect.kit import InstrumentProbe
+
+    slug = "acme"
+    home = tmp_path / "loop-homes" / slug
+    home.mkdir(parents=True)
+    _declare_context(home, output=True)
+    payload = tmp_path / "caveman-SKILL.md"
+    payload.write_text("# caveman\n", encoding="utf-8")
+    fs = FakeFs(project_dirs={home})
+    vcs = FakeVcs(repo_root=repo_root)
+    harness = _converged_harness()
+    harness.binaries_present.add("cursor")
+    harness.adapter_binaries["cursor"] = "cursor"
+    _seed_acknowledged(fs, tmp_path, ["cursor"])
+    monkeypatch.setattr(init_module, "render_policy_toml", lambda effective: "[adapter]\nname = 'cursor'\n")
+
+    exit_code = run_preflight(
+        _preflight_namespace(slug, fmt="json"),
+        vcs=vcs,
+        fs=fs,
+        harness=harness,
+        kit_probe=lambda _item: InstrumentProbe(available=True, payload=payload),
+    )
+
+    assert exit_code == EXIT_OK
+    result = json.loads(capsys.readouterr().out)
+    kit_findings = [f for f in result["findings"] if f["code"] == "MRS-PREFLIGHT-015"]
+    assert len(kit_findings) == 1
+    assert kit_findings[0]["severity"] == "info"
+    assert "home adapter is 'cursor', not claude" in kit_findings[0]["message"]
+
+
 def test_preflight_skips_the_kit_when_seeding_halted(repo_root, tmp_path, capsys):
     """The seed-file loop is halt-after-one-failure; a home whose seeding
     hard-failed is not a home to then spend up to INDEX_TIMEOUT_S

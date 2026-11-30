@@ -1903,6 +1903,7 @@ def run_preflight(
                 seed_cli.packaged_seed_model_version(),
                 fs=fs,
                 apply=True,
+                adapter=adapter_name,
                 **({"probe": kit_probe} if kit_probe is not None else {}),
                 **({"index_builder": kit_index_builder} if kit_index_builder is not None else {}),
             )

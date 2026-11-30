@@ -362,6 +362,7 @@ def run_kit(
     probe: Callable[[KitItem], InstrumentProbe] = probe_instrument,
     index_builder: IndexBuilder = build_codegraph_index,
     process: PosixProcess | None = None,
+    adapter: str | None = None,
 ) -> KitResult:
     """Provision (or, by default, plan) the token-economy kit in
     ``repo_root``.
@@ -388,13 +389,26 @@ def run_kit(
     writes through, and the same ``process`` seam -- otherwise the
     verification would read a filesystem the writes never reached (any
     non-local port) and report its own successful applies as missing, and
-    every check would shell out to a real ``git`` no test could pin."""
-    before = {
-        check.item_id: check for check in kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs)
-    }
+    every check would shell out to a real ``git`` no test could pin.
+
+    ``adapter`` is the home's configured adapter name when the caller knows it (``cli/init.py::run_preflight``
+    resolves it); it is handed to both ``kit_checks`` passes so an ``output`` layer on a non-``claude`` home
+    reports the ``output-adapter`` INFO check there. ``None`` (the default) asks no adapter question."""
+    # The home lock is taken BEFORE the `before` checks, so a second applier that waited out the first reads the
+    # state the first one left, not a stale pre-lock snapshot. A lock that cannot be taken (a timeout, an
+    # unopenable lock file: `FsError`, which is a `PyforgeError`) is never a raise out of this verb: every item
+    # that owed an action is reported FAILED with the lock's own text, the same shape a refused write takes.
     lock = None
+    lock_failure: str | None = None
     if apply:
-        lock = fs.acquire_advisory_lock(repo_root / ".marshal-kit", timeout_s=_KIT_LOCK_TIMEOUT_S)
+        try:
+            lock = fs.acquire_advisory_lock(repo_root / ".marshal-kit", timeout_s=_KIT_LOCK_TIMEOUT_S)
+        except PyforgeError as exc:
+            lock_failure = f"{type(exc).__name__}: {exc}"
+    before = {
+        check.item_id: check
+        for check in kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs, adapter=adapter)
+    }
     try:
         outcomes: list[KitOutcome] = []
 
@@ -442,7 +456,9 @@ def run_kit(
             instrument = probe(item)
 
             try:
-                if item.id is KitItemId.CCR_STORE:
+                if lock_failure is not None:
+                    action, detail = KitAction.FAILED, lock_failure
+                elif item.id is KitItemId.CCR_STORE:
                     action, detail = _apply_ccr_store(item, repo_root, fs=fs)
                 elif item.id is KitItemId.CAVEMAN_SKILL:
                     action, detail = _apply_caveman_skill(item, repo_root, instrument, model_version, fs=fs)
@@ -478,7 +494,7 @@ def run_kit(
             )
 
         after = (
-            kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs)
+            kit_checks(repo_root, context_layers, probe=probe, process=process, fs=fs, adapter=adapter)
             if apply
             else tuple(before.values())
         )

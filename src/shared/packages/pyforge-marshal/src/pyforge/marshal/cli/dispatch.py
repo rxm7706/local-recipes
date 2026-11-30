@@ -6171,6 +6171,12 @@ def execute_fleet_cycle(
     return FleetCycleReport(results=tuple(results), findings=tuple(findings), data=data)
 
 
+#: The cycle statuses that are a real attempt at a story, so a later one clears that story's campaign block.
+_BLOCK_CLEARING_STATUSES = frozenset(
+    {dispatch_fleet.StationCycleStatus.DISPATCHED.value, dispatch_fleet.StationCycleStatus.DRAINED.value}
+)
+
+
 def _campaign_blocked_from_journal(
     fs: FsPort, run_dir: Path, run_id: str
 ) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, dispatch_re_preflight.RefusePredicate]]]:
@@ -6213,9 +6219,14 @@ def _campaign_blocked_from_journal(
                 story = outcome.get("story")
                 if not isinstance(story, str):
                     continue
-                if outcome.get("status") != dispatch_fleet.StationCycleStatus.REFUSED.value:
-                    blocked.get(slug, {}).pop(story, None)
-                    predicates.get(slug, {}).pop(story, None)
+                status = outcome.get("status")
+                if status != dispatch_fleet.StationCycleStatus.REFUSED.value:
+                    # A block clears only on a real later attempt at the story. A BLOCKED, HELD, IN_FLIGHT,
+                    # ALL_SKIPPED or LEFT_REMAINING row names the story but never tried it; popping on those would
+                    # make the refused story retry on every other tick, the loop this fold exists to stop.
+                    if status in _BLOCK_CLEARING_STATUSES:
+                        blocked.get(slug, {}).pop(story, None)
+                        predicates.get(slug, {}).pop(story, None)
                     continue
                 detail = outcome.get("detail")
                 blocked.setdefault(slug, {})[story] = (

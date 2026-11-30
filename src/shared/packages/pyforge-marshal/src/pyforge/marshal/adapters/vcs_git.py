@@ -1207,12 +1207,18 @@ class GitVcs:
         named_relative = {_repo_relative(repo_root, path) for path in paths}
         staged_deletions, rename_sources = _commit_status_facts(status_result.stdout, named_relative)
         tracked_in_index = _index_tracked_paths(repo_root, named_relative)
+        added: list[str] = []
         for path in paths:
             if _repo_relative(repo_root, path) in staged_deletions:
                 continue
             add_result = _git_add_named_path(repo_root, path, tracked_in_index=tracked_in_index)
             if add_result.returncode != 0:
+                # A later add failing must not leave the earlier named paths staged (the commit-failure branch
+                # below unstages for the same reason).
+                if added:
+                    _run(["git", "-C", str(repo_root), "reset", "-q", "--", *added])
                 raise VcsCommandError(f"git add -- {path} failed: {add_result.stderr.strip()}")
+            added.append(str(path))
         commit_args = [
             "git",
             "-C",

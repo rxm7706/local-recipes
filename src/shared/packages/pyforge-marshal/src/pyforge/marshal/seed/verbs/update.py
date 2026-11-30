@@ -615,7 +615,7 @@ def _wholesale_regenerate_actions(
                 continue
             try:
                 parsed = parse_regions(on_disk, entry.format) if on_disk else ()
-            except RegionParseError:
+            except RegionParseError, MarkerError, NotImplementedError:
                 if any(is_opted_out(state, entry.id, region.name) for region in entry.regions):
                     continue
                 skipped.append(

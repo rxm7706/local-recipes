@@ -611,16 +611,27 @@ def test_dry_run_writes_nothing_and_reports_what_it_would_do(home, skill_payload
 
 
 def test_a_second_apply_cannot_take_the_home_lock(home, monkeypatch):
+    """`run_kit` raises nothing of its own: a lock that times out is a FAILED outcome and a finding on a
+    `KitResult`, the shape a refused write takes, and nothing is provisioned behind the held lock."""
     from pyforge.marshal.seed.verbs import kit as kit_module
 
     monkeypatch.setattr(kit_module, "_KIT_LOCK_TIMEOUT_S", 0.05)
     fs = LocalFs()
     held = fs.acquire_advisory_lock(home / ".marshal-kit", timeout_s=1)
     try:
-        with pytest.raises(FsError):
-            run_kit(home, _layers(), _VERSION, fs=fs, apply=True)
+        result = run_kit(home, _layers(wire=True), _VERSION, fs=fs, apply=True, probe=_available)
     finally:
         fs.release_advisory_lock(held)
+
+    assert result.applied is True
+    store = next(outcome for outcome in result.outcomes if outcome.item_id == "ccr-store")
+    assert store.action is KitAction.FAILED
+    assert store.detail.startswith("FsError: ")
+    assert "timed out acquiring lock" in store.detail
+    assert not (home / ".marshal" / "wire").exists()
+    finding = next(f for f in result.findings if f.type is FindingType.KIT_ITEM_MISSING)
+    assert "the provisioning step failed" in finding.message
+    assert "timed out acquiring lock" in finding.message
 
 
 def test_apply_provisions_every_declared_item(home, skill_payload):
