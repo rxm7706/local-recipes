@@ -100,7 +100,8 @@
             "docs-currency",
             "frontmatter-duplicate-keys",
             "writer-lock",
-            "deck-currency"
+            "deck-currency",
+            "hunk-survival"
           ]
         },
         "check": { "type": "string" },

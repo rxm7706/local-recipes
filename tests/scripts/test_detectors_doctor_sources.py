@@ -241,6 +241,20 @@ def test_doctor_source_tasks_include_writer_lock_as_a_repo_scope_row():
     assert scope_for(Source.WRITER_LOCK) == "repo"
 
 
+def test_doctor_source_tasks_include_hunk_survival_as_a_repo_scope_row_with_its_pixi_task():
+    """doctor Story 77.2 (spec-pyforge-doctor:CAP-102): `hunk-survival` is a repo-scope row with its own
+    `hunk-survival-check` pixi task, so `detectors.py --scope repo` (detectors-ci) runs it on every branch, and steward
+    Story 155.1's blocking step re-runs the same task."""
+    _doctor_dispatch()
+    from pyforge.doctor.models import Source
+    from pyforge.doctor.sources import scope_for
+
+    assert ("hunk-survival", "hunk-survival-check") in detectors._DOCTOR_SOURCE_TASKS
+    assert scope_for(Source.HUNK_SURVIVAL) == "repo"
+    pixi = (Path(__file__).resolve().parents[2] / "pixi.toml").read_text(encoding="utf-8")
+    assert 'cmd = "python -m pyforge.doctor.sources hunk-survival"' in pixi
+
+
 def test_doctor_source_tasks_include_dreams_hygiene_beside_dream_chain():
     """Story 41.1 / DW-FU-21-6-2: dreams-hygiene runs warn-only in detectors-ci
     beside the other Doctor sources (CAP-43), not only via dream-chain --dreams."""

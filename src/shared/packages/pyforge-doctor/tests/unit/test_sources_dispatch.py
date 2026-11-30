@@ -43,6 +43,7 @@ from pyforge.doctor.sources import (
     frontmatter_duplicate_keys,
     frozen_path,
     general_docs_consistency,
+    hunk_survival,
     hygiene,
     ledger,
     live_proof_surfaces,
@@ -114,6 +115,8 @@ _EXPECTED_DISPATCH = {
     "frontmatter-duplicate-keys": frontmatter_duplicate_keys.gather,
     # Story 56.5 (spec-pyforge-doctor CAP-100) -- a chain path changed off the writer.
     "writer-lock": writer_lock.gather,
+    # Story 77.2 (spec-pyforge-doctor CAP-102) -- a resolved row's fix survives the branch.
+    "hunk-survival": hunk_survival.gather,
 }
 
 

@@ -139,8 +139,8 @@ the current working directory (it takes no target), which the `*-check` pixi tas
 | `python -m pyforge.doctor.sources` | `--dreams` | flag | `dream-chain` only: the Dream-tier hygiene mode (the `dreams-hygiene` gather) |
 | `python -m pyforge.doctor.sources` | `--layers` | flag | `chain-completeness` only, with `--project`: the per-project chain audit (`chain-layers-audit`) |
 | `python -m pyforge.doctor.sources` | `--project` | option `SLUG` | required with `--layers`, refused without it |
-| `python -m pyforge.doctor.sources` | `--base` | option `REV` | `ledger-regression` and `ledger-direction` only; default `refs/remotes/origin/main` |
-| `python -m pyforge.doctor.sources` | `--head` | option `REV` | `ledger-regression` only; default `HEAD` |
+| `python -m pyforge.doctor.sources` | `--base` | option `REV` | `ledger-regression`, `ledger-direction` and `hunk-survival` only; default `refs/remotes/origin/main` |
+| `python -m pyforge.doctor.sources` | `--head` | option `REV` | `ledger-regression` and `hunk-survival` only; default `HEAD` |
 | `python -m pyforge.doctor.sources` | `--inv` | option `INV...` | `dream-chain` and `chain-completeness` only: keep findings whose evidence `inv` is named |
 
 ## MCP tools
@@ -267,6 +267,7 @@ qualified outcome it mechanizes. Capability ids without a prefix are spec-pyforg
 | `frontmatter-duplicate-keys` | repo | fleet | yes | CAP-81 and CAP-86 | `sources/frontmatter_duplicate_keys.py` | `frontmatter-duplicate-keys-check` |
 | `writer-lock` | repo | fleet | yes | CAP-100 | `sources/writer_lock.py` | dispatcher |
 | `deck-currency` | repo | herald | yes | CAP-101 | `sources/deck_currency.py` | dispatcher |
+| `hunk-survival` | repo | fleet | yes | CAP-102 | `sources/hunk_survival.py` | `hunk-survival-check` |
 
 A source that measured nothing reads `unmeasured` on the aggregate: every finding a gather failure (a WARN with
 evidence `unevaluable: true`, a `degrade_on_exception` WARN, the atlas sentinel `doctor.sources.atlas`). A source whose
@@ -328,6 +329,7 @@ warden's DoctorCheck names, which warden's contract lists.
 | `frontmatter-duplicate-keys` | `sources/frontmatter_duplicate_keys.py` | `frontmatter-duplicate-key`, `frontmatter-unreadable`, `frontmatter-duplicate-keys-unevaluable` |
 | `writer-lock` | `sources/writer_lock.py` | `writer-lock`, `writer-lock-unevaluable` |
 | `deck-currency` | `sources/deck_currency.py` | `deck-currency`, `deck-currency-drift`, `deck-currency-unavailable` |
+| `hunk-survival` | `sources/hunk_survival.py` | `hunk-survival`, `hunk-survival-scope`, `hunk-survival-unevaluable` |
 
 ## Computed check sites
 
@@ -464,6 +466,7 @@ paths; `<p>` is `_bmad-output/projects/<p>/planning-artifacts`).
 | `frontmatter-duplicate-keys` | every tracked story spec `_bmad-output/projects/*/planning-artifacts/specs/spec-*.md` (`git ls-files`) |
 | `writer-lock` | `src/platform/config/flags.json` and `flag-overlays.json` at the merge base (`git show`); `docs/governance/guild-roster.json` (`roots.this`, the `chain-write-off-the-writer` session denial); the changed paths |
 | `deck-currency` | `scripts/deck_currency.py` from Doctor's checkout (never the judged tree's copy), run with `--json --root <target>`: the judged tree is the `--root` value, read by the script, never by Doctor; the report's `verdict` and `findings` (each finding's `deck`, `surface` and `line`) |
+| `hunk-survival` | each project's tracked `deferred-work-ledger.md` at every commit of `merge-base(--base, --head)..--head` that touched it (`git show`), and at `--head`; each judged commit's diff against its parent (`git diff-tree -p`); `--head`'s tree and blobs (`git ls-tree`, `git show`) |
 
 ## Identity constants
 

@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-29T07:25:20-06:00'
-      tree: 590b8750de5f7a88b98d06f13f699078315a180a
+      derived_at: '2026-11-30T00:24:25-06:00'
+      tree: 0f5b30e041e7b37fb285ee34da2a87de7246c558-dirty
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -255,8 +255,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-11-26T11:17:19-06:00'
-      tree: 4c72fc94de16c164a787a908b2f868075042f12a
+      derived_at: '2026-11-30T00:24:25-06:00'
+      tree: 0f5b30e041e7b37fb285ee34da2a87de7246c558-dirty
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
