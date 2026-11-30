@@ -289,7 +289,7 @@ The thirteen MCP tools are functions nested in `build_server`, each registered w
   genuine provenance. [AST:src/pyforge/atlas/provenance.py:L253]
 - `load_with_provenance(catalog: Any, name: str) -> tuple[Any, ProvenanceInfo]` — Load
   `name` from `catalog` AND resolve its provenance in ONE function.
-  [AST:src/pyforge/atlas/provenance.py:L326]
+  [AST:src/pyforge/atlas/provenance.py:L325]
 
 ## Full Type Definitions
 

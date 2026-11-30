@@ -1767,7 +1767,7 @@ open. Relayed from the story worktree's ephemeral Tier-3 file at landing, 2026-0
   severity: low
   promoted: 2026-08-28 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: resolved
-  resolution: 2026-11-29 — already fixed: The default Site and published HomePage are now seeded: lane1_seed.py:57-110 seed_lane1_homepage creates the root, the published HomePage and the default Site (root_page=home), connected as a post_migrate receiver in platformapp/front_door/apps.py:31-44 (dispatch_uid front_door.seed_lane1_homepage) (checked at 29ed526669; deferral burn-down, Story 154.1)
+  resolution: 2026-11-29 — already fixed: The default Site and published HomePage are now seeded: lane1_seed.py:56-108 seed_lane1_homepage creates the root, the published HomePage and the default Site (root_page=home), connected as a post_migrate receiver in platformapp/front_door/apps.py:31-44 (dispatch_uid front_door.seed_lane1_homepage) (checked at 29ed526669; deferral burn-down, Story 154.1)
   verified: 2026-10-01 — STANDS — src/platform/platformapp/front_door/migrations/0001_homepage.py contains only a `CreateModel` operation for HomePage, no RunPython seeding a Site.root_page. (2026-09-30 deferral burn-down triage)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic

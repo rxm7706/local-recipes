@@ -185,6 +185,17 @@ def test_write_drops_a_broken_pipe_instead_of_raising(failing, fmt):
     render.write(fmt, _ClosedPipe(), "doctor", "ok", {"message": "hi"}, [])
 
 
+def test_write_does_not_swallow_a_full_disk():
+    """Only a closed pipe is dropped: ENOSPC on the stdout contract still raises."""
+
+    class _FullDisk(io.StringIO):
+        def write(self, text):
+            raise OSError(28, "No space left on device")
+
+    with pytest.raises(OSError, match="No space left"):
+        render.write("json", _FullDisk(), "doctor", "ok", {"message": "hi"}, [])
+
+
 def test_write_does_not_swallow_a_non_oserror_stream_failure():
     class _Broken(io.StringIO):
         def write(self, text):

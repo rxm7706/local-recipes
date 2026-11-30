@@ -129,7 +129,7 @@ def write(
     try:
         stream.write(text + "\n")
         stream.flush()
-    except OSError:
+    except BrokenPipeError:
         # A consumer that closed the pipe early (`mason ... | head -1`) is not an
         # internal error: drop the write, as cli.py's `_safe_stderr` does (DW-1-4-1).
         return
