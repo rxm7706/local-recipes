@@ -1011,9 +1011,12 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   the blocking Detectors step when it cannot read its range, because that finding is a WARN. And no gate holds a
   burn-down story to its independent audit before it reads `done`. Operator rulings of 2026-11-30 (the gap analysis,
   section 1): D30 ("One PR for all": Phase 3, the eight pilot gate rows and the parity rollout, is one planning
-  commit, one review, one branch and one PR) and D31 ("Mint all, others blocked": a Story that needs a harness missing
-  on this machine is minted `blocked`). D32 keeps the SKF index in `AGENTS.md`, so the doctor skill's re-export moves
-  its SKF line there before scribe Story 43.1's cut. The planner's calls for doctor, recorded with those rulings:
+  commit, one review and one branch), as amended by D37 after the review ("Land without them": the Phase 3 PR lands
+  its ready Stories, Epic 78 among them, and the blocked 158.3, 158.4, 158.5 and 136.3 each land later in their own
+  PR, so the gate fixes do not wait on a harness with no date); and D31 ("Mint all, others blocked": a Story that
+  needs a harness missing on this machine is minted `blocked`). D32 keeps the SKF index in `AGENTS.md`, so the doctor
+  skill's re-export moves its SKF line there before scribe's 43.x edits (Story 43.1 cuts the file). The planner's
+  calls for doctor, listed in section 1 after ruling D35:
   `burn-down-audit` blocks in CI in ruling D1's shape; `--fail-unevaluable` amends AD-15 by one clause;
   `ledger-regression`'s same lost-base hole is a deferred row for a later Story, not widened here; an amended shipped
   CAP keeps `shipped` and adds "amended 2026-11-30". **For doctor:** this entry binds `spec-pyforge-doctor` CAP-29
@@ -1026,14 +1029,22 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   source fails a burn-down story spec that reads `done` with no complete row in its `## Audit` table, in a blocking
   step of ruling D1's shape). It decomposes as Epic 78: Story 78.1 (citations exist; CAP-29 and CAP-102), Story 78.2
   (the counted undone rule and `--fail-unevaluable`; CAP-102) and Story 78.3 (the burn-down audit; CAP-103), built in
-  that order in the one Phase 3 PR on branch `harness-parity-phase3` (D30). None is blocked: doctor needs no harness
-  that is missing on this machine (D31). **Constraints:** every source stays read-only and keeps Doctor's verdict
-  model; a step that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range
-  that writes it; a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the landing date) is counted, never
-  failed. The 2026-11-29 membership rule stays the floor, so no Story 77.2 verdict is lost. `--fail-unevaluable`
-  belongs to the blocking CI step alone. No check of whether the audit ran in a fresh session (no file records it).
-  No flag (`flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
-  `spec-pyforge-doctor`.
+  that order in the Phase 3 PR on branch `harness-parity-phase3` (D30 as amended by D37). None is blocked: doctor needs
+  no harness that is missing on this machine (D31). The Fable review of the chain (`5018d3cb6f`) adds, for doctor:
+  D35 ("Block": the full preflight's `prove-rows --per-hunk` lane reds a fixed row with a hunk no test pins) and D41
+  (per-hunk judges a `.py` hunk with an AST change only, and lists every other hunk as not judged, a recorded
+  deviation from D35) hold doctor's four rows too, so each closure names a test node per judged hunk of its fix and
+  each story proves its row with `--per-hunk`; the pilot's probes run in
+  `tests/scripts/test_detectors_blocking_steps.py`, whose CI job has the full history; and two holes are recorded as deferred rows rather than widened, since closing
+  either would amend a CAP: `burn-down-audit`'s step fails open on an empty or unreadable file list
+  (`DW-doctor-78-3`), and an unbacked `fixed:` line may name any commit that changed code (`DW-doctor-78-1`). D38, D39
+  and D40 do not touch doctor. **Constraints:** every source stays read-only and keeps Doctor's verdict model; a step
+  that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range that writes it;
+  a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the committer date of Story 78.1's source commit, so
+  this PR's own closures are judged) is counted, never failed. The 2026-11-29 membership rule stays the floor, so no
+  Story 77.2 verdict is lost. `--fail-unevaluable` belongs to the blocking CI step alone. No check of whether the audit
+  ran in a fresh session (no file records it). No flag (`flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
 
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 

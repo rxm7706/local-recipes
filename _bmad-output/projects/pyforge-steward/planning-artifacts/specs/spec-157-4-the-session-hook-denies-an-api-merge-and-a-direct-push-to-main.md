@@ -46,10 +46,14 @@ Nothing on the server stops either for an admin token.
    - a push of `--all` or `--branches`;
    - a push with no refspec, or `HEAD`, while `main` is checked out, or whose configured target is `main` (`push.default` `upstream` or `tracking`, and `branch.<b>.merge` `refs/heads/main`);
    - a `gh api` write to `repos/<this repository>/git/refs/heads/main`, to `repos/<this repository>/merges`, or to `repos/<this repository>/contents/<path>` whose fields name no other `branch` (an `--input` body names none).
-   It allows a push of any other branch (`git push origin <branch>`, `git push origin HEAD:refs/heads/<branch>`, `git push origin main-fix`), a tag push, a push to a local path, and the `PYFORGE_PREFLIGHT_SKIP=1` pushes `test_134_2_documented_pushes_stay_allowed` pins. The 134.2 test lists `git push origin +:` among forms that stay allowed. A forced matching push overwrites `origin/main` with the local `main`, so that form moves to this denial's deny cases, and the Spec Change Log records why. Proposed reason: "main moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green: push your branch (`git push origin <branch>`) and open the PR. Marshal finalize's promote push is the one direct writer of main, and it runs inside marshal, never from a session's shell."
+   It allows a push that writes nothing: `--dry-run` or `-n`, and `-h` or `--help` (review finding B5). It allows a push of any other branch (`git push origin <branch>`, `git push origin HEAD:refs/heads/<branch>`, `git push origin main-fix`), a tag push, a push to a local path, and the `PYFORGE_PREFLIGHT_SKIP=1` pushes `test_134_2_documented_pushes_stay_allowed` pins (`tests/scripts/test_pre_shell_hook.py:2105`). Two ruled allow-tests list forms this denial changes, and the Spec Change Log records each move and why:
+   - `test_134_2_allowed_forms_stay_allowed_and_the_hook_exits_cleanly` (`:2196`) lists `git push origin +:`. A forced matching push overwrites `origin/main` with the local `main`, so that form moves to this denial's deny cases.
+   - `test_dw_134_2_1_a_redirection_is_not_the_push_remote` (`:2337`, DW-steward-134-2-1) lists `git push -h 2>&1`, `git push --help 2>/dev/null`, `git push --dry-run origin main > push.log 2>&1` and `git push 2>&1 origin main`. The first three stay allowed (they write nothing). `git push 2>&1 origin main` pushes `main`, so it moves to the deny cases; the test keeps its point, that a redirection is not read as the remote, through the three that stay.
+
+   Proposed reason: "main moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green: push your branch (`git push origin <branch>`) and open the PR. Marshal finalize's promote push is the one direct writer of main, and it runs inside marshal, never from a session's shell."
 3. **Marshal finalize keeps its path.** `dispatch_land` starts finalize as `sys.executable -m pyforge.marshal.dispatch_land_finalize` through its process port (`dispatch_land.py:2107-2122`). Finalize pushes to `main` with `commit_paths_onto_remote_tip` (`dispatch_land_finalize/__main__.py:421`, `:750`, `:871`; `vcs_git.py:1799`, the push argv at `:1944-1974`), a subprocess of marshal's own Python process. No session shell carries that `git push`, so no matcher sees it, and the ruleset's admin bypass still lets it land. A test pins the session side: `pixi run -e pyforge-guild python -m pyforge.marshal.dispatch_land_finalize <slug> <key> <worktree>` is allowed. `scripts/bmad-loop-worktree:22-34` already says a loop publishes "NOT by pushing to `main`".
-4. **The counts.** `session_denials` goes from 23 ids (after Story 157.3) to 24: twenty-one rules and the three steward denials. `AGENTS.md:227` reads "Twenty-one". Its list's "`gh pr merge --squash` or `--admin`" reads "`gh pr merge --squash`, `--admin` or a REST merge", and the list gains "a `git push` or API write that moves `main` without a pull request". `AGENTS.md:255` and the roster's `$comment_session_denials` read twenty-one.
-5. **Said, not built.** A GraphQL `mergePullRequest` stays instruction-only (`gh api graphql` already is, AGENTS.md § Session guardrails). A git config such as `remote.origin.push` bypasses any command matcher, so the server ruleset stays the guarantee, and for an admin token it has none: the bypass is `always`, by ruling D20. The burn-down how-to says both.
+4. **The counts and the outward reasons.** `session_denials` goes from 23 ids (after Story 157.3) to 24: twenty-one rules and the three steward denials. `AGENTS.md:227` reads "Twenty-one". Its list's "`gh pr merge --squash` or `--admin`" reads "`gh pr merge --squash`, `--admin` or a REST merge", and the list gains "a `git push` or API write that moves `main` without a pull request". `AGENTS.md:255` reads twenty-one; the roster's `$comment_session_denials` and the hook's docstring name no count (Story 157.3). `outward-git-push`'s reason adds "or moves main (git-push-to-main)" to its exception, and `outward-github-write`'s adds "a REST merge (gh-pr-merge-admin) or a write that moves main (git-push-to-main)" to its own, so neither says a write to this repository is always allowed.
+5. **Said, not built (finding C4).** `git push --mirror` is already a denial (`protected-ref-deletion`, which also covers `main`). These stay instruction-only, and the burn-down how-to names each: GraphQL's `mergePullRequest`, `updateRef` and `createCommitOnBranch` (`gh api graphql` already is, AGENTS.md § Session guardrails), a `curl` or script that calls the merge or refs API, and a git config such as `remote.<name>.push`, which bypasses any command matcher. The server ruleset stays the guarantee, and for an admin token it has none: the bypass is `always`, by ruling D20.
 
 DW-steward-cursor-pilot-2026-11-30-4 is resolved `fixed:` naming a test node for each judged hunk of its fix commit.
 
@@ -57,13 +61,15 @@ Ledger key: `157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-mai
 
 ### Living CAP citations
 
-- spec-pyforge-steward CAP-165, amended 2026-11-30 (the REST merge in `gh-pr-merge-admin`, the new `git-push-to-main`, marshal finalize's path named; its success names no count, only "every id in `session_denials`"); works with spec-pyforge-marshal:CAP-287 (CAP-165 co-governs it; finalize's code does not move); spec-pyforge-scribe:CAP-27 realized (the `AGENTS.md` count); no AD moves.
+- spec-pyforge-steward CAP-165, amended 2026-11-30 (the REST merge in `gh-pr-merge-admin`, the new `git-push-to-main`, marshal finalize's path named; its success names no count, only "every id in `session_denials`"), and amended again that day on the planning review (ruling D42: a push that writes nothing stays allowed; the routes that stay instruction-only); works with spec-pyforge-marshal:CAP-287 (CAP-165 co-governs it; finalize's code does not move); spec-pyforge-scribe:CAP-27 realized (the `AGENTS.md` count); no AD moves.
 
 ## Boundaries & Constraints
 
 **Always:**
-- Land the roster change and its matchers in one commit; the hook still asserts its matchers equal the list.
+- Land the roster change, its matchers, the two amended reasons and the `AGENTS.md` count in one commit, the one AC3 and AC4 read; the hook still asserts its matchers equal the list.
 - Feed the hook its JSON payload on stdin in the tests, in Claude's and in Cursor's shape; never run a refused command.
+- Assert the rule, not only the exit: each deny test checks that the reason equals the roster entry's `reason` for the named id, in Claude's `hookSpecificOutput.permissionDecisionReason` and in Cursor's `agent_message` (finding C2).
+- Name the row's proof node as a new test function, never a new case of an existing parametrized list (finding C7).
 - Write files that name `gh api` or `git push` forms with the editor tools, never a shell heredoc: the hook reads heredoc text.
 - Keep every backticked span of the two reasons classifiable under `tests/scripts/test_session_denial_forms.py:81-107`.
 - Run both of steward's suites before each commit; read every verdict from its exit code, never through a pipe.
@@ -79,32 +85,36 @@ Ledger key: `157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-mai
 ## Acceptance Criteria
 
 **Given** the ruleset's admin bypass is `always` (`required-checks.json:4-8`), and the hook denies only the `gh pr merge --admin` spelling while `gh api -X PUT .../pulls/<n>/merge` and `git push origin HEAD:main` pass it
-**When** `gh-pr-merge-admin` also matches the REST merge on this repository, and `session_denials` gains `git-push-to-main` for a push or API write that moves `main` without a pull request
-**Then** the hook's tests deny, in Claude's and Cursor's payloads, `gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge`, `gh api --method PUT repos/{owner}/{repo}/pulls/1/merge`, `git push origin HEAD:main`, `git push origin +HEAD:refs/heads/main`, `git -C <repo> push origin main`, `git push --all origin`, `git push origin +:`, a bare `git push` with `main` checked out, and `gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main`; and allow `gh pr merge 1 --merge`, a GET of `pulls/1/merge`, `git push origin b`, `git push origin HEAD:refs/heads/b`, `git push origin main-fix`, the 134.2 documented pushes, and `pixi run -e pyforge-guild python -m pyforge.marshal.dispatch_land_finalize <slug> <key> <worktree>`
-**And** the hook's matchers equal the 24 ids of `session_denials` at this Story's commit; `AGENTS.md` and the roster's comment count twenty-one rules until scribe Story 43.1 drops the typed count; DW-steward-cursor-pilot-2026-11-30-4 is resolved and proved; steward's suites pass
+**When** `gh-pr-merge-admin` also matches the REST merge on this repository, and `session_denials` gains `git-push-to-main` for a push or API write that moves `main` without a pull request, while a push that writes nothing stays allowed
+**Then** the hook's tests deny, in Claude's and Cursor's payloads and each with its roster entry's reason, `gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge`, `gh api --method PUT repos/{owner}/{repo}/pulls/1/merge`, `git push origin HEAD:main`, `git push origin +HEAD:refs/heads/main`, `git -C <repo> push origin main`, `git push 2>&1 origin main`, `git push --all origin`, `git push origin +:`, a bare `git push` with `main` checked out, and `gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main`; and allow `gh pr merge 1 --merge`, a GET of `pulls/1/merge`, `git push --dry-run origin main > push.log 2>&1`, `git push -h 2>&1`, `git push --help 2>/dev/null`, `git push origin b`, `git push origin HEAD:refs/heads/b`, `git push origin main-fix`, the 134.2 documented pushes, and `pixi run -e pyforge-guild python -m pyforge.marshal.dispatch_land_finalize <slug> <key> <worktree>`
+**And** the hook's matchers equal the 24 ids of `session_denials` at this Story's commit; at that commit `AGENTS.md` counts twenty-one rules (until scribe Story 43.1 drops the typed count) and the roster's comment names none; the two outward reasons name their exceptions; DW-steward-cursor-pilot-2026-11-30-4 is resolved and proved; steward's suites pass
 
-- **AC1 — The denials are real and finalize's path is open.** Expected: exit 0, and no `SKIPPED` line. Red first: the new cases fail on the unchanged hook.
+- **AC1 — The denials are real, each with its reason, and finalize's path is open.** CI runs this file in `pyforge-ci` (the Detectors `scripts-suite` step, `detectors.yml:126`), so it runs there (review finding B13). Expected: exit 0 from both, and no `SKIPPED` line. Red first: the new functions fail on the unchanged hook, and the Spec Change Log names each.
 
   ```bash
-  pixi run --frozen -e pyforge-guild python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs -k "admin or push_to_main or dispatch_land_finalize or matchers_match_the_real_declared or 134_2"
+  pixi run --frozen -e pyforge-ci python -m pytest -q -rs "tests/scripts/test_pre_shell_hook.py::test_157_4_rest_merge_denied_with_the_admin_reason" "tests/scripts/test_pre_shell_hook.py::test_157_4_push_to_main_forms_denied_with_its_reason" "tests/scripts/test_pre_shell_hook.py::test_157_4_pushes_that_write_nothing_or_another_branch_stay_allowed" "tests/scripts/test_pre_shell_hook.py::test_157_4_dispatch_land_finalize_session_command_allowed" "tests/scripts/test_pre_shell_hook.py::test_134_2_documented_pushes_stay_allowed" "tests/scripts/test_pre_shell_hook.py::test_134_2_allowed_forms_stay_allowed_and_the_hook_exits_cleanly" "tests/scripts/test_pre_shell_hook.py::test_dw_134_2_1_a_redirection_is_not_the_push_remote" "tests/scripts/test_pre_shell_hook.py::test_gh_pr_merge_admin_denied" "tests/scripts/test_pre_shell_hook.py::test_matchers_match_the_real_declared_session_denials_exactly"
   ```
 
-- **AC2 — The reasons resolve, where CI runs the denial forms.** Expected: exit 0.
+  ```bash
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_pre_shell_hook.py -q -rs
+  ```
+
+- **AC2 — The reasons resolve, where CI runs the denial forms (`test_session_denial_forms.py` is in `scripts-lib-test.txt`).** Expected: exit 0.
 
   ```bash
   pixi run --frozen -e pyforge-guild scripts-lib-test
   ```
 
-- **AC3 — The roster holds 24 ids.** Expected: exit 0.
+- **AC3 — The roster holds 24 ids at this Story's commit.** It reads the roster at the commit that added `git-push-to-main` (review finding B1). Expected: exit 0.
 
   ```bash
-  python3 -c "import json,sys; d=json.load(open('docs/governance/guild-roster.json')); ids=[r['id'] for r in d['session_denials']]; sys.exit(0 if len(ids)==24 and 'git-push-to-main' in ids and 'REST merge' in next(r['reason'] for r in d['session_denials'] if r['id']=='gh-pr-merge-admin') else 1)"
+  python3 -c "import json,subprocess,sys; c=subprocess.run(['git','log','--reverse','--format=%H','-S','\"git-push-to-main\"','--','docs/governance/guild-roster.json'],capture_output=True,text=True,check=True).stdout.split()[0]; d=json.loads(subprocess.run(['git','show',c+':docs/governance/guild-roster.json'],capture_output=True,text=True,check=True).stdout); r={x['id']:x for x in d['session_denials']}; sys.exit(0 if len(r)==24 and 'git-push-to-main' in r and 'REST merge' in r['gh-pr-merge-admin']['reason'] and 'git-push-to-main' in r['outward-git-push']['reason'] and 'git-push-to-main' in r['outward-github-write']['reason'] else 1)"
   ```
 
-- **AC4 — The counts agree.** Expected: exit 0.
+- **AC4 — The counts agree at this Story's commit.** It reads `AGENTS.md` and the roster at the commit that added `git-push-to-main` (`git show <commit>:<path>`), since scribe Story 43.1 moves them later in the PR (finding B1). Expected: exit 0.
 
   ```bash
-  python3 -c "import json,sys; a=open('AGENTS.md').read(); c=' '.join(json.load(open('docs/governance/guild-roster.json'))['\$comment_session_denials']); sys.exit(0 if 'Twenty-one of this file' in a and 'these twenty-one rules' in a and 'the twenty-one rules' in c else 1)"
+  python3 -c "import json,re,subprocess,sys; g=lambda *a: subprocess.run(['git',*a],capture_output=True,text=True,check=True).stdout; c=g('log','--reverse','--format=%H','-S','\"git-push-to-main\"','--','docs/governance/guild-roster.json').split()[0]; a=g('show',c+':AGENTS.md'); m=' '.join(json.loads(g('show',c+':docs/governance/guild-roster.json'))['\$comment_session_denials']); sys.exit(0 if 'Twenty-one of this file' in a and 'these twenty-one rules' in a and not re.search(r'\b(eighteen|nineteen|twenty|twenty-one)\b',m.lower()) else 1)"
   ```
 
 - **AC5 — The instruction surface and its paths still hold.** Expected: exit 0 each.
@@ -134,14 +144,14 @@ Ledger key: `157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-mai
 
 ## Binding
 
-- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30); FR-38 (← CAP-165) gains a dated clause; spec-pyforge-scribe:CAP-27 realized; no AD moves.
+- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, and again on the planning review); FR-38 (← CAP-165) gains a dated clause; spec-pyforge-scribe:CAP-27 realized; no AD moves.
 - Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-30 entry for Phase 3 of harness parity (the Cursor pilot's four steward gate gaps).
 - Rows: closes DW-steward-cursor-pilot-2026-11-30-4.
-- Audit: warden `spec-38-1-the-cursor-pilot-s-four-warden-fixes.md` § Audit, finding S4.
-- Rulings: D20 (the ruleset and its bypass), D30, D31. The widened matcher and the new id are a governance act on `session_denials`; the operator's approval of the Phase 3 planning commit is that act.
+- Audit: warden `spec-38-1-the-cursor-pilot-s-four-warden-fixes.md` § Audit, finding S4; the Phase 3 planning review of `5018d3cb6f`, findings B1, B5, B13, C2, C4, C7 and its D list (the two outward reasons).
+- Rulings: D20 (the ruleset and its bypass), D30 (as amended by D37), D31, D42 (CAP-165's render). The widened matcher, the new id and the two amended reasons are a governance act on `session_denials`; the operator's approval of the Phase 3 planning commit is that act.
 - Epic: Epic 157.
 - Ledger key: `157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main`.
-- Landing: the Phase 3 branch, one PR (D30). `AGENTS.md` order inside the PR: Story 157.3, this story, then the Epic 158 stories, then scribe 43.2, then scribe 43.1 (the cut), which moves the enumerated session-guardrails list to an on-trigger doc and drops the typed count, pointing at the roster's `session_denials` (planner's call of 2026-11-30). The counts this story writes hold until then, so AC3 and AC4 pin this story's own commit; scribe 43.1 moves them later in the PR.
+- Landing: the Phase 3 branch, one PR (D30, as amended by D37). `AGENTS.md` order inside the PR (review finding B1): Story 157.3, this story, then steward 158.1, 158.2 and 158.6, then scribe 43.3, 43.2, 43.1 (the cut) and 43.4. Scribe 43.1 moves the enumerated session-guardrails list to an on-trigger doc and drops the typed count, pointing at the roster's `session_denials` (planner's call of 2026-11-30). The blocked Stories 158.3 to 158.5 land later, each in its own PR, onto the cut file (D37). The counts this story writes hold until the cut, so AC3 and AC4 read this story's own commit.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
 
 ## Verification
@@ -151,3 +161,4 @@ Ledger key: `157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-mai
 ## Spec Change Log
 
 - 2026-11-30: minted in the Phase 3 planning commit from the station Dream's entry of that date, the Cursor pilot audit (warden Story 38.1 § Audit) and the operator's rulings D30 and D31. Status `draft` until the Fable review passes it, then `ready-for-dev`; nothing is implemented.
+- 2026-11-30, later: the Fable planning review of `5018d3cb6f` and the operator's rulings D37 to D42. A push that writes nothing (`--dry-run`, `-n`, `-h`, `--help`) stays allowed, `git push 2>&1 origin main` moves to the deny cases of `test_dw_134_2_1_a_redirection_is_not_the_push_remote` (`:2337`), and `git push origin +:` to them from `test_134_2_allowed_forms_stay_allowed_and_the_hook_exits_cleanly` (`:2196`) (B5); `git push --mirror` is named as already denied, and GraphQL, `curl` and `remote.<name>.push` routes as instruction-only (C4); deny tests assert the roster reason, AC1 names its functions and runs in `pyforge-ci` (C2, B13); the proof node is a new function (C7); AC3 and AC4 read this Story's commit (B1); the two outward reasons name their exceptions. Still `draft`.

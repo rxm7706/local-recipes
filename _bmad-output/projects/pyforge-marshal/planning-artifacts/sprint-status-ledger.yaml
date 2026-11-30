@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: marshal
-# stories: 843
+# stories: 845
 development_status:
   1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them: done
   1-10-render-the-harness-policy-from-the-canonical-effectivepolicy: done
@@ -171,6 +171,8 @@ development_status:
   136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified: backlog
   136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified: blocked
   136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home: backlog
+  136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home: blocked
+  136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli: blocked
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
   14-3-one-lattice-one-envelope-one-exception-root: done

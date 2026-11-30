@@ -14,7 +14,6 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py'
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py'
-  - 'src/shared/packages/pyforge-doctor/tests/unit/test_live_hunk_survival_pilot_probes.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py'
   - '.claude/skills/pyforge-doctor/'
@@ -48,8 +47,8 @@ deferred:
       `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:513-532` returns one WARN for an
       unresolvable base (`:534-549` for head), and `.github/workflows/detectors.yml:297-298` runs the source bare in
       its blocking step (ruling 2026-09-14). This story makes `--fail-unevaluable` valid for `hunk-survival` only. The
-      planner's call recorded with ruling D30 of 2026-11-30 keeps the hole out of this story: it is recorded as a
-      deferred row in a later Story.
+      planner's call of 2026-11-30 (section 1 of the gap analysis, listed after ruling D35) keeps the hole out of this
+      story. This deferral is its record, for a later Story to close.
     location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
     severity: medium
 ---
@@ -117,11 +116,18 @@ module docstring (`hunk_survival.py:34-48`), including its count "this rule 18" 
 
 **Approach, part 2: fail closed in the blocking step.** `python -m pyforge.doctor.sources` gains
 `--fail-unevaluable`, valid for `hunk-survival` only (an argparse error otherwise, as `--base` is,
-`sources/__main__.py:316-323`). `hunk_survival.gather` gains a keyword `unevaluable_fails: bool = False`. With it, the
-cannot-evaluate finding, and the outer `degrade_on_exception` WARN when `models.is_gather_failure` reads it as one, is a
-FAIL with check `hunk-survival-unevaluable`. Its evidence keeps `unevaluable: true`. `verdict.py` does not change, and
-neither does any other source. The blocking step's `run:` becomes
-`${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival --fail-unevaluable`. The advisory sweep and the
+`sources/__main__.py:316-323`). `hunk_survival.gather` gains a keyword `unevaluable_fails: bool = False`. With it, two
+findings become one FAIL with check `hunk-survival-unevaluable` and evidence `unevaluable: true`:
+
+- the source's own cannot-evaluate WARN (`_unevaluable`), which keeps its check and evidence and changes only its
+  status;
+- the outer `degrade_on_exception` WARN of a gather that raised, which carries check `hunk-survival` and evidence
+  `{"exception": <class name>}` (`hunk_survival.py:83`, read as a gather failure by `models.is_gather_failure`,
+  `models.py:486-490`). Under the flag it takes the check `hunk-survival-unevaluable` and gains `unevaluable: true`,
+  keeping `exception`.
+
+Spine AD-15's clause says exactly that. `verdict.py` does not change, and neither does any other source. The blocking
+step's `run:` becomes `${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival --fail-unevaluable`. The advisory sweep and the
 `hunk-survival-check` task run it without the flag, so they keep the WARN and `scripts/detectors.py` keeps reading the
 row `unmeasured` (AD-15). That keeps a laptop without `origin/main` green while CI fails closed. On every Detectors
 event (`pull_request`, a push to `main`, `workflow_dispatch`), `actions/checkout` with `fetch-depth: 0` fetches
@@ -129,19 +135,31 @@ event (`pull_request`, a push to `main`, `workflow_dispatch`), `actions/checkout
 cannot measure "reports one cannot-evaluate WARN", so the spine gains one clause for the flag (see the Living CAP
 citations).
 
+**The rows' proofs are per hunk.** The full preflight's blocking `prove-rows --per-hunk` lane (steward Story 157.2,
+operator ruling D35) judges each row's fix commit hunk by hunk; under ruling D41 a judged hunk is a `.py` hunk outside
+tests and planning files whose revert changes the AST, and every other hunk (the workflow line, `pixi.toml`, docs) is
+listed as not judged. So each row's `fixed:` line names, in backticks, a test node for each judged hunk of its fix
+commit.
+
 Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. Type / Effort / Deps: feature / M /
-78.1 (same PR; both edit `hunk_survival.py` and the how-to). Flag: `flag-exempt: detector-or-gate`.
+78.1 (same PR; both edit `hunk_survival.py` and the how-to; cross-station, same PR: AC10 runs `prove-row --per-hunk`,
+which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gate`.
 
 ### Living CAP citations
 
 - spec-pyforge-doctor CAP-102, amended 2026-11-30: survival is stated as the code judges it (the in-process rule, never
   `git apply`; Story 77.2's recorded deviation), with the count clause and its guard; and `--fail-unevaluable`. No new
   capability.
-- spec-pyforge-doctor AD-15 gains one clause: a blocking CI step may run a source with `--fail-unevaluable` (for
-  `hunk-survival` only), and its cannot-evaluate finding is then a FAIL; the aggregate and every other caller keep the
-  WARN. AD-2 holds: the finding is a FAIL, so no WARN changes an exit code.
-- The workflow line, `tests/scripts/test_detectors_blocking_steps.py` and steward's meta-test are steward's surface
-  (steward Story 155.1): a co-governor memlog line on spec-pyforge-steward, with no steward CAP text change.
+- spec-pyforge-doctor AD-15 gains one clause: a blocking CI step may run `hunk-survival` with `--fail-unevaluable`, and
+  its cannot-evaluate finding is then a FAIL with check `hunk-survival-unevaluable` and evidence `unevaluable: true`
+  (a gather that raised included, its `exception` kept); the aggregate and every other caller keep the WARN. AD-2
+  holds: the finding is a FAIL, so no WARN changes an exit code. The clause was reconciled with this story's text in
+  the review fixes of 2026-11-30.
+- Spec surface: steward's meta-test `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` is
+  in spec-pyforge-steward's surface, so it takes a co-governor memlog line and a scoped stamp there, with no steward CAP
+  text change. `.github/workflows/detectors.yml` and `tests/scripts/test_detectors_blocking_steps.py` are in no Spec's
+  surface (the baseline lists them under none): they stay ungoverned in this story, so they need no stamp. The two
+  how-to pages are in spec-pyforge-doctor's surface (`docs/how-to/**`).
 
 ## Boundaries & Constraints
 
@@ -153,7 +171,19 @@ Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. 
   - two added copies folded into one helper that keeps the line once (stands);
   - a test removed at its site and rebuilt elsewhere in the file (undone, the `DW-FU-3-2-9` shape);
   - an unreverted fix (stands);
-  - `--fail-unevaluable` on an unresolvable base (FAIL, exit 2), and without it (WARN, exit 0).
+  - `--fail-unevaluable` on an unresolvable base (FAIL, exit 2), and without it (WARN, exit 0);
+  - a gather that raises (the inner gather patched to raise) under `--fail-unevaluable`: one FAIL
+    `hunk-survival-unevaluable` with `unevaluable: true` and the exception's class, and exit 2 through
+    `sources.__main__.main`; without the flag, the `degrade_on_exception` WARN and exit 0.
+- The rows' nodes are new test functions of this module, never a new id in an existing parametrized list (a
+  parametrize id `origin/main` lacks is exit 2 to `prove-row`, steward Story 157.1); so the `test_sources_unmeasured.py`
+  entries below are not a row's node. Prefer nodes that reach the fix through `hunk_survival.gather` or
+  `python -m pyforge.doctor.sources`, so a hunk reverted alone fails an assertion, not an import.
+- Put the audit's two probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module.
+  CI runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
+  (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
+  `61a9c63eeb`, `71ddb7d220`, `03a5cff7a6` and `6469e67443` are absent. Assert each SHA the probes need with
+  `git cat-file -t`, as Story 77.2's case there does.
 - Keep the 2026-11-29 rule as the floor: a hunk it reads as undone stays undone.
 - Plain git only, read-only. The post-image read goes through `_Repo.show`, cached like every other blob read.
 - Add `hunk-survival` to `test_sources_unmeasured.py`'s `DETECTORS_CI_NAMES` and `BORN_UNEVALUABLE_NAMES`. Story 77.2
@@ -165,10 +195,13 @@ Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. 
   `tests/scripts/test_detectors_blocking_steps.py`, `_step_argv` (`:40-46`) reads the step whose `run:` starts with the
   source's command. A new case clones with no `refs/remotes/origin/main` and asserts that the step's own command exits 2
   with a `hunk-survival-unevaluable` FAIL in its JSON.
-- The compiled doctor skill: the new argument moves `main` in `sources/__main__.py` (`:297`), which
-  `provenance-map.json` anchors. Re-anchor it through the SKF tools, never by hand, as Story 77.2 did for 0.1.7: the
-  export moves to 0.1.8, and `AGENTS.md`'s SKF block line and `.claude/skills/.export-manifest.json` follow. This edits
-  the AGENTS.md SKF block before scribe Story 43.1's cut (the PR's AGENTS.md hand order).
+- The compiled doctor skill: `provenance-map.json` anchors `main` in `sources/__main__.py` at `:297`. Re-anchor only if
+  an anchored export moves. Adding the argument in `_build_parser` (`:216`, above `main`) moves it; adding it
+  elsewhere may not. If it moves, re-anchor through the SKF tools, never by hand, as Story 77.2 did for 0.1.7: the export
+  moves to 0.1.8, and `AGENTS.md`'s SKF block line and `.claude/skills/.export-manifest.json` follow. If no anchor moves,
+  the skill, `AGENTS.md` and the manifest stay as they are, and Story 78.3 makes the 0.1.8 export. Any `AGENTS.md`
+  edit here lands before scribe Story 43.3, the first of scribe's 43.x `AGENTS.md` edits (the PR's `AGENTS.md` hand
+  order: the pre-cut edits, this one among them, then 43.3, 43.2, 43.1's cut and 43.4).
 - Update the `hunk-survival-check` task description (`pixi.toml:1638-1640`): the count clause, and "a FAIL with
   `--fail-unevaluable`, as the blocking Detectors step runs it". The task's `cmd` does not change. Then run
   `docs-pixi-tasks` and `pyforge steward estate reconcile`, as Story 78.1 does.
@@ -177,7 +210,9 @@ Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. 
     repeated line, and in CI it fails when it cannot read the branch's range;
   - `docs/how-to/run-and-understand-detectors.md`, line 32: `hunk-survival` blocks with `--fail-unevaluable`.
 - Close `DW-doctor-cursor-pilot-2026-11-30-2` and `-3`, each in the commit that carries its fix and test, with a
-  `fixed:` line that Story 78.1's rules pass.
+  `fixed:` line that Story 78.1's rules pass and that names a backticked test node for each judged hunk of that commit
+  (ruling D41). Keep each fix commit to hunks a named node pins: move an unpinned refactor to an earlier commit, or
+  pin it.
 - Run both doctor suites before each commit, and read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
@@ -185,8 +220,8 @@ Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. 
 - Never pass `--fail-unevaluable` from `scripts/detectors.py`, the `hunk-survival-check` task or `pr-preflight`. The
   flag belongs to the blocking CI step alone.
 - Never make `--fail-unevaluable` valid for another source in this story. `ledger-regression`'s same lost-base hole is
-  a deferred row for a later Story (the planner's call recorded with ruling D30 of 2026-11-30), named in this spec's
-  `deferred:`.
+  this spec's `deferred:` entry, ingested as row `DW-doctor-78-2` for a later Story (the planner's call of 2026-11-30,
+  listed after ruling D35 in section 1 of the gap analysis).
 - Never change `verdict.py`, `exit_code_for` or the exit domain `{0, 2, 130}`.
 - Never use `git apply`, and never write a temporary tree.
 - Never re-cite or reopen another station's row from a historical replay.
@@ -203,10 +238,11 @@ Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. 
 own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the blocking step runs the source with
 `--fail-unevaluable`
 **Then** the audit's two probes FAIL (only the `OsvEngine` site of `03a5cff7a6`, only the `cli.py:1857` line of
-`6469e67443`), a refactor that folds two copies into one helper passes, and a lost base FAILs that step as
-`hunk-survival-unevaluable`
-**And** the burn-down replay keeps Story 77.2's 15 `hunk-survival` FAILs, the audited replay reads 19 (77.2's 18 plus
-`DW-FU-3-2-9`, explained above), the sweep and `hunk-survival-check` keep the WARN, and the doctor and steward suites exit 0
+`6469e67443`), a refactor that folds two copies into one helper passes, and a lost base or a gather that raises FAILs
+that step as `hunk-survival-unevaluable`
+**And** the burn-down replay keeps Story 77.2's 15 `hunk-survival` FAILs by id, the audited replay reads 19 by id (77.2's
+18 plus `DW-FU-3-2-9`, explained in the story spec), the sweep and `hunk-survival-check` keep the WARN, each row is proved hunk by
+hunk, and the doctor and steward suites exit 0
 
 - **AC1: the fixture cases fail before and pass after.** Expected: exit 0 (and exit 1 on the unchanged source,
   recorded).
@@ -215,34 +251,39 @@ own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the b
   pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py -q
   ```
 
-- **AC2: the audit's two probes fail.** Expected: exit 0. In a `--shared` clone at `61a9c63eeb` in `tmp_path`, one probe
-  commit reverts only the `OsvEngine` pre-flight site and another only the `cli.py:1857` line. Each asserts that
-  `python -m pyforge.doctor.sources hunk-survival --base 71ddb7d220 --head <probe> --json` exits 2 with a
-  `hunk-survival` FAIL naming `DW-5-1-5` (resp. `DW-6-5-2`) and the file. The unreverted `61a9c63eeb` exits 0.
+- **AC2: the audit's two probes fail, in the file CI runs with the full history.** Expected: exit 0. A new test,
+  `test_detectors_blocking_hunk_survival_step_reds_the_pilot_repeated_line_probes`, in
+  `tests/scripts/test_detectors_blocking_steps.py` asserts each SHA with `git cat-file -t` and builds, in a `--shared`
+  clone at `61a9c63eeb` in `tmp_path` (never in this checkout), one probe commit that reverts only the `OsvEngine`
+  pre-flight site and another that reverts only the `cli.py:1857` line. For each it runs the blocking step's own
+  command with `--base 71ddb7d220 --head <probe> --json`, which exits 2 with a `hunk-survival` FAIL naming `DW-5-1-5`
+  (resp. `DW-6-5-2`) and the file. The unreverted `61a9c63eeb` exits 0. The CI lane's own task runs it in AC6.
 
   ```bash
-  pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_live_hunk_survival_pilot_probes.py -q -k repeated
+  pixi run -e pyforge-guild python -m pytest "tests/scripts/test_detectors_blocking_steps.py::test_detectors_blocking_hunk_survival_step_reds_the_pilot_repeated_line_probes" -q
   ```
 
-- **AC3: the burn-down replay keeps its verdict.** Expected: exit 0. The source exits 2 with a JSON array holding exactly
-  15 `hunk-survival` FAILs, among them the four rows of Story 77.2's AC2.
+- **AC3: the burn-down replay keeps its verdict, by id.** Expected: exit 0. The source exits 2; its `hunk-survival` FAILs
+  are exactly the 15 rows Story 77.2's rule reads there, and `DW-marshal-87-14` is a `hunk-survival-scope` FAIL.
 
   ```bash
-  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ids={x['evidence'].get('id') for x in f or [] if x['check']=='hunk-survival' and x['status']=='fail'}; ok=p.returncode==2 and len(ids)==15 and {'DW-atlas-egm-2026-11-1','DW-FU-53-3','DW-2-9-1'}<=ids and 'DW-marshal-87-14' in p.stdout; sys.exit(0 if ok else 1)"
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null') or []; ids={x['evidence'].get('id') for x in f if x['check']=='hunk-survival' and x['status']=='fail'}; want={'DW-2-2-10','DW-2-2-6','DW-2-2-7','DW-2-3-3','DW-2-9-1','DW-3-7-3','DW-3-8-1','DW-5-5-4','DW-5-9-1','DW-FU-4-10','DW-FU-53-3','DW-atlas-egm-2026-11-1','DW-mason-25-4-2','DW-mason-25-4-4','DW-mason-egm-2026-11-2'}; scope={x['evidence'].get('id') for x in f if x['check']=='hunk-survival-scope' and x['status']=='fail'}; ok=p.returncode==2 and ids==want and 'DW-marshal-87-14' in scope; sys.exit(0 if ok else 1)"
   ```
 
-- **AC4: the audited replay reads 19, with the one row explained.** Expected: exit 0. Exit 2, 19 `hunk-survival` FAILs,
-  `DW-FU-3-2-9` among them, and neither `DW-1-3-6` nor `DW-1-3-7`.
+- **AC4: the audited replay reads 19, by id, with the one row explained.** Expected: exit 0. Exit 2; the
+  `hunk-survival` FAILs are exactly Story 77.2's 18 plus `DW-FU-3-2-9`, so neither `DW-1-3-6` nor `DW-1-3-7`.
 
   ```bash
-  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','3bc0160e1d','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ids={x['evidence'].get('id') for x in f or [] if x['check']=='hunk-survival' and x['status']=='fail'}; ok=p.returncode==2 and len(ids)==19 and 'DW-FU-3-2-9' in ids and not ids & {'DW-1-3-6','DW-1-3-7'}; sys.exit(0 if ok else 1)"
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','3bc0160e1d','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null') or []; ids={x['evidence'].get('id') for x in f if x['check']=='hunk-survival' and x['status']=='fail'}; want={'DW-10-4-1','DW-10-4-3','DW-10-5-3','DW-10-5-4','DW-10-5-6','DW-10-5-8','DW-10-6-3','DW-12-2-1','DW-13-1-3','DW-13-1-4','DW-13-1-6','DW-13-1-7','DW-13-1-8','DW-13-1-9','DW-5-9-1','DW-FU-4-10','DW-FU-42-1-6','DW-atlas-retro-2026-10-15-5','DW-FU-3-2-9'}; ok=p.returncode==2 and ids==want; sys.exit(0 if ok else 1)"
   ```
 
-- **AC5: the flag fails closed, and the bare source keeps its WARN.** Expected: exit 0. With the flag: exit 2 and a
-  `hunk-survival-unevaluable` FAIL. Without it: exit 0 and the same check as a WARN.
+- **AC5: the flag fails closed, and the bare source keeps its WARN, in this environment and in CI's.** Expected: exit 0
+  for each. With the flag: exit 2 and a `hunk-survival-unevaluable` FAIL. Without it: exit 0 and the same check as a
+  WARN. The second command runs in the Detectors workflow's locked `detectors` environment.
 
   ```bash
   pixi run -e pyforge-guild python -c "import json,subprocess,sys; r=lambda *a: subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','refs/heads/no-such-ref','--json',*a],capture_output=True,text=True); s=lambda p: {(x['check'],x['status']) for x in json.loads(p.stdout or '[]')}; a=r('--fail-unevaluable'); b=r(); ok=a.returncode==2 and ('hunk-survival-unevaluable','fail') in s(a) and b.returncode==0 and ('hunk-survival-unevaluable','warn') in s(b); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e detectors python -c "import json,subprocess,sys; r=lambda *a: subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','refs/heads/no-such-ref','--json',*a],capture_output=True,text=True); s=lambda p: {(x['check'],x['status']) for x in json.loads(p.stdout or '[]')}; a=r('--fail-unevaluable'); b=r(); ok=a.returncode==2 and ('hunk-survival-unevaluable','fail') in s(a) and b.returncode==0 and ('hunk-survival-unevaluable','warn') in s(b); sys.exit(0 if ok else 1)"
   ```
 
 - **AC6: the blocking step runs the flag and reds a lost base.** Expected: exit 0 for each (the second is the CI lane's
@@ -274,11 +315,13 @@ own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the b
   pixi run -e pyforge-guild docs-currency-check
   ```
 
-- **AC10: the rows are proved.** Expected: exit 0 for each.
+- **AC10: the rows are proved, hunk by hunk.** Expected: exit 0 for each: the whole-commit proof holds and no judged
+  hunk of the fix commit reads `unpinned` (rulings D35 and D41; the full preflight's `prove-rows --per-hunk` lane
+  judges them the same way).
 
   ```bash
-  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-2 --station doctor
-  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-3 --station doctor
+  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-2 --station doctor --per-hunk
+  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-3 --station doctor --per-hunk
   ```
 
 - **AC11: doctor's package suite passes.** Expected: exit 0.
@@ -287,13 +330,19 @@ own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the b
   pixi run -e pyforge-doctor pyforge-doctor-test
   ```
 
-- **AC12: doctor's live-tree suite passes, the re-anchored skill included.** Expected: exit 0.
+- **AC12: doctor's coverage floor holds.** Expected: exit 0, after AC11 (which writes the coverage file it judges).
+
+  ```bash
+  pixi run -e pyforge-doctor pyforge-doctor-coverage-gate
+  ```
+
+- **AC13: doctor's live-tree suite passes, the skill included (re-anchored if an anchor moved).** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-doctor pyforge-doctor-live-test
   ```
 
-- **AC13: lint and types pass.** Expected: exit 0.
+- **AC14: lint and types pass.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-guild lint-types
@@ -301,18 +350,24 @@ own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the b
 
 ## Binding
 
-- Capabilities: spec-pyforge-doctor CAP-102 (amended 2026-11-30); AD-15 (one clause added 2026-11-30); no other AD
-  moves.
+- Capabilities: spec-pyforge-doctor CAP-102 (amended 2026-11-30); AD-15 (one clause added 2026-11-30, reconciled with
+  this story in the review fixes of the same day); no other AD moves.
 - Rows: `DW-doctor-cursor-pilot-2026-11-30-2` and `DW-doctor-cursor-pilot-2026-11-30-3` (doctor's
   `deferred-work-ledger.md`), from warden Story 38.1's § Audit, findings D2 and D3.
+- Deferred: `DW-doctor-78-2` (`ledger-regression`'s lost-base hole), from this spec's `deferred:`.
 - Dream: `docs/dreams/pyforge-doctor.md`, the 2026-11-30 entry on the Cursor pilot's audit.
-- Rulings: D30 and D31 of 2026-11-30; D1 of 2026-11-29 (the blocking step whose command this story changes). All are
-  recorded in section 1 of the Tier-3 gap analysis
+- Rulings: D30 ("One PR for all"), as amended by D37 ("Land without them"), and D31 of 2026-11-30; D35 ("Block": the
+  per-hunk lane of the full preflight) and D41 (per-hunk judges `.py` hunks with an AST change only, and lists the
+  rest) of 2026-11-30; D1 of 2026-11-29 (the blocking step whose command this story changes). All are recorded in
+  section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
-- Co-governor: spec-pyforge-steward, for `.github/workflows/detectors.yml`, `tests/scripts/test_detectors_blocking_steps.py`
-  and steward's `tests/meta/test_detectors_blocking_steps.py` (memlog line, scoped stamp; no CAP text change).
+- Co-governor: spec-pyforge-steward, for steward's `tests/meta/test_detectors_blocking_steps.py` only (memlog line,
+  scoped stamp; no CAP text change). `.github/workflows/detectors.yml` and
+  `tests/scripts/test_detectors_blocking_steps.py` are in no Spec's surface and stay ungoverned in this story.
 - Epic: Epic 78. Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`.
-- Landing: branch `harness-parity-phase3`, one PR (D30); after Story 78.1, before Story 78.3.
+- Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
+  and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); after Story 78.1, before Story 78.3. Any
+  `AGENTS.md` SKF-line edit lands before scribe Story 43.3. AC10 waits for steward's `--per-hunk` on the branch.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5).
 
@@ -326,3 +381,12 @@ own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the b
   that date and the rulings it names. Status `draft`; the ledger key reads `backlog`. Nothing is implemented.
   The rule was chosen on read-only replays at `61a9c63eeb` (the table in the Intent): count with a guard on pure
   additions catches both audit probes, keeps every Story 77.2 verdict and adds one explained row.
+- 2026-11-30: the Fable planning review of `5018d3cb6f` (B14, B3 and the doctor section) and rulings D37 and D41. The
+  audit's probes move from a doctor live-tree module to `tests/scripts/test_detectors_blocking_steps.py`, whose CI job
+  has the full history, with each SHA asserted (AC2, named node). The `--fail-unevaluable` FAIL is stated as built
+  (check `hunk-survival-unevaluable`, `unevaluable: true`, a raised gather's `exception` kept), spine AD-15's clause
+  says the same, and a gather-raises fixture is added. AC3 and AC4 assert the replays' id sets, re-run read-only at
+  `5018d3cb6f` (15 and 18 today; 19 after this story). AC5 also runs in the `detectors` environment. The SKF
+  re-anchor runs only if an anchor moves. Each row names a node per judged hunk and is proved `--per-hunk` (AC10).
+  AC12 runs the coverage floor. The workflow and the `tests/scripts` file are named as ungoverned, and the
+  `DW-doctor-78-2` wording follows the gap analysis (the planner's call is listed after D35).

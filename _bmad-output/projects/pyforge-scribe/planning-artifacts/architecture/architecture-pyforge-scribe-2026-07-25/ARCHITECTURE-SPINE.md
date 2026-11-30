@@ -466,4 +466,10 @@ through the pointer stub, which is never deleted (AD-2), capture stays append-on
 contract (AD-7). Cutting `AGENTS.md`, the invariants card, the generator `scripts/harness_projection.py` and the
 tracked links under `.agents/skills/` touch no port, adapter, store or package boundary of scribe. Cross-station:
 marshal's AD-36 (the projected skill tree) is amended under `spec-pyforge-marshal` by marshal Story 136.4, not here.
+
+*The Fable review of the same day (rulings D39 and D42).* The generator also writes the eight depth-1 links
+`.claude/skills/pyforge-<station>/SKILL.md` for Claude Code. AD-2 still holds: it bounds what the scribe package
+(`pyforge.scribe`) writes, and it keeps the package out of `.claude/skills/` other than its own.
+`scripts/harness_projection.py` is a repository script outside that package; it imports nothing from it, writes only
+links, and runs by hand with `--write`. FR-16 moves again in place; no decision moves.
 **Content changed:** this section and `updated:`. No AD added, removed or renumbered.

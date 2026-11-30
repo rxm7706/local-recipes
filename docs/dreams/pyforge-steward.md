@@ -9004,40 +9004,53 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   also carries the rest of the hook's rollout named in the 2026-11-29 entry. Operator rulings of 2026-11-30 (the gap
   analysis, Tier 3,
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
-  section 1): D30 (Phase 3 is one planning commit, one review, one branch and one PR; the gate fixes wait for the
-  rollout's live verifications), D31 (only `cursor-agent` and `agy` are installed here; the Codex, Copilot and Devin
+  section 1): D30 (Phase 3 is one planning commit, one review and one branch; as amended by D37 the same day, its PR
+  lands the ready Stories, and each blocked Story lands later in its own PR once the operator unblocks its harness, so
+  the gate fixes do not wait for those live verifications), D31 (only `cursor-agent` and `agy` are installed here; the Codex, Copilot and Devin
   Stories are minted blocked, each naming the act that unblocks it) and D35 (a fixed row whose fix has a hunk no test
   pins reds the full preflight, and so the receipt). D34 (marshal writes `agy` trust only for the dispatch worktrees it
-  creates) is marshal's. **For steward:** this entry binds `spec-pyforge-steward` CAP-186 (amended: a node that
+  creates; restated by D38 as exactly the path `dispatch_worktree_path()` returns) is marshal's. **For steward:** this entry binds `spec-pyforge-steward` CAP-186 (amended: a node that
   `origin/main` does not define is `absent`, a node under the repository's `tests/` runs in `pyforge-guild`,
   `--per-hunk` proves each hunk of a fix, and `prove-rows` judges every fixed row a branch resolves), CAP-159 (amended:
   a full run carries the blocking lane `preflight-prove-rows`, and the receipt names the journal run that earned it, in
   a shape the CI step checks against the pull request's head), CAP-165 (amended: three new denials,
   `preflight-receipt-hand-post`, `git-push-skips-pre-push-hook` and `git-push-to-main`, and the REST merge under
   `gh-pr-merge-admin`; the MCP rule reads every harness's spelling and any server-name prefix; Antigravity, Codex, the
-  Copilot cloud agent and Devin register the hook, each recorded only from a live denial; Claude's MCP config is
-  tracked; the loop-home guard follows core's resolver; the success names no count of ids) and CAP-183 (amended: six
+  Copilot cloud agent and Devin register the hook, each recorded only from a live denial; the root `.mcp.json` is
+  tracked once Copilot's record exists; the loop-home guard covers both roots core's resolver names; the success names
+  no count of ids) and CAP-183 (amended: six
   advisory desktop rows). It realizes `spec-pyforge-marshal:CAP-306`, `spec-pyforge-mason:CAP-25`,
   `spec-pyforge-core:CAP-15` and `spec-pyforge-scribe:CAP-27` with no text change. It decomposes as two Epics. Epic 157,
   the pilot's four gate gaps: Stories 157.1 (`prove-row` judges a new test in an existing file and proves each hunk),
   157.2 (a full preflight proves every fixed row the branch resolves, and the receipt requires that lane), 157.3 (the
   receipt names its run; a hand-posted receipt and a push that skips the pre-push hook are denied) and 157.4 (the REST
   merge and a direct write to `main` are denied; marshal finalize's promote push keeps working, since it runs inside
-  marshal's own process). Epic 158, the hook's rollout: Stories 158.1 (the MCP rule reads any spelling and prefix;
-  Claude's `.mcp.json` is tracked with `conda_forge_server` alone, never `marshal`, whose MCP server carries an outward
-  push no hook gates; marshal Story 136.4 merges marshal's entry inside loop homes), 158.2 (Antigravity, live-verified
-  with `agy -p`, and its tracked `.agents/mcp_config.json`), 158.3 (Codex), 158.4 (the Copilot cloud agent, and the
-  Copilot CLI that marshal's Copilot profile launches), 158.5 (Devin CLI) and 158.6 (six advisory `steward init` rows:
+  marshal's own process). Epic 158, the hook's rollout: Stories 158.1 (the MCP rule reads any spelling and prefix, and
+  one meta-test holds every MCP config to one rule), 158.2 (Antigravity, live-verified with `agy -p`, and its tracked
+  `.agents/mcp_config.json`), 158.3 (Codex), 158.4 (the Copilot cloud agent, and the Copilot CLI that marshal's Copilot
+  profile launches; then the root `.mcp.json` that Claude Code and the Copilot CLI share, with `conda_forge_server`
+  alone, never `marshal`, whose MCP server carries an outward push no hook gates; marshal Story 136.5 merges marshal's
+  entry inside loop homes), 158.5 (Devin CLI, after marshal Story 136.6 corrects its profile) and 158.6 (six advisory `steward init` rows:
   the Claude instruction-file mode, the MCP server's environment, the CFE data set, `GH_TOKEN` by presence, the
   loop-home root and tmux; the hook's loop-home guard reads the same resolver, a governance act on its `trigger`
-  text). Three Stories are blocked (D31). 158.3 waits for the operator to install the `codex` CLI here, sign it in and
-  trust this project in Codex. 158.4 waits for the operator to start a Copilot cloud agent session on a branch of this
+  text). Three Stories are blocked (D31). 158.3 waits for the operator to install the `codex` CLI here (0.139 or
+  later), sign it in and trust this project in Codex. 158.4 waits for the operator to start a Copilot cloud agent session on a branch of this
   repository, with `conda_forge_server` in its cloud-agent MCP settings, and to install and sign in the Copilot CLI;
   the profile's record needs a denial in both. 158.5 waits for the operator to install the Devin CLI here and sign it
-  in. Doctor's Epic 78, scribe's Epic 43 and marshal's Epic 136 land in the same PR. **Constraints:** one script serves
+  in. Doctor's Epic 78, scribe's Epic 43 and marshal's Epic 136 land in the same PR, except the blocked Stories (D37).
+  **Amended the same day after the Fable planning review of `5018d3cb6f`** (operator rulings D37 to D42, the gap
+  analysis section 1): D37 lands the Phase 3 PR without the blocked Stories 158.3, 158.4 and 158.5, each later in its
+  own PR; D38 has Antigravity and Codex live-verified in a worktree at the exact path `dispatch_worktree_path()`
+  returns, trusted at that path only; D40 tracks no MCP config before every harness that reads it is live-verified,
+  so 158.1 lands the parser and the matcher only and the root `.mcp.json` moves into 158.4; D41 accepts `--per-hunk`
+  judging `.py` hunks with an AST change only, as a planner's deviation from D35, each other hunk listed by path and
+  counted in the receipt; D42 approves the render of CAP-165 and CAP-186 these fixes move. The review's other fixes
+  ride the same Stories: a row is judged at its own fix commit, a failure is read from the node's JUnit XML and never
+  from a missing name, the receipt is posted only from a green full journal record, the hook-skip denial reads git's
+  environment, and the loop-home guard covers both roots. **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
-  `conda_forge_server` submission for a recipe that does not exist (D29); a tracked MCP config lists the submission
-  tools only after that harness's live MCP denial; each `session_denials` change, a `trigger` text included, is a
+  `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after
+  the live MCP denial of every harness that reads it, and none before (D40); each `session_denials` change, a `trigger` text included, is a
   governance act landed with its matcher, and a fail-closed refusal adds no id; the receipt's shape is no secret, so it
   stops an agent, not a person holding the token; `PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out; marshal
   finalize's push and the ruleset's bypass do not move (D20); only the operator installs a CLI, trusts a project,

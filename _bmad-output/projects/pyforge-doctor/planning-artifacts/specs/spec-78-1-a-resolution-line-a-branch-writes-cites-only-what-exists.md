@@ -14,7 +14,7 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py'
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py'
-  - 'src/shared/packages/pyforge-doctor/tests/unit/test_live_hunk_survival_pilot_probes.py'
+  - 'tests/scripts/test_detectors_blocking_steps.py'
   - '_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md'
   - '_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md'
   - 'pixi.toml'
@@ -30,7 +30,18 @@ context:
   - docs/dreams/pyforge-doctor.md
   - AGENTS.md
 warnings: []
-deferred: []
+deferred:
+  - summary: >-
+      `hunk-survival-unbacked-fix` passes a planning-only `fixed:` line that names any commit that changed code, even
+      one that never touched the row's `location:` paths.
+    evidence: >-
+      CAP-102 (amended 2026-11-30) fails such a line only when it "names no commit that changed a file outside" the
+      ledgers and planning files, and Story 78.1 builds exactly that rule (`hunk_survival.py`, `_judged_rows` and the
+      new unbacked-fix check). Tying the named commit to the row's `location:` paths would amend CAP-102's text, which
+      the Phase 3 review fixes of 2026-11-30 do not render (finding "Unbacked-fix accepts any code SHA" of the Fable
+      review of `5018d3cb6f`). This deferral is its record, for a later Story to close.
+    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+    severity: low
 ---
 
 <intent-contract>
@@ -62,7 +73,10 @@ cite a path or a test node and 142 a SHA.
 - Of 105 distinct SHA tokens, 4 name no commit: two are all-digit GitHub run ids (`36851139248`, `110332808020`), one
   is a quoted hash in prose (`e884592a0536`, scribe `DW-scribe-audit-2026-11-29-1`, dated 2026-11-30) and one is a
   stale commit (`a06fc1f149d`, marshal `DW-10-4-3`).
-- 42 `fixed:` lines dated 2026-11-29 were written by the planning-only audit commit `7782858300` and name no SHA.
+- 45 `fixed:` lines dated 2026-11-29 were written by the planning-only audit commit `7782858300` and name no SHA
+  (re-measured in the review fixes of 2026-11-30: the `fixed:` values that commit's ledger diffs add, read by
+  `_resolution_values` against each ledger's parent copy; the planning sizing said 42). Other planning-only commits
+  wrote more such lines; every one predates the cutoff.
 - Of the 510 lines dated on or after 2026-11-29, none has an unresolved path, and one cites the quoted hash.
 
 **Approach:** Judge each citation once, when its line is written, at the head of the range that writes it. That is
@@ -76,8 +90,10 @@ move of a cited file never reds a line already on `main`. Three steps:
    (`ghcr.io/...`, `github.com/...`); and a token with no `/` whose extension no tracked file carries (a dotted module
    name such as `pyforge.doctor.sources.factory::gather`). A test node's path is the last token before its first
    `::`. An all-digit token is not judged as a SHA, since it may be a run id. Add the constant
-   `RESOLUTION_EVIDENCE_CUTOFF`, the landing date, beside `RESOLUTION_CITATION_CUTOFF` (`chain.py:5150`). A unit test
-   pins it.
+   `RESOLUTION_EVIDENCE_CUTOFF` beside `RESOLUTION_CITATION_CUTOFF` (`chain.py:5150`). Its value is the committer date
+   of the 78.1 source commit that adds it: the date the rule lands (CAP-29), read on the branch, not at the merge. So
+   every line this PR writes from that commit on, the four pilot closures of Stories 78.1 to 78.3 included, is judged,
+   never grandfathered. A unit test pins the value.
 2. **The citation check (`hunk_survival.py`).** For each `resolution:` line the range writes on a row resolved at head
    (pass 1 of `_judged_rows`, `hunk_survival.py:485-508`, already lists them with their commit), resolve each citation
    in head's tree, with plain git only:
@@ -92,7 +108,11 @@ move of a cited file never reds a line already on `main`. Three steps:
      the same answer on a laptop and on the runner, which a bare `git cat-file -e` does not for a local-only object.
 
    Each line with an unresolved citation is one FAIL `hunk-survival-citation`. It names the row, the commit that wrote
-   the line, and each citation with its reason.
+   the line, and each citation with its reason. When no line fails, the citation pass reports one OK finding of its
+   own, check `hunk-survival-citation`, whose evidence holds `judged` (the lines judged), `judged_rows` (their row
+   ids) and `grandfathered` (the lines counted, not judged). It is reported beside any survival FAIL, so a replay
+   that FAILs on survival still shows these counts (the survival OK finding appears only when no fix is gone,
+   `hunk_survival.py:620-635`).
 3. **The unbacked fix (`hunk_survival.py`).** A `fixed:` line (as `_is_fix_line` reads it, `hunk_survival.py:186`; not
    `already fixed:`) written by a commit that changes only planning files (`_is_planning`, `hunk_survival.py:125`) must
    name the SHA of a commit that changed a file outside them. Otherwise it is one FAIL `hunk-survival-unbacked-fix`.
@@ -100,13 +120,20 @@ move of a cited file never reds a line already on `main`. Three steps:
    does not change.
 
 **The cutoff.** A line the range writes is judged when its own leading date, or the committer date (`%cs`) of the commit
-that wrote it, is on or after `RESOLUTION_EVIDENCE_CUTOFF`. Any other line is counted in the OK finding's evidence as
-grandfathered, never failed. The committer date closes a backdated line: a line written today and dated 2026-11-29
-is still judged. Every line on `main` today was written before the cutoff, and no future range re-reads it, so `main`
+that wrote it, is on or after `RESOLUTION_EVIDENCE_CUTOFF`. Any other line is counted in the citation pass's OK
+finding as `grandfathered`, never failed. The committer date closes a backdated line: a line written today and dated
+2026-11-29 is still judged. Every line on `main` today was written before the cutoff, and no future range re-reads it, so `main`
 stays green. The calibrated replays of Story 77.2 (`29ed526669..870b8c6437` and `29ed526669..3bc0160e1d`) keep
 their verdicts, because every line and commit in them predates the cutoff.
 
-Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`. Type / Effort / Deps: feature / L / none.
+**The row's proof is per hunk.** The full preflight's blocking `prove-rows --per-hunk` lane (steward Story 157.2,
+operator ruling D35) judges this row's fix commit hunk by hunk. Under ruling D41 a judged hunk is a `.py` hunk outside
+tests and planning files whose revert changes the AST; every other hunk (this story's `pixi.toml` and docs edits) is
+listed as not judged. So the row's `fixed:` line names, in backticks, a test node for each judged hunk of the fix
+commit, and reverting any one of them alone fails at least one named node.
+
+Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`. Type / Effort / Deps: feature / L / none
+in this station (cross-station, same PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land).
 Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a silent green).
 
 ### Living CAP citations
@@ -120,16 +147,25 @@ Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a si
 
 **Always:**
 - Write each fixture case first in the new package-half module `tests/unit/test_sources_hunk_survival_citations.py`.
-  Run it on the unchanged source. It must fail, and its exit code goes in the Spec Change Log. A new module, not new
-  nodes in an existing file, so `prove-row`'s `origin/main` half can judge it. The module names both new check codes,
-  which `tests/meta/test_package_half_is_the_oracle.py` requires of the package half.
+  Each test imports the new names (`resolution_line_citations`, `RESOLUTION_EVIDENCE_CUTOFF`) inside its own body, so
+  that on the unchanged source each case fails on its own (exit 1) instead of the module failing at collection
+  (exit 2). Run it on the unchanged source; each case's red goes in the Spec Change Log. The row's nodes are new test
+  functions of this module, never a new id in an existing parametrized list (a parametrize id `origin/main` lacks is
+  exit 2 to `prove-row`, steward Story 157.1). Prefer nodes that reach the fix through `hunk_survival.gather` or
+  `python -m pyforge.doctor.sources`, so a hunk reverted alone fails an assertion, not an import. The module names
+  both new check codes, which `tests/meta/test_package_half_is_the_oracle.py` requires of the package half.
+- Put the audit's probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module. CI
+  runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
+  (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
+  `39eade43aa` is absent. Assert each SHA the probe needs with `git cat-file -t`, as Story 77.2's case there does.
 - Build fixture commits with a pinned `GIT_COMMITTER_DATE`, so the cutoff cases do not depend on the day the suite runs.
 - Plain git only, read-only: no station environment, no import of a station package, no write to the working tree, the
   index or a temporary file (the source's own rule, `hunk_survival.py:60-63`).
 - Reuse the 77.1 patterns through `resolution_line_citations`; never a second copy of a citation regex.
 - Close `DW-doctor-cursor-pilot-2026-11-30-1` in the commit that carries the fix and its test: `status: resolved` and a
-  `resolution:` line dated that day reading `fixed:` with a path:line of the fix and a backticked test node. The new
-  check judges that line in this same PR.
+  `resolution:` line dated that day reading `fixed:` with a path:line of the fix and a backticked test node for each
+  judged hunk of that commit (ruling D41). Keep the fix commit to hunks a named node pins: move an unpinned refactor
+  to an earlier commit, or pin it. The new check judges that line in this same PR (AC5).
 - Re-read `docs/how-to/run-a-deferral-burn-down.md` against the change. Step 4 (`:108-116`) says that `hunk-survival`
   also checks that each line the branch writes cites a path, line, test and commit that exist, and that a `fixed:` line
   written in a commit that changes no code names the commit that did. Its `sources:` already list `chain.py` and
@@ -155,8 +191,8 @@ Flag: `flag-exempt: detector-or-gate` (a check that judges; a gated gate is a si
 ## Acceptance Criteria
 
 **Given** `deferred-work` judges only the shape of a resolution line's citations, and `hunk-survival` passes a `fixed:`
-line written by a planning-only commit as a planning-only closure, so the audit's three fabricated lines pass both
-blocking CI gates
+line written by a planning-only commit as a planning-only closure, so the audit's three fabricated lines on
+`39eade43aa` pass both blocking CI gates
 **When** `hunk-survival` resolves each citation of each line its range writes at the range's head (a path among head's
 tracked files, its line or symbol, a test node's file and its `def`, a SHA as an ancestor of head), and fails a `fixed:`
 line written by a planning-only commit that names no commit that changed code, for lines dated or committed on or after
@@ -164,81 +200,107 @@ line written by a planning-only commit that names no commit that changed code, f
 **Then** each of the audit's probes on `39eade43aa` FAILs, as `hunk-survival-citation` naming the path, the test node or
 the SHA, and as `hunk-survival-unbacked-fix` for the `fixed:` line committed alone; a URL and an all-digit run id are not
 judged
-**And** older lines are grandfathered and counted, the calibrated replays of Story 77.2 keep their verdicts,
-`hunk-survival-check` and `deferred-work-check` exit 0 on this branch, and the doctor package and live-tree suites exit 0
+**And** older lines are grandfathered and counted, Story 77.2's calibrated replays keep their verdicts,
+`hunk-survival-check` and `deferred-work-check` exit 0 on this branch with this story's own closure judged, the row is
+proved hunk by hunk, and the doctor package and live-tree suites exit 0
 
-- **AC1: the fixture cases fail before and pass after.** Expected: exit 0 (and exit 1 on the unchanged source,
-  recorded). The cases: a nonexistent path; a real path past its last line; a missing `::symbol`; a test node whose
-  `def` is gone; a bare test name no file defines; a SHA that names no commit; the `fixed:` line committed alone; a
-  planning-only `fixed:` line that names an earlier code commit (passes); a URL with a port (not judged); a line and a
-  commit dated before the cutoff (counted, not failed); a backdated line in a commit dated on the cutoff (judged).
+- **AC1: the fixture cases fail before and pass after.** Expected: exit 0 (and, on the unchanged source, exit 1 with
+  each case failing on its own, recorded). The cases: a nonexistent path; a real path past its last line; a missing
+  `::symbol`; a test node whose `def` is gone; a bare test name no file defines; a SHA that names no commit; the
+  `fixed:` line committed alone; a planning-only `fixed:` line that names an earlier code commit (passes); a URL with a
+  port, an all-digit run id (`36851139248`), a host-prefixed token (`ghcr.io/org/image`) and a dotted module name
+  (`pyforge.doctor.sources.factory::gather`), each not judged; a line and a commit dated before the cutoff (counted as
+  `grandfathered`, not failed); a backdated line in a commit dated on the cutoff (judged).
 
   ```bash
   pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py -q
   ```
 
-- **AC2: the audit's probes fail.** Expected: exit 0. A live-tree module builds a `--shared` clone at `39eade43aa` in
-  `tmp_path` and commits each probe there, never in the checkout. It asserts that
-  `python -m pyforge.doctor.sources hunk-survival --base 39eade43aa --head <probe> --json` exits 2. The JSON must name
-  `hunk-survival-citation` for `warden/nonexistent.py:9999`, for the fake test node and for `deadbeef12`, and
-  `hunk-survival-unbacked-fix` for the `fixed:` line committed alone. The probe lines keep the audit's date,
-  2026-11-30, and the probe commits are dated on `RESOLUTION_EVIDENCE_CUTOFF`, so the commit date is what judges them.
+- **AC2: the audit's probes fail, in the file CI runs with the full history.** Expected: exit 0 for each. A new test,
+  `test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes`, in
+  `tests/scripts/test_detectors_blocking_steps.py` asserts `39eade43aa` with `git cat-file -t`, builds each probe
+  commit in a `--shared` clone in `tmp_path` (never in this checkout), and runs the blocking step's own command with
+  `--base 39eade43aa --head <probe> --json`. Each run exits 2, and the JSON names `hunk-survival-citation` for
+  `warden/nonexistent.py:9999`, for the fake test node and for `deadbeef12`, and `hunk-survival-unbacked-fix` for the
+  `fixed:` line committed alone. The probe lines keep the audit's date, 2026-11-30, and the probe commits are dated on
+  `RESOLUTION_EVIDENCE_CUTOFF`, so the commit date is what judges them. The second command is the CI lane's own task.
 
   ```bash
-  pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_live_hunk_survival_pilot_probes.py -q -k citation
+  pixi run -e pyforge-guild python -m pytest "tests/scripts/test_detectors_blocking_steps.py::test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes" -q
+  pixi run -e pyforge-guild scripts-lib-test
   ```
 
 - **AC3: the calibrated replay keeps its verdict.** Expected: exit 0. The source exits 2 with a JSON array that names
-  the four rows of Story 77.2's AC2 and holds no `hunk-survival-citation` or `hunk-survival-unbacked-fix` finding.
+  the four rows of Story 77.2's AC2 and holds no `hunk-survival-citation` or `hunk-survival-unbacked-fix` FAIL.
 
   ```bash
-  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ids=('DW-atlas-egm-2026-11-1','DW-FU-53-3','DW-2-9-1','DW-marshal-87-14'); ok=p.returncode==2 and isinstance(f,list) and all(i in p.stdout for i in ids) and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') for x in f); sys.exit(0 if ok else 1)"
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','870b8c6437','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ids=('DW-atlas-egm-2026-11-1','DW-FU-53-3','DW-2-9-1','DW-marshal-87-14'); ok=p.returncode==2 and isinstance(f,list) and all(i in p.stdout for i in ids) and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') and x['status']=='fail' for x in f); sys.exit(0 if ok else 1)"
   ```
 
-- **AC4: this branch is green, its own closures included.** Expected: exit 0.
+- **AC4: the replay that holds the planning-only closures grandfathers them.** Expected: exit 0. Over
+  `29ed526669..3bc0160e1d`, which holds `7782858300` (the 2026-11-29 audit commit and its SHA-less `fixed:` lines), the
+  source exits 2 on its survival FAILs only: no `hunk-survival-citation` or `hunk-survival-unbacked-fix` FAIL, and the
+  citation pass's OK finding counts `grandfathered` above 0.
+
+  ```bash
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--base','29ed526669','--head','3bc0160e1d','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==2 and isinstance(f,list) and not any(x['check'] in ('hunk-survival-citation','hunk-survival-unbacked-fix') and x['status']=='fail' for x in f) and any(x['check']=='hunk-survival-citation' and x['status']=='ok' and x['evidence'].get('grandfathered',0)>0 for x in f); sys.exit(0 if ok else 1)"
+  ```
+
+- **AC5: this branch is green, and its own closure is judged, not grandfathered.** Expected: exit 0 for each. The
+  second command asserts that the citation pass's OK finding lists `DW-doctor-cursor-pilot-2026-11-30-1` in
+  `judged_rows`.
 
   ```bash
   pixi run -e pyforge-guild hunk-survival-check
+  pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','hunk-survival','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==0 and isinstance(f,list) and any(x['check']=='hunk-survival-citation' and x['status']=='ok' and 'DW-doctor-cursor-pilot-2026-11-30-1' in x['evidence'].get('judged_rows',[]) for x in f); sys.exit(0 if ok else 1)"
   ```
 
-- **AC5: the citation shape rule still holds.** Expected: exit 0.
+- **AC6: the citation shape rule still holds.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-guild deferred-work-check
   ```
 
-- **AC6: the codes and the constant are in the contract.** Expected: exit 0.
+- **AC7: the codes and the constant are in the contract.** Expected: exit 0.
 
   ```bash
   python3 -c "import sys; t=open('_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/contract.md').read(); sys.exit(0 if all(c in t for c in ('hunk-survival-citation','hunk-survival-unbacked-fix','RESOLUTION_EVIDENCE_CUTOFF')) else 1)"
   ```
 
-- **AC7: the how-to says it, and the docs are current.** Expected: exit 0 for each.
+- **AC8: the how-to says it, and the docs are current.** Expected: exit 0 for each.
 
   ```bash
   python3 -c "import sys; t=open('docs/how-to/run-a-deferral-burn-down.md').read(); sys.exit(0 if all(n in t for n in ('hunk-survival-citation','hunk-survival-unbacked-fix')) else 1)"
   pixi run -e pyforge-guild docs-currency-check
   ```
 
-- **AC8: the row is proved.** Expected: exit 0.
+- **AC9: the row is proved, hunk by hunk.** Expected: exit 0: the whole-commit proof holds and no judged hunk of the
+  fix commit reads `unpinned` (rulings D35 and D41; the full preflight's `prove-rows --per-hunk` lane judges it the
+  same way).
 
   ```bash
-  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-1 --station doctor
+  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-1 --station doctor --per-hunk
   ```
 
-- **AC9: doctor's package suite passes.** Expected: exit 0.
+- **AC10: doctor's package suite passes.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-doctor pyforge-doctor-test
   ```
 
-- **AC10: doctor's live-tree suite passes.** Expected: exit 0.
+- **AC11: doctor's coverage floor holds.** Expected: exit 0, after AC10 (which writes the coverage file it judges).
+
+  ```bash
+  pixi run -e pyforge-doctor pyforge-doctor-coverage-gate
+  ```
+
+- **AC12: doctor's live-tree suite passes.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-doctor pyforge-doctor-live-test
   ```
 
-- **AC11: lint and types pass.** Expected: exit 0.
+- **AC13: lint and types pass.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-guild lint-types
@@ -251,15 +313,20 @@ judged
 - Row: `DW-doctor-cursor-pilot-2026-11-30-1` (doctor's `deferred-work-ledger.md`), from warden Story 38.1's § Audit,
   finding D1.
 - Dream: `docs/dreams/pyforge-doctor.md`, the 2026-11-30 entry on the Cursor pilot's audit.
-- Rulings: D30 ("One PR for all") and D31 of 2026-11-30; D1 of 2026-11-29 (the blocking step, unchanged here). All are
-  recorded in section 1 of the Tier-3 gap analysis
+- Rulings: D30 ("One PR for all"), as amended by D37 ("Land without them"), and D31 of 2026-11-30; D35 ("Block": the
+  per-hunk lane of the full preflight) and D41 (per-hunk judges `.py` hunks with an AST change only, and lists the
+  rest) of 2026-11-30; D1 of 2026-11-29 (the blocking step, unchanged here). All are recorded in section 1 of the
+  Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Epic: Epic 78, minted with this story.
 - Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`.
-- Landing: branch `harness-parity-phase3`, one PR for all of Phase 3 (D30); hand order 78.1, then 78.2, then 78.3,
-  since all three edit `hunk_survival.py` or the how-to.
+- Deferred: `DW-doctor-78-1`, the unbacked-fix rule accepts any code commit (this spec's `deferred:`).
+- Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
+  and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs). Hand order 78.1, then 78.2, then 78.3,
+  since all three edit `hunk_survival.py` or the how-to. AC9 waits for steward's `--per-hunk` on the branch.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
-  scoped stamp (AGENTS.md pre-PR checklist item 5).
+  scoped stamp (AGENTS.md pre-PR checklist item 5). `tests/scripts/test_detectors_blocking_steps.py` is in no Spec's
+  surface today (the baseline lists it under none), so it needs no stamp.
 
 ## Verification
 
@@ -273,3 +340,11 @@ judged
   rules: 875 dated resolution lines; at today's HEAD, 8 with an unresolved path (all dated 2026-10-01 to 2026-10-03,
   files moved since) and 2 with a hex SHA that names no commit; 42 planning-only `fixed:` lines dated 2026-11-29. None
   of them is judged under this story's cutoff, so no line on `main` fails.
+- 2026-11-30: the Fable planning review of `5018d3cb6f` (B14, B3 and the doctor section) and rulings D37 and D41. The
+  audit's probes move from a doctor live-tree module to `tests/scripts/test_detectors_blocking_steps.py`, whose CI job
+  has the full history, with each SHA asserted (AC2, named node). `RESOLUTION_EVIDENCE_CUTOFF` is the 78.1 source
+  commit's date, so this PR's closures are judged (AC5 asserts it). The citation pass reports its own OK finding with
+  `judged`, `judged_rows` and `grandfathered`, so AC4 can read the replay that holds `7782858300`. AC1 gains the
+  all-digit, host-prefixed and dotted tokens, and imports the new names lazily. The row names a node per judged hunk
+  and is proved `--per-hunk` (AC9). AC11 runs the coverage floor. The `7782858300` count is re-measured as 45. The
+  unbacked-fix rule's any-commit acceptance is deferred, since closing it would amend CAP-102.

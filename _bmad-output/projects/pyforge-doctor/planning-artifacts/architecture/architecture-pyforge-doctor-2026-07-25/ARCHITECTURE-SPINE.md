@@ -449,9 +449,12 @@ that had passed.
 **Rule:** a Doctor source that cannot measure its subject reports one cannot-evaluate WARN (`<source>-unevaluable`,
 evidence `unevaluable: true`), never an OK and never nothing; a source returns no finding only after it measured.
 One exception, asked by its caller (amended 2026-11-30, doctor Story 78.2): a blocking CI step may run `hunk-survival`
-with `--fail-unevaluable`, and the same finding is then a FAIL with the same check and evidence, so a step whose exit
-code stands cannot pass on a range it could not read. The aggregate, the `*-check` tasks and `pr-preflight` never pass
-the flag, so they keep the WARN and `unmeasured`.
+with `--fail-unevaluable`, and its cannot-evaluate finding is then a FAIL with check `hunk-survival-unevaluable` and
+evidence `unevaluable: true`. The source's own cannot-evaluate WARN keeps its check and evidence and changes only its
+status; a gather that raised, which `degrade_on_exception` leaves as a WARN with check `hunk-survival` and evidence
+`{"exception": <class name>}`, becomes that same FAIL and keeps `exception` in its evidence. So a step whose exit code
+stands cannot pass on a range it could not read. The aggregate, the `*-check` tasks and `pr-preflight` never pass the
+flag, so they keep the WARN and `unmeasured`.
 `models.is_gather_failure` is the one predicate that tells a gather failure (that WARN, a `degrade_on_exception` WARN,
 the atlas sentinel) from a finding. `scripts/detectors.py` reads a row whose findings hold no FAIL and are all gather
 failures as `unmeasured`, counts it on its summary line, and keeps its exit codes (0 for pass and unmeasured, 1 for
@@ -937,6 +940,9 @@ from the amended CAP-102, and CAP-29 is amended:
 
 - **AD-15 amended by one clause:** `--fail-unevaluable`, for `hunk-survival` only, makes its cannot-evaluate finding a
   FAIL for a blocking CI step; every other caller keeps the WARN (Story 78.2). AD-2 holds: no WARN changes an exit code.
+  Reconciled the same day after the Fable review of `5018d3cb6f`: the clause first said the FAIL keeps "the same check
+  and evidence", which a raised gather's `degrade_on_exception` WARN (check `hunk-survival`) does not; it now names the
+  FAIL's check, `hunk-survival-unevaluable`, and its evidence, as Story 78.2 builds it.
 - **CAP-103 lands on the ADs as written:** a new `Source` member and registry row (AD-3), read-only (NFR-1), its absent
   subject the unevaluable WARN (AD-15), its exit through `verdict.py` (AD-2). The CI step that blocks a PR on it reads
   that exit code in ruling D1's shape; Doctor's report stays advisory.

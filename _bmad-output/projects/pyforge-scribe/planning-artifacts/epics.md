@@ -1750,16 +1750,17 @@ Where Phase 3 starts:
 - `AGENTS.md` is 61,856 bytes and 553 lines. Its `bmad:context` block alone is 20,365 bytes, more than the 16 KiB cap, and its SKF block is 7,117.
 - Compaction drops rules on every harness.
 - Antigravity and Codex find no skill: nothing is tracked under `.agents/skills`.
+- Claude Code finds no station skill: each sits below depth 1 of `.claude/skills` (review A3, ruling D39).
 - The parity meta-test checks no harness window, no skill path and no hook file.
 - 85 team-relevant rules and three operator-only items still live only in one operator's personal memory.
 
-Phase 3 of the harness-parity effort: one PR with doctor Epic 78, steward Epics 157 and 158, and marshal Epic 136 (ruling D30).
+Phase 3 of the harness-parity effort: one PR with doctor Epic 78, steward Epics 157 and 158, and marshal Epic 136 (ruling D30, amended the same day by D37 after the Fable review: the PR lands its ready Stories, and the blocked steward 158.3, 158.4 and 158.5 and marshal 136.3 each land later in their own PR). The review's rulings D39 (the eight station skills are also projected to depth 1 under `.claude/skills/`; one source file, reached by every harness) and D42 (the CAP-27 render of the review's fixes) shape 43.2 to 43.4.
 
 **HARD boundaries:**
 - The `bmad:context` block moves only through `bmad-project-context`, and the SKF block only through `skf-export-skill`; never by hand.
-- The SKF index stays at the root (ruling D32): the root lands near 13.5 KB under the 16 KiB cap, and about 10 KiB is a target, not a gate.
-- Within the PR, `AGENTS.md` is edited in this order: 157.3, 157.4, 158.x, 43.2, then the 43.1 cut; 43.4 follows 43.1. 43.3 lands before 43.2.
-- `/.agents/` stays ignored; tracked files under it are force-added, and marshal's loop-home projection keeps working (marshal Story 136.4 lands first or in the same commit).
+- The SKF index stays at the root (ruling D32), and about 10 KiB is a target, not a gate. 16,384 bytes and 199 lines are the only gate; the cut's draft is measured and recorded before 43.1 is `ready-for-dev` (review B10).
+- Within the PR, `AGENTS.md` is edited in this order: steward 157.3, 157.4, 158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4; doctor 78.2 and 78.3 re-export the doctor skill before the cut. The blocked 158.3 to 158.5 land later onto the cut file (D37).
+- `/.agents/` stays ignored; tracked files under it are force-added, and marshal's loop-home projection keeps working: marshal Story 136.4's skills half lands first, in an earlier commit of the same PR.
 - Nested `AGENTS.md` files hold package-scoped rules only; no new nested file in this Epic.
 - Capture hygiene: no secrets, decision-grade facts only, one reusable rule per record, every record with `--description`. A personal file is deleted only on the operator's yes in the session.
 - No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
@@ -1770,14 +1771,14 @@ As an agent on a harness that truncates `AGENTS.md`,
 I want the root small enough for every harness to read whole,
 So that no rule is cut off by a window I cannot see.
 
-**Type:** docs • **Effort:** L • **Deps:** 157.3, 157.4, 158.1, 158.2, 43.2 • **FR/AD:** spec-pyforge-scribe CAP-27 and CAP-29 (each amended 2026-11-30); CAP-30 and CAP-32 realized; FR-16 (amended with CAP-27); no AD moves
+**Type:** docs • **Effort:** L • **Deps:** doctor 78.2, doctor 78.3, steward 157.3, 157.4, 158.1, 158.2, 158.6, 43.3, 43.2 • **FR/AD:** spec-pyforge-scribe CAP-27 and CAP-29 (each amended 2026-11-30); CAP-30 and CAP-32 realized; FR-16 (amended with CAP-27); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1: documentation)
-**Surface:** `AGENTS.md`, `docs/reference/agents-md-on-trigger.md`, `docs/reference/agent-instruction-notes.md`, `docs/map.yaml`, `docs/MAP.md`, `scripts/governance_currency_check.py`, `tests/scripts/test_governance_currency_check.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `_bmad/custom/skf-export-skill.toml`, `_bmad/custom/skf-snippet-format.md`, the eight `.claude/skills/pyforge-<station>/active/pyforge-<station>/context-snippet.md`
+**Surface:** `AGENTS.md`, `docs/reference/agents-md-on-trigger.md`, `docs/reference/agent-instruction-notes.md`, `docs/map.yaml`, `docs/MAP.md`, `scripts/governance_currency_check.py`, `tests/scripts/test_governance_currency_check.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `_bmad/custom/skf-export-skill.toml`, `_bmad/custom/skf-snippet-format.md`, the eight `.claude/skills/pyforge-<station>/active/pyforge-<station>/context-snippet.md`, `.claude/skills/.export-manifest.json`, `pixi.toml`, `docs/how-to/pixi-tasks.md`, `.github/workflows/pyforge-station-tests.yml`
 **Spec:** `planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
 **Given** `AGENTS.md` is 61,856 bytes and 553 lines, its `bmad:context` block alone is 20,365 bytes and its SKF block 7,117 bytes, and Devin reads 16 KiB, Antigravity 24,000 bytes and Codex 32 KiB
-**When** the prose outside the managed blocks is cut by hand, the block is cut through `bmad-project-context` and the SKF block, kept at the root (D32), through `skf-export-skill`, every relocated section lands verbatim in `docs/reference/agents-md-on-trigger.md` behind a Read-on-trigger row, and `governance-currency` reads that doc
-**Then** the root is at most 16,384 bytes and under 200 lines, and the parity module asserts it, with a mutation case for each clause
-**And** every H2 another file cites survives, § Session guardrails points at the roster's `session_denials` with no typed rule count, every station's tests that read `AGENTS.md` pass, and `governance-currency`, the docs map and spec-surface checks pass
+**When** the measured draft is recorded before `ready-for-dev`, every other ready Phase 3 `AGENTS.md` edit has landed, the prose outside the managed blocks is cut by hand, the block is cut through `bmad-project-context` and the SKF block, kept at the root (D32), through `skf-export-skill`, every relocated section lands verbatim in `docs/reference/agents-md-on-trigger.md` behind a Read-on-trigger row, and `governance-currency` reads that doc
+**Then** the root is at most 16,384 bytes and under 200 lines, the parity module asserts it, with a mutation case for each clause, and Story 42.3's first-read mutation still reds a clause pushed past the first 16,384 bytes
+**And** every H2 another file cites survives, § Session guardrails points at the roster's `session_denials` with no typed rule count, every station's tests that read `AGENTS.md` pass, and `governance-currency`, the docs map, the pixi-tasks page, steward's trigger-map test and spec-surface checks pass
 **Status:** backlog
 
 ### Story 43.2: a compact invariants card is re-injected after compaction
@@ -1786,14 +1787,14 @@ As an agent whose context was just compacted,
 I want the dozen rules I must not break put back in front of me,
 So that a long session keeps "the test fails before the change" to its end.
 
-**Type:** feature • **Effort:** M • **Deps:** 43.3 • **FR/AD:** spec-pyforge-scribe CAP-27 (amended 2026-11-30); FR-16 (amended with CAP-27); no AD moves
+**Type:** feature • **Effort:** M • **Deps:** 43.3 (hand order: after steward 157.3, 157.4, 158.1, 158.2 and 158.6; before the 43.1 cut) • **FR/AD:** spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under D42); FR-16 (amended with CAP-27); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a session hook and the meta-test that judges it)
-**Surface:** `.agents/rules/invariants-card.md`, `.cursor/rules/invariants-card.mdc`, `.claude/settings.json`, `scripts/harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `AGENTS.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md`
+**Surface:** `.agents/rules/invariants-card.md`, `.cursor/rules/invariants-card.mdc`, `.claude/settings.json`, `scripts/harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `AGENTS.md`, `_bmad-output/projects/pyforge-scribe/planning-artifacts/deferred-work-ledger.md`, `.github/workflows/pyforge-station-tests.yml`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`
 **Spec:** `planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
 **Given** compaction dropped "the test fails before the change" from the burn-down's last summary, and the harnesses differ in what they keep after compaction
-**When** the card is written at `.agents/rules/invariants-card.md` (at most 2,048 bytes, `trigger: always_on`), the Cursor rule is generated from it with `alwaysApply: true`, and Claude Code prints it from a `SessionStart` hook matched on `compact`
-**Then** the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, and a missing or failing `compact` hook, each with a mutation case
-**And** `AGENTS.md` names the card and its mechanisms in one line, and a scribe deferred-work row names Copilot, Codex and Devin cloud as having no documented mechanism
+**When** the card is written at `.agents/rules/invariants-card.md` (at most 2,048 bytes, `trigger: always_on`), each of its lines maps to the `AGENTS.md` section that states it, the Cursor rule is generated from it with `alwaysApply: true`, and Claude Code prints it from a `SessionStart` hook matched on `compact`
+**Then** the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, a missing or failing `compact` hook, a card line with no `AGENTS.md` anchor, and an `AGENTS.md` that stops naming the card, each with a mutation case
+**And** `AGENTS.md` names the card and its mechanisms in one line, the Change Log records one observed Claude Code `/compact` that re-injected the card, and two scribe deferred-work rows name Copilot, Codex and Devin cloud (no documented mechanism) and Cursor, Antigravity and Devin CLI (always-on, unverified after compaction)
 **Status:** backlog
 
 ### Story 43.3: the curated skills reach every harness through one generator
@@ -1802,14 +1803,14 @@ As an agent on Antigravity or Codex,
 I want the station skills and the planning skills where my harness looks,
 So that I can load the skill a task needs instead of guessing its rules.
 
-**Type:** feature • **Effort:** M • **Deps:** marshal 136.4 (same PR; it lands first or in the same commit) • **FR/AD:** spec-pyforge-scribe CAP-27 (amended 2026-11-30); FR-16 (amended with CAP-27); no scribe AD moves (cross-station: spec-pyforge-marshal AD-12, and AD-36 as marshal Story 136.4 amends it)
+**Type:** feature • **Effort:** M • **Deps:** marshal 136.4's skills half (same PR; it lands first, in an earlier commit) • **FR/AD:** spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under D42); FR-16 (amended with CAP-27); no scribe AD moves (cross-station: `pyforge-marshal:AD-12`, and `pyforge-marshal:AD-36` as marshal Story 136.4 amends it)
 **Flag:** `flag-exempt: detector-or-gate` (a generator and the meta-test that judges it)
-**Surface:** `.agents/skills/`, `scripts/harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `.gitignore`, `src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py`
+**Surface:** `.agents/skills/`, `scripts/harness_projection.py`, `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py`, `.gitignore`, `src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py`, the eight `.claude/skills/pyforge-<station>/SKILL.md` links, `.github/workflows/pyforge-station-tests.yml`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`, `docs/reference/bmad-estate-llms-full.md`, `docs/reference/skills-catalog.md`
 **Spec:** `planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
-**Given** Antigravity and Codex read skills only from `.agents/skills`, nothing is tracked there, the station skills sit at depth 3, and `.gitignore` ignores `/.agents/` for marshal's loop-home projection
-**When** `scripts/harness_projection.py --write` writes one relative link per curated skill (D11's fifteen and D33's three, eighteen) under `.agents/skills/`, they are force-added, and the `/.agents/` rule stays
-**Then** the meta-test reds a missing, extra, dangling or misnamed link and a tracked entry that is not a link, and the generator's check exits 1 naming each drifted path
-**And** `.gitignore` keeps its `/.agents/` line, marshal's meta-test checks an untracked path under the tree and passes, and the `.gitignore` comment says what is tracked there
+**Given** Antigravity and Codex read skills only from `.agents/skills`, nothing is tracked there, Claude Code reads only depth 1 of `.claude/skills`, the station skills sit at depth 3, and `.gitignore` ignores `/.agents/` for marshal's loop-home projection
+**When** `scripts/harness_projection.py --write` writes one relative link per curated skill (D11's fifteen and D33's three, eighteen) under `.agents/skills/`, which are force-added under the unchanged `/.agents/` rule, and one relative `SKILL.md` link per station skill at `.claude/skills/pyforge-<station>/SKILL.md` (D39), after marshal Story 136.4's skills half has landed
+**Then** the meta-test reds a missing, extra, dangling or misnamed link, a tracked entry that is not a link, a missing depth-1 station link, and a curated name whose two trees resolve to different files, and the generator's check exits 1 naming each drifted path
+**And** `.gitignore` keeps its `/.agents/` line, marshal's meta-test checks an untracked path under the tree and passes, the `.gitignore` comment says what is tracked there, every station suite and steward's trigger-map test pass, and the estate and skills catalogs stay current
 **Status:** backlog
 
 ### Story 43.4: the parity meta-test checks each harness's caps and skills and hooks
@@ -1818,14 +1819,14 @@ As a reviewer of an instruction-file change,
 I want the parity meta-test to red a change that breaks any first-class harness,
 So that parity is a gate, not a promise.
 
-**Type:** feature • **Effort:** M • **Deps:** 43.1, 43.3, steward 158.2, marshal 136.2 • **FR/AD:** spec-pyforge-scribe CAP-27 (amended 2026-11-30); FR-16 (amended with CAP-27); no AD moves
+**Type:** feature • **Effort:** M • **Deps:** 43.1, 43.3, steward 158.2, marshal 136.2 • **FR/AD:** spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under D42); FR-16 (amended with CAP-27); no AD moves
 **Flag:** `flag-exempt: detector-or-gate` (a meta-test that judges)
-**Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`
+**Surface:** `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py`, `.github/workflows/pyforge-station-tests.yml`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`
 **Spec:** `planning-artifacts/specs/spec-43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks.md`
 **Given** the parity module checks neither the harness windows, nor skill discovery, nor hook registration, nor the files that shadow `AGENTS.md`
-**When** it gains `harness_window_breaks`, `skill_discovery_breaks`, `hook_registration_breaks` and `shadow_file_breaks`, each with fixture trees, a live assertion and a mutation case per clause
-**Then** it exits 1, naming the clause, for an `AGENTS.md` past a harness's window, a curated skill a first-class harness cannot reach, a live-verified harness whose file does not register the session hook, or a tracked shadow file
-**And** it exits 0 on the live tree once 43.1, 43.3 and 158.2 have landed, and scribe's suites pass
+**When** it gains `harness_window_breaks`, `skill_discovery_breaks`, `hook_registration_breaks` and `shadow_file_breaks`, each with fixture trees, a live assertion and a mutation case per clause, the fixture cases shown red against a stub first
+**Then** it exits 1, naming the clause, for an `AGENTS.md` past a harness's window, a curated skill a first-class harness cannot reach or reaches through a second file, a live-verified harness whose file does not register the session hook, or a tracked shadow file
+**And** it exits 0 on the live tree once 43.1, 43.3 and 158.2 have landed, and scribe's suites and steward's trigger-map test pass
 **Status:** backlog
 
 ### Story 43.5: the remaining personal rules are promoted and the stale ones deleted
@@ -1839,8 +1840,8 @@ So that a lesson does not live only on one machine.
 **Surface:** `.claude/memory/feedback/`, `.claude/memory/project/`, `.claude/memory/reference/`, `.claude/memory/hubs/`
 **Spec:** `planning-artifacts/specs/spec-43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted.md`
 **Given** 85 team-relevant rules and three operator-only open items live only in the operator's personal memory, and 16 personal entries are stale
-**When** one `scribe capture --promote --source <scratch>` pass, confirmed once by the operator, writes each as a team record with a `--description` and a topic-hub line, and the 16 stale files are deleted (or moved) on the operator's yes in the session
-**Then** the team-memory index meta-test passes with every new record linked from exactly one hub, `scribe recall` on a compiled store cites a newly promoted record, and no new record names a home-directory path
-**And** each of the 85 personal originals carries `promoted: true`, the 16 stale files are gone from the personal memory and its index, and the three promoted stubs of Story 42.1 that Part 3 listed are still there
+**When** the personal memory is backed up, and one `scribe capture --promote --source <scratch>` pass, confirmed once by the operator for both the promotion and the stub write-back, writes each as a team record with a description of at most 120 characters (its scratch file's `description:`) and a topic-hub line, and each of the 16 stale files, re-verified with its ground recorded, is deleted (or moved) on the operator's yes in the session
+**Then** the team-memory index meta-test passes with every new record linked from exactly one hub, `scribe recall` on a compiled store cites a record this Story added, the added-record count equals the recorded tally, and no new record names a home-directory path
+**And** each of the 85 personal originals carries `promoted: true`, every stale file the Change Log does not keep is gone from the personal memory and its index, the backup exists, and the three promoted stubs of Story 42.1 that Part 3 listed are still there
 **Status:** backlog
 

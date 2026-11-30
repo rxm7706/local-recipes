@@ -16,6 +16,18 @@ surface:
   - 'src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py'
   - '.gitignore'
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py'
+  - '.claude/skills/pyforge-atlas/SKILL.md'
+  - '.claude/skills/pyforge-doctor/SKILL.md'
+  - '.claude/skills/pyforge-herald/SKILL.md'
+  - '.claude/skills/pyforge-marshal/SKILL.md'
+  - '.claude/skills/pyforge-mason/SKILL.md'
+  - '.claude/skills/pyforge-scribe/SKILL.md'
+  - '.claude/skills/pyforge-steward/SKILL.md'
+  - '.claude/skills/pyforge-warden/SKILL.md'
+  - '.github/workflows/pyforge-station-tests.yml'
+  - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
+  - 'docs/reference/bmad-estate-llms-full.md'
+  - 'docs/reference/skills-catalog.md'
   - '_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md'
 context:
   - _bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-pyforge-scribe/SPEC.md
@@ -39,6 +51,8 @@ deferred: []
 - marshal's meta-test asserts the literal `/.agents/` line and that `git check-ignore -q .agents/skills` exits 0 (`src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py:72-88`).
 - `run_adapters_sync` makes `<home>/.agents/skills` a directory symlink to `../.claude/skills` (`cli/adapters.py:836-866`, plan in `core/skill_projection.py:3-40`).
 
+**Claude Code cannot find the station skills either (review A3, ruling D39).** Claude Code reads skills only at `.claude/skills/<name>/SKILL.md` (`01:548-560`, § 9). `ls .claude/skills/pyforge-*/SKILL.md` finds nothing on 2026-11-30: each station skill sits at `.claude/skills/pyforge-<s>/<ver>/pyforge-<s>/SKILL.md`, behind the tracked `active` link. Ruling D39 (2026-11-30): the same generator projects the eight station skills to depth 1 under `.claude/skills/`, held by the same meta-test. Cursor, Copilot and Devin scan both trees, so they see each curated skill twice; both paths are links to one `SKILL.md`. CAP-27's "one source in each harness" becomes "one source file, reached by every harness".
+
 **Approach:** Tracked per-skill links, force-added under the unchanged ignore rule. The design is chosen over generated pointer directories for five reasons:
 
 1. A link cannot drift in content, only in target, which the check reads. That is the property marshal chose for its own projection (`skill_projection.py:30-36`).
@@ -49,26 +63,36 @@ deferred: []
 
 Force-adding is the `.cursor/` precedent (`.cursor/hooks.json` `$comment`). Keeping the `/.agents/` line keeps marshal's literal-line test (`:72-75`) green, and anything untracked under `.agents/` stays ignored. It does not keep `:78-88` green: in a scratch repository (git 2.53.0, 2026-11-30), `git check-ignore -q .agents/skills` exits 0 with nothing tracked below it and 1 once one link is force-added, while an untracked `.agents/skills/bar` still exits 0 and `--no-index` exits 0. So that assertion moves to an untracked path below the tree, which states the guarantee it was written for: a projected, untracked entry never rides a loop home's push. Un-ignoring would red both assertions.
 
+**The depth-1 projection for Claude Code (D39).** For each station skill the generator writes one tracked relative file link, `.claude/skills/pyforge-<s>/SKILL.md` → `active/pyforge-<s>/SKILL.md`, inside the SKF group directory that already holds the `active` link. It is a file link, not a copy: a version bump moves `active` and the link follows it, so no regeneration is needed. No station `SKILL.md` names a relative file (`grep` for markdown links in the eight, 2026-11-30: none), so nothing breaks when it is read from depth 1. `.claude/skills` is not ignored (`git check-ignore` exits 1 on the path), so a plain `git add` tracks it. The generator never touches the SKF-managed files beside it (`active`, the version directories, `skill-brief.yaml`). Scribe's AD-2 bars the scribe package from writing under `.claude/skills/` other than its own. `scripts/harness_projection.py` is a repository script outside `pyforge.scribe`, imports nothing from it, and writes only links, run by hand with `--write`, so AD-2 does not move (the spine's currency section of 2026-11-30 records this).
+
 The steps:
 
-1. Red first: `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py` (`live_tree`) asserts the tracked `.agents/skills/` entries equal the curated set. Each entry is a mode-`120000` link that resolves to a `SKILL.md` whose frontmatter `name` equals the link name. The generator's check must exit 0. Show it fails.
+1. Red first: `src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py` (`live_tree`) imports the generator lazily, inside each test, so a missing name reds the test instead of erroring at collection. Write the test and the generator's tuple (step 3), then run the test before `--write` (AC1):
+   - `test_tracked_agents_skills_equal_the_curated_set`: the tracked `.agents/skills/` entries equal the curated set. Each entry is a mode-`120000` link that resolves to a `SKILL.md` whose frontmatter `name` equals the link name. Its failure reads `tracked .agents/skills entries differ from the curated set`, then the missing and extra names.
+   - `test_station_skills_reach_claude_code_at_depth_one` (D39): each of the eight `.claude/skills/pyforge-<s>/SKILL.md` is a tracked mode-`120000` link that resolves to `active/pyforge-<s>/SKILL.md`, whose `name` is `pyforge-<s>`. Its failure reads `station skill links missing at depth 1`, then the names.
+   - `test_each_curated_skill_is_one_source_file` (D39): for each curated name, `.agents/skills/<name>/SKILL.md` and `.claude/skills/<name>/SKILL.md` resolve (`os.path.realpath`) to the same file.
+   - `test_generator_check_is_clean`: the generator's check exits 0.
 2. Write `scripts/harness_projection.py`: stdlib only, not a registered detector (no `DETECTOR`). Modes:
-   - check (default): exit 0 clean; 1 drift, naming each path and the fix (`--write`, then `git add -f`); 2 could-not-run, for a curated source with no `SKILL.md` or a real directory at a link path.
+   - check (default): exit 0 clean; 1 drift, naming each path and the fix (`--write`, then `git add -f` for `.agents/`, `git add` for `.claude/skills/`); 2 could-not-run, for a curated source with no `SKILL.md` or a real file or directory at a link path.
    - `--write`: creates or repoints each link, relative and atomic; removes a link whose name left the curated set; never touches a non-link.
    - `--root`: for tests.
-3. The one curated tuple is D11's list plus D33's three: the eight `pyforge-<station>` skills (each linked to `../../.claude/skills/pyforge-<s>/active/pyforge-<s>`), `conda-forge-expert`, `bmad-spec`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-retrospective`, `bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep` (each linked to `../../.claude/skills/<name>`).
-4. Run `--write`, then `git add -f .agents/skills`.
+3. The one curated tuple is D11's list plus D33's three: the eight `pyforge-<station>` skills (each linked to `../../.claude/skills/pyforge-<s>/active/pyforge-<s>`), `conda-forge-expert`, `bmad-spec`, `bmad-create-epics-and-stories`, `bmad-sprint-planning`, `bmad-build`, `bmad-code-review`, `bmad-retrospective`, `bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep` (each linked to `../../.claude/skills/<name>`). The eight depth-1 links of D39 derive from the same tuple's station names; no second list.
+4. Run `--write`, then `git add -f .agents/skills` and `git add .claude/skills/pyforge-*/SKILL.md`.
 5. Rewrite the `/.agents/` comment in `.gitignore:953-956`, keeping the rule line at `:957`. The comment's claims "never tracked" and "does not otherwise exist" stop being true. This is herald's surface: a co-governor memlog line.
-6. Change marshal's `test_git_check_ignore_covers_projected_agents_tree` (`test_skill_projection_manifest_untracked.py:78-88`) to check an untracked path under the tree (`.agents/skills/` plus a name the generator's tuple does not hold). Red first: it exits 1 once the links are tracked. This is marshal's surface: a co-governor memlog line on `spec-pyforge-marshal`, as Story 42.4 carried marshal's `ALLOW` list entry.
-7. Live check, once, recorded in the Spec Change Log: in an `agy` session in this repository, the agent names `pyforge-marshal` and `bmad-spec` among the skills it can load. If `agy` does not follow the links, stop and ask; the fallback is generated pointer directories.
+6. Change marshal's `test_git_check_ignore_covers_projected_agents_tree` (`test_skill_projection_manifest_untracked.py:78-88`) to check an untracked path under the tree (`.agents/skills/` plus a name the generator's tuple does not hold). Red first: it exits 1 once the links are tracked, its failure reading `git check-ignore says .agents/skills is NOT effectively ignored` (AC6). This is marshal's surface: a co-governor memlog line on `spec-pyforge-marshal`, as Story 42.4 carried marshal's `ALLOW` list entry.
+7. Live checks, once each, recorded in the Spec Change Log:
+   - in an `agy` session in this repository, the agent names `pyforge-marshal` and `bmad-spec` among the skills it can load. If `agy` does not follow the links, stop and ask; the fallback is generated pointer directories.
+   - in a Claude Code session in this repository, the skill list names the eight `pyforge-<station>` skills (D39). If Claude Code does not follow the file links, stop and ask.
+8. Add each path scribe's live-tree tests now read (`.agents/skills`, `scripts/harness_projection.py`, the eight `.claude/skills/pyforge-<s>/SKILL.md` links and each curated `.claude/skills/<name>`) to `scribe_live_paths` and the `on.pull_request.paths` and `on.push.paths` lists in `.github/workflows/pyforge-station-tests.yml`, and, where a test hands the repository root to the generator (`--root`), its `ROOT_HANDOFF_INPUTS` row in steward's `test_station_tests_trigger_map.py` (review B11). That test must exit 0 (AC11). This is steward's surface: a co-governor memlog line on `spec-pyforge-steward`.
+9. The depth-1 links put a `SKILL.md` at the top of each station's skill directory, which scribe's catalog (`catalog.py:422-427`) and the docs skills catalog (`scripts/docs_skills_catalog.py:65`) read before `active/`. Run `bmad-estate-check` and `docs-skills-catalog -- --check` (AC13, AC14); regenerate a page only if its check reds (`scribe catalog bmad-estate --write`, `docs-skills-catalog`), never by hand.
 
-Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`. Type / Effort / Deps: feature / M / marshal Story 136.4 (same PR; it lands first or in the same commit; see the risk below). Flag: `flag-exempt: detector-or-gate`.
+Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`. Type / Effort / Deps: feature / M / marshal Story 136.4's skills half (its Approach A), which lands first, in an earlier commit of the same PR; see the risk below. Marshal Story 136.5 (blocked with steward 158.4 under ruling D40) now carries 136.4's former `.mcp.json` half, and this Story does not wait on it. Flag: `flag-exempt: detector-or-gate`.
 
-**The risk marshal Story 136.4 closes:** every loop home is a git worktree of this repository (`~/.bmad-loops/pyforge-marshal/.git` names `.git/worktrees/pyforge-marshal`). Once the links land, `<home>/.agents/skills` is a real directory. `marshal adapters sync` then refuses to project over it (`MRS-ADP-007`, `cli/adapters.py:850-860`), and `adapters conform` reads it as a conflict (`core/conformance.py:143-149`). Sync plans a tree for every packaged profile, not only the active one (`ports/harness.py:591-605`), so this holds even though all eight loop homes run `[adapter] name = "claude"` today (`.bmad-loop/policy.toml` in each). Keeping the loop home working needs marshal to accept a tracked tree: gitignored per-skill links for every other canonical skill, beside the tracked ones. Marshal Story 136.4 does that under marshal's Spec: sync completes a per-skill tree and conform checks each link, amending marshal's AD-36 ("never a per-skill link", `skill_projection.py:30`) and CAP-6. It lands before this Story, or in the same commit.
+**The risk marshal Story 136.4 closes:** every loop home is a git worktree of this repository (`~/.bmad-loops/pyforge-marshal/.git` names `.git/worktrees/pyforge-marshal`). Once the links land, `<home>/.agents/skills` is a real directory. `marshal adapters sync` then refuses to project over it (`MRS-ADP-007`, `cli/adapters.py:850-860`), and `adapters conform` reads it as a conflict (`core/conformance.py:143-149`). Sync plans a tree for every packaged profile, not only the active one (`ports/harness.py:591-605`), so this holds even though all eight loop homes run `[adapter] name = "claude"` today (`.bmad-loop/policy.toml` in each). Keeping the loop home working needs marshal to accept a tracked tree: gitignored per-skill links for every other canonical skill, beside the tracked ones. Marshal Story 136.4's skills half does that under marshal's Spec: sync completes a per-skill tree and conform checks each link, amending `pyforge-marshal:AD-36` ("never a per-skill link", `skill_projection.py:30`) and spec-pyforge-marshal:CAP-6. Its conform must accept the shape of this Story's eight station links (review B8): a tracked link `pyforge-<s>` → `../../.claude/skills/pyforge-<s>/active/pyforge-<s>` resolves inside the canonical tree, but not to `<canonical>/<same name>`. So 136.4 accepts a tracked link that resolves inside the canonical tree to a directory whose `SKILL.md` `name` equals the link name, with a `pyforge-x` → `.../active/pyforge-x` fixture in its tests; without it, conform reds `MRS-CONFORM-001` on every loop home once this Story lands. The depth-1 `SKILL.md` links of D39 change no entry name in the canonical tree, so 136.4's per-skill tree needs nothing more for them.
 
 ### Living CAP citations
 
-- spec-pyforge-scribe CAP-27, amended 2026-11-30 (the curated skills reach `.agents/skills/<name>` as tracked links one generator writes); no scribe AD moves. Cross-station: spec-pyforge-marshal AD-12 and AD-36 (the projected tree), named in the marshal co-governor memlog line.
+- spec-pyforge-scribe CAP-27, amended 2026-11-30 and again the same day under ruling D42 (the curated skills reach `.agents/skills/<name>` as tracked links one generator writes, and the eight station skills reach `.claude/skills/<name>` at depth 1: one source file, reached by every harness); no scribe AD moves (AD-2 binds the scribe package, not this script). Cross-station: `pyforge-marshal:AD-12` and `pyforge-marshal:AD-36` (the projected tree), named in the marshal co-governor memlog line.
 
 ## Boundaries & Constraints
 
@@ -76,24 +100,32 @@ Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`.
 - Keep the `/.agents/` line in `.gitignore`; force-add the links.
 - Relative link targets only; never a home-directory or absolute path.
 - Keep the curated set in one tuple, in the generator; the meta-test imports it, never restates it.
+- One source file per curated skill: every path a harness scans for it resolves to the same `SKILL.md` (D39).
 - Run both suites of the station, and marshal's two suites, before each commit; read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
 **Never:**
 - Never un-ignore `/.agents/` whole, and never copy a skill's files.
-- Never land the links before marshal Story 136.4: it lands first, or in the same commit.
+- Never land the links before marshal Story 136.4's skills half: it lands first, in an earlier commit of the same PR.
+- Never touch the SKF-managed files of a station skill (`active`, the version directories, `skill-brief.yaml`); the generator writes only the `SKILL.md` link beside them.
 - Never run `marshal adapters sync` against a live loop home in this Story.
 - Never add a skill to the curated set beyond D11's and D33's lists without the operator's ruling.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
-**Given** Antigravity and Codex read skills only from `.agents/skills`, nothing is tracked there, the station skills sit at depth 3, and `.gitignore` ignores `/.agents/` for marshal's loop-home projection
-**When** `scripts/harness_projection.py --write` writes one relative link per curated skill (D11's fifteen and D33's three, eighteen) under `.agents/skills/`, they are force-added, and the `/.agents/` rule stays
-**Then** the meta-test reds a missing, extra, dangling or misnamed link and a tracked entry that is not a link, and the generator's check exits 1 naming each drifted path
-**And** `.gitignore` keeps its `/.agents/` line, marshal's meta-test checks an untracked path under the tree and passes, and the `.gitignore` comment says what is tracked there
+**Given** Antigravity and Codex read skills only from `.agents/skills`, nothing is tracked there, Claude Code reads only depth 1 of `.claude/skills`, the station skills sit at depth 3, and `.gitignore` ignores `/.agents/` for marshal's loop-home projection
+**When** `scripts/harness_projection.py --write` writes one relative link per curated skill (D11's fifteen and D33's three, eighteen) under `.agents/skills/`, which are force-added under the unchanged `/.agents/` rule, and one relative `SKILL.md` link per station skill at `.claude/skills/pyforge-<station>/SKILL.md` (D39), after marshal Story 136.4's skills half has landed
+**Then** the meta-test reds a missing, extra, dangling or misnamed link, a tracked entry that is not a link, a missing depth-1 station link, and a curated name whose two trees resolve to different files, and the generator's check exits 1 naming each drifted path
+**And** `.gitignore` keeps its `/.agents/` line, marshal's meta-test checks an untracked path under the tree and passes, the `.gitignore` comment says what is tracked there, every station suite and steward's trigger-map test pass, and the estate and skills catalogs stay current
 
-- **AC1 — The meta-test holds the set.** Red first: exit 1. Expected after: exit 0.
+- **AC1 — The meta-test holds the set.** Red first, after the generator's tuple exists and before `--write`: the two named tests exit 1, and the failure text names the drift. Expected: exit 0 from the whole line.
+
+  ```bash
+  M=src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py; mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && pixi run --frozen -e pyforge-scribe python -m pytest "$M::test_tracked_agents_skills_equal_the_curated_set" "$M::test_station_skills_reach_claude_code_at_depth_one" -q -p no:cacheprovider > "$HOME/.cache/pyforge-preflight-tmp/43-3-ac1-red.txt" 2>&1; test $? -eq 1 && grep -q 'tracked .agents/skills entries differ from the curated set' "$HOME/.cache/pyforge-preflight-tmp/43-3-ac1-red.txt" && grep -q 'station skill links missing at depth 1' "$HOME/.cache/pyforge-preflight-tmp/43-3-ac1-red.txt"
+  ```
+
+  Expected after: exit 0.
 
   ```bash
   pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py -q
@@ -102,7 +134,7 @@ Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`.
 - **AC2 — The generator finds no drift.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild python scripts/harness_projection.py
+  pixi run --frozen -e pyforge-guild python scripts/harness_projection.py
   ```
 
 - **AC3 — Eighteen tracked entries, every one a link.** Expected: exit 0.
@@ -123,47 +155,83 @@ Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`.
   git check-ignore -q .agents/skills/not-a-curated-skill
   ```
 
-- **AC6 — Marshal's projection guarantee holds.** Red first: `test_git_check_ignore_covers_projected_agents_tree` exits 1 once the links are tracked. Expected after: exit 0.
+- **AC6 — Marshal's projection guarantee holds.** Red first, once the links are tracked and before step 6: the named test exits 1 with its `check-ignore` message. Expected: exit 0 from the whole line.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-live-test
+  mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && pixi run --frozen -e pyforge-marshal python -m pytest "src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py::test_git_check_ignore_covers_projected_agents_tree" -q -p no:cacheprovider > "$HOME/.cache/pyforge-preflight-tmp/43-3-ac6-red.txt" 2>&1; test $? -eq 1 && grep -q 'git check-ignore says .agents/skills is NOT effectively ignored' "$HOME/.cache/pyforge-preflight-tmp/43-3-ac6-red.txt"
+  ```
+
+  Expected after step 6: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-live-test
   ```
 
 - **AC7 — Marshal's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-marshal pyforge-marshal-test
+  pixi run --frozen -e pyforge-marshal pyforge-marshal-test
   ```
 
-- **AC8 — Scribe's suites pass.** Expected: exit 0.
+- **AC8 — Scribe's package suite passes.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-scribe pyforge-scribe-test
+  pixi run --frozen -e pyforge-scribe pyforge-scribe-test
   ```
 
-- **AC9 — Scribe's suites pass.** Expected: exit 0.
+- **AC9 — Scribe's live-tree suite passes, PostgreSQL up first.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-scribe pyforge-scribe-live-test
+  pixi run --frozen -e pyforge-scribe-pg scribe-pg-up && pixi run --frozen -e pyforge-scribe pyforge-scribe-live-test
   ```
 
 - **AC10 — The surface is reconciled.** Expected: exit 0.
 
   ```bash
-  pixi run -e pyforge-guild spec-surface-check
+  pixi run --frozen -e pyforge-guild spec-surface-check
+  ```
+
+- **AC11 — CI runs scribe's live tests when a link or the generator changes (review B11).** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -p no:cacheprovider
+  ```
+
+- **AC12 — Eight depth-1 station links, each tracked, one source file per curated skill (D39).** Expected: exit 0.
+
+  ```bash
+  test "$(git ls-files -s -- '.claude/skills/pyforge-*/SKILL.md' | awk '$1=="120000"' | wc -l)" -eq 8 && python3 -c "import os,pathlib,sys; a=pathlib.Path('.agents/skills'); bad=[p.name for p in a.iterdir() if os.path.realpath(p/'SKILL.md')!=os.path.realpath(pathlib.Path('.claude/skills')/p.name/'SKILL.md')]; print(bad); sys.exit(1 if bad else 0)"
+  ```
+
+- **AC13 — The BMAD-estate catalog stays current.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild bmad-estate-check
+  ```
+
+- **AC14 — The docs skills catalog stays current.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild docs-skills-catalog -- --check
+  ```
+
+- **AC15 — Every station suite passes** (each station's tests read its own skill directory, which gains the depth-1 link). Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild pyforge-station-tests
   ```
 
 </intent-contract>
 
 ## Binding
 
-- Capabilities: spec-pyforge-scribe CAP-27 (amended 2026-11-30); no scribe AD moves.
+- Capabilities: spec-pyforge-scribe CAP-27 (amended 2026-11-30, and again under ruling D42 the same day); no scribe AD moves.
 - Dream: `docs/dreams/pyforge-scribe.md`, the 2026-11-29 entry (its Phase 3 clause on `.agents/skills`) and the 2026-11-30 entry.
-- Rulings: D11 (curated set, generator and meta-test), D33 (the three loop skills join it), D21 and D28(3), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 14a). The coordinator's correction of 2026-11-30: keep loop homes working; marshal Story 136.4 does it, in the same PR.
+- Rulings: D11 (curated set, generator and meta-test), D33 (the three loop skills join it), D21, D28(3), D37 (the ready Stories land in the Phase 3 PR), D39 (the depth-1 projection under `.claude/skills/`; one source file, reached by every harness) and D42 (the CAP-27 render), recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md` (section 6, Phase 3 item 14a). The coordinator's correction of 2026-11-30: keep loop homes working; marshal Story 136.4's skills half does it, in the same PR, first.
 - Epic: Epic 43, minted with this story.
 - Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`.
-- Landing: one branch and one PR for all of Phase 3 (ruling D30). This Story lands before 43.2, which adds the card to the same generator.
-- Co-governors: `spec-pyforge-herald` (`.gitignore`), `spec-pyforge-marshal` (its meta-test, and AD-12 and AD-36: a tracked tree now sits where the projection goes; AD-36 is amended by marshal Story 136.4); each gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
+- Landing: one branch and one PR for the ready Phase 3 Stories (ruling D30 as amended by D37). The PR's hand order: marshal 136.4's skills half, then this Story, then 43.2, which adds the card to the same generator.
+- Co-governors: `spec-pyforge-herald` (`.gitignore`), `spec-pyforge-marshal` (its meta-test, and `pyforge-marshal:AD-12` and `pyforge-marshal:AD-36`: a tracked tree now sits where the projection goes; marshal Story 136.4 amends the latter), `spec-pyforge-steward` (`.github/workflows/pyforge-station-tests.yml` and its trigger-map test), and every Spec `spec-surface-check` names for the eight `.claude/skills/pyforge-<s>/SKILL.md` links and a regenerated catalog page; each gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
 
 ## Verification
 
@@ -172,3 +240,4 @@ Ledger key: `43-3-the-curated-skills-reach-every-harness-through-one-generator`.
 ## Spec Change Log
 
 - 2026-11-30: minted in the Phase 3 planning commit from the station Dream's entries of 2026-11-29 and 2026-11-30 and the operator's rulings they name. Status `draft` until the Fable review passes it, then `ready-for-dev`. The ledger key starts at `backlog`; the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4). The design choice (tracked per-skill links over generated pointer directories) is recorded in the Approach.
+- 2026-11-30: the Fable review of the Phase 3 chain (`5018d3cb6f`), fixes applied with the operator's rulings D37, D39, D40 and D42 of that day. Finding 0: the marshal ADs are cited qualified (`pyforge-marshal:AD-12`, `pyforge-marshal:AD-36`). A3 and D39: the generator also writes the eight depth-1 `.claude/skills/pyforge-<s>/SKILL.md` links, held by two new tests (`test_station_skills_reach_claude_code_at_depth_one`, `test_each_curated_skill_is_one_source_file`) and AC12, with a Claude Code live check; the catalogs and every station suite are re-run (AC13 to AC15); scribe AD-2 does not move, since the generator is a repository script outside `pyforge.scribe`. B1 and B8: marshal 136.4's skills half lands first, and its conform accepts the station links' shape (a link resolving inside the canonical tree to a directory whose `SKILL.md` `name` is the link name); 136.4's `.mcp.json` half moved to marshal 136.5 under D40, which this Story does not wait on. B11: step 8 and AC11 put the links and the generator in CI's scribe trigger list. C17: AC1 and AC6 name their tests and grep the failure text; the test imports the generator lazily, so its red is exit 1, not a collection error. D items: ACs run `--frozen`; the live suite starts PostgreSQL first.

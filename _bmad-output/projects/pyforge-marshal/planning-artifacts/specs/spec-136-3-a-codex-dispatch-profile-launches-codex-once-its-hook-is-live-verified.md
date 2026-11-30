@@ -12,8 +12,12 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # the profile is input to CAP-306's gate, which refuses it until a live denial is recorded; a flag over it would be a second switch on one gate (spec-feature-flag-governance Q1; roster list)
 surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/codex.toml'
+  - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/harness_profile.py'
+  - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_codex.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
+  - 'src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py'
+  - '.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified.md'
 context:
   - _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/SPEC.md
@@ -79,24 +83,35 @@ notes = "..."
 
   A prompt that needs a per-profile prefix is a CAP-306 text change. Stop for the operator rather than add a profile
   field here.
-- **Workspace trust (ruling D34).** D34's rule for agy holds for Codex when this Story unblocks: marshal writes
-  Codex's project trust only for a dispatch worktree it created under a loop home, by exact path, once, journaled, as
-  Story 136.2 does for agy and `seed-claude-consent` does for Claude. The profile declares where Codex keeps that
-  trust in Story 136.2's `[workspace_trust]` table, read from the installed CLI's documentation and config, never
-  guessed. D34 covers workspace trust only. Codex's per-hook review ("Hooks need review: trust all") is not
-  workspace trust, and bypassing it stays the operator's ruling.
+- **Workspace trust (ruling D34, restated by D38).** The rule Story 136.2 builds for agy holds for Codex when this
+  Story unblocks: marshal writes Codex's project trust only for exactly the path `dispatch_worktree_path()` returns for
+  the run, once, journaled, as `seed-claude-consent` does for Claude, and the dispatch refuses with `MRS-DISP-003`,
+  the reason named, when that path is not trusted after the write. D34 covers workspace trust only. Codex's per-hook
+  review ("Hooks need review: trust all") is not workspace trust, and bypassing it stays the operator's ruling.
+- **Codex's trust store may not fit 136.2's table** (Fable review of `5018d3cb6f`, finding C13). 136.2's
+  `[workspace_trust]` names a JSON settings file and the key of a list of paths. The review reports that Codex keeps
+  project trust in its user config, `~/.codex/config.toml`, as a TOML table keyed by path
+  (`[projects."<path>"]` with `trust_level = "trusted"`). Read the shape from the installed CLI's documentation and
+  config, never guess it. If it is a table, the profile's `[workspace_trust]` schema and `adapters/workspace_trust.py`
+  change, and that is a CAP-306 text change: stop for the operator before writing either.
+
+**Blocked (ruling D31).** The exact act that unblocks this Story is the one that unblocks steward Story 158.3: the
+operator installs the `codex` CLI, 0.139 or later, so `codex --version` exits 0 from the host (dispatch) `PATH`, signs
+it in, and trusts this repository as a Codex project, so `.codex/hooks.json` and `.codex/config.toml` load. Only the
+operator flips the ledger key from `blocked`. It lands later in its own PR, with 158.3, not in the Phase 3 PR (ruling
+D37).
 
 Ledger key: `136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified`, `blocked` (D31). Type /
-Effort / Deps: feature / M / S-136.2 (the `[workspace_trust]` table and the trust write, D34); scribe Story 43.3 (ruling
-D33: the curated `.agents/skills` set carries `bmad-build-auto`); the operator's install of the `codex` CLI unblocks
-it; steward Story 158.3, blocked on the same install, then writes the record into this profile from a live denial;
-same PR, hand order. Flag: `flag-exempt: detector-or-gate`.
+Effort / Deps: feature / M / S-136.2 (the `[workspace_trust]` table and the trust write, D34 restated by D38); scribe
+Story 43.3 (ruling D33: the curated `.agents/skills` set carries `bmad-build-auto`); the operator's unblock act above;
+steward Story 158.3, blocked on the same act, then writes the record into this profile from a live denial; one PR,
+hand order 136.3 then 158.3. Flag: `flag-exempt: detector-or-gate`.
 
 ### Living CAP citations
 
 - spec-pyforge-marshal CAP-306, amended 2026-11-30: Codex gets a new profile, `codex.toml`, and its workspace trust
-  follows D34. CAP-165 and CAP-246 are realized with no text change. AD-11's write target (e) (amended 2026-11-30)
-  covers the trust write; no other AD moves.
+  follows D34 as restated by D38. CAP-165 and CAP-246 are realized with no text change. AD-11's write target (e)
+  (amended 2026-11-30, restated for D38) covers the trust write; no other AD moves.
 
 ## Boundaries & Constraints
 
@@ -112,15 +127,18 @@ same PR, hand order. Flag: `flag-exempt: detector-or-gate`.
   observation in `notes` and the Spec Change Log, and stop for the operator.
 - Record the profile's wire cell in a comment beside the missing `[wrapper]`, from `headroom wrap --help` read in
   the Guild environment (CAP-197's matrix; the `gemini.toml:53-58` precedent).
+- Re-point the marshal skill's citations that the change moves
+  (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`).
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
-- Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
+- Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on the branch.
 
 **Never:**
 - Never start this Story while its ledger key reads `blocked`. Only the operator flips it.
 - Never write `hook_live_verified` here. Steward Story 158.3 writes it, only from an observed live denial.
-- Never write Codex's trust for any path but a dispatch worktree marshal created under a loop home (D34): never `~`,
+- Never write Codex's trust for any path but the one `dispatch_worktree_path()` returns for the run (D38): never `~`,
   a loop-home root, the primary checkout or a prefix. Never change or remove an existing trust entry, and never write
   a hook-trust bypass or any other user setting of Codex.
+- Never change the `[workspace_trust]` schema or the trust adapter for Codex's store without the operator's ruling.
 - Never pass `--dangerously-bypass-hook-trust` without the operator's ruling.
 - Never guess a model map or an authcheck pattern.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
@@ -129,25 +147,28 @@ same PR, hand order. Flag: `flag-exempt: detector-or-gate`.
 
 **Given** Codex is first-class (D17, D21), marshal has no Codex profile, and no `codex` binary is on this machine
 (D31)
-**When** the operator installs the `codex` CLI (0.139 or later) and signs it in, and a packaged `codex` profile
-launches `codex exec` with the flags its installed help confirms, with no hook record
+**When** the operator installs the `codex` CLI (0.139 or later), signs it in and trusts this repository as a Codex
+project, and a packaged `codex` profile launches `codex exec` with the flags its installed help confirms, with no hook
+record
 **Then** `--harness codex` refuses with `MRS-DISP-003` and its skip reads `MRS-DISP-068`. A preference
 `[codex, cursor]` resolves `cursor`. With a fixture record, the walk reaches `codex`'s binary check. The rendered
-launch carries the prompt once, last
+launch carries the prompt once, last. Codex's trust is written only for the path `dispatch_worktree_path()` returns
+for the run, and a run whose path is not trusted after the write refuses with `MRS-DISP-003`
 **And** the packaged set is seven, the bmad-loop adapter map is unchanged, the attended live smoke is recorded as
 observed, and marshal's suites pass
 
-- **AC1 — The binary is installed.** Expected: exit 0 and a version of 0.139 or later, recorded. This step unblocks
-  the Story.
+- **AC1 — The binary is installed.** Expected: exit 0 and a version of 0.139 or later, recorded, with the operator's
+  sign-in and project trust (the unblock act above) recorded beside it.
 
   ```bash
   codex --version
   ```
 
-- **AC2 — The profile parses, renders and is refused unattended, and its trust follows D34.** New tests named with
-  `codex`, mirroring Story 136.2's AC1 and AC3: the Codex trust entry is written once, journaled, only for a dispatch
-  worktree under a loop home, and every other path is refused with no write. Expected: exit 0. Red first (exit 1,
-  recorded).
+- **AC2 — The profile parses, renders and is refused unattended, and its trust follows D38.** New tests named with
+  `codex`, mirroring Story 136.2's AC1 and AC3: the Codex trust entry is written once, journaled, only for the path
+  `dispatch_worktree_path()` returns for the run; `~`, the primary checkout, a loop-home root and a prefix are refused
+  with no write; and a run whose path is not trusted after the write refuses with `MRS-DISP-003`. Expected: exit 0.
+  Red first (exit 1, recorded with the failing assertion's text).
 
   ```bash
   pixi run -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit -q -k codex
@@ -204,12 +225,14 @@ observed, and marshal's suites pass
 - Capabilities: spec-pyforge-marshal CAP-306 (amended 2026-11-30; FR-255 amended with it); CAP-165 and CAP-246
   (realized); no AD moves.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
-- Rulings: D8, D9, D17, D21, D30, D31, D33 and D34, recorded in section 1 of the Tier-3 gap analysis
+- Rulings: D8, D9, D17, D21, D30 (as amended by D37), D31, D33, D34 and D38, recorded in section 1 of the Tier-3 gap
+  analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
   (section 6, Phase 3 item 13c).
 - Epic: Epic 136.
 - Ledger key: `136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified`, `blocked` (D31). It
-  unblocks when the operator installs the `codex` CLI (0.139 or later, on the dispatch `PATH`) and signs it in. Only
+  unblocks on the act steward Story 158.3 names: the operator installs the `codex` CLI (0.139 or later, so
+  `codex --version` exits 0 from the host `PATH`), signs it in, and trusts this repository as a Codex project. Only
   the operator flips the key.
 - Cross-station: steward Story 158.3 (`.codex/hooks.json` and `.codex/config.toml`, blocked on the same install)
   writes this profile's record from a live denial. It observes that denial under this profile's flags, in a fresh
@@ -218,9 +241,9 @@ observed, and marshal's suites pass
   under `.agents/skills`, and ruling D33 adds `bmad-build-auto` to the curated set scribe Story 43.3 tracks there, so
   this Story relies on 43.3 for the skill.
 - Within marshal: Story 136.2 adds the `[workspace_trust]` table and the trust write this Story reuses for Codex
-  (D34). Hand order: 136.2, then this Story.
-- Landing: branch `harness-parity-phase3`, one PR for all of Phase 3 (ruling D30), if it unblocks before the PR lands.
-  Otherwise the key stays `blocked` on `main`.
+  (D34 restated by D38). Hand order: 136.2, then this Story.
+- Landing: not in the Phase 3 PR (ruling D37, which amends D30). The key stays `blocked` on `main`; once the operator
+  unblocks it, this Story lands in its own PR with steward Story 158.3, from a branch off `origin/main`.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**`.
 
@@ -236,3 +259,9 @@ the one attended step.
   `~/.codex/` directory exists). It unblocks on the operator's install. The argv is read from upstream documentation
   and bmad-loop's `codex` profile, not verified. Ruling D34 extends 136.2's trust rule to Codex, and ruling D33 makes
   scribe Story 43.3 its skill dependency. Nothing is implemented.
+- 2026-11-30, after the Fable planning review of `5018d3cb6f` and the operator's rulings D37 and D38 of that day:
+  landing is its own PR with steward 158.3 once unblocked, never the Phase 3 PR (A1, D37); the trust rule targets
+  exactly the path `dispatch_worktree_path()` returns and fails closed with `MRS-DISP-003` (A2, D38); the unblock act
+  matches 158.3's, with the 0.139 floor (a low finding); C13: AC2's trust tests need `core/harness_profile.py`,
+  `adapters/workspace_trust.py`, `tests/unit/test_workspace_trust.py` and the marshal skill in the surface, and a TOML
+  trust table would be a schema change to stop on. Nothing is implemented.

@@ -23,6 +23,7 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/'
   - 'src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py'
+  - 'src/platform/tests/test_marshal_loop_homes_portal.py'
   - 'scripts/bmad_loop_baseline_drift_check.py'
   - 'scripts/fleet_picture.py'
   - 'scripts/fleet_scan.py'
@@ -122,7 +123,11 @@ Every caller above moves to it in this Story (AD-67):
 A stdlib test in `tests/scripts/` holds that nothing else resolves the root. It runs on every pull request through
 the Detectors workflow, which has no path filter (`.github/workflows/detectors.yml:65-69`); the core lane would miss a
 change under `scripts/` or `.claude/hooks/`. It uses the same AST rule as the measurement, plus a non-comment
-`.bmad-loops` line in a `scripts/*.sh`. Pinned paths each carry a reason, and the pins only shrink (the Story 117.6
+`.bmad-loops` line in a `scripts/*.sh`. A Python file is a `*.py` file, or a file whose first line is a `#!` naming
+`python`: the pinned `scripts/bmad-loop-worktree` has no extension and starts `#!/usr/bin/env python3`, so a
+`*.py`-only scan would never read it and its pin would be stale on day one (Fable review of `5018d3cb6f`, C12). It is
+the one such file under `scripts/` or `.claude/hooks/` that holds the name today (`scripts/bmad-switch` and
+`scripts/container-gates` hold neither). Pinned paths each carry a reason, and the pins only shrink (the Story 117.6
 pattern). The leaf's `contract.md` and README gain the module. Tests first, shown red.
 
 Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (steward
@@ -194,12 +199,22 @@ suites, Platform CI's local twin and `lint-types` exit 0
   - `BMAD_LOOP_HOME_ROOT` in a script;
   - a stale pin.
 
-  At least two `scope` tests pass:
+  At least three `scope` tests pass:
   - a docstring or help text with spaces is not flagged;
-  - nothing under a `tests/` directory is scanned.
+  - nothing under a `tests/` directory is scanned;
+  - an extensionless file whose first line is `#!/usr/bin/env python3` is scanned as Python, and one with a `#!`
+    naming another interpreter is not.
+
+  The guard is not in `tests/scripts/scripts-lib-test.txt`, so CI runs it only in the Detectors scripts-suite step,
+  `pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test` (`.github/workflows/detectors.yml:124-126`). Run it in
+  that environment, with skips reported: exit 0 and no `SKIPPED` line proves it stays stdlib-only and really runs
+  there (Fable review of `5018d3cb6f`, B13).
 
   ```bash
-  pixi run -e pyforge-guild python -m pytest tests/scripts/test_loop_home_has_one_resolver.py -q
+  mkdir -p "$HOME/.cache/pyforge-preflight-tmp"
+  pixi run --frozen -e pyforge-ci python -m pytest tests/scripts/test_loop_home_has_one_resolver.py -q -rs \
+    > "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log" 2>&1; echo "exit=$?"
+  grep -c SKIPPED "$HOME/.cache/pyforge-preflight-tmp/136-1-ac2.log"   # expected: 0
   ```
 
 - **AC3 — The contract lists the module, its four public names, `LOOP_HOME_DIRNAME` as an estate-bound constant
@@ -234,9 +249,11 @@ suites, Platform CI's local twin and `lint-types` exit 0
 
   Expected: exit 0 for each command.
 
+  The second command is the Detectors scripts-suite step itself, in CI's environment.
+
   ```bash
-  pixi run -e pyforge-guild scripts-lib-test
-  pixi run -e pyforge-guild python -m pytest tests/scripts -q -n auto --dist loadgroup
+  pixi run --frozen -e pyforge-guild scripts-lib-test
+  pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test
   ```
 
 - **AC7 — The touched stations' suites pass.** Expected: exit 0 for each.
@@ -251,8 +268,13 @@ suites, Platform CI's local twin and `lint-types` exit 0
   ```
 
 - **AC8 — The portal still lists loop homes from the override alone, and never scrapes a home directory.**
-  `src/platform/tests/test_marshal_loop_homes_portal.py` and `test_supervisor_tables.py` run in Platform CI's local
-  twin. Expected: exit 0.
+  `src/platform/tests/test_marshal_loop_homes_portal.py::test_portal_client_without_declared_root_lists_nothing` leaves
+  `HOME` alone today (`:55-60`), so it passes on any machine without `~/.bmad-loops` even if the client fell back to
+  the home default. It changes: `HOME` is set to a temporary directory holding a marked home
+  (`<tmp>/.bmad-loops/pyforge-x/_bmad/custom/.active-project`, the file's own `_provision`), the variable is unset,
+  and the listing is `[]`. Red first against a client that defaults to `loop_home_root()` (recorded), green against
+  `loop_home_root_override()`. That test and `test_supervisor_tables.py` run in Platform CI's local twin. Expected:
+  exit 0.
 
   ```bash
   pixi run -e pyforge-guild platform-ci-local-test
@@ -272,7 +294,7 @@ suites, Platform CI's local twin and `lint-types` exit 0
   spec-pyforge-core:CAP-12 (realized); AD-66, AD-67 and AD-68 as written; no AD moves.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort
   (`spec-pyforge-core` is hosted in the marshal project, as Epics 14, 52, 63, 71 and 117 were).
-- Rulings: the operator's rulings of 2026-11-29 and 2026-11-30 (D21, D30, D31), recorded in section 1 of the Tier-3
+- Rulings: the operator's rulings of 2026-11-29 and 2026-11-30 (D21, D30 as amended by D37, D31), recorded in section 1 of the Tier-3
   gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
   Its section 5 item 7 and its section 6 Phase 3 item 20 name this work.
 - Epic: Epic 136, minted with this story.
@@ -280,7 +302,8 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - Cross-station: steward Story 158.6 reads `pyforge.core.loop_home` for its loop-homes `init` row, moves the session
   hook's loop-home guard (`pre-shell.py:1251`) to the resolver as a governance act, and removes that pin from this
   Story's guard; hand order 136.1, then 158.6.
-- Landing: branch `harness-parity-phase3`, one PR for all of Phase 3 (ruling D30); one writer at a time.
+- Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
+  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.1 before steward 158.6.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). That includes `spec-pyforge-core` as co-governor of every station's
   `src/`.
@@ -295,3 +318,10 @@ suites, Platform CI's local twin and `lint-types` exit 0
   entry of that date and the operator's rulings it names. The measurement at `61a9c63eeb` found 24 hits in 18 files:
   14 files move and 4 are pinned; steward Story 158.6 later removes the session hook's pin. Status `draft` until the
   Fable planning review (ruling D30) passes it, then `ready-for-dev` (ruling D31). Nothing is implemented.
+- 2026-11-30, after the Fable planning review of `5018d3cb6f` (finding C12): the guard defines a Python file (`*.py`,
+  or a `#!` first line naming `python`), so the extensionless pin `scripts/bmad-loop-worktree` is read, with a scope
+  test for it; AC8's no-override portal test now sets `HOME` to a directory holding a marked home and expects `[]`,
+  and `src/platform/tests/test_marshal_loop_homes_portal.py` joins the surface. B13: AC2 runs the guard in
+  `-e pyforge-ci`, the environment CI runs it in, and fails on a skip; AC6 runs CI's scripts-suite step itself. D37:
+  landing reads the Phase 3 PR.
+  CAP-15's text already says "a Python file", so no render moves. Nothing is implemented.

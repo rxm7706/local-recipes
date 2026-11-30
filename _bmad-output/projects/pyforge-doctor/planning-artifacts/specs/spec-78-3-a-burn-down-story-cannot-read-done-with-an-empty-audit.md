@@ -44,7 +44,19 @@ context:
   - docs/dreams/pyforge-doctor.md
   - AGENTS.md
 warnings: []
-deferred: []
+deferred:
+  - summary: >-
+      `burn-down-audit`'s blocking Detectors step fails open: with no tracked story spec, or a file list it cannot
+      read, the source gives one `burn-down-audit-unevaluable` WARN, which exits 0 in that step.
+    evidence: >-
+      CAP-103 makes an absent subject the source's unevaluable WARN (AD-15), and Story 78.2 makes
+      `--fail-unevaluable` valid for `hunk-survival` only (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py`
+      validates the source-scoped flags). The hole is latent: every Detectors checkout holds about 2,100 tracked story
+      specs. Widening the flag to this source would amend CAP-103's text and AD-15's clause, which the Phase 3 review
+      fixes of 2026-11-30 do not render (the doctor section of the Fable review of `5018d3cb6f`). This deferral is its
+      record, for a later Story to close, beside `DW-doctor-78-2` (the same hole in `ledger-regression`).
+    location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py
+    severity: medium
 ---
 
 <intent-contract>
@@ -88,11 +100,15 @@ The rule:
   `## ` heading) must hold a Markdown table with at least one data row whose every cell is filled. A cell holding only
   `-`, `—`, `TBD` or `TODO` is empty. Otherwise it is one FAIL `burn-down-audit` naming the spec, its status and what
   is missing: no section, no table, or no complete row.
-- **Fail closed.** A spec whose frontmatter cannot be read but whose text names the page is a FAIL too, since its
-  status cannot be read. No tracked story spec at all is one `burn-down-audit-unevaluable` WARN (AD-15).
+- **Fail closed.** A spec whose frontmatter cannot be read but whose text names the page anywhere, its body included,
+  is a FAIL too, since neither its `context:` nor its status can be read. No tracked story spec at all is one
+  `burn-down-audit-unevaluable` WARN (AD-15). That WARN exits 0 in the blocking step: the step fails open on an empty
+  or unreadable file list. The hole is latent (every Detectors checkout holds the tracked specs), and closing it would
+  amend CAP-103 and AD-15, so it is this spec's `deferred:` entry, not built here.
 - **The OK finding** counts the specs read, the burn-down stories found and those judged `done`.
 
-**Today's tree** (read-only `size_78_3.py` in the planning scratch folder, HEAD `61a9c63eeb`): 2099 tracked story specs.
+**Today's tree** (read-only `size_78_3.py` in the planning scratch folder, HEAD `61a9c63eeb`): 2098 tracked story specs
+(re-counted in the review fixes with `git ls-tree` and the `frontmatter-duplicate-keys` pattern; the sizing said 2099).
 Four name the page. One lists it in `context:`: warden Story 38.1, `done`, with an Audit table of 13 complete rows, so
 it passes. The check would fail no spec on `main`.
 
@@ -117,8 +133,16 @@ per failure class of the gap analysis's § 2 (Story 38.1's table is the model); 
 spec without it. The "How to tell it worked" table and step 8 name the check, and the page's `sources:` gain the new
 module.
 
+**The row's proof is per hunk.** The full preflight's blocking `prove-rows --per-hunk` lane (steward Story 157.2,
+operator ruling D35) judges the row's fix commit hunk by hunk; under ruling D41 a judged hunk is a `.py` hunk outside
+tests and planning files whose revert changes the AST, and every other hunk (the workflow step, `pixi.toml`, the
+report schema, docs) is listed as not judged. So the row's `fixed:` line names, in backticks, a test node for each
+judged hunk of its fix commit: the new module, the `Source` member, the registry row and the dispatch entry each need
+one that fails when that hunk alone is reverted.
+
 Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`. Type / Effort / Deps: feature / M / 78.2
-(same PR; both edit the Detectors workflow, its two blocking-step tests and the compiled skill). Flag:
+(same PR; both edit the Detectors workflow, its two blocking-step tests and the compiled skill; cross-station, same
+PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land). Flag:
 `flag-exempt: detector-or-gate`.
 
 ### Living CAP citations
@@ -126,9 +150,12 @@ Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`. Type 
 - spec-pyforge-doctor CAP-103, minted 2026-11-30 (a burn-down story reads `done` only after its independent audit is
   written); CAP-93 (an absent subject is the source's unevaluable WARN), realized with no text change. No AD moves:
   a new `Source` member under the existing source and registry decisions (AD-3, AD-15).
-- The blocking step, `tests/scripts/test_detectors_blocking_steps.py` and steward's meta-test are steward's surface
-  (steward Story 155.1): a co-governor memlog line on spec-pyforge-steward, with no steward CAP text change. The how-to
-  and `docs/how-to/pause-ci.md` are steward's pages (owner `steward` in `docs/map.yaml`).
+- The blocking step and `tests/scripts/test_detectors_blocking_steps.py` were added by steward Story 155.1, and steward's
+  meta-test is in spec-pyforge-steward's surface: a co-governor memlog line and scoped stamp there, with no steward CAP
+  text change. `.github/workflows/detectors.yml` and `tests/scripts/test_detectors_blocking_steps.py` are in no Spec's
+  surface (the baseline lists them under none) and stay ungoverned in this story. The how-to and
+  `docs/how-to/pause-ci.md` are steward's pages by owner (`steward` in `docs/map.yaml`), and in spec-pyforge-doctor's
+  surface (`docs/how-to/**`), so doctor's own memlog line and stamp cover them.
 
 ## Boundaries & Constraints
 
@@ -142,8 +169,12 @@ Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`. Type 
   - one with one complete row (OK);
   - an `in-review` burn-down spec with no Audit (OK, not judged);
   - a `done` spec that names the page only in `surface:` (not a burn-down story);
-  - a burn-down spec with unreadable frontmatter (FAIL);
+  - a burn-down spec with unreadable frontmatter that names the page only in its body (FAIL);
   - a tree with no tracked story spec (the unevaluable WARN).
+- The row's nodes are new test functions of that module, never a new id in an existing parametrized list (a parametrize
+  id `origin/main` lacks is exit 2 to `prove-row`, steward Story 157.1), so the registration entries below are not a
+  row's node. Prefer nodes that reach the source through `python -m pyforge.doctor.sources burn-down-audit` or the
+  `DISPATCH` table, so a hunk reverted alone fails an assertion, not an import.
 - Register the source everywhere Story 77.2 registered `hunk-survival`:
   - `tests/unit/test_models.py`, `tests/unit/test_sources_dispatch.py`, `tests/unit/test_sources_registry.py` and
     `tests/meta/test_source_independence.py`;
@@ -153,27 +184,35 @@ Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`. Type 
   paragraph (`:38-45`) to name the third source.
   - In steward's `tests/meta/test_detectors_blocking_steps.py`, add the command to `_BLOCKING` (`:26-29`). The order
     test (`:63-67`) then expects the three steps right after `ledger-regression`.
-  - In `tests/scripts/test_detectors_blocking_steps.py`, add a case: a `git init` fixture tree holding one tracked,
-    `done` burn-down spec with an empty Audit table makes the step's own command exit 2 naming `burn-down-audit`. Add
-    the source to the green-on-this-branch parametrize (`:92-96`).
+  - In `tests/scripts/test_detectors_blocking_steps.py`, add a case,
+    `test_detectors_blocking_burn_down_audit_step_reds_an_empty_audit`: a `git init` fixture tree holding one tracked,
+    `done` burn-down spec with an empty Audit table. The step's own command, run with `--json`, exits 2, and its JSON
+    holds a finding with `check == "burn-down-audit"` and `status == "fail"` whose message or evidence names the
+    fixture spec's path and "no complete row". A name match alone is not enough: argparse's "invalid choice" error
+    also names the source. Add the source to the green-on-this-branch parametrize (`:92-96`).
 - Re-anchor the compiled doctor skill through the SKF tools: the new `Source` member moves the anchors after
-  `models.py:409`, and the new import moves `main` in `sources/__main__.py`. It stays at the 0.1.8 export Story 78.2
-  made, re-anchored, with `AGENTS.md`'s SKF block and `.claude/skills/.export-manifest.json` following, before scribe
-  Story 43.1's cut.
+  `models.py:409`, and the new import moves `main` in `sources/__main__.py`. The export is 0.1.8, re-anchored: Story
+  78.2's 0.1.8 if 78.2 had to re-anchor, else made here. `AGENTS.md`'s SKF block and
+  `.claude/skills/.export-manifest.json` follow. The `AGENTS.md` edit lands before scribe Story 43.3, the first of
+  scribe's 43.x `AGENTS.md` edits (the PR's `AGENTS.md` hand order: the pre-cut edits, this one among them, then 43.3,
+  43.2, 43.1's cut and 43.4).
 - Re-read and amend, each with `verified:` moved to the day of the change:
   - `docs/how-to/run-a-deferral-burn-down.md`: steps 7 and 8, the "How to tell it worked" table and `sources:`;
   - `docs/how-to/run-and-understand-detectors.md`, line 32: the blocking steps now include `burn-down-audit`;
   - `docs/how-to/pause-ci.md`, line 95: the blocking steps a pause skips include `burn-down-audit`.
 - Run `docs-detectors`, `docs-pixi-tasks` and `pyforge steward estate reconcile` after the `pixi.toml` edit.
 - Close `DW-doctor-cursor-pilot-2026-11-30-4` in the commit that carries the source and its tests, with a `fixed:` line
-  that Story 78.1's rules pass.
+  that Story 78.1's rules pass and that names a backticked test node for each judged hunk of that commit (ruling D41).
+  Keep the fix commit to hunks a named node pins: move an unpinned refactor to an earlier commit, or pin it.
 - Run both doctor suites before each commit, and read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
 **Never:**
 - Never judge whether the audit ran in a fresh session. No file records that mechanically; the table's presence is the
   checkable part.
-- Never judge a spec that names the page only in `surface:` or in its body.
+- Never judge a spec whose frontmatter reads and names the page only in `surface:`, or that names it only in its body.
+  The one exception is the fail-closed case above: a spec whose frontmatter cannot be read FAILs when its text names
+  the page anywhere.
 - Never extend `story-status`: it reads Tier-3 feeds that no CI checkout has.
 - Never write to a story spec, and never import a station package.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:`. That would make it a burn-down story
@@ -184,11 +223,11 @@ Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`. Type 
 
 ## Acceptance Criteria
 
-**Given** a burn-down story can reach `done` with an empty `## Audit` section, `story-status` reads only gitignored feeds,
-and no source reads a story spec's Audit
+**Given** a burn-down story can reach `done` with an empty `## Audit` section, `story-status` reads only gitignored
+Tier-3 feeds (so it judges nothing in CI), and no source reads a story spec's Audit
 **When** a new Doctor source `burn-down-audit` reads every tracked story spec, treats a spec whose `context:` lists
 `docs/how-to/run-a-deferral-burn-down.md` as a burn-down story, and fails one that reads `done` without an Audit table
-holding a complete row, and a blocking Detectors step re-runs it
+holding a complete row, and a blocking Detectors step in ruling D1's shape re-runs it
 **Then** the fixture cases each reach their verdict, the step's own command exits 2 on a fixture tree holding such a
 spec, and today's tree passes (warden Story 38.1, the one burn-down story, has 13 complete rows)
 **And** the source is registered, dispatched, in the report schema, in `detectors-ci` as `burn-down-audit-check` and in
@@ -201,11 +240,13 @@ the contract, the how-to says what the check holds, and the doctor and steward s
   pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py -q
   ```
 
-- **AC2: today's tree passes, and the one burn-down story is judged.** Expected: exit 0. The source exits 0, with no
-  FAIL and an OK finding that counts at least one `done` burn-down story judged.
+- **AC2: today's tree passes, and the one burn-down story is judged, in this environment and in CI's.** Expected: exit 0
+  for each. The source exits 0, with no FAIL and an OK finding that counts at least one `done` burn-down story judged.
+  The second command runs in the Detectors workflow's locked `detectors` environment.
 
   ```bash
   pixi run -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','burn-down-audit','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==0 and isinstance(f,list) and not any(x['status']=='fail' for x in f) and any(x['status']=='ok' and x['evidence'].get('judged',0)>=1 for x in f); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e detectors python -c "import json,subprocess,sys; p=subprocess.run([sys.executable,'-m','pyforge.doctor.sources','burn-down-audit','--json'],capture_output=True,text=True); f=json.loads(p.stdout or 'null'); ok=p.returncode==0 and isinstance(f,list) and not any(x['status']=='fail' for x in f) and any(x['status']=='ok' and x['evidence'].get('judged',0)>=1 for x in f); sys.exit(0 if ok else 1)"
   ```
 
 - **AC3: the task runs on this branch.** Expected: exit 0.
@@ -214,9 +255,12 @@ the contract, the how-to says what the check holds, and the doctor and steward s
   pixi run -e pyforge-guild burn-down-audit-check
   ```
 
-- **AC4: the blocking step reds an empty audit and is green here.** Expected: exit 0 for each.
+- **AC4: the blocking step reds an empty audit by its check, and is green here.** Expected: exit 0 for each. The first
+  command runs the named case (its JSON holds a `burn-down-audit` FAIL naming the fixture spec and "no complete row");
+  the last is the CI lane's own task.
 
   ```bash
+  pixi run -e pyforge-guild python -m pytest "tests/scripts/test_detectors_blocking_steps.py::test_detectors_blocking_burn_down_audit_step_reds_an_empty_audit" -q
   pixi run -e pyforge-guild python -m pytest tests/scripts/test_detectors_blocking_steps.py -q
   pixi run -e pyforge-guild scripts-lib-test
   ```
@@ -248,10 +292,12 @@ the contract, the how-to says what the check holds, and the doctor and steward s
   pixi run -e pyforge-guild docs-currency-check
   ```
 
-- **AC9: the row is proved.** Expected: exit 0.
+- **AC9: the row is proved, hunk by hunk.** Expected: exit 0: the whole-commit proof holds and no judged hunk of the
+  fix commit reads `unpinned` (rulings D35 and D41; the full preflight's `prove-rows --per-hunk` lane judges it the
+  same way).
 
   ```bash
-  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-4 --station doctor
+  pixi run -e pyforge-guild pyforge steward preflight prove-row DW-doctor-cursor-pilot-2026-11-30-4 --station doctor --per-hunk
   ```
 
 - **AC10: doctor's package suite passes.** Expected: exit 0.
@@ -260,13 +306,19 @@ the contract, the how-to says what the check holds, and the doctor and steward s
   pixi run -e pyforge-doctor pyforge-doctor-test
   ```
 
-- **AC11: doctor's live-tree suite passes, the re-anchored skill included.** Expected: exit 0.
+- **AC11: doctor's coverage floor holds.** Expected: exit 0, after AC10 (which writes the coverage file it judges).
+
+  ```bash
+  pixi run -e pyforge-doctor pyforge-doctor-coverage-gate
+  ```
+
+- **AC12: doctor's live-tree suite passes, the re-anchored skill included.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-doctor pyforge-doctor-live-test
   ```
 
-- **AC12: lint and types pass.** Expected: exit 0.
+- **AC13: lint and types pass.** Expected: exit 0.
 
   ```bash
   pixi run -e pyforge-guild lint-types
@@ -278,16 +330,22 @@ the contract, the how-to says what the check holds, and the doctor and steward s
   moves.
 - Row: `DW-doctor-cursor-pilot-2026-11-30-4` (doctor's `deferred-work-ledger.md`), from warden Story 38.1's § Audit,
   finding D4.
+- Deferred: `DW-doctor-78-3`, the step's fail-open on an empty or unreadable file list (this spec's `deferred:`).
 - Dream: `docs/dreams/pyforge-doctor.md`, the 2026-11-30 entry on the Cursor pilot's audit.
-- Rulings: D30 and D31 of 2026-11-30; D1 of 2026-11-29 (the blocking step's shape); D14 of 2026-11-29 (the how-to's run
-  shape, whose step 7 this check holds). All are recorded in section 1 of the Tier-3 gap analysis
+- Rulings: D30 ("One PR for all"), as amended by D37 ("Land without them"), and D31 of 2026-11-30; D35 ("Block": the
+  per-hunk lane of the full preflight) and D41 (per-hunk judges `.py` hunks with an AST change only, and lists the
+  rest) of 2026-11-30; D1 of 2026-11-29 (the blocking step's shape); D14 of 2026-11-29 (the how-to's run shape, whose
+  step 7 this check holds). All are recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
-- Co-governor: spec-pyforge-steward, for the workflow step, the two blocking-step tests and steward's two how-to pages
-  (memlog line, scoped stamp; no CAP text change).
+- Co-governor: spec-pyforge-steward, for steward's `tests/meta/test_detectors_blocking_steps.py` only (memlog line,
+  scoped stamp; no CAP text change). The workflow step and `tests/scripts/test_detectors_blocking_steps.py` are in no
+  Spec's surface and stay ungoverned in this story; the three how-to pages are spec-pyforge-doctor's surface.
 - Epic: Epic 78. Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`.
-- Capability ledger: `pyforge-doctor:CAP-103` needs a row in `docs/foundry/capability-ledger.yaml`
-  (`pyforge steward cutover plan --append`, mode `rebuild`), added in the planning commit with the CAP.
-- Landing: branch `harness-parity-phase3`, one PR (D30); last of Epic 78.
+- Capability ledger: `pyforge-doctor:CAP-103` has its row in `docs/foundry/capability-ledger.yaml`, mode `B-only`
+  (rule 7: never built; this story carries it), added in the planning commit with the CAP.
+- Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
+  and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); last of Epic 78. Its `AGENTS.md`
+  SKF-line edit lands before scribe Story 43.3. AC9 waits for steward's `--per-hunk` on the branch.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5).
 
@@ -301,3 +359,11 @@ the contract, the how-to says what the check holds, and the doctor and steward s
   that date and the rulings it names. Status `draft`; the ledger key reads `backlog`. Nothing is implemented.
   Today's tree, read-only at `61a9c63eeb`: 2099 tracked story specs; four name the how-to; one (warden 38.1) lists it in
   `context:` and passes with 13 complete Audit rows; no spec fails.
+- 2026-11-30: the Fable planning review of `5018d3cb6f` (B3 and the doctor section) and rulings D37 and D41. The
+  blocking-step case asserts the `burn-down-audit` FAIL by check, status, spec path and reason, under `--json` (AC4,
+  named node). The step's fail-open on an empty or unreadable file list is this spec's `deferred:` entry, since closing
+  it would amend CAP-103 and AD-15. The unreadable-frontmatter rule and the `Never` line now agree (a spec whose
+  frontmatter cannot be read FAILs when its text names the page anywhere). AC2 also runs in the `detectors`
+  environment; AC11 runs the coverage floor; the row names a node per judged hunk and is proved `--per-hunk` (AC9).
+  The re-anchor takes Story 78.2's 0.1.8 if it made one. The spec count is re-counted as 2098, and the
+  capability-ledger mode is corrected to the row's own `B-only`.

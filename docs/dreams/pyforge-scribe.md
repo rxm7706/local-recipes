@@ -459,7 +459,9 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   one operator's personal memory (gap analysis, Tier 3,
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
   section 1). Operator rulings of 2026-11-30: D30 (Phase 3, the eight pilot gate rows plus the parity rollout, is one
-  planning commit, one Fable review, then one branch and one PR), D31 (only `cursor-agent` and `agy` are installed
+  planning commit, one Fable review, then one branch and one PR; amended the same day by D37: the PR lands its ready
+  Stories, and the blocked steward Stories 158.3, 158.4 and 158.5 and marshal Story 136.3 each land later in their
+  own PR, once the operator unblocks that harness), D31 (only `cursor-agent` and `agy` are installed
   here; the Codex, Copilot cloud agent and Devin Stories are minted `blocked`, each naming what unblocks it, and only
   the operator flips a blocked key), D32 (keep the SKF index at the root: the `bmad:context` block shrinks through
   `bmad-project-context`, compact SKF snippets are re-exported, and the root lands near 13.5 KB under the 16 KiB cap;
@@ -474,22 +476,32 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   realizes CAP-1 (one `scribe capture --promote` pass) and CAP-36 (each new record under one topic hub) with no text
   change. No CAP and no FR is minted. It decomposes as Epic 43. Story 43.1 cuts `AGENTS.md` under the 16 KiB cap and
   200 lines: the block through `bmad-project-context` with the operator, the SKF block through `skf-export-skill`,
-  and the rest read on trigger. Story 43.2 writes an invariants card of at most 2,048 bytes that Claude Code (a
-  `SessionStart` hook on `compact`), Cursor (an `alwaysApply` rule) and Antigravity (an `always_on` rule) re-inject;
-  a deferred-work row names Copilot, Codex and Devin cloud, which document no such mechanism. Story 43.3 links the 18
+  and the rest read on trigger. Story 43.2 writes an invariants card of at most 2,048 bytes, each line a rule
+  `AGENTS.md` states. Claude Code re-injects it through a `SessionStart` hook on `compact`, the one documented
+  mechanism, observed once before the Story is done; Cursor (an `alwaysApply` rule) and Antigravity (an `always_on`
+  rule) carry it as always-on rules, unverified after compaction. Two deferred-work rows name those two (with Devin
+  CLI) as unverified and Copilot, Codex and Devin cloud as having no mechanism. Story 43.3 links the 18
   curated skills into `.agents/skills/` as tracked per-skill links that one generator writes, force-added under the
-  unchanged `/.agents/` ignore; marshal Story 136.4, which lets a loop home complete such a tree, lands first or in
-  the same commit. Story 43.4 extends the parity meta-test to each harness's window, skill discovery, hook
-  registration for every live-verified harness, and the files that shadow `AGENTS.md`. Story 43.5 promotes the 85
+  unchanged `/.agents/` ignore, and links the eight station skills at depth 1 under `.claude/skills/` for Claude Code;
+  marshal Story 136.4's skills half, which lets a loop home complete such a tree, lands first. Story 43.4 extends the
+  parity meta-test to each harness's window, skill discovery, hook registration for every live-verified harness, and
+  the files that shadow `AGENTS.md`. Story 43.5 promotes the 85
   remaining rules and the three operator-only items in one confirmed pass, and deletes the 16 stale entries on the
   operator's yes in the session. No scribe Story is blocked. The clauses of 43.2 and 43.4 that touch Codex, Copilot
   and Devin assert nothing until steward's blocked Stories 158.3, 158.4 and 158.5 land their records: Codex unblocks
   when its binary is installed, the Copilot cloud agent when the operator starts a session, Devin when it is
-  installed. One PR with doctor Epic 78, steward Epics 157 and 158 and marshal Epic 136. **Constraints:** the
-  `bmad:context` block moves only through `bmad-project-context`, and the SKF block only through `skf-export-skill`;
-  inside the PR, `AGENTS.md` is edited in the order 157.3, 157.4, 158.x, 43.2, then the 43.1 cut, and 43.3 lands
-  before 43.2; `/.agents/` stays ignored and the tracked links are force-added; no new nested `AGENTS.md`; capture
-  hygiene holds (no secrets, decision-grade facts only, one rule per record, each with `--description`), and a
+  installed. One PR with doctor Epic 78, steward Epics 157 and 158 and marshal Epic 136, for their ready Stories
+  (D37). The Fable review of this chain, the same day, brought rulings D37 to D42. Two touch scribe besides D37. D39:
+  the eight station skills are also projected to depth 1 under `.claude/skills/` by Story 43.3's generator, held by
+  its meta-test; CAP-27's "one source in each harness" becomes "one source file, reached by every harness". D42
+  approves the CAP-27 render of the review's fixes: D39, the card's re-injection claimed only where documented or
+  observed, and the card as the one per-tool restatement, each line mapped to an `AGENTS.md` section. D38, D40 and D41
+  touch no scribe Story. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
+  SKF block only through `skf-export-skill`; inside the PR, `AGENTS.md` is edited in the order steward 157.3, 157.4,
+  158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2 and 78.3 before the cut,
+  and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are
+  force-added; no new nested `AGENTS.md`; capture hygiene holds (no secrets, decision-grade facts only, one rule per
+  record, each with a description of at most 120 characters), and a
   personal file is deleted only on the operator's yes in the session; no flag on the docs and chore Stories, and
   `flag-exempt: detector-or-gate` on the generator, the card's hook and the meta-test; no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.

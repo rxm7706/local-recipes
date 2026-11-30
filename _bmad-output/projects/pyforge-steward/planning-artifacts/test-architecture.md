@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 3d8c6c1de0e4d926
-story_count: 587
+source_fingerprint: 895da81c5da65e54
+story_count: 597
 test_file_count: 187
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 587
-- **Epics parsed:** 156
+- **Stories parsed:** 597
+- **Epics parsed:** 158
 - **Test files inventoried:** 187 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `3d8c6c1de0e4d926`
+- **Source fingerprint:** `895da81c5da65e54`
 
 ## Risk Assessment
 
@@ -40,6 +40,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 78: Two platform auth controls stop failing open (security hotfix)
 - Epic 87: The platform host boots without the optional engines it mounts (fix under unifying CAP-10)
 - Epic 102: The Pages deploy workflow is steward's duct (spec-pyforge-steward CAP-168)
+- Epic 158: The session hook reaches every first-class harness, one live denial at a time (spec-pyforge-steward CAP-165 and CAP-183, amended)
 
 ### Medium-risk epics
 
@@ -177,6 +178,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 154: The deferral burn-down closes what is done and fixes what is small
 - Epic 155: The gates bind every machine and every PR (spec-pyforge-steward CAP-154, CAP-159, CAP-165 and CAP-183, amended)
 - Epic 156: The Cursor pilot runs under the same gates (spec-pyforge-steward CAP-186; CAP-159, CAP-165 and CAP-183 amended)
+- Epic 157: The pilot's four steward gate gaps close (spec-pyforge-steward CAP-159, CAP-165 and CAP-186, amended)
 
 ### Low-risk epics
 
@@ -976,6 +978,16 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 156.4 | platform-ci-local reclaims a Postgres left by an older preflight scratch | none observed |
 | 156.5 | the session hook covers Cursor's before-tool events and fails closed on a pay... | none observed |
 | 156.6 | a tracked Cursor MCP config lists no submission tool | none observed |
+| 157.1 | prove-row judges a new test in an existing test file and proves each hunk of ... | none observed |
+| 157.2 | a full preflight proves every fixed row the branch resolves and its receipt s... | none observed |
+| 157.3 | the receipt names its preflight run and a session can neither hand-post it no... | none observed |
+| 157.4 | the session hook denies an API merge and a direct push to main | none observed |
+| 158.1 | the session hook knows a submission tool under any server-name prefix, and Cl... | none observed |
+| 158.2 | the session hook covers Antigravity, live-verified with agy, and Antigravity ... | none observed |
+| 158.3 | the session hook covers Codex, and Codex gets a tracked MCP config | none observed |
+| 158.4 | the session hook covers the Copilot cloud agent | none observed |
+| 158.5 | the session hook covers Devin, and Devin gets a tracked MCP config | none observed |
+| 158.6 | steward init says whether this machine has the instruction mode, MCP, CFE dat... | none observed |
 
 ## Quality Gates
 

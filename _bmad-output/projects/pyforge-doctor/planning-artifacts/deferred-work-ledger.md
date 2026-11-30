@@ -3649,9 +3649,34 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
 
 - source_spec: `planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
   summary: `ledger-regression` has the lost-base hole this story closes for `hunk-survival`: an unresolvable base or head is a cannot-evaluate WARN, which exits 0 in its blocking Detectors step.
-  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:513-532` returns one WARN for an unresolvable base (`:534-549` for head), and `.github/workflows/detectors.yml:297-298` runs the source bare in its blocking step (ruling 2026-09-14). This story makes `--fail-unevaluable` valid for `hunk-survival` only. The planner's call recorded with ruling D30 of 2026-11-30 keeps the hole out of this story: it is recorded as a deferred row in a later Story.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:513-532` returns one WARN for an unresolvable base (`:534-549` for head), and `.github/workflows/detectors.yml:297-298` runs the source bare in its blocking step (ruling 2026-09-14). This story makes `--fail-unevaluable` valid for `hunk-survival` only. The planner's call of 2026-11-30 (section 1 of the gap analysis, listed after ruling D35) keeps the hole out of this story. This deferral is its record, for a later Story to close.
   location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
   origin: spec-deferred a494a19f3cbc — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  owner: doctor
+  severity: medium
+  promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-78-1: `hunk-survival-unbacked-fix` passes a planning-only `fixed:` line that names any commit that changed code, even one that never touched the row's `location:` paths.
+
+- source_spec: `planning-artifacts/specs/spec-78-1-a-resolution-line-a-branch-writes-cites-only-what-exists.md`
+  summary: `hunk-survival-unbacked-fix` passes a planning-only `fixed:` line that names any commit that changed code, even one that never touched the row's `location:` paths.
+  evidence: CAP-102 (amended 2026-11-30) fails such a line only when it "names no commit that changed a file outside" the ledgers and planning files, and Story 78.1 builds exactly that rule (`hunk_survival.py`, `_judged_rows` and the new unbacked-fix check). Tying the named commit to the row's `location:` paths would amend CAP-102's text, which the Phase 3 review fixes of 2026-11-30 do not render (finding "Unbacked-fix accepts any code SHA" of the Fable review of `5018d3cb6f`). This deferral is its record, for a later Story to close.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: spec-deferred 716c22509c9a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  owner: doctor
+  severity: low
+  promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-78-3: `burn-down-audit`'s blocking Detectors step fails open: with no tracked story spec, or a file list it cannot read, the source gives one `burn-down-audit-unevaluable` WARN, which exits 0 in that step.
+
+- source_spec: `planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
+  summary: `burn-down-audit`'s blocking Detectors step fails open: with no tracked story spec, or a file list it cannot read, the source gives one `burn-down-audit-unevaluable` WARN, which exits 0 in that step.
+  evidence: CAP-103 makes an absent subject the source's unevaluable WARN (AD-15), and Story 78.2 makes `--fail-unevaluable` valid for `hunk-survival` only (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py` validates the source-scoped flags). The hole is latent: every Detectors checkout holds about 2,100 tracked story specs. Widening the flag to this source would amend CAP-103's text and AD-15's clause, which the Phase 3 review fixes of 2026-11-30 do not render (the doctor section of the Fable review of `5018d3cb6f`). This deferral is its record, for a later Story to close, beside `DW-doctor-78-2` (the same hole in `ledger-regression`).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py
+  origin: spec-deferred 3e2c1a85d469 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  owner: doctor
   severity: medium
   promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
