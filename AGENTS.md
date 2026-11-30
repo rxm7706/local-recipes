@@ -2,6 +2,62 @@
 
 The framework-neutral contract for every agent and harness (§ *How each harness loads this file*).
 
+## Dream-first workflow (MANDATORY — every agent, every framework)
+
+1. **No work without a Dream + Spec — a small fix included; item 5 names the one carve-out.**
+   Before implementing a feature, migration, packaging effort, fix or refactor, a **Dream** (the
+   raw, pre-technical aspiration) must exist as a dated entry on the owning station's Dream,
+   `docs/dreams/pyforge-<station>.md` (a standalone `docs/dreams/<slug>.md` needs a
+   `fold-exemption:`, § Pre-PR checklist item 6), and **`bmad-spec`** must have distilled it
+   into **the Spec** (five fields + companions) — the unit of contract everything downstream
+   binds to. For product / platform scope the planning chain (`bmad-product-brief` → `bmad-prd` →
+   `bmad-architecture` → `bmad-create-epics-and-stories`) then decomposes that Spec; it is not a
+   substitute for it (Charter § The Lexicon §2). Spec and planning artifacts live in
+   `_bmad-output/projects/<slug>/planning-artifacts/`.
+2. **Keep status current, whoever does the work** (Claude, Cursor, Gemini, Devin, Copilot, a human,
+   any framework). A Spec moves `draft → ready → shipped`; a station Spec stays `ready`, and its
+   CAPs carry the dates (`(ready <date>)`, then `(shipped <date>)` once met;
+   `docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md` § 4); a story spec moves as
+   § *Behavioural guidelines* item 6 says.
+3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-build-auto`) can watch
+   `docs/dreams/`, run `bmad-spec` on a new Dream, and drive the build unattended — so "a Dream is
+   written" can trigger "BMAD creates the spec" with no human in the loop. The default way to run
+   a story is `marshal factory dispatch` (single story) or `marshal factory spin` (multi-story):
+   both journal the run and benchmark it against the shared substrate/compression layers.
+   Invoking `bmad-build-auto` bare is a sanctioned but unmeasured path — it forgoes those layers,
+   the journal entry, and the per-harness savings benchmark that reads it.
+4. **Gap-closure and realization work are not exempt.** Closing a realization gap, realizing a
+   capability, or fixing an effort whose stories already exist still starts with a **Dream seed**
+   (a dated entry on the owning station's Dream that names every chain it binds) and `bmad-spec`
+   deriving the Spec from it — never with "draft the story specs and dispatch". Operator ruling
+   2026-09-12, minted on the CAP-17 run-state gap; that seed,
+   [`archive/docs/dreams/run-state-one-publisher.md`](archive/docs/dreams/run-state-one-publisher.md),
+   is the archived pre-fold form (a standalone `status: dreamt` file, which now needs a
+   `fold-exemption:`).
+5. **Spec → Story before code.** A `ready` Spec is a contract, not a work order. Once `bmad-spec`
+   produces it inside a BMAD project, decompose its capabilities into a numbered Story (or
+   Stories) in that project's `epics.md` and reflect it in the ledger (the Tier-3 feed, then
+   `sprint-ledger-sync`) — via
+   `bmad-sprint-planning` / `bmad-create-epics-and-stories`, or by hand mirroring the project's
+   own established numbering convention when those skills aren't invoked directly — **before**
+   touching any file outside `docs/dreams/` or the Spec folder itself. A mechanically
+   well-understood, single-CAP fix is not an exemption: skipping the Story skips the one place
+   the dev/review loop and retro triggers this repo relies on actually fire. The one carve-out
+   (operator ruling 2026-11-01): a standalone `recipes/` add or version bump, and its CFE retro,
+   end at a green local build with no Dream entry or Story; a change to a CFE script, test or MCP
+   tool takes the full chain (ruling 2026-09-29).
+6. **Address BMAD projects deliberately.** Before a BMAD skill that writes artifacts, know which
+   project it targets (ask, or `scripts/bmad-switch --current`, and heed its desync warning). From
+   a worktree or as a parallel agent, never switch: set `BMAD_ACTIVE_PROJECT=<slug>` and write
+   physical `_bmad-output/projects/<slug>/` paths (§ Policy). Here `<slug>` is the long form,
+   `pyforge-<station>`, never the short `<station>` that `sprint-ledger-sync --project` takes.
+   On the primary checkout, switch only with `scripts/bmad-switch <slug>` — it re-points the two
+   planning symlinks and the marker together; never hand-edit `_bmad/custom/.active-project`.
+   After a BMAD write, check the file landed under the intended slug (`readlink -f`); a wrong
+   target is silent, never an error.
+   Config layers: `_bmad-output/PROJECTS.md`; the marker-and-symlink mechanism:
+   `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern*.
+
 <!-- bmad:context -->
 <!-- Verified 2026-11-11 against 72f3e3158f (cutover-readiness refresh, scribe Story 32.1, from the operator's rulings of 2026-11-10). Managed by bmad-project-context; edits inside this block are replaced on refresh. Keep anything you want preserved outside the markers. -->
 
@@ -234,62 +290,6 @@ Marshal planning-graph) also admits that slug's
 `presentations/<slug>/facts.yaml`. Marshal `codegraph`
 (`.codegraph/codegraph.db`) owns symbol navigation. Do not use `scribe recall --mode code` for symbols. Do not treat the
 compiled graph as a substitute for this file or a station `SKILL.md`.
-
-## Dream-first workflow (MANDATORY — every agent, every framework)
-
-1. **No work without a Dream + Spec — a small fix included; item 5 names the one carve-out.**
-   Before implementing a feature, migration, packaging effort, fix or refactor, a **Dream** (the
-   raw, pre-technical aspiration) must exist as a dated entry on the owning station's Dream,
-   `docs/dreams/pyforge-<station>.md` (a standalone `docs/dreams/<slug>.md` needs a
-   `fold-exemption:`, § Pre-PR checklist item 6), and **`bmad-spec`** must have distilled it
-   into **the Spec** (five fields + companions) — the unit of contract everything downstream
-   binds to. For product / platform scope the planning chain (`bmad-product-brief` → `bmad-prd` →
-   `bmad-architecture` → `bmad-create-epics-and-stories`) then decomposes that Spec; it is not a
-   substitute for it (Charter § The Lexicon §2). Spec and planning artifacts live in
-   `_bmad-output/projects/<slug>/planning-artifacts/`.
-2. **Keep status current, whoever does the work** (Claude, Cursor, Gemini, Devin, Copilot, a human,
-   any framework). A Spec moves `draft → ready → shipped`; a station Spec stays `ready`, and its
-   CAPs carry the dates (`(ready <date>)`, then `(shipped <date>)` once met;
-   `docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md` § 4); a story spec moves as
-   § *Behavioural guidelines* item 6 says.
-3. **Autonomy, and the measured front door.** Marshal (`bmad-loop` / `bmad-build-auto`) can watch
-   `docs/dreams/`, run `bmad-spec` on a new Dream, and drive the build unattended — so "a Dream is
-   written" can trigger "BMAD creates the spec" with no human in the loop. The default way to run
-   a story is `marshal factory dispatch` (single story) or `marshal factory spin` (multi-story):
-   both journal the run and benchmark it against the shared substrate/compression layers.
-   Invoking `bmad-build-auto` bare is a sanctioned but unmeasured path — it forgoes those layers,
-   the journal entry, and the per-harness savings benchmark that reads it.
-4. **Gap-closure and realization work are not exempt.** Closing a realization gap, realizing a
-   capability, or fixing an effort whose stories already exist still starts with a **Dream seed**
-   (a dated entry on the owning station's Dream that names every chain it binds) and `bmad-spec`
-   deriving the Spec from it — never with "draft the story specs and dispatch". Operator ruling
-   2026-09-12, minted on the CAP-17 run-state gap; that seed,
-   [`archive/docs/dreams/run-state-one-publisher.md`](archive/docs/dreams/run-state-one-publisher.md),
-   is the archived pre-fold form (a standalone `status: dreamt` file, which now needs a
-   `fold-exemption:`).
-5. **Spec → Story before code.** A `ready` Spec is a contract, not a work order. Once `bmad-spec`
-   produces it inside a BMAD project, decompose its capabilities into a numbered Story (or
-   Stories) in that project's `epics.md` and reflect it in the ledger (the Tier-3 feed, then
-   `sprint-ledger-sync`) — via
-   `bmad-sprint-planning` / `bmad-create-epics-and-stories`, or by hand mirroring the project's
-   own established numbering convention when those skills aren't invoked directly — **before**
-   touching any file outside `docs/dreams/` or the Spec folder itself. A mechanically
-   well-understood, single-CAP fix is not an exemption: skipping the Story skips the one place
-   the dev/review loop and retro triggers this repo relies on actually fire. The one carve-out
-   (operator ruling 2026-11-01): a standalone `recipes/` add or version bump, and its CFE retro,
-   end at a green local build with no Dream entry or Story; a change to a CFE script, test or MCP
-   tool takes the full chain (ruling 2026-09-29).
-6. **Address BMAD projects deliberately.** Before a BMAD skill that writes artifacts, know which
-   project it targets (ask, or `scripts/bmad-switch --current`, and heed its desync warning). From
-   a worktree or as a parallel agent, never switch: set `BMAD_ACTIVE_PROJECT=<slug>` and write
-   physical `_bmad-output/projects/<slug>/` paths (§ Policy). Here `<slug>` is the long form,
-   `pyforge-<station>`, never the short `<station>` that `sprint-ledger-sync --project` takes.
-   On the primary checkout, switch only with `scripts/bmad-switch <slug>` — it re-points the two
-   planning symlinks and the marker together; never hand-edit `_bmad/custom/.active-project`.
-   After a BMAD write, check the file landed under the intended slug (`readlink -f`); a wrong
-   target is silent, never an error.
-   Config layers: `_bmad-output/PROJECTS.md`; the marker-and-symlink mechanism:
-   `docs/reference/agent-instruction-notes.md` § *Multi-Project Pattern*.
 
 ## Portability contract (why this stays framework-neutral)
 

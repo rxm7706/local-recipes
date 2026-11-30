@@ -2,7 +2,7 @@
 title: '42.3: AGENTS.md opens with its non-negotiable rules'
 type: 'docs'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 42-3-agents-md-opens-with-its-non-negotiable-rules
 spec: spec-pyforge-scribe
 difficulty: 'medium'
@@ -107,3 +107,9 @@ Ledger key: `42-3-agents-md-opens-with-its-non-negotiable-rules`. Type / Effort 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the byte budget, the fallback order and the stop are written down, since the planned order puts two sections from outside the `bmad:context` block between sections inside it.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3), on the operator's choice in this session ("Move Dream-first above the block"), asked before any move.
+  - **The deviation.** The Approach orders Policy, the Dream-first workflow, the behavioural guidelines, then Running and verifying, through `bmad-project-context` for the block's content. Before the move the merge bar was already at byte 10,232 and `## Policy` at 1,593, both inside the block; only `## Dream-first workflow` (byte 33,414, outside the block) lay past 16 KiB. The section, unchanged, now sits between the file's opening line and `<!-- bmad:context -->`. No text crossed or entered the markers, so the skill was not needed: the block is byte-identical, the file's lines are the same multiset, and its size is unchanged (61,856 bytes). The behavioural guidelines stay after the block, as the 16 KiB rule does not need them first.
+  - **Positions after the move:** `## Dream-first workflow` at byte 149, `## Policy` at 6,297, the merge-bar sentence at 14,936, all under 16,384. Every heading keeps its text, so no link changes.
+  - **The parity rule.** `test_instruction_surface_parity.py` gains `first_read_gaps()` (the clauses missing from the first 16 KiB), its live assertion, and one mutation case per clause that moves it to the file's end and expects exactly that clause reported. Red first: AC1's new cases exit 1 (3 failed), AC2 exit 1.
+  - **Green.** AC1 exit 0 (63 passed), AC2 exit 0, AC3 `governance-currency` exit 0, AC4 `pyforge-scribe-test` exit 0. Status `in-review` until the independent code review (Step 4).
+  - AC5 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` (the D27 renders at the effort's end).

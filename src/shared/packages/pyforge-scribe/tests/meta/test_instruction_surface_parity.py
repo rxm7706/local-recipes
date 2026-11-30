@@ -652,3 +652,32 @@ def test_cursorrules_is_a_pointer_of_a_few_lines_to_agents_md() -> None:
     assert "AGENTS.md" in text
     assert len(text.splitlines()) <= CURSORRULES_MAX_LINES, text
     assert "CLAUDE.md" not in text, ".cursorrules names AGENTS.md only"
+
+
+#: Story 42.3 (CAP-27 amended 2026-11-29: the first 16 KiB holds the non-negotiable rules; ruling D6): Devin reads the
+#: first 16 KiB of AGENTS.md, Antigravity 24,000 bytes and Codex 32 KiB, so the rules every harness must not lose sit
+#: inside the smallest of those cuts.
+FIRST_READ_BYTES = 16 * 1024
+FIRST_READ_CLAUSES = ("## Policy", "## Dream-first workflow", "The merge bar is a local")
+
+
+def first_read_gaps(raw: bytes) -> list[str]:
+    """The clauses missing from the first ``FIRST_READ_BYTES`` bytes of an AGENTS.md text."""
+    head = raw[:FIRST_READ_BYTES].decode("utf-8", "ignore")
+    return [clause for clause in FIRST_READ_CLAUSES if clause not in head]
+
+
+def test_agents_md_first_16_kib_holds_policy_dream_first_and_the_merge_bar() -> None:
+    gaps = first_read_gaps(_agents_md().read_bytes())
+
+    assert gaps == [], f"AGENTS.md's first {FIRST_READ_BYTES} bytes lack: {gaps}"
+
+
+@pytest.mark.parametrize("clause", FIRST_READ_CLAUSES)
+def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> None:
+    """Mutation: move one clause to the end of the file; exactly that clause is reported."""
+    text = _agents_md().read_text(encoding="utf-8")
+    assert text.count(clause) == 1, f"{clause!r} must appear once in AGENTS.md"
+    mutated = (text.replace(clause, "", 1) + "\n" + clause + "\n").encode("utf-8")
+
+    assert first_read_gaps(mutated) == [clause]

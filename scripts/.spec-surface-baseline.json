@@ -3957,7 +3957,7 @@
    ".gemini/settings.json": "0e37d00cae3c091c91cd7a53792762eb300fa527",
    ".github/copilot-instructions.md": "9b6735392a0561c1b34d4c8c025998ff179bb71f",
    ".vscode/settings.json": "b489a6993f70a8edcb16b3f664602c758f96e357",
-   "AGENTS.md": "012cb8100d3250c8f274f1ff2d9a19d563398f2d",
+   "AGENTS.md": "058de6177c6f0b472fde23ddf2fabca2d0fd9e57",
    "CLAUDE.md": "f18108b3661701ec2abeccae4b0d98a933bc46ff",
    "GEMINI.md": "c4766a51e9cadecf25618732601e4374c27bf1b3",
    "archive/docs/intake/sentinel/COMMIT_MSG.txt": "78f3f441533d2c8adb0c530519eb358ee650a23d",
@@ -4026,7 +4026,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_exit_codes_match_the_exit_declaration.py": "cd90db280e2ed88b3371e25ff8cc091593eaed18",
    "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": "7e75170c3b51e6d432a3beba07b3de48ed5b7410",
    "src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py": "fca1e21af1032f7a7ef6123b7fefe88c14757921",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "a7ef5371b901a0fed322abc3a0b84434a07b308f",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "5f34418a630951df87cfe97e514647264acbc8d9",
    "src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py": "85745be5b517b618baab52e6cc9424ae800f5207",
    "src/shared/packages/pyforge-scribe/tests/meta/test_package_metadata_matches_estate.py": "99d5831522a1787e96d4b02bab69523da59f0ce7",
    "src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py": "3e6cc74968479ebbdd0fd51c17fca2db7538d0c2",
@@ -4057,7 +4057,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "a345491553075cf0244c7db572f8fea2726c86d1"
+  "memlog": "251ec293448998ff4a960ec9f1d6f6f85686ba5e"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
@@ -5907,7 +5907,7 @@
    "src/shared/packages/pyforge-scribe/tests/meta/test_exit_codes_match_the_exit_declaration.py": "cd90db280e2ed88b3371e25ff8cc091593eaed18",
    "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": "7e75170c3b51e6d432a3beba07b3de48ed5b7410",
    "src/shared/packages/pyforge-scribe/tests/meta/test_guild_env_membership.py": "fca1e21af1032f7a7ef6123b7fefe88c14757921",
-   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "a7ef5371b901a0fed322abc3a0b84434a07b308f",
+   "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": "5f34418a630951df87cfe97e514647264acbc8d9",
    "src/shared/packages/pyforge-scribe/tests/meta/test_live_tree_split.py": "85745be5b517b618baab52e6cc9424ae800f5207",
    "src/shared/packages/pyforge-scribe/tests/meta/test_package_metadata_matches_estate.py": "99d5831522a1787e96d4b02bab69523da59f0ce7",
    "src/shared/packages/pyforge-scribe/tests/meta/test_public_contract.py": "3e6cc74968479ebbdd0fd51c17fca2db7538d0c2",
@@ -5938,7 +5938,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "782a21b02e3db75415c5dd2a9d9f7823fa65e8dc"
+  "memlog": "54df29d3d4415337f08816e70b4e920a6a307638"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},
