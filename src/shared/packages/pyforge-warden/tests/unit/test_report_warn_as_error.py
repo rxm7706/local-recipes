@@ -6,6 +6,13 @@ origin/main's pytest exit-4 (node not found in an existing file).
 
 from __future__ import annotations
 
+import importlib.metadata
+from email.message import Message
+from pathlib import Path
+
+import pytest
+
+from pyforge.warden.cli import main
 from pyforge.warden.models import (
     AXIS_HYGIENE,
     ComplianceReport,
@@ -16,6 +23,35 @@ from pyforge.warden.models import (
 from pyforge.warden.report import render_text
 
 _NO_VULN_DATA = VulnData(source=None, snapshot_at=None, max_age_ok=None)
+
+# The same fixture ``test_warn_as_error_makes_a_warn_scan_exit_nonzero``
+# (tests/integration/test_scan_harness.py) uses for a composed-warn scan.
+DEPTRY_UNUSED = Path(__file__).resolve().parent.parent / "fixtures" / "projects" / "deptry_unused"
+
+
+def _fake_license_metadata(*, license_expression: str) -> Message:
+    msg = Message()
+    msg["License-Expression"] = license_expression
+    return msg
+
+
+_PINNED_PYPI_LICENSE_METADATA: dict[str, Message] = {
+    "requests": _fake_license_metadata(license_expression="Apache-2.0"),
+}
+
+
+@pytest.fixture(autouse=True)
+def _pin_pypi_license_metadata(monkeypatch):
+    """Keep DEPTRY_UNUSED's license axis clean (Fix 9 of the scan harness)."""
+    real_metadata = importlib.metadata.metadata
+
+    def fake_metadata(name, *args, **kwargs):
+        pinned = _PINNED_PYPI_LICENSE_METADATA.get(name)
+        if pinned is not None:
+            return pinned
+        return real_metadata(name, *args, **kwargs)
+
+    monkeypatch.setattr(importlib.metadata, "metadata", fake_metadata)
 
 
 def _warn_report(*, exit_code: int) -> ComplianceReport:
@@ -51,3 +87,16 @@ def test_render_text_warn_as_error_omits_nudge_when_flag_off():
 def test_render_text_warn_as_error_omits_nudge_when_exit_is_not_1():
     rendered = render_text(_warn_report(exit_code=0), warn_as_error=True)
     assert "[warn-as-error]" not in rendered
+
+
+def test_cli_warn_as_error_wires_nudge_into_text_output(capsys):
+    """W1: cli.py passes ``config.warn_as_error`` into ``render_text``.
+
+    A composed-warn scan (DEPTRY_UNUSED's DEP002) under ``--format text``
+    and ``--warn-as-error`` must print the ``[warn-as-error]`` nudge —
+    the same fixture the Story 6.5 CLI AC already uses.
+    """
+    rc = main(["scan", str(DEPTRY_UNUSED), "--format", "text", "--warn-as-error"])
+    captured = capsys.readouterr()
+    assert rc == 1
+    assert "[warn-as-error]" in captured.out

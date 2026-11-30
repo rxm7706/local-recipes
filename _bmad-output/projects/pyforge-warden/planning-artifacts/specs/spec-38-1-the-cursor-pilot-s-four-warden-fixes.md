@@ -211,3 +211,5 @@ operator's choice of 2026-11-30 ("Cursor fixes them"), Cursor closes W1 and W2 o
 - 2026-11-30: the independent audit passed the run (§ Audit). Its eight gate findings are deferred-work rows on doctor
   and steward; its two warden test gaps, W1 and W2, go back to Cursor on this branch (operator, 2026-11-30: "Cursor
   fixes them").
+- 2026-11-30: W1 and W2 closed by Cursor: `tests/unit/test_report_warn_as_error.py::test_cli_warn_as_error_wires_nudge_into_text_output`
+  and `tests/unit/test_engine_version_argv.py::test_osv_engine_run_preflight_uses_version_argv_constant`; each fails with its production line reverted (exit 1) and passes with it.
