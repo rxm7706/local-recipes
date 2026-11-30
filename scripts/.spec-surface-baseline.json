@@ -3089,7 +3089,7 @@
    "src/shared/packages/pyforge-marshal/tests/meta/test_fleet_picture_stranded_work.py": "216e601dcba464ddefb4722c32111a88fb0ab72b",
    "src/shared/packages/pyforge-marshal/tests/meta/test_followup_review_carried.py": "e670cd641dd1db36b1a8af950231fe90cf66ea45",
    "src/shared/packages/pyforge-marshal/tests/meta/test_gate_record_write_path.py": "8b1700e34018f53794c592b53185cc0c75e02cd0",
-   "src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py": "dec8f24771eebf8e590fd70f6ff54800bea913a9",
+   "src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py": "32ebc4beab9b18d28e32881e4da031124b2aec4a",
    "src/shared/packages/pyforge-marshal/tests/meta/test_kit_artifacts_ignored_not_the_tracked_skills.py": "5807b6222edb3850500cd3132ea3bc7f7cab87e8",
    "src/shared/packages/pyforge-marshal/tests/meta/test_local_branch_refs_are_full_refnames.py": "b192155341f85a511988fe557a98e7cd10db5c29",
    "src/shared/packages/pyforge-marshal/tests/meta/test_manifest_sync.py": "073f7db120ba5e63aaad6185d83969dc7bbd0fce",
@@ -3363,7 +3363,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "aa18238446a384dae3b5f99bbcb0a6c795cf2102"
+  "memlog": "9165774b680a944967e9742dafda43646b3f837c"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
