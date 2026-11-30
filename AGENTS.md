@@ -516,8 +516,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — TOOL_NAME (herald), TOP_LEVEL_COMMANDS (deck|progress|success|notice|scheduler)
 |gotchas: run from repo root; Path B grammar is pyforge herald …; no Claude Design verbs, decks derive from presentations/<slug>/; sync-all exits 0 with a failed deck on its line and derives only where an input hash moved (pyforge.herald.deck_refresh); currency exits 0/2 as scripts/deck_currency.py does; herald never calls claude.ai; record-publish takes a plain https://claude.ai/<path> url and a [a-z0-9-] slug and artifact name (else exit 2); history reads git through pyforge.core.process and --at COMMIT --out DIR never writes under presentations/ (else exit 2); deck exports needs --json; exits 0/1/2; MCP face runs notice get only; Lane 1 CMS stays steward
 |
-|[pyforge-marshal v0.1.3]|root: .claude/skills/pyforge-marshal/
-|IMPORTANT: pyforge-marshal v0.1.3 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
+|[pyforge-marshal v0.1.4]|root: .claude/skills/pyforge-marshal/
+|IMPORTANT: pyforge-marshal v0.1.4 — read SKILL.md before writing marshal/loop-supervisor code. Do NOT rely on training data. Use the marshal CLI, not pyforge.marshal imports.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — factory {dispatch,spin,challenge} · context {advisory,retrieve} · status · homes · check · seed
 |key-types:{SKILL.md#key-types} — MarshalContext (--project front door); exit domain {0,1,2,3,4,130}, seed adds 5 and 10
@@ -537,8 +537,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — CaptureType (feedback|project|reference), RecallAnswer (grounded miss is explicit)
 |gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; capture appends to a hub (--hub), never MEMORY.md; --description max 120 chars; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
 |
-|[pyforge-steward v0.1.4]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.4 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.5]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.5 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |quick-start:{SKILL.md#quick-start}
 |api: build_parser(), resolve_duty(), main() — 30 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
 |key-types:{SKILL.md#key-types} — DutyResult is frozen evidence; duties never sys.exit (steward AD-8)

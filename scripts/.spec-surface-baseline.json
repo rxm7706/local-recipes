@@ -3957,7 +3957,7 @@
    ".gemini/settings.json": "0e37d00cae3c091c91cd7a53792762eb300fa527",
    ".github/copilot-instructions.md": "9b6735392a0561c1b34d4c8c025998ff179bb71f",
    ".vscode/settings.json": "b489a6993f70a8edcb16b3f664602c758f96e357",
-   "AGENTS.md": "058de6177c6f0b472fde23ddf2fabca2d0fd9e57",
+   "AGENTS.md": "eb73b1592efea05c391dbd4b04ca95e66b1591ad",
    "CLAUDE.md": "f18108b3661701ec2abeccae4b0d98a933bc46ff",
    "GEMINI.md": "c4766a51e9cadecf25618732601e4374c27bf1b3",
    "archive/docs/intake/sentinel/COMMIT_MSG.txt": "78f3f441533d2c8adb0c530519eb358ee650a23d",
@@ -4057,7 +4057,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "251ec293448998ff4a960ec9f1d6f6f85686ba5e"
+  "memlog": "1a88abea89dc691ed5df2f857ba40d1d296aa87f"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
@@ -4678,7 +4678,11 @@
    ".claude/skills/pyforge-marshal/0.1.3/pyforge-marshal/context-snippet.md": "9558ad7116be4373a31af17a5438f80331f1228e",
    ".claude/skills/pyforge-marshal/0.1.3/pyforge-marshal/metadata.json": "f9eeb8138c1a1a212c3afbc19c5d968ff6c46d5a",
    ".claude/skills/pyforge-marshal/0.1.3/pyforge-marshal/provenance-map.json": "cf27b5861700e9c3ca703bdb6a1a4720ff79ccd7",
-   ".claude/skills/pyforge-marshal/skill-brief.yaml": "bed64d5cf14fa1c257606255d28a9802a99fe4a8",
+   ".claude/skills/pyforge-marshal/0.1.4/pyforge-marshal/SKILL.md": "07f83c843468e6663601f417b58909a0ac5005f9",
+   ".claude/skills/pyforge-marshal/0.1.4/pyforge-marshal/context-snippet.md": "1bde410aa1b4d5835769c07388044b1db4ec4505",
+   ".claude/skills/pyforge-marshal/0.1.4/pyforge-marshal/metadata.json": "d4569309b93e2bd22a94988773ebcf50d421e40d",
+   ".claude/skills/pyforge-marshal/0.1.4/pyforge-marshal/provenance-map.json": "9f49e3a55e3bcd892f75d30f3e3591020f823881",
+   ".claude/skills/pyforge-marshal/skill-brief.yaml": "d3f053b04cb4e4163bbee31b6c8ee5cf6e422c9f",
    ".claude/skills/pyforge-mason/0.1.0/pyforge-mason/SKILL.md": "a0602c6316d06b7de67cfee1b0735816aa197f09",
    ".claude/skills/pyforge-mason/0.1.0/pyforge-mason/context-snippet.md": "30247afe4ef812d5ed225d361b6b470fd2404de8",
    ".claude/skills/pyforge-mason/0.1.0/pyforge-mason/metadata.json": "5e4544e5e132a1f8d27695bdf6303120e87082fc",
@@ -4729,7 +4733,11 @@
    ".claude/skills/pyforge-steward/0.1.4/pyforge-steward/context-snippet.md": "00146e7c53cc7a33c4cdde4762e90c4c34be7e27",
    ".claude/skills/pyforge-steward/0.1.4/pyforge-steward/metadata.json": "aaada5f257f9bc6d01e42e88c7274aa36e4f97e2",
    ".claude/skills/pyforge-steward/0.1.4/pyforge-steward/provenance-map.json": "c04730b898932aa7c3923f224e11936472a11f39",
-   ".claude/skills/pyforge-steward/skill-brief.yaml": "9d15ee52ac918cc2f753ac9fa26c6b7997316a86",
+   ".claude/skills/pyforge-steward/0.1.5/pyforge-steward/SKILL.md": "a46d04e426bc1b19c1e2a4f3d49ce1ed81c4e08e",
+   ".claude/skills/pyforge-steward/0.1.5/pyforge-steward/context-snippet.md": "a93153b6ad1e0232a0f6a660030ac29c1296a10b",
+   ".claude/skills/pyforge-steward/0.1.5/pyforge-steward/metadata.json": "5f15dc3f712827a977dd480db5f3b0c3f3c63c6f",
+   ".claude/skills/pyforge-steward/0.1.5/pyforge-steward/provenance-map.json": "cbe44564519e80407af1bce83018df92b16aa1c6",
+   ".claude/skills/pyforge-steward/skill-brief.yaml": "fcaec0f9c2b5792ec7a851a3e965b7cb13d58671",
    ".claude/skills/pyforge-warden/0.1.0/pyforge-warden/SKILL.md": "edfef920d6930ffb2e3ce52ac429ffa0b62f9ed6",
    ".claude/skills/pyforge-warden/0.1.0/pyforge-warden/context-snippet.md": "7da85b7ca6f0bf137eae30ae9013a61968d24dfc",
    ".claude/skills/pyforge-warden/0.1.0/pyforge-warden/metadata.json": "e9f23ef24899ce43fd2f2ec25d05a7b2376c4589",
@@ -5938,7 +5946,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "54df29d3d4415337f08816e70b4e920a6a307638"
+  "memlog": "313286e35e45b919117172277bbcdd5537070bc4"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},

@@ -71,6 +71,10 @@ scope:
     Updated 2026-11-28 as 0.1.4 (steward Story 152.1): the Design-deck duty
     retired with the Claude Design bridge, so the parser registers 30 duties
     and the duty table and Usage list carry none of it.
+    Updated 2026-11-30 as 0.1.5 (steward Stories 155.2, 155.3 and 156.1 to
+    156.4): the preflight duty gains prove-row and receipt post, steward init
+    gains tmpdir-on-disk, hook-python and gh-status-write, and the citations
+    into cli.py, machine.py and preflight_verify.py follow the moved source.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

@@ -86,6 +86,10 @@ scope:
     takes --json also takes --format {text,json}, and a verb that takes
     --format text|json also takes --json (pyforge-core's align_json_options,
     Story 144.1).
+    Updated 2026-11-30 as 0.1.4 (marshal Story 135.1, CAP-306): the harness
+    walk skips a dispatch profile with no hook_live_verified record
+    (MRS-DISP-068) before its binary check, and the citations into
+    cli/dispatch.py and core/verdict.py follow the moved source.
   rationale:
     recommended: specific-modules
     chosen: specific-modules
