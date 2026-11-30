@@ -7763,3 +7763,16 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
   status: open
+
+### DW-steward-harness-parity-2026-11-29-1: operator: switch off Cursor's commit and PR attribution
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory.md`
+  summary: operator: set `attributeCommitsToAgent` and `attributePRsToAgent` to false in Cursor's CLI configuration (`cli-config.json` in the operator's Cursor home), so a Cursor session's commits and pull requests carry no agent attribution, as AGENTS.md § Policy requires of every commit.
+  evidence: operator ruling D15 of 2026-11-29 (recorded in team memory by scribe Story 42.1, hub `project`). The file is per machine and outside the repository, so no agent writes it; the `commit-msg` hook in `.pre-commit-config.yaml` refuses an attribution line in a message, but Cursor can attribute a PR or a commit outside that hook.
+  location: AGENTS.md
+  origin: scribe Story 42.1 (branch `harness-parity-gates`), operator ruling D15 of 2026-11-29
+  fix: the operator sets both keys to false and closes this row with the date; the Cursor pilot (ruling D22) waits on it.
+  owner: steward
+  severity: medium
+  reason: operator act open — a per-machine setting in the operator's own Cursor configuration
+  status: open

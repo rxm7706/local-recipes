@@ -15,3 +15,4 @@ Read when: writing a memlog line, minting a CAP, Epic or Story, or rendering a S
 - [a-pyproject-edit-needs-a-station-retro](../feedback/a-pyproject-edit-needs-a-station-retro.md) — Budget a station retro whenever a package pyproject.toml moves; chain-currency dates the code stage by it
 - [grep-the-chain-for-every-renamed-literal](../feedback/grep-the-chain-for-every-renamed-literal.md) — Before claiming no capability text moves, grep SPEC.md, the PRD and the spine for every renamed literal
 - [keep-chain-keys-out-of-the-feed-until-the-chain-merges](../feedback/keep-chain-keys-out-of-the-feed-until-the-chain-merges.md) — Keep a chain's new story keys out of the Tier-3 feed until the chain PR merges
+- [verify-the-detector-not-just-the-artifact](../feedback/verify-the-detector-not-just-the-artifact.md) — A detector's output is a claim, not evidence; when it contradicts a hand-grounded doc, check the detector first

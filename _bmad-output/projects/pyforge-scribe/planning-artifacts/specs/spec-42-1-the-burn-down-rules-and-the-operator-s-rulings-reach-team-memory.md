@@ -2,7 +2,7 @@
 title: '42.1: the burn-down rules and the operator''s rulings reach team memory'
 type: 'chore'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memory
 spec: spec-pyforge-scribe
 difficulty: 'easy'
@@ -120,3 +120,10 @@ Ledger key: `42-1-the-burn-down-rules-and-the-operator-s-rulings-reach-team-memo
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): D15, an open operator act the Cursor pilot needs (Cursor's co-author trailer would meet the `commit-msg` hook), gets its project record and a steward deferred-work row (AC6); AC1 compiles the store and asserts a cited record names D2, since recall exits 0 on a miss.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). The operator confirmed the promotion in this session ("Confirm all 11"), after a proposal run that wrote nothing.
+  - **The promotion.** The 11 named rules were reworded for every harness (no Claude-only mechanism, no home-directory path, one rule per record, each with a `--description` of 120 characters or fewer) into a scratch source, and `scribe capture --promote --source <scratch>` promoted all 11 under `.claude/memory/feedback/`. Their hub lines were then moved from `hubs/feedback.md` to their topic hubs: `landing-ledger` (the D2 cluster), `git-worktree-hooks` (2), `station-contracts`, `skills-tooling` and `chain-planning` (1 each); three stay in `feedback`. The personal originals are marked `promoted: true` with a pointer, keeping the detail the team records leave out, so a later `--promote` pass classifies them `already-promoted`.
+  - **The successor of `merge-only-after-the-operator-says-merge-it`** is `merge-own-prs-when-green`, which states ruling D2 and says to quote the standing ruling when the permission check asks. The old record moved to `archive/.claude/memory/feedback/` (`git mv`) and its line left `hubs/landing-ledger.md`.
+  - **The rulings.** 30 project records under hub `project`, one per ruling of 2026-11-29 (D1, D2, D2a, D3 to D29), each citing the Tier-3 gap analysis as provenance.
+  - **D15.** Held open: its project record, and the steward row `DW-steward-harness-parity-2026-11-29-1` with `operator act open`; the Cursor pilot (D22) waits on it.
+  - **Green.** AC1 exit 0 (`scribe graph compile` exit 0; `scribe recall "merge own PRs" --mode memory` cites `.claude/memory/feedback/merge-own-prs-when-green.md`, which names D2). AC2 exit 0 (18 passed). AC3 prints 0. AC4 `pyforge-scribe-test` exit 0. AC6 exit 0. Status `in-review` until the independent code review (Step 4).
+  - AC5 `pyforge-scribe-live-test` exit 1 on one cause outside this Story: `test_spec_not_behind_memlog` finds the scribe, marshal and steward Specs behind their memlogs, from the Step 2 planning review's event and decision entries of 2026-11-29 and the operator's D27 render ruling of 2026-11-30. Those renders are the effort's last step (D27, asked of the operator before the push).
