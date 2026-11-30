@@ -8013,4 +8013,5 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: medium
   reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — applied on the operator's instruction ("apply the gitops ruleset"): ruleset `protected-refs-gitops-branches`, id 28383268, is active on `refs/heads/gitops/**` with the creation, update, deletion and non_fast_forward rules and the repository's deploy keys as its only bypass, posted unchanged from `docs/governance/rulesets/protected-refs.json:20`; no `gitops/**` branch and no deploy key existed when it was applied, so nothing in use was blocked; `python3 scripts/protected_refs_ruleset_check.py` exit 0
