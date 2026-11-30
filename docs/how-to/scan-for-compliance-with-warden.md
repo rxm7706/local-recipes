@@ -3,7 +3,7 @@ sources:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py
   - src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py
   - _bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-pyforge-warden/contract.md
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # How to scan for compliance with warden
@@ -106,7 +106,7 @@ These flags decide which findings compose which status. Each also has a key in a
 | `--allow-licenses`, `--deny-licenses` | Turn on the license axis with an SPDX allow-list or deny-list. |
 | `--max-lag N`, `--require-lts`, `--fail-on-eol` | Turn on the currency axis. |
 | `--min-epss N` | A vulnerability with an EPSS score at or above N is a `policy-violation`. |
-| `--warn-as-error` | A composed `warn` exits `1`. |
+| `--warn-as-error` | A composed `warn` exits `1`; the text report prints a `[warn-as-error]` line naming why. |
 
 `--baseline PATH` suppresses the findings a committed `.warden-baseline.yaml` lists, and `--baseline-emit` prints a stanza for such a file without suppressing anything. `--bypass --reason TEXT` marks every remaining finding `bypassed` and prints a waiver stanza for a human to commit; it never writes into the scanned tree.
 
