@@ -1543,7 +1543,7 @@ def _add_session_subparsers(session_parser: argparse.ArgumentParser) -> None:
 
     check = session_subs.add_parser(
         "check",
-        help="gather the seven session-precondition findings and report one verdict",
+        help="gather the eight session-precondition findings and report one verdict",
     )
     check.add_argument(
         "--repo",

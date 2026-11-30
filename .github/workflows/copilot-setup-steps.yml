@@ -36,5 +36,9 @@ jobs:
           frozen: true
       - name: Prove the Guild env
         run: pixi run --frozen -e pyforge-guild python -c "import pyforge.doctor, pyforge.marshal, pyforge.steward; print('pyforge-guild ready')"
+      # steward Story 155.3 (spec-pyforge-steward CAP-154): the agent's fresh clone has no git hooks, so it would never
+      # run the commit-msg attribution refusal or the pre-push preflight. Non-fatal, like the session check below.
+      - name: Install the git hooks (Story 155.3)
+        run: pixi run --frozen -e pyforge-guild pyforge steward setup --env pyforge-guild || true
       - name: Session preconditions (Story 63.4)
         run: pixi run --frozen -e pyforge-guild steward session check || true

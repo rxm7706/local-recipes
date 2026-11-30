@@ -2,7 +2,7 @@
 title: '155.3: cloud sessions install the git hooks and session check reports a missing one'
 type: 'fix'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 155-3-cloud-sessions-install-the-git-hooks-and-session-check-reports-a-missing-one
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -110,3 +110,8 @@ Ledger key: `155-3-cloud-sessions-install-the-git-hooks-and-session-check-report
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first, on the unchanged code: AC1 exit 1 (4 failed) and AC2 exit 1 (4 failed). Green: AC1 exit 0 (4 passed), AC2 exit 0 (4 passed), AC3 `pyforge-steward-test` exit 0, AC5 `lint-types` exit 0. A real `steward session check` on this checkout prints `ok git-hooks: installed in the shared hooks directory: pre-commit, commit-msg, pre-push`. Status `in-review` until the independent code review (Step 4).
+  - Each bootstrap runs `pyforge steward setup --env pyforge-guild` (which installs the hook set; its pixi install is a no-op once the environment is current) before its session check. The step is never fatal: `if !` under `set -e` in `session-start.sh`, and `|| true` in Cursor's `install` line and in the Copilot step.
+  - The finding calls `machine._probe_git_hooks` with a `_Run` over `production_deps(root)`, so the probe stays one function, and a test spies on it to prove so.
+  - The session check now composes eight findings: the module docstring, the CLI help, the contract's session check row and the bootstrap how-to say so.
+  - AC4 `pyforge-steward-live-test` exit 1, on the three causes named in Story 155.2's log only (the two chain findings and the steward skill's moved citations).

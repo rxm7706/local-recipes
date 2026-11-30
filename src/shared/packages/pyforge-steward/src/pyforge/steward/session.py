@@ -1,7 +1,7 @@
 """``steward session check`` — one verdict for session preconditions (Epic 63, Story 63.4).
 
 A session begins on any harness (Claude Code, Cursor, GitHub Copilot cloud agent, a
-`marshal factory dispatch` launch, ...) — local or cloud. This module composes seven
+`marshal factory dispatch` launch, ...) — local or cloud. This module composes eight
 findings that answer "is this session ready to do planning-chain work?" as data, not
 prose:
 
@@ -16,6 +16,8 @@ prose:
    call that answers (3) also answers this.
 6. the Tier-3 sprint-status feed exists for the active project, if any.
 7. scribe recall is reachable — reported, never gates the exit code (AC #8).
+8. the git hooks (pre-commit, commit-msg, pre-push) are installed — ``steward init``'s own probe
+   (Story 155.3): a cloud session's fresh clone has none until its bootstrap runs ``steward setup``.
 
 Findings (2), (3) and (5) delegate to another station's already-published verdict
 rather than re-deriving pin/kit logic (Design Notes). New code is confined to the
@@ -405,6 +407,28 @@ def _scribe_reachability_finding(root: Path) -> SessionFinding:
     )
 
 
+#: The hook set a session needs (Story 155.3, spec-pyforge-steward CAP-154): the pre-commit checks, the commit-msg
+#: refusal of an AI-attribution line, and the pre-push preflight. ``steward init``'s row ``git-hooks`` names the same.
+_GIT_HOOK_TYPES: tuple[str, ...] = ("pre-commit", "commit-msg", "pre-push")
+_GIT_HOOKS_REMEDY = f"pixi run -e {_DEFAULT_PIXI_ENV} pyforge steward setup --env {_DEFAULT_PIXI_ENV}"
+
+
+def _git_hooks_finding(root: Path) -> SessionFinding:
+    """Finding (8): the git hook set is installed in the checkout's shared hooks directory (Story 155.3).
+
+    A cloud session clones fresh and gets no hooks, so it never met the commit-msg attribution refusal or the
+    pre-push preflight, and no finding said so. The verdict is ``steward init``'s own probe,
+    ``machine._probe_git_hooks``: a check another verb makes is composed, never written twice (CAP-183)."""
+    from pyforge.steward import machine  # noqa: PLC0415 -- machine imports this module for its session rows
+
+    outcome = machine._probe_git_hooks(
+        machine._Run(deps=machine.production_deps(root), data={}, deep=False),
+        {"kind": "git-hooks", "types": list(_GIT_HOOK_TYPES)},
+    )
+    ok = outcome.status == machine.OK
+    return SessionFinding(name="git-hooks", ok=ok, detail=outcome.detail, remedy=None if ok else _GIT_HOOKS_REMEDY)
+
+
 #: The findings ``steward init`` composes as rows of ``docs/governance/machine-readiness.yaml`` (Story 135.1,
 #: spec-pyforge-steward CAP-183). The other three are a session's, not a machine's: the Guild environment is an
 #: ``environments`` row there, and the Tier-3 feed and scribe recall belong to the session in hand.
@@ -444,7 +468,7 @@ def machine_findings(root: Path, names: Sequence[str]) -> dict[str, SessionFindi
 
 
 def gather_session_findings(*, root: Path, project: str | None = None) -> tuple[SessionFinding, ...]:
-    """Compose all seven session-precondition findings. Never raises for an ordinary probe failure."""
+    """Compose all eight session-precondition findings. Never raises for an ordinary probe failure."""
     kit_finding, codegraph_finding = _seed_kit_findings(root)
     return (
         _pixi_guild_finding(root),
@@ -454,6 +478,7 @@ def gather_session_findings(*, root: Path, project: str | None = None) -> tuple[
         codegraph_finding,
         _tier3_feed_finding(root=root, project=project),
         _scribe_reachability_finding(root),
+        _git_hooks_finding(root),
     )
 
 

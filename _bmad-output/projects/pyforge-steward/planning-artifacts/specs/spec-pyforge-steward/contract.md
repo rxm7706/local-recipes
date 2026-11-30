@@ -124,7 +124,7 @@ root. `main()` is the sole owner of the exit code (canopy:AD-8): a duty returns 
 | `steward quarantine` | `--json`, `--corridor`, `--format` | — | CAP-143 | The shelf for inbound rows without a passport. |
 | `steward quarantine admit` | `--vendor-id`, `--jira-key`, `--github-item-id`, `--title`, `--arrived-at` | — | CAP-143 | Admits an inbound row without a passport; mints during the configured window, then refuses to mint. |
 | `steward quarantine shelf` | `--include-linked` | — | CAP-143 | Lists the unlinked rows on the shelf. |
-| `steward session check` | `--repo`, `--project`, `--json`, `--format` | — | CAP-5, CAP-162 | One verdict over the seven session preconditions; the bmad-method finding is `bmad-drift-check`'s exit, read by command (spec-pyforge-steward:CAP-182). |
+| `steward session check` | `--repo`, `--project`, `--json`, `--format` | — | CAP-5, CAP-162, CAP-154 | One verdict over the eight session preconditions; the bmad-method finding is `bmad-drift-check`'s exit, read by command (spec-pyforge-steward:CAP-182); the git-hooks finding is `steward init`'s `git-hooks` probe (Story 155.3). |
 | `steward estate plan` | `--json`, `--due`, `--format` | — | CAP-167 | Dry-runs the pin upgrade through the pin policy; `--due` exits non-zero when the last journal is older than 30 days or absent; exits 3 when the pixi dry run fails. |
 | `steward estate refresh` | `--transitive` | — | CAP-167 | Runs the upgrade, restores losses, re-locks and journals. `--transitive` (`pixi update`) is operator-only, denied to agents by the session hook. |
 | `steward estate reconcile` | — | — | CAP-167 | Regenerates the derived surfaces, runs the gating checks, reconciles spec-surface drift. |
