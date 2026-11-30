@@ -2,7 +2,7 @@
 title: '155.1: the detectors workflow blocks on the citation and hunk-survival verdicts'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-survival-verdicts
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -122,3 +122,12 @@ Ledger key: `155-1-the-detectors-workflow-blocks-on-the-citation-and-hunk-surviv
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): AC7 added (the citation step's own command reds a bare closure, which no AC showed); AC4 asserts the JSON findings, since an argparse refusal also exits 2.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). The two blocking steps follow the `ledger-regression` step, each one `run:` of its source through the job's interpreter, with no `if:`, `continue-on-error` or `|| true`; the header counts three scoped exceptions and names ruling D1.
+  - Red first, against the workflow before the steps (the change set aside and restored): AC1 exit 1 (4 failed) and AC7 exit 1 (4 failed). Green: AC1 exit 0 (4 passed), AC2 exit 0, AC3 exit 0, AC4 exit 0, AC7 exit 0 (4 passed, no `SKIPPED`).
+  - AC7 runs each step's own `run:` line, read from the workflow, with this interpreter substituted. The citation step runs over a scratch tree whose ledger holds a bare resolution line dated on the cutoff. The hunk-survival step runs in a `--shared --no-checkout` clone of this repository whose `origin/main` is `29ed526669` and whose detached `HEAD` is `870b8c6437`. The file is listed in `tests/scripts/scripts-lib-test.txt`, so CI's `scripts-lib-test` runs it in `pyforge-guild`; it skips in the stdlib-only `pyforge-ci`.
+  - The oracle map gains a row for the two tests under `spec-pyforge-doctor:CAP-29, CAP-102`. It also gains a `none` row for steward CAP-186, which the chain minted and Story 156.1 realizes.
+  - AC5 `pyforge-steward-test` exit 0. AC6 `pyforge-steward-live-test` exit 1, with two failures that belong to later stories of this PR, both from the planning chain:
+    - `test_capability_ledger_live.py` reads doctor CAP-102, steward CAP-186 and marshal CAP-306 as never built until their stories' ledger keys read `done`. The keys are promoted when the PR's stories close.
+    - `test_public_contract.py`: steward CAP-186's rendered text names `steward preflight prove-row`, which Story 156.1 adds.
+
+    Both are re-run green before the PR.
