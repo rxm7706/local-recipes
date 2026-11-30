@@ -1454,6 +1454,21 @@ def _add_preflight_subparsers(preflight_parser: argparse.ArgumentParser) -> None
         metavar="YYYY-MM-DD",
         help="list only runs and pushes on or after this UTC date (default: every one journaled)",
     )
+    prove = preflight_subs.add_parser(
+        "prove-row",
+        help=(
+            "prove a fixed deferred-work row's test fails without its fix and passes with it, in scratch worktrees "
+            "(exit 0 proved, 1 not proved, 2 cannot be judged; Story 156.1 / CAP-186)"
+        ),
+    )
+    prove.add_argument("row", metavar="DW-ID", help="the row's id, as its tracked ledger heading names it")
+    prove.add_argument(
+        "--station",
+        metavar="NAME",
+        default=None,
+        help="the station whose ledger holds the row (row ids repeat across stations' ledgers)",
+    )
+    prove.add_argument("--json", action="store_true", help="print the report as one JSON document")
 
 
 def _add_estate_subparsers(estate_parser: argparse.ArgumentParser) -> None:

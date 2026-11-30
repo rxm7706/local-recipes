@@ -2,7 +2,7 @@
 title: '156.1: steward preflight prove-row proves a fixed row''s test fails without its fix'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-without-its-fix
 spec: spec-pyforge-steward
 difficulty: 'hard'
@@ -118,3 +118,12 @@ Ledger key: `156-1-steward-preflight-prove-row-proves-a-fixed-row-s-test-fails-w
 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first: AC1 exit 2 (`prove_row` did not exist; collection failed). Green: AC1 exit 0 (11 passed), AC2 prints 4, AC3 exit 0, AC4 `pyforge-steward-test` exit 0, AC6 `lint-types` exit 0.
+  - A real run on this branch: `pyforge steward preflight prove-row DW-FU-3-2-9 --station marshal --json` exit 0 in 12 s. The node fails without `b54606d053`'s fix and passes with it, and no scratch worktree is left. Status `in-review` until the independent code review (Step 4).
+  - **The fix commit.** It is the newest commit that added a `fixed` line to the row and changed a file outside the tests and planning files, else a commit the line names by SHA. The rule passes over a later ledger-only rewrite of the line: the 2026-11-29 audit (`7782858300`) rewrote most burn-down lines, and the latest writer alone found no fix for `DW-1-4-2`.
+  - **The node.** It is read relative to the station package, then the repository. A basename or a bare `test_` name is looked up among the station's tracked test files.
+  - **The run.** The node runs through `pixi run --manifest-path <root>/pixi.toml --as-is -e pyforge-<station>` from the worktree's station package, with the worktree's package sources first on `PYTHONPATH`. The environment's editable installs are `.pth` path entries, so the worktree's code is what is tested. `--as-is` installs nothing: the spec's `--frozen` would install a missing environment outside the scratch, so a missing one is exit 2.
+  - **Verdicts.** Pytest exit 1 or 2 (a failure, or a collection error without the fix) reads as fails; exit 5 is not collected (exit 2 for the row); 0 passes; anything else is exit 2.
+  - **origin/main.** The node runs there only when its file exists on `origin/main` and the fix commit is not already on `origin/main`; after a merge, `main` carries the fix and would read as a false exit 1.
+  - **Repeated ids.** Row ids repeat across stations' ledgers (`DW-1-4-2` is herald's and mason's), so `--station` names the ledger; without it, the one row with a `fixed` line is taken, and more than one is exit 2.
+  - AC5 `pyforge-steward-live-test` exit 1, on two causes this PR closes later: the ledger keys not yet `done`, and the steward skill's moved citations. The contract finding Story 155.1 named is gone.

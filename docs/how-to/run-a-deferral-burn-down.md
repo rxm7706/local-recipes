@@ -78,10 +78,10 @@ Write the row's test first and run it on the unchanged code. It must fail. Then 
 For each row you close as `fixed`, prove that its test fails with the fix reverted and passes with the fix restored:
 
 ```bash
-pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id>
+pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station <station>
 ```
 
-Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, or one that already passes on `origin/main`. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
+It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
 
 ### 3. Write a resolution line that carries its evidence
 
