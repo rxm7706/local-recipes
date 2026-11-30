@@ -19,6 +19,7 @@ from pyforge.atlas.datasets import (
     parse_search_api_response,
     parse_trending_html,
 )
+from pyforge.atlas.datasets.upstream_discovery import _parse_count
 
 DAILY_URL = "https://github.com/trending/python?since=daily"
 WEEKLY_URL = "https://github.com/trending/python?since=weekly"
@@ -1221,3 +1222,72 @@ def test_an_unparseable_star_count_does_not_replace_the_store(tmp_path):
     with pytest.raises(ValueError, match="unparseable stars_total"):
         ds._write(frame)
     assert list((tmp_path / "trend").rglob("*.parquet")) == []
+
+
+@pytest.mark.parametrize("text", ["1.2k", "1.2K stars", "2.5m", "12k", "3b forks"])
+def test_an_abbreviated_count_is_unparsed_not_truncated(text):
+    # DW-13-1-8: "1.2k" used to parse as 1 (the first digit run ends at the dot), a silent truncation
+    assert _parse_count(text) is None
+
+
+@pytest.mark.parametrize(
+    ("text", "expected"),
+    [("50,123", 50123), ("120 stars today", 120), ("  9,001  ", 9001), ("0", 0), ("", None), (None, None)],
+)
+def test_a_plain_count_still_parses(text, expected):
+    assert _parse_count(text) == expected
+
+
+_CARD_WITH_AN_EARLIER_BADGE = """
+<article class="Box-row">
+  <h2>Sponsored</h2>
+  <p>Ad: try our product</p>
+  <h2 class="h3 lh-condensed"><a href="/psf/requests">psf / requests</a></h2>
+  <p class="col-9 color-fg-muted my-1 pr-4">A simple, yet elegant, HTTP library.</p>
+</article>
+"""
+
+
+def test_a_card_reads_its_title_link_and_description_not_the_first_heading_or_paragraph():
+    # DW-13-1-3: article.find("h2") took the first heading anywhere in the card (here one with no link, so
+    # the card was dropped) and article.find("p") the first paragraph (here the ad line)
+    rows = parse_trending_html(_CARD_WITH_AN_EARLIER_BADGE, period="daily")
+    assert [r["repo_full_name"] for r in rows] == ["psf/requests"]
+    assert rows[0]["description"] == "A simple, yet elegant, HTTP library."
+
+
+def _count_frame(**counts):
+    return pd.DataFrame(
+        [{"repo_full_name": "owner/repo", "period": "daily", "source": "html_scrape", "fetched_at": 1, **counts}]
+    )
+
+
+def test_the_count_columns_are_stored_as_nullable_integers_whether_or_not_a_row_lacks_one(tmp_path):
+    # DW-13-1-4: pd.DataFrame(rows) upcasts int-with-None to float64, so the stored dtype flipped day to day
+    ds = _ds(tmp_path / "trend")
+    mixed = pd.DataFrame(
+        [
+            {"repo_full_name": "a/a", "period": "daily", "source": "s", "fetched_at": 1, "stars_total": 5.0},
+            {"repo_full_name": "b/b", "period": "daily", "source": "s", "fetched_at": 1, "stars_total": None},
+        ]
+    )
+    ds._write(mixed)
+    stored = pd.read_parquet(ds._store_path)
+    assert str(stored["stars_total"].dtype) == "Int64"
+    assert stored["stars_total"].tolist() == [5, pd.NA]
+    ds._write(_count_frame(stars_total=7))
+    assert str(pd.read_parquet(ds._store_path)["stars_total"].dtype) == "Int64"
+
+
+def test_writing_the_store_leaves_the_callers_frame_untouched(tmp_path):
+    ds = _ds(tmp_path / "trend")
+    frame = _count_frame(stars_total=5.0)
+    ds._write(frame)
+    assert frame["stars_total"].dtype == "float64"
+
+
+def test_a_fractional_star_count_is_a_value_error_and_writes_nothing(tmp_path):
+    ds = _ds(tmp_path / "trend")
+    with pytest.raises(ValueError, match="non-integer stars_total"):
+        ds._write(_count_frame(stars_total=1.5))
+    assert not ds._store_path.exists()

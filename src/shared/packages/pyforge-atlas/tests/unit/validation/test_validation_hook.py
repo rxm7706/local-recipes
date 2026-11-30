@@ -41,6 +41,7 @@ from pyforge.atlas.validation import (
     GreatExpectationsBoundaryValidator,
     PanderaValidator,
     Validator,
+    string_column,
 )
 
 STAMP = "2026-07-18T00:00:00Z"
@@ -333,8 +334,8 @@ def test_empty_frame_with_valid_columns_passes():
     # pyforge.atlas's `future.infer_string` pin (__init__.py, AUD-ATLAS-011). NOTE: this is a narrow fix for
     # THIS test's empty frame, not a general answer -- `DEFAULT_CONTRACTS` ships empty today,
     # but a future `Column(str)` contract validated against a naturally-empty `object`-dtype
-    # frame (the pin's normal output) will hit the same mismatch. Tracked in
-    # deferred-work.md rather than fixed here (out of scope for this bugfix).
+    # frame (the pin's normal output) will hit the same mismatch; a contract meant to see one declares its
+    # string columns with `string_column()` (DW-10-4-1, tested below).
     empty_ok = pd.DataFrame(
         {"name": pd.Series([], dtype="string[pyarrow]"), "version": pd.Series([], dtype="string[pyarrow]")}
     )
@@ -342,6 +343,32 @@ def test_empty_frame_with_valid_columns_passes():
     raised, saves = _run(hooks, empty_ok)
     assert raised is None
     assert saves == ["pypi_current_versions"]
+
+
+_STRING_SCHEMA = DataFrameSchema({"name": string_column(), "version": string_column(nullable=False)})
+
+
+@pytest.mark.parametrize("dtype", ["object", "str", "string[pyarrow]"])
+def test_a_string_column_contract_validates_an_empty_frame_of_any_string_dtype(dtype):
+    # DW-10-4-1: `Column(str)` rejects the naturally-empty `object` frame; `string_column()` checks the values
+    _STRING_SCHEMA.validate(pd.DataFrame({"name": pd.Series([], dtype=dtype), "version": pd.Series([], dtype=dtype)}))
+
+
+@pytest.mark.parametrize("dtype", ["object", "str", "string[pyarrow]"])
+def test_a_string_column_contract_validates_a_filled_frame_of_any_string_dtype(dtype):
+    frame = pd.DataFrame(
+        {"name": pd.Series(["numpy", None], dtype=dtype), "version": pd.Series(["1", "2"], dtype=dtype)}
+    )
+    _STRING_SCHEMA.validate(frame)
+
+
+def test_a_string_column_contract_rejects_a_non_string_value_and_a_forbidden_null():
+    import pandera.errors
+
+    with pytest.raises(pandera.errors.SchemaError, match="not a string"):
+        _STRING_SCHEMA.validate(pd.DataFrame({"name": pd.Series([1, 2], dtype=object), "version": ["1", "2"]}))
+    with pytest.raises(pandera.errors.SchemaError):
+        _STRING_SCHEMA.validate(pd.DataFrame({"name": ["a"], "version": pd.Series([None], dtype=object)}))
 
 
 def test_empty_frame_missing_a_required_column_halts():

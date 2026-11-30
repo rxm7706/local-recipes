@@ -85,7 +85,9 @@ _SEARCH_API_FALLBACK_PERIOD = "all"
 # only "today" left stars_today permanently None for 2 of the 3 fetched periods (review
 # finding, Story 13.1) — match all three phrasings, not just the daily one.
 _STARS_DELTA_RE = re.compile(r"([\d,]+)\s+stars?\s+(?:today|this\s+week|this\s+month)", re.IGNORECASE)
-_DIGITS_RE = re.compile(r"[\d,]+")
+# The whole number token (comma-grouped digits, an optional fraction), then an abbreviation suffix when
+# GitHub renders one ("1.2k"): the suffix makes the count unparseable here, never a truncated "1".
+_DIGITS_RE = re.compile(r"([\d,]+)(?:\.\d+)?([kmb])?", re.IGNORECASE)
 
 # The title link's href is expected to be the site-relative `owner/repo` form (after
 # stripping slashes). An absolute URL or a multi-segment path doesn't get cleaned up by
@@ -100,12 +102,10 @@ def _parse_count(text: str | None) -> int | None:
     if not text:
         return None
     m = _DIGITS_RE.search(text)
-    if not m:
-        return None
-    if text[m.end() : m.end() + 1].isalpha():
+    if not m or m.group(2):
         return None
     try:
-        return int(m.group(0).replace(",", ""))
+        return int(m.group(1).replace(",", ""))
     except ValueError:  # pragma: no cover - _DIGITS_RE only matches digit/comma runs
         return None
 
@@ -379,6 +379,7 @@ class TrendingSnapshotDataset(ExternalRefreshDataset):
             blank = names.isna() | names.str.strip().eq("")
             if bool(blank.any()):
                 raise ValueError("trending refresh frame has a blank repo_full_name")
+        frame = frame.copy()  # the Int64 coercion below must not retype the caller's frame
         for column in ("stars_total", "stars_today", "forks_total"):
             if column in frame.columns:
                 numeric = pd.to_numeric(frame[column], errors="coerce")
@@ -386,7 +387,10 @@ class TrendingSnapshotDataset(ExternalRefreshDataset):
                 present = frame[column].notna() & text.ne("") & text.ne("<NA>")
                 if bool((numeric.isna() & present).any()):
                     raise ValueError(f"trending refresh frame has an unparseable {column}")
-                frame[column] = numeric.astype("Int64")
+                try:
+                    frame[column] = numeric.astype("Int64")
+                except TypeError as exc:  # a fractional count (1.5): no integer to store
+                    raise ValueError(f"trending refresh frame has a non-integer {column}") from exc
         self._atomic_write(self._store_path, lambda p: frame.to_parquet(p, index=False))
 
     def load(self) -> pd.DataFrame:

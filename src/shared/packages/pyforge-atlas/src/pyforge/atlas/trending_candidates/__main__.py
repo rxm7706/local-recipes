@@ -211,8 +211,7 @@ def main(argv: list[str] | None = None) -> int:
             # The reader (`| head`, `| less` quit early) is gone: nothing can be
             # reported to it, and leaving the interpreter to flush stdout at shutdown
             # prints "Exception ignored in: <_io.TextIOWrapper name='<stdout>'>" to
-            # stderr. Detach stdout first, then exit quietly on 2, the same code
-            # handoff_main uses for a closed pipe.
+            # stderr. Detach stdout first, then exit quietly on the standard 1.
             #
             # ONLY when this process owns the real stdout (second follow-up review
             # finding, Story 13.3): `dup2` retargets the descriptor for the WHOLE
@@ -229,7 +228,7 @@ def main(argv: list[str] | None = None) -> int:
                         os.dup2(devnull, sys.stdout.fileno())
                     finally:
                         os.close(devnull)
-            return 2
+            return 1
         except Exception as exc:
             # Broad on purpose: ANY failure but a bad filter value (handled above) and
             # a closed stdout pipe -- a Kedro session/credential bootstrap error, an

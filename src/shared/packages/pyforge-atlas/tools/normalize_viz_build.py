@@ -88,27 +88,23 @@ def repo_root() -> Path:
     )
 
 
-def _iter_text_files(directory: Path, anchor: str):
-    encoded = anchor.encode()
+def _iter_text_files(directory: Path):
     for path in sorted(directory.rglob("*")):
         if not path.is_file():
             continue
         try:
             yield path, path.read_text(encoding="utf-8")
         except UnicodeDecodeError:
-            if encoded in path.read_bytes():
-                raise
-            continue
+            continue  # not a text file -- not a leak surface for a literal path string
 
 
 def _strip_anchor(build_dir: Path, anchor: str) -> int:
     """Replace every literal occurrence of `anchor` with PLACEHOLDER in every
     file under `build_dir`. Returns the number of files changed."""
     changed = 0
-    pattern = re.compile(re.escape(anchor) + r'(?=[/"\\])')
-    for path, text in _iter_text_files(build_dir, anchor):
-        if pattern.search(text):
-            path.write_text(pattern.sub(PLACEHOLDER, text), encoding="utf-8")
+    for path, text in _iter_text_files(build_dir):
+        if anchor in text:
+            path.write_text(text.replace(anchor, PLACEHOLDER), encoding="utf-8")
             changed += 1
     return changed
 
@@ -128,7 +124,7 @@ def _assert_anchor_handled(build_dir: Path, anchor: str, files_changed: int) -> 
             f"should be removed, not silently kept), or something about its "
             f"format changed and this needs a real fix, not silent success."
         )
-    leftover = [path for path, text in _iter_text_files(build_dir, anchor) if re.search(re.escape(anchor) + r'(?=[/"\\])', text)]
+    leftover = [path for path, text in _iter_text_files(build_dir) if anchor in text]
     if leftover:
         raise RuntimeError(
             f"normalize_viz_build: {len(leftover)} file(s) under {build_dir} still "

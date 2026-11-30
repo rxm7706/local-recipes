@@ -307,6 +307,47 @@ def test_a_repodata_subdir_that_answers_200_with_no_json_object_serves_the_whole
     )
 
 
+@pytest.mark.parametrize("empty_at", [0, 1], ids=["first-subdir", "second-subdir"])
+@pytest.mark.parametrize("body", [b"{}", json.dumps({"packages": {}}).encode()], ids=["bare-object", "no-packages"])
+def test_a_repodata_subdir_with_no_packages_serves_the_whole_copy(
+    body: bytes, empty_at: int, tmp_path: Path, transport
+) -> None:
+    """DW-atlas-egm-2026-11-1: a subdir that answers a JSON object holding no packages is that subdir's failed fetch
+    while the other subdirs answered, so the smaller universe never replaces the copy."""
+    linux = json.dumps(
+        {"packages": {"gadget-2.0-0.tar.bz2": {"name": "gadget", "version": "2.0", "timestamp": 1}}}
+    ).encode()
+    second_run = [_response(200, REPODATA_GOOD), _response(200, linux)]
+    second_run[empty_at] = _response(200, body)
+    transport.answers = [_response(200, REPODATA_GOOD), _response(200, linux), *second_run]
+    ds = CondaRepodataDataset(
+        url="https://source.invalid/conda-forge", subdirs=("noarch", "linux-64"), filepath=_store(tmp_path)
+    )
+    first = ds.load()
+    assert set(first["subdir"]) == {"noarch", "linux-64"}
+    assert ds.last_good_path is not None
+    kept = ds.last_good_path.read_bytes()
+
+    again = ds.load()
+
+    pd.testing.assert_frame_equal(again, first)
+    assert ds.last_good_path.read_bytes() == kept and not ds.refreshed
+    marker = ds.staleness()
+    empty_subdir = ("noarch", "linux-64")[empty_at]
+    assert marker is not None and marker.stale and marker.last_good_exists
+    assert marker.reason == (
+        f"fetch failed -- keeping last-good: ValueError: subdir {empty_subdir} current_repodata.json has no packages"
+    )
+
+
+def test_a_repodata_subdir_with_no_packages_is_skipped_without_a_filepath(transport) -> None:
+    """The fixtures keep no copy: the subdir that did answer still yields its rows, as before."""
+    transport.answers = [_response(200, b"{}"), _response(200, REPODATA_GOOD)]
+    ds = CondaRepodataDataset(url="https://source.invalid/conda-forge", subdirs=("noarch", "linux-64"))
+
+    assert ds.load()["subdir"].tolist() == ["linux-64"]
+
+
 @pytest.mark.parametrize(
     "content", [b"not parquet", "other-shape", "no-rows"], ids=["garbage", "other-shape", "no-rows"]
 )

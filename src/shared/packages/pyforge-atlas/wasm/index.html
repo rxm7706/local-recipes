@@ -74,7 +74,7 @@
 
         const rows = (await conn.query(
           "SELECT feedstock_name, ci_status, " +
-          "(ci_status IN ('failure','error')) AS ci_red " +
+          "COALESCE(ci_status IN ('failure','error'), false) AS ci_red " +
           "FROM read_parquet('fh.parquet') ORDER BY feedstock_name"
         )).toArray().map((r) => r.toJSON());
 

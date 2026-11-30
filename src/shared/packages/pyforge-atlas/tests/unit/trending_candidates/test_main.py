@@ -267,7 +267,7 @@ def test_a_closed_stdout_pipe_is_not_a_raw_traceback(seed_catalog, monkeypatch):
         # The handler's /dev/null detach runs only when `sys.stdout is sys.__stdout__`
         # (second follow-up review finding, Story 13.3), so a substituted stdout — this
         # one, pytest's, any in-process caller's — is never dup2()'d over.
-        assert main(argv) == 2, argv
+        assert main(argv) == 1, argv
 
 
 def test_a_buffered_broken_pipe_exits_1_and_spares_the_hosts_own_stdout_fd(seed_catalog, monkeypatch):
@@ -290,7 +290,7 @@ def test_a_buffered_broken_pipe_exits_1_and_spares_the_hosts_own_stdout_fd(seed_
     monkeypatch.setattr(sys, "stdout", host_stdout)
     seed_catalog(_FIXTURE_DF)
     try:
-        assert main(["--json"]) == 2
+        assert main(["--json"]) == 1
         assert stat.S_ISFIFO(os.fstat(write_fd).st_mode), "the host's stdout descriptor was retargeted at /dev/null"
     finally:
         with contextlib.suppress(OSError):
@@ -340,7 +340,7 @@ def test_a_real_interpreter_exit_on_a_broken_pipe_prints_nothing_to_stderr():
     os.close(read_fd)  # the child's writes now have no reader
     _, err = proc.communicate(timeout=120)
 
-    assert proc.returncode == 2, f"rc={proc.returncode} stderr={err!r}"
+    assert proc.returncode == 1, f"rc={proc.returncode} stderr={err!r}"
     assert "Exception ignored" not in err, err
     assert "BrokenPipeError" not in err, err
 

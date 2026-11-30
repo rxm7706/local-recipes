@@ -739,7 +739,8 @@ class RepoDependencyHistoryDataset(AbstractDataset):
         Its ``.git`` is a real directory (never a symlink), and its top level, git directory and
         common directory all resolve to the clone itself -- not an enclosing checkout, and not
         another repository's object store reached through a ``commondir`` file or a symlinked
-        ``objects`` / ``refs`` directory.
+        ``objects`` / ``refs`` directory. No entry of ``.git``, and nothing under ``.git/logs``, is a symlink
+        (git appends to those reflogs and runs ``.git/hooks``).
         """
         git_dir = dest / ".git"
         if git_dir.is_symlink() or not git_dir.is_dir():
@@ -748,8 +749,8 @@ class RepoDependencyHistoryDataset(AbstractDataset):
             if entry.is_symlink():
                 return False
         logs = git_dir / "logs"
-        if logs.is_dir() and not logs.is_symlink():
-            for entry in logs.iterdir():
+        if logs.is_dir():  # a symlinked ``logs`` is already refused above; its reflogs are appended to by git
+            for entry in logs.rglob("*"):
                 if entry.is_symlink():
                     return False
         res = _git_in(
@@ -904,10 +905,11 @@ class RepoDependencyHistoryDataset(AbstractDataset):
                 # The remote has commits but its HEAD names no branch: nothing to check out. Keep the
                 # last-good partition and head; the clone is kept too (``_follow_upstream``).
                 return _RepoOutcome(UNRESOLVED, "remote HEAD names no branch")
-            # ``_partition_head`` is ``""`` for the empty-history partition written below, and ``None`` when
-            # no partition reads. Only a recorded commit means this remote used to have history.
+            # ``_partition_head`` is ``""`` both for the empty-history partition written below and for a partial
+            # build (no git-pkgs: its rows are kept, its head is not recorded), and ``None`` when no partition reads.
+            # A recorded commit, or a partition that holds rows, means this remote used to have history.
             recorded_head = prior_head or self._partition_head(source.full_name) or ""
-            if recorded_head:
+            if recorded_head or self._read_partition_rows(source.full_name):
                 # Built before, its remote now has no branch: keep the last-good history, never wipe it.
                 return _RepoOutcome(UNRESOLVED, "the remote has no branches any more")
             # Reachable, with no branch at all yet: an explicit empty history (nothing to re-clone).
