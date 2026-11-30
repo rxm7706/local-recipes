@@ -14178,7 +14178,17 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   "cannot lose" wording holds only with it); D51 (every harness's live record carries an observed reason equal to the
   roster entry's, and steward Story 158.1 re-verifies Claude from marshal's `claude.toml` argv and rewrites that
   profile's evidence, with a marshal co-governor line). D49 and D52 are doctor's, steward's and scribe's, and D53's
-  render moves no marshal CAP text. Three facts were found at
+  render moves no marshal CAP text. The fourth look at `af667ccc03` brought one more that touches marshal, 2026-11-30
+  ("Accept (a) for both", confirmed as read): D57 (it reverses D56, which had added Cursor to 158.1). Cursor's
+  re-verification moves to a new steward Story, 158.7, in its own later PR. Cursor's 2026-11-30 record in marshal's
+  `cursor.toml` stands until 158.7 writes a new one from an observed denial, since every station's
+  `harness_preference` is cursor. 158.7 also settles the argv marshal launches Cursor with (`--approve-mcps --force`,
+  as Story 156.5's session used) and what counts as Cursor's observed reason, given that Cursor masks an MCP denial
+  as a generic hook block. So marshal's co-governor line for `cursor.toml` belongs to 158.7. Story 158.1
+  re-verifies Claude only, and in marshal's `tests/meta/test_harness_profiles_live_verified.py` it moves only
+  Claude's evidence assertion; Cursor's still names `spec-156-5`. D58 is doctor's and steward's, and D59's render
+  moves no marshal CAP text. That look's lock findings, the Medium "136.7: residual races" and the 136.x Lows, ride
+  Story 136.7 with no ruling, fix-now as the default. Three facts were found at
   `61a9c63eeb`. The loop-home root is resolved in fourteen
   files, four ways, and
   ten of them ignore `BMAD_LOOP_HOME_ROOT`, so marshal can provision homes where steward's gates, doctor's gather and
@@ -14204,11 +14214,17 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   158.5 leaves its correction to marshal, so Story 136.6 corrects it from the installed CLI before 158.5 records it
   (the review's finding C9; blocked by D31). Story 136.7 makes the advisory lock admit one holder at a time however
   many contend (D50; AD-42 amended; it carries `DW-marshal-phase3-review-2026-11-30-1`), and Story 136.2 depends on it.
+  The fourth look widened 136.7 in four ways. `deploy reconcile-completions` locks the ledger file, the one land and
+  `sprint-ledger-sync` lock, instead of its directory, so the three writers of a ledger exclude each other
+  (`DW-marshal-phase3-review-2026-11-30-2`). Release removes only the file it holds, and AD-42 names a process still
+  on old code as residual risk. `fs_local` imports `fcntl` only off win32, where `pyforge-foundry-full` installs
+  marshal (`DW-FU-4-9`). The four unignored sidecars get `.gitignore` lines.
   **Constraints:** no new exit code; with `BMAD_LOOP_HOME_ROOT` unset every
   caller answers as before; `seed_claude_consent.py` keeps its `~/.bmad-loops` scope; the tracked `.mcp.json` never
   lists `marshal`, which marshal merges inside loop homes only; no user setting of any harness is written except D38's
   exact-path trust entry, journaled; no flag (the resolver is a refactor, the profiles are a gate's input, and 136.4,
-  136.5, 136.6 and 136.7 are fixes); no caller of the advisory lock changes (136.7); the Phase 3 PR lands 136.1,
+  136.5, 136.6 and 136.7 are fixes); no caller of the advisory lock changes except `deploy reconcile-completions`,
+  whose lock moves from the ledger's directory to the ledger file (136.7); the Phase 3 PR lands 136.1,
   136.7, 136.2 and 136.4 with doctor Epic 78, steward Epics 157 and 158 and scribe Epic 43, and 136.3, 136.5 and 136.6
   land later in their own PRs (D30 as amended by D37); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
   Owners `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.7).

@@ -9067,7 +9067,20 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   harness's live record to the observed reason CAP-165 already requires: each live denial is recorded from the
   session's own kept output. D56 has Story 158.1 re-verify both harnesses already recorded, Claude with the argv
   marshal dispatches it with and Cursor with `cursor.toml`'s, and rewrite both records. D52 corrects only scribe's
-  wording, and D53 approves the one render of CAP-186 these fixes move; CAP-165's text does not move.
+  wording, and D53 approves the one render of CAP-186 these fixes move; CAP-165's text does not move. **Amended a
+  fourth time the same day after the fourth look at `af667ccc03`** (operator rulings D57 to D59, the gap analysis
+  section 1): D57 reverses D56. Cursor's re-verification leaves Story 158.1 for a new Story, 158.7, which is not
+  blocked (`cursor-agent` is installed) but lands in its own PR after this one; Cursor's 2026-11-30 record stands until
+  158.7 writes a new one, since every station dispatches to Cursor first. 158.1 keeps Claude only. Both probes install
+  the `local-recipes` environment first, and a re-verification that fails leaves the old record standing. 158.7 settles
+  Cursor's argv (`--approve-mcps --force`, as Story 156.5's session used) and what counts as Cursor's observed reason
+  when it shows its own text instead of the hook's for an MCP denial: that text, with the hook's reason for the same
+  call replayed from the kept output. D58 judges the commits that prepare a fix: the commits after a ledger's previous
+  closure that touch a row's files may only add names, each used by a pinned hunk of the fix commit, so registrations
+  and wiring go in the fix commit; and a set-aside hunk no pinned hunk uses now fails the row outright. The blocked
+  Stories may spend the 256 bytes scribe's cut keeps, up to the 16 KiB cap itself. D59 approves the render of the
+  CAP-165 and CAP-186 text these fixes move: an observed reason contains the roster's, and the preparatory-commit and
+  uncovered-hunk rules.
   **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
   `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after

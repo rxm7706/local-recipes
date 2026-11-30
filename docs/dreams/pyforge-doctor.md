@@ -1054,7 +1054,15 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   doctor a crash is also a gather that raised, which `degrade_on_exception` turns into a WARN. A subprocess therefore
   does not escape a missing name, so each doctor story adds every name or registration another hunk reaches in a
   preparatory commit. Its fix commit holds the hunks that make the check live, each failed by a node's assertion.
-  D50 to D52 do not touch doctor, and no doctor CAP text moves, so D53's render takes nothing from doctor.
+  D50 to D52 do not touch doctor, and no doctor CAP text moves, so D53's render takes nothing from doctor. The fourth
+  look (`af667ccc03`) adds D58 of 2026-11-30 ("Judged"), which narrows that preparatory commit: `prove-row` judges it
+  too, and its `.py` hunks must be pure adds (a top-level def or class, a class-body member, an import binding), each
+  used by a pinned hunk of the fix commit, while registrations and wiring go in the fix commit. So Story 78.2's
+  `--fail-unevaluable` flag and `gather` keyword move to row -3's fix commit, and Story 78.3's preparatory commit keeps
+  only its new module's helpers, while the `Source` member, its registrations and the module's `gather` move to the
+  fix commit. There a pure add that every child crashes on reads `name-error`, covered by a pinned hunk that uses it
+  (D55), and any other crash pins the hunk (D54). D57 does not touch doctor, and no doctor CAP text moves, so D59's
+  render takes nothing from doctor.
   **Constraints:** every source stays read-only and keeps Doctor's verdict model; a step
   that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range that writes it;
   a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the committer date of the commit that adds it, Story

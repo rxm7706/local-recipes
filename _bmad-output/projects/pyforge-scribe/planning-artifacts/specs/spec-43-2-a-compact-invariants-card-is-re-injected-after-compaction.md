@@ -107,7 +107,7 @@ Each is cut from the card, not added to `AGENTS.md`: the root has no bytes to sp
 7. Live observation that gates `done` (review B12): in a Claude Code session in this repository, run `/compact`, then confirm the card is in the context (the hook's output, or the agent quoting a card item). Keep the evidence, not only a line about it (third look, Low: a hand-written line passed AC11):
    - From that session's transcript (`~/.claude/projects/<encoded repository path>/<session id>.jsonl`), copy two entries into `src/shared/packages/pyforge-scribe/tests/fixtures/claude-compact-observed-43-2.jsonl`, one JSON object per line, and force-add nothing: the path is not ignored.
    - The first entry is the compaction boundary: `type` `system`, `subtype` `compact_boundary`. The second is the hook's result after it: `type` `attachment`, whose `attachment` has `type` `hook_success`, `hookName` `SessionStart:compact`, `exitCode` 0, the card hook's `command` and its `stdout`. Claude Code 2.1.321 writes both shapes (a transcript of this repository, read 2026-11-30).
-   - Scrub each entry to `type`, `subtype`, `sessionId`, `version`, `timestamp` and, for the attachment, those six fields. No path, branch, prompt or other content stays.
+   - Scrub each entry to the top-level keys `type`, `subtype` (the boundary's), `sessionId`, `version` and `timestamp`, and, for the attachment entry, an `attachment` object holding only the five fields above: `type`, `hookName`, `exitCode`, `command` and `stdout`. No home path, branch, prompt or other content stays. `command` keeps the repository-relative card path AC11 reads; an absolute project path in it is written back as `$CLAUDE_PROJECT_DIR`. `stdout` is the card. The repository is public, so AC13 checks the scrub (fourth look, Low; the scrub Medium of 158.1 and 158.4 holds for this fixture too).
    - Record it in the Spec Change Log as one line: `observed: Claude Code <version> /compact re-injected the card: "<card item, quoted verbatim>" (session <session id>, sha256 <the fixture's sha256>)` (AC11). AC11 parses the fixture: its hash, its session and version, the boundary, and the hook's stdout carrying the quoted item.
 8. Live observations, recorded in the Spec Change Log, never as a gate:
    - `agy` `/compact` (`01:355`), then the agent quotes card item 3;
@@ -165,7 +165,7 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
 **Given** compaction dropped "the test fails before the change" from the burn-down's last summary, and the harnesses differ in what they keep after compaction
 **When** the card is written at `.agents/rules/invariants-card.md` (at most 2,048 bytes, `trigger: always_on`), each of its clauses maps to the `AGENTS.md` section that states it, the Cursor rule is generated from it with `alwaysApply: true`, and Claude Code prints it from a `SessionStart` hook matched on `compact`
 **Then** the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, a missing or failing `compact` hook, a card clause with no `AGENTS.md` anchor, and an `AGENTS.md` that stops naming the card, each with a mutation case
-**And** `AGENTS.md` names the card and its mechanisms in one line, the Change Log records one observed Claude Code `/compact` that re-injected the card, backed by a tracked, scrubbed transcript fixture whose hash, session and hook output the AC parses, and two scribe deferred-work rows name Copilot, Codex and Devin cloud (no documented mechanism) and Cursor, Antigravity and Devin CLI (always-on, unverified after compaction)
+**And** `AGENTS.md` names the card and its mechanisms in one line, the Change Log records one observed Claude Code `/compact` that re-injected the card, backed by a tracked transcript fixture whose hash, session and hook output the AC parses and whose scrub (named keys only, no home path, email or token) an AC checks, and two scribe deferred-work rows name Copilot, Codex and Devin cloud (no documented mechanism) and Cursor, Antigravity and Devin CLI (always-on, unverified after compaction)
 
 - **AC1 — The parity module holds the card.** Red first, before the card exists: the six named tests exit 1, and the failure text names the missing card. Expected: exit 0 from the whole line.
 
@@ -251,6 +251,12 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
   pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -p no:cacheprovider
   ```
 
+- **AC13 — The kept transcript fixture is scrubbed (fourth look, Low).** Every entry holds only the top-level keys step 7 names, every `attachment` only its five fields, and the raw file carries no `/home/`, `/Users/`, email address, `sk-ant-`, `ghp_` or `github_pat_`. The command was run on 2026-11-30 against six scratch fixtures: a scrubbed one passes; one with a `cwd` key, a home path in `command`, an extra `stderr` field, a `ghp_` string, or no entries fails. Expected: exit 0.
+
+  ```bash
+  python3 -c 'import json,re,sys; raw=open(sys.argv[1]).read(); e=[json.loads(x) for x in raw.splitlines() if x.strip()]; top={"type","subtype","sessionId","version","timestamp","attachment"}; att={"type","hookName","exitCode","command","stdout"}; keys=all(set(x)<=top and set(x.get("attachment",{}))<=att for x in e); bad=re.search(r"/home/|/Users/|[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}|sk-ant-|ghp_|github_pat_",raw); sys.exit(0 if e and keys and not bad else 1)' src/shared/packages/pyforge-scribe/tests/fixtures/claude-compact-observed-43-2.jsonl
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -277,3 +283,4 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
   - The Constraint's cite reads `SPEC.md:358`.
 
   No CAP text moves: CAP-27 already says "observed once".
+- 2026-11-30: the fourth look at `af667ccc03`, under the operator's ruling D59 of that day. Low: step 7 said "those six fields" for the attachment but named five (`type`, `hookName`, `exitCode`, `command`, `stdout`), and its "no path stays" contradicted AC11, which reads the card path in `command`. Step 7 now names the five, keeps the repository-relative card path in `command`, and writes an absolute project path back as `$CLAUDE_PROJECT_DIR`. The fixture is published in a public repository, and the scrub Medium of 158.1 and 158.4 holds for it too, so a new AC13 checks it: named keys only, no home path, email address or token prefix. It was run on six scratch fixtures on 2026-11-30. The And line says so. No CAP text and no AD moves.

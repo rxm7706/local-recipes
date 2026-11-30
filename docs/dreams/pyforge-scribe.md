@@ -505,7 +505,7 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   root with one observable-trigger row per relocated section does not fit under 16,384 bytes (about 17,500 to
   18,300). D48 ("One index pointer row") rules the outcome: the root keeps the table's nine rows and one pointer row
   to the index of `docs/reference/agents-md-on-trigger.md`, which carries each section's trigger, about 15.9 KB in
-  all, about 490 bytes under the cap. The cost is accepted and stated: an agent must choose to open the index. If the
+  all, then about 490 bytes under the cap. The cost is accepted and stated: an agent must choose to open the index. If the
   measured draft still passes the cap, the cut stops and asks the operator. The third look at the fix commit, the same
   day, brought D49 to D53; D49, D50 and D51 touch no scribe Story. D52 words D48 as Story 43.1 implements it: the
   table keeps its nine rows, the test-pinned estate-catalog row among them, plus one pointer row; it never becomes one
@@ -513,7 +513,14 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   rows of the cut were drafted tersely and re-budgeted, so the root sums to about 16.2 KB. The cut also keeps 256
   bytes for the blocked steward Stories' status lines, so it stops and asks above 16,128 bytes, and a check reads that
   the draft was recorded before the Story was ready. The observed `/compact` keeps its scrubbed transcript as a tracked
-  fixture, and 43.1's cap test stays beside 43.4's window row. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
+  fixture, and 43.1's cap test stays beside 43.4's window row. The fourth look, at the third fix commit the same day,
+  brought D57 to D59. D57 moves Cursor's re-verification out of steward 158.1, a 43.1 Dep that now re-verifies
+  Claude only, into steward 158.7, which lands in its own later PR; D58 touches no scribe Story; D59 approves the
+  render of the text the fourth look's fixes move, and the scribe fixes move none. The 16,128-byte line binds 43.1's
+  own cut only: the blocked steward Stories may spend the 256-byte reserve up to the 16,384-byte cap. 43.1's
+  stop-and-ask now needs proof, not a typed number: the draft is kept as a tracked file, a cap ruling is backed by a
+  scribe memlog decision naming the ruling and its bytes, and the root keeps exactly ten trigger rows. A line budget
+  puts the root near 197 of its 199 lines. The scrub of the observed `/compact` fixture is checked. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
   SKF block only through `skf-export-skill`; inside the PR, `AGENTS.md` is edited in the order steward 157.3, 157.4,
   158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2's and 78.3's SKF-line
   edits before 43.3, and so before 43.1's cut, and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are

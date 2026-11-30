@@ -148,16 +148,23 @@ module.
 operator ruling D35) judges the row's fix commit hunk by hunk; under ruling D41 a judged hunk is a `.py` hunk outside
 tests and planning files whose revert changes the AST, and every other hunk (the workflow step, `pixi.toml`, the
 report schema, docs) is listed as not judged. So the row's `fixed:` line names, in backticks, a test node for each
-judged hunk of its fix commit. Each node runs the source as a subprocess and first asserts that the child did not
+judged hunk of its fix commit. Each node runs its child as a subprocess and first asserts that the child did not
 crash (ruling D49; Boundaries). A crash on a missing name that the reversal removes is `unjudged` (steward Story
-157.1's rule 4). Ruling D45 then reads the hunk `not-judged` (`name-error`) only when it purely adds top-level
-definitions and every node is unjudged on a missing name that is one of them; any other such hunk is `unpinned`, which
-blocks. A subprocess does not escape a missing name. `sources/__main__.py` imports every source at load, so a
-reverted new module, or its import, makes the child exit 1 on a `ModuleNotFoundError` or a `NameError`. A reverted
-`Source` member makes it exit 1 on an `AttributeError`. A reverted helper that the gather calls raises inside the
-gather, which `degrade_on_exception` turns into a WARN. And no source node reaches the `scripts/detectors.py` pair. So
-the source's registration and its non-failing part land first, in a preparatory commit (Boundaries). The fix commit
-holds the hunks that FAIL a spec, and a node's assertion fails each of them when it is reverted alone. AC9 asserts the
+157.1's rule 4); any other crash fails the node, so the hunk reads `pinned` (ruling D54). Ruling D45, as D55 and D58
+amend it, then reads the hunk `not-judged` (`name-error`) only when it purely adds definitions and every node is
+unjudged on one of their names, and passes it only when a `pinned` hunk uses the name; any other such hunk is
+`unpinned`, which blocks. A subprocess does not escape a missing name. `sources/__main__.py` imports every source at
+load, so a reverted import, or a reverted `gather` its `DISPATCH` entry names, makes the child exit 1 on a `NameError`
+or an `AttributeError`. A reverted `Source` member makes it exit 1 on an `AttributeError`. A reverted helper that the
+gather calls raises inside the gather, which `degrade_on_exception` turns into a WARN. And no source node reaches the
+`scripts/detectors.py` pair or the `REGISTRY` row.
+
+Ruling D58 puts registrations and wiring in the fix commit (the `Source` member's uses, `REGISTRY`, `DISPATCH`, the
+task registration) and judges the preparatory commit too: its `.py` hunks must be pure adds that a `pinned` hunk of
+the fix commit uses. The suites pin `Source` to `REGISTRY` and `DISPATCH` in both directions, so the member lands with
+them. So the preparatory commit holds only the new module's helpers, which never name the member, and the fix commit
+holds the member, every registration, the module's `gather` and the hunks that FAIL a spec. A new node pins the
+`REGISTRY` row and the `scripts/detectors.py` pair through `detectors-ci`'s own run path (Boundaries). AC9 asserts the
 report's JSON.
 
 Ledger key: `78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit`. Type / Effort / Deps: feature / M / 78.2
@@ -194,44 +201,70 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
   - an `in-review` burn-down spec with no Audit (OK, not judged);
   - a `done` spec that names the page only in `surface:` (not a burn-down story);
   - a burn-down spec with unreadable frontmatter that names the page only in its body (FAIL);
-  - a tree with no tracked story spec (the unevaluable WARN);
-  - the crash guard's two cases (ruling D49): an `ImportError` child and a gather-failure WARN each give
-    `crash: <class>: <text>` exactly.
-- The row's nodes are new test functions of that module, never a new id in an existing parametrized list (a parametrize
-  id `origin/main` lacks is exit 2 to `prove-row`, steward Story 157.1), so the registration entries below are not a
-  row's node. Each node the row's `fixed:` line names runs the source as a subprocess,
-  `[sys.executable, "-m", "pyforge.doctor.sources", "burn-down-audit", "--json"]` on a fixture tree, inheriting the
-  test's environment (ruling D45); never an in-process call through the `DISPATCH` table or an import of
-  `burn_down_audit`.
-- **No crash first (ruling D49).** Before any other assertion, each node asserts that its child did not crash, with
-  the fixed message `crash: <exception line>`, by Story 78.1's guard (this module carries its own copy, with the same
-  two cases of the guard itself). The child crashed in two cases:
-  - it exits 1, outside the source's exit domain `{0, 2, 130}`, with a traceback on stderr. The exception line is the
-    traceback's last line, the exception's class and text;
-  - its JSON holds a finding whose evidence carries `exception`, the `<class>: <text>` its message ends with.
+  - a tree with no tracked story spec (the unevaluable WARN).
 
-  `prove-row`'s rule 4 (steward Story 157.1) reads the message's exception line like any other: a crash on a missing
-  name the reversal removes is `unjudged`, and D45 then decides the hunk.
-- **Registration before the fix (D49).** A hunk whose revert alone crashes the child never reads `pinned` by an
-  assertion, and AC9 forbids `name-error` and `unjudged`. A new name may sit in the hunk that uses it, where its file
-  allows (steward Story 157.1's advice); a new module, a `Source` member and an import cannot. So the preparatory
-  commit comes first, and nothing in it can FAIL a spec, so it changes no verdict and closes no row. It holds:
-  - the module, with its subject read, its burn-down test, its OK finding with the counts and its unevaluable WARN, and
-    the helpers that read an `## Audit` section and its table and that tell whether a frontmatter reads, none of them
-    called yet;
-  - the `Source` member, the `REGISTRY` row, the `DISPATCH` entry and its import, and the report-schema enum;
-  - the `scripts/detectors.py` pair, the `burn-down-audit-check` task, the registrations and the `degrade_on_exception`
-    call-site list.
+  The crash guard's own cases are Story 78.1's, in its one helper.
+- The row's nodes are new test functions of that module and of the detectors-row module below, never a new id in an
+  existing parametrized list (a parametrize id `origin/main` lacks is exit 2 to `prove-row`, steward Story 157.1), so
+  the registration entries below are not a row's node. Each FAIL node the row's `fixed:` line names runs the source as
+  a subprocess, `[sys.executable, "-m", "pyforge.doctor.sources", "burn-down-audit", "--json"]` on a fixture tree,
+  inheriting the test's environment (ruling D45); the detectors-row node runs `scripts/detectors.py`'s run path as a
+  subprocess. Never an in-process call through the `DISPATCH` table or an import of `burn_down_audit`.
+- **No crash first, through Story 78.1's guard (ruling D49).** Before any other assertion, each node asserts that its
+  child did not crash, with the fixed message `crash: <exception line>`: it starts the child only through
+  `run_source_child` in `tests/unit/doctor_source_child.py`, the one copy of the guard, and this story adds its two
+  row-node modules to that helper's `ROW_NODE_MODULES`, whose AST check then covers them. The guard reads the
+  exception line and the `exception` key as Story 78.1 states. `prove-row`'s rule 4 (steward Story 157.1) reads the
+  message's exception line like any other: a crash on a missing name the reversal removes is `unjudged`, and D45 (as
+  D55 and D58 amend it) then decides the hunk; any other crash fails the node (D54).
+- **Pure adds first; the member, every registration and the FAIL rules in the fix commit (rulings D49 and D58).**
+  `prove-row` judges the preparatory commit too, since it touches the row's `location:` (`sources/`) after the previous
+  closure (steward Story 157.1's rule 6): each of its `.py` hunks must be a pure add that a `pinned` hunk of the fix
+  commit uses, so it reads `prepared`, or it reads `unpinned`. Each commit passes lint, types and both doctor suites on
+  its own, and the suites pin `Source` to `REGISTRY` and `DISPATCH` in both directions
+  (`test_every_source_member_has_exactly_one_registry_entry`, `test_dispatch_covers_exactly_the_registered_sources`), so
+  the member cannot land before its registrations. So:
+  - the preparatory commit adds `sources/burn_down_audit.py`, one new file of module-level defs, imports and
+    constants that never names `Source.BURN_DOWN_AUDIT` (the member does not exist yet; its inner gather, for
+    example, takes the member as a parameter): the subject read, the burn-down test, the readers of an `## Audit`
+    section and its table, the test of whether a frontmatter reads, and the inner gather's OK finding with its counts
+    and its unevaluable WARN, with the in-process cases that call them. Nothing imports the module yet, so it changes
+    no verdict and closes no row. The file is one hunk, covered by the fix commit's FAIL hunks, which use its helpers;
+  - the fix commit adds the `Source` member, the `REGISTRY` row, the `burn_down_audit` import and the `DISPATCH` entry
+    in `sources/__main__.py`, the module's `gather` (the inner gather wrapped in `degrade_on_exception`, passing the
+    member) with the `degrade_on_exception` docstring's call-site list (a docstring, which `--per-hunk` does not judge)
+    and `test_degrade_on_exception_call_sites`, the report-schema enum, the `scripts/detectors.py` pair, the
+    `burn-down-audit-check` task and the registrations below, and the hunks of the inner gather that FAIL a `done`
+    burn-down spec with no complete Audit row and a spec whose frontmatter cannot be read but whose text names the
+    page. The blocking step, the two blocking-step tests and the docs go with them, listed as not judged.
 
-  The fix commit holds the hunks of the gather that FAIL a `done` burn-down spec with no complete Audit row, and that
-  FAIL a spec whose frontmatter cannot be read but whose text names the page. A node's assertion fails each of them
-  when it is reverted alone. The blocking step, the two blocking-step tests and the docs go with them, listed as not
-  judged.
+  Each judged hunk of the fix commit, reverted alone:
+  - a FAIL hunk: a FAIL node's assertion fails;
+  - the `DISPATCH` entry: argparse refuses the source (exit 2, no JSON), so each subprocess node's JSON assertion
+    fails, and the detectors-row node's row reads `unknown`;
+  - the `REGISTRY` row and the `scripts/detectors.py` pair: the detectors-row node fails, by its assertion when the
+    pair is gone and on `scope_for`'s `ValueError` when the row is, a crash on no missing name (D54);
+  - the `Source` member (a class-body member), the `burn_down_audit` import (an import binding) and `gather` (a
+    module-level def): every child crashes on the name each removes, so each reads `name-error`, covered by the
+    `pinned` `DISPATCH` hunk, whose entry `Source.BURN_DOWN_AUDIT.value: burn_down_audit.gather` uses all three
+    (D55). Keep `gather`'s hunk apart from the FAIL hunks: a hunk that adds a name and changes a line reads
+    `unpinned`.
 
-  A top-level definition is what steward Story 157.1 counts as one; this story relies on no module, member, import or
-  helper reading as one, since each lands in the preparatory commit. So no module path needs mapping to a dotted name
-  here.
-- Register the source everywhere Story 77.2 registered `hunk-survival`:
+  This story relies on D58's pure adds as steward Story 157.1 reads them, a class-body member and a name added to an
+  existing `from ... import (...)` statement among them. The reversals delete names, never a whole module, so no
+  module path needs mapping to a dotted name here.
+- **The detectors-row node.** A new function in a new live-tree module of doctor's package,
+  `tests/unit/test_sources_burn_down_audit_detectors_row.py` (`pytestmark = pytest.mark.live_tree`, since it reads
+  `scripts/detectors.py`). Through Story 78.1's guard, a child run from the repository root puts `scripts/` on its
+  path, points `detectors.ROOT` at a `git init` fixture tree holding one tracked, `done` burn-down spec with an empty
+  Audit table, runs `detectors._run_doctor_sources("repo")` (`detectors-ci`'s own run path, which reads
+  `_DOCTOR_SOURCE_TASKS`, `scope_for` and `DISPATCH`) and prints the rows as JSON. The node asserts a
+  `burn-down-audit` row with task `burn-down-audit-check` reading `FINDINGS`. The row's `fixed:` line names it beside
+  the FAIL nodes.
+- Between the previous closure and the fix commit, the preparatory commit is the only commit that touches
+  `sources/`. A refactor there is pinned in the fix commit or left out of the PR, since a refactor in a judged
+  preparatory commit reads `unpinned`.
+- Register the source, in the fix commit, everywhere Story 77.2 registered `hunk-survival`:
   - `tests/unit/test_models.py`, `tests/unit/test_sources_dispatch.py`, `tests/unit/test_sources_registry.py` and
     `tests/meta/test_source_independence.py`;
   - `test_sources_unmeasured.py`'s `DETECTORS_CI_NAMES` and `BORN_UNEVALUABLE_NAMES`;
@@ -261,8 +294,9 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
 - Run `docs-detectors`, `docs-pixi-tasks` and `pyforge steward estate reconcile` after the `pixi.toml` edit.
 - Close `DW-doctor-cursor-pilot-2026-11-30-4` in the fix commit, which carries the FAIL rules and the row's nodes, with
   a `fixed:` line that Story 78.1's rules pass and that names a backticked test node for each judged hunk of that
-  commit (ruling D41). Keep the fix commit to hunks a named node fails by an assertion: a new name or registration goes
-  to the preparatory commit, and an unpinned refactor to an earlier commit, or it is pinned.
+  commit (ruling D41), the detectors-row node among them. Keep the fix commit to hunks a named node fails, and to pure
+  adds that read `name-error` and are covered; a helper goes to the preparatory commit, the member and every
+  registration to the fix commit, and a refactor is pinned or left out (ruling D58).
 - Run both doctor suites before each commit, and read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
@@ -290,15 +324,17 @@ holding a complete row, and a blocking Detectors step in ruling D1's shape re-ru
 **Then** the fixture cases each reach their verdict, the step's own command exits 2 on a fixture tree holding such a
 spec, and today's tree passes (warden Story 38.1, the one burn-down story, has 13 complete rows)
 **And** the source is registered, dispatched, in the report schema, in `detectors-ci` as `burn-down-audit-check` and in
-the contract, the how-to says what the check holds, the row is proved hunk by hunk with every judged hunk of its fix
-commit `pinned` by an assertion (no node crashed, no `unpinned` and no `name-error` hunk), and the doctor and steward
+the contract, the how-to says what the check holds, the row is proved hunk by hunk (no hunk `unpinned`; the
+preparatory commit's hunk `prepared`, a pure add that the fix commit's `pinned` hunks use; every `name-error` hunk,
+the `Source` member, the import and `gather`, covered by the `pinned` `DISPATCH` hunk), and the doctor and steward
 suites exit 0
 
-- **AC1: the fixture cases fail before and pass after.** Expected: exit 0 (and exit 2 at collection before the source
-  exists, recorded).
+- **AC1: the fixture cases fail before and pass after, and the detectors-row node passes.** Expected: exit 0 for each
+  (and exit 2 at collection before the source exists, recorded for the first).
 
   ```bash
   pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py -q
+  pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py -q
   ```
 
 - **AC2: today's tree passes, and the one burn-down story is judged, in this environment and in CI's.** Expected: exit 0
@@ -357,14 +393,17 @@ suites exit 0
   pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC9: the row is proved, hunk by hunk, by its JSON.** Expected: exit 0 (rulings D35, D41, D45 and D49; the full
-  preflight's `prove-rows --per-hunk` lane judges it the same way). The command runs `prove-row --per-hunk --json` and
-  asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at least one hunk `pinned`, no hunk
-  `unpinned`, no hunk `not-judged` with `why` `name-error`, and no node's result on any hunk `unjudged`. So no node
-  crashed, and the preparatory commit holds the registration.
+- **AC9: the row is proved, hunk by hunk, by its JSON.** Expected: exit 0 (rulings D35, D41, D45, D49, D54, D55 and
+  D58; the full preflight's `prove-rows --per-hunk` lane judges it the same way). The command runs `prove-row
+  --per-hunk --json` and asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at least one
+  hunk `pinned`, the preparatory commit judged (at least one hunk `prepared`), no hunk `unpinned` (a registration in
+  the preparatory commit would read so, D58), and every `name-error` or `prepared` hunk covered directly, a hunk of its
+  `used_by` reading `pinned` (D55, never through another `name-error` hunk). A hunk may read `pinned` by a node's crash
+  on anything but a missing name, as the `REGISTRY` row does on `scope_for`'s `ValueError` (D54); each result's
+  `crash` says so, and the AC does not forbid it.
 
   ```bash
-  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-4','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'unpinned' not in v and not any(x.get('why')=='name-error' for x in h) and not any('unjudged' in json.dumps(x.get('results',[])) for x in h); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-4','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); pin={k(x) for x in h if x['verdict']=='pinned'}; bad=[k(x) for x in h if (x.get('why')=='name-error' or x['verdict']=='prepared') and not any(k(u) in pin for u in x.get('used_by',[]))]; print('uncovered:',bad); ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'prepared' in v and 'unpinned' not in v and not bad; sys.exit(0 if ok else 1)"
   ```
 
 - **AC10: doctor's package suite passes.** Expected: exit 0.
@@ -405,7 +444,12 @@ suites exit 0
   rest) of 2026-11-30; D45 (a hunk is `name-error` only when it purely adds top-level defs and the error names one;
   doctor's row nodes run as subprocesses; each `--per-hunk` AC asserts the JSON) and D47 (the re-review's other
   fixes) of 2026-11-30; D49 of 2026-11-30 (a node that crashes through the entry point is `unjudged`; each node first
-  asserts "no crash" with the message `crash: <exception line>`); D1 of 2026-11-29 (the blocking step's shape); D14 of
+  asserts "no crash" with the message `crash: <exception line>`); D54 of 2026-11-30 (only a crash on a missing name
+  the revert removes is `unjudged`; any other crash, a `degrade_on_exception` WARN on any other exception included,
+  fails the node, so the hunk is pinned); D55 of 2026-11-30 (a `name-error` hunk passes only when a `pinned` hunk uses
+  the name); D58 of 2026-11-30 (`prove-row` judges the preparatory commits: pure adds only, each covered by a `pinned`
+  hunk of the fix commit; the `REGISTRY` row, the `DISPATCH` entry, the `Source` member's uses and the task
+  registration in the fix commit); D1 of 2026-11-29 (the blocking step's shape); D14 of
   2026-11-29 (the how-to's run shape, whose step 7 this check holds). All are recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Co-governor: spec-pyforge-steward, for steward's `tests/meta/test_detectors_blocking_steps.py` only (memlog line,
@@ -416,7 +460,8 @@ suites exit 0
   (rule 7: never built; this story carries it), added in the planning commit with the CAP.
 - Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); last of Epic 78. The preparatory commit
-  comes first, then the fix commit. Its `AGENTS.md` SKF-line edit lands before scribe Story 43.3, and so before 43.1's
+  comes first, then the fix commit; `prove-row` judges both (D58). Its `AGENTS.md` SKF-line edit lands before scribe
+  Story 43.3, and so before 43.1's
   cut. AC9 waits for steward's `--per-hunk` on the branch, and the story reads `done` only after AC9 passes.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5).
@@ -457,3 +502,15 @@ suites exit 0
   `name-error` and no `unjudged` result on any hunk, and AC1 gains the guard's two cases. AC6 reads its skips from the
   JUnit report, not by eye. "The node's error" now reads "every node is unjudged on a missing name that is one of
   them", as in steward Story 157.1. No CAP text moves. Still `draft`.
+- 2026-11-30: the fourth look at `af667ccc03` (F4, the 78.x Mediums and Lows) and rulings D54, D55 and D58. The old
+  preparatory commit held the module's live part and every registration, so the source ran before any hunk was
+  proved. D58 judges the preparatory commit (pure adds that a `pinned` fix-commit hunk uses, read `prepared`) and puts
+  registrations and wiring in the fix commit. The suites pin `Source` to `REGISTRY` and `DISPATCH`, so the member
+  moves with them. The preparatory commit now holds only the new module's helpers, which never name the member. The
+  fix commit holds the member, the `REGISTRY` row, the import and `DISPATCH` entry, the module's `gather` with the
+  `degrade_on_exception` call-site list, the schema enum, the `scripts/detectors.py` pair, the task and the FAIL
+  hunks. A new live-tree node runs `detectors-ci`'s own path (`_run_doctor_sources`) in a child, so the `REGISTRY` row
+  and the pair are pinned. The member, the import and `gather` read `name-error`, covered by the `DISPATCH` hunk.
+  AC9 asserts a `prepared` hunk and every `name-error` or `prepared` hunk covered directly (D55), and drops "no node
+  crashed", since a crash on anything but a missing name pins (D54). The guard is Story 78.1's one helper, and the
+  guard's own cases leave AC1. No CAP text moves. Still `draft`.

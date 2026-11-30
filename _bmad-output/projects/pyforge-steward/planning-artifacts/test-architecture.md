@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 568eb8930e712199
-story_count: 597
+source_fingerprint: 31d41e3e02ebadad
+story_count: 598
 test_file_count: 187
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 597
+- **Stories parsed:** 598
 - **Epics parsed:** 158
 - **Test files inventoried:** 187 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `568eb8930e712199`
+- **Source fingerprint:** `31d41e3e02ebadad`
 
 ## Risk Assessment
 
@@ -988,6 +988,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 158.4 | the session hook covers the Copilot cloud agent | none observed |
 | 158.5 | the session hook covers Devin, and Devin gets a tracked MCP config | none observed |
 | 158.6 | steward init says whether this machine has the instruction mode, MCP, CFE dat... | none observed |
+| 158.7 | Cursor's hook record is re-verified under the argv marshal dispatches with | none observed |
 
 ## Quality Gates
 

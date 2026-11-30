@@ -14,6 +14,7 @@ surface:
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py'
   - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py'
+  - 'src/shared/packages/pyforge-doctor/tests/unit/doctor_source_child.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_unmeasured.py'
   - 'src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py'
   - '.claude/skills/pyforge-doctor/'
@@ -144,17 +145,23 @@ operator ruling D35) judges each row's fix commit hunk by hunk; under ruling D41
 tests and planning files whose revert changes the AST, and every other hunk (the workflow line, `pixi.toml`, docs) is
 listed as not judged. So each row's `fixed:` line names, in backticks, a test node for each judged hunk of its fix
 commit. Each node runs the source as a subprocess and first asserts that the child did not crash (ruling D49;
-Boundaries). A crash on a missing name that the reversal removes is `unjudged` (steward Story 157.1's rule 4). Ruling
-D45 then reads the hunk `not-judged` (`name-error`) only when it purely adds top-level definitions and every node is
-unjudged on a missing name that is one of them; any other such hunk is `unpinned`, which blocks. A subprocess does not
-escape a missing name or parameter:
-- reverting the `--fail-unevaluable` argument alone makes `main` read a missing `args.fail_unevaluable`, and the child
-  exits 1 on an `AttributeError`;
-- reverting `gather`'s `unevaluable_fails` keyword alone makes `main`'s call raise a `TypeError`;
-- a reverted helper that `_undone` calls raises inside the gather, which `degrade_on_exception` turns into a WARN.
+Boundaries). A crash on a missing name that the reversal removes is `unjudged` (steward Story 157.1's rule 4); any
+other crash fails the node, so the hunk reads `pinned` (ruling D54). Ruling D45, as D55 and D58 amend it, then reads
+the hunk `not-judged` (`name-error`) only when it purely adds definitions and every node is unjudged on one of their
+names, and passes it only when a `pinned` hunk uses the name; any other such hunk is `unpinned`, which blocks.
 
-So such names land first, in a preparatory commit (Boundaries). Each fix commit holds the hunks that act, and a node's
-assertion fails each of them when it is reverted alone. AC10 asserts each report's JSON.
+Ruling D58 puts registrations and wiring in the fix commit, and a CLI flag and a signature change are both. So the
+`--fail-unevaluable` argument, its source-scoped `parser.error` and `gather`'s `unevaluable_fails` keyword sit in row
+-3's fix commit, beside the conversion and `main`'s pass-through, and each, reverted alone, fails a node:
+- the argument: a node that passes the flag meets argparse's refusal (exit 2, no JSON), and a node that does not meets
+  `main` reading a missing `args.fail_unevaluable`, an `AttributeError` on no name the reversal removes (D54);
+- the source-scoped `parser.error`: `ledger-regression --fail-unevaluable` no longer exits 2 naming the flag;
+- the keyword: `main`'s call raises a `TypeError`, a crash on no missing name (D54);
+- the conversion and the pass-through: the finding stays a WARN.
+
+Only the count rule's new helpers, if it needs any, land first, in a preparatory commit of pure adds, since a reverted
+helper that `_undone` calls raises inside the gather, which `degrade_on_exception` turns into a WARN on its missing
+name. `prove-row` judges that commit too (D58; Boundaries). AC10 asserts each report's JSON.
 
 Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`. Type / Effort / Deps: feature / M /
 78.1 (same PR; both edit `hunk_survival.py` and the how-to; cross-station, same PR: AC10 runs `prove-row --per-hunk`,
@@ -197,8 +204,10 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
   - a gather that raises (the inner gather patched to raise) under `--fail-unevaluable`: one FAIL
     `hunk-survival-unevaluable` with `unevaluable: true` and the exception's class, and exit 2 through
     `sources.__main__.main`; without the flag, the `degrade_on_exception` WARN and exit 0;
-  - the crash guard's two cases (ruling D49): an `ImportError` child and a gather-failure WARN each give
-    `crash: <class>: <text>` exactly.
+  - `--fail-unevaluable` with another source (`ledger-regression`): exit 2, its stderr naming the flag (a row -3
+    node, which pins the source-scoped `parser.error`).
+
+  The crash guard's own cases are Story 78.1's, in its one helper.
 - The rows' nodes are new test functions of this module, never a new id in an existing parametrized list (a
   parametrize id `origin/main` lacks is exit 2 to `prove-row`, steward Story 157.1); so the `test_sources_unmeasured.py`
   entries below are not a row's node. Each node a row's `fixed:` line names runs the source as a subprocess,
@@ -207,30 +216,33 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
   subprocess node: a child `[sys.executable, "-c", ...]` that patches the inner gather to raise a `RuntimeError` whose
   text is a sentinel the node sets, and exits through
   `sources.__main__.main(["hunk-survival", "--fail-unevaluable", "--json"])`, its output asserted in the parent.
-- **No crash first (ruling D49).** Before any other assertion, each node asserts that its child did not crash, with
-  the fixed message `crash: <exception line>`, by Story 78.1's guard (this module carries its own copy, with the same
-  two cases of the guard itself). The child crashed in two cases:
-  - it exits 1, outside the source's exit domain `{0, 2, 130}`, with a traceback on stderr. The exception line is the
-    traceback's last line, the exception's class and text;
-  - its JSON holds a finding whose evidence carries `exception`, the `<class>: <text>` its message ends with.
+- **No crash first, through Story 78.1's guard (ruling D49).** Before any other assertion, each node asserts that its
+  child did not crash, with the fixed message `crash: <exception line>`: it starts the child only through
+  `run_source_child` in `tests/unit/doctor_source_child.py`, the one copy of the guard, and this story adds its module
+  to that helper's `ROW_NODE_MODULES`, whose AST check then covers it. The guard reads the exception line and the
+  `exception` key as Story 78.1 states. The raised-gather node passes its own sentinel `RuntimeError` line as `expect`,
+  so any other traceback or `exception` finding is a crash. `prove-row`'s rule 4 (steward Story 157.1) reads the
+  message's exception line like any other: a crash on a missing name the reversal removes is `unjudged`, and D45 (as
+  D55 and D58 amend it) then decides the hunk; any other crash fails the node (D54).
+- **Pure adds first, flag and keyword in the fix commit (rulings D49 and D58).** A hunk that adds a name another hunk
+  reaches crashes the child when it is reverted alone, so it never reads `pinned`. A new name may sit in the hunk that
+  uses it, where its file allows (steward Story 157.1's advice); otherwise it lands first. So, if the count rule needs
+  a new helper (a module-level def, or a `_Repo` method, a class-body member), a preparatory commit adds it, with the
+  in-process cases that call it. `prove-row` judges that commit (steward Story 157.1's rule 6): each of its `.py`
+  hunks must be a pure add that a `pinned` hunk of row -2's fix commit uses, so it reads `prepared`, or it reads
+  `unpinned`. It changes no verdict, closes no row, and passes lint, types and both doctor suites on its own. Then
+  each row's fix commit:
+  - row -2's holds the count rule inside `_undone`, which calls each new helper by name, and its read of the fix
+    commit's post-image;
+  - row -3's holds the `--fail-unevaluable` argument and its source-scoped `parser.error` in `sources/__main__.py`,
+    `gather`'s keyword `unevaluable_fails: bool = False`, the conversion inside `gather` of the cannot-evaluate WARN
+    and the raised gather's WARN to the FAIL, and `main` passing `unevaluable_fails=args.fail_unevaluable` on both of
+    its `hunk-survival` paths (with and without `--base`/`--head`; the blocking step passes neither). Each, reverted
+    alone, fails a node (the Intent's list), so none reads `name-error`. The workflow's `run:` goes with them, listed
+    as not judged.
 
-  The raised-gather node takes its own sentinel `RuntimeError` as expected, and any other traceback or `exception`
-  finding as a crash. `prove-row`'s rule 4 (steward Story 157.1) reads the message's exception line like any other: a
-  crash on a missing name the reversal removes is `unjudged`, and D45 then decides the hunk.
-- **Names before the fix (D49).** A hunk that adds a name another hunk reaches crashes the child when it is reverted
-  alone, so it never reads `pinned` by an assertion, and AC10 forbids `name-error` and `unjudged`. A new name may sit
-  in the hunk that uses it, where its file allows (steward Story 157.1's advice); every other one lands first. So the
-  preparatory commit comes first. It adds the `--fail-unevaluable` argument with its source-scoped `parser.error`, and
-  `gather`'s keyword `unevaluable_fails: bool = False`, accepted and not yet acted on. It also adds any new helper of
-  the count rule, with the in-process cases that call it. It changes no verdict and closes no row. Then each row's fix
-  commit:
-  - row -2's holds the count rule inside `_undone` and its read of the fix commit's post-image;
-  - row -3's holds the conversion inside `gather` of the cannot-evaluate WARN and the raised gather's WARN to the FAIL,
-    and `main` passing `unevaluable_fails=args.fail_unevaluable` on both of its `hunk-survival` paths (with and without
-    `--base`/`--head`; the blocking step passes neither). The workflow's `run:` goes with them, listed as not judged.
-
-  A top-level definition is what steward Story 157.1 counts as one; this story relies on no argument, keyword or helper
-  reading as one, since each lands in the preparatory commit.
+  Between the previous closure and each fix commit, no other commit touches `hunk_survival.py`: a refactor is pinned
+  in its fix commit or left out of the PR, since a refactor in a judged preparatory commit reads `unpinned`.
 - Put the audit's two probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module.
   CI runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
   (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
@@ -264,8 +276,9 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
   - `docs/how-to/run-and-understand-detectors.md`, line 32: `hunk-survival` blocks with `--fail-unevaluable`.
 - Close `DW-doctor-cursor-pilot-2026-11-30-2` and `-3`, each in the commit that carries its fix and test, with a
   `fixed:` line that Story 78.1's rules pass and that names a backticked test node for each judged hunk of that commit
-  (ruling D41). Keep each fix commit to hunks a named node fails by an assertion: a new name goes to the preparatory
-  commit, and an unpinned refactor to an earlier commit, or it is pinned.
+  (ruling D41). Keep each fix commit to hunks a named node fails, and to pure adds that read `name-error` and are
+  covered; a new helper goes to the preparatory commit, the flag and the keyword to row -3's fix commit, and a
+  refactor is pinned or left out (ruling D58).
 - Run both doctor suites before each commit, and read every verdict from its exit code, never through a pipe.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
@@ -296,8 +309,8 @@ own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the b
 that step as `hunk-survival-unevaluable`
 **And** the burn-down replay keeps Story 77.2's 15 `hunk-survival` FAILs by id, the audited replay reads 19 by id (77.2's
 18 plus `DW-FU-3-2-9`, explained in the story spec), the sweep and `hunk-survival-check` keep the WARN, each row is proved hunk by
-hunk with every judged hunk of its fix commit `pinned` by an assertion (no node crashed, no `unpinned` and no
-`name-error` hunk), and the doctor and steward suites exit 0
+hunk (no hunk `unpinned`; a preparatory commit's hunks `prepared`, pure adds that a `pinned` fix-commit hunk uses;
+every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward suites exit 0
 
 - **AC1: the fixture cases fail before and pass after.** Expected: exit 0 (and exit 1 on the unchanged source,
   recorded).
@@ -370,15 +383,18 @@ hunk with every judged hunk of its fix commit `pinned` by an assertion (no node 
   pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC10: the rows are proved, hunk by hunk, by their JSON.** Expected: exit 0 for each (rulings D35, D41, D45 and
-  D49; the full preflight's `prove-rows --per-hunk` lane judges them the same way). Each command runs `prove-row
-  --per-hunk --json` for one row and asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at
-  least one hunk `pinned`, no hunk `unpinned`, no hunk `not-judged` with `why` `name-error`, and no node's result on
-  any hunk `unjudged`. So no node crashed, and the preparatory commit holds every new name.
+- **AC10: the rows are proved, hunk by hunk, by their JSON.** Expected: exit 0 for each (rulings D35, D41, D45, D49,
+  D54, D55 and D58; the full preflight's `prove-rows --per-hunk` lane judges them the same way). Each command runs
+  `prove-row --per-hunk --json` for one row and asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof
+  holds), at least one hunk `pinned`, no hunk `unpinned` (a preparatory commit's impure or unused hunk included, D58),
+  and every `name-error` or `prepared` hunk covered directly, a hunk of its `used_by` reading `pinned` (D55, never
+  through another `name-error` hunk). Row -3 has no preparatory commit; row -2 has one only if the count rule needed a
+  helper. A hunk may read `pinned` by a node's crash on anything but a missing name, as row -3's keyword hunk does on
+  its `TypeError` (D54); each result's `crash` says so, and the AC does not forbid it.
 
   ```bash
-  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-2','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'unpinned' not in v and not any(x.get('why')=='name-error' for x in h) and not any('unjudged' in json.dumps(x.get('results',[])) for x in h); sys.exit(0 if ok else 1)"
-  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-3','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'unpinned' not in v and not any(x.get('why')=='name-error' for x in h) and not any('unjudged' in json.dumps(x.get('results',[])) for x in h); sys.exit(0 if ok else 1)"
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-2','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); pin={k(x) for x in h if x['verdict']=='pinned'}; bad=[k(x) for x in h if (x.get('why')=='name-error' or x['verdict']=='prepared') and not any(k(u) in pin for u in x.get('used_by',[]))]; print('uncovered:',bad); ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'unpinned' not in v and not bad; sys.exit(0 if ok else 1)"
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-3','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); pin={k(x) for x in h if x['verdict']=='pinned'}; bad=[k(x) for x in h if (x.get('why')=='name-error' or x['verdict']=='prepared') and not any(k(u) in pin for u in x.get('used_by',[]))]; print('uncovered:',bad); ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'unpinned' not in v and not bad; sys.exit(0 if ok else 1)"
   ```
 
 - **AC11: doctor's package suite passes.** Expected: exit 0.
@@ -419,8 +435,13 @@ hunk with every judged hunk of its fix commit `pinned` by an assertion (no node 
   doctor's row nodes run as subprocesses; each `--per-hunk` AC asserts the JSON), D46 (CAP-102 keeps `shipped`, each
   2026-11-30 clause tagged `(unbuilt; Story 78.n)` until its Story lands) and D47 (the re-review's other fixes) of
   2026-11-30; D49 of 2026-11-30 (a node that crashes through the entry point is `unjudged`; each node first asserts
-  "no crash" with the message `crash: <exception line>`); D1 of 2026-11-29 (the blocking step whose command this story
-  changes). All are recorded in section 1 of the Tier-3 gap analysis
+  "no crash" with the message `crash: <exception line>`); D54 of 2026-11-30 (only a crash on a missing name the revert
+  removes is `unjudged`; any other crash, a `degrade_on_exception` WARN on any other exception included, fails the
+  node, so the hunk is pinned); D55 of 2026-11-30 (a `name-error` hunk passes only when a `pinned` hunk uses the name);
+  D58 of 2026-11-30 (`prove-row` judges the preparatory commits: pure adds only, each covered by a `pinned` hunk of
+  the fix commit; registrations and wiring, a CLI flag and a signature change among them, in the fix commit); D1 of
+  2026-11-29 (the blocking step whose command this story changes). All are recorded in section 1 of the Tier-3 gap
+  analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Co-governor: spec-pyforge-steward, for steward's `tests/meta/test_detectors_blocking_steps.py` only (memlog line,
   scoped stamp; no CAP text change). `.github/workflows/detectors.yml` and
@@ -428,7 +449,8 @@ hunk with every judged hunk of its fix commit `pinned` by an assertion (no node 
 - Epic: Epic 78. Ledger key: `78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci`.
 - Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); after Story 78.1, before Story 78.3. The
-  preparatory commit comes first, then the fix commits of rows -2 and -3. Any `AGENTS.md` SKF-line edit lands before
+  preparatory commit, if the count rule needs a helper, comes first, then the fix commits of rows -2 and -3;
+  `prove-row` judges each (D58). Any `AGENTS.md` SKF-line edit lands before
   scribe Story 43.3, and so before 43.1's cut. AC10 waits for steward's `--per-hunk` on the branch, and the story reads
   `done` only after AC10 passes.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
@@ -470,3 +492,12 @@ hunk with every judged hunk of its fix commit `pinned` by an assertion (no node 
   step passes no `--base`. AC10 now asserts no `name-error` and no `unjudged` result on any hunk. AC1 gains the
   guard's two cases. "The node's error" now reads "every node is unjudged on a missing name that is one of them", as
   in steward Story 157.1. No CAP text moves. Still `draft`.
+- 2026-11-30: the fourth look at `af667ccc03` (F4, the 78.x Mediums and Lows) and rulings D54, D55 and D58. A CLI
+  flag and a signature change are wiring, which D58 puts in the fix commit, so the `--fail-unevaluable` argument, its
+  source-scoped `parser.error` and `gather`'s keyword move from the preparatory commit to row -3's fix commit. Each,
+  reverted alone, fails a node: argparse's refusal or `main`'s `AttributeError` on no removed name, a new
+  `ledger-regression --fail-unevaluable` case, and `main`'s `TypeError` (D54). The preparatory commit, if any, holds
+  only the count rule's helpers, which row -2's `_undone` hunk uses; `prove-row` judges it (`prepared`). AC10 asserts
+  every `name-error` or `prepared` hunk covered directly (D55) and drops "no node crashed": a crash on anything but a
+  missing name pins (D54). The guard is Story 78.1's one helper; this module joins its `ROW_NODE_MODULES`, and the
+  guard's own cases leave AC1. No CAP text moves. Still `draft`.

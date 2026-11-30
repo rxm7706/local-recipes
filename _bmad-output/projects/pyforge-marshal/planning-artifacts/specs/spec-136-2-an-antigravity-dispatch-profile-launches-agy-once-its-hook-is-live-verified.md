@@ -360,7 +360,11 @@ recorded as observed, and marshal's suites pass
     the other's entry, and the file ends with only one of the two new entries;
   - `test_workspace_trust_three_writers_keep_every_entry`: three processes, as in the two-writer test, meet at a
     barrier before the lock. Oracle: the file holds all three new entries and every earlier one, and the three
-    recorded reads hold zero, one and two of the others' entries, one each;
+    recorded reads hold zero, one and two of the others' entries, one each. This test checks that the trust write
+    serializes its three readers under the lock. It is not the proof of the old primitive's race, and it is not shown
+    red against it. That race needs a waiter on the old file and a caller that opens the path after the unlink, a
+    window three writers at a barrier rarely meet. Story 136.7's deterministic
+    `test_three_contenders_never_hold_the_lock_at_once` is that proof;
   - `test_workspace_trust_lock_not_acquired_refuses_dispatch`: a lock another holder keeps past the timeout refuses
     with `MRS-DISP-003`, the reason named, and nothing is written;
   - `test_workspace_trust_profile_without_table_writes_nothing`;
@@ -386,7 +390,8 @@ recorded as observed, and marshal's suites pass
   AD-11's write-boundary meta-test admits target (e), the settings file's sidecar lock file and nothing wider.
 
   Expected: exit 0 for each command, 17 passed for the first. Red first (exit 1, recorded with the failing assertion's
-  text).
+  text), since the trust step and its module do not exist yet; the three-writer test's red says nothing about the
+  old primitive's race.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest -q \
@@ -397,8 +402,11 @@ recorded as observed, and marshal's suites pass
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py -q
   ```
 
-- **AC4 — No profile but Claude and Cursor carries a record yet** (`tests/meta/test_harness_profiles_live_verified.py:39-46`,
-  unchanged). Expected: exit 0.
+- **AC4 — No profile but Claude and Cursor carries a record yet** (`tests/meta/test_harness_profiles_live_verified.py`,
+  its test `test_harness_profiles_live_verified_no_other_profile_carries_a_record`, unchanged by this Story). Steward
+  Story 158.1 edits the same file: Claude's evidence assertion moves to `spec-158-1` (the fourth look's F1), while
+  Cursor's record in `cursor.toml`, and its assertion, stay on `spec-156-5` until steward Story 158.7 writes a new
+  one (ruling D57). So this AC names the test, not its line numbers. Expected: exit 0.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q
@@ -462,14 +470,15 @@ recorded as observed, and marshal's suites pass
   residual risk for R4, and its no-loss sentence conditional on Story 136.7 for D50); AD-42 as Story 136.7 amends it
   (D50); AD-19 and AD-27 as written.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
-- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47 and D50, recorded in section 1 of the
+- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47, D50 and D57, recorded in section 1 of the
   Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
   (section 6, Phase 3 item 13c).
 - Epic: Epic 136.
 - Ledger key: `136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified`.
 - Cross-station: steward Story 158.2 writes this profile's `hook_live_verified` and evidence from a live denial, and
-  adds `antigravity` to the recorded set of `tests/meta/test_harness_profiles_live_verified.py` (`:19`). Hand order:
+  adds `antigravity` to the recorded set of `tests/meta/test_harness_profiles_live_verified.py` (its `_VERIFIED`
+  tuple). Hand order:
   136.2, then 158.2's record. For the record to mean an unattended dispatch is guarded, 158.2's denial is observed under
   this profile's flags (`-p`, `--dangerously-skip-permissions`) in a fresh worktree whose exact path is trusted. Until
   158.2's record exists, dispatch refuses this profile before it provisions a worktree, so marshal's trust write never
@@ -532,6 +541,17 @@ recorded as observed, and marshal's suites pass
     names the tracked skill version directory, not the `active` link, which `MRS-GATE-007` cannot match; the
     profile's `~` is expanded and a missing settings file refuses before the lock, so no directory is created; the
     re-check names its injection seam, `run_dispatch`'s `fs` argument.
+  - CAP-306's text does not move, so no memlog decision is written for it.
+
+  Nothing is implemented.
+- 2026-11-30, after the fourth look at `af667ccc03` and the operator's ruling D57 of that day:
+  - The 136.x Low "136.2's three-writer test cannot show the old race": the three-writer test is now described as a
+    check that the trust write serializes its readers, not as the race's proof, which is Story 136.7's deterministic
+    three-contender test.
+  - D57: Cursor's record in `cursor.toml` stands until steward Story 158.7 writes a new one, and steward Story 158.1
+    moves only Claude's evidence assertion in `test_harness_profiles_live_verified.py` (F1). AC4 and the
+    cross-station note name that file's test and its `_VERIFIED` set rather than line numbers, which 158.1's edit
+    shifts.
   - CAP-306's text does not move, so no memlog decision is written for it.
 
   Nothing is implemented.
