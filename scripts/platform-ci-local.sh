@@ -282,11 +282,97 @@ _tar_listed_paths() {
 }
 
 _refuse_port_in_use() {
-  local port="$1" name="$2" pid cmd
+  local port="$1" name="$2" pid cmd scratch
   pid="$(_listener_on_port "$port")" || return 0
   cmd="$(_proc_cmdline "$pid")"
+  # Story 156.4: a Postgres an older preflight's run of this script left on the port is reclaimed, never by its port
+  # alone: _is_leftover_preflight_postgres proves it from its data directory, its owner and the live processes.
+  if [ "$name" = postgresql ] && scratch="$(_is_leftover_preflight_postgres "$pid" "$port")"; then
+    echo "platform-ci-local: reclaiming postgres pid ${pid} on port ${port}, left by an older preflight under ${scratch}" >&2
+    kill -INT "$pid" 2>/dev/null || true
+    if ! _wait_pid_exit "$pid" 150; then
+      kill -KILL "$pid" 2>/dev/null || true
+      _wait_pid_exit "$pid" 25 || true
+    fi
+    pid="$(_listener_on_port "$port")" || return 0
+    cmd="$(_proc_cmdline "$pid")"
+  fi
   echo "platform-ci-local: ${name} port ${port} in use by pid ${pid} (${cmd}) — not starting services" >&2
   exit 2
+}
+
+# The innermost pyforge-preflight-* directory $1 lies under (preflight.py's SCRATCH_DIR_PREFIX), skipping the
+# on-disk scratch parent ~/.cache/pyforge-preflight-tmp itself; nothing when it lies under none.
+_preflight_scratch_of() {
+  local IFS=/ part acc="" found="" parts
+  read -ra parts <<<"$1"
+  for part in "${parts[@]}"; do
+    [ -n "$part" ] || continue
+    acc="$acc/$part"
+    case "$part" in
+      pyforge-preflight-tmp) ;;
+      pyforge-preflight-?*) found="$acc" ;;
+    esac
+  done
+  [ -n "$found" ] || return 1
+  echo "$found"
+}
+
+# Story 156.4 (spec-pyforge-steward CAP-175): whether pid $1, listening on port $2, is a Postgres an older preflight's
+# run of this script left behind; on yes, prints that preflight's scratch directory. Every condition holds:
+#   - the port is not 5433, scribe's shared cluster, which is never touched;
+#   - this run holds the machine-wide lock, so no other run of this script is live (never under NO_LOCK);
+#   - the process, and its scratch directory while it exists, belong to this user; its command line is a postgres
+#     with a -D;
+#   - that -D lies under a pyforge-preflight-* directory whose parent is a root a preflight scratch goes under
+#     (/tmp, TMPDIR, ~/.cache/pyforge-preflight-tmp, or the parent of the scratch this run itself lies under);
+#   - no live process of this user but a postgres or a redis-server has its working directory or TMPDIR under it.
+# It reads /proc; a host without it answers no, and the port is refused as before.
+_is_leftover_preflight_postgres() {
+  local pid="$1" port="$2" cmd data scratch parent own root ok=""
+  [ "$port" = 5433 ] && return 1
+  [ "${PLATFORM_CI_LOCAL_NO_LOCK:-0}" = 1 ] && return 1
+  [ -d "/proc/$pid" ] || return 1
+  [ "$(stat -c %u "/proc/$pid" 2>/dev/null)" = "$(id -u)" ] || return 1
+  cmd="$(_proc_cmdline "$pid")"
+  [[ "$cmd" == *postgres* ]] || return 1
+  [[ "$cmd" =~ (^|[[:space:]])-D[[:space:]]*([^[:space:]]+) ]] || return 1
+  data="${BASH_REMATCH[2]}"
+  scratch="$(_preflight_scratch_of "$data")" || return 1
+  parent="${scratch%/*}"
+  own="$(_preflight_scratch_of "$WORK" 2>/dev/null || true)"
+  for root in /tmp "${TMPDIR:-/tmp}" "$HOME/.cache/pyforge-preflight-tmp" "${own%/*}"; do
+    [ -n "$root" ] && [ "${root%/}" = "$parent" ] && ok=yes
+  done
+  [ -n "$ok" ] || return 1
+  [ "$scratch" != "$own" ] || return 1
+  # The scratch directory, while it is still there, is this user's too (a preflight removes it after a green run).
+  if [ -e "$scratch" ]; then [ "$(stat -c %u "$scratch" 2>/dev/null)" = "$(id -u)" ] || return 1; fi
+  python3 - "$scratch" "$(id -u)" <<'PY' || return 1
+import os, sys
+root, uid = sys.argv[1].rstrip("/") + "/", int(sys.argv[2])
+for entry in os.listdir("/proc"):
+    if not entry.isdigit():
+        continue
+    base = f"/proc/{entry}"
+    try:
+        if os.stat(base).st_uid != uid:
+            continue
+        with open(f"{base}/cmdline", "rb") as handle:
+            cmd = handle.read().replace(b"\0", b" ")
+        if b"postgres" in cmd or b"redis-server" in cmd:
+            continue
+        with open(f"{base}/environ", "rb") as handle:
+            env = handle.read().split(b"\0")
+        cwd = os.readlink(f"{base}/cwd")
+    except OSError:
+        continue
+    tmp = next((item[7:].decode(errors="replace") for item in env if item.startswith(b"TMPDIR=")), "")
+    if (tmp + "/").startswith(root) or (cwd + "/").startswith(root):
+        sys.exit(1)  # a live process still names the scratch
+sys.exit(0)
+PY
+  echo "$scratch"
 }
 
 _postmaster_pid() {

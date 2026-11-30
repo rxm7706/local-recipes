@@ -2,7 +2,7 @@
 title: '156.4: platform-ci-local reclaims a Postgres left by an older preflight scratch'
 type: 'fix'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -95,3 +95,9 @@ Ledger key: `156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-prefli
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the binding moves from CAP-152 (no station code assumes the `local-recipes` environment) to CAP-175, the capability under which Story 125.1 added the port refusal this widens.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first: the four new tests in `test_platform_ci_local_killed_holder.py` exit 1 on the unchanged script (2 failed: the planted leftover was refused, `postgresql port <n> in use by pid <pid> (postgres -D <tmp>/pyforge-preflight-k2j39abc/...)`, and the 5433 guard was absent; the stranger and live-process cases already refused). Green: AC1 exit 0 (51 passed), AC2 `pyforge-steward-test` exit 0. Status `in-review` until the independent code review (Step 4).
+  - **Where the predicate lives.** `_is_our_postgres` is read only for this run's own `WORK/pg/postmaster.pid`, so the widening is a sibling predicate, `_is_leftover_preflight_postgres`, which the port refusal consults before it refuses a `postgresql` port; `_is_our_postgres` is unchanged.
+  - **Every condition holds.** The port is not 5433; this run holds the machine-wide lock (never under `PLATFORM_CI_LOCAL_NO_LOCK=1`); the process and its scratch directory (while it exists) belong to this user; its command line is a postgres with a `-D`; that `-D` lies under a `pyforge-preflight-*` directory (the innermost one, skipping the on-disk parent `pyforge-preflight-tmp`) whose parent is `/tmp`, `TMPDIR`, `~/.cache/pyforge-preflight-tmp` or the parent of this run's own scratch, and is not this run's own scratch; and no live process of this user but a postgres or a redis-server has its working directory or `TMPDIR` under it (one pass over `/proc`). A host without `/proc` answers no and the port is refused as before.
+  - **The live check.** No preflight holds a lock file on its scratch directory; its lanes carry `TMPDIR` under it, so a live process whose `TMPDIR` or working directory lies there is what "a live preflight names that directory" reads as.
+  - **The stop.** `kill -INT` (Postgres's fast shutdown), up to 30 s, then `kill -KILL`; the port is read again and refused if anything still holds it.
+  - AC3 `pyforge-steward-live-test` exit 1, on the two causes this PR closes later: the ledger keys not yet `done`, and the steward skill's moved citations.

@@ -8,7 +8,7 @@ sources:
   - scripts/platform-ci-local.sh
   - .github/workflows/platform-ci.yml
   - .github/workflows/pyforge-station-tests.yml
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # Recipe testing and builds
@@ -176,7 +176,10 @@ on your machine: the `checks` and `test` jobs step for step (`manage.py check`, 
 the policy suite, sqlmigrate extraction, then the full pytest suite), the three image builds, the
 `container` job's runtime smokes against the built image, and `golden-path-promotion`
 plus the deploy-side verifier. It starts its own PostgreSQL 17 (+pgvector) and Redis 7
-from the `platform-dev` env on 15432/16379 and tears them down on exit.
+from the `platform-dev` env on 15432/16379 and tears them down on exit. A port another process holds stops the run,
+with one exception: a Postgres an older preflight's run left behind, whose data directory lies under a
+`pyforge-preflight-*` scratch directory of yours that no live process still uses, is stopped and the run goes on.
+It never touches 5433, the shared scribe cluster.
 
 ```bash
 pixi run -e pyforge-guild platform-ci-local                         # all four stages, docker
