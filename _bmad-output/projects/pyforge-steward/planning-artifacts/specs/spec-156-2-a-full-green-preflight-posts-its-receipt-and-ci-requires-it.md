@@ -2,7 +2,7 @@
 title: '156.2: a full green preflight posts its receipt and CI requires it'
 type: 'feature'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -130,3 +130,9 @@ Ledger key: `156-2-a-full-green-preflight-posts-its-receipt-and-ci-requires-it`.
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the receipt's order is specified: GitHub refuses a status on a commit it does not have, and the full run in the `pre-push` hook runs before the push, so a detached `receipt post` waiter posts once the push lands and the CI step waits a bounded time for the status on the PR head; without this every non-recipe PR, this one included, would red. CAP-159's text holds as rendered.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first: AC1 exit 2 (`preflight_receipt` did not exist; collection failed); AC2 exit 1 (6 failed: `scripts/preflight_receipt_check.py` did not exist); the receipt-step meta-test (`tests/meta/test_detectors_receipt_step.py`) exit 1 against `HEAD`'s `detectors.yml` (2 failed); the `gh-status-write` row test exit 1 (no such row). Green: AC1 exit 0 (14 passed), AC2 exit 0 (6 passed), AC3 exit 0 (lists `gh-status-write`), AC4 `pyforge-steward-test` exit 0, AC6 `lint-types` exit 0, AC7 prints 4. Status `in-review` until the independent code review (Step 4).
+  - **AC2's SKIPPED lines.** The 41 `SKIPPED` lines are other `tests/scripts` files' module-level `importorskip` in the stdlib `pyforge-ci` env, collected before `-k` deselects them; none is a `preflight_receipt` test, and the script is stdlib-only.
+  - **Which run posts.** `preflight.main` calls `preflight_receipt.after_run` after the verdict. It posts only when the scope is `full`, the exit is 0, `git status --porcelain` is empty, `PYFORGE_PREFLIGHT_SKIP` is not `1`, and the journal's last record for a run (one with `head_sha`) is green, full, on `HEAD`, with its tree unchanged while it ran. A reused green run of the same tree counts: it journals the same facts.
+  - **The waiter.** `python -m pyforge.steward preflight receipt post --sha <sha> --wait 1800`, started in its own session with no inherited stdio (its output appends to `~/.cache/pyforge-preflight-tmp/receipts/waiter.log`), polls `repos/rxm7706/local-recipes/commits/<sha>` every 10 s. A smoke run with an unrecorded SHA exits 2.
+  - **The CI step.** The Detectors job's last step runs only on `pull_request`, with `GH_TOKEN` and `PREFLIGHT_RECEIPT_WAIT=600`; the job gains `permissions: {contents: read, statuses: read}` and a 25-minute timeout (12 minutes of detectors plus the wait). The changed paths come from `git diff --name-only base...head` (the job checks out with `fetch-depth: 0`); a diff it cannot read is not recipes-only, so the receipt is required.
+  - AC5 `pyforge-steward-live-test` exit 1, on the two causes this PR closes later: the ledger keys not yet `done` (`test_capability_ledger_live`), and the steward skill's moved citations (`test_skf_steward_skill`).

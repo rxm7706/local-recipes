@@ -2329,7 +2329,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(f"preflight: cannot read the flag {SCOPE_FLAG_KEY}: {exc}", file=sys.stderr)
         return EXIT_CONFIG
     repo_root = Path(os.environ.get("PIXI_PROJECT_ROOT", ".")).resolve()
-    return run_preflight(
+    code = run_preflight(
         repo_root,
         jobs=args.jobs,
         keep_going=args.keep_going,
@@ -2338,6 +2338,11 @@ def main(argv: Sequence[str] | None = None) -> int:
         scope_source=choice.source,
         reuse=reuse_enabled(),
     )
+    # A full green run on a clean tree posts its receipt, pyforge/preflight-full, on HEAD (Story 156.2). Never a verdict.
+    from pyforge.steward import preflight_receipt  # noqa: PLC0415 -- preflight_receipt imports this module
+
+    preflight_receipt.after_run(repo_root, choice.scope, code)
+    return code
 
 
 if __name__ == "__main__":

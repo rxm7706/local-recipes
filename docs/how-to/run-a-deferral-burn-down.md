@@ -3,6 +3,8 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
+  - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
 verified: 2026-11-30
@@ -132,25 +134,38 @@ The pre-push hook runs `pr-preflight`. Never push with `PYFORGE_PREFLIGHT_SKIP=1
 pixi run -e pyforge-guild pyforge steward preflight verify-deferred
 ```
 
+Push with the full scope (`PYFORGE_PREFLIGHT_SCOPE=full`) from a clean tree. A full run that exits `0` posts its receipt, the commit status `pyforge/preflight-full`, on the exact commit it ran. The Detectors job's last step waits up to 10 minutes for that status on the pull request's head and fails without it; a pull request that touches only `recipes/` needs none. The pre-push run starts before the push, so it posts through a background waiter once the push lands. If the push outran it, post the recorded receipt by hand, then re-run the failed job:
+
+```bash
+pixi run -e pyforge-guild pyforge steward preflight receipt post --sha "$(git rev-parse HEAD)" --wait 300
+```
+
+```bash
+gh run rerun <run-id> --failed --repo rxm7706/local-recipes
+```
+
+The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit.
+
 ### 7. Review in a fresh session
 
 The review runs in a fresh session or in another harness, never as a subagent of the session that wrote the fixes. Give the reviewer the triage list (each row, its verdict and its evidence), not the implementer's summary. The reviewer reads the diff against the rows. A failed review sends the rows back with the failures recorded.
 
 ### 8. Meet the merge bar
 
-The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work` and `hunk-survival` for every pull request.
+The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work` and `hunk-survival` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
 
 ## How to tell it worked
 
 | Command | Exit `0` means |
 | --- | --- |
-| `pyforge steward init` | The machine is ready for desktop work, `tmpdir-on-disk` and `git-hooks` among its rows. |
+| `pyforge steward init` | The machine is ready for desktop work, `tmpdir-on-disk`, `git-hooks` and `gh-status-write` among its rows. |
 | `pyforge-<station>-test`, `pyforge-<station>-live-test` | The station's two suites pass. |
 | `pyforge steward preflight prove-row <DW-id>` | The row's test fails without its fix and passes with it. |
 | `deferred-work-check` | Every resolution line written since the cutoff carries its evidence. |
 | `hunk-survival-check` | Every fix of a row resolved on the branch still stands. |
 | `lint-types` | Lint and types pass. |
-| `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The merge bar's preflight is green. |
+| `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The merge bar's preflight is green, and its receipt is recorded for HEAD. |
+| `pyforge steward preflight receipt post --sha <sha>` | The recorded receipt is posted on that commit. |
 
 ## Tips
 

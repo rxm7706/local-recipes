@@ -96,6 +96,19 @@ checks:
       command: gh auth login
       who: operator
 
+  - id: gh-status-write
+    profile: desktop
+    class: configuration
+    severity: required
+    needs: [gh-auth]
+    what: the signed-in gh account can push to rxm7706/local-recipes, so a full green pr-preflight can post its receipt, the commit status pyforge/preflight-full, that the Detectors job requires on a pull request.
+    probe: {kind: command, argv: [gh, api, repos/rxm7706/local-recipes, --jq, .permissions.push], stdout_match: "(?m)^true$", miss_note: "the account has no push permission on the repository, so it cannot post a commit status"}
+    remedy:
+      command: gh auth login
+      who: operator
+      note: sign in with an account that has push access to rxm7706/local-recipes (steward Story 156.2, CAP-159, CAP-183); a receipt the account cannot post is a warning on the run and a red Detectors job on the pull request
+      doc: docs/how-to/run-a-deferral-burn-down.md
+
   - id: git-identity
     profile: desktop
     class: configuration

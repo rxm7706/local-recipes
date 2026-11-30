@@ -1,0 +1,189 @@
+"""steward Story 156.2 (spec-pyforge-steward CAP-159, amended 2026-11-29; ruling D3): a full green preflight posts its
+receipt, the commit status ``pyforge/preflight-full`` on the exact HEAD it ran.
+
+``gh`` is a fake that records every call and answers by the API path; the clock is fake, so the waiter's polling runs
+instantly. The receipts directory is under ``tmp_path``. Nothing here talks to GitHub.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+import pytest
+
+from pyforge.steward import preflight, preflight_receipt
+from pyforge.steward.preflight_verify import PreflightDuty
+
+SHA = "0123456789abcdef0123456789abcdef01234567"
+
+
+class FakeGh:
+    """Answers ``gh api`` calls: ``commits/<sha>`` 404/422 until ``pushed_after`` polls, a status POST with ``post``."""
+
+    def __init__(self, *, pushed_after: int = 0, post: int = 0) -> None:
+        self.calls: list[list[str]] = []
+        self.pushed_after = pushed_after
+        self.post = post
+
+    def __call__(self, argv: list[str]) -> tuple[int, str]:
+        self.calls.append(argv)
+        joined = " ".join(argv)
+        if "/commits/" in joined:
+            polls = sum(1 for call in self.calls if "/commits/" in " ".join(call))
+            return (0, "{}") if polls > self.pushed_after else (1, "HTTP 422: No commit found for SHA")
+        if "/statuses/" in joined:
+            return self.post, "{}"
+        return 1, "unexpected call"
+
+    def posts(self) -> list[list[str]]:
+        return [call for call in self.calls if "/statuses/" in " ".join(call)]
+
+
+class FakeClock:
+    def __init__(self) -> None:
+        self.now = 1000.0
+
+    def time(self) -> float:
+        return self.now
+
+    def sleep(self, seconds: float) -> None:
+        self.now += seconds
+
+
+def _deps(tmp_path: Path, gh: FakeGh, spawned: list[list[str]] | None = None) -> preflight_receipt.ReceiptDeps:
+    clock = FakeClock()
+    return preflight_receipt.ReceiptDeps(
+        receipts=tmp_path / "receipts",
+        gh=gh,
+        clock=clock.time,
+        sleep=clock.sleep,
+        spawn=(spawned.append if spawned is not None else lambda argv: None),
+    )
+
+
+def test_receipt_posts_once_on_the_exact_head_when_it_is_on_origin(tmp_path: Path) -> None:
+    gh = FakeGh(pushed_after=0)
+    deps = _deps(tmp_path, gh)
+
+    outcome = preflight_receipt.on_green_full_run(deps, SHA, lanes=42)
+
+    assert outcome == "posted"
+    (post,) = gh.posts()
+    assert f"repos/rxm7706/local-recipes/statuses/{SHA}" in post
+    assert "state=success" in post and "context=pyforge/preflight-full" in post
+    assert any("42 lanes" in arg for arg in post)
+    recorded = json.loads((tmp_path / "receipts" / f"{SHA}.json").read_text(encoding="utf-8"))
+    assert recorded["sha"] == SHA and recorded["lanes"] == 42 and recorded["posted"] is True
+
+
+def test_receipt_hands_a_head_not_yet_on_origin_to_a_detached_waiter(tmp_path: Path) -> None:
+    gh = FakeGh(pushed_after=10)
+    spawned: list[list[str]] = []
+    deps = _deps(tmp_path, gh, spawned)
+
+    outcome = preflight_receipt.on_green_full_run(deps, SHA, lanes=7)
+
+    assert outcome == "waiting"
+    assert gh.posts() == []
+    (argv,) = spawned
+    assert argv[-7:-1] == ["preflight", "receipt", "post", "--sha", SHA, "--wait"]
+    assert int(argv[-1]) > 0
+    assert (tmp_path / "receipts" / f"{SHA}.json").is_file()
+
+
+def test_receipt_waiter_posts_once_after_the_push_lands(tmp_path: Path) -> None:
+    gh = FakeGh(pushed_after=3)
+    deps = _deps(tmp_path, gh)
+    preflight_receipt.record(deps, SHA, lanes=7)
+
+    code = preflight_receipt.post_recorded(deps, SHA, wait_s=600)
+
+    assert code == preflight_receipt.EXIT_POSTED
+    assert len(gh.posts()) == 1
+    assert sum(1 for call in gh.calls if "/commits/" in " ".join(call)) == 4
+
+
+def test_receipt_waiter_writes_a_timeout_and_posts_nothing_past_its_bound(tmp_path: Path) -> None:
+    gh = FakeGh(pushed_after=10_000)
+    deps = _deps(tmp_path, gh)
+    preflight_receipt.record(deps, SHA, lanes=7)
+
+    code = preflight_receipt.post_recorded(deps, SHA, wait_s=120)
+
+    assert code == preflight_receipt.EXIT_NOT_POSTED
+    assert gh.posts() == []
+    assert (tmp_path / "receipts" / f"{SHA}.timeout").is_file()
+
+
+def test_receipt_post_refuses_a_sha_no_green_full_run_recorded(tmp_path: Path) -> None:
+    gh = FakeGh()
+
+    code = preflight_receipt.post_recorded(_deps(tmp_path, gh), SHA, wait_s=0)
+
+    assert code == preflight_receipt.EXIT_NO_RECEIPT
+    assert gh.calls == []
+
+
+def test_receipt_failed_post_is_a_warning_and_never_raises(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    gh = FakeGh(pushed_after=0, post=1)
+
+    outcome = preflight_receipt.on_green_full_run(_deps(tmp_path, gh), SHA, lanes=3)
+
+    assert outcome == "post-failed"
+    assert "warning" in capsys.readouterr().err
+
+
+@pytest.mark.parametrize(
+    ("scope", "code", "porcelain", "environ", "reason"),
+    [
+        (preflight.SCOPE_TOUCHED, 0, "", {}, "touched"),
+        (preflight.SCOPE_FULL, 1, "", {}, "red"),
+        (preflight.SCOPE_FULL, 0, " M x.py\n", {}, "dirty"),
+        (preflight.SCOPE_FULL, 0, "", {"PYFORGE_PREFLIGHT_SKIP": "1"}, "skip"),
+    ],
+)
+def test_receipt_is_never_posted_for_a_touched_red_dirty_or_skipped_run(
+    scope: str, code: int, porcelain: str, environ: dict[str, str], reason: str
+) -> None:
+    why = preflight_receipt.why_not(scope=scope, exit_code=code, porcelain=porcelain, environ=environ)
+
+    assert why is not None and reason in why
+
+
+def test_receipt_is_due_for_a_full_green_run_on_a_clean_tree() -> None:
+    assert preflight_receipt.why_not(scope=preflight.SCOPE_FULL, exit_code=0, porcelain="", environ={}) is None
+
+
+def test_receipt_main_posts_after_a_full_green_run_and_not_after_a_touched_one(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    seen: list[tuple[str, int]] = []
+    monkeypatch.setattr(preflight, "run_preflight", lambda *a, **k: 0)
+    monkeypatch.setattr(preflight_receipt, "after_run", lambda root, scope, code: seen.append((scope, code)) or None)
+    monkeypatch.setenv("PIXI_PROJECT_ROOT", str(tmp_path))
+    for scope in (preflight.SCOPE_FULL, preflight.SCOPE_TOUCHED):
+        monkeypatch.setenv(preflight.SCOPE_ENV, scope)
+        assert preflight.main([]) == 0
+
+    assert seen == [(preflight.SCOPE_FULL, 0), (preflight.SCOPE_TOUCHED, 0)]
+
+
+def test_receipt_post_is_a_verb_of_the_preflight_duty(tmp_path: Path) -> None:
+    deps = _deps(tmp_path, FakeGh())
+    ns = argparse.Namespace(preflight_verb="receipt", receipt_verb="post", sha=SHA, wait=0, _receipt_deps=deps)
+
+    result = PreflightDuty().run(ns)
+
+    assert result.ok is False
+    assert result.details["exit_code"] == preflight_receipt.EXIT_NO_RECEIPT
+    assert "no green full run" in result.summary
+
+
+def test_receipt_post_is_on_the_parser() -> None:
+    from pyforge.steward.cli import build_parser
+
+    ns = build_parser().parse_args(["preflight", "receipt", "post", "--sha", SHA, "--wait", "60"])
+
+    assert (ns.preflight_verb, ns.receipt_verb, ns.sha, ns.wait) == ("receipt", "post", SHA, 60)

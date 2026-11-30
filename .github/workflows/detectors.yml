@@ -24,7 +24,7 @@ name: Detectors
 # observation plane yet — see archive/docs/dreams/fidelity-enforcement.md. Their absence
 # here is that gap, surfacing as a deployment constraint.
 #
-# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH THREE SCOPED
+# ADVISORY, NOT BLOCKING — operator decision 2026-07-31 — WITH FOUR SCOPED
 # EXCEPTIONS, each a dedicated blocking step below whose exit code stands.
 # (1) Story 12.2, pyforge-mason, 2026-08-27: `cfe_rebuild_guard_check`. The
 # CFE-rebuild campaign's re-scope gate named CI enforcement as pre-condition (a)
@@ -42,7 +42,10 @@ name: Detectors
 # was local and skippable. Two Doctor sources block on every pull request:
 # `deferred-work` (a resolution line carries its verdict's evidence, doctor
 # Story 77.1) and `hunk-survival` (a resolved row's fix survives the branch and
-# a test-only row touches only tests, doctor Story 77.2). Every other
+# a test-only row touches only tests, doctor Story 77.2). (4) Operator ruling
+# D3 of 2026-11-29 (steward Story 156.2): the job's last step waits for the
+# full preflight's receipt, the `pyforge/preflight-full` commit status, on the
+# pull request's head. Every other
 # detector's findings still surface as GitHub warning annotations and a job
 # summary; the advisory sweep itself always succeeds, so their findings never
 # block a merge.
@@ -152,7 +155,12 @@ jobs:
     # render: python scripts/ci_surface_gates.py --render
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
     runs-on: ubuntu-latest
-    timeout-minutes: 12
+    # 12 minutes of detectors plus the receipt step's bounded wait (PREFLIGHT_RECEIPT_WAIT, 600 s; Story 156.2).
+    timeout-minutes: 25
+    # statuses: read lets the last step read the pull request head's commit statuses (the preflight receipt).
+    permissions:
+      contents: read
+      statuses: read
     steps:
       - uses: actions/checkout@v7
         with:
@@ -310,3 +318,19 @@ jobs:
       # range resolvable.
       - name: A resolved row's fix survives the branch (blocking — ruling D1, 2026-11-29)
         run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival
+
+      # Operator ruling D3 of 2026-11-29 (steward Story 156.2, spec-pyforge-steward
+      # CAP-159): a pull request's head carries the full preflight's receipt. A full
+      # `pr-preflight` that exits 0 on a clean tree posts the commit status
+      # `pyforge/preflight-full` on the exact HEAD it ran; the pre-push hook runs it
+      # before the push, so a detached waiter posts once the push lands. This step
+      # runs LAST, waits up to PREFLIGHT_RECEIPT_WAIT seconds for that status on
+      # pull_request.head.sha (never the merge ref), passes at once on a
+      # recipes-only diff, and exits 1 at the bound. A receipt posted later needs
+      # `gh run rerun <run-id> --failed --repo rxm7706/local-recipes`.
+      - name: The pull request's head carries the full preflight's receipt (blocking — ruling D3, 2026-11-29)
+        if: github.event_name == 'pull_request'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PREFLIGHT_RECEIPT_WAIT: "600"
+        run: python3 scripts/preflight_receipt_check.py
