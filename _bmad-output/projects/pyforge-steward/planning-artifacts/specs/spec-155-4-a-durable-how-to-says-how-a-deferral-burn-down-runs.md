@@ -2,7 +2,7 @@
 title: '155.4: a durable how-to says how a deferral burn-down runs'
 type: 'docs'
 created: '2026-11-29'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -97,3 +97,16 @@ Ledger key: `155-4-a-durable-how-to-says-how-a-deferral-burn-down-runs`. Type / 
 - 2026-11-29: minted in the planning commit of branch `harness-parity-gates` from the station Dream's entry of that date and the operator's rulings it names. Status `draft` until the operator's planning review (ruling D4, Step 2) approves the chain; nothing is implemented.
 - 2026-11-29: Step 2 planning review (a session that did not plan; the operator's word "Fix all 19" in that session; ruling D29 for the Cursor MCP config): the page also states D14's hard stop after each station's two suites and its no-skip push rule; AC3 checks each rule by name instead of counting matching lines.
 - 2026-11-29: the operator approved the chain at the Step 2 planning review ("Chain approved", after the review fixes of commit c271e119fb); status `ready-for-dev`. The ledger key stays `backlog`: the story-spec ladder is not mapped onto the ledger (CHAIN-STANDARD § 4).
+- 2026-11-30: implemented on branch `harness-parity-gates` (Step 3). Red first: AC3 exit 1 (the page did not exist). Green: AC3 exit 0 (`[]`, every rule named), AC2 `docs-map-render` exit 0, AC1 `docs-currency-check` exit 0. Status `in-review` until the independent code review (Step 4).
+  - The page:
+    - states D14's run shape, each rule in lowercase prose as AC3 reads it;
+    - gives the verdict table of Story 77.1's citation rule;
+    - names `steward preflight prove-row` with the by-hand form for a branch without it;
+    - names `hunk-survival-check` with its re-cite-or-reopen remedy, and the rule that a test-only row is committed with tests only (Story 77.2's scope check);
+    - gives the last mile and the merge bar, the latter by pointing to `AGENTS.md` § *Running and verifying* rather than copying it;
+    - links the bootstrap how-to.
+
+    The dated specifics of the 2026-11-29 run stay in Tier 3.
+  - AC1 needed more than the new page: the branch's earlier commits had made 21 pages stale. A source they cite moved after their `verified:` date: `pixi.toml`'s new task, `scripts/detectors.py`, doctor's `chain.py`, `sources/__init__.py` and `contract.md`, and steward's `cli.py` help. Each page was read against what moved and re-verified 2026-11-30.
+  - Two of those pages gain a sentence: `docs/tutorials/onboard-a-machine.md` (its dated 2026-11-25 capture predates the two new readiness rows) and `docs/how-to/run-and-understand-detectors.md` (the four blocking Detectors steps).
+  - `docs/reference/roadmap.md` is regenerated (`docs-roadmap`). Later commits that move those sources again are re-checked before the PR.

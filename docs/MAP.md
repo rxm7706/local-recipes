@@ -225,6 +225,7 @@ marketplace mounted from `docs/foundry/marketplace/`) only with `pyforge.steward
 | [`how-to/refresh-the-estate.md`](how-to/refresh-the-estate.md) | steward | authored |
 | [`how-to/restore-operations.md`](how-to/restore-operations.md) | fleet | authored |
 | [`how-to/rotate-platform-secrets.md`](how-to/rotate-platform-secrets.md) | steward | authored |
+| [`how-to/run-a-deferral-burn-down.md`](how-to/run-a-deferral-burn-down.md) | steward | authored |
 | [`how-to/run-and-read-pr-preflight.md`](how-to/run-and-read-pr-preflight.md) | steward | authored |
 | [`how-to/run-and-understand-detectors.md`](how-to/run-and-understand-detectors.md) | doctor | authored |
 | [`how-to/run-atlas-pipelines-and-read-datasets.md`](how-to/run-atlas-pipelines-and-read-datasets.md) | atlas | authored |

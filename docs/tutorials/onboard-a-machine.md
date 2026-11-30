@@ -10,7 +10,7 @@ sources:
   - scripts/platform-ci-local.sh
   - src/platform/compose/compose.yml
   - pixi.toml
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # Onboard a machine
@@ -153,6 +153,8 @@ desktop - a clone, the environments, the station CLIs, the tests and the full pr
           see: docs/how-to/refresh-the-estate.md
 steward init: desktop NOT READY (not ok: env-preflight-lanes)
 ```
+
+Since 2026-11-30 the desktop profile has two more configuration rows, printed after `locale-utf8`: `tmpdir-on-disk` (the temporary directory is not tmpfs) and `hook-python` (the `python3` on `PATH` can run the session hook). [How to bootstrap a machine with steward](../how-to/bootstrap-a-machine-with-steward.md) explains both.
 
 Read it line by line:
 
