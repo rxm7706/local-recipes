@@ -172,6 +172,10 @@ ENGINE_VERSION_CHECK_TIMEOUT_SECONDS = 10
 # not silently pass).
 DEPTRY_VERSION_RANGE = SpecifierSet(">=0.25.1,<0.26")
 OSV_SCANNER_VERSION_RANGE = SpecifierSet(">=2.4.0,<2.5")
+# Story 38.1 / DW-5-1-5: one --version argv per engine; the self-check and
+# each engine's pre-flight read these (never a fourth hand-written literal).
+DEPTRY_VERSION_ARGV = ["deptry", "--version"]
+OSV_SCANNER_VERSION_ARGV = ["osv-scanner", "--version"]
 # Story 14.4: the fix-PR solver's pixi range admits the pixi CI pins and the
 # workspace installs, re-solved end to end by
 # tests/integration/test_fix_solver_real_pixi.py. Its floor is pixi.toml's
@@ -1044,14 +1048,14 @@ def run_doctor_checks(target: Path) -> tuple[DoctorCheck, ...]:
     return (
         _doctor_check_engine(
             name="deptry",
-            argv=["deptry", "--version"],
+            argv=DEPTRY_VERSION_ARGV,
             version_pattern=_DEPTRY_VERSION_PATTERN,
             expected=DEPTRY_VERSION_RANGE,
             cwd=target,
         ),
         _doctor_check_engine(
             name="osv-scanner",
-            argv=["osv-scanner", "--version"],
+            argv=OSV_SCANNER_VERSION_ARGV,
             version_pattern=_OSV_SCANNER_VERSION_PATTERN,
             expected=OSV_SCANNER_VERSION_RANGE,
             cwd=target,
@@ -1259,7 +1263,7 @@ class DeptryEngine:
         # findings, mirroring the mkstemp OSError branch immediately below.
         version_error = _check_engine_version(
             owner=self.name,
-            argv=["deptry", "--version"],
+            argv=DEPTRY_VERSION_ARGV,
             version_pattern=_DEPTRY_VERSION_PATTERN,
             expected=DEPTRY_VERSION_RANGE,
             cwd=target,
@@ -1774,7 +1778,7 @@ class OsvEngine:
         # below already assembles (NFR-S6/FR13 — never silently dropped).
         version_error = _check_engine_version(
             owner=self.name,
-            argv=["osv-scanner", "--version"],
+            argv=OSV_SCANNER_VERSION_ARGV,
             version_pattern=_OSV_SCANNER_VERSION_PATTERN,
             expected=OSV_SCANNER_VERSION_RANGE,
             cwd=target,

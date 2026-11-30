@@ -179,7 +179,8 @@ Story 25.4 (warden Epic 25, the cutover readiness plan of 2026-11-10) curated th
   summary: `currency.py`'s `DEFAULT_CURRENCY_POLICY` and `config.py`'s `EffectiveConfig.currency_policy` property hand-duplicate the same `{EOL: WARN, UNKNOWN: WARN}` mapping in two files with no import relationship — only a golden-equality unit test catches drift between them, not the type system. This continues an existing pattern from Story 6.2's `DEFAULT_LICENSE_POLICY`/`license_policy` pair, not a new problem 6.3 introduced.
   evidence: Raised by the Blind Hunter review pass; confirmed both definitions exist independently in `currency.py` and `config.py`. A real fix (deriving one from the other, or a shared module-level table both axes import) would touch the pre-existing 6.2 pattern too — a cross-cutting consolidation out of this story's scope.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: EffectiveConfig.currency_policy non-gating branch returns a copy of currency.DEFAULT_CURRENCY_POLICY (src/shared/packages/pyforge-warden/src/pyforge/warden/config.py:516); test `tests/unit/test_config_currency_policy_share.py::test_currency_policy_returns_monkeypatched_default_currency_policy` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 
@@ -310,7 +311,8 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
   summary: The `warn-as-error` exit projection leaves no trace anywhere in the output — the report persists `status: warn` alongside `exit_code: 1` with nothing (no report field, no text-render line, no stderr note) explaining the divergence, unlike `--warn-only` (which gets a dedicated FR19 graduate-to-enforcing render nudge) and unlike the gating booleans (surfaced via `AxisCoverage.gating` per FR37). A repo that sets `warn-as-error = true` in TOML reds a teammate's CI with an empty stderr and a report whose findings are all warn-level; a JSON consumer that re-derives exit from status disagrees with the recorded `exit_code`. The frozen schema bars a new report field (post-6.1 no-schema-widening rule), so the fix is a render/stderr transparency line or a deliberate schema amendment — an exit-code-provenance design decision, not a review-pass patch.
   evidence: `report.assemble_report` threads `warn_as_error` ONLY into `exit_code_for(warn_is_error=…)`; `render_text` has the `--warn-only` nudge (report.py) but no warn-as-error counterpart. Raised independently by BOTH the Blind Hunter and the Edge Case Hunter this pass. Pre-existing angle: `verdict.exit_code_for`'s `warn_is_error` knob shipped (tested) in 1.1/1.2 with no surfaced provenance; 6.5 only made it CLI/TOML-reachable.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: render_text prints a [warn-as-error] nudge when warn_as_error is set, status is warn and exit_code is 1 (src/shared/packages/pyforge-warden/src/pyforge/warden/report.py:840); test `tests/unit/test_report_warn_as_error.py::test_render_text_warn_as_error_prints_nudge_when_status_warn_exits_1` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 
@@ -486,7 +488,8 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
   summary: `load_waivers` still parses with plain `yaml.safe_load`, which silently keeps the LAST of two duplicate mapping keys — two `waivers:` sections in one `.warden-waivers.yaml` (or a duplicated field inside one entry) silently drop the earlier occurrence before `_validate_document`'s duplicate-*id* check can see it. The 6.8 follow-up review fixed exactly this for the BASELINE loader (`_UniqueKeySafeLoader`, a SafeLoader restriction that raises on duplicate keys), but the 6.8 spec's Never-list forbids any edit to `load_waivers`/the waiver-only path, so extending the same loader to the waiver side needs its own small pass (fail direction is closed — dropped entries re-gate rather than suppress — which is why this is deferred, not urgent).
   evidence: `waiver.py`'s `load_waivers` uses `yaml.safe_load(handle)` directly; `_UniqueKeySafeLoader` (added by the 6.8 follow-up review) is wired into `load_baseline` only, with its docstring explicitly recording "load_waivers deliberately keeps stock yaml.safe_load (this story may not alter the waiver-only path)". Confirmed empirically by the Edge Case Hunter pass (PyYAML last-wins on duplicate keys, both loaders affected pre-fix).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: load_waivers parses with _UniqueKeySafeLoader so a duplicate mapping key raises WaiverParseError (src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py:471); test `tests/unit/test_waiver_duplicate_key.py::test_waivers_duplicate_top_level_key_raises_parse_error` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 
@@ -562,7 +565,8 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
   summary: The literal argv `["deptry", "--version"]` / `["osv-scanner", "--version"]` now exists independently at three call sites (`DeptryEngine.run`'s own pre-flight, `OsvEngine.run`'s own pre-flight, and the new `run_doctor_checks`) with no shared constant — a future rename or flag change to either pre-flight invocation has to be applied at all three by hand. Pre-existing duplication pattern between the two engines' own pre-flights (Story 6.6) that this story's doctor aggregation extends to a third site rather than introduces fresh; low value to fix in isolation without also touching the two already-shipped, already-tested engine call sites.
   evidence: `engines.py` — `DeptryEngine.run`'s pre-flight, `OsvEngine.run`'s pre-flight, and the new `run_doctor_checks` each declare the same two argv literals locally. Raised by the Blind Hunter review pass.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: one DEPTRY_VERSION_ARGV / OSV_SCANNER_VERSION_ARGV module constant per engine; all four --version call sites read it (src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py:177); test `tests/unit/test_engine_version_argv.py::test_version_argv_constants_reach_self_check_and_engine_preflight` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 

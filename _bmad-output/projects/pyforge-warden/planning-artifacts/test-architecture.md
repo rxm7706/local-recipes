@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: warden
-source_fingerprint: 74fe4a11f03228d9
-story_count: 100
-test_file_count: 93
+source_fingerprint: 5e952a34f92c37d1
+story_count: 101
+test_file_count: 97
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-warden`
-- **Stories parsed:** 100
-- **Epics parsed:** 36
-- **Test files inventoried:** 93 under `src/shared/packages/pyforge-warden/tests/`
+- **Stories parsed:** 101
+- **Epics parsed:** 37
+- **Test files inventoried:** 97 under `src/shared/packages/pyforge-warden/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `74fe4a11f03228d9`
+- **Source fingerprint:** `5e952a34f92c37d1`
 
 ## Risk Assessment
 
@@ -68,6 +68,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 35: The sample's accepted warden findings are fixed (spec-pyforge-warden CAP-29)
 - Epic 36: Warden discovers the PyPI manifests (spec-pyforge-warden CAP-2)
 - Epic 37: The deferral burn-down closes what is done and fixes what is small
+- Epic 38: A Cursor pilot burns down four small warden rows under the new gates
 
 ### Low-risk epics
 
@@ -124,6 +125,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-warden/tests/unit/test_cli_fix_target_candidates.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_cli_sbom.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_config.py` | unit | none observed |
+| `src/shared/packages/pyforge-warden/tests/unit/test_config_currency_policy_share.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_currency.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_currency_cfe_parity.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_default_warden_without_checkmarx.py` | unit | none observed |
@@ -132,6 +134,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-warden/tests/unit/test_eligibility_rederive.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_eligibility_sbom.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py` | unit | none observed |
+| `src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_environment_yml_extractor.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_feeds.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_fix_solver_seam.py` | unit | none observed |
@@ -161,6 +164,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-warden/tests/unit/test_refresh_epss_feed.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_refresh_kev_feed.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_report.py` | unit | none observed |
+| `src/shared/packages/pyforge-warden/tests/unit/test_report_warn_as_error.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_sast_opengrep.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_sbom.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_scanner_plugins.py` | unit | none observed |
@@ -170,6 +174,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-warden/tests/unit/test_verdict.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_vuln.py` | unit | none observed |
 | `src/shared/packages/pyforge-warden/tests/unit/test_waiver.py` | unit | none observed |
+| `src/shared/packages/pyforge-warden/tests/unit/test_waiver_duplicate_key.py` | unit | none observed |
 
 ## Story Coverage Matrix
 
@@ -275,6 +280,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 36.1 | Warden discovers requirements.txt and the PyPI lockfiles | none observed |
 | 37.1 | the ledger closes the rows the burn-down found done | none observed |
 | 37.2 | the burn-down's quick fixes | none observed |
+| 38.1 | the Cursor pilot's four warden fixes | none observed |
 
 ## Quality Gates
 

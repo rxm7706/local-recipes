@@ -2634,8 +2634,8 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/workspace.py": "600d2253e1a13fd172326b45e66f822f98c2079b",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/__init__.py": "29b108768ab5103c035fef839c03efabae1c4309",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py": "a2ea75a8dc68ecbf8b2d10c485024beb302f4e84",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py": "ec04cc9b851cb9b5468fb1b41c25896b364461f9",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/config.py": "54a1d00e05e542a13467f15cb93af0daad0b86a4",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py": "f24ff87fee996ca931e1b9d6157eb3a4623eccd8",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/config.py": "da4669df0533e3a66c242887298c229b86b3a0f2",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/currency.py": "dfc32c9cc03ac0fab35a47f0e240cc6dade04273",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/data/conda_pypi_map.json": "04cbdf9d20d8e827adff06fc0a05a96e11660ce4",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/data/lts-registry.yaml": "417da2918cdb3004d11ec5d2c41f267063d346b6",
@@ -2646,7 +2646,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py": "189620da4d6b0a32dfad51606cbeb29d0b310a20",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility.py": "a84ac95c61c7047dc78b4309601befb303ef011f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility_sbom.py": "31a87380f1a5a3391c815de2082ea131369a78cd",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "7e2ccf6d1b3e9bec64391bf9efc90c7c31db5947",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "1a1394ff8b13855aaa4c0e05e4774d5b30813fce",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/__init__.py": "12fcc8e22296e9430e418381a788553caea71e97",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/_identity.py": "fb014340307a8a79093225927429f456bfcabf5c",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/environment_yml.py": "a4db13565466e43e449bec207222103249a4d9e7",
@@ -2672,7 +2672,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/native_lockfiles.py": "1c911888f640e2b10e443927804fd0f2f93a6626",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/py.typed": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/pypi_manifests.py": "276fcc1425d7b1db3690e894d528eb3409cf72e7",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/report.py": "d2044249a7f6b0aa2071dd46629edeb69fa8d568",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/report.py": "3cd7542a1c939354706c42b5263c9f39bfa37297",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/routing.py": "ddcd019d67ee4322d4a0f632d1eb30e0ab3140fd",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/sast.py": "76cfb59948f10b2411e1548b6a4676b98a59f91f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/sbom.py": "7f4f6b1ce6ca8f87d47ee1b5b21dc896416bd626",
@@ -2681,9 +2681,9 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py": "75b2a73ea120e0eb5e17883a81c0b985d2fce98b",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py": "c05bf72ec24890f3b631c062c605006ad57ce099",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026"
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "02cf61967e797de9bb06772d7966bce64d2a98b2"
+  "memlog": "d7a922cf5dd743da1ca0f3c17cbb83b4e48fa2c3"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -5968,8 +5968,8 @@
    "src/shared/packages/pyforge-warden/scripts/refresh_kev_feed.py": "ea80d8414d32800d7e8fad048a6a5c9419451ec6",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/__init__.py": "29b108768ab5103c035fef839c03efabae1c4309",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/actuator.py": "a2ea75a8dc68ecbf8b2d10c485024beb302f4e84",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py": "ec04cc9b851cb9b5468fb1b41c25896b364461f9",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/config.py": "54a1d00e05e542a13467f15cb93af0daad0b86a4",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/cli.py": "f24ff87fee996ca931e1b9d6157eb3a4623eccd8",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/config.py": "da4669df0533e3a66c242887298c229b86b3a0f2",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/currency.py": "dfc32c9cc03ac0fab35a47f0e240cc6dade04273",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/data/conda_pypi_map.json": "04cbdf9d20d8e827adff06fc0a05a96e11660ce4",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/data/lts-registry.yaml": "417da2918cdb3004d11ec5d2c41f267063d346b6",
@@ -5980,7 +5980,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/discovery.py": "189620da4d6b0a32dfad51606cbeb29d0b310a20",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility.py": "a84ac95c61c7047dc78b4309601befb303ef011f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/eligibility_sbom.py": "31a87380f1a5a3391c815de2082ea131369a78cd",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "7e2ccf6d1b3e9bec64391bf9efc90c7c31db5947",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/engines.py": "1a1394ff8b13855aaa4c0e05e4774d5b30813fce",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/_identity.py": "fb014340307a8a79093225927429f456bfcabf5c",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/environment_yml.py": "a4db13565466e43e449bec207222103249a4d9e7",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/extract/meta_v0.py": "045a6eb32eaf54d63c9f7ab62f86b36ab27e03c2",
@@ -6004,7 +6004,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/native_lockfiles.py": "1c911888f640e2b10e443927804fd0f2f93a6626",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/py.typed": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/pypi_manifests.py": "276fcc1425d7b1db3690e894d528eb3409cf72e7",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/report.py": "d2044249a7f6b0aa2071dd46629edeb69fa8d568",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/report.py": "3cd7542a1c939354706c42b5263c9f39bfa37297",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/routing.py": "ddcd019d67ee4322d4a0f632d1eb30e0ab3140fd",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/sast.py": "76cfb59948f10b2411e1548b6a4676b98a59f91f",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/sbom.py": "7f4f6b1ce6ca8f87d47ee1b5b21dc896416bd626",
@@ -6013,7 +6013,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/tea_advisory.py": "75b2a73ea120e0eb5e17883a81c0b985d2fce98b",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/verdict.py": "c05bf72ec24890f3b631c062c605006ad57ce099",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
-   "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "f313e4418fd88542a491b7cd12f4a8d8b0af9026",
+   "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0",
    "src/shared/packages/pyforge-warden/tests/conftest.py": "8d8685be5875fe794bed337a54c30904a7a825e2",
    "src/shared/packages/pyforge-warden/tests/fixtures/adversarial_names.json": "788e8afeac4c0389dbe3380b998d33afd5a69af0",
    "src/shared/packages/pyforge-warden/tests/fixtures/corpus/adversarial/SOURCES.md": "9dad0970279b3b3fbaaf5640ffb9b27dbf200469",
@@ -8183,6 +8183,7 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_cli_fix_target_candidates.py": "8758ff0702550b4d529c3d20684eeb59c117af44",
    "src/shared/packages/pyforge-warden/tests/unit/test_cli_sbom.py": "f4aa827f75fb4ebde5b153caf6221a6424f00788",
    "src/shared/packages/pyforge-warden/tests/unit/test_config.py": "229b59018b0f457262b437823edde8fc643e3ebc",
+   "src/shared/packages/pyforge-warden/tests/unit/test_config_currency_policy_share.py": "8ceaea201e5e4d559d973b8f35e0b46d9f32dd82",
    "src/shared/packages/pyforge-warden/tests/unit/test_currency.py": "c0fe76b0787e30e8f0395f53b4244474206c04bd",
    "src/shared/packages/pyforge-warden/tests/unit/test_currency_cfe_parity.py": "295cf36ebd45347924f10334adc181c9a325d9b8",
    "src/shared/packages/pyforge-warden/tests/unit/test_default_warden_without_checkmarx.py": "198fba643cfa464cfb99a394f17c13d2e5e2b87b",
@@ -8191,6 +8192,7 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_eligibility_rederive.py": "37a15f3eb90530622d82c5b6a2c94a0e865e98b6",
    "src/shared/packages/pyforge-warden/tests/unit/test_eligibility_sbom.py": "8aa73d4b2d9ac50d01864583e750f82f4bffbeee",
    "src/shared/packages/pyforge-warden/tests/unit/test_engine_env_deptry.py": "86db7220bbb051ee5edcb1ebd21376f7a648cbde",
+   "src/shared/packages/pyforge-warden/tests/unit/test_engine_version_argv.py": "0d14ba9fecdc99112daf451b2f92c017fa5db54e",
    "src/shared/packages/pyforge-warden/tests/unit/test_environment_yml_extractor.py": "eb51d91102777af19c633ccb067b71dc761a6cc4",
    "src/shared/packages/pyforge-warden/tests/unit/test_feeds.py": "ed476d0bcee090088ba814efeee49e8e81992da2",
    "src/shared/packages/pyforge-warden/tests/unit/test_fix_solver_seam.py": "f50ba72d50c7bbd2c05a641cd187cbea8cca8339",
@@ -8220,6 +8222,7 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_refresh_epss_feed.py": "bacb5140076ddfd85af95206fd3e6e0c70e192ce",
    "src/shared/packages/pyforge-warden/tests/unit/test_refresh_kev_feed.py": "31c42493e2517190e700ec4791ea6fec88113799",
    "src/shared/packages/pyforge-warden/tests/unit/test_report.py": "03a804e6c978183e0e319067fd9eb837228e8aeb",
+   "src/shared/packages/pyforge-warden/tests/unit/test_report_warn_as_error.py": "aaa90d2895151875b3d6f868a29b2e7a5d4e0de2",
    "src/shared/packages/pyforge-warden/tests/unit/test_sast_opengrep.py": "3ae669082494c24c3b5a3ae77f7cc9aa2d306232",
    "src/shared/packages/pyforge-warden/tests/unit/test_sbom.py": "de9a98aa53652d5fb60ec03b094a1aab954287cb",
    "src/shared/packages/pyforge-warden/tests/unit/test_scanner_plugins.py": "a3f19e579c26c282c29ca78dfa992d592c7d8499",
@@ -8228,8 +8231,9 @@
    "src/shared/packages/pyforge-warden/tests/unit/test_tea_advisory.py": "97cd1ef70d85b425ee8cbdfadef0dc4375ac842f",
    "src/shared/packages/pyforge-warden/tests/unit/test_verdict.py": "04a594073b1985440e69bbb8dee1176f3b898256",
    "src/shared/packages/pyforge-warden/tests/unit/test_vuln.py": "b538f20c90b16709694b0dd8391c87f6d80ce7d8",
-   "src/shared/packages/pyforge-warden/tests/unit/test_waiver.py": "7fe1a886458dd61ba73fb6c41c51b1eb99df09bd"
+   "src/shared/packages/pyforge-warden/tests/unit/test_waiver.py": "7fe1a886458dd61ba73fb6c41c51b1eb99df09bd",
+   "src/shared/packages/pyforge-warden/tests/unit/test_waiver_duplicate_key.py": "ceb88d6c4d3e6fdf7bf43b5d5db435d60a4637e3"
   },
-  "memlog": "e3f8786f62f40f19e42ef3bea0289900a8ea00b9"
+  "memlog": "2ef7499551d18157c12ae8e92438584a19dd3e5f"
  }
 }

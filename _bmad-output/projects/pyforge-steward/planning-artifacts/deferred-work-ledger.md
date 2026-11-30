@@ -8016,3 +8016,51 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   reason: operator act open — applying a repository ruleset is the operator's outward act (AGENTS.md § Policy)
   status: resolved
   resolution: 2026-11-30 — applied on the operator's instruction ("apply the gitops ruleset"): ruleset `protected-refs-gitops-branches`, id 28383268, is active on `refs/heads/gitops/**` with the creation, update, deletion and non_fast_forward rules and the repository's deploy keys as its only bypass, posted unchanged from `docs/governance/rulesets/protected-refs.json:20`; no `gitops/**` branch and no deploy key existed when it was applied, so nothing in use was blocked; `python3 scripts/protected_refs_ruleset_check.py` exit 0
+
+### DW-steward-cursor-pilot-2026-11-30-1: prove-row cannot judge a new test in an existing test file
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: `prove-row`'s origin-main half runs the node against `origin/main`'s copy of its file; a node that does not exist there makes pytest exit 4, and the row exits 2 (cannot be judged), so every new test must go in a new module.
+  evidence: Cursor's pilot run (warden `cursor-pilot-2026-11-30/run.jsonl`): `prove-row DW-6-8-5 --station warden` exit 2, "pytest exited 4", for a test added to `tests/unit/test_waiver.py`; it passed (exit 0) once the test moved to a new module.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding S1; report in the story spec's § Audit
+  fix: treat "node not found on origin/main" as "does not pass" for the origin-main half, or skip that half when the node is absent there.
+  owner: steward
+  severity: medium
+  status: open
+
+### DW-steward-cursor-pilot-2026-11-30-2: prove-row is not enforced, and judges a commit's fix only as a whole
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: No CI or preflight lane runs `prove-row`, so a tautological test passes every automated gate; it reverts all of a commit's non-test hunks at once, so a sub-fix no test pins goes unseen; and its without-fix half counts any pytest exit 1 or 2 as fails, an `AttributeError` on a new name included.
+  evidence: Probe on a scratch worktree of `39eade43aa`: a tautological test with a one-line production change, resolved `fixed:`, gives `prove-row` exit 1 but `deferred-work` exit 0 and `hunk-survival` exit 0; `prove_row.py`'s module docstring says it is "a command, not a CI detector"; the pilot's unpinned sub-fixes W1 and W2 passed `prove-row`.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py; src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding S2; report in the story spec's § Audit
+  fix: run `prove-row` for each `fixed` row resolved in `merge-base..HEAD` as a full-preflight lane, so the receipt carries it, and add a per-hunk mode.
+  owner: steward
+  severity: medium
+  status: open
+
+### DW-steward-cursor-pilot-2026-11-30-3: the preflight receipt can be posted by hand, and git push --no-verify is not journaled
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: The receipt check accepts any `success` status in context `pyforge/preflight-full`, and the session hook allows a direct `gh api` POST of that status and `git push --no-verify`; only `PYFORGE_PREFLIGHT_SKIP` is journaled.
+  evidence: `scripts/preflight_receipt_check.py` `_has_receipt` matches context and state only (re-read 2026-11-30); hook dry-probes of `gh api -X POST repos/rxm7706/local-recipes/statuses/<sha> -f context=pyforge/preflight-full -f state=success` and `git push --no-verify` are not denied.
+  location: .claude/hooks/pre-shell.py; docs/governance/guild-roster.json; scripts/preflight_receipt_check.py
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding S3; report in the story spec's § Audit
+  fix: a `session_denials` entry (a governance act) for a hand-posted `pyforge/preflight-full` status and for `git push --no-verify`, and a receipt the check can verify came from a preflight run (for example a description carrying the run's journal id).
+  owner: steward
+  severity: medium
+  status: open
+
+### DW-steward-cursor-pilot-2026-11-30-4: admin routes around the required checks pass the session hook
+
+- source_spec: `_bmad-output/projects/pyforge-warden/planning-artifacts/specs/spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`
+  summary: `required-checks-main` lets the admin role bypass always (ruling D20, for marshal finalize's promote pushes), and the hook denies only the `gh pr merge --admin` spelling; `gh api -X PUT .../pulls/<n>/merge` and `git push origin HEAD:main` pass it.
+  evidence: Hook dry-probes on 2026-11-30: only `gh pr merge --admin` is denied of the two alternatives above; GitHub's side was not tested.
+  location: .claude/hooks/pre-shell.py; docs/governance/rulesets/required-checks.json
+  origin: warden Story 38.1's independent audit of the Cursor pilot, PR #2465 (2026-11-30), finding S4; report in the story spec's § Audit
+  fix: extend the `gh-pr-merge-admin` and `outward-git-push` matchers to the API merge and a direct push to `main` (a governance act on `session_denials`), keeping marshal finalize's sanctioned path.
+  owner: steward
+  severity: low
+  status: open

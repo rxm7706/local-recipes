@@ -9,7 +9,7 @@ sources:
   - src/shared/packages/pyforge-warden/src/pyforge/warden/models.py
   - docs/dreams/pyforge-warden.md
   - src/platform/deploy/charts/platform/templates
-verified: 2026-11-29
+verified: 2026-11-30
 ---
 
 # PyForge Estate Overview
