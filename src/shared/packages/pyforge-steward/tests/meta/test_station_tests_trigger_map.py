@@ -1841,6 +1841,17 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         # Story 122.3 (spec-pyforge-steward:CAP-179): steward's SPEC.md, oracle-map.md and contract.md,
         # CHAIN-STANDARD.md and every live Spec, globbed at the root.
         "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py": _H["LIVE_SPECS"],
+        # Story 156.6 (spec-pyforge-steward CAP-165): the tracked Cursor MCP config is read from the root, and git ls-files
+        # runs there to prove it is tracked; the Cursor dispatch profile's live-verified record gates it.
+        "src/shared/packages/pyforge-steward/tests/meta/test_cursor_mcp_config.py": (
+            (
+                ".claude/tools/conda_forge_server.py",
+                ".cursor/mcp.json",
+                "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml",
+            ),
+            "Story 156.6: git ls-files runs at the repo root to prove .cursor/mcp.json is tracked, and the script it "
+            "launches is read there",
+        ),
         # Story 153.2 (spec-pyforge-steward CAP-159): the twin-coverage guard reads the CI registry, the lane list,
         # the pull-request workflows and the twin script's own environment lines from the root.
         "src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py": (

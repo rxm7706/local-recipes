@@ -503,7 +503,9 @@ jobs:
             .claude/memory/MEMORY.md
             .claude/settings.json
             .claude/skills
+            .claude/tools/conda_forge_server.py
             .cursor/environment.json
+            .cursor/mcp.json
             .github/workflows
             .gitignore
             .pre-commit-config.yaml

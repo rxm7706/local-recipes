@@ -7,6 +7,8 @@ sources:
   - .vscode/settings.json
   - scripts/claude_instruction_mode_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml
+  - .cursor/hooks.json
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
 verified: 2026-11-30
 ---
@@ -81,6 +83,8 @@ The repo's `.vscode/settings.json` sets `chat.useAgentsMdFile` to `true`, which 
 ## Cursor, GitHub Copilot agent, Devin and other native readers
 
 Cursor, the GitHub Copilot cloud agent and CLI, Devin, Codex, Jules, Zed, Warp, Aider, goose, Windsurf, Amp and Factory read `AGENTS.md` natively, root and nested, with the closest file winning, so none of them needs a per-machine setting. Cursor also loads the glob-scoped rules under `.cursor/rules/*.mdc`; Devin's Knowledge ingests `CLAUDE.md` and the `.mdc` rules too, which is why those files carry pointers rather than copies.
+
+Cursor also gets the repository's MCP server from the tracked `.cursor/mcp.json`: `conda_forge_server`, launched with `pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py` from the repository root, every path repo-relative. It lists the server's full tool set, the submission tools included, because Cursor's session hook was seen to deny a `conda_forge_server` submission call in a live session (steward Story 156.5, rulings D10 and D29): `.cursor/hooks.json` runs `.claude/hooks/pre-shell.py` before every shell command, edit, delete and MCP call. A harness whose MCP denial is not live-verified gets no tracked MCP config that lists those tools. The first launch materializes the `local-recipes` environment, which is large. The repository tracks no `.mcp.json` for Claude Code, which keeps its MCP servers in its own settings.
 
 ## Why the import stays
 

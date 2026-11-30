@@ -529,7 +529,7 @@
    "docs/how-to/air-gapped-mirror-setup.md": "4f3b4e05543d7f981d07dc70902b3fd1200c8dea",
    "docs/how-to/antigravity-developer-startup.md": "c2ed5b4fd1a9acc9600f49af1ab11ce37867ee3a",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "0d613436a9d72604b7bb527e0f2f748867f82419",
-   "docs/how-to/configure-your-coding-agent.md": "b611b4b9b8ee5dddba15c59ad058a2f78203a2f1",
+   "docs/how-to/configure-your-coding-agent.md": "abfb0215891c4483337f892e1b6fe496e3aec256",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "52f229a822912cad551b869e8ff3917fa876b9b5",
    "docs/how-to/detect-concurrent-agent-activity.md": "a4f97319f0244856904079719c623f492abd8e0a",
    "docs/how-to/diagnose-with-doctor.md": "854e0d17d7a08fa6e173d4beb1cdcd448eb9a479",
@@ -539,7 +539,7 @@
    "docs/how-to/feedstock-platform-expansion.md": "274cfab707b0cc81b62db04bd7491cc75f0097e4",
    "docs/how-to/github-actions-recipe-ci.md": "9672bea9afdd08addc9a6f9f6c9f7ac809ce82b2",
    "docs/how-to/host-nebari.md": "0dc7974ba82ee4afd934fe733ec86abbff7bc921",
-   "docs/how-to/launch-a-cost-saving-interactive-session.md": "58b8edebdb2d3488a60d95acec64c0966f89a673",
+   "docs/how-to/launch-a-cost-saving-interactive-session.md": "e0f3ef51742ed91c089425477d0d92529aa08ceb",
    "docs/how-to/manage-worktrees-with-bmad.md": "6d56322518d0345c981e9017c181d0197dddc7e6",
    "docs/how-to/manticore-studio.md": "facb1fc5fe256ef9624c4149a9ed5b36cf176a72",
    "docs/how-to/monitor-the-fleet.md": "8a471001fbdc55ac7fb853725de06b043b38ce89",
@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "9cff817c695b4580a8645d7a16692b4369602240",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "8e43166b262fa9885d0d81dbe0373f16b295c2e8",
-   "docs/map.yaml": "50f0a5d3ee872bee35f49979e2ac8dbcb364ca8e",
+   "docs/map.yaml": "64f328a38de1fce91b7325baf3526d5dc45a5f5a",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "4d285175737e73667b6f29c50e9300c6d8765c42",
    "docs/tutorials/local-platform-development.md": "63925ca1ebab922c9090204de4df641a32f5628d",
@@ -835,7 +835,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "61eb67dba9f9a84789d96cdfb5f306d047931bb4"
+  "memlog": "c9a3463f44d422d72b6164ae1efb818ecfa1631e"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -4361,6 +4361,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py": "89df51b88a640fcf39138336ac2434c37c719642",
    "src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py": "d9669e96697b91aaa52622dd2af90455717d1375",
    "src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py": "bc1e85b3ef72460b4dab7c50a8fa3a5ea9919131",
+   "src/shared/packages/pyforge-steward/tests/meta/test_cursor_mcp_config.py": "36174f402113d20997eb5b15dc7339f2e0002be9",
    "src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py": "de22b5a3271a2050c08936ab087151b9e8b89bdc",
    "src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py": "5cebf9c922b026eef6d768ea89af6cbe1a15d498",
    "src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py": "b851598de8887f6700a814af1d7b5f730a6f7498",
@@ -4392,7 +4393,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_domain_skills.py": "d501cc0c684ed752b51a93b8775216f4837fb95c",
    "src/shared/packages/pyforge-steward/tests/meta/test_skf_steward_skill.py": "3cb3a3620e86ed930e64cfcc3e1722de3f0a96f7",
    "src/shared/packages/pyforge-steward/tests/meta/test_station_persona.py": "5569f2520aeb3799fd20f75f64444b350e026dda",
-   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "1b3e76ab3794621b74043a0a37220e1dc38b42ac",
+   "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py": "dc7dc26729e846aff9b168efedcdb8e8a69a3c38",
    "src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py": "e8a07719b7390dc55507eadc5b93c9da4745dbd0",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py": "b6460351d368c841b069015f3dca7f2dde587f38",
    "src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py": "5d8d08af8b2208cfa79006a39233a49a91a090f6",
@@ -4549,7 +4550,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "512188c97ae843d7a0ce5de12af823f6a70d1306"
+  "memlog": "e9c01e658e4a1ad8dc3008f5557ec8f43c187827"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
