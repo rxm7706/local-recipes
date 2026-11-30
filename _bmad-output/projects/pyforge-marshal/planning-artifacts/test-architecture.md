@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: 1d2c4043e5b3ce7a
-story_count: 571
+source_fingerprint: 4fda181821a55f08
+story_count: 572
 test_file_count: 312
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 571
-- **Epics parsed:** 133
+- **Stories parsed:** 572
+- **Epics parsed:** 134
 - **Test files inventoried:** 312 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1d2c4043e5b3ce7a`
+- **Source fingerprint:** `4fda181821a55f08`
 
 ## Risk Assessment
 
@@ -154,6 +154,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 133: The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)
 - Epic 134: The deferral burn-down closes what is done and fixes what is small
 - Epic 135: An unattended dispatch waits for a live-verified hook (spec-pyforge-marshal CAP-306)
+- Epic 137: Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)
 
 ### Low-risk epics
 
@@ -1062,6 +1063,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 134.1 | the ledger closes the rows the burn-down found done | none observed |
 | 134.2 | the burn-down's quick fixes | none observed |
 | 135.1 | an unattended dispatch runs only on a harness whose deny hook is live-verified | none observed |
+| 137.1 | dispatch reads the Cursor hook record through the repo overlay | none observed |
 
 ## Quality Gates
 
