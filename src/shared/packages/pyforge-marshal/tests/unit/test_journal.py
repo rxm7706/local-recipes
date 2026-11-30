@@ -106,10 +106,14 @@ def test_journal_entry_id_valid_construction():
     assert entry_id.counter == 0
 
 
-@pytest.mark.parametrize("writer_id", ["", "-cli", "CLI", "cli 1", "cli.1"])
+@pytest.mark.parametrize("writer_id", ["", "-cli", "CLI", "cli 1", "cli.1", "a" * 65])
 def test_journal_entry_id_rejects_invalid_writer_id(writer_id):
     with pytest.raises(ValueError, match="writer_id"):
         JournalEntryId(writer_id=writer_id, counter=0)
+
+
+def test_journal_entry_id_accepts_a_64_character_writer_id():
+    JournalEntryId(writer_id="a" * 64, counter=0)
 
 
 def test_journal_entry_id_rejects_negative_counter():
@@ -950,3 +954,77 @@ def test_resolve_scope_violation_advisories_from_offloaded_sidecar_ref() -> None
         sidecars=sidecars,
     )
     assert resolved == ({"code": "MRS-GATE-012", "path": "src/outside.py"},)
+
+
+def _complete_entry_line(payload: dict[str, object] | None = None) -> str:
+    """One COMPLETE, valid journal line (every required field present), so a fold verdict on a mutation of it
+    is about that mutation and not about a line that was already quarantined for lacking `id`/`ts`/`kind`."""
+    entry = build_entry(
+        id=_valid_id(writer_id="cli-1", counter=1),
+        ts="2026-08-03T05:45:12.123Z",
+        run_id="real",
+        kind="gate-verdict",
+        phase=Phase.OBSERVATION,
+        payload=payload if payload is not None else {"n": 1},
+    )
+    return prepare_for_write(entry).line
+
+
+def test_fold_accepts_the_complete_entry_line_the_mutation_tests_start_from():
+    folded = fold([_complete_entry_line() + "\n"])
+    assert [entry.run_id for entry in folded.entries] == ["real"]
+    assert not folded.quarantined
+
+
+def test_fold_quarantines_a_duplicate_key():
+    """A complete, valid line that repeats `run_id` must quarantine; a plain `json.loads` keeps the LAST value,
+    so a forged second `run_id` would win."""
+    line = _complete_entry_line()
+    assert line.endswith("}")
+    forged = line[:-1] + ', "run_id": "forged"}'
+    folded = fold([forged + "\n"])
+    assert [entry.run_id for entry in folded.entries] == []
+    assert len(folded.quarantined) == 1
+
+
+def test_fold_quarantines_a_noncanonical_story():
+    entry = build_entry(
+        id=_valid_id(writer_id="cli-1", counter=2),
+        ts="2026-08-03T05:45:12.123Z",
+        run_id="run-1",
+        kind="gate-verdict",
+        phase=Phase.OUTCOME,
+        payload={},
+        story=StoryKey(epic=3, seq=1),
+        intent_id=_valid_id(writer_id="cli-1", counter=1),
+    )
+    document = entry.to_json_dict()
+    document["story"] = "3.1-other"
+    folded = fold([json.dumps(document)])
+    assert folded.entries == ()
+    assert folded.quarantined
+
+
+@pytest.mark.parametrize("constant", ["Infinity", "-Infinity", "NaN"])
+def test_fold_quarantines_a_nonfinite_json_constant(constant):
+    """A complete, valid line whose payload carries a non-JSON constant must quarantine; `json.loads` accepts
+    `Infinity`/`NaN` by default and would fold it as a float."""
+    line = _complete_entry_line()
+    assert '"n": 1' in line
+    folded = fold([line.replace('"n": 1', f'"n": {constant}') + "\n"])
+    assert folded.entries == ()
+    assert len(folded.quarantined) == 1
+
+
+@pytest.mark.parametrize("value", [float("nan"), float("inf"), float("-inf")])
+def test_build_entry_rejects_a_nonfinite_payload_number(value):
+    """The write side: such an entry could never be read back, so it is refused at construction."""
+    with pytest.raises(ValueError, match="payload is not JSON-serializable"):
+        build_entry(
+            id=_valid_id(writer_id="cli-1", counter=1),
+            ts="2026-08-03T05:45:12.123Z",
+            run_id="real",
+            kind="gate-verdict",
+            phase=Phase.OBSERVATION,
+            payload={"n": value},
+        )

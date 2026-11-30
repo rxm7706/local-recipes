@@ -1765,6 +1765,18 @@ def test_commit_paths_raises_on_empty_paths(vcs, repo):
         vcs.commit_paths(repo, (), to_redacted_text("marshal: promote 0 story spec(s)"))
 
 
+def test_commit_paths_unstages_the_earlier_paths_when_a_later_add_fails(vcs, repo):
+    """The add loop stages one named path at a time; a failing second add must not leave the first one staged
+    behind the raised error (a stray index entry the next commit would sweep in)."""
+    (repo / "a.txt").write_text("a\n", encoding="utf-8")
+
+    with pytest.raises(VcsCommandError, match="git add -- "):
+        vcs.commit_paths(repo, (repo / "a.txt", repo / "missing.txt"), to_redacted_text("marshal: promote 2"))
+
+    assert _git(repo, "diff", "--cached", "--name-only").stdout.strip() == ""
+    assert _git(repo, "log", "-1", "--format=%s").stdout.strip() == "initial"
+
+
 def test_commit_paths_returns_the_new_commit_sha(vcs, repo):
     (repo / "c.txt").write_text("c\n", encoding="utf-8")
 
@@ -3173,3 +3185,51 @@ def test_the_worktree_checkpoint_call_site_commits_the_redacted_form_of_its_stor
     stored = _stored_message(repo, result.head_sha)
     assert _REDACTED in stored
     assert _SECRET not in stored
+
+
+def test_a_failed_commit_unstages_the_paths(tmp_path: Path) -> None:
+    repo = _init_repo(tmp_path)
+    hook = repo / ".git" / "hooks" / "pre-commit"
+    hook.write_text("#!/bin/sh\nexit 1\n", encoding="utf-8")
+    hook.chmod(0o755)
+    note = repo / "note.txt"
+    note.write_text("x\n", encoding="utf-8")
+    with pytest.raises(VcsCommandError, match="git commit"):
+        GitVcs().commit_paths(repo, (note,), to_redacted_text("note"))
+    staged = subprocess.run(
+        ["git", "-C", str(repo), "diff", "--cached", "--name-only"],
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    assert "note.txt" not in staged.stdout
+
+
+def test_add_worktree_creates_the_dispatch_branch_and_merge_base_is_main(repo: Path, vcs: GitVcs) -> None:
+    slug, key = "pyforge-marshal", "134.2"
+    destination = repo / ".worktrees" / slug / key.replace(".", "-")
+    branch = f"dispatch/{slug}/{key}"
+    vcs.add_worktree(repo, destination, branch, base="main")
+    assert vcs.branch_exists(repo, branch)
+    base = vcs.merge_base(repo, branch, "main")
+    head = subprocess.run(["git", "-C", str(repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True)
+    assert base == head.stdout.strip()
+
+
+def test_remote_branch_exists_reads_the_cloned_origin(cloned_repo: Path, vcs: GitVcs) -> None:
+    subprocess.run(["git", "-C", str(cloned_repo), "branch", "published"], check=True, capture_output=True)
+    subprocess.run(
+        ["git", "-C", str(cloned_repo), "push", "-q", "origin", "published"], check=True, capture_output=True
+    )
+    assert vcs.remote_branch_exists(cloned_repo, "published") is True
+    assert vcs.remote_branch_exists(cloned_repo, "absent-branch") is False
+
+
+def test_merge_base_and_tag_containment_use_the_cloned_origin(cloned_repo: Path, vcs: GitVcs) -> None:
+    head = subprocess.run(
+        ["git", "-C", str(cloned_repo), "rev-parse", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    assert vcs.merge_base(cloned_repo, "main", "HEAD") == head
+    assert vcs.is_commit_ancestor(cloned_repo, head, "main") is True
+    assert vcs.commit_contained_in_remote_refs(cloned_repo, head) is True
+    assert vcs.commit_contained_in_tag_prefixes(cloned_repo, head, ("refs/tags/",)) is False

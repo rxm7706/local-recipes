@@ -175,7 +175,8 @@ def parse_mirror_targets(
                 f"{url} does not look like a conda package URL "
                 "(expected <channel>/<subdir>/<filename>)"
             )
-        channel, subdir, filename = parts[-3], parts[-2], parts[-1]
+        channel = "/".join(parts[:-2])
+        subdir, filename = parts[-2], parts[-1]
 
         targets.append(
             MirrorTarget(

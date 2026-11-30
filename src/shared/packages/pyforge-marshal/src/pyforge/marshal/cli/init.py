@@ -27,7 +27,7 @@ not reinvent the sibling-repo layout"), and no top-level
 ``planning-artifacts``, and stays out of this story's ``tier3_backlink``
 scope -- see Story 1.5's spec Design Notes).
 
-Slug shape validation reuses ``core.policy._is_valid_project_slug`` directly
+Slug shape validation reuses ``core.policy.is_valid_project_slug`` directly
 (a deliberate cross-module private import within this package, per the
 spec's own instruction) rather than a second regex.
 
@@ -230,7 +230,7 @@ from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 
-from ..adapters.fs_local import FsError, LocalFs
+from ..adapters.fs_local import DirectoryAlreadyExistsError, FsError, LocalFs
 from ..adapters.harness_bmadloop import (
     HARNESS_VERSION_RANGE_TEXT,
     HarnessError,
@@ -640,7 +640,7 @@ def run_init(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-INIT-001",
@@ -1442,9 +1442,9 @@ def run_preflight(
     # policy_path below and, via '..'/an absolute path, could resolve OUTSIDE
     # loop_home_root entirely -- the seed-copy step would then write real
     # bytes there, violating AD-11. Mirrors run_init's own MRS-INIT-001 gate,
-    # reusing the SAME shape check (core.policy._is_valid_project_slug, which
+    # reusing the SAME shape check (core.policy.is_valid_project_slug, which
     # excludes '/' from its charset) rather than a second regex. -----------
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-PREFLIGHT-010",
@@ -1903,6 +1903,7 @@ def run_preflight(
                 seed_cli.packaged_seed_model_version(),
                 fs=fs,
                 apply=True,
+                adapter=adapter_name,
                 **({"probe": kit_probe} if kit_probe is not None else {}),
                 **({"index_builder": kit_index_builder} if kit_index_builder is not None else {}),
             )
@@ -2266,17 +2267,29 @@ def _journal_abandonments(fs: FsPort, repo_root: Path, slug: str, story_keys: tu
     an unrecorded widening must not proceed (AD-27's own "a widening that
     left no entry is itself a hard finding" -- here enforced at write time
     rather than deferred to a later fold)."""
-    moment = datetime.now(timezone.utc)
-    run_id = mint_run_id(slug, _abandon_format_utc_compact(moment), _abandon_random_token())
-    run_dir = repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs" / run_id
-    try:
-        fs.ensure_dir(run_dir.parent)
-        fs.create_dir_exclusive(run_dir)
-    except FsError as exc:
+    run_dir = repo_root
+    run_id = ""
+    for _attempt in range(3):
+        moment = datetime.now(timezone.utc)
+        run_id = mint_run_id(slug, _abandon_format_utc_compact(moment), _abandon_random_token())
+        run_dir = repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs" / run_id
+        try:
+            fs.ensure_dir(run_dir.parent)
+            fs.create_dir_exclusive(run_dir)
+            break
+        except DirectoryAlreadyExistsError:
+            continue
+        except FsError as exc:
+            return Finding(
+                code="MRS-TEARDOWN-002",
+                severity=Severity.ERROR,
+                message=f"cannot create journal directory for abandonment record {run_dir}: {exc}",
+            )
+    else:
         return Finding(
             code="MRS-TEARDOWN-002",
             severity=Severity.ERROR,
-            message=f"cannot create journal directory for abandonment record {run_dir}: {exc}",
+            message=f"cannot create journal directory for abandonment record {run_dir}: run id collided",
         )
 
     writer_id = _abandon_writer_id()
@@ -2334,7 +2347,7 @@ def run_teardown(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-TEARDOWN-001",

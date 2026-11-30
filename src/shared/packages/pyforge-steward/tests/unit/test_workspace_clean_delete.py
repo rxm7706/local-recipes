@@ -280,3 +280,31 @@ def test_delete_mutation_guard_unmerged_must_not_be_removed(repo: Path, tmp_path
     clean_workspaces(delete=True, slug="mut-unmerged", **_kwargs(repo, tmp_path, bookkeeping))
 
     assert dest.is_dir(), "unmerged worktree must be kept — delete implementation regressed"
+
+
+def test_delete_eligibility_refuses_a_locked_worktree(tmp_path, monkeypatch):
+    import os
+
+    from pyforge.steward import workspace as workspace_mod
+
+    worktree = tmp_path / "wt"
+    worktree.mkdir()
+    record = WorkspaceRecord(
+        slug="locked",
+        path=str(worktree),
+        branch="locked",
+        source="origin/main",
+        created_at="2026-11-29T00:00:00+00:00",
+    )
+
+    class _Result:
+        returncode = 0
+        stdout = ""
+
+    monkeypatch.setattr(workspace_mod, "_git_ok", lambda *args, **kwargs: _Result())
+    monkeypatch.setattr(
+        workspace_mod,
+        "_worktree_entries",
+        lambda root: [(os.path.realpath(worktree), frozenset({"locked"}))],
+    )
+    assert workspace_mod._delete_eligibility(record, root=tmp_path) == "locked"

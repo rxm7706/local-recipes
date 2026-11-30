@@ -86,7 +86,7 @@ def _find_stdout_writers(root: Path, allowed: set[Path]) -> list[Path]:
         if path.resolve() in allowed:
             continue
         try:
-            source = path.read_text(encoding="utf-8")
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             raise AssertionError(
                 f"{path}: unreadable ({exc}); the AD-8 stdout-write guard cannot AST-scan this file"
@@ -183,6 +183,17 @@ def test_detection_fires_on_writelines(tmp_path):
         encoding="utf-8",
     )
     violators = {p.resolve() for p in _find_stdout_writers(root, _allowed_paths(root))}
+    assert (root / "sneaky.py").resolve() in violators
+
+
+def test_a_utf8_bom_file_is_scanned_not_reported_as_unparseable(tmp_path):
+    """DW-2-2-6: a BOM-prefixed module is runnable Python and is scanned like any other."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "sneaky.py").write_bytes(b"\xef\xbb\xbfprint('x')\n")
+
+    violators = {p.resolve() for p in _find_stdout_writers(root, _allowed_paths(root))}
+
     assert (root / "sneaky.py").resolve() in violators
 
 

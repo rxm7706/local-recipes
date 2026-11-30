@@ -3087,7 +3087,6 @@ def test_supervisor_does_not_land_a_story_merged_on_origin_main_while_local_main
     _seed_verified_run(repo_root)
     land_calls = _patch_landing(monkeypatch)
     blocks = _record_land_or_block(monkeypatch)
-    retries = _spy(monkeypatch, "should_retry_stuck_land")
     exits = _spy(monkeypatch, "supervisor_should_exit")
     publisher = FakePublisher()
 
@@ -3102,9 +3101,6 @@ def test_supervisor_does_not_land_a_story_merged_on_origin_main_while_local_main
     assert code == 0
     assert land_calls == []
     assert blocks == []  # AC: `_land_or_journal_block` is never called (review 1: asserted directly)
-    # The stuck-land retry reads the story as merged and never counts a tick.
-    assert retries and all(kwargs["story_merged_on_main"] is True for kwargs, _ in retries)
-    assert all(kwargs["stuck_land_ticks"] == 0 for kwargs, _ in retries)
     # The exit decision sees the merge.
     assert exits
     exit_kwargs, exit_result = exits[-1]

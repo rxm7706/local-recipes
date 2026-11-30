@@ -31,6 +31,24 @@ from config import station_api  # noqa: E402
 from config.asgi import application  # noqa: E402
 
 
+def _post(path: str):
+    async def _call():
+        transport = ASGITransport(app=application)
+        async with AsyncClient(
+            transport=transport, base_url="http://testserver"
+        ) as client:
+            return await client.post(
+                path, json={"jsonrpc": "2.0", "id": 1, "method": "initialize"}
+            )
+
+    return asyncio.run(_call())
+
+
+def test_atlas_mcp_without_a_bearer_assertion_is_401():
+    response = _post("/stations/atlas/mcp")
+    assert response.status_code == HTTPStatus.UNAUTHORIZED
+
+
 def _get(path: str):
     async def _call():
         transport = ASGITransport(app=application)
@@ -41,12 +59,33 @@ def _get(path: str):
     return asyncio.run(_call())
 
 
+def _assert_openapi_document(document: dict) -> None:
+    assert isinstance(document.get("openapi"), str)
+    assert document["openapi"]
+    info = document.get("info")
+    assert isinstance(info, dict)
+    assert info.get("title")
+    paths = document.get("paths")
+    assert isinstance(paths, dict)
+    assert paths
+    for path, item in paths.items():
+        assert isinstance(item, dict), path
+        operations = {
+            key: value for key, value in item.items() if not key.startswith("x-")
+        }
+        assert operations, path
+        for method, operation in operations.items():
+            assert isinstance(operation, dict), (path, method)
+            assert "responses" in operation, (path, method)
+
+
 def test_host_dispatches_station_openapi():
     response = _get("/stations/warden/api/v1/openapi.json")
 
     assert response.status_code == HTTPStatus.OK
-    paths = response.json().get("paths", {})
-    assert "/stations/warden/api/v1/health" in paths
+    document = response.json()
+    _assert_openapi_document(document)
+    assert "/stations/warden/api/v1/health" in document["paths"]
 
 
 def test_host_dispatches_station_health():
@@ -82,8 +121,9 @@ def test_host_dispatches_herald_openapi():
     response = _get("/stations/herald/api/v1/openapi.json")
 
     assert response.status_code == HTTPStatus.OK
-    paths = response.json().get("paths", {})
-    assert "/stations/herald/api/v1/health" in paths
+    document = response.json()
+    _assert_openapi_document(document)
+    assert "/stations/herald/api/v1/health" in document["paths"]
 
 
 def test_host_dispatches_herald_health():

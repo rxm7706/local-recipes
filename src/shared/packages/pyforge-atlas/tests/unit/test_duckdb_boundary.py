@@ -42,13 +42,31 @@ def _estate_python_sources() -> list[Path]:
 
 
 def _duckdb_connect_calls(tree: ast.Module) -> list[ast.Call]:
+    """Calls that reach ``duckdb.connect``, including aliases and ``*.duckdb.connect``."""
+    module_names = {"duckdb"}
+    connect_names: set[str] = set()
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                if alias.name == "duckdb" or alias.name.startswith("duckdb."):
+                    module_names.add(alias.asname or alias.name.split(".")[-1])
+        elif isinstance(node, ast.ImportFrom) and node.module in {"duckdb"}:
+            for alias in node.names:
+                if alias.name == "connect":
+                    connect_names.add(alias.asname or "connect")
     calls: list[ast.Call] = []
     for node in ast.walk(tree):
         if not isinstance(node, ast.Call):
             continue
         func = node.func
+        if isinstance(func, ast.Name) and func.id in connect_names:
+            calls.append(node)
+            continue
         if isinstance(func, ast.Attribute) and func.attr == "connect":
-            if isinstance(func.value, ast.Name) and func.value.id == "duckdb":
+            value = func.value
+            if isinstance(value, ast.Name) and value.id in module_names:
+                calls.append(node)
+            elif isinstance(value, ast.Attribute) and value.attr == "duckdb":
                 calls.append(node)
     return calls
 
@@ -146,3 +164,18 @@ def test_duckdb_boundary_guard_rejects_string_read_only_false(tmp_path: Path) ->
     )
     with pytest.raises(AssertionError, match="read_only=True or :memory:"):
         assert not _violations_for_file(bad)
+
+
+@pytest.mark.parametrize(
+    "source",
+    [
+        "import duckdb as ddb\nddb.connect('/data/atlas.duckdb')\n",
+        "from duckdb import connect\nconnect('/data/atlas.duckdb')\n",
+        "import ibis\nibis.duckdb.connect('/data/atlas.duckdb')\n",
+    ],
+)
+def test_duckdb_boundary_sees_aliases_and_attribute_chains(tmp_path: Path, source: str) -> None:
+    path = tmp_path / "aliased.py"
+    path.write_text(source, encoding="utf-8")
+    with pytest.raises(AssertionError, match="read_only=True or :memory:"):
+        assert not _violations_for_file(path)

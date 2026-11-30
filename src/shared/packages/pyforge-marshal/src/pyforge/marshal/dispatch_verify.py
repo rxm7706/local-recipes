@@ -78,7 +78,7 @@ from .core.harness_profile import HarnessProfileError, load_profiles
 from .core.identity import StoryKey, render_feed_key
 from .core.journal import FoldResult, JournalEntry, resolve_scope_violation_advisories_from_payload
 from .core.model import Envelope, Finding, Severity, Status, build_envelope, status_for
-from .core.policy import EffectivePolicy
+from .core.policy import EffectivePolicy, is_valid_project_slug
 from .core.refs import ORIGIN_MAIN
 from .core.spec_surface import SurfaceParseError, parse_declared_surface
 from .core.verdict import compute_verdict
@@ -802,6 +802,20 @@ def evaluate_dispatch_verification(
         "worktree": str(worktree),
         "scope": "dispatch-worktree",
     }
+    if not project_slug or not is_valid_project_slug(project_slug):
+        findings.append(
+            Finding(
+                code="MRS-GATE-009",
+                severity=Severity.ERROR,
+                message="dispatch verify requires a resolvable project slug",
+            )
+        )
+        return build_envelope(
+            command="dispatch verify",
+            verdict=compute_verdict(findings),
+            data=data,
+            findings=tuple(findings),
+        )
 
     if committing_vcs is not None:
         intake_finding = run_pre_verification_deferred_work_intake(
@@ -957,6 +971,7 @@ def evaluate_dispatch_verification(
                 "story": str(story_key),
                 "mode": scope_violation_mode,
                 "effective_surface": list(effective_surface),
+                "policy_surface": list(policy_surface),
                 "changed_files": list(changed),
                 "violations": len(scope_findings),
             }
@@ -1707,6 +1722,12 @@ def verification_head_sha(vcs: object, worktree: Path) -> str | None:
     except Exception:  # a head we cannot read is a head we do not record, never a failed verdict
         return None
     return head if isinstance(head, str) and head else None
+
+
+def verification_head_unchanged(vcs: object, worktree: Path, before: str | None) -> str | None:
+    """The head to record after verification: the before-read only when the after-read matches and both were clean."""
+    after = verification_head_sha(vcs, worktree)
+    return before if before is not None and before == after else None
 
 
 @dataclass(frozen=True)

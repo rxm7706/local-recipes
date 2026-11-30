@@ -142,7 +142,8 @@ def test_steward_carve_out_no_longer_lists_slides_generator():
     root = _repo_root()
     path = root / STEWARD_ROUTING_TEST
     text = path.read_text(encoding="utf-8")
-    match = re.search(r"(?s)_ROUTING_STORY_NOT_YET_LANDED\s*=\s*\{(.*?)\n\}", text)
+    # The dict may carry a type annotation (`name: dict[str, str] = {`).
+    match = re.search(r"(?s)_ROUTING_STORY_NOT_YET_LANDED(?:\s*:\s*[^\n=]+)?\s*=\s*\{(.*?)\n\}", text)
     assert match, f"could not locate _ROUTING_STORY_NOT_YET_LANDED dict in {path}"
     body = match.group(1)
     assert SKILL_NAME not in body, (

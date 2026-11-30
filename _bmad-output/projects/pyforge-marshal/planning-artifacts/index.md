@@ -125,7 +125,7 @@ The tracked living set is **12 documents** (the detector's `tracked:living` clas
 - [`docs/dreams/pyforge-charter.md`](../../../../docs/dreams/pyforge-charter.md) — **Tier 0, constitutional**: the mission, the eight Smiths, § Branding and § The Lexicon. No artifact may contradict it.
 
 ### Project-scoped (this project)
-- [`project-context.md`](../project-context.md) — foundational rules every BMAD agent reads on spawn (v8.79.1-pinned, 74 rules)
+- [`project-context.md`](../project-context.md) — retired. The per-station rulebook is no longer a live file.
 - [`SYNC-RUNBOOK.md`](../SYNC-RUNBOOK.md) — the detector/reconciler loop that keeps this doc set honest
 
 ### Part 1 (skill)
@@ -255,7 +255,7 @@ Surprising or non-obvious facts that AI agents and humans both get wrong.
 | Asset | Pinned to | Live | Drift action |
 |---|---|---|---|
 | This living doc set (12) | v8.79.1 | conda-forge-expert v8.80.0 | None — reconciled 2026-07-25 |
-| `project-context.md` | v8.79.1 | v8.79.1 | None — reconciled 2026-07-25 |
+| `project-context.md` | retired | no live file | Retired — the rulebook is not a live document |
 | `PRD.md` / `epics.md` (plan) | v8.79.0 | v8.79.1 | **Outstanding** — structural re-sync via `bmad-correct-course` not run in this pass |
 | Gate snapshots (2) | dated | — | By design: a gate is only meaningful re-run, never number-patched |
 | Schema (Part 2 cf_atlas) | v29 | v29 | None |

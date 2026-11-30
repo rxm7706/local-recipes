@@ -187,6 +187,12 @@ class _RecordingFs:
         # alone cannot show (they resolve under the home either way).
         self.symlink_reads: list[Path] = []
 
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> object:
+        return object()
+
+    def release_advisory_lock(self, lock: object) -> None:
+        return None
+
     def is_dir(self, path: Path) -> bool:
         # A seeded symlink resolves as a directory: `run_spin`'s backlink
         # gate probes presence with `read_symlink_target` and then

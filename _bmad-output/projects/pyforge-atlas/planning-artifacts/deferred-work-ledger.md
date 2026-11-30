@@ -1867,7 +1867,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
 - source_spec: `_bmad-output/projects/pyforge-atlas/implementation-artifacts/spec-13-3-bokeh-websocket-interactivity-cap-2.md`
   summary: `test_dashboard_e2e_navigation_and_rendering`'s `page.goto(dashboard_server)` fires before the Dash dev server thread has finished binding its port, so the test reliably fails with `playwright._impl._errors.Error: Page.goto: net::ERR_CONNECTION_REFUSED` — pre-existing in `tests/dashboard/` (Story D2's Vizro/Dash module), surfaced incidentally while verifying this story's `kedro-test` acceptance criterion, and explicitly out of this story's scope to fix (Story 14.3's Boundaries & Constraints forbid touching `dashboard/`).
   evidence: Reproduced consistently across 5+ consecutive runs, including with every one of this story's changes fully `git stash`-ed out (i.e. against the exact commit Story 14.3's implementation subagent finished on, before any review-pass patch) — the failure is identical with or without this story's diff. The captured teardown output shows `"Dash is running on http://127.0.0.1:<port>/"` logged AFTER the navigation attempt already failed, confirming a startup-order race, not a port/config mismatch. Confirmed unrelated to this story's dependency changes: the `pixi.lock` diff this story produces touches only `pyforge-atlas`'s own `conda_source` metadata (host-package platform-variant list reordering caused by the new `tornado`/`starlette` run-deps) — zero version changes to `dash`/`flask`/`werkzeug`/`playwright` anywhere in the lock diff. Likely fix: the test needs to poll for server readiness (e.g. retry-connect or hit a health endpoint) before calling `page.goto`, rather than assuming the server thread is already accepting connections immediately after being started — a `dashboard/`-scoped fix, not a `views/` one.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the dashboard e2e fixture waits until the port is bound. (deferral burn-down, Story 56.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-14-3` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -1894,7 +1895,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: The registered `[verify]` command `pixi run --frozen -e pyforge-atlas kedro-test` cannot run until the workstation re-lock lands pixi.lock entries for the pyforge-atlas env — until then EVERY bmad-loop story (including pyforge-warden ones) fails at the verify step.
   evidence: `pixi.lock` has zero `pyforge-atlas` occurrences; `--frozen` cannot materialize an env absent from the lock; container re-lock is blocked by the stubbed `build_artifacts` channel (bmad-ui/bmad-dashboard co-solve — see Story A1 Dev Agent Record). Workstation re-lock is the recorded precondition; do not weaken the gate (NFR-12).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: pixi.lock has the pyforge-atlas environment and kedro-test is a task (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1907,7 +1909,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `.bmad-loop/policy.toml [scm] worktree_seed` still lists only pyforge-warden's implementation-artifacts path — an atlas loop story's worktree (first: A3) would reproduce the documented missing-artifacts-dir crash until the seed adds `_bmad-output/projects/pyforge-atlas/implementation-artifacts`.
   evidence: policy.toml `worktree_seed = ["_bmad-output/projects/pyforge-warden/implementation-artifacts", "_bmad/custom/.active-project"]` with the adjacent comment citing crash run 20260712-164312; A3 is the designated first loop story (sprint story_meta). A1's scope note: "the worktree bootstrap is A3's to validate, not A1's" (AD-18).
 
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: .bmad-loop/policy.toml is gone. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1920,7 +1923,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `[verify].commands` is a flat list — every loop story in either package now materializes BOTH the pyforge-warden and pyforge-atlas envs and runs both suites; a red test in one package blocks the other package's loop, and A3's worktree env-materialization cost measurement will include warden's env. Consider per-project/conditional gating when A3 measures.
   evidence: `.bmad-loop/policy.toml [verify]` runs all commands after every story review; both `pixi run --frozen -e pyforge-warden pyforge-warden-test` and `pixi run --frozen -e pyforge-atlas kedro-test` are now unconditionally listed.
 
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: verify commands are per-project in marshal-policy.toml. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1933,7 +1937,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: kedro-test import provenance is mixed in the lean env — smokes import the INSTALLED conda build of pyforge-atlas while `bootstrap_project()` injects the source tree; if a frozen run ever serves a stale built package for a changed source tree, the gate could go green on old code. Verify pixi-build path-dep rebuild semantics under `--frozen` when the lean env first materializes (A3).
   evidence: `tests/test_import_smoke.py` imports `pyforge.atlas` before `bootstrap_project(MEMBER_DIR)` prepends `MEMBER_DIR/src` to sys.path; pixi-build rebuild-on-change behavior under `--frozen` is undocumented for sibling path deps (same ambiguity the warden policy comment records).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the atlas test tasks set PYTHONPATH to the live source tree (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1946,7 +1951,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: Dynamic per-host JFrog credential attachment does NOT exist — credential references are static per-entry catalog config, and overriding a `*_BASE_URL` to an Artifactory mirror yields UNauthenticated requests until `credentials: jfrog` is hand-added to each mirrored entry. The dynamic attachment mechanism (attach the jfrog key iff the entry's resolved hostname suffix-matches an Artifactory host) is assigned to **Story B5** (external-refresh assets / enterprise store routing). Owner rationale per spine AD-2: credentials are catalog/dataset-level per-host config, not a global hook — so the mechanism belongs with the first story that lands a JFrog-routable dataset surface (B5), not a generic A3 hook. The member README was rewritten in the review pass to describe the static reality and name this OPEN item.
   evidence: member README § 3 formerly claimed jfrog attaches to "datasets whose endpoint-base actually resolves to an Artifactory host" — no code implements that; `tests/catalog/test_credential_scoping.py` enforces the static allowlist + suffix-matched hostnames (the guard the future mechanism must satisfy).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — duplicate of DW-B5-3: the JFrog attachment still has no live surface on DW-B5-3 (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1959,7 +1965,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: No epoch-seconds-vs-milliseconds magnitude guard on the `fetched_at` stamp/read in `IncrementalParquetDataset`. If a future producer ever wrote ms-epoch timestamps, `stale_mask` (`fetched_at < now - ttl_seconds`, both in seconds) would silently treat every ms row as far-future-fresh. Deferred as SPECULATIVE — no ms producer exists today; the B1 node contract owns the `fetched_at` unit (Spine timestamp convention = epoch SECONDS). Revisit iff a node is authored that could emit ms.
   evidence: `stale_mask`/`save` operate purely in `int(time.time())` seconds; there is no order-of-magnitude assertion. No B-wave node yet writes these datasets (B1 is the first). Simplicity First — a guard now would be dead code.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: millisecond epoch values are normalised at the dataset boundary. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1972,7 +1979,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `IncrementalParquetDataset` reaches into the composed dataset's PRIVATE internals — `self._inner._describe()` and `self._inner._exists()` — which are not part of the kedro_datasets public API and could break on a `kedro_datasets` bump. Deferred: verified against **kedro_datasets 9.5.0** (the in-env version); both methods present with the used signatures. Revisit on the next `kedro_datasets` version bump (add a compatibility check or switch to a public accessor if one lands).
   evidence: `incremental_parquet.py` `_describe`/`_exists` delegate to `self._inner._describe()` / `self._inner._exists()`; kedro_datasets exposes no documented public equivalent for the composed-dataset describe/exists at 9.5.0.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: _inner_exists prefers the public exists() (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1985,7 +1993,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: One-tick TTL boundary parity is UNVERIFIED against the legacy gate. Legacy `atlas_phase` treated a row as stale when `age >= ttl` (stale at EXACTLY ttl); the new `stale_mask` uses `fetched_at < now - ttl_seconds`, i.e. a row stamped exactly `now - ttl` is FRESH (the current unit test pins boundary=fresh). Whether the off-by-one-tick difference matters is a B1 verification item — B1 (first phase-port that writes these datasets) should confirm the intended edge against legacy parity evidence and adjust the comparison (`<=` vs `<`) if parity requires it.
   evidence: `test_stale_mask_gates_old_stale_recent_fresh` asserts `now - ttl` → fresh; legacy `_TTL_GATED` semantics (cf-atlas-legacy `write-paths-and-checkpoints.md`) gate on `>= ttl`. Non-blocking for A3 (the dataset owns a self-consistent, tested boundary); flagged so B1 makes the parity call deliberately.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: stale_mask keeps the strict less-than from the legacy SQL (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -1998,7 +2007,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: A future pandera `Column(str)` contract registered in `DEFAULT_CONTRACTS` (`validation.py`) will spuriously halt on a legitimately EMPTY, naturally-`object`-dtype DataFrame — pandera dtype-checks an empty column's literal declared dtype (no values to infer from), and it always expects `string[pyarrow]` there, independent of this package's `future.infer_string` pin.
   evidence: reproduced directly in this worktree's pinned pandas 3.0.3 / pandera env — `PYPI_SCHEMA.validate(pd.DataFrame({"name": pd.Series([], dtype=str)}))` raises `WRONG_DATATYPE: expected string[pyarrow], got object` under the pin, while an identically-constructed NON-empty frame (`pd.DataFrame({"name": ["numpy"]})`, also `object` dtype) validates fine. Confirmed independently by both the Blind Hunter and Edge Case Hunter review passes on this story's diff. Dormant today only because `DEFAULT_CONTRACTS` ships empty; the first real `Column(str)` contract that can see an empty result set will hit this.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: `string_column()` (`validation.py:76-93`) declares no dtype and checks every non-null value is a str, so object, str and string[pyarrow] columns pass, empty or filled, and ints fail; `tests/unit/validation/test_validation_hook.py::test_a_string_column_contract_*`. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2024,7 +2034,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `ci_red`'s business logic is duplicated as raw SQL outside the declared-once `semantic/metrics.py` definition — `wasm/index.html` projects `(ci_status IN ('failure','error')) AS ci_red` and `tests/publish/test_emit_range.py` re-encodes it as a `FILTER (WHERE ...)` — and the AUD-ATLAS-012 NULL-coalesce (`.fill_null(False)`) now exists only in the metrics.py copy, so the surfaces agree on a NULL `ci_status` only through downstream accidents.
   evidence: `semantic/metrics.py`'s module discipline (AD-8) says business logic "is declared ONCE here"; the WASM projected column yields SQL NULL for a NULL `ci_status` (rendered not-red only because the row renderer checks `=== true || === 1`), and the publish test's raw FILTER relies on SQL's NULL-excludes behavior. No behavioral divergence today, but the next consumer of the projected `ci_red` column (or an edit to the WASM row-rendering) silently inherits the un-coalesced semantics. Found by the Blind Hunter review pass on story 10-4's diff (2026-07-28, review pass 2).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: `wasm/index.html:77` projects `COALESCE(ci_status IN ('failure','error'), false) AS ci_red`; `tests/unit/test_wasm_index_sql.py::test_the_page_projects_a_null_ci_status_as_not_red` runs the page's SQL in DuckDB. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2050,7 +2061,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `provenance.py`'s `resolve_for_catalog_dataset` reaches into kedro's underscore-prefixed `_describe()` (`"filepath"`, `"fetched_at_column"`) with no fallback if a future `kedro_datasets`/`IncrementalParquetDataset` change restructures that dict, and does not isolate provenance-dispatch failures from an already-successful `catalog.load(name)` — a `_describe()` KeyError or similar would crash the whole `read_dataset` call even though the data load itself succeeded.
   evidence: `_describe()` is a protected, non-semver-guaranteed introspection hook on third-party dataset classes; verified stable under the currently-installed `kedro_datasets` version but with no defensive fallback. Flagged by the Blind Hunter review pass on story 10-5's diff (2026-07-28, review pass 2).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: load_with_provenance degrades a resolution failure to unavailable (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2063,7 +2075,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `resolve_for_catalog_dataset`'s `ParquetDataset` branch uses `dataset._describe()["filepath"]` unconditionally, which for a Kedro-versioned dataset (`versioned: true`) is the un-versioned base path, not the actually-loaded version's file — the reported mtime could describe the wrong file. No current `catalog.yml` entry sets `versioned: true` on a `pandas.ParquetDataset`, so this is latent.
   evidence: Flagged by the Edge Case Hunter review pass on story 10-5's diff (2026-07-28, review pass 2); not reproducible against the live catalog today.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a versioned parquet dataset has no local file provenance (`provenance.py:268`); `tests/unit/mcp/test_read_surface.py::test_resolve_for_catalog_dataset_versioned_parquet_has_no_local_file_provenance`. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2076,7 +2089,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: The dashboard's `_provenance_line` never renders `ProvenanceInfo.build_stamp_newest`, so a future dashboard page wired to a `row-fetched-at`-kind dataset (none exist today — all 3 grounded/bsl-shell pages resolve via `resolve_for_file`, never `resolve_for_catalog_dataset`) would silently drop the "newest recorded" half of its provenance range from the rendered Card.
   evidence: `app.py::_provenance_line` only formats `provenance.build_stamp`; confirmed no dashboard page currently reaches the `row-fetched-at` kind. Independently flagged by both Blind Hunter and Edge Case Hunter on review pass 2.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the dashboard stamp line shows oldest .. newest when both exist (`dashboard/app.py:600-609`); `tests/unit/test_dashboard_app.py::test_provenance_line_shows_the_whole_stamp_range_when_the_newest_is_recorded`. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2102,7 +2116,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: Three catalog entries (`AnacondaDownloadsDataset`, `GitHubRequestDataset`, `PyPIJsonRequestDataset`) perform a real live HTTP fetch on read but report `provenance_kind="unavailable"`, because they COMPOSE `kedro_datasets.api.APIDataset` rather than subclass it, so the `isinstance(dataset, APIDataset)` live-fetch branch never matches — the one case where "now" is provably correct provenance by this module's own rule.
   evidence: `src/pyforge/atlas/datasets/request_datasets.py` — `_RequestParameterizedAPIDataset(AbstractDataset)` holds `self._inner` (an `APIDataset`) and its `load()` is `self.scheduler.acquire(); return self._inner.load()`. The module already recognises this exact compose-not-subclass shape for `IncrementalParquetDataset` (which likewise composes `ParquetDataset`); the reasoning was simply not carried to the API branch. Contract-valid today (C4 makes `unavailable` + a reason a REQUIRED valid response), so this is a coverage EXTENSION, not a deviation. Flagged by the Blind Hunter review pass on story 10-5's diff (2026-07-29, review pass 4).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a request dataset composing an API dataset is a live fetch (`provenance.py:310-312`); `tests/unit/mcp/test_read_surface.py::test_resolve_for_catalog_dataset_request_dataset_composing_an_api_dataset_is_a_live_fetch`. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2130,7 +2145,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: Reusing `IncrementalParquetDataset._to_epoch_seconds` on the READ path makes its `logger.warning` ("normalizing N ms-magnitude fetched_at value(s) …", written for the once-per-`save()` write boundary) fire on EVERY `read_dataset` of a ms-magnitude dataset — log noise proportional to read volume on datasets as large as `core_downloads`.
   evidence: `datasets/incremental_parquet.py:202-209` — the warning is unconditional inside `_to_epoch_seconds`, which has no `warn=` parameter; `provenance.py::_resolve_row_fetched_at` calls it per read. Observed firing during review-pass-4 verification runs. Deliberately NOT patched in-pass: the spec's Design Notes mandate reusing `_to_epoch_seconds` DIRECTLY ("not reimplemented, so the two stay in lockstep by construction"), so the only clean fix adds a `warn: bool = True` parameter to a shared dataset classmethod — a wider blast radius than a review patch should take unilaterally. Flagged by the Blind Hunter review pass on story 10-5's diff (2026-07-29, review pass 4).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a provenance read normalises milliseconds without the write-boundary warning (`incremental_parquet.py:196`, `provenance.py:214`); `tests/unit/mcp/test_read_surface.py::test_resolve_row_fetched_at_normalises_milliseconds_without_the_write_boundary_warning`. The `stale_mask` freshness check keeps its warning (the DW-A3-P10 signal). (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2143,7 +2159,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `AtlasObservabilityHooks.__deepcopy__` (and any hook copying this pattern) hand-copies a fixed list of attributes via `cls.__new__`, so a future `__init__` field silently vanishes from the Dagster-plane clone and surfaces as an `AttributeError` at run time rather than at build time.
   evidence: `observability.py:210-229` copies exactly `_provider` / `_ol` / `_namespace` / `_tracer_cache` / `_pipelines` / `_nodes`; nothing asserts the copied attribute set matches `__init__`'s. Surfaced while reviewing Story I5's new hook, which necessarily mirrors the same pattern. A single test comparing `vars(hook).keys()` before and after `copy.deepcopy` would cover every hook at once.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: deepcopy of the three hook classes keeps the same attribute names (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2169,7 +2186,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `observability.py` states, in three places, that "C1's `KedroProjectTranslator` deep-copies the settings hooks at `to_dagster()` build time" — and the installed kedro-dagster does not. The lazy-`TracerProvider` design at `observability.py:188-195` exists specifically to make the instance deepcopy-able for that build, so its stated justification is unfounded (the design is harmless, but it is carried as a measured constraint when it is not one).
   evidence: measured against the installed `kedro_dagster` 0.7.x in the `pyforge-atlas` env — `translator.py:253,262` pass `hook_manager=self._context._hook_manager` BY REFERENCE, and the only `deepcopy` anywhere in the package is in `datasets/partitioned_dataset.py` (`grep -rn deepcopy` over the installed tree). Pre-existing and untouched by Story 10.6; surfaced because the new `RunAdmissionHooks.__deepcopy__` copied the same claim verbatim (corrected there in review pass 4). Not patched here: `observability.py` is E2-owned and out of this story's scope, and the lazy-tracer construction should not be re-litigated on a review pass. Flagged by the Blind Hunter review pass on story 10-6's diff (2026-07-29, review pass 4).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the observability comments describe a defensive copy, not a measured translator copy. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2208,7 +2226,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: The live `sprint-status.yaml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for Epic 5's stories (lines ~381, ~394, ~471), even though PR #322 (2026-08-08) renamed the corresponding `development_status` keys to the current `5-1-`/`5-2-` Epic.Story convention — so any future code resolving `depends_on` entries against `development_status` keys would silently fail to match.
   evidence: `grep -n "depends_on:.*d[12]-" _bmad-output/projects/pyforge-atlas/implementation-artifacts/sprint-status.yaml` hits 3 lines still spelling `d1-define-the-boring-semantic-layer-bsl-models` / `d2-build-the-vizro-dashboard-port-the-28-clis-to-pages`, while `development_status` itself now keys the same two stories `5-1-...`/`5-2-...` (confirmed identical between this worktree and the canonical repo checkout). No shipped code currently reads `depends_on` from this file (`grep -rn depends_on src/shared/packages/pyforge-atlas/src/` is empty) so nothing is broken today — inert but drift-prone. Surfaced by the Blind Hunter review pass repairing story 12-1's `kedro-test` verification failure (2026-08-09); out of that repair's scope since `sprint-status.yaml` is a generated, gitignored artifact PR #322 didn't fully sweep.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the retired d1/d2 spellings are gone from the sprint feed (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2221,7 +2240,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `kedro-viz-publish.yml`'s trigger path filter (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/**` only, matching the upstream epic-level Spec's literal wording) won't catch a real DAG-shape change made via `pipeline_registry.py`, `settings.py`, or `conf/base/catalog.yml`/`parameters.yml` — none of which live under `pipelines/`, so a change to any of them lands on `main` without triggering a republish.
   evidence: Verified these files exist outside the triggering path glob (`src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipeline_registry.py`, `.../settings.py`, `.../conf/base/catalog.yml`, `.../conf/base/parameters.yml`) and each can independently change what `kedro viz build` renders (registry controls which pipelines exist; catalog controls dataset/layer metadata). Not fixed in this story: the path is a faithful, literal implementation of the upstream `SPEC-kedro-org-tooling-adoption` kernel's own named trigger path (`_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-kedro-org-tooling-adoption/SPEC.md`), so widening it unilaterally would be a scope decision belonging to that Spec, not this story. Flagged by the Blind Hunter review pass on story 12-2's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: kedro-viz publish also watches the registry, settings and parameters. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2234,7 +2254,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `kedro-viz-publish.yml` pushes directly to `main` with the default `GITHUB_TOKEN` and no PR; if branch protection is ever added to `main` (none exists today), the workflow will start failing silently (a red run, no code change needed to explain it) with nothing in this diff anticipating that dependency.
   evidence: Verified via `gh api repos/rxm7706/local-recipes/branches/main/protection` → 404 (not protected) at spec time. The workflow's own design (mirrors `steward deploy dashboard`'s CLI, built for direct-push use) has no fallback path if that changes. Flagged by the Blind Hunter review pass on story 12-2's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — obsolete: kedro-viz-publish uploads an artifact and does not push (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2247,7 +2268,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: A narrow non-fast-forward race exists in `kedro-viz-publish.yml`: if two pipeline-touching pushes to `main` land in quick succession, the second (queued, `cancel-in-progress: false`) run's `actions/checkout` pins the SHA from its own (now-stale) trigger, so its later `git push` could be rejected as non-fast-forward against a `main` the first run already advanced.
   evidence: `commit_and_push_dashboard` (`pyforge-steward/src/pyforge/steward/deploy.py`) does a plain `git push origin <branch>` with no rebase/retry; a rejected push surfaces as a `DutyResult(ok=False, ...)` (a failed CI run), not a silent loss, and the SAME run's *next* invocation would pick up the still-uncommitted local diff via `_push_pending_commit_if_ahead`'s stuck-push retry — but only if that run is re-triggered, which a failed push alone does not do. Low-probability (requires two pipeline-touching pushes within the same CI run's duration) and partially self-healing, not fixed in this story. Flagged by the Blind Hunter review pass on story 12-2's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — obsolete: the publish workflow has contents: read and no git push (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2260,7 +2282,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: No end-to-end GitHub Actions execution of `kedro-viz-publish.yml` was exercised before this story's PR — only the underlying pixi tasks (`viz-build`, `viz-publish-stage`) and the Steward CLI's `--dry-run` path were verified locally/in this sandboxed environment, which cannot run a real `push` event through an actual GitHub Actions runner.
   evidence: This environment has no live GitHub Actions execution capability; the workflow YAML was validated for syntax (`yaml.safe_load`) and its constituent commands were verified to work when run manually in sequence, but the composed CI-specific behavior (real ubuntu-latest runner, real `actions/checkout` detached-HEAD state, real `GITHUB_TOKEN` push) is unverified until the first real run after merge. Flagged by the Blind Hunter review pass on story 12-2's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the publish job is artifact-only and pages.yml consumes it (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2299,7 +2322,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: The live `sprint-status.yaml`'s `story_meta.depends_on` lists still reference the retired `d1-`/`d2-` key spelling for Epic 5's stories, even though PR #322 (2026-08-08) renamed the corresponding `development_status` keys to the current `5-1-`/`5-2-` Epic.Story convention — so any future code resolving `depends_on` entries against `development_status` keys would silently fail to match.
   evidence: Re-confirmed live in this worktree (`grep -n "depends_on:.*d[12]-" .../implementation-artifacts/sprint-status.yaml` still hits 3 lines); no shipped code currently reads `depends_on` (`grep -rn depends_on src/shared/packages/pyforge-atlas/src/` is empty), so nothing is broken today — inert but drift-prone. Same underlying issue already deferred on story 12-1's behalf (2026-08-09); re-flagged here because story 12-2 independently hit and repaired the same `kedro-test` failure this drift was surfaced during, and `sprint-status.yaml` is a generated, gitignored artifact outside both stories' Code Maps — PR #322's sweep is what missed it, not either repair pass. Flagged by the Blind Hunter review pass repairing story 12-2's `kedro-test` verification failure (2026-08-09, review pass 4).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the retired spellings are gone from the sprint feed (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2338,7 +2362,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `parse_trending_html`'s `article.find("h2")`/`article.find("p")` grab the FIRST matching tag anywhere in a repo card's subtree rather than a scoped selector — an unrelated heading/paragraph earlier in the card (e.g. a future sponsored-listing badge GitHub might add) would silently misattribute `repo_full_name`/`description` rather than failing loudly.
   evidence: No live GitHub markup was fetched to verify current card structure exhaustively (offline dev environment); the risk is real but low-probability given GitHub's trending page has used a stable `article.Box-row` > `h2` > `a` structure for years. Flagged by the Blind Hunter review pass on story 13.1's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: trending cards read the title link and the description paragraph (`upstream_discovery.py:144-157`); `tests/unit/datasets/test_upstream_discovery.py::test_a_card_reads_its_title_link_and_description_not_the_first_heading_or_paragraph`. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2351,7 +2376,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: Row dicts mix Python `int` and `None` for `stars_total`/`stars_today`/`forks_total`; `pd.DataFrame(rows)` upcasts any such column to `float64` the moment one `None` appears in a batch, so the persisted Parquet schema for these count columns can flip between `int64` and `float64` day to day depending on whether every row happened to parse cleanly that run — a downstream consumer (Story 13.2's classifier) reading this column across multiple days could hit an unexpected dtype.
   evidence: `TrendingSnapshotDataset._write` does not coerce dtypes before `frame.to_parquet(...)`; pandas' well-documented int-with-NaN-upcasts-to-float64 behavior applies directly to the `stars_total`/`stars_today`/`forks_total` columns as constructed. A fix (pandas nullable `Int64` extension dtype) is a real but non-trivial design call, not a one-line patch. Flagged by the Blind Hunter review pass on story 13.1's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: `TrendingSnapshotDataset._write` (`upstream_discovery.py:373-392`) stores the counts as nullable integers on a copy of the frame and turns a fractional count into a ValueError; three tests in `tests/unit/datasets/test_upstream_discovery.py` (dtype, caller's frame untouched, fractional count). (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2364,7 +2390,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `parse_trending_html`'s `repo_full_name` is built by stripping slashes off the scraped `href`, assuming it is always a relative path (`/owner/repo`); an absolute href (`https://github.com/owner/repo`) would double-prefix into a broken `repo_url` (`https://github.com/https://github.com/owner/repo`) with no detection.
   evidence: `repo_full_name = (link.get("href") or "").strip("/").strip()` then `repo_url = f"https://github.com/{repo_full_name}"` unconditionally prepends the host with no absolute-URL guard. Low-probability (GitHub's trending page has used relative hrefs consistently) but undetected if it ever changes. Flagged by the Edge Case Hunter review pass on story 13.1's diff (2026-08-09, review pass 2).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: an absolute trending href is dropped instead of prefixed. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2377,7 +2404,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `pipelines/upstream_discovery/nodes.py::_coerce_cadence` (post-patch) and the precedent it mirrors, `pipelines/vulnerability/nodes.py::_coerce_cadence`, both accept a config-authored `0` or negative cadence without validation — a `ttls.trending_candidates: 0` typo in `parameters.yml` would make every `save()` call treat a refresh as always-due, defeating the daily-cadence contract, silently.
   evidence: Both functions do `int(raw)` with only `(TypeError, ValueError)` guarded; no positivity check exists anywhere in this codebase's cadence-coercion helpers. Not fixed here: this story's own `_coerce_cadence` faithfully mirrors the established precedent (per the spec's explicit instruction to mirror `refresh_vdb_store`), and fixing only the new copy while leaving the precedent unguarded would be an inconsistent, story-local patch to a codebase-wide pattern. Flagged by the Edge Case Hunter review pass on story 13.1's diff (2026-08-09, review pass 2).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a cadence of zero or less falls back to the default; `tests/unit/pipelines/upstream_discovery/test_nodes.py::test_coerce_cadence_zero_or_negative_falls_back_to_the_default` and the vulnerability twin. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2390,7 +2418,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `_STARS_DELTA_RE` searches the WHOLE card's concatenated text (`article.get_text(" ", strip=True)`), not a scoped stars-delta element — if a repo's description text ever happens to contain a phrase matching "N stars this week/month/today", `stars_today` would be misattributed from the description rather than the actual stats row.
   evidence: `article_text = article.get_text(" ", strip=True)` then `_STARS_DELTA_RE.search(article_text)` has no element-scoping guard (unlike `stars_tag`/`forks_tag`, which use `article.select_one('a[href$="/stargazers"]')`-style scoped selectors). No fixture in the test suite exercises a description containing that exact phrase shape, so the risk is real but unverified either way. Distinct from the already-deferred first-`<h2>`/first-`<p>` mismatch (that one misattributes `repo_full_name`/`description`; this one misattributes `stars_today`). Flagged by the Edge Case Hunter follow-up review pass on story 13.1's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the stars delta is read from the stats span, not the description (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2403,7 +2432,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `_parse_count`'s `_DIGITS_RE = re.compile(r"[\d,]+")` only captures digit/comma runs — an abbreviated count like "1.2k stars" (if GitHub's markup ever renders one on the trending page, as it does elsewhere in its UI) would parse as `1` instead of `1200`, silently truncating rather than failing.
   evidence: No live GitHub HTML was fetched to confirm whether the trending page ever renders abbreviated counts (offline dev environment, no live fetcher wired in this story by design); GitHub's own UI does use abbreviated forms elsewhere (e.g. the repo header star badge), so the risk is plausible but unconfirmed for this specific page. Flagged by the Edge Case Hunter follow-up review pass on story 13.1's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: `_parse_count` (`datasets/upstream_discovery.py:88-111`) reads the whole number token, so an abbreviated count (1.2k, 2.5m, 12k) is unparsed, not truncated; `tests/unit/datasets/test_upstream_discovery.py::test_an_abbreviated_count_is_unparsed_not_truncated`. (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2416,7 +2446,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `TrendingSnapshotDataset._write`'s malformed-frame guard checks only that `_REQUIRED_COLUMNS` are PRESENT, not that they contain non-null values row by row — a future refactor that bypassed the parser's own `if not repo_full_name: continue` guards could persist rows with blank identifiers and this check would not catch it.
   evidence: `missing = [c for c in self._REQUIRED_COLUMNS if c not in frame.columns]` is a columns-only check. This exactly mirrors `VDBStoreDataset._write`'s identical column-presence-only pattern in the same module (`refresh.py`) — an established, deliberate precedent this story's `_write` was told to mirror, not a gap unique to this story. Fixing it here alone would leave the sibling class inconsistently guarded; fixing both is a `refresh.py`-wide design decision, not a one-file patch. Flagged by the Blind Hunter follow-up review pass on story 13.1's diff (2026-08-09, review pass 3).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a blank repo name is refused (deferral burn-down, Story 56.2)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2429,7 +2460,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `_resolve_pypi_name` is fully implemented and tested but unused in `classify_trending_candidates`'s hot path, which inlines the same normalize-and-lookup logic against a pre-built index for performance; a future refactor that naively swapped the inline logic for a per-row call to `_resolve_pypi_name` would silently reintroduce an O(rows × universe) index rebuild on every call, since `_resolve_pypi_name` rebuilds the full `pypi_universe` index from scratch each invocation.
   evidence: `_resolve_pypi_name(repo_full_name, pypi_universe)` calls `_normalized_pypi_index(pypi_universe)` internally — correct for a single lookup, but `classify_trending_candidates`'s loop deliberately builds the index ONCE outside the loop instead of calling `_resolve_pypi_name` per row. No current call site exercises the O(n²) path, so this is a latent maintenance risk, not a live bug. Flagged by the Blind Hunter review pass on story 13.2's diff (2026-08-09, review pass 1).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: _resolve_pypi_name takes one shared index (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2442,7 +2474,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `trending_candidates_classified` re-materializes only in the WEEKLY `bootstrap_data` job while its own source `trending_candidates` refreshes DAILY, so the classification trails the snapshot it describes by up to 6 days; CAP-3 (Story 13.3, the first consumer) must decide the cadence deliberately.
   evidence: `orchestration/definitions.py` SCHEDULED_JOBS entry `("upstream_discovery_trending", ["refresh_trending_candidates"], "0 5 * * *", "daily", ...)` selects the refresh op ALONE; the classifier reaches Dagster only via `bootstrap_ops = sorted(node_ops - set(PHASE_P_OPS))` at `BOOTSTRAP_CRON = "0 2 * * 0"`. Not patched here: the story's intent contract explicitly scoped scheduling ("it only needs a `NODE_TIMEOUTS` entry, not a `SCHEDULED_JOBS` row"), and adding the classifier to the daily job would couple a currently self-contained, uncredentialed daily job to three other pipelines' materialized outputs — a design call, not a one-line patch. The catalog comment that overclaimed "re-materialized whenever trending_candidates or its join signals change" WAS corrected in this pass. Flagged independently by both the Blind Hunter and Edge Case Hunter review passes on story 13.2's diff (2026-08-09, follow-up review pass).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: catalog.yml records the weekly cadence as a decision (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2495,7 +2528,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   evidence: `datasets/upstream_discovery.py::_do_refresh` loops the 3 period URLs doing `rows.extend(period_rows)` with no dedup, and `_write` validates columns only; `tests/datasets/test_upstream_discovery.py` asserts `set(out["period"]) == {"daily", "weekly", "monthly"}`, confirming the multi-period shape is intended. Originates in CAP-1's dataset (Story 13.1), not in this story's classifier, and cannot be fixed inside the classifier without violating its explicit "every input row produces exactly one output row" invariant — the dedup belongs either in the dataset or in CAP-3's read path. Flagged by the Edge Case Hunter review pass on story 13.2's diff (2026-08-09, follow-up review pass).
   resolved_by: Story 13.5 (CAP-5, FR-68, 2026-08-10) — `trending_candidates/handoff.py::_select_candidate_row` dedupes a multi-window duplicate to exactly ONE handoff record at the point a candidate actually leaves the dataflow for a human/downstream consumer, via the same deterministic sort `query_trending_candidates` already uses (`stars_total` desc / `repo_full_name` asc / `period` asc, first row wins). This resolves the concrete harm named above (CAP-5 proposing the same package repeatedly) WITHOUT touching CAP-1's dataset or CAP-3's own read path — `query_trending_candidates`/`trending-candidates` still returns every window's row un-deduped by design (`--period all`'s documented purpose is to surface those duplicates), so this is a handoff-time resolution, not a dataset-level or CAP-3-display-level fix. See `tier-taxonomy.md`'s "Downstream handoff (CAP-5)" As-built note.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: _select_candidate_row returns one handoff row (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2549,7 +2583,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   evidence: Confirmed live — running the real `classify_trending_candidates` with an empty `pypi_conda_mapping` (the fresh-atlas state) classified `psf/requests` as `reason="unclassified-needs-human"`, and `query_trending_candidates(tier="all")` then returned it with `filters.not_on_cf: true`. `nodes.py::_classify_row` returns that reason from `if not mapping_usable:` — i.e. BEFORE the `if on_cf:` branch is even reachable — so the reason genuinely means "unknown", not "not on cf". NOT patched here: the story's `<intent-contract>` states the rule explicitly ("`--not-on-cf` filters out `reason == \"already-on-conda-forge\"` ... ALWAYS derived from `reason`"), so widening the exclusion set is a contract amendment, not a patch. It is also unreachable under the DEFAULT `--tier 1,2` (every `unclassified-needs-human` row is tier `skip`), and both surfaces display the `reason` column, so today's operator sees the ambiguity rather than being misled silently. The exposure becomes real when CAP-5's Mason handoff (Story 13.5) consumes this surface programmatically on `not_on_cf` alone — that story should decide whether "unknown" belongs in a not-on-cf result set. Flagged independently by both the Blind Hunter and the Edge Case Hunter on story 13.3's diff (2026-08-09, second follow-up review pass).
   resolved_by: Story 13.5 (CAP-5, FR-68, 2026-08-10) — answered the question this entry left open ("that story should decide whether 'unknown' belongs in a not-on-cf result set") by NOT consuming `query_trending_candidates`'s `not_on_cf` filter programmatically at all. `hand_off_candidate` gates eligibility on the candidate row's `tier` directly (`tier in {"1","2"}`), never on a `not_on_cf`/`--not-on-cf` boolean — `_classify_row` (nodes.py) only ever pairs tier `"1"`/`"2"` with a resolved OSI-license reason, so `"already-on-conda-forge"` AND `"unclassified-needs-human"` are BOTH always tier `"skip"` and BOTH excluded by construction. This closes the exposure this entry named at the exact seam it named it against (CAP-5's Mason handoff) without widening `--not-on-cf`'s own reason-based exclusion set inside `query_trending_candidates` — the contract-amendment concern the original finding also flagged as out of scope for a patch. `query_trending_candidates`'s own `--not-on-cf`/`--tier all` combination still has the documented ambiguity for any OTHER programmatic consumer; only CAP-5's handoff path is closed. See `tier-taxonomy.md`'s "Downstream handoff (CAP-5)" As-built note.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: unclassified and already-on-conda-forge pair with tier skip (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2562,7 +2597,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: Every MCP tool that bootstraps a Kedro session (`read_dataset`, `list_datasets`, and now `query_trending_candidates`) inherits kedro's rich logging handler, which sits on the ROOT logger and writes to STDOUT — the same channel FastMCP's default stdio transport uses for JSON-RPC, so a stdio-launched server would interleave kedro log lines into the protocol stream.
   evidence: That the handler is on the root logger and writes to stdout was established live during this story (it is exactly why `__main__.py`'s `--json` path needs a process-global `logging.disable` floor at CRITICAL: an INFO-only floor let kedro's own "Credentials not found in your Kedro project config." WARNING print into the envelope and `json.loads(stdout)` fail). The CLI half is fixed and pinned by a test; the MCP half has no equivalent. Marked plausible rather than confirmed: `build_server()` is only a factory and no stdio launcher exists in-repo, so the exposure depends on a deployment that does not exist yet. Pre-existing and seam-wide — `read_dataset`/`list_datasets` have carried it since B3, and it is fixed once at the server-construction seam (redirect root handlers to stderr when serving over stdio), not per tool. Flagged by the Blind Hunter on story 13.3's diff (2026-08-09, second follow-up review pass).
 
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: atlas has no stdio MCP transport. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2627,7 +2663,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `scripts/spec_surface_check.py`'s `--write-baseline` has no structural safeguard against stamping a stale or incomplete baseline — it hashes working-tree bytes rather than the committed git blob, never asserts every currently-governed file for the target spec is actually captured, never cross-checks that the spec's `.memlog.md` names the files being newly baselined, and (per a multi-owner surface) only refreshes the ONE named `--spec`'s entry even when a file is also governed by another spec's glob — and no test pins any of this. This exact failure class (code committed, baseline never re-stamped because the write happened before the new files were `git add`-ed) is what broke this story's deterministic verification and can recur on any future story.
   evidence: Reproduced directly on this story: the previous session's `.memlog.md` entry already documented the 3 new files, but `scripts/.spec-surface-baseline.json`'s `pyforge-atlas/spec-pyforge-atlas` entry never captured their hashes, producing 3 hard `[drift]` findings this repair pass had to fix with a bare re-run of `--write-baseline --spec pyforge-atlas/spec-pyforge-atlas`. Flagged independently by both the Blind Hunter and the Edge Case Hunter reviewing this repair pass's diff (2026-08-10) — Blind Hunter: "the root cause... has no structural preventer... nothing... stops the identical failure from recurring on the very next story"; Edge Case Hunter: sha1 should read `git show HEAD:<path>` not working-tree bytes, and the write path never checks the memlog names the files it is about to baseline. Both empirically checked and NOT live today (a full pre-fix run showed exactly the 3 expected findings and nothing else; a full post-fix run showed 0 findings across all 54 specs) — this defers the missing guardrail, not a live defect.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the spec-surface stamp is flocked and names every drifted path. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -2640,7 +2677,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `scripts/spec_surface_check.py --write-baseline` does an unlocked read-modify-write of `scripts/.spec-surface-baseline.json` — two concurrent invocations for different `--spec` targets (plausible under this repo's own documented parallel-BMAD-agent pattern) can race, and the second writer's read (based on the pre-first-writer file) silently drops the first writer's just-stamped entry.
   evidence: `main()`'s `--write-baseline` path (`scripts/spec_surface_check.py` merge block) reads `BASELINE.read_text()` into `merged`, mutates only `args.spec`'s key(s), then does one `BASELINE.write_text(...)` with no file lock or compare-and-swap — a classic last-writer-wins race. Flagged by the Edge Case Hunter reviewing this repair pass's diff (2026-08-10). Not exercised by this repair (single sequential invocation) but plausible given `CLAUDE.md`'s own documented incidents of concurrent BMAD/loop agents mutating shared per-worktree state (e.g. the 2026-07-25 `bmad-switch` symlink race).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the same flock closes the concurrent-stamp race. (deferral burn-down, Story 56.1)
 
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (previously un-headed / no id there, bmad-dev-auto step-04 defer append) during the pre-shutdown deferred-work audit, pass 2.
 
@@ -3341,7 +3379,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: Epic 15's spec-artifactory-download-intelligence SPEC.md declares a `surface:` glob that matches zero real tracked files, leaving the whole epic invisible to the repo's spec-surface drift/coverage gate.
   evidence: SPEC.md's frontmatter declares `surface: - src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/` — a bare directory path with a trailing slash and no `*`/`**`. `scripts/spec_surface_check.py::glob_to_re` (verified directly, lines 56-72) only expands wildcards on literal `*`/`**` characters; every other character is `re.escape`d and the whole pattern is anchored `^...$`. A pattern with no wildcard therefore compiles to a regex that can only match the exact literal string `".../pipelines/"` itself — never a real file path (`git ls-files` never lists a bare directory), so this spec's surface currently governs nothing, unlike every sibling spec checked for comparison (`spec-wagtail-corporate-brain`, `spec-pyforge-atlas`), which use either exact file paths or a trailing `/**`. Compounding this: even a corrected glob would need to account for this story's deliberate choice to place Story 15.1's code at `pyforge/atlas/artifactory/` (a new top-level sibling package, not under `pipelines/`) — a documented, load-bearing decision (see this story's own spec Boundaries & Constraints: placing it under `pipelines/<name>/` would have broken Kedro's `find_pipelines(raise_errors=True)`), so a future fix to this SPEC.md's surface should reflect the code's real location, not just widen the existing glob. Neither the glob-anchoring behavior in `spec_surface_check.py` nor SPEC.md's `surface:` field was touched by this story's diff — both pre-exist it. Flagged by the Blind Hunter reviewing this story's diff (2026-08-15); the `glob_to_re` behavior was independently confirmed by reading the script directly rather than trusting the reviewer's claim.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — obsolete: the artifactory spec is absorbed into spec-pyforge-atlas (deferral burn-down, Story 56.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -3351,7 +3390,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `tests/catalog/conftest.py::PREFIX_TO_PIPELINE` attributes the `derived_purl_exports` catalog entry to the `derived_artifacts` pipeline by naming-prefix convention, but this story's `format_artifactory_purl_export` is that entry's first-ever real producer node, and it lives in the unrelated `artifactory_downloads` pipeline — nothing enforces that the prefix-derived "owning pipeline" bucket matches the real Kedro DAG wiring, so this can silently diverge further with each future story that adds another partition producer to the same shared catalog entry.
   evidence: Confirmed directly: `derived_artifacts/pipeline.py` only ever produces `derived_universe_sbom` (its sole node, `build_universe_sbom`); `derived_purl_exports` has never had a real producer before this story (its own package docstring: "the catalog entry stays declared-but-unproduced"), yet `PREFIX_TO_PIPELINE`'s `"derived": "derived_artifacts"` rule already counted it toward `derived_artifacts`'s `EXPECTED_PIPELINE_COUNTS` bucket before this diff touched anything. This story does not fix that pre-existing mis-bucketing (out of scope — the mapping is a naming-prefix heuristic across the whole catalog, not something this story's own entries need to correct), but it is the first case where the divergence between "who the naming convention says owns this entry" and "who the DAG actually shows produces it" becomes concretely observable rather than latent. Flagged by the Blind Hunter reviewing this story's diff (2026-08-15); verified directly against `derived_artifacts/pipeline.py` and `derived_artifacts/__init__.py` rather than trusting the reviewer's claim.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the prefix-bucketing exceptions are annotated in conftest.py (deferral burn-down, Story 56.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -3361,7 +3401,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   summary: `spec-wagtail-corporate-brain/SPEC.md`'s `open_questions` (frontmatter comment + prose) and the `deferred-work-ledger.md` DW-H3 entry both now cite `spec-15-1-instance-deploy-definition-cap-1.md` by relative path, but that file exists only in this run's gitignored `implementation-artifacts/` (Tier-3 scratch) — until it is promoted into the tracked `planning-artifacts/specs/` subdir and committed per this repo's own "story specs are durable" convention, both citations resolve to a file that does not exist in any fresh clone or other worktree.
   evidence: Flagged independently by both the Blind Hunter and the Edge Case Hunter reviewing this story's diff (2026-08-15); the Edge Case Hunter additionally cited `docs/dashboard/generate.py`'s own docstring precedent and CLAUDE.md's documented incident history (13/31 pyforge-warden specs and 30/32 pyforge-atlas specs lost this exact way before the "story specs are durable" convention existed) as evidence this is a real, recurring failure mode, not a one-off. Not fixable within this story: CLAUDE.md's own convention states promotion happens "after the story merges" — i.e. after this bmad-loop run's branch lands, which is outside this workflow's scope. Whoever lands Story 16.1 must promote `spec-15-1-instance-deploy-definition-cap-1.md` into `planning-artifacts/specs/spec-15-1-instance-deploy-definition-cap-1.md` and commit it in the same PR (or immediately after merge) so these two cross-references resolve.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (already-identified identified-bulleted entry, never previously copied to the tracked ledger)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: spec-15-1 is tracked. (deferral burn-down, Story 56.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; cited paths 0/1 present (absent: docs/dashboard/generate.py); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -4852,7 +4893,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: review finding, atlas Story 25.1 independent review iteration 6
   severity: low
   promoted: 2026-10-10 -- iteration-6 PASS triage
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: an emptied remote keeps a partial partition that holds rows (`dependency_history.py:904-913`); `tests/unit/datasets/test_dependency_history.py::test_a_remote_emptied_after_a_partial_build_keeps_the_pixi_history`. (deferral burn-down, Story 56.2)
 
 ### DW-atlas-25-1-4: A `local_path` source follows whatever branch the operator has checked out.
 
@@ -4876,7 +4918,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: review finding, atlas Story 25.1 independent review iteration 6
   severity: low
   promoted: 2026-10-10 -- iteration-6 PASS triage
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a symlink anywhere under `.git` (`.git/logs` walked recursively) makes the clone unusable and it is cloned afresh (`dependency_history.py:735-760`); `tests/unit/datasets/test_dependency_history.py::test_a_clone_with_any_symlink_under_its_git_dir_is_cloned_afresh`. (deferral burn-down, Story 56.2)
 
 ### DW-atlas-25-1-6: Two story tests fail on hosts with `init.defaultBranch=main`, and the spec's Auto Run Result text is stale.
 
@@ -4888,7 +4931,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: review finding, atlas Story 25.1 independent review iteration 6
   severity: low
   promoted: 2026-10-10 -- iteration-6 PASS triage
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the fixture repo inits on master. (deferral burn-down, Story 56.2)
 
 ### DW-atlas-steward-100-7-1: Atlas fails mypy in `pyforge-foundry-full`, so `sbom-laptop-gate` is red on main
 
@@ -4958,7 +5002,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: retrospective 2026-10-15 (Epic 27's 2026-10-04 hotfixes)
   severity: medium
   promoted: 2026-10-15 — atlas's 2026-10-15 retrospective
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: detectors.yml runs pyforge-deps-test. (deferral burn-down, Story 56.1)
 
 ### DW-atlas-retro-2026-10-15-5: `steward-test` still does not run when only a station's `src/` changes, though steward's guild-env test reads every station's `src/`.
 
@@ -4971,7 +5016,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: retrospective 2026-10-15 (Epic 27's 2026-10-04 hotfixes)
   severity: medium
   promoted: 2026-10-15 — atlas's 2026-10-15 retrospective
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the local-recipes env scan is a live-tree test. (deferral burn-down, Story 56.2)
 
 ### DW-atlas-retro-2026-10-15-6: Stories 25.2, 27.3, 29.1 and 31.1 landed with no independent review in their specs.
 
@@ -5019,7 +5065,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: review finding, atlas Story 34.6 independent review round 1
   severity: low
   promoted: 2026-10-18 -- implementer response to 34.6 review round 1
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the bootstrap task no longer names three fetcher-less stores (deferral burn-down, Story 56.2)
 
 ### DW-atlas-34-6-2: No story owns the Basilisk package listing, which answers unauthenticated.
 
@@ -5067,7 +5114,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   origin: implementer finding, atlas Story 35.1 gate run
   severity: low
   promoted: 2026-10-18 -- atlas Story 35.1
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a dead query-plane port is retried on a fresh port (deferral burn-down, Story 56.2)
 
 ### DW-atlas-36-1-1: The Basilisk advisories stay empty until the operator supplies a Basilisk token.
 
@@ -5389,7 +5437,8 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   promoted: 2026-11-10 — cutover readiness landing (atlas Story 46.1)
   reason: recorded, not blocked: the operator ruled what the floors are held to; the row keeps visible that they cannot be re-measured off A.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: live-sources.md holds the story-close figures and does not re-measure. (deferral burn-down, Story 56.1)
 
 ### DW-atlas-46-1-6: tier-taxonomy.md and complete-export-contract.md are live contracts that sit under archive/.
 

@@ -132,10 +132,13 @@ def test_capture_happy_path(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> 
     )
 
     assert result.exit_code == 0
-    project_dir = tmp_path / ".claude" / "memory" / "project"
+    memory = tmp_path / ".claude" / "memory"
+    project_dir = memory / "project"
     written = list(project_dir.glob("*.md"))
     assert len(written) == 1
     assert "ADR-005b" in written[0].read_text(encoding="utf-8")
+    assert written[0].name in (memory / "hubs" / "project.md").read_text(encoding="utf-8")
+    assert (memory / "MEMORY.md").read_text(encoding="utf-8") == _MEMORY_MD_STARTER
 
 
 def test_capture_hub_files_the_line_under_that_hub(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
@@ -289,8 +292,12 @@ def test_capture_slug_collision_writes_second_distinct_file(tmp_path: Path, monk
 
     assert first.exit_code == 0
     assert second.exit_code == 0
-    written = sorted((tmp_path / ".claude" / "memory" / "feedback").glob("*.md"))
+    memory = tmp_path / ".claude" / "memory"
+    written = sorted((memory / "feedback").glob("*.md"))
     assert len(written) == 2
+    hub = (memory / "hubs" / "feedback.md").read_text(encoding="utf-8")
+    assert hub.count("- [") == 2
+    assert (memory / "MEMORY.md").read_text(encoding="utf-8") == _MEMORY_MD_STARTER
 
 
 def _scaffold_source_entry(source_root: Path, filename: str, content: str) -> Path:
@@ -718,6 +725,17 @@ def test_capture_transcripts_confirm_yes_capture_failure_exits_2_cleanly(
 
     assert result.exit_code == 2
     assert "simulated capture failure" in _combined_output(result)
+
+
+def test_capture_missing_memory_root_exits_2_and_creates_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """DW-scribe-1-1-2: a checkout with no .claude/memory is refused before any write."""
+    monkeypatch.chdir(tmp_path)
+    result = runner.invoke(app, ["capture", "--type", "feedback", "--text", "x"])
+    assert result.exit_code == 2
+    assert "does not exist" in result.output
+    assert not (tmp_path / ".claude").exists()
 
 
 def test_graph_compile_missing_memory_root_exits_2(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

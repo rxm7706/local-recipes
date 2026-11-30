@@ -107,6 +107,16 @@ class TestParseMirrorTargets:
         assert bar.subdir == "noarch"
         assert bar.dest_relpath == Path("SelfExplainML/noarch/bar-2.0-pyh_0.conda")
 
+    def test_a_labeled_channel_url_keeps_the_label_in_the_channel(self):
+        lock = _fixture_lockfile()
+        labeled = "https://conda.anaconda.org/conda-forge/label/main/linux-64/foo-1.0-0.conda"
+        lock["environments"]["fixture-env"]["packages"]["linux-64"][0] = {"conda": labeled}
+        lock["packages"][0]["conda"] = labeled
+        targets = bpm.parse_mirror_targets(lock, "fixture-env", "linux-64")
+        foo = next(t for t in targets if t.filename == "foo-1.0-0.conda")
+        assert foo.channel == "conda-forge/label/main"
+        assert foo.subdir == "linux-64"
+
     def test_returns_exactly_one_target_per_environment_package(self):
         targets = bpm.parse_mirror_targets(_fixture_lockfile(), "fixture-env", "linux-64")
         assert len(targets) == 2

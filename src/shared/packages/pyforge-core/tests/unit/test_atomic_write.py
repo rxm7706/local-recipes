@@ -206,3 +206,19 @@ def test_atomic_write_explicit_mode_still_overrides_the_default(tmp_path):
         assert target.stat().st_mode & 0o777 == 0o600
     finally:
         os.umask(old_umask)
+
+
+def test_durable_fsyncs_the_file_and_its_parent(tmp_path, monkeypatch):
+    calls: list[int] = []
+    monkeypatch.setattr(os, "fsync", lambda fd: calls.append(fd))
+    target = tmp_path / "record.txt"
+    atomic_write_text(target, "proof", durable=True)
+    assert target.read_text(encoding="utf-8") == "proof"
+    assert len(calls) == 2
+
+
+def test_a_plain_write_does_not_fsync(tmp_path, monkeypatch):
+    calls: list[int] = []
+    monkeypatch.setattr(os, "fsync", lambda fd: calls.append(fd))
+    atomic_write_text(tmp_path / "plain.txt", "x")
+    assert calls == []

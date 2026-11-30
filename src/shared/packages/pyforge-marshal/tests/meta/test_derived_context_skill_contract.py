@@ -136,7 +136,10 @@ class TestFreshnessMechanismIsWiredToWhatMarshalShips:
         # reachable from none of refresh, the substrate verbs or bundle --
         # step-01 never calls `context advisory` either.
         advisory_codes = {"MRS-CTX-009"}
-        assert ctx_codes == refresh_codes | substrate_codes | bundle_codes | advisory_codes
+        # Bootstrap reports a pack source_commit that is not HEAD
+        # (MRS-CTX-010). step-01 never calls `context bootstrap`.
+        stale_source_codes = {"MRS-CTX-010"}
+        assert ctx_codes == refresh_codes | substrate_codes | bundle_codes | advisory_codes | stale_source_codes
         # ...and the verb step-01 does call cannot reach the substrate codes.
         import inspect
 

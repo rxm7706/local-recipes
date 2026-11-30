@@ -365,6 +365,17 @@ def render_gh_download_argv(*, tag: str, repo: str | None, dest_dir: str) -> tup
 # --- findings -----------------------------------------------------------
 
 
+def stale_source_finding(*, recorded: str, head: str) -> Finding:
+    """MRS-CTX-010 (INFO): the pack's source_commit is not this clone's HEAD.
+
+    Present members are left untouched. The finding only says the pack is stale."""
+    return Finding(
+        code="MRS-CTX-010",
+        severity=Severity.INFO,
+        message=(f"substrate source_commit {recorded} is not HEAD {head}; present members were left untouched"),
+    )
+
+
 def rebuild_finding(member: SubstrateMember, *, fetch_reason: str) -> Finding:
     """MRS-CTX-003 (WARN): a member was rebuilt locally. Names the command
     run and why the fetch did not serve that member -- never silent."""

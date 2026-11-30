@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: 00ceb19793128883
-story_count: 77
+source_fingerprint: be59ce5ff0efac8a
+story_count: 79
 test_file_count: 33
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-scribe`
-- **Stories parsed:** 77
-- **Epics parsed:** 40
+- **Stories parsed:** 79
+- **Epics parsed:** 41
 - **Test files inventoried:** 33 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `00ceb19793128883`
+- **Source fingerprint:** `be59ce5ff0efac8a`
 
 ## Risk Assessment
 
@@ -69,6 +69,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 38: The compiled skill describes the hub write path (spec-pyforge-scribe CAP-1, CAP-32)
 - Epic 39: The sample's remaining scribe findings are fixed (no capability text moves)
 - Epic 40: The Sentinel text comes home (spec-pyforge-scribe CAP-37; CAP-27 realized)
+- Epic 41: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -197,6 +198,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 39.1 | Scribe's epics cite the steward AD they mean, and its skill test and descript... | none observed |
 | 40.1 | The Sentinel text lands in the intake archive | none observed |
 | 40.2 | AGENTS.md follows herald's retired Design verbs | none observed |
+| 41.1 | the ledger closes the rows the burn-down found done | none observed |
+| 41.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

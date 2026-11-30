@@ -27,6 +27,21 @@ from pyforge.doctor.sources import chain
 # Doctor Story 58.1 (spec-pyforge-doctor:CAP-97): no test here reads this repository, so the module runs in the
 # package half; the tests that do run in test_live_sources_chain_deferred_work.py.
 
+
+def test_nine_plain_headers_do_not_swallow_the_following_bullet() -> None:
+    """DW-doctor-58-1-1: nine plain headers, then a headerless bullet, from a tracked fixture."""
+    path = Path(__file__).resolve().parents[1] / "fixtures" / "chain" / "nine-plain-headers.md"
+    entries = sorted(chain.classify_tier3_entries(path), key=lambda e: e.start_line)
+    plain_ids = {f"DW-{n}" for n in range(1, 10)}
+    found = {e.id for e in entries if e.shape is chain.Tier3Shape.IDENTIFIED_PLAIN and e.id in plain_ids}
+    assert found == plain_ids
+    for entry in entries:
+        if entry.shape is chain.Tier3Shape.IDENTIFIED_PLAIN and entry.id in plain_ids:
+            following = next(item for item in entries if item.start_line > entry.end_line)
+            assert following.id is None
+            assert following.shape is chain.Tier3Shape.LEGACY_FLAT
+
+
 # --- fixture helpers ---------------------------------------------------------
 
 

@@ -105,7 +105,7 @@ from pyforge.core.atomic_write import atomic_write_bytes
 from pyforge.core.process import PosixProcess
 
 from ..detect.hashes import hash_content
-from ..detect.inventory import ArtifactState, Inventory
+from ..detect.inventory import ArtifactState, Inventory, _resolve_within_repo
 from ..detect.optout import marker_region_names
 from ..model.manifest import ArtifactClass, Manifest, ManifestEntry, Region
 from ..regions.markers import MarkerError
@@ -839,6 +839,9 @@ def fingerprint_drift(plan: Plan, repo_root: Path) -> tuple[str, ...]:
             drift.append(f"{artifact_id}: hashed in the plan's fingerprint but no Action carries it")
             continue
         target_path = action.target_path
+        if _resolve_within_repo(repo_root, repo_root.resolve(), target_path) is None:
+            drift.append(f"{artifact_id}: {target_path!r} escapes the repository; it was not read")
+            continue
         current_text, readable = _read_text_or_blank_verbose(repo_root, target_path)
         if action.current_state is ArtifactState.ABSENT:
             # The recorded hash is `hash_content("")` and CANNOT distinguish

@@ -302,6 +302,39 @@ def test_flag_off_scan_ignores_package_lock(
     assert discover(project, include_non_python_lockfiles=False) == ()
 
 
+def _scan_report(project: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[int, dict]:
+    import sys
+    from io import StringIO
+
+    buffer = StringIO()
+    monkeypatch.setattr(sys, "stdout", buffer)
+    exit_code = warden_main(["scan", str(project), "--format", "json"])
+    return exit_code, json.loads(buffer.getvalue())
+
+
+def test_flag_off_report_matches_a_tree_without_the_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-warden-16-4: flag off, the lock's report equals a tree that has no lock, apart from the path."""
+    with_lock = tmp_path / "with-lock"
+    with_lock.mkdir()
+    (with_lock / "package-lock.json").write_text(
+        (NPM_PROJECT / "package-lock.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    without = tmp_path / "without-lock"
+    without.mkdir()
+    off_tree = _flag_tree(tmp_path / "flags", enabled=False)
+    monkeypatch.setenv("PYFORGE_ENVIRONMENT", "production")
+    monkeypatch.setenv("PYFORGE_FLAGS_PATH", str(off_tree))
+    code_with, report_with = _scan_report(with_lock, monkeypatch)
+    code_without, report_without = _scan_report(without, monkeypatch)
+    assert code_with == code_without == 0
+
+    def _scrub(report: dict, root: Path) -> str:
+        return json.dumps(report).replace(str(root), "TARGET")
+
+    assert _scrub(report_with, with_lock) == _scrub(report_without, without)
+
+
 def test_npm_lock_vuln_with_offline_db(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
@@ -553,6 +586,42 @@ def _scan_json(project: Path, monkeypatch: pytest.MonkeyPatch, *extra: str) -> t
     monkeypatch.setattr(sys, "stdout", buffer)
     exit_code = warden_main(["scan", str(project), "--format", "json", *extra])
     return exit_code, json.loads(buffer.getvalue())
+
+
+def test_a_mixed_python_and_npm_project_scans_both(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-warden-16-4-2: pyproject.toml and package-lock.json in one project."""
+    _npm_scan_env(tmp_path, monkeypatch)
+    project = tmp_path / "mixed"
+    project.mkdir()
+    (project / "pyproject.toml").write_text(
+        '[project]\nname = "mixed"\nversion = "0.1.0"\ndependencies = ["pdos-clean-alpha==2.0.0"]\n',
+        encoding="utf-8",
+    )
+    (project / "package-lock.json").write_text(
+        (NPM_PROJECT / "package-lock.json").read_text(encoding="utf-8"),
+        encoding="utf-8",
+    )
+    exit_code, report = _scan_json(project, monkeypatch)
+    assert exit_code in (0, 1)
+    assert report["inventory_count"] >= 2
+
+
+def test_a_clean_go_module_scans(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-warden-16-4-2: go.mod and go.sum, skipped when osv-scanner is absent."""
+    import shutil
+
+    if shutil.which("osv-scanner") is None:
+        pytest.skip("osv-scanner is absent")
+    _npm_scan_env(tmp_path, monkeypatch)
+    project = tmp_path / "goclean"
+    project.mkdir()
+    (project / "go.mod").write_text("module example.com/clean\n\ngo 1.22\n", encoding="utf-8")
+    (project / "go.sum").write_text("", encoding="utf-8")
+    exit_code, report = _scan_json(project, monkeypatch)
+    # A module with no requirements is parsed and inventories nothing: exit 1, not unparsable.
+    assert exit_code == 1
+    assert report["inventory_count"] == 0
+    assert "unparsable" not in json.dumps(report)
 
 
 def test_scan_native_lockfile_inventories_a_clean_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

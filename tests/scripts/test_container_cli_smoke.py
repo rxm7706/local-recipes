@@ -264,3 +264,23 @@ def test_malformed_cli_value_empty_string_fails_cleanly():
     assert proc.returncode != 0
     assert "invalid --cli value" in proc.stderr
     assert "empty command" in proc.stderr
+
+
+def test_mount_refuses_root_and_a_dotdot_segment():
+    gates = _load_container_gates()
+    assert gates._validate_mount("/")
+    assert gates._validate_mount("/data/../etc")
+    assert gates._validate_mount("/data") is None
+
+
+def test_a_steward_crash_is_named_apart_from_findings(tmp_path, monkeypatch, capsys):
+    gates = _load_container_gates()
+
+    def crashed(argv, timeout):
+        return subprocess.CompletedProcess(argv, 70)
+
+    monkeypatch.setattr(gates.subprocess, "run", crashed)
+    target = tmp_path / "note.txt"
+    target.write_text("plain\n", encoding="utf-8")
+    assert gates.cmd_secrets_scan([str(target)]) == 1
+    assert "steward crashed (exit 70)" in capsys.readouterr().err

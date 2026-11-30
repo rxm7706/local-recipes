@@ -117,7 +117,7 @@ def _find_violators(root: Path, filenames: tuple[str, ...]) -> list[Path]:
         path = root / filename
         if not path.is_file():
             continue
-        tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+        tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
         if _has_module_level_cfe_import(tree):
             violators.append(path)
     return violators
@@ -155,6 +155,18 @@ def test_detector_fires_on_a_module_level_import_cfe(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
     (root / "package.py").write_text("import cfe\n", encoding="utf-8")
+
+    violators = {p.resolve() for p in _find_violators(root, _GUARDED_FILENAMES)}
+
+    assert (root / "package.py").resolve() in violators
+
+
+def test_a_utf8_bom_file_is_scanned_not_reported_as_unparseable(tmp_path):
+    """DW-2-2-6: a BOM-prefixed module is runnable Python; a plain `utf-8` read leaves the BOM
+    in the text and `ast.parse` rejects it."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "package.py").write_bytes(b"\xef\xbb\xbfimport cfe\n")
 
     violators = {p.resolve() for p in _find_violators(root, _GUARDED_FILENAMES)}
 

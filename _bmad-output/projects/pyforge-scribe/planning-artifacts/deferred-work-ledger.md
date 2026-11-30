@@ -31,7 +31,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
   summary: `.claude/memory/MEMORY.md`'s own header documents a 200-line cap ("Claude Code truncates context past that length") but nothing enforces it in CI.
   evidence: Edge Case Hunter review of Story 1.2's `CLAUDE.md` wiring diff flagged that once the `@.claude/memory/MEMORY.md` import is live, silent truncation past 200 lines would drop later-appended team-memory entries from every session with no automated warning. Out of scope for Story 1.2 (which only wires the import) and Story 1.1 (which scaffolded the file) — no CI check currently exists anywhere in the repo for this file's line count.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: test_team_memory_index.py holds MEMORY.md to 60 lines (deferral burn-down, Story 41.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -53,7 +54,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
   summary: bmad-loop leaves an untracked, un-gitignored `claude_hash.txt` (the story's HEAD commit hash) at the run-worktree root with no identifiable in-repo producer; any later `git add -A` automation would sweep it into a commit.
   evidence: Blind Hunter verified during Story 1.2 review pass 2: the file exists at the worktree root containing exactly `0671914e15e78cc45fdb98867a64ac49f3485f5f`, `git check-ignore` reports NOT IGNORED, and `grep -rn claude_hash` across repo scripts, hooks, `.bmad-loop/`, and settings finds no generator or consumer. Loop-machinery hygiene, not Story 1.2 content — fix belongs in bmad-loop (gitignore it or write it outside the worktree).
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: .gitignore ignores claude_hash.txt (deferral burn-down, Story 41.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -64,7 +66,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
   summary: Nothing asserts the `@.claude/memory/MEMORY.md` import in root `CLAUDE.md` still exists and resolves — Claude Code silently ignores broken imports, so a rename/move of the memory index (or deletion of the import line) severs team memory with no failure signal anywhere.
   evidence: Story 1.2 review pass 2 confirmed no test, detector, or hook references the import (`scripts/bmad_drift_check.py` `check_coverage` walks only the `_bmad-output` project tree; no meta test greps `CLAUDE.md` for the line). Complements the already-ledgered 200-line-cap entry (different failure mode: severance vs truncation); a one-line check in an existing detector or meta-test would close both.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the parity test requires a bare @.claude/memory/MEMORY.md line and the file (deferral burn-down, Story 41.2)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -75,7 +78,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
   summary: Team memory is wired for Claude Code only — `AGENTS.md`, `.cursor/rules/`, `GEMINI.md`, and `.github/copilot-instructions.md` carry no pointer to `.claude/memory/MEMORY.md`, while `.claude/memory/README.md` claims the layer is loaded "into every session" for every agent.
   evidence: Verified in Story 1.2 review pass 2: grep across the cross-tool entry files finds no team-memory reference, and no story in `_bmad-output/projects/pyforge-scribe/planning-artifacts/epics.md` (Epics 1–2, Stories 1.1–2.4) covers cross-tool exposure — the gap is real and unplanned, not merely sequenced later. `@import` is Claude-Code-specific syntax, so non-Claude agents never see the index.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: AGENTS.md names the team-memory boot read and every harness loads it (deferral burn-down, Story 41.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -86,7 +90,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/projects/pyforge-scribe/implementation-artifacts/spec-1-2-claude-md-wiring-team-memory-loads-automatically.md`
   summary: A future `MEMORY.md` entry containing a bare `@`-token (npm scope, GitHub handle) would be treated as a nested import attempt by Claude Code, since imports recurse into imported files — the scribe writer/README needs a backtick-all-`@`-tokens authoring rule.
   evidence: Raised by Edge Case Hunter in Story 1.2 review pass 2. Claude Code evaluates `@path` references recursively in imported files but not inside code spans; team-memory entries about npm packages plausibly contain `@scope/pkg` tokens. Guard belongs in `.claude/memory/README.md`'s entry schema and/or Story 1.3's `scribe capture` writer (backtick or escape `@`-tokens on write), both outside Story 1.2's edit-only-`CLAUDE.md` boundary.
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: capture() never writes MEMORY.md, so a capture cannot inject an @ token into the imported index (deferral burn-down, Story 41.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -98,7 +103,8 @@ sibling ledgers and the detector both use.
   summary: 87 of Scribe's 88 `memlog` graph nodes are titled `---` — every memlog with YAML frontmatter is effectively unidentifiable in the knowledge graph Scribe exists to build.
   evidence: Measured 2026-08-09 against the live repo: `compile.py::_node_from_text_file` derives `title` as the first non-empty line (`next((line.strip("# ").strip() for line in text.splitlines() if line.strip()), relpath)`). For a `.memlog.md` that first line is the frontmatter delimiter `---`, so the title is literally `---`. `_read_memlog_surface(Path("."))` returns 88 nodes, of which **87 are titled `---`**; the single exception (`spec: herald-pitch`) is a memlog with no frontmatter. The fix is small — skip frontmatter, or prefer the `topic:` field memlogs already carry — but it is a real defect in the graph's primary human-readable field, not a cosmetic one, since a graph of 87 identically-named nodes cannot be navigated.
   related: 17 memlogs additionally carry unparseable YAML frontmatter (an unquoted `:` inside `topic:`). That is latent today precisely BECAUSE nothing parses memlog frontmatter as YAML — if this defect is fixed by reading `topic:`, those 17 must be quoted in the same change or the fix will fail on them.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the title is the topic: line, read as text so a colon in the value stays (deferral burn-down, Story 41.2)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -175,7 +181,8 @@ sibling ledgers and the detector both use.
 - source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/change-history/sprint-change-proposal-2026-08-24-canopy.md`
   summary: Canopy CAP-14 (FR-35/FR-36) graph durability and semantic recall are steward Epic 28's vehicle — not a new scribe Epic 4. The unifying-strategy Dream's BS-1 "dual-driver Scribe engine" (SQLite local vs PostgreSQL production) was written as if already shipped; ground truth is a **single** v1 adapter — `FlatFileGraphStore` (JSON at `.claude/data/pyforge-scribe/graph.json`) behind the `GraphStore` port (Story 2.1 / AD-5). SQLite-over-RWX is explicitly rejected; multi-pod durability is PostgreSQL/pgvector under `scribe_schema` (parent AD-1 / parent AD-5).
   evidence: Phase 5 correct-course 2026-08-24; steward `epics.md` Epic 28 Stories 28.1–28.2; scribe `spec-2-1-graphstore-port-flat-file-v1-adapter.md` (shipped); `technical-scribe-capture-promotion-graph-2026-08-08.md`. Scribe five-tier gaps (portal, MCP, skill, persona) delegate to steward Epics 19/21/29 — not scribe-local epics.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: steward 28-1, 28-2 and epic-28 are done (deferral burn-down, Story 41.1)
   vehicle: `_bmad-output/projects/pyforge-steward/planning-artifacts/epics.md` Epic 28
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -270,7 +277,8 @@ sibling ledgers and the detector both use.
   origin: spec-deferred be4d79b9014a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: django_scribe_portal/mcp_asgi.py serves start_recall and get_recall (deferral burn-down, Story 41.1)
 
 ### DW-FU-19-1-3: the instruction-surface parity (CAP-27) is live-verified on Claude Code only; Gemini, Cursor, Copilot (cloud agent / CLI / VS Code chat) and Devin are docs-only until an operator runs one session each
 
@@ -387,7 +395,8 @@ sibling ledgers and the detector both use.
   origin: spec-deferred 789037494e0a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-08 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: PortalClient.call runs scribe recall and the query follows -- (deferral burn-down, Story 41.2)
 
 ### DW-scribe-1-1: CLI capture tests omit MEMORY.md index assertions that library tests already cover.
 
@@ -398,7 +407,8 @@ sibling ledgers and the detector both use.
   origin: spec-deferred a3531003945e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-08 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the CLI happy path and the collision case assert the hub lines, and MEMORY.md stays put (deferral burn-down, Story 41.2)
 
 ### DW-scribe-1-1-2: No CLI test that capture without .claude/memory/ exits 2 and writes nothing.
 
@@ -409,7 +419,8 @@ sibling ledgers and the detector both use.
   origin: spec-deferred e884592a0536 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-08 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: capture without .claude/memory exits 2 and creates no directory (deferral burn-down, Story 41.2)
 
 ### DW-scribe-1-1-3: Optional hardening for rare OSError/UTF-8/Windows lock edge paths in capture().
 
@@ -443,7 +454,8 @@ sibling ledgers and the detector both use.
   origin: spec-deferred — recorded by hand in the CAP-7 retrofit PR (operator ruling R7, 2026-10-26)
   severity: low
   promoted: 2026-10-26 — the retrofit chain commit
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the flag inventory now reports 2 unresolved CAPs, not 25 (deferral burn-down, Story 41.1)
 
 ### DW-scribe-egm-2026-11-05-1: Nothing fails if the catalog's Read-on-trigger row leaves AGENTS.md (SCR-D-F1)
 
@@ -457,7 +469,8 @@ sibling ledgers and the detector both use.
   severity: low
   promoted: 2026-11-05 — EGM audit landing (marshal Story 113.18)
   reason: deferred by triage: a test gap with no running failure.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the parity test slices AGENTS.md from `## Read on trigger` to the next `## ` heading and requires a table row naming `docs/reference/bmad-estate-llms-full.md` there (`test_instruction_surface_parity.py::_read_on_trigger_rows`); `test_the_read_on_trigger_check_fails_when_only_the_row_is_removed` proves deleting the row fails it. (deferral burn-down, Story 41.2)
 
 ### DW-scribe-egm-2026-11-05-2: Four of the seven digested catalog sections have no drift test (SCR-M-F3)
 
@@ -471,7 +484,8 @@ sibling ledgers and the detector both use.
   severity: low
   promoted: 2026-11-05 — EGM audit landing (marshal Story 113.18)
   reason: deferred by triage: a test gap with no running failure.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: phases, suite, pins and cadence each have a drift case (deferral burn-down, Story 41.2)
 
 ### DW-scribe-egm-2026-11-05-3: Accepted finding RUL-A-F3 waits for the next bmad-project-context refresh
 
@@ -572,7 +586,8 @@ sibling ledgers and the detector both use.
   severity: low
   promoted: 2026-11-11 — Story 31.3 (cutover-readiness change, branch `cutover-readiness-2026-11-10`)
   reason: no deterministic rule separates such an event from a routine reconcile.
-  status: open
+  status: closed
+  resolution: 2026-11-29 — duplicate of DW-scribe-cutover-2026-11-10-4: the row's own remedy is that re-derive pass (deferral burn-down, Story 41.1)
 
 ### DW-scribe-cutover-2026-11-10-10: spec-pyforge-unifying-strategy:CAP-14 does not name the durable GraphStore's schema or the plane driver
 
@@ -586,7 +601,8 @@ sibling ledgers and the detector both use.
   severity: medium
   promoted: 2026-11-11 — Story 31.3 (cutover-readiness change, branch `cutover-readiness-2026-11-10`)
   reason: another station's Spec and files.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: CAP-14 names the GraphStore port, three drivers and four changesets (SPEC.md, Story 124.5, deferral burn-down, Story 41.1)
 
 ### DW-scribe-review-2026-11-24-1: Recall's stale guard never fires on the Postgres and plane stores
 

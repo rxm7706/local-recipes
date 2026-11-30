@@ -1496,3 +1496,76 @@ def test_header_comment_never_carries_renderable_jinja(rw):
 def test_header_comment_creates_the_block_when_missing(rw):
     out = rw._append_header_comment("a: 1\n", "hello")
     assert out.endswith("# CFE comments\n# Header:\n#    # hello\n####\n")
+
+
+def test_a_missing_token_on_both_sides_is_named_missing(rw):
+    reason = rw._whitespace_only_change("a: 1\n", "a: 1\n")
+    assert reason is not None
+    assert "missing" in reason
+
+
+def test_a_literal_version_expression_stays_templated_with_a_context(rw):
+    problem = rw._url_problem(
+        "https://files.example/pkg-${{ name }}-${{ version }}.tar.gz",
+        "1.2.3",
+        {"name": "pkg", "version": "1.2.3"},
+    )
+    assert problem is None
+    baked = rw._url_problem("https://files.example/pkg-1.2.3.tar.gz", "1.2.3", {"version": "9.9.9"})
+    assert baked is not None and baked[0] == "url-version-baked"
+
+
+def test_a_context_value_that_bakes_the_version_is_still_baked(rw):
+    problem = rw._url_problem(
+        "https://files.example/${{ fname }}.tar.gz",
+        "1.2.3",
+        {"version": "1.2.3", "fname": "pkg-1.2.3"},
+    )
+    assert problem is not None and problem[0] == "url-version-baked"
+
+
+def test_a_context_value_derived_from_the_version_is_templated(rw):
+    problem = rw._url_problem(
+        "https://files.example/${{ fname }}.tar.gz",
+        "1.2.3",
+        {"version": "1.2.3", "fname": "pkg-${{ version }}"},
+    )
+    assert problem is None
+
+
+@pytest.mark.parametrize(
+    "url",
+    [
+        "https://files.example/${{ missing }}-${{ version }}.tar.gz",
+        "https://files.example/${{ env.get('X') }}-${{ version }}.tar.gz",
+    ],
+)
+def test_a_version_url_the_context_cannot_render_is_left_to_url_unrenderable(rw, url):
+    assert rw._url_problem(url, "1.2.3", {"version": "1.2.3"}) is None
+
+
+def test_a_baked_context_tag_is_needs_review_with_no_write(rw, env):
+    path = env.write_recipe(
+        text=make_recipe(url="https://example.org/${{ fname }}.tar.gz").replace(
+            "context:\n", "context:\n  fname: widget-1.0.0\n"
+        )
+    )
+    env.add_feedstock("widget", "v1", fs_v1_raw())
+    before = path.read_bytes()
+    _, report = env.invoke([{"name": "widget"}], "--apply")
+    assert rec_of(report)["outcome"] == "needs-review"
+    assert rec_of(report)["reasons"][0].startswith("url-version-baked")
+    assert path.read_bytes() == before
+    assert env.hash_calls == []
+
+
+def test_a_context_tag_derived_from_the_version_refreshes(rw, env):
+    env.write_recipe(
+        text=make_recipe(url="https://example.org/${{ fname }}.tar.gz").replace(
+            "context:\n", "context:\n  fname: widget-${{ version }}\n"
+        )
+    )
+    env.add_feedstock("widget", "v1", fs_v1_raw())
+    _, report = env.invoke([{"name": "widget"}], "--apply")
+    assert rec_of(report)["outcome"] == "refreshed"
+    assert env.hash_calls == ["https://example.org/widget-2.0.0.tar.gz"]

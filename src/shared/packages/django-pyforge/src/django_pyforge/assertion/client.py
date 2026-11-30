@@ -60,6 +60,8 @@ def recall_cli_argv(query: str, mode: str | None = None) -> list[str]:
 
 
 def _grammar_recall(payload: dict[str, Any]) -> dict[str, Any]:
+    from django_pyforge.station_cli import ENVIRONMENT_ALLOWLIST
+
     query = str(payload.get("query", ""))
     raw_mode = payload.get("mode")
     mode = str(raw_mode) if raw_mode else None
@@ -68,6 +70,7 @@ def _grammar_recall(payload: dict[str, Any]) -> dict[str, Any]:
         capture_output=True,
         text=True,
         check=False,
+        env={key: os.environ[key] for key in ("PATH", *ENVIRONMENT_ALLOWLIST) if key in os.environ},
     )
     if completed.returncode != 0:  # Story 119.2: a failed recall never reads as an answer.
         detail = completed.stderr.strip()[-500:]

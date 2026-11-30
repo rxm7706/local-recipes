@@ -350,14 +350,52 @@ def test_a_marked_date_and_a_date_in_a_path_or_title_are_not_history(tree):
 
 def test_a_derived_file_whose_input_hash_moved_is_drifted(tree):
     poster = tree / POSTER_REL
+    fonts_rel = "presentations/pyforge-alpha/src/pptx/fonts/fonts.json"
+    _write(tree, fonts_rel, "{}\n")
     digest = hashlib.sha256(poster.read_bytes()).hexdigest()
+    fonts_digest = hashlib.sha256((tree / fonts_rel).read_bytes()).hexdigest()
     stamp_rel = "presentations/pyforge-alpha/src/pptx/alpha-deck.pptx.stamp.json"
-    _write(tree, stamp_rel, json.dumps({"inputs": {POSTER_REL: digest}}))
+    _write(tree, stamp_rel, json.dumps({"inputs": {POSTER_REL: digest, fonts_rel: fonts_digest}}))
     assert _judge(tree)["verdict"] == "current"
     poster.write_text(CLEAN_POSTER.replace("Alpha</h1>", "Alpha, renamed</h1>"), encoding="utf-8")
     hashes = _rules(_judge(tree))["input-hash"]
     assert len(hashes) == 1 and hashes[0]["surface"] == stamp_rel
     assert hashes[0]["detail"].startswith(f"input {POSTER_REL} hashes ")
+
+
+FONTS_REL = "presentations/pyforge-alpha/src/pptx/fonts/fonts.json"
+
+
+def _stamp(tree: Path, stamp_rel: str, *, with_fonts: bool) -> None:
+    """A stamp whose inputs all hash current: the poster, and the font manifest when asked."""
+    inputs = {POSTER_REL: hashlib.sha256((tree / POSTER_REL).read_bytes()).hexdigest()}
+    if with_fonts:
+        _write(tree, FONTS_REL, "{}\n")
+        inputs[FONTS_REL] = hashlib.sha256((tree / FONTS_REL).read_bytes()).hexdigest()
+    _write(tree, stamp_rel, json.dumps({"inputs": inputs}))
+
+
+STAMP_KINDS = [
+    "presentations/pyforge-alpha/src/pptx/alpha-deck.pptx.stamp.json",
+    "presentations/pyforge-alpha/src/marp/alpha-infographic.html.stamp.json",
+]
+
+
+@pytest.mark.parametrize("stamp_rel", STAMP_KINDS)
+def test_a_pptx_or_html_stamp_without_the_font_manifest_is_drifted(tree, stamp_rel):
+    _stamp(tree, stamp_rel, with_fonts=False)
+    hashes = _rules(_judge(tree))["input-hash"]
+    assert len(hashes) == 1 and hashes[0]["surface"] == stamp_rel
+    assert "font manifest (fonts/fonts.json)" in hashes[0]["detail"]
+    assert _judge(tree)["verdict"] == "drifted"
+
+
+@pytest.mark.parametrize("stamp_rel", STAMP_KINDS)
+def test_a_pptx_or_html_stamp_with_the_font_manifest_is_current(tree, stamp_rel):
+    _stamp(tree, stamp_rel, with_fonts=True)
+    report = _judge(tree)
+    assert "input-hash" not in _rules(report), report["findings"]
+    assert report["verdict"] == "current"
 
 
 def test_a_stamp_without_input_hashes_is_unjudged_not_drifted(tree):

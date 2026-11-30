@@ -110,6 +110,11 @@ def _write_policy(target: Path, slug: str, merge_subject_template: str) -> None:
     policy.write_text(f'merge_subject_template = "{merge_subject_template}"\n', encoding="utf-8")
 
 
+def test_a_template_without_exactly_one_key_falls_back(tmp_path: Path) -> None:
+    _write_policy(tmp_path, "marshal", "Merge {slug} into main")
+    assert marshal._project_merge_subject_template(tmp_path, "pyforge-marshal") == marshal._MERGE_SUBJECT_TEMPLATE
+
+
 def _write_ledger(target: Path, slug: str, statuses: dict[str, str]) -> None:
     """A minimal tracked ``sprint-status-ledger.yaml`` -- Story 27.5's
     ``bare_merge.known_story_keys`` corroboration source, distinct from the

@@ -656,3 +656,15 @@ def test_teardown_end_to_end_with_only_clean_nested_worktrees_removes_and_leaves
     assert _git(repo, "branch", "--list", f"loop/{slug}").stdout.strip() == ""
     # Committed nested work survives as its branch ref, as the ledger row notes.
     assert _git(repo, "branch", "--list", "bmad-loop/2-1-story").stdout.strip() != ""
+
+
+@pytest.mark.slow
+def test_add_worktree_mints_a_dispatch_branch_from_main(tmp_path: Path) -> None:
+    repo = _build_repo(tmp_path, "pyforge-marshal")
+    vcs = GitVcs()
+    destination = tmp_path / "dispatch-home"
+    branch = "dispatch/pyforge-marshal/134.2"
+    vcs.add_worktree(repo, destination, branch, base="main")
+    assert vcs.branch_exists(repo, branch)
+    head = _git(repo, "rev-parse", "HEAD").stdout.strip()
+    assert vcs.merge_base(repo, branch, "main") == head

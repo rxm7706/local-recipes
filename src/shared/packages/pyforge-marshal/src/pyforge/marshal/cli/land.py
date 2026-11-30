@@ -229,7 +229,8 @@ def add_land_subparser(subparsers: argparse._SubParsersAction) -> None:
             "landing rule exactly once, refuses on a red check or an "
             "unacknowledged advisory finding, and otherwise merges the PR "
             "-- retiring its branch and resyncing the feed in the same "
-            "run -- with no human in the sequencing loop."
+            "run -- with no human in the sequencing loop. A rebase merge "
+            "omits the merge subject; a rebase commit carries none of ours."
         ),
     )
     parser.add_argument("slug", help="The BMAD project slug.")
@@ -480,7 +481,7 @@ def run_land(
         "merged": False,
     }
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -522,7 +523,7 @@ def run_land(
         return _emit(args, data, findings)
 
     project_data: Mapping[str, object] = {}
-    if policy._is_valid_project_slug(slug):
+    if policy.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -663,7 +664,14 @@ def run_land(
 
     try:
         base_subjects = vcs.commit_subjects(git_repo_root, base_ref)
-    except VcsCommandError:
+    except VcsCommandError as exc:
+        findings.append(
+            Finding(
+                code=_MRS_LAND_003,
+                severity=Severity.WARN,
+                message=f"could not read commit subjects on {base_ref}: {exc}",
+            )
+        )
         base_subjects = ()
     already_landed_keys = promotion.merged_story_keys(base_subjects, template, slug)
 
@@ -699,7 +707,21 @@ def run_land(
             )
             data["branch_retired"] = None
         else:
-            if existing is not None:
+            if existing is not None and existing.base != base:
+                findings.append(
+                    Finding(
+                        code=_MRS_LAND_003,
+                        severity=Severity.WARN,
+                        message=(
+                            f"{head_branch!r}'s wave is already reachable in "
+                            f"{base!r}, but open PR #{existing.number} targets "
+                            f"{existing.base!r}, not this landing base -- branch "
+                            "retirement was not confirmed"
+                        ),
+                    )
+                )
+                data["branch_retired"] = None
+            elif existing is not None:
                 # The forge still shows an open PR for this head branch --
                 # ForgePort has no standalone "delete this branch"
                 # primitive (deliberately, see this story's own Design
@@ -981,8 +1003,8 @@ def run_land(
         except ForgeCommandError as exc:
             findings.append(
                 Finding(
-                    code="MRS-DEPLOY-014",
-                    severity=Severity.ERROR,
+                    code="MRS-DEPLOY-031",
+                    severity=Severity.WARN,
                     message=(
                         f"PR #{pr.number} opened/updated, but applying label(s) {list(deduped_labels)} failed: {exc}"
                     ),
@@ -1092,7 +1114,11 @@ def run_land(
     # this story's own Design Notes for why a single key, not all wave
     # keys) -- never hand-typed, never a separate pre-merge PR-title-edit
     # call.
-    subject = identity.render_merge_subject(wave_keys[0], template, slug)
+    # A rebase commit carries no subject of ours (DW-5-10-3).
+    if merge_strategy == "rebase":
+        subject = None
+    else:
+        subject = identity.render_merge_subject(wave_keys[0], template, slug)
     data["subject"] = subject
 
     merge_intent_id = deploy_run.write(
@@ -1115,7 +1141,7 @@ def run_land(
             ForgeRef(merge_strategy),
             expected_head_sha=ForgeRef(head_sha),
             delete_branch=delete_branch,
-            subject=ForgeRef(subject),
+            subject=None if subject is None else ForgeRef(subject),
         )
     except ForgeCommandError as exc:
         findings.append(
@@ -1261,6 +1287,15 @@ def _promote_deferred_work(
     tier3_text = fs.read_text(tier3_path)
     if not tier3_text:
         return ()
+    malformed = deferred_work.followup_deferral_malformed_count(tier3_text)
+    if malformed:
+        findings.append(
+            Finding(
+                code=_MRS_LAND_010,
+                severity=Severity.WARN,
+                message=(f"{malformed} follow-up deferral block(s) dropped: source_spec is not a story key"),
+            )
+        )
     candidates = deferred_work.parse_followup_deferrals(tier3_text)
     if not candidates:
         return ()

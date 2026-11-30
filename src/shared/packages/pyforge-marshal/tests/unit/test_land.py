@@ -395,6 +395,24 @@ def test_already_landed_wave_branch_still_open_reports_warn(tmp_path, capsys, mo
     assert "subject" not in payload["data"]
 
 
+def test_already_landed_wave_with_a_different_pr_base_names_that_base(tmp_path, capsys, monkeypatch):
+    _patch_repo(monkeypatch, tmp_path)
+    vcs = _FakeVcs(
+        existing_branches=frozenset({"loop/acme"}),
+        wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+        base_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+    )
+    forge = _FakeForge(existing=PrInfo(number=5, url="https://example/pr/5", state="open", base="release"))
+
+    exit_code = land_module.run_land(_args(), vcs=vcs, fs=LocalFs(), forge=forge)
+
+    payload = _payload(capsys)
+    message = next(f["message"] for f in payload["findings"] if f["code"] == "MRS-LAND-003")
+    assert "targets 'release'" in message
+    assert payload["data"]["branch_retired"] is None
+    assert exit_code == 0
+
+
 def test_already_landed_wave_branch_gone_is_clean(tmp_path, capsys, monkeypatch):
     _patch_repo(monkeypatch, tmp_path)
     vcs = _FakeVcs(
@@ -492,6 +510,24 @@ def test_a_malformed_merge_subject_template_lands_with_the_default_subject(tmp_p
     expected_subject = render_merge_subject(StoryKey(4, 4), _DEFAULT_MERGE_SUBJECT_TEMPLATE, "acme")
     assert payload["data"]["subject"] == expected_subject
     assert forge.merge_calls[0][-1] == expected_subject
+
+
+def test_a_rebase_merge_omits_the_subject(tmp_path, capsys, monkeypatch):
+    policy_path = _write_project_policy(tmp_path, 'landing_merge_strategy = "rebase"\n' + _rule_policy())
+    _patch_repo(monkeypatch, tmp_path, policy_path=policy_path)
+    vcs = _FakeVcs(
+        existing_branches=frozenset({"loop/acme"}),
+        wave_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+        changed_paths=("pixi.toml",),
+    )
+    forge = _FakeForge(existing=None, check_status_map={"environment-yaml-sync": "success"})
+
+    land_module.run_land(_args(), vcs=vcs, fs=LocalFs(), forge=forge)
+
+    payload = _payload(capsys)
+    assert payload["data"]["subject"] is None
+    assert forge.merge_calls[0][2] == "rebase"
+    assert forge.merge_calls[0][-1] is None
 
 
 def test_render_text_land_reports_subject_line_on_a_full_merge(tmp_path, capsys, monkeypatch):

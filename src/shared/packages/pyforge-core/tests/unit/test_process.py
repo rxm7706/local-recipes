@@ -52,6 +52,18 @@ def test_run_inherit_stdio_still_raises_process_error_for_a_missing_executable(p
         process.run(["definitely-not-a-real-binary-xyz"], cwd=tmp_path, inherit_stdio=True)
 
 
+def test_run_names_a_missing_working_directory(process, tmp_path):
+    missing = tmp_path / "gone"
+    with pytest.raises(ProcessError, match="working directory not found"):
+        process.run([sys.executable, "-c", "pass"], cwd=missing)
+
+
+def test_run_bytes_names_a_missing_working_directory(process, tmp_path):
+    missing = tmp_path / "gone"
+    with pytest.raises(ProcessError, match="working directory not found"):
+        process.run_bytes([sys.executable, "-c", "pass"], cwd=missing)
+
+
 # --- a failing command: never raises, reports the real exit code -------------
 
 
@@ -261,6 +273,11 @@ def test_run_never_interprets_shell_metacharacters(process, tmp_path):
 
 
 # --- is_alive: never raises, existence-only ------------------------------------
+
+
+def test_is_alive_false_for_a_non_positive_pid(process):
+    assert process.is_alive(0) is False
+    assert process.is_alive(-1) is False
 
 
 def test_is_alive_true_for_this_process_itself(process):

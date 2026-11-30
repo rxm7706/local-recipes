@@ -1,9 +1,9 @@
 """``HarnessPort`` -- the seam ``cli/init.py``'s ``run_preflight`` depends on
-(Story 1.7, architecture spine AD-11/AD-19). A Protocol definition only
+(Story 1.7, architecture spine AD-11/AD-19). Egress classification is
+``core.egress.EGRESS_PORTS``. A Protocol definition only
 (Structural Seed: ``ports/`` declares shapes, never implementations);
 implemented solely by ``adapters/harness_bmadloop.py`` (AD-3: the only
 module permitted to invoke the ``bmad-loop`` binary or import its package).
-Not an egress port: every check stays local to this host.
 
 Seven methods, each a thin seam over one piece of the installed ``bmad_loop``
 package's own detection/profile/config surface (FR-52: one seam, never a

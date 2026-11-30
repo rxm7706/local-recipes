@@ -30,6 +30,7 @@ from types import ModuleType
 from typing import Any
 from typing import cast
 
+import certifi
 import pytest
 import redis.connection as redis_connection
 from django.core.exceptions import ImproperlyConfigured
@@ -160,11 +161,23 @@ def _clean_broker_env(monkeypatch: pytest.MonkeyPatch) -> None:
         monkeypatch.delenv(key, raising=False)
 
 
+def _one_ca_certificate() -> str:
+    """One real CA certificate, the first in certifi's bundle.
+
+    ``_readable_file`` loads a bundle before trusting it (DW-FU-41-4-9), so a
+    stand-in must parse; a bare ``BEGIN CERTIFICATE`` line no longer does.
+    """
+    text = Path(certifi.where()).read_text(encoding="ascii")
+    begin = text.index("-----BEGIN CERTIFICATE-----")
+    end_marker = "-----END CERTIFICATE-----"
+    return text[begin : text.index(end_marker, begin) + len(end_marker)] + "\n"
+
+
 @pytest.fixture
 def corporate_bundle(tmp_path: Path) -> Path:
-    """A file that stands in for the corporate CA bundle (never parsed here)."""
+    """A file that stands in for the corporate CA bundle (one real CA)."""
     bundle = tmp_path / "corporate-ca.pem"
-    bundle.write_text("-----BEGIN CERTIFICATE-----\n", encoding="utf-8")
+    bundle.write_text(_one_ca_certificate(), encoding="ascii")
     return bundle
 
 
@@ -172,7 +185,7 @@ def corporate_bundle(tmp_path: Path) -> Path:
 def explicit_bundle(tmp_path: Path) -> Path:
     """A second bundle, used to prove the OS trust store is consulted first."""
     bundle = tmp_path / "explicit-ca.pem"
-    bundle.write_text("-----BEGIN CERTIFICATE-----\n", encoding="utf-8")
+    bundle.write_text(_one_ca_certificate(), encoding="ascii")
     return bundle
 
 
@@ -408,7 +421,7 @@ def test_existing_but_unreadable_bundle_is_not_trusted(
 ) -> None:
     """Existence is not readability — a chmod-000 bundle fails at first connect."""
     bundle = tmp_path / "unreadable-ca.pem"
-    bundle.write_text("-----BEGIN CERTIFICATE-----\n", encoding="utf-8")
+    bundle.write_text(_one_ca_certificate(), encoding="ascii")
     bundle.chmod(0o000)
     monkeypatch.setenv("SSL_CERT_FILE", str(bundle))
     monkeypatch.setenv("SSL_CERT_DIR", MISSING_CA_DIR)

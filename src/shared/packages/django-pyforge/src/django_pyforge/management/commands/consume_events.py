@@ -12,11 +12,13 @@ rollout never cuts an event off mid-handler.
 from __future__ import annotations
 
 import contextlib
+import logging
 import signal
 import socket
 import threading
 from typing import TYPE_CHECKING, Any
 
+import redis
 from django.conf import settings
 from django.core.management.base import BaseCommand, CommandError
 
@@ -26,6 +28,8 @@ from django_pyforge.events.fabric import Handler, handler_timeout_ms
 
 if TYPE_CHECKING:
     from collections.abc import Iterator
+
+logger = logging.getLogger(__name__)
 
 
 class StopFlag:
@@ -81,15 +85,39 @@ def run_passes(
     """``(passes, handled, quarantined)`` after the loop ends.
 
     The idle wait is taken only after a pass that handled nothing, and only
-    for as long as no stop is requested.
+    for as long as no stop is requested. A lost broker backs the loop off and
+    retries; with ``once`` there is no loop to retry in, so the connection
+    error propagates and the command exits non-zero.
     """
     passes = handled_total = moved_total = 0
+    backoff = interval or 1.0
     while True:
         passes += 1
-        handled = fabric.consume(station, consumer, handler, should_stop=stop.is_set)
+        try:
+            handled = fabric.consume(station, consumer, handler, should_stop=stop.is_set)
+        except redis.exceptions.ConnectionError, redis.exceptions.TimeoutError:
+            if once:
+                raise
+            logger.warning("consume-events lost the broker; backing off %.1fs", backoff)
+            if stop.requested:
+                return passes, handled_total, moved_total
+            stop.wait(min(backoff, 30.0))
+            backoff = min(backoff * 2, 30.0)
+            continue
         handled_total += handled
-        if once or (harvest_every and passes % harvest_every == 0):
-            moved_total += fabric.harvest_poison(station, consumer)
+        try:
+            if once or (harvest_every and passes % harvest_every == 0):
+                moved_total += fabric.harvest_poison(station, consumer)
+        except redis.exceptions.ConnectionError, redis.exceptions.TimeoutError:
+            if once:
+                raise
+            logger.warning("consume-events lost the broker; backing off %.1fs", backoff)
+            if stop.requested:
+                return passes, handled_total, moved_total
+            stop.wait(min(backoff, 30.0))
+            backoff = min(backoff * 2, 30.0)
+            continue
+        backoff = interval or 1.0
         if once or stop.requested:
             return passes, handled_total, moved_total
         if handled == 0 and interval:

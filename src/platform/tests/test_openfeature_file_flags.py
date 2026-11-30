@@ -43,9 +43,13 @@ from django_pyforge.mcp_http import register_station_mcp_app
 from starlette.testclient import TestClient
 
 from tests.helm_gate import requires_helm
+from tests.import_gate import import_or_fail_under_ci
 
-pytest.importorskip("openfeature")
-pytest.importorskip("openfeature.contrib.provider.flagd")
+import_or_fail_under_ci("openfeature", reason="openfeature is not installed")
+import_or_fail_under_ci(
+    "openfeature.contrib.provider.flagd",
+    reason="openfeature flagd provider is not installed",
+)
 
 _FIXTURE_KEY = "pyforge.test.fixture"
 _ARGPARSE_USAGE_EXIT = 2
@@ -101,7 +105,7 @@ def _render_core(
     tree: Path = _FLAGS_JSON,
     overlays: Path | None = _OVERLAYS_JSON,
 ) -> list[dict[str, Any]]:
-    yaml = pytest.importorskip("yaml")
+    yaml = import_or_fail_under_ci("yaml", reason="PyYAML is not installed")
     result = _helm_core(environment, tree=tree, overlays=overlays)
     if result.returncode != 0:
         pytest.fail(result.stderr)

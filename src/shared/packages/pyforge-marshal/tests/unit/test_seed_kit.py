@@ -326,6 +326,13 @@ def test_layers_off_produce_three_checks_and_zero_findings(home):
     assert kit_findings(checks) == ()
 
 
+def test_an_output_layer_on_a_non_claude_adapter_is_an_info_finding(home):
+    checks = kit_checks(home, _layers(output=True), adapter="cursor")
+    note = next(check for check in checks if check.item_id == "output-adapter")
+    assert "not claude" in note.detail
+    assert any(finding.severity is Severity.INFO for finding in kit_findings(checks))
+
+
 def test_layers_off_never_touch_the_filesystem(home):
     """An off layer must not even probe -- a probe that ran would be an
     instrument call for a layer nobody enabled."""
@@ -601,6 +608,30 @@ def test_dry_run_writes_nothing_and_reports_what_it_would_do(home, skill_payload
     assert {outcome.action for outcome in result.outcomes} == {KitAction.PLANNED}
     assert result.applied is False
     assert not (home / ".marshal" / "wire").exists()
+
+
+def test_a_second_apply_cannot_take_the_home_lock(home, monkeypatch):
+    """`run_kit` raises nothing of its own: a lock that times out is a FAILED outcome and a finding on a
+    `KitResult`, the shape a refused write takes, and nothing is provisioned behind the held lock."""
+    from pyforge.marshal.seed.verbs import kit as kit_module
+
+    monkeypatch.setattr(kit_module, "_KIT_LOCK_TIMEOUT_S", 0.05)
+    fs = LocalFs()
+    held = fs.acquire_advisory_lock(home / ".marshal-kit", timeout_s=1)
+    try:
+        result = run_kit(home, _layers(wire=True), _VERSION, fs=fs, apply=True, probe=_available)
+    finally:
+        fs.release_advisory_lock(held)
+
+    assert result.applied is True
+    store = next(outcome for outcome in result.outcomes if outcome.item_id == "ccr-store")
+    assert store.action is KitAction.FAILED
+    assert store.detail.startswith("FsError: ")
+    assert "timed out acquiring lock" in store.detail
+    assert not (home / ".marshal" / "wire").exists()
+    finding = next(f for f in result.findings if f.type is FindingType.KIT_ITEM_MISSING)
+    assert "the provisioning step failed" in finding.message
+    assert "timed out acquiring lock" in finding.message
 
 
 def test_apply_provisions_every_declared_item(home, skill_payload):
@@ -938,6 +969,12 @@ class _PortOnlyFs:
 
     def read_text(self, path: Path) -> str | None:
         return self.texts.get(path)
+
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> object:
+        return object()
+
+    def release_advisory_lock(self, lock: object) -> None:
+        return None
 
 
 def test_post_apply_verification_reads_the_same_port_the_writes_went_through(home, skill_payload):

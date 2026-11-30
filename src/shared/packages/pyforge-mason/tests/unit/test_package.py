@@ -203,6 +203,21 @@ def test_build_raises_package_project_path_error_when_resolve_fails():
     mock_pixi.assert_not_called()
 
 
+def test_build_raises_package_project_path_error_when_the_tilde_cannot_expand():
+    """DW-3-6-1: `Path.expanduser()` raises `RuntimeError` for a `~user` that names no user
+    (or an unset `HOME`); it surfaces as the typed error, never a raw traceback."""
+    with (
+        patch("pyforge.mason.package.pep517.build") as mock_pep517,
+        patch("pyforge.mason.package.pixi.build") as mock_pixi,
+    ):
+        with pytest.raises(PackageProjectPathError) as excinfo:
+            build("~nosuchuser9/proj")
+
+    assert excinfo.value.project_path == "~nosuchuser9/proj"
+    mock_pep517.assert_not_called()
+    mock_pixi.assert_not_called()
+
+
 def test_build_version_mismatch_raises_before_returning(tmp_path):
     proj = tmp_path / "proj"
     proj.mkdir()

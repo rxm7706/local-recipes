@@ -29,6 +29,8 @@ from pathlib import Path
 
 import pytest
 
+pytestmark = pytest.mark.live_tree
+
 _HERE = Path(__file__).resolve()
 ROOT = next(p for p in _HERE.parents if (p / "pixi.toml").is_file() and (p / "AGENTS.md").is_file())
 PACKAGES = ROOT / "src" / "shared" / "packages"

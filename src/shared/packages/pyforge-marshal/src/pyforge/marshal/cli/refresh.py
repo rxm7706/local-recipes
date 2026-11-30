@@ -126,7 +126,7 @@ def add_refresh_subparser(subparsers: argparse._SubParsersAction) -> None:
 def _compose_effective(slug: str) -> policy_core.EffectivePolicy:
     """Compose EffectivePolicy for ``slug`` (same path as ``marshal config``)."""
     project_data: dict[str, object] = {}
-    if policy_core._is_valid_project_slug(slug):
+    if policy_core.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -472,7 +472,7 @@ def run_refresh(
     tip_full_ref = remote_tracking_ref(base)
     proves_main = base == _DEFAULT_BASE
 
-    if args.project is not None and not policy_core._is_valid_project_slug(args.project):
+    if args.project is not None and not policy_core.is_valid_project_slug(args.project):
         findings.append(
             Finding(
                 code=_MRS_REFRESH_001,

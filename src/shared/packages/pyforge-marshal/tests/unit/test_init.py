@@ -27,6 +27,7 @@ from pyforge.marshal.cli import init as init_module
 from pyforge.marshal.cli.init import run_homes, run_init, run_preflight, run_teardown
 from pyforge.marshal.core.egress import Redacted
 from pyforge.marshal.core.verdict import EXIT_OK
+from pyforge.marshal.ports.fs import AdvisoryLock
 from pyforge.marshal.ports.vcs import WorktreeEntry
 from pyforge.marshal.seed.verbs.kit import INDEX_TIMEOUT_S
 
@@ -398,6 +399,15 @@ class FakeFs:
         if self.fail_append_line:
             raise self.fail_append_line
         self.appended_lines.append((path, line, fsync))
+
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> AdvisoryLock:
+        # `run_kit` (preflight's token-economy step) takes a per-home lock.
+        # A no-op handle, the same shape `test_dispatch.py`'s FakeFs returns.
+        self.calls.append("acquire_advisory_lock")
+        return AdvisoryLock(path=path.with_suffix(path.suffix + ".lock"), handle=None)
+
+    def release_advisory_lock(self, lock: AdvisoryLock) -> None:
+        self.calls.append("release_advisory_lock")
 
 
 class FakeHarness:
@@ -2522,6 +2532,42 @@ def test_preflight_maps_a_missing_kit_item_to_warn_not_info(repo_root, tmp_path,
     assert "kernel missing" in kit_findings[0]["message"]
     # P16: the ceiling reaches the envelope wherever a codegraph step ran.
     assert f"{INDEX_TIMEOUT_S:.0f}s" in payload["data"]["token_economy_kit_note"]
+
+
+def test_preflight_reports_an_output_layer_on_a_non_claude_adapter(repo_root, tmp_path, capsys, monkeypatch):
+    """DW-FU-28-3-14 through its production caller: the home's resolved adapter reaches `kit_checks`, so an
+    `output` layer on a home whose adapter is not claude (the skill lands under `.claude/`, where that adapter
+    never looks) is reported as an info finding instead of being called conformant."""
+    from pyforge.marshal.seed.detect.kit import InstrumentProbe
+
+    slug = "acme"
+    home = tmp_path / "loop-homes" / slug
+    home.mkdir(parents=True)
+    _declare_context(home, output=True)
+    payload = tmp_path / "caveman-SKILL.md"
+    payload.write_text("# caveman\n", encoding="utf-8")
+    fs = FakeFs(project_dirs={home})
+    vcs = FakeVcs(repo_root=repo_root)
+    harness = _converged_harness()
+    harness.binaries_present.add("cursor")
+    harness.adapter_binaries["cursor"] = "cursor"
+    _seed_acknowledged(fs, tmp_path, ["cursor"])
+    monkeypatch.setattr(init_module, "render_policy_toml", lambda effective: "[adapter]\nname = 'cursor'\n")
+
+    exit_code = run_preflight(
+        _preflight_namespace(slug, fmt="json"),
+        vcs=vcs,
+        fs=fs,
+        harness=harness,
+        kit_probe=lambda _item: InstrumentProbe(available=True, payload=payload),
+    )
+
+    assert exit_code == EXIT_OK
+    result = json.loads(capsys.readouterr().out)
+    kit_findings = [f for f in result["findings"] if f["code"] == "MRS-PREFLIGHT-015"]
+    assert len(kit_findings) == 1
+    assert kit_findings[0]["severity"] == "info"
+    assert "home adapter is 'cursor', not claude" in kit_findings[0]["message"]
 
 
 def test_preflight_skips_the_kit_when_seeding_halted(repo_root, tmp_path, capsys):

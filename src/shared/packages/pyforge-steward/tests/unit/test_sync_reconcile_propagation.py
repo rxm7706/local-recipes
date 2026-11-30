@@ -2106,6 +2106,350 @@ def test_late_delivery_about_a_superseded_value_does_not_regress_state_ad9_rule2
     assert transport.github_fields == github_snapshot
     assert transport.jira_fields == jira_snapshot
 
+    assert transport.jira_fields == jira_snapshot
+
+
+def test_zero_loop_real_conflict_github_wins_n_round_trips():
+    transport = _conflict_transport()
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.ok is True
+    assert first.details["decision"] == "push_to_jira"
+    assert _jira_status(transport) == "In Progress"
+    writes = len(transport.write_calls())
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    for round_number in range(2, 6):
+        result = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+        assert result.ok is True, round_number
+        assert result.details["decision"] == "no_op", round_number
+        assert len(transport.write_calls()) == writes, round_number
+        assert transport.github_fields == github_snapshot
+        assert transport.jira_fields == jira_snapshot
+
+
+def test_zero_loop_real_conflict_jira_wins_n_round_trips():
+    transport = _conflict_transport()
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG_JIRA_WINS, transport=transport)
+    assert first.ok is True
+    assert first.details["decision"] == "push_to_github"
+    assert transport.github_fields["gh_status"] == "Blocked"
+    writes = len(transport.write_calls())
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    for round_number in range(2, 6):
+        result = reconcile(github_item_id="ITEM_1", config=CONFIG_JIRA_WINS, transport=transport)
+        assert result.ok is True, round_number
+        assert result.details["decision"] == "no_op", round_number
+        assert len(transport.write_calls()) == writes, round_number
+        assert transport.github_fields == github_snapshot
+        assert transport.jira_fields == jira_snapshot
+
+
+def test_zero_loop_alternates_the_entry_identifier():
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": "In Progress",
+            "gh_baseline": '{"status": "To Do"}',
+        },
+        jira_fields={
+            "status": {"name": "To Do"},
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "To Do"}',
+        },
+        jira_transitions=[{"id": "31", "to": {"name": "In Progress"}}],
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.details["decision"] == "push_to_jira"
+    writes = len(transport.write_calls())
+    for round_number in range(2, 6):
+        if round_number % 2 == 0:
+            result = reconcile(jira_issue_key="PROJ-1", config=CONFIG, transport=transport)
+        else:
+            result = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+        assert result.ok is True, round_number
+        assert result.details["decision"] == "no_op", round_number
+        assert len(transport.write_calls()) == writes, round_number
+
+
+def test_zero_loop_cleared_field_n_round_trips():
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": "In Progress",
+            "gh_baseline": '{"status": "In Progress"}',
+        },
+        jira_fields={
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "In Progress"}',
+        },
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.ok is True
+    assert first.details["decision"] == "push_to_github"
+    assert first.details["target_value"] is None
+    writes = len(transport.write_calls())
+    for round_number in range(2, 6):
+        result = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+        assert result.ok is True, round_number
+        assert result.details["decision"] == "no_op", round_number
+        assert result.details["target_value"] is None, round_number
+        assert len(transport.write_calls()) == writes, round_number
+
+
+def test_zero_loop_first_link_n_round_trips_after_the_baseline_write():
+    transport = FakeTransport(
+        github_fields={"gh_link": "PROJ-1", "gh_status": "In Progress"},
+        jira_fields={"status": {"name": "In Progress"}, "jira_link": "ITEM_1"},
+        jira_transitions=[],
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.ok is True
+    assert first.details["decision"] == "no_op"
+    assert "gh_baseline" in transport.github_fields
+    writes = len(transport.write_calls())
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    for round_number in range(2, 6):
+        result = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+        assert result.details["decision"] == "no_op", round_number
+        assert len(transport.write_calls()) == writes, round_number
+        assert transport.github_fields == github_snapshot
+        assert transport.jira_fields == jira_snapshot
+
+
+def test_a_github_baseline_over_1024_chars_is_a_named_failure_after_push_to_github():
+    long_status = "Y" * 1100
+    config = SyncConfig(**{**CONFIG.__dict__, "status_mapping": {**CONFIG.status_mapping, long_status: long_status}})
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": "To Do",
+            "gh_baseline": '{"status": "To Do"}',
+        },
+        jira_fields={
+            "status": {"name": long_status},
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "To Do"}',
+        },
+    )
+    result = reconcile(jira_issue_key="PROJ-1", config=config, transport=transport)
+    assert result.ok is False
+    assert "1024" in result.summary
+    assert transport.github_fields["gh_status"] == long_status
+    assert transport.github_fields["gh_baseline"] == '{"status": "To Do"}'
+
+
+def test_first_link_with_a_missing_current_status_uses_the_clear_sentinel():
+    transport = FakeTransport(
+        github_fields={"gh_link": "PROJ-1"},
+        jira_fields={"jira_link": "ITEM_1"},
+    )
+    result = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert result.ok is True
+    assert result.details["decision"] == "no_op"
+    assert json.loads(transport.github_fields["gh_baseline"])["status"] is None
+    assert json.loads(transport.jira_fields["jira_baseline"])["status"] is None
+
+    one_sided = FakeTransport(
+        github_fields={"gh_link": "PROJ-1", "gh_status": "In Progress"},
+        jira_fields={"jira_link": "ITEM_1"},
+        jira_transitions=[{"id": "31", "to": {"name": "In Progress"}}],
+    )
+    pushed = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=one_sided)
+    assert pushed.ok is True
+    assert pushed.details["decision"] == "push_to_jira"
+    assert _jira_status(one_sided) == "In Progress"
+
+
+def test_idempotent_redelivery_mirror_starts_on_github():
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": "In Progress",
+            "gh_baseline": '{"status": "To Do"}',
+        },
+        jira_fields={
+            "status": {"name": "To Do"},
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "To Do"}',
+        },
+        jira_transitions=[{"id": "31", "to": {"name": "In Progress"}}],
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.details["decision"] == "push_to_jira"
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    writes = len(transport.write_calls())
+    second = reconcile(jira_issue_key="PROJ-1", config=CONFIG, transport=transport)
+    assert second.details["decision"] == "no_op"
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+    assert len(transport.write_calls()) == writes
+
+
+def test_both_identifiers_read_the_same_pair():
+    transport = _conflict_transport()
+    result = reconcile(
+        github_item_id="ITEM_1",
+        jira_issue_key="PROJ-1",
+        config=CONFIG,
+        transport=transport,
+    )
+    assert result.ok is True
+    assert result.details["decision"] == "push_to_jira"
+    assert _jira_status(transport) == "In Progress"
+
+
+def test_redelivery_after_a_github_wins_conflict_is_a_no_op():
+    transport = _conflict_transport()
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.details["decision"] == "push_to_jira"
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    writes = len(transport.write_calls())
+    second = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert second.details["decision"] == "no_op"
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+    assert len(transport.write_calls()) == writes
+
+
+def test_redelivery_after_a_jira_wins_conflict_is_a_no_op():
+    transport = _conflict_transport()
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG_JIRA_WINS, transport=transport)
+    assert first.details["decision"] == "push_to_github"
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    writes = len(transport.write_calls())
+    second = reconcile(jira_issue_key="PROJ-1", config=CONFIG_JIRA_WINS, transport=transport)
+    assert second.details["decision"] == "no_op"
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+    assert len(transport.write_calls()) == writes
+
+
+def test_convergent_redelivery_keeps_both_field_dicts():
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": "Blocked",
+            "gh_baseline": '{"status": "In Progress"}',
+        },
+        jira_fields={
+            "status": {"name": "Blocked"},
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "To Do"}',
+        },
+        jira_transitions=[],
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.details["decision"] == "no_op"
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    second = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert second.details["decision"] == "no_op"
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+
+
+def test_first_link_then_a_duplicate_delivery_does_not_write_again():
+    transport = FakeTransport(
+        github_fields={"gh_link": "PROJ-1", "gh_status": "In Progress"},
+        jira_fields={
+            "status": {"name": "Blocked"},
+            "jira_link": "ITEM_1",
+        },
+        jira_transitions=[{"id": "31", "to": {"name": "In Progress"}}],
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.details["decision"] == "push_to_jira"
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    writes = len(transport.write_calls())
+    second = reconcile(jira_issue_key="PROJ-1", config=CONFIG, transport=transport)
+    assert second.details["decision"] == "no_op"
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+    assert len(transport.write_calls()) == writes
+
+
+@pytest.mark.parametrize("hops", [2, 3, 4, 5])
+def test_late_delivery_holds_across_alternating_hops(hops: int):
+    statuses = [f"Status {index}" for index in range(hops)]
+    config = SyncConfig(
+        **{**CONFIG.__dict__, "status_mapping": {**CONFIG.status_mapping, **{name: name for name in statuses}}}
+    )
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": statuses[0],
+            "gh_baseline": '{"status": "To Do"}',
+        },
+        jira_fields={
+            "status": {"name": "To Do"},
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "To Do"}',
+        },
+        jira_transitions=[{"id": str(index), "to": {"name": name}} for index, name in enumerate(statuses)],
+    )
+    current = statuses[0]
+    for hop, status in enumerate(statuses):
+        if hop % 2 == 0:
+            transport.github_fields["gh_status"] = status
+            result = reconcile(github_item_id="ITEM_1", config=config, transport=transport)
+        else:
+            transport.jira_fields["status"] = {"name": status}
+            result = reconcile(jira_issue_key="PROJ-1", config=config, transport=transport)
+        assert result.ok is True, hop
+        current = status
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    writes = len(transport.write_calls())
+    late = reconcile(github_item_id="ITEM_1", config=config, transport=transport)
+    assert late.details["decision"] == "no_op"
+    assert transport.github_fields["gh_status"] == current
+    assert _jira_status(transport) == current
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+    assert len(transport.write_calls()) == writes
+
+
+def test_a_baseline_refresh_failure_stays_byte_identical_on_redelivery():
+    long_status = "X" * 300
+    transport = FakeTransport(
+        github_fields={
+            "gh_link": "PROJ-1",
+            "gh_status": long_status,
+            "gh_baseline": '{"status": "To Do"}',
+        },
+        jira_fields={
+            "status": {"name": "To Do"},
+            "jira_link": "ITEM_1",
+            "jira_baseline": '{"status": "To Do"}',
+        },
+        jira_transitions=[{"id": "99", "to": {"name": long_status}}],
+    )
+    first = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert first.ok is False
+    github_snapshot = dict(transport.github_fields)
+    jira_snapshot = dict(transport.jira_fields)
+    second = reconcile(github_item_id="ITEM_1", config=CONFIG, transport=transport)
+    assert second.ok is False
+    assert transport.github_fields == github_snapshot
+    assert transport.jira_fields == jira_snapshot
+
+
+def test_a_realistic_jira_baseline_fits_the_255_ceiling():
+    from pyforge.steward.sync import _JIRA_BASELINE_FIELD_CEILING, _serialize_baseline
+
+    baseline = {
+        "assignee": "a" * 128,
+        "status": "Waiting for customer approval and a second review",
+    }
+    text = _serialize_baseline(baseline, side="jira", ceiling=_JIRA_BASELINE_FIELD_CEILING)
+    assert len(text) <= _JIRA_BASELINE_FIELD_CEILING
+
 
 # ── Epic 8 Story 8.4: trigger=schedule candidate enumeration + batch dispatch ──
 #

@@ -474,6 +474,38 @@ def _reject_stdio_sentinel(input_path: str | Path, output: str | Path) -> None:
     _reject_dash("output", output)
 
 
+_AGE_TIMEOUT_S = 60
+
+
+def _age_to(output: str | Path, argv: list[str], *, private: bool) -> None:
+    """Run age into a sibling temp file and replace ``output`` only on success."""
+    dest = Path(output)
+    temporary = dest.with_name(f".{dest.name}.age-tmp")
+    if "--" in argv:
+        cut = argv.index("--")
+        command = [*argv[:cut], "--output", str(temporary), *argv[cut:]]
+    else:
+        command = [*argv, "--output", str(temporary)]
+    try:
+        subprocess.run(
+            command,
+            check=True,
+            capture_output=True,
+            text=True,
+            errors="replace",
+            stdin=subprocess.DEVNULL,
+            timeout=_AGE_TIMEOUT_S,
+        )
+        if private:
+            os.chmod(temporary, 0o600)
+        os.replace(temporary, dest)
+        if private:
+            os.chmod(dest, 0o600)
+    except BaseException:
+        temporary.unlink(missing_ok=True)
+        raise
+
+
 def encrypt_file(input_path: str | Path, *, recipient: str, output: str | Path) -> None:
     """`age --encrypt` `input_path` to `output` for `recipient`.
 
@@ -486,13 +518,10 @@ def encrypt_file(input_path: str | Path, *, recipient: str, output: str | Path) 
     stderr (e.g. an echoed filename) from crashing the error path itself.
     """
     _reject_stdio_sentinel(input_path, output)
-    subprocess.run(
-        ["age", "--encrypt", "--recipient", recipient, "--output", str(output), "--", str(input_path)],
-        check=True,
-        capture_output=True,
-        text=True,
-        errors="replace",
-        stdin=subprocess.DEVNULL,
+    _age_to(
+        output,
+        ["age", "--encrypt", "--recipient", recipient, "--", str(input_path)],
+        private=False,
     )
 
 
@@ -506,13 +535,10 @@ def decrypt_file(input_path: str | Path, *, identity: str | Path, output: str | 
     the lenient capture decode: same rationale as `encrypt_file`.
     """
     _reject_stdio_sentinel(input_path, output)
-    subprocess.run(
-        ["age", "--decrypt", "--identity", str(identity), "--output", str(output), "--", str(input_path)],
-        check=True,
-        capture_output=True,
-        text=True,
-        errors="replace",
-        stdin=subprocess.DEVNULL,
+    _age_to(
+        output,
+        ["age", "--decrypt", "--identity", str(identity), "--", str(input_path)],
+        private=True,
     )
 
 
@@ -583,6 +609,7 @@ _MIN_REDACTED_LINE = 8
 # A resolved value shorter than this is not masked literally: a one-character value would mask
 # every occurrence of that character.
 _MIN_REDACTED_VALUE = 4
+_SCAN_MAX_BYTES = 16 * 1024 * 1024
 
 
 def scan_file_for_secrets(path: str | Path) -> list[PlaintextSecretFinding]:
@@ -600,6 +627,16 @@ def scan_file_for_secrets(path: str | Path) -> list[PlaintextSecretFinding]:
     numbering.
     """
     path = Path(path)
+    size = path.stat().st_size
+    if size > _SCAN_MAX_BYTES:
+        return [
+            PlaintextSecretFinding(
+                path=path,
+                line=0,
+                pattern_name="oversize",
+                message=f"{path} is {size} bytes, over the {_SCAN_MAX_BYTES}-byte scan cap",
+            )
+        ]
     return scan_text_for_secrets(path.read_bytes().decode("utf-8", errors="replace"), path)
 
 
@@ -615,7 +652,7 @@ def scan_text_for_secrets(text: str, label: str | Path) -> list[PlaintextSecretF
     findings: list[PlaintextSecretFinding] = []
     for lineno, line in enumerate(text.split("\n"), start=1):
         for pattern_name, pattern in _SECRET_PATTERNS:
-            if pattern.search(line):
+            for _match in pattern.finditer(line):
                 findings.append(
                     PlaintextSecretFinding(
                         path=path,
@@ -655,6 +692,9 @@ def redact_secret_shapes(text: str, values: tuple[str, ...] = ()) -> str:
     return text
 
 
+_SCAN_PRUNE_DIRS = frozenset({".git", ".pixi", "node_modules"})
+
+
 def scan_directory_for_secrets(directory: str | Path) -> list[PlaintextSecretFinding]:
     """`scan_file_for_secrets` over every regular file under `directory`.
 
@@ -683,7 +723,7 @@ def scan_directory_for_secrets(directory: str | Path) -> list[PlaintextSecretFin
 
     findings: list[PlaintextSecretFinding] = []
     for dirpath, dirnames, filenames in directory.walk(on_error=_propagate, follow_symlinks=False):
-        dirnames.sort()
+        dirnames[:] = sorted(name for name in dirnames if name not in _SCAN_PRUNE_DIRS)
         for name in sorted(filenames):
             path = dirpath / name
             # stat(), not is_file(): is_file() swallows OSError, so a dangling

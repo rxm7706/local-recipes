@@ -14101,6 +14101,19 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   132. **Constraints:** the project-resolution answers the conda-forge-expert test relies on stay; one PR with
   herald's Epic 67. Owner `spec-pyforge-marshal`.
 
+- **2026-11-29 (the deferral burn-down closes what is done and fixes what is small) — Ruled:** the
+  triage of 2026-11-29 (ten read-only agents against main `29ed526669`, recorded in
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/`) found
+  47 marshal rows already fixed, obsolete or duplicate and 118 quick fixes, of 375 open. The 120
+  Story-sized rows and the 90 ruling rows stay out of this run. Operator ruling of 2026-11-29
+  ("closures + all 327"): close every confirmed row and make every quick fix. **For marshal:** this
+  entry binds no new capability — every closure and every quick fix stays under the CAP its row names,
+  realized with no text change — and decomposes as Epic 134. **Constraints:** confirm each closure in
+  the file, line or commit its evidence names before the row moves; a quick fix that grows past about
+  30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
+  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner
+  `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream

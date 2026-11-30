@@ -68,13 +68,8 @@ def validate_backend_shape(backend: DistributableBackend) -> None:
         raise ValueError("backend.verification_hooks must be non-empty")
     if not all(isinstance(h, str) and h.strip() for h in backend.verification_hooks):
         raise ValueError("verification_hooks entries must be non-empty strings")
-    required = set(AIRGAP_CONTRACT)
-    provided = {
-        "mirrored_channel_set",
-        "pixi_bootstrap_path",
-        "verification_hooks",
-    }
-    missing = required - provided
+    provided = {key for key in AIRGAP_CONTRACT if getattr(backend, key, None)}
+    missing = set(AIRGAP_CONTRACT) - provided
     if missing:
         raise ValueError(f"backend missing contract keys: {sorted(missing)}")
 

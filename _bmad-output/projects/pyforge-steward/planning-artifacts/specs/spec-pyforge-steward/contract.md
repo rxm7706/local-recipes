@@ -86,8 +86,8 @@ root. `main()` is the sole owner of the exit code (canopy:AD-8): a duty returns 
 | `steward workspace clean` | `--merged-only`, `--delete`, `--json`, `--format` | `<slug>` | CAP-107, CAP-108, CAP-155, CAP-157, CAP-165 | Removes merged worktrees, archived rather than deleted, only the ones it created; parks unlanded commits as a preserve tag behind `pyforge.steward.workspace_preserve_tag`. |
 | `steward upgrade bmad-core` | `--target`, `--apply`, `--branch`, `--installer`, `--no-shims`, `--json`, `--package-root`, `--installed-package-root`, `--catalog-dir`, `--repo-root`, `--installed-version`, `--format` | — | CAP-9, CAP-10, CAP-11, CAP-14, CAP-15, CAP-16, CAP-17 | The pre-flight diff for a target bmad-method release, or the deliberate `--apply` on a review branch with the custom-surface reconcile. |
 | `steward upgrade pin-fan-out` | `--package`, `--from`, `--to`, `--repo-root`, `--loops-home`, `--json`, `--format` | — | CAP-12 | Report only: every pin site a bmad-loop or bmad-method move touches, moved or not. |
-| `steward upgrade prove-landed` | `--repo-root`, `--loops-home`, `--no-init`, `--json`, `--format` | — | CAP-13 | One verdict after an apply: `bmad-drift-check`'s exit, the CFE meta-tests, each loop home's `bmad-loop init` and `validate`. |
-| `steward upgrade verify` | `--repo-root`, `--loops-home`, `--no-init`, `--json`, `--format` | — | CAP-13 | An alias of `steward upgrade prove-landed`. |
+| `steward upgrade prove-landed` | `--repo-root`, `--loops-home`, `--no-init`, `--skip-native-spot-checks`, `--json`, `--format` | — | CAP-13 | One verdict after an apply: `bmad-drift-check`'s exit, the CFE meta-tests, each loop home's `bmad-loop init` and `validate`. |
+| `steward upgrade verify` | `--repo-root`, `--loops-home`, `--no-init`, `--skip-native-spot-checks`, `--json`, `--format` | — | CAP-13 | An alias of `steward upgrade prove-landed`. |
 | `steward suite pipeline-truth` | `--repo-root`, `--baseline`, `--json`, `--format` | — | CAP-21 | Upstream, recipe, channel, installed and wired state for the 13 bmad-suite packages, drift named per stage. |
 | `steward suite advance` | `--package`, `--repo-root`, `--baseline`, `--dry-run`, `--json`, `--format` | — | CAP-22 | Advances one stale suite package end to end to a reviewable pull request, never auto-merged. |
 | `steward init` | `--json`, `--profile`, `--class`, `--deep`, `--list`, `--repo`, `--format` | — | CAP-48, CAP-183 | Reports whether this machine is ready for a kind of work, one verdict per chosen profile (`desktop`, `container`, `pod`, `ocp`, `nkp`, each with the profiles it requires; `all`; a bare `steward init` is `desktop`). The checks are rows of `docs/governance/machine-readiness.yaml`; each one that is not ok prints `remedy (agent or operator): <command>`. Read-only: an in-environment probe runs `pixi run --as-is`, and a check marked deep (a cluster, one throwaway linux/amd64 container that pulls one small image) runs only with `--deep`. `--class` narrows the run to checks of a class (`software`, `configuration`, `environment`, `usable`) and what they need; `--list` prints the profiles and checks and probes nothing; `--repo` names the checkout to judge. The report goes to stdout whatever the verdict; its `--json` form is under *The `init` report* below. |
@@ -252,6 +252,11 @@ sets nothing itself: it prints `PYFORGE_REPO_ROOT` and `PATH` for the caller's s
 | `LANGFLOW_SUPERUSER_PASSWORD` | `machine.py` (*not derived*: the name is the `var` of an `env-or-file` row of `docs/governance/machine-readiness.yaml`, so a new row adds a name with no code change) | `steward init --profile container`: present in the environment, or a key of `src/platform/compose/.env`. Read by presence; the value is never printed. | CAP-183 |
 | `PYFORGE_FLAGS_PATH` | inherited through `pyforge.core.cutover_root` (*not derived*) | The flag tree every key above is read from. | spec-pyforge-core:CAP-13 |
 | `PYFORGE_ENVIRONMENT` | inherited through `pyforge.core.flags` (*not derived*) | The overlay the tree is read under (`dev` when unset). | spec-feature-flag-governance:CAP-5 |
+
+## Workspace bookkeeping
+
+`steward workspace` records each scratch worktree in `.steward/workspaces.yaml`.
+One row is a `WorkspaceRecord`: `slug`, `path`, `branch`, `source`, `created_at`.
 
 ## Exit codes
 

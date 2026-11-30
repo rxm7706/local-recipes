@@ -364,7 +364,7 @@ wording for this exact scenario).
 
 Story 3.13 (the parallel-fan-out clamp is surfaced, not silent, FR-184)
 adds ``MRS-POLICY-007`` (a composed ``max_parallel`` above 1 -- ``bmad_loop``
-0.9.0's own Phase 5 fan-out scheduler is unbuilt and clamps every run to 1
+through 0.12 still has an unbuilt Phase 5 fan-out scheduler and clamps every run to 1
 regardless of what is requested) at ``Verdict.WARN``, the same tier as
 ``MRS-POLICY-005``: the request is reported, never rejected -- a project
 declaring ``max_parallel > 1`` today is a legitimate, forward-looking
@@ -960,6 +960,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-CHECK-002": Verdict.ERROR,
     "MRS-CHECK-003": Verdict.ERROR,
     "MRS-CHECK-004": Verdict.UNEVALUABLE,
+    "MRS-CHECK-005": Verdict.WARN,
     "MRS-SPIN-013": Verdict.WARN,
     "MRS-SPIN-014": Verdict.UNEVALUABLE,
     "MRS-SPIN-015": Verdict.WARN,
@@ -1047,6 +1048,9 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     "MRS-DEPLOY-026": Verdict.WARN,
     "MRS-DEPLOY-027": Verdict.WARN,
     "MRS-DEPLOY-028": Verdict.WARN,
+    "MRS-DEPLOY-029": Verdict.WARN,
+    "MRS-DEPLOY-030": Verdict.WARN,
+    "MRS-DEPLOY-031": Verdict.WARN,
     "MRS-SPIN-016": Verdict.WARN,
     # Story 15.1 (fleet homes refresh, FR-133..FR-135, AD-21):
     # MRS-REFRESH-001 (enumerate/fetch/repo-root) at ERROR -- the sweep
@@ -1399,6 +1403,7 @@ _CLASSIFY_TABLE: dict[str, Verdict] = {
     # a declared-active layer's kit item or scribe binary no longer
     # resolves, but the session/iteration itself is otherwise unaffected.
     "MRS-CTX-009": Verdict.WARN,
+    "MRS-CTX-010": Verdict.WARN,
     "MRS-PLAN-001": Verdict.WARN,
     # Story 28.7 (index freshness is an advisory finding,
     # SPEC-marshal-token-economy CAP-10): all four staleness codes are

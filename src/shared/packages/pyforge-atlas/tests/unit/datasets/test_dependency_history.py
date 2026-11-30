@@ -122,7 +122,7 @@ def _init_fixture_repo(root: Path) -> Path:
     """Commits: init, add requests, bump requests, remove requests (pyproject), add pixi.toml."""
     repo = root / "fixture-repo"
     repo.mkdir()
-    _git(repo, "init", "-q")
+    _git(repo, "init", "-q", "-b", "master")
     _git(repo, "config", "user.email", "t@example.com")
     _git(repo, "config", "user.name", "t")
     _git(repo, "config", "commit.gpgsign", "false")
@@ -1200,6 +1200,26 @@ def test_a_remote_emptied_after_a_healthy_build_keeps_the_last_good_history(
     assert proc.count("clone") == clones and len(ds.load()) == 4
 
 
+def test_a_remote_emptied_after_a_partial_build_keeps_the_pixi_history(tmp_path: Path, fixture_repo: Path):
+    """DW-atlas-25-1-3: without git-pkgs every build is partial (the partition reflects no head, the state head is
+    not advanced), yet its pixi rows are history an emptied remote must not wipe."""
+    remote = _bare_remote(fixture_repo, tmp_path / "remote.git")
+    proc = _Proc(_fake_version(None))
+    ds = _dataset(tmp_path, proc)
+    request = DependencyHistoryBuildRequest(repos=(RepoSource("org/fixture", clone_url=f"file://{remote}"),))
+    ds.save(request)
+    assert _state(tmp_path)["org/fixture"]["head"] == "", "the build was not partial"
+    built = len(ds.load())
+    assert built > 0
+
+    _git(remote, "update-ref", "-d", f"refs/heads/{_default_branch(fixture_repo)}")  # the remote has no branch now
+    ds.save(request)
+
+    entry = _state(tmp_path)["org/fixture"]
+    assert entry["degradation"] == UNRESOLVED and "no branches" in entry["reason"]
+    assert len(ds.load()) == built, "the partial build's pixi history was wiped"
+
+
 @pytest.mark.parametrize("planted", ["objects", "refs"])
 def test_a_clone_with_a_symlinked_objects_or_refs_dir_is_cloned_afresh(
     tmp_path: Path, fixture_repo: Path, planted: str
@@ -1220,6 +1240,33 @@ def test_a_clone_with_a_symlinked_objects_or_refs_dir_is_cloned_afresh(
     assert proc.count("clone") == clones + 1, f"a clone with a symlinked .git/{planted} was used"
     assert not (clone / ".git" / planted).is_symlink()
     assert _git(victim, "rev-parse", "HEAD").strip() == victim_head
+
+
+@pytest.mark.parametrize("planted", ["logs", "hooks", "info", "logs/HEAD", "logs/refs/heads"])
+def test_a_clone_with_any_symlink_under_its_git_dir_is_cloned_afresh(tmp_path: Path, fixture_repo: Path, planted: str):
+    """DW-atlas-25-1-5: git appends to ``.git/logs`` and runs ``.git/hooks``, so a planted symlink there reaches
+    another repository; a clone holding one is cloned afresh, not used."""
+    victim = _second_repo(fixture_repo, tmp_path / "victim")
+    victim_log = (victim / ".git" / "logs" / "HEAD").read_bytes()
+    proc = _Proc(_fake_version(None))
+    ds = _dataset(tmp_path, proc)
+    request = DependencyHistoryBuildRequest(repos=(RepoSource("org/fixture", local_path=str(fixture_repo)),))
+    ds.save(request)
+    clone = (tmp_path / "cache" / "org@fixture").resolve()
+    target = clone / ".git" / planted
+    victim_target = victim / ".git" / planted
+    if target.is_dir() and not target.is_symlink():
+        shutil.rmtree(target)
+    else:
+        target.unlink()
+    target.symlink_to(victim_target, target_is_directory=victim_target.is_dir())
+    clones = proc.count("clone")
+
+    ds.save(DependencyHistoryBuildRequest(repos=request.repos, force=True))
+
+    assert proc.count("clone") == clones + 1, f"a clone with a symlinked .git/{planted} was used"
+    assert not target.is_symlink()
+    assert (victim / ".git" / "logs" / "HEAD").read_bytes() == victim_log
 
 
 @needs_git_pkgs

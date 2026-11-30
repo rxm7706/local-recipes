@@ -50,6 +50,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 import yaml
+from pyforge.core.errors import PyforgeError
 from pyforge.core.process import PosixProcess, ProcessError, ProcessResult
 
 from .root_layout import STATION_PACKAGES
@@ -83,7 +84,7 @@ class LaneLike(Protocol):
     def environment(self) -> str: ...
 
 
-class _Unevaluable(Exception):
+class _Unevaluable(PyforgeError, Exception):
     """A rule the reader does not recognise; its text is journaled and the lane runs."""
 
 

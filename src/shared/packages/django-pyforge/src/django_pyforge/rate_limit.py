@@ -27,6 +27,12 @@ and is refused with an ``ERROR`` log, while the sentinel means "no bucket yet"
 and is a full bucket. A backend that raises instead lands in the same branch.
 Silently allowing traffic because the cache is down is the one outcome this
 module must never produce.
+
+``consume`` is a read-modify-write on the cache: ``get``, then compute, then
+``set``. Two callers can both read the same bucket and both write, so the
+second write drops the first spend (bounded over-admission, never a second
+bucket). A clock that jumps forward refills by the jump, clamped to the
+burst. True atomicity (a Redis ``INCR`` or a Lua script) is a later story.
 """
 
 from __future__ import annotations

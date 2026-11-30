@@ -14,6 +14,7 @@ from typing import Any
 
 import pytest
 import yaml
+from pyforge.core.process import ProcessError, ProcessResult
 
 from pyforge.steward import cutover_ledger as cl
 from pyforge.steward.cutover_ledger import (
@@ -560,12 +561,14 @@ def test_source_sha_is_the_head_the_specs_were_read_at(tmp_path: Path) -> None:
 
 def test_source_sha_is_empty_off_a_git_checkout(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
     def no_git(*_args: Any, **_kwargs: Any) -> Any:
-        raise OSError("git: not found")
+        raise ProcessError("git: not found")
 
-    monkeypatch.setattr(cl.subprocess, "run", no_git)
+    monkeypatch.setattr(cl.PosixProcess, "run", no_git)
     assert cl._head_sha(tmp_path) == ""
     monkeypatch.setattr(
-        cl.subprocess, "run", lambda *a, **k: subprocess.CompletedProcess(a, 128, stdout="", stderr="not a repo")
+        cl.PosixProcess,
+        "run",
+        lambda *a, **k: ProcessResult(returncode=128, stdout="", stderr="not a repo"),
     )
     _spec(tmp_path, "pyforge-atlas", "pyforge-atlas", ATLAS)
     append(tmp_path, LEDGER, today=TODAY)

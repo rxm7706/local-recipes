@@ -740,6 +740,14 @@ def test_coerce_cadence_default_is_still_daily_for_the_existing_caller():
     assert N._coerce_cadence({}, "x", WEEKLY_SECONDS) == WEEKLY_SECONDS
 
 
+@pytest.mark.parametrize("bad", [0, -1, -86400, "0", "-5"])
+def test_coerce_cadence_zero_or_negative_falls_back_to_the_default(bad):
+    # DW-13-1-6: a `ttls.trending_candidates: 0` typo made every save() treat a refresh as always due
+    assert N._coerce_cadence({"trending_candidates": bad}, "trending_candidates") == DAILY_SECONDS
+    assert N._coerce_cadence({"x": bad}, "x", WEEKLY_SECONDS) == WEEKLY_SECONDS
+    assert N._coerce_cadence({"x": 3600}, "x") == 3600
+
+
 # ---------------------------------------------------------------------------
 # Story 21.5 — Tier 2 catalog sources (spec-21-5-tier-2-sources.md)
 # ---------------------------------------------------------------------------

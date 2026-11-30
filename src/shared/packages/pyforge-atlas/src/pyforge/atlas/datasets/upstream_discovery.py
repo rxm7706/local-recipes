@@ -85,7 +85,9 @@ _SEARCH_API_FALLBACK_PERIOD = "all"
 # only "today" left stars_today permanently None for 2 of the 3 fetched periods (review
 # finding, Story 13.1) — match all three phrasings, not just the daily one.
 _STARS_DELTA_RE = re.compile(r"([\d,]+)\s+stars?\s+(?:today|this\s+week|this\s+month)", re.IGNORECASE)
-_DIGITS_RE = re.compile(r"[\d,]+")
+# The whole number token (comma-grouped digits, an optional fraction), then an abbreviation suffix when
+# GitHub renders one ("1.2k"): the suffix makes the count unparseable here, never a truncated "1".
+_DIGITS_RE = re.compile(r"([\d,]+)(?:\.\d+)?([kmb])?", re.IGNORECASE)
 
 # The title link's href is expected to be the site-relative `owner/repo` form (after
 # stripping slashes). An absolute URL or a multi-segment path doesn't get cleaned up by
@@ -100,10 +102,10 @@ def _parse_count(text: str | None) -> int | None:
     if not text:
         return None
     m = _DIGITS_RE.search(text)
-    if not m:
+    if not m or m.group(2):
         return None
     try:
-        return int(m.group(0).replace(",", ""))
+        return int(m.group(1).replace(",", ""))
     except ValueError:  # pragma: no cover - _DIGITS_RE only matches digit/comma runs
         return None
 
@@ -139,8 +141,7 @@ def parse_trending_html(html: str, *, period: str) -> list[dict]:
     fetched_at = int(time.time())
     rows: list[dict[str, Any]] = []
     for article in articles:
-        h2 = article.find("h2")
-        link = h2.find("a", href=True) if h2 is not None else None
+        link = article.select_one("h2 a[href]")
         if link is None:
             continue
         href = link.get("href")
@@ -150,7 +151,9 @@ def parse_trending_html(html: str, *, period: str) -> list[dict]:
         if not repo_full_name or not _REPO_FULL_NAME_RE.fullmatch(repo_full_name):
             continue
 
-        desc_tag = article.find("p")
+        desc_tag = article.select_one("p.col-9")
+        if desc_tag is None:
+            desc_tag = article.find("p", recursive=False)
         description = desc_tag.get_text(strip=True) if desc_tag is not None else None
 
         lang_tag = article.find(None, {"itemprop": "programmingLanguage"})
@@ -158,8 +161,12 @@ def parse_trending_html(html: str, *, period: str) -> list[dict]:
 
         stars_tag = article.select_one('a[href$="/stargazers"]')
         forks_tag = article.select_one('a[href$="/forks"]')
-        article_text = article.get_text(" ", strip=True)
-        today_match = _STARS_DELTA_RE.search(article_text)
+        delta_scope = " ".join(
+            span.get_text(" ", strip=True)
+            for span in article.select("span")
+            if _STARS_DELTA_RE.search(span.get_text(" ", strip=True))
+        )
+        today_match = _STARS_DELTA_RE.search(delta_scope)
 
         rows.append(
             {
@@ -366,9 +373,24 @@ class TrendingSnapshotDataset(ExternalRefreshDataset):
         frame = fetched if isinstance(fetched, pd.DataFrame) else pd.DataFrame(fetched)
         missing = [c for c in self._REQUIRED_COLUMNS if c not in frame.columns]
         if missing:
-            # A malformed refresh must not silently persist a store that reads as "no
-            # candidates" downstream — reject it so save() keeps last-good + marks stale.
             raise ValueError(f"trending refresh frame missing required columns: {missing}")
+        if "repo_full_name" in frame.columns:
+            names = frame["repo_full_name"].astype("string")
+            blank = names.isna() | names.str.strip().eq("")
+            if bool(blank.any()):
+                raise ValueError("trending refresh frame has a blank repo_full_name")
+        frame = frame.copy()  # the Int64 coercion below must not retype the caller's frame
+        for column in ("stars_total", "stars_today", "forks_total"):
+            if column in frame.columns:
+                numeric = pd.to_numeric(frame[column], errors="coerce")
+                text = frame[column].astype("string").str.strip()
+                present = frame[column].notna() & text.ne("") & text.ne("<NA>")
+                if bool((numeric.isna() & present).any()):
+                    raise ValueError(f"trending refresh frame has an unparseable {column}")
+                try:
+                    frame[column] = numeric.astype("Int64")
+                except TypeError as exc:  # a fractional count (1.5): no integer to store
+                    raise ValueError(f"trending refresh frame has a non-integer {column}") from exc
         self._atomic_write(self._store_path, lambda p: frame.to_parquet(p, index=False))
 
     def load(self) -> pd.DataFrame:

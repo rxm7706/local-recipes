@@ -65,6 +65,29 @@ class TestClassifyRetirement:
         assert isinstance(outcome, core_retire.RetirementProposal)
         assert outcome.candidate == candidate
         assert outcome.recorded_merge_sha == "abc123"
+        assert outcome.merged_by_patch_id is True
+        assert outcome.worktree_path is None
+
+    def test_a_proposal_carries_the_worktree_it_was_classified_with(self):
+        outcome = core_retire.classify_retirement(
+            _candidate(),
+            merged_by_patch_id=True,
+            run_concluded=False,
+            recorded_merge_sha="abc123",
+            worktree_path="/tmp/wt",
+        )
+        assert isinstance(outcome, core_retire.InsufficientEvidence)
+
+        proposed = core_retire.classify_retirement(
+            _candidate(),
+            merged_by_patch_id=True,
+            run_concluded=True,
+            recorded_merge_sha="abc123",
+            worktree_path="/tmp/wt",
+        )
+        assert isinstance(proposed, core_retire.RetirementProposal)
+        assert proposed.worktree_path == "/tmp/wt"
+        assert proposed.merged_by_patch_id is True
 
     def test_not_merged_refuses_naming_the_fact(self):
         outcome = core_retire.classify_retirement(

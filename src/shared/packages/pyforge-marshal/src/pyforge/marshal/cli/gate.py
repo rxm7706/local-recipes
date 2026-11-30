@@ -98,12 +98,9 @@ omitted entirely (``MRS-GATE-005`` already reports the underlying cause in
 the SAME envelope; a second finding here would be a redundant symptom of
 the one root cause).
 
-Redaction through AD-34's planned ``core/egress.py`` redaction (a module
-the architecture describes but which does not exist in the tree yet) does
-not apply here either -- ``ports/process.py`` is explicitly carved out of
-AD-34's egress-port set (argv/environment to a child process, and this
-CLI's own stdout, are inside Marshal's trust boundary, not a
-durable/third-party sink).
+Redaction is ``core.egress``. ``ports/process.py`` left this package for
+``pyforge.core.process``. This CLI's own stdout stays inside Marshal's
+trust boundary.
 
 **Scope-violation enforcement mode (Story 28.15, CAP-17).** ``core.gate.
 check_scope``'s raw ``MRS-GATE-007``/``008`` findings pass through ``core.
@@ -216,6 +213,7 @@ from .config import (
     _read_project_policy,
     _suppress_downstream_pipe_close,
     conventional_project_policy_path,
+    read_repo_policy_defaults,
     repo_root,
 )
 from .init import _home_path
@@ -229,11 +227,6 @@ from .spin import _format_utc_compact, _random_token, _run_dir, _tier3_path
 # CAP-4: loop-home FILE read -- marshal's own file: the journal marshal writes in its own run dir, not bmad-loop run state
 _JOURNAL_FILENAME = "journal.jsonl"
 
-# The base branch a scope check's `VcsPort.changed_files` diffs against --
-# this repo's own landing convention (every story branch merges to `main`,
-# the same `into="main"` this package's own `is_branch_merged`/teardown
-# callers already hardcode).
-_SCOPE_CHECK_BASE_BRANCH = "main"
 
 # The gate record's own timestamp spelling (Story 82.9): `schemas/gate-record.json`'s
 # canonical UTC form, seconds precision, a `Z` offset.
@@ -601,7 +594,7 @@ def _run_scope_check(
     if run_requested and fold_result is None:
         return None, ()
 
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return (
             {"checked": False, "reason": "no resolvable active project"},
             (
@@ -632,7 +625,11 @@ def _run_scope_check(
     home = _home_path(project_slug)
     try:
         git_repo_root = vcs.repo_common_root(home)
-        changed = vcs.changed_files(git_repo_root, home, base=local_branch_ref(_SCOPE_CHECK_BASE_BRANCH))
+        changed = vcs.changed_files(
+            git_repo_root,
+            home,
+            base=local_branch_ref(str(effective.landing_base_branch.value)),
+        )
     except VcsCommandError as exc:
         return (
             {"checked": False, "reason": f"cannot resolve changed files: {exc}"},
@@ -709,7 +706,7 @@ def _gather_review_depth(
     own ``declared_low_risk`` declaration from its tracked spec, gathers
     ``changed_files`` via ``VcsPort``, and delegates tier/cycle resolution to
     ``core.gate`` (pure). Returns a ``review_depth`` payload for the envelope."""
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return {"checked": False, "reason": "no resolvable active project"}
 
     try:
@@ -724,7 +721,11 @@ def _gather_review_depth(
     home = _home_path(project_slug)
     try:
         git_repo_root = vcs.repo_common_root(home)
-        changed = vcs.changed_files(git_repo_root, home, base=local_branch_ref(_SCOPE_CHECK_BASE_BRANCH))
+        changed = vcs.changed_files(
+            git_repo_root,
+            home,
+            base=local_branch_ref(str(effective.landing_base_branch.value)),
+        )
     except VcsCommandError as exc:
         return {
             "checked": False,
@@ -828,10 +829,11 @@ def evaluate_gate(
     # lookup entirely and falls through to `policy.compose()`, which
     # reports the malformed slug itself via the existing MRS-POLICY-006
     # (no new finding code needed).
+    slug_is_valid = bool(project_slug) and policy.is_valid_project_slug(project_slug)
     project_data: Mapping[str, object] = {}
     io_findings: list[Finding] = []
     policy_source: Path | None = None
-    if project_slug and policy._is_valid_project_slug(project_slug):
+    if slug_is_valid:
         candidate = conventional_project_policy_path(project_slug)
         try:
             # `is_file()` alone is not enough, twice over (review findings,
@@ -881,7 +883,15 @@ def evaluate_gate(
         except PolicyIOError as exc:
             io_findings.append(exc.finding)
 
-    effective, policy_findings = policy.compose(project_slug=project_slug, project=project_data, flags={})
+    repo_defaults, repo_defaults_finding = read_repo_policy_defaults()
+    if repo_defaults_finding is not None:
+        io_findings.append(repo_defaults_finding)
+    effective, policy_findings = policy.compose(
+        project_slug=project_slug,
+        repo_defaults=repo_defaults,
+        project=project_data,
+        flags={},
+    )
     # io_findings FIRST: mirrors cli/config.py::run_config's own ordering --
     # an unreadable conventional policy file is the root CAUSE of every
     # "layer=default" symptom compose() then reports, so the operator
@@ -913,7 +923,7 @@ def evaluate_gate(
         # produce a run-scoped answer, so MRS-GATE-005 covers all of those
         # the same way the old stub covered "no fold exists yet" -- see the
         # module docstring for the broadened meaning.
-        if project_slug and policy._is_valid_project_slug(project_slug):
+        if slug_is_valid:
             run_dir = _run_dir(_home_path(project_slug), project_slug, args.run_id)
             fold_result = _load_run_fold(fs, run_dir)
         if fold_result is None:
@@ -1052,7 +1062,7 @@ def evaluate_gate(
             command_findings.extend(resolution.findings)
         else:
             story_key = resolution.resolved[0]
-            if project_slug and policy._is_valid_project_slug(project_slug):
+            if slug_is_valid:
                 spec_text = _find_spec_text(root, project_slug, story_key)
 
     scope_check_verdict: str | None = None
@@ -1092,7 +1102,7 @@ def evaluate_gate(
     # regardless of whether --scope-check was also requested (this check is
     # independent of that flag).
     if story_key is not None and not (args.run_id is not None and fold_result is None):
-        if not project_slug or not policy._is_valid_project_slug(project_slug):
+        if not slug_is_valid:
             command_findings.append(
                 Finding(
                     code="MRS-GATE-009",
@@ -1209,7 +1219,7 @@ def _write_gate_record(
         namespace = "run"
         directory = run_dir / "gate-records" / story_slug
     else:
-        if not project_slug or not policy._is_valid_project_slug(project_slug):
+        if not project_slug or not policy.is_valid_project_slug(project_slug):
             return not_written("there is no resolvable --project/active project, so no loop home to write into")
         tier3 = _tier3_path(_home_path(project_slug), project_slug)
         try:
@@ -1394,6 +1404,9 @@ def _render_text(data: Mapping[str, object], findings: tuple[Finding, ...]) -> s
         # --format json).
         spec_binding_data = data["spec_binding"]
         lines.append(f"spec binding: {spec_binding_data['story']} -- {spec_binding_data['violations']} violation(s)")
+        lines.append(f"  has_binding: {spec_binding_data.get('has_binding')}")
+        for command in spec_binding_data.get("declared_commands") or ():
+            lines.append(f"  {command}")
     if "gate_record" in data:
         # Story 82.9 (AD-14: this text projection carries the same data as --format json).
         lines.append(describe_gate_record(data["gate_record"]))

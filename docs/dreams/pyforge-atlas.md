@@ -929,6 +929,18 @@ Upstream-discovery, the third initiative below, remains genuinely untouched.
   atlas:** this entry decomposes as Epic 55, one chore story (55.1); no capability text moves. **Constraints:** no
   flag (fixes and chores). Owner `spec-pyforge-atlas`.
 
+- **2026-11-29 (the deferral burn-down closes what is done and fixes what is small) — Ruled:** the
+  triage of 2026-11-29 (ten read-only agents against main `29ed526669`, recorded in
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/`) found
+  31 atlas rows already fixed, obsolete or duplicate and 25 quick fixes, of 96 open. The 30
+  Story-sized rows and the 10 ruling rows stay out of this run. Operator ruling of 2026-11-29
+  ("closures + all 327"): close every confirmed row and make every quick fix. **For atlas:** this
+  entry binds no new capability — every closure and every quick fix stays under the CAP its row names,
+  realized with no text change — and decomposes as Epic 56. **Constraints:** confirm each closure in
+  the file, line or commit its evidence names before the row moves; a quick fix that grows past about
+  30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
+  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-atlas`.
+
 ## 2026-09-17 — One-chain fold (atlas, CAP-3)
 
 Atlas rebases to one Dream, one Spec, one PRD, one spine, one epic chain.

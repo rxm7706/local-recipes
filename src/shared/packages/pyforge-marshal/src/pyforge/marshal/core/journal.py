@@ -113,7 +113,7 @@ class Phase(StrEnum):
 
 # `writer_id` becomes part of a sidecar blob filename (`prepare_for_write`),
 # so its charset is filesystem-safe by construction, not merely "any str".
-_WRITER_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
+_WRITER_ID_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]{0,63}$")
 
 # AD-25's compact millisecond-UTC form: YYYYMMDDTHHMMSSmmmZ, e.g.
 # "20260803T054512123Z". Fixed-width only -- mint_run_id treats this as an
@@ -192,7 +192,7 @@ def mint_run_id(slug: str, utc_compact: str, random_token: str) -> str:
     slug (never across the fleet -- fleet-wide chronology sorts on a
     record's ``ts``, never on the id).
 
-    ``slug`` is validated via ``core.policy._is_valid_project_slug`` -- the
+    ``slug`` is validated via ``core.policy.is_valid_project_slug`` -- the
     SAME check ``cli/init.py`` already reuses three times, so no second slug
     regex exists in this package. ``utc_compact`` must match the fixed-width
     compact millisecond-UTC pattern ``YYYYMMDDTHHMMSSmmmZ`` (e.g.
@@ -201,7 +201,7 @@ def mint_run_id(slug: str, utc_compact: str, random_token: str) -> str:
     already gathered (AD-4) -- this function reads no clock and generates no
     randomness. Raises ``ValueError`` naming the malformed component for any
     of the three."""
-    if not isinstance(slug, str) or not policy._is_valid_project_slug(slug):
+    if not isinstance(slug, str) or not policy.is_valid_project_slug(slug):
         raise ValueError(f"slug must be a valid project slug, got {slug!r}")
     if not isinstance(utc_compact, str) or not _UTC_COMPACT_PATTERN.match(utc_compact):
         raise ValueError(
@@ -332,7 +332,7 @@ class JournalEntry:
         # verified live): a bare json.dumps() silently coerces a non-str key
         # (e.g. the int 1) to its string form on output without raising, so
         # a mixed-type-key payload passed construction cleanly -- then later
-        # crashed prepare_for_write's own json.dumps(..., sort_keys=True)
+        # crashed prepare_for_write's own json.dumps(..., sort_keys=True, allow_nan=False)
         # with an unhandled TypeError, since sort_keys sorts the ORIGINAL
         # (key, value) tuples before stringifying, and int/str keys are not
         # orderable against each other. Rejecting non-str keys here instead
@@ -342,7 +342,7 @@ class JournalEntry:
         if not all(isinstance(key, str) for key in copied_payload):
             raise ValueError(f"payload keys must all be str, got {copied_payload!r}")
         try:
-            json.dumps(copied_payload)
+            json.dumps(copied_payload, allow_nan=False)
         except (TypeError, ValueError) as exc:
             raise ValueError(f"payload is not JSON-serializable: {exc}") from exc
         object.__setattr__(self, "payload", copied_payload)
@@ -450,6 +450,25 @@ def _valid_sidecar_ref(ref: object) -> str | None:
     return ref
 
 
+def _reject_constant(constant: str) -> object:
+    raise ValueError(f"JSON constant {constant} is not allowed")
+
+
+def _loads(text: str) -> object:
+    """``json.loads`` that rejects a repeated key. A forged second ``run_id``
+    must quarantine, not win."""
+
+    def _pairs(pairs: list[tuple[str, object]]) -> dict[str, object]:
+        seen: set[str] = set()
+        for key, value in pairs:
+            if key in seen:
+                raise ValueError(f"duplicate key {key!r}")
+            seen.add(key)
+        return dict(pairs)
+
+    return json.loads(text, object_pairs_hook=_pairs, parse_constant=_reject_constant)
+
+
 def sidecar_refs_from_lines(lines: Sequence[str]) -> tuple[str, ...]:
     """Sidecar blob paths referenced by journal ``lines`` -- whole-payload
     ``{"sidecar_ref": ...}`` placeholders AND field-offload refs such as
@@ -463,7 +482,7 @@ def sidecar_refs_from_lines(lines: Sequence[str]) -> tuple[str, ...]:
         if '"sidecar_ref"' not in line and SCOPE_VIOLATION_ADVISORIES_SIDECAR_REF not in line:
             continue
         try:
-            document = json.loads(line)
+            document = _loads(line)
         except ValueError, TypeError, RecursionError:
             continue
         if not isinstance(document, Mapping):
@@ -536,7 +555,7 @@ def _offloaded_payload_field(
     if not isinstance(blob, str):
         return None
     try:
-        parsed = json.loads(blob)
+        parsed = _loads(blob)
     except ValueError, TypeError, RecursionError:
         return None
     if not isinstance(parsed, Mapping):
@@ -588,7 +607,7 @@ def prepare_for_write_offloading_fields(
     if not isinstance(entry, JournalEntry):
         raise TypeError(f"entry must be a JournalEntry, got {entry!r}")
 
-    payload_text = json.dumps(entry.payload, sort_keys=True)
+    payload_text = json.dumps(entry.payload, sort_keys=True, allow_nan=False)
     if len(payload_text.encode("utf-8")) <= SIDECAR_THRESHOLD_BYTES:
         return prepare_for_write(entry)
 
@@ -617,7 +636,7 @@ def prepare_for_write_offloading_fields(
     if inline_prepared.sidecar_relative_path is not None:
         return prepare_for_write(entry)
 
-    sidecar_content = json.dumps(offloaded, sort_keys=True)
+    sidecar_content = json.dumps(offloaded, sort_keys=True, allow_nan=False)
     return PreparedWrite(
         line=inline_prepared.line,
         sidecar_relative_path=sidecar_relative_path,
@@ -651,13 +670,13 @@ def prepare_for_write(entry: JournalEntry) -> PreparedWrite:
     if not isinstance(entry, JournalEntry):
         raise TypeError(f"entry must be a JournalEntry, got {entry!r}")
 
-    payload_text = json.dumps(entry.payload, sort_keys=True)
+    payload_text = json.dumps(entry.payload, sort_keys=True, allow_nan=False)
     document = entry.to_json_dict()
 
     fits_inline = len(payload_text.encode("utf-8")) <= SIDECAR_THRESHOLD_BYTES
     if fits_inline and _sidecar_ref(entry.payload) is None:
         return PreparedWrite(
-            line=json.dumps(document, sort_keys=True),
+            line=json.dumps(document, sort_keys=True, allow_nan=False),
             sidecar_relative_path=None,
             sidecar_content=None,
         )
@@ -665,7 +684,7 @@ def prepare_for_write(entry: JournalEntry) -> PreparedWrite:
     sidecar_relative_path = _sidecar_path_for(entry.id)
     document["payload"] = {"sidecar_ref": sidecar_relative_path}
     return PreparedWrite(
-        line=json.dumps(document, sort_keys=True),
+        line=json.dumps(document, sort_keys=True, allow_nan=False),
         sidecar_relative_path=sidecar_relative_path,
         sidecar_content=payload_text,
     )
@@ -826,6 +845,11 @@ class FoldResult:
             raise ValueError("open_intents must contain only Phase.INTENT entries")
         if not all(entry.phase is Phase.OUTCOME for entry in self.orphaned_outcomes):
             raise ValueError("orphaned_outcomes must contain only Phase.OUTCOME entries")
+        entry_ids = {id(entry) for entry in self.entries}
+        if any(id(entry) not in entry_ids for entry in self.open_intents):
+            raise ValueError("open_intents must be the same objects as entries")
+        if any(id(entry) not in entry_ids for entry in self.orphaned_outcomes):
+            raise ValueError("orphaned_outcomes must be the same objects as entries")
 
     def by_kind(self, kind: str) -> tuple[JournalEntry, ...]:
         """Every evaluable entry whose ``kind`` equals ``kind``, in
@@ -1125,11 +1149,16 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
     every OTHER invariant (``ts``/``run_id``/``kind``/``phase``/
     ``intent_id``/``story``) is validated once, uniformly, before this
     function ever looks at whether a sidecar needs resolving."""
-    document = json.loads(raw_line)
+    document = _loads(raw_line)
     if not isinstance(document, Mapping):
         raise ValueError(f"journal line must decode to a JSON object, got {document!r}")
 
+    parsed_story = None
     story_raw = document.get("story")
+    if story_raw is not None:
+        parsed_story = normalize(story_raw)
+        if not isinstance(story_raw, str) or story_raw.strip() != str(parsed_story):
+            raise ValueError(f"journal story must be canonical {parsed_story}, got {story_raw!r}")
     intent_id_raw = document.get("intent_id")
     entry = build_entry(
         id=_parse_entry_id(document.get("id")),
@@ -1138,7 +1167,7 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
         kind=document.get("kind"),
         phase=document.get("phase"),
         payload=document.get("payload"),
-        story=normalize(story_raw) if story_raw is not None else None,
+        story=parsed_story,
         intent_id=_parse_entry_id(intent_id_raw) if intent_id_raw is not None else None,
     )
 
@@ -1168,7 +1197,7 @@ def _parse_entry(raw_line: str, sidecars: Mapping[str, str | None]) -> JournalEn
     if blob is None:
         raise _SidecarUnresolved(f"missing sidecar blob for {ref!r}")
     try:
-        resolved_payload = json.loads(blob)
+        resolved_payload = _loads(blob)
     except (ValueError, TypeError, RecursionError) as exc:
         # The full ValueError, not just JSONDecodeError (review finding,
         # verified live): a blob supplied as `bytes` carrying invalid UTF-8
@@ -1232,7 +1261,7 @@ def _best_effort_recover(raw_line: object) -> tuple[StoryKey | None, str | None]
     ``int()`` rejects with a PLAIN ``ValueError`` on CPython >= 3.11
     ("Exceeds the limit (4300 digits) for integer string conversion")."""
     try:
-        document = json.loads(raw_line)
+        document = _loads(raw_line)
     except ValueError, TypeError, RecursionError:
         return None, None
     if not isinstance(document, Mapping):
@@ -1293,8 +1322,24 @@ def _quarantine(
         raw=raw_line,
         story=story,
         kind=kind,
-        finding=Finding(code=code, severity=Severity.ERROR, message=message, path=redact_raw_text(raw_line)),
+        finding=Finding(
+            code=code,
+            severity=Severity.ERROR,
+            message=_cap_finding_text(message),
+            path=_cap_finding_text(redact_raw_text(raw_line)),
+        ),
     )
+
+
+_FINDING_TEXT_CAP = 512
+
+
+def _cap_finding_text(text: str | None) -> str:
+    if not text:
+        return ""
+    if len(text) <= _FINDING_TEXT_CAP:
+        return text
+    return text[:_FINDING_TEXT_CAP] + "..."
 
 
 def intent_reconciles(intent_payload: Mapping[str, object], evidence: Mapping[str, object]) -> bool:

@@ -174,6 +174,7 @@ from ..dispatch_verify import (
     run_dispatch_ruff_format_before_verify,
     run_dispatch_spec_frontmatter_before_verify,
     verification_head_sha,
+    verification_head_unchanged,
     verify_gate_set,
 )
 from ..ports.build_harness import BuildHarnessPort
@@ -1296,6 +1297,7 @@ def _verification_verdict_for_cap4(
             head_sha=reuse.current_head,
             reuse=reuse,
         )
+    head_before = verification_head_sha(vcs, worktree)
     try:
         envelope = evaluate_dispatch_verification(
             project_slug=slug,
@@ -1327,7 +1329,7 @@ def _verification_verdict_for_cap4(
         findings=tuple(envelope.findings),
         gate_envelope_verdict=envelope.verdict.value,
         verify_data=dict(envelope.data),
-        head_sha=verification_head_sha(vcs, worktree),
+        head_sha=verification_head_unchanged(vcs, worktree, head_before),
         reuse=reuse,
     )
 
@@ -3152,7 +3154,7 @@ def dispatch_once(
     def _done() -> DispatchAttempt:
         return DispatchAttempt(data=data, findings=tuple(findings))
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-DISP-001",
@@ -4318,7 +4320,7 @@ def run_dispatch_attach(
     vcs = vcs if vcs is not None else GitVcs()
     process = process if process is not None else PosixProcess()
     slug = args.slug
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         finding = Finding(
             code="MRS-DISP-001",
             severity=Severity.ERROR,
@@ -4417,7 +4419,7 @@ def run_dispatch_resume(
     slug = args.slug
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-DISP-001",
@@ -6169,6 +6171,12 @@ def execute_fleet_cycle(
     return FleetCycleReport(results=tuple(results), findings=tuple(findings), data=data)
 
 
+#: The cycle statuses that are a real attempt at a story, so a later one clears that story's campaign block.
+_BLOCK_CLEARING_STATUSES = frozenset(
+    {dispatch_fleet.StationCycleStatus.DISPATCHED.value, dispatch_fleet.StationCycleStatus.DRAINED.value}
+)
+
+
 def _campaign_blocked_from_journal(
     fs: FsPort, run_dir: Path, run_id: str
 ) -> tuple[dict[str, dict[str, str]], dict[str, dict[str, dispatch_re_preflight.RefusePredicate]]]:
@@ -6208,10 +6216,17 @@ def _campaign_blocked_from_journal(
             raw_members = row.get(dispatch_fleet.MEMBERS_PAYLOAD_KEY)
             members = [m for m in raw_members if isinstance(m, dict)] if isinstance(raw_members, list) else []
             for outcome in members or [row]:
-                if outcome.get("status") != dispatch_fleet.StationCycleStatus.REFUSED.value:
-                    continue
                 story = outcome.get("story")
                 if not isinstance(story, str):
+                    continue
+                status = outcome.get("status")
+                if status != dispatch_fleet.StationCycleStatus.REFUSED.value:
+                    # A block clears only on a real later attempt at the story. A BLOCKED, HELD, IN_FLIGHT,
+                    # ALL_SKIPPED or LEFT_REMAINING row names the story but never tried it; popping on those would
+                    # make the refused story retry on every other tick, the loop this fold exists to stop.
+                    if status in _BLOCK_CLEARING_STATUSES:
+                        blocked.get(slug, {}).pop(story, None)
+                        predicates.get(slug, {}).pop(story, None)
                     continue
                 detail = outcome.get("detail")
                 blocked.setdefault(slug, {})[story] = (
@@ -6323,6 +6338,7 @@ def _journal_fleet_cycle(
             "ok": True,
             "complete": report.complete,
             "stations": [result.to_payload() for result in report.results],
+            "findings": [{"code": finding.code, "message": finding.message} for finding in report.findings],
         },
     )
     try:

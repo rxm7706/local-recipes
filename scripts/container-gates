@@ -77,6 +77,7 @@ Usage:
 """
 
 import argparse
+import os
 import re
 import shlex
 import subprocess
@@ -144,18 +145,12 @@ _MARKER_FILENAME = ".container-gates-roundtrip-marker"
 _MOUNT_PATH_RE = re.compile(r"^/[^:\x00]*$")
 
 
-def _scan_target(target: Path) -> bool:
+def _scan_target(target: Path) -> int:
     """Delegate one scan to `steward keys audit --secrets <target>`.
 
     stdout/stderr are inherited (not captured), so the caller sees the
-    real `steward` output directly -- a "clean:" line on success or the
-    finding message(s) on failure. Returns True iff `steward` exited 0.
-
-    `steward` missing from PATH or hanging past `_SCAN_TIMEOUT_SECONDS` are
-    both reported as a clean, attributable gate failure here rather than an
-    unhandled traceback -- the failure mode a build-time gate must never
-    have (an opaque crash is a worse outcome than "the gate failed" for
-    whoever is reading the build log).
+    real `steward` output directly. Returns `steward`'s exit code.
+    A missing binary is 127 and a timeout is 124.
     """
     try:
         result = subprocess.run(
@@ -164,18 +159,29 @@ def _scan_target(target: Path) -> bool:
         )
     except FileNotFoundError:
         print("container-gates: secrets-scan: `steward` not found on PATH", file=sys.stderr)
-        return False
+        return 127
     except subprocess.TimeoutExpired:
         print(
             f"container-gates: secrets-scan: steward timed out scanning {target} "
             f"(> {_SCAN_TIMEOUT_SECONDS}s)",
             file=sys.stderr,
         )
-        return False
-    return result.returncode == 0
+        return 124
+    return result.returncode
 
 
-def _scan_root(root_str: str) -> bool:
+def _worse(current: int, code: int) -> int:
+    """A crash outranks a finding, and a finding outranks a clean scan."""
+    if code == 0:
+        return current
+    if current in (0, 1):
+        return code
+    if code not in (0, 1):
+        return code
+    return current
+
+
+def _scan_root(root_str: str) -> int:
     """Scan one root per the story spec's I/O & Edge-Case Matrix.
 
     A missing root is a failure reported here (never silently treated as
@@ -187,34 +193,35 @@ def _scan_root(root_str: str) -> bool:
     root = Path(root_str)
     if not root.exists():
         print(f"container-gates: secrets-scan: root does not exist: {root}", file=sys.stderr)
-        return False
+        return 2
     if not root.is_dir():
         return _scan_target(root)
-    ok = True
+    worst = 0
     try:
         children = sorted(root.iterdir())
     except OSError as exc:
         print(f"container-gates: secrets-scan: cannot list {root}: {exc}", file=sys.stderr)
-        return False
+        return 2
     for child in children:
         if child.name == _PIXI_DIRNAME:
             continue
-        if not _scan_target(child):
-            ok = False
-    return ok
+        worst = _worse(worst, _scan_target(child))
+    return worst
 
 
 def cmd_secrets_scan(roots: list[str]) -> int:
     """Scan every root; never short-circuit; fail if any root was dirty."""
-    ok = True
+    worst = 0
     for root in roots:
-        if not _scan_root(root):
-            ok = False
-    if ok:
+        worst = _worse(worst, _scan_root(root))
+    if worst == 0:
         print(f"container-gates: secrets-scan: clean ({len(roots)} root(s))")
+        return 0
+    if worst == 1:
+        print("container-gates: secrets-scan: findings", file=sys.stderr)
     else:
-        print("container-gates: secrets-scan: FAILED -- see findings above", file=sys.stderr)
-    return 0 if ok else 1
+        print(f"container-gates: secrets-scan: steward crashed (exit {worst})", file=sys.stderr)
+    return 1
 
 
 def _validate_mount(mount: str) -> str | None:
@@ -222,8 +229,8 @@ def _validate_mount(mount: str) -> str | None:
     -v SRC:DST` and an in-container `sh -c` string, else `None`. Checked
     upfront so a malformed `--mount` value is a clean, attributed CLI error
     rather than a corrupted `-v` flag or unintended shell execution."""
-    if not _MOUNT_PATH_RE.match(mount):
-        return f"invalid --mount value {mount!r}: must be an absolute path containing no ':'"
+    if not _MOUNT_PATH_RE.match(mount) or mount == "/" or ".." in mount.split("/"):
+        return f"invalid --mount value {mount!r}: must be an absolute path containing no ':' or '..'"
     return None
 
 
@@ -323,7 +330,7 @@ def _roundtrip_mount(image: str, mount: str) -> bool:
     if error:
         print(f"container-gates: volumes-roundtrip: {error}", file=sys.stderr)
         return False
-    volume = f"container-gates-roundtrip-{uuid.uuid4().hex}"
+    volume = f"{os.environ.get('PYFORGE_ROUNDTRIP_VOLUME_PREFIX', 'container-gates-roundtrip-')}{uuid.uuid4().hex}"
     token = uuid.uuid4().hex
     marker = shlex.quote(f"{mount}/{_MARKER_FILENAME}")
     write_name = f"{volume}-write"

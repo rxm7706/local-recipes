@@ -86,7 +86,10 @@ def eq(*args, out=None):
     cmd = ["pixi", "run", "-e", "local-recipes", "eval-quality", *args]
     if out is not None:
         cmd += ["--out", str(out)]
-    r = run(cmd, cwd=REPO_ROOT)
+    try:
+        r = run(cmd, cwd=REPO_ROOT, timeout=300)
+    except subprocess.TimeoutExpired as exc:
+        return 124, exc.stdout or "", exc.stderr or "eval-quality timed out after 300s"
     return r.returncode, r.stdout, r.stderr
 
 
@@ -162,6 +165,13 @@ def invoke_review(diff_path, model, budget_usd):
         f"spec this change was built from):\n\n{claims_text}"
     )
     schema = (HERE / "findings-schema.json").read_text()
+    help_run = subprocess.run(["claude", "--help"], capture_output=True, text=True, check=False)
+    help_text = help_run.stdout + help_run.stderr
+    if help_run.returncode != 0:
+        raise SystemExit(f"claude --help failed ({help_run.returncode}); this driver cannot check its flags")
+    for flag in ("--json-schema", "--max-budget-usd", "--no-session-persistence"):
+        if flag not in help_text:
+            raise SystemExit(f"claude --help does not list {flag}; refusing to run a command this claude cannot accept")
     cmd = ["claude", "-p", prompt, "--system-prompt", system_prompt,
            "--output-format", "json", "--json-schema", schema,
            "--max-budget-usd", str(budget_usd), "--no-session-persistence", "--model", model,
@@ -333,9 +343,17 @@ def prepare_shared(out_dir, model, budget):
         verdict_path = out_dir / f"{arm}-preflight-verdict.json"
         code, _, err = eq("preflight", "--contract", str(eval_contract), "--probes", str(probes_path),
                            "--observations", str(obs_path), "--run-id", f"{arm}-1", out=verdict_path)
-        if code != 0:
-            print(f"driver: preflight for {arm} arm exited {code} (informational; not fatal): {err.strip()}",
-                  file=sys.stderr)
+        if code not in (0, 3) or not verdict_path.is_file():
+            print(
+                f"driver: preflight for {arm} arm exited {code} and left no usable verdict",
+                file=sys.stderr,
+            )
+            raise SystemExit(code or 1)
+        if code == 3:
+            print(
+                f"driver: preflight for {arm} arm exited 3 (informational; not fatal): {err.strip()}",
+                file=sys.stderr,
+            )
         preflight_paths[arm] = (verdict_path, manifest_path)
     return digests, corpus_digest, isolation_refs, actions_ref, preflight_paths, eval_contract, evalcfg_path
 

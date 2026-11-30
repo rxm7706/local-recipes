@@ -400,6 +400,14 @@ class TestJfrogHostGate:
         assert "X-JFrog-Art-Api" not in headers
         assert headers.get("Authorization") == "Bearer ghp_dummy"
 
+    def test_a_lookalike_host_does_not_receive_the_github_token(self, monkeypatch):
+        """DW-5-5-3: github.com.evil.example contains the letters github.com and must not."""
+        monkeypatch.setenv("GITHUB_TOKEN", "ghp_dummy")
+        lookalike = _http.auth_headers_for("https://github.com.evil.example/repos/foo")
+        assert lookalike.get("Authorization") != "Bearer ghp_dummy"
+        assert _http.auth_headers_for("https://github.com/foo/bar").get("Authorization") == "Bearer ghp_dummy"
+        assert _http.auth_headers_for("https://gist.github.com/foo").get("Authorization") == "Bearer ghp_dummy"
+
 
 class TestNetrcHostDerivation:
     """Story 5.5, third review pass.

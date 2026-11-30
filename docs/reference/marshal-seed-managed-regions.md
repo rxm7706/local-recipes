@@ -7,7 +7,7 @@ sources:
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/findings.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/seed/detect/optout.py
   - src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_region_opt_out.py
-verified: 2026-11-24
+verified: 2026-11-29
 ---
 
 # Marshal seed managed regions

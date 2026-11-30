@@ -111,3 +111,9 @@ def test_the_retired_generator_and_its_only_caller_readers_are_gone(
     fs = _load(monkeypatch)
     assert [name for name in _DELETED if hasattr(fs, name)] == []
     assert fs.main() == 2  # the retired write CLI still refuses, nonzero
+
+
+def test_a_dot_form_key_and_a_slug_key_share_a_sid(monkeypatch: pytest.MonkeyPatch) -> None:
+    fs = _load(monkeypatch)
+    assert fs._sid_from_journal_key("12-3-the-title") == fs._sid_from_journal_key("12.3")
+    assert fs._sid_from_journal_key("12-3-the-title") == "12.3"

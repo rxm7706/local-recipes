@@ -1,8 +1,7 @@
 """``FsPort`` -- the filesystem seam ``cli/init.py`` depends on (Story 1.4,
-architecture spine AD-11). A Protocol definition only (Structural Seed:
-``ports/`` declares shapes, never implementations); implemented solely by
-``adapters/fs_local.py`` (AD-4). Not an egress port: every path stays inside
-the local filesystem.
+architecture spine AD-11). Egress classification is ``core.egress.EGRESS_PORTS``.
+A Protocol definition only (Structural Seed: ``ports/`` declares shapes, never
+implementations); implemented solely by ``adapters/fs_local.py`` (AD-4).
 
 Five methods, each a direct port of one piece of ``scripts/bmad-switch``'s
 marker/symlink primitives (the design reference named by this story's

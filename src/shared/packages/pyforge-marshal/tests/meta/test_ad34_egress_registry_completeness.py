@@ -957,3 +957,32 @@ def test_guard_is_alive_a_str_message_on_a_commit_port_fires():
     cls = _protocol_classes(ast.parse(synthetic))[0]
     assert EGRESS_PORTS[cls.name] is True
     assert _bare_str_param_violations(cls) == ["CommitPort.commit_paths(message)"]
+
+
+def test_adapter_methods_sharing_an_egress_port_name_do_not_take_a_bare_str_payload() -> None:
+    """DW-FU-2-6-6: an adapter method that shares a name with an egress-classified port method
+    must not annotate its payload parameter as a bare ``str``."""
+    egress_methods: set[str] = set()
+    for path in _port_modules():
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for cls in _protocol_classes(tree):
+            if EGRESS_PORTS.get(cls.name) is not True:
+                continue
+            egress_methods.update(item.name for item in _method_defs(cls.body))
+    assert egress_methods
+    violations: list[str] = []
+    for path in _adapter_modules():
+        tree = ast.parse(path.read_text(encoding="utf-8"))
+        for node in ast.walk(tree):
+            if not isinstance(node, (ast.FunctionDef, ast.AsyncFunctionDef)):
+                continue
+            if node.name not in egress_methods:
+                continue
+            for arg in (*node.args.args, *node.args.kwonlyargs):
+                if arg.arg == "self" or arg.annotation is None:
+                    continue
+                if arg.arg in {"payload", "content", "message", "text", "body"} and _is_bare_str_annotation(
+                    arg.annotation
+                ):
+                    violations.append(f"{path.name}:{node.name}({arg.arg})")
+    assert violations == []

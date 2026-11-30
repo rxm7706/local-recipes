@@ -6,6 +6,7 @@ import ast
 import base64
 import importlib.util
 import json
+import logging
 import re
 from datetime import UTC
 from datetime import datetime
@@ -218,6 +219,35 @@ def _assert_service_claims(claims: dict[str, object], *, station: str) -> None:
     assert claims["aud"] == audience_for(station)
     assert claims["delegated_by"] == DELEGATED_BY
     assert int(claims["exp"]) - int(claims["iat"]) <= MAX_TTL_SECONDS
+
+
+def test_portal_client_call_runs_scribe_recall(monkeypatch: pytest.MonkeyPatch) -> None:
+    """DW-scribe-5-2-2: emit then the recall job, with the query after --."""
+    seen: list[list[str]] = []
+
+    def _run(argv, **_kwargs):
+        seen.append(list(argv))
+
+        class _Done:
+            returncode = 0
+            stdout = "answer\n"
+            stderr = ""
+
+        return _Done()
+
+    monkeypatch.setattr("django_pyforge.assertion.client.subprocess.run", _run)
+    result = PortalClient().call(
+        "scribe",
+        "recall",
+        {"query": "q"},
+        sub=_SUB,
+        roles=_ROLES,
+        private_pem=GOLDEN_PRIVATE_PEM,
+    )
+    assert "answer" in str(result)
+    assert seen
+    assert seen[0][-2:] == ["--", "q"]
+    assert "recall" in seen[0]
 
 
 def test_portal_and_host_mint_clients_pass_the_same_verifier(
@@ -736,6 +766,48 @@ def test_unconfigured_verifier_returns_503() -> None:
     reset_jwks_cache()
     response = _mint_request(_unsigned_idp_bearer(_SUB, _ROLES))
     assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
+
+
+@pytest.mark.parametrize(
+    "overrides",
+    [
+        {"OIDC_JWKS_URL": "http://issuer.example.com/certs"},
+        {"OIDC_ISSUER": ""},
+        {"OIDC_AUDIENCE": ""},
+        {"OIDC_ALGORITHMS": []},
+    ],
+)
+def test_each_blank_verifier_setting_returns_503(overrides: dict[str, object]) -> None:
+    reset_jwks_cache()
+    with override_settings(**overrides):
+        response = _mint_request(_unsigned_idp_bearer(_SUB, _ROLES))
+    assert response.status_code == HTTPStatus.SERVICE_UNAVAILABLE
+
+
+def test_a_forbidden_mint_is_logged_without_the_bearer(
+    caplog, idp_test_keys: dict[str, object]
+) -> None:
+    bearer = _idp_bearer(
+        _SUB,
+        ["pyforge:station:steward"],
+        private_pem=idp_test_keys["private_pem"],
+        kid=idp_test_keys["kid"],
+    )
+    with caplog.at_level(logging.WARNING):
+        assert (
+            _mint_request(bearer, station="warden").status_code == HTTPStatus.FORBIDDEN
+        )
+    assert "assertion.mint_refused" in caplog.text
+    assert bearer not in caplog.text
+
+
+def test_a_rejected_bearer_is_logged_without_the_token(caplog) -> None:
+    bearer = _unsigned_idp_bearer(_SUB, _ROLES)
+    with caplog.at_level(logging.WARNING):
+        status = _mint_request(bearer).status_code
+    assert status in {HTTPStatus.UNAUTHORIZED, HTTPStatus.SERVICE_UNAVAILABLE}
+    assert "assertion.mint_refused" in caplog.text
+    assert bearer not in caplog.text
 
 
 @pytest.mark.parametrize(

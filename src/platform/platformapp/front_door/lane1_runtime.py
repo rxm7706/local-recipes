@@ -16,6 +16,8 @@ def django_cache_aliases(cache_url: str) -> dict[str, dict[str, Any]]:
             "OPTIONS": {
                 "CLIENT_CLASS": "django_redis.client.DefaultClient",
                 "IGNORE_EXCEPTIONS": True,
+                "SOCKET_CONNECT_TIMEOUT": 5,
+                "SOCKET_TIMEOUT": 5,
             },
         }
 

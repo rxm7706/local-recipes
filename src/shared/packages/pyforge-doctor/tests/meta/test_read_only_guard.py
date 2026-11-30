@@ -45,7 +45,14 @@ PACKAGE_DIR = Path(_PACKAGE_FILE).resolve().parent
 # The two sanctioned filesystem-write sites (Stories 4.2, 48.5) -- exempted
 # from this scan, mirroring `test_atlas_sole_mcp_import.py`'s identical
 # `_EXEMPT_RELATIVE_PATHS` pattern for the mcp-import surface.
-_EXEMPT_RELATIVE_PATHS = frozenset({Path("fleet_surface.py"), Path("actuators/flag_kill_switch.py")})
+_EXEMPT_RELATIVE_PATHS = frozenset(
+    {
+        Path("fleet_surface.py"),
+        Path("actuators/flag_kill_switch.py"),
+        Path("sources/writer_lock.py"),
+    }
+)
+_OS_WRITE_FLAGS = frozenset({"O_WRONLY", "O_RDWR", "O_APPEND", "O_CREAT"})
 
 _WRITE_METHOD_NAMES = frozenset(
     {
@@ -145,8 +152,42 @@ def _kernel_atomic_write_violations(tree: ast.Module) -> list[int]:
     return violations
 
 
+def _os_write_violations(tree: ast.Module) -> list[int]:
+    """``os.open`` with a write flag, and ``os.fdopen`` in a write mode (DW-doctor-56-5-1)."""
+    violations: list[int] = []
+    for node in ast.walk(tree):
+        if not isinstance(node, ast.Call) or not isinstance(node.func, ast.Attribute):
+            continue
+        if not (isinstance(node.func.value, ast.Name) and node.func.value.id == "os"):
+            continue
+        if node.func.attr == "open":
+            path = node.args[0] if node.args else None
+            if (
+                isinstance(path, ast.Attribute)
+                and path.attr == "devnull"
+                and isinstance(path.value, ast.Name)
+                and path.value.id == "os"
+            ):
+                continue
+            names = {child.id for child in ast.walk(node) if isinstance(child, ast.Name)}
+            names.update(child.attr for child in ast.walk(node) if isinstance(child, ast.Attribute))
+            if names & _OS_WRITE_FLAGS:
+                violations.append(node.lineno)
+        elif node.func.attr == "fdopen":
+            mode = node.args[1] if len(node.args) > 1 else None
+            if isinstance(mode, ast.Constant) and isinstance(mode.value, str):
+                if any(flag in mode.value for flag in ("w", "a", "x", "+")):
+                    violations.append(node.lineno)
+    return violations
+
+
 def _read_only_violations(tree: ast.Module) -> list[int]:
-    return sorted(_open_call_violations(tree) + _write_method_violations(tree) + _kernel_atomic_write_violations(tree))
+    return sorted(
+        _open_call_violations(tree)
+        + _write_method_violations(tree)
+        + _kernel_atomic_write_violations(tree)
+        + _os_write_violations(tree)
+    )
 
 
 def test_package_scan_surface_is_not_empty():
@@ -248,6 +289,27 @@ def test_guard_fires_on_synthetic_kernel_atomic_write_violation():
         "aw.atomic_write_text(path, 'y')\n"
     )
     assert _read_only_violations(ast.parse(synthetic)) == [3, 4, 5, 6]
+
+
+def test_guard_fires_on_os_open_write_and_writer_lock_is_exempt() -> None:
+    """DW-doctor-56-5-1: os.open with a write flag is a write, and writer_lock stays a named exemption."""
+    synthetic = "import os\nos.open(path, os.O_WRONLY | os.O_CREAT | os.O_EXCL, 0o600)\n"
+    assert _os_write_violations(ast.parse(synthetic)) == [2]
+    tree = _parse(PACKAGE_DIR / "sources" / "writer_lock.py")
+    assert _os_write_violations(tree), "writer_lock.py no longer writes with os.open"
+    assert Path("sources/writer_lock.py") in _EXEMPT_RELATIVE_PATHS
+    copy_calls = [
+        node
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Call) and isinstance(node.func, ast.Name) and node.func.id == "_copy_out"
+    ]
+    assert copy_calls
+    for call in copy_calls:
+        parent = next(item for item in ast.walk(tree) if isinstance(item, ast.With) and call in ast.walk(item))
+        context = parent.items[0].context_expr
+        assert isinstance(context, ast.Call)
+        assert isinstance(context.func, ast.Attribute)
+        assert context.func.attr == "TemporaryDirectory"
 
 
 def test_flag_kill_switch_writes_only_through_the_kernel_atomic_write():

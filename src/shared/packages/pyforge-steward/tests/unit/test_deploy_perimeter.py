@@ -298,6 +298,16 @@ def test_worker_ports_reject_overflow_past_valid_port_range():
         render_daphne_unit(topology, base_port=65530)
 
 
+def test_bind_host_and_a_non_positive_base_port_are_refused():
+    topology = DeploymentTopology(
+        worker_count=1, cache_backend=_REDIS_CACHE, channel_layer_backend=_REDIS_CHANNEL_LAYER
+    )
+    with pytest.raises(ValueError, match="bind_host"):
+        render_daphne_unit(topology, bind_host="127.0.0.1; rm")
+    with pytest.raises(ValueError, match="1-65535"):
+        render_daphne_unit(topology, base_port=0)
+
+
 def test_daphne_and_edge_manifests_agree_on_worker_ports():
     """The two rendered manifests must never independently drift on how many
     workers/ports there are -- both derive from the same `_worker_ports`."""

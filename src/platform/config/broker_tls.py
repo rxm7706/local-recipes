@@ -219,10 +219,18 @@ def requested_cert_reqs_name() -> str:
 
 
 def _readable_file(candidate: str | None) -> str | None:
-    """Return *candidate* when it is a file this process can actually read."""
-    if candidate and Path(candidate).is_file() and os.access(candidate, os.R_OK):
-        return candidate
-    return None
+    """Return *candidate* when it is a PEM bundle this process can load.
+
+    Existence and a read bit are not enough: an empty or truncated file
+    still looks configured, and stage 1 would accept it (DW-FU-41-4-9).
+    """
+    if not (candidate and Path(candidate).is_file() and os.access(candidate, os.R_OK)):
+        return None
+    try:
+        ssl.create_default_context().load_verify_locations(cafile=candidate)
+    except ssl.SSLError:
+        return None
+    return candidate
 
 
 def _readable_dir(candidate: str | None) -> str | None:

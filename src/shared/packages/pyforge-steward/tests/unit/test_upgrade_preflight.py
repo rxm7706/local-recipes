@@ -614,3 +614,15 @@ def test_preflight_never_mutates_tree(tmp_path):
     build_preflight_report(repo=repo, target_version="6.11.0")
     after = {p.relative_to(repo): p.read_bytes() for p in repo.rglob("*") if p.is_file()}
     assert before == after
+
+
+def test_installed_skill_names_keep_a_comma_inside_quotes(tmp_path):
+    from pyforge.steward.upgrade import _read_installed_skill_names
+
+    manifest = tmp_path / "_bmad" / "_config"
+    manifest.mkdir(parents=True)
+    (manifest / "skill-manifest.csv").write_text(
+        'canonicalId,name\n"tea, extra","Tea"\n',
+        encoding="utf-8",
+    )
+    assert _read_installed_skill_names(tmp_path) == {"tea, extra"}

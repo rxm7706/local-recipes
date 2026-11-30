@@ -1,11 +1,10 @@
 """``VcsPort`` -- the git-worktree seam ``cli/init.py`` depends on (Story
-1.4, architecture spine AD-11). A Protocol definition only (Structural
-Seed: ``ports/`` declares shapes, never implementations); implemented
-solely by ``adapters/vcs_git.py`` (AD-4). Classified non-egress because its
-reads and ref operations carry no session text -- and ``push``/``fetch`` move git
-objects its callers already hold. Commit text IS declared egress (AD-34: "VCS
-commit and PR text"), so the three commit-writing methods (``commit_paths``,
-``merge_ref_resolving``, ``commit_paths_onto_remote_tip``) live on
+1.4, architecture spine AD-11). Egress classification is ``core.egress.EGRESS_PORTS``.
+A Protocol definition only (Structural Seed: ``ports/`` declares shapes, never
+implementations); implemented solely by ``adapters/vcs_git.py`` (AD-4). Commit
+text is declared egress (AD-34: "VCS commit and PR text"), so the three
+commit-writing methods (``commit_paths``, ``merge_ref_resolving``,
+``commit_paths_onto_remote_tip``) live on
 ``ports/commit.py``'s ``CommitPort`` (Story 82.9, DW-FU-2-6-4), which takes the
 message as ``Redacted``; ``GitVcs`` implements both ports. One commit-text
 parameter stays a bare ``str`` here: ``merge_branch``'s ``subject``, which

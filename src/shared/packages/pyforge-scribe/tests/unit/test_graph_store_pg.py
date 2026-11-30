@@ -157,8 +157,10 @@ def test_legacy_table_without_stale_is_back_filled_by_the_changeset(
     try:
         admin.execute(sql.SQL("ALTER TABLE {} DROP COLUMN IF EXISTS stale").format(table))
         # Not vacuous: without :4 the driver cannot recover -- it holds DML
-        # only, and `CREATE TABLE IF NOT EXISTS` does not add a column.
-        with pytest.raises(psycopg.errors.UndefinedColumn):
+        # only, and `CREATE TABLE IF NOT EXISTS` does not add a column. The
+        # store names that gap as GraphSchemaMissing rather than leaking the
+        # driver's UndefinedColumn.
+        with pytest.raises(GraphSchemaMissing, match="stale"):
             PostgresGraphStore(pg_dsn, tmp_path / "ignored")
 
         apply_changesets(pg_dsn)
@@ -233,12 +235,14 @@ def test_store_works_as_a_ddl_revoked_role(tmp_path: Path, pg_dsn: str) -> None:
         try:
             admin.execute(sql.SQL("REVOKE CREATE ON SCHEMA public FROM {}").format(role_ident))
             admin.execute(sql.SQL("REVOKE CREATE ON SCHEMA {} FROM {}").format(schema_ident, role_ident))
-            admin.execute(sql.SQL("GRANT USAGE ON SCHEMA {} TO {}").format(schema_ident, role_ident))
-            admin.execute(
-                sql.SQL("GRANT SELECT, INSERT, UPDATE, DELETE ON ALL TABLES IN SCHEMA {} TO {}").format(
-                    schema_ident, role_ident
-                )
+            grants = (
+                Path(__file__).resolve().parents[6]
+                / "src/platform/db/changelog/changes/pyforge-scribe-3-app-role-grants.sql"
             )
+            from conftest import _statements_in
+
+            for statement in _statements_in(grants):
+                admin.execute(statement.replace("platform_app", role))
 
             parsed = urlparse(pg_dsn)
             role_dsn = urlunparse(parsed._replace(netloc=f"{role}:{password}@{parsed.hostname}:{parsed.port or 5432}"))

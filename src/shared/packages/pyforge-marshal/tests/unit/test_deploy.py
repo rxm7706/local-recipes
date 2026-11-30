@@ -2306,8 +2306,31 @@ label = "maintenance"
     assert payload["data"]["opened"] is True
     assert payload["data"]["labels_applied"] == []
     codes = [finding["code"] for finding in payload["findings"]]
-    assert "MRS-DEPLOY-014" in codes
-    assert exit_code != 0
+    assert "MRS-DEPLOY-031" in codes
+    assert exit_code == 0
+
+
+def test_batch_pr_warns_when_the_branch_is_not_on_the_remote(tmp_path, capsys, monkeypatch):
+    policy_path = _write_batch_pr_project_policy(tmp_path, "")
+    monkeypatch.setattr(deploy_module, "repo_root", lambda: tmp_path)
+    monkeypatch.setattr(deploy_module, "conventional_project_policy_path", lambda slug: policy_path)
+    vcs = _FakeVcs(
+        existing_branches=frozenset({"loop/acme"}),
+        merge_base_sha="base-sha",
+        window_subjects=(_BMADLOOP_WAVE_SUBJECT,),
+        resolve_ref_sha="head-sha-abc",
+        changed_paths=("docs/notes.md",),
+    )
+    vcs.remote_branch_exists = lambda _root, _branch, remote="origin": False
+    forge = _FakeForge(existing=None)
+
+    deploy_module.run_batch_pr(_batch_pr_args(), vcs=vcs, fs=LocalFs(), forge=forge)
+
+    payload = json.loads(capsys.readouterr().out)
+    assert "MRS-DEPLOY-030" in [finding["code"] for finding in payload["findings"]]
+    assert "branch not pushed" in payload["findings"][0]["message"] or any(
+        "branch not pushed" in finding["message"] for finding in payload["findings"]
+    )
 
 
 def test_batch_pr_p4_branch_moved_before_pr_write_refuses(tmp_path, capsys, monkeypatch):
@@ -4675,3 +4698,25 @@ def test_an_unreadable_specs_dir_reads_as_no_tracked_specs():
             raise PermissionError(f"cannot list {pattern}")
 
     assert deploy_module._tracked_spec_paths(_UnreadableDir()) == ()
+
+
+def test_two_spellings_of_one_dot_key_both_advance():
+    indexed = {"1.2": ["1.2", "1-2"]}
+    assert deploy_module.raw_spellings_to_advance(indexed, {"1.2"}) == frozenset({"1.2", "1-2"})
+
+
+def test_a_configured_origin_that_cannot_be_read_notes_the_skipped_push_route():
+    class _Origin:
+        def has_remote(self, root, name):
+            return name == "origin"
+
+    findings = []
+    deploy_module._note_push_route_skipped(_Origin(), Path("."), findings, deploy_module.VcsCommandError("boom"))
+    assert findings[0].code == "MRS-DEPLOY-029"
+    assert findings[0].message.startswith("push route skipped:")
+
+
+def test_a_missing_origin_stays_silent():
+    findings = []
+    deploy_module._note_push_route_skipped(object(), Path("."), findings, deploy_module.VcsCommandError("boom"))
+    assert findings == []

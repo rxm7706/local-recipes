@@ -190,6 +190,7 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-CHECK-002",
             "MRS-CHECK-003",
             "MRS-CHECK-004",
+            "MRS-CHECK-005",
             "MRS-SPIN-013",
             "MRS-SPIN-014",
             "MRS-SPIN-015",
@@ -247,6 +248,9 @@ def test_registered_codes_contains_the_real_codes():
             "MRS-DEPLOY-026",
             "MRS-DEPLOY-027",
             "MRS-DEPLOY-028",
+            "MRS-DEPLOY-029",
+            "MRS-DEPLOY-030",
+            "MRS-DEPLOY-031",
             "MRS-SPIN-016",
             "MRS-REFRESH-001",
             "MRS-REFRESH-002",
@@ -504,6 +508,7 @@ def test_registered_codes_contains_the_real_codes():
             # advisory`'s own code -- 009 WARN, a declared-active layer's
             # kit item or scribe binary no longer resolves; never blocks.
             "MRS-CTX-009",
+            "MRS-CTX-010",
             # Story 28.9 (planning-graph retrieval, CAP-6/CAP-13):
             # `marshal context retrieve`'s degradation code -- WARN, never
             # blocking; falls back to Story 28.8's epic-context file.

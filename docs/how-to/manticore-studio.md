@@ -109,7 +109,13 @@ A digest of this repository's `_bmad/` and `_bmad-output/` was taken immediately
 find "$REPO_ROOT/_bmad" "$REPO_ROOT/_bmad-output" -type f | sort | xargs -r sha256sum | sha256sum
 ```
 
-Both snapshots were `d6619ecbb6b081f9b4ad2e5cd06fe02df525730e547700e10ca377aa762cecea`. The install wrote two modules and 48 tool integrations under the studio root and nothing into this repository, whose `.claude/skills/` held no `mc-*` directory before or after. That run installed `BMad Manticore v3.1.0` beside BMad Core `v6.12.0`.
+Both snapshots were `d6619ecbb6b081f9b4ad2e5cd06fe02df525730e547700e10ca377aa762cecea`. The install wrote two modules and 48 tool integrations under the studio root and nothing into this repository. Count `mc-*` skills before and after; both counts are 0:
+
+```
+ls -d "$REPO_ROOT"/.claude/skills/mc-* 2>/dev/null | wc -l
+```
+
+That run installed `BMad Manticore v3.1.0` beside BMad Core `v6.12.0`.
 
 ### The render (herald Story 18.1)
 

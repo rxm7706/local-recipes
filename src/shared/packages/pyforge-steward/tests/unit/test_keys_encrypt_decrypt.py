@@ -235,3 +235,48 @@ def test_cli_module_import_does_not_import_keys():
 
     code = "import sys; import pyforge.steward.cli; assert 'pyforge.steward.keys' not in sys.modules"
     subprocess.run([_sys.executable, "-c", code], check=True, capture_output=True, text=True)
+
+
+def test_age_runs_are_bounded_and_a_timeout_propagates(tmp_path, monkeypatch):
+    seen: dict[str, float] = {}
+
+    def fake_run(argv, **kwargs):
+        seen["timeout"] = kwargs["timeout"]
+        if argv[1] == "--decrypt":
+            raise subprocess.TimeoutExpired(argv, kwargs["timeout"])
+        Path(argv[argv.index("--output") + 1]).write_bytes(b"")
+        return subprocess.CompletedProcess(argv, 0)
+
+    monkeypatch.setattr(keys_module.subprocess, "run", fake_run)
+    source = tmp_path / "plain.txt"
+    source.write_text("secret", encoding="utf-8")
+    encrypt_file(source, recipient="age1example", output=tmp_path / "out.age")
+    assert seen["timeout"] == keys_module._AGE_TIMEOUT_S
+    with pytest.raises(subprocess.TimeoutExpired):
+        decrypt_file(tmp_path / "out.age", identity=tmp_path / "key.txt", output=tmp_path / "back.txt")
+
+
+def test_a_failed_age_write_leaves_no_output_file(tmp_path, monkeypatch):
+    def boom(argv, **kwargs):
+        Path(argv[argv.index("--output") + 1]).write_text("partial", encoding="utf-8")
+        raise subprocess.CalledProcessError(1, argv)
+
+    monkeypatch.setattr(keys_module.subprocess, "run", boom)
+    source = tmp_path / "plain.txt"
+    source.write_text("secret", encoding="utf-8")
+    destination = tmp_path / "out.age"
+    with pytest.raises(subprocess.CalledProcessError):
+        encrypt_file(source, recipient="age1example", output=destination)
+    assert not destination.exists()
+    assert list(tmp_path.glob(".*.age-tmp")) == []
+
+
+def test_decrypt_output_is_mode_0600(tmp_path, monkeypatch):
+    def ok(argv, **kwargs):
+        Path(argv[argv.index("--output") + 1]).write_text("plain", encoding="utf-8")
+        return subprocess.CompletedProcess(argv, 0)
+
+    monkeypatch.setattr(keys_module.subprocess, "run", ok)
+    destination = tmp_path / "plain.txt"
+    decrypt_file(tmp_path / "in.age", identity=tmp_path / "key.txt", output=destination)
+    assert destination.stat().st_mode & 0o777 == 0o600

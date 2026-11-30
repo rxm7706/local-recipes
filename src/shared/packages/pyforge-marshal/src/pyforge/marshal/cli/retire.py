@@ -265,7 +265,7 @@ def run_retire(
         "deleted": [],
     }
 
-    if args.project is not None and not policy._is_valid_project_slug(args.project):
+    if args.project is not None and not policy.is_valid_project_slug(args.project):
         findings.append(
             Finding(
                 code=_MRS_RETIRE_001,
@@ -319,7 +319,7 @@ def run_retire(
 
     for slug, home in fleet:
         project_data: Mapping[str, object] = {}
-        if policy._is_valid_project_slug(slug):
+        if policy.is_valid_project_slug(slug):
             policy_path = conventional_project_policy_path(slug)
             try:
                 present = policy_path.is_file()
@@ -421,6 +421,7 @@ def run_retire(
                     slug,
                 )
 
+            worktree_path: Path | None = None
             try:
                 worktree_path = vcs.worktree_path_for_branch(git_repo_root, branch)
                 run_concluded = worktree_path is None
@@ -442,6 +443,7 @@ def run_retire(
                 merged_by_patch_id=merged_by_patch_id,
                 run_concluded=run_concluded,
                 recorded_merge_sha=recorded_merge_sha,
+                worktree_path=None if worktree_path is None else str(worktree_path),
             )
             if isinstance(outcome, RetirementProposal):
                 proposals.append(outcome)
@@ -532,8 +534,8 @@ def run_retire(
             "slug": proposal.candidate.slug,
             "branch": proposal.candidate.branch,
             "story_key": proposal.candidate.story_key,
-            "merged_by_patch_id": True,
-            "worktree": None,
+            "merged_by_patch_id": proposal.merged_by_patch_id,
+            "worktree": proposal.worktree_path,
             "recorded_merge_sha": proposal.recorded_merge_sha,
         }
         for proposal in proposals

@@ -23,6 +23,22 @@ from pyforge.herald import claims, errors
 from pyforge.herald import evidence as evidence_mod
 
 
+def test_create_refuses_an_id_already_stored(tmp_path):
+    path = tmp_path / "herald.db"
+    first = claims.create(path, project_name="warden", shipped_date="2026-08-01", id_factory=lambda: "same")
+    with pytest.raises(errors.HeraldError, match="already exists"):
+        claims.create(path, project_name="other", shipped_date="2026-08-02", id_factory=lambda: "same")
+    again = claims.create(
+        path,
+        project_name="other",
+        shipped_date="2026-08-02",
+        id_factory=lambda: "same",
+        if_absent=True,
+    )
+    assert again.id == first.id
+    assert len(claims.read_all(path)) == 1
+
+
 def test_create_writes_a_draft_claim(tmp_path):
     path = tmp_path / "herald.db"
     claim = claims.create(path, project_name="warden", shipped_date="2026-08-01")
@@ -1039,8 +1055,10 @@ def test_revalidate_all_refuses_duplicate_claim_ids(tmp_path):
     silently corrupting one of them."""
     claims_path = tmp_path / "herald.db"
     ev = claims.Evidence(url="https://example.com/a", type="other", label="A")
-    claims.create(claims_path, project_name="one", evidence=(ev,), id_factory=lambda: "same-id")
-    claims.create(claims_path, project_name="two", evidence=(ev,), id_factory=lambda: "same-id")
+    first = claims.create(claims_path, project_name="one", evidence=(ev,), id_factory=lambda: "same-id")
+    stored = claims.read_all(claims_path)
+    stored.append(replace(first, project_name="two"))
+    claims._write_all(claims_path, stored)
 
     with pytest.raises(errors.HeraldError, match="duplicate claim ids"):
         claims.revalidate_all(claims_path, validate=_ok)

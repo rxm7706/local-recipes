@@ -2,6 +2,7 @@
 
 *.patch binary
 *.diff binary
+*.age binary
 
 *.yaml text eol=lf
 *.sh text eol=lf

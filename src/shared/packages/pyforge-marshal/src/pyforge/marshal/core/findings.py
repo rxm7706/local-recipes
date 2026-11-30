@@ -24,7 +24,7 @@ no-active-project invocation legitimately shows the defaults and exits 0)
 -- see ``core/verdict.py``. Story 1.4's ``cli/init.py`` adds the registry's
 third real caller: ``MRS-INIT-001`` (a malformed project slug -- the shape
 check itself is shared with ``core/policy.py`` via
-``_is_valid_project_slug``, but ``init`` registers its own code since
+``is_valid_project_slug``, but ``init`` registers its own code since
 ``marshal init`` is a distinct command with its own envelope),
 ``MRS-INIT-002`` (the slug names no known BMAD project -- no
 ``_bmad-output/projects/<slug>/planning-artifacts`` in the main checkout),
@@ -1429,8 +1429,8 @@ CODE_PATTERN = re.compile(r"MRS-[A-Z][A-Z0-9]*-[0-9]{3}")
 #
 # Story 3.13 (the parallel-fan-out clamp is surfaced, not silent, FR-184)
 # adds `MRS-POLICY-007`: `core/policy.py::compose` names a resolved
-# `max_parallel` value above 1 and its cause -- `bmad_loop` 0.9.0's own
-# Phase 5 parallel-fan-out scheduler is unbuilt and clamps every run to 1
+# `max_parallel` value above 1 and its cause -- `bmad_loop` through 0.12
+# still has an unbuilt Phase 5 parallel-fan-out scheduler and clamps every run to 1
 # with no diagnostic of its own (confirmed direct read of the vendored
 # package: `policy.py:448-451` states it is "not built yet";
 # `policy.py:815-817,841-842` clamp any requested value unconditionally).
@@ -1599,6 +1599,7 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         "MRS-CHECK-002",
         "MRS-CHECK-003",
         "MRS-CHECK-004",
+        "MRS-CHECK-005",
         "MRS-SPIN-013",
         "MRS-SPIN-014",
         "MRS-SPIN-015",
@@ -1671,6 +1672,12 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # Story 83.20: an orphan Tier-3 spec (no ledger row for its full key,
         # or a tracked twin under another key) is never promoted -- WARN.
         "MRS-DEPLOY-028",
+        # Deferral burn-down: 029 INFO when a configured origin cannot be read;
+        # 030 WARN when the head branch is not on the forge remote.
+        "MRS-DEPLOY-029",
+        "MRS-DEPLOY-030",
+        # Deferral burn-down: the PR exists; labels that did not apply are a WARN, not the forge-write error.
+        "MRS-DEPLOY-031",
         "MRS-SPIN-016",
         # Story 15.1 (fleet homes refresh, FR-133..FR-135, AD-21):
         # MRS-REFRESH-001 enumerate/fetch/repo-root failure (ERROR);
@@ -2172,6 +2179,8 @@ REGISTERED_CODES: frozenset[str] = frozenset(
         # an enabled derived-context/planning-graph layer whose `scribe`
         # binary does not resolve on PATH); never blocks.
         "MRS-CTX-009",
+        # Deferral burn-down: bootstrap reports a pack source_commit that is not HEAD. INFO, never blocks.
+        "MRS-CTX-010",
         # Story 28.9 (planning-graph retrieval, CAP-6/CAP-13):
         # `marshal context retrieve`'s degradation code -- WARN, never
         # blocking; falls back to Story 28.8's epic-context file.

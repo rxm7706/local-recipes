@@ -1825,6 +1825,7 @@ class RunDetailFacts:
     # no snapshot), NEVER a fabricated `{}`-clean; `{}` = a readable state
     # that refused nothing.
     sweeps_refused: Mapping[str, str] | None = None
+    project_missing: bool = False
 
 
 def build_run_detail(facts: RunDetailFacts) -> tuple[dict[str, object], Finding | None]:
@@ -1852,13 +1853,20 @@ def build_run_detail(facts: RunDetailFacts) -> tuple[dict[str, object], Finding 
             "deferred": [],
             "open_intents": [],
         }
+        if facts.project_missing:
+            message = (
+                f"project {facts.project!r}: no project directory found for "
+                f"run id {facts.run_id!r} -- reported, never fabricated"
+            )
+        else:
+            message = (
+                f"project {facts.project!r}: no run directory found for "
+                f"run id {facts.run_id!r} -- reported, never fabricated"
+            )
         finding = Finding(
             code=_RUN_NOT_FOUND_CODE,
             severity=Severity.WARN,
-            message=(
-                f"project {facts.project!r}: no run directory found for "
-                f"run id {facts.run_id!r} -- reported, never fabricated"
-            ),
+            message=message,
             path=facts.run_id,
         )
         return row, finding
@@ -2230,12 +2238,13 @@ def render_ledger_advancements(ledger_text: str, raw_keys: frozenset[str]) -> tu
 
 def render_ledger_status_rewrites(ledger_text: str, rewrites: Mapping[str, str]) -> tuple[str, frozenset[str]]:
     """``render_ledger_advancements``'s targeted line rewrite, to any status:
-    every ``rewrites`` key's FIRST matching line takes that key's status
-    token, with indentation, the key text, the whitespace after the colon,
-    any trailer (a ``# comment``) and every line ending kept byte-for-byte;
-    every other line is untouched. Matching is EXACT on the whole pre-colon
-    segment, as there. Returns ``(new_text, matched_raw_keys)``; a key with
-    no matching line is left unmatched, never invented.
+    every line whose key is in ``rewrites`` takes that key's status token,
+    including a second line that spells the same raw key. Indentation, the
+    key text, the whitespace after the colon, any trailer (a ``# comment``)
+    and every line ending stay byte-for-byte; every other line is untouched.
+    Matching is EXACT on the whole pre-colon segment, as there. Returns
+    ``(new_text, matched_raw_keys)``; a key with no matching line is left
+    unmatched, never invented.
 
     Story 83.21: ``cli/land.py``'s ledger promotion writes the epic roll-ups
     ``scripts/promote_sprint_status.py::apply_epic_rollups`` computes through
@@ -2276,6 +2285,6 @@ def render_ledger_status_rewrites(ledger_text: str, rewrites: Mapping[str, str])
         while status_end < len(rest_stripped) and not rest_stripped[status_end].isspace():
             status_end += 1
         trailer = rest_stripped[status_end:]
-        parts[i] = f"{indent}{key_part}:{leading_ws}{remaining.pop(key_part)}{trailer}"
+        parts[i] = f"{indent}{key_part}:{leading_ws}{remaining[key_part]}{trailer}"
         matched.add(key_part)
     return "".join(parts), frozenset(matched)

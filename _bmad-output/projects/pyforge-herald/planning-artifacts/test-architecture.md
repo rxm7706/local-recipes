@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: 962d31622b9f3397
-story_count: 199
+source_fingerprint: 80aa4246abeb18ee
+story_count: 201
 test_file_count: 102
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 199
-- **Epics parsed:** 69
+- **Stories parsed:** 201
+- **Epics parsed:** 70
 - **Test files inventoried:** 102 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `962d31622b9f3397`
+- **Source fingerprint:** `80aa4246abeb18ee`
 
 ## Risk Assessment
 
@@ -89,6 +89,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 66: Herald's skill citations are checked at their lines (no capability text moves)
 - Epic 68: The posters are published and a weekly check keeps watch (spec-pyforge-herald CAP-66, amended 2026-11-29)
 - Epic 69: Every version of a deck's outputs stays reachable (spec-pyforge-herald CAP-67)
+- Epic 70: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -416,6 +417,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 68.1 | The posters are published and a weekly check keeps watch | none observed |
 | 69.1 | herald deck history lists and writes every version of a deck's outputs | none observed |
 | 69.2 | Each published infographic has a History page on the site | none observed |
+| 70.1 | the ledger closes the rows the burn-down found done | none observed |
+| 70.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

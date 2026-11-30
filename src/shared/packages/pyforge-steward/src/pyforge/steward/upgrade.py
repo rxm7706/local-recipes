@@ -65,6 +65,7 @@ and apply surface an operator runs.
 from __future__ import annotations
 
 import argparse
+import csv
 import difflib
 import hashlib
 import inspect
@@ -705,17 +706,14 @@ def _read_installed_skill_names(repo: Path) -> set[str]:
     if not path.is_file():
         return set()
     names: set[str] = set()
-    for line in path.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if not line or line.startswith("canonicalId") or line.startswith("#"):
-            continue
-        # CSV: "canonicalId","name",...
-        if line.startswith('"'):
-            parts = [p.strip().strip('"') for p in line.split(",")]
-            if parts:
-                names.add(parts[0])
-        else:
-            names.add(line.split(",")[0].strip())
+    with path.open(encoding="utf-8", newline="") as handle:
+        for row in csv.reader(handle):
+            if not row:
+                continue
+            cell = row[0].strip()
+            if not cell or cell == "canonicalId" or cell.startswith("#"):
+                continue
+            names.add(cell)
     return names
 
 
@@ -3907,6 +3905,7 @@ class UpgradeDuty:
             repo=repo,
             loops_home=loops,
             refresh_relays=refresh,
+            skip_native_spot_checks=bool(getattr(ns, "skip_native_spot_checks", False)),
         )
         return DutyResult(
             ok=report.verdict == "pass",

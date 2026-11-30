@@ -53,10 +53,10 @@ def _find_subprocess_importers(root: Path, allowed: set[Path]) -> list[Path]:
     `import subprocess` or `from subprocess import ...` AST node."""
     violators = []
     for path in sorted(root.rglob("*.py")):
-        if path.resolve() in allowed:
-            continue
         try:
-            source = path.read_text(encoding="utf-8")
+            if path.resolve() in allowed:
+                continue
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             # Same rationale as the decode/parse handlers below: a file the
             # scanner cannot even read (broken symlink, permissions) is a
@@ -133,6 +133,18 @@ def test_detection_fires_on_a_violation_and_permits_allowed_files(tmp_path):
     assert (nested / "cli.py").resolve() in violators
     assert (root / "cli.py").resolve() not in violators
     assert (engines / "pixi.py").resolve() not in violators
+
+
+def test_a_utf8_bom_file_is_scanned_not_reported_as_unparseable(tmp_path):
+    """DW-2-2-6: a BOM-prefixed module is runnable Python and is scanned like any other."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "cli.py").write_text("import subprocess\n", encoding="utf-8")
+    (root / "sneaky.py").write_bytes(b"\xef\xbb\xbfimport subprocess\n")
+
+    violators = {p.resolve() for p in _find_subprocess_importers(root, _allowed_paths(root))}
+
+    assert (root / "sneaky.py").resolve() in violators
 
 
 def test_non_utf8_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
@@ -248,7 +260,7 @@ def _find_importlib_or_exec_callers(root: Path) -> list[Path]:
     violators = []
     for path in sorted(root.rglob("*.py")):
         try:
-            source = path.read_text(encoding="utf-8")
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             raise AssertionError(
                 f"{path}: unreadable ({exc}); the AD-4 import_module/exec guard cannot AST-scan this file"
@@ -300,6 +312,25 @@ def test_importlib_detection_fires_on_the_attribute_form(tmp_path):
     violators = {p.resolve() for p in _find_importlib_or_exec_callers(root)}
 
     assert (root / "sneaky.py").resolve() in violators
+
+
+def test_a_utf8_bom_file_is_scanned_for_importlib_and_exec(tmp_path):
+    """DW-2-2-6: the `import_module`/`exec` scanner reads `utf-8-sig` too."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "sneaky.py").write_bytes(b"\xef\xbb\xbfimport importlib\nimportlib.import_module('x')\n")
+
+    violators = {p.resolve() for p in _find_importlib_or_exec_callers(root)}
+
+    assert (root / "sneaky.py").resolve() in violators
+
+
+def test_a_utf8_bom_models_file_is_scanned_by_the_leaf_detector(tmp_path):
+    """DW-2-2-6: the `models.py` leaf scanner reads `utf-8-sig` too."""
+    models = tmp_path / "models.py"
+    models.write_bytes(b"\xef\xbb\xbffrom .doctor import DoctorReport\n")
+
+    assert _find_models_leaf_violations(models)
 
 
 def test_importlib_detection_fires_on_the_bare_name_form(tmp_path):
@@ -431,7 +462,7 @@ def _find_models_leaf_violations(path: Path) -> list[str]:
     `.cfe`, `.resolve`, `.errors`, ...) risks the exact cycle the "leaf"
     guarantee exists to rule out, since those modules may themselves come
     to depend on `models.py`'s own shapes."""
-    tree = ast.parse(path.read_text(encoding="utf-8"), filename=str(path))
+    tree = ast.parse(path.read_text(encoding="utf-8-sig"), filename=str(path))
     violations = []
     for node in ast.walk(tree):
         if isinstance(node, ast.ImportFrom) and node.level > 0:
@@ -476,3 +507,21 @@ def test_models_leaf_detector_permits_the_engines_import(tmp_path):
     models.write_text("from .engines import EngineStatus\n", encoding="utf-8")
 
     assert _find_models_leaf_violations(models) == []
+
+
+def test_the_package_tree_has_no_pyi_or_symlinked_directory():
+    """rglob('*.py') never sees a stub or a directory symlink, so those shapes stay forbidden."""
+    stubs = [path for path in PKG_ROOT.rglob("*.pyi")]
+    linked = [path for path in PKG_ROOT.rglob("*") if path.is_symlink()]
+    assert stubs == []
+    assert linked == []
+
+
+def test_a_symlink_loop_is_an_assertion_not_a_raw_oserror(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "cli.py").write_text("import os\n", encoding="utf-8")
+    (root / "loop.py").symlink_to("loop.py")
+
+    with pytest.raises(AssertionError, match="unreadable"):
+        _find_subprocess_importers(root, {(root / "cli.py").resolve()})

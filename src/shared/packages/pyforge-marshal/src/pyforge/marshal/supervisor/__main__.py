@@ -3481,7 +3481,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # composes a path outside the run directory -- `slug="../.."`, or a
     # `run_id` carrying a separator -- and `FsPort.append_line` opens
     # O_CREAT. `cli/spin.py` refuses a malformed slug via this same
-    # `core.policy._is_valid_project_slug` before ANY filesystem touch
+    # `core.policy.is_valid_project_slug` before ANY filesystem touch
     # (`core/journal.py` applies it to run-id minting too); this second
     # entry point re-derives the identical paths, so it needs the identical
     # gate (review finding -- `main()` guarded `watched_pid` for exactly
@@ -3489,7 +3489,7 @@ def main(argv: Sequence[str] | None = None) -> int:
     # the two arguments that actually become path segments open). Importing
     # `core.policy` is allowed here: this story's new AD-9 contract forbids
     # `supervisor` -> `cli`, never `supervisor` -> `core`.
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         print(f"supervisor: invalid project slug {slug!r}", file=sys.stderr)
         return 1
     if not run_id or "/" in run_id or "\\" in run_id or run_id in (".", ".."):

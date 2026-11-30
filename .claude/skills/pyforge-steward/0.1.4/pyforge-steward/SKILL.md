@@ -212,9 +212,9 @@ other target is refused before anything runs.
 
 ## Common Workflows
 
-**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L1984] parses with
+**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L1997] parses with
 `build_parser()` [AST:src/pyforge/steward/cli.py:L331] then
-`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1842]. A duty
+`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1855]. A duty
 returns `DutyResult` and never calls `sys.exit()` [SRC:src/pyforge/steward/interfaces.py:L7-L9].
 
 **Machine readiness:** `pyforge steward init [--profile NAME]` → `InitDuty`
@@ -239,7 +239,7 @@ remedy and who may run it (`agent` or `operator`).
 [AST:src/pyforge/steward/ci.py:L1367].
 
 **Deferred lanes:** `pyforge steward preflight verify-deferred` → `PreflightDuty`
-[AST:src/pyforge/steward/preflight_verify.py:L230].
+[AST:src/pyforge/steward/preflight_verify.py:L249].
 
 **Pages:** `pyforge steward pages status` → `PagesDuty`
 [AST:src/pyforge/steward/pages_duty.py:L526].
@@ -419,8 +419,8 @@ components still act through the CLI (see Usage).
 - `def retrofit_verb_path(ns: argparse.Namespace) -> tuple[str, ...]` — the invoked path: the duty plus its `<duty>_verb` sub-verb when the parser set one. [AST:src/pyforge/steward/cli.py:L308]
 - `def require_retrofit_flags(ns: argparse.Namespace) -> None` — raises `FlagOff` naming the first OFF switch that gates the invoked duty; returns when every one reads ON. [AST:src/pyforge/steward/cli.py:L317]
 - `def build_parser() -> argparse.ArgumentParser` — the `prog="steward"` parser, one subparser per name in `DUTIES`. [AST:src/pyforge/steward/cli.py:L331]
-- `def resolve_duty(name: str) -> Duty` — the duty implementation for `name`. [AST:src/pyforge/steward/cli.py:L1842]
-- `def main(argv: Sequence[str] | None = None) -> int` — parses, checks the invoked duty's kill switches, runs `resolve_duty(ns.duty).run(ns)` and returns the exit code; a `SystemExit` with an integer outside the documented codes returns 70. [AST:src/pyforge/steward/cli.py:L1984]
+- `def resolve_duty(name: str) -> Duty` — the duty implementation for `name`. [AST:src/pyforge/steward/cli.py:L1855]
+- `def main(argv: Sequence[str] | None = None) -> int` — parses, checks the invoked duty's kill switches, runs `resolve_duty(ns.duty).run(ns)` and returns the exit code; a `SystemExit` with an integer outside the documented codes returns 70. [AST:src/pyforge/steward/cli.py:L1997]
 
 ### `src/pyforge/steward/interfaces.py`
 
@@ -471,8 +471,8 @@ components still act through the CLI (see Usage).
 - `def deferred_runs(path: Path, since: date | None) -> tuple[list[Owed], list[str]]` — every journaled run record on or after `since` (UTC) whose `deferred` list is not empty. [AST:src/pyforge/steward/preflight_verify.py:L91]
 - `def skipped_pushes(path: Path, since: date | None) -> tuple[list[Owed], list[str]]` — every skip-log line on or after `since` (UTC), branch deletes left out. [AST:src/pyforge/steward/preflight_verify.py:L141]
 - `def full_preflight_env(base: Mapping[str, str]) -> dict[str, str]` — the hook's environment for the preflight, with the scope forced to `full`. [AST:src/pyforge/steward/preflight_verify.py:L169]
-- `def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult` — lists what was left to CI since `since`, then runs the full preflight on HEAD. [AST:src/pyforge/steward/preflight_verify.py:L176]
-- `class PreflightDuty` — `steward preflight`: one verb, `verify-deferred`. [AST:src/pyforge/steward/preflight_verify.py:L230]
+- `def verify_deferred(deps: VerifyDeps, *, since: date | None) -> DutyResult` — lists what was left to CI since `since`, then runs the full preflight on HEAD. [AST:src/pyforge/steward/preflight_verify.py:L192]
+- `class PreflightDuty` — `steward preflight`: one verb, `verify-deferred`. [AST:src/pyforge/steward/preflight_verify.py:L249]
 
 ### `src/pyforge/steward/bootstrap.py`
 

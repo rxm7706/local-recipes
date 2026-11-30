@@ -467,6 +467,73 @@ def test_resolve_for_catalog_dataset_non_local_parquet_degrades_honestly():
     assert "not found" not in info.reason
 
 
+def test_resolve_for_catalog_dataset_versioned_parquet_has_no_local_file_provenance(tmp_path):
+    """DW-10-5-3: ``_describe()["filepath"]`` of a Kedro-versioned dataset is the UN-versioned base path, not the
+    version actually loaded, so its mtime would describe the wrong file. A file sitting at the base path is the case
+    that used to be reported as ``file-mtime``."""
+    from kedro.io import DataCatalog
+    from kedro.io.core import Version
+    from kedro_datasets.pandas import ParquetDataset
+
+    from pyforge.atlas import provenance as _provenance_mod
+
+    base = tmp_path / "x.parquet"
+    base.write_bytes(b"not the loaded version")
+    catalog = DataCatalog(datasets={"v_ds": ParquetDataset(filepath=str(base), version=Version(None, None))})
+
+    info = _provenance_mod.resolve_for_catalog_dataset(catalog, "v_ds", loaded_value=None)
+
+    assert info.kind == "unavailable"
+    assert info.build_stamp is None
+    assert info.reason == "versioned dataset"
+
+
+def test_resolve_for_catalog_dataset_request_dataset_composing_an_api_dataset_is_a_live_fetch():
+    """DW-10-5-6: ``PyPIJsonRequestDataset`` COMPOSES ``APIDataset`` (``self._inner``) rather than subclassing it,
+    and its ``load()`` is the live fetch, so "now" is its provenance, as for the bare ``APIDataset``."""
+    import datetime
+
+    from kedro.io import DataCatalog
+
+    from pyforge.atlas import provenance as _provenance_mod
+    from pyforge.atlas.datasets import PyPIJsonRequestDataset
+
+    catalog = DataCatalog(datasets={"req_ds": PyPIJsonRequestDataset(url="https://pypi.invalid")})
+
+    before = datetime.datetime.now(tz=datetime.UTC)
+    info = _provenance_mod.resolve_for_catalog_dataset(catalog, "req_ds", loaded_value=None)
+    after = datetime.datetime.now(tz=datetime.UTC)
+
+    assert info.kind == "live-fetch"
+    assert before <= datetime.datetime.fromisoformat(info.build_stamp) <= after
+
+
+def test_resolve_row_fetched_at_normalises_milliseconds_without_the_write_boundary_warning(caplog):
+    """DW-10-5-8: ``IncrementalParquetDataset._to_epoch_seconds`` warns once per ``save()``; the provenance read
+    reuses it per read, where that warning is log noise proportional to read volume. The read passes ``warn=False``
+    and reports the right stamps; the write boundary still warns by default."""
+    import logging
+
+    import pandas as pd
+
+    from pyforge.atlas import provenance as _provenance_mod
+    from pyforge.atlas.datasets import IncrementalParquetDataset
+
+    frame = pd.DataFrame({"fetched_at": [1_577_923_200_000, 1_577_836_800_000]})  # 2020-01-02 and 2020-01-01, in ms
+
+    with caplog.at_level(logging.WARNING):
+        info = _provenance_mod._resolve_row_fetched_at(frame, "fetched_at")
+
+    assert info.kind == "row-fetched-at"
+    assert info.build_stamp.startswith("2020-01-01T00:00:00")
+    assert info.build_stamp_newest.startswith("2020-01-02T00:00:00")
+    assert not [r for r in caplog.records if "ms-magnitude" in r.getMessage()]
+
+    with caplog.at_level(logging.WARNING):
+        IncrementalParquetDataset._to_epoch_seconds(frame["fetched_at"])
+    assert [r for r in caplog.records if "ms-magnitude" in r.getMessage()]
+
+
 def test_resolve_row_fetched_at_reads_object_dtype_timestamp_strings():
     """Review pass 4: a ``fetched_at`` column that round-tripped through
     Parquet as object-dtype ISO-8601 STRINGS (or ``datetime.datetime``

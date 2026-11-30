@@ -1,14 +1,14 @@
 # Adoption register — every bmad-suite member has a verdict and a wielder
 
-Companion of `spec-bmad-suite-lifecycle` (CAP-1, CAP-3). Measured 2026-09-06 against
-`steward suite pipeline-truth` (13/13 recipe = channel = installed), `provision.py`
+Companion of `spec-bmad-suite-lifecycle` (CAP-1, CAP-3). Baseline 2026-09-06; a row's own date governs.
+Taken then against `steward suite pipeline-truth` (13/13 recipe = channel = installed), `provision.py`
 `_SUPPORTED_MODULES`, and the installed `.claude/skills/` tree. A member's wiring changes only by
 changing its row; this table supersedes `spec-bmad-suite-channel-product`'s "never wire-everything"
 constraint and closes `one-front-door` row 6.
 
 ## 1. Members
 
-| # | Member (version) | Install class | Wired 2026-09-06 | Verdict | Wielder | Provisioning path | Hazards | Status / story |
+| # | Member (version) | Install class | Wired (row date) | Verdict | Wielder | Provisioning path | Hazards | Status / story |
 |---|---|---|---|---|---|---|---|---|
 | 1 | `bmad-method` 6.12.0 | installer-tree | present | wield (substrate) | all stations | steward Epic 14 (`upgrade bmad-core`) | installed-stage caveat: pipeline-truth reads conda-meta, not `_bmad/_config/manifest.yaml` | era tail: 30.1–30.5, 14.9 |
 | 2 | `bmad-loop` 0.11.1 | runner-home | provisionable | wield | marshal (wrap, never absorb) | `steward provision --runner bmad-loop --env …` | npm-invisible; uv-from-git native path | meta-test 30.4 |

@@ -397,7 +397,7 @@
       ],
       "return_type": "tuple[Any, ProvenanceInfo]",
       "source_file": "src/shared/packages/pyforge-atlas/src/pyforge/atlas/provenance.py",
-      "source_line": 326,
+      "source_line": 325,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",

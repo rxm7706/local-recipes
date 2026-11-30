@@ -72,13 +72,9 @@ class ParityFinding:
 
 def discover_cli_verbs() -> frozenset[str]:
     """Return top-level ``marshal`` subcommand names from the live parser."""
-    from pyforge.marshal.cli.main import _build_parser
+    from pyforge.marshal.cli.main import top_level_verbs
 
-    parser = _build_parser()
-    for action in parser._actions:
-        if getattr(action, "dest", None) == "command" and action.choices:
-            return frozenset(action.choices)
-    raise RuntimeError("marshal CLI parser has no top-level command choices")
+    return top_level_verbs()
 
 
 def tool_cli_verb(spec: Mapping[str, Any]) -> str | None:

@@ -103,6 +103,23 @@ def test_fleet_scan_memo_keeps_only_a_success(tmp_path: Path, monkeypatch: pytes
     assert scans == [({}, None)]
 
 
+def test_fleet_scan_progress_stays_off_stdout(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    class _Gen:
+        def scan_fleet(self, *args: object) -> dict:
+            print("[fleet] scanning")
+            return {"rows": [{"id": "a"}]}
+
+    monkeypatch.setattr(board, "_load_dashboard_generate", lambda target: _Gen())
+    payload = board._FleetScan(tmp_path).fleet()
+    captured = capsys.readouterr()
+    assert captured.out == ""
+    assert "[fleet] scanning" in captured.err
+    json.loads(json.dumps(payload))
+    assert payload == {"rows": [{"id": "a"}]}
+
+
 def test_layers_cli_invokes_audit(monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]) -> None:
     ok = (
         Finding(

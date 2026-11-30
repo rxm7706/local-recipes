@@ -94,6 +94,11 @@ class DirectoryAlreadyExistsError(FsError):
     failure" split."""
 
 
+class FsSyncError(FsError):
+    """The line is on disk and the following ``fsync`` failed. A retry must
+    not append it again."""
+
+
 # Story 4.9: fcntl.flock has no timeout parameter, so
 # acquire_advisory_lock polls with a short sleep between LOCK_NB attempts
 # instead -- mirrors this package's own "never an unbounded block"
@@ -308,7 +313,10 @@ class LocalFs:
             raise TypeError(f"payload must be a Redacted instance, got {type(payload).__name__}")
         if not path.name:
             raise FsError(f"cannot write {path}: path has no file name")
-        self.write_text_atomic(path, payload.text)
+        try:
+            atomic_write_text(path, payload.text, mode=0o600, durable=True)
+        except OSError as exc:
+            raise FsError(f"cannot write {path}: {exc}") from exc
 
     def append_line(self, path: Path, line: str, *, fsync: bool) -> None:
         """AD-30's one serialized append protocol (Story 3.1): a single
@@ -354,7 +362,10 @@ class LocalFs:
                         "never retried (see this method's own docstring)"
                     )
                 if fsync:
-                    os.fsync(fd)
+                    try:
+                        os.fsync(fd)
+                    except OSError as exc:
+                        raise FsSyncError(f"{path} written but not synced") from exc
             finally:
                 os.close(fd)
         except OSError as exc:
@@ -450,7 +461,11 @@ class LocalFs:
         try:
             path.mkdir()
         except FileExistsError as exc:
-            raise DirectoryAlreadyExistsError(f"{path} already exists") from exc
+            if path.is_dir():
+                message = f"{path} already exists"
+            else:
+                message = f"{path} is a file, not a run directory"
+            raise DirectoryAlreadyExistsError(message) from exc
         except OSError as exc:
             raise FsError(f"cannot create directory {path}: {exc}") from exc
 
@@ -473,6 +488,8 @@ class LocalFs:
         except OSError as exc:
             raise FsError(f"cannot open lock file {lock_path}: {exc}") from exc
 
+        if timeout_s < 0:
+            raise FsError(f"timeout_s must be >= 0, got {timeout_s}")
         deadline = time.monotonic() + timeout_s
         while True:
             try:

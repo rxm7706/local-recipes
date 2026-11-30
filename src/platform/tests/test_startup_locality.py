@@ -2,18 +2,16 @@
 
 from __future__ import annotations
 
-from typing import TYPE_CHECKING
+import pytest
 
 from config.locality import LOCAL
+from config.locality import PROCESS_ENV_VAR
 from config.locality import RUNTIME_ENV_VAR
 from config.locality import is_deployed
 from config.locality import is_local
 from config.locality import is_serving_process
 from config.startup import is_deployed as startup_is_deployed
 from config.startup import is_serving_process as startup_is_serving_process
-
-if TYPE_CHECKING:
-    import pytest
 
 
 def test_absent_runtime_is_deployed(monkeypatch: pytest.MonkeyPatch) -> None:
@@ -37,3 +35,20 @@ def test_explicit_local_is_not_deployed(monkeypatch: pytest.MonkeyPatch) -> None
 def test_startup_reexports_locality_by_identity() -> None:
     assert startup_is_deployed is is_deployed
     assert startup_is_serving_process is is_serving_process
+
+
+@pytest.mark.parametrize(
+    ("value", "serving"),
+    [
+        (None, True),
+        ("serving", True),
+        ("management", False),
+        ("worker", True),
+    ],
+)
+def test_process_serves_unless_management(monkeypatch, value, serving) -> None:
+    if value is None:
+        monkeypatch.delenv(PROCESS_ENV_VAR, raising=False)
+    else:
+        monkeypatch.setenv(PROCESS_ENV_VAR, value)
+    assert is_serving_process() is serving

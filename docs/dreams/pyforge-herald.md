@@ -1103,6 +1103,18 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   for download every committed version of its poster. **For herald:** this entry binds `spec-pyforge-herald` CAP-67
   (minted) and decomposes as Epic 69. Owner `spec-pyforge-herald`.
 
+- **2026-11-29 (the deferral burn-down closes what is done and fixes what is small) — Ruled:** the
+  triage of 2026-11-29 (ten read-only agents against main `29ed526669`, recorded in
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/`) found
+  21 herald rows already fixed, obsolete or duplicate and 14 quick fixes, of 54 open. The 14
+  Story-sized rows and the 5 ruling rows stay out of this run. Operator ruling of 2026-11-29
+  ("closures + all 327"): close every confirmed row and make every quick fix. **For herald:** this
+  entry binds no new capability — every closure and every quick fix stays under the CAP its row names,
+  realized with no text change — and decomposes as Epic 70. **Constraints:** confirm each closure in
+  the file, line or commit its evidence names before the row moves; a quick fix that grows past about
+  30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
+  open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`.
+
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/deck-family-currency.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/deck-family-currency.md`.*

@@ -660,7 +660,7 @@ def _gather_run_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> _RunJou
             if entry.run_id != run_id or entry.phase is not Phase.OUTCOME:
                 continue
             candidate = entry.payload.get("pid")
-            if not (isinstance(candidate, int) and not isinstance(candidate, bool)):
+            if not (isinstance(candidate, int) and not isinstance(candidate, bool) and candidate > 0):
                 continue
             if launch_pid_ts is None or entry.ts > launch_pid_ts:
                 launch_pid = candidate
@@ -684,7 +684,7 @@ def _gather_run_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> _RunJou
             if entry.run_id != run_id:
                 continue
             candidate = entry.payload.get("pid")
-            if not (isinstance(candidate, int) and not isinstance(candidate, bool)):
+            if not (isinstance(candidate, int) and not isinstance(candidate, bool) and candidate > 0):
                 continue
             if supervisor_pid_ts is None or entry.ts > supervisor_pid_ts:
                 supervisor_pid = candidate
@@ -1593,7 +1593,7 @@ def _merged_keys_for_slug(
     nothing."""
     findings: list[Finding] = []
     project_data: Mapping[str, object] = {}
-    if policy_core._is_valid_project_slug(slug):
+    if policy_core.is_valid_project_slug(slug):
         policy_path = conventional_project_policy_path(slug)
         try:
             present = policy_path.is_file()
@@ -2443,7 +2443,10 @@ def _run_detail(
     """One run's full detail view (Story 5.2): the FULL story sequence
     (``RunStatusSnapshot.tasks``, in ``state.json``'s own order), each
     story's own gate verdict (``cli/deploy.py::_gather_gate_verdicts``,
-    reused verbatim -- the SAME helper ``run_batch_pr`` already calls),
+    reused verbatim -- the SAME helper ``run_batch_pr`` already calls).
+    That verdict is project-scoped: every Tier-3 run of this slug, not the
+    one run this view is showing. The text line says ``gate_verdict=`` and
+    the JSON field is ``gate_verdict``; both are that project-scoped value.
     escalation/deferral state (``RunStatusSnapshot``'s own already-shipped
     fields), per-story consumption (``_gather_run_journal_facts``'s own
     Story 5.2 ``budget_by_story`` field, off the SAME fold Story 5.1's own
@@ -2494,9 +2497,15 @@ def _run_detail(
         )
 
     run_dir = git_repo_root / "_bmad-output" / "projects" / slug / "implementation-artifacts" / "runs" / run_id
+    project_dir = run_dir.parents[2]
     if not fs.is_dir(run_dir):
         row, not_found_finding = status_core.build_run_detail(
-            status_core.RunDetailFacts(project=slug, run_id=run_id, found=False)
+            status_core.RunDetailFacts(
+                project=slug,
+                run_id=run_id,
+                found=False,
+                project_missing=not fs.is_dir(project_dir),
+            )
         )
         if not_found_finding is not None:
             findings.append(not_found_finding)
@@ -2730,7 +2739,12 @@ def _render_text_status(data: Mapping[str, object], findings: tuple[Finding, ...
         # own reason/artifact inline -- `--format json` output is
         # unaffected (same fields either way, NFR-12).
         escalated = home["state"] == "paused-on-escalation"
-        prefix = "[ESCALATED] " if escalated else ""
+        if escalated:
+            prefix = "[ESCALATED] "
+        elif home["state"] == "unknown":
+            prefix = "[UNKNOWN] "
+        else:
+            prefix = ""
         # Story 25.5 (CAP-5): the machine field keeps the bare token
         # `"awaiting-operator"`; the remedy suffix is the HUMAN projection
         # of that same field (`status_core.AWAITING_OPERATOR_REMEDY`, the
@@ -2921,7 +2935,7 @@ def _render_text_run_detail(data: Mapping[str, object], findings: tuple[Finding,
             line = (
                 f"  {story['story_key']} phase={story['phase']} "
                 f"commit_sha={story['commit_sha']} branch={story['branch']!r} "
-                f"gate_verdict={story['gate_verdict']} "
+                f"gate_verdict={story['gate_verdict']} (project-scoped) "
                 f"budget_consumed={story['budget_consumed']}{story_budget_usd_text}{story_savings_text}"
             )
             # Story 25.5: the recovery pointer, appended only when set --

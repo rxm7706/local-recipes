@@ -468,6 +468,51 @@ def test_reconcile_spec_surface_drift_stamps_branch_specs_when_verdict_is_clean(
     assert vcs.pushed == []
 
 
+def test_a_fix_turn_reconcile_makes_the_landing_reconcile_a_no_op(tmp_path: Path, monkeypatch) -> None:
+    """DW-marshal-85-5-3: the fix turn stamps the drifted specs, so the landing reconcile of the same
+    paths finds nothing left to stamp."""
+    from pyforge.marshal.core.journal import Phase
+    from pyforge.marshal.dispatch_supervisor.__main__ import _reconcile_fix_turn_spec_surface
+
+    process = FakeProcess()
+    _install_fake_spec_surface(monkeypatch, (_drift_on(_CORE_SPEC, "src/a.py"),), process=process)
+    vcs = _ReconcileVcs(changed=("src/a.py",))
+    worktree = tmp_path / "wt"
+    worktree.mkdir()
+
+    def journal_fix(phase: Phase, payload: dict[str, object]) -> None:
+        del phase, payload
+
+    ok, message = _reconcile_fix_turn_spec_surface(
+        vcs=vcs,
+        process=process,
+        repo_root=tmp_path,
+        worktree=worktree,
+        slug="pyforge-marshal",
+        story_key="85.5",
+        run_id="run-85-5",
+        head_before_turn="before",
+        fix_intent_id=None,
+        journal_fix=journal_fix,
+    )
+    stamps_after_fix = _calls(process, "spec_surface_check.py")
+    landing = _reconcile_spec_surface_drift(
+        git_repo_root=tmp_path,
+        worktree=worktree,
+        head_branch=_BRANCH,
+        key=normalize("85-5-example"),
+        run_id="run-85-5",
+        vcs=vcs,
+        process=process,
+        push_when_done=False,
+    )
+    stamps_after_land = _calls(process, "spec_surface_check.py")
+    assert ok is True and message is None
+    assert stamps_after_fix
+    assert landing.refuse is False
+    assert len(stamps_after_land) == len(stamps_after_fix)
+
+
 def test_reconcile_spec_surface_drift_noop_when_no_drift_findings(tmp_path: Path, monkeypatch) -> None:
     """No 'drift'/'drift-presumed' findings at all -- nothing to reconcile,
     no side effects."""
@@ -3431,6 +3476,20 @@ def test_an_empty_head_inside_the_grace_never_merges(tmp_path: Path, monkeypatch
     assert _codes(envelope) == ["MRS-DISP-057"]
     assert "no check run was reported" in envelope.findings[0].message
     assert envelope.data["landing_checks"]["outcome"] == "timeout"
+
+
+def test_a_held_draft_still_pending_at_timeout_does_not_mark_the_pr_ready(tmp_path: Path, monkeypatch) -> None:
+    class _Pending(_HeldDraftForge):
+        def check_runs(self, repo, ref):
+            self.call_log.append(("check_runs", getattr(ref, "value", ref)))
+            return _PENDING
+
+    forge = _Pending()
+    clock = _FakeClock()
+    result, envelope = _land_waiting(tmp_path, forge, clock, monkeypatch, dispatch={"landing_check_timeout_minutes": 1})
+    assert result.verdict == DispatchLandingVerdict.REFUSED
+    assert "MRS-DISP-057" in _codes(envelope)
+    assert _set_pr_draft_calls(forge) == []
 
 
 def test_a_zero_grace_merges_an_empty_head_on_the_first_poll(tmp_path: Path, monkeypatch) -> None:

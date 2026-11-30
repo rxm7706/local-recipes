@@ -25,6 +25,7 @@ table that counted only mason + atlas toward the historical 2-of-6.
 from __future__ import annotations
 
 import json
+import os
 from collections.abc import Iterable, Mapping, Sequence
 from dataclasses import asdict, dataclass
 from pathlib import Path
@@ -43,7 +44,16 @@ class StationCoverage:
 
 
 def resolve_repo_root(start: Path | None = None) -> Path:
-    """Walk parents from ``start`` (default: this file) to the repo root."""
+    """Walk parents from ``start`` (default: this file) to the repo root.
+
+    ``MARSHAL_REPO_ROOT`` wins when it names a checkout with ``pixi.toml`` and ``.claude``.
+    """
+    override = os.environ.get("MARSHAL_REPO_ROOT", "").strip()
+    if override:
+        root = Path(override)
+        if (root / "pixi.toml").is_file() and (root / ".claude").is_dir():
+            return root
+        raise FileNotFoundError(f"MARSHAL_REPO_ROOT {root} is not a checkout (pixi.toml + .claude)")
     here = Path(start) if start is not None else Path(__file__).resolve()
     for parent in [here, *here.parents]:
         if (parent / "pixi.toml").is_file() and (parent / ".claude").is_dir():

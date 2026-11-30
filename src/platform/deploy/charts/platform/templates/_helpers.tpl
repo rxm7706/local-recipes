@@ -316,6 +316,8 @@ Story 12.6 AUTH + Story 20.2 cache≠broker.
   value: {{ .Values.django.adminUrl | quote }}
 - name: DJANGO_ALLOWED_HOSTS
   value: {{ .Values.django.allowedHosts | quote }}
+- name: WAGTAILADMIN_BASE_URL
+  value: {{ printf "https://%s" .Values.ingress.host | quote }}
 - name: DJANGO_SECURE_SSL_REDIRECT
   value: {{ .Values.django.secureSslRedirect | quote }}
 - name: DATABASE_URL

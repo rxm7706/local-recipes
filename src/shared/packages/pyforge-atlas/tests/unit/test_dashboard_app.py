@@ -239,6 +239,18 @@ def test_provenance_line_known_kind_states_the_stamp():
     assert "file-mtime" in line
 
 
+def test_provenance_line_shows_the_whole_stamp_range_when_the_newest_is_recorded():
+    """DW-10-5-4: a ``row-fetched-at`` read carries the oldest AND the newest recorded stamp; the line shows both."""
+    info = ProvenanceInfo(
+        kind="row-fetched-at",
+        build_stamp="2026-01-01T00:00:00+00:00",
+        build_stamp_newest="2026-01-03T00:00:00+00:00",
+    )
+    line = app._provenance_line(info)
+    assert "`2026-01-01T00:00:00+00:00 .. 2026-01-03T00:00:00+00:00`" in line
+    assert "row-fetched-at" in line
+
+
 def test_note_on_a_page_with_available_data_is_not_a_gap():
     """Story 37.11: a note on a page whose own dataset is available describes it."""
     page = app.PageDef("note-page-3711", "Note Page", "some-cli", "bsl-shell", note="wired to x")

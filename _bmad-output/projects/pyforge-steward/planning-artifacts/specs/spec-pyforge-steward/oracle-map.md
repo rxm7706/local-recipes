@@ -126,7 +126,7 @@ same change.
 | CAP-101 | — | platform | `src/platform/tests/test_celery_hardening_and_builds_pool.py` | |
 | CAP-102 | — | platform | `src/platform/tests/policy/test_dependency_policy.py` | |
 | CAP-103 | — | script | `tests/scripts/test_build_pixi_mirror.py` | |
-| CAP-104..CAP-108 | `workspace.py`, `cli.py` | package | `unit/test_workspace.py`, `unit/test_workspace_edges.py`, `unit/test_workspace_clean_delete.py`, `unit/test_workspace_mypy_caches.py` | Story 117.24: `start` and `clean` copy the per-environment mypy caches. |
+| CAP-104..CAP-108 | `workspace.py`, `cli.py` | package, live-tree | `unit/test_workspace.py`, `unit/test_workspace_edges.py`, `unit/test_workspace_clean_delete.py`, `unit/test_workspace_mypy_caches.py`, `meta/test_workspace_lock_sentinels_are_ignored.py` | Story 117.24: `start` and `clean` copy the per-environment mypy caches. |
 | CAP-109 | `dashboard/middleware.py`, `dashboard/declarations.py` | package | `unit/test_dashboard_middleware.py`, `unit/test_dashboard_declarations.py` | |
 | CAP-110 | `dashboard/declarations.py`, `dashboard/filtering.py`, `dashboard/cache.py` | package | `unit/test_dashboard_filtering.py`, `unit/test_dashboard_cache.py`, `unit/test_dashboard_declarations.py` | |
 | CAP-111 | `dashboard/navigation.py`, `dashboard/views.py` | package | `unit/test_dashboard_navigation.py`, `unit/test_dashboard_views.py` | |
@@ -161,7 +161,7 @@ same change.
 | CAP-146..CAP-149 | `sprint_ledger_query.py`, `data/sprint-ledger-query.schema.json`, `dashboard/views_htmx.py`, `cli.py` | live-tree | `unit/test_sprint_ledger_query.py`, `unit/test_dashboard_admin_and_htmx.py` | |
 | CAP-150 | `sprint_ledger_query.py`, `cli.py` | live-tree | `unit/test_sprint_ledger_query.py` | |
 | CAP-151 | — | script | `tests/scripts/test_sbom_laptop_gate.py` | The `pyforge-foundry-full` environment itself is `pixi.toml`. |
-| CAP-152 | `provision.py`, `upgrade.py`, `suite.py`, `bootstrap.py` | package, live-tree | `meta/test_no_station_assumes_local_recipes.py`, `unit/test_platform_ci_local_concurrency.py`, `unit/test_platform_ci_local_env_sync.py`, `unit/test_platform_ci_local_killed_holder.py` | |
+| CAP-152 | `provision.py`, `upgrade.py`, `suite.py`, `bootstrap.py` | live-tree | `meta/test_no_station_assumes_local_recipes.py`, `unit/test_platform_ci_local_concurrency.py`, `unit/test_platform_ci_local_env_sync.py`, `unit/test_platform_ci_local_killed_holder.py` | |
 | CAP-153 | — | live-tree, script | `meta/test_lint_types_django_tables.py`, `meta/test_lint_types_bmad_scripts.py`, `meta/test_lint_types_platform.py`, `unit/test_lint_types_not_yet_clean.py`, `unit/test_target_version_check_surfaces.py`, `tests/scripts/test_lint_types_gate.py` | The gate is `scripts/lint_types.py`. |
 | CAP-154 | `bootstrap.py`, `cli.py` | live-tree, script | `unit/test_bootstrap_setup.py`, `tests/scripts/test_commit_msg_hook.py`, `tests/scripts/test_lint_types_gate.py` | |
 | CAP-155 | `workspace.py` | package | `unit/test_workspace.py` | |
@@ -216,3 +216,4 @@ no capability claims is listed here, one row each, with the reason:
 
 | Test module | Reason |
 |---|---|
+| `unit/test_deferral_flatten.py` | Deferral burn-down checks (flatten collisions, the CIS skill tuple, a sync field-type refusal) that no one capability claims. |

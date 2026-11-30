@@ -120,6 +120,14 @@ def test_a_spec_change_still_only_rate_limits_a_verify_gate(tmp_path: Path) -> N
     assert [r.decision for r in results] == [re_preflight.RePreflightDecision.RATE_LIMITED]
 
 
+def test_a_first_seen_verify_gate_refusal_clears_once(tmp_path: Path) -> None:
+    _write_spec(tmp_path, "---\ntype: feature\n---\n# a\n")
+    kept, results = _reconcile(tmp_path, detail="MRS-GATE-001: verify failed", prior=None)
+
+    assert kept == {}
+    assert [r.decision for r in results] == [re_preflight.RePreflightDecision.CLEARED]
+
+
 @pytest.mark.parametrize("gate", ["MRS-DISP-041", "MRS-DISP-053", "MRS-DISP-055"])
 def test_the_other_dispatch_refusals_stay_out_of_the_re_preflight_set(gate: str) -> None:
     assert not re_preflight.is_re_preflightable_gate(gate)

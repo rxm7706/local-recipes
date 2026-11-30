@@ -187,7 +187,9 @@ def load_config(path: str | Path) -> SyncConfig:
     github_values = _require_section(document_path, document.get("github"), "github", _REQUIRED_GITHUB_FIELDS)
     jira_values = _require_section(document_path, document.get("jira"), "jira", _REQUIRED_JIRA_FIELDS)
 
-    field_overrides = document.get("field_overrides") or {}
+    field_overrides = document.get("field_overrides")
+    if field_overrides is None:
+        field_overrides = {}
     if not isinstance(field_overrides, dict):
         raise SyncConfigError(f"{document_path}: 'field_overrides' must be a mapping")
     for field_name, authority in field_overrides.items():
@@ -203,7 +205,9 @@ def load_config(path: str | Path) -> SyncConfig:
                 "override -- github is the default and never needs to be named)"
             )
 
-    user_mapping = document.get("user_mapping") or {}
+    user_mapping = document.get("user_mapping")
+    if user_mapping is None:
+        user_mapping = {}
     if not isinstance(user_mapping, dict):
         raise SyncConfigError(f"{document_path}: 'user_mapping' must be a mapping")
     for github_login, jira_account_id in user_mapping.items():
@@ -247,7 +251,9 @@ def load_config(path: str | Path) -> SyncConfig:
             f"mapped to the same jira accountId) -- {duplicate_values!r}"
         )
 
-    status_mapping = document.get("status_mapping") or {}
+    status_mapping = document.get("status_mapping")
+    if status_mapping is None:
+        status_mapping = {}
     if not isinstance(status_mapping, dict):
         raise SyncConfigError(f"{document_path}: 'status_mapping' must be a mapping")
     for jira_status, github_status in status_mapping.items():
@@ -868,6 +874,21 @@ def _parse_content(
     return None, content_ref, True
 
 
+def _refuse_single_select_where_text_is_configured(
+    config: SyncConfig,
+    field_values: dict[str, str],
+    single_select_field_values: dict[str, str],
+) -> None:
+    """A TEXT field id that GitHub returned only as a single-select is a mis-wire."""
+    for field_id in (
+        config.github_link_field_id,
+        config.github_status_field_id,
+        config.github_baseline_field_id,
+    ):
+        if field_id and field_id not in field_values and field_id in single_select_field_values:
+            raise SyncConfigError(f"field {field_id} is single-select, expected TEXT")
+
+
 def get_project_item(
     item_id: str, *, config: SyncConfig, credential: HostScopedCredential, transport: TransportFn
 ) -> GitHubItemState:
@@ -889,6 +910,7 @@ def get_project_item(
 
     field_values = _parse_text_field_values(node)
     single_select_field_values = _parse_single_select_field_values(node)
+    _refuse_single_select_where_text_is_configured(config, field_values, single_select_field_values)
     assignee, content_ref, assignee_unknown = _parse_content(node)
 
     baseline_raw = field_values.get(config.github_baseline_field_id)

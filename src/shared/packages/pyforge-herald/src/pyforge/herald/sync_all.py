@@ -44,7 +44,9 @@ through ``dispatch`` (AD-6).
 **``--dry-run`` writes nothing.** Neither script behind the two steps has a
 dry-run mode of its own, so ``--dry-run`` calls neither: it reports each
 targeted deck as ``would-sync`` (with the flag on, a deck whose every target
-is current reports ``unchanged``).
+is current reports ``unchanged``). The one read it adds is ``deck-facts <slug>
+--check`` (``FactsRefresher.facts_would_move``): a deck whose derived files
+are current but whose marked facts would move reports ``would-sync (facts)``.
 """
 
 from __future__ import annotations
@@ -64,6 +66,10 @@ from .deck_pipeline import DeckExporter, _discover_export_files, select_exporter
 _SUMMARY_REFRESHED_RE = re.compile(r"^summary\s+\S+:\s+(\d+) refreshed", re.MULTILINE)
 """Matches ``scripts/deck_facts.py``'s own ``--refresh`` summary line
 (``f"summary   {slug}: {n_refreshed} refreshed, {n_skipped} skipped"``)."""
+
+# ``deck-facts --check`` ends with ``summary   <slug>: N unmarked, M mismatch, D drifted, ...``; a
+# refresh rewrites a mark that mismatches its ledger row and re-derives a drifted row, nothing else.
+_SUMMARY_CHECK_RE = re.compile(r"^summary\s+\S+:\s+\d+ unmarked, (\d+) mismatch, (\d+) drifted", re.MULTILINE)
 
 _WROTE_MARKER = ": wrote "
 """Matches ``scripts/deck_trio.py``'s own ``_write_if_changed`` convention
@@ -108,6 +114,7 @@ class DeckSyncReport:
     error: str | None = None
     exported: bool = False
     skipped: tuple[str, ...] = ()
+    facts_only: bool = False
     published: tuple[published.PublishedArtifact, ...] = ()
 
     @property
@@ -122,6 +129,8 @@ class DeckSyncReport:
         if self.error is not None:
             return ("failed",)
         if self.dry_run:
+            if self.facts_only:
+                return ("would-sync (facts)",)
             return ("would-sync",) if self.would_sync else ("unchanged",)
         out: list[str] = []
         if self.overrode:
@@ -151,6 +160,12 @@ class FactsRefresher(Protocol):
         """Run ``deck-facts <slug> --refresh``; return the count of literals
         overridden this run (0 == no-op). Raise ``errors.HeraldError``
         naming what failed; never partially apply."""
+        ...
+
+    def facts_would_move(self, *, slug: str, repo_root: Path) -> bool:
+        """Run ``deck-facts <slug> --check`` (writes nothing); return whether a
+        refresh would move a marked value or a ledger row. Raise
+        ``errors.HeraldError`` naming what failed."""
         ...
 
 
@@ -204,6 +219,22 @@ class PixiFactsRefresher:
         )
         match = _SUMMARY_REFRESHED_RE.search(completed.stdout)
         return int(match.group(1)) if match else 0
+
+    def facts_would_move(self, *, slug: str, repo_root: Path) -> bool:
+        # ``deck-facts --check`` is advisory and exits 0 whatever it finds, so the verdict is read
+        # from its summary line, not its exit code.
+        if not (repo_root / "presentations" / slug / "facts.yaml").is_file():
+            return False
+        completed = _run_bounded(
+            ["pixi", "run", "-e", "pyforge-guild", "deck-facts", slug, "--check"],
+            cwd=repo_root,
+            timeout=self._timeout,
+            what="deck-facts --check",
+        )
+        match = _SUMMARY_CHECK_RE.search(completed.stdout)
+        if match is None:
+            raise errors.HeraldError(f"deck-facts --check printed no summary line for {slug!r} in {repo_root}")
+        return int(match.group(1)) > 0 or int(match.group(2)) > 0
 
 
 class PixiDeckDeriver:
@@ -304,7 +335,11 @@ def _sync_one_deck(
     record = published.read_record(repo_root, slug) or () if gated else ()
     if dry_run:
         would = not gated or bool(refresh.stale_steps(repo_root, slug))
-        return DeckSyncReport(slug=slug, dry_run=True, would_sync=would, published=record)
+        facts_only = False
+        if facts_refresher.facts_would_move(slug=slug, repo_root=repo_root):
+            facts_only = not would
+            would = True
+        return DeckSyncReport(slug=slug, dry_run=True, would_sync=would, facts_only=facts_only, published=record)
     overrode = facts_refresher.refresh(slug=slug, repo_root=repo_root)
     try:
         if gated:

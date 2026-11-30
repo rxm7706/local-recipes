@@ -156,17 +156,28 @@ class PostgresGraphStore:
             )
 
     def _load(self) -> None:
-        _psycopg, sql = _import_psycopg()
-        with self._connect() as conn:
-            rows = conn.execute(
-                sql.SQL(
-                    """
-                    SELECT id, kind, title, text, citation,
-                           valid_from, valid_until, superseded_by, stale
-                    FROM {}
-                    """
-                ).format(self._table())
-            ).fetchall()
+        psycopg, sql = _import_psycopg()
+        try:
+            with self._connect() as conn:
+                rows = conn.execute(
+                    sql.SQL(
+                        """
+                        SELECT id, kind, title, text, citation,
+                               valid_from, valid_until, superseded_by, stale
+                        FROM {}
+                        """
+                    ).format(self._table())
+                ).fetchall()
+        except psycopg.errors.InsufficientPrivilege as exc:
+            raise GraphSchemaMissing(
+                f"graph_nodes is not readable by this role -- apply Liquibase "
+                f"changeset {GRANTS_CHANGESET_ID} (src/platform/db/changelog)"
+            ) from exc
+        except psycopg.errors.UndefinedColumn as exc:
+            raise GraphSchemaMissing(
+                "graph_nodes is missing a column this store reads (stale) -- apply the "
+                "Liquibase changeset that adds it (src/platform/db/changelog)"
+            ) from exc
         self.compiled_at = next((row[5] for row in rows if row[0] == COMPILED_AT_ROW_ID), None)
         self._nodes = {
             row[0]: GraphNode(

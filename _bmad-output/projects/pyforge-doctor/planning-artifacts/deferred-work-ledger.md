@@ -279,7 +279,8 @@ status: closed
   summary: marshal's promoter cannot suffix around an id collision, so a minted id that reuses a promoted-follow-up id silently cancels a real promotion.
   evidence: Found by review pass 4 (Blind Hunter). Verified by direct inspection of `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py`: `promoted_id()` is documented as having "no numeric counter" and returns the follow-up shape built from `render_filename_slug(story_key)` alone, while `deferrals_to_promote()` skips any candidate whose `promoted_id` already appears as a complete token in the tracked text (`_tracked_promoted_ids`, `_PROMOTED_ID_TOKEN_RE`). The emitter can suffix around a collision; the promoter cannot. So once an emitter-minted entry for a story is promoted into the tracked ledger, a genuine `review-budget-followup` deferral for that same story is dropped by `marshal land` with no error, and its Tier-3 generic id then reds the deferred-work gate with nothing able to close it. Live today for this very story: `DW-FU-7-1` is already in doctor's tracked ledger. This is causally distinct from `DW-FU-7-1-2`, and in fact falsifies that entry's stated premise -- it records the overlap as "collision-safe by suffix", which holds only on the emitter side. Not patched in this pass: Story 7.1's Never clause scopes the promotion mechanism out ("Never touch the tracked ledger, the promotion mechanism..."), and the shape mapping itself is operator-confirmed in the epic. Resolving it is a planning-level decision on `DW-FU-7-1-2`'s ground, now with the harder constraint that suffixing is not a workaround.
   severity: low
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: bmad-dev-auto is gone, and bmad-build-auto step-04 writes only a spec `deferred:` list. Intake mints `DW-<station>-<story>`, which cannot collide with the old `DW-FU-` promoter form. (deferral burn-down, Story 76.1)
   verified: 2026-10-01 — STANDS — src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/deferred_work.py:197-201 — promoted_id is still `DW-FU-{render_filename_slug(story_key)}` with no counter, and deferrals_to_promote (:238-275) skips a candidate whose id already appears as a token in the tracked text. The live caller is marshal cli/land.py:1133-1182, and bmad_loop/engine.py still emits `review-budget-followup`. Severity medium -> low by the 2026-10-01 triage. (2026-09-30 deferral burn-down triage)
   promoted: 2026-08-11 (landing pass, doctor 7-1 review)
 
@@ -2382,7 +2383,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred 9cc841072d32 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-09-19 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: SPEC.md CAP-53 reads `(retired 2026-10-15)` and no `(ready 2026-09-17)` marker remains. (deferral burn-down, Story 76.1)
   verified: 2026-10-04 — STILL OPEN — Story 41.2 appended the CAP-53 realized-state input to `spec-pyforge-doctor`'s `.memlog.md` (the 41.2 surface reconcile entry and the CAP-53 / 30.3 re-derive input note). The `bmad-spec` re-derive of `SPEC.md` is the one step left, and a render that faithful is not a hand-edit this story may make; it is the operator's. The `scripts/spec_surface_allowlist.txt:112-117` lines stay until it lands.
   verified: 2026-10-01 — STANDS — _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md:222-227 still shows CAP-50 through CAP-54 (including the named CAP-53) all annotated '(ready 2026-09-17)', confirmed unchanged. (2026-09-30 deferral burn-down triage)
 
@@ -2821,7 +2823,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: `docs/specs/` is gone and CAP-50 is retired, so a follow-up review of that tier has nothing to review. (deferral burn-down, Story 76.1)
 
 ### DW-FRR-26-1: Follow-up review still recommended for story 26.1
 
@@ -2981,7 +2984,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:437
   origin: story-43-1 independent review, iteration 1 (R10)
   severity: low
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the plain benchmark row excludes `per-layer-`, and the quarantine row accepts a README or one run directory, in factory.py and bmad_drift_check.py. (deferral burn-down, Story 76.2)
   reason: Optional tightening; both rows classify their writers' files correctly and neither can hide a stray-suffix file.
   verified: 2026-10-12 — STANDS — the plain benchmark row is at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:402`, the per-layer row at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:407`, the quarantine row at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:396`; the script mirror at `scripts/bmad_drift_check.py:142`.
   verified: 2026-10-12 — STANDS — re-read after the Story 43.1 iteration-2 fix pass moved the rows: the plain benchmark row is at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:424`, the per-layer row at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:429`, the quarantine row at `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py:418`; the script mirror at `scripts/bmad_drift_check.py:151`.
@@ -3091,7 +3095,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   origin: spec-deferred 06670e938457 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-10-15 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: commit 3abe2957ae regenerated the flag inventories, and the stale marshal runtime-CAP counts are gone. (deferral burn-down, Story 76.1)
 
 ### DW-doctor-34-7-6: A runtime reader inside a class the retired-read walk never reads hides from `flag-retired-still-read`.
 
@@ -3299,7 +3304,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-11-12 — doctor Story 57.3 (cutover readiness, branch `cutover-readiness-2026-11-10`)
   reason: a done epic key never moves.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a note between Epic 51 and Epic 53 records that Epic 52 was never used and done epic keys never move. (deferral burn-down, Story 76.2)
 
 ### DW-doctor-cutover-2026-11-10-8: On a tree laid out as B, four repo-scope sources judge inputs that tree does not carry
 
@@ -3355,7 +3361,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-11-12 — doctor Story 57.3 (cutover readiness, branch `cutover-readiness-2026-11-10`)
   reason: the guard's file was outside Story 56.5's files, and this change adds no behaviour beyond its stories (ruling R4).
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the read-only guard treats `os.open`/`os.fdopen` writes as writes, and `sources/writer_lock.py` is a named exemption whose copies stay inside `TemporaryDirectory`. (deferral burn-down, Story 76.2)
 
 ### DW-doctor-58-1-1: The no-swallow proof on marshal's Tier-3 `deferred-work.md` skips on every clone, CI included
 
@@ -3369,7 +3376,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: low
   promoted: 2026-11-12 — doctor Story 57.3 (cutover readiness, branch `cutover-readiness-2026-11-10`)
   reason: a test redesign outside Story 58.1's split; no story of this change carries it.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the skipping live test is gone; `tests/fixtures/chain/nine-plain-headers.md` proves the nine plain headers do not swallow the following bullet. (deferral burn-down, Story 76.2)
 
 ### DW-doctor-59-1-1: A generated page's stamp reads `-dirty` on a case-insensitive checkout, and five generators fail ruff
 
@@ -3562,4 +3570,5 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: low
   promoted: 2026-11-29 — herald Epics 68 and 69 retrospective (branch `herald-followups-2026-11-29`)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: `_resolve_surface_paths` drops any path with `__pycache__` in its parts. (deferral burn-down, Story 76.2)

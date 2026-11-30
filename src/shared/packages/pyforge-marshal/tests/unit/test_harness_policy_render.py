@@ -584,6 +584,26 @@ def test_write_policy_document_wraps_oserror_in_harness_policy_write_error(tmp_p
         write_policy_document(doc, blocked)
 
 
+def test_write_policy_document_wraps_a_dumps_failure(tmp_path, monkeypatch):
+    def boom(_doc):
+        raise ValueError("dumps refused")
+
+    monkeypatch.setattr(tomlkit, "dumps", boom)
+    with pytest.raises(HarnessPolicyWriteError, match="could not serialize"):
+        write_policy_document(tomlkit.parse("a = 1\n"), tmp_path)
+
+
+def test_write_policy_toml_wraps_a_render_failure(tmp_path, monkeypatch):
+    from pyforge.marshal.adapters import harness_bmadloop as harness
+
+    def boom(*_args, **_kwargs):
+        raise TypeError("render refused")
+
+    monkeypatch.setattr(harness, "render_policy_toml", boom)
+    with pytest.raises(HarnessPolicyWriteError, match="could not render"):
+        write_policy_toml(compose(project_slug="acme", project={}, flags={})[0], tmp_path)
+
+
 # --- the CLI seam: nothing reachable called write_policy_toml -----------------
 # Story 1.10 shipped render_policy_toml/write_policy_toml with full unit coverage
 # and a meta test proving the rendered file stays untracked -- yet no operator

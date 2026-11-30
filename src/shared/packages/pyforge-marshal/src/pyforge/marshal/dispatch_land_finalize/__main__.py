@@ -32,9 +32,12 @@ from pyforge.marshal.cli.deploy import (
 )
 from pyforge.marshal.cli.land import (
     _LEDGER_DONE_STATUS,
+    _load_promote_sprint_status_module,
     _parse_sprint_ledger_statuses,
     _promote_sprint_ledger,
     _resync_home_branch,
+    _roll_up_epic_rows,
+    _sync_epic_rollup,
 )
 from pyforge.marshal.core import deferred_work, promotion
 from pyforge.marshal.core import dispatch as dispatch_core
@@ -627,6 +630,9 @@ def _promote_tier3_feed_row(fs: FsPort, root: Path, project_slug: str, key: Stor
             f"the Tier-3 sprint feed at {str(feed_path)!r} still reads {not_done} short of done for story {key} "
             f"after the rewrite; the feed was left as it was"
         )
+    rollup = _sync_epic_rollup(_load_promote_sprint_status_module())
+    if rollup is not None:
+        new_text = _roll_up_epic_rows(new_text, rollup)
     try:
         fs.write_text_atomic(feed_path, new_text)
     except FsError as exc:
@@ -955,9 +961,10 @@ def finalize_dispatch_land(
         to_promote = tuple(candidate for candidate in scan.plan.to_promote if candidate.story_key in corroborated)
     else:
         to_promote = ()
+    committed: list[str] = []
     if to_promote:
         specs_dir = root / "_bmad-output" / "projects" / project_slug / "planning-artifacts" / "specs"
-        _execute_promotion_plan(
+        committed = _execute_promotion_plan(
             to_promote,
             project_slug=project_slug,
             fs=fs,
@@ -979,7 +986,7 @@ def finalize_dispatch_land(
     # read `done` there is an ERROR finding, which the exit rule below turns into exit 1.
     not_done = _landed_key_not_done_finding(vcs, root, project_slug, key)
     landing_corroborated = feed_row_promoted = tracked_spec_promoted = False
-    tier3_promoted_keys = frozenset(candidate.story_key for candidate in to_promote)
+    tier3_promoted_keys = frozenset(committed)
     if not_done is not None:
         findings.append(not_done)
     else:
@@ -1004,7 +1011,7 @@ def finalize_dispatch_land(
             # publish. That route owns the spec; the tracked-spec step is for the session that left no twin.
             # Story 22.15: epics still matches even when the spec step is skipped or the spec already reads
             # `done` on `origin/main`.
-            if key not in tier3_promoted_keys:
+            if str(key) not in tier3_promoted_keys:
                 tracked_spec_promoted, step_finding = _promote_tracked_spec(vcs, root, project_slug, key, worktree)
             else:
                 tracked_spec_promoted, step_finding = _promote_landed_story_epics_status(

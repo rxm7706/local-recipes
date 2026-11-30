@@ -98,6 +98,11 @@ def _write_policy(repo: Path, project: str, merge_subject_template: str) -> None
     policy_path.write_text(f'merge_subject_template = "{merge_subject_template}"\n', encoding="utf-8")
 
 
+def test_a_template_without_exactly_one_key_falls_back(tmp_path: Path) -> None:
+    _write_policy(tmp_path, "pyforge-marshal", "Merge {slug}/{key}/{key} into main")
+    assert ledger._project_merge_subject_template(tmp_path, "pyforge-marshal") == ledger._MERGE_SUBJECT_TEMPLATE
+
+
 def test_landed_but_unpromoted_is_fail(tmp_path: Path) -> None:
     repo = tmp_path / "r"
     _init_repo(repo)

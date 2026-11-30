@@ -11,13 +11,8 @@ via the SAME ``policy.compose``/``cli/init.py::_home_path`` primitives
 every existing command already calls individually -- never a second,
 independent resolution mechanism.
 
-``cli/check.py`` (Story 5.6) is the first real consumer: it reads
-``context.slug`` as its own primary source for the ``data["project"]``
-field. ``factory spin``/``status``/``land`` (Story 3.3/5.1/4.8) receive a
-resolved ``MarshalContext`` as an available, currently-UNUSED ``context=``
-keyword at the dispatch boundary too -- their own internal policy/home-
-path re-derivation is deliberately NOT retrofitted onto it in this pass
-(see that story's own Design Notes).
+``cli/check.py`` and ``cli/status.py`` read ``--project`` through this
+context. ``factory spin`` and ``land`` do not.
 
 Story 15.1 adds ``LOOP_BRANCH_PREFIX`` / ``slug_from_loop_branch``: the
 ONE pure vocabulary for "this worktree branch names a fleet loop home,"
@@ -31,6 +26,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from pathlib import Path
 
+from .model import Finding
 from .policy import EffectivePolicy
 
 # Story 15.1 (FR-133): every fleet home is a worktree checked out on
@@ -66,3 +62,4 @@ class MarshalContext:
     loop_home: Path | None
     policy: EffectivePolicy
     story: str | None
+    findings: tuple[Finding, ...] = ()

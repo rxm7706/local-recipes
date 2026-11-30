@@ -122,17 +122,28 @@ def resolve_cfe_root(
     not-found outcome is returned, never an exception.
     """
     if explicit is not None and explicit.strip():
-        return ResolvedCfeRoot(root=Path(explicit.strip()), step=STEP_FLAG)
+        try:
+            root = Path(explicit.strip()).expanduser()
+        except RuntimeError:
+            root = Path(explicit.strip())
+        return ResolvedCfeRoot(root=root, step=STEP_FLAG)
 
     env_value = environ.get(_ENV_CFE_ROOT)
     if env_value is not None and env_value.strip():
-        return ResolvedCfeRoot(root=Path(env_value.strip()), step=STEP_ENVIRONMENT)
+        try:
+            root = Path(env_value.strip()).expanduser()
+        except RuntimeError:
+            root = Path(env_value.strip())
+        return ResolvedCfeRoot(root=root, step=STEP_ENVIRONMENT)
 
     # .resolve() first: a relative start_directory's .parent chain hits a
     # lexical stopping point (e.g. Path("a/b").parent.parent == Path(".") ==
     # Path(".").parent) long before the real filesystem root, which would
-    # silently truncate the walk.
-    candidate = start_directory.resolve()
+    # silently truncate the walk. A deleted cwd raises OSError; that is not-found.
+    try:
+        candidate = start_directory.resolve()
+    except OSError:
+        return ResolvedCfeRoot(root=start_directory, step=STEP_NOT_FOUND)
     while True:
         if (candidate / _CFE_MARKER).is_dir():
             return ResolvedCfeRoot(root=candidate, step=STEP_CWD_WALK)

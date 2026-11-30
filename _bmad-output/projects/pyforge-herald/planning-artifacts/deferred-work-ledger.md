@@ -342,7 +342,8 @@ origin: review-budget-followup
 source_spec: `spec-1-4-bridge-core-skeleton-state-errors-determinism-boundary.md`
 severity: low
 reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260730-192235-062b; this entry preserves the lingering recommendation for a deliberate later review.
-status: open
+status: closed
+resolution: 2026-11-29 — obsolete: the Design bridge, its state layer and the nested registry/seed findings left with herald 67.3. (deferral burn-down, Story 70.1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
 
@@ -375,7 +376,8 @@ origin: review-budget-followup
 source_spec: `spec-13-1-the-state-layer-survives-a-second-writer.md`
 severity: low
 reason: The follow-up-review damping cap (limits.max_followup_reviews = 2) was spent with the story finalized (status: done, verify green) while the review pass still recommended an independent follow-up. The work was committed by bmad-loop run 20260810-194532-e993; this entry preserves the lingering recommendation for a deliberate later review.
-status: open
+status: closed
+resolution: 2026-11-29 — obsolete: state.py and locking.py left with the Design bridge. (deferral burn-down, Story 70.1)
   promoted: 2026-08-11 (landing pass, herald 13-1)
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -399,7 +401,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-herald/implementation-artifacts/spec-13-3-db-backed-storage-behind-the-existing-seam-with-migrations.md`
   summary: One corrupt legacy JSON file blocks all three Moments' stores, where before Story 13.3 it blocked only its own.
   evidence: Reproduced against the merged branch. `db._import_legacy_v1` imports progress + claims + notices inside the single v1 migration, so any one legacy file failing validation aborts the whole migration and `_ensure_schema` retries from scratch on every later command. With a healthy `.herald/progress.json` and `.herald/notices-index.json` beside a truncated `.herald/claims.json`, `progress.read_all`, `claims.read_all` and `notices.list_notices` ALL raise `claims file ... could not be read`; against the pre-story revision `257094dcc2` the same fixture returns the progress and notices records normally and only claims fails. Not a spec deviation -- the spec mandates one shared database and mandates that an invalid legacy file fail migration rather than be silently dropped -- so re-deriving under the same spec reproduces it; the widened blast radius is an undecided consequence of those two mandates meeting, not a coding error. Needs a design decision (isolate each store's import so a bad file only blocks its own Moment, vs. accept the coupling and say so in the operator docs). Recovery today is real but undocumented: removing or repairing the one named file unblocks the other two, and nothing tells the operator that.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the troubleshooting page states the one-shot legacy import and its rollback. (deferral burn-down, Story 70.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-3` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -411,7 +414,8 @@ status: open
 - source_spec: `_bmad-output/projects/pyforge-herald/implementation-artifacts/spec-13-3-db-backed-storage-behind-the-existing-seam-with-migrations.md`
   summary: A read-only `.herald/` directory now fails every herald command, where before Story 13.3 reads still worked.
   evidence: Reproduced on this branch. With a populated store made read-only (`chmod 444` on `.herald/herald.db`, `chmod 555` on `.herald/`), `progress.read_all` raises `HeraldError: ... could not be opened: attempt to write a readonly database`; every read command and all three exporter scripts fail the same way. Pre-Story-13.3 the equivalent read of a read-only `.herald/progress.json` returned its records normally. The cause is WAL itself, not a coding error: verified that even a bare `PRAGMA journal_mode` -- a pure read of the setting -- raises the same error on such a store, because a WAL database opened read-write needs to create/write the `-shm` sidecar. Story 13.3's spec mandates WAL under `## Boundaries & Constraints` -> Always, so re-deriving under the same spec reproduces this exactly; `_set_wal_mode`'s own docstring already records the fast-fail as intentional. Resolving it is a design decision rather than a fix: opening `file:...?mode=ro` when the store is not writable would restore read behavior but needs a rule for when to choose it, and WAL readers still need a writable directory for `-shm`, so the alternative may be to document the requirement instead. Neither the operator guide nor the troubleshooting doc mentions that `.herald/` must be writable even to read.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the troubleshooting page says a read-only .herald/ fails even a read. (deferral burn-down, Story 70.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-3-2` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -442,7 +446,8 @@ in-window replay idempotent (re-applies the same record, never a
 duplicate) rather than exploitable -- but that is a property of the
 storage layer, not something `verify_signature` itself enforces, so this
 entry is narrowed, not fully closed.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: webhook signatures fold the timestamp and reject skew over 300s. (deferral burn-down, Story 70.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-4` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -465,7 +470,8 @@ race on the SAME event only if something actually sent two deliveries of
 it at once, which nothing here does. Becomes reachable the moment any
 producer retries a delivery in parallel with itself, or a second producer
 is added that can double-send.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: create checks the id inside its write transaction, and the webhook asks it to return the existing claim. (deferral burn-down, Story 70.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-4-2` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -493,7 +499,8 @@ already running. Tracked as its own entry, `DW-FU-13-6-2`, since it is
 currently inert (this story's demo is one throwaway process per one
 request) but becomes live risk under any future persistent, multi-request
 deployment.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the webhook host bounds each request and keeps a dedicated executor. (deferral burn-down, Story 70.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-4-3` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -527,7 +534,8 @@ deployment.
   instead of a traceback; (3) an `argparse` `type=` converter on `--shipped-date` for the earliest
   possible error message. Doing (1) alone leaves existing bad rows unreadable, so (1)+(2) together
   are the real fix.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: create refuses a non-ISO shipped date and list skips an unparseable one. (deferral burn-down, Story 70.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-4-4` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -557,7 +565,8 @@ deployment.
   neither doc currently mentions a slow-but-running invocation as distinct from a machine-off
   miss. Story 13.5's own `flock -n` crontab guard (added this pass) prevents two such runs from
   overlapping, but does not bound any single run's own duration.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the troubleshooting page says validate grows with the link count. (deferral burn-down, Story 70.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-13-5` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -670,7 +679,8 @@ deployment.
   violation the same way as a bad `status` (an isolated `status: "error"` entry); or wrap the
   CLI's `json.dumps` call in a `try/except TypeError` that re-raises as `errors.HeraldError` so
   the failure is reported through the established AD-6 boundary instead of crashing raw.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: deck QA rejects a non-string artifact and a non-Finding finding. (deferral burn-down, Story 70.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-14-1` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -698,7 +708,8 @@ deployment.
   (e.g. a dedicated `ThreadPoolExecutor` + `.result(timeout=...)`, or playwright's own
   navigation-timeout options), converting a timeout into that gate's own `status: "error"` entry
   rather than hanging the whole report.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: every Chromium call in deck QA has a timeout. (deferral burn-down, Story 70.1)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-14-1-2` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -757,7 +768,8 @@ deployment.
   spec requires closing, and the real-world trigger condition does not occur under the
   extractor's actual invariants. Fix candidate: mirror `render_gate`'s `seen_ids` set +
   `-{index}` disambiguation suffix if/when this gate's id-handling is next touched.
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a repeated image-slot id is disambiguated. (deferral burn-down, Story 70.2)
   promoted: 2026-08-15 — promoted from Tier-3 `implementation-artifacts/deferred-work.md` (id `DW-FU-14-3` there) during the pre-shutdown deferred-work audit.
 
   verified: 2026-08-26 — still-open — 2026-08-26 fleet hygiene first CAP-4 stamp at HEAD d7853d7983; ledger status mapped to still-open
@@ -838,7 +850,8 @@ deployment.
   summary: No CI workflow runs the `pyforge-herald` pytest suite on Windows, so `locking.py`'s `msvcrt` branch — the platform this new module was explicitly widened beyond POSIX `fcntl` to support — has zero automated coverage.
   evidence: Found by this story's own Blind Hunter review pass (pass 3). `.github/workflows/test-windows.yml`'s only `windows-2022` job builds conda recipes; every workflow that runs Python tests (`detectors.yml`, `test-macos.yml`) targets `ubuntu-latest`/`macos-*`. Out of this story's file surface (`state.py`/`progress.py`/`claims.py`/`notices.py`/`locking.py`/tests) — fixing it means adding a Windows Python-test CI job, a repo-wide workflow change with broader blast radius than this story's scope. Fix candidate: add a `pyforge-herald` pytest job to a `windows-2022` runner (mirroring `test-macos.yml`'s pattern) the next time Windows CI coverage is worked on.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: locking.py left with the Design bridge; the store is SQLite. (deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 1/2 present (absent: _bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -848,7 +861,8 @@ deployment.
   summary: `deck_pipeline.py`'s caller-level read-network-write spans are still unprotected, so the story's own motivating scenario — two concurrent `herald deck pull <slug>` invocations for the same slug — can still silently drop one artifact's etag, even though `state.write` itself is now locked.
   evidence: Found and reproduced by this story's Blind Hunter review pass (pass 5). `_record_pull_etag` (`deck_pipeline.py:471-497`) and `push_exports` (`:1339-1377`) build their replacement `etags` map from a `state.read` taken BEFORE the network pull/push, then hand the whole slug entry to `state.write`; Story 13.1's lock spans only `state.write`'s own load-through-replace, which cannot close a critical section that starts in its caller. Demonstrated: two concurrent pulls for slug `warden` (prototype 0.30s, marp 0.05s) leave `{'prototype': 'etag-A'}` — the marp etag is gone. `seed`'s duplicate-remote-project gate (`:199-206` check -> `:274` `create_project` -> `:290` `state.write`) is the same check-then-act shape and can leave an orphaned remote Design project. Out of this story's file surface (Code Map is `state.py`/`progress.py`/`claims.py`/`notices.py`/`locking.py`); `DW-1-4-2`'s closure note was narrowed in this story to say explicitly that it does NOT cover these caller-level spans. Fix candidate: hoist the lock into the caller (expose the `locked` contextmanager around a read+write pair) or give `state` a compare-and-set/patch-one-artifact entry point so the read and the write are one critical section.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: deck pull, push and seed left with the Design bridge. (deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -858,7 +872,8 @@ deployment.
   summary: `notices._write_markdown` is a plain `write_text` (truncate-then-write), not the temp-file + `os.replace` used for the JSON index, so a concurrent READER of `notices/**/*.md` can still observe a partially written file even though writers are now serialized.
   evidence: Found by this story's Blind Hunter review pass (pass 5). Story 13.1's lock makes the index write and the markdown write one critical section, which closes the writer-vs-writer race; it does not make a non-atomic write atomic, so `git add` during `herald deck pull --commit`, CI, or any external reader of the advertised "git-diffable record" can still catch a truncated file. The `notices.py` module docstring was amended in this story to state this limit explicitly rather than leave the unconditional claim standing. Out of scope here (`_write_markdown` predates this story and is not in its Code Map). Fix candidate: route `_write_markdown` through the same temp-file + `os.replace` helper the index write uses.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: notice markdown is replaced from a temp file in the same directory. (deferral burn-down, Story 70.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -868,7 +883,8 @@ deployment.
   summary: `registry.register` performs the same unlocked whole-document read-modify-write that Story 13.1 fixed in the other four modules — it reads a README, splices its `§ Design project` span, and `os.replace`s it — and remains uncovered by the new lock.
   evidence: Found by this story's Blind Hunter review pass (passes 4 and 5). `registry.py:154-156`'s own docstring still reads "mirrors `state.write`'s crash-safety pattern and its limit (no fsync; concurrent writers are not addressed)", unchanged by this story. Reachable via two concurrent `herald deck seed <slug>` invocations, which call both `state.write` (now locked) and `registry.register` (not). Deliberately out of scope: `registry.py` is absent from this story's Code Map and from `DW-1-4-2`'s named surface, and `locking.py`'s module docstring was amended in this story to say so explicitly rather than imply package-wide coverage. Fix candidate: wrap `register`'s read-splice-replace body in `locking.locked(locking.lock_path_for(readme_path))`.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: the Design-project registry left with the Design bridge. (deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -878,7 +894,8 @@ deployment.
   summary: `claims.create` never checks the id it mints against the ids already stored, so a duplicate claim id can be written — and `revalidate_all` (which Story 13.1 taught to refuse duplicates structurally) then rejects the whole file on every subsequent run, while `revalidate`/`publish` silently operate on only the first match. Three functions disagree about what a duplicate id means.
   evidence: Found by this story's Blind Hunter and Edge Case Hunter review passes (pass 6) and reproduced: two `create(..., id_factory=lambda: "same")` calls both succeed, after which `revalidate_all` raises `HeraldError: ... holds duplicate claim ids; refusing to revalidate until they are unique` every time, with hand-editing `claims.json` as the only recovery. Only reachable through an injected `id_factory` (tests) or a hand-edited/merged `claims.json` — `create`'s default is uuid4 — so it is a latent consistency gap, not an active defect. Deliberately not fixed here: Story 13.1's contract is concurrency, and its Never-list forbids widening these functions' public surface; adding a refusal to `create` (or making `revalidate`/`publish` refuse symmetrically) is a new error contract on three public entry points, which belongs to whoever owns claims-storage integrity next. Fix candidate: have `create` check its minted id against the fresh in-lock read and re-mint or refuse, so the invariant `revalidate_all` now enforces is established where ids are created.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: create refuses an id that is already stored. (deferral burn-down, Story 70.2)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -898,7 +915,8 @@ deployment.
   summary: `revalidate_all`'s duplicate-claim-id guard is a verified behavior change against the pre-story baseline — a `claims.json` holding two same-id claims was revalidated correctly before Story 13.1 and is now refused outright — which diverges from the story's own "single writer, no contention: behavior unchanged" acceptance criterion.
   evidence: Found by this story's Blind Hunter review pass (pass 7) and reproduced against both revisions on the same file: baseline `revalidate_all` (a positional loop, `git show 98fbdf37f8:…/claims.py`) returned both claims validated; post-change `_require_unique_ids` raises `HeraldError: … holds duplicate claim ids; refusing to revalidate until they are unique` and writes nothing, blocking every other claim in the file too. The guard itself is right (it was added in pass 5 to stop one claim's HTTP outcome overwriting another's through the new id-keyed results map, and pass 6 extended it to the fresh in-lock read); the open question is whether a duplicate should refuse the batch, or leave only the same-id claims untouched the way a concurrently-created claim already is. Not resolved here because the coherent answer spans `create`/`revalidate`/`publish`/`revalidate_all` together — the same cross-function duplicate-id policy the pass-6 entry above defers for `create` — and any of the alternatives changes a public entry point's contract, which this story's Never-list forbids. Fix candidate: settle the duplicate-id policy once across all four functions, then align `revalidate_all` to it; treat this entry and the `claims.create` entry above as one decision.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: closed
+  resolution: 2026-11-29 — duplicate of DW-FU-13-1-5: the same duplicate-id decision. (deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-1-the-state-layer-survives-a-second-writer.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -928,7 +946,8 @@ deployment.
   summary: The webhook's HMAC scheme signs only the body, so one captured signed request stays a valid, reusable forgery token forever.
   evidence: `webhook.verify_signature` computes `hmac.new(secret, raw_body, sha256)` over the raw body and nothing else -- no timestamp, no nonce, no delivery id enters the signed content -- exactly as spec-13-4's Boundaries & Constraints pins the scheme verbatim, so this is the pinned design's known boundary rather than a deviation from it. It is not a harmless replay, because neither handler is a pure function of the signed bytes: `handle_on_ship` computes `date` itself (`datetime.now(UTC)`), so replaying one captured body on a later day creates a SECOND progress row for that later date carrying the earlier day's numbers; `handle_on_pr_close` does the same whenever `shipped_date` is omitted from the payload. Reproduced by replaying one captured request against a frozen-then-advanced clock. Deferred rather than patched because closing it is a change to the signed-content contract, which needs the producer side to cooperate, and the producer -- the GitHub Actions workflow step -- is not written until Story 13.6; the endpoint is also not mounted or reachable anywhere today, so nothing is currently exposed. Fix candidates for whoever wires 13.6: sign a timestamp alongside the body (an `X-Hub-Timestamp` header folded into the HMAC input, rejected outside a few minutes' skew), and/or require the per-event `event_id` this pass added to `on-pr-close` on both routes and refuse an id already recorded.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the same timestamp binding as DW-13-4-1. (deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-4-the-webhook-endpoint-ci-calls.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -938,7 +957,8 @@ deployment.
   summary: The webhook's claim idempotency guard reads and creates in two separate transactions, so two concurrent deliveries of one event can both create a claim sharing one id.
   evidence: `webhook.handle_on_pr_close`'s retry `attempt()` calls `claims.read_one(...)` and, on `ClaimNotFoundError`, `claims.create(...)` -- two independent `db.transaction` scopes with a window between them. Serially this is airtight (the guard is proven by `test_handle_on_pr_close_retry_is_idempotent_when_the_first_attempt_actually_committed` and, as of this review pass, across separate top-level calls too), but two deliveries in flight at once can both miss the read before either creates, and nothing downstream catches the result: `claims.id` is deliberately NOT a `PRIMARY KEY`/`UNIQUE` column (`db.py`'s own documented Story 13.3 choice, so duplicate-id detection stays application-level), so SQLite accepts both rows. Not reachable today -- the module is not mounted, and a single GitHub Actions workflow step delivers serially -- which is why it is deferred rather than patched; it becomes reachable the moment Story 13.6 mounts the callable in a host that serves requests concurrently. Fix candidates: hold one `db.transaction(claims_path)` across both the existence check and the insert, or give `claims.id` real schema-level uniqueness and treat the constraint violation as the idempotency signal -- the second reverses a deliberate Story 13.3 decision, so it is a storage-owner call, not this module's.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: closed
+  resolution: 2026-11-29 — duplicate of DW-13-4-2: Verbatim twin of DW-13-4-2 (read_one then create in two transactions; webhook.py attempt()) (checked at 29ed526669; deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-4-the-webhook-endpoint-ci-calls.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -948,7 +968,8 @@ deployment.
   summary: A single webhook request can occupy a thread-pool worker for well over a minute, and neither the handler nor the caller bounds it.
   evidence: `webhook.create_app`'s `app()` runs the matched handler via `asyncio.to_thread`, which keeps a slow call off the event-loop thread but does not bound its duration, and there is no `asyncio.wait_for` around it. The worst case is not the retry backoff (~3s of sleeping) but the storage waits inside it: `db._BUSY_TIMEOUT_MS` is 30000, so each of the 3 attempts can block up to 30s on SQLite's write lock -- roughly 93s of worker occupancy for one request. The default executor is `min(32, cpu + 4)` workers, so a burst arriving while another writer holds the lock (for instance `herald scheduler run`'s cron entry, Story 13.5) can exhaust the pool and stall every queued request. This review pass corrected the module docstring, which had claimed the hop bounded worker occupancy to "~3s", and added the real figure plus a pointer for whoever mounts this; the mitigation itself is deferred because a request timeout and a bounded, named executor are properties of the host wiring, which is Story 13.6's Surface, not this module's -- nothing is mounted or reachable today. Fix candidates: run handlers on a dedicated bounded executor and wrap the call in `asyncio.wait_for`, returning the same non-2xx the alert path already returns so CI's own delivery retry re-fires rather than the request hanging.
   promoted: 2026-08-28 — promoted from Tier-3 implementation-artifacts/deferred-work.md (legacy legacy-flat entry, no prior id)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the same host bounds as DW-13-4-3. (deferral burn-down, Story 70.1)
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec is Tier-3 (gitignored, not in clone); cited paths 0/1 present (absent: _bmad-output/implementation-artifacts/spec-13-4-the-webhook-endpoint-ci-calls.md); ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
@@ -1175,7 +1196,8 @@ deployment.
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: the transport port left with the Design bridge, and the story spec no longer recommends a follow-up review. (deferral burn-down, Story 70.1)
 
 ### DW-FRR-14-2: Follow-up review still recommended for story 14.2
 
@@ -1304,7 +1326,8 @@ deployment.
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: Design account enumeration left with the bridge, and the story spec no longer recommends a follow-up review. (deferral burn-down, Story 70.1)
 
 ### DW-FRR-23-2: Follow-up review still recommended for story 23.2
 
@@ -1315,7 +1338,8 @@ deployment.
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: Design twin mirroring left with the bridge, and the story spec no longer recommends a follow-up review. (deferral burn-down, Story 70.1)
 
 ### DW-FRR-23-5: Follow-up review still recommended for story 23.5
 
@@ -1326,7 +1350,8 @@ deployment.
   origin: dispatch-followup-review
   severity: low
   promoted: 2026-10-03 — Story 66.2 backfill
-  status: open
+  status: closed
+  resolution: 2026-11-29 — obsolete: the docsite family pages retired, and the story spec no longer recommends a follow-up review. (deferral burn-down, Story 70.1)
 
 ### DW-FRR-23-6: Follow-up review still recommended for story 23.6
 
@@ -1492,7 +1517,8 @@ deployment.
   origin: spec-deferred 8516821d40a4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium
   promoted: 2026-10-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a no-DB test covers the deck-exports runner's argv, exit and JSON checks. (deferral burn-down, Story 70.2)
 
 ### DW-herald-29-2-2: ``refresh_deck_exports`` does not validate malformed manifest rows before ORM upsert.
 
@@ -1503,7 +1529,8 @@ deployment.
   origin: spec-deferred cc6e2260084e — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: medium (unverified)
   promoted: 2026-10-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: sync validates every export row before any upsert. (deferral burn-down, Story 70.2)
 
 ### DW-herald-19-1: Story 19.1 made the platform host import `pyforge.herald` unconditionally, so every env without herald cannot start the host.
 
@@ -1540,7 +1567,8 @@ deployment.
   origin: herald Story 19.2 landing review, 2026-10-11 (minors deferred so the reviewed diff lands unchanged)
   severity: low
   promoted: 2026-10-11 — herald Story 19.2 landing review
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the leak check is guarded and untracked, and the cron line uses flock and an absolute pixi. (deferral burn-down, Story 70.2)
 
 ### DW-herald-102-3-1: The steward deck family still presents `steward deploy dashboard`, `deploy status` and the deleted tracked-ledger refusal as current
 
@@ -1631,7 +1659,8 @@ deployment.
   fix: with the next deck-family refresh that pushes to Design: change the four strings to `-e pyforge-guild`, re-derive the 14 facts ledgers and their posters with `deck-facts`, then push the posters so the Design mirror stays byte-equal (spec-pyforge-herald:CAP-17), and drop the note in facts-ledger.md. The push is credential-bound, so the refresh is the operator's.
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: deck_facts names the Guild env and no longer says local-recipes. (deferral burn-down, Story 70.1)
 
 ### DW-herald-50-2-2: 58 typed entries of the Specs folded into herald never entered its memlog
 
@@ -1655,7 +1684,8 @@ deployment.
   fix: add the four verbs from contract.md to the how-to, with a Surface reconcile line on spec-pyforge-doctor's memlog, which governs docs/how-to/**.
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the deck how-to names exports --json and pptx-native. (deferral burn-down, Story 70.2)
 
 ### DW-herald-50-4-1: Seven pre-fold capability citations stay in herald's source after Story 50.4's re-key
 
@@ -1694,7 +1724,8 @@ deployment.
   note: 2026-11-28 (herald Story 67.3, branch `herald-currency-2026-11-28`): `test_cli_watch.py` is gone with the `deck watch` verb, so only `test_cli_epic6.py` and its one tree-reading test remain
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the epic-6 CLI tests are package-local, and the one JSON error test pins a flag tree. (deferral burn-down, Story 70.2)
 
 ### DW-herald-52-2-1: Herald names A's package layout or forge slug by literal outside Story 52.2's fix
 
@@ -1719,7 +1750,8 @@ deployment.
   owner: pyforge-herald
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: no deck still cites docs/specs/pyforge-warden.md. (deferral burn-down, Story 70.1)
 
 ### DW-herald-cutover-2026-11-10-2: presentations/pyforge-mason/facts.yaml and the posters citing it predate mason's 2026-11-10 mint
 
@@ -1732,7 +1764,8 @@ deployment.
   owner: pyforge-herald
   severity: low
   promoted: 2026-11-12 — herald Story 50.2 (cutover readiness)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — already fixed: the mason deck's spec_capabilities value is 37. (deferral burn-down, Story 70.1)
 
 ### DW-herald-review-2026-11-24-1: `deck pull --commit` cannot commit, and three smaller CLI defects
 
@@ -1788,7 +1821,8 @@ deployment.
   owner: herald
   severity: low
   promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: `herald deck sync-all --dry-run` asks the `FactsRefresher` seam (`facts_would_move`, now on the Protocol and on the real `PixiFactsRefresher` in `sync_all.py`), which runs `deck-facts <slug> --check` and reads its summary line, so a facts-only move reports `would-sync (facts)`; `tests/unit/test_sync_all.py` tests the real class with the subprocess faked. (deferral burn-down, Story 70.2)
 
 ### DW-herald-67-5-3: Every edit to the stamp code or an export script re-exports all 22 pptx, about 55 MB of history per round
 
@@ -1814,7 +1848,8 @@ deployment.
   owner: herald
   severity: low
   promoted: 2026-11-28 — herald Epic 67 retrospective (branch `herald-currency-2026-11-28`)
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a pptx or html stamp without the font manifest is an input-hash finding (`scripts/deck_currency.py:992-999`); `tests/scripts/test_deck_currency.py::test_a_pptx_or_html_stamp_without_the_font_manifest_is_drifted` fails on the earlier script, and its with-manifest twin pins no false positive. (deferral burn-down, Story 70.2)
 
 ### DW-herald-68-1-1: Nothing shows a published artifact whose recorded sha256 no longer matches its poster, and the hand merge diffs an edited copy against the current source, not the published bytes
 

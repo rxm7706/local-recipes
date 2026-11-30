@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: warden
-source_fingerprint: e74d8f5f7220bb12
-story_count: 98
+source_fingerprint: 74fe4a11f03228d9
+story_count: 100
 test_file_count: 93
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-warden`
-- **Stories parsed:** 98
-- **Epics parsed:** 35
+- **Stories parsed:** 100
+- **Epics parsed:** 36
 - **Test files inventoried:** 93 under `src/shared/packages/pyforge-warden/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e74d8f5f7220bb12`
+- **Source fingerprint:** `74fe4a11f03228d9`
 
 ## Risk Assessment
 
@@ -67,6 +67,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 34: The fix-PR solver's pixi range follows the estate to 0.85 (spec-pyforge-warden CAP-12)
 - Epic 35: The sample's accepted warden findings are fixed (spec-pyforge-warden CAP-29)
 - Epic 36: Warden discovers the PyPI manifests (spec-pyforge-warden CAP-2)
+- Epic 37: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -272,6 +273,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 35.2 | A vanished or renamed repository goes inactive in the fleet inventory | none observed |
 | 35.3 | Warden's epics, skill test and skill description say what is true | none observed |
 | 36.1 | Warden discovers requirements.txt and the PyPI lockfiles | none observed |
+| 37.1 | the ledger closes the rows the burn-down found done | none observed |
+| 37.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

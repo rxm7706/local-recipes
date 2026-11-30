@@ -210,6 +210,7 @@ class FakeHarness:
         self.resume_result: int = 636363
         self.fail_resume: Exception | None = None
         self.resume_calls: list[dict[str, object]] = []
+        self.engine_liveness_result: str = "dead"
         # Story 6.1's own FR-51 adapter resolution (`_resolve_model_tiering`)
         # -- defaults to succeeding with a fixed binary name, mirroring
         # `spin_result`/`resume_result`'s own "succeeds by default"
@@ -304,6 +305,10 @@ class FakeHarness:
         if self.fail_resume:
             raise self.fail_resume
         return self.resume_result
+
+    def engine_liveness(self, project: Path, run_id: str) -> str:
+        self.calls.append("engine_liveness")
+        return self.engine_liveness_result
 
 
 class FakeProcess:
@@ -2687,6 +2692,28 @@ def test_resume_happy_path_journals_ad45_fields_and_spawns(home):
     assert argv[4] == slug
     assert argv[5] == intent["run_id"]
     assert argv[6] == str(harness.resume_result)
+
+
+def test_resume_refuses_when_the_engine_is_still_alive(home, capsys):
+    slug = "acme"
+    fs = FakeFs(dirs={home})
+    _seed_resolvable_prior_run(home, slug, fs, run_id="acme-20260801T000000000Z-aaaa", harness_run_id="acme-hh01")
+    harness = FakeHarness()
+    harness.engine_liveness_result = "alive"
+    harness.run_status_snapshot_result = RunStatusSnapshot(
+        paused_stage="escalation",
+        paused_story_key="3-7-escalation-deferral-and-resume",
+        paused_reason="the frozen spec contradicts itself",
+        escalated_spec_file="spec-3-7.md",
+        escalated_task_phase="pending",
+        deferred=(),
+    )
+
+    exit_code = run_resume(_resume_namespace(slug), fs=fs, harness=harness, process=FakeProcess())
+
+    assert exit_code != 0
+    assert "MRS-SPIN-011" in capsys.readouterr().out
+    assert harness.resume_calls == []
 
 
 def test_resume_proceeds_with_a_null_resolution_reference_when_no_marker_exists(home):

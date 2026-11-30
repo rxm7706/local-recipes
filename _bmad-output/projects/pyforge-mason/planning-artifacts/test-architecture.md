@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: mason
-source_fingerprint: 360571be463b2b1d
-story_count: 150
-test_file_count: 48
+source_fingerprint: a5c58c4ae35dcabd
+story_count: 152
+test_file_count: 49
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-mason`
-- **Stories parsed:** 150
-- **Epics parsed:** 49
-- **Test files inventoried:** 48 under `src/shared/packages/pyforge-mason/tests/`
+- **Stories parsed:** 152
+- **Epics parsed:** 50
+- **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `360571be463b2b1d`
+- **Source fingerprint:** `a5c58c4ae35dcabd`
 
 ## Risk Assessment
 
@@ -80,6 +80,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 45: Mason's build-engine plugins are registered under mason's name (spec-pyforge-unifying-strategy:CAP-18)
 - Epic 47: Mason's types are checked whole (spec-pyforge-mason CAP-5)
 - Epic 48: The recipe audits read each recipe once, and the meta suite runs under xdist (spec-pyforge-steward:CAP-175)
+- Epic 50: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -111,6 +112,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-mason/tests/meta/test_persona_consults_cfe.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_portal_last_diagnose.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_public_contract.py` | meta | none observed |
+| `src/shared/packages/pyforge-mason/tests/meta/test_recipe_floor_matches_scripts.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_render_ownership.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/meta/test_skf_mason_skill.py` | meta | none observed |
 | `src/shared/packages/pyforge-mason/tests/unit/test_airgap_contract.py` | unit | none observed |
@@ -293,6 +295,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 47.1 | Mason's types are checked whole | none observed |
 | 48.1 | The recipe audits read each recipe once, and the meta suite runs under xdist | none observed |
 | 49.1 | Mason's skill shows the environment and the credentials its commands need, an... | none observed |
+| 50.1 | the ledger closes the rows the burn-down found done | none observed |
+| 50.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

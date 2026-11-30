@@ -52,10 +52,11 @@ class Command(BaseCommand):
             raise CommandError(str(exc)) from exc
         if options.get("as_json"):
             self.stdout.write(json.dumps(report))
-            return
-        self.stdout.write(
-            f"{report['subject']}: cancelled {report['cancelled_runs']} run(s), "
-            f"revoked {len(report['revoked_tasks'])} task(s)",
-        )
+        else:
+            self.stdout.write(
+                f"{report['subject']}: cancelled {report['cancelled_runs']} run(s), "
+                f"revoked {len(report['revoked_tasks'])} task(s)",
+            )
         if report["revoke_error"]:
             self.stderr.write(f"revoke error: {report['revoke_error']}")
+            raise CommandError(str(report["revoke_error"]))

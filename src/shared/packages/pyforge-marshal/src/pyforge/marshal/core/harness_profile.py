@@ -364,6 +364,8 @@ class WireWrap:
             "reason": self.reason,
             "store_dir": self.store_dir,
             "aggressiveness": self.aggressiveness,
+            "wrapper_binary": self.argv_prefix[0] if self.argv_prefix else None,
+            "argv_prefix": list(self.argv_prefix),
         }
 
 

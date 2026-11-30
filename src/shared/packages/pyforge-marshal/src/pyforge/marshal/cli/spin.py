@@ -1592,9 +1592,9 @@ def run_spin(
 
     # --- slug shape -- blocking, before ANY filesystem/harness touch --------
     # mirrors run_init/run_preflight/run_teardown's own identical pre-I/O
-    # shape gate (the SAME core.policy._is_valid_project_slug check -- no
+    # shape gate (the SAME core.policy.is_valid_project_slug check -- no
     # second slug regex).
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-SPIN-001",
@@ -2488,7 +2488,7 @@ def run_resume(
     data: dict[str, object] = {"slug": slug}
 
     # --- slug shape -- blocking, before ANY filesystem/harness touch --------
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-SPIN-001",
@@ -2785,6 +2785,16 @@ def run_resume(
     # --- the detached resume itself -------------------------------------------
     log_path = run_dir / _LOG_FILENAME
     data["log"] = str(log_path)
+    liveness = harness.engine_liveness(home, harness_run_id)
+    if liveness == "alive":
+        findings.append(
+            Finding(
+                code="MRS-SPIN-011",
+                severity=Severity.ERROR,
+                message=(f"run {harness_run_id!r} still has a live engine -- refusing to resume over it"),
+            )
+        )
+        return _emit(args, data, findings)
     try:
         pid = harness.resume(home, harness_run_id, log_path=log_path)
     except HarnessError as exc:
@@ -3023,7 +3033,7 @@ def run_attach(
 
     slug = args.slug
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         finding = Finding(
             code="MRS-SPIN-001",
             severity=Severity.ERROR,

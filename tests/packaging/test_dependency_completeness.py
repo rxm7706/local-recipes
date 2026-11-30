@@ -83,6 +83,7 @@ MODULE_ALIASES: dict[str, frozenset[str]] = {
     "a2a": frozenset({"a2a-sdk"}),
     "attr": frozenset({"attrs"}),
     "bs4": frozenset({"beautifulsoup4"}),
+    "build": frozenset({"build", "python-build"}),
     "cyclonedx": frozenset({"cyclonedx-python-lib"}),
     "google": frozenset({"protobuf"}),
     "ibis": frozenset({"ibis-framework"}),
@@ -552,6 +553,11 @@ def test_alias_map_carries_no_redundant_entries():
         if dists == frozenset({_normalize(module)})
     )
     assert not redundant, f"MODULE_ALIASES entries add nothing: {redundant}"
+
+
+def test_import_build_counts_as_the_python_build_engine():
+    assert "python-build" in _candidate_distributions("build")
+    assert _candidate_distributions("build") & _conda_only("pyforge-mason")
 
 
 # --------------------------------------------------------------------------

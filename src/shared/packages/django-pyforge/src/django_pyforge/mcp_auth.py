@@ -55,16 +55,26 @@ class TransportRefusal:
     retry_after: int = 0
 
     def body(self) -> bytes:
-        payload: dict[str, Any] = {"error": self.error}
-        if self.retry_after > 0:
-            payload["retry_after"] = int(self.retry_after)
+        if self.status == HTTPStatus.UNAUTHORIZED:
+            payload: dict[str, Any] = {
+                "jsonrpc": "2.0",
+                "error": {"code": -32001, "message": self.error, "data": {"reason": self.reason}},
+                "id": None,
+            }
+        else:
+            payload = {"error": self.error}
+            if self.retry_after > 0:
+                payload["retry_after"] = int(self.retry_after)
         return json.dumps(payload).encode("utf-8")
 
     def headers(self) -> list[tuple[bytes, bytes]]:
-        """``Retry-After``, only when there is a wait worth naming."""
-        if self.retry_after <= 0:
-            return []
-        return [(b"retry-after", str(int(self.retry_after)).encode("ascii"))]
+        """``Retry-After`` when there is a wait, and ``WWW-Authenticate`` on a 401."""
+        headers: list[tuple[bytes, bytes]] = []
+        if self.status == HTTPStatus.UNAUTHORIZED:
+            headers.append((b"www-authenticate", b'Bearer realm="pyforge", error="invalid_token"'))
+        if self.retry_after > 0:
+            headers.append((b"retry-after", str(int(self.retry_after)).encode("ascii")))
+        return headers
 
 
 def bearer_from_headers(headers: Any) -> str | None:

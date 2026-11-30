@@ -989,6 +989,14 @@ class Judge:
             if not isinstance(inputs, dict) or not inputs:
                 self.unjudged.append({"deck": deck, "surface": rel, "reason": "stamp records no input hashes"})
                 continue
+            kind = Path(rel).name
+            if kind.endswith((".pptx.stamp.json", ".html.stamp.json")) and not any(
+                str(src).endswith("fonts/fonts.json") for src in inputs
+            ):
+                self.findings.append(finding(
+                    deck, rel, 1, "input-hash",
+                    "stamp is missing the font manifest (fonts/fonts.json) its target kind records",
+                ))
             for src, digest in sorted(inputs.items()):
                 path = self.tree.root / str(src)
                 if str(src) not in self.tree.files:

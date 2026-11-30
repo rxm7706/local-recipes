@@ -119,6 +119,9 @@ _DISCONNECT_RECEIVE_CALLS = 2
 
 
 def _reset_herald_webhook_caches(monkeypatch: pytest.MonkeyPatch) -> None:
+    optional = importlib.import_module("config.optional_components")
+    monkeypatch.setattr(optional, "_absent_reasons", {}, raising=False)
+    monkeypatch.setattr(optional, "_logged_absent", set(), raising=False)
     webhook_host = importlib.import_module("pyforge.herald.webhook_host")
     monkeypatch.setattr(webhook_host, "_application", None, raising=False)
     with contextlib.suppress(KeyError):

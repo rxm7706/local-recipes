@@ -287,6 +287,7 @@ class BoardSnapshot:
     last_ok_at: datetime | None
     live: tuple[dict[str, Any], ...]
     timing: tuple[dict[str, Any], ...]
+    truncated: bool = False
 
 
 ONLY_ATTEMPT_KEY = "only_attempt_started"
@@ -1332,24 +1333,30 @@ def _row_payload(row: RunState) -> dict[str, Any]:
     }
 
 
-def load_board_rows() -> tuple[tuple[dict[str, Any], ...], tuple[dict[str, Any], ...]]:
+_BOARD_MAX_LIVE = 200
+_BOARD_MAX_DONE = 200
+
+
+def _capped_rows(queryset, cap: int) -> tuple[tuple[dict[str, Any], ...], bool]:
+    """The first ``cap`` payloads, and whether the query held more."""
+    rows = list(queryset[: cap + 1])
+    return tuple(_row_payload(row) for row in rows[:cap]), len(rows) > cap
+
+
+def load_board_rows() -> tuple[tuple[dict[str, Any], ...], tuple[dict[str, Any], ...], bool]:
     live_statuses = RunState.LIVE_STATUSES
     # CANCELLED is done, not live: a revoked run must leave the live board or
     # `revoke` would look like it did nothing (Story 42.2).
     done_statuses = RunState.TERMINAL_STATUSES
-    live = tuple(
-        _row_payload(row)
-        for row in RunState.objects.filter(status__in=live_statuses).order_by(
-            "started_at",
-        )
+    live, live_cut = _capped_rows(
+        RunState.objects.filter(status__in=live_statuses).order_by("started_at"),
+        _BOARD_MAX_LIVE,
     )
-    timing = tuple(
-        _row_payload(row)
-        for row in RunState.objects.filter(status__in=done_statuses).order_by(
-            "-completed_at",
-        )
+    timing, timing_cut = _capped_rows(
+        RunState.objects.filter(status__in=done_statuses).order_by("-completed_at"),
+        _BOARD_MAX_DONE,
     )
-    return live, timing
+    return live, timing, live_cut or timing_cut
 
 
 def query_board() -> BoardSnapshot:
@@ -1364,7 +1371,7 @@ def query_board() -> BoardSnapshot:
                         "SET LOCAL statement_timeout = %s",
                         [f"{int(QUERY_BUDGET_SECONDS * 1000)}ms"],
                     )
-            live, timing = load_board_rows()
+            live, timing, truncated = load_board_rows()
     except (TimeoutError, DatabaseError) as exc:
         raise SupervisorUnavailableError(last_ok_at=last_ok_at) from exc
     cache.set(LAST_OK_CACHE_KEY, queried_at, timeout=None)
@@ -1373,4 +1380,5 @@ def query_board() -> BoardSnapshot:
         last_ok_at=queried_at,
         live=live,
         timing=timing,
+        truncated=truncated,
     )

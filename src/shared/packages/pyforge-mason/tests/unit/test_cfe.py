@@ -105,7 +105,7 @@ from pyforge.mason.cfe import (
     update_recipe_from_github,
     validate_recipe,
 )
-from pyforge.mason.errors import CfeImportFloorError, CfeTimeoutError, CfeUnresolvedError
+from pyforge.mason.errors import CfeImportFloorError, CfeTimeoutError, CfeUnresolvedError, MasonError
 from pyforge.mason.models import BuildResult, CfeResult
 from pyforge.mason.resolve import (
     STEP_CWD_WALK,
@@ -1180,6 +1180,36 @@ def test_cfe_scripts_table_has_exactly_the_ten_stubbed_fixture_entries():
 
 def _completed(returncode: int = 0, stdout: str = "", stderr: str = "") -> subprocess.CompletedProcess:
     return subprocess.CompletedProcess(args=[], returncode=returncode, stdout=stdout, stderr=stderr)
+
+
+def test_invoke_captured_translates_a_spawn_oserror_to_a_mason_error(tmp_path):
+    """DW-1-10-6: an interpreter that cannot be started (missing, not executable) is the
+    anticipated `cfe:spawn-failed`, not a raw `FileNotFoundError` reaching `main()`'s
+    traceback boundary."""
+    missing = str(tmp_path / "no-such-python")
+    with pytest.raises(MasonError) as excinfo:
+        _invoke_captured(
+            "validate_recipe",
+            [],
+            root=tmp_path,
+            interpreter=missing,
+            timeout=5.0,
+        )
+
+    assert excinfo.value.identifier == "cfe:spawn-failed"
+    assert missing in excinfo.value.message
+    assert isinstance(excinfo.value.__cause__, OSError)
+
+
+def test_run_streamed_translates_a_spawn_oserror_to_a_mason_error(tmp_path):
+    """DW-1-10-6: the streamed spawn site -- the `Popen` itself -- maps the same way."""
+    missing = str(tmp_path / "no-such-binary")
+    with pytest.raises(MasonError) as excinfo:
+        run_streamed([missing, "--version"], timeout=5.0)
+
+    assert excinfo.value.identifier == "cfe:spawn-failed"
+    assert missing in excinfo.value.message
+    assert isinstance(excinfo.value.__cause__, OSError)
 
 
 def test_invoke_captured_returns_parsed_json_body_on_whole_stdout_json():

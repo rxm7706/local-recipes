@@ -5,7 +5,7 @@ sources:
   - src/platform/deploy/charts/platform/templates/NOTES.txt
   - src/platform/deploy/charts/platform/templates/postgres-statefulset.yaml
   - src/platform/deploy/charts/platform/templates/postgres-backup-cronjob.yaml
-verified: 2026-11-18
+verified: 2026-11-29
 ---
 
 # PostgreSQL restore runbook (steward Story 41.1)

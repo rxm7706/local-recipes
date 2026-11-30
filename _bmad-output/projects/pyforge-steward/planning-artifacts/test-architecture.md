@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: eb89eb0d5b588fe7
-story_count: 574
-test_file_count: 178
+source_fingerprint: 5dcc096f51495e87
+story_count: 576
+test_file_count: 179
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 574
-- **Epics parsed:** 153
-- **Test files inventoried:** 178 under `src/shared/packages/pyforge-steward/tests/`
+- **Stories parsed:** 576
+- **Epics parsed:** 154
+- **Test files inventoried:** 179 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `eb89eb0d5b588fe7`
+- **Source fingerprint:** `5dcc096f51495e87`
 
 ## Risk Assessment
 
@@ -174,6 +174,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 151: nic comes from conda-forge (spec-pyforge-steward CAP-176)
 - Epic 152: The Design tier leaves the estate (spec-pyforge-steward CAP-135, amended; spec-python-foundry-cutover deck-carriage, amended)
 - Epic 153: A push that touches the platform runs Platform CI's checks first (spec-pyforge-steward CAP-153 and CAP-159, amended)
+- Epic 154: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -263,6 +264,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_middleware.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_navigation.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_dashboard_views.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_deferral_flatten.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_nic_packs.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_deploy_perimeter.py` | unit | none observed |
@@ -951,6 +953,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 153.1 | lint-types runs ruff and ruff format over src/platform | none observed |
 | 153.2 | pr-preflight runs a CI job's registered local twin as a lane | none observed |
 | 153.3 | The platform's JWKS loader reads a file URL's decoded path | none observed |
+| 154.1 | the ledger closes the rows the burn-down found done | none observed |
+| 154.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

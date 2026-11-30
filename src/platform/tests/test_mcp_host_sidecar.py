@@ -105,7 +105,17 @@ def test_mcp_host_refuses_a_call_with_no_assertion(mcp_client: TestClient) -> No
             },
         )
         assert response.status_code == HTTPStatus.UNAUTHORIZED
-        assert response.json() == {"error": "assertion required"}
+        # A 401 is a JSON-RPC error with a bearer challenge (DW-FU-42-1-6).
+        assert response.headers["www-authenticate"].startswith("Bearer ")
+        assert response.json() == {
+            "jsonrpc": "2.0",
+            "error": {
+                "code": -32001,
+                "message": "assertion required",
+                "data": {"reason": "no bearer assertion on the request"},
+            },
+            "id": None,
+        }
 
 
 def test_mcp_host_refuses_an_assertion_minted_for_another_station(

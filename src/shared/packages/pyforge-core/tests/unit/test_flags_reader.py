@@ -198,7 +198,7 @@ def test_no_second_tree_resolver_exists_in_pyforge_core():
             if (
                 isinstance(node, ast.Constant)
                 and isinstance(node.value, str)
-                and node.value in {cutover_root.ENV_FLAGS_PATH, str(cutover_root.LOCAL_DEV_RELATIVE)}
+                and node.value in {cutover_root.ENV_FLAGS_PATH, cutover_root.LOCAL_DEV_RELATIVE.as_posix()}
                 and path.name != "cutover_root.py"
             ):
                 spelling.append(f"{path.name}:{node.value}")

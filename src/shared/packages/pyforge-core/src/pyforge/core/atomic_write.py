@@ -85,7 +85,13 @@ def _umask_respecting_default_mode() -> int:
     return 0o666 & ~current_umask
 
 
-def atomic_write(path: Path, write_fn: Callable[[Path], None], *, mode: int | None = None) -> None:
+def atomic_write(
+    path: Path,
+    write_fn: Callable[[Path], None],
+    *,
+    mode: int | None = None,
+    durable: bool = False,
+) -> None:
     """Atomically write ``path`` by calling ``write_fn`` on an unopened temp
     path in the same directory, then ``os.replace``-ing it into place.
 
@@ -112,7 +118,19 @@ def atomic_write(path: Path, write_fn: Callable[[Path], None], *, mode: int | No
         write_fn(tmp_path)
         effective_mode = mode if mode is not None else _umask_respecting_default_mode()
         os.chmod(tmp_path, effective_mode)
+        if durable:
+            fd = os.open(tmp_path, os.O_RDONLY)
+            try:
+                os.fsync(fd)
+            finally:
+                os.close(fd)
         os.replace(tmp_path, path)
+        if durable:
+            dir_fd = os.open(path.parent, os.O_RDONLY)
+            try:
+                os.fsync(dir_fd)
+            finally:
+                os.close(dir_fd)
     except BaseException:
         try:
             os.unlink(tmp_path)
@@ -121,19 +139,21 @@ def atomic_write(path: Path, write_fn: Callable[[Path], None], *, mode: int | No
         raise
 
 
-def atomic_write_bytes(path: Path, data: bytes, *, mode: int | None = None) -> None:
+def atomic_write_bytes(path: Path, data: bytes, *, mode: int | None = None, durable: bool = False) -> None:
     """``atomic_write`` for a pre-built ``bytes`` payload."""
 
     def _write(tmp: Path) -> None:
         tmp.write_bytes(data)
 
-    atomic_write(path, _write, mode=mode)
+    atomic_write(path, _write, mode=mode, durable=durable)
 
 
-def atomic_write_text(path: Path, text: str, *, encoding: str = "utf-8", mode: int | None = None) -> None:
+def atomic_write_text(
+    path: Path, text: str, *, encoding: str = "utf-8", mode: int | None = None, durable: bool = False
+) -> None:
     """``atomic_write`` for a pre-built ``str`` payload."""
 
     def _write(tmp: Path) -> None:
         tmp.write_text(text, encoding=encoding)
 
-    atomic_write(path, _write, mode=mode)
+    atomic_write(path, _write, mode=mode, durable=durable)

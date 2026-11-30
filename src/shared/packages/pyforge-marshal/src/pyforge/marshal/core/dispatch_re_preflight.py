@@ -179,6 +179,17 @@ def reconcile_station_re_preflight(
             )
             kept[story] = detail
             continue
+        if previous is None and gate.startswith("MRS-GATE-"):
+            results.append(
+                RePreflightResult(
+                    story=story,
+                    gate=gate,
+                    decision=RePreflightDecision.CLEARED,
+                    prior_detail=detail,
+                    predicate=current,
+                )
+            )
+            continue
         if previous is None:
             # First re-preflight after refuse: predicate unchanged, rate-limit.
             results.append(

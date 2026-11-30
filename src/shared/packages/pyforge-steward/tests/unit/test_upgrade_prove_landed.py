@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import argparse
 import enum
 import hashlib
 import json
@@ -349,3 +350,35 @@ def test_the_importable_doctor_fake_reaches_gather(monkeypatch: pytest.MonkeyPat
     assert DoctorStatus.FAIL.name == "FAIL"
     with pytest.raises(pytest.fail.Exception, match="read pyforge.doctor in-process"):
         factory.gather(Path("."))
+
+
+def test_skip_native_spot_checks_reaches_the_report(monkeypatch):
+    import pyforge.steward.upgrade as upgrade_mod
+
+    seen: dict[str, object] = {}
+
+    def fake_build(**kwargs):
+        seen.update(kwargs)
+
+        class _Report:
+            verdict = "pass"
+
+            def to_dict(self):
+                return {}
+
+        return _Report()
+
+    monkeypatch.setattr(upgrade_mod, "build_prove_landed_report", fake_build)
+    monkeypatch.setattr(upgrade_mod, "format_prove_landed", lambda report, *, as_json: "ok")
+    duty = upgrade_mod.UpgradeDuty()
+    result = duty._prove_landed(
+        argparse.Namespace(
+            repo_root="/tmp",
+            loops_home=None,
+            json=False,
+            no_init=True,
+            skip_native_spot_checks=True,
+        )
+    )
+    assert result.ok is True
+    assert seen["skip_native_spot_checks"] is True

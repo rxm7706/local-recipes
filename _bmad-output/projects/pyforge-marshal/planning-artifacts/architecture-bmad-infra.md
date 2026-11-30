@@ -392,13 +392,13 @@ _bmad-output/
 └── projects/
     ├── pyforge-atlas/   pyforge-doctor/   pyforge-herald/   pyforge-mason/
     ├── pyforge-scribe/  pyforge-steward/  pyforge-warden/
-    │   ├── project-context.md             # station rulebook (legacy living doc; pin by hand)
+    │   ├── project-context.md             # retired; not a live rulebook
     │   ├── .bmad-config.toml              # layer 5 (project team, committed)
     │   ├── planning-artifacts/            # PRD, architecture*, epics, specs/
     │   │   └── specs/spec-<slug>/{SPEC.md,.memlog.md,<companions>.md}
     │   └── implementation-artifacts/      # Tier 3 — gitignored
     └── pyforge-marshal/
-        ├── project-context.md             # factory-wide rulebook (project_name: local-recipes)
+        ├── project-context.md             # retired; not a live rulebook
         ├── SYNC-RUNBOOK.md                # ONLY here — marshal-owned detector → reconciler map
         ├── .bmad-config.toml
         ├── planning-artifacts/
@@ -1330,3 +1330,7 @@ Rebuild order: Part 4 must exist for BMAD planning to happen at all, so it is th
 bootstrap on a clean repo even though Parts 1–3 are heavier in code. Steps 1–9 are the installation;
 steps 10–15 are what turns it from an installation into a governed factory, and skipping them is how
 a repo ends up with contracts nothing checks.
+
+FR-129 and FR-132 stay. Story 31.2's gloss would have recorded them as retired only if the
+equivalence report had passed 8/8, and it did not. The tea-playwright generator is still in
+use, so this file records the refusal to retire them.

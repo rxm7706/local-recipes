@@ -54,6 +54,11 @@ replace. 8.5's own AC ("any status crossing the boundary") already covers both d
 written; it does not need new text, only the audit's stale "collision" framing corrected and
 its `blocked` status lifted.
 
+Re-checked 2026-11-29 against `sync.py`: Jira→GitHub is `push_to_github` and raises
+`SyncUnmappedStatusError` when the Jira status has no `status_mapping` entry. GitHub→Jira is
+`push_to_jira` and still hands the GitHub status to `transition_jira_issue`. The sentence
+matches that code, so the two directions stay as written.
+
 ## 3. Epic Impact
 
 - **Epic 8 story count: 5 → 6.** One new producer story inserted ahead of the current 8.4/8.5,

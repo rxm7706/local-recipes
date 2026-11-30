@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: 98fd7e6519e77c29
-story_count: 212
+source_fingerprint: bbe8ba10391c67ff
+story_count: 214
 test_file_count: 133
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 212
-- **Epics parsed:** 74
+- **Stories parsed:** 214
+- **Epics parsed:** 75
 - **Test files inventoried:** 133 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `98fd7e6519e77c29`
+- **Source fingerprint:** `bbe8ba10391c67ff`
 
 ## Risk Assessment
 
@@ -59,6 +59,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 68: Capability-effect runs a project's git greps side by side (spec-pyforge-steward:CAP-175)
 - Epic 69: The chain-currency sweep scans the fleet once (spec-pyforge-steward:CAP-175)
 - Epic 70: The flag scripts read each story spec once and each path without walking its parents (spec-pyforge-steward:CAP-175)
+- Epic 76: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -465,6 +466,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 74.1 | Doctor judges whether herald outputs are current and names drift in fleet-pic... | none observed |
 | 74.2 | docs-currency covers the herald pages and the roadmap, and the Design-bridge ... | none observed |
 | 75.1 | Doctor warns once per drifted deck | none observed |
+| 76.1 | the ledger closes the rows the burn-down found done | none observed |
+| 76.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

@@ -86,10 +86,10 @@ def _find_rogue_exit_code_owners(root: Path, owner: Path) -> list[Path]:
     a module-level `EXIT_*` name."""
     violators = []
     for path in sorted(root.rglob("*.py")):
-        if path.resolve() == owner:
-            continue
         try:
-            source = path.read_text(encoding="utf-8")
+            if path.resolve() == owner:
+                continue
+            source = path.read_text(encoding="utf-8-sig")
         except OSError as exc:
             # A file the scanner cannot even read (broken symlink,
             # permissions) is a file it cannot prove clean -- same rationale
@@ -126,7 +126,7 @@ def test_exit_codes_py_itself_defines_the_contract():
     # A guard that never actually fires on the owner file could be silently
     # vacuous (e.g. a typo in _owner_path). Prove the owner really does carry
     # EXIT_* names, so the exclusion above is excluding something real.
-    tree = ast.parse((PKG_ROOT / "exit_codes.py").read_text(encoding="utf-8"))
+    tree = ast.parse((PKG_ROOT / "exit_codes.py").read_text(encoding="utf-8-sig"))
     assert set(_module_level_exit_names(tree)) == {
         "EXIT_OK",
         "EXIT_FAILED",
@@ -255,6 +255,18 @@ def test_bindings_inside_functions_classes_and_lambdas_are_not_flagged(tmp_path)
     assert violators == []
 
 
+def test_a_utf8_bom_file_is_scanned_not_reported_as_unparseable(tmp_path):
+    """DW-2-2-6: a BOM-prefixed module is runnable Python and is scanned like any other."""
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "exit_codes.py").write_text("EXIT_OK = 0\n", encoding="utf-8")
+    (root / "rogue.py").write_bytes(b"\xef\xbb\xbfEXIT_ROGUE = 9\n")
+
+    violators = {p.resolve() for p in _find_rogue_exit_code_owners(root, _owner_path(root))}
+
+    assert (root / "rogue.py").resolve() in violators
+
+
 def test_non_utf8_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
@@ -280,3 +292,13 @@ def test_unreadable_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
 
     with pytest.raises(AssertionError, match="unreadable"):
         _find_rogue_exit_code_owners(root, _owner_path(root))
+
+
+def test_a_symlink_loop_is_an_assertion_not_a_raw_oserror(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "exit_codes.py").write_text("EXIT_OK = 0\n", encoding="utf-8")
+    (root / "loop.py").symlink_to("loop.py")
+
+    with pytest.raises(AssertionError, match="unreadable"):
+        _find_rogue_exit_code_owners(root, root / "exit_codes.py")

@@ -342,7 +342,7 @@ def _resolve_surface_paths(target: Path, fragment: str, *, project: str) -> list
         return []
     if "**" in token or "*" in token:
         try:
-            return sorted(p for p in target.glob(token) if p.exists())
+            return sorted(p for p in target.glob(token) if p.exists() and "__pycache__" not in p.parts)
         except OSError:
             return []
     candidates = [target / token]

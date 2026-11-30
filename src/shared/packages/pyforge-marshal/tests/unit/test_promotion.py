@@ -188,6 +188,13 @@ def test_merged_story_keys_parses_conforming_subjects():
     assert merged_story_keys(subjects, _TEMPLATE, _PROJECT_SLUG) == frozenset({StoryKey(1, 2), StoryKey(3, 8)})
 
 
+def test_a_squash_subject_yields_no_key():
+    assert (
+        merged_story_keys(("marshal: recover Story 1.6 from the ledger (#163)",), _TEMPLATE, _PROJECT_SLUG)
+        == frozenset()
+    )
+
+
 def test_merged_story_keys_skips_a_non_story_merge_subject():
     """A commit subject that isn't a story merge at all -- e.g. this
     repo's own real history ("fastmcp-v4", "pixi update requires-pixi") --
@@ -619,6 +626,10 @@ def test_count_conforming_subjects_zero_for_no_conforming_subjects():
 
 def test_is_valid_spec_text_true_for_frontmatter_with_status():
     assert is_valid_spec_text(_VALID_SPEC) is True
+
+
+def test_is_valid_spec_text_strips_a_leading_bom():
+    assert is_valid_spec_text("\ufeff" + _VALID_SPEC) is True
 
 
 def test_is_valid_spec_text_false_for_none():

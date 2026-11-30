@@ -411,6 +411,35 @@ def osv_packages(document: object) -> list[tuple[str, str]]:
     return packages
 
 
+def editable_project_root_names(lock_path: Path) -> set[str]:
+    """uv.lock package names whose ``source.editable`` is the project root (``.``).
+
+    osv-scanner lists that package as a dependency. The lockfile itself is inside the
+    scan target; the editable path is not opened (DW-warden-36-1-2).
+    """
+    import tomllib
+
+    try:
+        document = tomllib.loads(lock_path.read_text(encoding="utf-8"))
+    except OSError, UnicodeError, tomllib.TOMLDecodeError:
+        return set()
+    packages = document.get("package")
+    if not isinstance(packages, list):
+        return set()
+    names: set[str] = set()
+    for package in packages:
+        if not isinstance(package, dict):
+            continue
+        source = package.get("source")
+        name = package.get("name")
+        if not isinstance(source, dict) or not isinstance(name, str) or not name:
+            continue
+        editable = source.get("editable")
+        if isinstance(editable, str) and os.path.normpath(editable) == ".":
+            names.add(canonical_name(Ecosystem.PYPI, name))
+    return names
+
+
 def lockfile_components(packages: list[tuple[str, str]], manifest_path: str) -> tuple[Component, ...]:
     provenance = (Provenance(manifest=manifest_path, section=_LOCKFILE_SECTION),)
     built: dict[tuple[str, str], Component] = {}
@@ -564,6 +593,12 @@ def parse_pypi_manifest(target: Path, manifest: ScannedManifest) -> PypiManifest
                 ),
             ),
         )
+    if manifest.kind == UV_LOCK_KIND:
+        dropped = editable_project_root_names(path)
+        if dropped:
+            packages = [
+                (name, version) for name, version in packages if canonical_name(Ecosystem.PYPI, name) not in dropped
+            ]
     if read is not None:
         return PypiManifestParse(components=requirements_components(packages, read, manifest.path), errors=())
     return PypiManifestParse(components=lockfile_components(packages, manifest.path), errors=())

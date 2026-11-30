@@ -41,3 +41,11 @@ Exit codes: `0` ok · `1` a duty ran and failed · `2` usage · `3` a duty's doc
 metered source, `ci` or `pages` with its flag off, `estate plan` when its pixi dry run fails, `preflight
 verify-deferred` that could not run; the full table is in `contract.md`) · `70` internal error · `130` interrupted. A
 crash is never reported as `1`, so "the duty failed" and "the tool broke" stay distinguishable.
+
+## Sync config reference
+
+`.steward/sync-config.example.yaml` is the tracked shape. Three optional maps sit beside the required GitHub and Jira ids:
+
+- `field_overrides` — name a field as `jira` to reverse the default (GitHub wins). Any other value is refused.
+- `status_mapping` — Jira status name to the GitHub status value. A Jira status with no entry is `SyncUnmappedStatusError` on the push to GitHub.
+- `user_mapping` — GitHub login to a Jira account id. A missing entry is `SyncUnmappedUserError`. Two logins must not share one account id.

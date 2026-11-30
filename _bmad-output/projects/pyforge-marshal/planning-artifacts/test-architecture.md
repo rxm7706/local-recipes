@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: 00b4ef63afda8e7b
-story_count: 568
-test_file_count: 307
+source_fingerprint: f5f92d25053df6b8
+story_count: 570
+test_file_count: 309
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 568
-- **Epics parsed:** 131
-- **Test files inventoried:** 307 under `src/shared/packages/pyforge-marshal/tests/`
+- **Stories parsed:** 570
+- **Epics parsed:** 132
+- **Test files inventoried:** 309 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `00b4ef63afda8e7b`
+- **Source fingerprint:** `f5f92d25053df6b8`
 
 ## Risk Assessment
 
@@ -152,6 +152,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 131: Marshal's skill citations are checked at their lines (no capability text moves)
 - Epic 132: fleet_scan reads the deck family as it now is (spec-pyforge-marshal CAP-60 amended)
 - Epic 133: The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)
+- Epic 134: The deferral burn-down closes what is done and fixes what is small
 
 ### Low-risk epics
 
@@ -242,6 +243,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_skill_projection_manifest_untracked.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_spec_surface_stamp.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_spin_state_contract.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_station_persona.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_supervisor_run_path_agreement.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_drift.py` | meta | none observed |
@@ -270,6 +272,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_context.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_context_bundle.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_cursor_launch_config.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_deferral_batch_2026_11_29.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deferred_work.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_live_tree.py` | unit | none observed |
@@ -1052,6 +1055,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 131.1 | Marshal's skill citations are checked at their lines | none observed |
 | 132.1 | The deck scan follows the retired decks and the Design head's retirement | none observed |
 | 133.1 | The policy rule names the four layers the code folds | none observed |
+| 134.1 | the ledger closes the rows the burn-down found done | none observed |
+| 134.2 | the burn-down's quick fixes | none observed |
 
 ## Quality Gates
 

@@ -653,9 +653,9 @@ def _installer_skill_names(backend: CondaInstallBackend, *, share_root: Path) ->
     that source is itself a container (e.g. `testarch`) whose OWN children
     are the real leaf skills -- rather than the container's own name, which
     is what the installer actually writes before `_flatten_nested_skill_dirs`
-    runs. This function is used for BOTH pre-install collision checking and
-    the post-install missing-skills check, so it must predict the flattened
-    end state either way."""
+    runs. Collision checking adds the container names on top of this
+    flattened list (``_flatten_container_names``); the missing-skills
+    check uses this tuple alone, because flatten removes the containers."""
     if backend.skill_names:
         return backend.skill_names
     names: list[str] = []
@@ -669,6 +669,22 @@ def _installer_skill_names(backend: CondaInstallBackend, *, share_root: Path) ->
         else:
             names.extend(sorted(p.name for p in directory.iterdir() if p.is_dir()))
     return tuple(names)
+
+
+def _flatten_container_names(backend: CondaInstallBackend, *, share_root: Path) -> tuple[str, ...]:
+    """Container directories a flatten installer writes before the leaves move up.
+
+    The missing-skills check must not require them (flatten removes them).
+    The pre-install collision check must (DW-FU-46-3-6): an existing
+    ``testarch`` directory is what the installer would overwrite.
+    """
+    names: list[str] = []
+    for source in backend.flatten_nested_dirs:
+        directory = share_root / source
+        if not directory.is_dir():
+            continue
+        names.extend(sorted(p.name for p in directory.iterdir() if p.is_dir()))
+    return tuple(dict.fromkeys(names))
 
 
 def _setup_skill_names(skills_source_dir: Path) -> tuple[str, ...]:
@@ -720,6 +736,36 @@ def _check_skill_name_collisions(
         )
 
 
+def _install_tree(source: Path, target: Path) -> None:
+    """Copy ``source`` onto ``target`` via a sibling temp directory and ``os.replace``.
+
+    A crash during the copy leaves the previous tree in place. A failed
+    replace after the live tree was moved aside puts that tree back, and a
+    later call restores a tree that was left in the aside directory.
+    """
+    if target.exists() and not target.is_dir():
+        raise RuntimeError(f"cannot install {source} onto {target}: the target exists and is not a directory")
+    staging = target.with_name(f".{target.name}.provision-new")
+    previous = target.with_name(f".{target.name}.provision-old")
+    if not target.exists() and previous.is_dir():
+        os.replace(previous, target)
+    if staging.exists():
+        shutil.rmtree(staging)
+    if previous.exists():
+        shutil.rmtree(previous)
+    shutil.copytree(source, staging)
+    if target.exists():
+        os.replace(target, previous)
+    try:
+        os.replace(staging, target)
+    except OSError:
+        if not target.exists() and previous.is_dir():
+            os.replace(previous, target)
+        raise
+    if previous.exists():
+        shutil.rmtree(previous)
+
+
 def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share_root: Path, dest: Path) -> None:
     """Post-install fixup for a `flatten_nested_dirs` source (Story 46.3):
     `bmad-tea-install`'s own upstream layout copies each `workflows/<container>`
@@ -746,6 +792,7 @@ def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share
     naming what was expected vs. found -- never silently leaves the nested
     layout in place (I/O Matrix: "Fresh TEA provision").
     """
+    seen_leaves: set[str] = set()
     for source in backend.flatten_nested_dirs:
         source_dir = share_root / source
         if not source_dir.is_dir():
@@ -755,15 +802,17 @@ def _flatten_nested_skill_dirs(name: str, backend: CondaInstallBackend, *, share
             container_dest = dest / container
             leaves = sorted(p.name for p in container_share.iterdir() if p.is_dir())
             for leaf in leaves:
+                if leaf in seen_leaves:
+                    raise RuntimeError(f"module {name!r}: skill leaf {leaf!r} is in more than one flatten container")
+                seen_leaves.add(leaf)
                 target = dest / leaf
                 nested = container_dest / leaf
                 if nested.is_dir():
                     # This run's installer wrote (or rewrote) the nested
                     # copy -- it is always the authoritative, freshest
                     # content. Replace any stale already-flattened target.
-                    if target.is_dir():
-                        shutil.rmtree(target)
-                    shutil.move(str(nested), str(target))
+                    _install_tree(nested, target)
+                    shutil.rmtree(nested)
                     continue
                 if not target.is_dir():
                     raise RuntimeError(
@@ -789,8 +838,10 @@ def _toml_string(value: str) -> str:
     renders (`"steward"`, an installer entry-point name, a skill directory
     name) is a plain ASCII identifier with no quotes/backslashes, so JSON's
     escaping rules (a strict subset of TOML's for this class of string) are
-    sufficient without adding a TOML-writing dependency."""
-    return json.dumps(value)
+    sufficient without adding a TOML-writing dependency. ``ensure_ascii``
+    stays off: a non-BMP scalar dumped as a surrogate escape is not a TOML
+    string."""
+    return json.dumps(value, ensure_ascii=False)
 
 
 def _toml_value(value: object) -> str:
@@ -940,9 +991,7 @@ def _copy_setup_skill_dirs(skills_source_dir: Path, skill_names: tuple[str, ...]
         target = dest / skill_name
         if target.exists() and not target.is_dir():
             raise RuntimeError(f"cannot copy skill {skill_name!r}: {target} exists and is not a directory")
-        if target.is_dir():
-            shutil.rmtree(target)
-        shutil.copytree(skills_source_dir / skill_name, target)
+        _install_tree(skills_source_dir / skill_name, target)
 
 
 def _provision_setup_skill(name: str, backend: SetupSkillBackend, *, cwd: Path) -> dict[str, object]:
@@ -1067,6 +1116,9 @@ def _provision_setup_skill(name: str, backend: SetupSkillBackend, *, cwd: Path) 
     }
 
 
+_INSTALLER_TIMEOUT_S = 600
+
+
 def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Path) -> dict[str, object]:
     """Story 15.3 path: drive the package's `*-install` entry point, then
     record a `_bmad/custom/config.toml` `[modules.<name>]` manifest section
@@ -1097,19 +1149,25 @@ def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Pa
         )
 
     already_installed = _module_install_state_or_none(name, cwd=cwd) == "installed"
-    _check_skill_name_collisions(name, skill_names, cwd=cwd, already_installed=already_installed)
+    collision_names = skill_names + _flatten_container_names(backend, share_root=share_root)
+    _check_skill_name_collisions(name, collision_names, cwd=cwd, already_installed=already_installed)
 
     dest = cwd / _CLAUDE_SKILLS_RELATIVE_PATH
     dest.mkdir(parents=True, exist_ok=True)
+    dirs_before_install = {path.name for path in dest.iterdir() if path.is_dir()}
     env = {**os.environ, "CONDA_PREFIX": str(prefix)}
-    completed = subprocess.run(
-        [backend.installer, str(dest)],
-        cwd=str(cwd),
-        check=True,
-        capture_output=True,
-        text=True,
-        env=env,
-    )
+    try:
+        completed = subprocess.run(
+            [backend.installer, str(dest)],
+            cwd=str(cwd),
+            check=True,
+            capture_output=True,
+            text=True,
+            env=env,
+            timeout=_INSTALLER_TIMEOUT_S,
+        )
+    except subprocess.TimeoutExpired as exc:
+        raise RuntimeError(f"module {name!r}: {backend.installer} exceeded {_INSTALLER_TIMEOUT_S}s") from exc
 
     if backend.flatten_nested_dirs:
         _flatten_nested_skill_dirs(name, backend, share_root=share_root, dest=dest)
@@ -1119,6 +1177,13 @@ def _provision_conda_install(name: str, backend: CondaInstallBackend, *, cwd: Pa
         raise RuntimeError(
             f"module {name!r}: {backend.installer} exited 0 but skills still "
             f"missing under {_CLAUDE_SKILLS_RELATIVE_PATH}: {', '.join(missing)}"
+        )
+    before_names = dirs_before_install
+    after_names = {path.name for path in dest.iterdir() if path.is_dir()}
+    extras = sorted((after_names - before_names) - set(skill_names))
+    if extras:
+        raise RuntimeError(
+            f"module {name!r}: {backend.installer} wrote unexpected skill directories: {', '.join(extras)}"
         )
 
     answers: dict[str, object] | None = None
@@ -1481,17 +1546,18 @@ def _module_toml_skills(name: str, *, cwd: str | Path) -> tuple[str, ...]:
     out (Story 46.5) — the small reader the plugin-path roster-accumulation
     mechanism needs; no existing function reads a specific module's `skills`
     field back out (`_custom_config_toml_module_names` above only reads
-    section NAMES, not a section's field values). Degrades to `()` on a
-    missing file, a missing `[modules.<name>]` section, or a non-list
-    `skills` value — never raises, mirroring
-    `_custom_config_toml_module_names`'s own missing-file/malformed-shape
-    degrade precedent.
+    section NAMES, not a section's field values). A missing file, a missing
+    `[modules.<name>]` section, or a non-list `skills` value returns `()`.
+    Invalid TOML, or a list that is not all strings, raises `RuntimeError`.
     """
     path = Path(cwd) / _BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH
     if not path.is_file():
         return ()
-    with path.open("rb") as f:
-        document = tomllib.load(f)
+    try:
+        with path.open("rb") as f:
+            document = tomllib.load(f)
+    except tomllib.TOMLDecodeError as exc:
+        raise RuntimeError(f"{_BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH} is not valid TOML ({exc})") from exc
     modules = document.get("modules", {})
     if not isinstance(modules, dict):
         return ()
@@ -1501,6 +1567,10 @@ def _module_toml_skills(name: str, *, cwd: str | Path) -> tuple[str, ...]:
     skills = section.get("skills")
     if not isinstance(skills, list):
         return ()
+    if not all(isinstance(skill, str) for skill in skills):
+        raise RuntimeError(
+            f"{_BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH}: [modules.{name}].skills must be a list of strings"
+        )
     return tuple(skills)
 
 
@@ -1562,6 +1632,7 @@ def _run_list_modules(ns: argparse.Namespace) -> DutyResult:
     config.yaml` or any other file."""
     root = repo_root()
     states = module_install_states(cwd=root)
+    states.update({name: f"skipped: {reason}" for name, reason in _SKIPPED_MODULES.items()})
     return DutyResult(ok=True, summary=format_module_states(states, as_json=getattr(ns, "json", False)))
 
 
@@ -1594,7 +1665,10 @@ def _run_env(ns: argparse.Namespace) -> DutyResult:
         valid = ", ".join(sorted(environments))
         return DutyResult(
             ok=False,
-            summary=(f"provision --env: {name!r} is not a valid pixi environment. Valid environments: {valid}"),
+            summary=ProvisionDuty._render_error(
+                ns,
+                f"provision --env: {name!r} is not a valid pixi environment. Valid environments: {valid}",
+            ),
         )
     materialize_environment(name, cwd=root)
     return DutyResult(ok=True, summary=f"provision --env: {name!r} materialized (pixi install -e {name})")
@@ -1622,7 +1696,9 @@ def _run_runner(ns: argparse.Namespace) -> DutyResult:
     if runner != "bmad-loop":
         return DutyResult(
             ok=False,
-            summary=f"provision --runner: unknown runner {runner!r} (only 'bmad-loop' is supported)",
+            summary=ProvisionDuty._render_error(
+                ns, f"provision --runner: unknown runner {runner!r} (only 'bmad-loop' is supported)"
+            ),
         )
     slug = ns.env or "<slug>"
     return DutyResult(

@@ -97,7 +97,7 @@ import pytest
 import pyforge.mason.recipe as recipe_module
 from pyforge.mason.cfe import ImportFloorResult
 from pyforge.mason.engines.build_hooks import RattlerBuildPlugin
-from pyforge.mason.errors import CfeImportFloorError, CfeUnresolvedError, RecipeGenerationError
+from pyforge.mason.errors import CfeImportFloorError, CfeUnresolvedError, MasonError, RecipeGenerationError
 from pyforge.mason.models import BuildResult, CfeResult, ShipState, ShipTargetResult
 from pyforge.mason.recipe import build, diagnose, new, optimize, scan, submit, update, validate
 from pyforge.mason.resolve import (
@@ -360,7 +360,7 @@ def test_build_docker_resolves_a_cfe_interpreter_from_the_flag(fake_cfe_root, mo
     `sys.executable` silently being used instead."""
     _clear_fixture_env(monkeypatch)
 
-    with pytest.raises(OSError):
+    with pytest.raises(MasonError, match="definitely/not/a/real/interpreter"):
         build(
             "recipes/foo",
             docker=True,
@@ -441,7 +441,7 @@ def test_validate_passes_json_flag_then_recipe_path_as_validate_recipe_args():
 
     mock_ensure.assert_called_once_with(_ROOT)
     mock_validate.assert_called_once_with(
-        ["--json", "recipes/foo"],
+        ["--json", "--", "recipes/foo"],
         root=_ROOT.root,
         interpreter=_INTERPRETER.path,
         timeout=None,
@@ -1295,7 +1295,7 @@ def test_scan_passes_json_flag_then_recipe_path_as_scan_for_vulnerabilities_args
     mock_ensure_root.assert_called_once_with(_ROOT)
     mock_probe_floor.assert_called_once_with(_INTERPRETER.path)
     mock_scan.assert_called_once_with(
-        ["--json", "recipes/foo"],
+        ["--json", "--", "recipes/foo"],
         root=_ROOT.root,
         interpreter=_INTERPRETER.path,
         timeout=None,
@@ -1936,7 +1936,8 @@ def test_submit_confirmed_unparseable_body_falls_back_to_returncode(returncode, 
     PENDING (an edge case CFE's real script cannot produce today -- it
     always prints its JSON body before exiting 0 -- but the fallback exists
     and must not crash), `returncode != 0` -> FAILED. Both leave `reference`
-    and `message` as `None` -- there is no body to read either from."""
+    as `None` (no body to read it from) and carry the raw `stdout` as the
+    `message` (DW-2-9-1: a broken wrapped script's output is not discarded)."""
     with (
         patch.object(recipe_module, "resolve_cfe_root", return_value=_ROOT),
         patch.object(recipe_module, "resolve_cfe_interpreter", return_value=_INTERPRETER),
@@ -1966,8 +1967,43 @@ def test_submit_confirmed_unparseable_body_falls_back_to_returncode(returncode, 
         target="conda-forge",
         state=expected_state,
         reference=None,
-        message=None,
+        message="not json",
     )
+
+
+@pytest.mark.parametrize(
+    "stdout,stderr,expected_message",
+    [
+        ("x" * 500, "", "x" * 240),
+        ("   \n", "traceback: boom\n", "traceback: boom"),
+        ("", "", None),
+    ],
+)
+def test_submit_unparseable_body_message_is_a_truncated_output_excerpt(stdout, stderr, expected_message):
+    """DW-2-9-1: the excerpt is cut at 240 characters, falls back to `stderr` when `stdout`
+    is blank, and stays `None` when the wrapped script printed nothing at all."""
+    with (
+        patch.object(recipe_module, "resolve_cfe_root", return_value=_ROOT),
+        patch.object(recipe_module, "resolve_cfe_interpreter", return_value=_INTERPRETER),
+        patch("pyforge.mason.cfe.ensure_cfe_root", return_value=_ROOT.root),
+        patch(
+            "pyforge.mason.cfe.submit_pr",
+            return_value=CfeResult(returncode=1, stdout=stdout, stderr=stderr, json_body=None),
+        ),
+    ):
+        result = submit(
+            "/fake/cfe/recipes/foo",
+            confirm=True,
+            prepare_only=False,
+            cfe_root_arg=None,
+            cfe_python_arg=None,
+            cfe_timeout_arg=None,
+            environ={},
+            start_directory=Path("/start"),
+        )
+
+    assert result.state == ShipState.FAILED
+    assert result.message == expected_message
 
 
 def test_submit_treats_a_missing_success_key_as_failure():
@@ -2078,6 +2114,32 @@ def test_submit_recovers_from_an_unresolvable_recipe_path_as_a_failed_result():
         reference=None,
         message="symlink loop detected",
     )
+
+
+def test_submit_returns_failed_when_the_recipe_tilde_cannot_expand():
+    """DW-3-6-1: `Path.expanduser()` raises `RuntimeError` (not `OSError`/`ValueError`) for a
+    `~user` that names no user -- or an unset `HOME`; `submit()` returns the `FAILED` data."""
+    with (
+        patch.object(recipe_module, "resolve_cfe_root", return_value=_ROOT),
+        patch.object(recipe_module, "resolve_cfe_interpreter", return_value=_INTERPRETER),
+        patch("pyforge.mason.cfe.ensure_cfe_root", return_value=_ROOT.root),
+        patch("pyforge.mason.cfe.submit_pr") as mock_submit_pr,
+    ):
+        result = submit(
+            "~nosuchuser9/recipes/foo",
+            confirm=True,
+            prepare_only=False,
+            cfe_root_arg=None,
+            cfe_python_arg=None,
+            cfe_timeout_arg=None,
+            environ={},
+            start_directory=Path("/start"),
+        )
+
+    mock_submit_pr.assert_not_called()
+    assert result.target == "conda-forge"
+    assert result.state == ShipState.FAILED
+    assert "home directory" in (result.message or "")
 
 
 def test_submit_never_calls_probe_import_floor():

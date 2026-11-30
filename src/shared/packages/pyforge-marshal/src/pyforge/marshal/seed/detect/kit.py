@@ -414,6 +414,7 @@ def kit_checks(
     probe: Callable[[KitItem], InstrumentProbe] = probe_instrument,
     process: PosixProcess | None = None,
     fs: KitReads | None = None,
+    adapter: str | None = None,
 ) -> tuple[KitCheck, ...]:
     """One ``KitCheck`` per ``KIT_ITEMS`` entry, in declaration order.
 
@@ -479,6 +480,17 @@ def kit_checks(
                 path=item.relpath,
                 status=status,
                 detail=detail,
+            )
+        )
+    if adapter not in (None, "", "claude") and layer_enabled(context_layers, "output"):
+        checks.append(
+            KitCheck(
+                item_id="output-adapter",
+                layer="output",
+                instrument="claude",
+                path=".claude/skills/caveman/SKILL.md",
+                status=KitStatus.UNAVAILABLE,
+                detail=f"the output layer is on and the home adapter is {adapter!r}, not claude",
             )
         )
     return tuple(checks)

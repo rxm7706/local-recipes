@@ -349,7 +349,7 @@ def run_structure_graph_dispatch_measure(args: argparse.Namespace) -> int:
     root = repo_root()
     slug = str(args.project).strip()
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-BENCH-001",
@@ -457,7 +457,7 @@ def run_benchmark_compare(
     story_key = str(args.story).strip()
     home = Path(args.home).resolve() if args.home else root / "loop" / slug
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-BENCH-001",

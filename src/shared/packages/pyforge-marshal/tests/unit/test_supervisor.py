@@ -22,6 +22,7 @@ from __future__ import annotations
 import json
 import os
 import signal
+import tempfile
 import threading
 from datetime import datetime, timedelta, timezone
 from pathlib import Path
@@ -597,8 +598,8 @@ def _resume_outcome_line(run_id: str, *, watched_pid: int = 4242, harness_run_id
     return prepare_for_write(entry).line
 
 
-_HOME = Path("/home/acme-loop")
-_LOG_PATH = Path("/home/acme-loop/supervisor.log")
+_HOME = Path(tempfile.gettempdir()) / "pyforge-marshal-supervisor-test"
+_LOG_PATH = _HOME / "supervisor.log"
 # A large, inert-by-default idle threshold (25 minutes, matching
 # core.policy's own default) -- with the non-advancing `FakeClock`, elapsed
 # is always 0 regardless of this value, so every pre-existing (non-ladder)
@@ -2941,6 +2942,67 @@ def test_run_wall_clock_ceiling_approaching_journals_a_budget_warn():
     assert entries[-1]["payload"]["reason"] == "watched-process-exited"
 
 
+_BUDGET_KINDS = (
+    ("budget-warn", "observation"),
+    ("budget-stop", "intent"),
+    ("budget-stop", "outcome"),
+    ("budget-usage", "observation"),
+    ("budget-usage-stale", "observation"),
+    ("budget-story-breach", "observation"),
+)
+
+
+@pytest.mark.parametrize(("kind", "phase"), _BUDGET_KINDS)
+def test_every_budget_kind_validates_against_the_journal_schema(kind: str, phase: str) -> None:
+    entry: dict[str, object] = {
+        "id": {"writer_id": "supervisor", "counter": 1},
+        "ts": "2026-11-29T18:00:00.000Z",
+        "run_id": "acme-run-1",
+        "kind": kind,
+        "phase": phase,
+        "payload": {"scope": "run"},
+    }
+    if phase == "outcome":
+        entry["intent_id"] = {"writer_id": "supervisor", "counter": 0}
+    jsonschema.validate(instance=entry, schema=_journal_schema())
+
+
+def test_run_token_ceiling_approaching_journals_one_budget_warn():
+    """A fresh sample inside the approach band and short of the ceiling journals one ``budget-warn``
+    and keeps going. The wall-clock limits stay far above the tick count so they add no second warn."""
+    fs = FakeFs(journal_text=_launch_outcome_line("acme-run-1") + "\n")
+    clock = AdvancingClock()
+    harness = FakeHarness()
+    harness.usage_snapshot_result = _usage("3.6", 85, 85)
+
+    rc = run_supervisor(
+        _HOME,
+        "acme",
+        "acme-run-1",
+        4242,
+        _LOG_PATH,
+        _IDLE_THRESHOLD_MINUTES,
+        1_000_000.0,
+        100.0,
+        _MAX_WALL_CLOCK_MINUTES_PER_STORY,
+        _MAX_WALL_CLOCK_MINUTES_PER_RUN,
+        fs=fs,
+        process=FakeProcess(alive_for=6),
+        clock=clock,
+        observer=FakeObserver(pane="idle"),
+        harness=harness,
+        sleep=clock.sleep,
+    )
+
+    assert rc == 0
+    entries = _journal_entries(fs)
+    warns = [entry for entry in entries if entry["kind"] == "budget-warn"]
+    assert len(warns) == 1
+    assert warns[0]["payload"]["metric"] == "tokens"
+    assert "budget-stop" not in [entry["kind"] for entry in entries]
+    jsonschema.validate(instance=warns[0], schema=_journal_schema())
+
+
 def test_run_wall_clock_ceiling_breach_stops_and_detaches():
     """I/O matrix: ``run_elapsed_minutes >= limit`` -> ``budget-stop``
     intent/outcome, best-effort ``HarnessPort.stop``, detach reason
@@ -4005,7 +4067,7 @@ def _deferred_story(
     reason: str | None = "verify exhausted its retry budget",
     attempt: int = 2,
     branch: str = "loop/3.6",
-    worktree_path: str = "/home/acme-loop/.worktrees/3.6",
+    worktree_path: str = str(_HOME / ".worktrees/3.6"),
     spec_file: str | None = "spec-3-6.md",
 ) -> DeferredStory:
     return DeferredStory(
@@ -4060,7 +4122,7 @@ def test_a_deferred_story_is_journaled_once_even_though_observed_every_tick():
         "reason": "verify exhausted its retry budget",
         "attempt": 2,
         "branch": "loop/3.6",
-        "worktree_path": "/home/acme-loop/.worktrees/3.6",
+        "worktree_path": str(_HOME / ".worktrees/3.6"),
         "spec_file": "spec-3-6.md",
     }
     # Read every tick the process stayed alive, not just once.
@@ -5018,7 +5080,7 @@ def test_main_parses_argv_and_dispatches_to_run_supervisor(monkeypatch):
 
     rc = main(
         [
-            "/home/acme-loop",
+            str(_HOME),
             "acme",
             "acme-run-1",
             "4242",
@@ -5034,7 +5096,7 @@ def test_main_parses_argv_and_dispatches_to_run_supervisor(monkeypatch):
     assert rc == 0
     assert calls == [
         (
-            Path("/home/acme-loop"),
+            Path(_HOME),
             "acme",
             "acme-run-1",
             4242,
@@ -5106,13 +5168,13 @@ def test_main_rejects_a_slug_that_escapes_the_run_directory(capsys):
     composes them straight into a path, and ``FsPort.append_line`` opens
     ``O_CREAT`` -- so a traversing slug pointed this sidecar's reads and
     appends outside the run directory. ``cli/spin.py`` refuses a malformed
-    slug via this same ``core.policy._is_valid_project_slug`` before ANY
+    slug via this same ``core.policy.is_valid_project_slug`` before ANY
     filesystem touch; this second entry point re-derives the identical paths
     and now applies the identical gate."""
     for bad_slug in ("../../../../tmp/evil", "..", "acme/../..", ""):
         rc = main(
             [
-                "/home/acme-loop",
+                str(_HOME),
                 bad_slug,
                 "acme-run-1",
                 "4242",
@@ -5135,7 +5197,7 @@ def test_main_rejects_a_run_id_that_escapes_the_run_directory(capsys):
     for bad_run_id in ("../../evil", "..", ".", "acme/run", "", "a\\b"):
         rc = main(
             [
-                "/home/acme-loop",
+                str(_HOME),
                 "acme",
                 bad_run_id,
                 "4242",
@@ -5175,7 +5237,7 @@ def test_main_accepts_a_real_spin_minted_run_id(monkeypatch):
     monkeypatch.setattr(supervisor_main, "run_supervisor", _fake_run_supervisor)
     rc = main(
         [
-            "/home/acme-loop",
+            str(_HOME),
             "acme",
             "acme-20260803T101112000Z-abcd1234",
             "4242",
@@ -6768,7 +6830,7 @@ def test_main_dispatches_the_optional_staleness_window_as_the_eleventh_positiona
 
     rc = main(
         [
-            "/home/acme-loop",
+            str(_HOME),
             "acme",
             "acme-run-1",
             "4242",

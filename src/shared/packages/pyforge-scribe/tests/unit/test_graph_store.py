@@ -184,3 +184,54 @@ def test_flat_file_graph_store_makes_zero_network_calls(tmp_path: Path, monkeypa
     ids = [n.id for n in reopened.iter_nodes()]
     assert ids == ["memory:feedback/x", "memory:feedback/y"]
     assert reopened.query_by_citation(".claude/memory/feedback/y.md")[0].id == "memory:feedback/y"
+
+
+def test_an_empty_store_file_loads_as_no_nodes(tmp_path: Path) -> None:
+    path = tmp_path / "graph.json"
+    path.write_text("   \n", encoding="utf-8")
+    store = FlatFileGraphStore(path)
+    assert list(store.iter_nodes()) == []
+
+
+def test_the_plugin_calls_next_when_one_is_supplied(tmp_path: Path) -> None:
+    from pyforge.scribe.graph_store import FlatFileGraphStorePlugin
+
+    seen: dict[str, object] = {}
+
+    def nxt(context: dict) -> str:
+        seen["store"] = context["store"]
+        return "went"
+
+    result = FlatFileGraphStorePlugin().call("around", {"store_path": tmp_path / "graph.json", "next": nxt})
+    assert result == "went"
+    assert isinstance(seen["store"], FlatFileGraphStore)
+
+
+def test_a_held_lock_times_out(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    import threading
+
+    from pyforge.scribe import graph_store as graph_store_module
+
+    monkeypatch.setattr(graph_store_module, "_LOCK_TIMEOUT_S", 0.05)
+    path = tmp_path / "graph.json"
+    store = FlatFileGraphStore(path)
+    store.upsert_node(_node())
+    held = threading.Event()
+    release = threading.Event()
+
+    def holder() -> None:
+        with graph_store_module._locked(path):
+            held.set()
+            release.wait(2)
+
+    threading.Thread(target=holder, daemon=True).start()
+    assert held.wait(1)
+    with pytest.raises(TimeoutError):
+        store.commit()
+    release.set()
+
+
+def test_graph_schema_missing_is_exported_from_the_package() -> None:
+    import pyforge.scribe as scribe
+
+    assert scribe.GraphSchemaMissing.__name__ == "GraphSchemaMissing"

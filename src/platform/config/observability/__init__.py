@@ -83,7 +83,9 @@ def load_django_settings() -> None:
     `DJANGO_SECRET_KEY`.
 
     Touching one setting here imports the module first, so the refusal is the
-    process's own exception. In a healthy process this is a no-op -- the
+    process's own exception. Importing any ``config.*`` module pins that
+    settings singleton for the process and imposes the same fail-fast even
+    when OpenTelemetry is disabled. In a healthy process this is a no-op -- the
     instrumentor would have imported the same module microseconds later.
 
     Raises:
@@ -97,7 +99,9 @@ def configure_observability(service_version: str | None = None) -> bool:
 
     ``.env`` is read first (telemetry reads ``OTEL_*`` from the environment),
     then the settings module, then telemetry -- see `load_django_settings` for
-    why that middle step is not optional.
+    why that middle step is not optional. Importing any ``config.*`` module
+    pins the settings singleton and imposes fail-fast even when telemetry is
+    skipped.
 
     Returns:
         True when telemetry was configured by this call, False when skipped.

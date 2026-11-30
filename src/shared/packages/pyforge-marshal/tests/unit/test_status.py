@@ -1765,6 +1765,14 @@ class TestRenderLedgerAdvancements:
         assert result == self._LEDGER
         assert matched == frozenset()
 
+    def test_a_duplicated_raw_key_is_rewritten_on_every_line(self):
+        raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
+        ledger = self._LEDGER + f"  {raw_key}: backlog\n"
+        result, matched = status.render_ledger_advancements(ledger, frozenset({raw_key}))
+        assert result.count(f"{raw_key}: done") == 2
+        assert f"{raw_key}: backlog" not in result
+        assert matched == frozenset({raw_key})
+
     def test_only_the_named_line_changes_byte_for_byte_otherwise(self):
         raw_key = "5-9-a-story-finished-by-hand-isnt-invisible-to-the-ledger"
         result, matched = status.render_ledger_advancements(self._LEDGER, frozenset({raw_key}))
@@ -7547,3 +7555,34 @@ class TestReadinessChallengeOnTheRow:
         # the field adds its own key and its own text, and changes nothing else
         assert {k: v for k, v in clean_row.items() if k != "dispatch_readiness_challenge"} == row
         assert clean_text.replace(" READINESS='clean, report /r/report.json'", "") == text
+
+
+def test_unknown_state_carries_the_unknown_prefix():
+    from pyforge.marshal.cli.status import _render_text_status
+
+    text = _render_text_status(
+        {
+            "project": "acme",
+            "homes": [
+                {
+                    "slug": "acme",
+                    "branch": "loop/acme",
+                    "state": "unknown",
+                    "current_story": None,
+                    "elapsed_seconds": 0,
+                    "budget_consumed": 0,
+                }
+            ],
+        },
+        (),
+    )
+    assert "[UNKNOWN]" in text
+
+
+def test_a_missing_project_directory_is_named():
+    _row, finding = status.build_run_detail(
+        status.RunDetailFacts(project="acme", run_id="run-1", found=False, project_missing=True)
+    )
+    assert finding is not None
+    assert finding.code == "MRS-STATUS-004"
+    assert "no project directory" in finding.message

@@ -1020,7 +1020,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: medium
   promoted: 2026-10-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the flag-off scan's JSON report matches a tree with no package-lock.json, apart from the target path (deferral burn-down, Story 37.2)
   verified: 2026-11-11 — still-open — the flag-off scan test, now `test_flag_off_scan_ignores_package_lock` (pyforge-warden/tests/unit/test_non_python_lockfiles.py:255-277), still asserts exit 0 and `inventory_count == 0`, not a byte-identical report.
 
 ### DW-warden-16-4-2: I/O matrix rows for mixed Python+npm repo and clean Go module lack automated coverage.
@@ -1033,7 +1034,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: medium
   promoted: 2026-10-07 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a mixed pyproject.toml plus package-lock.json scan, and a clean go.mod/go.sum scan that skips only when osv-scanner is absent (deferral burn-down, Story 37.2)
   verified: 2026-11-11 — still-open — pyforge-warden/tests/unit/test_non_python_lockfiles.py has no fixture with both pyproject.toml and package-lock.json, and its only Go test (test_non_python_lockfiles.py:102-109) checks the scan-path helper, not a hermetic clean-module scan.
 
 ### DW-warden-16-4-3: CycloneDX evidence ingestion still calls discover() without native lockfile kinds when CLI flag is on.
@@ -1059,7 +1061,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: medium
   promoted: 2026-10-08 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the proposals page POSTs approve through approve_proposal, and flag off renders "Approve is disabled (flag off)." (deferral burn-down, Story 37.2)
   verified: 2026-11-11 — still-open — no test drives the portal views with an HTTP client: `fleet_proposal_queue`, `fleet_proposal_approve` and `fleet_proposal_dismiss` (django-warden/src/django_warden_fabric/views.py:254, :271, :297) are named in no test, and src/platform/tests/test_warden_fleet_proposals.py:447-756 calls the service layer. Severity re-read: medium.
 
 ### DW-warden-16-1: Fleet inventory never retires FleetRepo rows for repos deleted or renamed upstream; Story 16.2 still clones them.
@@ -1086,7 +1089,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: low
   promoted: 2026-10-12 — recorded by hand from the story spec's Review Triage Log
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: Rule T compares NFKC text with zero-width characters removed and whitespace collapsed (deferral burn-down, Story 37.2)
   verified: 2026-11-11 — still-open — Rule T is still a fixed-string test, `term in lower` (src/platform/tests/test_warden_fleet_inventory.py:1044), with no Unicode normalization and no line join.
 
 ### DW-warden-103-3-1: `test_warden_keeps_1_for_policy_and_2_for_error` runs in no CI step, so warden's exit-code domain is never checked against doctor's
@@ -1099,7 +1103,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   owner: warden
   severity: low
   promoted: 2026-10-17 — recorded with steward Story 103.3's re-review fixes
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: the skipping warden test, its PINNED_EXCEPTIONS pin and the pixi.toml comment are gone; pyforge-warden-test holds the domain (deferral burn-down, Story 37.2)
   verified: 2026-11-11 — still-open — the test still guards with `pytest.importorskip` (tests/scripts/test_exit_code_domains_are_declared.py:61), PINNED_EXCEPTIONS still pins it to this row (tests/scripts/test_pyforge_ci_is_stdlib_only.py:171), and pixi.toml:1093 still records that it skips in every scripts-suite step.
 
 ### DW-warden-egm-2026-11-1: Operator-owned (EGM audit WAR-CL-1, operator ruling 2026-11-01): a live fleet scan and a live approved fix PR need an operator credential; Story 16.6 lands the approve path tested against a fake forge client only.
@@ -1402,7 +1407,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   origin: spec-deferred 903e3288b245 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: PEP 503 spellings of one deptry module collapse to one finding (deferral burn-down, Story 37.2)
 
 ### DW-warden-36-1-2: osv-scanner lists a uv.lock project's own editable root package as a dependency.
 
@@ -1413,7 +1419,8 @@ verified: 2026-11-11 — still-open — DW-FU-5-1: no review of 5-1-actionable-d
   origin: spec-deferred d841d34d2303 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
   severity: low
   promoted: 2026-11-29 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
+  status: resolved
+  resolution: 2026-11-29 — fixed: a uv.lock package whose source.editable is the project root is dropped (deferral burn-down, Story 37.2)
 
 ### DW-warden-36-1-3: The native-lockfile scan still lets osv-scanner read an osv-scanner.toml beside the lockfile, which can be a symlink out of the target.
 

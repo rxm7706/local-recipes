@@ -65,6 +65,8 @@ from typing import Any, Awaitable, Callable
 
 from .declarations import AUDIT_IDENTITY_MAX_LENGTH, TrustedIngress
 
+DASHBOARD_ROLE_SCOPE_KEY = "dashboard_role"
+
 Scope = dict[str, Any]
 Receive = Callable[[], Awaitable[dict[str, Any]]]
 Send = Callable[[dict[str, Any]], Awaitable[None]]
@@ -160,7 +162,7 @@ def _clear_identity(scope: Scope) -> None:
     from the scope would have read the planted identity.
     """
     scope.pop("dashboard_identity", None)
-    scope.pop("dashboard_role", None)
+    scope.pop(DASHBOARD_ROLE_SCOPE_KEY, None)
 
 
 class DashboardIdentityMiddleware:
@@ -284,5 +286,5 @@ class DashboardIdentityMiddleware:
         # `AccessDeclaration` forbids declaring, since it raises on both an
         # empty and a whitespace-only role name, so the middleware would
         # otherwise manufacture a role an adopter is not allowed to declare.
-        scope["dashboard_role"] = role if role.strip() else None
+        scope[DASHBOARD_ROLE_SCOPE_KEY] = role if role.strip() else None
         await self.app(scope, receive, send)

@@ -286,3 +286,34 @@ def test_an_sri_value_is_not_hetzner_shaped(algorithm: str):
     from pyforge.steward.keys import scan_text_for_secrets
 
     assert scan_text_for_secrets(f'"integrity": "{algorithm}-{_HETZNER_SHAPED}"', "x") == []
+
+
+def test_two_matches_of_one_pattern_on_one_line_are_two_findings():
+    from pyforge.steward.keys import scan_text_for_secrets
+
+    line = "sk-ant-" + ("a" * 20) + " sk-ant-" + ("b" * 20)
+    found = scan_text_for_secrets(line, "x")
+    assert [f.pattern_name for f in found] == ["anthropic-api-key", "anthropic-api-key"]
+
+
+def test_a_secret_inside_git_pixi_or_node_modules_is_not_scanned(tmp_path):
+    from pyforge.steward.keys import scan_directory_for_secrets
+
+    secret = "sk-ant-" + ("a" * 20)
+    for name in (".git", ".pixi", "node_modules"):
+        directory = tmp_path / name
+        directory.mkdir()
+        (directory / "secret.txt").write_text(secret, encoding="utf-8")
+    (tmp_path / "clean.txt").write_text("hello", encoding="utf-8")
+    assert scan_directory_for_secrets(tmp_path) == []
+
+
+def test_a_file_over_the_scan_cap_is_an_oversize_finding(tmp_path, monkeypatch):
+    from pyforge.steward import keys as keys_module
+
+    target = tmp_path / "huge.bin"
+    target.write_bytes(b"x")
+    monkeypatch.setattr(keys_module, "_SCAN_MAX_BYTES", 0)
+    found = keys_module.scan_file_for_secrets(target)
+    assert [item.pattern_name for item in found] == ["oversize"]
+    assert found[0].line == 0

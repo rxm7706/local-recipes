@@ -244,6 +244,7 @@ from ..state import (
     ManagedArtifact,
     RegionSpanRecord,
     SeedState,
+    is_opted_out,
     read_state,
     record_opt_out,
     seed_model_version,
@@ -612,7 +613,19 @@ def _wholesale_regenerate_actions(
             wanted = tuple(region for region in entry.regions if (entry.id, region.name) not in opted_out)
             if not wanted:
                 continue
-            parsed = parse_regions(on_disk, entry.format) if on_disk else ()
+            try:
+                parsed = parse_regions(on_disk, entry.format) if on_disk else ()
+            except RegionParseError, MarkerError, NotImplementedError:
+                if any(is_opted_out(state, entry.id, region.name) for region in entry.regions):
+                    continue
+                skipped.append(
+                    SkippedArtifact(
+                        artifact_id=entry.id,
+                        target_path=entry.path,
+                        pattern=NO_PACKAGED_PAYLOAD_PATTERN,
+                    )
+                )
+                continue
             spans_by_name = {span.name: span for span in parsed}
             differing: list[tuple[str, str | None]] = []
             try:

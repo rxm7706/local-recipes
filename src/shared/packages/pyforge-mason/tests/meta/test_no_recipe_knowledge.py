@@ -384,7 +384,7 @@ def _read_source(path: Path) -> str:
 def _parse_source(source: str, path: Path) -> ast.Module:
     try:
         return ast.parse(source, filename=str(path))
-    except SyntaxError as exc:
+    except (SyntaxError, ValueError) as exc:
         raise AssertionError(
             f"{path}: invalid Python syntax; the AD-1 recipe-knowledge guard cannot AST-scan this file"
         ) from exc
@@ -426,7 +426,7 @@ def _trailing_attribute_docstring_ids(body: list[ast.stmt]) -> set[int]:
     ids: set[int] = set()
     for prev, curr in zip(body, body[1:]):
         if (
-            isinstance(prev, (ast.Assign, ast.AnnAssign))
+            isinstance(prev, (ast.Assign, ast.AnnAssign, ast.AugAssign))
             and isinstance(curr, ast.Expr)
             and isinstance(curr.value, ast.Constant)
             and isinstance(curr.value.value, str)
@@ -471,7 +471,6 @@ def _docstring_string_ids(tree: ast.Module) -> set[int]:
     for node in ast.walk(tree):
         if isinstance(node, (ast.ClassDef, ast.FunctionDef, ast.AsyncFunctionDef)):
             ids |= _first_statement_docstring_ids(node.body)
-        if isinstance(node, ast.ClassDef):
             ids |= _trailing_attribute_docstring_ids(node.body)
     return ids
 
@@ -693,6 +692,8 @@ def test_deny_list_covers_the_required_v1_field_names():
     satisfied by the single survivor."""
     present = {entry.name for entry in _DENY_LIST if entry.category == CATEGORY_V1_FIELD}
     missing = _REQUIRED_V1_FIELD_NAMES - present
+    extra = present - _REQUIRED_V1_FIELD_NAMES
+    assert not extra, f"v1 field names with no floor fixture: {sorted(extra)}"
     assert not missing, (
         "the deny list no longer covers every v1 field name this guard was "
         f"specified with; missing: {sorted(missing)}. Widening the list is free; "
@@ -853,6 +854,26 @@ def test_trailing_attribute_docstring_mentioning_a_denied_term_is_not_flagged(tm
     violations = _scan_tree_for_deny_list_matches(root, _DENY_LIST)
 
     assert violations == []
+
+
+def test_an_augassign_trailing_docstring_is_not_flagged(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "narrator.py").write_text(
+        "count = 0\ncount += 1\n'G41 is named only in this attribute docstring.'\n",
+        encoding="utf-8",
+    )
+    assert _scan_tree_for_deny_list_matches(root, _DENY_LIST) == []
+
+
+def test_a_function_body_assign_and_string_pair_is_not_flagged(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "narrator.py").write_text(
+        "def configure():\n    label = 'x'\n    'G41 is named only beside that assignment.'\n",
+        encoding="utf-8",
+    )
+    assert _scan_tree_for_deny_list_matches(root, _DENY_LIST) == []
 
 
 def test_a_bare_string_not_preceded_by_an_assignment_is_still_flagged(tmp_path):
@@ -1251,6 +1272,28 @@ def test_non_utf8_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
     (root / "broken.py").write_bytes(b"\xff\xfe not valid utf-8 \x80\x81")
 
     with pytest.raises(AssertionError, match="not valid UTF-8"):
+        _scan_tree_for_deny_list_matches(root, _DENY_LIST)
+
+
+def test_a_valueerror_from_ast_parse_is_the_named_syntax_assertion(monkeypatch):
+    """DW-2-3-3: an interpreter whose `ast.parse` raises `ValueError` for a source with a
+    null byte (3.14 raises `SyntaxError`; earlier ones did not) gets the same clean assertion."""
+
+    def _raise(*_args, **_kwargs):
+        raise ValueError("source code string cannot contain null bytes")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(ast, "parse", _raise)
+        with pytest.raises(AssertionError, match="invalid Python syntax"):
+            _parse_source("x = 1\n", Path("broken.py"))
+
+
+def test_a_null_byte_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "broken.py").write_bytes(b"x = 1\x00\n")
+
+    with pytest.raises(AssertionError, match="invalid Python syntax"):
         _scan_tree_for_deny_list_matches(root, _DENY_LIST)
 
 

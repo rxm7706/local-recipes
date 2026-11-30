@@ -465,15 +465,27 @@ def test_agent_instruction_notes_name_pyforge_mason_as_an_skf_skill():
     assert not notes_name_mason_as_skf_skill(text.replace("`pyforge-mason`", "the station skill"))
 
 
+#: Commits that edit mason's source and the platform in one commit but are not mason stories, each with its
+#: reason (operator ruling 2026-11-29, PR #2460). Only this test skips them; never name a mason story here.
+_NOT_MASON_STORIES = {
+    "54de38fab4": "deferral burn-down 'clear the red preflight lanes': every station's lane repairs in one commit",
+    "ce17df0200": "deferral burn-down 'the last eleven quick fixes': steward platform tests beside mason fixes",
+}
+
+
 def test_does_not_mint_01_portal_mcp_or_persona():
     root = _repo_root()
     skills = root / ".claude" / "skills"
     for name in WORK_CLASS_01_PERSONAS:
         assert not (skills / name).exists()
-    named = _mason_commits_touching(
-        "src/shared/packages/django-mason",
-        "src/platform",
-    )
+    named = [
+        hit
+        for hit in _mason_commits_touching(
+            "src/shared/packages/django-mason",
+            "src/platform",
+        )
+        if hit.split(" ", 1)[0] not in _NOT_MASON_STORIES
+    ]
     assert not named, f"11.1 must not mint 01 portal/MCP/persona or edit platform: {named}"
 
 

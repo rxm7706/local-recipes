@@ -138,8 +138,8 @@ root ``.gitignore`` uses patterns shaped like ``.idea/**/workspace.xml``.
 
 Never in this module (see each story's own Never boundary for the full
 list): no content-hash comparison (S-9.3, a different layer -- P-07); no
-``.marshal/seed-state.yml`` read of any kind (no state-store story exists
-yet); no automated Tier-1 -> Tier-2 migration logic of any kind (AD-59,
+``.marshal/seed-state.yml`` read of any kind (the detect layer reads no
+state; the verbs layer reads the state store); no automated Tier-1 -> Tier-2 migration logic of any kind (AD-59,
 explicitly out of V1 -- S-9.4's own Never boundary; ``LegacyRecord`` is a
 pure in-memory precursor, never a migration actuator); no ``Action``/plan-
 exclusion logic (S-9.6's own job, a later story -- this module only produces

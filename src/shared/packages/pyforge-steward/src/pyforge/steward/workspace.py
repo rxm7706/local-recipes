@@ -17,6 +17,8 @@ member; ``--merged-only`` archive-not-delete per member).
 from __future__ import annotations
 
 import argparse
+import contextlib
+import fcntl
 import json
 import os
 import re
@@ -252,6 +254,23 @@ def _bookkeeping_for(root: Path) -> Path:
     return root / _BOOKKEEPING_RELATIVE_PATH
 
 
+@contextlib.contextmanager
+def _locked_bookkeeping(path: str | Path):
+    """Exclusive flock on ``<path>.lock`` for one load-then-save of the workspace book."""
+    path = Path(path)
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lock_path = path.parent / f".{path.name}.lock"
+    fd = os.open(lock_path, os.O_CREAT | os.O_RDWR, 0o666)
+    try:
+        fcntl.flock(fd, fcntl.LOCK_EX)
+        try:
+            yield
+        finally:
+            fcntl.flock(fd, fcntl.LOCK_UN)
+    finally:
+        os.close(fd)
+
+
 def _write_code_workspace(
     *,
     workspace_file: Path,
@@ -283,8 +302,9 @@ def _rollback_repo_set_starts(
         if wt.exists():
             _git_ok("worktree", "remove", "--force", str(wt), cwd=wt_root)
         bookkeeping = _bookkeeping_for(wt_root)
-        remaining = tuple(r for r in load_bookkeeping(bookkeeping) if r.slug != record.slug)
-        save_bookkeeping(bookkeeping, remaining)
+        with _locked_bookkeeping(bookkeeping):
+            remaining = tuple(r for r in load_bookkeeping(bookkeeping) if r.slug != record.slug)
+            save_bookkeeping(bookkeeping, remaining)
         _git_ok("branch", "-D", record.branch, cwd=wt_root)
 
 
@@ -631,31 +651,32 @@ def start_workspace(
     bookkeeping = bookkeeping if bookkeeping is not None else default_bookkeeping_path()
     dest = path if path is not None else scratch_path_for(slug, root=root)
 
-    existing = load_bookkeeping(bookkeeping)
-    if any(r.slug == slug for r in existing):
-        raise WorkspaceError(f"workspace {slug!r} already recorded in bookkeeping")
-    if dest.exists():
-        raise WorkspaceError(f"scratch path already exists: {dest}")
+    with _locked_bookkeeping(bookkeeping):
+        existing = load_bookkeeping(bookkeeping)
+        if any(r.slug == slug for r in existing):
+            raise WorkspaceError(f"workspace {slug!r} already recorded in bookkeeping")
+        if dest.exists():
+            raise WorkspaceError(f"scratch path already exists: {dest}")
 
-    try:
-        _git("worktree", "add", str(dest), "-b", slug, _source_ref(from_ref), cwd=root)
-    except subprocess.CalledProcessError as exc:
-        detail = (exc.stderr or exc.stdout or str(exc)).strip()
-        raise WorkspaceError(f"git worktree add failed: {detail}") from exc
+        try:
+            _git("worktree", "add", str(dest), "-b", slug, _source_ref(from_ref), cwd=root)
+        except subprocess.CalledProcessError as exc:
+            detail = (exc.stderr or exc.stdout or str(exc)).strip()
+            raise WorkspaceError(f"git worktree add failed: {detail}") from exc
 
-    record = WorkspaceRecord(
-        slug=slug,
-        path=str(dest.resolve()),
-        branch=slug,
-        source=from_ref,
-        created_at=datetime.now(timezone.utc).isoformat(),
-    )
-    try:
-        save_bookkeeping(bookkeeping, existing + (record,))
-    except Exception:
-        # CAP-104: never leave an orphan worktree outside bookkeeping.
-        _git_ok("worktree", "remove", "--force", str(dest), cwd=root)
-        raise
+        record = WorkspaceRecord(
+            slug=slug,
+            path=str(dest.resolve()),
+            branch=slug,
+            source=from_ref,
+            created_at=datetime.now(timezone.utc).isoformat(),
+        )
+        try:
+            save_bookkeeping(bookkeeping, existing + (record,))
+        except Exception:
+            # CAP-104: never leave an orphan worktree outside bookkeeping.
+            _git_ok("worktree", "remove", "--force", str(dest), cwd=root)
+            raise
     # Story 117.24: the new worktree's first mypy run reads the caches the last cleaned one left in this checkout.
     _copy_mypy_caches_noting_failures(root, dest, verb="start")
     return record
@@ -821,7 +842,10 @@ def _rev_merged_into(root: Path, rev: str, into: str, *, label: str) -> bool:
 
 
 def _branch_merged_into(root: Path, branch: str, into: str) -> bool:
-    """True when ``branch`` is an ancestor of ``into`` (already merged). Both by full refname (Story 70.1)."""
+    """True when ``branch`` is an ancestor of ``into`` (already merged). Both by full refname (Story 70.1).
+
+    A branch whose tip is ``into`` is an ancestor of itself, so a fresh branch with no unique commits counts as
+    merged. ``clean --merged-only`` archives that worktree."""
     return _rev_merged_into(root, _branch_ref(branch), into, label=branch)
 
 
@@ -1571,6 +1595,14 @@ def _delete_eligibility(record: WorkspaceRecord, *, root: Path) -> str | None:
             return None
         return f"branch {record.branch} not on {' or '.join(_landing_refs(record.source))}"
 
+    if wt_is_dir:
+        entries = _worktree_entries(root)
+        if entries is not None:
+            wt_real = os.path.realpath(wt)
+            keys = next((item_keys for path, item_keys in entries if path == wt_real), None)
+            if keys is not None and "locked" in keys:
+                return "locked"
+
     if _worktree_dirty(wt):
         return "dirty"
     flags = _git_ok("ls-files", "-v", cwd=wt)
@@ -1788,104 +1820,105 @@ def clean_workspaces(
     archive_dir = archive_dir if archive_dir is not None else default_archive_dir()
     confirm_fn = confirm if confirm is not None else _confirm_archive
 
-    records = list(load_bookkeeping(bookkeeping))
-    if slug is not None:
-        if not slug:
-            raise WorkspaceError("invalid slug ''")
-        matches = [r for r in records if r.slug == slug]
-        if not matches:
-            raise WorkspaceError(f"workspace {slug!r} not in bookkeeping")
-        if len(matches) > 1:
-            raise WorkspaceError(f"ambiguous slug {slug!r}: {len(matches)} bookkeeping rows")
-        # Keep non-matching rows in remaining; only consider the match for archive.
-        others = [r for r in records if r.slug != slug]
-        records = matches
-    else:
-        others = []
+    with _locked_bookkeeping(bookkeeping):
+        records = list(load_bookkeeping(bookkeeping))
+        if slug is not None:
+            if not slug:
+                raise WorkspaceError("invalid slug ''")
+            matches = [r for r in records if r.slug == slug]
+            if not matches:
+                raise WorkspaceError(f"workspace {slug!r} not in bookkeeping")
+            if len(matches) > 1:
+                raise WorkspaceError(f"ambiguous slug {slug!r}: {len(matches)} bookkeeping rows")
+            # Keep non-matching rows in remaining; only consider the match for archive.
+            others = [r for r in records if r.slug != slug]
+            records = matches
+        else:
+            others = []
 
-    archived: list[dict[str, str]] = []
-    deleted: list[dict[str, str]] = []
-    skipped: list[dict[str, str]] = []
-    remaining: list[WorkspaceRecord] = list(others)
-    pending = list(records)
+        archived: list[dict[str, str]] = []
+        deleted: list[dict[str, str]] = []
+        skipped: list[dict[str, str]] = []
+        remaining: list[WorkspaceRecord] = list(others)
+        pending = list(records)
 
-    # The record being decided right now: popped from `pending` but not yet placed
-    # in `remaining` or `archived`. The `finally` saves it back, so no exception --
-    # not even a Ctrl-C at the confirm prompt -- can drop it (Story 68.1 review 1).
-    in_flight: WorkspaceRecord | None = None
-    try:
-        while pending:
-            record = pending.pop(0)
-            in_flight = record
-            # Story 68.1 (CAP-155): a record this sweep cannot decide (its branch
-            # gone, an archive that fails) is reported and KEPT, and the sweep
-            # goes on -- it used to abort here, and the `finally` below then
-            # saved bookkeeping without the popped record, silently dropping it.
-            try:
-                if delete:
-                    reason = _delete_eligibility(record, root=root)
-                    if reason is not None:
-                        skipped.append({**record.to_dict(), "reason": reason})
+        # The record being decided right now: popped from `pending` but not yet placed
+        # in `remaining` or `archived`. The `finally` saves it back, so no exception --
+        # not even a Ctrl-C at the confirm prompt -- can drop it (Story 68.1 review 1).
+        in_flight: WorkspaceRecord | None = None
+        try:
+            while pending:
+                record = pending.pop(0)
+                in_flight = record
+                # Story 68.1 (CAP-155): a record this sweep cannot decide (its branch
+                # gone, an archive that fails) is reported and KEPT, and the sweep
+                # goes on -- it used to abort here, and the `finally` below then
+                # saved bookkeeping without the popped record, silently dropping it.
+                try:
+                    if delete:
+                        reason = _delete_eligibility(record, root=root)
+                        if reason is not None:
+                            skipped.append({**record.to_dict(), "reason": reason})
+                            remaining.append(record)
+                            in_flight = None
+                            continue
+                        moved = _execute_delete(record, root=root)
+                        in_flight = None
+                        row = record.to_dict()
+                        if moved is not None:
+                            row["tier3_moved_to"], row["tier3_moved"] = _shown(str(moved[0])), str(moved[1])
+                        deleted.append(row)
+                        continue
+                    if merged_only and not (
+                        _branch_landed(root, record.branch, record.source) and _worktree_head_landed(record, root=root)
+                        if Path(record.path).is_dir()
+                        else _gone_branch_landed(record, root=root)
+                    ):
+                        skipped.append({**record.to_dict(), "reason": "not-merged"})
                         remaining.append(record)
                         in_flight = None
                         continue
-                    moved = _execute_delete(record, root=root)
-                    in_flight = None
-                    row = record.to_dict()
-                    if moved is not None:
-                        row["tier3_moved_to"], row["tier3_moved"] = _shown(str(moved[0])), str(moved[1])
-                    deleted.append(row)
-                    continue
-                if merged_only and not (
-                    _branch_landed(root, record.branch, record.source) and _worktree_head_landed(record, root=root)
-                    if Path(record.path).is_dir()
-                    else _gone_branch_landed(record, root=root)
-                ):
-                    skipped.append({**record.to_dict(), "reason": "not-merged"})
+                    if not merged_only and not confirm_fn(record.slug):
+                        skipped.append({**record.to_dict(), "reason": "declined"})
+                        remaining.append(record)
+                        in_flight = None
+                        continue
+                    outcome = _archive_worktree(record, root=root, archive_dir=archive_dir)
+                except (WorkspaceError, OSError, ValueError) as exc:
+                    # CAP-155: a record this sweep cannot decide is reported and kept, and the sweep goes on -- also when
+                    # the OS refuses a path or a name holds a NUL (Story 13.6 review 13).
+                    skipped.append({**record.to_dict(), "reason": f"error: {exc}"})
                     remaining.append(record)
                     in_flight = None
                     continue
-                if not merged_only and not confirm_fn(record.slug):
-                    skipped.append({**record.to_dict(), "reason": "declined"})
-                    remaining.append(record)
-                    in_flight = None
-                    continue
-                outcome = _archive_worktree(record, root=root, archive_dir=archive_dir)
-            except (WorkspaceError, OSError, ValueError) as exc:
-                # CAP-155: a record this sweep cannot decide is reported and kept, and the sweep goes on -- also when
-                # the OS refuses a path or a name holds a NUL (Story 13.6 review 13).
-                skipped.append({**record.to_dict(), "reason": f"error: {exc}"})
-                remaining.append(record)
                 in_flight = None
-                continue
-            in_flight = None
-            if outcome.failed:
-                skipped.append(
-                    {
-                        **record.to_dict(),
-                        "reason": outcome.failure_reason or "preserve tag refused",
-                        "branch_kept": record.branch,
-                    }
-                )
-                remaining.append(record)
-                continue
-            row = {**record.to_dict(), "archive": str(outcome.archive_path)}
-            if outcome.branch_kept:
-                row["branch_kept"] = record.branch  # unmerged: its commits exist nowhere else (Story 69.1)
-            if outcome.preserve_tag:
-                row["preserve_tag"] = outcome.preserve_tag
-            if outcome.preserve_debt:
-                row["preserve_debt"] = outcome.preserve_debt
-            if outcome.host_local:
-                row["host_local"] = "true"
-            archived.append(row)
-    finally:
-        # Persist removals already archived even if a later record fails —
-        # otherwise archived trees stay listed in bookkeeping.
-        kept_in_flight = [in_flight] if in_flight is not None else []
-        save_bookkeeping(bookkeeping, tuple(remaining + kept_in_flight + pending))
+                if outcome.failed:
+                    skipped.append(
+                        {
+                            **record.to_dict(),
+                            "reason": outcome.failure_reason or "preserve tag refused",
+                            "branch_kept": record.branch,
+                        }
+                    )
+                    remaining.append(record)
+                    continue
+                row = {**record.to_dict(), "archive": str(outcome.archive_path)}
+                if outcome.branch_kept:
+                    row["branch_kept"] = record.branch  # unmerged: its commits exist nowhere else (Story 69.1)
+                if outcome.preserve_tag:
+                    row["preserve_tag"] = outcome.preserve_tag
+                if outcome.preserve_debt:
+                    row["preserve_debt"] = outcome.preserve_debt
+                if outcome.host_local:
+                    row["host_local"] = "true"
+                archived.append(row)
+        finally:
+            # Persist removals already archived even if a later record fails —
+            # otherwise archived trees stay listed in bookkeeping.
+            kept_in_flight = [in_flight] if in_flight is not None else []
+            save_bookkeeping(bookkeeping, tuple(remaining + kept_in_flight + pending))
 
-    return {"archived": archived, "deleted": deleted, "skipped": skipped}
+        return {"archived": archived, "deleted": deleted, "skipped": skipped}
 
 
 def format_start(record: WorkspaceRecord, *, as_json: bool) -> str:

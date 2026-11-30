@@ -1411,3 +1411,15 @@ def test_scan_file_does_not_ast_walk_the_whole_module_for_alias_resolution(
     env_hygiene._scan_file(tmp_path / "sample.py")
     assert module_walks == 0
     assert env_hygiene._scan_file(tmp_path / "sample.py")[0].evidence["var_name"] == "X"
+
+
+def test_gather_reports_the_line_of_a_leak_in_a_thousand_line_file(tmp_path: Path):
+    leak_line = 1000
+    filler = "".join(f"x{index} = {index}\n" for index in range(leak_line - 2))
+    source = f'import os\n{filler}headers["Authorization"] = os.environ["TOKEN"]\n'
+    _write(tmp_path, "long.py", source)
+
+    (finding,) = gather(tmp_path)
+
+    assert finding.evidence["line"] == leak_line
+    assert finding.evidence["var_name"] == "TOKEN"

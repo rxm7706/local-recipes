@@ -44,6 +44,7 @@ redesign"); each stays exactly as strict or as lenient as its own original.
 from __future__ import annotations
 
 import bisect
+import contextlib
 import http.server
 import importlib.util
 import json
@@ -1172,7 +1173,7 @@ def gather_chain_completeness(target: Path) -> tuple[Finding, ...]:
 # Story 17.3 / FR-150 residual + FR-152 — read-only layer-presence report for
 # ONE named project. Story 21.1 / FR-192 CAP-3 extends this with coherence,
 # staleness, and orphan-freedom checkpoints (pass/fail per checkpoint), seeded
-# from docs/dashboard/generate.py's FLEET_STAGES / scan_fleet / _chain_audit_verdict
+# from scripts/fleet_scan.py's FLEET_STAGES / scan_fleet / _chain_audit_verdict
 # and dream_chain_orphan_index — never a second derivation or cached table.
 # Distinct from INV-A..D (gather_chain_completeness) and from dreams-hygiene
 # (--dreams). Invoked as:
@@ -1269,7 +1270,8 @@ class _FleetScan:
             # Named `gen`, as every holder of the loaded script is, so
             # tests/scripts/test_fleet_scan_consumers.py reads this reach.
             gen = self.module()
-            self._fleet = gen.scan_fleet({}, None)
+            with contextlib.redirect_stdout(sys.stderr):
+                self._fleet = gen.scan_fleet({}, None)
         return self._fleet
 
     def orphans(self) -> dict:

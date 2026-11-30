@@ -91,6 +91,9 @@ class CfeImportFloorError(MasonError):
         message = f"interpreter {interpreter!r} is missing CFE's import floor: {', '.join(missing)}"
         super().__init__("cfe:import-floor-missing", message)
 
+    def __reduce__(self):
+        return (self.__class__, (self.missing, self.interpreter))
+
 
 class FactoryIslandMissingError(MasonError):
     """The factory island or a named ``factory/recipes/<r>`` target is absent.
@@ -104,6 +107,9 @@ class FactoryIslandMissingError(MasonError):
             "factory:missing-island",
             detail.strip(),
         )
+
+    def __reduce__(self):
+        return (self.__class__, (self.message,))
 
 
 class CfeUnresolvedError(MasonError):

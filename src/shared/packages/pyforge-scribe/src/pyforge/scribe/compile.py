@@ -804,7 +804,7 @@ def _node_from_text_file(path: Path, *, kind: GraphNodeKind, repo_root: Path) ->
     text = path.read_text(encoding="utf-8", errors="replace")
     if len(text) > _MAX_DOC_TEXT_CHARS:
         text = text[:_MAX_DOC_TEXT_CHARS]
-    title = next((line.strip("# ").strip() for line in text.splitlines() if line.strip()), relpath)
+    title = _title_from_text(text, relpath)
     mtime = datetime.fromtimestamp(path.stat().st_mtime, tz=timezone.utc)
     return GraphNode(
         id=f"{kind}:{relpath}",
@@ -1194,3 +1194,28 @@ def _git_latest_commit_time(repo_root: Path, relpath: str, git_bin: str) -> date
         return datetime.fromisoformat(output)
     except ValueError:
         return None
+
+
+_TOPIC_LINE = re.compile(r"^topic:\s*(.*?)\s*$")
+
+
+def _title_from_text(text: str, relpath: str) -> str:
+    """A memlog's ``topic:`` line, else the first heading after any frontmatter fence.
+
+    The fence is ``---``, so taking the first non-blank line titles nearly every memlog
+    ``---`` (DW-2-1-3). ``topic:`` is read as text: a value may contain a colon.
+    """
+    stripped = text.lstrip("\ufeff")
+    front = ""
+    body = stripped
+    if stripped.startswith("---"):
+        end = stripped.find("\n---", 3)
+        if end != -1:
+            front = stripped[3:end]
+            body = stripped[end + 4 :]
+    for line in front.splitlines():
+        match = _TOPIC_LINE.match(line.strip())
+        if match and match.group(1).strip():
+            return match.group(1).strip().strip("'\"")
+    title = next((line.strip("# ").strip() for line in body.splitlines() if line.strip()), "")
+    return title or relpath

@@ -72,6 +72,7 @@ from pyforge.mason.errors import (
     EnvironmentLockfileMissingError,
     EnvironmentLockTimeoutError,
     EnvironmentManifestsNotFoundError,
+    FactoryIslandMissingError,
     InvalidShipTargetError,
     MasonError,
     PackageBuildTimeoutError,
@@ -204,6 +205,49 @@ def test_cfe_import_floor_error_rejects_empty_missing():
     prose."""
     with pytest.raises(ValueError):
         CfeImportFloorError(missing=(), interpreter="/opt/py")
+
+
+def test_cfe_import_floor_error_survives_deepcopy():
+    """DW-3-1-1: without `__reduce__`, `cls(*self.args)` rebuilt the error from its
+    identifier and message, leaving `.args` and `repr()` permanently garbled."""
+    original = CfeImportFloorError(missing=("pyyaml", "requests"), interpreter="/opt/py")
+    clone = copy.deepcopy(original)
+    assert isinstance(clone, CfeImportFloorError)
+    assert clone.args == original.args
+    assert repr(clone) == repr(original)
+    assert clone.missing == original.missing
+    assert clone.interpreter == original.interpreter
+    assert str(clone) == str(original)
+
+
+def test_cfe_import_floor_error_survives_pickle_round_trip():
+    original = CfeImportFloorError(missing=("pyyaml", "requests"), interpreter="/opt/py")
+    clone = pickle.loads(pickle.dumps(original))
+    assert isinstance(clone, CfeImportFloorError)
+    assert clone.args == original.args
+    assert repr(clone) == repr(original)
+    assert clone.missing == original.missing
+    assert clone.interpreter == original.interpreter
+
+
+def test_factory_island_missing_error_survives_deepcopy():
+    """DW-3-1-1: the one-argument constructor does not match `self.args`' two items, so
+    without `__reduce__` a copy raised `TypeError`."""
+    original = FactoryIslandMissingError("no factory/recipes/foo under python-foundry")
+    clone = copy.deepcopy(original)
+    assert isinstance(clone, FactoryIslandMissingError)
+    assert clone.args == original.args
+    assert clone.identifier == original.identifier == "factory:missing-island"
+    assert clone.message == original.message
+    assert str(clone) == str(original)
+
+
+def test_factory_island_missing_error_survives_pickle_round_trip():
+    original = FactoryIslandMissingError("no factory/recipes/foo under python-foundry")
+    clone = pickle.loads(pickle.dumps(original))
+    assert isinstance(clone, FactoryIslandMissingError)
+    assert clone.args == original.args
+    assert clone.message == original.message
 
 
 def test_cfe_import_floor_error_coerces_missing_to_a_tuple():

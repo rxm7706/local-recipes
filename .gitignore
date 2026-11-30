@@ -987,6 +987,10 @@ _bmad-output/projects/*/_root-fallback-fork-*/
 # tarballs. Never commit — paths are host-absolute and archives hold full
 # trees.
 .steward/workspaces.yaml
+# The empty flock sentinels beside it and beside the tracked keys inventory (workspace.py
+# `_locked_bookkeeping`, keys.py `_locked_inventory`); a sentinel is never deleted, by design.
+.steward/.workspaces.yaml.lock
+.steward/.keys-inventory.yaml.lock
 # Story 117.2: the coverage JSON each station suite writes for its gate to judge (never tracked).
 .steward/coverage/
 # Story 66.2: the pre-push hook journals every PYFORGE_PREFLIGHT_SKIP=1 here.

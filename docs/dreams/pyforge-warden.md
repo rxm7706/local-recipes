@@ -386,6 +386,18 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
   `pyproject.toml` project keeps its path; `extract/` gains no parser; no capability text, FR or AD moves. Owner
   `spec-pyforge-warden`.
 
+- **2026-11-29 (the deferral burn-down closes what is done and fixes what is small) — Ruled:** the
+  triage of 2026-11-29 (ten read-only agents against main `29ed526669`, recorded in
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/`) found
+  no warden row to close and 7 quick fixes, of 23 open. The 13 Story-sized rows and the 3 ruling rows
+  stay out of this run. Operator ruling of 2026-11-29 ("closures + all 327"): close every confirmed
+  row and make every quick fix. **For warden:** this entry binds no new capability — every closure and
+  every quick fix stays under the CAP its row names, realized with no text change — and decomposes as
+  Epic 37. **Constraints:** confirm each closure in the file, line or commit its evidence names before
+  the row moves; a quick fix that grows past about 30 lines, or that needs a ruling, a governance
+  file, a Spec text change or an outward act, stays open; no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-warden`.
+
 ## 2026-10-26 — A web face for the compliance factory — upload a manifest, watch warden and atlas analyze it (folded from compliance-factory-web-face)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 23.1). The body below is `docs/dreams/compliance-factory-web-face.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/compliance-factory-web-face.md`.*

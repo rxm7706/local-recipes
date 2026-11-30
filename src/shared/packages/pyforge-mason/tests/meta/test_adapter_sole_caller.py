@@ -277,7 +277,7 @@ def _read_source(path: Path) -> str:
 def _parse_source(source: str, path: Path) -> ast.Module:
     try:
         return ast.parse(source, filename=str(path))
-    except SyntaxError as exc:
+    except (SyntaxError, ValueError) as exc:
         raise AssertionError(
             f"{path}: invalid Python syntax; the AD-3 sole-caller guard cannot AST-scan this file"
         ) from exc
@@ -370,8 +370,12 @@ def _normalized_path_text(text: str) -> str:
 
 def _names_a_cfe_path(text: str) -> bool:
     """True if `text` names the CFE wrapper directory, under any spelling
-    `_normalized_path_text` folds together."""
-    return _CFE_PATH_SUBSTRING in _normalized_path_text(text)
+    `_normalized_path_text` folds together. The name must END there: a sibling
+    that merely shares the prefix (`...conda-forge-expert-notes.md`, a future
+    `...conda-forge-expert-shim/`) continues with a name character and is not
+    the wrapper directory, while a path followed by a separator, whitespace, a
+    quote or a colon (`cd <path> && ...`, `'<path>'`, a PATH-style list) still is."""
+    return re.search(re.escape(_CFE_PATH_SUBSTRING) + r"(?![\w-])", _normalized_path_text(text)) is not None
 
 
 _PATH_CONSTRUCTOR_NAMES = frozenset(
@@ -1120,6 +1124,8 @@ def test_spawn_call_names_cover_the_required_process_spawning_surface():
     fixture -- making a one-line deletion the cheapest way to reopen the
     spawn seam."""
     missing = _REQUIRED_SPAWN_CALL_NAMES - _SUBPROCESS_CALL_NAMES
+    extra = _SUBPROCESS_CALL_NAMES - _REQUIRED_SPAWN_CALL_NAMES
+    assert not extra, f"spawn names with no floor fixture: {sorted(extra)}"
     assert not missing, (
         "the spawn detector no longer recognizes every process-spawning call "
         f"name this guard was specified with; missing: {sorted(missing)}. "
@@ -1257,6 +1263,55 @@ def test_non_utf8_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
     (root / "broken.py").write_bytes(b"\xff\xfe not valid utf-8 \x80\x81")
 
     with pytest.raises(AssertionError, match="not valid UTF-8"):
+        _scan_tree(root, _SCRIPT_FILENAMES)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        ".claude/scripts/conda-forge-expert",
+        ".claude/scripts/conda-forge-expert/validate.py",
+        "cd .claude/scripts/conda-forge-expert && ls",
+        "'.claude/scripts/conda-forge-expert'",
+        ".claude/scripts/conda-forge-expert:/usr/bin",
+    ],
+)
+def test_a_path_that_ends_at_the_wrapper_directory_name_is_a_cfe_path(text):
+    assert _names_a_cfe_path(text)
+
+
+@pytest.mark.parametrize(
+    "text",
+    [
+        ".claude/scripts/conda-forge-expert-notes.md",
+        ".claude/scripts/conda-forge-expert-shim/run.py",
+        ".claude/scripts/conda-forge-experts",
+    ],
+)
+def test_a_sibling_path_sharing_the_prefix_is_not_a_cfe_path(text):
+    """DW-2-2-7: only the wrapper directory is in AD-3's path category."""
+    assert not _names_a_cfe_path(text)
+
+
+def test_a_valueerror_from_ast_parse_is_the_named_syntax_assertion(monkeypatch):
+    """DW-2-3-3: an interpreter whose `ast.parse` raises `ValueError` for a source with a
+    null byte (3.14 raises `SyntaxError`; earlier ones did not) gets the same clean assertion."""
+
+    def _raise(*_args, **_kwargs):
+        raise ValueError("source code string cannot contain null bytes")
+
+    with monkeypatch.context() as patched:
+        patched.setattr(ast, "parse", _raise)
+        with pytest.raises(AssertionError, match="invalid Python syntax"):
+            _parse_source("x = 1\n", Path("broken.py"))
+
+
+def test_a_null_byte_file_fails_cleanly_not_with_a_raw_traceback(tmp_path):
+    root = tmp_path / "mason"
+    root.mkdir()
+    (root / "broken.py").write_bytes(b"x = 1\x00\n")
+
+    with pytest.raises(AssertionError, match="invalid Python syntax"):
         _scan_tree(root, _SCRIPT_FILENAMES)
 
 

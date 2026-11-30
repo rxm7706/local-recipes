@@ -168,7 +168,6 @@ _IN_REPO_SOURCES = (("pyforge", "core"), ("pyforge", "testing_kit"))
 #: library, in a file no library task runs, reds this file, and so does a pin that no longer matches a guard.
 PINNED_EXCEPTIONS: dict[str, tuple[str, str, str]] = {
     "test_scribe_install_nightly_trigger.py": ("apscheduler", "pyforge-scribe", "DW-scribe-103-3-1"),
-    "test_exit_code_domains_are_declared.py": ("pyforge.warden", "pyforge-warden", "DW-warden-103-3-1"),
 }
 
 

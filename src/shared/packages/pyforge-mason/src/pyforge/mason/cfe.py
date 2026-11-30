@@ -175,7 +175,7 @@ from dataclasses import dataclass
 from pathlib import Path
 from typing import TextIO, cast
 
-from .errors import CfeImportFloorError, CfeTimeoutError, CfeUnresolvedError
+from .errors import CfeImportFloorError, CfeTimeoutError, CfeUnresolvedError, MasonError
 from .models import BuildResult, CfeResult
 from .resolve import STEP_NOT_FOUND, ResolvedCfeRoot, detect_native_build_config
 
@@ -514,26 +514,30 @@ def run_streamed(
             f"{type(sink).__name__}" + (" (sys.stderr is None -- pass an explicit sink)" if sink is None else "")
         )
 
-    proc = subprocess.Popen(
-        args,
-        stdin=subprocess.DEVNULL,
-        stdout=subprocess.PIPE,
-        stderr=subprocess.PIPE,
-        text=True,
-        # Pinned, not locale-derived: see the docstring's encoding paragraph.
-        # `errors="replace"` keeps a child emitting non-decodable bytes from
-        # crashing a reader thread; it degrades that spot instead.
-        encoding="utf-8",
-        errors="replace",
-        # bufsize=1 is documented as "line buffered", but `subprocess` only
-        # applies line buffering to a *writable* text stream: these two read
-        # pipes come back with `line_buffering=False` either way (review
-        # pass, 2026-08-10, second). Neither reader below depends on it --
-        # stdout reads to EOF, stderr reads raw chunks -- so do not reach for
-        # this parameter to tune streaming latency.
-        bufsize=1,
-        env=dict(env) if env is not None else None,
-    )
+    try:
+        proc = subprocess.Popen(
+            args,
+            stdin=subprocess.DEVNULL,
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            # Pinned, not locale-derived: see the docstring's encoding paragraph.
+            # `errors="replace"` keeps a child emitting non-decodable bytes from
+            # crashing a reader thread; it degrades that spot instead.
+            encoding="utf-8",
+            errors="replace",
+            # bufsize=1 is documented as "line buffered", but `subprocess` only
+            # applies line buffering to a *writable* text stream: these two read
+            # pipes come back with `line_buffering=False` either way (review
+            # pass, 2026-08-10, second). Neither reader below depends on it --
+            # stdout reads to EOF, stderr reads raw chunks -- so do not reach for
+            # this parameter to tune streaming latency.
+            bufsize=1,
+            env=dict(env) if env is not None else None,
+        )
+    except OSError as exc:
+        argv0 = args[0] if args else ""
+        raise MasonError("cfe:spawn-failed", f"could not spawn {argv0}") from exc
 
     captured_stdout: list[str] = []
 
@@ -862,6 +866,8 @@ def _invoke_captured(
         # translation adds no cleanup of its own, only a typed, actionable
         # error in place of the raw stdlib exception (spec Always boundary).
         raise CfeTimeoutError(script=script_key, timeout=timeout) from None
+    except OSError as exc:
+        raise MasonError("cfe:spawn-failed", f"could not spawn {interpreter}") from exc
 
     return CfeResult(
         returncode=completed.returncode,

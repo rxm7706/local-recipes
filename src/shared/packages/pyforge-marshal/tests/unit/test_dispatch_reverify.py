@@ -555,6 +555,15 @@ def test_the_recorded_head_is_the_clean_head_and_none_on_a_dirty_tree(scratch: S
     assert verification_head_sha(object(), scratch.repo) is None
 
 
+def test_a_head_that_moves_during_verification_is_not_recorded(scratch: Scratch) -> None:
+    from pyforge.marshal.dispatch_verify import verification_head_unchanged
+
+    before = scratch.story_verified()
+    assert verification_head_unchanged(_GitVcs(), scratch.repo, before) == before
+    scratch.write("moved.txt", "x\n")
+    assert verification_head_unchanged(_GitVcs(), scratch.repo, before) is None
+
+
 def test_a_head_read_that_raises_records_no_head(tmp_path: Path) -> None:
     class _Raises:
         def has_uncommitted_changes(self, _w: Path) -> bool:

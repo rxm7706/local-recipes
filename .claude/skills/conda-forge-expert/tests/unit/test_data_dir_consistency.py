@@ -20,6 +20,8 @@ another expression of the same computation.
 """
 from __future__ import annotations
 
+from pathlib import Path
+
 
 class TestDataDirConsistency:
     def test_feedstock_context_agrees_with_paths_helper(self, load_module):
@@ -49,3 +51,48 @@ class TestDataDirConsistency:
         # Regression guard for the specific off-by-one this module fixes:
         # REPO_ROOT must contain .claude/, not be its own parent.
         assert (bootstrap_data.REPO_ROOT / ".claude").is_dir()
+
+
+# Scripts that still define their own `_get_data_dir` instead of calling
+# `_paths.get_data_dir` alone. The set only shrinks: a new script must import
+# the helper, not grow this list.
+_HAND_ROLLED_DATA_DIR = frozenset(
+    {
+        "add_handoff.py",
+        "adoption_stage.py",
+        "behind_upstream.py",
+        "channel_split.py",
+        "conda_forge_atlas.py",
+        "cve_manager.py",
+        "cve_watcher.py",
+        "detail_cf_atlas.py",
+        "export_purls.py",
+        "feedstock_health.py",
+        "find_alternative.py",
+        "inventory_channel.py",
+        "inventory_match.py",
+        "library_futures.py",
+        "lts_registry_gap.py",
+        "mapping_gap.py",
+        "mapping_manager.py",
+        "name_resolver.py",
+        "platform_breakdown.py",
+        "pypi_only_candidates.py",
+        "pyver_breakdown.py",
+        "recommend_2027.py",
+        "release_cadence.py",
+        "scan_project.py",
+        "spdx_schema_gap.py",
+        "staleness_report.py",
+        "universe_sbom.py",
+        "version_downloads.py",
+        "vulnerability_scanner.py",
+        "whodepends.py",
+    }
+)
+
+
+def test_no_new_script_hand_rolls_a_data_dir():
+    scripts = Path(__file__).resolve().parents[2] / "scripts"
+    found = {path.name for path in scripts.glob("*.py") if "def _get_data_dir" in path.read_text(encoding="utf-8")}
+    assert found == _HAND_ROLLED_DATA_DIR

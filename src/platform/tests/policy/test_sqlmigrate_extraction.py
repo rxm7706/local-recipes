@@ -17,6 +17,7 @@ from db.sqlmigrate_extraction import format_findings
 from db.sqlmigrate_extraction import load_map
 from db.sqlmigrate_extraction import parse_changeset_index
 from db.sqlmigrate_extraction import production_migration_keys
+from db.sqlmigrate_extraction import run_live_check
 from db.sqlmigrate_extraction import sqlmigrate_sql
 from tests.policy import readers
 
@@ -188,6 +189,40 @@ def test_unmapped_but_legit_named_changeset_is_not_a_false_positive(tmp_path) ->
         distributions={"python-agent-platform": {}, "pyforge-scribe": {}},
     )
     assert find_unexpected_changesets(migration_map, changelog_dir=changelog) == []
+
+
+def test_load_map_rejects_a_key_in_two_distributions(tmp_path) -> None:
+    path = tmp_path / "sqlmigrate-map.yaml"
+    path.write_text(
+        "default: alpha\n"
+        "distributions:\n"
+        "  alpha:\n"
+        "    migrations:\n"
+        "      app.0001_initial: 1\n"
+        "  beta:\n"
+        "    migrations:\n"
+        "      app.0001_initial: 2\n",
+        encoding="utf-8",
+    )
+    with pytest.raises(ValueError, match="both 'alpha' and 'beta'"):
+        load_map(path)
+
+
+def test_load_map_rejects_an_old_top_level_migrations_map(tmp_path) -> None:
+    path = tmp_path / "sqlmigrate-map.yaml"
+    path.write_text("migrations:\n  app.0001_initial: 1\n", encoding="utf-8")
+    with pytest.raises(ValueError, match="old-format"):
+        load_map(path)
+
+
+def test_run_live_check_names_a_bad_map(monkeypatch, capsys) -> None:
+    def _bad_map():
+        msg = "map is bad"
+        raise ValueError(msg)
+
+    monkeypatch.setattr("db.sqlmigrate_extraction.load_map", _bad_map)
+    assert run_live_check() == 1
+    assert "map is bad" in capsys.readouterr().err
 
 
 def test_live_changelog_has_no_unexpected_changesets() -> None:

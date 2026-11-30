@@ -41,6 +41,7 @@ from pyforge.steward.provision import (
     _installer_skill_names,
     _manifest_location_label,
     _module_yaml_answers,
+    _setup_skill_names,
     provision_module,
 )
 
@@ -133,7 +134,7 @@ _TEA_MODULE_YAML_TEXT = (
 )
 
 
-def _fake_installer_run(cmd, **kwargs):  # noqa: ARG001
+def _fake_installer_run(cmd, skip=(), **kwargs):  # noqa: ARG001
     """Stand in for `bmad-*-install <dest>`: copies whatever the installer's
     own upstream layout puts directly under each `skill_source_dirs` entry
     VERBATIM -- for a `flatten_nested_dirs` source (TEA's own `workflows`),
@@ -190,6 +191,8 @@ def _fake_installer_run(cmd, **kwargs):  # noqa: ARG001
             if not directory.is_dir():
                 continue
             for child in sorted(p for p in directory.iterdir() if p.is_dir()):
+                if child.name in skip:
+                    continue
                 _copy_dir(child, dest / child.name)
                 installed.append(child.name)
 
@@ -285,6 +288,17 @@ def test_live_share_skill_names_are_disjoint_across_installer_modules():
         for skill in _installer_skill_names(backend, share_root=share_root):
             assert skill not in claimed, f"skill {skill!r} claimed by both {claimed[skill]!r} and {name!r}"
             claimed[skill] = name
+    bmb = _SUPPORTED_MODULES["bmb"]
+    source = repo / bmb.skills_source_dir
+    if not source.is_dir():
+        pytest.skip(f"bmad-builder skills missing; {_GUILD_SHARE_TASK}")
+    predicted = set(_setup_skill_names(source))
+    installed = {
+        path.name for path in (repo / ".claude" / "skills").iterdir() if path.is_dir() and path.name.startswith("skf-")
+    }
+    assert predicted, "bmb's setup skill directory listed no skill names"
+    assert installed, "no installed skf-* skill directories"
+    assert predicted.isdisjoint(installed)
     assert claimed  # sanity: at least one skill discovered
 
 
@@ -541,16 +555,11 @@ def test_provision_installer_missing_non_nested_skill_after_successful_flatten_r
     installs and flattens cleanly, but `agents/bmad-tea` (a non-nested
     source, untouched by flattening) never got installed at all."""
 
-    def _installer_skips_agents(cmd, **kwargs):
-        dest = Path(cmd[1])
-        dest.mkdir(parents=True, exist_ok=True)
-        cwd = Path(kwargs.get("cwd") or ".")
-        prefix = Path((kwargs.get("env") or {}).get("CONDA_PREFIX", cwd / ".pixi/envs/pyforge-guild"))
-        share_root = prefix / "share" / "bmad-method-test-architecture-enterprise"
-        shutil.copytree(share_root / "workflows" / "testarch", dest / "testarch")
-        return subprocess.CompletedProcess(cmd, 0, stdout="Installed 1 skill(s)\n", stderr="")
-
-    monkeypatch.setattr(subprocess, "run", _installer_skips_agents)
+    monkeypatch.setattr(
+        subprocess,
+        "run",
+        lambda cmd, **kwargs: _fake_installer_run(cmd, skip=("bmad-tea",), **kwargs),
+    )
 
     with pytest.raises(RuntimeError, match="skills still missing"):
         provision_module("tea", cwd=tea_fixture)
@@ -684,6 +693,15 @@ def test_provision_installer_idempotent_reprovision_allows_overwrite(tea_fixture
     # Second run: skills exist but module is manifest-recorded → allowed.
     second = provision_module("tea", cwd=tea_fixture)
     assert second["installer"] == "bmad-tea-install"
+
+
+def test_installer_timeout_is_a_runtime_error(tea_fixture, monkeypatch):
+    def boom(cmd, **kwargs):
+        raise subprocess.TimeoutExpired(cmd, kwargs.get("timeout", 600))
+
+    monkeypatch.setattr(subprocess, "run", boom)
+    with pytest.raises(RuntimeError, match="exceeded"):
+        provision_module("tea", cwd=tea_fixture)
 
 
 def test_provision_installer_missing_share_raises_before_subprocess(tmp_path, monkeypatch):

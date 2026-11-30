@@ -71,7 +71,7 @@
    "workaround": "Marshal-side loud-defer containment already shipped (Stories 20.1–20.2 / FR-188: baseline-drift detector + fleet-picture ATTENTION). Intent-gap preservation planned at the adapter seam (Stories 20.4+ / FR-189) — not yet shipped; do not treat this entry's status as retiring FR-189. Never edit the installed bmad_loop package.",
    "compensating_fr": "FR-188",
    "upstream_status": "open",
-   "note": "Filed 2026-08-23 (Story 20.3) after Gate (1) repo access → issue channel and Gate (2) duplicate search. Upstream: https://github.com/bmad-code-org/bmad-loop/issues/701 (coordinated body also carries Story 10.1 / FR-189 evidence on the shared report path — status here tracks the coordinated issue, not independent FR-189 landing). Adjacent only: https://github.com/bmad-code-org/bmad-loop/issues/640 (rearm path)."
+   "note": "Filed 2026-08-23 (Story 20.3). Upstream issue https://github.com/bmad-code-org/bmad-loop/issues/701 closed 2026-09-16: (a) mid-flight drift refuted, (b) intent_gap no-preserve-artifact confirmed and reframed as discoverability. upstream_status stays open: landed would flag the workaround for removal, and the FR-189 text above is not retired. Adjacent only: https://github.com/bmad-code-org/bmad-loop/issues/640 (rearm path)."
   }
  ]
 }

@@ -191,11 +191,25 @@ def format_unexpected_changesets(bad: list[str]) -> str:
 
 def load_map(path: Path = MAP_PATH) -> MigrationMap:
     data = yaml.safe_load(path.read_text(encoding="utf-8")) or {}
+    if "distributions" not in data and ("distribution" in data or "migrations" in data):
+        msg = (
+            "old-format sqlmigrate map: expected distributions:, "
+            "found a top-level distribution: or migrations:"
+        )
+        raise ValueError(msg)
     default = str(data.get("default") or DEFAULT_DISTRIBUTION)
     distributions: dict[str, dict[str, int]] = {}
+    seen: dict[str, str] = {}
     for name, entry in (data.get("distributions") or {}).items():
         raw = (entry or {}).get("migrations") or {}
-        distributions[str(name)] = {str(key): int(value) for key, value in raw.items()}
+        migrations = {str(key): int(value) for key, value in raw.items()}
+        for key in migrations:
+            previous = seen.get(key)
+            if previous is not None:
+                msg = f"migration key {key!r} is in both {previous!r} and {name!r}"
+                raise ValueError(msg)
+            seen[key] = str(name)
+        distributions[str(name)] = migrations
     if default not in distributions:
         msg = (
             f"sqlmigrate-map.yaml default distribution {default!r} has no "
@@ -305,7 +319,11 @@ def format_findings(findings: list[Finding]) -> str:
 
 
 def run_live_check() -> int:
-    migration_map = load_map()
+    try:
+        migration_map = load_map()
+    except ValueError as exc:
+        sys.stderr.write(format_unexpected_changesets([str(exc)]))
+        return 1
     unexpected = find_unexpected_changesets(migration_map)
     if unexpected:
         sys.stderr.write(format_unexpected_changesets(unexpected))

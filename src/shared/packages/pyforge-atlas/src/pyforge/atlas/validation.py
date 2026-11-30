@@ -73,6 +73,26 @@ logger = logging.getLogger(__name__)
 # EMPTY by default (see module docstring): ship the machinery + seam, nothing speculative.
 DEFAULT_CONTRACTS: dict[str, pa.DataFrameSchema] = {}
 
+
+def _holds_only_strings(series: Any) -> bool:
+    """Every non-null value is a ``str``: true of an empty column, whatever its dtype."""
+    return all(isinstance(value, str) for value in series.dropna())
+
+
+def string_column(*, nullable: bool = True) -> pa.Column:
+    """A string column that validates the same on an empty frame as on a filled one.
+
+    ``pa.Column(str)`` dtype-checks an EMPTY column against its literal declared dtype, ``string[pyarrow]``, so a
+    contract written with it rejects the first naturally-empty ``object`` refresh. This column declares no dtype
+    and checks the values instead: an empty column, ``object``, ``str`` and ``string[pyarrow]`` all pass; a
+    column holding a non-string value (an int) fails.
+    """
+    return pa.Column(
+        checks=pa.Check(_holds_only_strings, error="holds a value that is not a string"),
+        nullable=nullable,
+    )
+
+
 # The single rule identifier a pandera breach reports (named, stable — feeds the alert).
 PANDERA_RULE = "pandera_schema"
 

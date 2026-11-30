@@ -266,6 +266,7 @@ from ..core.egress import Redacted, to_redacted, to_redacted_text
 from ..core.identity import MalformedStoryKeyError, StoryKey, render_filename_slug
 from ..core.journal import (
     FoldResult,
+    JournalEntry,
     JournalEntryId,
     Phase,
     build_entry,
@@ -394,6 +395,10 @@ _LAND_KIND = "manual-landing"
 _PROMOTE_COMMIT_KIND = "deploy-promote-commit"
 _LAND_MERGE_KIND = "deploy-land-story-merge"
 _BATCH_PR_WRITE_KIND = "deploy-batch-pr-write"
+_EVIDENCE_SPEC_COMMITTED = "tracked spec exists and is git-committed"
+_EVIDENCE_MERGED_ON_MAIN = "story key now reachable in main's own commit history"
+_EVIDENCE_OPEN_PR = "find_open_pr now shows a PR reflecting this content"
+_EVIDENCE_LEDGER_DONE = "ledger row confirmed done"
 # Story 5.9's own journal kind, mirroring the other three above -- the
 # ledger-advancing commit is `reconcile-completions`'s own headline
 # irreversible step and needs the SAME AD-6 intent/outcome pair (review
@@ -766,7 +771,7 @@ def _scan_promotions(
     ``MRS-DEPLOY-028`` WARN joins this scan's ``findings``."""
     project_data: Mapping[str, object] = {}
     findings: list[Finding] = []
-    if project_slug and policy._is_valid_project_slug(project_slug):
+    if project_slug and policy.is_valid_project_slug(project_slug):
         candidate = conventional_project_policy_path(project_slug)
         try:
             present = candidate.is_file()
@@ -785,7 +790,7 @@ def _scan_promotions(
     # finding via policy.compose above (this module's own established
     # behavior, predating this story) -- nothing further to discover
     # without a real project directory to look in.
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return _PromotionScan(plan=None, findings=tuple(findings), combined_subjects=(), template="")
 
     tier3_dir = root / "_bmad-output" / "projects" / project_slug / "implementation-artifacts"
@@ -805,8 +810,9 @@ def _scan_promotions(
     # available" case, per the story's own I/O matrix.
     try:
         origin_subjects = vcs.commit_subjects(root, _PUSH_REF)
-    except VcsCommandError:
+    except VcsCommandError as exc:
         origin_subjects = ()
+        _note_push_route_skipped(vcs, root, findings, exc)
 
     # Merge route: REQUIRED. Its failure means Marshal cannot honestly
     # determine ANY story's durability this run -- a hard, run-wide
@@ -895,7 +901,7 @@ def unreachable_promotions_for_slug(
     never by a promotion."""
     vcs = vcs if vcs is not None else GitVcs()
     fs = fs if fs is not None else LocalFs()
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         return ()
     scan = _scan_promotions(root, project_slug, vcs=vcs, fs=fs)
     if scan.plan is None:
@@ -1158,7 +1164,7 @@ def run_promote(
         project_slug,
         kind=_PROMOTE_COMMIT_KIND,
         confirmed_story_keys=scan.already_promoted,
-        evidence_note="tracked spec exists and is git-committed",
+        evidence_note=_EVIDENCE_SPEC_COMMITTED,
         deploy_run=deploy_run,
         findings=findings,
     )
@@ -1390,7 +1396,7 @@ def run_recover_spec(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug, "key": raw_key}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -1663,6 +1669,19 @@ def _journal_manual_landing(
 # ---------------------------------------------------------------------------
 
 
+def _note_push_route_skipped(vcs: object, root: Path, findings: list[Finding], exc: VcsCommandError) -> None:
+    """INFO when a configured origin could not be read. A missing origin stays silent (AD-29 F-14)."""
+    has_remote = getattr(vcs, "has_remote", None)
+    if callable(has_remote) and has_remote(root, "origin"):
+        findings.append(
+            Finding(
+                code="MRS-DEPLOY-029",
+                severity=Severity.INFO,
+                message=f"push route skipped: {exc}",
+            )
+        )
+
+
 def _deploy_writer_id(action: str) -> str:
     """A fresh, process-scoped, filesystem-safe writer id, one per deploy
     action -- mirrors ``_land_writer_id``'s identical rationale, scoped to
@@ -1924,6 +1943,23 @@ class _DeployRun:
         return entry_id
 
 
+def _unconfirmed_intent_message(kind: str, intent: JournalEntry) -> str:
+    """WARN text for an open intent this run will not close.
+
+    The git-native kinds may say their own idempotence check makes a later
+    attempt safe. A batch-pr write depends on a forge lookup, so that
+    reassurance is omitted (DW-FU-4-6-5).
+    """
+    tail = "this run does not re-perform the action without evidence"
+    if kind != _BATCH_PR_WRITE_KIND:
+        tail += ", though its own existing idempotence check may make attempting it again safe regardless"
+    return (
+        f"open intent {intent.id.writer_id}:{intent.id.counter} "
+        f"(kind={kind!r}, story_keys={intent.payload.get('story_keys')!r}) from a prior "
+        f"run has no confirming evidence yet -- it stays open; {tail}"
+    )
+
+
 def _reconcile_open_intents(
     fs: FsPort,
     root: Path,
@@ -1953,20 +1989,20 @@ def _reconcile_open_intents(
     as it already would have without this story's own changes.
 
     Code review (2026-08-06, P4, Blind Hunter): the slug-validity guard
-    (``policy._is_valid_project_slug``) is checked ONCE, HERE, rather than
+    (``policy.is_valid_project_slug``) is checked ONCE, HERE, rather than
     duplicated at each of the three call sites -- ``run_land_story``/
     ``run_batch_pr`` already refuse a malformed slug long before reaching
     this call (their own ``MRS-POLICY-006`` precondition), but
     ``run_promote`` tolerates an empty/malformed slug (an established,
     pre-existing behavior: ``_scan_promotions`` degrades gracefully rather
     than refusing) and used to wrap this call in its own local
-    ``if policy._is_valid_project_slug(...)`` -- an inconsistent posture
+    ``if policy.is_valid_project_slug(...)`` -- an inconsistent posture
     across three call sites presented as parallel implementations of the
     same pattern. Reconciliation genuinely needs a valid project context
     to resolve Tier-3 paths, so the guard is real, not decorative; folding
     it in here means every caller gets it uniformly with no duplicated,
     cross-module reach into ``core.policy``'s private helper."""
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         return
     fold_result = _fold_deploy_journal(fs, root, slug, findings)
     open_intents = [entry for entry in fold_result.open_intents if entry.kind == kind]
@@ -1994,15 +2030,7 @@ def _reconcile_open_intents(
                 Finding(
                     code=_MRS_DEPLOY_021,
                     severity=Severity.WARN,
-                    message=(
-                        f"open intent {intent.id.writer_id}:{intent.id.counter} "
-                        f"(kind={kind!r}, story_keys="
-                        f"{intent.payload.get('story_keys')!r}) from a prior "
-                        "run has no confirming evidence yet -- it stays open; "
-                        "this run does not re-perform the action without "
-                        "evidence, though its own existing idempotence check "
-                        "may make attempting it again safe regardless"
-                    ),
+                    message=_unconfirmed_intent_message(kind, intent),
                 )
             )
 
@@ -2047,7 +2075,7 @@ def run_land_story(
         )
         return _emit(args, "deploy land-story", data, findings, _render_text_land_story)
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -2126,7 +2154,7 @@ def run_land_story(
     # original version appended the finding but fell through and merged
     # anyway).
     project_data: Mapping[str, object] = {}
-    if policy._is_valid_project_slug(slug):
+    if policy.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -2172,7 +2200,7 @@ def run_land_story(
         slug,
         kind=_LAND_MERGE_KIND,
         confirmed_story_keys=merged_keys_now,
-        evidence_note="story key now reachable in main's own commit history",
+        evidence_note=_EVIDENCE_MERGED_ON_MAIN,
         deploy_run=deploy_run,
         findings=findings,
     )
@@ -2507,7 +2535,8 @@ def _gather_gate_verdicts(fs: FsPort, root: Path, slug: str) -> dict[str, str]:
     a per-story gate verdict this codebase journals today. A story landed
     through the ordinary dev/review flow (never through ``land-story``)
     simply has no entry here; ``_batch_pr_body`` reports that as
-    ``"unknown"``, never fabricated. Best-effort: an unreadable runs
+    ``"unknown"``, never fabricated. The map is project-scoped: every
+    Tier-3 run of ``slug``, not one run. Best-effort: an unreadable runs
     directory, journal file, or sidecar blob is silently skipped (mirrors
     ``fold``'s own "one bad line never aborts the fold" posture, one level
     up -- one bad run directory never aborts gathering every other run's
@@ -2676,7 +2705,7 @@ def run_batch_pr(
     findings: list[Finding] = []
     data: dict[str, object] = {"slug": slug}
 
-    if not policy._is_valid_project_slug(slug):
+    if not policy.is_valid_project_slug(slug):
         findings.append(
             Finding(
                 code="MRS-POLICY-006",
@@ -2718,7 +2747,7 @@ def run_batch_pr(
         return _emit(args, "deploy batch-pr", data, findings, _render_text_batch_pr)
 
     project_data: Mapping[str, object] = {}
-    if policy._is_valid_project_slug(slug):
+    if policy.is_valid_project_slug(slug):
         candidate = conventional_project_policy_path(slug)
         try:
             present = candidate.is_file()
@@ -2920,6 +2949,27 @@ def run_batch_pr(
     # Hygiene preflight, BEFORE any PR write (the story's own Always
     # bullet): a blocking finding exits non-zero with no create/update
     # attempted at all.
+    probe = getattr(vcs, "remote_branch_exists", None)
+    if callable(probe):
+        try:
+            pushed = probe(git_repo_root, head_branch)
+        except VcsCommandError as exc:
+            findings.append(
+                Finding(
+                    code="MRS-DEPLOY-030",
+                    severity=Severity.WARN,
+                    message=f"branch not pushed: {exc}",
+                )
+            )
+        else:
+            if not pushed:
+                findings.append(
+                    Finding(
+                        code="MRS-DEPLOY-030",
+                        severity=Severity.WARN,
+                        message=f"branch not pushed: {head_branch!r} is not on the forge remote",
+                    )
+                )
     hygiene_report, blocking_findings, fired_labels = _evaluate_hygiene(
         landing_rules, changed_paths, forge, repo_ref, head_sha
     )
@@ -3013,7 +3063,7 @@ def run_batch_pr(
         slug,
         kind=_BATCH_PR_WRITE_KIND,
         confirmed_story_keys=set(),
-        evidence_note="find_open_pr now shows a PR reflecting this content",
+        evidence_note=_EVIDENCE_OPEN_PR,
         deploy_run=deploy_run,
         findings=findings,
     )
@@ -3118,8 +3168,8 @@ def run_batch_pr(
         except ForgeCommandError as exc:
             findings.append(
                 Finding(
-                    code=_MRS_DEPLOY_014,
-                    severity=Severity.ERROR,
+                    code="MRS-DEPLOY-031",
+                    severity=Severity.WARN,
                     message=(
                         f"batch PR #{pr.number} opened/updated, but applying "
                         f"label(s) {list(deduped_labels)} failed: {exc}"
@@ -3302,8 +3352,8 @@ def _run_resync_commands(
     2026-08-06, P1, both reviewers: ``shlex.split(" ")`` parses CLEANLY to
     an EMPTY token list, distinct from a ``ValueError``, and would
     otherwise reach ``ProcessPort.run`` with no ``argv[0]`` to exec)."""
-    # Local import -- see `_gather_claimed_commits`'s own comment for why
-    # `cli/gate.py` is never imported at module level here.
+    # Local import: cli.spin imports cli.init, and cli.init imports cli.deploy,
+    # so a module-level import of cli.gate here is the same cycle.
     from .gate import _bare_shell_metacharacters
 
     reports: list[dict[str, object]] = []
@@ -3405,7 +3455,7 @@ def reconcile_feed(
     default-construction) -- default-port resolution stays
     ``run_refresh_feed``'s own responsibility, the one caller that needs
     it."""
-    # Local import -- see `_gather_claimed_commits`'s own comment.
+    # Local import: the same cli.spin -> cli.init -> cli.deploy cycle.
     from .init import _home_path
 
     project_slug = args.project if args.project is not None else os.environ.get(ENV_ACTIVE_PROJECT, "")
@@ -3423,7 +3473,7 @@ def reconcile_feed(
     findings: list[Finding] = []
 
     project_data: Mapping[str, object] = {}
-    if project_slug and policy._is_valid_project_slug(project_slug):
+    if project_slug and policy.is_valid_project_slug(project_slug):
         candidate = conventional_project_policy_path(project_slug)
         try:
             present = candidate.is_file()
@@ -3439,7 +3489,7 @@ def reconcile_feed(
     effective, policy_findings = policy.compose(project_slug=project_slug, project=project_data, flags={})
     findings.extend(policy_findings)
 
-    if not project_slug or not policy._is_valid_project_slug(project_slug):
+    if not project_slug or not policy.is_valid_project_slug(project_slug):
         # Already reported via MRS-POLICY-005/006 above -- nothing further
         # to reconcile without a real project to look in.
         data["stories"] = []
@@ -3453,8 +3503,9 @@ def reconcile_feed(
     # origin/main is the ordinary "no push route available" case.
     try:
         origin_subjects = vcs.commit_subjects(root, _PUSH_REF)
-    except VcsCommandError:
+    except VcsCommandError as exc:
         origin_subjects = ()
+        _note_push_route_skipped(vcs, root, findings, exc)
     # Merge route: REQUIRED, same as `_scan_promotions` -- its failure means
     # Marshal cannot honestly determine ANY story's durability this run.
     try:
@@ -3678,6 +3729,14 @@ def _repair_tier3_feed(
         )
 
 
+def raw_spellings_to_advance(
+    raw_key_by_dot: dict[str, list[str]],
+    dot_keys: set[str] | frozenset[str],
+) -> frozenset[str]:
+    """Every ledger spelling of each dot key, so two spellings of one key both advance."""
+    return frozenset(spelling for dot_key in dot_keys for spelling in raw_key_by_dot.get(dot_key, ()))
+
+
 def run_reconcile_completions(
     args: argparse.Namespace,
     *,
@@ -3850,7 +3909,7 @@ def run_reconcile_completions(
             # from every set below -- mirrors `cli/status.py::
             # _reconcile_ledger`'s own identical "skipped, never a crash"
             # convention for the SAME raw ledger source.
-            raw_key_by_dot: dict[str, str] = {}
+            raw_key_by_dot: dict[str, list[str]] = {}
             dot_key_by_raw: dict[str, str] = {}
             ledger_all_keys: set[str] = set()
             ledger_backlog_keys: set[str] = set()
@@ -3862,7 +3921,9 @@ def run_reconcile_completions(
                     continue
                 dot_key = str(key_obj)
                 ledger_all_keys.add(dot_key)
-                raw_key_by_dot[dot_key] = raw_key
+                spellings = raw_key_by_dot.setdefault(dot_key, [])
+                if raw_key not in spellings:
+                    spellings.append(raw_key)
                 dot_key_by_raw[raw_key] = dot_key
                 if raw_status == _LEDGER_BACKLOG_STATUS:
                     ledger_backlog_keys.add(dot_key)
@@ -3883,7 +3944,7 @@ def run_reconcile_completions(
                 project_slug,
                 kind=_LEDGER_COMMIT_KIND,
                 confirmed_story_keys=frozenset(ledger_done_story_keys),
-                evidence_note="ledger row confirmed done",
+                evidence_note=_EVIDENCE_LEDGER_DONE,
                 deploy_run=deploy_run,
                 findings=findings,
             )
@@ -3926,9 +3987,7 @@ def run_reconcile_completions(
             # path; spec promotion, further below, commits ONLY the
             # promoted spec paths.
             if advanced_dot_keys:
-                raw_keys_to_advance = frozenset(
-                    raw_key_by_dot[dot_key] for dot_key in advanced_dot_keys if dot_key in raw_key_by_dot
-                )
+                raw_keys_to_advance = raw_spellings_to_advance(raw_key_by_dot, advanced_dot_keys)
 
                 # Story 5.9's own review-fix pass, mirroring
                 # `_already_promoted_keys`'s own identical "cannot

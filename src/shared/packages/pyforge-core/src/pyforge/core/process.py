@@ -242,6 +242,8 @@ class PosixProcess:
             # this Protocol's "raises ProcessError only" contract holds for
             # every caller.
             raise ProcessError("cannot launch an empty argv (no executable given)")
+        if not cwd.is_dir():
+            raise ProcessError(f"working directory not found: {cwd}")
         try:
             result = subprocess.run(
                 list(argv),
@@ -297,6 +299,8 @@ class PosixProcess:
         """Run ``argv`` like ``run``, but capture stdout/stderr as bytes and optionally write ``input`` to stdin."""
         if not argv:
             raise ProcessError("cannot launch an empty argv (no executable given)")
+        if not cwd.is_dir():
+            raise ProcessError(f"working directory not found: {cwd}")
         try:
             result = subprocess.run(
                 list(argv),
@@ -322,6 +326,8 @@ class PosixProcess:
         )
 
     def is_alive(self, pid: int) -> bool:
+        if pid <= 0:
+            return False
         try:
             os.kill(pid, 0)
         except ProcessLookupError:
@@ -454,33 +460,37 @@ class PosixProcess:
         # once the child has its own duplicated copy.
         with log_file:
             try:
+                child_argv = list(argv)
+                executable = Path(child_argv[0]).name
+                if (
+                    executable.startswith("python")
+                    and len(child_argv) >= 2
+                    and child_argv[1] in {"-c", "-m"}
+                    and "-P" not in child_argv
+                ):
+                    # PYTHONSAFEPATH does not drop cwd from `python -c`. -P does.
+                    child_argv.insert(1, "-P")
+                child_env = {
+                    **os.environ,
+                    "PYTHONUNBUFFERED": "1",
+                    "PYTHONSAFEPATH": "1",
+                }
+                # A trailing empty PYTHONPATH entry is the child's cwd.
+                inherited_path = child_env.get("PYTHONPATH")
+                if inherited_path is not None:
+                    parts = [part for part in inherited_path.split(os.pathsep) if part]
+                    if parts:
+                        child_env["PYTHONPATH"] = os.pathsep.join(parts)
+                    else:
+                        del child_env["PYTHONPATH"]
                 process = subprocess.Popen(
-                    list(argv),
+                    child_argv,
                     cwd=cwd,
                     start_new_session=True,
                     stdin=subprocess.DEVNULL,
                     stdout=log_file,
                     stderr=log_file,
-                    # PYTHONUNBUFFERED=1: a child's stdout is fully
-                    # block-buffered once redirected to a regular file --
-                    # a caller polling this log for early output would
-                    # otherwise only see it once the child's stdio buffer
-                    # fills or the whole run exits.
-                    #
-                    # PYTHONSAFEPATH=1: `python -m <pkg>` puts `cwd` on
-                    # `sys.path[0]`, and a caller of this method may hand it
-                    # a `cwd` whose contents it does not own (an arbitrary
-                    # project checkout). A stdlib-shadowing module or a
-                    # stray same-named package at that root would otherwise
-                    # decide which code the detached child ran. A detached
-                    # child must run the interpreter's INSTALLED
-                    # environment, never whatever happens to sit in the
-                    # directory it was pointed at.
-                    env={
-                        **os.environ,
-                        "PYTHONUNBUFFERED": "1",
-                        "PYTHONSAFEPATH": "1",
-                    },
+                    env=child_env,
                 )
             except FileNotFoundError as exc:
                 # NOT necessarily "the executable is missing": Popen raises

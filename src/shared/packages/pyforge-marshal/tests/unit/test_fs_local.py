@@ -6,6 +6,7 @@ from __future__ import annotations
 
 import json
 import os
+import stat
 import threading
 import time
 from pathlib import Path
@@ -15,6 +16,7 @@ import pytest
 from pyforge.marshal.adapters.fs_local import (
     DirectoryAlreadyExistsError,
     FsError,
+    FsSyncError,
     LocalFs,
 )
 from pyforge.marshal.core.egress import Redacted
@@ -422,6 +424,19 @@ def test_write_redacted_atomic_writes_the_payloads_text(fs, tmp_path):
     target = tmp_path / "gate-record.json"
     fs.write_redacted_atomic(target, Redacted(text='{"a": 1}'))
     assert target.read_text(encoding="utf-8") == '{"a": 1}'
+    assert stat.S_IMODE(target.stat().st_mode) == 0o600
+
+
+def test_write_redacted_atomic_asks_for_a_durable_write(tmp_path, monkeypatch):
+    seen: dict[str, object] = {}
+
+    def spy(path, text, *, encoding="utf-8", mode=None, durable=False):
+        seen["durable"] = durable
+        path.write_text(text, encoding=encoding)
+
+    monkeypatch.setattr("pyforge.marshal.adapters.fs_local.atomic_write_text", spy)
+    LocalFs().write_redacted_atomic(tmp_path / "gate-record.json", Redacted(text="{}"))
+    assert seen["durable"] is True
 
 
 def test_write_redacted_atomic_creates_parent_dirs(fs, tmp_path):
@@ -518,6 +533,17 @@ def test_append_line_with_fsync_true_still_appends(fs, tmp_path):
     assert target.read_text(encoding="utf-8") == '{"a": 1}\n'
 
 
+def test_append_line_names_a_failed_sync_without_hiding_the_write(fs, tmp_path, monkeypatch):
+    def _fail(fd):
+        raise OSError("sync failed")
+
+    monkeypatch.setattr(os, "fsync", _fail)
+    target = tmp_path / "journal.jsonl"
+    with pytest.raises(FsSyncError, match="written but not synced"):
+        fs.append_line(target, '{"a": 1}', fsync=True)
+    assert target.read_text(encoding="utf-8") == '{"a": 1}\n'
+
+
 def test_append_line_calls_os_fsync_only_when_requested(fs, tmp_path, monkeypatch):
     """Review finding: nothing previously proved os.fsync was actually
     called (or skipped) -- a deleted or inverted `if fsync: os.fsync(fd)`
@@ -593,6 +619,13 @@ def test_create_dir_exclusive_raises_directory_already_exists_error_on_collision
         fs.create_dir_exclusive(target)
     # the real directory and its content must survive the collision
     assert (target / "keep-me.txt").read_text(encoding="utf-8") == "x"
+
+
+def test_create_dir_exclusive_names_a_file_collision(fs, tmp_path):
+    target = tmp_path / "run-1"
+    target.write_text("x", encoding="utf-8")
+    with pytest.raises(DirectoryAlreadyExistsError, match="is a file, not a run directory"):
+        fs.create_dir_exclusive(target)
 
 
 def test_directory_already_exists_error_is_an_fs_error(fs, tmp_path):
@@ -702,6 +735,11 @@ def test_append_line_is_safe_under_concurrent_writers_near_the_sidecar_threshold
 
 
 # --- acquire_advisory_lock / release_advisory_lock (Story 4.9, AD-42) ------
+
+
+def test_acquire_advisory_lock_rejects_a_negative_timeout(fs, tmp_path):
+    with pytest.raises(FsError, match="timeout_s must be >= 0"):
+        fs.acquire_advisory_lock(tmp_path / "specs", timeout_s=-1)
 
 
 def test_acquire_advisory_lock_returns_a_lock_and_creates_the_sibling_file(fs, tmp_path):

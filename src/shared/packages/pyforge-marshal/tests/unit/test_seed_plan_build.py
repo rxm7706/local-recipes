@@ -853,6 +853,21 @@ def test_fingerprint_drift_names_a_present_artifact_that_became_unreadable(tmp_p
     assert any("claude-md" in line for line in drift), drift
 
 
+def test_fingerprint_drift_reports_an_escaping_path_without_reading_it(tmp_path):
+    plan = _sample_plan(tmp_path)
+    first = plan.actions[0]
+    tampered = dataclasses.replace(
+        plan,
+        actions=(dataclasses.replace(first, target_path="/etc/hostname"),),
+        repo_fingerprint=dataclasses.replace(
+            plan.repo_fingerprint,
+            artifact_hashes=((first.artifact_id, "not-a-real-hash"),),
+        ),
+    )
+    drift = fingerprint_drift(tampered, tmp_path)
+    assert any("escapes the repository" in line for line in drift), drift
+
+
 def test_fingerprint_drift_names_a_duplicate_artifact_id(tmp_path):
     """Review finding: the id -> target lookup is a dict, so two actions
     sharing an `artifact_id` silently collapse onto the last one and the

@@ -102,11 +102,8 @@ staging-directory cleanup despite `engine/copier.py`'s docstring assigning
 both to "Story 10.3's apply runner" -- `MaterializeResult` exposes only
 absolute `staged_paths`, never the staging root, so neither is implementable
 against the shipped API (filed as deferred work, routed to whoever wires
-materialization); and no removal of the empty parent directories
-`atomic_write_bytes` may have created -- `fs` ships no directory-removal
-primitive and P-01 forbids reaching around it, so rollback restores file
-CONTENT and an empty directory may survive (a stated bound, also filed as
-deferred work).
+materialization); and, after the file restore, removal of ancestors that did not exist
+at snapshot time and are empty again, through ``fs.remove_empty_directory``.
 
 Imports `fs` as the MODULE (`from .. import fs`), never its individual
 functions -- `regions/apply.py`'s established idiom, so a test can
@@ -223,37 +220,41 @@ def _restore(
     deferred work; stated here so the wrapping is not read as an oversight."""
     unrestorable: list[str] = []
     resolved_root = repo_root.resolve()
-    for target, snapshot in reversed(snapshots):
-        try:
-            # Containment is re-checked HERE, not just once before the run.
-            # Review finding, verified by execution (a real host file outside
-            # the repo was destroyed): `run_apply`'s pre-loop check runs before
-            # any `commit`, so it can only see the tree as it was THEN. An
-            # action whose parent directory did not yet exist passes that check,
-            # and a `commit` that materializes the parent as a SYMLINK to a host
-            # directory makes this same path resolve outside the repo by the
-            # time rollback reaches it. `fs`'s never-write guard cannot catch it
-            # -- an out-of-repo path falls back to an absolute POSIX string no
-            # repo-relative pattern matches, which is the whole reason the
-            # containment check exists. Refusing to touch it and reporting it as
-            # unrestorable is fail-safe: the run already ends in `InternalError`
-            # naming the residue, which is strictly better than a silent
-            # deletion outside the repo.
-            if resolved_root not in target.resolve().parents:
-                unrestorable.append(
-                    f"{target}: no longer resolves inside {resolved_root}"
-                    " (a commit redirected its parent); left untouched"
-                )
-                continue
-            if snapshot is None:
-                if target.is_file():
-                    fs.remove(target, repo_root=repo_root, never_write=never_write)
-                elif target.is_dir():
-                    fs.remove_directory_tree(target, repo_root=repo_root, never_write=never_write)
-            else:
-                fs.write(target, snapshot, repo_root=repo_root, never_write=never_write)
-        except Exception as failure:  # noqa: BLE001 -- aggregated, never swallowed
-            unrestorable.append(f"{target}: {failure!r}")
+    try:
+        for target, snapshot in reversed(snapshots):
+            try:
+                # Containment is re-checked HERE, not just once before the run.
+                # Review finding, verified by execution (a real host file outside
+                # the repo was destroyed): `run_apply`'s pre-loop check runs before
+                # any `commit`, so it can only see the tree as it was THEN. An
+                # action whose parent directory did not yet exist passes that check,
+                # and a `commit` that materializes the parent as a SYMLINK to a host
+                # directory makes this same path resolve outside the repo by the
+                # time rollback reaches it. `fs`'s never-write guard cannot catch it
+                # -- an out-of-repo path falls back to an absolute POSIX string no
+                # repo-relative pattern matches, which is the whole reason the
+                # containment check exists. Refusing to touch it and reporting it as
+                # unrestorable is fail-safe: the run already ends in `InternalError`
+                # naming the residue, which is strictly better than a silent
+                # deletion outside the repo.
+                if resolved_root not in target.resolve().parents:
+                    unrestorable.append(
+                        f"{target}: no longer resolves inside {resolved_root}"
+                        " (a commit redirected its parent); left untouched"
+                    )
+                    continue
+                if snapshot is None:
+                    if target.is_file():
+                        fs.remove(target, repo_root=repo_root, never_write=never_write)
+                    elif target.is_dir():
+                        fs.remove_directory_tree(target, repo_root=repo_root, never_write=never_write)
+                else:
+                    fs.write(target, snapshot, repo_root=repo_root, never_write=never_write)
+            except Exception as failure:  # noqa: BLE001 -- aggregated, never swallowed
+                unrestorable.append(f"{target}: {failure!r}")
+    except BaseException as failure:
+        failure.add_note("unrestored so far: " + "; ".join(unrestorable))
+        raise
     return tuple(unrestorable)
 
 
@@ -380,6 +381,7 @@ def run_apply(
         )
 
     snapshots: list[tuple[Path, bytes | None]] = []
+    missing_ancestors: list[Path] = []
     # Accumulated inside the loop, never recomputed from `plan.actions` on
     # the way out (review finding): a result derived from the INPUT cannot
     # be evidence of anything about the EXECUTION, and this tuple is exactly
@@ -389,11 +391,23 @@ def run_apply(
     try:
         for action in plan.actions:
             target = repo_root / action.target_path
+            parent = target.parent
+            while parent != repo_root and repo_root in parent.parents:
+                if parent.exists():
+                    break
+                if parent not in missing_ancestors:
+                    missing_ancestors.append(parent)
+                parent = parent.parent
             snapshots.append((target, target.read_bytes() if target.is_file() else None))
             commit(action)
             applied.append(action.artifact_id)
     except BaseException as original:
         unrestorable = _restore(snapshots, repo_root=repo_root, never_write=never_write)
+        for ancestor in sorted(missing_ancestors, key=lambda path: len(path.parts), reverse=True):
+            try:
+                fs.remove_empty_directory(ancestor, repo_root=repo_root, never_write=never_write)
+            except OSError:
+                unrestorable = (*unrestorable, f"{ancestor}: empty ancestor could not be removed")
         if unrestorable:
             raise InternalError(
                 f"apply failed with {original!r} and its rollback could not fully undo"

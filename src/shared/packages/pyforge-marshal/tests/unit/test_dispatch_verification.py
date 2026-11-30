@@ -668,3 +668,24 @@ def test_findings_for_commit_attribution_violations_names_the_commit() -> None:
 
 def test_findings_for_commit_attribution_violations_empty_when_clean() -> None:
     assert findings_for_commit_attribution_violations(()) == ()
+
+
+def test_an_invalid_slug_returns_before_any_command(tmp_path: Path) -> None:
+    from pyforge.marshal.core.identity import StoryKey
+    from pyforge.marshal.dispatch_verify import evaluate_dispatch_verification
+
+    class _MustNotRun:
+        def run(self, *args, **kwargs):
+            raise AssertionError("a bad slug must not launch a command")
+
+    envelope = evaluate_dispatch_verification(
+        project_slug="Not A Slug",
+        story_key=StoryKey(epic=1, seq=1),
+        worktree=tmp_path,
+        repo_root=tmp_path,
+        effective=None,  # type: ignore[arg-type]
+        spec_text=None,
+        process=_MustNotRun(),  # type: ignore[arg-type]
+        vcs=_MustNotRun(),  # type: ignore[arg-type]
+    )
+    assert [finding.code for finding in envelope.findings] == ["MRS-GATE-009"]

@@ -706,3 +706,85 @@ def test_local_branch_delete_skips_tag_names(clone: Path, monkeypatch: pytest.Mo
     monkeypatch.setattr(ws, "_git", fake_git)
     deleted, _, _ = ws.delete_merged_local_branches(apply=True)
     assert deleted == 0
+
+
+def _squash_merge_a_branch(clone: Path, name: str) -> None:
+    """Put `name` on main by a squash merge: its tip is not an ancestor of main, only patch-equivalent."""
+    _git(clone, "checkout", "-q", "-b", name)
+    (clone / f"{name}.txt").write_text("squashed\n", encoding="utf-8")
+    _git(clone, "add", f"{name}.txt")
+    _git(clone, "commit", "-qm", f"add {name}")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "merge", "--squash", name)
+    _git(clone, "commit", "-qm", f"squash {name}")
+
+
+def test_a_squash_merged_branch_is_patch_equivalent_by_patch_id(clone: Path, monkeypatch: pytest.MonkeyPatch):
+    """`branch_merged_by_patch_id` on a real squash merge (its tip is no ancestor of main) and on a branch whose
+    change main does not carry."""
+    monkeypatch.chdir(clone)
+    _squash_merge_a_branch(clone, "squash-me")
+    _git(clone, "checkout", "-q", "-b", "unmerged")
+    (clone / "unmerged.txt").write_text("not on main\n", encoding="utf-8")
+    _git(clone, "add", "unmerged.txt")
+    _git(clone, "commit", "-qm", "add unmerged")
+    _git(clone, "checkout", "-q", "main")
+    ancestry = subprocess.run(
+        ["git", "-C", str(clone), "merge-base", "--is-ancestor", "refs/heads/squash-me", "refs/heads/main"],
+        capture_output=True,
+    )
+    assert ancestry.returncode == 1  # the premise: squash-me is NOT an ancestor of main
+    assert ws.branch_merged_by_patch_id("squash-me") is True
+    assert ws.branch_merged_by_patch_id("unmerged") is False
+
+
+def test_apply_never_deletes_a_squash_merged_branch(clone: Path, monkeypatch: pytest.MonkeyPatch):
+    """A squash-merged branch is patch-equivalent, not an ancestor: the sweep must not `git branch -D` it, dry run
+    or apply (the script reports patch-equivalent branches and never deletes them)."""
+    monkeypatch.chdir(clone)
+    _squash_merge_a_branch(clone, "squash-me")
+    for apply in (False, True):
+        deleted, _kept, _patch = ws.delete_merged_local_branches(apply=apply)
+        assert deleted == 0
+        assert _git(clone, "rev-parse", "--verify", "refs/heads/squash-me")
+
+
+def test_a_patch_equivalent_branch_is_reported_and_never_deleted(monkeypatch: pytest.MonkeyPatch):
+    """The reporting arm itself: a listed branch that is not an ancestor but is patch-equivalent lands in the
+    third return value and `git branch -D` is never run, even under apply."""
+    monkeypatch.setattr(ws, "preserve_refs_flag_on", lambda: True)
+    monkeypatch.setattr(ws, "branch_merged_by_patch_id", lambda name: name == "squashed")
+
+    def fake_git(*args, cwd=None):
+        if args[:2] == ("branch", "--merged"):
+            return "squashed \nmain \n", 0
+        if args[:2] == ("merge-base", "--is-ancestor"):
+            return "", 1
+        if args[0] == "rev-parse" and "--verify" in args:
+            return "", 1
+        if args[:2] == ("branch", "-D"):
+            raise AssertionError("must not delete a patch-equivalent branch")
+        return "", 0
+
+    monkeypatch.setattr(ws, "_git", fake_git)
+    deleted, kept, patch = ws.delete_merged_local_branches(apply=True)
+    assert (deleted, kept, patch) == (0, [], ["squashed"])
+
+
+def test_a_merged_stale_lock_is_unlocked_and_removed(clone, monkeypatch):
+    monkeypatch.chdir(clone)
+    wt = clone.parent / "wt-locked"
+    _git(clone, "worktree", "add", "-q", "-b", "locked-feature", str(wt), "main")
+    _git(clone, "worktree", "lock", "--reason", _AGENT_LOCK, str(wt))
+    item = _wt(
+        path=str(wt),
+        branch="locked-feature",
+        locked=True,
+        lock_reason=_AGENT_LOCK,
+        merged=True,
+        verdict="STALE-LOCK",
+        dirty_files=[],
+    )
+    assert ws.effective_execute_verdict(item) == "DELETE"
+    assert ws.remove_worktree(item, unlock_first=True) is True
+    assert not wt.exists()

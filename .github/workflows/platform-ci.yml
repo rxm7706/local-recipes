@@ -452,6 +452,12 @@ jobs:
     # engine (spec 10.3 — independent docker build + independent podman
     # build; neither loads build-platform-image's artifact).
     timeout-minutes: 45
+    env:
+      DATABASE_URL: postgres://platform:platform@platform-ci-postgres-${{ matrix.engine }}:5432/platform
+      REDIS_URL: redis://platform-ci-redis-${{ matrix.engine }}:6379/0
+      DJANGO_SECRET_KEY: ci-placeholder-not-a-real-secret
+      DJANGO_ADMIN_URL: admin/
+      COMPONENT_RUNTIME: local
 
     steps:
       - uses: actions/checkout@v7
@@ -573,11 +579,11 @@ jobs:
             --network platform-ci-net-${{ matrix.engine }} \
             --user 12345:0 \
             --entrypoint /app/entrypoint.sh \
-            -e DATABASE_URL=postgres://platform:platform@platform-ci-postgres-${{ matrix.engine }}:5432/platform \
-            -e REDIS_URL=redis://platform-ci-redis-${{ matrix.engine }}:6379/0 \
-            -e DJANGO_SECRET_KEY=ci-placeholder-not-a-real-secret \
-            -e DJANGO_ADMIN_URL=admin/ \
-            -e COMPONENT_RUNTIME=local \
+            -e DATABASE_URL="$DATABASE_URL" \
+            -e REDIS_URL="$REDIS_URL" \
+            -e DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" \
+            -e DJANGO_ADMIN_URL="$DJANGO_ADMIN_URL" \
+            -e COMPONENT_RUNTIME="$COMPONENT_RUNTIME" \
             platform-ci-${{ matrix.engine }} \
             python manage.py migrate --noinput || {
             echo "::error::migrate failed (${{ matrix.engine }})"
@@ -593,13 +599,13 @@ jobs:
             --network platform-ci-net-${{ matrix.engine }} \
             --user 12345:0 \
             -p 8000:8000 \
-            -e DJANGO_SECRET_KEY=ci-placeholder-not-a-real-secret \
-            -e DJANGO_ADMIN_URL=admin/ \
-            -e COMPONENT_RUNTIME=local \
+            -e DJANGO_SECRET_KEY="$DJANGO_SECRET_KEY" \
+            -e DJANGO_ADMIN_URL="$DJANGO_ADMIN_URL" \
+            -e COMPONENT_RUNTIME="$COMPONENT_RUNTIME" \
             -e DJANGO_ALLOWED_HOSTS=localhost,127.0.0.1 \
             -e DJANGO_SECURE_SSL_REDIRECT=False \
-            -e DATABASE_URL=postgres://platform:platform@platform-ci-postgres-${{ matrix.engine }}:5432/platform \
-            -e REDIS_URL=redis://platform-ci-redis-${{ matrix.engine }}:6379/0 \
+            -e DATABASE_URL="$DATABASE_URL" \
+            -e REDIS_URL="$REDIS_URL" \
             -e LANGFLOW_SUPERUSER_PASSWORD=ci-placeholder-not-a-real-secret \
             platform-ci-${{ matrix.engine }}
 
@@ -1034,7 +1040,7 @@ jobs:
         engine: [docker, podman]
     runs-on: ubuntu-latest
     # 30, not 45 (the `container` job's own budget): the `dbgpt-sidecar` env
-    # is a much smaller solve than `python-agent-platform`'s 395 packages
+    # is a much smaller solve than `python-agent-platform` (see pixi.lock)
     # (confirmed live locally: `dbgpt-app` + its dozen `pin_subpackage`'d
     # siblings, no Django/Langflow/Postgres/Redis client deps) plus the same
     # build-time-only `pyforge-steward` secrets-scan env `container` also
@@ -1274,8 +1280,8 @@ jobs:
 
       # Found live (2026-08-22, PR #618's first CI run): this job stacks
       # THREE real disk consumers on one `ubuntu-latest` runner -- the
-      # `platform-dev` pixi env below (composes the 395-package
-      # `python-agent-platform` solve for helm/kubectl on the RUNNER
+      # `platform-dev` pixi env below (composes the
+      # `python-agent-platform` solve, see pixi.lock, for helm/kubectl on the RUNNER
       # itself), `docker build`'s own build cache (the builder stage
       # SEPARATELY solves that same env again, inside the container), and
       # `kind load docker-image` duplicating the ~2GB final image a second
@@ -1734,7 +1740,7 @@ jobs:
     needs: build-platform-image
     runs-on: ubuntu-latest
     # 60: mirror build (428 conda packages, network-limited) plus the same
-    # 395-package image `gke-portability-smoke` builds, minus ingress-nginx
+    # image `gke-portability-smoke` builds (see pixi.lock), minus ingress-nginx
     # but plus blocked-egress reinstall + helm/port-forward proof. Prior 40m
     # budget timed out on the mirror step alone on GHA (2026-08-23, PR #622).
     timeout-minutes: 60
@@ -1940,6 +1946,10 @@ jobs:
       # <channel>/`, so each mapped `file://` base matches on disk exactly.
       - name: Append the local mirror to .pixi/config.toml (this checkout only)
         run: |
+          if grep -q '^\[mirrors\]' .pixi/config.toml; then
+            echo "::error::.pixi/config.toml already has a [mirrors] table"
+            exit 1
+          fi
           cat >> .pixi/config.toml <<EOF
 
           [mirrors]
@@ -2184,7 +2194,7 @@ jobs:
       # app's own templates, not merely a theoretical one.
       - name: Scan the served home page for absolute external URL references
         run: |
-          external="$(grep -ioE '(https?:)?//[^"'"'"'<> ]+' /tmp/airgap-home.html | grep -viE '^(https?:)?//127\.0\.0\.1(:[0-9]+)?(/|$|[?#])' || true)"
+          external="$(grep -ioE '(https?:)?//[^"'"'"'<> ]+' /tmp/airgap-home.html | grep -viE '^(https?:)?//(127\.0\.0\.1|localhost|\[::1\])(:[0-9]+)?(/|$|[?#])' || true)"
           if [ -n "$external" ]; then
             echo "::error::absolute external URL reference(s) found in / -- AD-13 CDN-reference check failed:"
             printf '%s\n' "$external"

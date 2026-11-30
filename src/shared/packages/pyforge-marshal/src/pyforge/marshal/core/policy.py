@@ -739,6 +739,9 @@ DEFAULT_POLICY: Mapping[str, object] = {
 # tests/unit/test_policy.py, mirroring findings.py/verdict.py's own
 # "empty/unused registry, mechanism proven synthetically" precedent.
 SECRET_KEY_SUFFIXES: frozenset[str] = frozenset({"_TOKEN", "_KEY", "_SECRET", "_PASSWORD"})
+_SECRET_BARE_NAMES: frozenset[str] = frozenset(
+    {"PASSWORD", "TOKEN", "SECRET", "APIKEY", "AUTHORIZATION", "CREDENTIALS", "PASSWD"}
+)
 REDACTED_SENTINEL = "***REDACTED***"
 
 
@@ -815,7 +818,7 @@ def is_secret_key(field_name: str) -> bool:
     """``True`` if ``field_name`` ends, case-insensitively, with one of
     ``SECRET_KEY_SUFFIXES``."""
     upper = field_name.upper()
-    return any(upper.endswith(suffix) for suffix in SECRET_KEY_SUFFIXES)
+    return upper in _SECRET_BARE_NAMES or any(upper.endswith(suffix) for suffix in SECRET_KEY_SUFFIXES)
 
 
 def redact(field_name: str, value: object) -> object:
@@ -836,7 +839,22 @@ def _valid_str_tuple(value: object) -> tuple[str, ...] | None:
     """A list/tuple of NON-EMPTY strings. The empty string is rejected for
     the same reason ``_valid_merge_subject_template`` rejects it for the
     scalar field: an empty verify command or an empty frozen surface is not
-    a degenerate instance of the concept, it is no instance at all."""
+    a degenerate instance of the concept, it is no instance at all.
+    Whitespace-only is empty too: ``verify_commands`` must not compose a
+    blank entry that ``shlex.split`` would turn into an empty argv."""
+    if isinstance(value, str) or not isinstance(value, (list, tuple)):
+        return None
+    if not all(isinstance(item, str) and item.strip() != "" for item in value):
+        return None
+    return tuple(value)
+
+
+def _valid_resync_commands(value: object) -> tuple[str, ...] | None:
+    """``landing_resync_commands``: a list of strings. A whitespace-only
+    entry is kept so ``refresh-feed`` can report it as MRS-DEPLOY-019
+    (nothing to exec) instead of refusing the whole field. A truly empty
+    string is still no command. ``verify_commands`` stays on
+    ``_valid_str_tuple``."""
     if isinstance(value, str) or not isinstance(value, (list, tuple)):
         return None
     if not all(isinstance(item, str) and item != "" for item in value):
@@ -1749,7 +1767,7 @@ def _unknown_key_finding(key: str, layer_name: str) -> Finding:
     )
 
 
-def _is_valid_project_slug(slug: str) -> bool:
+def is_valid_project_slug(slug: str) -> bool:
     """Shape-only (FR-53): a project slug must be usable as ONE literal path
     segment of the generated ``worktree_seed_paths`` entry. Non-empty, at
     most 255 characters (POSIX NAME_MAX -- a longer slug is a path segment
@@ -1759,6 +1777,9 @@ def _is_valid_project_slug(slug: str) -> bool:
     conservative ``_SLUG_CHARS`` charset, and not a pure-dot name
     (``.``/``..`` would alias or escape the ``projects/`` directory)."""
     return bool(slug) and len(slug) <= 255 and set(slug) <= _SLUG_CHARS and slug.strip(".") != ""
+
+
+_is_valid_project_slug = is_valid_project_slug
 
 
 def _project_slug_finding(slug: str) -> Finding:
@@ -1794,7 +1815,7 @@ def _max_parallel_clamp_finding(value: int) -> Finding:
     the same "advisory, not a refusal" posture ``MRS-POLICY-005`` already
     carries. Names both the requested value and the upstream cause so an
     operator does not have to independently rediscover that ``bmad_loop``
-    0.9.0's own Phase 5 fan-out scheduler is unbuilt -- see this module's
+    through 0.12 still has an unbuilt Phase 5 fan-out scheduler -- see this module's
     own docstring for the exact vendored citations (``policy.py:448-451``
     names it "not built yet"; ``policy.py:815-817,841-842`` clamp every
     requested value to 1 with no diagnostic of their own)."""
@@ -1802,7 +1823,7 @@ def _max_parallel_clamp_finding(value: int) -> Finding:
         code="MRS-POLICY-007",
         severity=Severity.WARN,
         message=(
-            f"max_parallel={value} requested, but bmad_loop 0.9.0's own "
+            f"max_parallel={value} requested, but bmad_loop through 0.12's "
             "Phase 5 parallel-fan-out scheduler is unbuilt and clamps "
             "every run to 1 -- the request has no effect"
         ),
@@ -2376,7 +2397,7 @@ def compose(
 
     findings: list[Finding] = []
 
-    slug_ok = _is_valid_project_slug(project_slug)
+    slug_ok = is_valid_project_slug(project_slug)
     if not slug_ok:
         findings.append(_project_slug_finding(project_slug))
 
@@ -2475,7 +2496,7 @@ def compose(
     )
     landing_resync_commands = _merge_field(
         "landing_resync_commands",
-        _valid_str_tuple,
+        _valid_resync_commands,
         DEFAULT_POLICY["landing_resync_commands"],
         repo_defaults,
         project,
