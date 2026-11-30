@@ -187,3 +187,131 @@ def test_receipt_post_is_on_the_parser() -> None:
     ns = build_parser().parse_args(["preflight", "receipt", "post", "--sha", SHA, "--wait", "60"])
 
     assert (ns.preflight_verb, ns.receipt_verb, ns.sha, ns.wait) == ("receipt", "post", SHA, 60)
+
+
+# --- after_run, the journal and the default adapters --------------------------------------------------------------
+
+
+def _git_repo(tmp_path: Path) -> tuple[Path, str]:
+    import subprocess
+
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    for args in (
+        ["init", "-q", "--initial-branch=main"],
+        ["config", "user.email", "t@example.com"],
+        ["config", "user.name", "T"],
+        ["config", "commit.gpgsign", "false"],
+        ["config", "core.hooksPath", "/dev/null"],
+    ):
+        subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True)
+    (repo / ".gitignore").write_text(".steward/\n", encoding="utf-8")
+    subprocess.run(["git", "add", "-A"], cwd=repo, check=True, capture_output=True)
+    subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=repo, check=True, capture_output=True)
+    head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True)
+    return repo, head.stdout.strip()
+
+
+def _journal(repo: Path, *records: dict[str, object]) -> None:
+    path = repo / preflight.JOURNAL_RELATIVE
+    path.parent.mkdir(parents=True, exist_ok=True)
+    lines = ["not json", *(json.dumps(r) for r in records)]
+    path.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def _green(head: str, **extra: object) -> dict[str, object]:
+    return {"head_sha": head, "verdict": "ok", "mode": preflight.SCOPE_FULL, "tree": {"head": head},
+            "lanes": [{"task": "a"}, {"task": "b"}], **extra}  # fmt: skip
+
+
+def test_receipt_after_run_posts_for_the_journal_s_green_full_run_on_head(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, {"phase": "install", "verdict": "ok"}, _green(head))
+    gh = FakeGh(pushed_after=0)
+
+    outcome = preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, gh))
+
+    assert outcome == "posted"
+    (post,) = gh.posts()
+    assert f"repos/rxm7706/local-recipes/statuses/{head}" in post and any("2 lanes" in a for a in post)
+
+
+@pytest.mark.parametrize(
+    "record",
+    [
+        {"verdict": "red"},
+        {"mode": preflight.SCOPE_TOUCHED},
+        {"tree": None},
+        {"head_sha": "f" * 40},
+    ],
+    ids=["red", "touched", "tree-moved", "other-head"],
+)
+def test_receipt_after_run_posts_nothing_unless_the_journal_s_last_run_is_this_green_full_head(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, record: dict[str, object]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, {**_green(head), **record})
+    gh = FakeGh(pushed_after=0)
+
+    assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, gh)) is None
+    assert gh.calls == []
+
+
+def test_receipt_after_run_posts_nothing_for_a_dirty_tree_or_a_missing_journal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    gh = FakeGh(pushed_after=0)
+
+    assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, gh)) is None  # no journal
+    _journal(repo, _green(head))
+    (repo / "dirty.txt").write_text("x", encoding="utf-8")
+    assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, gh)) is None
+    assert gh.calls == []
+
+
+def test_receipt_after_run_never_raises(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    class Boom:
+        def __call__(self, argv: list[str]) -> tuple[int, str]:
+            raise RuntimeError("gh exploded")
+
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, _green(head))
+    deps = preflight_receipt.ReceiptDeps(receipts=tmp_path / "r", gh=Boom(), spawn=lambda argv: None)
+
+    assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, deps) is None
+    assert "warning" in capsys.readouterr().err
+
+
+def test_receipt_default_adapters_go_through_pyforge_core_process(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from pyforge.core.process import ProcessError, ProcessResult
+
+    calls: dict[str, object] = {}
+
+    class FakeProcess:
+        def run(self, argv, *, cwd, timeout_s=None, env=None, inherit_stdio=False):
+            calls["run"] = list(argv)
+            if argv[1:2] == ["fail"]:
+                raise ProcessError("no gh")
+            return ProcessResult(returncode=0, stdout="ok", stderr="")
+
+        def spawn_detached(self, argv, *, cwd, log_path):
+            calls["spawn"] = (list(argv), log_path)
+            return 4242
+
+    monkeypatch.setattr(preflight_receipt, "PosixProcess", FakeProcess)
+    monkeypatch.setenv("HOME", str(tmp_path))
+
+    assert preflight_receipt._default_gh(["api", "x"]) == (0, "ok")
+    assert calls["run"] == ["gh", "api", "x"]
+    assert preflight_receipt._default_gh(["fail"])[0] == 127
+    preflight_receipt._default_spawn(["python", "-m", "pyforge.steward"])
+    argv, log = calls["spawn"]
+    assert argv[-1] == "pyforge.steward" and log == tmp_path / preflight_receipt.RECEIPTS_RELATIVE / "waiter.log"
