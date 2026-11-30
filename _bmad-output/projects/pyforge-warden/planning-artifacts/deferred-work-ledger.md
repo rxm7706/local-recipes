@@ -179,7 +179,8 @@ Story 25.4 (warden Epic 25, the cutover readiness plan of 2026-11-10) curated th
   summary: `currency.py`'s `DEFAULT_CURRENCY_POLICY` and `config.py`'s `EffectiveConfig.currency_policy` property hand-duplicate the same `{EOL: WARN, UNKNOWN: WARN}` mapping in two files with no import relationship — only a golden-equality unit test catches drift between them, not the type system. This continues an existing pattern from Story 6.2's `DEFAULT_LICENSE_POLICY`/`license_policy` pair, not a new problem 6.3 introduced.
   evidence: Raised by the Blind Hunter review pass; confirmed both definitions exist independently in `currency.py` and `config.py`. A real fix (deriving one from the other, or a shared module-level table both axes import) would touch the pre-existing 6.2 pattern too — a cross-cutting consolidation out of this story's scope.
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: EffectiveConfig.currency_policy non-gating branch returns a copy of currency.DEFAULT_CURRENCY_POLICY (src/shared/packages/pyforge-warden/src/pyforge/warden/config.py:516); test `tests/unit/test_config_currency_policy_share.py::test_currency_policy_returns_monkeypatched_default_currency_policy` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 

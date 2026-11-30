@@ -509,10 +509,11 @@ class EffectiveConfig:
                 CurrencyVerdict.EOL: Status.POLICY_VIOLATION,
                 CurrencyVerdict.UNKNOWN: Status.INDETERMINATE,
             }
-        return {
-            CurrencyVerdict.EOL: Status.WARN,
-            CurrencyVerdict.UNKNOWN: Status.WARN,
-        }
+        # Function-local: currency imports interfaces, which imports this
+        # module at top level (DW-6-3-4 / Story 38.1).
+        from .currency import DEFAULT_CURRENCY_POLICY
+
+        return dict(DEFAULT_CURRENCY_POLICY)
 
 
 def _extract_table(document: dict[str, object], *, source: str) -> dict[str, object]:
