@@ -389,6 +389,27 @@ def _render_url(url: str, context: Any) -> str:
     return recipe_editor.render_source_url(url, context)
 
 
+# A version no recipe names, rendered in place of ``context.version`` to see whether a URL follows it.
+_PROBE_VERSION = "999999.999999.999999"
+
+
+def _version_templated(url: str, version: Any, context: Any) -> bool:
+    """True when the source URL follows ``context.version``.
+
+    A literal ``${{ version`` is enough. Otherwise render the URL with the current
+    version and with a probe version: it follows the version only when the
+    output changes, so a context tag that bakes ``1.2.3`` in stays baked and one
+    derived from ``${{ version }}`` does not (mason ``DW-mason-25-4-4``).
+    """
+    if re.search(r"\$\{\{\s*version\b", url):
+        return True
+    if not version or not hasattr(context, "items"):
+        return False
+    probe = dict(context)
+    probe["version"] = _PROBE_VERSION if str(version) != _PROBE_VERSION else "888888.888888.888888"
+    return _render_url(url, context) != _render_url(url, probe)
+
+
 def _url_problem(url: str, version: str, context: Any = None) -> Optional[tuple[str, str]]:
     """``(code, detail)`` when a source URL cannot be refreshed by a version bump."""
     rendered = _render_url(url, context) if context is not None else url
@@ -397,10 +418,7 @@ def _url_problem(url: str, version: str, context: Any = None) -> Optional[tuple[
             "hashed-url",
             "source.url is a hashed files.pythonhosted.org URL; run refresh-wave --repair to restore the canonical pypi.org form",
         )
-    templated = re.search(r"\$\{\{\s*version\b", url) or (
-        context is not None and bool(version) and version in rendered and version not in url
-    )
-    if not templated:
+    if not _version_templated(url, version, context):
         return (
             "url-version-baked",
             "source.url is not templated on ${{ version }}; run --repair for a hashed URL, otherwise edit it by hand",
@@ -918,7 +936,6 @@ def refresh_recipe(
         url = _first_url(node)
         if url is None:
             continue
-        ctx = data.get("context") if hasattr(data, "get") else None
         problem = _url_problem(url, local_version, ctx) if node is sources[0][1] else (
             ("url-version-baked", "a secondary source bakes the current version in literally; edit it by hand")
             if local_version in re.sub(r"\$\{\{.*?\}\}", "", url) else None
@@ -974,7 +991,7 @@ def refresh_recipe(
     ]
     for path, node in sources:
         url = _first_url(node)
-        if url is not None and re.search(r"\$\{\{\s*version\b", url):
+        if url is not None and _version_templated(url, local_version, ctx):
             actions.append({"action": "calculate_hash", "path": path})
     # A present list grows text-level after the edit (``_append_list_items``); a missing one is set whole.
     if additions and not had_list:

@@ -7,7 +7,7 @@ description: |
 
   USE THIS SKILL WHEN: creating or updating conda recipes, fixing conda-forge
   build failures, or performing any task related to conda packaging.
-version: 8.106.9
+version: 8.106.10
 allowed-tools: [conda_forge_server]
 ---
 
@@ -4732,6 +4732,7 @@ To run an off-cycle audit locally: `.claude/skills/conda-forge-expert/automation
 
 ## Version History
 
+- **v8.106.10** (Nov 29, 2026) — **mason deferral burn-down retro: a source URL is judged on a render with a probe version, and the platform-expansion guide cites G85 (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.9** (Nov 29, 2026) — **mason deferral burn-down: the hand-rolled data-directory list is frozen (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.8** (Nov 29, 2026) — **mason deferral burn-down: selector-gated python floors and context-rendered source URLs (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.7** (Nov 29, 2026) — **mason deferral burn-down: GitHub auth matches the host, and the project pixi layer is read from the repo root (PATCH; no new gotcha).** See `CHANGELOG.md`.
