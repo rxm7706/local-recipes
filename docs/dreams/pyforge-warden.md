@@ -397,6 +397,26 @@ One-chain fold: satellite Dreams archived in place with `Consolidated into [[pyf
   the row moves; a quick fix that grows past about 30 lines, or that needs a ruling, a governance
   file, a Spec text change or an outward act, stays open; no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-warden`.
+- **2026-11-30 (a Cursor pilot burns down four small warden rows under the new gates) — Ruled:** operator
+  ruling D22 of 2026-11-29 (the harness-parity and burn-down-gates gap analysis, recorded in
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
+  § 1): once PR #2461's gates are on `main`, Cursor carries out one small, real deferral burn-down of warden or doctor,
+  the gates judge it, and an audit in a fresh session reads it against that file's § 2 failure table. Ruling D24 makes
+  this Cursor's only task in that effort. The gates are doctor's `deferred-work` resolution citations and its
+  `hunk-survival` source (both blocking in the Detectors workflow), steward's `preflight prove-row`, the
+  `pyforge/preflight-full` receipt, and the required-checks ruleset on `main`. Warden is the station: it has small,
+  open rows whose fixes take a test that fails first, while doctor owns the two gate sources, so a doctor pilot would
+  edit its own judge. Four rows, each re-read against main `44cf4ac1f8`: DW-6-8-5 (`load_waivers` keeps the last of
+  two duplicate YAML keys, `waiver.py:469`), DW-6-5-2 (a `warn-as-error` exit 1 leaves no trace in the text report,
+  `report.py:481` and `report.py:831`), DW-6-3-4 (the all-WARN currency table is written twice, `currency.py:209` and
+  `config.py:512`) and DW-5-1-5 (the `--version` argv of deptry and osv-scanner is written at four sites,
+  `engines.py:1047`, `:1054`, `:1262` and `:1777`). **For warden:** this entry binds `spec-pyforge-warden` CAP-5,
+  CAP-6 and CAP-8 (realized, no text change) and decomposes as Epic 38: 38.1 the Cursor pilot's four warden fixes.
+  **Constraints:** the run follows `docs/how-to/run-a-deferral-burn-down.md` (ruling D14): one writer in the worktree,
+  both warden suites before each commit, each `fixed` row proved by `steward preflight prove-row`, each resolution line
+  carrying its evidence, and no `PYFORGE_PREFLIGHT_SKIP=1` push; the JSON report schema does not move, so DW-6-5-2 is a
+  text-render line only; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner
+  `spec-pyforge-warden`.
 
 ## 2026-10-26 — A web face for the compliance factory — upload a manifest, watch warden and atlas analyze it (folded from compliance-factory-web-face)
 
