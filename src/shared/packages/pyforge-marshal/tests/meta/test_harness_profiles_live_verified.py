@@ -3,20 +3,32 @@ Claude and Cursor dispatch profiles carry ``hook_live_verified`` with its eviden
 the session hook, Cursor's naming its ``conda_forge_server`` submission denial (ruling D29). No other packaged profile
 carries one until its harness's hook is live-verified (Phase 3).
 
-It reads the packaged profiles as shipped, so it runs in marshal's live-tree half.
+Dispatch reads ``load_profiles(repo_root)``, where a repo overlay replaces the packaged profile of its name whole, so
+an overlay of a live-verified profile must carry the packaged record too (marshal Story 137.1, operator ruling D60).
+
+It reads the packaged profiles as shipped and the repository's overlays, so it runs in marshal's live-tree half.
 """
 
 from __future__ import annotations
 
 import datetime as dt
+from pathlib import Path
 
 import pytest
 
-from pyforge.marshal.core.harness_profile import load_packaged_profiles
+from pyforge.marshal.core.harness_profile import load_packaged_profiles, load_profiles
 
 pytestmark = pytest.mark.live_tree
 
 _VERIFIED = ("claude", "cursor")
+
+
+def _repo_root() -> Path:
+    """Found when a test runs, never at import: the package half collects this module before the marker deselects it."""
+    for candidate in Path(__file__).resolve().parents:
+        if (candidate / "pixi.toml").is_file() and (candidate / "_bmad-output").is_dir():
+            return candidate
+    raise AssertionError("could not locate the repository root (pixi.toml + _bmad-output)")
 
 
 @pytest.mark.parametrize("name", _VERIFIED)
@@ -44,3 +56,17 @@ def test_harness_profiles_live_verified_no_other_profile_carries_a_record() -> N
     }
 
     assert others == {}, "a profile is recorded live-verified that has not been (Phase 3)"
+
+
+@pytest.mark.parametrize("name", _VERIFIED)
+def test_harness_profiles_live_verified_dispatch_reads_the_packaged_record_through_the_repo_overlay(name: str) -> None:
+    packaged = load_packaged_profiles()[name]
+    profiles, errors = load_profiles(_repo_root())
+
+    assert errors == (), errors
+    dispatched = profiles[name]
+    assert dispatched.hook_record_error == "", dispatched.hook_record_error
+    assert (dispatched.hook_live_verified, dispatched.hook_live_verified_evidence) == (
+        packaged.hook_live_verified,
+        packaged.hook_live_verified_evidence,
+    ), f"the repo overlay of {name} drops or changes its packaged hook record, so dispatch refuses it (MRS-DISP-068)"
