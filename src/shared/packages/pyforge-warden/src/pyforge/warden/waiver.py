@@ -37,10 +37,10 @@ Ownership decisions recorded:
   non-``verdict.py`` module, this one included).
 * This module reads/writes YAML as DATA: ``yaml.safe_load``/``yaml.
   safe_dump`` only (plus ``_UniqueKeySafeLoader``, a pure RESTRICTION of
-  ``SafeLoader`` that additionally rejects duplicate mapping keys for the
-  baseline file), never ``yaml.load``/``yaml.unsafe_load``, never
-  string-concatenation (NFR-S4/D1) -- no I/O beyond reading the one
-  candidate file, no subprocess, no network, no exec.
+  ``SafeLoader`` that additionally rejects duplicate mapping keys for
+  both the waiver and baseline files), never ``yaml.load``/``yaml.
+  unsafe_load``, never string-concatenation (NFR-S4/D1) -- no I/O beyond
+  reading the one candidate file, no subprocess, no network, no exec.
 * Story 3.3 (FR23/FR25 -- waiver-expiry visibility + the ``--warn-only``
   adoption on-ramp): ``apply_waivers`` now returns a 3-tuple -- the rungs,
   applied notices (unchanged), and a NEW ``expired_notices`` list, one per
@@ -457,16 +457,22 @@ def load_waivers(path: Path) -> tuple[WaiverEntry, ...]:
     precedent: a candidate side-file relative to the scan target, not the
     scan-target argument itself -- ``cli.py``'s own top-level target check
     is a stricter, separate concern this module does not mirror). Raises
-    ``WaiverParseError`` for an unreadable/malformed-YAML file,
+    ``WaiverParseError`` for an unreadable/malformed-YAML file (a
+    duplicate mapping key included -- see ``_UniqueKeySafeLoader``),
     ``WaiverValidationError`` for a shape/schema problem (unknown/missing
     ``version``, a non-family or duplicate id, an oversized ``reason``,
-    ``expires_at <= accepted_at``, ...). ``yaml.safe_load`` only -- never
-    ``yaml.load``/``yaml.unsafe_load`` (NFR-S4/D1)."""
+    ``expires_at <= accepted_at``, ...). Safe loading only
+    (``_UniqueKeySafeLoader`` is a pure restriction of ``yaml.SafeLoader``)
+    -- never ``yaml.load``/``yaml.unsafe_load`` (NFR-S4/D1)."""
     if not path.is_file():
         return ()
     try:
         with path.open("r", encoding="utf-8") as handle:
-            document = yaml.safe_load(handle)
+            loader = _UniqueKeySafeLoader(handle)
+            try:
+                document = loader.get_single_data()
+            finally:
+                loader.dispose()
     except (yaml.YAMLError, UnicodeDecodeError, RecursionError, OSError) as exc:
         raise WaiverParseError(f"{path}: cannot read or parse: {exc}") from exc
     return _validate_document(document, path=path).waivers
@@ -474,16 +480,14 @@ def load_waivers(path: Path) -> tuple[WaiverEntry, ...]:
 
 class _UniqueKeySafeLoader(yaml.SafeLoader):
     """A ``SafeLoader`` that REJECTS duplicate mapping keys (Story 6.8
-    review finding): plain ``yaml.safe_load`` silently keeps the LAST of
-    two identical keys, so a baseline file holding two ``baseline:``
-    sections (e.g. two ``--baseline-emit`` stanzas concatenated without a
-    ``---`` document separator) would silently drop the first section's
-    entries before ``_validate_baseline_document``'s duplicate-*id* check
-    could ever see them -- the exact silent degradation ``load_baseline``'s
-    "a loud error, never a silent empty baseline" contract forbids. A pure
-    restriction of ``SafeLoader`` (never a widening), used only by
-    ``load_baseline``: ``load_waivers`` deliberately keeps stock
-    ``yaml.safe_load`` (this story may not alter the waiver-only path)."""
+    review finding; Story 38.1 / DW-6-8-5 extends it to waivers): plain
+    ``yaml.safe_load`` silently keeps the LAST of two identical keys, so a
+    file holding two ``waivers:`` or ``baseline:`` sections (e.g. two
+    ``--baseline-emit`` stanzas concatenated without a ``---`` document
+    separator) would silently drop the first section's entries before the
+    duplicate-*id* check could ever see them. A pure restriction of
+    ``SafeLoader`` (never a widening), used by both ``load_waivers`` and
+    ``load_baseline``."""
 
     def construct_mapping(self, node, deep=False):
         seen = set()

@@ -486,7 +486,8 @@ verified: 2026-11-11 — still-open — DW-FU-6-3: no review of 6-3-currency-axi
   summary: `load_waivers` still parses with plain `yaml.safe_load`, which silently keeps the LAST of two duplicate mapping keys — two `waivers:` sections in one `.warden-waivers.yaml` (or a duplicated field inside one entry) silently drop the earlier occurrence before `_validate_document`'s duplicate-*id* check can see it. The 6.8 follow-up review fixed exactly this for the BASELINE loader (`_UniqueKeySafeLoader`, a SafeLoader restriction that raises on duplicate keys), but the 6.8 spec's Never-list forbids any edit to `load_waivers`/the waiver-only path, so extending the same loader to the waiver side needs its own small pass (fail direction is closed — dropped entries re-gate rather than suppress — which is why this is deferred, not urgent).
   evidence: `waiver.py`'s `load_waivers` uses `yaml.safe_load(handle)` directly; `_UniqueKeySafeLoader` (added by the 6.8 follow-up review) is wired into `load_baseline` only, with its docstring explicitly recording "load_waivers deliberately keeps stock yaml.safe_load (this story may not alter the waiver-only path)". Confirmed empirically by the Edge Case Hunter pass (PyYAML last-wins on duplicate keys, both loaders affected pre-fix).
 
-  status: open
+  status: resolved
+  resolution: 2026-11-30 — fixed: load_waivers parses with _UniqueKeySafeLoader so a duplicate mapping key raises WaiverParseError (src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py:471); test `tests/unit/test_waiver_duplicate_key.py::test_waivers_duplicate_top_level_key_raises_parse_error` (Cursor pilot, Story 38.1)
   severity: low
   owner: warden
 
