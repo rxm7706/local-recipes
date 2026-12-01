@@ -97,7 +97,7 @@ deferred: []
   - The comment on the reconcile's timeout constant (`cli/deploy.py:373-380`) says the lock is on "the tracked
     ledger's own parent directory" and is "Acquired on the ledger's parent" (the fifth look at `5719903647`, a Low).
 - **`sprint-ledger-sync` on win-64** (the fifth look at `5719903647`, a Medium). `_write_ledger_locked`
-  (`scripts/promote_sprint_status.py:693-716`) imports `fs_local` and falls back to a direct write on `ImportError`.
+  (`scripts/promote_sprint_status.py:693-719`) imports `fs_local` and falls back to a direct write on `ImportError`.
   On win-64 that import fails today, so the script writes the ledger directly. Once `fs_local` imports there and its
   acquire refuses, the script turns the refusal into `SystemExit` and stops on every write. `sprint-ledger-sync` runs
   from `guild-tasks` (`pixi.toml:1849-1851`), which `pyforge-foundry-full` composes for win-64 (`pixi.toml:1257`).
@@ -119,6 +119,18 @@ deferred: []
   to this Story, and the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
   win-64" and its 136/43 Lows) adds the rest. Fix-now is the default, and each sits in this Story's files or one line
   beside them.
+- **The three closures meet the blocking per-hunk lane** (the sixth look at `8c4eb8103d`, its High H1; no ruling,
+  fix-now). Closed `fixed:`, the usual form, the three rows enter the full preflight's blocking
+  `prove-rows --per-hunk` lane (steward Story 157.2, ruling D35). That lane judges each row at its fix commit, hunk by
+  hunk, and a row is proved only by the test nodes its own `fixed:` line names (steward Story 157.1's rule 5, re-review
+  M13). The three rows share one fix commit, so each row must name a node for every judged hunk of `fs_local.py`,
+  `cli/deploy.py` and `scripts/promote_sprint_status.py`. Until the sixth look this Story named no verdict word, no
+  node per hunk and no per-hunk proof. The lane also judges the commits before the fix commit (rule 6, ruling D58):
+  a commit in `merge-base(origin/main, <fix commit>)..<fix commit>^` that touches a `.py` file a judged hunk of the fix
+  commit touches is the rows' preparatory commit, and each of its `.py` hunks must be a pure add the fix commit uses.
+  Story 136.4 edits `adapters/fs_local.py` and `ports/fs.py` (it adds `list_dir`, `spec-136-4` § Approach) and closes
+  no row. Landed first, its `list_dir` members would be pure adds no hunk of the fix commit uses, and its other hunks
+  would not be pure adds, so both would read `unpinned` and red the full preflight.
 
 **Approach:**
 
@@ -153,12 +165,14 @@ deferred: []
   landed code: running drains, dispatch supervisors, and sessions in worktrees on older branches. Landing restarts
   none of them. AD-42 names this window.
 - **`fcntl` only where it exists** (`DW-FU-4-9`). `adapters/fs_local.py` imports `fcntl` under
-  `if sys.platform != "win32":`. Both lock methods check `sys.platform` first. On `win32`, acquire raises `FsError`
-  ("advisory locks need fcntl, which win32 lacks") before the `mkdir` and the open. Release returns at once there,
-  and is never reached, since acquire never succeeds. mypy reads the platform check. No second lock implementation
-  is added, so marshal's locks refuse on win-64 instead of the whole module failing to import.
+  `if sys.platform != "win32":`. Acquire checks `sys.platform` first. On `win32` it raises `FsError` ("advisory
+  locks need fcntl, which win32 lacks") before the `mkdir` and the open. Release adds no platform check: it runs only
+  on a lock a successful acquire returned, and acquire never succeeds on win32, so a check there is a hunk no node
+  fails when it alone is reverted, and the per-hunk lane would read it `unpinned` (the sixth look, H1; steward Story
+  157.1's rule 5). mypy, run on the default platform, reads the guarded import as bound. No second lock
+  implementation is added, so marshal's locks refuse on win-64 instead of the whole module failing to import.
 - **`sprint-ledger-sync` keeps its direct write on win32** (the fifth look's Medium; fix-now, no ruling).
-  `_write_ledger_locked` (`scripts/promote_sprint_status.py:693-716`) checks `sys.platform == "win32"` first, before
+  `_write_ledger_locked` (`scripts/promote_sprint_status.py:693-719`) checks `sys.platform == "win32"` first, before
   the import, and there writes `dest` directly, as it does today when the import fails. On win32 every marshal lock
   refuses, so land's ledger write (`MRS-LAND-011`) and the reconcile (`MRS-DEPLOY-024`) refuse with their WARNs and
   never write the ledger. `sprint-ledger-sync` is the ledger's one writer there, and two of its runs at once can still
@@ -244,7 +258,11 @@ deferred: []
     None`, so any `import fcntl` raises `ImportError`, and `sys.platform = "win32"`. Then it imports
     `pyforge.marshal.adapters.fs_local` and calls `LocalFs().acquire_advisory_lock(<path>, timeout_s=1.0)`.
     - It exits 0 when the import succeeds, acquire raises `FsError` naming the platform, and no sidecar exists. It exits
-      2 on `ImportError`, and 3 on any other outcome.
+      2 on `ImportError` from the import, and 3 when acquire returns a lock, raises an `FsError` that does not name
+      the platform, or leaves a sidecar.
+    - It catches nothing else, so any other exception exits 1 with its traceback on stderr. The test asserts first
+      that the child did not crash, failing with the fixed message `crash: <exception line>` (ruling D49), so that
+      `prove-row`'s rule 4 reads a missing name in it as `unjudged`, not as a failure (the sixth look, H1).
     - It imports nothing from `pyforge` before both patches. If a stdlib module on the import chain branches on
       `sys.platform` when it is imported, the worker imports that module first, but never `fs_local` or a module that
       imports `fcntl`.
@@ -261,21 +279,89 @@ deferred: []
     - The module docstring's count of the tests it keeps goes from 19 to 20.
     - The module is marked `live_tree`, so `pyforge-marshal-live-test` runs it.
   - In `tests/unit/test_deploy.py`, `test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write`
-    (`:4225`) has its holder take the lock on `ledger_path`, the lock land and `sprint-ledger-sync` take, instead of
-    `ledger_path.parent` (`:4252`). Its docstring says so. The rest of its oracle is unchanged: `MRS-DEPLOY-024`, the
-    ledger untouched, `harness.ledger_calls == []`, and the spec still promoted. Red today: the reconcile locks the
-    directory, so a holder on the ledger file does not block it, and the reconcile rewrites the ledger.
+    (`:4225`) is renamed `test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`, and
+    its holder takes the lock on `ledger_path`, the lock land and `sprint-ledger-sync` take, instead of
+    `ledger_path.parent` (`:4252`). Its docstring says so.
+    - It also asserts that the `MRS-DEPLOY-024` finding's message holds `repr(str(ledger_path))`, so reverting the
+      message hunk alone (`cli/deploy.py:3855`) fails it.
+    - The rest of its oracle is unchanged: `MRS-DEPLOY-024`, the ledger untouched, `harness.ledger_calls == []`, and
+      the spec still promoted.
+    - Why the rename: `prove-row`'s origin-main half runs a node that `origin/main` defines from `origin/main`'s own
+      copy. There the old holder takes the directory's lock, so the old test passes and the row would read
+      not proved (`origin-main`). `origin/main` holds no function of the new name, so that half reads `absent`
+      (steward Story 157.1's rule 1). Every other row node is a new function, absent there for the same reason.
+    - Red today: the reconcile locks the directory, so a holder on the ledger file does not block it, and the
+      reconcile rewrites the ledger.
   - The existing lock tests (`test_fs_local.py:737-844`) pass unchanged. So does every other caller test, apart from
-    the one `test_deploy.py` test above, the two docstrings named under Docstrings, and the count in
+    the one renamed `test_deploy.py` test above, the two docstrings named under Docstrings, and the count in
     `test_promote_sprint_status_regressions.py`'s module docstring.
+- **The rows' proof is per hunk** (the sixth look at `8c4eb8103d`, H1; rulings D35, D41, D45 as amended by D55 and
+  D63, D49, D54, D58 and D64).
+  - **One fix commit.** Every source hunk of this Story (`adapters/fs_local.py`, `ports/fs.py`, `cli/deploy.py`,
+    `scripts/promote_sprint_status.py`, `scripts/spec_surface_check.py` and `.gitignore`) lands in one commit, the
+    fix commit. That commit also closes the three rows. The tests may land in it, or first in a commit of their own
+    for the red run; a test file is never a judged hunk.
+  - **The verdict word is `fixed:`.** Each row's `resolution:` line reads `<date> — fixed: …`, the form
+    `prove-row`'s `_FIXED_RE` reads (`prove_row.py:63`), so `_fix_commit` finds this commit and `prove-rows`
+    selects the row.
+  - **Ten row nodes, all ten on each row.** Each row's `fixed:` line names, in backticks, the same ten nodes. A node
+    another row names never pins this row's hunk (M13), so no row borrows another's. The three-process test is not a
+    row node: its red shows only when the race lands, so it pins nothing reliably.
+    - `tests/unit/test_fs_local.py::test_three_contenders_never_hold_the_lock_at_once`
+    - `tests/unit/test_fs_local.py::test_release_unlinks_the_sidecar_before_it_unlocks`
+    - `tests/unit/test_fs_local.py::test_release_leaves_a_sidecar_that_names_another_file`
+    - `tests/unit/test_fs_local.py::test_acquire_retries_when_the_locked_sidecar_was_unlinked`
+    - `tests/unit/test_fs_local.py::test_acquire_times_out_across_retries`
+    - `tests/unit/test_fs_local.py::test_a_negative_timeout_opens_nothing`
+    - `tests/unit/test_fs_local.py::test_fs_local_imports_and_refuses_without_fcntl`
+    - `tests/unit/test_fs_local.py::test_acquire_refuses_on_win32_before_any_open`
+    - `tests/unit/test_promote_sprint_status_regressions.py::test_sprint_ledger_sync_writes_directly_on_win32`
+    - `tests/unit/test_deploy.py::test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`
+  - **Each judged hunk of the fix commit, reverted alone,** fails a node by assertion, or by a crash on a name it does
+    not remove (D54). Git sets the hunk boundaries; this is the expected split:
+    - `fs_local.py`'s imports (`import sys` added, the module-level `import fcntl` moved under the platform guard):
+      the no-`fcntl` worker exits 2, so its test fails by assertion. The in-process nodes read `unjudged` on `sys`,
+      a name the reversal removes, so the worker's failure is the pin.
+    - `acquire_advisory_lock`, rewritten as one hunk (the negative-timeout check moved before the `mkdir`, the win32
+      refusal, the inode check and the retry): the negative-timeout, win32, retry, timeout-across-retries and
+      three-contender tests fail.
+    - `release_advisory_lock`, rewritten as one hunk (the identity check, the unlink before the unlock): the two
+      release tests and the three-contender test fail.
+    - `cli/deploy.py`, the reconcile's lock on `ledger_path`: the renamed contention test fails, since the ledger is
+      rewritten and no `MRS-DEPLOY-024` is reported.
+    - `cli/deploy.py`, the `MRS-DEPLOY-024` message that names the ledger file (a hunk of its own if git splits it
+      from the call, seven lines up): the renamed contention test fails on its message assertion.
+    - `scripts/promote_sprint_status.py`, `_write_ledger_locked`'s win32 branch: the win32 direct-write test fails,
+      since the spy is called and the write raises `SystemExit`.
+    - A module-level helper the two lock methods share, if the implementer adds one, is a pure add. Every node that
+      reaches it is unjudged on its name, so it reads `name-error`, covered by the pinned acquire or release hunk that
+      uses it (D55; D63 for the mixed case, some nodes unjudged and the rest passing).
+  - **Not judged.** The `ports/fs.py` docstrings, the module docstrings, the comments at `cli/deploy.py:373-380` and
+    `scripts/spec_surface_check.py:397-417` are `inert`, since their AST does not change once docstrings are removed.
+    The comment at `cli/deploy.py:3835-3845` is `inert`, or falls inside the call's hunk. `.gitignore` is
+    `not-judged` (`not-python`). The tests and the ledger are outside the judged set.
+  - **No dead removal.** A hunk that only removes code another kept hunk makes dead fails no node and reads
+    `unpinned`: for example, the late negative-timeout check, if git split its removal from the early check. So keep
+    each method's rewrite one hunk. Before the fix commit, read `git diff --cached -U3` of the three judged files
+    against the list above.
+  - **A review follow-up.** A follow-up commit that changes a source hunk writes a new `fixed:` line on all three rows
+    in that commit, naming a node for any new hunk. Ruling D64 then judges the rows' fix-writing commits together,
+    each hunk reverted alone at the last one's tree. A follow-up that writes no `fixed:` line is judged by nothing, so
+    it is never the way to change a source hunk.
+  - **Nothing before it touches these files.** The window of the three rows, `merge-base(origin/main, F)..F^` for
+    the last fix commit `F`, holds no commit that touches `fs_local.py`, `cli/deploy.py` or
+    `scripts/promote_sprint_status.py`. So Story 136.4, which edits `fs_local.py` and `ports/fs.py`, lands after this
+    Story's last fix commit (AC12 asserts an empty window).
 
 Ledger key: `136-7-the-advisory-lock-holds-against-every-contender`. Type / Effort / Deps: fix / M / none (S until
 the fourth look added the reconcile's lock, the release check, the platform guard and the ignore lines). Story
 136.2 depends on this Story, since its trust write holds this lock and its "cannot lose" sentence needs one holder at
 a time. Story 136.4 edits `adapters/fs_local.py`, `ports/fs.py` and `tests/unit/test_fs_local.py` too (for
-`list_dir`), one writer at a time. Hand order in the Phase 3 PR: 136.1, 136.7, 136.2, then steward 158.2. Flag: none
-(`type: fix`, `spec-feature-flag-governance` Q1: it restores the mutual exclusion the primitive promises, and a flag
-would keep the double hold reachable).
+`list_dir`), and lands after this Story's last fix commit: landed first, it would be the three rows'
+preparatory commit and read `unpinned` (rule 6; the sixth look, H1). Hand order in the Phase 3 PR: doctor Story
+78.3's last fix commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2. Flag: none (`type: fix`,
+`spec-feature-flag-governance` Q1: it restores the mutual exclusion the primitive promises, and a flag would keep the
+double hold reachable).
 
 ### Living CAP citations
 
@@ -299,9 +385,20 @@ would keep the double hold reachable).
 - Keep release best-effort and never raising. It is still called at most once per successful acquire.
 - Show each new test, and the changed `test_deploy.py` test, red against today's code before the fix, recording the
   failing assertion's text. The three-process test's red is recorded only when it reproduces.
-- At landing, close `DW-marshal-phase3-review-2026-11-30-1`, `DW-marshal-phase3-review-2026-11-30-2` and
-  `DW-FU-4-9`. Each gets `status: resolved`, a `verified:` line that cites this Story's merge and the node ids of the
-  tests that prove it, and a `resolution:` line naming Story 136.7.
+- Close `DW-marshal-phase3-review-2026-11-30-1`, `DW-marshal-phase3-review-2026-11-30-2` and `DW-FU-4-9` in the fix
+  commit, the one commit that holds every source hunk of this Story. Each gets three lines:
+  - `status: resolved`;
+  - a `resolution:` line whose value begins `<date> — fixed:` (the verdict word `prove-row` and `prove-rows` read).
+    It names Story 136.7, and names in backticks all ten row nodes listed under "The rows' proof is per hunk";
+  - a `verified:` line of the same date that names Story 136.7 and each node's recorded red run.
+
+  The lines cite only what exists at that commit (doctor Story 78.1's citation check), so they name no merge commit:
+  none exists yet.
+- Keep every judged hunk of the fix commit one that a row node fails when it alone is reverted, or a covered pure add
+  (rulings D45, D55, D63). A review follow-up that changes a source hunk rewrites all three rows' `fixed:` lines in
+  that commit (D64).
+- Land Story 136.4 after this Story's last fix commit, and no other commit that touches `fs_local.py`,
+  `cli/deploy.py` or `scripts/promote_sprint_status.py` before it.
 - The `resolution:` line of `DW-marshal-phase3-review-2026-11-30-1` names the mixed-version window as residual risk,
   in those words. Never claim the race is closed for a process started before the merge.
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
@@ -312,6 +409,9 @@ would keep the double hold reachable).
   `specs.lock`).
 - Never remove a file at the sidecar path that the releasing descriptor does not hold.
 - Never add a second lock implementation (no `msvcrt` path for win32), a lock registry or staleness detection.
+- Never add a platform check to release: no node can fail it, so the per-hunk lane reads it `unpinned`.
+- Never land a source hunk of this Story in a commit that does not write the three rows' `fixed:` lines, and never
+  name another row's node in place of one of the ten.
 - Never change a caller or a caller's timeout, except `run_reconcile_completions`' lock path, which moves to the
   ledger file, and `sprint-ledger-sync`'s win32 branch, which keeps its direct write.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
@@ -333,12 +433,15 @@ the four sidecars are ignored
 processes; release unlinks before it unlocks and leaves a file it does not hold; acquire retries past an unlinked
 sidecar and times out across retries; `fs_local` imports where `fcntl` is missing and its acquire refuses there;
 `sprint-ledger-sync` writes the ledger on win32 without the lock; a holder of land's ledger lock blocks the
-reconcile; and the existing lock tests and every other caller test pass unchanged
+reconcile, with a message that names the ledger file; and the existing lock tests and every other caller test pass
+unchanged
 **And** `scripts/spec_surface_check.py`'s lock comment states marshal's release order and names no herald module; no
-comment in `cli/deploy.py` names the ledger's directory as the reconcile's lock; the three rows
-(`DW-marshal-phase3-review-2026-11-30-1` and `-2`, `DW-FU-4-9`) are closed, each citing this Story; CFE's pull-request
-lane, which that script's change triggers, passes; the mixed-version window is named as residual risk; and marshal's
-suites and `lint-types` exit 0
+comment, call or message in `cli/deploy.py` names the ledger's directory as the reconcile's lock; the three rows
+(`DW-marshal-phase3-review-2026-11-30-1` and `-2`, `DW-FU-4-9`) are closed `fixed:` in the one commit that holds every
+source hunk, each naming this Story and all ten row nodes; `prove-row --per-hunk` proves each row, every judged hunk
+pinned or a covered pure add, with no preparatory commit in its window; CFE's pull-request lane, which that script's
+change triggers, passes; the mixed-version window is named as residual risk; and marshal's suites and `lint-types`
+exit 0
 
 AC1 to AC1e each carry one proof, so each reads its own red and its own count (the fifth look, a Low: AC1 bundled
 four).
@@ -353,12 +456,13 @@ four).
     "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_three_processes_never_overlap_inside_the_lock"
   ```
 
-- **AC1b — A holder of land's ledger lock blocks the reconcile.** Expected: exit 0, 1 passed. Red first against
-  today's `cli/deploy.py:3847` (exit 1: no `MRS-DEPLOY-024`, and the ledger rewritten).
+- **AC1b — A holder of land's ledger lock blocks the reconcile, and the refusal names the ledger file.** Expected:
+  exit 0, 1 passed. Red first against today's `cli/deploy.py:3847` (exit 1: no `MRS-DEPLOY-024`, and the ledger
+  rewritten). The node is the renamed test, so `origin/main` does not define it.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest -q \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py::test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write"
+    "src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py::test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write"
   ```
 
 - **AC1c — Release unlinks before it unlocks, and only the file it holds.** Expected: exit 0, 2 passed. Red first:
@@ -399,8 +503,8 @@ four).
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py -q
   ```
 
-- **AC3 — Every caller's tests pass**, unchanged apart from AC1b's test, the two `test_deploy.py` docstrings, and
-  AC1e's new test with its module docstring's count. `test_promote_sprint_status_regressions.py` is the
+- **AC3 — Every caller's tests pass**, unchanged apart from AC1b's test (renamed, its holder on the ledger file, its
+  message asserted), the two `test_deploy.py` docstrings, and AC1e's new test with its module docstring's count. `test_promote_sprint_status_regressions.py` is the
   `sprint-ledger-sync` caller's. Expected: exit 0.
 
   ```bash
@@ -433,15 +537,19 @@ four).
   pixi run --frozen -e pyforge-guild lint-types
   ```
 
-- **AC7 — The three rows are closed, each citing this Story.** Run on the landing commit. Each block is found by its
-  exact heading id, so `…-11-30-10` is never taken for `…-11-30-1`, nor `DW-FU-4-9-2` for `DW-FU-4-9`. The check reads
-  only each row's own `resolution:` and `verified:` lines. Each row's `story:` line already names Story 136.7, so a
-  match anywhere in the block would pass before the closure. The first row's `resolution:` line must also name the
-  mixed-version window. Red first: exit 1 today, since no row has a `resolution:` line naming Story 136.7. Expected:
-  exit 0 from each command.
+- **AC7 — The three rows are closed `fixed:`, each citing this Story and the ten row nodes.** Run on the fix commit
+  and on the landing commit. Each block is found by its exact heading id, so `…-11-30-10` is never taken for
+  `…-11-30-1`, nor `DW-FU-4-9-2` for `DW-FU-4-9`. The check reads only each row's own `resolution:` and `verified:`
+  lines. Each row's `story:` line already names Story 136.7, so a match anywhere in the block would pass before the
+  closure.
+  - A `resolution:` value must begin with its date and the verdict word `fixed:`, as `prove-row` reads it, and name
+    Story 136.7 and each of the ten nodes as a backticked `::<name>` token.
+  - The first row's `resolution:` line must also name the mixed-version window.
+  - Red first: exit 1 today, since no row has such a line.
+  - Expected: exit 0 from each command.
 
   ```bash
-  python3 -c "import sys; t=open('_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md').read(); ids=('DW-marshal-phase3-review-2026-11-30-1','DW-marshal-phase3-review-2026-11-30-2','DW-FU-4-9'); bs={i:[x for x in t.split('\n### ') if x.split(':',1)[0].strip()==i] for i in ids}; ls=lambda b,k:[l for l in b.splitlines() if l.startswith('  '+k+':')]; ok=all(len(bs[i])==1 and '  status: resolved' in bs[i][0] and any('Story 136.7' in l for l in ls(bs[i][0],'resolution')) and any('Story 136.7' in l for l in ls(bs[i][0],'verified')) for i in ids) and any('mixed-version' in l for l in ls(bs[ids[0]][0],'resolution')); sys.exit(0 if ok else 1)"
+  python3 -c "import re,sys; t=open('_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md').read(); ids=('DW-marshal-phase3-review-2026-11-30-1','DW-marshal-phase3-review-2026-11-30-2','DW-FU-4-9'); ns=('test_three_contenders_never_hold_the_lock_at_once','test_release_unlinks_the_sidecar_before_it_unlocks','test_release_leaves_a_sidecar_that_names_another_file','test_acquire_retries_when_the_locked_sidecar_was_unlinked','test_acquire_times_out_across_retries','test_a_negative_timeout_opens_nothing','test_fs_local_imports_and_refuses_without_fcntl','test_acquire_refuses_on_win32_before_any_open','test_sprint_ledger_sync_writes_directly_on_win32','test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write'); bs={i:[x for x in t.split('\n### ') if x.split(':',1)[0].strip()==i] for i in ids}; ls=lambda b,k:[l.split(':',1)[1].strip() for l in b.splitlines() if l.startswith('  '+k+':')]; fx=lambda v: bool(re.match(r'\d{4}-\d{2}-\d{2}[\s—–,:;-]*fixed:',v)) and 'Story 136.7' in v and all('::'+n+chr(96) in v for n in ns); ok=all(len(bs[i])==1 and '  status: resolved' in bs[i][0] and any(fx(v) for v in ls(bs[i][0],'resolution')) and any('Story 136.7' in v for v in ls(bs[i][0],'verified')) for i in ids) and any('mixed-version' in v for v in ls(bs[ids[0]][0],'resolution')); sys.exit(0 if ok else 1)"
   pixi run --frozen -e pyforge-guild deferred-work-check
   ```
 
@@ -473,11 +581,32 @@ four).
   git check-ignore -q .marshal-kit.lock
   ```
 
-- **AC11 — No comment or call in `cli/deploy.py` names the ledger's directory as the reconcile's lock.** Red first:
-  exit 1 today, matching `:376`, `:377` and `:3847`. Expected: exit 0.
+- **AC11 — No comment, call or message in `cli/deploy.py` names the ledger's directory as the reconcile's lock.**
+  `ledger_path.parent` appears in `cli/deploy.py` only at the reconcile's call (`:3847`) and its `MRS-DEPLOY-024`
+  message (`:3855`), so the pattern matches any use of it (the sixth look, a Low: the message was missed). Red first:
+  exit 1 today, matching `:376`, `:377`, `:3847` and `:3855`. Expected: exit 0.
 
   ```bash
-  ! grep -nE "own parent directory|on the ledger's parent|acquire_advisory_lock\(ledger_path\.parent" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
+  ! grep -nE "own parent directory|on the ledger's parent|ledger_path\.parent" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
+  ```
+
+- **AC12 — Each row is proved hunk by hunk, by its JSON** (the sixth look, H1; rulings D35, D41, D45 as amended by D55
+  and D63, D49, D54, D58 and D64). Run on the PR's final `HEAD` before the push, once steward Stories 157.1 and 157.2
+  have put `prove-row --per-hunk` on the branch. The Story reads `done` only after it passes. The full preflight's
+  `prove-rows --per-hunk` lane judges the three rows the same way.
+  - The command runs `prove-row --per-hunk --json` on each row and asserts its report, as doctor's 78.x AC9 does.
+  - Each row: exit 0 with `exit_code` 0 (the whole-commit proof holds), and at least one hunk `pinned`.
+  - The pinned hunks lie in one commit, the same for all three rows, and cover `adapters/fs_local.py`,
+    `cli/deploy.py` and `scripts/promote_sprint_status.py`.
+  - No hunk reads `unpinned` or `prepared`, and every `name-error` hunk is covered directly by a `pinned` hunk of its
+    `used_by` (D55, never through another `name-error` hunk).
+  - The window holds no preparatory commit (`window.commits` empty), so Story 136.4 landed after the fix commit.
+  - A hunk may read `pinned` by a node's crash on anything but a missing name (D54); the AC does not forbid it.
+  - Red first: exit 1 today, since no row has a `fixed` line.
+  - Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; ids=('DW-marshal-phase3-review-2026-11-30-1','DW-marshal-phase3-review-2026-11-30-2','DW-FU-4-9'); want=('adapters/fs_local.py','cli/deploy.py','scripts/promote_sprint_status.py'); k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); ps={w:subprocess.run(['pyforge','steward','preflight','prove-row',w,'--station','marshal','--per-hunk','--json'],capture_output=True,text=True) for w in ids}; rs={w:json.loads(p.stdout or 'null') or {} for w,p in ps.items()}; hs={w:rs[w].get('hunks',[]) for w in ids}; pin={w:[x for x in hs[w] if x['verdict']=='pinned'] for w in ids}; fc={w:{x.get('commit') for x in pin[w]} for w in ids}; good=lambda w: ps[w].returncode==0 and rs[w].get('exit_code')==0 and len(fc[w])==1 and fc[w]==fc[ids[0]] and all(any(x.get('file','').endswith(s) for x in pin[w]) for s in want) and not [x for x in hs[w] if x['verdict'] in ('unpinned','prepared')] and not [x for x in hs[w] if x.get('why')=='name-error' and not any(k(u) in {k(y) for y in pin[w]} for u in x.get('used_by',[]))] and not (rs[w].get('window') or {}).get('commits'); bad=[w for w in ids if not good(w)]; print('not proved:',bad); sys.exit(1 if bad else 0)"
   ```
 
 </intent-contract>
@@ -496,17 +625,24 @@ four).
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`;
   the third look at `61b3b08a40`, finding T3; the fourth look at `af667ccc03`, its Medium "136.7: residual races" and
   its 136.x Lows; the fifth look at `5719903647`, its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
-  win-64" and its 136/43 Lows (no ruling for either look: fix-now, the default for a pre-existing finding).
-- Deferred work: this Story carries three rows and closes each at landing:
+  win-64" and its 136/43 Lows (no ruling for either look: fix-now, the default for a pre-existing finding); the
+  sixth look at `8c4eb8103d`, its High H1 and its 136.x Lows (fix-now), with rulings D63 (the mixed case for a
+  pure-add hunk, amending D45) and D64 (a row's own fix-writing commits are judged together).
+- Deferred work: this Story carries three rows and closes each `fixed:` in its fix commit, the one commit that holds
+  every source hunk, each naming the same ten row nodes (AC7, AC12):
   - `DW-marshal-phase3-review-2026-11-30-1` (the race);
   - `DW-marshal-phase3-review-2026-11-30-2` (the reconcile's lock, minted 2026-11-30 from the fourth look);
   - `DW-FU-4-9` (`fcntl` at module level, open since Story 4.9).
 - Epic: Epic 136.
 - Ledger key: `136-7-the-advisory-lock-holds-against-every-contender`. Steward's ledger has its own
   `136-7-each-sharded-suite-splits-by-recorded-durations`, a different project's key.
-- Within marshal: Story 136.2 depends on this Story. Story 136.4 shares three files with it, one writer at a time.
-- Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D50; D30 as amended by D37); hand order 136.1,
-  136.7, 136.2, then steward 158.2.
+- Within marshal: Story 136.2 depends on this Story. Story 136.4 edits `adapters/fs_local.py`, `ports/fs.py` and
+  `tests/unit/test_fs_local.py` too, and lands after this Story's last fix commit (rule 6; the sixth look,
+  H1).
+- Cross-station: steward Stories 157.1 and 157.2 put `prove-row --per-hunk` and the blocking `prove-rows` lane on the
+  branch; AC12 runs once they have.
+- Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D50; D30 as amended by D37); hand order doctor
+  Story 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -592,3 +728,24 @@ four).
   - No CAP text and no AD moves. AD-42 says acquire refuses where `fcntl` does not exist, which stays true. On win32
     land and the reconcile refuse, and `sprint-ledger-sync` keeps the unlocked write it makes there today, so no
     ledger writer takes a lock there. No memlog entry is written.
+- 2026-11-30, after the sixth look at `8c4eb8103d` (its High H1 and its 136.x Lows; fix-now, no ruling of its own;
+  rulings D63 and D64 of that day shape the proof). Nothing is implemented.
+  - H1: the three closures met the blocking `prove-rows --per-hunk` lane unplanned. The Story now names the verdict
+    word (`<date> — fixed:`) and closes all three rows in the one commit that holds every source hunk. Each row names
+    the same ten deterministic nodes, one or more for each expected judged hunk, listed under "The rows' proof is per
+    hunk" with the hunk each pins. AC7 checks the verdict word and the ten nodes, and the new AC12 asserts
+    `prove-row --per-hunk --json` on each row, as doctor's 78.x AC9 does.
+  - The `verified:` line no longer cites this Story's merge, which does not exist when the fix commit writes it.
+  - Release drops its platform check: no node can fail it, so the per-hunk lane would read it `unpinned`. AD-42 never
+    named it.
+  - The no-`fcntl` worker catches nothing but `ImportError` and its own outcomes, and its test asserts first that the
+    child did not crash (D49).
+  - The reconcile's contention test is renamed, since `origin/main`'s copy of the old name passes there. It also
+    asserts that `MRS-DEPLOY-024`'s message names the ledger file, the hunk at `cli/deploy.py:3855` that AC11 had
+    missed (a Low). AC11 now greps `ledger_path.parent` anywhere in the file.
+  - A review follow-up that changes a source hunk rewrites the three `fixed:` lines (D64).
+  - Story 136.4 lands after this Story's last fix commit. Landed first, its `fs_local.py` and `ports/fs.py`
+    commit would be the rows' preparatory commit and read `unpinned`. The hand order is now doctor 78.3's last fix commit,
+    136.1, 136.7, 136.4, 136.2, then steward 158.2. Stories 136.1, 136.2 and 136.4 and the epics say the same.
+  - The Low on `scripts/promote_sprint_status.py:693-716`: the function ends at `:719`.
+  - No CAP text and no AD moves, so no memlog entry is written for this Story.

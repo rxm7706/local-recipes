@@ -92,13 +92,13 @@ CLI, `agy`. Facts read on 2026-11-30:
   write, then renames over it, A's entry is gone. A's read-back passed before B's rename, so A launches, and `agy -p`
   blocks on the trust dialog until `--print-timeout` (24 h).
 - **The lock this Story takes can be held twice** (the third look at `61b3b08a40`, finding T3). Story 4.9's
-  primitive (`adapters/fs_local.py:532-541`) unlocks and closes before it unlinks its sidecar, so a waiter on the old
-  file and a caller that opens a fresh one can both hold it when three contend
+  primitive (`LocalFs.release_advisory_lock` in `adapters/fs_local.py`) unlocks and closes before it unlinks its
+  sidecar, so a waiter on the old file and a caller that opens a fresh one can both hold it when three contend
   (`DW-marshal-phase3-review-2026-11-30-1`). Ruling D50 (operator, 2026-11-30): Story 136.7 fixes the primitive in the
   Phase 3 PR, and this Story depends on it.
-- **The packaged path starts with `~`.** Nothing expands it today, and `acquire_advisory_lock` creates the sidecar's
-  parent directory (`adapters/fs_local.py:484-486`, `mkdir(parents=True)`). An unexpanded path would create a literal
-  `./~/.gemini/antigravity-cli/` in the working directory, and an expanded one would create `~/.gemini/…` on a machine
+- **The packaged path starts with `~`.** Nothing expands it today, and `LocalFs.acquire_advisory_lock`
+  (`adapters/fs_local.py`) creates the sidecar's parent directory (`mkdir(parents=True)`). An unexpanded path would
+  create a literal `./~/.gemini/antigravity-cli/` in the working directory, and an expanded one would create `~/.gemini/…` on a machine
   where agy never wrote it (the third look, a low finding).
 
 **Approach:** A new packaged profile, `data/harness_profiles/antigravity.toml`. The `gemini` profile is not repointed,
@@ -146,9 +146,10 @@ list_key = "trustedWorkspaces"
   it, so no code branches on a harness name (AD-19). A repo overlay may clear the table, never set or change it
   (AD-27). That rule covers `[workspace_trust]` only. Marshal Story 137.1 (on `main`, in its own PR, ruling D60) and
   steward Story 158.7 handle the tracked Cursor overlay `_bmad-output/harness-profiles/cursor.toml` and its hook
-  record. 137.1 edits the overlay check `_overlay_hook_record_error` in `core/harness_profile.py`, which this Story
-  also edits. This Story never edits that overlay or that check's hook-record rule, and keeps 137.1's rule when the
-  branch takes `main` in. For a profile that declares the table, a new adapter, `adapters/workspace_trust.py`, runs
+  record. 137.1 leaves the overlay check `_overlay_hook_record_error` in `core/harness_profile.py` unchanged: since
+  Story 135.1 it accepts a record identical to the packaged one and refuses any other (CAP-306 as ruling D60
+  restates it). This Story also edits `core/harness_profile.py`, and never that overlay or that check's hook-record
+  rule. For a profile that declares the table, a new adapter, `adapters/workspace_trust.py`, runs
   the trust step:
   - **Where it runs.** In `cli/dispatch.py`, after the run's intent entry is journaled (`_append_entry(fs, run_dir,
     intent_entry, fsync=True)`, `:3892`) and before `build_harness.dispatch` (`:3909`). It cannot run inside
@@ -213,8 +214,8 @@ feature / M / Story 136.1 (the trust step refuses the loop-home root through `lo
 trust write holds the advisory lock, which admits one holder at a time only once 136.7 lands, ruling D50); scribe
 Story 43.3 before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set
 carries `bmad-build-auto`, the skill the dispatch prompt names; the re-review of `ee376d331d`, finding R1); steward
-Story 158.2 then writes the record into this profile from a live denial; same PR, hand order 136.1, 136.7, 136.2,
-then 158.2. Flag:
+Story 158.2 then writes the record into this profile from a live denial; same PR, hand order doctor 78.3's last fix
+commit, 136.1, 136.7, 136.4, 136.2, then 158.2. Flag:
 `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded).
 
 ### Living CAP citations
@@ -494,10 +495,11 @@ recorded as observed, and marshal's suites pass
   dispatch, which is not a dependency of this Story or of steward Story 158.2's probe (R1). It keeps the `AGENTS.md`
   order 157.3, 157.4, 158.1, 158.2, 158.6, then 43.3, 43.2, 43.1, 43.4.
 - Within marshal: Story 136.1 adds `pyforge.core.loop_home`, which the trust step calls, and Story 136.7 makes the
-  advisory lock admit one holder at a time (D50). Hand order: 136.1, 136.7, then this Story.
+  advisory lock admit one holder at a time (D50). Hand order: 136.1, 136.7, then Story 136.4 (after 136.7's last fix
+  commit, the sixth look at `8c4eb8103d`, H1), then this Story.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
-  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.1, 136.7, 136.2, then
-  steward 158.2.
+  and the blocked ones land later in their own PRs); one writer at a time. Hand order: doctor 78.3's last
+  fix commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -535,7 +537,7 @@ recorded as observed, and marshal's suites pass
 
   Nothing is implemented.
 - 2026-11-30, after the third look at `61b3b08a40` and the operator's ruling D50 of that day:
-  - T3: the lock this Story holds could admit two holders when three contend (`adapters/fs_local.py:532-541`), so
+  - T3: the lock this Story holds could admit two holders when three contend (`LocalFs.release_advisory_lock`), so
     "marshal's writers can no longer lose each other's entry" was false. Story 136.7 fixes the primitive in the Phase 3
     PR, this Story depends on it, and the sentence now holds only with 136.7. The residual risk names every writer
     that takes no lock, not agy alone, and no longer names the sidecar unlink.
@@ -566,3 +568,12 @@ recorded as observed, and marshal's suites pass
   137.1, on `main` in its own PR, and steward Story 158.7 handle that overlay. A note under Workspace trust says this
   Story's overlay rule covers `[workspace_trust]` only, and that it keeps 137.1's hook-record rule in
   `core/harness_profile.py` when the branch takes `main` in. No AC, surface or CAP text moves. Nothing is implemented.
+- 2026-11-30, after the sixth look at `8c4eb8103d` (its High H1 and its 136.x Lows; fix-now, no ruling):
+  - The hand order gains Story 136.4 after 136.7's last fix commit, since a 136.4 commit before it would read
+    `unpinned` as the preparatory commit of 136.7's three rows. Marshal's order is now doctor 78.3's last fix
+    commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2.
+  - The `fs_local.py` line citations, which Story 136.7 moves, now name the functions.
+  - The workspace-trust note said 137.1 edits `_overlay_hook_record_error`. It does not: 137.1 (PR #2466) left
+    `core/harness_profile.py` untouched, and the check has accepted an identical record since Story 135.1. CAP-306's
+    text now says so (a marshal memlog decision of that day, under ruling D65).
+  - No AC or surface moves. Nothing is implemented.

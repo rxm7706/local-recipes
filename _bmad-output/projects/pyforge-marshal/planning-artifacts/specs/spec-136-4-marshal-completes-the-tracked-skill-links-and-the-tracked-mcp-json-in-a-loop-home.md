@@ -112,8 +112,8 @@ This Story's line in the PR description points at both; it is no longer the only
 **C. Tests first, shown red.** No new finding code and no new exit code.
 
 Ledger key: `136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home`. Type / Effort /
-Deps: fix / L / — (scribe Story 43.3 then tracks the links; hand order: this Story lands before 43.3, or in its
-commit, in the Phase 3 PR). Flag: none (`type: fix`, `spec-feature-flag-governance` Q1: it restores a working loop
+Deps: fix / L / — (Story 136.7's last fix commit lands first, see Landing in the Binding; scribe Story 43.3
+then tracks the links; hand order: this Story lands before 43.3, or in its commit, in the Phase 3 PR). Flag: none (`type: fix`, `spec-feature-flag-governance` Q1: it restores a working loop
 home; a flag would keep the breakage reachable).
 
 ### Living CAP citations
@@ -278,6 +278,15 @@ Guards that must stay green unchanged:
 - Cross-station: scribe Story 43.3 (the tracked `.agents/skills/<name>` links, and D39's projection) lands after this
   Story, or in its commit. The `.gitignore` lines stay as they are.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37); one writer at a time.
+  Marshal's hand order is doctor 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2.
+- Within marshal: this Story lands after Story 136.7's last fix commit (the sixth look at `8c4eb8103d`, H1).
+  136.7 closes three deferred-work rows `fixed:` in one commit, and the full preflight's blocking
+  `prove-rows --per-hunk` lane (steward Stories 157.1 and 157.2) judges every commit in
+  `merge-base(origin/main, <fix commit>)..<fix commit>^` that touches a `.py` file a judged hunk of that fix commit
+  touches as the rows' preparatory commit (ruling D58). This Story edits `adapters/fs_local.py` and `ports/fs.py`
+  and closes no row. Landed first, its `list_dir` members would be pure adds no hunk of 136.7's fix commit uses, and
+  its other hunks would not be pure adds, so both would read `unpinned` and red the full preflight. Landed after,
+  it is in no row's window: no later fix commit in the Phase 3 PR touches its files.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -319,3 +328,8 @@ Guards that must stay green unchanged:
   version directory, not the `active` link, which marshal's surface gate (`MRS-GATE-007`) cannot match. Every command
   carries `--frozen`. Story 136.7 (ruling D50) also edits `adapters/fs_local.py`, `ports/fs.py` and
   `tests/unit/test_fs_local.py`, different methods, one writer at a time. Nothing is implemented.
+- 2026-11-30, after the sixth look at `8c4eb8103d` (its High H1; fix-now, no ruling): this Story lands after Story
+  136.7's last fix commit, no longer only "one writer at a time". A commit of this Story before it would be
+  judged as the preparatory commit of 136.7's three rows and read `unpinned` in the blocking `prove-rows --per-hunk`
+  lane. The Deps note and the Binding give marshal's hand order: doctor 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2.
+  No AC, surface or CAP text moves. Nothing is implemented.

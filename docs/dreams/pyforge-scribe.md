@@ -523,7 +523,8 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   puts the root near 197 of its 199 lines. The scrub of the observed `/compact` fixture is checked. The fifth look,
   at the fourth fix commit the same day, brought D60 to D62, none of which touches a scribe Story. A cap ruling for
   43.1's cut binds that cut only, so the blocked steward Stories' bound stays the 16,384-byte cap under any ruling;
-  and 43.1's check reads the final file's four managed-block markers, and its ruling, as the cut's commit left them. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
+  and 43.1's check reads the final file's four managed-block markers, and its ruling, as the cut's commit left them.
+  The sixth look, at the fifth fix commit the same day, brought D63 to D65, none of which touches a scribe Story. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
   SKF block only through `skf-export-skill`; inside the PR, `AGENTS.md` is edited in the order steward 157.3, 157.4,
   158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2's and 78.3's SKF-line
   edits before 43.3, and so before 43.1's cut, and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are

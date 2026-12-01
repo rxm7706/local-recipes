@@ -139,16 +139,19 @@ listed as not judged. So the row's `fixed:` line names, in backticks, a test nod
 commit, and reverting any one of them alone fails at least one named node. Each node runs the source as a subprocess
 and first asserts that the child did not crash (ruling D49; Boundaries). A crash on a missing name that the reversal
 removes is `unjudged` (steward Story 157.1's rule 4); any other crash fails the node, so the hunk reads `pinned`
-(ruling D54). Ruling D45, as D55 and D58 amend it, then reads the hunk `not-judged` (`name-error`) only when it
-purely adds definitions and every node is unjudged on one of their names, and passes it only when a `pinned` hunk uses
-the name (covered); any other such hunk is `unpinned`, which blocks. A subprocess does not escape a missing name.
+(ruling D54). Ruling D45, as D55, D58, D62 and D63 amend it, then reads a hunk `not-judged` (`name-error`) only
+when it is a pure add (a module-level def, class or constant, a class-body member or an import binding) and at least
+one node is unjudged on one of its names while every other node passes, and passes it only when a `pinned` hunk uses
+the name (covered). A pure add that every node passes reads `unpinned`, and so does a hunk that is not a pure add with
+any node unjudged (D45); an `unpinned` hunk blocks. A subprocess does not escape a missing name.
 `hunk_survival.py` imports from `chain` at load (`hunk_survival.py:79`), so reverting a `chain.py` hunk that adds
 `resolution_line_citations` or `RESOLUTION_EVIDENCE_CUTOFF` makes the child exit 1 on an `ImportError`. A reverted
 helper that `gather` calls raises inside the gather, which `degrade_on_exception` turns into a WARN. So the new
 definitions land first, in a preparatory commit, and the fix commit holds the hunks that use them (Boundaries). Under
 ruling D58 `prove-row` judges that preparatory commit too (steward Story 157.1's rule 6): each of its `.py` hunks must
-be a pure add that a `pinned` hunk of the fix commit uses, or it reads `unpinned`. AC9 asserts the report's JSON, not
-only its exit code.
+be a pure add that a `pinned` hunk of the fix commit uses, or it reads `unpinned`. A review follow-up that changes
+the row's code re-cites the row, and under ruling D64 `prove-row` judges it and the earlier fix commit together as
+the fix, never the earlier one as preparation (Boundaries). AC9 asserts the report's JSON, not only its exit code.
 
 Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`. Type / Effort / Deps: feature / L / none
 in this station. Cross-station, same PR, in an order that is not a cycle (third look at `61b3b08a40`): this story's
@@ -206,8 +209,8 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   Only then does the node assert on the exit code and the JSON. A node that raises on purpose passes its expected
   line as `expect` (Story 78.2's raised-gather node), and any other is a crash. `prove-row`'s rule 4 (steward Story
   157.1) reads the message's exception line like any other: a crash on a missing name the reversal removes is
-  `unjudged`, and D45 (as D55 and D58 amend it) decides the hunk; any other crash, a `degrade_on_exception` WARN on any
-  other exception included, fails the node (ruling D54). The helper lists the row-node modules in a tuple,
+  `unjudged`, and D45 (as D55, D58 and D63 amend it) decides the hunk; any other crash, a `degrade_on_exception` WARN
+  on any other exception included, fails the node (ruling D54). The helper lists the row-node modules in a tuple,
   `ROW_NODE_MODULES` (this story's module; Stories 78.2 and 78.3 add theirs). This module holds the guard's own cases:
   an `ImportError` child gives `crash: ImportError: <text>` exactly, and so does a gather-failure WARN with its own
   class and text; a child that ends on an exception with a note, on `raise RuntimeError(...) from NameError(...)`, on
@@ -215,11 +218,19 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   `RuntimeError` and the group's line read from its indented header, never a member's or the cause's; and an AST check
   fails when a module of `ROW_NODE_MODULES` makes a `subprocess` call whose arguments name `sys.executable`, so every
   row node's child runs through the guard.
+- **No new name through a fallback (ruling D63's residual risk).** Under D63 a pure-add hunk that one node is
+  unjudged on while the others pass reads `name-error`, so a node that reached a new name through a dynamic lookup
+  with a fallback (`getattr(mod, "x", default)`, `hasattr`, `try: from … import x` / `except ImportError`) would pass
+  through the fallback and hide the missing name. No row node does: each child reaches doctor's names through the
+  source's own imports at load, and `sources/__main__.py`, `sources/__init__.py`, `chain.py`, `hunk_survival.py` and
+  `models.py` hold no such lookup (checked at `8c4eb8103d`). Story 78.3's detectors-row node imports
+  `scripts/detectors.py`'s names outside its `except ImportError` (`:412`), so no catch on its path stands in for a
+  missing name.
 - **Pure adds first, and both commits judged (rulings D49 and D58).** A hunk that adds a name another hunk reaches
   crashes the child when it is reverted alone, so it never reads `pinned`. A new name may sit in the hunk that uses
   it, where its file allows (steward Story 157.1's advice); otherwise it lands first, in a preparatory commit made the
-  same day. `prove-row` judges that commit too, since it touches the row's `location:` files after the previous
-  closure (steward Story 157.1's rule 6): each of its `.py` hunks must be a pure add (a module-level def, class or
+  same day. `prove-row` judges that commit too, since it touches the row's `location:` files inside rule 6's window,
+  the branch's commits since its merge-base with `origin/main` (steward Story 157.1's rule 6): each of its `.py` hunks must be a pure add (a module-level def, class or
   constant, a class-body member, an import binding) that a `pinned` hunk of the fix commit uses, so it reads
   `prepared`; any other reads `unpinned`. Each commit passes lint, types and both doctor suites on its own. So the
   story makes two commits:
@@ -241,11 +252,24 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
     pure-add set (the fifth look's G3: the set had left imports out, so this hunk read `unpinned` and AC9 could not
     pass). Every other judged hunk fails a node when it is reverted alone.
 
-  Between the previous closure and the fix commit, the preparatory commit is the only commit that touches `chain.py`
-  or `hunk_survival.py`: the row's `location:`, which also holds the one `.py` file the fix commit's judged hunks
-  touch, so the files rule 6 judges stay these two when it also judges those files (the fifth look's G4). A refactor
-  of either is pinned in the fix commit or left out of the PR, since a refactor in a judged preparatory commit reads
-  `unpinned`.
+  Rule 6's window runs from the merge-base with `origin/main` to the fix commit (the sixth look's Medium), less every
+  other row's fix commit. In it the preparatory commit is the only commit that
+  touches `chain.py` or `hunk_survival.py`: the row's `location:`, which also holds the one `.py` file the fix
+  commit's judged hunks touch, so the files rule 6 judges stay these two when it also judges those files (the fifth
+  look's G4). A refactor of either is pinned in the fix commit or left out of the PR, since a refactor in a judged
+  preparatory commit reads `unpinned`.
+- **A review follow-up joins the fix (ruling D64; the sixth look's H2).** A follow-up commit that changes this row's
+  code re-cites the row in that same commit: a new `resolution:` line dated that day, reading `fixed:`, that names a
+  backticked node for each judged hunk of the fix, since `prove-row` runs only the nodes the row's newest line names
+  (steward Story 157.1's rule 5). `prove-row` then takes the follow-up as the last fix commit and judges the earlier
+  fix commit with it as one fix, never as a preparatory commit (steward Story 157.1's rule 3): the judged hunks are
+  the union's net change, each reverted alone at the follow-up's tree and reported with the follow-up as its
+  `commit`, so a follow-up that rewrites a line the first fix wrote gives one hunk. A follow-up that does not re-cite
+  the row is judged by no proof; every code change of the row re-cites it. The union must reverse-apply at the
+  follow-up's tree, or `prove-row` exits 2, and a later commit of another Story that rewrote the fix's lines can stop
+  it; so land a follow-up before Story 78.2's first commit touches `hunk_survival.py` where the review allows. A later
+  follow-up's window also holds Story 78.2's preparatory commit, if there is one, read as row -2's preparation
+  (`prepares`), and leaves the fix commits of rows -2 and -3 out. AC9 reads the report the same way.
 - Put the audit's probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module. CI
   runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
   (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
@@ -390,13 +414,15 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   pixi run --frozen -e pyforge-guild docs-currency-check
   ```
 
-- **AC9: the row is proved, hunk by hunk, by its JSON.** Expected: exit 0 (rulings D35, D41, D45, D49, D54, D55 and
-  D58; the full preflight's `prove-rows --per-hunk` lane judges it the same way). The command runs `prove-row
-  --per-hunk --json` and asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at least one
-  hunk `pinned`, the preparatory commit judged (at least one hunk `prepared`), no hunk `unpinned`, and every
+- **AC9: the row is proved, hunk by hunk, by its JSON.** Expected: exit 0 (rulings D35, D41, D45, D49, D54, D55,
+  D58, D63 and D64; the full preflight's `prove-rows --per-hunk` lane judges it the same way). The command runs
+  `prove-row --per-hunk --json` and asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at
+  least one hunk `pinned`, the preparatory commit judged (at least one hunk `prepared`), no hunk `unpinned`, and every
   `name-error` or `prepared` hunk covered directly, a hunk of its `used_by` reading `pinned` (D55, never through
   another `name-error` hunk; D58). A hunk may read `pinned` by a node's crash on anything but a missing name (D54);
-  each result's `crash` says so, and the AC does not forbid it.
+  each result's `crash` says so, and the AC does not forbid it. A covered `name-error` hunk may have some nodes
+  passing (D63). With a review follow-up, the fix's hunks are the union's net change, each reported with the last fix
+  commit as its `commit` (D64); the check reads them the same way.
 
   ```bash
   pixi run --frozen -e pyforge-guild python -c "import json,subprocess,sys; p=subprocess.run(['pyforge','steward','preflight','prove-row','DW-doctor-cursor-pilot-2026-11-30-1','--station','doctor','--per-hunk','--json'],capture_output=True,text=True); r=json.loads(p.stdout or 'null') or {}; h=r.get('hunks',[]); v=[x['verdict'] for x in h]; k=lambda x:(x.get('commit'),x.get('file'),x.get('header')); pin={k(x) for x in h if x['verdict']=='pinned'}; bad=[k(x) for x in h if (x.get('why')=='name-error' or x['verdict']=='prepared') and not any(k(u) in pin for u in x.get('used_by',[]))]; print('uncovered:',bad); ok=p.returncode==0 and r.get('exit_code')==0 and 'pinned' in v and 'prepared' in v and 'unpinned' not in v and not bad; sys.exit(0 if ok else 1)"
@@ -445,7 +471,12 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   hunk uses the name); D58 of 2026-11-30 (`prove-row` judges the preparatory commits: pure adds only, each covered by
   a `pinned` hunk of the fix commit; registrations and wiring in the fix commit); D62 of 2026-11-30 (the render of
   `spec-pyforge-steward:CAP-186`, whose rule 5 reads `name-error` over D58's pure-add set, an import binding
-  included, which this story's import hunk relies on); D1 of 2026-11-29 (the blocking step, unchanged here). All are
+  included, which this story's import hunk relies on); D63 of 2026-11-30 (amends D45: a pure-add hunk that at least
+  one node is unjudged on, while every other node passes, reads `name-error` and D55's coverage decides; every node
+  passing reads `unpinned`; a hunk that is not a pure add keeps D45); D64 of 2026-11-30 (a row's own earlier
+  fix-writing commits leave rule 6's window and are judged with the last one as one fix, each hunk of their net
+  change reverted alone at the last fix commit's tree); D65 of 2026-11-30 (the render of `spec-pyforge-steward:CAP-186` that carries D63 and
+  D64); D1 of 2026-11-29 (the blocking step, unchanged here). All are
   recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Epic: Epic 78, minted with this story.
@@ -455,8 +486,9 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs). Hand order 78.1, then 78.2, then 78.3,
   since all three edit `hunk_survival.py` or the how-to. Two commits, the same day: the preparatory commit, then the
   fix commit, which is also the PR's first pilot-row closure, before steward Stories 157.1 to 157.4 close theirs
-  (re-review M18); `prove-row` judges both (D58). AC9 waits for steward's `--per-hunk` on the branch; AC5b runs on
-  the PR's final HEAD.
+  (re-review M18); `prove-row` judges both (D58). A review follow-up re-cites the row and joins the fix (D64),
+  before Story 78.2's first commit where the review allows. AC9 waits for steward's `--per-hunk` on the branch; AC5b
+  runs on the PR's final HEAD.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). `tests/scripts/test_detectors_blocking_steps.py` is in no Spec's
   surface today (the baseline lists it under none), so it needs no stamp.
@@ -523,3 +555,12 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   and each use is a bare-name load that rule 5's binding rule reads (the Mediums on pure adds that carry behaviour
   and on `used_by`). The window's files stay the row's two, which also hold the fix commit's judged file (G4). No CAP
   text moves. Still `draft`.
+- 2026-11-30: the sixth look at `8c4eb8103d` (Q, H2 and the Medium on stale rule-6 wording) and rulings D63 to D65.
+  The Intent and the guard's bullet read D45 as D63 amends it: a pure-add hunk that at least one node is unjudged on,
+  the rest passing, reads `name-error` and D55 decides; every node passing reads `unpinned`; a hunk that is not a pure
+  add keeps D45. A new bullet names D63's residual risk, a name reached through a lookup with a fallback, and records
+  that no row node does so. Rule 6's window is named from the merge-base, never the previous closure. A new bullet
+  says a review follow-up re-cites the row and joins the fix (D64), the union's net change judged at the follow-up's
+  tree, and that it lands before Story 78.2's first commit where the review allows, since another Story's later
+  rewrite of the fix's lines can stop the union reverting there (exit 2). AC9 names D63 and D64; its command is unchanged and still passes.
+  No CAP text moves. Still `draft`.

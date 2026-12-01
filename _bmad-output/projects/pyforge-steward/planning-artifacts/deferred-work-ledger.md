@@ -8064,3 +8064,15 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: low
   status: open
+
+### DW-steward-phase3-review-2026-11-30-1: marshal's skill-invocation Cursor launch runs under an argv no live hook record covers
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with.md`
+  summary: Marshal's `adapters/skill_invoke_harness.py` launches `cursor-agent agent --trust --workspace <root> <prompt>` for planning-chain skill invocations with no harness profile, so neither Cursor's dispatch record nor the one Story 158.7 re-verifies describes that session's argv or permission posture; the session hook still runs there, since `.cursor/hooks.json` is the repository's, but no live denial was observed under that argv.
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/skill_invoke_harness.py:117-124` builds the argv from `_CURSOR_AGENT_BINARY`, `agent`, `--trust`, `--workspace` and the prompt, with no `load_profiles` call (read 2026-11-30); Story 158.7's record covers only the argv `load_profiles(repo_root)` renders for dispatch (its § Outside the record).
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/skill_invoke_harness.py
+  origin: the Phase 3 planning review's sixth look at `8c4eb8103d`, 158.x Low (named outside the record by the fifth look, with no deferral row)
+  fix: launch the skill session through Cursor's profile argv from `load_profiles(repo_root)` (a marshal Story), so the dispatch record covers it, or live-verify this argv as CAP-165 requires and record it; until then, name the launch as outside every live record.
+  owner: steward
+  severity: low
+  status: open

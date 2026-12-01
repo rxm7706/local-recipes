@@ -9093,7 +9093,19 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   CAP-186 text these fixes move: a set-aside hunk may be any pure add, an import or a class member included, and a
   fix's preparation is judged from the branch's start, merges and the fix's own files included, while another row's
   preparation is left to that row. A size ruling for scribe's cut never shrinks the blocked Stories' room under the
-  16 KiB cap.
+  16 KiB cap. **Amended a sixth time the same day after the sixth look at `8c4eb8103d`** (operator rulings D63 to D65,
+  the gap analysis section 1): D63 amends D45. A hunk that only adds names, reached by some of a row's tests and left
+  alone by the rest, is set aside rather than failed, and still needs a pinned hunk that uses it; a name reached only
+  through a lookup with a fallback is the risk this accepts, and the how-to says so. A hunk that does more than add
+  names still fails when any test cannot reach it. D64 lets a fix take a second commit: when a review sends a fix back
+  and the follow-up re-cites the row, all the row's fix commits are judged together as one fix, at the last one's
+  tree, and history is never rewritten. A hunk counts as only adding names when every name is new and nothing runs as
+  the module loads, in the fix itself as in its preparation, and another row claims a preparatory commit only when its
+  fix comes after it. A Story that closes no row lands after the fix of any later row whose files it touches. 158.7
+  keeps both control sessions' first events, compares the permission field as data, ties each denial in its record to
+  the argv that ran it, and observes which servers a dispatch session loads, the premise of D61; marshal Story 137.1
+  merged as PR #2466. D65 approves the render of the CAP-186 text these fixes move, and of
+  spec-pyforge-marshal:CAP-306's, which now lets an overlay repeat the packaged record verbatim.
   **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
   `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after

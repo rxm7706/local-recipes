@@ -131,9 +131,10 @@ the one such file under `scripts/` or `.claude/hooks/` that holds the name today
 pattern). The leaf's `contract.md` and README gain the module. Tests first, shown red.
 
 Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (doctor
-Story 78.3's fix commit lands first, since this Story edits doctor's `sources/marshal.py`, inside the `location:` of
-78.3's row; Story 136.2's trust step then reads the loop-home root through it; steward Story 158.6 then reads the
-resolver for its loop-homes `init` row; same PR, hand order under Landing in the Binding). Flag: none (`type: refactor`:
+Story 78.3's last fix commit, follow-ups included, lands first, since this Story edits doctor's
+`sources/marshal.py`, inside the `location:` of 78.3's row; Story 136.2's trust step then reads the loop-home root
+through it; steward Story 158.6 then reads the resolver for its loop-homes `init` row; same PR, hand order under
+Landing in the Binding). Flag: none (`type: refactor`:
 an extraction that retires every copy it replaces; `spec-feature-flag-governance` Q1 flags `feature` only, and a kill
 switch would keep two live paths, AD-67).
 
@@ -312,15 +313,23 @@ suites, Platform CI's local twin and `lint-types` exit 0
   hook's loop-home guard (`pre-shell.py:1251`) to the resolver as a governance act, and removes that pin from this
   Story's guard; hand order 136.1, then 158.6.
 - Cross-station: doctor Story 78.3's row `DW-doctor-cursor-pilot-2026-11-30-4` has `location:` `sources/`. Under
-  ruling D58, `prove-row` judges every commit that touches that path between the row's previous closure and 78.3's
-  fix commit as a preparatory commit. This Story edits `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`.
-  A refactor there would read `unpinned` and fail 78.3's AC9, so this Story's first commit comes after 78.3's fix
-  commit.
+  ruling D58, `prove-row` judges as a preparatory commit every commit that touches that path in the row's window
+  (steward Story 157.1's rule 6, as the sixth look at `8c4eb8103d` reads it):
+  - the window runs from the merge-base with `origin/main` to the commit before the row's last fix commit, never
+    from a previous closure;
+  - it excludes every other row's fix commit, and, by ruling D64, the row's own earlier fix commits, whose hunks are
+    judged with the last one as the fix;
+  - a pure add in it that only another row's fix commit uses reads `not-judged` (`prepares <DW-id>`), never this
+    row's `unpinned`.
+
+  This Story edits `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`, and its hunks there
+  are a refactor, not pure adds. In the window they would read `unpinned` and fail 78.3's AC9, so this Story's first
+  commit comes after 78.3's last fix commit, follow-ups included.
 - Within marshal: Story 136.2's workspace-trust step reads the loop-home root through `loop_home_root()` to refuse it
   (the re-review of `ee376d331d`, a low finding); hand order 136.1, then 136.2.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
-  and the blocked ones land later in their own PRs); one writer at a time. The full hand order is doctor 78.3's fix
-  commit, then 136.1, then 136.7, then 136.2. Steward 158.6 also comes after 136.1.
+  and the blocked ones land later in their own PRs); one writer at a time. The full hand order is doctor 78.3's last
+  fix commit (follow-ups included), then 136.1, then 136.7, then 136.4, then 136.2. Steward 158.6 also comes after 136.1.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). That includes `spec-pyforge-core` as co-governor of every station's
   `src/`.
@@ -354,6 +363,12 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - 2026-11-30, after the fifth look at `5719903647`, an order constraint from doctor's fixer (no ruling; D58 decides
   it): this Story edits doctor's `sources/marshal.py`, inside the `location:` (`sources/`) of doctor Story 78.3's row
   `DW-doctor-cursor-pilot-2026-11-30-4`. A commit of this Story in that row's window would be judged as its
-  preparatory commit and read `unpinned`. So this Story lands after 78.3's fix commit. The Deps note and the Binding
-  give the full hand order: 78.3's fix commit, 136.1, 136.7, 136.2. Steward 158.6 still follows 136.1. No AC, surface
+  preparatory commit and read `unpinned`. So this Story lands after 78.3's last fix commit, follow-ups included. The
+  Deps note and the Binding give the full hand order: 78.3's last fix commit, 136.1, 136.7, 136.2. Steward 158.6 still follows 136.1. No AC, surface
   or CAP text moves. Nothing is implemented.
+- 2026-11-30, after the sixth look at `8c4eb8103d` (its Medium "Stale rule-6 wording" and its High H1; fix-now, no
+  ruling; D64 of that day): the Binding no longer bounds 78.3's window by "the row's previous closure". Rule 6's
+  window runs from the merge-base with `origin/main` to the commit before the row's last fix commit, so this
+  Story lands after 78.3's last fix commit, follow-ups included. The full hand order gains Story 136.4, which now
+  lands after 136.7's last fix commit: 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2. No AC, surface or CAP text moves.
+  Nothing is implemented.
