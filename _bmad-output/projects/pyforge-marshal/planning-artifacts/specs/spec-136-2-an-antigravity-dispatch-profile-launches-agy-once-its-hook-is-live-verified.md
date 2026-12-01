@@ -214,8 +214,9 @@ feature / M / Story 136.1 (the trust step refuses the loop-home root through `lo
 trust write holds the advisory lock, which admits one holder at a time only once 136.7 lands, ruling D50); scribe
 Story 43.3 before any live Antigravity dispatch, not before this Story (ruling D33: the curated `.agents/skills` set
 carries `bmad-build-auto`, the skill the dispatch prompt names; the re-review of `ee376d331d`, finding R1); steward
-Story 158.2 then writes the record into this profile from a live denial; same PR, hand order doctor 78.3's last fix
-commit, 136.1, 136.7, 136.4, 136.2, then 158.2. Flag:
+Story 158.2 then writes the record into this profile from a live denial; same PR, hand order doctor 78.3 with its
+independent review and its follow-ups (ruling D66), 136.1, 136.7 with its independent review and its follow-ups
+(D66), 136.4, 136.2, then 158.2. Flag:
 `flag-exempt: detector-or-gate` (the gate's input, refused by the gate until recorded).
 
 ### Living CAP citations
@@ -476,8 +477,9 @@ recorded as observed, and marshal's suites pass
   residual risk for R4, and its no-loss sentence conditional on Story 136.7 for D50); AD-42 as Story 136.7 amends it
   (D50); AD-19 and AD-27 as written.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
-- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47, D50, D57 and D60 (a note only: the
-  tracked Cursor overlay is marshal Story 137.1's and steward Story 158.7's), recorded in section 1 of the
+- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47, D50, D57, D60 (a note only: the
+  tracked Cursor overlay is marshal Story 137.1's and steward Story 158.7's) and D66 (the hand order only: a
+  row-fixing Story's review and follow-ups land before a dependent Story's first commit), recorded in section 1 of the
   Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
   (section 6, Phase 3 item 13c).
@@ -495,11 +497,13 @@ recorded as observed, and marshal's suites pass
   dispatch, which is not a dependency of this Story or of steward Story 158.2's probe (R1). It keeps the `AGENTS.md`
   order 157.3, 157.4, 158.1, 158.2, 158.6, then 43.3, 43.2, 43.1, 43.4.
 - Within marshal: Story 136.1 adds `pyforge.core.loop_home`, which the trust step calls, and Story 136.7 makes the
-  advisory lock admit one holder at a time (D50). Hand order: 136.1, 136.7, then Story 136.4 (after 136.7's last fix
-  commit, the sixth look at `8c4eb8103d`, H1), then this Story.
+  advisory lock admit one holder at a time (D50). Hand order: 136.1, 136.7, then Story 136.4 (after 136.7's independent
+  review and its follow-ups, ruling D66; the sixth look at `8c4eb8103d`, H1, and the seventh look at `a68f8a10f1`,
+  J1), then this Story.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
-  and the blocked ones land later in their own PRs); one writer at a time. Hand order: doctor 78.3's last
-  fix commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2.
+  and the blocked ones land later in their own PRs); one writer at a time. Hand order: doctor 78.3 with its
+  independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its follow-ups (D66),
+  136.4, 136.2, then steward 158.2.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -577,3 +581,7 @@ recorded as observed, and marshal's suites pass
     `core/harness_profile.py` untouched, and the check has accepted an identical record since Story 135.1. CAP-306's
     text now says so (a marshal memlog decision of that day, under ruling D65).
   - No AC or surface moves. Nothing is implemented.
+- 2026-11-30, after the seventh look at `a68f8a10f1` (its High J1; ruling D66 of that day): each row-fixing Story's
+  independent review, and its follow-ups, land before any dependent Story's first commit. The hand order now reads
+  doctor 78.3 with its review and follow-ups, 136.1, 136.7 with its review and follow-ups, 136.4, 136.2, then steward
+  158.2. No AC, surface or CAP text moves. Nothing is implemented.

@@ -267,7 +267,9 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   `commit`, so a follow-up that rewrites a line the first fix wrote gives one hunk. A follow-up that does not re-cite
   the row is judged by no proof; every code change of the row re-cites it. The union must reverse-apply at the
   follow-up's tree, or `prove-row` exits 2, and a later commit of another Story that rewrote the fix's lines can stop
-  it; so land a follow-up before Story 78.2's first commit touches `hunk_survival.py` where the review allows. A later
+  it; so land a follow-up before Story 78.2's first commit touches `hunk_survival.py` where the review allows. A late
+  follow-up that cannot keep that order re-cites the latest row whose fix touched its lines, row -2 or -3, and joins
+  that row's fix (ruling D66; the seventh look at `a68f8a10f1`, J1). A later
   follow-up's window also holds Story 78.2's preparatory commit, if there is one, read as row -2's preparation
   (`prepares`), and leaves the fix commits of rows -2 and -3 out. AC9 reads the report the same way.
 - Put the audit's probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module. CI
@@ -289,6 +291,25 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   made the same day, so a steward closure (Stories 157.1 to 157.4) committed on an earlier day would be grandfathered,
   never judged. Every other pilot closure commits after it, and AC5b proves on the PR's final HEAD that all eight are
   judged.
+- **`main` is merged in first (the seventh look at `a68f8a10f1`, M-g; the timing was stated only in the gitignored
+  gap analysis).** Before this story's preparatory commit, merge `origin/main` into the branch, so no conflict
+  resolution lands in a row's window. Resolve everything in the merge commit itself:
+  - an append-only file (a `.memlog.md`, a Dream, an `epics.md`, a deferred-work ledger, `docs/map.yaml`'s rows) keeps
+    both sides' entries, `main`'s first;
+  - a generated file is regenerated, never merged by hand: each `sprint-status-ledger.yaml` by
+    `pixi run --frozen -e pyforge-guild sprint-ledger-sync -- --project <station>`, each station's
+    `test-architecture.md` by `pixi run --frozen -e pyforge-guild tea-playwright-all`, and
+    `docs/reference/roadmap.md` by `pixi run --frozen -e pyforge-guild docs-roadmap`, which also re-stamps its
+    `docs/map.yaml` row;
+  - `scripts/.spec-surface-baseline.json` takes `main`'s side; then, after `git add`, each Spec that
+    `spec-surface-check` names is re-stamped scoped, one `--spec` each (AGENTS.md pre-PR checklist item 5).
+
+  Then `spec-surface-check`, `docs-currency-check`, `story-status-check` and `chain-completeness-check` each exit 0,
+  read from the exit code. A trial merge of `origin/main` at `d8c461bffe` on 2026-11-30 (`git merge-tree`) conflicted
+  on 17 files, none of them a `.py` file, so each resolution reads `not-judged` (`not-python`) in a row's window
+  (steward Story 157.1's rule 6). If a `.py` file conflicts when the merge is made, stop and ask the operator: its
+  resolution would sit in the window of any later row whose fix touches that file, where it is not a pure add and
+  reads `unpinned`.
 - Re-read `docs/how-to/run-a-deferral-burn-down.md` against the change. Step 4 (`:108-116`) says that `hunk-survival`
   also checks that each line the branch writes cites a path, line, test and commit that exist, and that a `fixed:` line
   written in a commit that changes no code names the commit that did. Its `sources:` already list `chain.py` and
@@ -476,7 +497,9 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   passing reads `unpinned`; a hunk that is not a pure add keeps D45); D64 of 2026-11-30 (a row's own earlier
   fix-writing commits leave rule 6's window and are judged with the last one as one fix, each hunk of their net
   change reverted alone at the last fix commit's tree); D65 of 2026-11-30 (the render of `spec-pyforge-steward:CAP-186` that carries D63 and
-  D64); D1 of 2026-11-29 (the blocking step, unchanged here). All are
+  D64); D66 of 2026-11-30 (each row-fixing Story's independent review, and its follow-ups, land before any dependent
+  Story's first commit; a late follow-up that cannot keep that order re-cites the latest row whose fix touched those
+  lines); D1 of 2026-11-29 (the blocking step, unchanged here). All are
   recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Epic: Epic 78, minted with this story.
@@ -487,7 +510,8 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   since all three edit `hunk_survival.py` or the how-to. Two commits, the same day: the preparatory commit, then the
   fix commit, which is also the PR's first pilot-row closure, before steward Stories 157.1 to 157.4 close theirs
   (re-review M18); `prove-row` judges both (D58). A review follow-up re-cites the row and joins the fix (D64),
-  before Story 78.2's first commit where the review allows. AC9 waits for steward's `--per-hunk` on the branch; AC5b
+  before Story 78.2's first commit where the review allows, or else re-citing the latest row whose fix touched its
+  lines (D66). AC9 waits for steward's `--per-hunk` on the branch; AC5b
   runs on the PR's final HEAD.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). `tests/scripts/test_detectors_blocking_steps.py` is in no Spec's
@@ -564,3 +588,13 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   tree, and that it lands before Story 78.2's first commit where the review allows, since another Story's later
   rewrite of the fix's lines can stop the union reverting there (exit 2). AC9 names D63 and D64; its command is unchanged and still passes.
   No CAP text moves. Still `draft`.
+- 2026-11-30: the seventh look at `a68f8a10f1` (J1) and ruling D66. A late review follow-up that cannot land before
+  Story 78.2's first commit touches `hunk_survival.py` re-cites the latest row whose fix touched its lines, row -2 or
+  -3, and joins that row's fix. The follow-up bullet, the Rulings and the Landing
+  say so. No AC or CAP text moves. Still `draft`.
+- 2026-11-30: the seventh look at `a68f8a10f1` (M-g). Merging `main` into the branch before this story's preparatory
+  commit was stated only in the gitignored gap analysis, with no resolution method. A Boundaries bullet now names the
+  timing and the method: append-only files keep both sides' entries, `main`'s first; generated files are regenerated
+  (`sprint-ledger-sync`, `tea-playwright-all`, `docs-roadmap`); the spec-surface baseline takes `main`'s side and each
+  Spec the detector then names is re-stamped scoped; four detectors exit 0. A trial `git merge-tree` against
+  `origin/main` (`d8c461bffe`) conflicted on 17 files, none `.py`. No AC or CAP text moves. Still `draft`.

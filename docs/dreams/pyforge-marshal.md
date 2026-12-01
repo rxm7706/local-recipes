@@ -14194,7 +14194,10 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   137.1, on `main` in its own PR, and steward 158.7 handle that overlay, and no 136.x Story touches it) and D61
   (`--approve-mcps` never enters Cursor's `argv` or `fix_only_argv`; `--force` is already the live posture through
   that overlay). D62's render moves no marshal CAP text. That look's win-64 Medium and its 136/43 Lows ride Story
-  136.7, fix-now as the default. Three facts were found at
+  136.7, fix-now as the default. The seventh look at `a68f8a10f1` brought one more that touches marshal, 2026-11-30:
+  D66 (each row-fixing Story's independent review, and its follow-ups, land before any dependent Story's first
+  commit, so Story 136.1 waits for doctor Story 78.3's, and Story 136.4 for Story 136.7's). That look's Medium on
+  136.7's import guard and its 136.x Lows ride Stories 136.7 and 136.1, fix-now. Three facts were found at
   `61a9c63eeb`. The loop-home root is resolved in fourteen
   files, four ways, and
   ten of them ignore `BMAD_LOOP_HOME_ROOT`, so marshal can provision homes where steward's gates, doctor's gather and

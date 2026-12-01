@@ -112,7 +112,8 @@ This Story's line in the PR description points at both; it is no longer the only
 **C. Tests first, shown red.** No new finding code and no new exit code.
 
 Ledger key: `136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home`. Type / Effort /
-Deps: fix / L / — (Story 136.7's last fix commit lands first, see Landing in the Binding; scribe Story 43.3
+Deps: fix / L / — (Story 136.7's independent review and its follow-ups land before this Story's first commit,
+ruling D66, see Landing in the Binding; scribe Story 43.3
 then tracks the links; hand order: this Story lands before 43.3, or in its commit, in the Phase 3 PR). Flag: none (`type: fix`, `spec-feature-flag-governance` Q1: it restores a working loop
 home; a flag would keep the breakage reachable).
 
@@ -270,6 +271,7 @@ Guards that must stay green unchanged:
   - D11 (curated skills on `.agents/skills`), D33 (the three loop skills join it), D39 (the station skills' depth-1
     projection under `.claude/skills/`) and D40 (the `.mcp.json` half moves to Story 136.5);
   - D30 as amended by D37 (the Phase 3 PR lands its ready Stories; blocked ones land later in their own PRs);
+  - D66 (Story 136.7's independent review and its follow-ups land before this Story's first commit);
   - the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
     section 1 and section 6, Phase 3 item 14a.
 - Epic: Epic 136.
@@ -278,15 +280,20 @@ Guards that must stay green unchanged:
 - Cross-station: scribe Story 43.3 (the tracked `.agents/skills/<name>` links, and D39's projection) lands after this
   Story, or in its commit. The `.gitignore` lines stay as they are.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37); one writer at a time.
-  Marshal's hand order is doctor 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2.
-- Within marshal: this Story lands after Story 136.7's last fix commit (the sixth look at `8c4eb8103d`, H1).
+  Marshal's hand order is doctor 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its
+  independent review and its follow-ups (D66), 136.4, 136.2.
+- Within marshal: Story 136.7's independent review and its follow-ups land before this Story's first commit (ruling
+  D66; the sixth look at `8c4eb8103d`, H1, and the seventh look at `a68f8a10f1`, J1, which found that a 136.7 review
+  follow-up landing after this Story would put this Story's commit in the rows' window).
   136.7 closes three deferred-work rows `fixed:` in one commit, and the full preflight's blocking
   `prove-rows --per-hunk` lane (steward Stories 157.1 and 157.2) judges every commit in
   `merge-base(origin/main, <fix commit>)..<fix commit>^` that touches a `.py` file a judged hunk of that fix commit
   touches as the rows' preparatory commit (ruling D58). This Story edits `adapters/fs_local.py` and `ports/fs.py`
   and closes no row. Landed first, its `list_dir` members would be pure adds no hunk of 136.7's fix commit uses, and
   its other hunks would not be pure adds, so both would read `unpinned` and red the full preflight. Landed after,
-  it is in no row's window: no later fix commit in the Phase 3 PR touches its files.
+  it is in no row's window: no later fix commit in the Phase 3 PR touches its files. D66's fallback, a late
+  follow-up that re-cites the latest row whose fix touched its lines, cannot serve here: this Story closes no row, so
+  that row is one of 136.7's three and this Story's commit would still sit in its window. The order holds.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -333,3 +340,9 @@ Guards that must stay green unchanged:
   judged as the preparatory commit of 136.7's three rows and read `unpinned` in the blocking `prove-rows --per-hunk`
   lane. The Deps note and the Binding give marshal's hand order: doctor 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2.
   No AC, surface or CAP text moves. Nothing is implemented.
+- 2026-11-30, after the seventh look at `a68f8a10f1` (its High J1; ruling D66 of that day): the independent review
+  ran once, after every Story, so a 136.7 review follow-up would land after this Story and put this Story's
+  `fs_local.py` and `ports/fs.py` commit in the rows' window, reading `unpinned`. Under D66, 136.7's independent
+  review and its follow-ups land before this Story's first commit; the Deps note, the Rulings and the Binding say so,
+  and note that D66's re-cite fallback cannot serve here, since this Story closes no row. No AC, surface or CAP text
+  moves. Nothing is implemented.

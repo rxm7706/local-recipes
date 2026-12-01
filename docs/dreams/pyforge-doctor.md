@@ -1075,7 +1075,11 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   commits leave the preparatory window and are judged with the last one as one fix, by their net change, so a review
   follow-up re-cites its row, and marshal Story 136.1 waits for Story 78.3's last fix commit, a follow-up's included. Each window runs
   from the merge-base, so an earlier row's preparatory commit sits in a later row's window, read as that row's
-  (`prepares`). D65 renders `spec-pyforge-steward:CAP-186`, and no doctor CAP text moves.
+  (`prepares`). D65 renders `spec-pyforge-steward:CAP-186`, and no doctor CAP text moves. The seventh look
+  (`a68f8a10f1`) adds D66 of 2026-11-30: each row-fixing Story's independent review, and its follow-ups, land before
+  any dependent Story's first commit, so marshal Story 136.1 now waits for Story 78.3's review and its follow-ups,
+  and a late follow-up that cannot keep a stated order re-cites the latest row whose fix touched its lines. No doctor
+  CAP text moves.
   **Constraints:** every source stays read-only and keeps Doctor's verdict model; a step
   that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range that writes it;
   a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the committer date of the commit that adds it, Story

@@ -282,7 +282,9 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
   later commit that rewrote the fix's lines can stop it. So row -3's hunks in `hunk_survival.py` stay in `gather`,
   apart from row -2's in `_undone` and its helpers, and a follow-up for row -3 lands before Story 78.3's first commit
   touches `sources/__main__.py` where the review allows. A follow-up for row -2 that lands after row -3's fix commit
-  leaves that commit out as row -3's.
+  leaves that commit out as row -3's. A late follow-up that cannot keep that order re-cites the latest row whose fix
+  touched its lines (row -3, or Story 78.3's row -4 for `sources/__main__.py`) and joins that row's fix (ruling D66;
+  the seventh look at `a68f8a10f1`, J1).
 - Put the audit's two probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module.
   CI runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
   (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
@@ -489,7 +491,9 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   passes, reads `name-error` and D55's coverage decides; every node passing reads `unpinned`; a hunk that is not a
   pure add keeps D45); D64 of 2026-11-30 (a row's own earlier fix-writing commits leave rule 6's window and are judged
   with the last one as one fix, each hunk of their net change reverted alone at the last fix commit's tree); D65 of 2026-11-30 (the
-  render of `spec-pyforge-steward:CAP-186` that carries D63 and D64); D1 of 2026-11-29 (the blocking step whose command this story changes). All are recorded in section 1 of the Tier-3 gap
+  render of `spec-pyforge-steward:CAP-186` that carries D63 and D64); D66 of 2026-11-30 (each row-fixing Story's
+  independent review, and its follow-ups, land before any dependent Story's first commit; a late follow-up that
+  cannot keep that order re-cites the latest row whose fix touched those lines); D1 of 2026-11-29 (the blocking step whose command this story changes). All are recorded in section 1 of the Tier-3 gap
   analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Co-governor: spec-pyforge-steward, for steward's `tests/meta/test_detectors_blocking_steps.py` only (memlog line,
@@ -499,7 +503,8 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
 - Landing: branch `harness-parity-phase3`, in the Phase 3 PR (D30 as amended by D37: the PR lands its ready Stories,
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); after Story 78.1, before Story 78.3. The
   preparatory commit, if the count rule needs a helper, comes first, then the fix commits of rows -2 and -3;
-  `prove-row` judges each (D58). A review follow-up re-cites its row and joins that row's fix (D64). Any `AGENTS.md` SKF-line edit lands before
+  `prove-row` judges each (D58). A review follow-up re-cites its row and joins that row's fix (D64), or, landing late,
+  the latest row whose fix touched its lines (D66). Any `AGENTS.md` SKF-line edit lands before
   scribe Story 43.3, and so before 43.1's cut. AC10 waits for steward's `--per-hunk` on the branch, and the story reads
   `done` only after AC10 passes.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
@@ -568,3 +573,6 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   review follow-up re-cites its row and joins the fix (D64), its union's net change judged at the follow-up's tree,
   and keeps row -3's `hunk_survival.py` hunks in `gather` so row -2's union still reverse-applies. AC10 names D63 and D64 and says what each window holds; its
   commands are unchanged and still pass. No CAP text moves. Still `draft`.
+- 2026-11-30: the seventh look at `a68f8a10f1` (J1) and ruling D66. A late review follow-up that cannot keep the
+  stated order re-cites the latest row whose fix touched its lines and joins that row's fix. The follow-up bullet,
+  the Rulings and the Landing say so. No AC or CAP text moves. Still `draft`.

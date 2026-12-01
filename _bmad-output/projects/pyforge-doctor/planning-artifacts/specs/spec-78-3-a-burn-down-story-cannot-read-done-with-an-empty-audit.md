@@ -292,10 +292,10 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
   used by their own rows' fix commits, not by this story's, so they read `not-judged` as those rows' preparation
   (`prepares`), never `unpinned`. Beyond those, this story's preparatory commit is the only commit that touches
   `sources/`, `models.py` or `scripts/detectors.py` before the row's last fix commit. Marshal Story 136.1 edits
-  `sources/marshal.py`, inside this row's `location:`, so it lands after this story's last fix commit, a review
-  follow-up's included (D64): a 136.1 commit in the window would be judged as this row's preparatory commit, a
-  refactor that reads `unpinned`. A refactor there is pinned in the fix commit or left out of the PR, since a refactor
-  in a judged preparatory commit reads `unpinned`.
+  `sources/marshal.py`, inside this row's `location:`, so this story's independent review and its follow-ups land
+  before 136.1's first commit (ruling D66; the seventh look at `a68f8a10f1`, J1): a 136.1 commit in the window would
+  be judged as this row's preparatory commit, a refactor that reads `unpinned`. A refactor there is pinned in the fix
+  commit or left out of the PR, since a refactor in a judged preparatory commit reads `unpinned`.
 - **A review follow-up joins the fix (ruling D64; the sixth look's H2).** A follow-up commit that changes this row's
   code re-cites the row in that same commit: a new `resolution:` line dated that day, reading `fixed:`, that names a
   backticked node for each judged hunk of the row's fix, since `prove-row` runs only the nodes the row's newest line
@@ -304,7 +304,13 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
   hunks are the union's net change, each reverted alone at the follow-up's tree and reported with the follow-up as its
   `commit`. A follow-up that does not re-cite the row is judged by no proof; every code change of the row re-cites
   it. The union must reverse-apply at the follow-up's tree, or `prove-row` exits 2; no other Story touches this
-  row's files before the follow-up, and marshal Story 136.1 waits for it (above).
+  row's files before the follow-up.
+- **The review comes before 136.1 (ruling D66; the seventh look at `a68f8a10f1`, J1).** The independent review once
+  ran after every Story, so a follow-up of this story would land after marshal Story 136.1 and put 136.1's
+  `sources/marshal.py` commit in the row's window, reading `unpinned`. So this story's independent review, and every
+  follow-up it brings, land before 136.1's first commit. D66's fallback, a late follow-up that re-cites the latest row
+  whose fix touched its lines, cannot serve here: 136.1 closes no row, so that row is this one and 136.1's commit
+  would still sit in its window. The order holds.
 - Register the source, in the fix commit, everywhere Story 77.2 registered `hunk-survival`:
   - `tests/unit/test_models.py`, `tests/unit/test_sources_dispatch.py`, `tests/unit/test_sources_registry.py` and
     `tests/meta/test_source_independence.py`;
@@ -438,7 +444,8 @@ suites exit 0
   D58, D63 and D64; the full preflight's `prove-rows --per-hunk` lane judges it the same way). The window's other
   preparation, Stories 78.1's and 78.2's, reads `not-judged` (`prepares`, the Boundaries), which the check neither
   needs nor counts against the row; a covered `name-error` hunk may have some nodes passing (D63); and with a review
-  follow-up the row's hunks are its fix's net change, each reported with the last fix commit as its `commit` (D64). The command runs `prove-row
+  follow-up the row's hunks are its fix's net change, each reported with the last fix commit as its `commit` (D64).
+  No marshal Story 136.1 commit is in the window, since this story's review and follow-ups land first (D66). The command runs `prove-row
   --per-hunk --json` and asserts its report: exit 0 with `exit_code` 0 (the whole-commit proof holds), at least one
   hunk `pinned`, the preparatory commit judged (at least one hunk `prepared`), no hunk `unpinned` (a registration in
   the preparatory commit would read so, D58), and every `name-error` or `prepared` hunk covered directly, a hunk of its
@@ -499,7 +506,9 @@ suites exit 0
   `name-error` and D55's coverage decides; every node passing reads `unpinned`; a hunk that is not a pure add keeps
   D45); D64 of 2026-11-30 (a row's own earlier fix-writing commits leave rule 6's window and are judged with the last
   one as one fix, each hunk of their net change reverted alone at the last fix commit's tree); D65 of 2026-11-30 (the render of
-  `spec-pyforge-steward:CAP-186` that carries D63 and D64); D1 of 2026-11-29 (the blocking step's shape); D14 of
+  `spec-pyforge-steward:CAP-186` that carries D63 and D64); D66 of 2026-11-30 (each row-fixing Story's independent
+  review, and its follow-ups, land before any dependent Story's first commit: this story's before marshal Story
+  136.1's); D1 of 2026-11-29 (the blocking step's shape); D14 of
   2026-11-29 (the how-to's run shape, whose step 7 this check holds).
   All are recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
@@ -513,7 +522,7 @@ suites exit 0
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); last of Epic 78. The preparatory commit
   comes first, then the fix commit; `prove-row` judges both (D58), and a review follow-up re-cites the row and joins
   the fix (D64). Marshal Story 136.1, which edits `sources/marshal.py` inside this row's `location:`, lands after this
-  story's last fix commit, a review follow-up's included (Boundaries). Its
+  story's independent review and its follow-ups (D66; Boundaries). Its
   `AGENTS.md` SKF-line edit lands before scribe Story 43.3, and so before 43.1's cut. AC9 waits for steward's
   `--per-hunk` on the branch, and the story reads `done` only after AC9 passes.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
@@ -586,3 +595,9 @@ suites exit 0
   commits out. A new bullet says a review follow-up re-cites the row and joins the fix (D64), and marshal Story 136.1
   now waits for this row's last fix commit, a follow-up's included. AC9 names D63 and D64 and says what the window
   holds; its command is unchanged and still passes. No CAP text moves. Still `draft`.
+- 2026-11-30: the seventh look at `a68f8a10f1` (J1) and ruling D66. The independent review ran once, after every
+  Story, so a review follow-up of this story would land after marshal Story 136.1 and put 136.1's `sources/marshal.py`
+  commit in the row's window, where it reads `unpinned` (row -4). Under D66 this story's independent review and its
+  follow-ups land before 136.1's first commit. A new Boundaries bullet says so, and that D66's re-cite fallback cannot
+  serve here, since 136.1 closes no row; the window bullet, AC9's prose, the Rulings and the Landing follow. AC9's
+  command is unchanged. No CAP text moves. Still `draft`.

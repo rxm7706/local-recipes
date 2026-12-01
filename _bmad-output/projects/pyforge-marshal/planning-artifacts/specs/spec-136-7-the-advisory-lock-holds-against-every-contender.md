@@ -77,7 +77,7 @@ deferred: []
   `sprint-ledger-sync` (`scripts/promote_sprint_status.py:711`) lock the ledger file, whose sidecar is
   `planning-artifacts/sprint-status-ledger.yaml.lock`. All three rewrite the same `sprint-status-ledger.yaml`, but the
   reconcile never excludes the other two, so either side can overwrite the other's rewrite. The reconcile's contention
-  test (`tests/unit/test_deploy.py:4225`) holds the directory's lock, so it never saw this. Recorded as
+  test (`tests/unit/test_deploy.py:4226`) holds the directory's lock, so it never saw this. Recorded as
   `DW-marshal-phase3-review-2026-11-30-2`.
 - **A process on old code keeps the race.** This Story fixes new code only. A process started before it lands, such
   as a long-running `factory drain`, a dispatch supervisor or a session in a worktree on an older branch, still
@@ -130,7 +130,10 @@ deferred: []
   commit touches is the rows' preparatory commit, and each of its `.py` hunks must be a pure add the fix commit uses.
   Story 136.4 edits `adapters/fs_local.py` and `ports/fs.py` (it adds `list_dir`, `spec-136-4` § Approach) and closes
   no row. Landed first, its `list_dir` members would be pure adds no hunk of the fix commit uses, and its other hunks
-  would not be pure adds, so both would read `unpinned` and red the full preflight.
+  would not be pure adds, so both would read `unpinned` and red the full preflight. The seventh look at
+  `a68f8a10f1` (J1) found the same for a review follow-up: the independent review ran once, after every Story, so a
+  follow-up of this Story would land after 136.4 and put 136.4's commit in the window. Under ruling D66, this Story's
+  independent review and its follow-ups land before 136.4's first commit.
 
 **Approach:**
 
@@ -263,9 +266,13 @@ deferred: []
     - It catches nothing else, so any other exception exits 1 with its traceback on stderr. The test asserts first
       that the child did not crash, failing with the fixed message `crash: <exception line>` (ruling D49), so that
       `prove-row`'s rule 4 reads a missing name in it as `unjudged`, not as a failure (the sixth look, H1).
-    - It imports nothing from `pyforge` before both patches. If a stdlib module on the import chain branches on
-      `sys.platform` when it is imported, the worker imports that module first, but never `fs_local` or a module that
-      imports `fcntl`.
+    - It imports nothing from `pyforge` before both patches, and it always imports `shutil` and `tempfile` before
+      them. Python 3.14's `shutil.py:49-50` imports `_winapi` when `sys.platform == 'win32'`. `fs_local` imports
+      `shutil`, and `pyforge.core.atomic_write` imports `tempfile`, which imports `shutil`. Without the pre-import the
+      worker exits 2 on `No module named '_winapi'` whatever `fs_local` does, so the test could never pass (the
+      seventh look, a Low; run on 2026-11-30 against a scratch copy of the fixed imports, in `-e pyforge-marshal`: no
+      pre-import exits 2 on `_winapi`, and `shutil`, `tempfile` or both pre-imported let the import succeed). It never
+      pre-imports `fs_local` or a module that imports `fcntl`.
     - Oracle: exit 0. Red today: exit 2, from the module-level import.
     - It replaces the AST read the fourth look specified, which showed where the import sits, not that the module
       imports where `fcntl` is missing (the fifth look, a Low).
@@ -279,7 +286,7 @@ deferred: []
     - The module docstring's count of the tests it keeps goes from 19 to 20.
     - The module is marked `live_tree`, so `pyforge-marshal-live-test` runs it.
   - In `tests/unit/test_deploy.py`, `test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write`
-    (`:4225`) is renamed `test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`, and
+    (`:4226`) is renamed `test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`, and
     its holder takes the lock on `ledger_path`, the lock land and `sprint-ledger-sync` take, instead of
     `ledger_path.parent` (`:4252`). Its docstring says so.
     - It also asserts that the `MRS-DEPLOY-024` finding's message holds `repr(str(ledger_path))`, so reverting the
@@ -319,9 +326,17 @@ deferred: []
     - `tests/unit/test_deploy.py::test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write`
   - **Each judged hunk of the fix commit, reverted alone,** fails a node by assertion, or by a crash on a name it does
     not remove (D54). Git sets the hunk boundaries; this is the expected split:
-    - `fs_local.py`'s imports (`import sys` added, the module-level `import fcntl` moved under the platform guard):
-      the no-`fcntl` worker exits 2, so its test fails by assertion. The in-process nodes read `unjudged` on `sys`,
-      a name the reversal removes, so the worker's failure is the pin.
+    - `fs_local.py`'s imports (`import sys` added after `import stat`, the module-level `import fcntl` removed, and
+      the guard `if sys.platform != "win32":` with its `import fcntl` placed directly after `from pathlib import
+      Path`, `:65` today): the no-`fcntl` worker exits 2, so its test fails by assertion. The in-process nodes read
+      `unjudged` on `sys`, a name the reversal removes, so the worker's failure is the pin.
+      - **The guard's place is required (the seventh look, M-d).** Placed there, the three changes sit within git's
+        three context lines of each other and form one hunk (checked on 2026-11-30 against a scratch copy: one hunk,
+        and ruff passes `E402` and `I001` with the first-party imports after the guard). Placed after the relative
+        imports (after `:71`), git splits them into an `import sys` hunk and a guard hunk. The guard hunk, reverted
+        alone, fails no node: the worker's acquire refuses on win32 before it reaches `fcntl`, and the in-process
+        nodes are unjudged on `fcntl`, a name that reversal removes. It is no pure add, so it reads `unpinned` and
+        reds the lane.
     - `acquire_advisory_lock`, rewritten as one hunk (the negative-timeout check moved before the `mkdir`, the win32
       refusal, the inode check and the retry): the negative-timeout, win32, retry, timeout-across-retries and
       three-contender tests fail.
@@ -348,18 +363,23 @@ deferred: []
     in that commit, naming a node for any new hunk. Ruling D64 then judges the rows' fix-writing commits together,
     each hunk reverted alone at the last one's tree. A follow-up that writes no `fixed:` line is judged by nothing, so
     it is never the way to change a source hunk.
+  - **The review comes before 136.4 (ruling D66; the seventh look, J1).** This Story's independent review, and every
+    follow-up it brings, land before Story 136.4's first commit. D66's fallback, a late follow-up that re-cites the
+    latest row whose fix touched its lines, cannot serve here: 136.4 closes no row, so that row is one of these three
+    and 136.4's commit would sit in their window. The order holds.
   - **Nothing before it touches these files.** The window of the three rows, `merge-base(origin/main, F)..F^` for
     the last fix commit `F`, holds no commit that touches `fs_local.py`, `cli/deploy.py` or
     `scripts/promote_sprint_status.py`. So Story 136.4, which edits `fs_local.py` and `ports/fs.py`, lands after this
-    Story's last fix commit (AC12 asserts an empty window).
+    Story's independent review and its follow-ups (D66; AC12 asserts an empty window).
 
 Ledger key: `136-7-the-advisory-lock-holds-against-every-contender`. Type / Effort / Deps: fix / M / none (S until
 the fourth look added the reconcile's lock, the release check, the platform guard and the ignore lines). Story
 136.2 depends on this Story, since its trust write holds this lock and its "cannot lose" sentence needs one holder at
 a time. Story 136.4 edits `adapters/fs_local.py`, `ports/fs.py` and `tests/unit/test_fs_local.py` too (for
-`list_dir`), and lands after this Story's last fix commit: landed first, it would be the three rows'
-preparatory commit and read `unpinned` (rule 6; the sixth look, H1). Hand order in the Phase 3 PR: doctor Story
-78.3's last fix commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2. Flag: none (`type: fix`,
+`list_dir`), and lands after this Story's independent review and its follow-ups (ruling D66): landed first, it
+would be the three rows' preparatory commit and read `unpinned` (rule 6; the sixth look, H1; the seventh look, J1).
+Hand order in the Phase 3 PR: doctor Story 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7
+with its independent review and its follow-ups (D66), 136.4, 136.2, then steward 158.2. Flag: none (`type: fix`,
 `spec-feature-flag-governance` Q1: it restores the mutual exclusion the primitive promises, and a flag would keep the
 double hold reachable).
 
@@ -397,8 +417,10 @@ double hold reachable).
 - Keep every judged hunk of the fix commit one that a row node fails when it alone is reverted, or a covered pure add
   (rulings D45, D55, D63). A review follow-up that changes a source hunk rewrites all three rows' `fixed:` lines in
   that commit (D64).
-- Land Story 136.4 after this Story's last fix commit, and no other commit that touches `fs_local.py`,
-  `cli/deploy.py` or `scripts/promote_sprint_status.py` before it.
+- Place `fs_local.py`'s `if sys.platform != "win32":` guard directly after `from pathlib import Path`, so the import
+  change is one hunk (the seventh look, M-d).
+- Land this Story's independent review and its follow-ups before Story 136.4's first commit (D66), and no other
+  commit that touches `fs_local.py`, `cli/deploy.py` or `scripts/promote_sprint_status.py` before the last of them.
 - The `resolution:` line of `DW-marshal-phase3-review-2026-11-30-1` names the mixed-version window as residual risk,
   in those words. Never claim the race is closed for a process started before the merge.
 - Run both suites of the station before each commit; read every verdict from its exit code, never through a pipe.
@@ -600,7 +622,8 @@ four).
     `cli/deploy.py` and `scripts/promote_sprint_status.py`.
   - No hunk reads `unpinned` or `prepared`, and every `name-error` hunk is covered directly by a `pinned` hunk of its
     `used_by` (D55, never through another `name-error` hunk).
-  - The window holds no preparatory commit (`window.commits` empty), so Story 136.4 landed after the fix commit.
+  - The window holds no preparatory commit (`window.commits` empty), so Story 136.4 landed after this Story's review
+    and its follow-ups (D66).
   - A hunk may read `pinned` by a node's crash on anything but a missing name (D54); the AC does not forbid it.
   - Red first: exit 1 today, since no row has a `fixed` line.
   - Expected: exit 0.
@@ -627,7 +650,9 @@ four).
   its 136.x Lows; the fifth look at `5719903647`, its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
   win-64" and its 136/43 Lows (no ruling for either look: fix-now, the default for a pre-existing finding); the
   sixth look at `8c4eb8103d`, its High H1 and its 136.x Lows (fix-now), with rulings D63 (the mixed case for a
-  pure-add hunk, amending D45) and D64 (a row's own fix-writing commits are judged together).
+  pure-add hunk, amending D45) and D64 (a row's own fix-writing commits are judged together); the seventh look at
+  `a68f8a10f1`, its High J1 with ruling D66 (each row-fixing Story's independent review, and its follow-ups, land
+  before any dependent Story's first commit), its Medium M-d and its 136.x Lows (fix-now).
 - Deferred work: this Story carries three rows and closes each `fixed:` in its fix commit, the one commit that holds
   every source hunk, each naming the same ten row nodes (AC7, AC12):
   - `DW-marshal-phase3-review-2026-11-30-1` (the race);
@@ -637,12 +662,13 @@ four).
 - Ledger key: `136-7-the-advisory-lock-holds-against-every-contender`. Steward's ledger has its own
   `136-7-each-sharded-suite-splits-by-recorded-durations`, a different project's key.
 - Within marshal: Story 136.2 depends on this Story. Story 136.4 edits `adapters/fs_local.py`, `ports/fs.py` and
-  `tests/unit/test_fs_local.py` too, and lands after this Story's last fix commit (rule 6; the sixth look,
-  H1).
+  `tests/unit/test_fs_local.py` too, and lands after this Story's independent review and its follow-ups (rule 6 and
+  ruling D66; the sixth look, H1, and the seventh look, J1).
 - Cross-station: steward Stories 157.1 and 157.2 put `prove-row --per-hunk` and the blocking `prove-rows` lane on the
   branch; AC12 runs once they have.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D50; D30 as amended by D37); hand order doctor
-  Story 78.3's last fix commit, 136.1, 136.7, 136.4, 136.2, then steward 158.2.
+  Story 78.3 with its independent review and its follow-ups (D66), 136.1, 136.7 with its independent review and its
+  follow-ups (D66), 136.4, 136.2, then steward 158.2.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp. That includes `spec-pyforge-core` as co-governor of `pyforge-marshal/src/**` (AGENTS.md pre-PR
   checklist item 5).
@@ -748,4 +774,19 @@ four).
     commit would be the rows' preparatory commit and read `unpinned`. The hand order is now doctor 78.3's last fix commit,
     136.1, 136.7, 136.4, 136.2, then steward 158.2. Stories 136.1, 136.2 and 136.4 and the epics say the same.
   - The Low on `scripts/promote_sprint_status.py:693-716`: the function ends at `:719`.
+  - No CAP text and no AD moves, so no memlog entry is written for this Story.
+- 2026-11-30, after the seventh look at `a68f8a10f1` (its High J1 with ruling D66 of that day, its Medium M-d and its
+  136.x Lows; fix-now for the rest). Nothing is implemented.
+  - J1 and D66: the independent review ran once, after every Story, so a review follow-up of this Story would land
+    after 136.4 and put 136.4's commit in the rows' window, reading `unpinned`. This Story's independent review and
+    its follow-ups now land before 136.4's first commit. D66's re-cite fallback cannot serve here, since 136.4 closes
+    no row. The Problem, the per-hunk bullets, the Deps note, the Always list, AC12's prose and the Binding say so,
+    and the hand order is doctor 78.3 with its review and follow-ups, 136.1, 136.7 with its review and follow-ups,
+    136.4, 136.2, then steward 158.2.
+  - M-d: the `if sys.platform != "win32":` guard sits directly after `from pathlib import Path` (`:65`), so the import
+    change is one hunk; after `:71`, git splits it, and the guard hunk reverted alone fails no node and reads
+    `unpinned`. Checked on a scratch copy: one hunk, and ruff passes `E402` and `I001`.
+  - The no-`fcntl` worker's pre-import is unconditional: it always imports `shutil` and `tempfile` first, since
+    `shutil.py:49-50` imports `_winapi` on win32. Without it the worker exits 2 on `_winapi`, checked on a scratch copy.
+  - The contention test's citations read `test_deploy.py:4226`, the `def` line.
   - No CAP text and no AD moves, so no memlog entry is written for this Story.

@@ -9105,7 +9105,17 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   keeps both control sessions' first events, compares the permission field as data, ties each denial in its record to
   the argv that ran it, and observes which servers a dispatch session loads, the premise of D61; marshal Story 137.1
   merged as PR #2466. D65 approves the render of the CAP-186 text these fixes move, and of
-  spec-pyforge-marshal:CAP-306's, which now lets an overlay repeat the packaged record verbatim.
+  spec-pyforge-marshal:CAP-306's, which now lets an overlay repeat the packaged record verbatim. **Amended a seventh
+  time the same day after the seventh look at `a68f8a10f1`** (operator rulings D66 and D67, the gap analysis section
+  1): D66 orders the reviews. A review follow-up that lands after a Story built on its fix pulls that Story's commit into
+  the fix being judged, where it fails, so each fix's own review and its follow-ups now land before the first commit of
+  any Story that depends on it; a follow-up too late for that order re-cites the latest row whose fix touched the same
+  lines. A hunk only adds names when no builtin and no base class already binds them, and never on a decorated class or
+  a class built on something from outside the repository, which also retires the Django risk the how-to named; a
+  follow-up that only adds a test joins the fix it re-cites; and a failing test pins a hunk whatever the other tests
+  show. 158.7 stops reading Cursor's first event, which always says "default" and lists no server, and shows instead
+  what `--force` lets through and what a session without it is refused, and that a dispatch session never reaches the
+  recipe server. D67 approves the one render of the CAP-186 text these fixes move.
   **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
   `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after
