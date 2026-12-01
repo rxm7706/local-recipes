@@ -3644,3 +3644,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: medium
   status: open
+
+### DW-doctor-80-1-1: two more doctor greps can load a large ignored file whole
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-80-1-capability-effect-greps-only-the-python-files-it-counts.md`
+  summary: Story 80.1 narrowed capability-effect's grep to Python files; two other greps keep the reach that loaded a gitignored 10 GB data file whole, about 9.3 GB per process.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py:5921` (`_call_site_count`) runs `git grep -z -n -w -I --untracked --no-exclude-standard` over the whole repository when a ledger entry cites no path, and counts non-Python lines too, so the `.py` pathspec is not a drop-in fix there; `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py:401` (`_grep_lines`) uses `-a` with an `--untracked --no-exclude-standard` fallback scope. Neither is in `detectors-ci`; `python -m pyforge.doctor.sources due-for-verification --json` with `.claude/data/conda-forge-expert/vdb/data.vdb6` (10 GB) present peaked at 264 MB on 2026-11-30, because no live entry reached the whole-repository grep. `_grep_other_paths` (`hygiene.py:378`) has no caller.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py; src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hygiene.py
+  origin: doctor Story 80.1's independent review (branch `claude/silly-lehmann-bba2a7`, 2026-11-30)
+  fix: bound what each grep may open, for example an exclusion for `.claude/data/**` or the pathspec of the file kinds its count keeps, proved on a fixture holding a large ignored file; remove `_grep_other_paths` if it stays unused.
+  owner: doctor
+  severity: medium
+  status: open

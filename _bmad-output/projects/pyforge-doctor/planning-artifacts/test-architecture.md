@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: f5a05bec3c8c92ab
-story_count: 216
+source_fingerprint: 4c5952a25a04fbee
+story_count: 218
 test_file_count: 134
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 216
-- **Epics parsed:** 76
+- **Stories parsed:** 218
+- **Epics parsed:** 78
 - **Test files inventoried:** 134 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f5a05bec3c8c92ab`
+- **Source fingerprint:** `4c5952a25a04fbee`
 
 ## Risk Assessment
 
@@ -112,6 +112,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 73: Doctor's skill citations are checked at their lines (no capability text moves)
 - Epic 74: Doctor judges whether herald's outputs are current (spec-pyforge-doctor CAP-101; CAP-84 amended)
 - Epic 75: Doctor warns once per drifted deck (spec-pyforge-doctor CAP-101 amended)
+- Epic 79: The skills catalog reads only the skill directories git keeps (spec-pyforge-doctor CAP-84)
+- Epic 80: Capability-effect greps only the Python files it counts (spec-pyforge-doctor CAP-17)
 
 ## Test Inventory
 
@@ -472,6 +474,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 76.2 | the burn-down's quick fixes | none observed |
 | 77.1 | deferred-work-check holds a resolution line to the evidence its verdict needs | none observed |
 | 77.2 | a resolved row's fix survives the branch and a test-only row touches only tests | none observed |
+| 79.1 | The skills catalog reads only the skill directories git keeps | none observed |
+| 80.1 | Capability-effect greps only the Python files it counts | none observed |
 
 ## Quality Gates
 

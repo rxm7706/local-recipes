@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: doctor
-# stories: 368
+# stories: 374
 development_status:
   1-1-package-scaffold-frozen-finding-doctorreport-contract-exit-code-module: done
   1-2-wrap-warden-s-engine-availability-self-check-fr-1: done
@@ -219,6 +219,7 @@ development_status:
   76-2-the-burn-down-s-quick-fixes: done
   77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs: done
   77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests: done
+  79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps: done
   8-1-the-parser-reads-every-legacy-tier-3-shape: done
   8-2-minting-picks-the-next-free-suffix-per-station-convention: done
   8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision: done
@@ -226,6 +227,7 @@ development_status:
   8-5-the-detector-recognizes-content-that-already-reached-the-ledger-by-another-path: done
   8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced: done
   8-7-the-promoter-learns-to-copy-already-identified-but-untracked-entries-too: done
+  80-1-capability-effect-greps-only-the-python-files-it-counts: done
   9-1-the-five-hygiene-finding-classes-get-testable-definitions: done
   9-2-the-sweep-runs-against-all-eight-stations: done
   9-3-hygiene-findings-report-and-never-mutate: done
@@ -378,7 +380,11 @@ development_status:
   epic-76-retrospective: optional
   epic-77: done
   epic-77-retrospective: optional
+  epic-79: done
+  epic-79-retrospective: optional
   epic-8: done
   epic-8-retrospective: optional
+  epic-80: done
+  epic-80-retrospective: optional
   epic-9: done
   epic-9-retrospective: optional
