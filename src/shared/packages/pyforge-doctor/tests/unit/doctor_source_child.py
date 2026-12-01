@@ -24,6 +24,7 @@ helper.
 from __future__ import annotations
 
 import json
+import re
 import subprocess
 import sys
 from pathlib import Path
@@ -36,12 +37,15 @@ _EXIT_DOMAIN = frozenset({0, 2, 130})
 _HEADER = "Traceback (most recent call last):"
 _GROUP_HEADER = "  + Exception Group Traceback (most recent call last):"
 _GROUP_MARGIN = "  | "
+#: A terminal colour sequence (CSI): Python 3.14 colours a traceback under ``FORCE_COLOR`` or ``PYTHON_COLORS``, and the
+#: exception line must still begin with its class (78.1 review, L2).
+_CSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 
 
 def traceback_exception_line(stderr: str) -> str | None:
     """The line Python printed for the exception that ended a process, read after the last traceback header of
     either form; ``None`` when ``stderr`` holds no header."""
-    lines = stderr.splitlines()
+    lines = _CSI_RE.sub("", stderr).splitlines()
     last: tuple[int, bool] | None = None
     for i, line in enumerate(lines):
         if line == _HEADER:

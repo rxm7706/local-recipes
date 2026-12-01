@@ -121,7 +121,9 @@ path, line, symbol, test node and SHA it cites must exist there (a path in the t
 that names the symbol, a test file that defines the test, a commit that is an ancestor of head). A citation that does
 not exist is a `hunk-survival-citation` FAIL. A `fixed:` line written in a commit that changes only planning files must
 name the SHA of the commit that changed the code, or it is a `hunk-survival-unbacked-fix` FAIL. Lines dated, and
-written, before the rule landed are counted, not judged.
+written, before the rule landed are counted, not judged. Only the lines that stand on the row at the branch's head
+are judged (ruling D69): a line this branch wrote and `main` does not yet hold may be corrected in place, and the
+corrected line is what the check reads. A line on `main` is never rewritten; reopen the row instead.
 
 ### 5. The last mile
 

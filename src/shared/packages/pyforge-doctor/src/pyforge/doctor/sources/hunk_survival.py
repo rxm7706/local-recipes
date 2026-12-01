@@ -558,7 +558,16 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
                 owned = _owned(repo, fix, project, locations, others)
                 if owned:
                     candidates[fix] = owned
-        entry = _Judged(project, ledger, ident, locations, written=written)
+        # Ruling D69: the citation pass judges the lines that stand on the row at head, each written by the first
+        # commit in the range that wrote that exact text, so a line this branch corrected is judged as corrected.
+        seen: set[str] = set()
+        standing: list[tuple[str, list[str]]] = []
+        for commit, values in written:
+            kept = [v for v in values if v in at_head.resolutions and v not in seen]
+            seen.update(kept)
+            if kept:
+                standing.append((commit, kept))
+        entry = _Judged(project, ledger, ident, locations, written=standing)
         if candidates:
             entry.commit = max(candidates, key=in_range.__getitem__)
             entry.files = candidates[entry.commit]
@@ -617,7 +626,14 @@ def _unresolved_path(repo: _Repo, head: str, citation: str) -> str | None:
     files = _cited_files(repo, head, path)
     if not files:
         return f"no tracked file {path} at {head[:_SHORT]}"
-    texts = [repo.show(head, file) or "" for file in files]
+    texts: list[str] = []
+    for file in files:
+        try:
+            texts.append(repo.show(head, file) or "")
+        except _Unevaluable:
+            continue  # a file that is not text answers no line or symbol; the other files still may (review M1)
+    if not texts:
+        return f"{path} cannot be read as text at {head[:_SHORT]}"
     symbol = match.group("symbol")
     if symbol is not None:
         if any(re.search(rf"\b{re.escape(symbol)}\b", text) for text in texts):
@@ -658,8 +674,13 @@ def _unresolved_node(repo: _Repo, head: str, node: str) -> str | None:
         files = _cited_files(repo, head, path)
         if not files:
             return f"no tracked file {path} at {head[:_SHORT]}"
-        if any(_defines(repo.show(head, file) or "", name, prefix) for file in files):
-            return None
+        for file in files:
+            try:
+                text = repo.show(head, file) or ""
+            except _Unevaluable:
+                continue  # not text, so it defines nothing (review M1)
+            if _defines(text, name, prefix):
+                return None
         return f"{path} defines no {name} at {head[:_SHORT]}"
     if repo.git("grep", "-q", "-E", _def_pattern(name, prefix), head, "--", "*.py") is not None:
         return None
@@ -680,12 +701,22 @@ def _unresolved_sha(repo: _Repo, head: str, sha: str) -> str | None:
 def _changes_code(repo: _Repo, sha: str) -> bool:
     """Does the commit ``sha`` names change a file outside the planning files?"""
     full = repo.commit_of(sha)
-    return full is not None and bool(repo.fix_paths(full))
+    if full is None:
+        return False
+    parents = (repo.git("rev-list", "--parents", "-n", "1", full) or "").split()[1:]
+    if len(parents) > 1:  # a merge changed what it brought against its first parent (review M2)
+        out = repo.git("-c", "core.quotePath=false", "diff-tree", "-r", "--name-only", "-z", parents[0], full) or ""
+        return any(path and not _is_planning(path) for path in out.split("\0"))
+    return bool(repo.fix_paths(full))
 
 
 def _commit_day(repo: _Repo, commit: str) -> str:
-    """The committer date of ``commit``, ``YYYY-MM-DD`` (``%cs``)."""
-    return (repo.git("show", "-s", "--format=%cs", commit) or "").strip()
+    """The committer date of ``commit``, ``YYYY-MM-DD`` (``%cs``); RAISES ``_Unevaluable`` when it cannot be read,
+    never a silent grandfather (review L4)."""
+    day = (repo.git("show", "-s", "--format=%cs", commit) or "").strip()
+    if not day:
+        raise _Unevaluable(f"could not read the committer date of {commit[:_SHORT]}", commit=commit)
+    return day
 
 
 def _unevaluable(message: str, **evidence: object) -> Finding:
@@ -719,6 +750,7 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
         # `fixed:` line a planning-only commit writes names the commit that changed code. A line judged by neither
         # its own date nor its commit's is grandfathered.
         extensions = _tracked_extensions(repo, rng.head_sha)
+        directories = frozenset(part for path in repo.tree(rng.head_sha) for part in path.split("/")[:-1])
         unresolved: list[tuple[_Judged, str, str, list[dict[str, str]]]] = []
         unbacked: list[tuple[_Judged, str, str]] = []
         judged_rows: list[str] = []
@@ -734,7 +766,7 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                     judged_lines += 1
                     if row.ident not in judged_rows:
                         judged_rows.append(row.ident)
-                    paths, nodes, shas = resolution_line_citations(value, extensions)
+                    paths, nodes, shas = resolution_line_citations(value, extensions, directories)
                     checked = [(path, _unresolved_path(repo, rng.head_sha, path)) for path in paths]
                     checked += [(node, _unresolved_node(repo, rng.head_sha, node)) for node in nodes]
                     checked += [(sha, _unresolved_sha(repo, rng.head_sha, sha)) for sha in shas]
@@ -807,7 +839,7 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                 status=DoctorStatus.FAIL,
                 message=(
                     f"{row.project}/{row.ident}: the resolution line {commit[:_SHORT]} wrote cites what does not exist "
-                    f"at {rng.head_sha[:_SHORT]}: {cited} -- re-cite the row with evidence that exists, or reopen it"
+                    f"at {rng.head_sha[:_SHORT]}: {cited} -- correct the line this branch wrote, or reopen the row"
                 ),
                 evidence={
                     **common,

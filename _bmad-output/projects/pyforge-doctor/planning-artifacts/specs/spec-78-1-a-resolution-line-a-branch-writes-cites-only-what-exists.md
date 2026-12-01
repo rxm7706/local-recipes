@@ -329,7 +329,7 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
 - Never judge a line written before the range, or a line whose date and writing commit both predate the cutoff.
 - Never resolve a citation against the working tree: head's tree and history only.
 - Never change `resolution_line_gap`, `RESOLUTION_CITATION_CUTOFF` or the `deferred-work` source's verdicts.
-- Never rewrite a ledger row to make the check pass. A row that fails is re-cited or reopened by its owning station.
+- Never rewrite a ledger row's lines that `main` holds to make the check pass. A line this branch wrote and `main` does not yet hold may be corrected in place (operator ruling D69 of 2026-12-01): the citation pass judges only the lines that stand on the row at head, each attributed to the first commit in the range that wrote that exact text. Any other failing row is corrected, re-cited or reopened by its owning station.
 - Never list `docs/how-to/run-a-deferral-burn-down.md` in this spec's `context:`. That would make it a burn-down story
   under Story 78.3's check.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
@@ -624,3 +624,22 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   failing by assertion, the computation hunk failing on the local `unresolved`, and the docstring hunks inert. AC3
   (the 15 ids and `DW-marshal-87-14`) and AC4 (610 lines grandfathered) exit 0. AC9 waits for steward Stories 157.1
   and 157.2. Status `in-review`.
+- 2026-12-01: the independent review (fresh session; notes `review-78-1.md`, verdict approve with follow-ups) and
+  operator ruling D69. H1 (AC8 red: `pixi.toml` and the contract moved eleven pages' sources) was already healed in
+  `aacf2fc967`. H2 (a line the branch wrote could never be cleared): ruled (a), so the citation pass now judges the
+  lines that stand on the row at head, each attributed to the first commit in the range that wrote that exact text;
+  the FAIL says "correct the line this branch wrote, or reopen the row", and the Boundaries say a line this branch
+  wrote may be corrected in place. M1 (a cited file that is not text turned the source into one WARN): each candidate
+  file is read alone, and an unreadable one answers no line, symbol or test. M2 (a merge read as changing no code):
+  `_changes_code` reads a merge against its first parent. L3 (a tail path under a host-shaped directory was never
+  judged): the parser takes head's directory names and applies the host rule only to a first segment no tracked
+  directory has. L4: a failed `%cs` read is a cannot-evaluate WARN, never a silent grandfather. L1: in-process cases
+  for the line-date rule, the `//` rule and the whole-word symbol. L2: the crash guard strips terminal colour codes. L5:
+  the AST check also flags any `sys.executable` load in a row-node module. L6: the Boundaries step `pyforge steward
+  estate reconcile` was not run to completion (it exited 3 on spec-surface drift it found in the uncommitted fix, after
+  writing a memlog line and stamps that were undone); `environment.yaml` needs no change for a description-only
+  `pixi.toml` edit. Red first: the four new row nodes failed on `5484c30326`'s code by assertion. The follow-up
+  changes `hunk_survival.py` and `chain.py`, so it re-cites `DW-doctor-cursor-pilot-2026-11-30-1` with a line naming
+  all seven row nodes (D64): a local per-hunk simulation of the union (`63fd215436` to the follow-up, three lines of
+  context) read every judged hunk failing at least one node, the import hunk unjudged in every node (a covered pure
+  add), and the docstring hunks inert. Still `in-review` until AC9.

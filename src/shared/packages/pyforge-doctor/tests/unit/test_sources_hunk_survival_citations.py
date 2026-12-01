@@ -58,6 +58,8 @@ def _isolate_env(monkeypatch: pytest.MonkeyPatch) -> None:
 _LEDGER = "/".join(("_bmad-output", "projects", "proj", "planning-artifacts", "deferred-work-ledger.md"))
 _CODE = "/".join(("src", "app", "core.py"))
 _TESTS = "/".join(("tests", "test_core.py"))
+#: A tracked directory whose name is shaped like a host name (78.1 review, L3).
+_RECIPE = "/".join(("recipes", "jaraco.classes", "recipe.yaml"))
 
 
 def _git(repo: Path, *args: str, day: str | None = None) -> str:
@@ -117,6 +119,9 @@ class _Repo:
             _git(self.path, *args)
         _write(self.path, _CODE, _code("v0"))
         _write(self.path, _TESTS, _TEST_MODULE)
+        _write(self.path, _RECIPE, "".join(f"line: {n}\n" for n in range(1, 11)))
+        (self.path / "img").mkdir()
+        (self.path / "img" / "logo.png").write_bytes(b"\x89PNG\r\n\x1a\n\xff\xfe\x00binary")
         _write(self.path, _LEDGER, _ledger(rows))
         self.base = self.commit("seed", _BEFORE_CUTOFF)
         _git(self.path, "update-ref", "refs/remotes/origin/main", self.base)
@@ -129,6 +134,14 @@ class _Repo:
         _write(self.path, _LEDGER, _ledger(self.rows))
         _git(self.path, "add", "-A")
         _git(self.path, "commit", "-q", "--allow-empty", "-m", message, day=day)
+        return _git(self.path, "rev-parse", "HEAD").strip()
+
+    def merge_side(self, day: str) -> str:
+        """A side branch with one code change, merged into the branch with ``--no-ff``; the merge's SHA."""
+        _git(self.path, "checkout", "-q", "-b", "side")
+        self.commit("a code change on the side", day, code=True)
+        _git(self.path, "checkout", "-q", "burn-down")
+        _git(self.path, "merge", "-q", "--no-ff", "-m", "merge the side", "side", day=day)
         return _git(self.path, "rev-parse", "HEAD").strip()
 
     def resolve(self, ident: str, line: str) -> None:
@@ -241,9 +254,84 @@ def test_row_citation_pass_reports_its_counts_and_leaves_urls_run_ids_hosts_and_
     assert ok["evidence"]["grandfathered"] == 1
 
 
+def test_row_a_line_the_branch_corrected_is_judged_as_corrected(tmp_path: Path) -> None:
+    rows = {"DW-c-1": _Row(), "DW-c-2": _Row()}
+    repo = _Repo(tmp_path, rows)
+    repo.resolve("DW-c-1", f"{_ON_CUTOFF} — fixed: `src/app/typo.py:2`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-c-2", f"{_ON_CUTOFF} — fixed: `src/app/typo.py:2`; `tests/test_core.py::test_alpha`")
+    repo.commit("fix, with a typo in two closure lines", _ON_CUTOFF, code=True)
+    # Ruling D69: DW-c-1's line is corrected in place, so it stands no more; DW-c-2 keeps its bad line beside a new one.
+    repo.rows["DW-c-1"].resolutions = [f"{_ON_CUTOFF} — fixed: {_GOOD}"]
+    repo.rows["DW-c-2"].resolutions.append(f"{_ON_CUTOFF} — fixed: {_GOOD}")
+    repo.commit("correct the closure lines", _ON_CUTOFF)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    failed = _failed(findings, _CITATION)
+    assert set(failed) == {"DW-c-2"}, sorted(failed)
+    assert "correct the line this branch wrote" in failed["DW-c-2"]["message"]
+
+
+def test_row_a_citation_of_a_file_that_is_not_text_fails_only_its_line(tmp_path: Path) -> None:
+    rows = {"DW-b-1": _Row(), "DW-b-2": _Row(), "DW-b-3": _Row()}
+    repo = _Repo(tmp_path, rows)
+    repo.resolve("DW-b-1", f"{_ON_CUTOFF} — fixed: `src/app/nonexistent.py:9999`; `tests/test_core.py::test_gone`")
+    repo.resolve("DW-b-2", f"{_ON_CUTOFF} — fixed: `img/logo.png:1`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-b-3", f"{_ON_CUTOFF} — fixed: `{_CODE}:5`; `img/logo.png::test_alpha`")
+    repo.commit("fix and close", _ON_CUTOFF, code=True)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    assert not [f for f in findings if f["check"] == "hunk-survival-unevaluable"]
+    failed = _failed(findings, _CITATION)
+    assert set(failed) == {"DW-b-1", "DW-b-2", "DW-b-3"}, sorted(failed)
+    assert "cannot be read as text" in failed["DW-b-2"]["evidence"]["citations"][0]["reason"]
+    assert failed["DW-b-3"]["evidence"]["citations"][0]["citation"] == "img/logo.png::test_alpha"
+
+
+def test_row_a_planning_only_fixed_line_that_names_its_landing_merge_is_backed(tmp_path: Path) -> None:
+    rows = {"DW-m-1": _Row()}
+    repo = _Repo(tmp_path, rows)
+    merge = repo.merge_side(_ON_CUTOFF)
+    repo.resolve("DW-m-1", f"{_ON_CUTOFF} — fixed: landed in merge {merge[:12]}, {_GOOD}")
+    repo.commit("close the row, ledger only", _ON_CUTOFF)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 0, findings
+    assert not _failed(findings, _UNBACKED)
+
+
+def test_row_a_tail_path_under_a_host_shaped_directory_is_judged(tmp_path: Path) -> None:
+    rows = {"DW-d-1": _Row(), "DW-d-2": _Row()}
+    repo = _Repo(tmp_path, rows)
+    repo.resolve("DW-d-1", f"{_ON_CUTOFF} — fixed: `jaraco.classes/recipe.yaml:99`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-d-2", f"{_ON_CUTOFF} — fixed: `jaraco.classes/recipe.yaml:10`; `tests/test_core.py::test_alpha`")
+    repo.commit("fix and close", _ON_CUTOFF, code=True)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    failed = _failed(findings, _CITATION)
+    assert set(failed) == {"DW-d-1"}, sorted(failed)
+    assert failed["DW-d-1"]["evidence"]["citations"][0]["citation"] == "jaraco.classes/recipe.yaml:99"
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The in-process cases: the parser and the helpers, each new name imported inside the test body.
 # ---------------------------------------------------------------------------------------------------------------
+
+
+def test_a_line_dated_on_the_cutoff_is_judged_even_in_a_commit_dated_before_it(tmp_path: Path) -> None:
+    repo = _Repo(tmp_path, {"DW-e-1": _Row()})
+    repo.resolve("DW-e-1", f"{_ON_CUTOFF} — fixed: `src/app/missing.py:3`; `tests/test_core.py::test_alpha`")
+    repo.commit("an early commit with a line dated on the cutoff", _BEFORE_CUTOFF, code=True)
+
+    findings = hunk_survival.gather(repo.path, base=repo.base, head="HEAD")
+
+    assert {f.evidence["id"] for f in findings if f.check == _CITATION and f.status.value == "fail"} == {"DW-e-1"}
 
 
 def test_the_evidence_cutoff_is_the_day_the_rule_landed() -> None:
@@ -267,6 +355,7 @@ def test_the_evidence_cutoff_is_the_day_the_rule_landed() -> None:
         pytest.param("fixed: pulls ghcr.io/org/image:1 now", (), (), (), id="host-prefixed"),
         pytest.param("fixed: `pyforge.doctor.sources.factory::gather`", (), (), (), id="dotted-module"),
         pytest.param("fixed: `test_only_a_name`", (), ("test_only_a_name",), (), id="bare-test-name"),
+        pytest.param("fixed: see //example.com/a.py:3", (), (), (), id="scheme-less-url"),
     ],
 )
 def test_resolution_line_citations_finds_paths_nodes_and_shas(
@@ -296,6 +385,7 @@ def _helper_repo(tmp_path: Path) -> tuple[hunk_survival._Repo, str, str]:
         pytest.param(f"{_CODE}:5-40", True, id="range-past-the-last-line"),
         pytest.param(f"{_CODE}::beta", False, id="symbol-exists"),
         pytest.param(f"{_CODE}::gamma", True, id="missing-symbol"),
+        pytest.param(f"{_CODE}::alph", True, id="symbol-is-a-whole-word"),
         pytest.param("core/app.py:1", True, id="directories-out-of-order"),
     ],
 )
@@ -357,7 +447,7 @@ def test_a_commit_day_is_its_committer_date(tmp_path: Path) -> None:
 def test_the_tracked_extensions_are_heads(tmp_path: Path) -> None:
     repo, _, head = _helper_repo(tmp_path)
 
-    assert hunk_survival._tracked_extensions(repo, head) == frozenset({".py", ".md"})
+    assert hunk_survival._tracked_extensions(repo, head) == frozenset({".py", ".md", ".yaml", ".png"})
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -396,6 +486,16 @@ def test_the_crash_guard_reads_the_final_exception_line(tmp_path: Path, script: 
     assert str(raised.value) == f"crash: {line}"
 
 
+def test_the_crash_guard_reads_a_coloured_traceback(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    monkeypatch.setenv("PYTHON_COLORS", "1")
+    monkeypatch.setenv("FORCE_COLOR", "1")
+
+    with pytest.raises(AssertionError) as raised:
+        run_source_child(["-c", "raise ImportError('cannot import name x')"], tmp_path)
+
+    assert str(raised.value) == "crash: ImportError: cannot import name x"
+
+
 def test_the_crash_guard_lets_an_expected_line_and_a_clean_exit_through(tmp_path: Path) -> None:
     expected = run_source_child(["-c", "raise ValueError('on purpose')"], tmp_path, expect="ValueError: on purpose")
     clean = run_source_child(["-c", "print('[]')"], tmp_path)
@@ -430,11 +530,24 @@ def _starts_a_child(tree: ast.AST) -> list[int]:
     return starts
 
 
+def _names_sys_executable(tree: ast.AST) -> list[int]:
+    """Lines that load ``sys.executable`` at all (78.1 review, L5: a child started through a list built first)."""
+    return [
+        node.lineno
+        for node in ast.walk(tree)
+        if isinstance(node, ast.Attribute)
+        and node.attr == "executable"
+        and isinstance(node.value, ast.Name)
+        and node.value.id == "sys"
+    ]
+
+
 def test_every_row_node_module_starts_its_child_through_the_guard() -> None:
     here = Path(__file__).parent
     for name in ROW_NODE_MODULES:
         tree = ast.parse((here / name).read_text(encoding="utf-8"))
         assert not _starts_a_child(tree), f"{name} starts a doctor child outside run_source_child"
+        assert not _names_sys_executable(tree), f"{name} names sys.executable outside run_source_child"
 
 
 def test_the_ast_check_catches_a_direct_child() -> None:

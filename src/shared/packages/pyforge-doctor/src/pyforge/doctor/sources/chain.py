@@ -5261,14 +5261,16 @@ _RESOLUTION_HOST_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\
 
 
 def resolution_line_citations(
-    value: str, extensions: Set[str] | None = None
+    value: str, extensions: Set[str] | None = None, directories: Set[str] | None = None
 ) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
     """``(paths, nodes, shas)``: the citations of a ``resolution:`` value that ``hunk-survival`` resolves in head's
     tree (Story 78.1, CAP-29 and CAP-102 amended 2026-11-30), each in order and once.
 
     - ``paths``: each path with ``:n``, ``:n-m`` or ``::symbol`` that Story 77.1's pattern finds, read on the text
       with every test node taken out. Not a path citation: a token inside a URL (after ``://``, or starting
-      ``//``); a token whose first segment is a host name (``ghcr.io/...``); and, when ``extensions`` (the file
+      ``//``); a token whose first segment is a host name (``ghcr.io/...``) and, when ``directories`` (the directory
+      names head's tree carries) is given, names no tracked directory (``jaraco.classes/recipe.yaml:12`` is a path);
+      and, when ``extensions`` (the file
       suffixes head's tree carries) is given, a token with no ``/`` whose suffix no tracked file carries (a dotted
       module name such as ``pyforge.doctor.sources.factory::gather``).
     - ``nodes``: each backticked test node, without its backticks, as 77.1's pattern finds it.
@@ -5286,7 +5288,8 @@ def resolution_line_citations(
             continue
         cited = re.split(r"::|:(?=\d)", token, maxsplit=1)[0]
         if "/" in cited:
-            if _RESOLUTION_HOST_RE.fullmatch(cited.split("/", 1)[0]):
+            first = cited.split("/", 1)[0]
+            if _RESOLUTION_HOST_RE.fullmatch(first) and (directories is None or first not in directories):
                 continue
         elif extensions is not None:
             suffix = PurePosixPath(cited).suffix
