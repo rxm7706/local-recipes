@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-11-30T00:24:25-06:00'
-      tree: 0f5b30e041e7b37fb285ee34da2a87de7246c558-dirty
+      derived_at: '2026-11-30T20:53:16-06:00'
+      tree: b500b68079435f5dba6882f38dc52de948c5afae-dirty
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
