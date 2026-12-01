@@ -4487,7 +4487,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py": "86fe56238659eb92b9c96af3f338b20bb8ba6d0a",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_inherited_pytest_addopts.py": "cfc9a3e9ef05171b9e3fecf32750f60c09b04598",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py": "ce49d67e7e1bb1e8597aaf59e5b2aef947301881",
-   "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py": "f95c615fe42fc82b67f249c3e43db556a6a9b231",
+   "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py": "53d2ff11bfd98f0197627f0004a7bacbc15ca21c",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py": "97ac2aba2ff7addcb1d855a2346decfd4943754a",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py": "a9512ffa69f30c5f2e57571e0b7457d30ae54898",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_scratch.py": "1ef261d4735715999550c86213c27285761bca0c",
@@ -4553,7 +4553,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "555872c92f746523f7163da000f9193d15b13aaa"
+  "memlog": "e62574d15b9874bc9da11a7a2028cf8198c34389"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

@@ -15,6 +15,7 @@ import json
 import os
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -385,3 +386,121 @@ def test_prove_row_main_judges_a_node_under_the_root_tests_in_pyforge_guild(
     assert report["halves"] == {"without-fix": "fails", "with-fix": "passes", "origin-main": "absent"}
     assert _PixiStandIn.calls and all(env == "pyforge-guild" and at_root for env, at_root in _PixiStandIn.calls)
     assert _state(repo) == before
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Story 157.1, commit A's review follow-up (M1): regression cases for rules 1 and 2's edges, run in-process with a
+# runner that, like the production one, runs a root node from the worktree's root. Not proof nodes.
+# ---------------------------------------------------------------------------------------------------------------------
+
+
+def _root_aware_runner(worktree: Path, environment: str, node: str) -> int:
+    package = worktree / "src" / "shared" / "packages" / environment
+    env = {key: value for key, value in os.environ.items() if key != "PYTEST_ADDOPTS"}
+    env["PYTHONPATH"] = os.pathsep.join(str(p) for p in (worktree / "src" / "shared" / "packages").glob("*/src"))
+    env["PYTHONDONTWRITEBYTECODE"] = "1"
+    proc = subprocess.run(
+        [sys.executable, "-m", "pytest", node, "-q", "-p", "no:cacheprovider", "-o", "addopts="],
+        cwd=package if package.is_dir() else worktree,
+        env=env,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    return proc.returncode
+
+
+def _edge_repo(
+    tmp_path: Path, seed_tests: str, fixed_tests: str, root_seed: str | None, root_fixed: str | None
+) -> Path:
+    """origin/main seeds the station's tests (and a root test); the branch breaks the helper, then fixes the answer,
+    writing the given tests, and resolves rows DW-a-param, DW-a-rootmain, DW-a-class and DW-a-rootready."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "--initial-branch=main")
+    for key, value in (("user.email", "t@example.com"), ("user.name", "T"), ("commit.gpgsign", "false")):
+        _git(repo, "config", key, value)
+    _git(repo, "config", "core.hooksPath", "/dev/null")
+    names = ("param", "rootmain", "class", "rootready")
+    rows: dict[str, tuple[str, list[str]]] = {f"DW-a-{n}": ("open", []) for n in names}
+    _write(repo, f"{_PKG}/src/alpha/__init__.py", "")
+    _write(repo, f"{_PKG}/src/alpha/core.py", _CORE.format(answer=1, helper="ok"))
+    _write(repo, f"{_PKG}/tests/test_core.py", seed_tests)
+    if root_seed is not None:
+        _write(repo, _ROOT_TEST, root_seed)
+    _write(repo, _LEDGER, _ledger(rows))
+    _git(repo, "update-ref", "refs/remotes/origin/main", _commit(repo, "seed"))
+    _git(repo, "checkout", "-q", "-b", "burn-down")
+    _write(repo, f"{_PKG}/src/alpha/core.py", _CORE.format(answer=1, helper="broken"))
+    _commit(repo, "break the helper")
+    fixed = "2026-12-01 — fixed: answer() is 2 (`src/shared/packages/pyforge-alpha/src/alpha/core.py:4`); "
+    rows["DW-a-param"] = ("resolved", [fixed + "`tests/test_core.py::test_param[2]`"])
+    rows["DW-a-rootmain"] = ("resolved", [fixed + f"`{_ROOT_TEST}::test_root_mixed`"])
+    rows["DW-a-class"] = ("resolved", [fixed + "`tests/test_core.py::TestNew::test_in_class`"])
+    rows["DW-a-rootready"] = ("resolved", [fixed + f"`{_ROOT_TEST}::test_root_mixed`"])
+    _write(repo, f"{_PKG}/src/alpha/core.py", _CORE.format(answer=2, helper="broken"))
+    _write(repo, f"{_PKG}/tests/test_core.py", fixed_tests)
+    if root_fixed is not None:
+        _write(repo, _ROOT_TEST, root_fixed)
+    _write(repo, _LEDGER, _ledger(rows))
+    _commit(repo, "fix the answer")
+    return repo
+
+
+_PARAM_SEED = (
+    "import pytest\nfrom alpha.core import answer\n\n\n"
+    "@pytest.mark.parametrize('v', [1])\ndef test_param(v):\n    assert answer() >= v\n\n\n"
+    "def test_in_class():\n    assert True\n"
+)
+_PARAM_FIXED = (
+    "import pytest\nfrom alpha.core import answer\n\n\n"
+    "@pytest.mark.parametrize('v', [1, 2])\ndef test_param(v):\n    assert answer() >= v\n\n\n"
+    "def test_in_class():\n    assert True\n\n\n"
+    "class TestNew:\n    def test_in_class(self):\n        assert answer() == 2\n"
+)
+_ROOT_MIXED = (
+    "from alpha.core import answer, helper\n\n\ndef test_root_mixed():\n    assert helper() == 'ok' or answer() == 2\n"
+)
+
+
+def _edge_deps(repo: Path, tmp_path: Path, ready: Callable[[str], bool] = lambda _e: True) -> prove_row.ProveRowDeps:
+    return prove_row.ProveRowDeps(
+        root=repo, run_node=_root_aware_runner, env_ready=ready, scratch_parent=tmp_path / "scratch"
+    )
+
+
+def test_prove_row_runs_a_parametrized_node_on_origin_main_and_cannot_judge_an_id_it_lacks(tmp_path: Path) -> None:
+    repo = _edge_repo(tmp_path, _PARAM_SEED, _PARAM_FIXED, None, None)
+
+    report = prove_row.prove_row(_edge_deps(repo, tmp_path), "DW-a-param")
+
+    assert report.exit_code == prove_row.EXIT_UNJUDGED, report
+    assert "pytest exited 4" in report.message, report.message
+
+
+def test_prove_row_runs_a_root_node_origin_main_defines_and_reds_it_when_it_passes_there(tmp_path: Path) -> None:
+    repo = _edge_repo(tmp_path, _PARAM_SEED, _PARAM_FIXED, _ROOT_MIXED, _ROOT_MIXED)
+
+    report = prove_row.prove_row(_edge_deps(repo, tmp_path), "DW-a-rootmain")
+
+    assert report.exit_code == prove_row.EXIT_NOT_PROVED, report
+    assert report.failed_half == "origin-main" and report.environment == "pyforge-guild", report
+    assert report.halves == {"without-fix": "fails", "with-fix": "passes", "origin-main": "passes"}
+
+
+def test_prove_row_reads_a_class_node_absent_when_origin_main_lacks_its_class(tmp_path: Path) -> None:
+    repo = _edge_repo(tmp_path, _PARAM_SEED, _PARAM_FIXED, None, None)
+
+    report = prove_row.prove_row(_edge_deps(repo, tmp_path), "DW-a-class")
+
+    assert report.exit_code == prove_row.EXIT_PROVED, report
+    assert report.halves["origin-main"] == "absent"
+
+
+def test_prove_row_cannot_judge_a_root_node_when_pyforge_guild_is_not_materialized(tmp_path: Path) -> None:
+    repo = _edge_repo(tmp_path, _PARAM_SEED, _PARAM_FIXED, None, _ROOT_MIXED)
+
+    report = prove_row.prove_row(_edge_deps(repo, tmp_path, lambda env: env != "pyforge-guild"), "DW-a-rootready")
+
+    assert report.exit_code == prove_row.EXIT_UNJUDGED, report
+    assert "pyforge-guild" in report.message and "cannot run here" in report.message, report.message
