@@ -718,6 +718,29 @@ def test_prefetched_greps_fill_the_cache_as_serial_lookups_would(monkeypatch, tm
     assert calls == []
 
 
+
+def test_the_grep_opens_only_python_files_ignored_ones_included(monkeypatch, tmp_path: Path) -> None:
+    """Doctor Story 80.1: the grep reads only ``.py`` files, the only hits the count keeps. An ignored data file that
+    names the symbol never comes back (a 10 GB one drove each grep to about 9.3 GB), and an ignored Python file
+    still does, as before."""
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
+        monkeypatch.delenv(name, raising=False)
+    _init_repo(tmp_path)
+    (tmp_path / ".gitignore").write_text("data/\nvendored/\n", encoding="utf-8")
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "a.py").write_text("alpha_symbol()\n", encoding="utf-8")
+    (tmp_path / "src" / "notes.md").write_text("alpha_symbol is documented here\n", encoding="utf-8")
+    (tmp_path / "data").mkdir()
+    (tmp_path / "data" / "index.db").write_text("row alpha_symbol\n", encoding="utf-8")
+    (tmp_path / "vendored").mkdir()
+    (tmp_path / "vendored" / "mod.py").write_text("x = alpha_symbol\n", encoding="utf-8")
+    _commit_all(tmp_path)
+
+    hits = capability_effect._git_grep_symbol_lines(tmp_path, "alpha_symbol", grep_cache={})
+
+    assert hits is not None
+    assert sorted(path for path, _ in hits) == ["src/a.py", "vendored/mod.py"]
+
 def test_a_pycache_path_is_not_a_surface(tmp_path: Path) -> None:
     """DW-doctor-34-4-1: a glob must not report a bytecode file as a surface."""
     package = tmp_path / "pkg"
