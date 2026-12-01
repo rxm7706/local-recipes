@@ -1,7 +1,8 @@
 """Doctor Story 78.1 (spec-pyforge-doctor CAP-29 and CAP-102, amended 2026-11-30; row
 DW-doctor-cursor-pilot-2026-11-30-1): a resolution line a branch writes cites only what exists.
 
-``hunk-survival`` resolves each citation of each ``resolution:`` line its range writes on a row resolved at head --
+``hunk-survival`` resolves each citation of each ``resolution:`` line its range wrote that still stands on a row
+resolved at head (ruling D69) --
 a path among head's tracked files with its line or symbol, a test node's file and its ``def``, a bare test name some
 tracked ``*.py`` file defines, a SHA that is an ancestor of head -- and fails a ``fixed:`` line written by a commit
 that changes only planning files unless it names a commit that changed code. A line dated, and written by a commit
@@ -175,7 +176,7 @@ _GOOD = f"`{_CODE}:5`; `tests/test_core.py::test_alpha`"
 
 
 def test_row_citation_pass_fails_each_line_whose_citation_does_not_exist(tmp_path: Path) -> None:
-    rows = {f"DW-p-{n}": _Row() for n in range(1, 10)}
+    rows = {f"DW-p-{n}": _Row() for n in range(1, 11)}
     repo = _Repo(tmp_path, rows)
     repo.resolve("DW-p-1", f"{_ON_CUTOFF} — fixed: {_GOOD}")
     repo.resolve("DW-p-2", f"{_ON_CUTOFF} — fixed: `src/app/missing.py:4`; `tests/test_core.py::test_alpha`")
@@ -187,13 +188,17 @@ def test_row_citation_pass_fails_each_line_whose_citation_does_not_exist(tmp_pat
     # Backdated: the line says 2026-11-20, but the commit that writes it is dated on the cutoff.
     repo.resolve("DW-p-8", f"{_BEFORE_CUTOFF} — fixed: `src/app/also_missing.py:1`; `tests/test_core.py::test_alpha`")
     repo.resolve("DW-p-9", f"{_ON_CUTOFF} — fixed: `core.py:5` and `app/core.py::beta`; `test_beta*`")
+    # The same bad text twice in one commit is one line to judge (the re-review's L1).
+    repo.resolve("DW-p-10", f"{_ON_CUTOFF} — fixed: `src/app/twice.py:1`; `tests/test_core.py::test_alpha`")
+    repo.rows["DW-p-10"].resolutions.append(repo.rows["DW-p-10"].resolutions[0])
     repo.commit("fix and close", _ON_CUTOFF, code=True)
 
     code, findings = _row_findings(repo)
 
     assert code == 2
     failed = _failed(findings, _CITATION)
-    assert set(failed) == {"DW-p-2", "DW-p-3", "DW-p-4", "DW-p-5", "DW-p-6", "DW-p-7", "DW-p-8"}, sorted(failed)
+    assert set(failed) == {"DW-p-2", "DW-p-3", "DW-p-4", "DW-p-5", "DW-p-6", "DW-p-7", "DW-p-8", "DW-p-10"}
+    assert len([f for f in findings if f["check"] == _CITATION and f["evidence"].get("id") == "DW-p-10"]) == 1
     named = {ident: [c["citation"] for c in f["evidence"]["citations"]] for ident, f in failed.items()}
     assert named["DW-p-2"] == ["src/app/missing.py:4"]
     assert named["DW-p-3"] == [f"{_CODE}:999"]
@@ -259,17 +264,22 @@ def test_row_a_line_the_branch_corrected_is_judged_as_corrected(tmp_path: Path) 
     repo = _Repo(tmp_path, rows)
     repo.resolve("DW-c-1", f"{_ON_CUTOFF} — fixed: `src/app/typo.py:2`; `tests/test_core.py::test_alpha`")
     repo.resolve("DW-c-2", f"{_ON_CUTOFF} — fixed: `src/app/typo.py:2`; `tests/test_core.py::test_alpha`")
-    repo.commit("fix, with a typo in two closure lines", _ON_CUTOFF, code=True)
-    # Ruling D69: DW-c-1's line is corrected in place, so it stands no more; DW-c-2 keeps its bad line beside a new one.
-    repo.rows["DW-c-1"].resolutions = [f"{_ON_CUTOFF} — fixed: {_GOOD}"]
-    repo.rows["DW-c-2"].resolutions.append(f"{_ON_CUTOFF} — fixed: {_GOOD}")
+    fix = repo.commit("fix, with a typo in two closure lines", _ON_CUTOFF, code=True)
+    # Ruling D69: DW-c-1's line is corrected in place, so the bad text stands no more; DW-c-2 keeps its bad line beside
+    # a new one. A ledger-only correction names the fix commit, as every planning-only `fixed:` line must.
+    repo.rows["DW-c-1"].resolutions = [f"{_ON_CUTOFF} — fixed: {fix[:12]} at {_GOOD}"]
+    repo.rows["DW-c-2"].resolutions.append(f"{_ON_CUTOFF} — fixed: {fix[:12]} at {_GOOD}")
     repo.commit("correct the closure lines", _ON_CUTOFF)
 
     code, findings = _row_findings(repo)
 
     assert code == 2
+    assert not [f for f in findings if f["evidence"].get("id") == "DW-c-1" and f["status"] == "fail"], findings
     failed = _failed(findings, _CITATION)
     assert set(failed) == {"DW-c-2"}, sorted(failed)
+    assert [f["check"] for f in findings if f["evidence"].get("id") == "DW-c-2" and f["status"] == "fail"] == [
+        _CITATION
+    ]
     assert "correct the line this branch wrote" in failed["DW-c-2"]["message"]
 
 
@@ -332,6 +342,30 @@ def test_a_line_dated_on_the_cutoff_is_judged_even_in_a_commit_dated_before_it(t
     findings = hunk_survival.gather(repo.path, base=repo.base, head="HEAD")
 
     assert {f.evidence["id"] for f in findings if f.check == _CITATION and f.status.value == "fail"} == {"DW-e-1"}
+
+
+def test_a_ledger_only_correction_that_names_no_code_commit_is_unbacked(tmp_path: Path) -> None:
+    repo = _Repo(tmp_path, {"DW-t-1": _Row()})
+    repo.resolve("DW-t-1", f"{_ON_CUTOFF} — fixed: `src/app/typo.py:2`; `tests/test_core.py::test_alpha`")
+    repo.commit("fix, with a typo", _ON_CUTOFF, code=True)
+    repo.rows["DW-t-1"].resolutions = [f"{_ON_CUTOFF} — fixed: {_GOOD}"]
+    repo.commit("correct the line, ledger only, naming no SHA", _ON_CUTOFF)
+
+    findings = hunk_survival.gather(repo.path, base=repo.base, head="HEAD")
+
+    failed = {(f.check, f.evidence.get("id")) for f in findings if f.status.value == "fail"}
+    assert failed == {(_UNBACKED, "DW-t-1")}, failed
+
+
+def test_an_unreadable_committer_date_is_a_cannot_evaluate_warn(tmp_path: Path) -> None:
+    repo, _code_commit, planning = _helper_repo(tmp_path)
+
+    class _NoDate(hunk_survival._Repo):
+        def git(self, *args: str) -> str | None:
+            return "" if args[:2] == ("show", "-s") else super().git(*args)
+
+    with pytest.raises(hunk_survival._Unevaluable):
+        hunk_survival._commit_day(_NoDate(repo.target), planning)
 
 
 def test_the_evidence_cutoff_is_the_day_the_rule_landed() -> None:
@@ -548,6 +582,12 @@ def test_every_row_node_module_starts_its_child_through_the_guard() -> None:
         tree = ast.parse((here / name).read_text(encoding="utf-8"))
         assert not _starts_a_child(tree), f"{name} starts a doctor child outside run_source_child"
         assert not _names_sys_executable(tree), f"{name} names sys.executable outside run_source_child"
+
+
+def test_the_ast_check_catches_a_child_started_through_a_list() -> None:
+    tree = ast.parse("import subprocess, sys\ncmd = [sys.executable, '-m', 'x']\nsubprocess.run(cmd)\n")
+
+    assert _names_sys_executable(tree) == [2]
 
 
 def test_the_ast_check_catches_a_direct_child() -> None:

@@ -102,7 +102,8 @@ move of a cited file never reds a line already on `main`. Three steps:
    `date.fromisoformat` where they use it.
 2. **The citation check (`hunk_survival.py`).** For each `resolution:` line the range writes on a row resolved at head
    (pass 1 of `_judged_rows`, `hunk_survival.py:485-508`, already lists them with their commit), resolve each citation
-   in head's tree, with plain git only:
+   in head's tree, with plain git only (since operator ruling D69 of 2026-12-01, only the lines that stand on the row at
+   head, each written by the first commit in the range that wrote that exact text):
    - A path resolves when head's tree holds it, or holds a path that ends in its file name and contains its directories
      in order (`pyforge-core/landing_evidence.py` resolves to `src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py`).
    - A line `n` (or `n-m`) exists when one such file has at least `n` (or `m`) lines. A `::symbol` exists when one such
@@ -643,3 +644,17 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   all seven row nodes (D64): a local per-hunk simulation of the union (`63fd215436` to the follow-up, three lines of
   context) read every judged hunk failing at least one node, the import hunk unjudged in every node (a covered pure
   add), and the docstring hunks inert. Still `in-review` until AC9.
+- 2026-12-01: the re-review of the follow-up `62c8cd4a0b` (fresh session; notes `rereview-78-1.md`, verdict approve
+  with follow-ups). H1: the corrected-line node now writes its ledger-only corrections naming the fix commit's SHA, as
+  every planning-only `fixed:` line must, and asserts the corrected row has no FAIL of any check; an in-process case
+  shows the trap (a ledger-only correction naming no SHA reads `hunk-survival-unbacked-fix`), and how-to step 4 says it.
+  M1, the scope of ruling D69, recorded: D69 covers the citation pass; the survival pass keeps reading every line the
+  range wrote, so a later line re-cites the row (building survival candidates from standing lines alone would drop a
+  code commit whose `fixed:` line was corrected in a ledger-only commit). L1: one text is judged once, inside one commit
+  too. L2: an in-process case for an unreadable `%cs`. L3: a positive case for the `sys.executable` AST check. L4: the
+  module and function texts say "the lines that stand at head" (the `pixi.toml` description moves with its next change,
+  since it re-dates twelve pages). L5: the first closure line's anchor is corrected in place to the citation pass's
+  first line (D69 allows a line this branch wrote). L6: AC4's grandfathered count is 483 under D69 (lines superseded in
+  `29ed526669..3bc0160e1d` no longer count); the earlier entry's 610 predates D69. Info: M2's first-parent rule also
+  backs a line naming a merge of `origin/main` into a branch, the same class as `DW-doctor-78-1`. The commit changes
+  `hunk_survival.py`, so it re-cites the row (D64). Still `in-review` until AC9.

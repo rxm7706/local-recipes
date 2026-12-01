@@ -52,7 +52,9 @@ any repository makes ``git apply`` ignore the patch's paths and pass.
 commit that also changes production code fails, batch or not, since nothing tells its change from the others'.
 
 **Citations (doctor Story 78.1, CAP-29 and CAP-102 amended 2026-11-30).** Each ``resolution:`` line the range writes
-on a row resolved at ``head`` is judged once, at ``head``, when its own date or the committer date (``%cs``) of the
+that still stands on a row resolved at ``head`` (operator ruling D69: a line the branch corrected is judged as
+corrected, written by the first commit in the range that wrote that exact text; the survival pass above keeps reading
+every line the range wrote) is judged once, at ``head``, when its own date or the committer date (``%cs``) of the
 commit that wrote it is on or after ``chain.RESOLUTION_EVIDENCE_CUTOFF``; every other line is counted as
 grandfathered, so a later move of a cited file never reds a line already on ``main``. ``chain.resolution_line_citations``
 reads its citations (77.1's patterns; a URL, a host-prefixed token, an all-digit run id and a dotted module name are
@@ -70,8 +72,8 @@ OK, with the counts, when no fix is gone. One ``hunk-survival-citation`` FAIL pe
 not resolve, naming the row, the commit that wrote the line and each citation with its reason; one
 ``hunk-survival-unbacked-fix`` FAIL per planning-only ``fixed:`` line that names no commit that changed code; and,
 when no line fails, one ``hunk-survival-citation`` OK whose evidence holds ``judged``, ``judged_rows`` and
-``grandfathered``, reported beside any survival FAIL. An unresolvable ``base`` or ``head``, no merge base, or a ledger blob that
-cannot be read is one cannot-evaluate WARN (``hunk-survival-unevaluable``, ``spec-pyforge-doctor:AD-15``); anything
+``grandfathered``, reported beside any survival FAIL. An unresolvable ``base`` or ``head``, no merge base, a ledger blob
+that cannot be read, or a commit whose committer date cannot be read is one cannot-evaluate WARN (``hunk-survival-unevaluable``, ``spec-pyforge-doctor:AD-15``); anything
 else raised is folded into one WARN by the outer ``degrade_on_exception`` net.
 
 **Plain git, read-only, independent.** Every git read goes through ``cli_bridge.run_git``
@@ -470,7 +472,8 @@ class _Judged:
     commit: str | None = None
     #: The files of ``commit`` this row owns (see ``_owned``).
     files: list[str] = field(default_factory=list)
-    #: Each commit in the range that wrote resolution lines for the row, with the lines it wrote (Story 78.1).
+    #: The row's resolution lines that stand at head, each under the first commit in the range that wrote that exact
+    #: text (Story 78.1; ruling D69).
     written: list[tuple[str, list[str]]] = field(default_factory=list)
 
 
@@ -563,8 +566,11 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
         seen: set[str] = set()
         standing: list[tuple[str, list[str]]] = []
         for commit, values in written:
-            kept = [v for v in values if v in at_head.resolutions and v not in seen]
-            seen.update(kept)
+            kept: list[str] = []
+            for value in values:
+                if value in at_head.resolutions and value not in seen:
+                    seen.add(value)  # once per text, inside one commit too (the re-review's L1)
+                    kept.append(value)
             if kept:
                 standing.append((commit, kept))
         entry = _Judged(project, ledger, ident, locations, written=standing)
@@ -746,7 +752,7 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                 outside = [f for f in repo.fix_paths(row.commit) if not _is_test_path(f)]
                 if outside:
                     scope.append((row, outside))
-        # Story 78.1: each line the range writes on a row resolved at head cites only what exists there, and a
+        # Story 78.1: each line the range wrote that stands on a row resolved at head (D69) cites only what exists, and a
         # `fixed:` line a planning-only commit writes names the commit that changed code. A line judged by neither
         # its own date nor its commit's is grandfathered.
         extensions = _tracked_extensions(repo, rng.head_sha)
@@ -913,8 +919,8 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
 
 def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tuple[Finding, ...]:
     """Judge whether each row resolved in ``merge-base(base, head)..head`` still has its fix at ``head``, whether a
-    test-only row's fix touched tests only, and whether each resolution line the range writes cites only what exists
-    (``spec-pyforge-doctor:CAP-102``).
+    test-only row's fix touched tests only, and whether each resolution line the range wrote that stands at ``head``
+    cites only what exists (``spec-pyforge-doctor:CAP-102``; ruling D69).
 
     One FAIL per row whose fix is gone and per test-only row whose commit changed another path; one OK with the
     counts when no fix is gone; one FAIL per judged resolution line whose citation does not exist at ``head`` and per

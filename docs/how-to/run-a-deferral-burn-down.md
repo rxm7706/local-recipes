@@ -123,7 +123,8 @@ not exist is a `hunk-survival-citation` FAIL. A `fixed:` line written in a commi
 name the SHA of the commit that changed the code, or it is a `hunk-survival-unbacked-fix` FAIL. Lines dated, and
 written, before the rule landed are counted, not judged. Only the lines that stand on the row at the branch's head
 are judged (ruling D69): a line this branch wrote and `main` does not yet hold may be corrected in place, and the
-corrected line is what the check reads. A line on `main` is never rewritten; reopen the row instead.
+corrected line is what the check reads. A line on `main` is never rewritten; reopen the row instead. A `fixed:` line corrected in a commit that changes only
+planning files must name the SHA of the commit that changed the code, as any such line must.
 
 ### 5. The last mile
 
