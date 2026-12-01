@@ -12282,7 +12282,6 @@ So that an unattended session never runs where the session guardrails fail open.
 **And** a test holds that every packaged profile parses with or without the field; the packaged Claude and Cursor records, and the live-tree test that holds them (CAP-306's success), are steward Story 156.5's to write; and marshal's suites pass
 **Status:** done
 
-
 ## Epic 137: Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)
 
 Minted 2026-11-30 from the station Dream's entry of the same date, "the repo overlay carries the Cursor hook record it replaces", on operator ruling D60 of 2026-11-30 (section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`). The tracked overlay `_bmad-output/harness-profiles/cursor.toml` replaces the packaged Cursor profile whole and carries no hook record, so every unattended Cursor dispatch from this repository has been refused since Story 135.1 merged. One story, one PR, ahead of Phase 3; Epic 136 is the unmerged Phase 3 branch's (`harness-parity-phase3`). No capability text moves.
