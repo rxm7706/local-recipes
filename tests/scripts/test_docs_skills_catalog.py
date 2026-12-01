@@ -3,10 +3,16 @@ spec-pyforge-doctor CAP-84): docs/reference/skills-catalog.md generated
 from every ``.claude/skills/*/`` directory's own frontmatter, across the
 three real on-disk layouts (plain SKILL.md, SKF-exported active/<name>/
 SKILL.md, skill-brief.yaml fallback) plus a non-skill support directory.
+
+Story 79.1: in a git work tree, only the skill directories git lists without
+ignoring them render, so a hook-deployed, gitignored skill (the caveman
+SessionStart hook's ``.claude/skills/caveman/``) never makes the page differ
+from CI's checkout.
 """
 
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -126,3 +132,61 @@ def test_main_write_then_check_roundtrip(
     # A new skill, not yet regenerated -> --check reds it.
     _write_plain_skill(tmp_path, "bmad-second", "d")
     assert m.main() == 1
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+
+def _init_repo_with_ignored_skill(root: Path) -> None:
+    """A git work tree holding a tracked skill, an untracked new skill, a
+    gitignored hook-deployed skill and a directory whose only file is ignored."""
+    _git(root, "init", "-q")
+    (root / ".gitignore").write_text(
+        "**/.claude/skills/caveman/\n__pycache__/\n", encoding="utf-8"
+    )
+    _write_plain_skill(root, "bmad-tracked", "tracked")
+    _write_plain_skill(root, "bmad-new", "untracked, not ignored")
+    _write_plain_skill(root, "caveman", "deployed by a hook, ignored")
+    cache_only = root / ".claude" / "skills" / "cfe-skeleton" / "__pycache__"
+    cache_only.mkdir(parents=True)
+    (cache_only / "SKILL.md").write_text(
+        "---\nname: cfe-skeleton\ndescription: d\n---\n", encoding="utf-8"
+    )
+    _git(root, "add", ".gitignore", ".claude/skills/bmad-tracked")
+
+
+def test_discover_skills_skips_a_gitignored_skill_directory(tmp_path: Path):
+    _init_repo_with_ignored_skill(tmp_path)
+
+    names = {s["name"] for s in m.discover_skills(tmp_path)}
+
+    assert names == {"bmad-tracked", "bmad-new"}
+
+
+def test_render_in_a_git_tree_matches_the_render_without_the_ignored_skill(
+    tmp_path: Path,
+):
+    _init_repo_with_ignored_skill(tmp_path)
+    with_hook_dir = m.render(tmp_path, _STAMP)
+
+    (tmp_path / ".claude" / "skills" / "caveman" / "SKILL.md").unlink()
+    (tmp_path / ".claude" / "skills" / "caveman").rmdir()
+
+    assert with_hook_dir == m.render(tmp_path, _STAMP)
+    assert "caveman" not in with_hook_dir
+
+
+def test_discover_skills_reads_every_directory_outside_a_git_work_tree_top(
+    tmp_path: Path,
+):
+    # A root inside another repository is not that repository's top: every
+    # directory is read, as before, so the outer repository's rules never apply.
+    _git(tmp_path, "init", "-q")
+    (tmp_path / ".gitignore").write_text("inner/\n", encoding="utf-8")
+    inner = tmp_path / "inner"
+    _write_plain_skill(inner, "bmad-example", "d")
+
+    names = {s["name"] for s in m.discover_skills(inner)}
+
+    assert names == {"bmad-example"}

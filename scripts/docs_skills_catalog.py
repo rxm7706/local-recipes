@@ -16,6 +16,15 @@ assumed -- a skill directory is data, not code):
 * not a skill at all (`shared/`, `knowledge/`): neither shape resolves --
   skipped, not a finding.
 
+Only the directories git keeps are read (Story 79.1, spec-pyforge-doctor
+CAP-84). In a git work tree whose top is the root, a directory counts only
+when ``git ls-files --cached --others --exclude-standard`` lists a file under
+it: tracked, or untracked and not ignored (a new skill renders before its
+first commit). A gitignored directory a hook deploys into each checkout (the
+caveman SessionStart hook's ``.claude/skills/caveman/``) never renders, so the
+page is the same in every checkout, CI's included. Any other root reads every
+directory, as before.
+
 Usage::
 
     python scripts/docs_skills_catalog.py            # regenerate + write + stamp
@@ -25,6 +34,7 @@ Usage::
 from __future__ import annotations
 
 import argparse
+import subprocess
 import sys
 from pathlib import Path
 
@@ -38,9 +48,11 @@ TASK_NAME = "docs-skills-catalog"
 _INTRO = """\
 # Skills catalog
 
-Every `.claude/skills/*/` directory that carries a `SKILL.md` (directly, or
-one level under its `active/` symlink for an SKF-exported skill), with the
-`name`/`description` its own frontmatter declares. Category is derived
+Every `.claude/skills/*/` directory git keeps (tracked, or untracked and not
+ignored) that carries a `SKILL.md` (directly, or one level under its
+`active/` symlink for an SKF-exported skill), with the `name`/`description`
+its own frontmatter declares. A gitignored directory a hook deploys into a
+checkout is not listed. Category is derived
 from the directory name's prefix (`bmad-`, `pyforge-`, `skf-`; everything
 else is "project"). See `.claude/skills/*/SKILL.md` itself for the full
 skill body -- this page is a lookup index, not a substitute for reading one.
@@ -85,13 +97,56 @@ def _skill_frontmatter(entry: Path) -> dict | None:
     return None
 
 
+def _git_kept_skill_dirs(root: Path) -> set[str] | None:
+    """The ``.claude/skills/`` directory names git lists a file under without
+    ignoring it (tracked, or untracked and not ignored), or ``None`` when
+    ``root`` is not the top of a git work tree -- then every directory counts."""
+    try:
+        top = subprocess.run(
+            ["git", "rev-parse", "--show-toplevel"],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            text=True,
+        ).stdout.strip()
+    except (OSError, subprocess.CalledProcessError):
+        return None
+    if not top or Path(top).resolve() != root.resolve():
+        return None
+    listed = subprocess.run(
+        [
+            "git",
+            "ls-files",
+            "-z",
+            "--cached",
+            "--others",
+            "--exclude-standard",
+            "--",
+            ".claude/skills",
+        ],
+        cwd=root,
+        check=True,
+        capture_output=True,
+        text=True,
+    ).stdout
+    kept: set[str] = set()
+    for path in listed.split("\0"):
+        parts = path.split("/")
+        if len(parts) > 3 and parts[:2] == [".claude", "skills"]:
+            kept.add(parts[2])
+    return kept
+
+
 def discover_skills(root: Path) -> list[dict]:
     skills_dir = root / ".claude" / "skills"
     skills: list[dict] = []
     if not skills_dir.is_dir():
         return skills
+    kept = _git_kept_skill_dirs(root)
     for entry in sorted(skills_dir.iterdir()):
         if not entry.is_dir():
+            continue
+        if kept is not None and entry.name not in kept:
             continue
         frontmatter = _skill_frontmatter(entry)
         if frontmatter is None:
