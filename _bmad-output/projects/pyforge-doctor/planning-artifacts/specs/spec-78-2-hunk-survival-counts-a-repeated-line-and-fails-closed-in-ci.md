@@ -253,8 +253,10 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
     alone, fails a node (the Intent's list), so none reads `name-error`. The workflow's `run:` goes with them, listed
     as not judged.
 
-  Rule 6's window runs from the merge-base with `origin/main` to each fix commit (the sixth look's Medium), less
-  every other row's fix commit. The rows' `location:` names `hunk_survival.py`, and
+  Rule 6's window runs from the merge-base with `origin/main` to each row's last fix commit, the last commit in the
+  report's `fix_commits` (`merge-base..<last fix commit>^`; the sixth look's Medium; ruling D68 on the eighth look at `2629c7dd22`, M1: so a commit
+  between a code fix and a test-only follow-up sits in the window, never in none), less every row's fix-writing
+  commits. The rows' `location:` names `hunk_survival.py`, and
   row -3's fix commit has judged hunks in `sources/__main__.py` too, a file rule 6 also judges once it judges every
   `.py` file the fix commit's judged hunks touch (the fifth look's G4). So each window holds, beside this story's own
   preparatory commit (row -2's, if any):
@@ -267,8 +269,14 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
 
   No other commit touches `hunk_survival.py` or `sources/__main__.py` before each row's last fix commit. Row -3's
   `location:` also names `.github/workflows/detectors.yml`, which steward Story 157.3 edits: an edit that sits in
-  157.3's fix commit is left out as another row's fix, and any other commit that touches the workflow lands after row
-  -3's last fix commit, or rule 6 judges it as row -3's preparatory commit and its `.py` hunks read `unpinned`. A
+  157.3's fix-writing commits is left out as another row's fix, and any other commit that touches the workflow lands
+  after row -3's last fix commit, or rule 6 judges it as row -3's preparatory commit and its `.py` hunks read
+  `unpinned`. **The pair is ordered (ruling D68; the eighth look at `2629c7dd22`, M2).** `prove-row` reverts a row's
+  `.yml` hunks too, and needs their context lines intact, and this story edits the hunk-survival step's comment and
+  `run:` (`:314-320`), two lines above the comment of 157.3's receipt step (`:322`). So whichever of 157.3 and this story lands
+  its first `detectors.yml` commit first, its independent review and its follow-ups land before the other's first
+  `detectors.yml` commit: a follow-up landed after the other's edit would revert its row's union across that edit,
+  and the union would exit 2. A
   refactor is pinned in its fix commit or left out of the PR, since a refactor in a judged preparatory commit reads
   `unpinned`.
 - **A review follow-up joins its row's fix (ruling D64; the sixth look's H2).** A follow-up commit that changes a
@@ -280,8 +288,9 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
   follow-up as its `commit`. A follow-up that does not re-cite its row is judged by no proof; every code change of a
   row re-cites it. The union must reverse-apply at the follow-up's tree, or `prove-row` exits 2, and another row's
   later commit that rewrote the fix's lines can stop it. So row -3's hunks in `hunk_survival.py` stay in `gather`,
-  apart from row -2's in `_undone` and its helpers, and a follow-up for row -3 lands before Story 78.3's first commit
-  touches `sources/__main__.py` where the review allows. A follow-up for row -2 that lands after row -3's fix commit
+  apart from row -2's in `_undone` and its helpers, and this story's independent review and every follow-up land
+  before Story 78.3's first commit, as steward Story 157.1's rule 3 requires of every row-fixing Story (ruling D66;
+  D68: the order is mandatory). A follow-up for row -2 that lands after row -3's fix commit
   leaves that commit out as row -3's. A late follow-up that cannot keep that order re-cites the latest row whose fix
   touched its lines (row -3, or Story 78.3's row -4 for `sources/__main__.py`) and joins that row's fix (ruling D66;
   the seventh look at `a68f8a10f1`, J1).
@@ -306,9 +315,11 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
   elsewhere may not. If it moves, re-anchor through the SKF tools, never by hand, as Story 77.2 did for 0.1.7: the export
   moves to 0.1.8, and `AGENTS.md`'s SKF block line and `.claude/skills/.export-manifest.json` follow. If no anchor moves,
   the skill, `AGENTS.md` and the manifest stay as they are, and Story 78.3 makes the 0.1.8 export. Any `AGENTS.md`
-  edit here lands before scribe Story 43.3, the first of scribe's 43.x `AGENTS.md` edits, and so before 43.1's cut
-  (the PR's one `AGENTS.md` hand order: 157.3, 157.4, 158.1, 158.2, 158.6 and doctor's SKF-line edits, then 43.3,
-  43.2, 43.1 and 43.4).
+  edit here lands with this story, before its independent review closes, so before Story 78.3, marshal Story 136.1
+  and steward 158.6's edit (ruling D68, M4), and before scribe Story 43.3, the first of scribe's 43.x `AGENTS.md`
+  edits, and so before 43.1's cut (the PR's one `AGENTS.md` hand order: 157.3, 157.4, 158.1, 158.2 and 158.6, with
+  doctor's SKF-line edits each landing inside its own Story, before 136.1 and so before 158.6's, then 43.3, 43.2,
+  43.1 and 43.4).
 - Update the `hunk-survival-check` task description (`pixi.toml:1638-1640`): the count clause, and "a FAIL with
   `--fail-unevaluable`, as the blocking Detectors step runs it". The task's `cmd` does not change. Then run
   `docs-pixi-tasks` and `pyforge steward estate reconcile`, as Story 78.1 does.
@@ -493,7 +504,9 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   with the last one as one fix, each hunk of their net change reverted alone at the last fix commit's tree); D65 of 2026-11-30 (the
   render of `spec-pyforge-steward:CAP-186` that carries D63 and D64); D66 of 2026-11-30 (each row-fixing Story's
   independent review, and its follow-ups, land before any dependent Story's first commit; a late follow-up that
-  cannot keep that order re-cites the latest row whose fix touched those lines); D1 of 2026-11-29 (the blocking step whose command this story changes). All are recorded in section 1 of the Tier-3 gap
+  cannot keep that order re-cites the latest row whose fix touched those lines); D68 of 2026-11-30 (the chain approved
+  for implementation on the eighth look's M1-M4: rule 6's window ends at the row's last fix commit, M1; this story
+  and steward Story 157.3 ordered on `detectors.yml`, M2; doctor's SKF-line edits inside their Stories, M4); D1 of 2026-11-29 (the blocking step whose command this story changes). All are recorded in section 1 of the Tier-3 gap
   analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Co-governor: spec-pyforge-steward, for steward's `tests/meta/test_detectors_blocking_steps.py` only (memlog line,
@@ -504,8 +517,10 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); after Story 78.1, before Story 78.3. The
   preparatory commit, if the count rule needs a helper, comes first, then the fix commits of rows -2 and -3;
   `prove-row` judges each (D58). A review follow-up re-cites its row and joins that row's fix (D64), or, landing late,
-  the latest row whose fix touched its lines (D66). Any `AGENTS.md` SKF-line edit lands before
-  scribe Story 43.3, and so before 43.1's cut. AC10 waits for steward's `--per-hunk` on the branch, and the story reads
+  the latest row whose fix touched its lines (D66); the story's independent review and its follow-ups land before
+  Story 78.3's first commit, and before steward Story 157.3's first `detectors.yml` commit when this story's lands
+  first (else after 157.3's review and follow-ups; D68, M2). Any `AGENTS.md` SKF-line edit lands with this story,
+  before 136.1 and 158.6's edit, and before scribe Story 43.3, and so before 43.1's cut (D68, M4). AC10 waits for steward's `--per-hunk` on the branch, and the story reads
   `done` only after AC10 passes.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5).
@@ -576,3 +591,11 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
 - 2026-11-30: the seventh look at `a68f8a10f1` (J1) and ruling D66. A late review follow-up that cannot keep the
   stated order re-cites the latest row whose fix touched its lines and joins that row's fix. The follow-up bullet,
   the Rulings and the Landing say so. No AC or CAP text moves. Still `draft`.
+- 2026-11-30: the eighth look at `2629c7dd22` (M1, M2, M4 and the 78.2 Low) and ruling D68. Rule 6's window now ends
+  at each row's last fix commit, the last commit in `fix_commits`, as steward Story 157.1 and `spec-pyforge-steward:CAP-186` say (M1). This
+  story and steward Story 157.3 both edit `.github/workflows/detectors.yml` (`:314-320` here, the receipt step from
+  `:322` there), so whichever lands its first `detectors.yml` commit first has its independent review and follow-ups
+  land before the other's first `detectors.yml` commit (M2). The follow-up bullet no longer leaves the order to the review:
+  the story's review and its follow-ups land before Story 78.3's first commit. Any SKF-line edit of `AGENTS.md` lands
+  with this story, before marshal Story 136.1 and steward 158.6's edit (M4). No AC or doctor CAP text moves. Still
+  `draft`.

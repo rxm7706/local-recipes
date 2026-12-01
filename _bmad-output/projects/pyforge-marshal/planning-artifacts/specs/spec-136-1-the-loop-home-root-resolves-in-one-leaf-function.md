@@ -304,8 +304,10 @@ suites, Platform CI's local twin and `lint-types` exit 0
   spec-pyforge-core:CAP-12 (realized); AD-66, AD-67 and AD-68 as written; no AD moves.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort
   (`spec-pyforge-core` is hosted in the marshal project, as Epics 14, 52, 63, 71 and 117 were).
-- Rulings: the operator's rulings of 2026-11-29 and 2026-11-30 (D21, D30 as amended by D37, D31, and D66: doctor
-  78.3's independent review and its follow-ups land before this Story's first commit), recorded in section 1 of the Tier-3
+- Rulings: the operator's rulings of 2026-11-29 and 2026-11-30 (D21, D30 as amended by D37, D31, D66: doctor
+  78.3's independent review and its follow-ups land before this Story's first commit, and D68: the chain approved for
+  implementation on the eighth look's M1-M4, whose M1 ends rule 6's window at the row's last fix commit and whose M4
+  lands 78.3's SKF re-anchor commit before this Story), recorded in section 1 of the Tier-3
   gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
   Its section 5 item 7 and its section 6 Phase 3 item 20 name this work.
 - Epic: Epic 136, minted with this story.
@@ -316,8 +318,10 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - Cross-station: doctor Story 78.3's row `DW-doctor-cursor-pilot-2026-11-30-4` has `location:` `sources/`. Under
   ruling D58, `prove-row` judges as a preparatory commit every commit that touches that path in the row's window
   (steward Story 157.1's rule 6, as the sixth look at `8c4eb8103d` reads it):
-  - the window runs from the merge-base with `origin/main` to the commit before the row's last fix commit, never
-    from a previous closure;
+  - the window runs from the merge-base with `origin/main` to the row's last fix commit, the last commit in the
+    report's `fix_commits` (`merge-base..<last fix commit>^`; ruling D68 on the eighth look at `2629c7dd22`, M1: so a
+    commit between the code fix and a test-only follow-up sits in the window, never in none), never from a previous
+    closure;
   - it excludes every other row's fix commit, and, by ruling D64, the row's own earlier fix commits, whose hunks are
     judged with the last one as the fix;
   - a pure add in it that only another row's fix commit uses reads `not-judged` (`prepares <station>:<DW-id>`, the
@@ -335,7 +339,7 @@ suites, Platform CI's local twin and `lint-types` exit 0
   (the re-review of `ee376d331d`, a low finding); hand order 136.1, then 136.2.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
   and the blocked ones land later in their own PRs); one writer at a time. The full hand order is doctor 78.3 with
-  its independent review and its follow-ups (D66), then 136.1, then 136.7 with its independent review and its
+  its independent review, its follow-ups and its SKF re-anchor commit (D66, D68), then 136.1, then 136.7 with its independent review and its
   follow-ups (D66), then 136.4, then 136.2. Steward 158.6 also comes after 136.1.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). That includes `spec-pyforge-core` as co-governor of every station's
@@ -386,3 +390,8 @@ suites, Platform CI's local twin and `lint-types` exit 0
   re-cite fallback cannot serve here, since this Story closes no row. The Binding's rule-6 bullet now reads
   `prepares <station>:<DW-id>` and states the descent condition, as steward Story 157.1 reads it. No AC, surface or CAP
   text moves. Nothing is implemented.
+- 2026-11-30, after the eighth look at `2629c7dd22` (M1 and M4; ruling D68 of that day, which approves the chain for
+  implementation): the Binding's rule-6 bullet ends the window at the row's last fix commit, the last commit in
+  `fix_commits`, in the words doctor Stories 78.1 to 78.3 now use, so a commit between a code fix and a test-only
+  follow-up is judged. The Landing names 78.3's SKF re-anchor commit among the work that lands before this Story
+  (M4). No AC, surface or CAP text moves. Nothing is implemented.

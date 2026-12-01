@@ -283,8 +283,10 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
     is a traceback and a `degrade_on_exception` WARN a finding with `exception`, each a crash the guard reads with
     its own exception line. None of the three lets the node pass on a missing name, so D63's residual risk, a node
     that passes through a fallback (Story 78.1's bullet), is not on its path either.
-- Rule 6's window runs from the merge-base with `origin/main` to the fix commit (the sixth look's Medium), less every
-  other row's fix commit, so Stories 78.1's and 78.2's fix commits are left out. The
+- Rule 6's window runs from the merge-base with `origin/main` to the row's last fix commit, the last commit in the
+  report's `fix_commits` (`merge-base..<last fix commit>^`; the sixth look's Medium; ruling D68 on the eighth look at `2629c7dd22`, M1: so a commit
+  between the code fix and a test-only follow-up sits in the window, never in none), less every row's fix-writing
+  commits, so Stories 78.1's and 78.2's fix commits are left out. The
   row's `location:` is `sources/`, and the fix commit's judged hunks also touch `models.py` (the member) and
   `scripts/detectors.py` (the pair), files rule 6 also judges once it judges every `.py` file the fix commit's judged
   hunks touch (the fifth look's G4). So the window also holds Story 78.1's preparatory commit (`sources/chain.py`,
@@ -317,7 +319,11 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
   - `test_sources_unmeasured.py`'s `DETECTORS_CI_NAMES` and `BORN_UNEVALUABLE_NAMES`;
   - `tests/scripts/test_detectors_doctor_sources.py`.
 - Add the blocking step after the hunk-survival step in `.github/workflows/detectors.yml`, and extend the header's (3)
-  paragraph (`:38-45`) to name the third source.
+  paragraph (`:38-45`) to name the third source. The new step sits between the hunk-survival step's `run:` (`:320`)
+  and the comment of steward Story 157.3's receipt step (`:322`), so the order ruling D68 sets for 157.3 and Story
+  78.2 (the eighth look's M2) holds for this story too: whichever of 157.3 and this story lands its first
+  `detectors.yml` commit first, its independent review and its follow-ups land before the other's first
+  `detectors.yml` commit, since `prove-row` reverts a row's `.yml` hunks with their context lines.
   - In steward's `tests/meta/test_detectors_blocking_steps.py`, add the command to `_BLOCKING` (`:26-29`), and widen
     the order test (`:63-67`): its expected list at `:67` is today the literal `[after + 1, after + 2]`, so it becomes
     one index per `_BLOCKING` entry (`[after + 1, after + 2, after + 3]`), and the three steps sit right after
@@ -331,9 +337,15 @@ PR: AC9 runs `prove-row --per-hunk`, which steward Stories 157.1 and 157.2 land)
 - Re-anchor the compiled doctor skill through the SKF tools: the new `Source` member moves the anchors after
   `models.py:409`, and the new import moves `main` in `sources/__main__.py`. The export is 0.1.8, re-anchored: Story
   78.2's 0.1.8 if 78.2 had to re-anchor, else made here. `AGENTS.md`'s SKF block and
-  `.claude/skills/.export-manifest.json` follow. The `AGENTS.md` edit lands before scribe Story 43.3, the first of
-  scribe's 43.x `AGENTS.md` edits, and so before 43.1's cut (the PR's one `AGENTS.md` hand order: 157.3, 157.4,
-  158.1, 158.2, 158.6 and doctor's SKF-line edits, then 43.3, 43.2, 43.1 and 43.4).
+  `.claude/skills/.export-manifest.json` follow. **The re-anchor commit lands with this story (ruling D68; the eighth
+  look at `2629c7dd22`, M4).** It lands before this story's independent review closes, and so before marshal Story
+  136.1's first commit and steward Story 158.6's `AGENTS.md` edit, which lands after 136.1; a review follow-up that
+  moves an anchor re-anchors again before the review closes. It touches no `.py` file and nothing under `sources/`,
+  so rule 6 does not judge it, but landing it after 136.1 would break D66's order in wording, so D66 holds for it as
+  for every commit of this story. The `AGENTS.md` edit also lands before scribe Story 43.3, the first of scribe's
+  43.x `AGENTS.md` edits, and so before 43.1's cut (the PR's one `AGENTS.md` hand order: 157.3, 157.4, 158.1, 158.2
+  and 158.6, with doctor's SKF-line edits each landing inside its own Story, before 136.1 and so before 158.6's,
+  then 43.3, 43.2, 43.1 and 43.4).
 - Re-read and amend, each with `verified:` moved to the day of the change:
   - `docs/how-to/run-a-deferral-burn-down.md`: steps 7 and 8, the "How to tell it worked" table and `sources:`;
   - `docs/how-to/run-and-understand-detectors.md`, line 32: the blocking steps now include `burn-down-audit`;
@@ -508,7 +520,9 @@ suites exit 0
   one as one fix, each hunk of their net change reverted alone at the last fix commit's tree); D65 of 2026-11-30 (the render of
   `spec-pyforge-steward:CAP-186` that carries D63 and D64); D66 of 2026-11-30 (each row-fixing Story's independent
   review, and its follow-ups, land before any dependent Story's first commit: this story's before marshal Story
-  136.1's); D1 of 2026-11-29 (the blocking step's shape); D14 of
+  136.1's); D68 of 2026-11-30 (the chain approved for implementation on the eighth look's M1-M4: rule 6's window ends
+  at the row's last fix commit, M1; the SKF re-anchor commit lands with this story, before 136.1, M4; and M2's
+  `detectors.yml` order, applied to this story's step); D1 of 2026-11-29 (the blocking step's shape); D14 of
   2026-11-29 (the how-to's run shape, whose step 7 this check holds).
   All are recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
@@ -522,8 +536,10 @@ suites exit 0
   and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs); last of Epic 78. The preparatory commit
   comes first, then the fix commit; `prove-row` judges both (D58), and a review follow-up re-cites the row and joins
   the fix (D64). Marshal Story 136.1, which edits `sources/marshal.py` inside this row's `location:`, lands after this
-  story's independent review and its follow-ups (D66; Boundaries). Its
-  `AGENTS.md` SKF-line edit lands before scribe Story 43.3, and so before 43.1's cut. AC9 waits for steward's
+  story's independent review and its follow-ups (D66; Boundaries). The SKF re-anchor commit, with its `AGENTS.md`
+  SKF-line edit, lands with this story, before its review closes, so before 136.1 and steward 158.6's `AGENTS.md`
+  edit (D68, M4), and before scribe Story 43.3, and so before 43.1's cut. This story's first `detectors.yml` commit
+  and steward Story 157.3's keep D68's M2 order (Boundaries). AC9 waits for steward's
   `--per-hunk` on the branch, and the story reads `done` only after AC9 passes.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5).
@@ -601,3 +617,9 @@ suites exit 0
   follow-ups land before 136.1's first commit. A new Boundaries bullet says so, and that D66's re-cite fallback cannot
   serve here, since 136.1 closes no row; the window bullet, AC9's prose, the Rulings and the Landing follow. AC9's
   command is unchanged. No CAP text moves. Still `draft`.
+- 2026-11-30: the eighth look at `2629c7dd22` (M1, M4) and ruling D68. Rule 6's window now ends at the row's last fix
+  commit, the last commit in `fix_commits`, as steward Story 157.1 and `spec-pyforge-steward:CAP-186` say (M1). The SKF re-anchor commit
+  lands with this story, before its independent review closes, so before marshal Story 136.1 and steward 158.6's
+  `AGENTS.md` edit, keeping D66's order uniform (M4); the hand-order list says doctor's SKF-line edits land inside
+  their own Stories. The new blocking step sits beside steward Story 157.3's receipt step, so M2's `detectors.yml`
+  order (157.3 and Story 78.2) is applied to this story too. No AC or doctor CAP text moves. Still `draft`.

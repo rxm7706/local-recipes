@@ -9115,7 +9115,13 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   follow-up that only adds a test joins the fix it re-cites; and a failing test pins a hunk whatever the other tests
   show. 158.7 stops reading Cursor's first event, which always says "default" and lists no server, and shows instead
   what `--force` lets through and what a session without it is refused, and that a dispatch session never reaches the
-  recipe server. D67 approves the one render of the CAP-186 text these fixes move.
+  recipe server. D67 approves the one render of the CAP-186 text these fixes move. **Amended an eighth time the same
+  day after the eighth look at `2629c7dd22`** (operator ruling D68, the gap analysis section 1): D68 approves the chain
+  for implementation once four small fixes land. A fix's preparation is judged right up to its last commit, so nothing
+  slipped in between a fix and a follow-up that only adds a test escapes the proof. Two Stories that edit the same CI
+  workflow lines take turns, each finishing its review first, and doctor's skill re-anchor lands inside its own Story.
+  158.7 runs the dispatch session first, checks that Cursor holds no standing approval for the recipe server, shows the
+  server's tool missing in that session, and leaves removing the probe's approval to the operator.
   **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
   `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after

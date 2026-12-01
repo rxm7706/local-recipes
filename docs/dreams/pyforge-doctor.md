@@ -1079,7 +1079,12 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   (`a68f8a10f1`) adds D66 of 2026-11-30: each row-fixing Story's independent review, and its follow-ups, land before
   any dependent Story's first commit, so marshal Story 136.1 now waits for Story 78.3's review and its follow-ups,
   and a late follow-up that cannot keep a stated order re-cites the latest row whose fix touched its lines. No doctor
-  CAP text moves.
+  CAP text moves. The eighth look (`2629c7dd22`) adds D68 of 2026-11-30, which approves the chain for implementation
+  once its M1-M4 land: rule 6's window ends at a row's last fix commit, the last in `fix_commits` (M1, in
+  `spec-pyforge-steward:CAP-186`); Story 78.2 and steward Story 157.3 both edit the Detectors workflow, so whichever lands its first edit
+  there first has its review and follow-ups land before the other's (M2), and Story 78.3's step beside those lines
+  keeps the same order; Story 78.3's SKF re-anchor commit lands with 78.3, before marshal Story 136.1 (M4); and the
+  review-first order is mandatory. No doctor CAP text moves.
   **Constraints:** every source stays read-only and keeps Doctor's verdict model; a step
   that blocks on one is steward's, in ruling D1's shape. A citation is judged at the head of the range that writes it;
   a line dated and committed before `RESOLUTION_EVIDENCE_CUTOFF` (the committer date of the commit that adds it, Story
