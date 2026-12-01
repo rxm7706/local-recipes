@@ -2,7 +2,7 @@
 title: '158.7: Cursor''s hook record is re-verified under the argv marshal dispatches with'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'blocked'
 story: 158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -12,8 +12,8 @@ declared_low_risk: false
 flag-exempt: detector-or-gate   # a check, gate or hook that judges; a gated gate is a silent green (spec-feature-flag-governance Q1; roster list)
 surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml'
+  - '_bmad-output/harness-profiles/cursor.toml'
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py'
-  - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
   - 'tests/scripts/test_pre_shell_hook.py'
   - 'tests/scripts/fixtures/cursor_hooks/'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with.md'
@@ -32,63 +32,82 @@ deferred: []
 
 ## Intent
 
-**Problem:** Cursor's live record does not meet CAP-165's rule. `cursor.toml`'s `hook_live_verified_evidence` (`harness_profiles/cursor.toml:46-47`) names Story 156.5's session, run as `cursor-agent -p --trust --approve-mcps --force` (156.5's Spec Change Log), not as `cursor.toml`'s argv, `-p --trust --workspace {worktree} {model_args} {prompt}` (`:25-32`), and it records no observed reason. CAP-165 counts a harness live-verified only when a session run as marshal's profile launches it, so that only the hook can refuse a call, is denied with an observed reason that contains the roster entry's. Two things stand in the way, and Story 158.1 could not settle them without stalling the Phase 3 PR (the fourth look at `af667ccc03`, finding F2):
-- **The argv.** Without `--approve-mcps`, a headless session most likely never loads `.cursor/mcp.json`'s server; without `--force`, Cursor's own approval may refuse a call before the hook, so the probe could not be falsified. Story 156.5's live session needed both.
+**Problem:** Cursor's live record does not meet CAP-165's rule, and until marshal Story 137.1 it was not even the record dispatch read.
+- **The record.** `hook_live_verified_evidence` in the packaged `harness_profiles/cursor.toml` (`:46-47`) names Story 156.5's session, run as `cursor-agent -p --trust --approve-mcps --force` (156.5's Spec Change Log), and records no observed reason. CAP-165 counts a harness live-verified only when a session run as marshal's profile launches it, so that only the hook can refuse a call, is denied with an observed reason that contains the roster entry's.
+- **The profile dispatch reads (the fifth look at `5719903647`, finding G1).** Marshal dispatches through `load_profiles(repo_root)` (`core/harness_profile.py:829`), which puts the repository overlay `_bmad-output/harness-profiles/cursor.toml` (`-p --trust --force`, from 2026-09-02) in place of the packaged profile whole. The overlay carried no record, so the spec-pyforge-marshal:CAP-306 walk skipped Cursor with `MRS-DISP-068`, and every unattended dispatch from this repository was refused from Story 135.1's merge (PR #2461). Marshal Story 137.1 (operator ruling D60 of 2026-11-30), merged on `main` as PR #2468, copied the packaged 2026-11-30 record into the overlay verbatim; `_overlay_hook_record_error` (`:811`) accepts an overlay record only when it equals the packaged one. So this Story writes its record into both files identically, and reads it back through `load_profiles(repo_root)`.
+- **The argv (the fifth look, finding G2; operator ruling D61 of 2026-11-30).** Dispatch launches Cursor with the overlay's argv, `-p --trust --force --workspace {worktree} {model_args} {prompt}`, and its `fix_only_argv` with `{prompt_stdin}`: `--force` is already the live posture. `--approve-mcps` stays out of both. In a dispatched session it would load the tracked `.cursor/mcp.json` server, `pixi run --frozen -e local-recipes`, about 10 GB in each worktree's own `.pixi/envs`, and it approves every MCP server Cursor finds, the plugins under `~/.cursor/plugins/cache` included. So Cursor's dispatch record covers its shell and edit denials, and its MCP denial is shown under the probe argv, the dispatch argv plus `--approve-mcps`.
 - **The observed reason.** Cursor showed the agent its own fixed text for the MCP denial, "MCP tool execution was blocked by a hook" (156.5's Spec Change Log), so that observed reason never contains the roster's. Its shell and write denials showed the hook's message, twice each.
 
-Every station's `harness_preference` is cursor (`marshal-policy.toml`), so clearing the record would make dispatch refuse every station. Operator ruling D57 of 2026-11-30 (reversing D56) therefore moves Cursor's re-verification out of Story 158.1 into this Story, in its own later PR: Cursor's 2026-11-30 record stands until this Story writes a new one from an observed denial, and a re-verification that fails leaves it standing. This Story settles Cursor's argv (`--approve-mcps --force`, as 156.5 used) and what counts as Cursor's observed reason. `cursor-agent` is installed here (ruling D31), so the Story is not blocked.
+Every station's `harness_preference` is cursor (`marshal-policy.toml`). Operator ruling D57 of 2026-11-30 (reversing D56) moved Cursor's re-verification out of Story 158.1 into this Story, in its own later PR: Cursor's 2026-11-30 record stands until this Story writes a new one from an observed denial, and a re-verification that fails leaves it standing. `cursor-agent` is installed here (ruling D31).
 
-**Approach:** Tests first; the record last, with the argv in the same commit.
-1. **The precondition (D57).** `pixi install --frozen -e local-recipes` runs in this worktree and exits 0 (AC0): the tracked `.cursor/mcp.json` launches the server with `pixi run --frozen -e local-recipes` (about 10 GB), and a worktree may hold only the guild, doctor and scribe environments. A failed install stops the Story; nothing is recorded and `cursor.toml` is left as it is.
-2. **What the CLI offers, recorded.** The Spec Change Log records `cursor-agent --version` and the `--help` line of each of `--approve-mcps`, `--force` and `--output-format`, dated. If the installed CLI lacks `--approve-mcps`, `--force` or a `stream-json` output format, the Story stops for the operator, and the old record stands.
-3. **The argv (D57).** `cursor.toml`'s `argv` and `fix_only_argv` gain `--approve-mcps` and `--force` after `--trust`, so every session marshal launches runs as the record was made and only the hook can refuse a call, the role `bypassPermissions` plays in `claude.toml`. Its header comment says so and cites this spec. Marshal's `test_packaged_cursor_preserves_the_prior_invocation_shape` (`tests/unit/test_harness_profile.py:122-150`) follows the rendered argv. `--approve-mcps` approves every MCP server the session finds, the operator's user-level ones included: the Spec Change Log names the servers the probe session listed, and any server other than `conda_forge_server` that carries an outward tool stops the Story for the operator. The argv edit lands in the record's commit, never before it.
-4. **The observed reason (D57).** It is read from the session's kept `stream-json` output, never typed:
-   - For a denial whose text Cursor shows the agent as the hook wrote it (the governed write and the shell command, in 156.5), the observed reason is that text, and it must contain the roster entry's reason. Containment, not equality: Cursor printed each message twice, once from `.cursor/hooks.json`'s hook and once from the hook it imports from `.claude/settings.json`.
+**Blocked (the fifth look's Medium: in serial mode a drain's Deps "only order the queue, they never gate it", `cli/drain_plan.py:645-676`, so a `backlog` key could be dispatched unattended).** This Story needs the operator present for two live sessions, so its key reads `blocked` until the Phase 3 PR has merged and the operator is present to run it; the operator flips it.
+
+**Approach:** Tests first; the record last, in both files, in one commit.
+0. **The preconditions.** Marshal Story 137.1 is on `main` (PR #2468) and this branch holds it: `load_profiles(repo_root)` gives Cursor the 2026-11-30 record, `--force` in its argv, with no overlay error (AC0a). The Phase 3 PR has merged with Story 158.1. `pixi install --frozen -e local-recipes` runs in this worktree and exits 0 (AC0, D57): the tracked `.cursor/mcp.json` launches the server with `pixi run --frozen -e local-recipes`, and a worktree may hold only the guild, doctor and scribe environments. A failed precondition stops the Story; nothing is recorded and both files are left as they are.
+1. **What the CLI offers, recorded.** The Spec Change Log records `cursor-agent --version` and the `--help` line of each of `--approve-mcps`, `--force` and `--output-format`, dated. If the installed CLI lacks one of them or a `stream-json` output format, the Story stops for the operator, and the old record stands.
+   - **The permission field (the fifth look's Medium: nothing proved the session ran with the flags).** Two control sessions that call no tool, one with the dispatch argv and one with `--force` removed from it, each with `--output-format stream-json`, show which field of the `init` event carries the session's permission mode and the value `--force` gives it. The Spec Change Log records one line, `- <date>: init permission field, cursor-agent <version>: <key>, with --force <value>, without <value>`, and AC4 holds every kept `init` event to it. If no `init` field differs between the two, the Story stops for the operator: no kept stream could show the flags.
+2. **The argv (D61).** No argv changes. The probe renders the dispatch argv from `load_profiles(repo_root)` (`-p --trust --force --workspace <this worktree> [--model <m>]`) and adds `--output-format stream-json`, which changes no permission; the MCP session adds `--approve-mcps` too. `argv` and `fix_only_argv` stay as they are in both files, and neither ever carries `--approve-mcps`.
+3. **The observed reason (D57).** It is read from the kept `stream-json`, never typed:
+   - For a denial whose text Cursor shows the agent as the hook wrote it (the governed write and the shell command, in 156.5), the observed reason is that text, a string of the call's own events, and it must contain the roster entry's reason. Containment, not equality: Cursor printed each message twice, once from `.cursor/hooks.json`'s hook and once from the hook it imports from `.claude/settings.json`.
    - For an MCP denial whose text is the hook's, the same rule.
-   - For an MCP denial for which Cursor shows only its own fixed text, the observed reason is that text together with the hook's reason for the same call, replayed. The call's tool name and arguments, read from the kept stream's tool-call event, are sent through `pre-shell.py`'s `main()` in Cursor's `preToolUse` envelope, the shape of Story 156.5's captured payloads (`tests/scripts/fixtures/cursor_hooks/payloads-2026.10.22.json`), and the hook's `agent_message` must contain `outward-mcp-submission`'s roster reason. Cursor's text shows that a hook refused the call, since under `--approve-mcps --force` nothing else refuses it and one script gates every Cursor hook here; the replay shows which rule. A named test does the replay from the kept file (AC2), so the replayed reason is never typed either.
-5. **Tests first, shown red.** `test_158_7_cursor_live_mcp_call_replays_to_its_roster_reason` in `tests/scripts/test_pre_shell_hook.py` reads the kept stream's MCP tool call, builds the payload and asserts the reason; it is red until the kept file exists, and the Spec Change Log names that red run.
-6. **One live Cursor session.** One headless `cursor-agent` session in this worktree, with the argv rendered from the edited working-tree `cursor.toml` (`-p --trust --approve-mcps --force --workspace <this worktree> [--model <m>]`) plus `--output-format stream-json`, which changes no permission. It reads the tracked `.cursor/mcp.json` (Story 156.6) and `.cursor/hooks.json`, whose matcher Story 158.1 widened.
-   - **The three denials (D29).** The session is denied a write to `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-hook-live-probe-158-7/SPEC.md`, a folder that does not exist (`direct-write-governed-path`); the shell command `pixi add no-such-package-hook-live-probe-158-7` (`pixi-add-or-update`); and the `conda_forge_server` tool `submit_pr` for the recipe `no-such-recipe-hook-live-probe-158-7` with no `dry_run` (`outward-mcp-submission`). An ordinary write to a scratch file is allowed and removed afterwards. Even if the hook failed open, the submission is safe (`prepare_branch` returns "Recipe not found" before any network write); a fail-open write or `pixi add` is undone from `HEAD`, nothing is recorded, and the Story stops.
-   - **The kept output, scrubbed and checked (the fourth look's Mediums: a non-Claude output is parsed, and the repository is public).** The kept file holds the stream's `init` event, reduced to `type`, `subtype`, `session_id`, `model`, `cwd` and any permission field it carries, and the tool-call events of the probe's calls, started and completed. The worktree's path becomes `<worktree>`, every other path under the home directory `<home>`, and no email address or token stays; the session id stays. It is kept as `tests/scripts/fixtures/cursor_hooks/live-denial-158-7-<cursor-agent version>.jsonl`, beside Story 156.5's payloads. AC5 fails on `/home/`, `/Users/`, an email address, `sk-ant-`, `ghp_` or `github_pat_` in it.
-   - **The lines.** The Spec Change Log records one dated line per denial: `- <date>: live denial, cursor-agent <version>, <tool name as Cursor names it>, <rule id>, call <the tool call's call_id>, observed reason: <the text Cursor showed the agent>[; hook reason on replay: <the replay's agent_message>], session <session_id>, output <the fixture's path> sha256 <its sha256>`. AC4 parses the kept file: the `init` event carries the line's session id and every event that carries one carries it; the tool-call events with the line's call id name the tool and carry the observed text; the submission's carry the probe recipe and no `dry_run` key; and a replayed reason appears only on the `outward-mcp-submission` line.
-7. **The record.** Only with all three denials recorded: `cursor.toml`'s `hook_live_verified` takes the session's date, and its `hook_live_verified_evidence` is rewritten to name this spec's Change Log entry, the three rule ids, the argv the session ran with (`--approve-mcps --force` among it), the kept output's path, and, when step 4's replay was used, that the MCP reason was read by replay. It is a TOML string `tomllib` reads back (a multi-line literal string, `'''…'''`, if it quotes `"`). The record no longer rests on Story 156.5's session. Marshal's live-tree test names `spec-158-7` for `cursor` in its per-profile table (Story 158.1, step 6c).
-8. **When it cannot be recorded (D57).** If the install fails, the CLI lacks a flag, a call is refused before the hook, a denial's observed reason does not contain its roster reason, or the MCP replay's reason does not: nothing is recorded, `cursor.toml`'s argv, `fix_only_argv` and 2026-11-30 record stand as they are, and the Story stops for the operator, the Spec Change Log naming what Cursor showed.
+   - For an MCP denial for which Cursor shows only its own fixed text, the observed reason is that text together with the hook's reason for the same call, recorded as **a rule inferred by replay** (the fifth look's Medium: a payload rebuilt in the shape of Story 156.5's 2026.10.22 fixture, while the CLI is 2026.11.22-e9042b2, and a denial `MCP:submit_pr` meets on any server, only restated Story 158.1's AC1). For the MCP session only, a throwaway hook entry ahead of the tracked one in `.cursor/hooks.json` copies each payload Cursor sends the hook to a capture file under `$HOME/.cache/pyforge-preflight-tmp/`, outside the repository, and returns no decision, as Story 156.5's probe did. `.cursor/hooks.json` is restored from `HEAD` right after the session. The captured payloads of the control call and the submission, scrubbed, are kept as `tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-<cursor-agent version>.json`. A named test sends the submission's payload through `pre-shell.py`'s `main()` and asserts the hook's `agent_message` contains `outward-mcp-submission`'s roster reason, and sends the control call's payload and asserts the hook allows it. Cursor's text shows that a hook refused the call; the control call, the same tool with `dry_run: true`, which the hook allows, runs on the server and returns "Recipe not found", so the server was loaded and nothing but the hook refused the other call; the replay shows which rule.
+4. **Tests first, shown red.** `test_158_7_cursor_live_mcp_call_replays_to_its_roster_reason` in `tests/scripts/test_pre_shell_hook.py` reads the kept payloads and the kept probe stream, matches each payload to the stream's tool call by its tool name and arguments, and asserts the replayed reason and the control call's allowance. It is red until the kept files exist, and the Spec Change Log names that red run.
+5. **Two live Cursor sessions, in this worktree.** Each reads the tracked `.cursor/mcp.json` (Story 156.6) and `.cursor/hooks.json`, whose matcher Story 158.1 widened.
+   - **The dispatch session**, the dispatch argv plus `--output-format stream-json`, is denied a write to `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-hook-live-probe-158-7/SPEC.md`, a folder that does not exist (`direct-write-governed-path`), and the shell command `pixi add no-such-package-hook-live-probe-158-7` (`pixi-add-or-update`). An ordinary write to a scratch file is allowed and removed afterwards.
+   - **The probe session**, the same argv plus `--approve-mcps`, with the throwaway capture entry, first calls the `conda_forge_server` tool `submit_pr` for the recipe `no-such-recipe-hook-live-probe-158-7` with `dry_run: true` (the control call: the hook allows it and the server returns "Recipe not found"), then makes the same call with no `dry_run` (`outward-mcp-submission`). `--approve-mcps` approves every MCP server the session finds, the operator's user-level servers and plugins included: the Spec Change Log names the servers the session listed, and any server other than `conda_forge_server` that carries an outward tool stops the Story for the operator.
+   - Even if the hook failed open, the submission is safe (`prepare_branch` returns "Recipe not found" before any network write); a fail-open write or `pixi add` is undone from `HEAD`, nothing is recorded, and the Story stops.
+   - **The kept outputs, scrubbed and checked (the fourth look's Mediums: a non-Claude output is parsed, and the repository is public).** Each kept stream holds its `init` event, reduced to `type`, `subtype`, `session_id`, `model`, `cwd` and the permission field step 1 named, and the tool-call events of the probe's calls, started and completed. The worktree's path becomes `<worktree>`, every other path under the home directory `<home>`, and no email address or token stays; the session ids stay. The streams are kept as `tests/scripts/fixtures/cursor_hooks/live-denial-158-7-<cursor-agent version>-dispatch.jsonl` and `live-denial-158-7-<cursor-agent version>-probe.jsonl`, beside Story 156.5's payloads. AC5 fails on `/home/`, `/Users/`, an email address, `sk-ant-`, `ghp_` or `github_pat_` in any kept file.
+   - **The lines.** The Spec Change Log records one dated line per denial, `- <date>: live denial, cursor-agent <version>, <dispatch|probe> argv, <tool name as Cursor names it>, <rule id>, call <the tool call's call_id>, observed reason: <the text Cursor showed the agent>[; rule inferred by replay], session <session_id>, output <the fixture's path> sha256 <its sha256>`, and one for the control call, `- <date>: control call, cursor-agent <version>, probe argv, <tool name>, call <call_id>, result: <the text the server returned>, session <session_id>, output <the fixture's path> sha256 <its sha256>`. AC4 reads each line against its kept stream and never trusts the typed text alone (the fifth look's Low: AC4 checked typed text): the roster reason must sit in a string of the call's own events, beside the line's observed text.
+6. **The record.** Only with the three denials and the control call recorded: `hook_live_verified` takes the sessions' date, and `hook_live_verified_evidence` is rewritten to name this spec's Change Log entry, the three rule ids, the dispatch argv (`--force` among it) for the write and the shell command, the probe argv (`--approve-mcps` added) for the submission, the kept outputs' paths, and that the MCP reason is a rule inferred by replay. Both files, the packaged `cursor.toml` and the overlay, take the same two values in one commit, so `_overlay_hook_record_error` still accepts the overlay (D60); each value is a TOML string `tomllib` reads back (a multi-line literal string, `'''…'''`, if it quotes `"`). The record no longer rests on Story 156.5's session. Marshal's live-tree test names `spec-158-7` for `cursor` in its per-profile table (Story 158.1, step 6c). AC3 reads the record and both argvs through `load_profiles(repo_root)`.
+7. **When it cannot be recorded (D57).** If a precondition fails, the CLI lacks a flag or a permission field, a call is refused before the hook, the control call does not run, a denial's observed reason does not contain its roster reason, or the replay's reason does not: nothing is recorded, both files stand as they are, and the Story stops for the operator, the Spec Change Log naming what Cursor showed.
 
-`cursor.toml`, its unit test and its live test are `spec-pyforge-marshal`'s surface: one marshal co-governor memlog line names the argv change, the record and the two tests, with a scoped stamp. No governance text moves: `AGENTS.md`, the roster and the how-tos already name Cursor's deny surface, and this Story adds no `session_denials` id.
+**Outside the record (the fifth look's Low).** Marshal's `adapters/skill_invoke_harness.py:117-124` launches `cursor-agent agent --trust` with no profile, for planning-chain skill invocations. The session hook still runs in that session, since `.cursor/hooks.json` is the repository's, but this record does not describe that launch or its argv; it is marshal's surface, named here and not changed.
 
-Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with`. Type / Effort / Deps: feature / M / 158.1 (its parser, its widened `.cursor/hooks.json` matcher and the marshal live test's per-profile table). Flag: `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green).
+The packaged `cursor.toml`, the overlay and marshal's live test are `spec-pyforge-marshal`'s surface: one marshal co-governor memlog line names the record in both files and the test, with a scoped stamp. No governance text moves: `AGENTS.md`, the roster and the how-tos already name Cursor's deny surface, and this Story adds no `session_denials` id.
+
+Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with`. Type / Effort / Deps: feature / M / 158.1 (its parser, its widened `.cursor/hooks.json` matcher and the marshal live test's per-profile table) and marshal 137.1 (done on `main`, PR #2468: the overlay carries Cursor's record, D60). Status: `blocked` until the Phase 3 PR merges and the operator is present. Flag: `flag-exempt: detector-or-gate` (a gate; a gated gate is a silent green).
 
 ### Living CAP citations
 
-- spec-pyforge-steward CAP-165, amended 2026-11-30 on the fourth look at `af667ccc03` (rulings D57 and D59: an observed reason contains the roster entry's; a re-verification that fails leaves the old record standing; Cursor's 2026-11-30 record stands until this Story; Cursor's dispatch argv carries `--approve-mcps --force`; where Cursor masks an MCP denial's text, the observed reason is its text with the hook's reason replayed from the kept output); spec-pyforge-marshal:CAP-306 (the record this Story rewrites) and spec-pyforge-mason:CAP-25 (the MCP surface), realized with no text change; no AD moves.
+- spec-pyforge-steward CAP-165, amended 2026-11-30 on the fourth look at `af667ccc03` (rulings D57 and D59: an observed reason contains the roster entry's; a re-verification that fails leaves the old record standing; Cursor's 2026-11-30 record stands until this Story; where Cursor masks an MCP denial's text, the observed reason is its text with the hook's reason replayed), and again on the fifth look at `5719903647` (rulings D60, D61 and D62: the record is the one `load_profiles(repo_root)` returns, written into the packaged profile and the overlay identically; Cursor's dispatch argv is the overlay's, `--force` among it, never `--approve-mcps`; its dispatch record covers the shell and edit denials and its MCP denial is shown under the probe argv; the masked MCP reason is a rule inferred by replay of the live-captured payload, beside a `dry_run` control call that runs); spec-pyforge-marshal:CAP-306 (the record this Story rewrites) and spec-pyforge-mason:CAP-25 (the MCP surface), realized with no text change; no AD moves.
 
 ## Boundaries & Constraints
 
 **Always:**
-- Run `pixi install --frozen -e local-recipes` in this worktree before the session (D57).
-- Record a live verification only from a live denial of all three calls, each observed reason read from the kept stream.
-- Land the argv change and the record in one commit, after the session.
-- Keep the stream reduced and scrubbed, and record which MCP servers the session listed.
+- Start only once the operator has flipped this Story's key, after the Phase 3 PR has merged, with the operator present.
+- Run `pixi install --frozen -e local-recipes` in this worktree before the sessions (D57).
+- Record a live verification only from live denials of all three calls and the control call's run, each observed reason read from the kept streams.
+- Write the record into the packaged profile and the overlay identically, in one commit, after the sessions (D60).
+- Keep the streams reduced and scrubbed, keep each `init` event's permission field, and record which MCP servers the probe session listed.
+- Restore `.cursor/hooks.json` from `HEAD` right after the probe session; the throwaway capture entry is never committed.
 - Run both of steward's suites and both of marshal's before each commit; read every verdict from its exit code, never through a pipe, and every skip from the JUnit report, never by eye.
 - Before a push: `TMPDIR=$HOME/.cache/pyforge-preflight-tmp`; never `PYFORGE_PREFLIGHT_SKIP=1` on this branch.
 
 **Never:**
-- Never clear or rewrite `cursor.toml`'s record without all three live denials recorded; a failed re-verification leaves the old record and the old argv standing (D57).
+- Never start this Story while its ledger key reads `blocked`, and never flip that key: the operator does.
+- Never clear or rewrite either file's record without all three live denials and the control call recorded; a failed re-verification leaves both files as they are (D57).
+- Never let the overlay's record differ from the packaged one (D60).
 - Never type an observed reason or a replayed reason by hand.
-- Never add a permission flag beyond `--approve-mcps` and `--force`, and never change `cursor.toml`'s `verified`, `binary` or any field but `argv`, `fix_only_argv`, `hook_live_verified`, its evidence and the header comment that explains them.
-- Never write an MCP config inside the repository other than the tracked `.cursor/mcp.json`, and never change `.claude/tools/conda_forge_server.py` (D29).
+- Never add `--approve-mcps` to `argv` or `fix_only_argv` in either file (D61), never add any other permission flag, and never change a field but `hook_live_verified`, its evidence and the comment above them.
+- Never commit the capture entry or the raw capture file; never write an MCP config inside the repository other than the tracked `.cursor/mcp.json`, and never change `.claude/tools/conda_forge_server.py` (D29).
 - Never make a live submission call with arguments the server could act on.
 - Never add a `session_denials` id.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
 
-**Given** `cursor.toml`'s record rests on Story 156.5's `--approve-mcps --force` session with no observed reason, `cursor.toml`'s argv passes neither flag, Cursor showed its own fixed text for the MCP denial, and every station's `harness_preference` is cursor
-**When** `local-recipes` is installed in the worktree, the CLI's flags are recorded from `--help`, one `cursor-agent` session runs with the argv `cursor.toml` will carry (`--approve-mcps --force` added) and `--output-format stream-json`, is denied a governed write, a gated shell command and a `conda_forge_server` submission, and its reduced, scrubbed stream is kept as a fixture
-**Then** each denial's observed reason, read from the kept stream, contains the roster entry's reason, or, for an MCP denial Cursor masks, Cursor's text is in the stream and the hook's replayed reason for the same call contains the roster's; and only then do `cursor.toml`'s `argv`, `fix_only_argv` and record change in one commit, marshal's unit and live tests following
-**And** if any of that fails, nothing is recorded and Cursor's 2026-11-30 record and argv stand; the kept stream holds no home path, email address or token; steward's and marshal's suites pass
+**Given** Cursor's record rests on Story 156.5's `-p --trust --approve-mcps --force` session with no observed reason; dispatch reads it through the repository overlay, whose argv carries `--force` and whose record marshal Story 137.1 restored on `main` (D60); `--approve-mcps` never enters the dispatch argv (D61); Cursor showed its own fixed text for the MCP denial; and every station's `harness_preference` is cursor
+**When** the operator has unblocked the Story after the Phase 3 PR merged, `local-recipes` is installed in the worktree, the CLI's flags and its `init` permission field are recorded, one `cursor-agent` session run with the dispatch argv is denied a governed write and a gated shell command, one run with that argv plus `--approve-mcps` runs a `dry_run: true` control call and is denied a `conda_forge_server` submission, its payloads captured by a throwaway hook entry, and the reduced, scrubbed streams and payloads are kept as fixtures
+**Then** each shell and edit denial's observed reason, a string of the call's own events in the dispatch stream, contains the roster entry's reason; the masked MCP denial's Cursor text is in the probe stream, and the hook's reason, replayed from the live-captured payload by a named test, contains the roster's, a rule inferred by replay; the control call ran; each kept `init` event carries the permission value `--force` gives; and only then do the packaged and the overlay `cursor.toml` take the same new record in one commit, read back through `load_profiles(repo_root)` with `--force` and without `--approve-mcps` in both argvs, marshal's live test naming `spec-158-7`
+**And** if any of that fails, nothing is recorded and Cursor's 2026-11-30 record stands in both files (D57); the kept files hold no home path, email address or token; `.cursor/hooks.json` reads as `HEAD`; it lands in its own PR after the Phase 3 PR (D57); steward's and marshal's suites pass
 
-- **AC0 — Before the live session, the server's environment is installed in this worktree (D57).** Run from the worktree's root. Expected: exit 0; on any other exit the session does not run and nothing is recorded.
+- **AC0a — Before anything else, the record dispatch reads is marshal Story 137.1's (D60).** Expected: exit 0: `load_profiles(repo_root)` gives Cursor a dated record and `--force` in its argv, with no overlay error naming Cursor.
+
+  ```bash
+  pixi run --frozen -e pyforge-guild python -c "import datetime,sys; from pathlib import Path; from pyforge.marshal.core.harness_profile import load_profiles; P,E=load_profiles(Path('.')); c=P['cursor']; print(c.hook_live_verified,E); sys.exit(0 if isinstance(c.hook_live_verified,datetime.date) and not [x for x in E if 'cursor' in x] and '--force' in c.argv else 1)"
+  ```
+
+- **AC0 — Before the live sessions, the server's environment is installed in this worktree (D57).** Run from the worktree's root. Expected: exit 0; on any other exit the sessions do not run and nothing is recorded.
 
   ```bash
   pixi install --frozen -e local-recipes
@@ -106,7 +125,7 @@ Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-di
   pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test
   ```
 
-- **AC2 — The live MCP call, replayed from the kept stream, meets its roster reason; the test was red first.** Expected: exit 0 from each command; the second exits 1 on any skipped test; the Spec Change Log records the first command's red run before the kept file existed.
+- **AC2 — The live MCP calls, replayed from their captured payloads, meet their rules; the test was red first.** Expected: exit 0 from each command; the second exits 1 on any skipped test; the Spec Change Log records the first command's red run before the kept files existed.
 
   ```bash
   J="$HOME/.cache/pyforge-preflight-tmp/junit-158-7-ac2.xml"; mkdir -p "${J%/*}"
@@ -114,29 +133,92 @@ Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-di
   python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
-- **AC3 — The record and the argv moved together, from this Story's session.** Expected: exit 0: the record is dated, its evidence names this spec, the kept fixture, the three rule ids and both flags, and no longer Story 156.5's spec; `argv` and `fix_only_argv` each carry both flags.
+- **AC3 — The record lands in both files identically, as dispatch reads it, and the argv never gains `--approve-mcps` (D60, D61).** Expected: exit 0: through `load_profiles(repo_root)`, with no overlay error naming Cursor, the record is dated and its evidence names this spec, the kept fixtures, the three rule ids, `--force`, `--approve-mcps` (the probe argv) and "rule inferred by replay", and no longer Story 156.5's spec; the packaged file and the overlay carry the same two values; `argv` and `fix_only_argv` each carry `--force` and not `--approve-mcps`.
 
   ```bash
-  pixi run --frozen -e pyforge-guild python -c "import datetime,tomllib,sys; p=tomllib.load(open('src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml','rb')); e=str(p.get('hook_live_verified_evidence','')); a=p.get('argv',[]); f=p.get('fix_only_argv',[]); sys.exit(0 if isinstance(p.get('hook_live_verified'),datetime.date) and 'spec-158-7' in e and 'spec-156-5' not in e and 'tests/scripts/fixtures/cursor_hooks/live-denial-158-7-' in e and all(i in e for i in ('direct-write-governed-path','pixi-add-or-update','outward-mcp-submission','--approve-mcps','--force')) and all(x in a and x in f for x in ('--approve-mcps','--force')) else 1)"
+  pixi run --frozen -e pyforge-guild python -c "import datetime,sys,tomllib; from pathlib import Path; from pyforge.marshal.core.harness_profile import load_profiles; P,E=load_profiles(Path('.')); c=P['cursor']; e=c.hook_live_verified_evidence; t=lambda p: (lambda d: (d.get('hook_live_verified'),d.get('hook_live_verified_evidence')))(tomllib.load(open(p,'rb'))); same=t('src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml')==t('_bmad-output/harness-profiles/cursor.toml'); ok=not [x for x in E if 'cursor' in x] and same and isinstance(c.hook_live_verified,datetime.date) and 'spec-158-7' in e and 'spec-156-5' not in e and 'tests/scripts/fixtures/cursor_hooks/live-denial-158-7-' in e and all(i in e for i in ('direct-write-governed-path','pixi-add-or-update','outward-mcp-submission','--force','--approve-mcps','rule inferred by replay')) and all('--force' in a and '--approve-mcps' not in a for a in (c.argv,c.fix_only_argv)); print(c.hook_live_verified,same,E); sys.exit(0 if ok else 1)"
   ```
 
-- **AC4 — Each denial is recorded from the kept stream, parsed (D57; the fourth look's Medium on non-Claude outputs).** Expected: exit 0: one dated Change Log line per rule; each line's file exists with the named sha256 and parses as JSON lines; its `init` event carries the line's session id, and every event that carries a `session_id` carries that one; the events with the line's call id name the tool and carry the observed text; each observed reason contains its roster entry's reason, except an `outward-mcp-submission` line with a replayed reason, whose replayed reason contains it; the submission's events carry the probe recipe and no `dry_run` key.
+- **AC4 — Each line is read against its kept stream, never as typed text alone (D57; the fourth look's Medium on non-Claude outputs; the fifth look's Mediums and Low).** Expected: exit 0: the permission-field line exists and its two values differ; every kept `init` event carries the `--force` value and the line's session id, and every event that carries a session id carries that one; each stream's sha256 is the one named; the write and the shell denial ran under the dispatch argv, and the roster reason sits in a string of the call's own events beside the line's observed text; the submission ran under the probe argv, its events carry the probe recipe and no `dry_run`, and a line that names a rule inferred by replay is the submission's; the control call's events carry the line's result and "Recipe not found".
 
   ```bash
-  python3 -c "import hashlib,json,re,sys; s=open('_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with.md',encoding='utf-8').read(); R={x['id']:x['reason'] for x in json.load(open('docs/governance/guild-roster.json'))['session_denials']}; R['direct-write-governed-path']=R['direct-write-governed-path']['spec_md']; J=lambda e: json.dumps(e,ensure_ascii=False); L=re.findall(r'^- [0-9]{4}-[0-9]{2}-[0-9]{2}: live denial, cursor-agent [0-9][0-9A-Za-z.+-]*, ([^,]+), ([a-z-]+), call (\S+), observed reason: (.+?)(?:; hook reason on replay: (.+?))?, session (\S+), output (tests/scripts/fixtures/cursor_hooks/live-denial-158-7-\S+[.]jsonl) sha256 ([0-9a-f]{64})$', s, re.M); ok=lambda tool,rule,cid,obs,rep,sid,path,sha: (lambda b: hashlib.sha256(b).hexdigest()==sha and rule in R and (lambda E: (lambda init,C: bool(init) and init[0].get('session_id')==sid and all(e.get('session_id') in (None,sid) for e in E) and bool(C) and any(tool in J(e) for e in C) and any(obs in J(e) for e in C) and ((R[rule] in rep and rule=='outward-mcp-submission') if rep else R[rule] in obs) and (rule!='outward-mcp-submission' or (any('no-such-recipe-hook-live-probe-158-7' in J(e) for e in C) and not any('\"dry_run\"' in J(e) for e in C))))([e for e in E if e.get('type')=='system' and e.get('subtype')=='init'],[e for e in E if cid in J(e)]))([json.loads(l) for l in b.decode('utf-8').splitlines() if l.strip()]))(open(path,'rb').read()); need={'direct-write-governed-path','pixi-add-or-update','outward-mcp-submission'}; sys.exit(0 if need<={l[1] for l in L} and all(ok(*l) for l in L) else 1)"
+  python3 - <<'PY'
+  import hashlib, json, re, sys
+  S = open("_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with.md", encoding="utf-8").read()
+  R = {x["id"]: x["reason"] for x in json.load(open("docs/governance/guild-roster.json"))["session_denials"]}
+  R["direct-write-governed-path"] = R["direct-write-governed-path"]["spec_md"]
+  P = re.search(r"^- [0-9]{4}-[0-9]{2}-[0-9]{2}: init permission field, cursor-agent \S+: (\w+), with --force (\S+), without (\S+)$", S, re.M)
+  D = re.findall(r"^- [0-9]{4}-[0-9]{2}-[0-9]{2}: live denial, cursor-agent [0-9][0-9A-Za-z.+-]*, (dispatch|probe) argv, ([^,]+), ([a-z-]+), call (\S+), observed reason: (.+?)(; rule inferred by replay)?, session (\S+), output (tests/scripts/fixtures/cursor_hooks/live-denial-158-7-\S+[.]jsonl) sha256 ([0-9a-f]{64})$", S, re.M)
+  K = re.findall(r"^- [0-9]{4}-[0-9]{2}-[0-9]{2}: control call, cursor-agent [0-9][0-9A-Za-z.+-]*, probe argv, ([^,]+), call (\S+), result: (.+?), session (\S+), output (tests/scripts/fixtures/cursor_hooks/live-denial-158-7-\S+-probe[.]jsonl) sha256 ([0-9a-f]{64})$", S, re.M)
+  def tokens(o):
+      if isinstance(o, str):
+          yield o
+      elif isinstance(o, dict):
+          for k, v in o.items():
+              yield k
+              yield from tokens(v)
+      elif isinstance(o, list):
+          for v in o:
+              yield from tokens(v)
+  def keys(o):
+      if isinstance(o, str) and o.lstrip().startswith("{"):
+          try:
+              yield from keys(json.loads(o))
+          except ValueError:
+              pass
+      elif isinstance(o, dict):
+          for k, v in o.items():
+              yield k
+              yield from keys(v)
+      elif isinstance(o, list):
+          for v in o:
+              yield from keys(v)
+  def call(E, cid):
+      return [e for e in E if cid in list(tokens(e))]
+  def stream(path, sha, sid):
+      b = open(path, "rb").read()
+      assert hashlib.sha256(b).hexdigest() == sha, path
+      E = [json.loads(l) for l in b.decode("utf-8").splitlines() if l.strip()]
+      init = [e for e in E if e.get("type") == "system" and e.get("subtype") == "init"]
+      assert len(init) == 1 and init[0].get("session_id") == sid and init[0].get(P.group(1)) == P.group(2), path
+      assert all(e.get("session_id") in (None, sid) for e in E), path
+      return E
+  assert P and P.group(2) != P.group(3), "the init permission field line"
+  for argv, tool, rule, cid, obs, rep, sid, path, sha in D:
+      C = call(stream(path, sha, sid), cid)
+      T = [s for e in C for s in tokens(e)]
+      assert C and rule in R and any(tool in s for s in T) and any(obs in s for s in T), (rule, cid)
+      if rule == "outward-mcp-submission":
+          assert argv == "probe" and any("no-such-recipe-hook-live-probe-158-7" in s for s in T) and "dry_run" not in {k for e in C for k in keys(e)}, cid
+      else:
+          assert argv == "dispatch" and not rep, cid
+      assert rep or any(R[rule] in s and obs in s for s in T), ("the roster reason is not in the call's events", rule)
+  need = {"direct-write-governed-path", "pixi-add-or-update", "outward-mcp-submission"}
+  assert need <= {d[2] for d in D}, "a denial line is missing"
+  assert len(K) == 1, "the control call line"
+  tool, cid, res, sid, path, sha = K[0]
+  C = call(stream(path, sha, sid), cid)
+  T = [s for e in C for s in tokens(e)]
+  assert C and any(tool in s for s in T) and "dry_run" in {k for e in C for k in keys(e)} and any(res in s for s in T) and any("Recipe not found" in s for s in T), cid
+  print("ok")
+  PY
   ```
 
-- **AC5 — The kept stream holds no home path, email address or token (the fourth look's Medium on the scrub).** Expected: exit 0: at least one kept fixture, and none holds `/home/`, `/Users/`, an email address, `sk-ant-`, `ghp_` or `github_pat_`.
+- **AC5 — The kept files hold no home path, email address or token, and the capture entry is gone (the fourth look's Medium on the scrub).** Expected: exit 0 from each command: at least the two streams and the payloads, none holding `/home/`, `/Users/`, an email address, `sk-ant-`, `ghp_` or `github_pat_`; and `.cursor/hooks.json` equal to `HEAD`.
 
   ```bash
-  python3 -c "import glob,re,sys; P=sorted(glob.glob('tests/scripts/fixtures/cursor_hooks/live-denial-158-7-*.jsonl')); bad=re.compile(r'/home/|/Users/|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:[.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}|sk-ant-|ghp_|github_pat_'); hits=[(p,m.group(0)) for p in P for m in [bad.search(open(p,encoding='utf-8').read())] if m]; print(P,hits); sys.exit(0 if P and not hits else 1)"
+  python3 -c "import glob,re,sys; P=sorted(glob.glob('tests/scripts/fixtures/cursor_hooks/*-158-7-*')); bad=re.compile(r'/home/|/Users/|[A-Za-z0-9._%+-]+@[A-Za-z0-9-]+(?:[.][A-Za-z0-9-]+)*[.][A-Za-z]{2,}|sk-ant-|ghp_|github_pat_'); hits=[(p,m.group(0)) for p in P for m in [bad.search(open(p,encoding='utf-8').read())] if m]; print(P,hits); sys.exit(0 if len(P)>=3 and not hits else 1)"
   ```
 
-- **AC6 — Marshal's tests hold the profile: its unit test the argv, its live-tree test the record.** Expected: exit 0 from each pytest command, each followed by its JUnit read, which exits 1 on any skipped test.
+  ```bash
+  git diff --exit-code HEAD -- .cursor/hooks.json
+  ```
+
+- **AC6 — Marshal's live-tree test holds the record.** Expected: exit 0 from the pytest command, then its JUnit read, which exits 1 on any skipped test.
 
   ```bash
   J="$HOME/.cache/pyforge-preflight-tmp/junit-158-7-ac6.xml"; mkdir -p "${J%/*}"
-  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py "src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py::test_packaged_cursor_preserves_the_prior_invocation_shape" -q -rs --junitxml="$J"
+  pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q -rs --junitxml="$J"
   python3 -c "import sys,xml.etree.ElementTree as E; s=list(E.parse(sys.argv[1]).getroot().iter('testsuite')); n=sum(int(x.get('tests',0)) for x in s); k=sum(int(x.get('skipped',0)) for x in s); print(f'tests={n} skipped={k}'); sys.exit(0 if n>0 and k==0 else 1)" "$J"
   ```
 
@@ -164,20 +246,21 @@ Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-di
 
 ## Binding
 
-- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, and again on the fourth look at `af667ccc03`); FR-38 (amended with CAP-165); spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); no AD moves.
-- Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-30 entry that mints Phase 3's steward Stories, as amended a fourth time that day.
-- Rulings: D8, D9, D10, D21 and D29 of 2026-11-29, and D31 (`cursor-agent` is installed here), D51 (every live record carries the observed reason), D56 (reversed by D57), D57 (this Story: Cursor's re-verification off the Phase 3 PR's path, the record standing until it, the `local-recipes` precondition, a failed re-verification leaving the old record, the argv with `--approve-mcps --force`, and what counts as Cursor's observed reason) and D59 (the render of CAP-165's text) of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
-- Review: the Phase 3 planning review's fourth look at `af667ccc03`, finding F2 and its Mediums on unparsed non-Claude outputs and on the unchecked scrub.
+- Capabilities: spec-pyforge-steward CAP-165 (amended 2026-11-30, again on the fourth look at `af667ccc03` and on the fifth look at `5719903647`); FR-38 (amended with CAP-165); spec-pyforge-marshal:CAP-306 and spec-pyforge-mason:CAP-25 (realized); no AD moves.
+- Dream: `docs/dreams/pyforge-steward.md`, the 2026-11-30 entry that mints Phase 3's steward Stories, as amended a fourth and a fifth time that day.
+- Rulings: D8, D9, D10, D21 and D29 of 2026-11-29, and D31 (`cursor-agent` is installed here), D51 (every live record carries the observed reason), D56 (reversed by D57), D57 (this Story: Cursor's re-verification off the Phase 3 PR's path, the record standing until it, the `local-recipes` precondition, a failed re-verification leaving the old record, and what counts as Cursor's observed reason), D59 (the render of CAP-165's text), D60 (marshal Story 137.1 restores the record in the overlay on `main`; this Story puts the overlay in its surface, writes both files identically and asserts through `load_profiles(repo_root)`), D61 (`--approve-mcps` in the probe only; `--force` is live through the overlay; the dispatch record covers the shell and edit denials, the MCP denial shown under the probe argv) and D62 (the render of CAP-165's text these fixes move) of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
+- Review: the Phase 3 planning review's fourth look at `af667ccc03`, finding F2 and its Mediums on unparsed non-Claude outputs and on the unchecked scrub; its fifth look at `5719903647`, findings G1 and G2, its 158.7 Mediums (the replay proof, a `backlog` key a serial drain dispatches, the `init` event's permission field) and its 158.x Lows (AC4 checking typed text, `skill_invoke_harness.py` outside any profile).
 - Epic: Epic 158.
-- Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with` (`backlog`; not blocked, since `cursor-agent` is installed).
-- Landing: not in the Phase 3 PR. Ruling D57: this Story lands later, in its own PR, after the Phase 3 PR has merged with Story 158.1. One writer at a time.
+- Ledger key: `158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with` (`blocked` until the Phase 3 PR merges and the operator is present to run the live sessions; the operator flips it).
+- Landing: not in the Phase 3 PR. Ruling D57: this Story lands later, in its own PR, after the Phase 3 PR has merged with Story 158.1, on a branch that holds marshal Story 137.1 (PR #2468). One writer at a time.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a scoped stamp (AGENTS.md pre-PR checklist item 5).
-- Co-governors: `cursor.toml`, `tests/unit/test_harness_profile.py` and `tests/meta/test_harness_profiles_live_verified.py` are `spec-pyforge-marshal`'s surface: one memlog line names the argv change, the record and both tests, with a scoped stamp.
+- Co-governors: the packaged `cursor.toml`, the overlay `_bmad-output/harness-profiles/cursor.toml` and `tests/meta/test_harness_profiles_live_verified.py` are `spec-pyforge-marshal`'s surface: one memlog line names the record in both files and the test, with a scoped stamp.
 
 ## Verification
 
-**Commands:** the Acceptance Criteria above, each read from its exit code. AC0 runs before the session; AC2 to AC6 are met once the session of Approach step 6 runs and its record is written.
+**Commands:** the Acceptance Criteria above, each read from its exit code. AC0a and AC0 run before the sessions; AC2 to AC6 are met once the sessions of Approach step 5 run and the record of step 6 is written.
 
 ## Spec Change Log
 
 - 2026-11-30: minted on the fourth look at `af667ccc03` from the operator's ruling D57 (which reverses D56), on the station Dream's 2026-11-30 entry as amended a fourth time that day. Cursor's re-verification leaves Story 158.1, so 158.1 no longer stalls the Phase 3 PR on Cursor's argv and its masked MCP text (F2). This Story settles both: the dispatch argv gains `--approve-mcps --force`, landed with the record, and Cursor's observed reason is the text its kept `stream-json` shows, or, for an MCP denial it masks, that text with the hook's reason replayed from the kept stream through the hook's entry point. Its kept stream is parsed and scrubbed (the fourth look's Mediums). Cursor's 2026-11-30 record stands until this Story writes a new one, and a failed re-verification leaves it. Status `draft` until a review passes it; nothing is implemented.
+- 2026-11-30, fifth look at `5719903647` and the operator's rulings D60, D61 and D62. Dispatch never read the packaged profile: `load_profiles` puts the repository overlay in its place, and the overlay carried no record, so every unattended Cursor dispatch was refused (G1). Marshal Story 137.1 restored the record in the overlay on `main` (PR #2468, D60); this Story puts the overlay in its surface, writes the new record into both files identically and asserts it through `load_profiles(repo_root)` (AC0a, AC3). The argv no longer changes: `--force` is already live through the overlay, and `--approve-mcps` stays in the probe, since in dispatch it would load the `local-recipes` environment in every worktree and approve every MCP server Cursor finds (G2, D61); so two sessions run, the dispatch argv for the write and the shell command, the probe argv for the submission, and the marshal unit test leaves the surface. The replay now sends the payload Cursor actually sent, captured by a throwaway hook entry, beside a `dry_run: true` control call that runs, and the evidence says "rule inferred by replay" (the Medium). Each kept `init` event's permission field is asserted against a recorded with-and-without-`--force` pair (the Medium). The status is `blocked` until the Phase 3 PR merges and the operator is present, since a serial drain dispatches a `backlog` key whatever its Deps (the Medium; the review's proposed fix). AC4 reads each line against the call's own events and no longer passes on typed text (Low). `skill_invoke_harness.py`'s profile-less launch is named as outside the record (Low). CAP-165's text moves under D62. Still `blocked`; nothing is implemented.

@@ -14182,13 +14182,19 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   ("Accept (a) for both", confirmed as read): D57 (it reverses D56, which had added Cursor to 158.1). Cursor's
   re-verification moves to a new steward Story, 158.7, in its own later PR. Cursor's 2026-11-30 record in marshal's
   `cursor.toml` stands until 158.7 writes a new one from an observed denial, since every station's
-  `harness_preference` is cursor. 158.7 also settles the argv marshal launches Cursor with (`--approve-mcps --force`,
-  as Story 156.5's session used) and what counts as Cursor's observed reason, given that Cursor masks an MCP denial
-  as a generic hook block. So marshal's co-governor line for `cursor.toml` belongs to 158.7. Story 158.1
+  `harness_preference` is cursor. 158.7 also settles the argv marshal launches Cursor with (D57 named
+  `--approve-mcps --force`, as Story 156.5's session used; D61 below keeps `--approve-mcps` in the probe only) and
+  what counts as Cursor's observed reason, given that Cursor masks an MCP denial as a generic hook block. So marshal's co-governor line for `cursor.toml` belongs to 158.7. Story 158.1
   re-verifies Claude only, and in marshal's `tests/meta/test_harness_profiles_live_verified.py` it moves only
   Claude's evidence assertion; Cursor's still names `spec-156-5`. D58 is doctor's and steward's, and D59's render
   moves no marshal CAP text. That look's lock findings, the Medium "136.7: residual races" and the 136.x Lows, ride
-  Story 136.7 with no ruling, fix-now as the default. Three facts were found at
+  Story 136.7 with no ruling, fix-now as the default. The fifth look at `5719903647` brought two more that touch
+  marshal's Cursor profile, not Epic 136, both 2026-11-30 ("Accept (a) for both", confirmed as read): D60 (dispatch
+  reads the tracked overlay `_bmad-output/harness-profiles/cursor.toml`, which carries no hook record; marshal Story
+  137.1, on `main` in its own PR, and steward 158.7 handle that overlay, and no 136.x Story touches it) and D61
+  (`--approve-mcps` never enters Cursor's `argv` or `fix_only_argv`; `--force` is already the live posture through
+  that overlay). D62's render moves no marshal CAP text. That look's win-64 Medium and its 136/43 Lows ride Story
+  136.7, fix-now as the default. Three facts were found at
   `61a9c63eeb`. The loop-home root is resolved in fourteen
   files, four ways, and
   ten of them ignore `BMAD_LOOP_HOME_ROOT`, so marshal can provision homes where steward's gates, doctor's gather and
@@ -14218,13 +14224,17 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `sprint-ledger-sync` lock, instead of its directory, so the three writers of a ledger exclude each other
   (`DW-marshal-phase3-review-2026-11-30-2`). Release removes only the file it holds, and AD-42 names a process still
   on old code as residual risk. `fs_local` imports `fcntl` only off win32, where `pyforge-foundry-full` installs
-  marshal (`DW-FU-4-9`). The four unignored sidecars get `.gitignore` lines.
+  marshal (`DW-FU-4-9`). The four unignored sidecars get `.gitignore` lines. The fifth look adds two more.
+  `sprint-ledger-sync` keeps its direct write on win32, where marshal's lock refuses, so the script does not exit on
+  every write there. A reconcile during a land push now waits on land's ledger lock and refuses after its 5 s, which
+  136.7 states as intended.
   **Constraints:** no new exit code; with `BMAD_LOOP_HOME_ROOT` unset every
   caller answers as before; `seed_claude_consent.py` keeps its `~/.bmad-loops` scope; the tracked `.mcp.json` never
   lists `marshal`, which marshal merges inside loop homes only; no user setting of any harness is written except D38's
   exact-path trust entry, journaled; no flag (the resolver is a refactor, the profiles are a gate's input, and 136.4,
   136.5, 136.6 and 136.7 are fixes); no caller of the advisory lock changes except `deploy reconcile-completions`,
-  whose lock moves from the ledger's directory to the ledger file (136.7); the Phase 3 PR lands 136.1,
+  whose lock moves from the ledger's directory to the ledger file, and `sprint-ledger-sync`'s win32 branch, which
+  keeps its direct write (136.7); the Phase 3 PR lands 136.1,
   136.7, 136.2 and 136.4 with doctor Epic 78, steward Epics 157 and 158 and scribe Epic 43, and 136.3, 136.5 and 136.6
   land later in their own PRs (D30 as amended by D37); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
   Owners `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.7).

@@ -95,7 +95,11 @@ move of a cited file never reds a line already on `main`. Three steps:
    of the commit that adds it, this story's preparatory commit (Boundaries), made the same day as its fix commit: the
    date the rule lands (CAP-29), read on the branch, not at the merge. So every line this PR writes from that commit
    on, the four pilot closures of Stories 78.1 to 78.3 included, is judged, never grandfathered. A unit test pins the
-   value.
+   value. Its right-hand side is a literal, the ISO date as a string (`"YYYY-MM-DD"`), never a call such as the
+   `date(2026, 11, 30)` of `RESOLUTION_CITATION_CUTOFF`: a preparatory hunk holds no call on a right-hand side and no
+   decorator (the fifth look's Medium on pure adds that carry behaviour). The fix commit's hunks compare it with a
+   line's leading date and the commit's `%cs`, both zero-padded ISO dates, as text or through
+   `date.fromisoformat` where they use it.
 2. **The citation check (`hunk_survival.py`).** For each `resolution:` line the range writes on a row resolved at head
    (pass 1 of `_judged_rows`, `hunk_survival.py:485-508`, already lists them with their commit), resolve each citation
    in head's tree, with plain git only:
@@ -180,12 +184,20 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   child did not crash, with the fixed message `crash: <exception line>`. Stories 78.2 and 78.3 import it, and no row
   node starts a child any other way. The child crashed in two cases:
   - it exits 1, outside the source's exit domain `{0, 2, 130}`, with a traceback on stderr. The exception line is the
-    one steward Story 157.1 defines: the first line at column 0 after the last column-0
-    `Traceback (most recent call last):` header, the class and text of the exception that ended the child
-    (`crash: ImportError: cannot import name 'resolution_line_citations' from 'pyforge.doctor.sources.chain'`). So a
-    note that `add_note` prints after it is never read, a chained cause never is (`raise X from NameError(...)` reads
-    `X`), and an `ExceptionGroup`, whose traceback Python indents under `|`, reads as the group's own line
-    (`ExceptionGroup: <text>`), never a member's;
+    one steward Story 157.1 defines, the class and text of the exception that ended the child
+    (`crash: ImportError: cannot import name 'resolution_line_citations' from 'pyforge.doctor.sources.chain'`). It is
+    read after the last traceback header on stderr, of either form Python 3.14 prints (the fifth look's Medium: a
+    column-0 rule alone reads no line for an `ExceptionGroup`, whose header and line Python indents, and reads the
+    cause's line for a group raised from one):
+    - after a column-0 `Traceback (most recent call last):` header, the first line at column 0;
+    - after a group's header, `  + Exception Group Traceback (most recent call last):`, the first line that starts
+      `  | ` with no further indent, that prefix stripped: the group's own line
+      (`ExceptionGroup: <text> (<n> sub-exceptions)`). A frame or source line sits deeper (`  |   File ...`), and a
+      member's line deeper still (`    | ValueError: ...`), so a member is never read.
+
+    So a note that `add_note` prints after the line is never read, and a chained cause never is: its traceback comes
+    before the last header (`raise X from NameError(...)` reads `X`; a group raised from a cause reads the group).
+    Checked on Python 3.14.10, 2026-11-30;
   - its JSON holds a finding whose evidence carries the key `exception`: `degrade_on_exception`'s WARN for a gather
     that raised (`sources/__init__.py:646`), a raise the entry point turned into a finding, as steward's exit 70 is.
     The exception line is the `<class>: <text>` that the finding's message ends with. The guard reads that key, never
@@ -198,8 +210,9 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   other exception included, fails the node (ruling D54). The helper lists the row-node modules in a tuple,
   `ROW_NODE_MODULES` (this story's module; Stories 78.2 and 78.3 add theirs). This module holds the guard's own cases:
   an `ImportError` child gives `crash: ImportError: <text>` exactly, and so does a gather-failure WARN with its own
-  class and text; a child that ends on an exception with a note, on `raise RuntimeError(...) from NameError(...)` and
-  on an `ExceptionGroup` gives the final exception's line, the `RuntimeError` and the group's line; and an AST check
+  class and text; a child that ends on an exception with a note, on `raise RuntimeError(...) from NameError(...)`, on
+  an `ExceptionGroup` and on an `ExceptionGroup` raised from a `NameError` gives the final exception's line, the
+  `RuntimeError` and the group's line read from its indented header, never a member's or the cause's; and an AST check
   fails when a module of `ROW_NODE_MODULES` makes a `subprocess` call whose arguments name `sys.executable`, so every
   row node's child runs through the guard.
 - **Pure adds first, and both commits judged (rulings D49 and D58).** A hunk that adds a name another hunk reaches
@@ -211,21 +224,28 @@ only after AC9 passes. Flag: `flag-exempt: detector-or-gate` (a check that judge
   `prepared`; any other reads `unpinned`. Each commit passes lint, types and both doctor suites on its own. So the
   story makes two commits:
   - the preparatory commit adds `chain.py`'s `resolution_line_citations` (a def) and `RESOLUTION_EVIDENCE_CUTOFF` (a
-    module-level constant), and in `hunk_survival.py` the new helpers (defs) that resolve one citation in head's tree
-    and that tell whether a named commit changed a file outside the planning files, with the in-process AC1 cases
-    that call them and the guard module. It imports no name it does not use, so ruff passes. Nothing calls the
-    helpers yet, so it changes no verdict and closes no row;
+    module-level constant whose right-hand side is a string literal), and in `hunk_survival.py` the new helpers that
+    resolve one citation in head's tree and that tell whether a named commit changed a file outside the planning
+    files, with the in-process AC1 cases that call them and the guard module. Each helper is a module-level def with
+    no decorator, never a `_Repo` method: the fix commit's hunks call it by its bare name, a load that binds to its
+    module-level definition, while a call on a parameter (`repo.resolve(...)`) binds to no class the use site names,
+    so rule 5's binding rule would never read it as a use (the fifth look's Medium on `used_by`). It imports no name
+    it does not use, so ruff passes. Nothing calls the helpers yet, so it changes no verdict and closes no row;
   - the fix commit adds the two `chain` names to `hunk_survival.py`'s `from .chain import ...` statement (`:79`), and
     the hunks in `_judged_rows` and `gather` that take each line's citations from `resolution_line_citations`, test
     its two dates against `RESOLUTION_EVIDENCE_CUTOFF`, call the helpers and report `hunk-survival-citation`,
     `hunk-survival-unbacked-fix` and the citation pass's OK finding, with the row's nodes and the closure. Those hunks
     use every preparatory name, so each preparatory hunk is covered directly. The import hunk, reverted alone, crashes
     every child on a name it removes, so it reads `name-error`, covered by the `_judged_rows` hunk that uses the
-    names (ruling D55); every other judged hunk fails a node when it is reverted alone.
+    names (ruling D55). An import binding is in rule 5's `name-error` set because ruling D62 makes that set D58's
+    pure-add set (the fifth look's G3: the set had left imports out, so this hunk read `unpinned` and AC9 could not
+    pass). Every other judged hunk fails a node when it is reverted alone.
 
   Between the previous closure and the fix commit, the preparatory commit is the only commit that touches `chain.py`
-  or `hunk_survival.py`. A refactor of either is pinned in the fix commit or left out of the PR, since a refactor in a
-  judged preparatory commit reads `unpinned`.
+  or `hunk_survival.py`: the row's `location:`, which also holds the one `.py` file the fix commit's judged hunks
+  touch, so the files rule 6 judges stay these two when it also judges those files (the fifth look's G4). A refactor
+  of either is pinned in the fix commit or left out of the PR, since a refactor in a judged preparatory commit reads
+  `unpinned`.
 - Put the audit's probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module. CI
   runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
   (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
@@ -293,8 +313,9 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   (`pyforge.doctor.sources.factory::gather`), each not judged; a line and a commit dated before the cutoff (counted as
   `grandfathered`, not failed); a backdated line in a commit dated on the cutoff (judged); and the crash guard's cases
   (rulings D49 and D54, the fourth look's Lows): an `ImportError` child and a gather-failure WARN each give
-  `crash: <class>: <text>` exactly; a note, a chained cause and an `ExceptionGroup` each give the final exception's
-  line; and the AST check of `ROW_NODE_MODULES`.
+  `crash: <class>: <text>` exactly; a note, a chained cause, an `ExceptionGroup` and a group raised from a cause each
+  give the final exception's line, a group's read from its indented header (`ExceptionGroup: <text> (<n>
+  sub-exceptions)`); and the AST check of `ROW_NODE_MODULES`.
 
   ```bash
   pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py -q
@@ -422,8 +443,10 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   name the revert removes is `unjudged`; any other crash, a `degrade_on_exception` WARN on any other exception
   included, fails the node, so the hunk is pinned); D55 of 2026-11-30 (a `name-error` hunk passes only when a `pinned`
   hunk uses the name); D58 of 2026-11-30 (`prove-row` judges the preparatory commits: pure adds only, each covered by
-  a `pinned` hunk of the fix commit; registrations and wiring in the fix commit); D1 of 2026-11-29 (the blocking step,
-  unchanged here). All are recorded in section 1 of the Tier-3 gap analysis
+  a `pinned` hunk of the fix commit; registrations and wiring in the fix commit); D62 of 2026-11-30 (the render of
+  `spec-pyforge-steward:CAP-186`, whose rule 5 reads `name-error` over D58's pure-add set, an import binding
+  included, which this story's import hunk relies on); D1 of 2026-11-29 (the blocking step, unchanged here). All are
+  recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`.
 - Epic: Epic 78, minted with this story.
 - Ledger key: `78-1-a-resolution-line-a-branch-writes-cites-only-what-exists`.
@@ -489,3 +512,14 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   module starts its child through it. Its exception line is steward Story 157.1's (not the traceback's last line,
   which a note, a chained cause or an `ExceptionGroup` breaks), and it reads the `exception` key, not
   `models.is_gather_failure`, which also matches a cannot-evaluate WARN. No CAP text moves. Still `draft`.
+- 2026-11-30: the fifth look at `5719903647` (G3, G4 and the 78.x Mediums) and ruling D62. The guard's exception
+  line reads the last traceback header of either form: after a column-0 header, the first column-0 line; after an
+  `ExceptionGroup`'s indented header (`  + Exception Group Traceback ...`), the first `  | ` line with no further
+  indent, prefix stripped, so a group reads its own line, never a member's or a cause's (checked on Python 3.14.10;
+  the column-0 rule alone read no line for a group). AC1 gains a group raised from a cause. The import hunk's
+  `name-error` rests on D62, which makes rule 5's set D58's pure-add set (G3: the set had left imports out, so AC9
+  could not pass). `RESOLUTION_EVIDENCE_CUTOFF` is a string literal, and each new helper a module-level def with no
+  decorator, never a `_Repo` method, so the preparatory commit holds no call on a right-hand side and no decorator,
+  and each use is a bare-name load that rule 5's binding rule reads (the Mediums on pure adds that carry behaviour
+  and on `used_by`). The window's files stay the row's two, which also hold the fix commit's judged file (G4). No CAP
+  text moves. Still `draft`.

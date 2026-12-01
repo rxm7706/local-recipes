@@ -9080,7 +9080,20 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   and wiring go in the fix commit; and a set-aside hunk no pinned hunk uses now fails the row outright. The blocked
   Stories may spend the 256 bytes scribe's cut keeps, up to the 16 KiB cap itself. D59 approves the render of the
   CAP-165 and CAP-186 text these fixes move: an observed reason contains the roster's, and the preparatory-commit and
-  uncovered-hunk rules.
+  uncovered-hunk rules. **Amended a fifth time the same day after the fifth look at `5719903647`** (operator rulings
+  D60 to D62, the gap analysis section 1): D60 found that dispatch never read Cursor's packaged record, since the
+  repository's own Cursor overlay replaces the packaged profile whole and carried none, so every unattended Cursor
+  dispatch was refused; a small marshal Story, 137.1, restored the record in the overlay on `main` ahead of this PR,
+  and 158.7 writes its new record into both files alike and reads it the way dispatch does. D61 keeps
+  `--approve-mcps` out of Cursor's dispatch argv, where it would load the 10 GB recipe environment in every worktree
+  and approve every MCP server Cursor finds: it stays in the probe, so Cursor's dispatch record covers the shell and
+  edit denials and its MCP denial is shown under the probe; `--force` was already live. 158.7 replays the payload
+  Cursor really sent, beside a control call that runs, and now waits, blocked, until this PR merges and the operator is
+  present, since a serial drain would otherwise dispatch it unattended. D62 approves the render of the CAP-165 and
+  CAP-186 text these fixes move: a set-aside hunk may be any pure add, an import or a class member included, and a
+  fix's preparation is judged from the branch's start, merges and the fix's own files included, while another row's
+  preparation is left to that row. A size ruling for scribe's cut never shrinks the blocked Stories' room under the
+  16 KiB cap.
   **Constraints:** one script serves
   every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
   `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after

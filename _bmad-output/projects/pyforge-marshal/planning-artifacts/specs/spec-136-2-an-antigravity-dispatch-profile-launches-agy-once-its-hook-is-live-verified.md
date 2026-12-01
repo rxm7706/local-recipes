@@ -144,7 +144,12 @@ list_key = "trustedWorkspaces"
   harness keeps workspace trust, in a `[workspace_trust]` table: the settings file and its list key
   (`~/.gemini/antigravity-cli/settings.json` and `trustedWorkspaces` for agy 1.1.19). `core/harness_profile.py` parses
   it, so no code branches on a harness name (AD-19). A repo overlay may clear the table, never set or change it
-  (AD-27). For a profile that declares the table, a new adapter, `adapters/workspace_trust.py`, runs the trust step:
+  (AD-27). That rule covers `[workspace_trust]` only. Marshal Story 137.1 (on `main`, in its own PR, ruling D60) and
+  steward Story 158.7 handle the tracked Cursor overlay `_bmad-output/harness-profiles/cursor.toml` and its hook
+  record. 137.1 edits the overlay check `_overlay_hook_record_error` in `core/harness_profile.py`, which this Story
+  also edits. This Story never edits that overlay or that check's hook-record rule, and keeps 137.1's rule when the
+  branch takes `main` in. For a profile that declares the table, a new adapter, `adapters/workspace_trust.py`, runs
+  the trust step:
   - **Where it runs.** In `cli/dispatch.py`, after the run's intent entry is journaled (`_append_entry(fs, run_dir,
     intent_entry, fsync=True)`, `:3892`) and before `build_harness.dispatch` (`:3909`). It cannot run inside
     `_ensure_dispatch_worktree` (`:1774-1801`, called at `:3492`): the run directory and its journal exist only from
@@ -470,7 +475,8 @@ recorded as observed, and marshal's suites pass
   residual risk for R4, and its no-loss sentence conditional on Story 136.7 for D50); AD-42 as Story 136.7 amends it
   (D50); AD-19 and AD-27 as written.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
-- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47, D50 and D57, recorded in section 1 of the
+- Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47, D50, D57 and D60 (a note only: the
+  tracked Cursor overlay is marshal Story 137.1's and steward Story 158.7's), recorded in section 1 of the
   Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
   (section 6, Phase 3 item 13c).
@@ -555,3 +561,8 @@ recorded as observed, and marshal's suites pass
   - CAP-306's text does not move, so no memlog decision is written for it.
 
   Nothing is implemented.
+- 2026-11-30, after the fifth look at `5719903647` and the operator's ruling D60 of that day: dispatch reads the
+  tracked Cursor overlay `_bmad-output/harness-profiles/cursor.toml`, which carries no hook record (G1). Marshal Story
+  137.1, on `main` in its own PR, and steward Story 158.7 handle that overlay. A note under Workspace trust says this
+  Story's overlay rule covers `[workspace_trust]` only, and that it keeps 137.1's hook-record rule in
+  `core/harness_profile.py` when the branch takes `main` in. No AC, surface or CAP text moves. Nothing is implemented.

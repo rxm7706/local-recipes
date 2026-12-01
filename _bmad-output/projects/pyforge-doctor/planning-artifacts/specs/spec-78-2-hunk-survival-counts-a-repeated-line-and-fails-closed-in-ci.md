@@ -227,11 +227,17 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
 - **Pure adds first, flag and keyword in the fix commit (rulings D49 and D58).** A hunk that adds a name another hunk
   reaches crashes the child when it is reverted alone, so it never reads `pinned`. A new name may sit in the hunk that
   uses it, where its file allows (steward Story 157.1's advice); otherwise it lands first. So, if the count rule needs
-  a new helper (a module-level def, or a `_Repo` method, a class-body member), a preparatory commit adds it, with the
-  in-process cases that call it. `prove-row` judges that commit (steward Story 157.1's rule 6): each of its `.py`
-  hunks must be a pure add that a `pinned` hunk of row -2's fix commit uses, so it reads `prepared`, or it reads
-  `unpinned`. It changes no verdict, closes no row, and passes lint, types and both doctor suites on its own. Then
-  each row's fix commit:
+  a new helper, a preparatory commit adds it, with the in-process cases that call it. The helper is a module-level
+  def with no decorator, and any module-level constant it needs has a literal right-hand side (no call, so no
+  `re.compile(...)`): a preparatory hunk holds no call on a right-hand side and no decorator (the fifth look's
+  Medium on pure adds that carry behaviour). It is never a `_Repo` method: `_undone` would call it on a parameter
+  (`repo.x()`), which binds to no class the use site names, so rule 5's binding rule never reads that call as a use
+  and the method's hunk would read `unpinned` (the fifth look's Medium on `used_by`). `_undone` and `_Repo.reverted`
+  call each helper by its bare name, a load that binds to its module-level definition, and the post-image read uses
+  the existing `_Repo.show`, so no `_Repo` member is added. `prove-row` judges that commit (steward Story 157.1's
+  rule 6): each of its `.py` hunks must be a pure add that a `pinned` hunk of row -2's fix commit uses, so it reads
+  `prepared`, or it reads `unpinned`. It changes no verdict, closes no row, and passes lint, types and both doctor
+  suites on its own. Then each row's fix commit:
   - row -2's holds the count rule inside `_undone`, which calls each new helper by name, and its read of the fix
     commit's post-image;
   - row -3's holds the `--fail-unevaluable` argument and its source-scoped `parser.error` in `sources/__main__.py`,
@@ -241,8 +247,12 @@ which steward Stories 157.1 and 157.2 land). Flag: `flag-exempt: detector-or-gat
     alone, fails a node (the Intent's list), so none reads `name-error`. The workflow's `run:` goes with them, listed
     as not judged.
 
-  Between the previous closure and each fix commit, no other commit touches `hunk_survival.py`: a refactor is pinned
-  in its fix commit or left out of the PR, since a refactor in a judged preparatory commit reads `unpinned`.
+  Between the previous closure and each fix commit, no other commit touches `hunk_survival.py` or
+  `sources/__main__.py`: the rows' `location:` names `hunk_survival.py`, and row -3's fix commit has judged hunks in
+  `sources/__main__.py` too, a file rule 6 also judges once it judges every `.py` file the fix commit's judged hunks
+  touch (the fifth look's G4). Row -3's fix commit directly follows row -2's, so no preparatory commit of row -2 sits
+  in row -3's window. A refactor is pinned in its fix commit or left out of the PR, since a refactor in a judged
+  preparatory commit reads `unpinned`.
 - Put the audit's two probes in `tests/scripts/test_detectors_blocking_steps.py`, never in a doctor live-tree module.
   CI runs that file in the Detectors `scripts-suite` job (`scripts-lib-test`), which checks out with `fetch-depth: 0`
   (`.github/workflows/detectors.yml:115`); the doctor live-tree job checks out with `fetch-depth: 2`, where
@@ -501,3 +511,10 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   every `name-error` or `prepared` hunk covered directly (D55) and drops "no node crashed": a crash on anything but a
   missing name pins (D54). The guard is Story 78.1's one helper; this module joins its `ROW_NODE_MODULES`, and the
   guard's own cases leave AC1. No CAP text moves. Still `draft`.
+- 2026-11-30: the fifth look at `5719903647` (G4 and the 78.x Mediums). The `_Repo` method option is dropped: a call
+  on a parameter (`repo.x()`) binds to no class the use site names, so rule 5's binding rule would not read it as a
+  use, and the method's hunk would read `unpinned`. A count-rule helper is a module-level def with no decorator,
+  called by its bare name, and its constants are literals, so the preparatory commit holds no call on a right-hand
+  side and no decorator (the Medium on pure adds that carry behaviour). The windows also keep `sources/__main__.py`
+  free of other commits, since row -3's fix commit has judged hunks there (G4), and row -3's fix commit directly
+  follows row -2's. No CAP text moves. Still `draft`.

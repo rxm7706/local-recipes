@@ -283,7 +283,7 @@ development_status:
   158-4-the-session-hook-covers-the-copilot-cloud-agent: blocked
   158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-config: blocked
   158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux: backlog
-  158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with: backlog
+  158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with: blocked
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done

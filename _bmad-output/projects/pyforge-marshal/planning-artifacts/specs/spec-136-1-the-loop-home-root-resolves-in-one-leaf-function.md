@@ -130,9 +130,10 @@ the one such file under `scripts/` or `.claude/hooks/` that holds the name today
 `scripts/container-gates` hold neither). Pinned paths each carry a reason, and the pins only shrink (the Story 117.6
 pattern). The leaf's `contract.md` and README gain the module. Tests first, shown red.
 
-Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (Story
-136.2's trust step then reads the loop-home root through it; steward Story 158.6 then reads the resolver for its
-loop-homes `init` row; same PR, hand order). Flag: none (`type: refactor`:
+Ledger key: `136-1-the-loop-home-root-resolves-in-one-leaf-function`. Type / Effort / Deps: refactor / L / — (doctor
+Story 78.3's fix commit lands first, since this Story edits doctor's `sources/marshal.py`, inside the `location:` of
+78.3's row; Story 136.2's trust step then reads the loop-home root through it; steward Story 158.6 then reads the
+resolver for its loop-homes `init` row; same PR, hand order under Landing in the Binding). Flag: none (`type: refactor`:
 an extraction that retires every copy it replaces; `spec-feature-flag-governance` Q1 flags `feature` only, and a kill
 switch would keep two live paths, AD-67).
 
@@ -310,11 +311,16 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - Cross-station: steward Story 158.6 reads `pyforge.core.loop_home` for its loop-homes `init` row, moves the session
   hook's loop-home guard (`pre-shell.py:1251`) to the resolver as a governance act, and removes that pin from this
   Story's guard; hand order 136.1, then 158.6.
+- Cross-station: doctor Story 78.3's row `DW-doctor-cursor-pilot-2026-11-30-4` has `location:` `sources/`. Under
+  ruling D58, `prove-row` judges every commit that touches that path between the row's previous closure and 78.3's
+  fix commit as a preparatory commit. This Story edits `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/marshal.py`.
+  A refactor there would read `unpinned` and fail 78.3's AC9, so this Story's first commit comes after 78.3's fix
+  commit.
 - Within marshal: Story 136.2's workspace-trust step reads the loop-home root through `loop_home_root()` to refuse it
   (the re-review of `ee376d331d`, a low finding); hand order 136.1, then 136.2.
 - Landing: branch `harness-parity-phase3`, the Phase 3 PR (ruling D30 as amended by D37: it lands its ready Stories,
-  and the blocked ones land later in their own PRs); one writer at a time. Hand order: 136.1 before marshal 136.2 and
-  steward 158.6.
+  and the blocked ones land later in their own PRs); one writer at a time. The full hand order is doctor 78.3's fix
+  commit, then 136.1, then 136.7, then 136.2. Steward 158.6 also comes after 136.1.
 - Spec surface: every Spec that `spec-surface-check` names for a path this story moves gets its memlog line and a
   scoped stamp (AGENTS.md pre-PR checklist item 5). That includes `spec-pyforge-core` as co-governor of every station's
   `src/`.
@@ -345,3 +351,9 @@ suites, Platform CI's local twin and `lint-types` exit 0
   JUnit report and checks the report's test, skip and failure counts by exit code. The surface names the tracked
   skill version directories (`.claude/skills/pyforge-<station>/*/pyforge-<station>/SKILL.md`), not the `active` link,
   which marshal's surface gate cannot match. Every command carries `--frozen`. Nothing is implemented.
+- 2026-11-30, after the fifth look at `5719903647`, an order constraint from doctor's fixer (no ruling; D58 decides
+  it): this Story edits doctor's `sources/marshal.py`, inside the `location:` (`sources/`) of doctor Story 78.3's row
+  `DW-doctor-cursor-pilot-2026-11-30-4`. A commit of this Story in that row's window would be judged as its
+  preparatory commit and read `unpinned`. So this Story lands after 78.3's fix commit. The Deps note and the Binding
+  give the full hand order: 78.3's fix commit, 136.1, 136.7, 136.2. Steward 158.6 still follows 136.1. No AC, surface
+  or CAP text moves. Nothing is implemented.

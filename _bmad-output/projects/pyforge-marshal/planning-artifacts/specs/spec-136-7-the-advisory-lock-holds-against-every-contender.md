@@ -15,7 +15,9 @@ surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py'
+  - 'src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py'
   - 'scripts/spec_surface_check.py'
+  - 'scripts/promote_sprint_status.py'
   - '.gitignore'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-7-the-advisory-lock-holds-against-every-contender.md'
@@ -92,6 +94,17 @@ deferred: []
     `DW-FU-4-9`, open since Story 4.9.
   - Two docstrings are stale. `ports/fs.py:65-75` names `run_promote` as the sole caller and the tracked `specs/` as
     the one store. `adapters/fs_local.py:39-44` says the lock file is "opened once".
+  - The comment on the reconcile's timeout constant (`cli/deploy.py:373-380`) says the lock is on "the tracked
+    ledger's own parent directory" and is "Acquired on the ledger's parent" (the fifth look at `5719903647`, a Low).
+- **`sprint-ledger-sync` on win-64** (the fifth look at `5719903647`, a Medium). `_write_ledger_locked`
+  (`scripts/promote_sprint_status.py:693-716`) imports `fs_local` and falls back to a direct write on `ImportError`.
+  On win-64 that import fails today, so the script writes the ledger directly. Once `fs_local` imports there and its
+  acquire refuses, the script turns the refusal into `SystemExit` and stops on every write. `sprint-ledger-sync` runs
+  from `guild-tasks` (`pixi.toml:1849-1851`), which `pyforge-foundry-full` composes for win-64 (`pixi.toml:1257`).
+- **Land holds the ledger lock across a network push** (the fifth look, a Low). Land takes the ledger file's lock at
+  `cli/land.py:1659` and releases it at `:1878`. Between the two it publishes the ledger commit
+  (`vcs.commit_paths_onto_remote_tip`, `:1817`), a push bounded only by git's own timeout. `sprint-ledger-sync` already
+  waits on that lock today. Once the reconcile takes the same lock, it waits too.
 - **Four sidecars are not ignored.** A holder that crashes leaves its sidecar behind: the kernel drops the `flock`,
   not the file. `.gitignore:829` ignores only `planning-artifacts/specs.lock`. These four are not ignored, so a
   `git add -A` would stage any of them:
@@ -103,7 +116,9 @@ deferred: []
   primitive in the Phase 3 PR. Release unlinks while it still holds the lock, then unlocks and closes. Acquire
   re-checks the inode after `flock` and retries on a mismatch. Story 136.2 depends on it, and this Story carries the
   row. The fourth look at `af667ccc03` (its Medium "136.7: residual races" and its 136.x Lows) adds the faults above
-  to this Story. Fix-now is the default, and each sits in this Story's files or one line beside them.
+  to this Story, and the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
+  win-64" and its 136/43 Lows) adds the rest. Fix-now is the default, and each sits in this Story's files or one line
+  beside them.
 
 **Approach:**
 
@@ -142,19 +157,34 @@ deferred: []
   ("advisory locks need fcntl, which win32 lacks") before the `mkdir` and the open. Release returns at once there,
   and is never reached, since acquire never succeeds. mypy reads the platform check. No second lock implementation
   is added, so marshal's locks refuse on win-64 instead of the whole module failing to import.
+- **`sprint-ledger-sync` keeps its direct write on win32** (the fifth look's Medium; fix-now, no ruling).
+  `_write_ledger_locked` (`scripts/promote_sprint_status.py:693-716`) checks `sys.platform == "win32"` first, before
+  the import, and there writes `dest` directly, as it does today when the import fails. On win32 every marshal lock
+  refuses, so land's ledger write (`MRS-LAND-011`) and the reconcile (`MRS-DEPLOY-024`) refuse with their WARNs and
+  never write the ledger. `sprint-ledger-sync` is the ledger's one writer there, and two of its runs at once can still
+  overwrite each other, as today. The function's docstring says so. Off win32 the function is unchanged, and no
+  other line of the script changes. A refusal on win-64 instead would need an operator ruling, since
+  `pyforge-foundry-full` is the default laptop install (fnd:CAP-12).
 - **One lock for one ledger** (`DW-marshal-phase3-review-2026-11-30-2`). `run_reconcile_completions`
   (`cli/deploy.py:3847`) locks `ledger_path`, the ledger file, as land and `sprint-ledger-sync` do, so all three
   writers of a ledger serialize on one sidecar. `MRS-DEPLOY-024`'s lock message names the ledger file
-  (`:3855`). The comment above it (`:3835-3845`) says the lock is the one land and `sprint-ledger-sync` take. Its
-  timeout (`_LEDGER_LOCK_TIMEOUT_S`, 5 s, `:381`) and every other caller stay as they are.
+  (`:3855`). The comment above it (`:3835-3845`) says the lock is the one land and `sprint-ledger-sync` take. The
+  constant's comment (`:373-380`) names the ledger file in place of "the tracked ledger's own parent directory" and
+  "the ledger's parent", and keeps its "never `specs_dir`" clause (AC11). Its timeout (`_LEDGER_LOCK_TIMEOUT_S`, 5 s,
+  `:381`) and every other caller stay as they are.
+  - **A land push now makes the reconcile wait.** Land holds the ledger file's lock across its publish push
+    (`cli/land.py:1659` to `:1878`, the push at `:1817`). A reconcile that runs during that push waits its 5 s, then
+    refuses with `MRS-DEPLOY-024`. That WARN leaves the ledger untouched, the spec promotion still proceeds, and the
+    next run converges (AD-6). This is the exclusion this Story adds, not a regression, and the timeout stays 5 s.
+    `sprint-ledger-sync` meets the same wait against land today.
 - **The four sidecars are ignored.** Beside `.gitignore:829`'s `specs.lock` line, one comment line names Story 136.7
   and AD-42 and says only a crashed holder leaves these files. Four patterns follow:
   - `_bmad-output/projects/*/planning-artifacts.lock` (left only by a holder that crashed before this Story);
   - `_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml.lock`;
   - `_bmad-output/projects/*/planning-artifacts/deferred-work-ledger.md.lock`;
   - `/.marshal-kit.lock`.
-- **No other caller changes.** The port's signatures, the `AdvisoryLock` handle, the `FsError` refusals and each
-  caller's timeout stay as they are.
+- **No other caller changes**, but `sprint-ledger-sync`'s win32 branch above. The port's signatures, the
+  `AdvisoryLock` handle, the `FsError` refusals and each caller's timeout stay as they are.
 - **Docstrings.**
   - The method docstrings (`ports/fs.py:304-335`, `adapters/fs_local.py:472-541`) state the new order, the release
     check, the platform refusal and why one holder at a time holds.
@@ -174,7 +204,7 @@ deferred: []
   that its acquire re-checks the inode and retries (Story 136.7). The script stays stdlib-only and keeps its
   never-unlink lock; only the comment changes. Keep the clause "unlinks its sidecar while it still holds the lock" on
   one comment line, so AC8's grep finds it.
-- **Tests first, shown red against today's code** (all in `tests/unit/test_fs_local.py` but the last):
+- **Tests first, shown red against today's code** (all in `tests/unit/test_fs_local.py` but the last two):
   - `test_three_contenders_never_hold_the_lock_at_once`: deterministic, in one process with three descriptors
     (`flock` conflicts between open file descriptions, even in one process). A holds the lock. B's acquire runs in a
     thread with a 1 s timeout. The test wraps `fcntl.flock` (the wrapper calls the real one) and waits for B's first
@@ -188,7 +218,9 @@ deferred: []
     - One round: acquire with `timeout_s=30.0`, create a marker file with `O_CREAT | O_EXCL`, sleep 1 ms, remove the
       marker, release. Then sleep 2 ms outside the lock, so a releaser does not starve the others' 0.05 s poll.
     - A worker exits 0 after its 100 rounds. It exits 3 on `FileExistsError`, and 4 when an acquire times out.
-    - The parent waits with `communicate(timeout=120)`. On expiry it kills all three and fails, naming the wall time.
+    - The parent waits on one 120 s deadline that the three workers share: each `communicate` gets the time left
+      (`max(0.0, deadline - time.monotonic())`), so the wall bound is 120 s, not 3 × 120 s (the fifth look, a Low).
+      On expiry it kills all three and fails, naming the wall time.
     - Oracle: all three exit 0, so all 300 rounds complete with no overlap.
     - It runs inside the package suite's `-n auto --cov`. The children are not measured for coverage, and nothing
       asserts on timing.
@@ -207,17 +239,35 @@ deferred: []
   - `test_a_negative_timeout_opens_nothing`: `timeout_s=-1` on a path whose parent directory does not exist raises
     `FsError`, and afterwards neither the parent directory nor the sidecar exists. Red today: the refusal comes after
     the `mkdir` and the open.
-  - `test_fs_local_imports_fcntl_only_off_win32`: an AST read of `adapters/fs_local.py` finds `import fcntl` only
-    inside an `if sys.platform != "win32":` block. Red today: the import is at module level.
+  - `test_fs_local_imports_and_refuses_without_fcntl`: a worker process
+    (`subprocess.run([sys.executable, "-c", _NO_FCNTL_WORKER, <path>], timeout=60)`) sets `sys.modules["fcntl"] =
+    None`, so any `import fcntl` raises `ImportError`, and `sys.platform = "win32"`. Then it imports
+    `pyforge.marshal.adapters.fs_local` and calls `LocalFs().acquire_advisory_lock(<path>, timeout_s=1.0)`.
+    - It exits 0 when the import succeeds, acquire raises `FsError` naming the platform, and no sidecar exists. It exits
+      2 on `ImportError`, and 3 on any other outcome.
+    - It imports nothing from `pyforge` before both patches. If a stdlib module on the import chain branches on
+      `sys.platform` when it is imported, the worker imports that module first, but never `fs_local` or a module that
+      imports `fcntl`.
+    - Oracle: exit 0. Red today: exit 2, from the module-level import.
+    - It replaces the AST read the fourth look specified, which showed where the import sits, not that the module
+      imports where `fcntl` is missing (the fifth look, a Low).
   - `test_acquire_refuses_on_win32_before_any_open`: with `sys.platform` monkeypatched to `"win32"`, acquire raises
     `FsError` naming the platform, and no sidecar exists afterwards. Red today: acquire locks and returns.
+  - In `tests/unit/test_promote_sprint_status_regressions.py`, `test_sprint_ledger_sync_writes_directly_on_win32`:
+    with `sys.platform` monkeypatched to `"win32"` and `LocalFs.acquire_advisory_lock` replaced by a spy that records
+    the call and raises `FsError`, `_write_ledger_locked(dest, text)` writes `text` to `dest`, raises no
+    `SystemExit`, never calls the spy, and leaves no `dest.lock`.
+    - Red today: the import succeeds on Linux, so the spy records one call and the write raises `SystemExit`.
+    - The module docstring's count of the tests it keeps goes from 19 to 20.
+    - The module is marked `live_tree`, so `pyforge-marshal-live-test` runs it.
   - In `tests/unit/test_deploy.py`, `test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write`
     (`:4225`) has its holder take the lock on `ledger_path`, the lock land and `sprint-ledger-sync` take, instead of
     `ledger_path.parent` (`:4252`). Its docstring says so. The rest of its oracle is unchanged: `MRS-DEPLOY-024`, the
     ledger untouched, `harness.ledger_calls == []`, and the spec still promoted. Red today: the reconcile locks the
     directory, so a holder on the ledger file does not block it, and the reconcile rewrites the ledger.
   - The existing lock tests (`test_fs_local.py:737-844`) pass unchanged. So does every other caller test, apart from
-    the one `test_deploy.py` test above and the two docstrings named under Docstrings.
+    the one `test_deploy.py` test above, the two docstrings named under Docstrings, and the count in
+    `test_promote_sprint_status_regressions.py`'s module docstring.
 
 Ledger key: `136-7-the-advisory-lock-holds-against-every-contender`. Type / Effort / Deps: fix / M / none (S until
 the fourth look added the reconcile's lock, the release check, the platform guard and the ignore lines). Story
@@ -263,7 +313,7 @@ would keep the double hold reachable).
 - Never remove a file at the sidecar path that the releasing descriptor does not hold.
 - Never add a second lock implementation (no `msvcrt` path for win32), a lock registry or staleness detection.
 - Never change a caller or a caller's timeout, except `run_reconcile_completions`' lock path, which moves to the
-  ledger file.
+  ledger file, and `sprint-ledger-sync`'s win32 branch, which keeps its direct write.
 - Never hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
 
 ## Acceptance Criteria
@@ -271,36 +321,36 @@ would keep the double hold reachable).
 **Given** `release_advisory_lock` unlocks and closes before it unlinks the sidecar, so a waiter on the old inode and
 a caller that opens a fresh file can both hold the lock when three contend; every marshal lock rides this one
 primitive; `deploy reconcile-completions` locks the ledger's directory while land and `sprint-ledger-sync` lock the
-ledger file; a negative timeout leaks a descriptor; `fs_local` cannot be imported on win-64; and four sidecars are
-not ignored
+ledger file; a negative timeout leaks a descriptor; `fs_local` cannot be imported on win-64, and once it can,
+`sprint-ledger-sync` would exit on every write there; and four sidecars are not ignored
 **When** release unlinks the sidecar while it still holds the lock and only when the path still names the held file,
 then unlocks and closes; acquire refuses a negative timeout before it opens anything, and compares the held
 descriptor's device and inode with the path's after each successful `flock`, closing, checking the deadline and
-retrying on a mismatch or a missing path; `fcntl` is imported only off win32, where acquire refuses; the reconcile
-locks the ledger file; and the four sidecars are ignored
+retrying on a mismatch or a missing path; `fcntl` is imported only off win32, where acquire refuses; `sprint-ledger-sync`
+writes directly on win32, before it imports the lock; the reconcile locks the ledger file, and its comments say so; and
+the four sidecars are ignored
 **Then** three contenders never hold the lock at once, in one process with three descriptors and across three
 processes; release unlinks before it unlocks and leaves a file it does not hold; acquire retries past an unlinked
-sidecar and times out across retries; a holder of land's ledger lock blocks the reconcile; and the existing lock tests
-and every other caller test pass unchanged
-**And** `scripts/spec_surface_check.py`'s lock comment states marshal's release order and names no herald module; the
-three rows (`DW-marshal-phase3-review-2026-11-30-1` and `-2`, `DW-FU-4-9`) are closed, each citing this Story; CFE's
-pull-request lane, which that script's change triggers, passes; the mixed-version window is named as residual risk;
-and marshal's suites and `lint-types` exit 0
+sidecar and times out across retries; `fs_local` imports where `fcntl` is missing and its acquire refuses there;
+`sprint-ledger-sync` writes the ledger on win32 without the lock; a holder of land's ledger lock blocks the
+reconcile; and the existing lock tests and every other caller test pass unchanged
+**And** `scripts/spec_surface_check.py`'s lock comment states marshal's release order and names no herald module; no
+comment in `cli/deploy.py` names the ledger's directory as the reconcile's lock; the three rows
+(`DW-marshal-phase3-review-2026-11-30-1` and `-2`, `DW-FU-4-9`) are closed, each citing this Story; CFE's pull-request
+lane, which that script's change triggers, passes; the mixed-version window is named as residual risk; and marshal's
+suites and `lint-types` exit 0
 
-- **AC1 — The new primitive tests.** Expected: exit 0, 9 passed. Red first against today's code (exit 1, recorded
-  with the failing assertion's text; the three-process test only when the race reproduces).
+AC1 to AC1e each carry one proof, so each reads its own red and its own count (the fifth look, a Low: AC1 bundled
+four).
+
+- **AC1 — One holder at a time.** Expected: exit 0, 2 passed. Red first: the deterministic three-contender test exits
+  1 against today's code, recorded with the failing assertion's text. The three-process test's red is recorded only
+  when the race reproduces.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest -q \
     "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_three_contenders_never_hold_the_lock_at_once" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_three_processes_never_overlap_inside_the_lock" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_release_unlinks_the_sidecar_before_it_unlocks" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_release_leaves_a_sidecar_that_names_another_file" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_retries_when_the_locked_sidecar_was_unlinked" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_times_out_across_retries" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_a_negative_timeout_opens_nothing" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_fs_local_imports_fcntl_only_off_win32" \
-    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_refuses_on_win32_before_any_open"
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_three_processes_never_overlap_inside_the_lock"
   ```
 
 - **AC1b — A holder of land's ledger lock blocks the reconcile.** Expected: exit 0, 1 passed. Red first against
@@ -311,18 +361,52 @@ and marshal's suites and `lint-types` exit 0
     "src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py::test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write"
   ```
 
+- **AC1c — Release unlinks before it unlocks, and only the file it holds.** Expected: exit 0, 2 passed. Red first:
+  exit 1, 2 failed, since today's release unlocks and closes before it unlinks and removes whatever file the path
+  names.
+
+  ```bash
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_release_unlinks_the_sidecar_before_it_unlocks" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_release_leaves_a_sidecar_that_names_another_file"
+  ```
+
+- **AC1d — Acquire retries within one deadline and opens nothing for a negative timeout.** Expected: exit 0, 3
+  passed. Red first: exit 1, 3 failed, since today's acquire returns at its first successful `flock` and refuses a
+  negative timeout only after the `mkdir` and the open.
+
+  ```bash
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_retries_when_the_locked_sidecar_was_unlinked" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_times_out_across_retries" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_a_negative_timeout_opens_nothing"
+  ```
+
+- **AC1e — win32: the module imports where `fcntl` is missing, acquire refuses before any open, and
+  `sprint-ledger-sync` still writes.** Expected: exit 0, 3 passed. Red first: exit 1, 3 failed (the worker exits 2;
+  acquire locks and returns; the spy records a call and the write raises `SystemExit`).
+
+  ```bash
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_fs_local_imports_and_refuses_without_fcntl" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py::test_acquire_refuses_on_win32_before_any_open" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py::test_sprint_ledger_sync_writes_directly_on_win32"
+  ```
+
 - **AC2 — The module's existing tests pass unchanged.** Expected: exit 0.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_fs_local.py -q
   ```
 
-- **AC3 — Every caller's tests pass**, unchanged apart from AC1b's test and the two `test_deploy.py` docstrings.
-  Expected: exit 0.
+- **AC3 — Every caller's tests pass**, unchanged apart from AC1b's test, the two `test_deploy.py` docstrings, and
+  AC1e's new test with its module docstring's count. `test_promote_sprint_status_regressions.py` is the
+  `sprint-ledger-sync` caller's. Expected: exit 0.
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest -q \
     src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py \
+    src/shared/packages/pyforge-marshal/tests/unit/test_promote_sprint_status_regressions.py \
     src/shared/packages/pyforge-marshal/tests/unit/test_land.py \
     src/shared/packages/pyforge-marshal/tests/unit/test_adapters_cli.py \
     src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_fleet.py \
@@ -389,6 +473,13 @@ and marshal's suites and `lint-types` exit 0
   git check-ignore -q .marshal-kit.lock
   ```
 
+- **AC11 — No comment or call in `cli/deploy.py` names the ledger's directory as the reconcile's lock.** Red first:
+  exit 1 today, matching `:376`, `:377` and `:3847`. Expected: exit 0.
+
+  ```bash
+  ! grep -nE "own parent directory|on the ledger's parent|acquire_advisory_lock\(ledger_path\.parent" src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/deploy.py
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -404,7 +495,8 @@ and marshal's suites and `lint-types` exit 0
 - Rulings: D50, and D30 as amended by D37, recorded in section 1 of the Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`;
   the third look at `61b3b08a40`, finding T3; the fourth look at `af667ccc03`, its Medium "136.7: residual races" and
-  its 136.x Lows (no ruling: fix-now, the default for a pre-existing finding).
+  its 136.x Lows; the fifth look at `5719903647`, its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
+  win-64" and its 136/43 Lows (no ruling for either look: fix-now, the default for a pre-existing finding).
 - Deferred work: this Story carries three rows and closes each at landing:
   - `DW-marshal-phase3-review-2026-11-30-1` (the race);
   - `DW-marshal-phase3-review-2026-11-30-2` (the reconcile's lock, minted 2026-11-30 from the fourth look);
@@ -430,9 +522,12 @@ and marshal's suites and `lint-types` exit 0
     changes") and stamp it scoped with `--spec pyforge-herald/spec-pyforge-herald`. No herald CAP text moves.
   - `spec-pyforge-marshal` and `spec-pyforge-core` govern `cli/deploy.py`, as they govern the rest of
     `pyforge-marshal/src/**`.
-- Surface gate: `scripts/spec_surface_check.py`, `.gitignore` and `planning-artifacts/deferred-work-ledger.md` lie
-  outside marshal's default dispatch surface, and Epic 136 declares no `[epic_surfaces]` entry, so a dispatched run
-  would meet `MRS-GATE-007` on them. This Story hand-lands in the Phase 3 PR.
+  - `spec-pyforge-marshal` alone governs `scripts/promote_sprint_status.py` and
+    `tests/unit/test_promote_sprint_status_regressions.py` in the baseline at `5719903647`.
+- Surface gate: `scripts/spec_surface_check.py`, `scripts/promote_sprint_status.py`, `.gitignore` and
+  `planning-artifacts/deferred-work-ledger.md` lie outside marshal's default dispatch surface, and Epic 136 declares no
+  `[epic_surfaces]` entry, so a dispatched run would meet `MRS-GATE-007` on them. This Story hand-lands in the Phase 3
+  PR.
 
 ## Verification
 
@@ -478,3 +573,22 @@ and marshal's suites and `lint-types` exit 0
     and it covers all three rows.
   - AC9 runs `test-ci-meta`, the local twin of the `cfe-regression-net.yml` pull-request job that the script's
     change triggers.
+- 2026-11-30, after the fifth look at `5719903647` (its Medium "136.7's win32 guard breaks `sprint-ledger-sync` on
+  win-64" and its 136/43 Lows; no ruling, fix-now as the default). Nothing is implemented.
+  - `scripts/promote_sprint_status.py` falls back to a direct write when `fs_local` cannot be imported, which is
+    win-64 today. Once this Story makes the module import there, its acquire refuses and the script would exit on
+    every write. The script and its regression test file join the surface. `_write_ledger_locked` keeps the direct
+    write on win32, before the import, and AC1e's third test proves it. The Never line and the "No other caller
+    changes" bullet name this branch.
+  - The three-process test's parent waits on one shared 120 s deadline, not 120 s per worker.
+  - The AST check on the `fcntl` import becomes `test_fs_local_imports_and_refuses_without_fcntl`, a worker process
+    with `sys.modules["fcntl"] = None` and `sys.platform` set to `"win32"`.
+  - AC1 is split into AC1 (one holder), AC1c (release), AC1d (acquire) and AC1e (win32), each with its own red and
+    its own count. AC1b keeps its name. AC3 adds the regression test file.
+  - The reconcile's timeout constant comment (`cli/deploy.py:373-380`) names the ledger file, and AC11 greps for the
+    stale wording.
+  - Land holds the ledger lock across its publish push, so a reconcile during that push now refuses with
+    `MRS-DEPLOY-024` after its 5 s wait. This is stated as intended, and the timeout does not change.
+  - No CAP text and no AD moves. AD-42 says acquire refuses where `fcntl` does not exist, which stays true. On win32
+    land and the reconcile refuse, and `sprint-ledger-sync` keeps the unlocked write it makes there today, so no
+    ledger writer takes a lock there. No memlog entry is written.
