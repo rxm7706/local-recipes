@@ -4732,7 +4732,7 @@ So that a broken git index reads as could-not-run, never as a crash or a stale p
 **When** a failed `git ls-files` prints one `could-not-run` line naming the root and git's error and the generator exits 2; the task description says only the directories git keeps render and names exits 0, 1 and 2; and the row's evidence says `bmad-output-hygiene` (in `detectors-ci`) reaches `hygiene.py`'s `_grep_lines` and `chain.py`'s `_call_site_count` runs hourly through fleet-picture's `due-for-verification`
 **Then** a test whose `git ls-files` fails gets exit 2 and the could-not-run line, not a traceback, and the same test fails against the generator as it stood
 **And** `docs-skills-catalog -- --check` exits 0 on the live tree, `deferred-work-check` exits 0 with the row still open, and `docs-gen-test` and the doctor package and live-tree suites exit 0
-**Status:** backlog
+**Status:** done
 
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)

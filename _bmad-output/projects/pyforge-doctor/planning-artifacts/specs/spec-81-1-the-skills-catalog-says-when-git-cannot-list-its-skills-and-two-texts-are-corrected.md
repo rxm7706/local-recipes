@@ -2,7 +2,7 @@
 title: '81.1: the skills catalog says when git cannot list its skills, and two texts are corrected'
 type: 'fix'
 created: '2026-11-30'
-status: 'ready-for-dev'
+status: 'done'
 story: 81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected
 spec: spec-pyforge-doctor
 difficulty: 'easy'
@@ -123,3 +123,5 @@ Ledger key: `81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-tw
 ## Spec Change Log
 
 - 2026-11-30: minted from the station Dream's entry of that date on the operator's ruling "Fix them here", which names the three findings; status `ready-for-dev`. The ledger key is `backlog`.
+- 2026-11-30: implemented. Red first: AC1 exit 1 at commit `b9dd88bad6` (`test_main_exits_2_with_a_could_not_run_line_when_git_cannot_list_the_skills`: the `CalledProcessError` escaped; 1 failed, 9 passed). Green: AC1 exit 0 (10 passed), AC2 exit 0, AC3 `deferred-work-check` exit 0 with `DW-doctor-80-1-1` still open and its `location:` unchanged, AC4 `docs-gen-test` exit 0 (87 passed), AC5 `pyforge-doctor-test` exit 0 (2881 passed), AC6 `pyforge-doctor-live-test` exit 0 (1552 and 4 passed), `pyforge-doctor-scripts-test` exit 0 (1487 passed, 107 skipped). `pyforge steward estate reconcile` left `environment.yaml` unchanged and refreshed the stamps of the three generated pages `pixi.toml` feeds; its own memlog line and stamp were replaced by this story's lines on the five Specs that govern the moved paths (doctor; core, marshal, steward and unifying-strategy for `pixi.toml`), each stamped scoped.
+- 2026-11-30: status `done`, the last change before the PR: the ledger key is promoted through the worktree-local Tier-3 feed and `sprint-ledger-sync`, and the epics.md Status line reads done. An independent review in a fresh session judges it before merge.
