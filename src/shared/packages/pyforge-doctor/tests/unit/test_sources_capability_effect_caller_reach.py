@@ -718,7 +718,6 @@ def test_prefetched_greps_fill_the_cache_as_serial_lookups_would(monkeypatch, tm
     assert calls == []
 
 
-
 def test_the_grep_opens_only_python_files_ignored_ones_included(monkeypatch, tmp_path: Path) -> None:
     """Doctor Story 80.1: the grep reads only ``.py`` files, the only hits the count keeps. An ignored data file that
     names the symbol never comes back (a 10 GB one drove each grep to about 9.3 GB), and an ignored Python file
@@ -740,6 +739,25 @@ def test_the_grep_opens_only_python_files_ignored_ones_included(monkeypatch, tmp
 
     assert hits is not None
     assert sorted(path for path, _ in hits) == ["src/a.py", "vendored/mod.py"]
+
+
+def test_the_grep_asks_git_for_python_files_only(monkeypatch, tmp_path: Path) -> None:
+    """Doctor Story 80.1: the narrowing is git's pathspec, not a filter after the read, so git never opens a large
+    non-Python file; the symbol stays right after ``--``."""
+    seen: list[list[str]] = []
+
+    def fake_run_git(target, args, *, ok_exit_codes=frozenset({0})):
+        seen.append(args)
+        return ""
+
+    monkeypatch.setattr(capability_effect, "run_git", fake_run_git)
+    capability_effect._git_grep_symbol_lines(tmp_path, "alpha_symbol", grep_cache={})
+
+    [args] = seen
+    pathspecs = args[args.index("--") + 2 :]
+    assert args[args.index("--") + 1] == "alpha_symbol"
+    assert [spec for spec in pathspecs if not spec.startswith(":(exclude")] == [":(glob)**/*.py"]
+
 
 def test_a_pycache_path_is_not_a_surface(tmp_path: Path) -> None:
     """DW-doctor-34-4-1: a glob must not report a bytecode file as a surface."""

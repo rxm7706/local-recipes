@@ -227,7 +227,7 @@ development_status:
   8-5-the-detector-recognizes-content-that-already-reached-the-ledger-by-another-path: done
   8-6-dw-fu-8-4-closes-the-collision-abort-redesign-plus-the-parsing-gap-it-surfaced: done
   8-7-the-promoter-learns-to-copy-already-identified-but-untracked-entries-too: done
-  80-1-capability-effect-greps-only-the-python-files-it-counts: in-progress
+  80-1-capability-effect-greps-only-the-python-files-it-counts: done
   9-1-the-five-hygiene-finding-classes-get-testable-definitions: done
   9-2-the-sweep-runs-against-all-eight-stations: done
   9-3-hygiene-findings-report-and-never-mutate: done
@@ -384,7 +384,7 @@ development_status:
   epic-79-retrospective: optional
   epic-8: done
   epic-8-retrospective: optional
-  epic-80: in-progress
+  epic-80: done
   epic-80-retrospective: optional
   epic-9: done
   epic-9-retrospective: optional

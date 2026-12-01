@@ -2,7 +2,7 @@
 title: '80.1: Capability-effect greps only the Python files it counts'
 type: 'fix'
 created: '2026-11-30'
-status: 'in-progress'
+status: 'done'
 story: 80-1-capability-effect-greps-only-the-python-files-it-counts
 spec: spec-pyforge-doctor
 difficulty: 'easy'
@@ -31,7 +31,7 @@ deferred: []
 - **The command.** `capability-effect`'s `_git_grep_symbol_lines` runs `git grep -n -w -I --untracked --no-exclude-standard -- <symbol>` with only exclusion pathspecs (`deferred-work-ledger.md` and the `_PRUNED_DIR_NAMES` directories). So it reads every tracked, untracked and ignored file.
 - **The parallelism.** `_prefetch_symbol_greps` (Story 68.1) runs up to eight of these greps at once.
 - **The file.** The worktree held a copied, gitignored `.claude/data/conda-forge-expert/vdb/data.vdb6` (10 GB), plus `data.index.vdb6` (1.2 GB) and `cf_atlas.db` (1.1 GB). `git grep` loads an untracked file whole before `-I` can skip it as binary.
-- **The waste.** The detector counts a hit only in a `.py` file (`_is_code_reference_path`), so every other file a grep opens is discarded unread.
+- **The waste.** The detector counts a hit only in a `.py` file (`_is_code_reference_path`), so every other file a grep opens is read in full and then its hits are dropped.
 - **CI.** CI's checkout has no `.claude/data/` and never sees this. The host crash while landing marshal Story 137.1 (PR #2466) fits the same cause.
 
 **Approach:** each grep names `:(glob)**/*.py` as its one positive pathspec, after the symbol and before the existing exclusions. Git then opens only Python files. `--untracked --no-exclude-standard` stays, so an ignored Python file is still read, as before. The pruned directories, the `deferred-work-ledger.md` exclusion, the side-by-side prefetch and the corpus fallback do not change. Every finding stays as it is, because the hits the pathspec drops were never counted.
@@ -87,3 +87,11 @@ Ledger key: `80-1-capability-effect-greps-only-the-python-files-it-counts`.
   ```
 
 </intent-contract>
+
+## Result (2026-11-30)
+
+- `_git_grep_symbol_lines` names `:(glob)**/*.py` as its one positive pathspec, right after the symbol; the exclusions, `--untracked --no-exclude-standard`, the prefetch and the corpus fallback are as they were.
+- Tests (`test_sources_capability_effect_caller_reach.py`): a git fixture whose ignored `data/index.db` and tracked `src/notes.md` name the symbol returns only `src/a.py` and the ignored `vendored/mod.py`; it failed on the grep as it stood (the `.db` and `.md` hits came back). A `run_git` spy holds that the only positive pathspec git receives is `:(glob)**/*.py`, so the narrowing is git's, not a filter after the read.
+- Findings: `python -m pyforge.doctor.sources capability-effect --json` gives byte-identical output (907 findings) from the old grep with `.claude/data/` set aside and the new grep with the 10 GB `data.vdb6` present; peak resident size 147 MB (`/usr/bin/time -v`), 3.6 s.
+- `pyforge-doctor-test` 2880 passed; `pyforge-doctor-live-test` 1552 and 4 passed (23 s, where the run with the data file present took 106 s); `lint-types` exit 0.
+- Independent review (a separate agent, read against this spec): the fix keeps every count; the new test's blank lines failed `ruff format` (fixed); the spy test above was added on its advice. Two other doctor greps keep the same reach and are recorded as `DW-doctor-80-1-1` (medium): `chain.py`'s `_call_site_count` and `hygiene.py`'s `_grep_lines`, neither in `detectors-ci`; `due-for-verification` peaked at 264 MB with the data file present.
