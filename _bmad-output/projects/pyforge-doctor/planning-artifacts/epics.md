@@ -4726,7 +4726,7 @@ So that a broken git index reads as could-not-run, never as a crash or a stale p
 
 **Type:** fix • **Effort:** S • **Deps:** 79.1, 80.1 • **FR/AD:** spec-pyforge-doctor CAP-84 and CAP-17 (realized, no text change); no AD moves
 **Flag:** none (`spec-feature-flag-governance` Q1, a fix)
-**Surface:** `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`, `pixi.toml`, `_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md`
+**Surface:** `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`, `pixi.toml`, `_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py`
 **Spec:** `planning-artifacts/specs/spec-81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected.md`
 **Given** `_git_kept_skill_dirs` guards `git rev-parse` but runs `git ls-files` with `check=True` unguarded, the `docs-skills-catalog` task description says every `.claude/skills/*/` directory renders, and `DW-doctor-80-1-1`'s evidence says neither remaining grep is in `detectors-ci`
 **When** a failed `git ls-files` prints one `could-not-run` line naming the root and git's error and the generator exits 2; the task description says only the directories git keeps render and names exits 0, 1 and 2; and the row's evidence says `bmad-output-hygiene` (in `detectors-ci`) reaches `hygiene.py`'s `_grep_lines` and `chain.py`'s `_call_site_count` runs hourly through fleet-picture's `due-for-verification`

@@ -1,6 +1,6 @@
-"""Generator: ``docs/reference/skills-catalog.md`` from every
-``.claude/skills/*/`` directory's own frontmatter (Story 30.3,
-spec-pyforge-doctor CAP-84).
+"""Generator: ``docs/reference/skills-catalog.md`` from the frontmatter of each
+``.claude/skills/*/`` directory git keeps (Story 30.3, spec-pyforge-doctor
+CAP-84).
 
 Three real on-disk layouts, all read directly (never imported, never
 assumed -- a skill directory is data, not code):
@@ -139,7 +139,14 @@ def _git_kept_skill_dirs(root: Path) -> set[str] | None:
             encoding="utf-8",
         ).stdout
     except subprocess.CalledProcessError as exc:
-        detail = (exc.stderr or "").strip() or f"exit {exc.returncode}"
+        # One line, though git may write two ("error: bad signature ...",
+        # then "fatal: index file corrupt"): the could-not-run line is one line.
+        detail = (
+            "; ".join(
+                line.strip() for line in (exc.stderr or "").splitlines() if line.strip()
+            )
+            or f"exit {exc.returncode}"
+        )
         raise SkillListingError(f"git ls-files failed under {root}: {detail}") from exc
     except OSError as exc:
         raise SkillListingError(
