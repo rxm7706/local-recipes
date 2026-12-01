@@ -209,3 +209,29 @@ def test_discover_skills_keeps_a_tracked_symlinked_skill_directory(tmp_path: Pat
     names = {s["name"] for s in m.discover_skills(tmp_path)}
 
     assert names == {"bmad-linked"}
+
+
+def test_main_exits_2_with_a_could_not_run_line_when_git_cannot_list_the_skills(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    # Story 81.1: inside a work tree a failed listing never falls back to every
+    # directory and never escapes as a traceback; it is exit 2, could not run.
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path, "bmad-example", "d")
+    monkeypatch.setattr(common, "REPO_ROOT", tmp_path)
+    monkeypatch.setattr(common, "head_stamp", lambda root, *scope: dict(_STAMP))
+    real_run = subprocess.run
+
+    def failing_ls_files(cmd, *args, **kwargs):
+        if list(cmd[:2]) == ["git", "ls-files"]:
+            raise subprocess.CalledProcessError(128, cmd, stderr="fatal: index file corrupt\n")
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(m.subprocess, "run", failing_ls_files)
+    monkeypatch.setattr(sys, "argv", ["docs_skills_catalog.py", "--check"])
+
+    assert m.main() == 2
+    err = capsys.readouterr().err
+    assert "could-not-run" in err
+    assert "fatal: index file corrupt" in err
+    assert str(tmp_path) in err
