@@ -520,7 +520,7 @@
    "docs/explanation/platform-deployment-architecture.md": "4f2a1e0b03220f4dbfefaead40bddcf547681020",
    "docs/explanation/platform-requirements.md": "f5e2f462b595f120143675b6724d262c3e5de703",
    "docs/explanation/pyforge-ecosystem-architecture.md": "b509fc3744de265bd3696afcf77143042f5869e1",
-   "docs/explanation/pyforge-estate-overview.md": "68c8ea2891a964147655a18c339eafb7ee1efe7b",
+   "docs/explanation/pyforge-estate-overview.md": "f6ca511584eb939d393f4344c2cf44ad1c525a13",
    "docs/explanation/the-detector-framework.md": "72c70af102bab6cc350173ddd888cffcf4afe2f2",
    "docs/explanation/the-tier-model-and-data-flow.md": "90b5109f1acea060aa75e4cdf18c97462a35e293",
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
@@ -563,7 +563,7 @@
    "docs/how-to/run-and-understand-detectors.md": "3c8fd78555538200adca02aa3999b76a3b7c4b05",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "2d01a1b8d8c495aa3a7c4ebcd6cd405320ff4426",
    "docs/how-to/run-herald-live-backend-locally.md": "7b92c527930d37d5db1452122ac75b65ec11a32d",
-   "docs/how-to/scan-for-compliance-with-warden.md": "72d8e4363b3208b885de641efc1c15d38b06f94d",
+   "docs/how-to/scan-for-compliance-with-warden.md": "cce95495d440cafcc75b6d98a1ab5384e6716859",
    "docs/how-to/schedule-the-scribe-nightly-compile.md": "56db7842260ba4ce748450680b21e1f3bfa9545c",
    "docs/how-to/station-cli-operations.md": "909eeb0283373a244b2a4b261524ac79bd360434",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "9cff817c695b4580a8645d7a16692b4369602240",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "8e43166b262fa9885d0d81dbe0373f16b295c2e8",
-   "docs/map.yaml": "84404f88a5965028bbc46c36204c3b1cbdeba3da",
+   "docs/map.yaml": "e57cb961ba032e2a5e75fcae8cd234c1ccf09166",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "4d285175737e73667b6f29c50e9300c6d8765c42",
    "docs/tutorials/local-platform-development.md": "63925ca1ebab922c9090204de4df641a32f5628d",
@@ -835,7 +835,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "4ee8918f5d27db6f20ea330d80d6462d1efea960"
+  "memlog": "7e6fa091c2ac50e1e8a19ea81c50c900d8d3df02"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
