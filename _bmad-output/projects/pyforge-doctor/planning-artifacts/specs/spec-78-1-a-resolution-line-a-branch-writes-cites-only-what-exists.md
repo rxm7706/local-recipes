@@ -2,7 +2,7 @@
 title: '78.1: a resolution line a branch writes cites only what exists'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 78-1-a-resolution-line-a-branch-writes-cites-only-what-exists
 spec: spec-pyforge-doctor
 difficulty: 'hard'
@@ -609,3 +609,18 @@ commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; e
   review: the story's independent review and its follow-ups land before Story 78.2's first commit, as 157.1's rule 3
   requires. The merge bullet's check list adds `deferred-work-check`, `dream-chain-check`, `dreams-hygiene-check` and
   `ledger-regression-check`. No AC or doctor CAP text moves. Still `draft`.
+- 2026-12-01: implemented on branch `harness-parity-phase3`, after the merge of `origin/main` at `d8c461bffe`
+  (`9cab39663d`; 17 conflicts, none `.py`). Red first: `test_sources_hunk_survival_citations.py` run on the unchanged
+  source exited 1 with 31 cases failing, each alone: the 28 in-process cases on the missing names
+  (`AttributeError: module 'pyforge.doctor.sources.hunk_survival' has no attribute '_unresolved_path'` and its
+  siblings, `ImportError: cannot import name 'resolution_line_citations'` and `'RESOLUTION_EVIDENCE_CUTOFF'`), and the
+  three row nodes by assertion (`assert 0 == 2` twice, and the counts node's unpacking of an absent OK finding). The
+  crash guard's eight cases and the two AST checks test the helper itself and passed. The preparatory commit
+  (`63fd215436`, committed 2026-12-01, so `RESOLUTION_EVIDENCE_CUTOFF` is `"2026-12-01"`) adds pure adds only; the fix
+  commit wires them and closes the row. A local per-hunk simulation of the fix commit (each hunk of `hunk_survival.py`
+  reverted alone at `-U0` and `-U3`, the three row nodes run with the reverted source first on `PYTHONPATH`) read the
+  import hunk unjudged on `NameError: name 'RESOLUTION_EVIDENCE_CUTOFF'` in every node (a pure add, covered by the
+  `_gather` hunks), the `_Judged` field hunk failing on a `TypeError` crash, the `_judged_rows` and emission hunks
+  failing by assertion, the computation hunk failing on the local `unresolved`, and the docstring hunks inert. AC3
+  (the 15 ids and `DW-marshal-87-14`) and AC4 (610 lines grandfathered) exit 0. AC9 waits for steward Stories 157.1
+  and 157.2. Status `in-review`.

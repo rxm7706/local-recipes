@@ -7,7 +7,7 @@ sources:
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-11-30
+verified: 2026-12-01
 ---
 
 # How to run a deferral burn-down
@@ -114,6 +114,13 @@ pixi run -e pyforge-guild hunk-survival-check
 ```
 
 Exit `0` means each row's fix still stands and each test-only row touched tests only. On a FAIL, re-cite the row (a new resolution line naming the commit that fixes it now) or reopen it.
+
+The same check judges each resolution line the branch writes, once, at the branch's head (doctor Story 78.1): every
+path, line, symbol, test node and SHA it cites must exist there (a path in the tree, a file with that many lines or
+that names the symbol, a test file that defines the test, a commit that is an ancestor of head). A citation that does
+not exist is a `hunk-survival-citation` FAIL. A `fixed:` line written in a commit that changes only planning files must
+name the SHA of the commit that changed the code, or it is a `hunk-survival-unbacked-fix` FAIL. Lines dated, and
+written, before the rule landed are counted, not judged.
 
 ### 5. The last mile
 

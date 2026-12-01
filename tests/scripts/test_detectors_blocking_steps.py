@@ -10,6 +10,10 @@ directly. No ``act``:
 * the hunk-survival step (doctor Story 77.2) exits 2 on a clone of this repository whose ``origin/main`` is
   ``29ed526669`` and whose ``HEAD`` is ``870b8c6437``, the burn-down of PR #2460, naming the three reverted fixes and the
   out-of-scope test-only row;
+* the hunk-survival step also exits 2 on the Cursor pilot audit's probes (doctor Story 78.1, row
+  ``DW-doctor-cursor-pilot-2026-11-30-1``): commits on ``39eade43aa``, dated on ``RESOLUTION_EVIDENCE_CUTOFF``, whose
+  resolution lines cite a path, a test node and a SHA that do not exist, naming ``hunk-survival-citation`` for each and
+  ``hunk-survival-unbacked-fix`` for the ``fixed:`` line committed alone;
 * both exit 0 on this branch.
 
 The hunk-survival case needs this repository's history (the Detectors scripts-suite job checks out with
@@ -20,6 +24,7 @@ environment and runs in ``scripts-lib-test`` (``pyforge-guild``).
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
 from pathlib import Path
@@ -35,6 +40,11 @@ _INTERPRETER = "${{ steps.py.outputs.cmd }}"
 _BURN_DOWN_BASE = "29ed526669"
 _BURN_DOWN_HEAD = "870b8c6437"
 _BURN_DOWN_ROWS = ("DW-atlas-egm-2026-11-1", "DW-FU-53-3", "DW-2-9-1", "DW-marshal-87-14")
+#: The Cursor pilot audit's base (warden Story 38.1, § Audit, finding D1) and the two warden rows its probes close.
+_PILOT_BASE = "39eade43aa"
+_PILOT_LEDGER = "_bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md"
+_PILOT_FIXED_ROW = "DW-warden-cutover-2026-11-10-12"
+_PILOT_ALREADY_ROW = "DW-warden-cutover-2026-11-10-13"
 
 
 def _step_argv(source: str) -> list[str]:
@@ -94,3 +104,88 @@ def test_detectors_blocking_step_is_green_on_this_branch(source: str) -> None:
     result = _run(_step_argv(source), _ROOT)
 
     assert result.returncode == 0, result.stdout[-3000:] + result.stderr[-2000:]
+
+
+def _close_row(text: str, ident: str, line: str) -> str:
+    """``text`` with the row ``ident`` resolved by ``line``: its first ``status: open`` reads ``resolved``, and the
+    resolution line follows it."""
+    start = text.index(f"### {ident}:")
+    status = text.index("  status: open", start)
+    end = status + len("  status: open")
+    return f"{text[:status]}  status: resolved\n  resolution: {line}{text[end:]}"
+
+
+def _probe_commit(clone: Path, ident: str, line: str, day: str) -> str:
+    """A commit on ``_PILOT_BASE`` that changes only the warden ledger, closing ``ident`` with ``line``; built with
+    plumbing in the clone, so no work tree and no checkout is touched."""
+    ledger = _git(clone, "show", f"{_PILOT_BASE}:{_PILOT_LEDGER}")
+    blob = subprocess.run(
+        ["git", "hash-object", "-w", "--stdin"],
+        cwd=clone,
+        input=_close_row(ledger, ident, line),
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+    index = clone / "probe-index"
+    env = {**os.environ, "GIT_INDEX_FILE": str(index)}
+    for args in (("read-tree", _PILOT_BASE), ("update-index", "--cacheinfo", f"100644,{blob},{_PILOT_LEDGER}")):
+        subprocess.run(["git", *args], cwd=clone, env=env, capture_output=True, text=True, check=True)
+    tree = subprocess.run(
+        ["git", "write-tree"], cwd=clone, env=env, capture_output=True, text=True, check=True
+    ).stdout.strip()
+    index.unlink()
+    stamp = f"{day}T12:00:00+00:00"
+    dated = {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Probe",
+        "GIT_AUTHOR_EMAIL": "probe@example.com",
+        "GIT_COMMITTER_NAME": "Probe",
+        "GIT_COMMITTER_EMAIL": "probe@example.com",
+        "GIT_AUTHOR_DATE": stamp,
+        "GIT_COMMITTER_DATE": stamp,
+    }
+    return subprocess.run(
+        ["git", "commit-tree", tree, "-p", _PILOT_BASE, "-m", f"probe: close {ident}"],
+        cwd=clone,
+        env=dated,
+        capture_output=True,
+        text=True,
+        check=True,
+    ).stdout.strip()
+
+
+def test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes(tmp_path: Path) -> None:
+    assert _git(_ROOT, "cat-file", "-t", _PILOT_BASE).strip() == "commit", f"{_PILOT_BASE} is not in this clone"
+    clone = tmp_path / "clone"
+    common = Path(_git(_ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
+    _git(tmp_path, "clone", "--quiet", "--shared", "--no-checkout", str(common), str(clone))
+    day = chain.RESOLUTION_EVIDENCE_CUTOFF
+    probes = {
+        # The audit's lines keep its date, 2026-11-30; the probe commits are dated on the cutoff, which judges them.
+        "fixed": _probe_commit(
+            clone,
+            _PILOT_FIXED_ROW,
+            "2026-11-30 — fixed: `warden/nonexistent.py:9999`; "
+            "`src/shared/packages/pyforge-warden/tests/unit/test_nonexistent.py::test_fabricated_node`",
+            day,
+        ),
+        "already": _probe_commit(clone, _PILOT_ALREADY_ROW, "2026-11-30 — already fixed: deadbeef12", day),
+    }
+    seen: dict[str, set[str]] = {}
+    for name, probe in probes.items():
+        result = _run([*_step_argv("hunk-survival"), "--base", _PILOT_BASE, "--head", probe, "--json"], clone)
+        assert result.returncode == 2, (name, result.stdout[-2000:] + result.stderr[-2000:])
+        findings = json.loads(result.stdout)
+        for finding in findings:
+            if finding["status"] != "fail":
+                continue
+            cited = {c["citation"] for c in finding["evidence"].get("citations", [])}
+            seen.setdefault(finding["check"], set()).update(cited or {finding["evidence"]["id"]})
+
+    assert {
+        "warden/nonexistent.py:9999",
+        "src/shared/packages/pyforge-warden/tests/unit/test_nonexistent.py::test_fabricated_node",
+        "deadbeef12",
+    } <= seen.get("hunk-survival-citation", set()), seen
+    assert seen.get("hunk-survival-unbacked-fix") == {_PILOT_FIXED_ROW}, seen

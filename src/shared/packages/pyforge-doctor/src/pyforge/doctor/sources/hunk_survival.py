@@ -51,9 +51,26 @@ any repository makes ``git apply`` ignore the patch's paths and pass.
 ``test_*.py`` file. Its judged commit may change test paths and planning files only: a test-only row resolved in a
 commit that also changes production code fails, batch or not, since nothing tells its change from the others'.
 
+**Citations (doctor Story 78.1, CAP-29 and CAP-102 amended 2026-11-30).** Each ``resolution:`` line the range writes
+on a row resolved at ``head`` is judged once, at ``head``, when its own date or the committer date (``%cs``) of the
+commit that wrote it is on or after ``chain.RESOLUTION_EVIDENCE_CUTOFF``; every other line is counted as
+grandfathered, so a later move of a cited file never reds a line already on ``main``. ``chain.resolution_line_citations``
+reads its citations (77.1's patterns; a URL, a host-prefixed token, an all-digit run id and a dotted module name are
+not judged). A path resolves when ``head``'s tree holds it, or a path that ends in its file name and holds its
+directories in order; ``:n`` (``:n-m``) needs a file of at least ``n`` (``m``) lines, ``::symbol`` one that names the
+symbol as a word. A test node ``path::...::test_x`` needs its path and a file there that defines ``test_x`` (a
+parametrize id dropped, a trailing ``*`` a prefix); a bare ``test_x``, a tracked ``*.py`` file at ``head`` that defines
+it (``git grep``). A SHA must name a commit that is an ancestor of ``head`` (``git merge-base --is-ancestor``). A
+``fixed:`` line (not ``already fixed:``) written by a commit that changes only planning files must name the SHA of a
+commit that changed a file outside them.
+
 **Verdicts.** One ``hunk-survival`` FAIL per judged row with a file whose fix is gone, naming the row, the commit and
 the files; one ``hunk-survival-scope`` FAIL per test-only row whose commit changed another path; one ``hunk-survival``
-OK, with the counts, when no fix is gone. An unresolvable ``base`` or ``head``, no merge base, or a ledger blob that
+OK, with the counts, when no fix is gone. One ``hunk-survival-citation`` FAIL per judged line with a citation that does
+not resolve, naming the row, the commit that wrote the line and each citation with its reason; one
+``hunk-survival-unbacked-fix`` FAIL per planning-only ``fixed:`` line that names no commit that changed code; and,
+when no line fails, one ``hunk-survival-citation`` OK whose evidence holds ``judged``, ``judged_rows`` and
+``grandfathered``, reported beside any survival FAIL. An unresolvable ``base`` or ``head``, no merge base, or a ledger blob that
 cannot be read is one cannot-evaluate WARN (``hunk-survival-unevaluable``, ``spec-pyforge-doctor:AD-15``); anything
 else raised is folded into one WARN by the outer ``degrade_on_exception`` net.
 
@@ -76,7 +93,15 @@ from ..cli_bridge import CliBridgeError, run_git
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
 from ..refs import ORIGIN_MAIN, display_ref
 from . import degrade_on_exception
-from .chain import _ENTRY_RE, _RESOLUTION_DATE_RE, _RESOLUTION_SHA_RE, _RESOLUTION_VERDICT_RE, _resolution_values
+from .chain import (
+    _ENTRY_RE,
+    _RESOLUTION_DATE_RE,
+    _RESOLUTION_SHA_RE,
+    _RESOLUTION_VERDICT_RE,
+    RESOLUTION_EVIDENCE_CUTOFF,
+    _resolution_values,
+    resolution_line_citations,
+)
 
 __all__ = ("gather",)
 
@@ -445,6 +470,8 @@ class _Judged:
     commit: str | None = None
     #: The files of ``commit`` this row owns (see ``_owned``).
     files: list[str] = field(default_factory=list)
+    #: Each commit in the range that wrote resolution lines for the row, with the lines it wrote (Story 78.1).
+    written: list[tuple[str, list[str]]] = field(default_factory=list)
 
 
 #: A station package's directory: ``src/shared/packages/pyforge-<station>/`` or ``django-<station>/``.
@@ -531,7 +558,7 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
                 owned = _owned(repo, fix, project, locations, others)
                 if owned:
                     candidates[fix] = owned
-        entry = _Judged(project, ledger, ident, locations)
+        entry = _Judged(project, ledger, ident, locations, written=written)
         if candidates:
             entry.commit = max(candidates, key=in_range.__getitem__)
             entry.files = candidates[entry.commit]
@@ -688,6 +715,38 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                 outside = [f for f in repo.fix_paths(row.commit) if not _is_test_path(f)]
                 if outside:
                     scope.append((row, outside))
+        # Story 78.1: each line the range writes on a row resolved at head cites only what exists there, and a
+        # `fixed:` line a planning-only commit writes names the commit that changed code. A line judged by neither
+        # its own date nor its commit's is grandfathered.
+        extensions = _tracked_extensions(repo, rng.head_sha)
+        unresolved: list[tuple[_Judged, str, str, list[dict[str, str]]]] = []
+        unbacked: list[tuple[_Judged, str, str]] = []
+        judged_rows: list[str] = []
+        judged_lines = grandfathered = 0
+        for row in rows:
+            for commit, values in row.written:
+                day = _commit_day(repo, commit)
+                for value in values:
+                    dated = _RESOLUTION_DATE_RE.match(value)
+                    if max(dated.group(1) if dated else "", day) < RESOLUTION_EVIDENCE_CUTOFF:
+                        grandfathered += 1
+                        continue
+                    judged_lines += 1
+                    if row.ident not in judged_rows:
+                        judged_rows.append(row.ident)
+                    paths, nodes, shas = resolution_line_citations(value, extensions)
+                    checked = [(path, _unresolved_path(repo, rng.head_sha, path)) for path in paths]
+                    checked += [(node, _unresolved_node(repo, rng.head_sha, node)) for node in nodes]
+                    checked += [(sha, _unresolved_sha(repo, rng.head_sha, sha)) for sha in shas]
+                    misses = [{"citation": cited, "reason": why} for cited, why in checked if why is not None]
+                    if misses:
+                        unresolved.append((row, commit, value, misses))
+                    if (
+                        _is_fix_line(value)
+                        and not repo.fix_paths(commit)
+                        and not any(_changes_code(repo, s) for s in shas)
+                    ):
+                        unbacked.append((row, commit, value))
     except _Unevaluable as exc:
         return (_unevaluable(str(exc), **exc.evidence),)
 
@@ -739,6 +798,68 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
                 },
             )
         )
+    for row, commit, value, misses in unresolved:
+        cited = "; ".join(f"{miss['citation']} ({miss['reason']})" for miss in misses)
+        findings.append(
+            Finding(
+                source=Source.HUNK_SURVIVAL,
+                check=_CHECK_CITATION,
+                status=DoctorStatus.FAIL,
+                message=(
+                    f"{row.project}/{row.ident}: the resolution line {commit[:_SHORT]} wrote cites what does not exist "
+                    f"at {rng.head_sha[:_SHORT]}: {cited} -- re-cite the row with evidence that exists, or reopen it"
+                ),
+                evidence={
+                    **common,
+                    "project": row.project,
+                    "id": row.ident,
+                    "ledger": row.ledger,
+                    "commit": commit,
+                    "line": value,
+                    "citations": misses,
+                },
+            )
+        )
+    for row, commit, value in unbacked:
+        findings.append(
+            Finding(
+                source=Source.HUNK_SURVIVAL,
+                check=_CHECK_UNBACKED,
+                status=DoctorStatus.FAIL,
+                message=(
+                    f"{row.project}/{row.ident}: {commit[:_SHORT]} changes only planning files, and the `fixed:` line "
+                    f"it wrote names no commit that changed code -- name the fix's commit, or reopen the row"
+                ),
+                evidence={
+                    **common,
+                    "project": row.project,
+                    "id": row.ident,
+                    "ledger": row.ledger,
+                    "commit": commit,
+                    "line": value,
+                },
+            )
+        )
+    if not unresolved and not unbacked:
+        findings.append(
+            Finding(
+                source=Source.HUNK_SURVIVAL,
+                check=_CHECK_CITATION,
+                status=DoctorStatus.OK,
+                message=(
+                    f"every citation of the {judged_lines} resolution line(s) judged in {span} exists at "
+                    f"{rng.head_sha[:_SHORT]}; {grandfathered} line(s) dated and written before "
+                    f"{RESOLUTION_EVIDENCE_CUTOFF} grandfathered"
+                ),
+                evidence={
+                    **common,
+                    "judged": judged_lines,
+                    "judged_rows": judged_rows,
+                    "grandfathered": grandfathered,
+                    "cutoff": RESOLUTION_EVIDENCE_CUTOFF,
+                },
+            )
+        )
     if not gone:
         judged = sum(1 for row in rows if row.commit is not None)
         planning_only = len(rows) - judged
@@ -759,11 +880,14 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
 
 
 def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tuple[Finding, ...]:
-    """Judge whether each row resolved in ``merge-base(base, head)..head`` still has its fix at ``head``, and
-    whether a test-only row's fix touched tests only (``spec-pyforge-doctor:CAP-102``).
+    """Judge whether each row resolved in ``merge-base(base, head)..head`` still has its fix at ``head``, whether a
+    test-only row's fix touched tests only, and whether each resolution line the range writes cites only what exists
+    (``spec-pyforge-doctor:CAP-102``).
 
     One FAIL per row whose fix is gone and per test-only row whose commit changed another path; one OK with the
-    counts when no fix is gone; one cannot-evaluate WARN when the range or a ledger cannot be read. The outer
-    ``degrade_on_exception`` net folds anything else into one WARN.
+    counts when no fix is gone; one FAIL per judged resolution line whose citation does not exist at ``head`` and per
+    planning-only ``fixed:`` line that names no code commit, else one citation OK with its counts (Story 78.1); one
+    cannot-evaluate WARN when the range or a ledger cannot be read. The outer ``degrade_on_exception`` net folds
+    anything else into one WARN.
     """
     return degrade_on_exception(Source.HUNK_SURVIVAL, _CHECK, lambda: _gather(target, base, head))

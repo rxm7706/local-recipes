@@ -3607,7 +3607,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: resolve each cited path at HEAD and check the line exists, `git cat-file -e` each cited SHA, and fail a `fixed:` line (as distinct from `already fixed:`) whose writing commit is planning-only and which names no SHA that changed a non-planning file.
   owner: doctor
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-01 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:721` resolves each citation of each resolution line the range writes at its head (path, line, symbol, test node, SHA as an ancestor), and a `fixed:` line a planning-only commit writes must name a commit that changed code; proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_fails_each_line_whose_citation_does_not_exist`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_unbacked_fix_fails_a_planning_only_fixed_line_that_names_no_code_commit` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_reports_its_counts_and_leaves_urls_run_ids_hosts_and_modules_alone` (doctor Story 78.1)
 
 ### DW-doctor-cursor-pilot-2026-11-30-2: hunk-survival misses a revert whose fix line repeats elsewhere in the file
 

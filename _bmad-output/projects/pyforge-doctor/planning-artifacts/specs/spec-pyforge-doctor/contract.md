@@ -329,7 +329,7 @@ warden's DoctorCheck names, which warden's contract lists.
 | `frontmatter-duplicate-keys` | `sources/frontmatter_duplicate_keys.py` | `frontmatter-duplicate-key`, `frontmatter-unreadable`, `frontmatter-duplicate-keys-unevaluable` |
 | `writer-lock` | `sources/writer_lock.py` | `writer-lock`, `writer-lock-unevaluable` |
 | `deck-currency` | `sources/deck_currency.py` | `deck-currency`, `deck-currency-drift`, `deck-currency-unavailable` |
-| `hunk-survival` | `sources/hunk_survival.py` | `hunk-survival`, `hunk-survival-scope`, `hunk-survival-unevaluable` |
+| `hunk-survival` | `sources/hunk_survival.py` | `hunk-survival`, `hunk-survival-scope`, `hunk-survival-citation`, `hunk-survival-unbacked-fix`, `hunk-survival-unevaluable` |
 
 ## Computed check sites
 
@@ -466,7 +466,7 @@ paths; `<p>` is `_bmad-output/projects/<p>/planning-artifacts`).
 | `frontmatter-duplicate-keys` | every tracked story spec `_bmad-output/projects/*/planning-artifacts/specs/spec-*.md` (`git ls-files`) |
 | `writer-lock` | `src/platform/config/flags.json` and `flag-overlays.json` at the merge base (`git show`); `docs/governance/guild-roster.json` (`roots.this`, the `chain-write-off-the-writer` session denial); the changed paths |
 | `deck-currency` | `scripts/deck_currency.py` from Doctor's checkout (never the judged tree's copy), run with `--json --root <target>`: the judged tree is the `--root` value, read by the script, never by Doctor; the report's `verdict` and `findings` (each finding's `deck`, `surface` and `line`) |
-| `hunk-survival` | each project's tracked `deferred-work-ledger.md` at every commit of `merge-base(--base, --head)..--head` that touched it (`git show`), and at `--head`; each judged commit's diff against its parent (`git diff-tree -p`); `--head`'s tree and blobs (`git ls-tree`, `git show`) |
+| `hunk-survival` | each project's tracked `deferred-work-ledger.md` at every commit of `merge-base(--base, --head)..--head` that touched it (`git show`), and at `--head`; each judged commit's diff against its parent (`git diff-tree -p`); `--head`'s tree and blobs (`git ls-tree`, `git show`); for each `resolution:` line the range writes on a row resolved at `--head`, dated or committed (`%cs`) on or after `chain.RESOLUTION_EVIDENCE_CUTOFF` (Story 78.1), each cited path's blob at `--head`, a bare test name's `def` (`git grep` at `--head`) and each cited SHA (`git rev-parse`, `git merge-base --is-ancestor`); every other line is counted as grandfathered |
 
 ## Identity constants
 

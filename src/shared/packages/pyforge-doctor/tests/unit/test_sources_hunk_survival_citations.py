@@ -161,6 +161,86 @@ def _ok(findings: list[dict], check: str) -> list[dict]:
 _GOOD = f"`{_CODE}:5`; `tests/test_core.py::test_alpha`"
 
 
+def test_row_citation_pass_fails_each_line_whose_citation_does_not_exist(tmp_path: Path) -> None:
+    rows = {f"DW-p-{n}": _Row() for n in range(1, 10)}
+    repo = _Repo(tmp_path, rows)
+    repo.resolve("DW-p-1", f"{_ON_CUTOFF} — fixed: {_GOOD}")
+    repo.resolve("DW-p-2", f"{_ON_CUTOFF} — fixed: `src/app/missing.py:4`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-p-3", f"{_ON_CUTOFF} — fixed: `{_CODE}:999`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-p-4", f"{_ON_CUTOFF} — fixed: `{_CODE}::gamma`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-p-5", f"{_ON_CUTOFF} — fixed: `{_CODE}:5`; `tests/test_core.py::test_gone`")
+    repo.resolve("DW-p-6", f"{_ON_CUTOFF} — fixed: `{_CODE}:5`; `test_nowhere_defined`")
+    repo.resolve("DW-p-7", f"{_ON_CUTOFF} — already fixed: deadbeef12 holds it")
+    # Backdated: the line says 2026-11-20, but the commit that writes it is dated on the cutoff.
+    repo.resolve("DW-p-8", f"{_BEFORE_CUTOFF} — fixed: `src/app/also_missing.py:1`; `tests/test_core.py::test_alpha`")
+    repo.resolve("DW-p-9", f"{_ON_CUTOFF} — fixed: `core.py:5` and `app/core.py::beta`; `test_beta*`")
+    repo.commit("fix and close", _ON_CUTOFF, code=True)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    failed = _failed(findings, _CITATION)
+    assert set(failed) == {"DW-p-2", "DW-p-3", "DW-p-4", "DW-p-5", "DW-p-6", "DW-p-7", "DW-p-8"}, sorted(failed)
+    named = {ident: [c["citation"] for c in f["evidence"]["citations"]] for ident, f in failed.items()}
+    assert named["DW-p-2"] == ["src/app/missing.py:4"]
+    assert named["DW-p-3"] == [f"{_CODE}:999"]
+    assert named["DW-p-4"] == [f"{_CODE}::gamma"]
+    assert named["DW-p-5"] == ["tests/test_core.py::test_gone"]
+    assert named["DW-p-6"] == ["test_nowhere_defined"]
+    assert named["DW-p-7"] == ["deadbeef12"]
+    assert named["DW-p-8"] == ["src/app/also_missing.py:1"]
+    commit = _git(repo.path, "rev-parse", "HEAD").strip()
+    assert all(f["evidence"]["commit"] == commit for f in failed.values())
+    assert not _ok(findings, _CITATION)
+    assert not _failed(findings, _UNBACKED)
+
+
+def test_row_unbacked_fix_fails_a_planning_only_fixed_line_that_names_no_code_commit(tmp_path: Path) -> None:
+    rows = {f"DW-u-{n}": _Row() for n in range(1, 4)}
+    repo = _Repo(tmp_path, rows)
+    code_commit = repo.commit("a code change", _ON_CUTOFF, code=True)
+    repo.resolve("DW-u-1", f"{_ON_CUTOFF} — fixed: {_GOOD}")
+    repo.resolve("DW-u-2", f"{_ON_CUTOFF} — fixed: {code_commit[:12]} at {_GOOD}")
+    repo.resolve("DW-u-3", f"{_ON_CUTOFF} — already fixed: `{_CODE}:5`")
+    planning = repo.commit("close three rows, ledger only", _ON_CUTOFF)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 2
+    unbacked = _failed(findings, _UNBACKED)
+    assert set(unbacked) == {"DW-u-1"}, sorted(unbacked)
+    assert unbacked["DW-u-1"]["evidence"]["commit"] == planning
+    assert not _failed(findings, _CITATION)
+    assert len(_ok(findings, _CITATION)) == 0
+
+
+def test_row_citation_pass_reports_its_counts_and_leaves_urls_run_ids_hosts_and_modules_alone(
+    tmp_path: Path,
+) -> None:
+    rows = {"DW-g-1": _Row(), "DW-g-2": _Row(), "DW-g-3": _Row()}
+    repo = _Repo(tmp_path, rows)
+    # Grandfathered: the line and the commit that writes it both predate the cutoff, so its bad citations are counted.
+    repo.resolve("DW-g-1", f"{_BEFORE_CUTOFF} — fixed: `src/app/nowhere.py:1`; `test_nothing_here`")
+    repo.commit("an old fix", _BEFORE_CUTOFF, code=True)
+    repo.resolve(
+        "DW-g-2",
+        f"{_ON_CUTOFF} — fixed: `{_CODE}:5` (see https://example.com:8080/x, run 36851139248, "
+        "ghcr.io/org/image:1, pyforge.doctor.sources.factory::gather); `tests/test_core.py::test_alpha`",
+    )
+    repo.resolve("DW-g-3", f"{_ON_CUTOFF} — obsolete: `{_CODE}::beta` is gone from the plan")
+    repo.commit("a new fix", _ON_CUTOFF, code=True)
+
+    code, findings = _row_findings(repo)
+
+    assert code == 0, findings
+    assert not _failed(findings, _CITATION)
+    assert not _failed(findings, _UNBACKED)
+    (ok,) = _ok(findings, _CITATION)
+    assert ok["evidence"]["judged"] == 2
+    assert sorted(ok["evidence"]["judged_rows"]) == ["DW-g-2", "DW-g-3"]
+    assert ok["evidence"]["grandfathered"] == 1
+
+
 # ---------------------------------------------------------------------------------------------------------------
 # The in-process cases: the parser and the helpers, each new name imported inside the test body.
 # ---------------------------------------------------------------------------------------------------------------
