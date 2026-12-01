@@ -9980,3 +9980,15 @@ status: open
   fix: Add a non-ancestor case and a tagged-commit case.
   severity: low
   status: open
+
+### DW-marshal-137-1: The repo's Cursor overlay dropped the packaged hook record, so every unattended Cursor dispatch was refused
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay.md`
+  summary: Since marshal Story 135.1 merged (PR #2461), the harness walk skips a dispatch profile with no `hook_live_verified` record (`MRS-DISP-068`). The tracked overlay `_bmad-output/harness-profiles/cursor.toml` replaces the packaged Cursor profile whole (`load_profiles`) and carried no record, so dispatch read none, skipped Cursor, and refused every unattended dispatch from this repository with `MRS-DISP-003`: every station's `harness_preference` is `["cursor"]`.
+  evidence: Verified on `main` at `61a9c63eeb` on 2026-11-30: `load_profiles(Path('.'))[0]['cursor'].hook_live_verified` is `None` while the packaged profile's is 2026-11-30, and `BmadBuildHarness().binary_present(("cursor",), repo_root=<a root holding that overlay>)` resolves nothing, skipping cursor with `MRS-DISP-068`. Found by the Fable review of `harness-parity-phase3` at `5719903647` (finding G1).
+  location: _bmad-output/harness-profiles/cursor.toml
+  origin: operator ruling D60 of 2026-11-30, recorded in section 1 of the Tier-3 gap analysis `HARNESS-PARITY-GAP-ANALYSIS.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`; marshal Story 137.1
+  fix: Copy the packaged 2026-11-30 Cursor record into the overlay verbatim; an overlay may repeat the packaged record, never set or change it. Steward Story 158.7 (Phase 3) updates both files together.
+  severity: high
+  status: resolved
+  resolution: 2026-11-30 — fixed: `_bmad-output/harness-profiles/cursor.toml:26` carries the packaged record verbatim, and `load_profiles(repo_root)` gives Cursor `hook_live_verified` 2026-11-30 with no overlay error; `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py::test_harness_profiles_live_verified_dispatch_reads_the_packaged_record_through_the_repo_overlay` holds it (red before the copy). Marshal Story 137.1.

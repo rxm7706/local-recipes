@@ -1769,6 +1769,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         ],
         "src/shared/packages/pyforge-marshal/tests/integration/test_login_pkce_live_keycloak.py": _H["LIVE_KEYCLOAK"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_27_2_portal_loop_homes.py": _H["GIT_PLATFORM_DIFF"],
+        "src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py": _H["HARNESS_PROFILES"],
         "src/shared/packages/pyforge-marshal/tests/meta/test_kit_artifacts_ignored_not_the_tracked_skills.py": _H[
             "GITIGNORE_SKILLS"
         ],
