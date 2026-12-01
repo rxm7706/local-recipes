@@ -539,6 +539,128 @@ def _judged_rows(repo: _Repo, rng: _Range) -> tuple[list[_Judged], int]:
     return judged, reopened
 
 
+# --- Story 78.1: a resolution line the range writes cites only what exists (CAP-29 and CAP-102, amended 2026-11-30) ---
+
+#: One FAIL per line the range writes whose citation does not resolve in head's tree.
+_CHECK_CITATION = f"{_CHECK}-citation"
+#: One FAIL per `fixed:` line a planning-only commit writes that names no commit that changed code.
+_CHECK_UNBACKED = f"{_CHECK}-unbacked-fix"
+#: A path citation: the path, then `::<symbol>`, `:<n>` or `:<n>-<m>`.
+_CITED_RE = re.compile(r"^(?P<path>.+?)(?:::(?P<symbol>[A-Za-z_]\w*)|:(?P<first>\d+)(?:-(?P<last>\d+))?)$")
+#: A test node's name after its first `::`, past any `Class::` chain; a trailing `*` is a prefix match.
+_NODE_NAME_RE = re.compile(r"(?:[A-Za-z_]\w*::)*(?P<name>test_\w+)(?P<star>\*)?")
+_BARE_NODE_RE = re.compile(r"(?P<name>test_\w+)(?P<star>\*)?")
+
+
+def _tracked_extensions(repo: _Repo, head: str) -> frozenset[str]:
+    """Every file suffix ``head``'s tree carries (``.py``, ``.md``, ...)."""
+    return frozenset(suffix for path in repo.tree(head) if (suffix := PurePosixPath(path).suffix))
+
+
+def _cited_files(repo: _Repo, head: str, cited: str) -> list[str]:
+    """The tracked files at ``head`` a cited path names: the path itself, or one that ends in its file name and
+    holds its directories in order (``pyforge-core/landing_evidence.py`` names
+    ``src/shared/packages/pyforge-core/src/pyforge/core/landing_evidence.py``)."""
+    parts = [part for part in cited.split("/") if part not in ("", ".", "..")]
+    if not parts:
+        return []
+    name, directories = parts[-1], parts[:-1]
+    found: list[str] = []
+    for path in repo.tree(head):
+        segments = path.split("/")
+        if segments[-1] != name:
+            continue
+        walk = iter(segments[:-1])
+        if all(directory in walk for directory in directories):
+            found.append(path)
+    return found
+
+
+def _line_count(text: str) -> int:
+    return len(text.splitlines())
+
+
+def _unresolved_path(repo: _Repo, head: str, citation: str) -> str | None:
+    """Why a path citation (``path:n``, ``path:n-m``, ``path::symbol``) does not resolve at ``head``, or ``None``:
+    a file it names has at least ``n`` (``m``) lines, or names the symbol as a word."""
+    match = _CITED_RE.match(citation)
+    if match is None:
+        return "is not a path citation"
+    path = match.group("path")
+    files = _cited_files(repo, head, path)
+    if not files:
+        return f"no tracked file {path} at {head[:_SHORT]}"
+    texts = [repo.show(head, file) or "" for file in files]
+    symbol = match.group("symbol")
+    if symbol is not None:
+        if any(re.search(rf"\b{re.escape(symbol)}\b", text) for text in texts):
+            return None
+        return f"{path} names no {symbol} at {head[:_SHORT]}"
+    need = int(match.group("last") or match.group("first"))
+    if any(_line_count(text) >= need for text in texts):
+        return None
+    return f"{path} has fewer than {need} lines at {head[:_SHORT]}"
+
+
+def _def_pattern(name: str, prefix: bool) -> str:
+    """An extended regex (POSIX classes, so ``git grep -E`` and ``re`` read it alike) for a line that defines
+    ``name``, or a name starting with it."""
+    end = "" if prefix else "([^[:alnum:]_]|$)"
+    return rf"^[[:space:]]*(async[[:space:]]+)?def[[:space:]]+{re.escape(name)}{end}"
+
+
+def _defines(text: str, name: str, prefix: bool) -> bool:
+    end = "" if prefix else r"(?!\w)"
+    return re.search(rf"^[ \t]*(?:async[ \t]+)?def[ \t]+{re.escape(name)}{end}", text, re.M) is not None
+
+
+def _unresolved_node(repo: _Repo, head: str, node: str) -> str | None:
+    """Why a test node does not resolve at ``head``, or ``None``. ``path::...::test_x`` resolves when its path (the
+    last token before its first ``::``) names a tracked file that defines ``test_x``; a bare ``test_x`` (or
+    ``::test_x``) when a tracked ``*.py`` file at ``head`` defines it. A parametrize id is dropped and a trailing
+    ``*`` matches as a prefix."""
+    text = node.strip().strip("`")
+    before, sep, rest = text.partition("::")
+    tokens = before.split()
+    path = tokens[-1].strip("'\"") if sep and tokens else ""
+    match = (_NODE_NAME_RE if sep else _BARE_NODE_RE).match(rest.strip("'\"") if sep else text.strip("'\""))
+    if match is None:
+        return "names no test function"
+    name, prefix = match.group("name"), match.group("star") is not None
+    if path:
+        files = _cited_files(repo, head, path)
+        if not files:
+            return f"no tracked file {path} at {head[:_SHORT]}"
+        if any(_defines(repo.show(head, file) or "", name, prefix) for file in files):
+            return None
+        return f"{path} defines no {name} at {head[:_SHORT]}"
+    if repo.git("grep", "-q", "-E", _def_pattern(name, prefix), head, "--", "*.py") is not None:
+        return None
+    return f"no tracked .py file defines {name} at {head[:_SHORT]}"
+
+
+def _unresolved_sha(repo: _Repo, head: str, sha: str) -> str | None:
+    """Why a cited SHA does not resolve, or ``None``: it must name a commit that is an ancestor of ``head`` (the same
+    answer on a laptop and on a runner, which a bare ``cat-file -e`` is not for a local-only object)."""
+    full = repo.commit_of(sha)
+    if full is None:
+        return "names no commit"
+    if repo.git("merge-base", "--is-ancestor", full, head) is None:
+        return f"is not an ancestor of {head[:_SHORT]}"
+    return None
+
+
+def _changes_code(repo: _Repo, sha: str) -> bool:
+    """Does the commit ``sha`` names change a file outside the planning files?"""
+    full = repo.commit_of(sha)
+    return full is not None and bool(repo.fix_paths(full))
+
+
+def _commit_day(repo: _Repo, commit: str) -> str:
+    """The committer date of ``commit``, ``YYYY-MM-DD`` (``%cs``)."""
+    return (repo.git("show", "-s", "--format=%cs", commit) or "").strip()
+
+
 def _unevaluable(message: str, **evidence: object) -> Finding:
     return Finding(
         source=Source.HUNK_SURVIVAL,
