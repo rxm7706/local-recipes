@@ -1034,6 +1034,21 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   the ignored-file reach for Python files, the pruned directories, the side-by-side greps and the corpus fallback do
   not move; no flag (a fix). Owner `spec-pyforge-doctor`.
 
+- **2026-11-30 (the review's findings on Stories 79.1 and 80.1 are fixed) — Found:** the independent review of PR
+  #2467 (doctor Stories 79.1 and 80.1, merged as `3ce7fef89f`) approved it with three small findings. N1: in
+  `scripts/docs_skills_catalog.py`, `_git_kept_skill_dirs` guards `git rev-parse` but not `git ls-files`, so a failed
+  listing is a traceback, which `docs-currency` reads only as a crash. L2: the `docs-skills-catalog` task description
+  in `pixi.toml` still says the page renders "every .claude/skills/*/ directory". L1: `DW-doctor-80-1-1`'s evidence
+  says neither remaining grep is in `detectors-ci`, but `hygiene.py`'s `_grep_lines` is reached by
+  `bmad-output-hygiene`, which is, and it omits that `chain.py`'s `_call_site_count` runs hourly through fleet-picture's
+  `due-for-verification` on the primary checkout, which holds the real 10 GB vdb. **Ruled** (operator, 2026-11-30:
+  "Fix them here"; the operator ruling of 2026-09-29 gives a tooling fix no Story carries its own Story, and Epics 79
+  and 80 are done). **For doctor:** this entry binds `spec-pyforge-doctor` CAP-84 and CAP-17 (realized, no text
+  change) and decomposes as Epic 81, one story (81.1): a failed `git ls-files` exits 2 with a could-not-run line, the
+  task description says which directories render and names that exit, and the deferral's evidence says where each grep
+  runs. **Constraints:** exit 0 (current) and 1 (stale) and the page do not move; the deferral stays open with its
+  `location:` unchanged; no flag (a fix). Owner `spec-pyforge-doctor`.
+
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1). The body below is `docs/dreams/bmad-drift-new-artifact-shape.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/bmad-drift-new-artifact-shape.md`.*
