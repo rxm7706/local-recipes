@@ -70,9 +70,9 @@ unstamped page.
   so the judged tree supplies only data. The exit code is the verdict: 0
   means current, 1 is one stale FAIL naming the page, and any other exit,
   or an exit 1 whose output carries a Python traceback (a crash), is one
-  could-not-run WARN on the same check (Story 30.5; only
-  ``scripts/docs_bmad_estate.py`` exits 2 by design, and argparse exits 2
-  on a usage error). A declared path
+  could-not-run WARN on the same check (Story 30.5;
+  ``scripts/docs_bmad_estate.py`` and ``scripts/docs_skills_catalog.py``
+  exit 2 by design, and argparse exits 2 on a usage error). A declared path
   outside ``scripts/docs_*.py`` or carrying ``..`` is one FAIL and is never
   run, and a page with no ``generator:`` declared is one FAIL too (Story
   60.2): each is a registry defect -- the row can never be checked until
@@ -735,9 +735,10 @@ def _check_generated_page(target: Path, page: dict) -> Finding | None:
         return None
     crashed = returncode == 1 and _TRACEBACK in output
     if returncode != 1 or crashed:
-        # A docs generator exits 1 when its page is stale (Story 30.5). Only scripts/docs_bmad_estate.py exits 2
-        # by design (pyforge.scribe missing), argparse exits 2 on a usage error, and an uncaught exception exits
-        # 1 with a traceback: each is could-not-run, never a hand edit.
+        # A docs generator exits 1 when its page is stale (Story 30.5). scripts/docs_bmad_estate.py exits 2 by
+        # design (pyforge.scribe missing), and so does scripts/docs_skills_catalog.py when git cannot list the
+        # skill directories (doctor Story 81.1); argparse exits 2 on a usage error, and an uncaught exception
+        # exits 1 with a traceback: each is could-not-run, never a hand edit.
         how = "crashed (exit 1 with a traceback)" if crashed else f"exited {returncode}, not 0 or 1"
         return Finding(
             source=Source.DOCS_CURRENCY,

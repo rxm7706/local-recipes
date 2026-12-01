@@ -4661,6 +4661,79 @@ So that a ledger that reads `resolved` means the fix is still on the branch.
 **And** the source is registered, dispatched, in the report schema, in `detectors-ci` as `hunk-survival-check`, and in the contract, and the doctor package and live-tree suites exit 0
 **Status:** done
 
+## Epic 79: The skills catalog reads only the skill directories git keeps (spec-pyforge-doctor CAP-84)
+
+Minted 2026-11-30 from the station Dream's entry of the same date, "the skills catalog reads only the skill directories git keeps", on the operator ruling of 2026-09-29 (a fix to repo tooling that no Story carries mints its own Story under the Spec that owns the tool). Landing marshal Story 137.1 (PR #2466), a full `pr-preflight` failed only on `docs-currency-generated-stale` for `docs/reference/skills-catalog.md`: the hook-deployed, gitignored `.claude/skills/caveman/` rendered a 134th skill against the 133 on `main`, while CI's checkout, which has no such directory, stays green. Epic 78 is not skipped: the harness-parity Phase 3 branch (`harness-parity-phase3`, not yet merged) mints it.
+
+**HARD boundaries:**
+- The page's columns, order and categories, the generator's `--check` exit codes (0 current, 1 stale) and its `--root` option do not move; no other generator changes.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 79.1: The skills catalog reads only the skill directories git keeps
+
+As an operator whose checkout holds a skill directory a SessionStart hook deployed and `.gitignore` ignores,
+I want `docs/reference/skills-catalog.md` to render the same as it does in CI's checkout,
+So that a full local `pr-preflight` reds `docs-currency` only for a real stale page.
+
+**Type:** fix • **Effort:** S • **Deps:** 30.3 • **FR/AD:** spec-pyforge-doctor CAP-84 (realized, no text change); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`
+**Spec:** `planning-artifacts/specs/spec-79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps.md`
+**Given** `scripts/docs_skills_catalog.py` lists every directory under `.claude/skills/`, so a checkout holding the gitignored `.claude/skills/caveman/` renders 134 skills where `main`'s page lists 133, and `docs-currency` reds `docs-currency-generated-stale` there while CI stays green
+**When** the generator counts a skill directory only when `git ls-files --cached --others --exclude-standard` lists a file under it (tracked, or untracked and not ignored), and reads every directory, as before, when its root is not the top of a git work tree
+**Then** a git fixture with a tracked skill, an untracked new skill and an ignored skill renders the first two and not the third, and the same test fails against the generator as it stood
+**And** `pixi run -e pyforge-guild docs-skills-catalog -- --check` exits 0 in a checkout holding `.claude/skills/caveman/`, the page's 133 rows do not change and its intro names the rule, and `docs-gen-test` and the doctor package and live-tree suites exit 0
+**Status:** done
+
+## Epic 80: Capability-effect greps only the Python files it counts (spec-pyforge-doctor CAP-17)
+
+Minted 2026-11-30 from the station Dream's entry of the same date, "capability-effect greps only the Python files it counts", on the operator's ruling of that day ("Do this task here", on the proposed task "Stop capability-effect's git greps exhausting memory") and the ruling of 2026-09-29 (a tooling fix no Story carries mints its own Story). A full `pr-preflight` took the host to a global out-of-memory kill: six `git grep` processes of about 9.3 GB each read a gitignored 10 GB `.claude/data/conda-forge-expert/vdb/data.vdb6`, though the detector counts hits in `.py` files only.
+
+**HARD boundaries:**
+- Every finding stays as it is; the ignored-file reach for Python files, the pruned directories, the side-by-side greps (Story 68.1) and the corpus fallback do not move.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 80.1: Capability-effect greps only the Python files it counts
+
+As an operator who runs a full `pr-preflight` in a worktree that holds large gitignored data files,
+I want capability-effect's `git grep` to open only the Python files whose hits it counts,
+So that the detector cannot take the host's memory.
+
+**Type:** fix • **Effort:** S • **Deps:** 21.9, 68.1 • **FR/AD:** spec-pyforge-doctor CAP-17 (realized, no text change); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py`
+**Spec:** `planning-artifacts/specs/spec-80-1-capability-effect-greps-only-the-python-files-it-counts.md`
+**Given** `_git_grep_symbol_lines` runs `git grep -w -I --untracked --no-exclude-standard` over every file, ignored ones included, up to eight at once, and counts a hit only in a `.py` file, so a gitignored 10 GB data file drove six greps to about 9.3 GB each and a global out-of-memory kill
+**When** each grep names `:(glob)**/*.py` as its one positive pathspec beside the existing exclusions
+**Then** a git fixture whose ignored non-Python file names the symbol yields no hit from that file, an ignored Python file still yields its hit, and the same test fails against the grep as it stood
+**And** `python -m pyforge.doctor.sources capability-effect --json` gives the same findings as before with `.claude/data/` present, at a peak resident size far under 1 GB, and the doctor package and live-tree suites exit 0
+**Status:** done
+
+## Epic 81: The review's findings on Stories 79.1 and 80.1 are fixed (spec-pyforge-doctor CAP-84 and CAP-17)
+
+Minted 2026-11-30 from the station Dream's entry of the same date, "the review's findings on Stories 79.1 and 80.1 are fixed", on the operator's ruling of that day ("Fix them here") and the ruling of 2026-09-29 (a tooling fix no Story carries mints its own Story; Epics 79 and 80 are done). The independent review of PR #2467 (merged as `3ce7fef89f`) approved it with three small findings: N1, an unguarded `git ls-files` in the skills catalog generator; L2, a stale `docs-skills-catalog` task description in `pixi.toml`; L1, a deferral row whose evidence misstates where two greps run.
+
+**HARD boundaries:**
+- The catalog's exit 0 (current) and 1 (stale), its `--root` option and the page do not move; only a failed git listing gains exit 2 (could not run), the code `docs-currency` already reads as could-not-run.
+- `DW-doctor-80-1-1` stays `open`; only its `evidence:` line moves, never its `location:`.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 81.1: the skills catalog says when git cannot list its skills, and two texts are corrected
+
+As an operator who reads a `docs-currency` verdict or the doctor deferral ledger,
+I want the skills catalog to name a failed git listing, and its task description and the grep deferral to say what is true,
+So that a broken git index reads as could-not-run, never as a crash or a stale page, and nobody acts on a wrong pointer.
+
+**Type:** fix • **Effort:** S • **Deps:** 79.1, 80.1 • **FR/AD:** spec-pyforge-doctor CAP-84 and CAP-17 (realized, no text change); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`, `pixi.toml`, `_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py`
+**Spec:** `planning-artifacts/specs/spec-81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected.md`
+**Given** `_git_kept_skill_dirs` guards `git rev-parse` but runs `git ls-files` with `check=True` unguarded, the `docs-skills-catalog` task description says every `.claude/skills/*/` directory renders, and `DW-doctor-80-1-1`'s evidence says neither remaining grep is in `detectors-ci`
+**When** a failed `git ls-files` prints one `could-not-run` line naming the root and git's error and the generator exits 2; the task description says only the directories git keeps render and names exits 0, 1 and 2; and the row's evidence says `bmad-output-hygiene` (in `detectors-ci`) reaches `hygiene.py`'s `_grep_lines` and `chain.py`'s `_call_site_count` runs hourly through fleet-picture's `due-for-verification`
+**Then** a test whose `git ls-files` fails gets exit 2 and the could-not-run line, not a traceback, and the same test fails against the generator as it stood
+**And** `docs-skills-catalog -- --check` exits 0 on the live tree, `deferred-work-check` exits 0 with the row still open, and `docs-gen-test` and the doctor package and live-tree suites exit 0
+**Status:** done
+
 ## Epic 78: The Cursor pilot's audit closes doctor's four gate gaps (spec-pyforge-doctor CAP-29 and CAP-102 amended; CAP-103)
 
 Minted 2026-11-30 from the station Dream's entry of the same date, "the Cursor pilot's audit closes doctor's four gate gaps", on the operator's rulings D30 ("One PR for all") and D31 ("Mint all, others blocked") of 2026-11-30 (the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`, sections 1 and 6, Phase 3). The Cursor pilot (warden Story 38.1, PR #2465) passed its independent audit, and the audit found four holes in doctor's gates (warden's `spec-38-1-the-cursor-pilot-s-four-warden-fixes.md` § Audit, findings D1 to D4; rows `DW-doctor-cursor-pilot-2026-11-30-1` to `-4`): a fabricated citation passes both blocking gates; `hunk-survival` misses a revert whose fix line repeats elsewhere in the file; it exits 0 when it cannot read its range; and no gate holds a burn-down story to its audit before `done`. One PR with steward Epics 157 and 158, marshal Epic 136 and scribe Epic 43; by ruling D37 of 2026-11-30 (amending D30) that PR lands its ready Stories, Epic 78 among them, and the blocked 158.3, 158.4, 158.5 and 136.3 land later in their own PRs. The Fable review of `5018d3cb6f` and rulings D35 and D41 add: each row's fix is proved hunk by hunk (a `.py` hunk with an AST change is judged; the rest are listed), and the pilot's probes run in `tests/scripts/test_detectors_blocking_steps.py`, whose CI job has the full history. The re-review of `ee376d331d` and rulings D45 to D47 add: a hunk is `not-judged` (`name-error`) only when it purely adds top-level defs and the error names one, so each row's nodes run the source as a subprocess and each `--per-hunk` AC asserts the JSON (D45); CAP-29 and CAP-102 keep `shipped`, and each clause their 2026-11-30 amendment added reads `(unbuilt; Story 78.n)` until its Story lands (D46); and Story 78.1's fix commit is the PR's first pilot-row closure, so all eight pilot rows are judged on the final head (D47, M18). The third look at `61b3b08a40` and ruling D49 add that a node that crashes through the entry point is `unjudged`. Each row node first asserts that its child did not crash, with the fixed message `crash: <exception line>`; a crash is a traceback exit or a gather-failure finding. A subprocess does not escape a missing name, so each story adds its new definitions in a preparatory commit before its fix commit. The fourth look at `af667ccc03` (F4) and ruling D58 add that `prove-row` judges that preparatory commit too: its `.py` hunks are pure adds (a top-level def or class, a class-body member, an import binding) that a `pinned` hunk of the fix commit uses, read `prepared`, and registrations and wiring (the `Source` member's uses, `REGISTRY`, `DISPATCH`, a task registration, a CLI flag, a signature change) go in the fix commit. There a pure add that every child crashes on when it is reverted alone reads `name-error`, covered by a `pinned` hunk that uses it (D55), and any other crash fails the node, so the hunk is pinned (D54). The crash guard is one helper, Story 78.1's `tests/unit/doctor_source_child.py`, through which every row node starts its child. The fifth look at `5719903647` and ruling D62 add: rule 5's `name-error` set is D58's pure-add set, so 78.1's import hunk and 78.3's member, import and `gather` hunks can read `name-error` (G3); the guard reads an `ExceptionGroup`'s indented header, so a group reads its own line; a preparatory hunk holds no decorator and no call on a right-hand side, and each new helper is a module-level def called by its bare name, never a `_Repo` method; and each window keeps every `.py` file the fix commit's judged hunks touch free of other Stories' code (G4). The sixth look at `8c4eb8103d` and rulings D63 to D65 add: a pure-add hunk that at least one node is unjudged on, while every other node passes, reads `name-error`, and D55's coverage decides (D63, amending D45; every node passing reads `unpinned`, and a hunk that is not a pure add keeps D45); a review follow-up that changes a row's code re-cites the row and joins its fix, judged with the earlier fix commit as one fix, never as preparation (D64); each window runs from the merge-base with `origin/main`, so an earlier Epic 78 row's preparatory commit sits in a later row's window, read as that row's preparation (`prepares`), and its fix commit is left out; and D65 renders `spec-pyforge-steward:CAP-186`, taking nothing from doctor. The seventh look at `a68f8a10f1` (J1) and ruling D66 add: each row-fixing Story's independent review, and its follow-ups, land before any dependent Story's first commit, so 78.3's land before marshal Story 136.1's first commit, which edits `sources/marshal.py` inside row -4's `location:`; and a late follow-up that cannot keep a stated order re-cites the latest row whose fix touched its lines. The eighth look at `2629c7dd22` and ruling D68 approve the chain for implementation and add: rule 6's window ends at a row's last fix commit, the last commit in `fix_commits` (M1); 78.2 and steward Story 157.3 both edit `.github/workflows/detectors.yml`, so whichever lands its first `detectors.yml` commit first has its review and follow-ups land before the other's (M2), which 78.3's step beside the same lines keeps too; 78.3's SKF re-anchor commit lands with 78.3, before 136.1 (M4); and the review-first order is mandatory (the eighth look's Low on 78.1 and 78.2).

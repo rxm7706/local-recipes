@@ -12282,6 +12282,32 @@ So that an unattended session never runs where the session guardrails fail open.
 **And** a test holds that every packaged profile parses with or without the field; the packaged Claude and Cursor records, and the live-tree test that holds them (CAP-306's success), are steward Story 156.5's to write; and marshal's suites pass
 **Status:** done
 
+## Epic 137: Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)
+
+Minted 2026-11-30 from the station Dream's entry of the same date, "the repo overlay carries the Cursor hook record it replaces", on operator ruling D60 of 2026-11-30 (section 1 of the Tier-3 gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`). The tracked overlay `_bmad-output/harness-profiles/cursor.toml` replaces the packaged Cursor profile whole and carries no hook record, so every unattended Cursor dispatch from this repository has been refused since Story 135.1 merged. One story, one PR, ahead of Phase 3; Epic 136 is the unmerged Phase 3 branch's (`harness-parity-phase3`). No capability text moves.
+
+**HARD boundaries:**
+- No capability text moves: CAP-306 is realized with no text change.
+- The overlay's record is the packaged 2026-11-30 record, copied verbatim. No new record is written, and the overlay's argv does not change.
+- An overlay record that differs from the packaged one, or names one where the packaged profile has none, stays a recorded load error (AD-27).
+- No flag (`type: fix`, `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 137.1: dispatch reads the Cursor hook record through the repo overlay
+
+As an operator who dispatches stories unattended to Cursor,
+I want the repository's Cursor overlay to carry the packaged live-verified hook record,
+So that the harness walk stops refusing every Cursor dispatch from this repository.
+
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal CAP-306 (realized, no text change); no AD moves
+**Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
+**Surface:** `_bmad-output/harness-profiles/cursor.toml`, `src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py`, `_bmad-output/projects/pyforge-marshal/planning-artifacts/deferred-work-ledger.md`, `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py`
+**Spec:** `planning-artifacts/specs/spec-137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay.md`
+**Given** the tracked overlay `_bmad-output/harness-profiles/cursor.toml` carries no hook record and `load_profiles` replaces the packaged Cursor profile with it whole, so `load_profiles(repo_root)` gives Cursor no `hook_live_verified` and every unattended Cursor dispatch from this repository is refused with `MRS-DISP-068`
+**When** the packaged 2026-11-30 Cursor record (`hook_live_verified` and `hook_live_verified_evidence`) is copied into the overlay verbatim, and `_overlay_hook_record_error` accepts an overlay record identical to the packaged one and refuses any other
+**Then** a live-tree test, shown red before the copy, holds that `load_profiles(repo_root)` reports no overlay error and gives each live-verified profile its packaged record, and the unit tests that refuse an overlay which sets or changes a record still pass
+**And** a deferred-work row records the live refusal and its fix, and marshal's package and live-tree suites pass
+**Status:** done
+
 ## Epic 136: Loop homes resolve in one place, Antigravity and Codex get dispatch profiles, and a loop home lives with the tracked skill links and .mcp.json (spec-pyforge-core:CAP-15; spec-pyforge-marshal:CAP-306, CAP-6 and CAP-133 amended)
 
 Minted 2026-11-30 from the station Dream's entry of the same date, on Phase 3 of the harness parity effort. The

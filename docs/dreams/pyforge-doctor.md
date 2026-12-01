@@ -1002,6 +1002,53 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   ledgers; hunk survival reads plain git only; no flag (a detector, `flag-exempt: detector-or-gate`); no hand edit of
   `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
 
+- **2026-11-30 (the skills catalog reads only the skill directories git keeps) — Found:** landing marshal Story
+  137.1 (PR #2466), a full `pr-preflight` in its worktree failed only on `docs-currency-generated-stale` for
+  `docs/reference/skills-catalog.md`: 134 skills rendered against the 133 the page on `main` lists. The extra one
+  is `.claude/skills/caveman/`, which the caveman SessionStart hook deploys into each checkout and `.gitignore`
+  ignores (`**/.claude/skills/caveman/`). `scripts/docs_skills_catalog.py` (Story 30.3) reads every directory on
+  disk, ignored ones too, so the page depends on what a hook put in the checkout. CI's checkout has no such
+  directory and stays green, so the local merge bar reds where CI does not. With the directory set aside,
+  `docs-currency` reads green. **Ruled** (operator ruling of 2026-09-29: a fix to repo tooling that no Story
+  carries mints its own Story first, under the Spec that owns the tool). **For doctor:** this entry binds
+  `spec-pyforge-doctor` CAP-84 (realized, no text change) and decomposes as Epic 79, one story (79.1): the
+  generator counts a skill directory only when git lists a file in it that it does not ignore (tracked, or
+  untracked and not ignored, so a new skill renders before its first commit); a root that is not the top of a
+  git work tree is read as before. **Constraints:** the page's columns, order and categories do not move; the
+  `--check` exit codes (0 current, 1 stale) and `--root` do not move; no other generator changes; no flag (a fix).
+  Owner `spec-pyforge-doctor`.
+
+- **2026-11-30 (capability-effect greps only the Python files it counts) — Found:** a full `pr-preflight` at
+  `--jobs 4`, run for doctor Story 79.1, took the host to a global out-of-memory kill at 18:37. The kernel's dump names
+  six `git` processes of about 9.3 GB each (55 GB of 60 GB) while `detectors-ci` ran. `capability-effect`'s
+  `_git_grep_symbol_lines` runs `git grep -w -I --untracked --no-exclude-standard` over the whole tree, so it reads
+  ignored files too, and Story 68.1 runs up to eight of them at once. The worktree held a copied, gitignored
+  `.claude/data/conda-forge-expert/vdb/data.vdb6` of 10 GB, which `git grep` loads whole. The detector counts a hit
+  only in a `.py` file (`_is_code_reference_path`), so every other file it reads is discarded. CI's checkout has no
+  `.claude/data/`. The host crash and reboot while landing marshal Story 137.1 (PR #2466) fits the same cause.
+  **Ruled** (operator, 2026-11-30: "Do this task here", on the proposed task "Stop capability-effect's git greps
+  exhausting memory"; the operator ruling of 2026-09-29 gives a tooling fix its own Story). **For doctor:** this entry
+  binds `spec-pyforge-doctor` CAP-17 (the caller-outside-its-own-tests check; realized, no text change) and decomposes
+  as Epic 80, one story (80.1): each grep names `:(glob)**/*.py` as its one positive pathspec, so it never opens a
+  file the count would discard. **Constraints:** every finding stays as it is (the hits it drops were never counted);
+  the ignored-file reach for Python files, the pruned directories, the side-by-side greps and the corpus fallback do
+  not move; no flag (a fix). Owner `spec-pyforge-doctor`.
+
+- **2026-11-30 (the review's findings on Stories 79.1 and 80.1 are fixed) — Found:** the independent review of PR
+  #2467 (doctor Stories 79.1 and 80.1, merged as `3ce7fef89f`) approved it with three small findings. N1: in
+  `scripts/docs_skills_catalog.py`, `_git_kept_skill_dirs` guards `git rev-parse` but not `git ls-files`, so a failed
+  listing is a traceback, which `docs-currency` reads only as a crash. L2: the `docs-skills-catalog` task description
+  in `pixi.toml` still says the page renders "every .claude/skills/*/ directory". L1: `DW-doctor-80-1-1`'s evidence
+  says neither remaining grep is in `detectors-ci`, but `hygiene.py`'s `_grep_lines` is reached by
+  `bmad-output-hygiene`, which is, and it omits that `chain.py`'s `_call_site_count` runs hourly through fleet-picture's
+  `due-for-verification` on the primary checkout, which holds the real 10 GB vdb. **Ruled** (operator, 2026-11-30:
+  "Fix them here"; the operator ruling of 2026-09-29 gives a tooling fix no Story carries its own Story, and Epics 79
+  and 80 are done). **For doctor:** this entry binds `spec-pyforge-doctor` CAP-84 and CAP-17 (realized, no text
+  change) and decomposes as Epic 81, one story (81.1): a failed `git ls-files` exits 2 with a could-not-run line, the
+  task description says which directories render and names that exit, and the deferral's evidence says where each grep
+  runs. **Constraints:** exit 0 (current) and 1 (stale) and the page do not move; the deferral stays open with its
+  `location:` unchanged; no flag (a fix). Owner `spec-pyforge-doctor`.
+
 - **2026-11-30 (the Cursor pilot's audit closes doctor's four gate gaps) — Ruled:** the Cursor pilot (warden Story
   38.1, PR #2465, merged as `61a9c63eeb`) passed its independent audit. That audit found four holes in doctor's gates,
   now rows `DW-doctor-cursor-pilot-2026-11-30-1` to `-4` (warden's `spec-38-1-the-cursor-pilot-s-four-warden-fixes.md`

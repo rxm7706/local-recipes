@@ -3,10 +3,16 @@ spec-pyforge-doctor CAP-84): docs/reference/skills-catalog.md generated
 from every ``.claude/skills/*/`` directory's own frontmatter, across the
 three real on-disk layouts (plain SKILL.md, SKF-exported active/<name>/
 SKILL.md, skill-brief.yaml fallback) plus a non-skill support directory.
+
+Story 79.1: in a git work tree, only the skill directories git lists without
+ignoring them render, so a hook-deployed, gitignored skill (the caveman
+SessionStart hook's ``.claude/skills/caveman/``) never makes the page differ
+from CI's checkout.
 """
 
 from __future__ import annotations
 
+import subprocess
 import sys
 from pathlib import Path
 
@@ -126,3 +132,134 @@ def test_main_write_then_check_roundtrip(
     # A new skill, not yet regenerated -> --check reds it.
     _write_plain_skill(tmp_path, "bmad-second", "d")
     assert m.main() == 1
+
+
+def _git(root: Path, *args: str) -> None:
+    subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
+
+
+@pytest.fixture(autouse=True)
+def _isolated_git_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Run from a git hook, these would point the fixture's git at the real repo.
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
+        monkeypatch.delenv(name, raising=False)
+
+
+def _init_repo_with_ignored_skill(root: Path) -> None:
+    """A git work tree holding a tracked skill, an untracked new skill, a
+    gitignored hook-deployed skill and a skill directory whose only file,
+    its SKILL.md, is ignored."""
+    _git(root, "init", "-q")
+    (root / ".gitignore").write_text(
+        "**/.claude/skills/caveman/\n.claude/skills/cfe-skeleton/SKILL.md\n",
+        encoding="utf-8",
+    )
+    _write_plain_skill(root, "bmad-tracked", "tracked")
+    _write_plain_skill(root, "bmad-new", "untracked, not ignored")
+    _write_plain_skill(root, "caveman", "deployed by a hook, ignored")
+    _write_plain_skill(root, "cfe-skeleton", "only an ignored file")
+    _git(root, "add", ".gitignore", ".claude/skills/bmad-tracked")
+
+
+def test_discover_skills_skips_a_gitignored_skill_directory(tmp_path: Path):
+    _init_repo_with_ignored_skill(tmp_path)
+
+    names = {s["name"] for s in m.discover_skills(tmp_path)}
+
+    assert names == {"bmad-tracked", "bmad-new"}
+
+
+def test_render_in_a_git_tree_matches_the_render_without_the_ignored_skill(
+    tmp_path: Path,
+):
+    _init_repo_with_ignored_skill(tmp_path)
+    with_hook_dir = m.render(tmp_path, _STAMP)
+
+    (tmp_path / ".claude" / "skills" / "caveman" / "SKILL.md").unlink()
+    (tmp_path / ".claude" / "skills" / "caveman").rmdir()
+
+    assert with_hook_dir == m.render(tmp_path, _STAMP)
+    assert "caveman" not in with_hook_dir
+
+
+def test_discover_skills_reads_every_directory_outside_a_git_work_tree_top(
+    tmp_path: Path,
+):
+    # A root inside another repository is not that repository's top: every
+    # directory is read, as before, so the outer repository's rules never apply.
+    _git(tmp_path, "init", "-q")
+    (tmp_path / ".gitignore").write_text("inner/\n", encoding="utf-8")
+    inner = tmp_path / "inner"
+    _write_plain_skill(inner, "bmad-example", "d")
+
+    names = {s["name"] for s in m.discover_skills(inner)}
+
+    assert names == {"bmad-example"}
+
+
+def test_discover_skills_keeps_a_tracked_symlinked_skill_directory(tmp_path: Path):
+    # git lists a tracked symlink as one path, .claude/skills/<name>.
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path / "vendor", "bmad-linked", "d")
+    link = tmp_path / ".claude" / "skills" / "bmad-linked"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(Path("..", "..", "vendor", ".claude", "skills", "bmad-linked"))
+    _git(tmp_path, "add", ".claude/skills/bmad-linked")
+
+    names = {s["name"] for s in m.discover_skills(tmp_path)}
+
+    assert names == {"bmad-linked"}
+
+
+def _run_check_and_read_stderr(
+    root: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> tuple[int, list[str]]:
+    monkeypatch.setattr(common, "REPO_ROOT", root)
+    monkeypatch.setattr(common, "head_stamp", lambda root, *scope: dict(_STAMP))
+    monkeypatch.setattr(sys, "argv", ["docs_skills_catalog.py", "--check"])
+    code = m.main()
+    return code, capsys.readouterr().err.splitlines()
+
+
+def test_main_exits_2_with_a_could_not_run_line_when_git_cannot_list_the_skills(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    # Story 81.1: inside a work tree a failed listing never falls back to every
+    # directory and never escapes as a traceback; it is exit 2, could not run,
+    # on one line even when git writes two (a zeroed index: "error: bad
+    # signature 0x00000000", then "fatal: index file corrupt").
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path, "bmad-example", "d")
+    _git(tmp_path, "add", ".claude/skills/bmad-example")
+    index = tmp_path / ".git" / "index"
+    index.write_bytes(b"\0" * index.stat().st_size)
+
+    code, lines = _run_check_and_read_stderr(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert len(lines) == 1, lines
+    assert "could-not-run" in lines[0]
+    assert "index file corrupt" in lines[0]
+    assert "bad signature" in lines[0]
+    assert str(tmp_path) in lines[0]
+
+
+def test_main_exits_2_with_a_could_not_run_line_when_git_cannot_start(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path, "bmad-example", "d")
+    real_run = subprocess.run
+
+    def ls_files_cannot_start(cmd, *args, **kwargs):
+        if list(cmd[:2]) == ["git", "ls-files"]:
+            raise FileNotFoundError(2, "No such file or directory", "git")
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(m.subprocess, "run", ls_files_cannot_start)
+
+    code, lines = _run_check_and_read_stderr(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert len(lines) == 1, lines
+    assert "could-not-run" in lines[0] and "could not start" in lines[0]

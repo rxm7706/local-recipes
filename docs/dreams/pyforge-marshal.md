@@ -14141,6 +14141,29 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   is not gated; no flag (a gate, `flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
+- **2026-11-30 (the repo overlay carries the Cursor hook record it replaces) — Found and ruled:** marshal Story
+  135.1 (PR #2461) made the harness walk skip a dispatch profile with no `hook_live_verified` record
+  (`MRS-DISP-068`), and steward Story 156.5 wrote the Cursor record into the packaged profile,
+  `data/harness_profiles/cursor.toml`. Dispatch does not read that file alone: `load_profiles` replaces a packaged
+  profile with a repo overlay of the same name as a whole, and the tracked overlay
+  `_bmad-output/harness-profiles/cursor.toml` (the `--force` overlay of 2026-09-02) carries no record. So
+  `load_profiles(repo_root)` gives Cursor no record, the walk skips it, and every unattended dispatch from this
+  repository, whose stations all set `harness_preference = ["cursor"]`, has been refused with `MRS-DISP-068` and then
+  `MRS-DISP-003` since 135.1 merged. The Fable review of the Phase 3 planning branch (`harness-parity-phase3` at
+  `5719903647`, finding G1) found it; it was verified on `main` at `61a9c63eeb` the same day. **Ruled** (operator
+  ruling D60 of 2026-11-30, "Accept (a) for both", confirmed "Confirmed as read"; recorded in section 1 of the Tier-3
+  gap analysis `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`):
+  a small marshal Story and PR now, ahead of Phase 3. The packaged 2026-11-30 Cursor record is copied into the overlay
+  verbatim; the overlay check accepts a record identical to the packaged one and refuses any other; a deferred-work
+  row records the live refusal and its fix. **For marshal:** this entry binds `spec-pyforge-marshal` CAP-306
+  (realized, no text change: an overlay that repeats the packaged record sets nothing the live-verification step did
+  not write) and decomposes as Epic 137, one story (137.1); Epic 136 is the Phase 3 branch's. **Constraints:** no new
+  record is written and the overlay's argv does not change; an overlay record that differs from the packaged one stays
+  a recorded load error (AD-27); a test asserts the record through `load_profiles(repo_root)`, the read dispatch
+  makes; steward Story 158.7 (Phase 3) later updates the overlay and the packaged profile together; no flag (a fix,
+  `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
+  `spec-pyforge-marshal`.
+
 - **2026-11-30 (Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked
   files) — Ruled:** the Cursor pilot ran on 2026-11-30 (warden Story 38.1, PR #2465, merged as `61a9c63eeb`), and its
   independent audit passed it. Its eight gate rows are doctor's and steward's; none is marshal's. Operator rulings of

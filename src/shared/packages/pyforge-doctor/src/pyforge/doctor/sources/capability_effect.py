@@ -427,7 +427,13 @@ def _git_grep_symbol_lines(
     *,
     grep_cache: dict[str, list[tuple[str, str]] | None],
 ) -> list[tuple[str, str]] | None:
-    """``[(repo-relative path, line content), ...]`` via ``run_git`` (AD-5)."""
+    """``[(repo-relative path, line content), ...]`` via ``run_git`` (AD-5).
+
+    The one positive pathspec, ``:(glob)**/*.py``, opens only the files whose hits the count keeps
+    (``_is_code_reference_path``; doctor Story 80.1): ``--untracked --no-exclude-standard`` reach ignored files too,
+    and ``git grep`` loads such a file whole, so a 10 GB ignored data file once drove each of the side-by-side greps
+    to about 9.3 GB. An ignored Python file is still read, as before.
+    """
     if symbol in grep_cache:
         return grep_cache[symbol]
     prune_pathspecs = [f":(exclude,glob)**/{name}/**" for name in sorted(_PRUNED_DIR_NAMES)]
@@ -443,6 +449,7 @@ def _git_grep_symbol_lines(
                 "--no-exclude-standard",
                 "--",
                 symbol,
+                ":(glob)**/*.py",
                 ":(exclude,glob)**/deferred-work-ledger.md",
                 *prune_pathspecs,
             ],

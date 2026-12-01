@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: a63e8d20913764c1
-story_count: 578
+source_fingerprint: f8b06bcefe34f99f
+story_count: 579
 test_file_count: 312
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 578
-- **Epics parsed:** 134
+- **Stories parsed:** 579
+- **Epics parsed:** 135
 - **Test files inventoried:** 312 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a63e8d20913764c1`
+- **Source fingerprint:** `f8b06bcefe34f99f`
 
 ## Risk Assessment
 
@@ -154,6 +154,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 133: The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)
 - Epic 134: The deferral burn-down closes what is done and fixes what is small
 - Epic 135: An unattended dispatch waits for a live-verified hook (spec-pyforge-marshal CAP-306)
+- Epic 137: Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)
 - Epic 136: Loop homes resolve in one place, Antigravity and Codex get dispatch profiles, and a loop home lives with the tracked skill links and .mcp.json (spec-pyforge-core:CAP-15; spec-pyforge-marshal:CAP-306, CAP-6 and CAP-133 amended)
 
 ### Low-risk epics
@@ -1070,6 +1071,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 136.5 | marshal merges its MCP entry into the tracked .mcp.json in a loop home | none observed |
 | 136.6 | the Devin dispatch profile launches the installed Devin CLI | none observed |
 | 136.7 | the advisory lock holds against every contender | none observed |
+| 137.1 | dispatch reads the Cursor hook record through the repo overlay | none observed |
 
 ## Quality Gates
 
