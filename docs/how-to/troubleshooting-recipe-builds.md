@@ -5,7 +5,7 @@ sources:
   - .github/workflows/test-all.yml
   - pixi.toml
   - pixi.lock
-verified: 2026-11-30
+verified: 2026-12-01
 ---
 
 # Troubleshooting recipe builds
