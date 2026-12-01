@@ -107,7 +107,7 @@ def _git_kept_skill_dirs(root: Path) -> set[str] | None:
             cwd=root,
             check=True,
             capture_output=True,
-            text=True,
+            encoding="utf-8",
         ).stdout.strip()
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -127,12 +127,13 @@ def _git_kept_skill_dirs(root: Path) -> set[str] | None:
         cwd=root,
         check=True,
         capture_output=True,
-        text=True,
+        encoding="utf-8",
     ).stdout
     kept: set[str] = set()
     for path in listed.split("\0"):
         parts = path.split("/")
-        if len(parts) > 3 and parts[:2] == [".claude", "skills"]:
+        # A tracked symlinked skill directory is one three-part path.
+        if len(parts) >= 3 and parts[:2] == [".claude", "skills"]:
             kept.add(parts[2])
     return kept
 

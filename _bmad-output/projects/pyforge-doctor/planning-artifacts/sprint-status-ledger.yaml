@@ -219,7 +219,7 @@ development_status:
   76-2-the-burn-down-s-quick-fixes: done
   77-1-deferred-work-check-holds-a-resolution-line-to-the-evidence-its-verdict-needs: done
   77-2-a-resolved-row-s-fix-survives-the-branch-and-a-test-only-row-touches-only-tests: done
-  79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps: in-progress
+  79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps: done
   8-1-the-parser-reads-every-legacy-tier-3-shape: done
   8-2-minting-picks-the-next-free-suffix-per-station-convention: done
   8-3-the-fix-mode-promotes-the-backlog-and-refuses-on-collision: done
@@ -379,7 +379,7 @@ development_status:
   epic-76-retrospective: optional
   epic-77: done
   epic-77-retrospective: optional
-  epic-79: in-progress
+  epic-79: done
   epic-79-retrospective: optional
   epic-8: done
   epic-8-retrospective: optional

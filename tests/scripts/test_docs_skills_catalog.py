@@ -138,21 +138,26 @@ def _git(root: Path, *args: str) -> None:
     subprocess.run(["git", *args], cwd=root, check=True, capture_output=True)
 
 
+@pytest.fixture(autouse=True)
+def _isolated_git_env(monkeypatch: pytest.MonkeyPatch) -> None:
+    # Run from a git hook, these would point the fixture's git at the real repo.
+    for name in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE", "GIT_COMMON_DIR"):
+        monkeypatch.delenv(name, raising=False)
+
+
 def _init_repo_with_ignored_skill(root: Path) -> None:
     """A git work tree holding a tracked skill, an untracked new skill, a
-    gitignored hook-deployed skill and a directory whose only file is ignored."""
+    gitignored hook-deployed skill and a skill directory whose only file,
+    its SKILL.md, is ignored."""
     _git(root, "init", "-q")
     (root / ".gitignore").write_text(
-        "**/.claude/skills/caveman/\n__pycache__/\n", encoding="utf-8"
+        "**/.claude/skills/caveman/\n.claude/skills/cfe-skeleton/SKILL.md\n",
+        encoding="utf-8",
     )
     _write_plain_skill(root, "bmad-tracked", "tracked")
     _write_plain_skill(root, "bmad-new", "untracked, not ignored")
     _write_plain_skill(root, "caveman", "deployed by a hook, ignored")
-    cache_only = root / ".claude" / "skills" / "cfe-skeleton" / "__pycache__"
-    cache_only.mkdir(parents=True)
-    (cache_only / "SKILL.md").write_text(
-        "---\nname: cfe-skeleton\ndescription: d\n---\n", encoding="utf-8"
-    )
+    _write_plain_skill(root, "cfe-skeleton", "only an ignored file")
     _git(root, "add", ".gitignore", ".claude/skills/bmad-tracked")
 
 
@@ -190,3 +195,17 @@ def test_discover_skills_reads_every_directory_outside_a_git_work_tree_top(
     names = {s["name"] for s in m.discover_skills(inner)}
 
     assert names == {"bmad-example"}
+
+
+def test_discover_skills_keeps_a_tracked_symlinked_skill_directory(tmp_path: Path):
+    # git lists a tracked symlink as one path, .claude/skills/<name>.
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path / "vendor", "bmad-linked", "d")
+    link = tmp_path / ".claude" / "skills" / "bmad-linked"
+    link.parent.mkdir(parents=True)
+    link.symlink_to(Path("..", "..", "vendor", ".claude", "skills", "bmad-linked"))
+    _git(tmp_path, "add", ".claude/skills/bmad-linked")
+
+    names = {s["name"] for s in m.discover_skills(tmp_path)}
+
+    assert names == {"bmad-linked"}

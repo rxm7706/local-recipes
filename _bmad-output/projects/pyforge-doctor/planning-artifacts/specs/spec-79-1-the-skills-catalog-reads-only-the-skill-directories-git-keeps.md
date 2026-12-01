@@ -2,7 +2,7 @@
 title: '79.1: The skills catalog reads only the skill directories git keeps'
 type: 'fix'
 created: '2026-11-30'
-status: 'in-progress'
+status: 'done'
 story: 79-1-the-skills-catalog-reads-only-the-skill-directories-git-keeps
 spec: spec-pyforge-doctor
 difficulty: 'easy'
@@ -99,3 +99,12 @@ Interpretation, stated: the task asked for "only tracked skill directories". Thi
   ```
 
 </intent-contract>
+
+## Result (2026-11-30)
+
+- The generator keeps a `.claude/skills/` directory only when `git ls-files -z --cached --others --exclude-standard -- .claude/skills` lists a path under it, read as UTF-8; a tracked symlinked skill directory (one three-part path) counts. A root that is not the top of a git work tree reads every directory.
+- Tests (`tests/scripts/test_docs_skills_catalog.py`): an ignored skill and a skill whose only file is ignored are skipped while a tracked and an untracked skill render; the render with the hook's directory equals the render without it; a root inside another repository reads every directory; a tracked symlinked skill renders. The fixture clears `GIT_DIR`, `GIT_WORK_TREE`, `GIT_INDEX_FILE` and `GIT_COMMON_DIR`. Mutation: the filter disabled fails the first two; `len(parts) > 3` fails the symlink case.
+- With `.claude/skills/caveman/SKILL.md` present, `docs-skills-catalog -- --check` exits 0. The page's 133 rows are unchanged; its intro gains one clause naming the rule.
+- `docs-gen-test` 85 passed; `pyforge-doctor-test` 2879 passed; `pyforge-doctor-live-test` 1552 and 4 passed.
+- Independent review (a separate agent, read against this spec): no blocking code finding. Fixed from it: the roadmap page left stale by Epic 79's ledger rows (regenerated); the scoped stamp's absorption of two pages commit `39eade43aa` moved without a doctor reconcile (now named in the memlog); the symlinked-skill drop; a fixture case that tested nothing; the git environment in the fixture; UTF-8 decoding; a note that Epic 78 is minted on `harness-parity-phase3`.
+- Known gap, not fixed: `pixi.toml`'s `docs-skills-catalog` description still says "every .claude/skills/*/ directory". Editing `pixi.toml` fires every station suite and the environment export, which this one-word fix does not justify on a host that crashed under a full preflight; it is named here so the next `pixi.toml` change carries it.
