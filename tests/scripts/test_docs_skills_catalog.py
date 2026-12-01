@@ -224,7 +224,9 @@ def test_main_exits_2_with_a_could_not_run_line_when_git_cannot_list_the_skills(
 
     def failing_ls_files(cmd, *args, **kwargs):
         if list(cmd[:2]) == ["git", "ls-files"]:
-            raise subprocess.CalledProcessError(128, cmd, stderr="fatal: index file corrupt\n")
+            raise subprocess.CalledProcessError(
+                128, cmd, stderr="fatal: index file corrupt\n"
+            )
         return real_run(cmd, *args, **kwargs)
 
     monkeypatch.setattr(m.subprocess, "run", failing_ls_files)
