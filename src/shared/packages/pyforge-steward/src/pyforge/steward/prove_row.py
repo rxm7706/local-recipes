@@ -19,11 +19,15 @@ that commit's changes to files outside the tests (a ``tests/`` directory, a ``te
 
 **The proof.** In a detached scratch worktree of ``HEAD`` under the preflight scratch root (on disk, Story 155.2): the
 hunks are reverted and the node runs (it must fail), then restored and the node runs again (it must pass). When the
-node's file exists on ``origin/main`` and the fix commit is not already there, the node runs in a second detached
-worktree of ``origin/main`` too (it must not pass). The node runs in its station's environment
+fix commit is not already on ``origin/main``, the node runs in a second detached worktree of ``origin/main`` too (it
+must not pass), but only when ``origin/main``'s copy of the node's file defines the node's test function, and its
+class for a ``Class::test_x`` node; a node it lacks, a new test in an existing file included, reads ``absent`` there
+and counts as not passing (Story 157.1, rule 1). The node runs in its station's environment
 (``pixi run --manifest-path <root>/pixi.toml --as-is -e pyforge-<station> python -m pytest <node>``, from the
 worktree's station package, the worktree's package sources first on ``PYTHONPATH`` so the code under test is the
-worktree's). ``--as-is`` installs nothing: an environment that is not materialized cannot run, and the row cannot be
+worktree's). A node whose file is tracked under the repository's root outside ``src/shared/packages/`` (the session
+hook's ``tests/scripts/`` tests) runs from the worktree's root in ``pyforge-guild`` instead, and the report's
+``environment`` names the environment it ran in (Story 157.1, rule 2). ``--as-is`` installs nothing: an environment that is not materialized cannot run, and the row cannot be
 judged.
 
 **Exits.** ``0`` the row is proved; ``1`` it is not, naming the half that failed (``without-fix``: the test passes
@@ -89,6 +93,9 @@ class Report:
     commit: str = ""
     halves: dict[str, str] = field(default_factory=dict)
     failed_half: str = ""
+    #: The pixi environment the node runs in: its station's, or ``pyforge-guild`` for a node under the repository's
+    #: own ``tests/`` (Story 157.1, rule 2).
+    environment: str = ""
 
     def payload(self) -> dict[str, object]:
         return {
@@ -100,6 +107,7 @@ class Report:
             "commit": self.commit,
             "halves": self.halves,
             "failed_half": self.failed_half or None,
+            "environment": self.environment,
         }
 
 
@@ -234,7 +242,8 @@ def _fix_commit(git: _Git, ledger: str, ident: str, line: str) -> str:
 
 
 def _resolve_node(git: _Git, station: str, line: str, ident: str) -> str:
-    """The node as pytest takes it from the station package's directory."""
+    """The node as pytest takes it from the station package's directory; or, for a file tracked under the
+    repository's root outside the station packages, as pytest takes it from the root (Story 157.1, rule 2)."""
     match = _NODE_RE.search(line)
     if match is None:
         raise _Unjudged(f"{ident}'s fixed line names no test node in backticks")
@@ -249,6 +258,11 @@ def _resolve_node(git: _Git, station: str, line: str, ident: str) -> str:
         for candidate in (f"{package}/{path}", path):
             if candidate in tracked or candidate in tests:
                 return f"{PurePosixPath(candidate).relative_to(package)}::{name}"
+        if (
+            not path.startswith(f"{STATION_PACKAGES}/")
+            and git.run("ls-tree", "--name-only", "HEAD", "--", path).strip()
+        ):
+            return f"{path}::{name}"
         by_name = [p for p in tests if PurePosixPath(p).name == PurePosixPath(path).name]
         if len(by_name) == 1:
             return f"{PurePosixPath(by_name[0]).relative_to(package)}::{name}"
@@ -262,6 +276,15 @@ def _resolve_node(git: _Git, station: str, line: str, ident: str) -> str:
     if len(defining) != 1:
         raise _Unjudged(f"{ident}: {len(defining)} of {station}'s test files define {test_name}; name its file")
     return f"{PurePosixPath(defining[0]).relative_to(package)}::{name.lstrip(':')}"
+
+
+def _defines_node(text: str, node: str) -> bool:
+    """Does a test file's text define the node's test function, and its class for a ``Class::test_x`` node (the
+    ``def`` pattern ``_resolve_node`` uses)? Story 157.1, rule 1."""
+    *classes, name = node.split("::")[1:]
+    if not re.search(rf"^\s*(?:async\s+)?def {re.escape(name.split('[')[0])}\b", text, re.M):
+        return False
+    return all(re.search(rf"^\s*class {re.escape(cls)}\b", text, re.M) for cls in classes)
 
 
 def _production_runner(root: Path) -> Callable[[Path, str, str], int]:
@@ -280,8 +303,10 @@ def _production_runner(root: Path) -> Callable[[Path, str, str], int]:
             "pixi", "run", "--manifest-path", str(root / "pixi.toml"), "--as-is", "-e", station,
             "python", "-m", "pytest", node, "-q", "-p", "no:cacheprovider",
         ]  # fmt: skip
+        # A node under the repository's own tests/ runs from the worktree root (Story 157.1, rule 2).
+        package = worktree / STATION_PACKAGES_DIR / station
         return process.run(
-            argv, cwd=worktree / STATION_PACKAGES_DIR / station, timeout_s=_TEST_TIMEOUT_S, env=env
+            argv, cwd=package if package.is_dir() else worktree, timeout_s=_TEST_TIMEOUT_S, env=env
         ).returncode
 
     return run
@@ -312,16 +337,19 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None) -> 
     env_ready = deps.env_ready or _production_env_ready(deps.root)
     worktrees: list[Path] = []
     scratch: Path | None = None
-    report = Report(row=ident, exit_code=EXIT_UNJUDGED, message="")
+    report = Report(row=ident, exit_code=EXIT_UNJUDGED, message="", environment="")
     try:
         ledger, station, span = _find_row(git, ident, station)
         report.station = station
         line = _fix_line(ident, span)
         report.commit = commit = _fix_commit(git, ledger, ident, line)
         report.node = node = _resolve_node(git, station, line, ident)
-        if not env_ready(station):
+        # Rule 2 (Story 157.1): a node outside the station's package is the root's, run in pyforge-guild.
+        in_package = git.ok("cat-file", "-e", f"HEAD:{STATION_PACKAGES}/{station}/{node.split('::', 1)[0]}")
+        report.environment = environment = station if in_package else "pyforge-guild"
+        if not env_ready(environment):
             raise _Unjudged(
-                f"{ident}: the {station} environment cannot run here (`pixi install --frozen -e {station}`)"
+                f"{ident}: the {environment} environment cannot run here (`pixi install --frozen -e {environment}`)"
             )
         reverted = [f for f in git.fix_files(commit) if not _is_test_path(f)]
         if not reverted:
@@ -339,22 +367,28 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None) -> 
         undo = deps.process.run_bytes(["git", "apply", "-R"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S)
         if undo.returncode != 0:
             raise _Unjudged(f"{ident}: the hunks of {commit[:10]} do not revert at HEAD (a later commit moved them)")
-        report.halves["without-fix"] = _verdict(run_node(head, station, node))
+        report.halves["without-fix"] = _verdict(run_node(head, environment, node))
         redo = deps.process.run_bytes(["git", "apply"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S)
         if redo.returncode != 0:
             raise _Unjudged(f"{ident}: the hunks of {commit[:10]} did not re-apply in the scratch worktree")
-        report.halves["with-fix"] = _verdict(run_node(head, station, node))
+        report.halves["with-fix"] = _verdict(run_node(head, environment, node))
         if report.halves["without-fix"] == "not collected" or report.halves["with-fix"] == "not collected":
             raise _Unjudged(f"{ident}: pytest collected no test for {node}")
 
-        node_file = f"{STATION_PACKAGES}/{station}/{node.split('::', 1)[0]}"
+        node_path = node.split("::", 1)[0]
+        node_file = node_path if environment != station else f"{STATION_PACKAGES}/{station}/{node_path}"
         main = "refs/remotes/origin/main"
-        on_main = git.ok("cat-file", "-e", f"{main}:{node_file}")
-        if on_main and not git.ok("merge-base", "--is-ancestor", commit, main):
-            base = scratch / "origin-main"
-            git.run("worktree", "add", "--detach", "--quiet", str(base), main)
-            worktrees.append(base)
-            report.halves["origin-main"] = _verdict(run_node(base, station, node))
+        if not git.ok("merge-base", "--is-ancestor", commit, main):
+            # Rule 1 (Story 157.1): the half runs only for a node origin/main defines; a new test, even in a file
+            # origin/main has, is `absent` there, which counts as not passing.
+            on_main = git.show(main, node_file)
+            if on_main is not None and _defines_node(on_main, node):
+                base = scratch / "origin-main"
+                git.run("worktree", "add", "--detach", "--quiet", str(base), main)
+                worktrees.append(base)
+                report.halves["origin-main"] = _verdict(run_node(base, environment, node))
+            else:
+                report.halves["origin-main"] = "absent"
 
         for half, bad, said in (
             ("without-fix", "passes", "passes without its fix"),

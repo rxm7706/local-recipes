@@ -256,3 +256,132 @@ def test_prove_row_takes_the_station_when_a_row_id_repeats_across_ledgers(tmp_pa
     assert taken.exit_code == prove_row.EXIT_PROVED and taken.station == "pyforge-alpha", taken
     assert named.exit_code == prove_row.EXIT_UNJUDGED and "no `fixed` resolution line" in named.message
     assert _state(repo) == before
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# Story 157.1, commit A (spec-pyforge-steward CAP-186, amended 2026-11-30; row DW-steward-cursor-pilot-2026-11-30-1):
+# a new test in a test file origin/main already has is proved, its origin-main half `absent` (rule 1), and a node under
+# the repository's own `tests/` runs from the worktree root in pyforge-guild (rule 2). Each case reaches the change
+# through `main([...])`, with the production runner and readiness, and asserts first that main did not crash (D49).
+# ---------------------------------------------------------------------------------------------------------------------
+
+_ROOT_TEST = "/".join(("tests", "scripts", "test_root_alpha.py"))
+_EXIT_CRASH = 70
+_HEADER = "Traceback (most recent call last):"
+_GROUP_HEADER = "  + Exception Group Traceback (most recent call last):"
+
+
+def _exception_line(stderr: str) -> str:
+    """The line Python printed for the exception that ended ``main``, read after the last traceback header of either
+    form (Story 157.1, rule 4): a note, a chained cause and a group's member are never read."""
+    lines = stderr.splitlines()
+    last: tuple[int, bool] | None = None
+    for i, line in enumerate(lines):
+        if line in (_HEADER, _GROUP_HEADER):
+            last = (i, line == _GROUP_HEADER)
+    if last is None:
+        return "(no traceback)"
+    start, group = last
+    for line in lines[start + 1 :]:
+        if group and line.startswith("  | ") and not line[4:5].isspace():
+            return line[4:]
+        if not group and line and not line[0].isspace():
+            return line
+    return "(no exception line)"
+
+
+class _PixiStandIn:
+    """The production runner's ``PosixProcess``: runs ``pixi run ... -e <env> python -m pytest <node> ...`` as this
+    interpreter's pytest, in the cwd and with the environment the runner chose, and records the environment and
+    whether the cwd is the worktree's root (it holds the worktree's ``.git`` file)."""
+
+    calls: list[tuple[str, bool]] = []
+
+    def run(self, argv: list[str], *, cwd: Path, timeout_s: float, env: dict[str, str]) -> subprocess.CompletedProcess:
+        _PixiStandIn.calls.append((argv[argv.index("-e") + 1], (Path(cwd) / ".git").exists()))
+        tail = argv[argv.index("python") + 1 :]
+        return subprocess.run(
+            [sys.executable, *tail, "-o", "addopts="], cwd=cwd, env=env, capture_output=True, text=True, check=False
+        )
+
+
+def _main_repo(tmp_path: Path) -> Path:
+    """A repository whose fix commit adds a test to the existing ``tests/test_core.py`` (row ``DW-a-new``) and a node
+    under the repository's own ``tests/`` (row ``DW-a-root``); both station environments read as materialized."""
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _git(repo, "init", "-q", "--initial-branch=main")
+    for key, value in (("user.email", "t@example.com"), ("user.name", "T"), ("commit.gpgsign", "false")):
+        _git(repo, "config", key, value)
+    _git(repo, "config", "core.hooksPath", "/dev/null")
+    for environment in ("pyforge-alpha", "pyforge-guild"):
+        _write(repo, f".pixi/envs/{environment}/conda-meta/pixi", "")
+    _write(repo, ".gitignore", ".pixi/\n")
+    rows: dict[str, tuple[str, list[str]]] = {"DW-a-new": ("open", []), "DW-a-root": ("open", [])}
+    _write(repo, f"{_PKG}/src/alpha/__init__.py", "")
+    _write(repo, f"{_PKG}/src/alpha/core.py", _CORE.format(answer=1, helper="ok"))
+    _write(repo, f"{_PKG}/tests/test_core.py", _TESTS)
+    _write(repo, _LEDGER, _ledger(rows))
+    _git(repo, "update-ref", "refs/remotes/origin/main", _commit(repo, "seed"))
+    _git(repo, "checkout", "-q", "-b", "burn-down")
+
+    fixed = "2026-12-01 — fixed: answer() is 2 (`src/shared/packages/pyforge-alpha/src/alpha/core.py:4`); "
+    rows["DW-a-new"] = ("resolved", [fixed + "`tests/test_core.py::test_answer_is_two`"])
+    rows["DW-a-root"] = ("resolved", [fixed + f"`{_ROOT_TEST}::test_root_answer`"])
+    _write(repo, f"{_PKG}/src/alpha/core.py", _CORE.format(answer=2, helper="ok"))
+    _write(repo, f"{_PKG}/tests/test_core.py", _TESTS + "\n\ndef test_answer_is_two():\n    assert answer() == 2\n")
+    _write(repo, _ROOT_TEST, "from alpha.core import answer\n\n\ndef test_root_answer():\n    assert answer() == 2\n")
+    _write(repo, _LEDGER, _ledger(rows))
+    _commit(repo, "fix the answer, with a new test in an existing file and one under the root's tests/")
+    return repo
+
+
+def _prove_through_main(
+    repo: Path, ident: str, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> dict:
+    """``steward preflight prove-row <ident> --station alpha --json`` through ``main``, the production runner and
+    readiness reading ``repo``; asserts first that main did not crash (``crash: <exception line>``, D49)."""
+    from pyforge.steward import bootstrap
+    from pyforge.steward.cli import main
+
+    monkeypatch.setattr(bootstrap, "repo_root", lambda: repo)
+    monkeypatch.setattr(prove_row, "PosixProcess", _PixiStandIn)
+    _PixiStandIn.calls = []
+    code = main(["preflight", "prove-row", ident, "--station", "alpha", "--json"])
+    out, err = capsys.readouterr()
+    assert code != _EXIT_CRASH, f"crash: {_exception_line(err)}"
+    report = json.loads(out)
+    report["main_exit"] = code
+    return report
+
+
+def test_prove_row_main_proves_a_new_test_in_a_test_file_origin_main_already_has(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = _main_repo(tmp_path)
+    before = _state(repo)
+
+    report = _prove_through_main(repo, "DW-a-new", monkeypatch, capsys)
+
+    assert report["main_exit"] == 0 and report["exit_code"] == 0, report
+    assert report["halves"] == {"without-fix": "fails", "with-fix": "passes", "origin-main": "absent"}
+    assert report["node"] == "tests/test_core.py::test_answer_is_two"
+    assert report["environment"] == "pyforge-alpha"
+    assert _PixiStandIn.calls and all(env == "pyforge-alpha" and not at_root for env, at_root in _PixiStandIn.calls)
+    assert _state(repo) == before
+
+
+def test_prove_row_main_judges_a_node_under_the_root_tests_in_pyforge_guild(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = _main_repo(tmp_path)
+    before = _state(repo)
+
+    report = _prove_through_main(repo, "DW-a-root", monkeypatch, capsys)
+
+    assert report["main_exit"] == 0 and report["exit_code"] == 0, report
+    assert report["node"] == f"{_ROOT_TEST}::test_root_answer"
+    assert report["environment"] == "pyforge-guild"
+    assert report["halves"] == {"without-fix": "fails", "with-fix": "passes", "origin-main": "absent"}
+    assert _PixiStandIn.calls and all(env == "pyforge-guild" and at_root for env, at_root in _PixiStandIn.calls)
+    assert _state(repo) == before

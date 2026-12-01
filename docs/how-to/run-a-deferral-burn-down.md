@@ -3,6 +3,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
@@ -83,7 +84,7 @@ For each row you close as `fixed`, prove that its test fails with the fix revert
 pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station <station>
 ```
 
-It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
+It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. A new test may go in a test file that already exists: on `origin/main` it reads `absent`, which counts as not passing. A test under the repository's own `tests/` (such as `tests/scripts/`) runs from the root in `pyforge-guild`. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
 
 ### 3. Write a resolution line that carries its evidence
 

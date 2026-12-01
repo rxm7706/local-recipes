@@ -8027,7 +8027,8 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   fix: treat "node not found on origin/main" as "does not pass" for the origin-main half, or skip that half when the node is absent there.
   owner: steward
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-01 — fixed: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:391` reads a node `origin/main` does not define, a new test in an existing test file included, as `absent`, which counts as not passing (rule 1), and `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:348` runs a node under the repository's own `tests/` from the root in `pyforge-guild` (rule 2); proved through `main([...])` by `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_row_main_proves_a_new_test_in_a_test_file_origin_main_already_has` and `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_row_main_judges_a_node_under_the_root_tests_in_pyforge_guild` (steward Story 157.1, commit A)
 
 ### DW-steward-cursor-pilot-2026-11-30-2: prove-row is not enforced, and judges a commit's fix only as a whole
 
