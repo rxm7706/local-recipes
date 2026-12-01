@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "9cff817c695b4580a8645d7a16692b4369602240",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "8e43166b262fa9885d0d81dbe0373f16b295c2e8",
-   "docs/map.yaml": "e3e7303aad992a26df4da5a4eedf09256c570b1a",
+   "docs/map.yaml": "cdc2fb3c70e0e1b0912798f65a6f8fba3ced5fe1",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "4d285175737e73667b6f29c50e9300c6d8765c42",
    "docs/tutorials/local-platform-development.md": "63925ca1ebab922c9090204de4df641a32f5628d",
@@ -620,7 +620,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deck_currency.py": "54d265935c16b31b7deec1224cf455267004d3ff",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deps.py": "490aa2fb763026c6d9f369be7f0a3d8c3b0d67ba",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py": "c690a169f21bdaf29a521b08c4e5adcfbc3ca90a",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py": "944b780cbdbe7d168d21a3156c873dfb66ccb7fc",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_map_hygiene.py": "a961e46a8cd71e9fa3e269a1d48787499fb8aee7",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py": "af2a65475782f9396ce0b7b64b09929c26ff53bf",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py": "3e7f9c97a18dc651b046bac8a2f15d520fb099c6",
@@ -835,7 +835,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "30d0cec9a0b79d425808e14dead55042e7ecc14b"
+  "memlog": "67c7e80abae455ff3567e6b1f61ff5322ee79695"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -2207,7 +2207,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deck_currency.py": "54d265935c16b31b7deec1224cf455267004d3ff",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/deps.py": "490aa2fb763026c6d9f369be7f0a3d8c3b0d67ba",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py": "c690a169f21bdaf29a521b08c4e5adcfbc3ca90a",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py": "944b780cbdbe7d168d21a3156c873dfb66ccb7fc",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_map_hygiene.py": "a961e46a8cd71e9fa3e269a1d48787499fb8aee7",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_shelf.py": "af2a65475782f9396ce0b7b64b09929c26ff53bf",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py": "3e7f9c97a18dc651b046bac8a2f15d520fb099c6",
@@ -2683,7 +2683,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "dfd65d18e3b8ef9ddf68950d4e40126f92626be6"
+  "memlog": "fd53d2ccbf4b5613de08b96b4be989c7621e70db"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
