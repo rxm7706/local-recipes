@@ -4709,6 +4709,31 @@ So that the detector cannot take the host's memory.
 **And** `python -m pyforge.doctor.sources capability-effect --json` gives the same findings as before with `.claude/data/` present, at a peak resident size far under 1 GB, and the doctor package and live-tree suites exit 0
 **Status:** done
 
+## Epic 81: The review's findings on Stories 79.1 and 80.1 are fixed (spec-pyforge-doctor CAP-84 and CAP-17)
+
+Minted 2026-11-30 from the station Dream's entry of the same date, "the review's findings on Stories 79.1 and 80.1 are fixed", on the operator's ruling of that day ("Fix them here") and the ruling of 2026-09-29 (a tooling fix no Story carries mints its own Story; Epics 79 and 80 are done). The independent review of PR #2467 (merged as `3ce7fef89f`) approved it with three small findings: N1, an unguarded `git ls-files` in the skills catalog generator; L2, a stale `docs-skills-catalog` task description in `pixi.toml`; L1, a deferral row whose evidence misstates where two greps run.
+
+**HARD boundaries:**
+- The catalog's exit 0 (current) and 1 (stale), its `--root` option and the page do not move; only a failed git listing gains exit 2 (could not run), the code `docs-currency` already reads as could-not-run.
+- `DW-doctor-80-1-1` stays `open`; only its `evidence:` line moves, never its `location:`.
+- No flag (`spec-feature-flag-governance` Q1, a fix); no capability text moves; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 81.1: the skills catalog says when git cannot list its skills, and two texts are corrected
+
+As an operator who reads a `docs-currency` verdict or the doctor deferral ledger,
+I want the skills catalog to name a failed git listing, and its task description and the grep deferral to say what is true,
+So that a broken git index reads as could-not-run, never as a crash or a stale page, and nobody acts on a wrong pointer.
+
+**Type:** fix • **Effort:** S • **Deps:** 79.1, 80.1 • **FR/AD:** spec-pyforge-doctor CAP-84 and CAP-17 (realized, no text change); no AD moves
+**Flag:** none (`spec-feature-flag-governance` Q1, a fix)
+**Surface:** `scripts/docs_skills_catalog.py`, `tests/scripts/test_docs_skills_catalog.py`, `pixi.toml`, `_bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md`, `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/docs_currency.py`
+**Spec:** `planning-artifacts/specs/spec-81-1-the-skills-catalog-says-when-git-cannot-list-its-skills-and-two-texts-are-corrected.md`
+**Given** `_git_kept_skill_dirs` guards `git rev-parse` but runs `git ls-files` with `check=True` unguarded, the `docs-skills-catalog` task description says every `.claude/skills/*/` directory renders, and `DW-doctor-80-1-1`'s evidence says neither remaining grep is in `detectors-ci`
+**When** a failed `git ls-files` prints one `could-not-run` line naming the root and git's error and the generator exits 2; the task description says only the directories git keeps render and names exits 0, 1 and 2; and the row's evidence says `bmad-output-hygiene` (in `detectors-ci`) reaches `hygiene.py`'s `_grep_lines` and `chain.py`'s `_call_site_count` runs hourly through fleet-picture's `due-for-verification`
+**Then** a test whose `git ls-files` fails gets exit 2 and the could-not-run line, not a traceback, and the same test fails against the generator as it stood
+**And** `docs-skills-catalog -- --check` exits 0 on the live tree, `deferred-work-check` exits 0 with the row still open, and `docs-gen-test` and the doctor package and live-tree suites exit 0
+**Status:** done
+
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 

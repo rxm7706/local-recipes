@@ -1448,7 +1448,7 @@ description = "Generator: regenerates docs/reference/detectors.md from scripts/d
 cmd = "python scripts/docs_detectors.py"
 
 [feature.guild-tasks.tasks.docs-skills-catalog]
-description = "Generator: regenerates docs/reference/skills-catalog.md from every .claude/skills/*/ directory's own SKILL.md (or SKF-exported active/<name>/SKILL.md, or skill-brief.yaml) frontmatter (Story 30.3, spec-pyforge-doctor CAP-84). -- --check reports staleness (exit 1) without writing."
+description = "Generator: regenerates docs/reference/skills-catalog.md from the frontmatter of each .claude/skills/*/ directory git keeps (tracked, or untracked and not ignored; Story 79.1), read from its own SKILL.md (or SKF-exported active/<name>/SKILL.md, or skill-brief.yaml) (Story 30.3, spec-pyforge-doctor CAP-84). -- --check reports staleness without writing: exit 0 current, 1 stale, 2 could not run (git could not list the skill directories; Story 81.1)."
 cmd = "python scripts/docs_skills_catalog.py"
 
 [feature.guild-tasks.tasks.docs-station-cli]

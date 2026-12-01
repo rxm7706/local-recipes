@@ -209,3 +209,57 @@ def test_discover_skills_keeps_a_tracked_symlinked_skill_directory(tmp_path: Pat
     names = {s["name"] for s in m.discover_skills(tmp_path)}
 
     assert names == {"bmad-linked"}
+
+
+def _run_check_and_read_stderr(
+    root: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> tuple[int, list[str]]:
+    monkeypatch.setattr(common, "REPO_ROOT", root)
+    monkeypatch.setattr(common, "head_stamp", lambda root, *scope: dict(_STAMP))
+    monkeypatch.setattr(sys, "argv", ["docs_skills_catalog.py", "--check"])
+    code = m.main()
+    return code, capsys.readouterr().err.splitlines()
+
+
+def test_main_exits_2_with_a_could_not_run_line_when_git_cannot_list_the_skills(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    # Story 81.1: inside a work tree a failed listing never falls back to every
+    # directory and never escapes as a traceback; it is exit 2, could not run,
+    # on one line even when git writes two (a zeroed index: "error: bad
+    # signature 0x00000000", then "fatal: index file corrupt").
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path, "bmad-example", "d")
+    _git(tmp_path, "add", ".claude/skills/bmad-example")
+    index = tmp_path / ".git" / "index"
+    index.write_bytes(b"\0" * index.stat().st_size)
+
+    code, lines = _run_check_and_read_stderr(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert len(lines) == 1, lines
+    assert "could-not-run" in lines[0]
+    assert "index file corrupt" in lines[0]
+    assert "bad signature" in lines[0]
+    assert str(tmp_path) in lines[0]
+
+
+def test_main_exits_2_with_a_could_not_run_line_when_git_cannot_start(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    _git(tmp_path, "init", "-q")
+    _write_plain_skill(tmp_path, "bmad-example", "d")
+    real_run = subprocess.run
+
+    def ls_files_cannot_start(cmd, *args, **kwargs):
+        if list(cmd[:2]) == ["git", "ls-files"]:
+            raise FileNotFoundError(2, "No such file or directory", "git")
+        return real_run(cmd, *args, **kwargs)
+
+    monkeypatch.setattr(m.subprocess, "run", ls_files_cannot_start)
+
+    code, lines = _run_check_and_read_stderr(tmp_path, monkeypatch, capsys)
+
+    assert code == 2
+    assert len(lines) == 1, lines
+    assert "could-not-run" in lines[0] and "could not start" in lines[0]

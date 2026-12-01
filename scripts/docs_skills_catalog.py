@@ -1,6 +1,6 @@
-"""Generator: ``docs/reference/skills-catalog.md`` from every
-``.claude/skills/*/`` directory's own frontmatter (Story 30.3,
-spec-pyforge-doctor CAP-84).
+"""Generator: ``docs/reference/skills-catalog.md`` from the frontmatter of each
+``.claude/skills/*/`` directory git keeps (Story 30.3, spec-pyforge-doctor
+CAP-84).
 
 Three real on-disk layouts, all read directly (never imported, never
 assumed -- a skill directory is data, not code):
@@ -23,12 +23,14 @@ it: tracked, or untracked and not ignored (a new skill renders before its
 first commit). A gitignored directory a hook deploys into each checkout (the
 caveman SessionStart hook's ``.claude/skills/caveman/``) never renders, so the
 page is the same in every checkout, CI's included. Any other root reads every
-directory, as before.
+directory, as before. If git cannot list the files there (a corrupt index, say),
+the generator never falls back to every directory: it prints one could-not-run
+line naming the root and git's error and exits 2 (Story 81.1).
 
 Usage::
 
     python scripts/docs_skills_catalog.py            # regenerate + write + stamp
-    python scripts/docs_skills_catalog.py --check     # exit 0 if current, 1 if stale
+    python scripts/docs_skills_catalog.py --check     # exit 0 if current, 1 if stale, 2 could not run
 """
 
 from __future__ import annotations
@@ -44,6 +46,12 @@ import _docs_gen_common as common
 PAGE_REL = "reference/skills-catalog.md"
 GENERATOR_REL = "scripts/docs_skills_catalog.py"
 TASK_NAME = "docs-skills-catalog"
+
+
+class SkillListingError(RuntimeError):
+    """``git ls-files`` failed inside the work tree whose top is the root, so
+    which skill directories git keeps is unknown (Story 81.1)."""
+
 
 _INTRO = """\
 # Skills catalog
@@ -113,22 +121,37 @@ def _git_kept_skill_dirs(root: Path) -> set[str] | None:
         return None
     if not top or Path(top).resolve() != root.resolve():
         return None
-    listed = subprocess.run(
-        [
-            "git",
-            "ls-files",
-            "-z",
-            "--cached",
-            "--others",
-            "--exclude-standard",
-            "--",
-            ".claude/skills",
-        ],
-        cwd=root,
-        check=True,
-        capture_output=True,
-        encoding="utf-8",
-    ).stdout
+    try:
+        listed = subprocess.run(
+            [
+                "git",
+                "ls-files",
+                "-z",
+                "--cached",
+                "--others",
+                "--exclude-standard",
+                "--",
+                ".claude/skills",
+            ],
+            cwd=root,
+            check=True,
+            capture_output=True,
+            encoding="utf-8",
+        ).stdout
+    except subprocess.CalledProcessError as exc:
+        # One line, though git may write two ("error: bad signature ...",
+        # then "fatal: index file corrupt"): the could-not-run line is one line.
+        detail = (
+            "; ".join(
+                line.strip() for line in (exc.stderr or "").splitlines() if line.strip()
+            )
+            or f"exit {exc.returncode}"
+        )
+        raise SkillListingError(f"git ls-files failed under {root}: {detail}") from exc
+    except OSError as exc:
+        raise SkillListingError(
+            f"git ls-files could not start under {root}: {exc}"
+        ) from exc
     kept: set[str] = set()
     for path in listed.split("\0"):
         parts = path.split("/")
@@ -199,9 +222,13 @@ def main() -> int:
     args = parser.parse_args()
 
     root = common.resolve_root(args)
-    stamp, content = common.stamped_render(
-        root, PAGE_REL, lambda stamp: render(root, stamp)
-    )
+    try:
+        stamp, content = common.stamped_render(
+            root, PAGE_REL, lambda stamp: render(root, stamp)
+        )
+    except SkillListingError as exc:
+        print(f"docs_skills_catalog: could-not-run: {exc}", file=sys.stderr)
+        return 2
     return common.write_generated_page(
         root, PAGE_REL, content, check=args.check, stamp=stamp
     )

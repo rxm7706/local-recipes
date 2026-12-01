@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: 4c5952a25a04fbee
-story_count: 218
+source_fingerprint: 3e2546ac94ff89f0
+story_count: 219
 test_file_count: 134
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 218
-- **Epics parsed:** 78
+- **Stories parsed:** 219
+- **Epics parsed:** 79
 - **Test files inventoried:** 134 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4c5952a25a04fbee`
+- **Source fingerprint:** `3e2546ac94ff89f0`
 
 ## Risk Assessment
 
@@ -114,6 +114,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 75: Doctor warns once per drifted deck (spec-pyforge-doctor CAP-101 amended)
 - Epic 79: The skills catalog reads only the skill directories git keeps (spec-pyforge-doctor CAP-84)
 - Epic 80: Capability-effect greps only the Python files it counts (spec-pyforge-doctor CAP-17)
+- Epic 81: The review's findings on Stories 79.1 and 80.1 are fixed (spec-pyforge-doctor CAP-84 and CAP-17)
 
 ## Test Inventory
 
@@ -476,6 +477,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 77.2 | a resolved row's fix survives the branch and a test-only row touches only tests | none observed |
 | 79.1 | The skills catalog reads only the skill directories git keeps | none observed |
 | 80.1 | Capability-effect greps only the Python files it counts | none observed |
+| 81.1 | the skills catalog says when git cannot list its skills, and two texts are co... | none observed |
 
 ## Quality Gates
 
