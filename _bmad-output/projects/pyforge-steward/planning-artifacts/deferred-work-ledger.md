@@ -8223,3 +8223,15 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: low
   status: open
+
+### DW-steward-157-2-review-2026-12-02-12: a large pure-add block counts as covered through one pinned use of one of its names
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: rule 5 covers a `name-error` hunk when any pinned hunk uses any one name it adds, so a block of many new helpers in one `git diff` hunk (row -2's rules 3-6 block, about 1,300 lines) reads covered while no node runs against each helper's body alone; an unused helper in such a block passes too
+  evidence: the 157.2 review's note N1 (`review-157-2.md` in the Phase 3 side-session notes, 2026-12-02): row -2's patched proof read `prove_row.py @@ -319,6 +350,1297 @@` as one covered `name-error` hunk; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_judge_hunks` (coverage through `_used_by` per hunk)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review (2026-12-02), note N1; operator ruling D77 (2026-12-02) records it as a row, no change now
+  fix: a CAP-186 change the operator rules on first: coverage per name a pure-add hunk adds (each name used by a pinned hunk), or a rule that splits a pure-add hunk into one per top-level definition
+  owner: steward
+  severity: low
+  status: open
