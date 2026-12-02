@@ -2,7 +2,7 @@
 title: '78.2: hunk survival counts a repeated line and fails closed in CI'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci
 spec: spec-pyforge-doctor
 difficulty: 'medium'

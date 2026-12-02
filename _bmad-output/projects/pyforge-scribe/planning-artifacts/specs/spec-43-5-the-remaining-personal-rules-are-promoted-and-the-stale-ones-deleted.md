@@ -2,7 +2,7 @@
 title: '43.5: the remaining personal rules are promoted and the stale ones deleted'
 type: 'chore'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted
 spec: spec-pyforge-scribe
 difficulty: 'medium'

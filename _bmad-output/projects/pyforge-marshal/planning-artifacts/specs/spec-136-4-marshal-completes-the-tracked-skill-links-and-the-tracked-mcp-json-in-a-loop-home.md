@@ -2,7 +2,7 @@
 title: '136.4: marshal completes the tracked skill links in a loop home'
 type: 'fix'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home
 spec: spec-pyforge-marshal
 difficulty: 'hard'

@@ -2,7 +2,7 @@
 title: '157.1: prove-row judges a new test in an existing test file and proves each hunk of a fix'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix
 spec: spec-pyforge-steward
 difficulty: 'hard'

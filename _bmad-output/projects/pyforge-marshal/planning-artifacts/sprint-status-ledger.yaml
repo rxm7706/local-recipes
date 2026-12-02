@@ -170,10 +170,10 @@ development_status:
   136-1-the-loop-home-root-resolves-in-one-leaf-function: backlog
   136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified: backlog
   136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified: blocked
-  136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home: backlog
+  136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home: done
   136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home: blocked
   136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli: blocked
-  136-7-the-advisory-lock-holds-against-every-contender: backlog
+  136-7-the-advisory-lock-holds-against-every-contender: done
   137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay: done
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
@@ -675,7 +675,7 @@ development_status:
   epic-134-retrospective: optional
   epic-135: done
   epic-135-retrospective: optional
-  epic-136: backlog
+  epic-136: in-progress
   epic-136-retrospective: optional
   epic-137: done
   epic-137-retrospective: optional

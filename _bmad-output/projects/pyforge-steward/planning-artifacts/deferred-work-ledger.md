@@ -8271,3 +8271,51 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: low
   status: open
+
+### DW-steward-157-2-review-2026-12-02-16: the D71 render recorded one self-validate event per Spec, not the two earlier renders did
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: the end-of-PR render (`da850c3d9e`) logged one `Render self-validate` event on each of the doctor, steward and marshal memlogs; earlier renders logged an anchor-count render event and a second self-validate pass, and nothing records a check run before the write; doctor's decision entry names CAP-103, which carried no tag
+  evidence: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md`, `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md` and `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md`, the 2026-12-02 render entries
+  location: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md; _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md; _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-pyforge-marshal/.memlog.md
+  origin: PR #2469's final independent review (2026-12-02; `final-review-2469.md` in the Phase 3 side-session notes), finding L1
+  fix: at the next render of these Specs, record the anchor count, the dry run on copies and both self-validate passes, and correct the CAP-103 mention
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-17: several resolution lines cite lines that now hold unrelated code
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: hunk-survival checks only that a cited line exists, so citations that later commits moved still pass: steward row -1 cites `prove_row.py:391` (now `_production_env_ready`), row -2's first fixed line cites `:1576` and `:1673`, and doctor row -1 cites `hunk_survival.py:758` (now `_unevaluable`)
+  evidence: the final review's L2, read at `31e680a778`
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger.md; _bmad-output/projects/pyforge-doctor/planning-artifacts/deferred-work-ledger.md
+  origin: PR #2469's final independent review (2026-12-02; `final-review-2469.md` in the Phase 3 side-session notes), finding L2
+  fix: re-cite those lines by symbol and commit (as doctor 78.2's L1 did, D69), in a commit that also names the code commit so the unbacked-fix rule holds
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-18: a three-way revert can silently skip hunks a window commit already reverted
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: when a commit between a row's fix-writing commits restored part of the earlier one's pre-image, the plain revert fails and `git apply -R --3way` exits 0 as a no-op, so those hunks leave the union unjudged, where CAP-186 says a commit that rewrote the earlier one's lines is exit 2; no fixture asserts the next-line conflict either
+  evidence: the final review's probe `own-line-already-reverted` reads plain 1, three-way 0, at `31e680a778`; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` the union revert loop
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: PR #2469's final independent review (2026-12-02; `final-review-2469.md` in the Phase 3 side-session notes), finding L3
+  fix: before the three-way fallback, require each of the writer's hunks to find its post-image lines in the file, else keep exit 2 naming it; add fixtures for the next-line conflict and the already-reverted case
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-19: the Stories D75 moved to Phase 3b still say the Phase 3 PR lands them
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: the Landing lines of the 157.3, 157.4, 158.1, 158.2, 158.6, 136.1, 136.2 and 43.1 to 43.4 story specs, marshal's `epics.md` and `docs/dreams/pyforge-marshal.md` still say the Phase 3 PR lands them, and `skill_projection.py` says scribe Story 43.3 tracks per-skill links in the present tense; nothing claims they landed (their keys stay backlog or blocked)
+  evidence: the final review's L5, e.g. `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md` (its Landing line) and `src/shared/packages/pyforge-marshal/src/pyforge/marshal/skill_projection.py`
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md; src/shared/packages/pyforge-marshal/src/pyforge/marshal/skill_projection.py
+  origin: PR #2469's final independent review (2026-12-02; `final-review-2469.md` in the Phase 3 side-session notes), finding L5
+  fix: in Phase 3b, each moved Story's Landing line names the Phase 3b PR (ruling D75), and the skill-projection comment reads as planned until 43.3 lands
+  owner: steward
+  severity: low
+  status: open

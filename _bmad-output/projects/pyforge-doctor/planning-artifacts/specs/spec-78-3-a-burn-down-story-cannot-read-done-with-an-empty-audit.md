@@ -2,7 +2,7 @@
 title: '78.3: a burn-down story cannot read done with an empty audit'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -663,7 +663,7 @@ suites exit 0
 - 2026-12-02: the independent review of `b792fb6ebe` and `71ba0282ec` (fresh context; notes `review-78-3.md`, verdict
   approve with follow-ups). H1 (AC9 exits 1: `sources/__main__.py`'s `burn_down_audit` import hunk reads
   `name-error, uncovered` because steward's `prove_row._uses` never credits a same-module use of a name a hunk binds by
-  import) is steward's (CAP-186, Story 157.1's rule 5); the coordinator was told, and AC9 re-runs once the fix is on
+  import) is steward's (spec-pyforge-steward:CAP-186, Story 157.1's rule 5); the coordinator was told, and AC9 re-runs once the fix is on
   the branch. H2: the fix commit made `docs/reference/judgement-vocabulary.md` and
   `docs/explanation/the-detector-framework.md` stale (their sources `scripts/detectors.py` and `sources/__init__.py`
   moved); both re-read, no claim changes, `verified:` 2026-12-02. M1: a table row counts complete only when it fills
@@ -677,3 +677,11 @@ suites exit 0
   naming the six nodes (D64). Deferred under D72: the rest of L2 as `DW-doctor-78-3-1` (Markdown code; `N/A` and an
   en dash read as filled) and L5 as `DW-doctor-78-3-2` (the per-hunk AC predicates print `uncovered: []`). Status
   stays `in-review` until AC9 passes.
+- 2026-12-02: H1 landed on steward's side (`bfee242ad5`: a module's own import binding counts as a use), merged into
+  this lane once from `harness-parity-phase3` (`84e4959c22`, at the coordinator's ask). AC9 now exits 0:
+  `prove-row DW-doctor-cursor-pilot-2026-11-30-4 --per-hunk` proves the row at `71ba0282ec` with `fda0b7dbc9`; 8 hunks
+  `pinned`, the member, import and `gather` hunks `name-error` covered by the pinned `DISPATCH` hunk, the preparatory
+  hunk `prepared`, Story 78.1's preparation `prepares`, no hunk `unpinned`. Both doctor suites and the coverage gate
+  pass on the merged tree. Status `in-review`. (Copied from the doctor lane's `4ad7842f04` by the coordinator.)
+- 2026-12-02: AC9 re-run on `harness-parity-phase3` at `809b1f8c6b`, exit 0. Status `done`: lands in PR #2469
+  (operator rulings D75 and D76).

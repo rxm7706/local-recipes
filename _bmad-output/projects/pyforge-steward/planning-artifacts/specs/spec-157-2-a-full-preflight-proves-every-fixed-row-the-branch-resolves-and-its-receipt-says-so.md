@@ -2,7 +2,7 @@
 title: '157.2: a full preflight proves every fixed row the branch resolves and its receipt says so'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so
 spec: spec-pyforge-steward
 difficulty: 'medium'
