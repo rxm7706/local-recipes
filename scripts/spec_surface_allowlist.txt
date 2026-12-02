@@ -72,6 +72,7 @@ pre-commit-config.yaml   # inherited staged-recipes hooks config (upstream-owned
 helm/lasuite-docs/values.yaml  # stray inherited file — archive candidate, flagged 2026-07-23
 .github/**               # CI: inherited staged-recipes + dashboard workflow
 .cursor/**               # thin per-tool pointer files (AGENTS.md family)
+.agents/hooks.json       # Antigravity's session-hook registration (steward Story 158.2), the agy twin of .cursor/hooks.json under .cursor/**; exact path, so scribe Story 43.3's .agents/ files are not absorbed
 .scripts/**              # inherited staged-recipes helper scripts (upstream-owned)
 # AGENTS.md removed 2026-09-13 — spec-scribe-knowledge-layers CAP-5
 # (surface) now governs it. GEMINI.md removed 2026-09-19 — spec-pyforge-scribe
