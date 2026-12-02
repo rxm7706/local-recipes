@@ -229,3 +229,9 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
   reads the branch's rows once a run. The cost paragraph above is corrected. Its Lows L-a, L-b and L-c are rows
   DW-steward-157-2-review-2026-12-02-13 to -15 (D72); its note on dirty generated stamps is the integration branch's,
   handled at the PR's close.
+- 2026-12-02, the lane run of `prove-rows --per-hunk` over every row of the integration branch (eight rows, seven
+  proved) read row -2 exit 2: its union, now spanning the doctor and marshal lane merges, stopped on `pixi.toml`,
+  where doctor 78.2 had reworded a context line of this Story's hunk, not the hunk's lines. CAP-186 says such a row is
+  exit 2 only when the later commit rewrote the earlier one's lines, so a third follow-up reverts each fix-writing
+  commit three-way when the plain revert fails (`git apply -R --index`, then `--3way`, as `git revert` merges); a
+  change on the very next line still conflicts. It re-cites row -2 with the fixture that pins it.

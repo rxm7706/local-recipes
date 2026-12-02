@@ -1797,15 +1797,24 @@ def prove_row(
             if not files:
                 continue
             patch = deps.process.run_bytes(
-                ["git", "diff", "--binary", f"{writer}^", writer, "--", *files], cwd=deps.root, timeout_s=_GIT_TIMEOUT_S
+                ["git", "diff", "--binary", "--full-index", f"{writer}^", writer, "--", *files],
+                cwd=deps.root,
+                timeout_s=_GIT_TIMEOUT_S,
             )
             if patch.returncode != 0 or not patch.stdout:
                 raise _Unjudged(f"{ident}: the diff of {writer[:10]} could not be read")
+            # `--index` keeps the index on the reverted tree, so a later three-way revert can read it.
             undo = deps.process.run_bytes(
-                ["git", "apply", "-R"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
+                ["git", "apply", "-R", "--index"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
             )
+            stuck = _STUCK_RE.findall(undo.stderr.decode(errors="replace"))
             if undo.returncode != 0:
-                stuck = _STUCK_RE.findall(undo.stderr.decode(errors="replace"))
+                # A later commit changed only the hunks' context (an integration merge between a fix and its
+                # follow-up): a three-way revert, as `git revert` makes, still reverses exactly these lines (D66).
+                undo = deps.process.run_bytes(
+                    ["git", "apply", "-R", "--3way"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
+                )
+            if undo.returncode != 0:
                 raise _Unjudged(
                     f"{ident}: the hunks of {writer[:10]} do not revert at {last[:10]} (the fix's own tree)"
                     + (f": {', '.join(stuck)}" if stuck else "")

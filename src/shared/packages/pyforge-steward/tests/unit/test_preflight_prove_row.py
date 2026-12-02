@@ -1291,6 +1291,35 @@ def test_prove_rows_reads_the_branch_rows_once_a_run(tmp_path: Path, monkeypatch
     assert len(calls) == 1, calls
 
 
+def test_a_commit_between_two_fix_writing_commits_that_changes_only_their_context_never_stops_the_union(
+    tmp_path: Path,
+) -> None:
+    """Rule 3 (D66): a commit between a row's fix-writing commits that changes a line in the first one's hunk context,
+    not the hunk's own lines, leaves the row provable: the revert is three-way, as ``git revert`` is (an integration
+    merge between a fix and its review follow-up, PR #2469). A change on the very next line still conflicts, as in
+    ``git revert``."""
+    conf = f"{_PKG}/alpha.conf"
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER,
+                          conf: "a = 1\nb = 1\nc = 1\nd = 1\n"}, ("DW-z-1",))  # fmt: skip
+    fix.put({f"{_ALPHA}/core.py": _blocks("def answer():\n    return 1 + 0", "def other():\n    return 'o'", "UNUSED = 1"),
+             conf: "a = 1\nb = 1\nc = 2\nd = 1\n"})  # fmt: skip
+    fix.close("DW-z-1", "test_answer")
+    first = fix.commit("a first attempt, with a config line")
+    fix.put({conf: "a = 9\nb = 1\nc = 2\nd = 1\n"})
+    fix.commit("another change, in the hunk's context, one unchanged line away")
+    fix.put(
+        {f"{_ALPHA}/core.py": _blocks("def answer():\n    return 1 + 1", "def other():\n    return 'o'", "UNUSED = 1")}
+    )
+    fix.close("DW-z-1", "test_answer")
+    fix.rows["DW-z-1"][-1] += " (the review's follow-up)"
+    second = fix.commit("the review's follow-up")
+
+    report = fix.prove("DW-z-1")
+
+    assert report.exit_code == prove_row.EXIT_PROVED, report.message
+    assert report.fix_commits == [first, second], report.fix_commits
+
+
 def test_prove_rows_main_judges_the_branch_hunk_by_hunk_and_writes_its_report(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:
