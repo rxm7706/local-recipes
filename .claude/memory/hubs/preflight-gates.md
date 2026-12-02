@@ -10,3 +10,4 @@ Read when: running, reading or changing the local pr-preflight before a push.
 - [judge-preflight-load-by-summed-cpu-seconds](../feedback/judge-preflight-load-by-summed-cpu-seconds.md) — Judge preflight speed by the lanes' summed cpu_seconds in .steward/preflight-runs.jsonl, not wall time
 - [regenerate-preflight-budgets-keeping-red-lane-rows](../feedback/regenerate-preflight-budgets-keeping-red-lane-rows.md) — Regenerating preflight-budgets.toml: keep a red lane's old rows and carry only the header's comment lines
 - [push-with-tmpdir-off-tmpfs](../feedback/push-with-tmpdir-off-tmpfs.md) — Push with TMPDIR off tmpfs; herald's built-site tests fail with EXDEV when the preflight's scratch is on tmpfs
+- [cfe-meta-runs-in-pyforge-guild](../feedback/cfe-meta-runs-in-pyforge-guild.md) — Replay a CI lane locally in the exact pixi env its workflow job names; cfe-meta is pyforge-guild test-ci-meta

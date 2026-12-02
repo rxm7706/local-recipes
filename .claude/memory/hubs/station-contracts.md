@@ -9,3 +9,4 @@ Read when: adding or renaming a station's CLI command, exit code, feature flag o
 - [renaming-a-station-command-sweeps-readiness-and-docs](../feedback/renaming-a-station-command-sweeps-readiness-and-docs.md) — Renaming a station command updates machine-readiness.yaml's argv and the docs, skills, Frames and transcripts naming it
 - [guard-a-missing-stderr-in-cli-output](../feedback/guard-a-missing-stderr-in-cli-output.md) — Guard sys.stderr is None and swallow OSError/ValueError; print(file=sys.stderr) lands on stdout when fd 2 is closed
 - [exit-zero-is-not-a-verdict](../feedback/exit-zero-is-not-a-verdict.md) — Read the verb's own verdict field, not its exit code; some CLIs exit 0 on failure and some exit 2 on ERROR
+- [mcp-sdk-kwargs-becomes-required-field](../reference/mcp-sdk-kwargs-becomes-required-field.md) — The mcp SDK's @server.tool() turns **kwargs into one required field of that name; declare an explicit payload dict
