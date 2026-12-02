@@ -2872,3 +2872,84 @@ def test_157_4_dispatch_land_finalize_session_command_allowed(fake_worktree: Pat
         f"{fake_worktree}",
         fake_worktree,
     )
+
+
+# Story 157.4's review follow-up (review-157-4: H1, M1-M6): new functions, so the row's first nodes keep their ids
+# (finding C7). Each form below was allowed at 73e2597304 (M6's, denied there) and git reads it as the comment says.
+
+
+def test_157_4_review_mirror_pushes_to_this_repository_are_denied(fake_worktree: Path) -> None:
+    """H1: a mirror push force-writes main and deletes what the clone lacks; protected-ref-deletion reads only a
+    remote named origin, so every other spelling is git-push-to-main's."""
+    _git(["remote", "add", "upstream", "https://github.com/rxm7706/local-recipes.git"], fake_worktree)
+    for command in (
+        "git push --mirror https://github.com/rxm7706/local-recipes.git",
+        "git push --mirror upstream",
+        "git push --mir upstream",
+        "git -c remote.origin.mirror=true push origin",
+        "git -c remote.origin.mirror push",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+
+
+def test_157_4_review_option_values_repo_abbreviations_and_heads_spellings_are_read_as_git_reads_them(
+    fake_worktree: Path, push_fixture: Path
+) -> None:
+    """M1 and M2: an option's value is no option, the positional repository wins over --repo, a unique prefix of a
+    long option is that option, and heads/main is main."""
+    for command in (
+        "git push --receive-pack -h origin HEAD:main",
+        "git push --exec --dry-run origin HEAD:main",
+        "git push -o --help origin HEAD:main",
+        "git push --receive-pack -n origin main",
+        "git push --repo=fork origin HEAD:main",
+        "git push --repo ../x origin HEAD:main",
+        "git push --al origin",
+        "git push --bra origin",
+        "git push --dry-run --no-dry origin main",
+        "git push origin HEAD:heads/main",
+        "git push origin heads/main",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push --receive-pack -d", push_fixture)
+
+
+def test_157_4_review_eval_function_and_conda_run_routes_are_denied(fake_repo: Path, push_fixture: Path) -> None:
+    """M3: the shell runs an eval's words and a defined function's body again, and conda run is a runner; the
+    receipt's two denials read them too."""
+    for rule_id, command in (
+        ("git-push-to-main", "eval git push origin HEAD:main"),
+        ("git-push-to-main", "f() { git push origin HEAD:main; }; f"),
+        ("git-push-to-main", "function f { git push origin HEAD:main; }; f"),
+        ("git-push-to-main", "conda run -n base git push origin HEAD:main"),
+        ("git-push-to-main", "eval gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc"),
+        ("gh-pr-merge-admin", "eval gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge"),
+        ("git-push-skips-pre-push-hook", "eval git push --no-verify origin b"),
+        ("preflight-receipt-hand-post", f"eval gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success"),
+    ):
+        _assert_denied_with(rule_id, command, push_fixture)
+
+
+def test_157_4_review_url_rewrites_and_query_strings_to_main_are_denied(fake_worktree: Path, fake_repo: Path) -> None:
+    """M4 and M5: a line's url.<base>.insteadOf turns a path into this repository, and GitHub routes a query string
+    as it routes the bare endpoint."""
+    for command in (
+        "git -c url.https://github.com/rxm7706/local-recipes.git.insteadOf=/tmp/lr push /tmp/lr HEAD:main",
+        "git -c url.https://github.com/rxm7706/local-recipes.git.pushInsteadOf=../lr push ../lr HEAD:main",
+        "gh api -X PATCH 'repos/rxm7706/local-recipes/git/refs/heads/main?x=1' -f sha=abc",
+        "gh api -X POST 'repos/rxm7706/local-recipes/merges?x=1' -f base=main -f head=b",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _assert_denied_with("gh-pr-merge-admin", "gh api -X PUT 'repos/rxm7706/local-recipes/pulls/1/merge?x=1'", fake_repo)
+
+
+def test_157_4_review_a_tag_push_or_an_abbreviated_dry_run_on_main_stays_allowed(push_fixture: Path) -> None:
+    """M6: with main checked out, --tags stands for the refspecs (only refs/tags/* is pushed), and --dry is
+    --dry-run; a redirect before a real remote is still no remote (the 134.2 point the moved case made)."""
+    for command in (
+        "git push --tags origin",
+        "git push --tags",
+        "git push --dry origin main",
+        "git push 2>&1 origin feature-x",
+    ):
+        _assert_allowed(command, push_fixture)

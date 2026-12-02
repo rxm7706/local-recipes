@@ -1160,7 +1160,7 @@ def match_gh_pr_merge_admin(ctx: Context, rule: dict[str, Any]) -> Optional[str]
     docs/governance/rulesets/required-checks.json requires on main, the blocking steps of ruling D1 among them.
     Story 157.4: so does the REST merge, `gh api -X PUT repos/<this repository>/pulls/<n>/merge`, which skips gh's
     wait for green checks as an admin token's merge does."""
-    for tokens in ctx.subcommands:
+    for tokens in _reread(ctx.subcommands):
         if _is_gh_pr_merge(tokens) and any(_admin_flag_on(tok) for tok in tokens):
             return str(rule["reason"])
         _env, body = _strip_env_prefix(tokens)
@@ -1697,35 +1697,115 @@ def match_unreachable_ref_deletion(ctx: Context, rule: dict[str, Any]) -> Option
 
 
 _MAIN_REF = "refs/heads/main"
-#: `git push`'s options that take the next word as their value, so it is neither the remote nor a refspec.
-_PUSH_VALUE_OPTIONS = frozenset({"-o", "--push-option", "--receive-pack", "--exec", "--repo"})
 _GH_API_FIELD_OPTIONS = ("-f", "-F", "--field", "--raw-field")
+#: `git push`'s long options, so a unique prefix of one, or of its `--no-` form, reads as git's parse-options reads it
+#: (`--al` is `--all`, `--no-dry` is `--no-dry-run`; Story 157.4's review, M2). `--help` is git's own, read whole.
+_PUSH_LONG_OPTIONS = (
+    "--all", "--branches", "--mirror", "--delete", "--tags", "--follow-tags", "--dry-run", "--porcelain", "--prune",
+    "--force", "--force-with-lease", "--force-if-includes", "--repo", "--set-upstream", "--thin", "--quiet",
+    "--verbose", "--progress", "--recurse-submodules", "--verify", "--atomic", "--push-option", "--signed",
+    "--ipv4", "--ipv6", "--receive-pack", "--exec",
+)  # fmt: skip
+#: The long options that take the next word as their value when no `=` carries it (`-o` is read in the cluster).
+_PUSH_VALUE_OPTIONS = ("--repo", "--push-option", "--receive-pack", "--exec")
 
 
-def _push_writes_nothing(args: list[str]) -> bool:
-    """`git push -h`/`--help`, or a dry run: `--dry-run` and `-n` (alone or in a cluster of push's boolean short
-    options) against `--no-dry-run`, the last one winning, as git reads them."""
-    dry = False
-    for tok in args:
-        if tok in ("-h", "--help"):
-            return True
-        if tok == "--dry-run" or (re.fullmatch(r"-[uvqfnd46]+", tok) and "n" in tok):
-            dry = True
-        elif tok == "--no-dry-run":
-            dry = False
-    return dry
+def _push_long_option(word: str) -> str:
+    """`word` (no `=value`) as the long option git reads: itself when whole, else the one option, or `--no-` form, it
+    is a unique prefix of; unchanged when it is a prefix of none or of several."""
+    names = [*_PUSH_LONG_OPTIONS, *("--no-" + name[2:] for name in _PUSH_LONG_OPTIONS)]
+    if word in names:
+        return word
+    found = [name for name in names if name.startswith(word)]
+    return found[0] if len(found) == 1 else word
 
 
-def _push_deletes(args: list[str]) -> bool:
-    return any(
-        tok in ("--delete", "-d") or tok.startswith("--delete=") or (re.fullmatch(r"-[uvqfnd46]+", tok) and "d" in tok)
-        for tok in args
-    )
+def _push_words(args: list[str], literal: frozenset[str]) -> tuple[list[str], list[str], Optional[str]]:
+    """`git push`'s options in order, each by its full name (a short one as `-<letter>`), its positionals and its
+    `--repo` value, read as git reads them (Story 157.4's review, M1): a redirection is taken off and a word is read up
+    to a redirect or `&` glued to it; an option that takes a value consumes it (under `--receive-pack -h` git runs
+    `-h`, it prints no help), `-o` in a short cluster takes the rest of it or the next word, and `--` ends the
+    options."""
+    options: list[str] = []
+    positionals: list[str] = []
+    repo: Optional[str] = None
+    ended = False
+    k = 0
+    while k < len(args):
+        span = _redirection_span(args, k, literal)
+        if span:
+            k += span
+            continue
+        word = args[k] if args[k] in literal else _bare(args[k])
+        k += 1
+        if not word:
+            continue
+        if ended or not word.startswith("-") or word == "-":
+            positionals.append(word)
+        elif word == "--":
+            ended = True
+        elif word.startswith("--"):
+            name, eq, value = word.partition("=")
+            name = name if name == "--help" else _push_long_option(name)
+            options.append(name)
+            if name in _PUSH_VALUE_OPTIONS and not eq and k < len(args):
+                value, k = args[k], k + 1
+            if name == "--repo":
+                repo = value
+        else:
+            for i, letter in enumerate(word[1:], start=1):
+                options.append("-" + letter)
+                if letter == "o":
+                    k += 1 if i == len(word) - 1 and k < len(args) else 0
+                    break
+    return options, positionals, repo
+
+
+def _push_flag(options: list[str], name: str, *short: str) -> bool:
+    """Whether `name` (or one of its `short` forms) stands on, its `--no-` form read after it turning it off."""
+    on = False
+    for option in options:
+        if option == name or option in short:
+            on = True
+        elif option == "--no-" + name[2:]:
+            on = False
+    return on
+
+
+def _function_body(tokens: list[str]) -> list[str]:
+    """The words of a function a line defines (`f() { ...`, `function f { ...`), whose calls run them; `[]` else."""
+    words = list(tokens)
+    if words[:1] == ["function"] and len(words) > 2:
+        words = words[2:]
+    elif words and words[0].endswith("()") and len(words[0]) > 2:
+        words = words[1:]
+    elif len(words) > 2 and words[1] == "()":
+        words = words[2:]
+    else:
+        return []
+    while words and words[0] in ("()", "{", "("):
+        words = words[1:]
+    return words
+
+
+def _reread(subcommands: list[list[str]]) -> list[list[str]]:
+    """`subcommands`, each followed by the commands the shell runs from its words again (Story 157.4's review, M3): an
+    `eval`'s words, joined and read as a line, as a `bash -c` payload is, and the body of a function the line defines.
+    Read by the receipt's, the merge's and main's denials."""
+    result: list[list[str]] = []
+    for tokens in subcommands:
+        result.append(tokens)
+        words = _command_tokens(_normal_form(tokens) or tokens)
+        body = words[1:] if words[:1] == ["eval"] else _function_body(tokens)
+        if body:
+            result.extend(normalised_subcommands(" ".join(body)))
+    return result
 
 
 def _ref_writes_main(dst: str) -> bool:
-    """A refspec's destination names refs/heads/main: `main`, `refs/heads/main`, or a glob that matches it."""
-    full = dst if dst.startswith("refs/") else f"refs/heads/{dst}"
+    """A refspec's side names refs/heads/main: `main`, `heads/main` (git's `refs/%s` rule; the review's M2),
+    `refs/heads/main`, or a glob that matches it."""
+    full = dst if dst.startswith("refs/") else f"refs/{dst}" if dst.startswith("heads/") else f"refs/heads/{dst}"
     if "*" in full:
         prefix, _, suffix = full.partition("*")
         fits = len(_MAIN_REF) >= len(prefix) + len(suffix)
@@ -1749,25 +1829,32 @@ def _refspec_writes_main(spec: str, branch: Optional[str]) -> bool:
     return bool(target) and _ref_writes_main(target)
 
 
-def _line_config(globals_: list[str], env: dict[str, str], wanted: Callable[[str], bool]) -> list[str]:
-    """The values this command line gives the config keys `wanted` accepts (each key read in lower case), in the
-    order git applies them: its environment (`GIT_CONFIG_PARAMETERS`, then `GIT_CONFIG_KEY_<n>`/`GIT_CONFIG_VALUE_<n>`),
-    then git's own `-c` options, the last one winning."""
-    values: list[str] = []
+def _line_config_items(
+    globals_: list[str], env: dict[str, str], wanted: Callable[[str], bool]
+) -> list[tuple[str, str]]:
+    """The `(key, value)` pairs this command line sets for the config keys `wanted` accepts (each key read in lower
+    case), in the order git applies them: its environment (`GIT_CONFIG_PARAMETERS`, then
+    `GIT_CONFIG_KEY_<n>`/`GIT_CONFIG_VALUE_<n>`), then git's own `-c` options, the last one winning."""
+    items: list[tuple[str, str]] = []
     for key, value in re.findall(r"'([^']*)'(?:='([^']*)')?", env.get("GIT_CONFIG_PARAMETERS", "")):
         if not value and "=" in key:
             key, _, value = key.partition("=")
         if wanted(key.strip().lower()):
-            values.append(value)
+            items.append((key.strip(), value))
     for name, key in sorted(env.items()):
         if re.fullmatch(r"GIT_CONFIG_KEY_[0-9]+", name) and wanted(key.strip().lower()):
-            values.append(env.get("GIT_CONFIG_VALUE_" + name.rsplit("_", 1)[1], ""))
+            items.append((key.strip(), env.get("GIT_CONFIG_VALUE_" + name.rsplit("_", 1)[1], "")))
     for i, tok in enumerate(globals_):
         if tok == "-c" and i + 1 < len(globals_):
             key, _, value = globals_[i + 1].partition("=")
             if wanted(key.strip().lower()):
-                values.append(value)
-    return values
+                items.append((key.strip(), value))
+    return items
+
+
+def _line_config(globals_: list[str], env: dict[str, str], wanted: Callable[[str], bool]) -> list[str]:
+    """The values `_line_config_items` reads, in git's order."""
+    return [value for _key, value in _line_config_items(globals_, env, wanted)]
 
 
 def _push_default(globals_: list[str], env: dict[str, str], cwd: str) -> str:
@@ -1805,7 +1892,9 @@ def _git_push_moves_main(
     tokens: list[str], cwd: str, literal: frozenset[str], exported: dict[str, str]
 ) -> bool:
     """A `git push` to this repository that writes main (Story 157.4), read behind a runner or a prefix command and
-    with a redirect or `&` glued to a word (`main>log`), as Story 157.3's review found the push denials must."""
+    with a redirect or `&` glued to a word (`main>log`), as Story 157.3's review found the push denials must; its
+    words read as git reads them (`_push_words`), a mirror push and a line's `url.<base>.insteadOf` included (the
+    157.4 review's H1, M1, M2 and M4)."""
     env, rest, appends = _git_invocation(tokens, exported)
     if not rest or rest[0] != "git":
         return False
@@ -1815,48 +1904,39 @@ def _git_push_moves_main(
     if j >= len(rest) or _bare(rest[j]) != "push":
         return False
     globals_, args = rest[1:j], rest[j + 1 :]
-    words = [_bare(tok) for tok in args]
-    if _push_writes_nothing(words) or _push_deletes(words):
+    options, positionals, repo = _push_words(args, literal)
+    if "-h" in options or "--help" in options:
         return False
-    repository: Optional[str] = None
-    positionals: list[str] = []
-    k = 0
-    while k < len(args):
-        span = _redirection_span(args, k, literal)
-        tok = args[k] if args[k] in literal else _bare(args[k])
-        if span:
-            k += span
-        elif not tok:
-            k += 1
-        elif tok == "--repo" and k + 1 < len(args):
-            repository = args[k + 1]
-            k += 2
-        elif tok.startswith("--repo="):
-            repository = tok.split("=", 1)[1]
-            k += 1
-        elif tok in _PUSH_VALUE_OPTIONS:
-            k += 2
-        elif tok.startswith("-") and tok != "--":
-            k += 1
-        else:
-            if tok != "--":
-                positionals.append(tok)
-            k += 1
-    if repository is None and positionals:
-        repository = positionals.pop(0)
-    if appends and not positionals and "--all" not in words and "--branches" not in words:
+    if _push_flag(options, "--dry-run", "-n") or "-d" in options or "--delete" in options:
+        return False  # writes nothing, or a deletion (protected-ref-deletion's)
+    # git reads the first positional as the repository and lets it win over `--repo` (the review's M1).
+    repository = positionals[0] if positionals else repo
+    refspecs = positionals[1:]
+    every_branch = any(_push_flag(options, name) for name in ("--all", "--branches", "--mirror"))
+    if appends and not refspecs and not every_branch:
         return False  # `xargs` supplies the remote or the refspec from its input: instruction-only, never guessed
     git_cwd = _git_effective_cwd(rest, cwd)
     slug, is_local = _resolve_push_destination(repository, git_cwd)
     if is_local or not _is_local_recipes_slug(slug):
-        return False
-    if "--all" in words or "--branches" in words:
-        return True
+        # A line's `url.<base>.insteadOf` or `pushInsteadOf` can turn a path or another URL into this repository.
+        rewrites = _line_config_items(
+            globals_, env, lambda key: key.startswith("url.") and key.endswith((".insteadof", ".pushinsteadof"))
+        )
+        bases = [key[len("url.") : key.rfind(".")] for key, _value in rewrites]
+        if not any(_is_local_recipes_slug(_resolve_push_destination(base, git_cwd)[0]) for base in bases):
+            return False
+    if every_branch:
+        return True  # `--mirror` force-writes main and deletes what the clone lacks (the review's H1)
     branch = get_branch(git_cwd)
-    if positionals:
-        return any(_refspec_writes_main(spec, branch) for spec in positionals)
-    # No refspec: a `remote.<name>.push` the command line sets is the refspec (a persisted one stays
+    if refspecs:
+        return any(_refspec_writes_main(spec, branch) for spec in refspecs)
+    if _push_flag(options, "--tags"):
+        return False  # `--tags` stands for the refspecs: only refs/tags/* is pushed (the review's M6)
+    # No refspec: a `remote.<name>.mirror` or `remote.<name>.push` the command line sets is read (a persisted one stays
     # instruction-only), else `push.default` picks the target.
+    mirrors = _line_config(globals_, env, lambda key: key.startswith("remote.") and key.endswith(".mirror"))
+    if mirrors and mirrors[-1].strip().lower() in ("", "true", "yes", "on", "1"):
+        return True
     line_refspecs = _line_config(globals_, env, lambda key: key.startswith("remote.") and key.endswith(".push"))
     if any(_refspec_writes_main(spec, branch) for spec in line_refspecs):
         return True
@@ -1907,7 +1987,7 @@ def match_git_push_to_main(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     (protected-ref-deletion's) never match. Marshal finalize's promote push runs inside marshal's own process."""
     literal = _quoted_words(ctx.command)
     exported: dict[str, str] = {}
-    for tokens in ctx.subcommands:
+    for tokens in _reread(ctx.subcommands):
         _exported(tokens, exported)
         _env, body = _strip_env_prefix(tokens)
         if _gh_api_moves_main(_past_runners(body)) or _git_push_moves_main(tokens, ctx.cwd, literal, exported):
@@ -2348,10 +2428,15 @@ def match_outward_git_push(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
 
 #: pre-commit's id of the pre-push preflight hook (`.pre-commit-config.yaml`), as its `SKIP` variable names it.
 _PRE_PUSH_HOOK_ID = "pre-push-preflight"
-#: Commands that run the rest of their line and that `_normal_form` does not take off, read by this Story's two
-#: denials only (steward Story 157.3's review, H1): each with the verbs that must follow it (`pixi run`), the options
-#: that take the next word as their value, and the operands that stand before the command it runs (`flock <file>`).
+#: Commands that run the rest of their line and that `_normal_form` does not take off, read by the receipt's two
+#: denials (steward Story 157.3's review, H1) and by Story 157.4's REST merge and `git-push-to-main`: each with the
+#: verbs that must follow it (`pixi run`), the options that take the next word as their value, and the operands that
+#: stand before the command it runs (`flock <file>`). `conda`, `mamba` and `micromamba run` joined with Story 157.4's
+#: review (M3).
 _RUNNERS: dict[str, tuple[tuple[str, ...], tuple[str, ...], int]] = {
+    "conda": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
+    "mamba": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
+    "micromamba": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
     "pixi": (("run", "exec"), ("-e", "--environment", "--manifest-path", "-s", "--spec", "-c", "--channel",
                                "-p", "--platform", "--color"), 0),
     "uv": (("run",), ("--with", "-w", "--with-editable", "--with-requirements", "--python", "-p", "--project",
@@ -2452,7 +2537,7 @@ def match_git_push_skips_pre_push_hook(ctx: Context, rule: dict[str, Any]) -> Op
     stays instruction-only."""
     reason = str(rule["reason"])
     exported: dict[str, str] = {}
-    for tokens in ctx.subcommands:
+    for tokens in _reread(ctx.subcommands):
         _exported(tokens, exported)
         env = dict(exported)
         rest = tokens
@@ -2596,7 +2681,8 @@ def _gh_api_write_endpoint(body: list[str]) -> list[str]:
         elif body[i].startswith("-"):
             i += 1
         else:
-            parts = body[i].strip("/").split("/")
+            # GitHub routes a query string or a fragment alike (Story 157.4's review, M5).
+            parts = body[i].split("?", 1)[0].split("#", 1)[0].strip("/").split("/")
             break
     if parts and parts[0].endswith(":"):
         parts = parts[3:]  # `https:`, ``, the host, then the path
@@ -2614,7 +2700,7 @@ def match_preflight_receipt_hand_post(ctx: Context, rule: dict[str, Any]) -> Opt
     (`repos/<this repository>/statuses/<sha>`), whatever its context, since a body can come from `--input`; the
     receipt is the only status this repository's sessions post, and `pyforge steward preflight receipt post` posts it
     from steward's own process. Read behind a runner too (`pixi run gh api ...`; the 157.3 review's H1)."""
-    for tokens in ctx.subcommands:
+    for tokens in _reread(ctx.subcommands):
         _env, body = _strip_env_prefix(tokens)
         parts = _gh_api_write_endpoint(_past_runners(body))
         if len(parts) >= 4 and parts[0] == "repos" and parts[3] == "statuses" and _is_this_repository(*parts[1:3]):
