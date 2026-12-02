@@ -3903,18 +3903,21 @@ def dispatch_once(
 
     # Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e), D38): a profile that declares `[workspace_trust]`
     # gets exactly this run's dispatch worktree trusted, journaled after the intent; any refusal fails closed with
-    # MRS-DISP-003 and a launch outcome `{"ok": false}`, and nothing launches. The launch outcome's counter follows
-    # the trust entry's (a per-writer monotonic counter, AD-28).
+    # MRS-DISP-003 and a launch outcome `{"ok": false}`, and nothing launches. Ruling D79 adds the profile's
+    # `[hook_listing]`, run in the worktree after the trust step, refused the same way unless the guardrail hook is
+    # listed enabled. The launch outcome's counter follows the last of those entries (a per-writer monotonic counter,
+    # AD-28).
     launch_counter = 1
     trust_spec = resolution.spec.workspace_trust if resolution.spec is not None else None
+    listing_spec = resolution.spec.hook_listing if resolution.spec is not None else None
     trust_dispatch_path = dispatch_core.dispatch_worktree_path(repo_root, slug, render_feed_key(story_key))
 
-    def _refuse_untrusted(reason: str) -> DispatchAttempt:
+    def _refuse_before_launch(reason: str, *, why: str = "in an untrusted workspace") -> DispatchAttempt:
         findings.append(
             Finding(
                 code="MRS-DISP-003",
                 severity=Severity.ERROR,
-                message=f"harness profile {resolution.profile!r} cannot launch in an untrusted workspace: {reason}",
+                message=f"harness profile {resolution.profile!r} cannot launch {why}: {reason}",
             )
         )
         refused_outcome = build_entry(
@@ -3949,9 +3952,31 @@ def dispatch_once(
         try:
             _append_entry(fs, run_dir, trust_entry, fsync=True)
         except FsError as exc:
-            return _refuse_untrusted(f"cannot journal the workspace-trust step: {exc}")
+            return _refuse_before_launch(f"cannot journal the workspace-trust step: {exc}")
         if not trust.ok:
-            return _refuse_untrusted(trust.reason)
+            return _refuse_before_launch(trust.reason)
+
+    if listing_spec is not None:
+        # Ruling D79 (2026-12-02): agy 1.5.22 in print mode loads `.agents/hooks.json` in a folder it does not trust,
+        # so the trust write alone does not show the guardrail hook will run; its own listing, in this worktree, does.
+        without_hook = "without its guardrail hook listed enabled"
+        listing = build_harness.list_hooks(worktree, resolution=resolution)
+        data["hook_listing"] = listing.journal_payload()
+        listing_entry = build_entry(
+            id=JournalEntryId(writer_id, launch_counter),
+            ts=_format_entry_ts(_now_utc()),
+            run_id=run_id,
+            kind=dispatch_core.KIND_DISPATCH_HOOK_LISTING,
+            phase=Phase.OBSERVATION,
+            payload=listing.journal_payload(),
+        )
+        launch_counter += 1
+        try:
+            _append_entry(fs, run_dir, listing_entry, fsync=True)
+        except FsError as exc:
+            return _refuse_before_launch(f"cannot journal the hook listing: {exc}", why=without_hook)
+        if not listing.ok:
+            return _refuse_before_launch(listing.reason, why=without_hook)
 
     log_path = run_dir / _LOG_FILENAME
     data["log"] = str(log_path)
@@ -3963,7 +3988,7 @@ def dispatch_once(
         # (agy itself, a hand edit) that dropped the entry since the read-back turns into a refusal here.
         recheck = recheck_trust(fs, trust_spec, dispatch_path=trust_dispatch_path)
         if recheck is not None:
-            return _refuse_untrusted(recheck)
+            return _refuse_before_launch(recheck)
     try:
         launch = build_harness.dispatch(
             worktree,

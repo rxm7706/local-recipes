@@ -1,9 +1,11 @@
 """A dispatch profile's workspace trust: AD-11 write target (e) (marshal Story 136.2, spec-pyforge-marshal CAP-306 as
 amended 2026-11-30; operator rulings D34, D38 and D47; Story 136.7's lock).
 
-A harness such as agy loads the session's deny hook only in a folder it trusts, and blocks on an interactive dialog in
-any other. A profile that declares ``[workspace_trust]`` names the JSON file and list key that hold its trust list, and
-``trust_dispatch_worktree`` adds exactly the path ``dispatch_worktree_path()`` returns for this run, once:
+A harness may keep a list of the folders it trusts: agy 1.1.19 loaded the session's deny hook only in a folder on it and
+blocked on an interactive dialog in any other; agy 1.5.22 in print mode does neither, and ruling D79 keeps the write
+all the same, beside the pre-launch hook listing that shows the hook loads. A profile that declares
+``[workspace_trust]`` names the JSON file and list key that hold its trust list, and ``trust_dispatch_worktree`` adds
+exactly the path ``dispatch_worktree_path()`` returns for this run, once:
 
 - **What it refuses, writing nothing.** A target that is not that path (the provisioned worktree sits elsewhere); the
   home directory; the primary checkout; the loop-home root ``pyforge.core.loop_home.loop_home_root()`` answers; a

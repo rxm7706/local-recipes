@@ -47,7 +47,9 @@ def test_antigravity_profile_parses_with_binary_agy_and_no_fallback_dir() -> Non
 
     assert (profile.name, profile.binary) == ("antigravity", "agy")
     assert profile.fallback_bin_dirs == ()
-    assert profile.verified is False
+    # AC6's attended smoke (agy 1.5.22, 2026-12-02) exited 0 with its word, so the profile ships verified, the date
+    # in its notes.
+    assert profile.verified is True and "2026-12-02" in profile.notes
     assert (profile.model_args, dict(profile.model_map), profile.wrapper, profile.model_list) == ((), {}, None, None)
     assert profile.workspace_trust is not None
     assert profile.workspace_trust.settings_file == "~/.gemini/antigravity-cli/settings.json"

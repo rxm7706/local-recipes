@@ -111,6 +111,14 @@ not stop every other harness, and the gate stays closed. A repo overlay may clea
 change it: an overlay whose record differs from the packaged profile's is a recorded load error, and the packaged
 profile stands (AD-27).
 
+**The hook listing** (Story 136.2, operator ruling D79 of 2026-12-02): a profile may declare ``[hook_listing]`` --
+``argv`` (the arguments, after the binary, that make the harness print its hooks, one row per hook), ``hook`` (the
+session guardrail hook's name, the row's first column) and ``state`` (the word, in the row's second column, that means
+the hook is on). Before the launch, dispatch runs the listing in the run's dispatch worktree and refuses
+(``MRS-DISP-003``) unless the hook's row reads that state (``listed_hook_state``). A repo overlay may never set, change
+or clear the table: one that differs from the packaged profile's is a recorded load error (AD-27), since dropping the
+table would drop the check.
+
 **bmad-loop translation** (``BMADLOOP_ADAPTER_BY_PROFILE``): a CODE
 constant, deliberately not a TOML field -- it keeps
 ``render_policy_toml``'s derivation free of file I/O and the translation
@@ -220,10 +228,14 @@ _PROFILE_KEYS: frozenset[str] = frozenset(
         "hook_live_verified_evidence",
         # Story 136.2 (CAP-306 amended 2026-11-30, D38): where the harness keeps workspace trust (AD-11 target (e)).
         "workspace_trust",
+        # Story 136.2 (ruling D79): how the harness lists its hooks, checked before the launch.
+        "hook_listing",
     }
 )
 
 _WORKSPACE_TRUST_KEYS: frozenset[str] = frozenset({"settings_file", "list_key"})
+
+_HOOK_LISTING_KEYS: frozenset[str] = frozenset({"argv", "hook", "state"})
 
 _MODEL_LIST_KEYS: frozenset[str] = frozenset(
     {
@@ -419,6 +431,17 @@ class WorkspaceTrust:
 
 
 @dataclass(frozen=True)
+class HookListing:
+    """How a harness lists its hooks (Story 136.2, operator ruling D79): ``argv`` follows the binary, ``hook`` is the
+    session guardrail hook's name and ``state`` the word that means it is on. Dispatch runs the listing in the run's
+    dispatch worktree right before the launch and refuses unless the hook's row reads ``state``."""
+
+    argv: tuple[str, ...]
+    hook: str
+    state: str
+
+
+@dataclass(frozen=True)
 class HarnessProfile:
     """One declarative session-harness CLI profile -- see the module
     docstring for the field-by-field contract."""
@@ -446,6 +469,8 @@ class HarnessProfile:
     hook_record_error: str = ""
     #: Story 136.2: where the harness keeps workspace trust, or ``None`` when it gates no workspace.
     workspace_trust: WorkspaceTrust | None = None
+    #: Story 136.2 (D79): how the harness lists its hooks before the launch, or ``None`` when no listing is checked.
+    hook_listing: HookListing | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "model_map", MappingProxyType(dict(self.model_map)))
@@ -669,6 +694,35 @@ def parse_workspace_trust(data: object, *, source: str) -> WorkspaceTrust:
     return WorkspaceTrust(settings_file=settings_file, list_key=list_key)
 
 
+def parse_hook_listing(data: object, *, source: str) -> HookListing:
+    """Story 136.2 (D79): validate a ``[hook_listing]`` table -- exactly ``argv`` (a non-empty list of non-empty
+    strings), ``hook`` and ``state`` (each a non-empty string with no whitespace, since a row's columns split on it)."""
+    if isinstance(data, str) or not isinstance(data, Mapping):
+        raise HarnessProfileError(f"{source}: 'hook_listing' must be a table, got {data!r}")
+    unknown = set(data.keys()) - _HOOK_LISTING_KEYS
+    if unknown:
+        raise HarnessProfileError(f"{source}: unknown 'hook_listing' key(s) {sorted(unknown)}")
+    argv = _require_str_list(data, "argv", source)
+    hook = _require_str(data, "hook", source)
+    state = _require_str(data, "state", source)
+    if not argv or not hook or not state:
+        raise HarnessProfileError(f"{source}: 'hook_listing' needs a non-empty 'argv', 'hook' and 'state'")
+    if hook.split() != [hook] or state.split() != [state]:
+        raise HarnessProfileError(f"{source}: 'hook_listing' 'hook' and 'state' must each be one word")
+    return HookListing(argv=argv, hook=hook, state=state)
+
+
+def listed_hook_state(listing_output: str, hook: str) -> str | None:
+    """Story 136.2 (D79): the state the harness's hook listing gives ``hook`` -- the second whitespace-separated
+    column of the first row whose first column is exactly ``hook`` (``""`` when that row has no second column) -- or
+    ``None`` when no row names it. A name elsewhere in a row (a command path, a longer name) never matches."""
+    for line in listing_output.splitlines():
+        columns = line.split()
+        if columns and columns[0] == hook:
+            return columns[1] if len(columns) > 1 else ""
+    return None
+
+
 def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
     """Validate one already-parsed profile document into a
     ``HarnessProfile``; raises ``HarnessProfileError`` naming ``source`` on
@@ -783,6 +837,8 @@ def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
     hook_live_verified, hook_live_verified_evidence, hook_record_error = _parse_hook_record(data, source)
     trust_data = data.get("workspace_trust")
     workspace_trust = None if trust_data is None else parse_workspace_trust(trust_data, source=source)
+    listing_data = data.get("hook_listing")
+    hook_listing = None if listing_data is None else parse_hook_listing(listing_data, source=source)
     return HarnessProfile(
         name=name,
         binary=binary,
@@ -805,6 +861,7 @@ def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
         hook_live_verified_evidence=hook_live_verified_evidence,
         hook_record_error=hook_record_error,
         workspace_trust=workspace_trust,
+        hook_listing=hook_listing,
     )
 
 
@@ -873,6 +930,19 @@ def _overlay_workspace_trust_error(base: HarnessProfile | None, overlay: Harness
     )
 
 
+def _overlay_hook_listing_error(base: HarnessProfile | None, overlay: HarnessProfile, source: str) -> str | None:
+    """An overlay may never set, change or clear ``[hook_listing]`` (Story 136.2, ruling D79; AD-27): it repeats the
+    packaged table verbatim or, for a profile with none, declares none, since dropping it would drop the pre-launch
+    check."""
+    packaged = base.hook_listing if base is not None else None
+    if overlay.hook_listing == packaged:
+        return None
+    return (
+        f"{source}: an overlay may never set, change or clear 'hook_listing' -- only the packaged profile declares "
+        "the hook listing dispatch checks before the launch"
+    )
+
+
 def load_profiles(
     repo_root: Path | None,
 ) -> tuple[dict[str, HarnessProfile], tuple[str, ...]]:
@@ -900,6 +970,9 @@ def load_profiles(
             trust_error = _overlay_workspace_trust_error(base, overlay, f"overlay profile {path}")
             if trust_error is not None:
                 raise HarnessProfileError(trust_error)
+            listing_error = _overlay_hook_listing_error(base, overlay, f"overlay profile {path}")
+            if listing_error is not None:
+                raise HarnessProfileError(listing_error)
             if base is not None:
                 overlay = _inherit_packaged_model_list(base, overlay)
             profiles[path.stem] = overlay

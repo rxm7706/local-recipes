@@ -343,22 +343,25 @@ def test_workspace_trust_overlay_may_clear_never_set_or_change(tmp_path: Path) -
     overlay = tmp_path / "_bmad-output" / "harness-profiles"
     overlay.mkdir(parents=True)
     base = '\nname = "{name}"\nbinary = "agy"\nargv = ["-p", "{{prompt}}"]\n'
+    # Ruling D79: an antigravity overlay repeats the packaged [hook_listing] verbatim, since an overlay may never
+    # clear it; this test varies only [workspace_trust].
+    listing = '[hook_listing]\nargv = ["-p", "/hooks"]\nhook = "pyforge-session-guardrails"\nstate = "enabled"\n'
     table = '[workspace_trust]\nsettings_file = "{file}"\nlist_key = "trustedWorkspaces"\n'
     packaged = load_packaged_profiles()["antigravity"].workspace_trust
     assert packaged is not None
 
-    (overlay / "antigravity.toml").write_text(base.format(name="antigravity"), encoding="utf-8")
+    (overlay / "antigravity.toml").write_text(base.format(name="antigravity") + listing, encoding="utf-8")
     profiles, errors = load_profiles(tmp_path)
     assert errors == () and profiles["antigravity"].workspace_trust is None, "an overlay may clear the table"
 
     (overlay / "antigravity.toml").write_text(
-        base.format(name="antigravity") + table.format(file=packaged.settings_file), encoding="utf-8"
+        base.format(name="antigravity") + listing + table.format(file=packaged.settings_file), encoding="utf-8"
     )
     profiles, errors = load_profiles(tmp_path)
     assert errors == () and profiles["antigravity"].workspace_trust == packaged, "keeping it unchanged loads"
 
     (overlay / "antigravity.toml").write_text(
-        base.format(name="antigravity") + table.format(file="/tmp/elsewhere.json"), encoding="utf-8"
+        base.format(name="antigravity") + listing + table.format(file="/tmp/elsewhere.json"), encoding="utf-8"
     )
     profiles, errors = load_profiles(tmp_path)
     assert len(errors) == 1 and "never set or change" in errors[0]
