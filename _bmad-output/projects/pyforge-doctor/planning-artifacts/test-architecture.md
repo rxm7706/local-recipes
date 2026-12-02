@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: feae2920b2e0f6b0
+source_fingerprint: d69050d1357bce96
 story_count: 222
-test_file_count: 134
+test_file_count: 139
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-doctor`
 - **Stories parsed:** 222
 - **Epics parsed:** 80
-- **Test files inventoried:** 134 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 139 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `feae2920b2e0f6b0`
+- **Source fingerprint:** `d69050d1357bce96`
 
 ## Risk Assessment
 
@@ -210,6 +210,8 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_check_layout.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_dashboard_drift.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_verified.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain.py` | unit | none observed |
@@ -233,11 +235,14 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_general_docs_consistency.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_honest_reads_41_2.py` | unit | 41.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hygiene.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger_direction.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_live_proof_surfaces.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_marshal_story_status.py` | unit | none observed |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_marshal_story_status_loop_home.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain_fold_complete.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_one_chain_fr_arrows.py` | unit | none observed |
