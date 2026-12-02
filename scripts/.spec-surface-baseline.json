@@ -521,7 +521,7 @@
    "docs/explanation/platform-requirements.md": "f5e2f462b595f120143675b6724d262c3e5de703",
    "docs/explanation/pyforge-ecosystem-architecture.md": "b509fc3744de265bd3696afcf77143042f5869e1",
    "docs/explanation/pyforge-estate-overview.md": "f6ca511584eb939d393f4344c2cf44ad1c525a13",
-   "docs/explanation/the-detector-framework.md": "72c70af102bab6cc350173ddd888cffcf4afe2f2",
+   "docs/explanation/the-detector-framework.md": "2a23f801c2290243d52516afaf59813461c51c3d",
    "docs/explanation/the-tier-model-and-data-flow.md": "90b5109f1acea060aa75e4cdf18c97462a35e293",
    "docs/how-to/README.md": "c6ed46ea76ac716eb179d133babc1bc1fd7fcd5b",
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "989c3223fa8c35dfe723199ce2129f91753f87ac",
@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "c43afc459eadfdc0d3df7f271ff83348d598e925",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "c484300cbdb5905168c05dc7ae79af3985c0363c",
-   "docs/map.yaml": "5aae728fd5200405eee97d4e953894713ddaef2d",
+   "docs/map.yaml": "c476e086044ee25c164113493dc6b1ddf9436528",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "0e989d26dd2e7c90e8a7edeb76aa921c0ded2d70",
    "docs/tutorials/local-platform-development.md": "4d653cf4c41ef512570489104fefb2cacca79910",
@@ -581,7 +581,7 @@
    "scripts/chain_currency_sweep_check.py": "876eb907ebd860f0fdef83652f29689b94ab76a6",
    "scripts/deferred_work_check.py": "1e95096d8f1be2aceb37559ee4c5c81049571aae",
    "scripts/deferred_work_intake.py": "5c1904530ae65a883647b3fecd1bf90e6960670c",
-   "scripts/detectors.py": "fe924f193ca606cf2ff4b0f52e31b94ff2a4c785",
+   "scripts/detectors.py": "927d4dd4a5cef01c451b96b9a88a4ac2b8588937",
    "scripts/docs_github_workflows.py": "65f62b3c647b6f29fa851bdcc06af42f6bf59e16",
    "scripts/docs_map_render.py": "3f44596a48c79104a7ebe4d7e2bd79742c4a6e76",
    "scripts/docs_station_verify.py": "fe65a063cac65a20023a49032164898719c53d55",
@@ -615,7 +615,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py": "ad99e8101bce8eb61053ea1760b4387f9f69a2ac",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py": "6819d12aae140e48b43fe452c5ac7de1817d58ee",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py": "a72c220aa4d5f364fb4a13b6f2242b58c1482130",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py": "82b18c45384d470d9e5321c81688b973ba496195",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py": "dda0f86fd58ce47b53009ab485d1120de77a1bee",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py": "a27067cc5b221b872e7da59423841ae173c778f8",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py": "4ab1956b5a3ca4188fac94f9ce3cfa0215ad4d0e",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
@@ -791,7 +791,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py": "34f34cdf484c14e8867d5d2f38efe638e437af8c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_check_layout.py": "ed9f4d5fe0c933e39d4dc3ba838d81b311378ad2",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_dashboard_drift.py": "5baec4453fcc1cabce94da352895dbead2896701",
-   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py": "37bb83fbe5d6ebd0bed3655cda65d45764e34ac5",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py": "b1268226e22f2260e935a11f88b979302f6391d1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py": "3c06e823a1b1ce12a3f2063971e35ac9104317e1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py": "6f7789788a4ca4bc9205256c998aeaaec220d13c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_verified.py": "baf20997446eaa4417173f7c5a9bf010fd0989a2",
@@ -841,7 +841,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "f2db3a8c5a019265f259c2c7b1bfc184b5a6452d"
+  "memlog": "3a3b6f8b226673d09db0bbb15d760ef30a2c7a51"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -2208,7 +2208,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/backlog_intake.py": "e358154551e49424ea40980b7de3167727cde589",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py": "ad99e8101bce8eb61053ea1760b4387f9f69a2ac",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py": "6819d12aae140e48b43fe452c5ac7de1817d58ee",
-   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py": "82b18c45384d470d9e5321c81688b973ba496195",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py": "dda0f86fd58ce47b53009ab485d1120de77a1bee",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py": "280e804e4c87a852c126e2ef218d6de73ea0b8b4",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py": "a27067cc5b221b872e7da59423841ae173c778f8",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
@@ -2690,7 +2690,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "406f9b4b84ad2d587747556f29afdc3bd75605ea"
+  "memlog": "00b365a9fbd562ca99da759a822dc5edb5e77864"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {

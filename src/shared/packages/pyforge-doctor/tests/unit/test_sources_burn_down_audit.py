@@ -52,17 +52,22 @@ _SPECS = "/".join(("_bmad-output", "projects", "proj", "planning-artifacts", "sp
 
 _COMPLETE = "| Failure class | Gate | Verdict | Evidence |\n|---|---|---|---|\n| Same-session review | none | Missed | a fresh session audited the diff |\n"
 _HEADER_ONLY = "| Failure class | Gate | Verdict | Evidence |\n|---|---|---|---|\n"
+_SHORT_ROW = "| Failure class | Gate | Verdict | Evidence |\n|---|---|---|---|\n| Same-session review |\n"
+_SEPARATOR_TWICE = "| Failure class | Gate | Verdict | Evidence |\n|---|---|---|---|\n|---|:---|---:|---|\n"
 _PLACEHOLDERS = "| Failure class | Gate | Verdict | Evidence |\n|---|---|---|---|\n| Same-session review | — | TBD | - |\n| Scope creep | TODO |  | — |\n"
 
 
-def _spec(status: str, *, context: bool = True, surface: bool = False, audit: str | None = None) -> str:
-    """A story spec: its frontmatter, an Intent section, an optional ``## Audit`` section, a Spec Change Log."""
+def _spec(
+    status: str, *, context: bool = True, surface: bool = False, audit: str | None = None, page: str = _PAGE
+) -> str:
+    """A story spec: its frontmatter (``page`` the ``context:`` entry), an Intent section, an optional ``## Audit``
+    section, a Spec Change Log."""
     front = ["---", "title: 'n.m: a story'", f"status: '{status}'"]
     if surface:
         front += ["surface:", f"  - '{_PAGE}'"]
     front += ["context:", "  - docs/dreams/pyforge-doctor.md"]
     if context:
-        front.append(f"  - {_PAGE}")
+        front.append(f"  - {page}")
     body = ["---", "", "## Intent", "", "The story closes rows.", ""]
     if audit is not None:
         body += ["## Audit", "", "*Written by the independent audit session.*", "", audit.rstrip("\n"), ""]
@@ -74,7 +79,7 @@ def _git(repo: Path, *args: str) -> str:
     return subprocess.run(["git", *args], cwd=repo, capture_output=True, text=True, check=True).stdout
 
 
-def _tree(tmp_path: Path, specs: dict[str, str]) -> Path:
+def _tree(tmp_path: Path, specs: dict[str, str | bytes]) -> Path:
     """A ``git init`` tree whose tracked files are ``specs`` (``spec-<name>.md`` under one project's specs folder)."""
     root = tmp_path / "tree"
     root.mkdir()
@@ -90,7 +95,10 @@ def _tree(tmp_path: Path, specs: dict[str, str]) -> Path:
     for name, text in specs.items():
         path = root.joinpath(*_SPECS.split("/"), f"spec-{name}.md")
         path.parent.mkdir(parents=True, exist_ok=True)
-        path.write_text(text, encoding="utf-8")
+        if isinstance(text, bytes):
+            path.write_bytes(text)
+        else:
+            path.write_text(text, encoding="utf-8")
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", "seed")
     return root
@@ -117,13 +125,21 @@ def _rel(name: str) -> str:
 
 
 def test_row_a_done_burn_down_story_with_no_audit_section_fails(tmp_path: Path) -> None:
-    code, findings = _run(_tree(tmp_path, {"1-none": _spec("done")}))
+    specs = {
+        "1-none": _spec("done"),
+        # 78.3 review, L1: the status read case-folded, a context: entry without its ./ or #fragment.
+        "1-capital": _spec("Done"),
+        "1-dotted": _spec("done", page=f"./{_PAGE}#7-review-in-a-fresh-session"),
+    }
+
+    code, findings = _run(_tree(tmp_path, specs))
 
     assert code == 2, findings
     failed = _failed(findings)
-    assert set(failed) == {_rel("1-none")}, findings
-    assert failed[_rel("1-none")]["evidence"]["missing"] == "no section"
-    assert failed[_rel("1-none")]["evidence"]["status"] == "done"
+    assert set(failed) == {_rel("1-none"), _rel("1-capital"), _rel("1-dotted")}, findings
+    for name in ("1-none", "1-capital", "1-dotted"):
+        assert failed[_rel(name)]["evidence"]["missing"] == "no section", failed[_rel(name)]
+        assert failed[_rel(name)]["evidence"]["status"] == "done", failed[_rel(name)]
 
 
 def test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails(tmp_path: Path) -> None:
@@ -131,13 +147,20 @@ def test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails(
         "2-header": _spec("done", audit=_HEADER_ONLY),
         "3-placeholders": _spec("done", audit=_PLACEHOLDERS),
         "4-prose": _spec("done", audit="The audit ran and found nothing.\n"),
+        # 78.3 review, M1: a row shorter than its header; L2: a second separator row.
+        "4-short": _spec("done", audit=_SHORT_ROW),
+        "4-separators": _spec("done", audit=_SEPARATOR_TWICE),
     }
 
     code, findings = _run(_tree(tmp_path, specs))
 
     assert code == 2, findings
     failed = _failed(findings)
-    assert set(failed) == {_rel("2-header"), _rel("3-placeholders"), _rel("4-prose")}, findings
+    assert set(failed) == {_rel(n) for n in ("2-header", "3-placeholders", "4-prose", "4-short", "4-separators")}, (
+        findings
+    )
+    assert failed[_rel("4-short")]["evidence"]["missing"] == "no complete row"
+    assert failed[_rel("4-separators")]["evidence"]["missing"] == "no complete row"
     assert failed[_rel("2-header")]["evidence"]["missing"] == "no complete row"
     assert failed[_rel("3-placeholders")]["evidence"]["missing"] == "no complete row"
     assert failed[_rel("4-prose")]["evidence"]["missing"] == "no table"
@@ -150,12 +173,35 @@ def test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails(tmp_path: P
     unclosed = f"---\ntitle: 'n.m: a story'\nstatus: 'done'\n\n## Intent\n\nThis run follows `{_PAGE}`.\n"
     unrelated = "---\ntitle: 'n.m: a story\nstatus: done\n---\n\n## Intent\n\nNo burn-down here.\n"
 
-    code, findings = _run(_tree(tmp_path, {"5-broken": unreadable, "6-unclosed": unclosed, "7-unrelated": unrelated}))
+    # 78.3 review, M2: a byte-order mark or blank lines before the fence; a stray cp1252 byte, with and without the
+    # how-to named; a tracked spec the checkout lost.
+    latin1 = _spec("done").encode() + b"\nA \x93quoted\x94 note.\n"
+    specs: dict[str, str | bytes] = {
+        "5-broken": unreadable,
+        "6-unclosed": unclosed,
+        "7-unrelated": unrelated,
+        "8-bom": "\ufeff" + _spec("done"),
+        "8-blank": "\n\n" + _spec("done"),
+        "9-latin1": latin1,
+        "9-latin1-unrelated": b"---\ntitle: 'x'\n---\n\nA \x93quoted\x94 note.\n",
+        "9-lost": _spec("draft"),
+    }
+    tree = _tree(tmp_path, specs)
+    tree.joinpath(*_rel("9-lost").split("/")).unlink()
+
+    code, findings = _run(tree)
 
     assert code == 2, findings
     failed = _failed(findings)
-    assert set(failed) == {_rel("5-broken"), _rel("6-unclosed")}, findings
+    assert set(failed) == {_rel(n) for n in ("5-broken", "6-unclosed", "8-bom", "8-blank", "9-latin1", "9-lost")}, (
+        findings
+    )
     assert failed[_rel("5-broken")]["evidence"]["missing"] == "unreadable frontmatter"
+    assert failed[_rel("8-bom")]["evidence"]["missing"] == "no section"
+    assert failed[_rel("8-blank")]["evidence"]["missing"] == "no section"
+    for name in ("9-latin1", "9-lost"):
+        assert failed[_rel(name)]["evidence"]["missing"] == "unreadable text", failed[_rel(name)]
+        assert "cannot be read as UTF-8 text" in failed[_rel(name)]["message"], failed[_rel(name)]
 
 
 def test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass(tmp_path: Path) -> None:
@@ -224,6 +270,10 @@ def test_the_audit_section_runs_from_its_heading_to_the_next_level_two_heading()
         ("prose only\n", "no table"),
         ("| a \\| b | c |\n|:---|---:|\n| x \\| y | z |\n", None),
         ("| a | b |\n| x | y |\n", "no table"),
+        (_SHORT_ROW, "no complete row"),
+        (_SEPARATOR_TWICE, "no complete row"),
+        ("| a | b |\n|---|\n| x | y |\n", "no table"),
+        ("| a | b |\n|---|---|\n| x | y | extra |\n", None),
     ],
 )
 def test_an_audit_section_needs_a_table_with_one_complete_row(section: str, missing: str | None) -> None:
@@ -272,3 +322,25 @@ def test_gather_folds_a_raised_inner_gather_into_one_warn(tmp_path: Path, monkey
 
     (finding,) = burn_down_audit.gather(tmp_path)
     assert (finding.check, finding.status.value, finding.evidence) == (_CHECK, "warn", {"exception": "RuntimeError"})
+
+
+def test_gather_fails_closed_on_a_spec_it_cannot_read_in_process(tmp_path: Path) -> None:
+    specs: dict[str, str | bytes] = {
+        "1-bom": "\ufeff" + _spec("Done"),
+        "2-latin1": _spec("done").encode() + b"\nA \x93quoted\x94 note.\n",
+        "3-latin1-unrelated": b"---\ntitle: 'x'\n---\n\nA \x93quoted\x94 note.\n",
+        "4-lost": _spec("draft"),
+        "5-short": _spec("done", page=f"./{_PAGE}", audit=_SHORT_ROW),
+    }
+    tree = _tree(tmp_path, specs)
+    tree.joinpath(*_rel("4-lost").split("/")).unlink()
+
+    findings = burn_down_audit.gather(tree)
+
+    missing = {f.evidence["path"]: f.evidence["missing"] for f in findings if f.status.value == "fail"}
+    assert missing == {
+        _rel("1-bom"): "no section",
+        _rel("2-latin1"): "unreadable text",
+        _rel("4-lost"): "unreadable text",
+        _rel("5-short"): "no complete row",
+    }, findings

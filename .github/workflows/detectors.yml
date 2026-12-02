@@ -39,12 +39,12 @@ name: Detectors
 # (the harness-parity and burn-down-gates effort, steward Story 155.1): the
 # deferral burn-down of PR #2460 wrote 365 resolution lines that cite nothing
 # and reverted fixes while their rows stayed resolved, and every gate it met
-# was local and skippable. Two Doctor sources block on every pull request:
+# was local and skippable. Three Doctor sources block on every pull request:
 # `deferred-work` (a resolution line carries its verdict's evidence, doctor
-# Story 77.1) and `hunk-survival` (a resolved row's fix survives the branch and
-# a test-only row touches only tests, doctor Story 77.2); a third step in the
-# same shape runs `burn-down-audit` (a burn-down story reads done only with its
-# independent audit written, doctor Story 78.3). (4) Operator ruling
+# Story 77.1), `hunk-survival` (a resolved row's fix survives the branch and a
+# test-only row touches only tests, doctor Story 77.2) and `burn-down-audit` (a
+# burn-down story reads done only with its independent audit written, doctor
+# Story 78.3). (4) Operator ruling
 # D3 of 2026-11-29 (steward Story 156.2): the job's last step waits for the
 # full preflight's receipt, the `pyforge/preflight-full` commit status, on the
 # pull request's head. Every other

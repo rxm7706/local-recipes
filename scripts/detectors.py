@@ -380,14 +380,14 @@ _DOCTOR_SOURCE_TASKS: tuple[tuple[str, str], ...] = (
 
 
 def _run_doctor_sources(scope: str, *, jobs: int = 1, submit=None) -> list[dict]:
-    """Run the ten ported Doctor sources for real -- the counterpart to
+    """Run the ported Doctor sources for real -- the counterpart to
     `run_one` above, but in-process (a library `gather(target)` call, never
     a subprocess: there is no script left to shell out to) rather than
     AST-discovered-then-subprocess-run.
 
-    `pyforge.doctor` unimportable -> synthesize ten `status="unknown"` rows,
+    `pyforge.doctor` unimportable -> synthesize one `status="unknown"` row per source,
     never silently return `[]`. Once the origin scripts retire, this is the
-    ONLY place these ten verdicts are measured -- `discover()` above no
+    ONLY place these verdicts are measured -- `discover()` above no
     longer finds them (their files are gone), so a `main()` that skipped
     this branch on ImportError would discover zero detectors here and
     return exit 0, the exact "false green from standing somewhere the
@@ -400,7 +400,7 @@ def _run_doctor_sources(scope: str, *, jobs: int = 1, submit=None) -> list[dict]
     net (a defect in Doctor itself, not a "cannot evaluate this artifact"
     WARN) is treated the same as the whole package being unimportable for
     THAT one row: `status="unknown"`, never a silently dropped source --
-    the other nine still run.
+    the others still run.
 
     A source that ran but measured nothing -- its findings hold no FAIL and
     every one is a gather failure (`models.is_gather_failure`: a cannot-
@@ -475,7 +475,7 @@ def _doctor_source_row(name: str, task: str, source_scope: str) -> dict:
         output = "\n".join(lines)
     except Exception as exc:  # noqa: BLE001 -- a defect in the source
         # itself (escaping its own degrade_on_exception net) must not
-        # take the other nine sources down with it, and must not read
+        # take the other sources down with it, and must not read
         # as a silent pass -- unknown, same as the import-failure path.
         rc, status = EXIT_COULD_NOT_RUN, "unknown"
         summary = f"{name} raised {exc.__class__.__name__}: {exc}"
@@ -650,12 +650,12 @@ def main() -> int:
                       f"subject={s['subject_station']:<8} owner={s['owning_station']}")
         return EXIT_FINDINGS if registry_findings else EXIT_PASS
 
-    # Story 6.9: the ten ported Doctor sources run for real here too, merged
+    # Story 6.9: the ported Doctor sources run for real here too, merged
     # into the SAME results/exit-code aggregation a scanned detector's row
     # feeds -- discover() above is blind to them (their `scripts/*_check.py`
     # origins are gone once retired; nothing left on disk to AST-scan), so
     # without this the registry would silently discover fewer detectors
-    # rather than reporting the ten as unknown.
+    # rather than reporting them as unknown.
     results = _run_detectors_and_sources(selected, args.timeout, args.jobs, args.scope)
 
     if args.json:

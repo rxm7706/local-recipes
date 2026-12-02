@@ -55,15 +55,16 @@ def _story_specs(target: Path) -> tuple[str, ...]:
 
 
 def _is_burn_down(frontmatter: dict) -> bool:
-    """Does a spec's frontmatter ``context:`` (a list, or one string) list the burn-down how-to?"""
+    """Does a spec's frontmatter ``context:`` (a list, or one string) list the burn-down how-to? An entry is read
+    stripped, without a leading ``./`` or a trailing ``#fragment`` (78.3 review, L1)."""
     context = frontmatter.get("context")
     entries = [context] if isinstance(context, str) else context if isinstance(context, list) else []
-    return any(str(entry).strip() == _PAGE for entry in entries)
+    return any(str(entry).strip().split("#", 1)[0].removeprefix("./") == _PAGE for entry in entries)
 
 
 def _status(frontmatter: dict) -> str:
-    """A spec's frontmatter ``status:``, stripped; ``""`` when it has none."""
-    return str(frontmatter.get("status") or "").strip()
+    """A spec's frontmatter ``status:``, stripped and lower case (78.3 review, L1); ``""`` when it has none."""
+    return str(frontmatter.get("status") or "").strip().lower()
 
 
 def _audit_section(text: str) -> str | None:
@@ -110,11 +111,18 @@ def _audit_missing(text: str) -> str | None:
         while i < len(lines) and lines[i].strip().startswith("|"):
             block.append(lines[i])
             i += 1
-        if len(block) < 2 or not all(re.fullmatch(_SEPARATOR_CELL, cell) for cell in _cells(block[1])):
-            continue  # pipes with no separator row under a header: not a table
+        header = _cells(block[0])
+        separator = _cells(block[1]) if len(block) > 1 else []
+        if len(separator) != len(header) or not all(re.fullmatch(_SEPARATOR_CELL, cell) for cell in separator):
+            continue  # pipes with no separator row of the header's width under it: not a table
         tables += 1
-        if any(not any(_cell_empty(cell) for cell in _cells(row)) for row in block[2:]):
-            return None
+        for cells in map(_cells, block[2:]):
+            # A row is complete when it fills every one of the header's cells (a short row's missing cells are empty,
+            # as GFM pads them; 78.3 review, M1) and is not one more separator row (L2).
+            row = cells[: len(header)]
+            if len(row) == len(header) and not any(_cell_empty(cell) for cell in row):
+                if not all(re.fullmatch(_SEPARATOR_CELL, cell) for cell in row):
+                    return None
     return "no complete row" if tables else "no table"
 
 
@@ -124,6 +132,11 @@ def _failure(source: Source, rel: str, status: str, missing: str) -> Finding:
         message = (
             f"{rel}: its frontmatter cannot be read and its text names {_PAGE}, so neither its context: nor its "
             f"status can be judged -- fix the frontmatter"
+        )
+    elif missing == "unreadable text":
+        message = (
+            f"{rel}: the file cannot be read as UTF-8 text (or at all), so whether it is a burn-down story that reads "
+            f"done cannot be judged -- fix its encoding, or restore the file"
         )
     else:
         message = (
@@ -157,10 +170,20 @@ def _gather(target: Path, source: Source) -> tuple[Finding, ...]:
     failures: list[Finding] = []
     burn_down = judged = unread = 0
     for rel in specs:
+        # Fail closed (78.3 review, M2): a file that cannot be read, or that is not UTF-8 but names the how-to, is a
+        # FAIL, never a pass; a byte-order mark or blank lines before the fence would hide the frontmatter.
         try:
-            text = (target / rel).read_text(encoding="utf-8")
-        except OSError, UnicodeDecodeError:
+            raw = (target / rel).read_bytes()
+        except OSError:
             unread += 1
+            failures.append(_failure(source, rel, "unreadable", "unreadable text"))
+            continue
+        try:
+            text = raw.decode("utf-8").lstrip("\ufeff \t\r\n")
+        except UnicodeDecodeError:
+            unread += 1
+            if _PAGE.encode() in raw:
+                failures.append(_failure(source, rel, "unreadable", "unreadable text"))
             continue
         frontmatter, invalid = chain._frontmatter_parse_text(text)
         if invalid:

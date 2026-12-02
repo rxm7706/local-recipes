@@ -660,3 +660,20 @@ suites exit 0
   spec-pyforge-steward), and doctor's `test_package_half_is_the_oracle.py` needs an unmarked module to call
   `burn_down_audit.gather` by attribute, so two in-process cases call it (its counts; a raised inner gather folded
   into one WARN). Neither is a row node. Status `in-review`.
+- 2026-12-02: the independent review of `b792fb6ebe` and `71ba0282ec` (fresh context; notes `review-78-3.md`, verdict
+  approve with follow-ups). H1 (AC9 exits 1: `sources/__main__.py`'s `burn_down_audit` import hunk reads
+  `name-error, uncovered` because steward's `prove_row._uses` never credits a same-module use of a name a hunk binds by
+  import) is steward's (CAP-186, Story 157.1's rule 5); the coordinator was told, and AC9 re-runs once the fix is on
+  the branch. H2: the fix commit made `docs/reference/judgement-vocabulary.md` and
+  `docs/explanation/the-detector-framework.md` stale (their sources `scripts/detectors.py` and `sources/__init__.py`
+  moved); both re-read, no claim changes, `verified:` 2026-12-02. M1: a table row counts complete only when it fills
+  every one of its header's cells (GFM pads a short row with empty cells), and a separator needs the header's width.
+  M2: a spec that cannot be read fails closed, one that is not UTF-8 fails when its bytes name the how-to, and a
+  byte-order mark or blank lines before the fence no longer hide the frontmatter. L1: the status is read case-folded
+  and a `context:` entry without a leading `./` or a `#fragment`. L2's separator-row case: a second separator row is
+  not a complete row. L3: the workflow header names three Doctor sources. L4: `scripts/detectors.py`'s docstrings
+  drop their stale counts. Red first: the three row nodes the follow-up extends failed on `71ba0282ec`'s module by
+  assertion. The follow-up changes the row's code, so it re-cites `DW-doctor-cursor-pilot-2026-11-30-4` with a line
+  naming the six nodes (D64). Deferred under D72: the rest of L2 as `DW-doctor-78-3-1` (Markdown code; `N/A` and an
+  en dash read as filled) and L5 as `DW-doctor-78-3-2` (the per-hunk AC predicates print `uncovered: []`). Status
+  stays `in-review` until AC9 passes.

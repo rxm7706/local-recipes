@@ -3650,6 +3650,7 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: medium
   status: resolved
   resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_gather` FAILs a tracked story spec whose frontmatter `context:` lists `docs/how-to/run-a-deferral-burn-down.md` when it reads `done` without an `## Audit` table holding a complete row, and a spec whose frontmatter cannot be read but whose text names that page; the new source `burn-down-audit` is registered (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py::BURN_DOWN_AUDIT`), dispatched, in `detectors-ci` as `burn-down-audit-check` (`scripts/detectors.py::_DOCTOR_SOURCE_TASKS`), and its own blocking Detectors step re-runs it (doctor Story 78.3). Proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_with_no_audit_section_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_tree_with_no_tracked_story_spec_is_unevaluable` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py::test_row_detectors_ci_runs_burn_down_audit_as_its_own_row`
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_audit_missing` counts a table row complete only when it fills every one of its header's cells and is not one more separator row, and `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_gather` fails closed on a spec it cannot read, or cannot decode while it names the burn-down how-to, and reads past a byte-order mark or blank lines before the frontmatter; the status is read case-folded and a `context:` entry without its `./` or `#fragment` (doctor 78.3's independent review, M1, M2 and L1); the fix is this commit with 71ba0282ec, proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_with_no_audit_section_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_tree_with_no_tracked_story_spec_is_unevaluable` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py::test_row_detectors_ci_runs_burn_down_audit_as_its_own_row`
 
 ### DW-doctor-80-1-1: two more doctor greps can load a large ignored file whole
 
@@ -3731,6 +3732,30 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
   origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L4; deferred under operator ruling D72
   fix: read the post-image lazily, only when a hunk's `left` lines no longer read contiguous, and build one stripped `Counter` per file for head and for the post-image.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-3-1: burn-down-audit reads a table or heading inside Markdown code, and counts N/A or an en dash as filled
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
+  summary: `burn-down-audit`'s Audit reader does not model Markdown code: an `## Audit` heading and a complete example table inside a fenced code block pass a `done` spec with no real audit, a fenced `## Audit` placed before the real section fails a spec whose audit is complete, and a table in a four-space indented code block counts. Only `-`, `—`, `TBD` and `TODO` read as empty, so `N/A`, `?` and an en dash read as filled.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_audit_section` matches the first `## Audit` line and `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_audit_missing` reads every pipe-led line of the section, neither skipping fenced or indented code; the reviewer's probes at `71ba0282ec` show each effect. No tracked burn-down spec has such a section today (warden Story 38.1 is the one burn-down story).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py
+  origin: doctor Story 78.3's independent review (`review-78-3`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L2 (the separator-row part landed as a review follow-up); deferred under operator ruling D72
+  fix: skip fenced and indented code in both readers, and decide (a CAP-103 reading, recorded in the Spec's memlog) whether `N/A`, `?` and an en dash are placeholders.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-3-2: the 78.x per-hunk AC predicates print uncovered: [] for an unpinned name-error hunk
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
+  summary: The AC predicate of doctor Stories 78.2 (AC10) and 78.3 (AC9) collects uncovered hunks by `why == 'name-error'`, but prove-row writes `why: 'name-error, uncovered'` on the hunk it unpins, so the predicate prints `uncovered: []` while it exits 1; the exit code is right and the printed list misleads.
+  evidence: Story 78.3's AC9 run at `71ba0282ec` printed `uncovered: []` and exited 1 on `sources/__main__.py @@ -54` (`name-error, uncovered`); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py::_judge_hunks` sets that `why`.
+  location: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/
+  origin: doctor Story 78.3's independent review (`review-78-3`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L5; deferred under operator ruling D72
+  fix: match `why` by prefix (`startswith('name-error')`) in the story specs' predicates at their next re-derive, or print the unpinned hunks' `why` beside the list.
   owner: doctor
   severity: low
   status: open
