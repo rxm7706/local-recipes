@@ -2,7 +2,7 @@
 title: '157.2: a full preflight proves every fixed row the branch resolves and its receipt says so'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -189,3 +189,16 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
 - 2026-11-30, fifth look at `5719903647` and the operator's ruling D62. The lane follows Story 157.1's amended rules: a `name-error` hunk is any pure add, an import or a class-body member included (G3), and a row's preparatory window starts at the merge-base, takes in merges by their `--remerge-diff`, the fix commit's judged `.py` files and the names its hunks use (G4), excludes other rows' fix commits, and reads another row's preparation `prepares <DW-id>`, so an earlier row's preparatory commit never reds a later row (the Mediums; doctor's 78.x proofs rely on it). Row -2's window holds only other rows' fix commits, and no other commit touches its steward files before this one. An in-process `preflight.py` node now runs `main` inside a guard that raises `AssertionError("crash: <exception line>")`, so its result's `crash` is not null (Low). "Rules 3 to 5" reads "rules 3 to 6" (Low). CAP-186's text moves under D62. Still `draft`.
 - 2026-11-30, sixth look at `8c4eb8103d` and the operator's rulings D63 to D65. Row -2's `prove_rows` is reached only by the nodes that run `prove-rows`, through `preflight_verify.py:274`'s function-local import, so its hunk was mixed by construction and read `unpinned` under D45, which redded this Story's own proof (the fixer's question Q); under D63 a pure add's mixed case reads `name-error` and the pinned `preflight_verify.py` hunk covers it, while a hunk that is not a pure add keeps D45. The lane follows Story 157.1's other sixth-look rules: a row's fix-writing commits are one fix, judged at the last one's tree (H2, D64); a pure add binds only unbound names and runs nothing at load, in the fix commit too (N2, N3); and `prepares <station>:<DW-id>` is claimed only by a fix commit that descends from the preparatory commit (N2; Low). The listing's `why` and the Then's fixtures follow. CAP-186's text moves under D65. Still `draft`.
 - 2026-11-30, seventh look at `a68f8a10f1` and the operator's rulings D66 and D67. J1: this commit rewrites the `prove_row.py` lines Story 157.1's commit A writes, so a follow-up on commit A after it would revert commit A across this commit (exit 2); under D66 commit A's independent review and its follow-ups land before this Story's first commit, and this Story's review, which covers 157.1's rules 3 to 6, and its follow-ups before Story 157.3's first commit (`preflight_receipt.py`). The Low: the N2 lane fixture passed with the descent check missing, since the other row could red the lane on its own; the other row now proves alone, and the fixture asserts this row's hunk reads `unpinned` with `why` `preparatory, uncovered`, never `prepares <station>:<DW-id>`. M-b: a test-only follow-up that re-cites a row joins its fix, and a fixture holds it. Story 157.1's M-a and M-c rules are the lane's as they stand. CAP-186's text moves under D67. Still `draft`.
+- 2026-12-02: implemented on branch `harness-parity-phase3` after Story 157.1's commit A and its review's follow-up
+  (`71ce268eed`). Red first: on the code before this commit, `test_preflight_prove_row.py`, `test_preflight_receipt.py`
+  and `test_preflight.py` failed every new case (55 failed of 112 at the first count, the rest already green; each new
+  case was confirmed red by name), and the updated `after_run` cases failed for want of the lane and its report. The
+  commit lands Story 157.1's rules 3 to 6 with `prove-rows`, the `preflight-prove-rows` lane (with its legend in
+  `pr-preflight-lanes`), the station environments installed first, the run's id on every lane, the report under
+  `.steward/preflight/prove-rows/<run_id>.json`, the receipt rule (`proved`, `unjudged`) and the two catch-alls' class
+  lines, and closes DW-steward-cursor-pilot-2026-11-30-2 with a line naming eighteen nodes. A local per-hunk simulation
+  of this commit (each hunk of the five `.py` files reverted alone, the eighteen nodes run with the reverted source
+  first on `PYTHONPATH`) read every judged hunk failing a node, except the new helper block of `prove_row.py` and
+  `_prove_rows` of `preflight_verify.py`, pure adds unjudged on their names and used by pinned hunks; two module and
+  class docstring hunks are inert. Two refactor-only edits that no node could pin were dropped instead (the origin-main
+  half keeps its exit-code read). Status `in-review`.

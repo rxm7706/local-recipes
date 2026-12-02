@@ -2,7 +2,7 @@
 title: '157.1: prove-row judges a new test in an existing test file and proves each hunk of a fix'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-progress'
+status: 'in-review'
 story: 157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix
 spec: spec-pyforge-steward
 difficulty: 'hard'
@@ -256,3 +256,18 @@ Ledger key: `157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-prov
   fails on `SPEC.md` naming `steward preflight prove-rows`, rendered in the planning commit `5018d3cb6f` ahead of Story
   157.2, which adds the verb; it is the live suite's only failure. Status `in-progress` until rules 3 to 6 land in
   Story 157.2's commit.
+- 2026-12-02: rules 3 to 6 land in Story 157.2's commit, which closes DW-steward-cursor-pilot-2026-11-30-2 (finding C5).
+  Commit A's independent review (a fresh-context subagent; notes `review-157-1a.md`, approve with follow-ups): M1
+  landed as `71ce268eed` (four regression cases, not proof nodes); L1 (a missing `origin/main` read `absent`) is an exit
+  2 now, L2 (the environment re-probed at `HEAD`) is read from the fix commit's tree, L3 and L6 are comments, L4 the
+  docstring, L5 and L10 the contract's and how-to's text; L8 has its fixture. Choices made in building rules 3 to 6,
+  for the review: the hunks are `git diff`'s default three-line hunks; every node of a row runs in one pytest process
+  per hunk (`node` space-separated), its result read from that run's JUnit report at `<worktree>/.prove-row-junit.xml`;
+  pytest's exit 4 on a node whose module fails to import is read from the report's collection error, and a node with no
+  result there stays exit 2; the union of a fix of several commits is the cached diff of the reverted tree against the
+  last fix commit (`--src-prefix=b/ --dst-prefix=a/` under `-R`, since `-R` swaps the labels); "defines" is read from
+  each module's top-level statements, descending into `if`, `try`, `for` and `with` blocks; a base the repository
+  defines is resolved through the module's imports to a tracked `.py` file at the tree under judgement, and any base not
+  resolved that way and not on the short list is outside the repository. Red first: every new case in
+  `test_preflight_prove_row.py` failed on the code before this commit. Status `in-review`; `done` once Story 157.2's
+  review lands.

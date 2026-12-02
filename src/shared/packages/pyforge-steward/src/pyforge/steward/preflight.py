@@ -1571,6 +1571,8 @@ def _run_lane_in_pool(
         lane_dir = scratch_root / lane_label(lane.task, lane.environment)
         log_path = _lane_log_path(scratch_root, lane.task, lane.environment)
         env = _lane_scratch_env(lane_dir)
+        # Story 157.2 (re-review M9): the run's id, so `prove-rows` writes its report where the receipt reads it.
+        env["PYFORGE_PREFLIGHT_RUN_ID"] = coord.run_id
         workers = coord.xdist_workers.get(key)
         if workers is not None:
             env["PYTEST_XDIST_AUTO_NUM_WORKERS"] = str(workers)
@@ -1919,6 +1921,14 @@ def run_preflight(
     for environment in preflight_ci.twin_environments(repo_root, [lane.task for lane in lanes]):
         if environment not in unique_envs:
             unique_envs.append(environment)
+    # Story 157.2 (finding C6): the station environments the branch's fixed rows run in install here, before any lane
+    # starts, so the `preflight-prove-rows` lane never races another lane's install (it never installs itself).
+    if any(lane.task == "preflight-prove-rows" for lane in lanes):
+        from pyforge.steward import prove_row  # noqa: PLC0415 -- only a run with the lane reads the branch's rows
+
+        for environment in prove_row.branch_environments(repo_root):
+            if environment not in unique_envs:
+                unique_envs.append(environment)
     install_t0 = time.monotonic()
     for environment in unique_envs:
         code = install_fn(environment)
@@ -2033,7 +2043,12 @@ def run_preflight(
                 part = parts.pop(fut, PART_WHOLE)
                 try:
                     result = fut.result()
-                except Exception:  # noqa: BLE001
+                except Exception as exc:  # noqa: BLE001
+                    # Story 157.2 (the fourth look's Medium): a crash is said with its class, the lane still red.
+                    import traceback  # noqa: PLC0415
+
+                    line = traceback.format_exception_only(exc)[0].strip()
+                    print(f"preflight: lane {lane.task}@{lane.environment} crashed: {line}", file=sys.stderr)
                     result = LaneResult(lane.task, lane.environment, 0.0, 1, "red", 0.0)
                 if part == PART_HEAD and result.status == "ok":
                     waiting_tails[_lane_key(lane)] = (lane, result)

@@ -8,7 +8,7 @@ sources:
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-12-01
+verified: 2026-12-02
 ---
 
 # How to run a deferral burn-down
@@ -85,6 +85,26 @@ pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station 
 ```
 
 It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. A new test may go in a test file that already exists: on `origin/main` it reads `absent`, which counts as not passing. A test under the repository's own `tests/` (such as `tests/scripts/`) runs from the root in `pyforge-guild`. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
+
+Prove it hunk by hunk too, as the full preflight's blocking lane `preflight-prove-rows` does for every fixed row the branch resolves (steward Stories 157.1 and 157.2, ruling D35):
+
+```bash
+pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station <station> --per-hunk
+pixi run -e pyforge-guild pyforge steward preflight prove-rows --per-hunk
+```
+
+Each judged hunk of the fix (a `.py` file outside tests and planning files, `git diff`'s three-line hunks) is reverted alone at the fix's own tree, and every node the row's newest `fixed` line names runs against it. Write the row so the lane can pass:
+
+- The proof runs at the row's own fix commit, never at `HEAD`, so a later commit that rewrites the fix's context does not stop it; the node must still exist at `HEAD`.
+- A test reaches new code through an entry point that exists without the fix (steward's `main([...])`, or a subprocess), and first asserts that its entry point did not crash, with the message `crash: <the exception line>` (the line Python prints for the exception raised, never a note, a chained cause or a group member). A crash or error on a name the reversal removes is unjudged, never proof.
+- A new name goes in the hunk that uses it wherever its file allows. A name another file or a table uses reads `name-error`, and a `pinned` hunk must use it through its binding (a function-local import counts; a call on a parameter never does), or the row is exit 1.
+- A pure add binds only names the module, the builtins and the class's bases leave unbound, and runs nothing at load: no decorator but `property`, `staticmethod` or `classmethod` (and `abstractmethod` in a class the hunk adds), no call in a value, a default or a base but `frozenset`, `tuple`, `set`, `dict`, `list`, `re.compile` or `enum.auto` over arguments that call nothing, no class keyword, no bare call in a class body, no member of a decorated class, no class on a base from outside the repository but `object`, `str`, `int`, a built-in exception, `abc.ABC`, the `enum` bases, `typing.Protocol` or `typing.Generic`, and no `from __future__` import.
+- A pure-add hunk that some nodes error on while the rest pass reads `name-error`, so a pinned hunk must use it. A node that reaches an added name only through a dynamic lookup with a fallback (`getattr(mod, "x", default)`, `hasattr`, `try: from … import x` / `except ImportError`) passes through the fallback and proves nothing about it: reach new code by a static import or attribute. A node that fails pins a hunk whatever the other nodes read.
+- A preparatory commit is any commit after the merge-base and before the row's last fix commit, a merge included, that touches the row's `location:` files or the `.py` files its fix's judged hunks touch, or adds a name they use. It adds names only (pure adds, each used by a pinned hunk of the fix, or left to another row whose later fix uses it: `prepares <station>:<DW-id>`); registrations and wiring (a registry row, a dispatch entry, a task, a CLI flag, a signature change, a dataclass field, a decorated definition, a computed value) go in the fix commit.
+- Land each row's fix commit, its independent review and the review's follow-ups before any other work on its files: a commit that touches them before the fix commit is judged as its preparation, and one between the fix and a follow-up sits in the follow-up's window. Merge `origin/main` in after the fix commits of the rows whose `.py` files the merge resolves a conflict in.
+- A review follow-up that changes a row's fix re-cites the row in the same commit, its `fixed` line naming a node for each judged hunk; the row's fix-writing commits are then judged as one fix (ruling D64). A test-only follow-up that adds a node re-cites the row too.
+- A node proves only its own row's hunks, so a commit that resolves two rows names, in each, a node for each judged hunk. A source-reading meta-test (one that reads a file's text instead of running its code) is never a row's proof node.
+- The lane lists every `inert` and `not-judged` hunk by path with its `why`, and writes its report under the preflight run's id (`.steward/preflight/prove-rows/<run_id>.json`); the `pyforge/preflight-full` receipt requires the lane green and records the proved rows and the `not-judged` count.
 
 ### 3. Write a resolution line that carries its evidence
 

@@ -13,7 +13,7 @@ sources:
   - src/platform/config/flag-overlays.json
   - src/shared/packages/pyforge-steward/src/pyforge/steward/catalog.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py
-verified: 2026-12-01
+verified: 2026-12-02
 ---
 
 # Deploy the docs site to GitHub Enterprise Pages

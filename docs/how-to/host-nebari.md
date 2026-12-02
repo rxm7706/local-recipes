@@ -11,7 +11,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/deploy_nic_packs.py
   - src/shared/packages/pyforge-steward/tests/integration/nkp_probes.py
   - src/shared/packages/pyforge-steward/tests/integration/conftest.py
-verified: 2026-12-01
+verified: 2026-12-02
 ---
 
 # Host Nebari (NKP on kind)

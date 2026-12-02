@@ -219,9 +219,19 @@ def _journal(repo: Path, *records: dict[str, object]) -> None:
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
+_PROVE_ROWS_LANE = {"task": "preflight-prove-rows", "environment": "pyforge-guild", "status": "ok"}
+
+
 def _green(head: str, **extra: object) -> dict[str, object]:
-    return {"head_sha": head, "verdict": "ok", "mode": preflight.SCOPE_FULL, "tree": {"head": head},
-            "lanes": [{"task": "a"}, {"task": "b"}], **extra}  # fmt: skip
+    return {"head_sha": head, "verdict": "ok", "mode": preflight.SCOPE_FULL, "tree": {"head": head}, "run_id": "run-1",
+            "lanes": [{"task": "a"}, _PROVE_ROWS_LANE], **extra}  # fmt: skip
+
+
+def _prove_rows_report(repo: Path, run_id: str, rows: int = 2, not_judged: int = 3, exit_code: int = 0) -> None:
+    path = repo / ".steward" / "preflight" / "prove-rows" / f"{run_id}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    report = {"rows": [{"row": f"DW-x-{n}"} for n in range(rows)], "not_judged": not_judged, "exit_code": exit_code}
+    path.write_text(json.dumps(report), encoding="utf-8")
 
 
 def test_receipt_after_run_posts_for_the_journal_s_green_full_run_on_head(
@@ -230,6 +240,7 @@ def test_receipt_after_run_posts_for_the_journal_s_green_full_run_on_head(
     monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
     repo, head = _git_repo(tmp_path)
     _journal(repo, {"phase": "install", "verdict": "ok"}, _green(head))
+    _prove_rows_report(repo, "run-1")
     gh = FakeGh(pushed_after=0)
 
     outcome = preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, gh))
@@ -282,6 +293,7 @@ def test_receipt_after_run_never_raises(tmp_path: Path, capsys: pytest.CaptureFi
 
     repo, head = _git_repo(tmp_path)
     _journal(repo, _green(head))
+    _prove_rows_report(repo, "run-1")
     deps = preflight_receipt.ReceiptDeps(receipts=tmp_path / "r", gh=Boom(), spawn=lambda argv: None)
 
     assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, deps) is None
@@ -315,3 +327,86 @@ def test_receipt_default_adapters_go_through_pyforge_core_process(
     preflight_receipt._default_spawn(["python", "-m", "pyforge.steward"])
     argv, log = calls["spawn"]
     assert argv[-1] == "pyforge.steward" and log == tmp_path / preflight_receipt.RECEIPTS_RELATIVE / "waiter.log"
+
+
+# --- Story 157.2 (ruling D35): no receipt unless the full run proved the branch's fixed rows ---------------------
+
+
+def _after_run_guarded(
+    repo: Path, deps: preflight_receipt.ReceiptDeps, capsys: pytest.CaptureFixture[str]
+) -> str | None:
+    """``after_run``, asserting first that its catch-all printed no crash (``crash: <the exception line>``, D49)."""
+    outcome = preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, deps)
+    err = capsys.readouterr().err
+    crashed = [line for line in err.splitlines() if "receipt was not handled: " in line]
+    assert not crashed, f"crash: {crashed[0].split('receipt was not handled: ', 1)[1]}"
+    return outcome
+
+
+def test_receipt_after_run_records_the_proved_rows_and_the_not_judged_count(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, _green(head))
+    _prove_rows_report(repo, "run-1", rows=2, not_judged=3)
+    deps = _deps(tmp_path, FakeGh(pushed_after=0))
+
+    assert _after_run_guarded(repo, deps, capsys) == "posted"
+    receipt = json.loads((tmp_path / "receipts" / f"{head}.json").read_text(encoding="utf-8"))
+    assert (receipt["proved"], receipt["unjudged"]) == (2, 3)
+
+
+@pytest.mark.parametrize(
+    ("lanes", "report"),
+    [
+        pytest.param([{"task": "a", "status": "ok"}], True, id="lane-absent"),
+        pytest.param([{**_PROVE_ROWS_LANE, "status": "red"}], True, id="lane-red"),
+        pytest.param([_PROVE_ROWS_LANE], False, id="report-missing"),
+    ],
+)
+def test_receipt_after_run_posts_nothing_without_the_prove_rows_lane_green_and_its_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], lanes: list, report: bool
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, _green(head, lanes=lanes))
+    if report:
+        _prove_rows_report(repo, "run-1")
+    gh = FakeGh(pushed_after=0)
+
+    assert _after_run_guarded(repo, _deps(tmp_path, gh), capsys) is None
+    assert gh.calls == []
+
+
+def test_receipt_after_run_reads_a_reuse_records_reused_run_report(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    reuse = {"head_sha": head, "verdict": "ok", "mode": preflight.SCOPE_FULL, "tree": {"head": head},
+             "run_id": "run-2", "reused_run_id": "run-1",
+             "lanes_covered": ["a@pyforge-guild", "preflight-prove-rows@pyforge-guild"]}  # fmt: skip
+    _journal(repo, reuse)
+    _prove_rows_report(repo, "run-1", rows=1, not_judged=0)
+
+    assert _after_run_guarded(repo, _deps(tmp_path, FakeGh(pushed_after=0)), capsys) == "posted"
+    receipt = json.loads((tmp_path / "receipts" / f"{head}.json").read_text(encoding="utf-8"))
+    assert (receipt["proved"], receipt["unjudged"]) == (1, 0)
+
+
+def test_receipt_after_run_says_a_crash_with_its_class(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, _green(head))
+    _prove_rows_report(repo, "run-1")
+
+    def boom(_root: Path, _last: object) -> object:
+        raise NameError("name 'missing' is not defined")
+
+    monkeypatch.setattr(preflight_receipt, "_prove_rows_counts", boom)
+
+    assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, FakeGh())) is None
+    assert "not handled: NameError: name 'missing' is not defined" in capsys.readouterr().err

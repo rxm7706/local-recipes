@@ -85,7 +85,13 @@ LINT = {
     "scribe-plane-and-portal-test",
 }
 SPEC_ALWAYS_ON = {"detectors-ci", "pyforge-doctor-scripts-test", "docs-map-render-test", "docs-gen-test"}
-ALWAYS_ON_SINCE_SPEC = {"pyforge-doctor-aggregate-scripts-test", "scripts-lib-test", "pyforge-deps-test"}
+# Story 157.2: the full preflight's blocking prove-rows lane has no CI counterpart (it needs the station environments).
+ALWAYS_ON_SINCE_SPEC = {
+    "pyforge-doctor-aggregate-scripts-test",
+    "scripts-lib-test",
+    "pyforge-deps-test",
+    "preflight-prove-rows",
+}
 DOCS_SITE_VALIDATE = {"docs-site-validate-links", "docs-site-validate-sidebar-order", "docs-site-validate-sidebar"}
 PAGES_CHECK_LEAVES = {"pages-check", "pages-build", "docs-site-install"}
 GATES = {f"pyforge-{s}-coverage-gate" for s in STATIONS}
@@ -130,7 +136,7 @@ def gates_of(chosen: set[str]) -> set[str]:
     return {f"pyforge-{s}-coverage-gate" for s in STATIONS if f"pyforge-{s}-test" in chosen}
 
 
-NO_CI_COUNTERPART = {"docs-map-render-test", "docs-gen-test"}
+NO_CI_COUNTERPART = {"docs-map-render-test", "docs-gen-test", "preflight-prove-rows"}
 # Herald Story 45.1, carried to the live half by Story 124.2: herald-live-test runs docs-site-install, then herald's
 # live-tree half (its built-site tests build Astro), so a herald live job that fires runs the install too.
 HERALD_JOB_INSTALL = {"docs-site-install"}
