@@ -655,3 +655,9 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   `:460`, which row -3's docstring moved by three lines) is corrected in place in the next, planning-only commit,
   naming `0215d609c7` (ruling D69), so that commit backs the line and `0215d609c7` stays the commit the survival pass
   judges.
+- 2026-12-02: the review's L1, corrected in place (ruling D69): row -2's `fixed:` line cites `hunk_survival.py::_undone`
+  and `::reverted` instead of the line numbers row -3's docstring moved, and names its fix commit `0215d609c7`. This
+  commit changes planning files only, so it owns no file of the row: `0215d609c7` stays the commit the survival pass
+  judges, and `prove-row` takes this commit as a test-only follow-up and proves `0215d609c7`'s hunks at its tree.
+  The story's review follow-ups are complete; status stays `in-review` (it reads `done` once the coordinator's AC14
+  and the PR bar pass).
