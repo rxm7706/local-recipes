@@ -199,16 +199,6 @@ def _row_span(text: str, ident: str) -> str | None:
     return None
 
 
-def _row_spans(text: str) -> dict[str, str]:
-    """``{row id: its span}`` from one scan of a ledger's text, each id's first heading (``_row_span``'s rule), so a
-    reader of every row scans the text once, never once per row (the 157.2 re-review, M5)."""
-    marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]
-    spans: dict[str, str] = {}
-    for i, (pos, found) in enumerate(marks):
-        spans.setdefault(found, text[pos : marks[i + 1][0] if i + 1 < len(marks) else len(text)])
-    return spans
-
-
 class _Git:
     def __init__(self, deps: ProveRowDeps) -> None:
         self.deps = deps
@@ -1390,6 +1380,16 @@ def _used_by(
     return users
 
 
+def _row_spans(text: str) -> dict[str, str]:
+    """``{row id: its span}`` from one scan of a ledger's text, each id's first heading (``_row_span``'s rule), so a
+    reader of every row scans the text once, never once per row (the 157.2 re-review, M5)."""
+    marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]
+    spans: dict[str, str] = {}
+    for i, (pos, found) in enumerate(marks):
+        spans.setdefault(found, text[pos : marks[i + 1][0] if i + 1 < len(marks) else len(text)])
+    return spans
+
+
 def _branch_rows(git: _Git) -> tuple[str, list[tuple[str, str]]]:
     """``(the merge-base, [(row, station package)])``: every row of a tracked ledger the range
     ``merge-base(origin/main, HEAD)..HEAD`` changes whose set of ``fixed`` values at ``HEAD`` is not a subset of the
@@ -1820,7 +1820,10 @@ def prove_row(
                     + (f": {', '.join(stuck)}" if stuck else "")
                 )
         # The fix's net change, reverted tree to last fix commit (D64): `--per-hunk` reverts its hunks one by one.
-        git.run("add", "-A", "--", *reverted, cwd=head)
+        # The reverts updated the index; a file a revert deleted is no pathspec `git add` takes.
+        remaining = [f for f in reverted if (head / f).exists()]
+        if remaining:
+            git.run("add", "-A", "--", *remaining, cwd=head)
         union = git.run(
             # `-R` swaps the side labels, so the prefixes are swapped too: the patch reads `a/` (reverted) to `b/`.
             "diff", "--cached", "-R", "--src-prefix=b/", "--dst-prefix=a/", "-U3", "--no-renames", "--no-color", "--",

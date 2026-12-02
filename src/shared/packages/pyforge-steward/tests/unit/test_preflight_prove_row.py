@@ -1320,6 +1320,21 @@ def test_a_commit_between_two_fix_writing_commits_that_changes_only_their_contex
     assert report.fix_commits == [first, second], report.fix_commits
 
 
+def test_a_fix_that_adds_a_new_module_reverts_to_its_absence(tmp_path: Path) -> None:
+    """Rule 3: a fix-writing commit that adds a file is reverted by deleting it, and the union still reads (the
+    revert updates the index, so the union is staged only for paths that remain; doctor row -3 of PR #2469)."""
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER}, ("DW-z-2",))
+    fix.put({f"{_ALPHA}/two.py": "def two():\n    return 2\n",
+             f"{_ALPHA}/core.py": _blocks("def answer():\n    from alpha import two\n\n    return two.two()",
+                                         "def other():\n    return 'o'", "UNUSED = 1")})  # fmt: skip
+    fix.close("DW-z-2", "test_answer")
+    fix.commit("fix through a new module")
+
+    report = fix.prove("DW-z-2")
+
+    assert report.exit_code == prove_row.EXIT_PROVED, report.message
+
+
 def test_prove_rows_main_judges_the_branch_hunk_by_hunk_and_writes_its_report(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
 ) -> None:

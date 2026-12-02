@@ -235,3 +235,8 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
   exit 2 only when the later commit rewrote the earlier one's lines, so a third follow-up reverts each fix-writing
   commit three-way when the plain revert fails (`git apply -R --index`, then `--3way`, as `git revert` merges); a
   change on the very next line still conflicts. It re-cites row -2 with the fixture that pins it.
+- 2026-12-02, the lane run over all nine branch rows at `31e680a778`: seven proved; doctor row -3 exit 2 because the
+  `--index` revert removes a file its fix commit added from the index too, so the union's `git add -A -- <paths>`
+  rejected that pathspec; and row -2 exit 1, its `_row_spans` hunk a pure add used only by the rules 3-6 block, itself
+  a `name-error` hunk (uncovered, D55). A fourth follow-up stages only the paths a revert leaves, moves `_row_spans`
+  beside `_branch_rows`, its one user, and re-cites row -2 with the fixture that pins the staging.
