@@ -1121,20 +1121,23 @@ def test_acquire_retries_when_the_locked_sidecar_was_unlinked(fs, tmp_path, monk
 def test_acquire_times_out_across_retries(fs, tmp_path, monkeypatch):
     """A sidecar replaced after every successful lock never names the held
     file, so acquire keeps retrying -- and still raises its timeout once
-    ``timeout_s`` passes, never running past the deadline."""
+    ``timeout_s`` passes, never running past the deadline. The spy stops
+    replacing the sidecar after 5 s, so an acquire that lost its deadline
+    check returns a lock and fails here instead of hanging the suite (the
+    independent review of Story 136.7, M1)."""
     sidecar = tmp_path / "ledger.lock"
     real_flock = fcntl.flock
     replaced: list[int] = []
+    start = time.monotonic()
 
     def _flock(fd, operation):
         result = real_flock(fd, operation)
-        if operation == fcntl.LOCK_EX | fcntl.LOCK_NB:
+        if operation == fcntl.LOCK_EX | fcntl.LOCK_NB and time.monotonic() - start < 5.0:
             sidecar.unlink()
             sidecar.write_text("", encoding="utf-8")
             replaced.append(fd)
         return result
 
-    start = time.monotonic()
     with monkeypatch.context() as patch:
         patch.setattr(fcntl, "flock", _flock)
         with pytest.raises(FsError, match="timed out"):
@@ -1142,6 +1145,95 @@ def test_acquire_times_out_across_retries(fs, tmp_path, monkeypatch):
     elapsed = time.monotonic() - start
     assert len(replaced) >= 2, replaced
     assert elapsed < 2.0
+
+
+def test_acquire_closes_a_mismatched_descriptor_before_it_reopens_and_never_sleeps(fs, tmp_path, monkeypatch):
+    """On a mismatch acquire closes the descriptor it locked, then reopens the
+    path at once: no descriptor that still holds a lock on an unlinked file is
+    leaked, and no poll interval is slept between the close and the reopen
+    (the independent review of Story 136.7, M1)."""
+    sidecar = tmp_path / "ledger.lock"
+    real_flock, real_close, real_open, real_sleep = fcntl.flock, os.close, os.open, time.sleep
+    first: list[int] = []
+    events: list[str] = []
+
+    def _flock(fd, operation):
+        result = real_flock(fd, operation)
+        if operation == fcntl.LOCK_EX | fcntl.LOCK_NB and not first:
+            first.append(fd)
+            sidecar.unlink()
+            sidecar.write_text("", encoding="utf-8")
+        return result
+
+    def _close(fd):
+        if first and fd == first[0] and "close" not in events:
+            events.append("close")
+        return real_close(fd)
+
+    def _open(path, flags, *args, **kwargs):
+        if Path(path) == sidecar:
+            events.append("open")
+        return real_open(path, flags, *args, **kwargs)
+
+    def _sleep(seconds):
+        events.append("sleep")
+        return real_sleep(seconds)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(fcntl, "flock", _flock)
+        patch.setattr(os, "close", _close)
+        patch.setattr(os, "open", _open)
+        patch.setattr(time, "sleep", _sleep)
+        lock = fs.acquire_advisory_lock(tmp_path / "ledger", timeout_s=1.0)
+    try:
+        assert events == ["open", "close", "open"]
+    finally:
+        fs.release_advisory_lock(lock)
+
+
+def test_acquire_closes_and_refuses_when_the_sidecar_cannot_be_checked(fs, tmp_path, monkeypatch):
+    """A stat failure other than a missing path, once the lock is taken,
+    closes the locked descriptor and refuses with ``FsError``, never a raw
+    ``OSError`` (the independent review of Story 136.7, M1)."""
+    sidecar = tmp_path / "ledger.lock"
+    real_flock, real_close, real_stat = fcntl.flock, os.close, os.stat
+    locked: list[int] = []
+    closed: list[int] = []
+
+    def _flock(fd, operation):
+        result = real_flock(fd, operation)
+        if operation == fcntl.LOCK_EX | fcntl.LOCK_NB:
+            locked.append(fd)
+        return result
+
+    def _close(fd):
+        closed.append(fd)
+        return real_close(fd)
+
+    def _stat(path, *args, **kwargs):
+        if locked and Path(path) == sidecar:
+            raise PermissionError(13, "Permission denied", str(path))
+        return real_stat(path, *args, **kwargs)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(fcntl, "flock", _flock)
+        patch.setattr(os, "close", _close)
+        patch.setattr(os, "stat", _stat)
+        with pytest.raises(FsError, match="cannot check lock file"):
+            fs.acquire_advisory_lock(tmp_path / "ledger", timeout_s=1.0)
+    assert locked and locked[0] in closed
+
+
+def test_acquire_refuses_on_win32_before_it_creates_the_parent(fs, tmp_path, monkeypatch):
+    """The win32 refusal comes before the ``mkdir``: a lock path whose parent
+    directory does not exist leaves no directory behind (the independent
+    review of Story 136.7, M1)."""
+    parent = tmp_path / "absent"
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "platform", "win32")
+        with pytest.raises(FsError, match="win32"):
+            fs.acquire_advisory_lock(parent / "ledger", timeout_s=1.0)
+    assert not parent.exists()
 
 
 def test_a_negative_timeout_opens_nothing(fs, tmp_path):

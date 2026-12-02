@@ -8078,3 +8078,15 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: marshal
   severity: low
   status: open
+
+### DW-steward-136-7-review-2026-12-02-1: prove-row's rule 4 cannot see a NameError that a test's own thread swallows, so a pure-add hunk can read pinned
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-7-the-advisory-lock-holds-against-every-contender.md`
+  summary: Rule 4 reads a node's failure as unjudged only when its exception line names a missing name the reverted hunks delete. When the name is reached inside a thread the test starts, and the test reports only a later assertion of its own (for example "background holder never acquired the real lock"), the `NameError` never reaches the JUnit report, so the node reads as failing and the reverted pure-add hunk reads `pinned`, not `name-error`. In Story 136.7 the outcome was the same, because the acquire+release hunk that uses the helper is pinned on its own, but in general the rule can pin a pure add no node really fails. Marshal's contention test now re-raises its holder thread's exception (the review's follow-up), which closes this instance only.
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:35-40` (rule 4 in the module docstring); `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py:4226` (the contention test, before its follow-up); the review of Story 136.7, finding L1.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: the independent review of marshal Story 136.7's fix commit `a83878762d` (2026-12-02, Phase 3 PR, branch `harness-parity-phase3`), recorded as a deferred-work row under operator ruling D72 (a Low finding of a mid-stream review becomes a row instead of landing first)
+  fix: either document the blind spot in rule 4 and the burn-down how-to (a test that runs the reached code in a thread must re-raise the thread's exception), or have prove-row's per-hunk judge read a pure-add hunk as `name-error` when the reverted name appears in the node's captured output.
+  owner: steward
+  severity: low
+  status: open

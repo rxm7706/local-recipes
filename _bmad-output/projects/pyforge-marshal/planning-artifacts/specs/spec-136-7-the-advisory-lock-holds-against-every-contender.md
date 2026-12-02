@@ -817,3 +817,24 @@ four).
   - `tests/unit/test_fs_local.py` imports `fcntl`, `subprocess` and `sys` at module level for the new tests; the two
     worker processes get the parent's `sys.path` as their `PYTHONPATH`, so they import the `fs_local` the run imported.
   - The three rows are closed `fixed:` in the fix commit, each naming the ten row nodes; AC12 runs on the commit.
+- 2026-12-02, the independent review of the fix commit `a83878762d` (ruling D66; a fresh-context reviewer, read-only,
+  report `review-136-7.md` in the Phase 3 notes folder): approve with follow-ups, no High, one Medium, five Lows. It
+  reproduced the red (11 failed), re-ran `prove-row --per-hunk` on the first row (exit 0, every judged hunk `pinned`,
+  empty window) and accepted git's one acquire+release hunk under rule 5.
+  - M1 (Medium), landed in a test-only follow-up commit before Story 136.4's first commit: four behaviours inside the
+    one pinned acquire+release hunk failed no node, and dropping the deadline check after a mismatch hung
+    `test_acquire_times_out_across_retries`. Three tests are added and that one is bounded:
+    `test_acquire_closes_a_mismatched_descriptor_before_it_reopens_and_never_sleeps`,
+    `test_acquire_closes_and_refuses_when_the_sidecar_cannot_be_checked` and
+    `test_acquire_refuses_on_win32_before_it_creates_the_parent`; the across-retries spy stops replacing the sidecar
+    after 5 s, so a lost deadline check fails in about 6 s instead of hanging. Each of the review's five mutations
+    (no close on a mismatch, no `FsError` on another stat error, the win32 refusal after the `mkdir`, a sleep before
+    the reopen, no deadline check) now fails one of these nodes, run on a scratch copy of the source. They are plain
+    tests, not row nodes, so no `fixed:` line moves and the commit is not a fix-writing commit.
+  - L1: the contention test now re-raises its holder thread's exception, so a `NameError` there reaches the JUnit
+    report; prove-row's blind spot is `DW-steward-136-7-review-2026-12-02-1` (ruling D72).
+  - L3: `tests/durations/pyforge-marshal.json` moves the renamed contention test's key and adds the new `fs_local`
+    nodes, stored at three workers (team memory `move-a-renamed-tests-durations-key`).
+  - L4: each row's `verified:` line now names every node's red run.
+  - L2 and L5 are rows `DW-marshal-136-7-review-2026-12-02-1` and `-2` (ruling D72): each needs a source hunk of this
+    Story (a docstring, the `.gitignore` comment), which lands only with a `fixed:` line on the three rows.

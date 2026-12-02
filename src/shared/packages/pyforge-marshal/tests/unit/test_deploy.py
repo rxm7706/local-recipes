@@ -4252,9 +4252,15 @@ def test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skip
     holder_fs = LocalFs()
     release_event = threading.Event()
     held_event = threading.Event()
+    holder_errors: list[BaseException] = []
 
     def _hold_lock():
-        lock = holder_fs.acquire_advisory_lock(ledger_path, timeout_s=5.0)
+        try:
+            lock = holder_fs.acquire_advisory_lock(ledger_path, timeout_s=5.0)
+        except BaseException as exc:  # handed to the main thread, re-raised there
+            holder_errors.append(exc)
+            held_event.set()  # wake the main thread now, not after its wait times out
+            return
         held_event.set()
         release_event.wait(timeout=5.0)
         holder_fs.release_advisory_lock(lock)
@@ -4262,7 +4268,12 @@ def test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skip
     holder = threading.Thread(target=_hold_lock, daemon=True)
     holder.start()
     try:
-        assert held_event.wait(timeout=5.0), "background holder never acquired the real lock"
+        held = held_event.wait(timeout=5.0)
+        if holder_errors:
+            # The independent review of Story 136.7 (L1): a holder that raised fails the test with its own
+            # exception, so prove-row's rule 4 reads it, never the swallowed thread's assertion below.
+            raise holder_errors[0]
+        assert held, "background holder never acquired the real lock"
 
         exit_code = deploy_module.run_reconcile_completions(_args(), vcs=vcs, fs=LocalFs(), harness=harness)
     finally:
