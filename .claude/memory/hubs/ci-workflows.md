@@ -19,3 +19,5 @@ Read when: editing a workflow under .github/workflows/ or reading a CI run's tim
 - [preflight-reads-only-matrix-equality-step-conditions](../feedback/preflight-reads-only-matrix-equality-step-conditions.md) — Write a step if: as matrix.<key> == '<value>' only; preflight selection understands no other form
 - [install-test-environments-at-job-setup](../feedback/install-test-environments-at-job-setup.md) — Install a pixi environment a suite needs at job setup, not in a fixture mid-suite under a lock
 - [build-run-only-ci-images-uncompressed](../feedback/build-run-only-ci-images-uncompressed.md) — Build a CI image that is only run on the runner with compression=uncompressed; never one that is pushed
+- [consolidating-ci-lanes-diff-the-trigger-union](../feedback/consolidating-ci-lanes-diff-the-trigger-union.md) — When merging CI workflows into one, compute the union of their path triggers per event by script and diff the new file
+- [gh-run-list-limit-caps-counts](../feedback/gh-run-list-limit-caps-counts.md) — Never count workflow runs or success ratios with gh run list --limit; it returns only the newest N. Read total_count

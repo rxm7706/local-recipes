@@ -8,3 +8,12 @@ Read when: no topic hub fits.
 - [negative-claims-need-the-systems-own-listing](../feedback/negative-claims-need-the-systems-own-listing.md) — Prove "X does not run Y" with the system's own listing (detectors.py --list, pixi task list), never a grep
 - [parallel-adversarial-review-validated](../feedback/parallel-adversarial-review-validated.md) — Review every non-trivial diff with two independent adversarial reviewers given only the diff, before patching
 - [your-own-prior-claim-is-not-evidence](../feedback/your-own-prior-claim-is-not-evidence.md) — Re-derive your own earlier diagnosis from the source before acting on it, and correct the record when it was wrong
+- [check-an-upstream-item-live-before-naming-its-state](../feedback/check-an-upstream-item-live-before-naming-its-state.md) — Read an upstream issue or PR live (kind, state, merged_at, state_reason) before calling it open, filed or trackable
+- [derive-enumerations-from-the-filesystem-and-warn](../feedback/derive-enumerations-from-the-filesystem-and-warn.md) — Derive lists of projects, homes or lines from the filesystem and warn when one is missing; never hand-enumerate
+- [guard-a-derived-overwrite-on-its-payload](../feedback/guard-a-derived-overwrite-on-its-payload.md) — Before a derived value overwrites a stored one, guard on the payload count, not on the container being non-empty
+- [measure-with-the-real-parser](../feedback/measure-with-the-real-parser.md) — Measure a repo artifact with the parser its consuming code ships, never with a regex written on the spot
+- [never-pair-pipefail-with-grep-q-on-a-long-producer](../feedback/never-pair-pipefail-with-grep-q-on-a-long-producer.md) — Never branch on producer | grep -q under set -o pipefail; the producer's SIGPIPE turns a match into exit 141
+- [reverify-prior-pass-rejections](../feedback/reverify-prior-pass-rejections.md) — In a multi-pass review, test the factual premise of an earlier pass's rejection before inheriting it
+- [verify-before-destructive-or-debt-claims](../feedback/verify-before-destructive-or-debt-claims.md) — Before deleting flagged debt or forcing past a safety refusal, read the tool's own source; defer if not conclusive
+- [verify-every-project-a-command-mutates](../feedback/verify-every-project-a-command-mutates.md) — Scope a verification to everything the command writes, not only to the project the task is about
+- [verify-frontmatter-after-edit](../feedback/verify-frontmatter-after-edit.md) — After editing a file with YAML frontmatter, check the block survived; a formatter can collapse it to one token
