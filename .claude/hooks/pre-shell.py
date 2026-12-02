@@ -103,6 +103,7 @@ class Context:
     file_path: Optional[str] = None
     cwd: str = "."
     repo_root: Path = field(default_factory=Path)
+    #: The conda_forge_server submission tool the call names (`submit_pr`, ...), in any spelling, or None (Story 158.1).
     mcp_tool_name: Optional[str] = None
     mcp_tool_input: dict[str, Any] = field(default_factory=dict)
 
@@ -115,20 +116,35 @@ _MCP_SUBMISSION_SERVER = "conda_forge_server"
 _MCP_SUBMISSION_SHORT = frozenset({"submit_pr", "prepare_submission_branch", "migrate_to_v1"})
 
 
-def _mcp_full_name(tool_name: str, server: Optional[str] = None) -> Optional[str]:
-    """`mcp__<server>__<tool>` for an MCP tool in any harness's spelling, or None when it is not one.
+def _mcp_submission_server(server: str) -> bool:
+    """`conda_forge_server` under any server-name prefix (`plugin_cfe_conda_forge_server`), `-` read as `_`."""
+    server = server.replace("-", "_")
+    return server == _MCP_SUBMISSION_SERVER or server.endswith("_" + _MCP_SUBMISSION_SERVER)
 
-    Cursor's `preToolUse` names an MCP tool `MCP:<tool>` with no server, so a short name that is one of
-    conda_forge_server's submission tools reads as that tool: a same-named tool of another server is held to the
-    same rule, which only ever over-denies.
-    """
-    if tool_name.startswith("mcp__"):
-        return tool_name
-    if tool_name.startswith("MCP:"):
-        short = tool_name[len("MCP:"):]
-        return f"mcp__{_MCP_SUBMISSION_SERVER}__{short}" if short in _MCP_SUBMISSION_SHORT else f"mcp__?__{short}"
-    if server:
-        return f"mcp__{server}__{tool_name}"
+
+def _mcp_submission_tool(name: str, server: Optional[str] = None) -> Optional[str]:
+    """The short name of the conda_forge_server submission tool a call names, in any harness's spelling, or None
+    (steward Story 158.1). The whole name is read lower-cased: `mcp__<server>__<tool>` (Claude Code), `mcp_<server>_<tool>`
+    (Gemini CLI), `<server>-<tool>`, `<server>/<tool>` and `<server>.<tool>`, Cursor's `MCP:<tool>`, and a bare `<tool>`
+    beside `mcp_server_name` (Cursor's `beforeMCPExecution`). The server matches when it is conda_forge_server under
+    any prefix; `MCP:<tool>` names none, so a same-named tool of another server is held to the rule there, which only
+    ever over-denies."""
+    lowered = name.lower()
+    if lowered.startswith("mcp:"):
+        tool = lowered[len("mcp:"):]
+        return tool if tool in _MCP_SUBMISSION_SHORT else None
+    for tool in _MCP_SUBMISSION_SHORT:
+        if lowered == tool:
+            return tool if server is not None and _mcp_submission_server(server.lower()) else None
+        if lowered.startswith("mcp__") and lowered.endswith("__" + tool):
+            named = lowered[len("mcp__") : -len(tool) - 2]
+        elif lowered.startswith("mcp_") and lowered.endswith("_" + tool):
+            named = lowered[len("mcp_") : -len(tool) - 1]
+        elif len(lowered) > len(tool) + 1 and lowered.endswith(tool) and lowered[-len(tool) - 1] in "-/.":
+            named = lowered[: -len(tool) - 1]
+        else:
+            continue
+        return tool if _mcp_submission_server(named) else None
     return None
 
 
@@ -140,8 +156,7 @@ def _is_gated_tool(payload: dict[str, Any]) -> bool:
     if tool_name in _SHELL_TOOLS or tool_name in _EDIT_TOOLS:
         return True
     server = payload.get("mcp_server_name")
-    full = _mcp_full_name(tool_name, server if isinstance(server, str) else None)
-    return full is not None and full.rsplit("__", 1)[-1] in _MCP_SUBMISSION_SHORT
+    return _mcp_submission_tool(tool_name, server if isinstance(server, str) else None) is not None
 
 
 def detect(payload: dict[str, Any]) -> tuple[str, str]:
@@ -161,7 +176,7 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
             return "claude", "bash"
         if tool_name in ("Edit", "Write", "NotebookEdit"):
             return "claude", "edit_write"
-        if isinstance(tool_name, str) and tool_name.startswith("mcp__"):
+        if isinstance(tool_name, str) and (tool_name.startswith("mcp__") or _mcp_submission_tool(tool_name)):
             return "claude", "mcp"
         return "claude", "other"
     if event == "preToolUse":
@@ -169,7 +184,7 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
             return "cursor", "bash"
         if tool_name in _EDIT_TOOLS:
             return "cursor", "edit_write"
-        if isinstance(tool_name, str) and tool_name.startswith("MCP:"):
+        if isinstance(tool_name, str) and (tool_name.startswith("MCP:") or _mcp_submission_tool(tool_name)):
             return "cursor", "mcp"
         return "cursor", "other"
     if event == "beforeShellExecution":
@@ -210,18 +225,13 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
     repo_root = find_repo_root(cwd)
     mcp_tool_name: Optional[str] = None
     mcp_tool_input: dict[str, Any] = {}
-    if harness == "claude" and kind == "mcp":
-        mcp_tool_name = payload.get("tool_name")
-        raw_input = payload.get("tool_input")
-        if isinstance(raw_input, dict):
-            mcp_tool_input = raw_input
-    elif harness == "cursor" and kind == "mcp":
-        # preToolUse: `MCP:<tool>` with an object input; beforeMCPExecution: the bare tool name, `mcp_server_name`
-        # and the input as a JSON string.
+    if kind == "mcp":
+        # Claude's PreToolUse and Cursor's preToolUse: the tool's name in any spelling, with an object input;
+        # Cursor's beforeMCPExecution: the bare tool name, `mcp_server_name` and the input as a JSON string.
         name = payload.get("tool_name")
         server = payload.get("mcp_server_name")
         if isinstance(name, str):
-            mcp_tool_name = _mcp_full_name(name, server if isinstance(server, str) else None)
+            mcp_tool_name = _mcp_submission_tool(name, server if isinstance(server, str) else None)
         raw_input = payload.get("tool_input")
         if isinstance(raw_input, str):
             try:
@@ -2018,13 +2028,6 @@ _CONDA_SMITHY_OUTWARD = frozenset(
         "rotate-binstar-token",
     }
 )
-_MCP_OUTWARD_TOOLS = frozenset(
-    {
-        "mcp__conda_forge_server__submit_pr",
-        "mcp__conda_forge_server__prepare_submission_branch",
-        "mcp__conda_forge_server__migrate_to_v1",
-    }
-)
 
 
 def _normalize_repo_slug(text: str) -> Optional[str]:
@@ -2786,9 +2789,9 @@ def match_outward_package_submission(ctx: Context, rule: dict[str, Any]) -> Opti
 def match_outward_mcp_submission(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     reason = str(rule["reason"])
     name = ctx.mcp_tool_name
-    if not name or name not in _MCP_OUTWARD_TOOLS:
+    if name is None:
         return None
-    if name == "mcp__conda_forge_server__migrate_to_v1":
+    if name == "migrate_to_v1":
         return reason
     dry = ctx.mcp_tool_input.get("dry_run")
     if dry is True:

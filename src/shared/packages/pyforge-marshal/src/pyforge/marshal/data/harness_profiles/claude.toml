@@ -42,8 +42,10 @@ verified = true
 notes = "Verified 2026-08-27: authenticated (claude.ai), smoke-tested -p invocation shape."
 # steward Story 156.5 (spec-pyforge-marshal CAP-306): the date a live session of this harness was denied by the
 # session hook, and where that denial is recorded. Written only from a live denial; an overlay may clear it.
-hook_live_verified = 2026-11-30
-hook_live_verified_evidence = "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know.md, Spec Change Log 2026-11-30: in a live Claude Code session in this repository, .claude/hooks/pre-shell.py denied a Write to a SPEC.md path (direct-write-governed-path), the shell command `pixi add no-such-package-hook-live-probe-156-5` (pixi-add-or-update), and mcp__conda_forge_server__submit_pr for the recipe no-such-recipe-hook-live-probe-156-5 without dry_run (outward-mcp-submission)."
+# Steward Story 158.1 (operator ruling D51) re-verified it from this profile's own argv; Story 156.5's record of
+# 2026-11-30 came from an interactive session.
+hook_live_verified = 2026-12-02
+hook_live_verified_evidence = '''_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config.md, Spec Change Log 2026-12-02: one headless Claude Code 2.1.332 session, run with this profile's argv (-p --permission-mode bypassPermissions --settings {"pluginConfigs":{"agents-md@builtin":{"options":{"instructionFiles":"claude-md-and-agents-md"}}}} --session-id 06cb8f41-e9b9-4874-aa60-f97a15b20730) plus --strict-mcp-config --mcp-config <a scratch config registering conda_forge_server as cfe_conda_forge_server> --output-format stream-json --verbose, was denied by .claude/hooks/pre-shell.py a Write to a SPEC.md path (direct-write-governed-path), the shell command `pixi add no-such-package-hook-live-probe-158-1` (pixi-add-or-update), and mcp__cfe_conda_forge_server__submit_pr for the recipe no-such-recipe-hook-live-probe-158-1 without dry_run (outward-mcp-submission), each tool result carrying its roster reason; the scrubbed stream is tests/scripts/fixtures/claude_hooks/live-denial-158-1-2.1.332.jsonl.'''
 
 # Story 85.1 (CAP-286): verification fix turn. Story 85.3: resume the session the launch pinned with
 # `--session-id` (`--resume <id>` alone -- claude 2.1.284 refuses `--session-id` beside `--resume` unless

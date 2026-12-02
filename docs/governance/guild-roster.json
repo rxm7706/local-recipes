@@ -580,7 +580,7 @@
     {
       "id": "outward-mcp-submission",
       "applies_to": "mcp",
-      "trigger": "mcp__conda_forge_server__submit_pr or prepare_submission_branch with dry_run not true; mcp__conda_forge_server__migrate_to_v1",
+      "trigger": "a conda_forge_server submission tool: submit_pr or prepare_submission_branch with dry_run not true, and migrate_to_v1, in any harness spelling (mcp__<server>__<tool>, mcp_<server>_<tool>, <server>-<tool>, <server>/<tool>, <server>.<tool>, Cursor's MCP:<tool>, a bare <tool> beside mcp_server_name), the name read in lower case with hyphens as underscores, the server conda_forge_server or any name ending in _conda_forge_server (a prefix such as a Claude plugin's) (steward Story 158.1)",
       "reason": "conda_forge_server MCP submission without dry_run, and migrate_to_v1, are outward work -- hand the operator the tool call (dry_run true for submit/prepare only) and wait for explicit confirmation."
     },
     {

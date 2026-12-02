@@ -2953,3 +2953,106 @@ def test_157_4_review_a_tag_push_or_an_abbreviated_dry_run_on_main_stays_allowed
         "git push 2>&1 origin feature-x",
     ):
         _assert_allowed(command, push_fixture)
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.1 (spec-pyforge-steward CAP-165, amended 2026-11-30): the MCP rule reads a conda_forge_server
+# submission tool in every harness spelling and under any server-name prefix, through main(), in every envelope:
+# Claude's PreToolUse, Cursor's preToolUse and Cursor's beforeMCPExecution (findings B7 and M14).
+# --------------------------------------------------------------------------
+
+_SPELLINGS_158_1 = (
+    "mcp__plugin_cfe_conda_forge_server__submit_pr",
+    "mcp__conda-forge-server__submit_pr",
+    "mcp__Conda-Forge-Server__submit_pr",
+    "mcp_conda_forge_server_submit_pr",
+    "conda_forge_server-submit_pr",
+    "conda-forge-server/submit_pr",
+    "conda_forge_server.migrate_to_v1",
+    "MCP:submit_pr",
+)
+_CLAUDE_SPELLINGS_158_1 = tuple(s for s in _SPELLINGS_158_1 if s.startswith("mcp__"))
+
+
+def _mcp_envelopes(tool_name: str, tool_input: dict[str, Any], cwd: Path, server: str = "conda_forge_server"):
+    """One MCP call in each envelope: (harness, payload)."""
+    claude = _claude_mcp(tool_name, tool_input, cwd)
+    pre = _cursor_captured("preToolUse:MCP:get_conda_name", cwd)
+    pre["tool_name"], pre["tool_input"] = tool_name, dict(tool_input)
+    before = _cursor_captured("beforeMCPExecution:get_conda_name", cwd)
+    before["tool_name"], before["tool_input"], before["mcp_server_name"] = tool_name, json.dumps(tool_input), server
+    return [("claude", claude), ("cursor", pre), ("cursor", before)]
+
+
+def _mcp_deny_reason(harness: str, result: subprocess.CompletedProcess) -> Optional[str]:
+    return _claude_deny_reason(result) if harness == "claude" else _cursor_agent_message(result)
+
+
+def test_158_1_submission_tool_denied_in_every_spelling_and_envelope_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_session_denial_reason("outward-mcp-submission")
+    for spelling in _SPELLINGS_158_1:
+        for harness, payload in _mcp_envelopes(spelling, {"recipe_name": "no-such-recipe"}, fake_repo):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0, (spelling, payload["hook_event_name"], result.stderr)
+            assert _mcp_deny_reason(harness, result) == reason, (spelling, payload["hook_event_name"], result.stdout)
+    bare = _mcp_envelopes("submit_pr", {"recipe_name": "x"}, fake_repo, server="cfe_conda_forge_server")[2]
+    assert _mcp_deny_reason("cursor", _hook_child(bare[1], fake_repo)) == reason
+
+
+def test_158_1_dry_run_submission_allowed_in_every_spelling_and_envelope(fake_repo: Path) -> None:
+    for spelling in (s for s in _SPELLINGS_158_1 if not s.endswith("migrate_to_v1")):
+        for _harness, payload in _mcp_envelopes(spelling, {"recipe_name": "x", "dry_run": True}, fake_repo):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0 and result.stdout.strip() == "", (spelling, payload["hook_event_name"])
+
+
+def test_158_1_detect_reads_an_unprefixed_spelling_as_mcp_in_each_envelope(hook_module) -> None:
+    for spelling in _SPELLINGS_158_1:
+        assert hook_module.detect({"hook_event_name": "PreToolUse", "tool_name": spelling}) == ("claude", "mcp")
+        assert hook_module.detect({"hook_event_name": "preToolUse", "tool_name": spelling}) == ("cursor", "mcp")
+        assert hook_module.detect({"hook_event_name": "beforeMCPExecution", "tool_name": spelling}) == ("cursor", "mcp")
+
+
+def test_158_1_another_servers_tool_stays_allowed(fake_repo: Path) -> None:
+    for spelling in ("mcp__linear__submit_pr", "linear-submit_pr", "mcp_linear_submit_pr", "mcp__conda_forge_serverx__submit_pr"):
+        for _harness, payload in _mcp_envelopes(spelling, {"recipe_name": "x"}, fake_repo, server="linear"):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0 and result.stdout.strip() == "", (spelling, payload["hook_event_name"])
+    for name in ("mcp__conda_forge_server__validate_recipe", "submit_pr"):
+        claude = _hook_child(_claude_mcp(name, {"recipe_name": "x"}, fake_repo), fake_repo)
+        assert claude.returncode == 0 and claude.stdout.strip() == "", name
+
+
+def test_158_1_unknown_payload_with_a_prefixed_name_fails_closed(fake_repo: Path) -> None:
+    payload = {
+        "hook_event_name": "BeforeTool",
+        "tool_name": "mcp__plugin_cfe_conda_forge_server__submit_pr",
+        "tool_input": {"recipe_name": "x"},
+        "cwd": str(fake_repo),
+    }
+
+    result = _run_process(payload, fake_repo)
+
+    assert result.returncode == 2, result
+    assert ".claude/hooks/pre-shell.py" in result.stderr
+    assert ".claude/hooks/pre-shell.py" in json.loads(result.stdout.strip())["agent_message"]
+
+
+def test_158_1_claude_settings_mcp_matcher_reaches_every_prefixed_and_mixed_case_spelling() -> None:
+    settings = json.loads((REPO_ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    (entry,) = [e for e in settings["hooks"]["PreToolUse"] if "submit_pr" in e.get("matcher", "")]
+    matcher = re.compile(entry["matcher"])
+    for spelling in _CLAUDE_SPELLINGS_158_1 + ("mcp__conda_forge_server__prepare_submission_branch",):
+        assert matcher.fullmatch(spelling), spelling
+    for other in ("mcp__conda_forge_server__validate_recipe", "Bash", "Read"):
+        assert not matcher.fullmatch(other), other
+    assert entry["hooks"][0]["command"].endswith(".claude/hooks/pre-shell.py")
+
+
+def test_158_1_cursor_pretooluse_matcher_reaches_every_cursor_spelling() -> None:
+    hooks = json.loads((REPO_ROOT / ".cursor" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+    (entry,) = hooks["preToolUse"]
+    matcher = re.compile(entry["matcher"])
+    for spelling in _SPELLINGS_158_1 + ("MCP:prepare_submission_branch", "conda_forge_server-migrate_to_v1"):
+        assert matcher.search(spelling), spelling
+    assert not matcher.search("Read")
