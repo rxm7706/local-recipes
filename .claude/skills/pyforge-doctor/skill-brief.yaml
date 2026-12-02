@@ -80,6 +80,17 @@ scope:
     takes --base and --head. deferred-work FAILs a resolution line dated
     2026-11-30 or later that lacks its verdict's evidence
     (resolution-line-uncited).
+    Updated 2026-12-02 as 0.1.8 (after doctor Story 78.2, spec-pyforge-doctor
+    CAP-102 amended 2026-11-30): one export, main in sources/__main__.py, moved
+    from L297 to L306, none added or removed. Carry: the sources dispatcher
+    takes --fail-unevaluable, valid only for hunk-survival: its cannot-evaluate
+    WARN, and a raised gather's WARN, become one FAIL hunk-survival-unevaluable
+    with unevaluable: true; the blocking Detectors step passes it, the advisory
+    sweep and hunk-survival-check never do. hunk-survival's undone rule also
+    counts each telling line against the fix commit's own post-image (a revert
+    of one site of a repeated line reads as undone; a pure addition also needs
+    its pre-image back, so a refactor folding two added copies into one helper
+    stands).
   rationale:
     recommended: specific-modules
     chosen: specific-modules

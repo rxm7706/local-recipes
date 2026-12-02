@@ -80,7 +80,10 @@ not resolve, naming the row, the commit that wrote the line and each citation wi
 when no line fails, one ``hunk-survival-citation`` OK whose evidence holds ``judged``, ``judged_rows`` and
 ``grandfathered``, reported beside any survival FAIL. An unresolvable ``base`` or ``head``, no merge base, a ledger blob
 that cannot be read, or a commit whose committer date cannot be read is one cannot-evaluate WARN (``hunk-survival-unevaluable``, ``spec-pyforge-doctor:AD-15``); anything
-else raised is folded into one WARN by the outer ``degrade_on_exception`` net.
+else raised is folded into one WARN by the outer ``degrade_on_exception`` net. With ``--fail-unevaluable`` (doctor
+Story 78.2, ``DW-doctor-cursor-pilot-2026-11-30-3``), which the blocking Detectors step passes and the advisory sweep
+and ``hunk-survival-check`` do not, either WARN is one FAIL ``hunk-survival-unevaluable`` with ``unevaluable: true``,
+so a checkout that lost its base reds the step instead of passing it.
 
 **Plain git, read-only, independent.** Every git read goes through ``cli_bridge.run_git``
 (``spec-pyforge-doctor:AD-5``); no station package is imported (``spec-pyforge-doctor:AD-1``,
@@ -943,7 +946,9 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
     return tuple(findings)
 
 
-def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tuple[Finding, ...]:
+def gather(
+    target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD", unevaluable_fails: bool = False
+) -> tuple[Finding, ...]:
     """Judge whether each row resolved in ``merge-base(base, head)..head`` still has its fix at ``head``, whether a
     test-only row's fix touched tests only, and whether each resolution line the range wrote that stands at ``head``
     cites only what exists (``spec-pyforge-doctor:CAP-102``; ruling D69).
@@ -953,5 +958,26 @@ def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tupl
     planning-only ``fixed:`` line that names no code commit, else one citation OK with its counts (Story 78.1); one
     cannot-evaluate WARN when the range or a ledger cannot be read. The outer ``degrade_on_exception`` net folds
     anything else into one WARN.
+
+    With ``unevaluable_fails`` (``--fail-unevaluable``, which the blocking Detectors step passes; doctor Story 78.2,
+    ``spec-pyforge-doctor:AD-15``), each of those two WARNs is one FAIL with check ``hunk-survival-unevaluable`` and
+    evidence ``unevaluable: true``: the cannot-evaluate WARN keeps its check and evidence, and the outer net's WARN
+    keeps its ``exception``. Nothing else changes.
     """
-    return degrade_on_exception(Source.HUNK_SURVIVAL, _CHECK, lambda: _gather(target, base, head))
+    findings = degrade_on_exception(Source.HUNK_SURVIVAL, _CHECK, lambda: _gather(target, base, head))
+    if not unevaluable_fails:
+        return findings
+    # `_gather` reports a WARN only as `_unevaluable`'s; a WARN with `exception` is `degrade_on_exception`'s.
+    return tuple(
+        Finding(
+            source=finding.source,
+            check=_CHECK_UNEVALUABLE,
+            status=DoctorStatus.FAIL,
+            message=finding.message,
+            evidence={**finding.evidence, UNEVALUABLE_EVIDENCE_KEY: True},
+        )
+        if finding.status is DoctorStatus.WARN
+        and (finding.check == _CHECK_UNEVALUABLE or "exception" in finding.evidence)
+        else finding
+        for finding in findings
+    )

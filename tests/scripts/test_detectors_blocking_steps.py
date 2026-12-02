@@ -14,6 +14,11 @@ directly. No ``act``:
   ``DW-doctor-cursor-pilot-2026-11-30-1``): commits on ``39eade43aa``, dated on ``RESOLUTION_EVIDENCE_CUTOFF``, whose
   resolution lines cite a path, a test node and a SHA that do not exist, naming ``hunk-survival-citation`` for each and
   ``hunk-survival-unbacked-fix`` for the ``fixed:`` line committed alone;
+* the hunk-survival step exits 2 on the same audit's repeated-line probes (doctor Story 78.2, row
+  ``DW-doctor-cursor-pilot-2026-11-30-2``): commits on ``61a9c63eeb`` that revert only the ``OsvEngine`` site of
+  ``03a5cff7a6`` or only the ``cli.py:1857`` line of ``6469e67443``, each line still standing elsewhere in its file;
+* the hunk-survival step runs with ``--fail-unevaluable`` and exits 2 on a clone with no ``refs/remotes/origin/main``,
+  naming ``hunk-survival-unevaluable`` (doctor Story 78.2, row ``DW-doctor-cursor-pilot-2026-11-30-3``);
 * both exit 0 on this branch.
 
 The hunk-survival case needs this repository's history (the Detectors scripts-suite job checks out with
@@ -54,12 +59,14 @@ _WARDEN = "src/shared/packages/pyforge-warden/src/pyforge/warden"
 
 
 def _step_argv(source: str) -> list[str]:
-    """The blocking step's own ``run:`` line for ``source``, as an argv for this interpreter."""
+    """The blocking step's own ``run:`` line for ``source``, its flags included (``hunk-survival`` runs with
+    ``--fail-unevaluable``, doctor Story 78.2), as an argv for this interpreter."""
     workflow = yaml.safe_load(_WORKFLOW.read_text(encoding="utf-8"))
     runs = [str(step.get("run", "")).strip() for step in workflow["jobs"]["detectors"]["steps"]]
-    command = f"{_INTERPRETER} -m pyforge.doctor.sources {source}"
-    assert command in runs, f"no Detectors step runs {command!r}"
-    return [sys.executable, *command.removeprefix(_INTERPRETER).split()]
+    command = f"{_INTERPRETER} -m pyforge.doctor.sources {source}".split()
+    matches = [run for run in runs if run.split()[: len(command)] == command]
+    assert len(matches) == 1, f"expected one Detectors step running {' '.join(command)!r}, found {len(matches)}"
+    return [sys.executable, *matches[0].removeprefix(_INTERPRETER).split()]
 
 
 def _run(argv: list[str], cwd: Path) -> subprocess.CompletedProcess[str]:
@@ -103,6 +110,24 @@ def test_detectors_blocking_hunk_survival_step_reds_the_burn_down_range(tmp_path
     findings = json.loads(result.stdout)
     failed = {f["evidence"]["id"] for f in findings if f["status"] == "fail"}
     assert set(_BURN_DOWN_ROWS) <= failed, sorted(set(_BURN_DOWN_ROWS) - failed)
+
+
+def test_detectors_blocking_hunk_survival_step_reds_a_lost_base(tmp_path: Path) -> None:
+    argv = _step_argv("hunk-survival")
+    assert "--fail-unevaluable" in argv, argv
+    clone = tmp_path / "clone"
+    common = Path(_git(_ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
+    _git(tmp_path, "clone", "--quiet", "--shared", "--no-checkout", str(common), str(clone))
+    _git(clone, "update-ref", "-d", "refs/remotes/origin/main")
+    assert _run(["git", "rev-parse", "--verify", "--quiet", "refs/remotes/origin/main"], clone).returncode
+
+    result = _run([*argv, "--json"], clone)
+
+    assert result.returncode == 2, result.stdout[-2000:] + result.stderr[-2000:]
+    findings = json.loads(result.stdout)
+    assert [(f["check"], f["status"], f["evidence"].get("unevaluable")) for f in findings] == [
+        ("hunk-survival-unevaluable", "fail", True)
+    ], findings
 
 
 @pytest.mark.parametrize("source", ["deferred-work", "hunk-survival"])

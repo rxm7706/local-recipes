@@ -281,6 +281,15 @@ def _build_parser() -> argparse.ArgumentParser:
         help=f"head revision for {' / '.join(repr(s) for s in _HEAD_SOURCES)} only (default HEAD)",
     )
     parser.add_argument(
+        "--fail-unevaluable",
+        action="store_true",
+        help=(
+            f"valid only for source {Source.HUNK_SURVIVAL.value!r}: a range it cannot read, or a gather that "
+            "raised, is one FAIL (hunk-survival-unevaluable) instead of a WARN -- the blocking Detectors step's "
+            "flag (doctor Story 78.2)"
+        ),
+    )
+    parser.add_argument(
         "--inv",
         metavar="INV",
         nargs="*",
@@ -321,6 +330,8 @@ def main(argv: list[str] | None = None) -> int:
         parser.error(
             f"argument --head: only valid for {', '.join(repr(s) for s in _HEAD_SOURCES)}, got {args.source!r}"
         )
+    if args.fail_unevaluable and args.source != Source.HUNK_SURVIVAL.value:
+        parser.error(f"argument --fail-unevaluable: only valid for {Source.HUNK_SURVIVAL.value!r}, got {args.source!r}")
     if args.inv is not None and args.source not in (Source.DREAM_CHAIN.value, Source.CHAIN_COMPLETENESS.value):
         parser.error(
             f"argument --inv: only valid for {Source.DREAM_CHAIN.value!r} or "
@@ -359,11 +370,15 @@ def main(argv: list[str] | None = None) -> int:
             base=args.base or ORIGIN_MAIN,
             head=args.head or "HEAD",
         )
-    elif args.source == Source.HUNK_SURVIVAL.value and (args.base is not None or args.head is not None):
+    elif args.source == Source.HUNK_SURVIVAL.value and (
+        args.base is not None or args.head is not None or args.fail_unevaluable
+    ):
+        # The blocking Detectors step passes --fail-unevaluable with no --base/--head (doctor Story 78.2).
         findings = hunk_survival.gather(
             target,
             base=args.base or ORIGIN_MAIN,
             head=args.head or "HEAD",
+            unevaluable_fails=args.fail_unevaluable,
         )
     elif args.source == Source.LEDGER_DIRECTION.value and args.base is not None:
         if args.head is not None:

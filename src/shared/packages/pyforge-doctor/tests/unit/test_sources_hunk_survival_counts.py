@@ -34,6 +34,8 @@ from pyforge.doctor.sources import hunk_survival
 _DAY = "2026-11-20"
 _ROW = "DW-p-1"
 _SURVIVAL = "hunk-survival"
+_UNEVALUABLE = "hunk-survival-unevaluable"
+_FLAG = "--fail-unevaluable"
 
 # `cli_bridge.run_git` reads os.environ at call time, so an inherited GIT_DIR must not decide what a gather sees.
 _LEAKY_GIT_VARS = (
@@ -372,6 +374,90 @@ def test_row_an_unreverted_fix_of_a_repeated_line_stands(tmp_path: Path) -> None
     assert code == 0, findings
     assert not _failed(findings), findings
     assert [f["evidence"]["judged"] for f in _ok(findings)] == [1], findings
+
+
+# ---------------------------------------------------------------------------------------------------------------
+# Row -3's nodes: --fail-unevaluable.
+# ---------------------------------------------------------------------------------------------------------------
+
+
+def _only(findings: list[dict]) -> dict:
+    assert len(findings) == 1, findings
+    return findings[0]
+
+
+def test_row_fail_unevaluable_fails_an_unresolvable_base(tmp_path: Path) -> None:
+    repo = _Repo(tmp_path, _CLI, _CLI_BASE)
+
+    code, findings = _run(repo.path, "--base", "refs/heads/no-such-ref", _FLAG)
+    bare_code, bare = _run(repo.path, "--base", "refs/heads/no-such-ref")
+
+    failed = _only(findings)
+    assert (code, failed["check"], failed["status"]) == (2, _UNEVALUABLE, "fail"), findings
+    assert failed["evidence"]["unevaluable"] is True
+    assert failed["evidence"]["base"] == "no-such-ref"  # the ref as refs.display_ref shows it
+    warned = _only(bare)
+    assert (bare_code, warned["check"], warned["status"]) == (0, _UNEVALUABLE, "warn"), bare
+    assert warned["evidence"] == failed["evidence"]
+
+
+def test_row_fail_unevaluable_fails_the_blocking_steps_command_without_origin_main(tmp_path: Path) -> None:
+    # The blocking Detectors step passes neither --base nor --head: the default base is refs/remotes/origin/main.
+    repo = _Repo(tmp_path, _CLI, _CLI_BASE, origin_main=False)
+
+    code, findings = _run(repo.path, _FLAG)
+    bare_code, bare = _run(repo.path)
+
+    failed = _only(findings)
+    assert (code, failed["check"], failed["status"]) == (2, _UNEVALUABLE, "fail"), findings
+    assert failed["evidence"]["unevaluable"] is True
+    warned = _only(bare)
+    assert (bare_code, warned["check"], warned["status"]) == (0, _UNEVALUABLE, "warn"), bare
+
+
+#: The child for a gather that raises: it patches the inner gather, which exists without the fix (read first, so a
+#: missing name crashes; never a patch that creates it), to raise the sentinel, then exits through the dispatcher.
+_RAISING_CHILD = """
+import sys
+from pyforge.doctor.sources import hunk_survival
+from pyforge.doctor.sources.__main__ import main
+
+assert callable(hunk_survival._gather)
+
+
+def _raise(*args, **kwargs):
+    raise RuntimeError(sys.argv[1])
+
+
+hunk_survival._gather = _raise
+sys.exit(main(sys.argv[2:]))
+"""
+
+
+def test_row_fail_unevaluable_fails_a_gather_that_raises(tmp_path: Path) -> None:
+    sentinel = "doctor 78.2 sentinel: the inner gather raised"
+    expect = f"RuntimeError: {sentinel}"
+
+    flagged = run_source_child(["-c", _RAISING_CHILD, sentinel, "hunk-survival", _FLAG, "--json"], tmp_path, expect)
+    bare = run_source_child(["-c", _RAISING_CHILD, sentinel, "hunk-survival", "--json"], tmp_path, expect)
+
+    failed = _only(json.loads(flagged.stdout))
+    assert (flagged.returncode, failed["check"], failed["status"]) == (2, _UNEVALUABLE, "fail"), flagged.stdout
+    assert failed["evidence"] == {"exception": "RuntimeError", "unevaluable": True}
+    assert sentinel in failed["message"]
+    warned = _only(json.loads(bare.stdout))
+    assert (bare.returncode, warned["check"], warned["status"]) == (0, _SURVIVAL, "warn"), bare.stdout
+    assert warned["evidence"] == {"exception": "RuntimeError"}
+
+
+def test_row_fail_unevaluable_is_refused_for_another_source(tmp_path: Path) -> None:
+    repo = _Repo(tmp_path, _CLI, _CLI_BASE)
+
+    result = run_source_child(["-m", "pyforge.doctor.sources", "ledger-regression", _FLAG, "--json"], repo.path)
+
+    assert result.returncode == 2, result.stdout[-2000:] + result.stderr[-2000:]
+    assert not result.stdout.strip(), result.stdout[-2000:]
+    assert f"argument {_FLAG}: only valid for 'hunk-survival', got 'ledger-regression'" in result.stderr, result.stderr
 
 
 # ---------------------------------------------------------------------------------------------------------------

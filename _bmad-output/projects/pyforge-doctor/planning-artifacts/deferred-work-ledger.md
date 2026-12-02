@@ -3635,7 +3635,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: make the blocking CI step fail on `hunk-survival-unevaluable` (a flag on the source, or the step reading the finding), keeping the advisory sweep's WARN.
   owner: doctor
   severity: low
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:968` turns the cannot-evaluate WARN, and the outer net's WARN for a gather that raised, into one FAIL `hunk-survival-unevaluable` with `unevaluable: true` under `--fail-unevaluable`, which `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py:333` accepts for `hunk-survival` only, and the blocking Detectors step (`.github/workflows/detectors.yml`) now passes it, while the advisory sweep and `hunk-survival-check` keep the WARN (doctor Story 78.2). Proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_fails_an_unresolvable_base`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_fails_the_blocking_steps_command_without_origin_main`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_fails_a_gather_that_raises` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_is_refused_for_another_source`
 
 ### DW-doctor-cursor-pilot-2026-11-30-4: no gate holds a burn-down story to an independent audit before done
 

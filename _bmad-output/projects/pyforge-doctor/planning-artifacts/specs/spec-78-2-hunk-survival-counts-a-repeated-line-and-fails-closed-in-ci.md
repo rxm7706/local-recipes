@@ -2,7 +2,7 @@
 title: '78.2: hunk survival counts a repeated line and fails closed in CI'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-progress'
+status: 'in-review'
 story: 78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -609,3 +609,31 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   commit (it counts with `list.count` over the stripped lines). Replays with the rule: `29ed526669..870b8c6437`
   exits 2 with the same 15 `hunk-survival` FAILs as Story 77.2; `29ed526669..3bc0160e1d` exits 2 with 19, 77.2's 18
   plus `DW-FU-3-2-9`; `71ddb7d220..61a9c63eeb` exits 0. Status `in-progress`.
+- 2026-12-02: row -2's fix commit `0215d609c7`; `prove-row DW-doctor-cursor-pilot-2026-11-30-2 --per-hunk` exits 0:
+  its three judged hunks (`_undone`'s signature, its body, `_Repo.reverted`'s post-image read) read `pinned`, the
+  module docstring `inert`, Story 78.1's preparatory commit `63fd215436` `prepares` row -1, and AC10's check passes.
+  Row -3's fix commit follows it directly. `--fail-unevaluable` is added in `_build_parser`, so `main` in
+  `sources/__main__.py` moves from `:297` to `:306` and the compiled doctor skill is re-anchored as 0.1.8 in the same
+  commit (`AGENTS.md`'s SKF line and `.claude/skills/.export-manifest.json` follow; Story 78.3 re-anchors again for
+  its own moves). Deviation, recorded: `main` keeps its no-flag, no-base `hunk-survival` path on `DISPATCH` (which
+  `test_main_calls_through_the_dispatch_entry_by_name` pins), and takes the direct `gather` call, now passing
+  `unevaluable_fails=args.fail_unevaluable`, when `--base`, `--head` or the flag is given; so both of its paths pass
+  the flag, the blocking step's (no `--base`) included. `gather` converts a WARN whose check is
+  `hunk-survival-unevaluable`, or whose evidence carries `exception`, since `_gather` reports no other WARN. The
+  row -3 nodes failed on the unchanged source (the red run above); a fourth, the blocking step's own command on a
+  checkout with no `refs/remotes/origin/main`, joins them. `tests/scripts/test_detectors_blocking_steps.py`'s
+  `_step_argv` reads the one step whose `run:` starts with the source's command, and a new case clones with no
+  `origin/main` and asserts the step's command exits 2 with one `hunk-survival-unevaluable` FAIL. `hunk-survival`
+  joins `test_sources_unmeasured.py`'s `DETECTORS_CI_NAMES` and `BORN_UNEVALUABLE_NAMES`. The `pixi.toml`
+  description changes only, so `environment.yaml` needs no change and `pyforge steward estate reconcile` was not run
+  (as Story 78.1 recorded). Pre-existing on the branch, not this story's: `docs-currency-check` exits 2 on
+  `docs/how-to/air-gapped-mirror-setup.md`, whose source `docs/explanation/enterprise-deployment.md` moved in
+  `aacf2fc967`; reported to the coordinator. The 0.1.8 re-anchor, recorded: `skf-update-skill` run headless halted at
+  its init (this worktree has no `_bmad/_memory/forger-sidecar/forge-tier.yaml`, and no forge-data provenance map for
+  0.1.7), so its moved-export path was carried through the workflow's own helpers in stage order (the [MANUAL]
+  inventory and verify, `skf-skill-inventory version next-patch`, the staged copy, `skf-validate-output`,
+  `skf-verify-provenance-completeness`, `skf-update-active-symlink`), with the moved line values (`main` `:306`, one
+  `[SRC:...:L293]` citation now `:302`) and the 0.1.8 note written into the staged package; a fresh
+  `skf-extract-public-api --mode full` confirmed `main` is the one export that moved. `skf-export-skill` ran end to
+  end and wrote `AGENTS.md`'s SKF block (its marker's date now reads 2026-12-02) and the export manifest. Status
+  `in-review`.
