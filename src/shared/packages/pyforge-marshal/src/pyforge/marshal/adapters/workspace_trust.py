@@ -31,6 +31,7 @@ import json
 from dataclasses import dataclass
 from pathlib import Path
 
+from pyforge.core.errors import PyforgeError
 from pyforge.core.loop_home import loop_home_root
 
 from ..core.harness_profile import WorkspaceTrust
@@ -69,7 +70,7 @@ class TrustResult:
         return payload
 
 
-class _Malformed(Exception):
+class _Malformed(PyforgeError, Exception):
     """The settings file is not a JSON object whose list key holds a list of strings."""
 
 

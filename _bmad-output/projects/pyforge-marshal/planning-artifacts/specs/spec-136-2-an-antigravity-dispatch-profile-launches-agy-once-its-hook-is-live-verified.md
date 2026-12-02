@@ -2,7 +2,7 @@
 title: '136.2: an Antigravity dispatch profile launches agy once its hook is live-verified'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-progress'
+status: 'in-review'
 story: 136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified
 spec: spec-pyforge-marshal
 difficulty: 'medium'
@@ -764,3 +764,12 @@ recorded as observed, and marshal's suites pass
     the 1.1.19 premise.
   - Open for the operator, not acted on: agy 1.5.22's `--settings` takes settings for one session, never saved, so a
     trust entry could ride the launch argv instead of a write to the user's settings file.
+- 2026-12-02, the Phase 3b merge turn: the lane took `harness-parity-phase3b` at `7ae3a8bcb9` in once (merge
+  `e515e670e4`; memlogs resolved main-first, no `.py` conflict, no cited line of this Story's files moved by the base)
+  and re-ran its suites, so status `in-review`. AC6 is closed by the operator's attended smoke of 2026-12-02 (the
+  coordinator, that day). The AD-11 (e) wording and agy `--settings` as a trust carrier go to the Phase 3b render and
+  the operator at close.
+  - Fix-now at that re-run: `pyforge-core-test`'s `test_no_unreparented_exception_root` red on
+    `adapters/workspace_trust.py`'s internal `_Malformed(Exception)`, a bare exception root this Story added; it
+    now subclasses `PyforgeError` beside `Exception` (memlog events on `spec-pyforge-marshal` and
+    `spec-pyforge-core`).

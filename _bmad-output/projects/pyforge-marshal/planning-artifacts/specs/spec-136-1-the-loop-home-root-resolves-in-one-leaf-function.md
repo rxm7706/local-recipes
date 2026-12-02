@@ -2,7 +2,7 @@
 title: '136.1: the loop-home root resolves in one leaf function'
 type: 'refactor'
 created: '2026-11-30'
-status: 'in-progress'
+status: 'in-review'
 story: 136-1-the-loop-home-root-resolves-in-one-leaf-function
 spec: spec-pyforge-core
 difficulty: 'medium'
@@ -426,3 +426,6 @@ suites, Platform CI's local twin and `lint-types` exit 0
       `SKILL.md` and `provenance-map.json`;
     - two docs pages name the override beside `~/.bmad-loops` (`troubleshoot-bmad-agent-loops.md`,
       `upgrade-bmad-core.md`), and four more are re-verified.
+- 2026-12-02, the Phase 3b merge turn: the lane took `harness-parity-phase3b` at `7ae3a8bcb9` in once (merge
+  `e515e670e4`; memlogs resolved main-first, no `.py` conflict, no cited line of this Story's files moved by the base)
+  and re-ran its suites, so status `in-review`. AC8 (`platform-ci-local-test`) is the coordinator's, at its merge.
