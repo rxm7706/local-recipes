@@ -698,7 +698,17 @@ def _write_ledger_locked(dest: Path, text: str) -> None:
     the SAME lock primitive — never a second lock implementation. When
     marshal is absent (plain ``local-recipes`` env), fall back to a direct
     write: the land path still holds the lock for its own concurrent writers.
+
+    On win32 (``pyforge-foundry-full`` installs marshal on win-64) write
+    directly too, before the import (Story 136.7): marshal's acquire refuses
+    there, since win32 has no ``fcntl``, so land's ledger write and
+    ``deploy reconcile-completions`` refuse with their WARNs and never write
+    the ledger. This script is then the ledger's one writer, and two of its
+    runs at once can still overwrite each other, as before Story 136.7.
     """
+    if sys.platform == "win32":
+        dest.write_text(text, encoding="utf-8")
+        return
     try:
         from pyforge.marshal.adapters.fs_local import FsError, LocalFs
     except ImportError:

@@ -38,10 +38,17 @@ temp-file-then-``os.replace`` idiom. It also adds
 
 Story 4.9 adds ``acquire_advisory_lock``/``release_advisory_lock`` (AD-42,
 ``ports.fs.AdvisoryLock``): a POSIX ``fcntl.flock`` on a sibling ``.lock``
-file, opened once and held open for the ``AdvisoryLock``'s own lifetime --
-another genuinely new primitive (this package's first use of ``fcntl``),
-not a variant of the temp-file-then-``os.replace`` idiom every write method
-above uses.
+file, held open for the ``AdvisoryLock``'s own lifetime -- another genuinely
+new primitive (this package's first use of ``fcntl``), not a variant of the
+temp-file-then-``os.replace`` idiom every write method above uses. Every
+marshal lock rides this one pair (promotion, the ledger and deferred-work
+writes, the probe and smoke records, the drain's cycle lock, the seed kit),
+not ``run_promote`` alone. Story 136.7 makes it admit one holder at a time:
+release unlinks the sidecar while it still holds the lock, and only when the
+path still names the held file; acquire re-checks that the path still names
+the file it locked and, when it does not, closes and reopens the sidecar
+within the same deadline. ``fcntl`` is imported only off win32, where
+acquire refuses, so the module imports on win-64 (DW-FU-4-9).
 
 Story 82.4 adds ``open_append``/``append_held``/``held_file_state``/
 ``close_append`` (``ports.fs.AppendHandle``/``HeldFileState``, DW-FU-3-4-8):
@@ -56,13 +63,16 @@ whatever its path names now -- the supervisor's tamper check. The same
 from __future__ import annotations
 
 import errno
-import fcntl
 import os
 import shutil
 import stat
+import sys
 import threading
 import time
 from pathlib import Path
+
+if sys.platform != "win32":
+    import fcntl
 
 from pyforge.core.atomic_write import atomic_write_text
 from pyforge.core.errors import PyforgeError
@@ -106,6 +116,18 @@ class FsSyncError(FsError):
 # timeout). Short enough that a real acquisition (the common case) is not
 # meaningfully delayed, long enough not to busy-loop.
 _ADVISORY_LOCK_POLL_INTERVAL_S = 0.05
+
+
+def _path_names_held_file(fd: int, path: Path) -> bool:
+    """Story 136.7 (AD-42): whether ``path`` still names the file ``fd``
+    holds, by device and inode. ``False`` when the path is gone; any other
+    ``OSError`` from either stat propagates to the caller."""
+    held = os.fstat(fd)
+    try:
+        current = os.stat(path)
+    except FileNotFoundError:
+        return False
+    return (held.st_dev, held.st_ino) == (current.st_dev, current.st_ino)
 
 
 def _tmp_sibling(path: Path) -> Path:
@@ -233,6 +255,13 @@ class LocalFs:
             path.mkdir(parents=True, exist_ok=True)
         except OSError as exc:
             raise FsError(f"cannot create directory {path}: {exc}") from exc
+
+    def list_dir(self, path: Path) -> tuple[str, ...]:
+        """Story 136.4: ``os.listdir``, sorted -- names only, so no entry is followed."""
+        try:
+            return tuple(sorted(os.listdir(path)))
+        except OSError as exc:
+            raise FsError(f"cannot list directory {path}: {exc}") from exc
 
     def exists(self, path: Path) -> bool:
         # Same suppress-OSError-to-False convention as is_dir above: an
@@ -476,67 +505,96 @@ class LocalFs:
         ``LOCK_EX | LOCK_NB`` every ``_ADVISORY_LOCK_POLL_INTERVAL_S`` until
         it succeeds or ``timeout_s`` elapses (``time.monotonic()``-measured,
         immune to a wall-clock adjustment mid-wait). The descriptor is kept
-        open across the whole locked section -- closing it (which
-        ``release_advisory_lock`` does) is what actually drops the kernel
-        lock; a crashed holder's descriptor closes when its process exits,
-        so a stale lock file is never itself a blocker (its mere existence
-        never blocks -- only a live ``flock`` hold does)."""
-        lock_path = path.with_suffix(path.suffix + ".lock")
-        try:
-            lock_path.parent.mkdir(parents=True, exist_ok=True)
-            fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT, 0o666)
-        except OSError as exc:
-            raise FsError(f"cannot open lock file {lock_path}: {exc}") from exc
+        open across the whole locked section -- ``release_advisory_lock``
+        drops the kernel lock; a crashed holder's descriptor closes when its
+        process exits, so a stale lock file is never itself a blocker (its
+        mere existence never blocks -- only a live ``flock`` hold does).
 
+        Story 136.7 (ruling D50): on win32, which has no ``fcntl``, this
+        refuses with ``FsError`` before it creates or opens anything (no
+        second lock implementation exists), and so does a negative
+        ``timeout_s``. Once a poll takes the lock, it checks that the
+        sidecar's path still names the file it locked (``st_dev`` and
+        ``st_ino``). When the path is gone or names another file -- a
+        holder released and unlinked the file between this call's open and
+        its lock -- it closes the descriptor, checks the deadline, and
+        reopens the path at once, all within the one ``timeout_s``. One
+        holder at a time follows: the file at the path changes only when its
+        holder releases it, and release unlinks before it unlocks, so a
+        caller that holds a file still at the path is its only holder. This
+        holds among processes that run this code; a process started on the
+        code before Story 136.7 can still unlink a held sidecar (AD-42's
+        mixed-version window)."""
+        lock_path = path.with_suffix(path.suffix + ".lock")
+        if sys.platform == "win32":
+            raise FsError(f"cannot lock {lock_path}: advisory locks need fcntl, which win32 lacks")
         if timeout_s < 0:
             raise FsError(f"timeout_s must be >= 0, got {timeout_s}")
         deadline = time.monotonic() + timeout_s
         while True:
             try:
-                fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                lock_path.parent.mkdir(parents=True, exist_ok=True)
+                fd = os.open(lock_path, os.O_WRONLY | os.O_CREAT, 0o666)
             except OSError as exc:
-                if exc.errno not in (errno.EACCES, errno.EAGAIN):
-                    os.close(fd)
-                    raise FsError(f"cannot acquire lock on {lock_path}: {exc}") from exc
-                if time.monotonic() >= deadline:
-                    os.close(fd)
-                    raise FsError(f"timed out acquiring lock on {lock_path} after {timeout_s}s")
-                time.sleep(_ADVISORY_LOCK_POLL_INTERVAL_S)
-            else:
+                raise FsError(f"cannot open lock file {lock_path}: {exc}") from exc
+            while True:
+                try:
+                    fcntl.flock(fd, fcntl.LOCK_EX | fcntl.LOCK_NB)
+                except OSError as exc:
+                    if exc.errno not in (errno.EACCES, errno.EAGAIN):
+                        os.close(fd)
+                        raise FsError(f"cannot acquire lock on {lock_path}: {exc}") from exc
+                    if time.monotonic() >= deadline:
+                        os.close(fd)
+                        raise FsError(f"timed out acquiring lock on {lock_path} after {timeout_s}s")
+                    time.sleep(_ADVISORY_LOCK_POLL_INTERVAL_S)
+                else:
+                    break
+            try:
+                held = _path_names_held_file(fd, lock_path)
+            except OSError as exc:
+                os.close(fd)
+                raise FsError(f"cannot check lock file {lock_path}: {exc}") from exc
+            if held:
                 return AdvisoryLock(path=lock_path, handle=fd)
+            os.close(fd)
+            if time.monotonic() >= deadline:
+                raise FsError(f"timed out acquiring lock on {lock_path} after {timeout_s}s")
 
     def release_advisory_lock(self, lock: AdvisoryLock) -> None:
-        """Story 4.9: ``fcntl.flock(LOCK_UN)``, closes the descriptor, then
-        best-effort ``os.remove``s the sidecar lock file itself (code
-        review, 2026-08-06: without this, ``specs.lock`` accumulated
-        permanently inside the TRACKED ``planning-artifacts/`` directory
-        after the first ever promotion -- untracked, invisible to a plain
-        `git status` skim, and one `git add -A`/`git add .` away from being
-        committed upstream). The remove is safe even with a concurrent
-        acquirer already blocked on `open()`/`flock()` against the SAME
-        path: POSIX unlink only detaches the directory entry, the inode
-        (and this process's own now-closed fd) stays valid for any process
-        that already opened it, and the next `acquire_advisory_lock` call
-        simply recreates the file. Never raises (mirrors
-        ``remove_empty_dir``'s own "the caller already knows this is safe"
-        precondition shape) -- a release is always called on a lock this
-        SAME process just acquired, so there is nothing for a caller to
-        meaningfully react to on failure here; the unlock, the close, and
-        the remove are all best-effort. Call at most ONCE per successful
+        """Story 4.9, reordered by Story 136.7 (ruling D50): when the
+        sidecar's path still names the file this lock holds, unlink it while
+        the lock is still held, then ``fcntl.flock(LOCK_UN)``, then close the
+        descriptor. Unlinking first means a waiter that already opened this
+        file and takes it once it is unlocked finds it gone from the path, so
+        its acquire reopens the path; unlocking first (the order before Story
+        136.7) let that waiter and a caller that created a fresh file both
+        hold the lock. When the path is gone or names another file -- only a
+        releaser on the code before Story 136.7 can do that, by unlinking by
+        path -- the file there belongs to whoever opened it next, so this
+        leaves it alone and only unlocks and closes. A clean release leaves
+        no sidecar behind (code review, 2026-08-06: without the unlink,
+        ``specs.lock`` accumulated inside the TRACKED ``planning-artifacts/``
+        directory, one `git add -A` away from being committed). Never raises
+        -- a release is always called on a lock this SAME process just
+        acquired, so there is nothing for a caller to meaningfully react to
+        on failure here; the unlink, the unlock and the close are each
+        best-effort. Call at most ONCE per successful
         ``acquire_advisory_lock`` -- a second call operates on an fd number
         the OS may already have reassigned to an unrelated open file
         elsewhere in this process, so double-release is a caller bug this
         method does not (and cannot) guard against."""
         fd = lock.handle
         try:
+            if _path_names_held_file(fd, lock.path):
+                lock.path.unlink()
+        except OSError:
+            pass
+        try:
             fcntl.flock(fd, fcntl.LOCK_UN)
         except OSError:
             pass
         try:
             os.close(fd)
-        except OSError:
-            pass
-        try:
-            lock.path.unlink()
         except OSError:
             pass

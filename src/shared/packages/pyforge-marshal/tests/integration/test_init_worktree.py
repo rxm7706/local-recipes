@@ -668,3 +668,78 @@ def test_add_worktree_mints_a_dispatch_branch_from_main(tmp_path: Path) -> None:
     assert vcs.branch_exists(repo, branch)
     head = _git(repo, "rev-parse", "HEAD").stdout.strip()
     assert vcs.merge_base(repo, branch, "main") == head
+
+
+def _seed_canonical_skills(repo: Path) -> None:
+    """Three canonical skills under ``.claude/skills``: ``a`` and ``b``, and ``pyforge-x``, a station skill whose
+    ``SKILL.md`` sits below a versioned directory that ``active`` names (finding B8)."""
+    skills = repo / ".claude" / "skills"
+    for name in ("a", "b"):
+        (skills / name).mkdir(parents=True)
+        (skills / name / "SKILL.md").write_text(f"---\nname: {name}\ndescription: d\n---\n", encoding="utf-8")
+    versioned = skills / "pyforge-x" / "0.1.0" / "pyforge-x"
+    versioned.mkdir(parents=True)
+    (versioned / "SKILL.md").write_text("---\nname: pyforge-x\ndescription: d\n---\n", encoding="utf-8")
+    (skills / "pyforge-x" / "active").symlink_to(Path("0.1.0"))
+    # The repository's own ignore lines for what `marshal init` writes (as `_seed_real_gitignore`), and for the
+    # projected tree and the projection manifest.
+    (repo / ".gitignore").write_text(
+        "_bmad/custom/.active-project\n"
+        "_bmad-output/planning-artifacts\n"
+        "_bmad-output/projects/*/implementation-artifacts/\n"
+        "_bmad-output/projects/*/implementation-artifacts\n"
+        "/.agents/\n"
+        "/.bmad-loop/\n",
+        encoding="utf-8",
+    )
+
+
+@pytest.mark.slow
+def test_adapters_sync_completes_tracked_per_skill_links_and_leaves_home_clean(tmp_path, monkeypatch, capsys):
+    """Story 136.4 (CAP-6 and AD-36 amended), on real git: a home projected with the old directory symlink
+    fast-forwards to a ``main`` that tracks ``.agents/skills/a`` and the versioned ``.agents/skills/pyforge-x``
+    (scribe Story 43.3's shape); git replaces the ignored symlink with a real directory of those links. One
+    ``adapters sync`` then completes the tree: every canonical skill resolves, conform confirms each, and the home
+    stays clean."""
+    slug = "acme"
+    repo = _build_repo(tmp_path, slug)
+    _seed_canonical_skills(repo)
+    _git(repo, "add", "-A")
+    _git(repo, "commit", "-m", "canonical skills")
+    loop_home_root = tmp_path / "loop-homes"
+    monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(loop_home_root))
+    monkeypatch.chdir(repo)
+
+    assert main(["init", slug]) == 0
+    home = loop_home_root / slug
+    assert main(["adapters", "sync", slug, "--format", "json"]) == 0
+    tree = home / ".agents" / "skills"
+    assert tree.is_symlink()  # the old layout: one directory symlink
+    capsys.readouterr()
+
+    # main starts tracking per-skill links under the ignored tree, as scribe Story 43.3 does.
+    tracked = repo / ".agents" / "skills"
+    tracked.mkdir(parents=True)
+    (tracked / "a").symlink_to(Path("../../.claude/skills/a"))
+    (tracked / "pyforge-x").symlink_to(Path("../../.claude/skills/pyforge-x/active/pyforge-x"))
+    _git(repo, "add", "-f", ".agents/skills/a", ".agents/skills/pyforge-x")
+    _git(repo, "commit", "-m", "track per-skill links")
+    _git(home, "merge", "--ff-only", "main")
+    assert not tree.is_symlink() and tree.is_dir()  # git replaced the ignored directory symlink
+
+    assert main(["adapters", "sync", slug, "--format", "json"]) == 0
+    sync = json.loads(capsys.readouterr().out)
+    assert "MRS-ADP-007" not in {finding["code"] for finding in sync["findings"]}
+    for name in ("a", "b", "pyforge-x"):
+        assert (tree / name / "SKILL.md").is_file(), name
+    assert (tree / "pyforge-x").readlink() == Path("../../.claude/skills/pyforge-x/active/pyforge-x")
+
+    assert main(["adapters", "conform", slug, "--format", "json"]) == 0
+    conform = json.loads(capsys.readouterr().out)
+    statuses = {check["tree"]: check["status"] for check in conform["data"]["checks"]}
+    assert statuses == {
+        ".agents/skills/a": "link-target-confirmed",
+        ".agents/skills/b": "link-target-confirmed",
+        ".agents/skills/pyforge-x": "link-target-confirmed",
+    }
+    assert _git(home, "status", "--porcelain").stdout == ""
