@@ -1229,7 +1229,7 @@ def test_prove_rows_finds_the_branch_rows_fixes_once_for_every_row(
     fix.commit("fix the other row")
     calls: list[int] = []
     real = prove_row._row_fixes
-    monkeypatch.setattr(prove_row, "_row_fixes", lambda git: calls.append(1) or real(git))
+    monkeypatch.setattr(prove_row, "_row_fixes", lambda git, rows=None: calls.append(1) or real(git, rows))
     deps = prove_row.ProveRowDeps(
         root=fix.path, run_node=_fake_runner, env_ready=lambda _e: True, scratch_parent=tmp_path / "scratch"
     )
@@ -1238,6 +1238,57 @@ def test_prove_rows_finds_the_branch_rows_fixes_once_for_every_row(
 
     assert report["exit_code"] == prove_row.EXIT_PROVED, report
     assert len(report["rows"]) == 2 and len(calls) == 1, (calls, report["message"])  # type: ignore[arg-type]
+
+
+class _CountingPattern:
+    """``_ENTRY_RE`` with a count of its ``finditer`` calls (re-review M5)."""
+
+    def __init__(self, pattern: object) -> None:
+        self.pattern = pattern
+        self.calls = 0
+
+    def finditer(self, text: str):  # type: ignore[no-untyped-def]
+        self.calls += 1
+        return self.pattern.finditer(text)  # type: ignore[attr-defined]
+
+
+def test_the_branch_rows_scan_each_ledger_once_not_once_per_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Re-review M5: reading the branch's fixed rows indexes each ledger text once (head and merge-base), never
+    once per row id, so a long ledger costs a scan, not the square of its rows."""
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER},
+               tuple(f"DW-y-{n}" for n in range(40)))  # fmt: skip
+    fix.put({f"{_ALPHA}/core.py": _blocks("def answer():\n    return 2", "def other():\n    return 'o'", "UNUSED = 1")})
+    fix.close("DW-y-7", "test_answer")
+    fix.commit("fix one row of forty")
+    counting = _CountingPattern(prove_row._ENTRY_RE)
+    monkeypatch.setattr(prove_row, "_ENTRY_RE", counting)
+
+    _base, rows = prove_row._branch_rows(prove_row._Git(prove_row.ProveRowDeps(root=fix.path)))
+
+    assert rows == [("DW-y-7", "pyforge-alpha")], rows
+    assert counting.calls <= 2, counting.calls
+
+
+def test_prove_rows_reads_the_branch_rows_once_a_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Re-review M5: ``prove-rows --per-hunk`` reads the branch's fixed rows once and hands them to every row's
+    window."""
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER}, ("DW-y-a",))
+    fix.put({f"{_ALPHA}/core.py": _blocks("def answer():\n    return 2", "def other():\n    return 'o'", "UNUSED = 1")})
+    fix.close("DW-y-a", "test_answer")
+    fix.commit("fix")
+    calls: list[int] = []
+    real = prove_row._branch_rows
+    monkeypatch.setattr(prove_row, "_branch_rows", lambda git: calls.append(1) or real(git))
+    deps = prove_row.ProveRowDeps(
+        root=fix.path, run_node=_fake_runner, env_ready=lambda _e: True, scratch_parent=tmp_path / "scratch"
+    )
+
+    report = prove_row.prove_rows(deps, per_hunk=True)
+
+    assert report["exit_code"] == prove_row.EXIT_PROVED, report
+    assert len(calls) == 1, calls
 
 
 def test_prove_rows_main_judges_the_branch_hunk_by_hunk_and_writes_its_report(

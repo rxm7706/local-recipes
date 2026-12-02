@@ -199,6 +199,16 @@ def _row_span(text: str, ident: str) -> str | None:
     return None
 
 
+def _row_spans(text: str) -> dict[str, str]:
+    """``{row id: its span}`` from one scan of a ledger's text, each id's first heading (``_row_span``'s rule), so a
+    reader of every row scans the text once, never once per row (the 157.2 re-review, M5)."""
+    marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]
+    spans: dict[str, str] = {}
+    for i, (pos, found) in enumerate(marks):
+        spans.setdefault(found, text[pos : marks[i + 1][0] if i + 1 < len(marks) else len(text)])
+    return spans
+
+
 class _Git:
     def __init__(self, deps: ProveRowDeps) -> None:
         self.deps = deps
@@ -1393,22 +1403,24 @@ def _branch_rows(git: _Git) -> tuple[str, list[tuple[str, str]]]:
         station = _LEDGER_RE.match(ledger).group(1)  # type: ignore[union-attr]
         head = git.show("HEAD", ledger) or ""
         before = git.show(base, ledger) or ""
-        for ident in dict.fromkeys(m.group(1) for m in _ENTRY_RE.finditer(head)):
-            now = set(_fixed_values(_row_span(head, ident) or ""))
-            then = set(_fixed_values(_row_span(before, ident) or ""))
+        head_spans, before_spans = _row_spans(head), _row_spans(before)
+        for ident, span in head_spans.items():
+            now = set(_fixed_values(span))
+            then = set(_fixed_values(before_spans.get(ident, "")))
             if now and not now <= then:
                 rows.append((ident, station))
     return base, rows
 
 
-def _row_fixes(git: _Git) -> list[tuple[str, str, list[str]]]:
-    """``[(row, station, its fix-writing commits)]`` for every row the branch resolves; a row that cannot be read is
-    left out here (its own proof names why)."""
+def _row_fixes(git: _Git, rows: list[tuple[str, str]] | None = None) -> list[tuple[str, str, list[str]]]:
+    """``[(row, station, its fix-writing commits)]`` for every row the branch resolves (``rows``, when the caller has
+    read them already; M5); a row that cannot be read is left out here (its own proof names why)."""
     fixes: list[tuple[str, str, list[str]]] = []
-    try:
-        _base, rows = _branch_rows(git)
-    except _Unjudged:
-        return fixes
+    if rows is None:
+        try:
+            _base, rows = _branch_rows(git)
+        except _Unjudged:
+            return fixes
     for ident, station in rows:
         try:
             ledger, _station, span = _find_row(git, ident, station)
@@ -1662,7 +1674,7 @@ def prove_rows(deps: ProveRowDeps, *, per_hunk: bool = False) -> dict[str, objec
         }
     head = git.run("rev-parse", "HEAD").strip()
     # The 157.2 review, M4: every row's window reads the branch rows' fixes, found here once, never once per row.
-    others = _row_fixes(git) if per_hunk else None
+    others = _row_fixes(git, rows) if per_hunk else None
     reports = [prove_row(deps, ident, station=station, per_hunk=per_hunk, others=others) for ident, station in rows]
     codes = {report.exit_code for report in reports}
     code = EXIT_UNJUDGED if EXIT_UNJUDGED in codes else (EXIT_NOT_PROVED if EXIT_NOT_PROVED in codes else EXIT_PROVED)
