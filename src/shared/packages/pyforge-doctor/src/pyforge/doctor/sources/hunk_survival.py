@@ -41,9 +41,15 @@ lines needs only the first). A telling line says something: longer than four cha
 ``import`` line or a bare name in a list. This is how a revert reads -- the old lines return and the new ones leave,
 even when the revert adds a comment beside them -- and how a refinement does not: a fix a later commit edited in
 place keeps some of its lines, or its old lines do not come back, and a look-alike of an old line in another
-function leaves the fix's own new line in place. A strict ``git apply --check -R`` reads every refinement as a
-revert: measured on the burn-down's audited range ``29ed526669..3bc0160e1d``, with the same split, it failed 157
-rows, and this rule 18, each explained in doctor Story 77.2's Spec Change Log. The check is computed here from ``git diff-tree`` and ``git show``
+function leaves the fix's own new line in place. That membership rule is the floor; a hunk it reads as undone stays
+undone. It cannot see one site of a line the file repeats come back, so a hunk is also undone when its lines,
+counted stripped against the fix commit's own post-image (``git show <commit>:<path>``), moved as a revert moves
+them (doctor Story 78.2): each telling ``+`` line occurs at ``head`` fewer times by at least its copies in the hunk,
+each telling ``-`` line at least its copies more, and the hunk either removed a telling line or its own pre-image
+(its context and ``-`` lines, in order) reads contiguous at ``head`` again -- the guard that keeps a refactor folding
+two added copies into one helper from reading as a revert. A strict ``git apply --check -R`` reads every refinement
+as a revert: measured on the burn-down's audited range ``29ed526669..3bc0160e1d``, with the same split, it failed
+157 rows, and this rule 19, each explained in doctor Stories 77.2's and 78.2's Spec Change Logs. The check is computed here from ``git diff-tree`` and ``git show``
 output, never by ``git apply``: ``cli_bridge.run_git`` takes no standard input, and a scratch tree that sits inside
 any repository makes ``git apply`` ignore the patch's paths and pass.
 
@@ -74,7 +80,10 @@ not resolve, naming the row, the commit that wrote the line and each citation wi
 when no line fails, one ``hunk-survival-citation`` OK whose evidence holds ``judged``, ``judged_rows`` and
 ``grandfathered``, reported beside any survival FAIL. An unresolvable ``base`` or ``head``, no merge base, a ledger blob
 that cannot be read, or a commit whose committer date cannot be read is one cannot-evaluate WARN (``hunk-survival-unevaluable``, ``spec-pyforge-doctor:AD-15``); anything
-else raised is folded into one WARN by the outer ``degrade_on_exception`` net.
+else raised is folded into one WARN by the outer ``degrade_on_exception`` net. With ``--fail-unevaluable`` (doctor
+Story 78.2, ``DW-doctor-cursor-pilot-2026-11-30-3``), which the blocking Detectors step passes and the advisory sweep
+and ``hunk-survival-check`` do not, either WARN is one FAIL ``hunk-survival-unevaluable`` with ``unevaluable: true``,
+so a checkout that lost its base reds the step instead of passing it.
 
 **Plain git, read-only, independent.** Every git read goes through ``cli_bridge.run_git``
 (``spec-pyforge-doctor:AD-5``); no station package is imported (``spec-pyforge-doctor:AD-1``,
@@ -266,8 +275,9 @@ def _telling(lines: list[str]) -> set[str]:
     return {stripped for line in lines if len(stripped := line.strip()) > _TRIVIAL and not _INERT_RE.match(stripped)}
 
 
-def _undone(lines: list[str], present: set[str], hunk: _Hunk) -> bool:
-    """Is ``hunk`` undone in a file whose ``lines`` (and stripped ``present`` set) are given?
+def _undone(lines: list[str], present: set[str], hunk: _Hunk, post: list[str]) -> bool:
+    """Is ``hunk`` undone in a file whose ``lines`` (and stripped ``present`` set) are given at head, when the fix
+    commit left the file as ``post``?
 
     The lines it left must be gone first: when they still read contiguous, the fix stands. Then the change is
     undone when what it added is gone and what it replaced is back: every telling line it removed is in the
@@ -275,14 +285,32 @@ def _undone(lines: list[str], present: set[str], hunk: _Hunk) -> bool:
     is. A hunk that only added lines is undone when none of them is left. A fix a later commit refined in place
     is not undone: some of its lines stay, or its old lines do not come back; a look-alike of an old line in
     another function does not undo it either, since the fix's own added line is still there. A hunk with no
-    telling line at all (brackets, blanks, imports, bare names in a list) is never read as undone."""
+    telling line at all (brackets, blanks, imports, bare names in a list) is never read as undone.
+
+    That rule is the floor (doctor Story 77.2). It tests membership, so it cannot see one site of a line the file
+    repeats come back (doctor Story 78.2, ``DW-doctor-cursor-pilot-2026-11-30-2``). So the hunk is also undone when
+    its lines, counted stripped against ``post``, moved as a revert moves them: each telling line it added occurs at
+    head fewer times by at least its copies in the hunk, each telling line it removed occurs at least its copies
+    more, and either it removed a telling line or its own pre-image (``found``) reads contiguous at head again. A
+    hunk that only added lines needs that guard: a refactor that folds two added copies into one helper drops a
+    copy, but leaves the call sites rewritten, so their pre-image does not come back."""
     if _contains(lines, hunk.left):
         return False
     removed, added = _telling(hunk.removed), _telling(hunk.added)
     if not removed and not added:
         return False  # only brackets, blanks or inert lines: nothing that a revert would show
     added_gone = not (added & present)
-    return added_gone and removed <= present
+    if added_gone and removed <= present:
+        return True
+    at_head = [line.strip() for line in lines]
+    at_fix = [line.strip() for line in post]
+    copies_added = [line.strip() for line in hunk.added]
+    copies_removed = [line.strip() for line in hunk.removed]
+    return (
+        all(at_head.count(line) <= at_fix.count(line) - copies_added.count(line) for line in added)
+        and all(at_head.count(line) >= at_fix.count(line) + copies_removed.count(line) for line in removed)
+        and (bool(removed) or _contains(lines, hunk.found))
+    )
 
 
 def _contains(lines: list[str], block: list[str]) -> bool:
@@ -432,7 +460,8 @@ class _Repo:
                     raise _Unevaluable(f"could not read {path} at {head[:_SHORT]}", path=path)
                 lines = text.split("\n")
                 present = {line.strip() for line in lines}
-                undone = any(_undone(lines, present, hunk) for hunk in patch.hunks)
+                post = (self.show(commit, path) or "").split("\n")
+                undone = any(_undone(lines, present, hunk, post) for hunk in patch.hunks)
             self._reverted[key] = undone
         return self._reverted[key]
 
@@ -917,7 +946,9 @@ def _gather(target: Path, base: str, head: str) -> tuple[Finding, ...]:
     return tuple(findings)
 
 
-def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tuple[Finding, ...]:
+def gather(
+    target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD", unevaluable_fails: bool = False
+) -> tuple[Finding, ...]:
     """Judge whether each row resolved in ``merge-base(base, head)..head`` still has its fix at ``head``, whether a
     test-only row's fix touched tests only, and whether each resolution line the range wrote that stands at ``head``
     cites only what exists (``spec-pyforge-doctor:CAP-102``; ruling D69).
@@ -927,5 +958,26 @@ def gather(target: Path, *, base: str = ORIGIN_MAIN, head: str = "HEAD") -> tupl
     planning-only ``fixed:`` line that names no code commit, else one citation OK with its counts (Story 78.1); one
     cannot-evaluate WARN when the range or a ledger cannot be read. The outer ``degrade_on_exception`` net folds
     anything else into one WARN.
+
+    With ``unevaluable_fails`` (``--fail-unevaluable``, which the blocking Detectors step passes; doctor Story 78.2,
+    ``spec-pyforge-doctor:AD-15``), each of those two WARNs is one FAIL with check ``hunk-survival-unevaluable`` and
+    evidence ``unevaluable: true``: the cannot-evaluate WARN keeps its check and evidence, and the outer net's WARN
+    keeps its ``exception``. Nothing else changes.
     """
-    return degrade_on_exception(Source.HUNK_SURVIVAL, _CHECK, lambda: _gather(target, base, head))
+    findings = degrade_on_exception(Source.HUNK_SURVIVAL, _CHECK, lambda: _gather(target, base, head))
+    if not unevaluable_fails:
+        return findings
+    # `_gather` reports a WARN only as `_unevaluable`'s; a WARN with `exception` is `degrade_on_exception`'s.
+    return tuple(
+        Finding(
+            source=finding.source,
+            check=_CHECK_UNEVALUABLE,
+            status=DoctorStatus.FAIL,
+            message=finding.message,
+            evidence={**finding.evidence, UNEVALUABLE_EVIDENCE_KEY: True},
+        )
+        if finding.status is DoctorStatus.WARN
+        and (finding.check == _CHECK_UNEVALUABLE or "exception" in finding.evidence)
+        else finding
+        for finding in findings
+    )

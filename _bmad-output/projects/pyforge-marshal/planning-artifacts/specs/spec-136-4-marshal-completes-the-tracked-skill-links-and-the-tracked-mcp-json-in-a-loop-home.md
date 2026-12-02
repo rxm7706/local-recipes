@@ -2,7 +2,7 @@
 title: '136.4: marshal completes the tracked skill links in a loop home'
 type: 'fix'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home
 spec: spec-pyforge-marshal
 difficulty: 'hard'
@@ -346,3 +346,34 @@ Guards that must stay green unchanged:
   review and its follow-ups land before this Story's first commit; the Deps note, the Rulings and the Binding say so,
   and note that D66's re-cite fallback cannot serve here, since this Story closes no row. No AC, surface or CAP text
   moves. Nothing is implemented.
+- 2026-12-02, implemented in the marshal lane of the Phase 3 PR (ruling D70), after Story 136.7's independent review
+  and its follow-ups (ruling D66; their last commit is `59cbb9c426`). Status `in-review`. Only the skill-links half; no `.mcp.json` handling (D40).
+  - Red first, against the code before this Story (the 136.7 fix commit `a83878762d`, whose `cli/adapters.py`,
+    `core/` and `ports/` files are unchanged since), each exit 1:
+    - AC1: the five sync tests failed on today's tree-level refusal: `MRS-ADP-007` ("'…/.agents/skills' exists and is
+      not a symlink -- refusing to project the canonical skill tree over it"), action `conflict`; the foreign-entry test
+      found the finding naming `.agents/skills`, not `NOTES.md` and `elsewhere`. The layout test failed
+      `AttributeError: module 'pyforge.marshal.core.skill_projection' has no attribute 'decide_tree_layout'`; the
+      `list_dir` test `AttributeError: 'LocalFs' object has no attribute 'list_dir'`.
+    - AC2: the confirmed test failed on one tree-level `MRS-CONFORM-001` ("… (modified: a real file or directory
+      occupies this path …"); the retargeted and missing tests failed `KeyError: '.agents/skills/a'` and
+      `KeyError: '.agents/skills/b'` (no check names a skill).
+    - AC3, on real git: `assert 'MRS-ADP-007' not in {'MRS-ADP-007'}` after the fast-forward replaced the ignored
+      directory symlink.
+  - Added beside the spec's tests: `test_list_dir_raises_fs_error_for_a_missing_directory`,
+    `test_a_link_into_a_versioned_skill_directory_is_identified_by_its_skill_md` and
+    `test_skill_md_name_reads_the_frontmatter_name` (the pure identity rule and the frontmatter read the sync and
+    conform paths share).
+  - The canonical skills are the directories directly under `.claude/skills`, a hidden entry aside. A per-skill check
+    is named `<tree>/<skill>` in conform's `checks`. A skill counts as synced before when the tree's record lists its
+    link, or when the tree was projected whole as one directory symlink (so after the first fast-forward past scribe
+    Story 43.3 a missing skill reads `removed` and preflight reds until the per-home `adapters sync`, as Approach B
+    says).
+  - No marshal skill citation names `cli/adapters.py`, `core/skill_projection.py`, `core/conformance.py`,
+    `ports/fs.py` or `adapters/fs_local.py` by line, so none moved.
+  - CAP-6's `(unbuilt; Story 136.4)` tags are not dropped here: the Always list asks for a memlog `decision` for the
+    lead's render, but the Phase 3 lane protocol writes no `decision` line (scribe's spec-behind-memlog test reds one
+    without a render), and ruling D71 pre-approves the end-of-PR `SPEC.md` render, which the coordinator runs and
+    which drops the tags of landed Stories.
+  - AC8 runs on the PR's final HEAD once scribe Story 43.3 has landed; this commit mints no marshal row for the
+    per-home migration.

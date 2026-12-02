@@ -8042,6 +8042,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: medium
   status: resolved
   resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1576` adds `steward preflight prove-rows`, which the full preflight's blocking lane `preflight-prove-rows` runs `--per-hunk` with the rows' station environments installed first (`src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:1924`); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1673` judges each row at its own fix (rule 3), reads a failure from the JUnit report (rule 4), reverts each judged hunk alone (rule 5) and judges the preparatory commits (rule 6); the receipt requires the lane green (steward Stories 157.1 and 157.2); proved by `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_rows_main_judges_the_branch_hunk_by_hunk_and_writes_its_report`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_rows_main_reds_an_unpinned_hunk_and_cannot_judge_without_origin_main`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_fix_of_two_commits_is_judged_as_one_at_the_last_ones_tree`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_test_only_follow_up_that_re_cites_the_row_joins_its_fix`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_commit_between_the_fix_and_its_test_only_follow_up_is_in_the_window`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_preparatory_commits_are_judged_pure_adds_prepared_wiring_unpinned`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_without_its_fix_a_node_is_unjudged_only_on_a_name_the_reversal_removes`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_node_head_no_longer_has_cannot_be_judged`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_per_hunk_reads_a_pure_add_only_a_test_uses_as_uncovered`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_per_hunk_lists_an_inert_and_a_not_python_hunk`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_row_main_proves_a_new_test_in_a_test_file_origin_main_already_has`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_records_the_proved_rows_and_the_not_judged_count`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_posts_nothing_without_the_prove_rows_lane_green_and_its_report`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_reads_a_reuse_records_reused_run_report`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_says_a_crash_with_its_class`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py::test_a_run_with_the_prove_rows_lane_installs_the_rows_environments_and_hands_each_lane_its_run_id`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py::test_a_lane_that_crashes_is_red_and_said_with_its_class`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_node_is_resolved_in_the_fix_commits_tree`
+  resolution: 2026-12-02 — fixed: the independent review's follow-up (review-157-2: H1, H2 under ruling D74, H3, H4, M1, M2, M3, M4): `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:484` reads every case of a parametrized function a node names without an id; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:555` runs a row's nodes one pytest per environment, each from its own directory; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1824` runs every node in the with-fix half under `--per-hunk`, so a node failing there never pins a hunk; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1527` judges a window commit whose names the fix uses, pure add or not, `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1494` one on the file of a covered `name-error` hunk, and `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1546` one that touched a file under its earlier name; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1340` counts a module's own import binding as a use (G3); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1796` names the file a fix-writing commit's revert stops on (D66); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:227` reads `docs/map.yaml` and its generated pages as planning files (D74); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:446` reads a ledger's history off `origin/main` only and `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:1665` finds the branch rows' fixes once a run; proved by `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_parametrized_function_named_without_an_id_fails_when_any_of_its_cases_fails`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_with_every_node_run_a_node_that_fails_with_the_fix_is_not_proved`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_row_whose_nodes_span_two_environments_runs_each_node_in_its_own`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_window_commit_that_is_not_a_pure_add_but_adds_a_name_the_fix_uses_is_judged`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_window_commit_on_the_file_of_a_covered_name_error_hunk_is_judged`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_generated_docs_page_another_commit_regenerates_between_two_fix_commits_is_never_reverted`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_rows_fix_writing_commits_are_read_only_off_origin_main`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_rows_finds_the_branch_rows_fixes_once_for_every_row`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_fix_hunk_that_only_adds_an_import_a_pinned_hunk_uses_reads_name_error`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_preparatory_import_a_pinned_hunk_uses_reads_prepared`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_the_lane_proves_a_row_whose_fix_hunk_only_adds_an_import_its_pinned_hunk_uses`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_another_rows_fix_that_rewrites_the_first_fix_writing_commits_lines_is_exit_2_naming_the_file`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_commit_that_touched_a_renamed_file_under_its_earlier_name_is_judged`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_rows_main_judges_the_branch_hunk_by_hunk_and_writes_its_report`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_rows_main_reds_an_unpinned_hunk_and_cannot_judge_without_origin_main`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_fix_of_two_commits_is_judged_as_one_at_the_last_ones_tree`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_test_only_follow_up_that_re_cites_the_row_joins_its_fix`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_commit_between_the_fix_and_its_test_only_follow_up_is_in_the_window`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_preparatory_commits_are_judged_pure_adds_prepared_wiring_unpinned`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_without_its_fix_a_node_is_unjudged_only_on_a_name_the_reversal_removes`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_node_head_no_longer_has_cannot_be_judged`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_per_hunk_reads_a_pure_add_only_a_test_uses_as_uncovered`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_per_hunk_lists_an_inert_and_a_not_python_hunk`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_prove_row_main_proves_a_new_test_in_a_test_file_origin_main_already_has`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_records_the_proved_rows_and_the_not_judged_count`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_posts_nothing_without_the_prove_rows_lane_green_and_its_report`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_reads_a_reuse_records_reused_run_report`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_receipt_after_run_says_a_crash_with_its_class`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py::test_a_run_with_the_prove_rows_lane_installs_the_rows_environments_and_hands_each_lane_its_run_id`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight.py::test_a_lane_that_crashes_is_red_and_said_with_its_class`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py::test_a_node_is_resolved_in_the_fix_commits_tree`
 
 ### DW-steward-cursor-pilot-2026-11-30-3: the preflight receipt can be posted by hand, and git push --no-verify is not journaled
 
@@ -8076,5 +8077,149 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   origin: the Phase 3 planning review's sixth look at `8c4eb8103d`, 158.x Low (named outside the record by the fifth look, with no deferral row)
   fix: launch the skill session through Cursor's profile argv from `load_profiles(repo_root)` (a marshal Story), so the dispatch record covers it, or live-verify this argv as CAP-165 requires and record it; until then, name the launch as outside every live record.
   owner: marshal
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-1: a member use is not tied to the class that owns the member
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `_uses` counts `self.N` in a method of any class, or `X.N` for any module-level `X`, as a use of member `N`, so a same-named member of another class can cover a `name-error` member hunk
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_uses`, the member branch (`node.attr in members`), read 2026-12-02: it never compares the owning class
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L1; report `review-157-2.md` in the Phase 3 side-session notes
+  fix: carry `C.N` in the members a hunk adds, compare `method_of[id(node)]` with `C`, and check that the owner is bound to `C`
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-2: a relative import in an __init__.py resolves one level too high
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `_imports` never passes `package=True` to `_absolute` for an `__init__.py`, so its relative imports resolve one package too high; base lookup then fails closed and uses in `__init__.py` are missed
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_imports` calls `_absolute(module, stmt.module or "", stmt.level)` with no `package` argument (read 2026-12-02)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L2
+  fix: pass `package=True` when the module is a package's `__init__.py`, with a fixture of a relative import there
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-3: any .setter, .deleter or .getter decorator passes the pure-add check
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: the pure-add decorator rule accepts `<x>.setter`, `<x>.deleter` and `<x>.getter` for any `<x>`, not only a property of the added class; `getter` is not on the spec's list
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` the decorator allowance in the pure-add classifier (read 2026-12-02)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L3
+  fix: accept `<p>.setter` and `<p>.deleter` only where `<p>` is a `@property` the same added class body defines, and drop `getter`
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-4: prepares reads another row's commit hunks against that row's last fix tree
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `_claim` reads each fix-writing commit's own hunks, whose added line numbers belong to that commit's tree, against the claiming row's last fix tree, so a claiming row of several commits can misalign and give a spurious or missed `prepares`
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_claim` builds `row_hunks` from `_commit_hunks` per commit and reads them with `_reader(git, commits[-1])` (read 2026-12-02)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L4
+  fix: judge the claiming row's union hunks (its D64 net change at its last fix commit) instead of each commit's own
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-5: the prove-rows lane takes the invoking environment, so its receipt can never post
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `pixi.toml`'s `pr-preflight-lanes` names the lane as a bare `"preflight-prove-rows"`, so run from `-e local-recipes` the lane is `preflight-prove-rows@local-recipes` and `_prove_rows_counts` never matches `PROVE_ROWS_LANE`; no receipt is posted
+  evidence: `pixi.toml` `pr-preflight-lanes` depends-on entry and `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py` `PROVE_ROWS_LANE` (read 2026-12-02)
+  location: pixi.toml; src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L5
+  fix: pin `{ task = "preflight-prove-rows", environment = "pyforge-guild" }` in `pr-preflight-lanes`, with the docs-pixi-tasks regeneration
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-6: receipt post --sha posts a record made before the prove-rows lane existed
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `post_recorded` (`receipt post --sha`) posts any recorded receipt, including one recorded before Story 157.2, which carries no `proved` key
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py` `post_recorded` (read 2026-12-02)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L6
+  fix: refuse a recorded receipt with no `proved` key, naming it, with a fixture
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-7: the JUnit reader's fallbacks can read another test's result
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `_junit_results`'s name-only fallback can match a same-named test in another module; a node with no testcase takes the first `<error>` of any case, even another test's setup error; a skipped node reads `passes`
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_junit_results`, its two fallbacks and the outcome read (read 2026-12-02)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L7
+  fix: drop the name-only fallback or require the module, restrict the error fallback to `message="collection failure"` cases of the node's module, and read a skipped node as unjudged
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-8: the contract's exit-2 row still says the hunks revert at HEAD
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `contract.md`'s exit-2 row for `prove_row.EXIT_UNJUDGED` reads "hunks that do not revert at `HEAD`", though since rule 3 the revert happens at the last fix commit's tree; the burn-down how-to does not name the parametrized-function form a node may take
+  evidence: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md` and `docs/how-to/run-a-deferral-burn-down.md` (read 2026-12-02)
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md; docs/how-to/run-a-deferral-burn-down.md
+  origin: steward Story 157.2's independent review of `35d9068c25` (2026-12-02), finding L8
+  fix: reword the exit-2 row to "at the last fix commit's tree", and name in the how-to that a node may name a parametrized function without an id
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-9: a member added to a class whose body was only pass is never a pure add
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `_grown` sees the `pass` of an empty class body replaced by the new member, which `SequenceMatcher` reports as a replace, so an empty class that gains a method reads `unpinned` in a preparatory commit or as a mixed fix hunk (fail-closed); the spec is silent
+  evidence: the 157.2 review's M2 fixtures (`m2-fixtures-report.md` O1 in the Phase 3 side-session notes, 2026-12-02): a `@staticmethod` added to `class C: pass` read not pure; `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_grown`
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's review follow-up, the M2 fixture pass (2026-12-02), observation O1
+  fix: treat `pass` (and a bare docstring) as an empty body, so a member replacing it is an insert, with a classifier case
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-10: a git mv of a row's location file before its fix reds the row
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: a pure rename of a `location:` file inside the window is judged, and its deletion hunk reads `unpinned` since `_pure_add(None, ...)` returns `None`, so any rename of a row's file before its fix commit reds the row (fail-closed); the spec does not address it
+  evidence: the 157.2 review's M2 fixtures (`m2-fixtures-report.md` O2 in the Phase 3 side-session notes, 2026-12-02); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_judge_window`, `_commit_hunks`
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's review follow-up, the M2 fixture pass (2026-12-02), observation O2
+  fix: read a window commit's pure renames (`R100`) as `inert`, judging only a rename's content change, with a fixture
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-11: the prove-rows lane runs every node serially, so it is the full preflight's long pole
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: `--per-hunk` runs every node of a row once per judged hunk on the lane's one pool slot; row -2 alone took 13 min 37 s at 22 hunks and 18 nodes, and its re-cite names more nodes, so the lane outlasts every other lane
+  evidence: the 157.2 review's M4 (`review-157-2.md` in the Phase 3 side-session notes, 2026-12-02); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_production_runner` passes no `-n`
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: steward Story 157.2's independent review (2026-12-02), finding M4's second half
+  fix: run each hunk's nodes with `-n` under the lane's xdist budget (or judge hunks in parallel worktrees), and correct the story spec's cost line from a measured run
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-136-7-review-2026-12-02-1: prove-row's rule 4 cannot see a NameError that a test's own thread swallows, so a pure-add hunk can read pinned
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-7-the-advisory-lock-holds-against-every-contender.md`
+  summary: Rule 4 reads a node's failure as unjudged only when its exception line names a missing name the reverted hunks delete. When the name is reached inside a thread the test starts, and the test reports only a later assertion of its own (for example "background holder never acquired the real lock"), the `NameError` never reaches the JUnit report, so the node reads as failing and the reverted pure-add hunk reads `pinned`, not `name-error`. In Story 136.7 the outcome was the same, because the acquire+release hunk that uses the helper is pinned on its own, but in general the rule can pin a pure add no node really fails. Marshal's contention test now re-raises its holder thread's exception (the review's follow-up), which closes this instance only.
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py:35-40` (rule 4 in the module docstring); `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py:4226` (the contention test, before its follow-up); the review of Story 136.7, finding L1.
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: the independent review of marshal Story 136.7's fix commit `a83878762d` (2026-12-02, Phase 3 PR, branch `harness-parity-phase3`), recorded as a deferred-work row under operator ruling D72 (a Low finding of a mid-stream review becomes a row instead of landing first)
+  fix: either document the blind spot in rule 4 and the burn-down how-to (a test that runs the reached code in a thread must re-raise the thread's exception), or have prove-row's per-hunk judge read a pure-add hunk as `name-error` when the reverted name appears in the node's captured output.
+  owner: steward
   severity: low
   status: open

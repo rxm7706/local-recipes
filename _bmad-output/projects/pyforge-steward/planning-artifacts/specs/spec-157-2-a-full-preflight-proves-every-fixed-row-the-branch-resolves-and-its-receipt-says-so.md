@@ -56,7 +56,7 @@ deferred: []
 
 `contract.md` lists the verb, its flags, its exit codes and the report path; its exit-code rows for `prove_row.EXIT_*` name both verbs. The burn-down how-to names the lane, the `inert` and `not-judged` listing, the report under the run's id, and the rule that every fixed row names a node of its own for each judged hunk. A `pixi.toml` change fires every station suite in CI, so `pyforge-station-tests` runs before the push.
 
-**Cost (measured 2026-11-30, read-only).** The Cursor pilot's transcript (warden `cursor-pilot-2026-11-30/run.jsonl`, tool-call timestamps) shows `prove-row` taking 7.0 to 8.5 s per proved warden row with no origin-main half, and 11.1 to 15.6 s on the first runs. Story 156.1's log records 12 s for `DW-FU-3-2-9` with its origin-main half. `--per-hunk` adds about one node run per judged hunk (about 3 s each, estimated, not measured). A branch that resolves no fixed row costs a `git diff` and a few `git show` reads. Full green runs on 2026-11-29 and 2026-11-30 took 179 to 483 s (the journals of the `harness-parity-gates` and `herald-currency` worktrees), and the lane runs beside the others, so a branch of one to ten rows adds about 0.5 to 4 minutes of lane time, mostly hidden behind the slowest lane.
+**Cost (measured 2026-11-30, read-only).** The Cursor pilot's transcript (warden `cursor-pilot-2026-11-30/run.jsonl`, tool-call timestamps) shows `prove-row` taking 7.0 to 8.5 s per proved warden row with no origin-main half, and 11.1 to 15.6 s on the first runs. Story 156.1's log records 12 s for `DW-FU-3-2-9` with its origin-main half. `--per-hunk` adds about one node run per judged hunk (about 3 s each, estimated, not measured). A branch that resolves no fixed row costs a `git diff` and a few `git show` reads. Full green runs on 2026-11-29 and 2026-11-30 took 179 to 483 s (the journals of the `harness-parity-gates` and `herald-currency` worktrees), and the lane runs beside the others, so a branch of one to ten rows adds about 0.5 to 4 minutes of lane time, mostly hidden behind the slowest lane. **Measured 2026-12-02 (the independent review, M4):** row -2 alone took 13 min 37 s under `--per-hunk` (22 judged hunks, 18 nodes each, one pool slot), about 37 s a hunk, so the 3 s estimate was an order of magnitude low and the lane is the full preflight's long pole; before any node ran, finding every branch row's fix-writing commits took 30.7 s for three rows and grew with the square of the row count, which the review's follow-up removes (the branch rows' fixes found once a run, a ledger's history read off `origin/main` only).
 
 Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so`. Type / Effort / Deps: feature / M / 157.1. Commit order (third look, Lows): doctor 78.1's fix commit, Story 157.1's commit A, commit A's independent review and its follow-ups (D66), then this Story's commit; doctor Story 78.1 reads `done` only after this commit, since its AC9 runs `prove-row --per-hunk`, so the two interleave by commit and form no Story-level cycle. Flag: `flag-exempt: detector-or-gate` (a preflight lane and the receipt it gates).
 
@@ -202,3 +202,22 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
   `_prove_rows` of `preflight_verify.py`, pure adds unjudged on their names and used by pinned hunks; two module and
   class docstring hunks are inert. Two refactor-only edits that no node could pin were dropped instead (the origin-main
   half keeps its exit-code read). Status `in-review`.
+- 2026-12-02, the independent review of `35d9068c25` (Opus, fresh context; report `review-157-2.md` in the Phase 3
+  side-session notes) rejected the Story: the real tool exited 2 on row -2 and on doctor 78.1's row, and three scratch
+  probes showed fail-open paths. Its follow-up commit re-cites row -2 (D64) with thirty-one nodes and lands, red first
+  (each new case failed by name on the code before it): H1, a node naming a parametrized function without an id reads
+  every case of it; H3, under `--per-hunk` the with-fix half runs every node and a node that does not pass is exit 1
+  (`with-fix`), named, which narrows what passes (CAP-186 memlog line); H4, a window commit whose names the fix uses is
+  judged whether its hunk is a pure add or not; M1, a covered `name-error` hunk's file counts among the fix's judged
+  files; M3, a row's nodes run one pytest per environment, each from its own directory, and every environment must be
+  ready (the steward lane's finding on row -3 too); M4, the branch rows' fixes are found once a `prove-rows` run and a
+  ledger's history is read off `origin/main` only, and the cost paragraph above carries the measured 13 min 37 s; and
+  H2 under the operator's ruling D74 (2026-12-02): `docs/map.yaml` and the pages it marks `kind: generated` are
+  planning files for prove-row, never reverted or judged. The review's Lows L1 to L8 are steward ledger rows
+  DW-steward-157-2-review-2026-12-02-1 to -8 (D72). M2: thirty-one fixture tests (forty-three items) for the
+  Then-list cases no test reached, written by a fresh-context subagent against the specs, land with it; five failed on
+  `35d9068c25` for three defects this commit also fixes: a module's own import binding never counted as a use, so a
+  G3 import hunk and a preparatory import read uncovered (bug A); the D66 exit 2 named no file (bug B); and a window
+  commit that touched a file under its earlier name was never judged (bug C). Its two spec-silent observations, and the
+  review's suggestion to run a hunk's nodes in parallel, are rows -9 to -11. Its note N1 (a large pure-add block is covered by one pinned use) is a CAP-186 question for the operator, not a
+  finding. Status stays `in-review` until the real tool proves row -2 and the follow-up's own review passes.

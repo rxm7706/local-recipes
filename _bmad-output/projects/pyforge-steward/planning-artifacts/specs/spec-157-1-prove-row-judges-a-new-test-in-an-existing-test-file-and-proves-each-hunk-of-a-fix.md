@@ -271,3 +271,11 @@ Ledger key: `157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-prov
   resolved that way and not on the short list is outside the repository. Red first: every new case in
   `test_preflight_prove_row.py` failed on the code before this commit. Status `in-review`; `done` once Story 157.2's
   review lands.
+- 2026-12-02, Story 157.2's independent review covered rules 3 to 6 and rejected them with that Story; the follow-up
+  that re-cites row -2 changes this Story's rules as follows: rule 2 applies per node (a row's nodes run one pytest per
+  environment); rule 4 reads every case of a parametrized function a node names without an id; rule 5's with-fix half
+  runs every node under `--per-hunk`; rule 6 judges a window commit whose names the fix uses, pure add or not, and one on
+  the file of a covered `name-error` hunk; and rule 3's union never reverts `docs/map.yaml` or a page it marks `kind:
+  generated` (ruling D74). Its M2 fixtures also fixed three defects: rule 5 counts a module's own import binding as a
+  use (G3), rule 3's exit 2 names the file a revert stops on (D66), and rule 6 follows the window's renames. Status
+  stays `in-review`.

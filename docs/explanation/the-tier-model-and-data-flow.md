@@ -3,7 +3,7 @@ sources:
   - docs/governance/spec-one-chain-per-station/CHAIN-STANDARD.md
   - scripts/promote_sprint_status.py
   - _bmad-output/PROJECTS.md
-verified: 2026-11-28
+verified: 2026-12-02
 ---
 
 # The Tier Model and Data Flow

@@ -131,6 +131,13 @@ class FakeFs:
     def release_advisory_lock(self, lock: AdvisoryLock) -> None:
         pass
 
+    def list_dir(self, path: Path) -> tuple[str, ...]:
+        """Story 136.4: the entry names directly under ``path``, a link named as itself, never followed."""
+        if path not in self.dirs:
+            raise FsError(f"{path} is not a directory")
+        known = self.dirs | self.files | set(self.symlinks)
+        return tuple(sorted({entry.name for entry in known if entry.parent == path}))
+
 
 def _lexical_normalize(path: Path) -> Path:
     """Normalize ``..``/``.`` components without touching the real
@@ -463,6 +470,194 @@ def test_text_format_renders_without_crashing(capsys):
 
 
 # --- Story 6.3: `marshal adapters conform` / `gather_conformance_findings` --
+
+
+# --- Story 136.4 (CAP-6 amended, AD-36 amended): a tree of tracked per-skill links ---------------------------------
+#
+# Scribe Story 43.3 tracks `.agents/skills/<name>` links; a loop home's fast-forward then replaces sync's directory
+# symlink with a real directory holding only those links. The eight station skills' links point below a versioned
+# directory (`pyforge-x` -> `../../.claude/skills/pyforge-x/active/pyforge-x`), so a link's identity is read from its
+# target's SKILL.md (finding B8).
+
+_TREE = _HOME / ".agents" / "skills"
+_VERSIONED = _CANONICAL / "pyforge-x" / "active" / "pyforge-x"
+
+
+def _skill_md(name: str) -> str:
+    return f"---\nname: {name}\ndescription: a test skill\n---\n# {name}\n"
+
+
+def _per_skill_fs(
+    *,
+    canonical_skills: tuple[str, ...] = ("a", "b", "pyforge-x"),
+    links: dict[Path, Path] | None = None,
+    files: set[Path] | None = None,
+    manifest: dict | None = None,
+    station_skill_name: str = "pyforge-x",
+) -> FakeFs:
+    """A loop home past 43.3's merge: canonical skills under `.claude/skills` (`pyforge-x` versioned) and a real
+    `.agents/skills` holding the tracked links `a` and `pyforge-x`."""
+    dirs = {_HOME, _CANONICAL, _TREE, _VERSIONED} | {_CANONICAL / name for name in canonical_skills}
+    texts = {_VERSIONED / "SKILL.md": _skill_md(station_skill_name)}
+    if manifest is not None:
+        texts[_MANIFEST] = json.dumps(manifest)
+    symlinks = (
+        {
+            _TREE / "a": Path("../../.claude/skills/a"),
+            _TREE / "pyforge-x": Path("../../.claude/skills/pyforge-x/active/pyforge-x"),
+        }
+        if links is None
+        else dict(links)
+    )
+    return FakeFs(dirs=dirs, files=set(files or set()), symlinks=symlinks, texts=texts)
+
+
+def _projection(envelope: dict, tree: str = ".agents/skills") -> dict:
+    return next(p for p in envelope["data"]["projections"] if p["tree"] == tree)
+
+
+def test_sync_completes_a_tree_of_tracked_per_skill_links(capsys):
+    fs = _per_skill_fs()
+    tracked = {path: target for path, target in fs.symlinks.items()}
+    _run(fs, FakeHarness({"codex": ".agents/skills"}))
+    envelope = _envelope_from(capsys)
+    assert envelope["findings"] == []
+    projection = _projection(envelope)
+    assert projection["action"] == "completed"
+    assert projection["links_added"] == ["b"]
+    assert fs.symlinks[_TREE / "b"] == Path("../../.claude/skills/b")
+    for path, target in tracked.items():
+        assert fs.symlinks[path] == target  # a tracked link is never touched
+    record = json.loads(fs.texts[_MANIFEST])["projected"][".agents/skills"]
+    assert record == {"layout": "per-skill", "links": ["b"]}
+
+
+def test_sync_converts_a_recorded_directory_projection_to_per_skill_links(capsys):
+    fs = _per_skill_fs(
+        manifest={
+            "canonical": ".claude/skills",
+            "projected": {".agents/skills": {"mechanism": "symlink", "target": "../.claude/skills"}},
+        }
+    )
+    _run(fs, FakeHarness({"codex": ".agents/skills"}))
+    envelope = _envelope_from(capsys)
+    assert "MRS-ADP-007" not in {f["code"] for f in envelope["findings"]}
+    assert _projection(envelope)["action"] == "completed"
+    record = json.loads(fs.texts[_MANIFEST])["projected"][".agents/skills"]
+    assert record == {"layout": "per-skill", "links": ["b"]}
+
+
+def test_sync_removes_only_links_it_created_when_the_tree_goes_stale(capsys):
+    """Skill `b` left the canonical tree: sync removes its own recorded `b` link, and never `c`, a tracked link to a
+    skill that also left."""
+    links = {
+        _TREE / "a": Path("../../.claude/skills/a"),
+        _TREE / "pyforge-x": Path("../../.claude/skills/pyforge-x/active/pyforge-x"),
+        _TREE / "b": Path("../../.claude/skills/b"),
+        _TREE / "c": Path("../../.claude/skills/c"),
+    }
+    fs = _per_skill_fs(
+        canonical_skills=("a", "pyforge-x"),
+        links=links,
+        manifest={
+            "canonical": ".claude/skills",
+            "projected": {".agents/skills": {"layout": "per-skill", "links": ["b"]}},
+        },
+    )
+    _run(fs, FakeHarness({"codex": ".agents/skills"}))
+    envelope = _envelope_from(capsys)
+    assert envelope["findings"] == []
+    projection = _projection(envelope)
+    assert projection["links_removed"] == ["b"]
+    assert _TREE / "b" not in fs.symlinks
+    assert fs.symlinks[_TREE / "c"] == Path("../../.claude/skills/c")
+    record = json.loads(fs.texts[_MANIFEST])["projected"][".agents/skills"]
+    assert record == {"layout": "per-skill", "links": []}
+
+
+def test_sync_names_a_foreign_entry_in_a_per_skill_tree(capsys):
+    links = {
+        _TREE / "a": Path("../../.claude/skills/a"),
+        _TREE / "pyforge-x": Path("../../.claude/skills/pyforge-x/active/pyforge-x"),
+        _TREE / "elsewhere": Path("/somewhere/else"),
+    }
+    fs = _per_skill_fs(links=links, files={_TREE / "NOTES.md"})
+    _run(fs, FakeHarness({"codex": ".agents/skills"}))
+    envelope = _envelope_from(capsys)
+    named = sorted(f["path"] for f in envelope["findings"] if f["code"] == "MRS-ADP-007")
+    assert named == [str(_TREE / "NOTES.md"), str(_TREE / "elsewhere")]
+    assert _projection(envelope)["links_added"] == ["b"]
+    assert fs.symlinks[_TREE / "b"] == Path("../../.claude/skills/b")
+    assert fs.symlinks[_TREE / "elsewhere"] == Path("/somewhere/else")  # named, never touched
+
+
+def test_sync_accepts_a_tracked_link_into_a_versioned_skill_directory(capsys):
+    links = {_TREE / "pyforge-x": Path("../../.claude/skills/pyforge-x/active/pyforge-x")}
+    fs = _per_skill_fs(canonical_skills=("pyforge-x",), links=links)
+    _run(fs, FakeHarness({"codex": ".agents/skills"}))
+    envelope = _envelope_from(capsys)
+    assert envelope["findings"] == []
+    projection = _projection(envelope)
+    assert projection["action"] == "unchanged"
+    assert projection["links_added"] == []
+    assert fs.symlinks == links
+
+
+def test_conform_per_skill_tree_completed_reports_confirmed(capsys):
+    fs = _per_skill_fs()
+    harness = FakeHarness({"codex": ".agents/skills"})
+    _run(fs, harness)
+    capsys.readouterr()  # discard sync's own envelope
+    _run_conform(fs, harness)
+    envelope = _envelope_from(capsys)
+    assert envelope["findings"] == []
+    statuses = {check["tree"]: check["status"] for check in envelope["data"]["checks"]}
+    assert statuses == {
+        ".agents/skills/a": "link-target-confirmed",
+        ".agents/skills/b": "link-target-confirmed",
+        ".agents/skills/pyforge-x": "link-target-confirmed",
+    }
+
+
+def test_conform_per_skill_link_retargeted_reports_drift(capsys):
+    """`a` resolves outside the canonical tree and `pyforge-x`'s target SKILL.md names another skill: each is
+    `modified`, naming its skill; `b` is confirmed."""
+    links = {
+        _TREE / "a": Path("/somewhere/else/a"),
+        _TREE / "b": Path("../../.claude/skills/b"),
+        _TREE / "pyforge-x": Path("../../.claude/skills/pyforge-x/active/pyforge-x"),
+    }
+    fs = _per_skill_fs(links=links, station_skill_name="pyforge-y")
+    _run_conform(fs, FakeHarness({"codex": ".agents/skills"}))
+    envelope = _envelope_from(capsys)
+    statuses = {check["tree"]: check["status"] for check in envelope["data"]["checks"]}
+    assert statuses[".agents/skills/a"] == "modified"
+    assert statuses[".agents/skills/pyforge-x"] == "modified"
+    assert statuses[".agents/skills/b"] == "link-target-confirmed"
+    drift = [f["message"] for f in envelope["findings"] if f["code"] == "MRS-CONFORM-001"]
+    assert drift and ".agents/skills/a " in drift[0] and ".agents/skills/pyforge-x " in drift[0]
+
+
+def test_conform_per_skill_link_missing_reports_drift(capsys):
+    """A canonical skill with no link: `added` when sync never made one, `removed` when it did."""
+    harness = FakeHarness({"codex": ".agents/skills"})
+    _run_conform(_per_skill_fs(), harness)
+    never = {check["tree"]: check["status"] for check in _envelope_from(capsys)["data"]["checks"]}
+    assert never[".agents/skills/b"] == "added"
+
+    synced = _per_skill_fs(
+        manifest={
+            "canonical": ".claude/skills",
+            "projected": {".agents/skills": {"layout": "per-skill", "links": ["b"]}},
+        }
+    )
+    _run_conform(synced, harness)
+    envelope = _envelope_from(capsys)
+    statuses = {check["tree"]: check["status"] for check in envelope["data"]["checks"]}
+    assert statuses[".agents/skills/b"] == "removed"
+    assert statuses[".agents/skills/a"] == "link-target-confirmed"
+    drift = [f["message"] for f in envelope["findings"] if f["code"] == "MRS-CONFORM-001"]
+    assert drift and ".agents/skills/b " in drift[0]
 
 
 def _run_conform(fs: FakeFs, harness: FakeHarness, slug: str = "pyforge-marshal") -> int:

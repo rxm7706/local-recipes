@@ -315,9 +315,13 @@ jobs:
       # HEAD)..HEAD (HEAD^..HEAD on a push to main): its fix still stands at HEAD,
       # and a test-only row's commit touches test paths only (doctor Story 77.2,
       # spec-pyforge-doctor CAP-102). Plain git; fetch-depth: 0 above makes the
-      # range resolvable.
+      # range resolvable. `--fail-unevaluable` (doctor Story 78.2,
+      # DW-doctor-cursor-pilot-2026-11-30-3) makes a range it cannot read, or a
+      # gather that raised, one hunk-survival-unevaluable FAIL here, so a checkout
+      # that lost its base reds the step instead of passing it on a WARN; the
+      # advisory sweep and hunk-survival-check run the source without it.
       - name: A resolved row's fix survives the branch (blocking — ruling D1, 2026-11-29)
-        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival --fail-unevaluable
 
       # Operator ruling D3 of 2026-11-29 (steward Story 156.2, spec-pyforge-steward
       # CAP-159): a pull request's head carries the full preflight's receipt. A full
