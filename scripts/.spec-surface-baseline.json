@@ -3388,7 +3388,7 @@
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
    "_bmad/scripts/bmad_tea_playwright.py": "31bf3a846b5f92732eddaa44a1e54c5e0e7a0683",
-   "scripts/fleet_scan.py": "4d6f234c33cfcd9e9e6e381b0baff3568ffef3cc",
+   "scripts/fleet_scan.py": "13ab5ae1aa5522a7efd761c8ecf940c76ff9418a",
    "src/shared/packages/pyforge-testing-kit/.gitignore": "4c9f2f038d1f42f7b52051b78522f27be8fb5f79",
    "src/shared/packages/pyforge-testing-kit/README.md": "c3ca094269f8be615b2d1849a3586d9bfaa95155",
    "src/shared/packages/pyforge-testing-kit/pixi.toml": "c81185425e50707a867d340da318d0e244085daf",
@@ -3412,7 +3412,7 @@
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_flags.py": "da09920e85a9d0d07d2f19d684c3e10887d0b56b",
    "src/shared/packages/pyforge-testing-kit/tests/unit/test_station_api_contract.py": "6befcc7505d12533271382a8b3a82b231053793c"
   },
-  "memlog": "8d570f6739e2bf28a610b6ebe8bf109db64e9c7f"
+  "memlog": "283204ca61285241afb2510fee27893bbf887fab"
  },
  "pyforge-mason/spec-pyforge-mason": {
   "files": {
@@ -4013,7 +4013,7 @@
    "scripts/scribe_install_nightly_trigger.py": "38a19817d42657305eec652ed69c5c72cf08c008",
    "scripts/scribe_nightly_trigger.py": "00882a5a0254072bb2fd9d9c7852a28cdebad750",
    "scripts/scribe_pg.py": "920f204008ec548683ac98530c91652a7f8ce843",
-   "src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py": "4e2ef4afeecdf9a3df7b08decf4bad88bcfdc9da",
+   "src/shared/packages/django-pyforge/src/django_pyforge/assertion/client.py": "3e112da41f108b13028313f26643a1c077d55d30",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/planning_graph.py": "20c9726e1e6cca4fb87ec8393f6642202fb66a16",
    "src/shared/packages/pyforge-marshal/tests/unit/test_planning_graph.py": "03abb8e9e624441150bb0b2d9d1bd42bc89c1caa",
    "src/shared/packages/pyforge-scribe/.gitignore": "4c9f2f038d1f42f7b52051b78522f27be8fb5f79",
@@ -4077,7 +4077,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "c00b962e0da1c903faf02359c24eda62abf6fd7e"
+  "memlog": "8d49869b992f9cc910740d93870c62a99ba19e54"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
