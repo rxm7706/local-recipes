@@ -30,7 +30,12 @@ import sys
 from pathlib import Path
 
 #: The test modules whose row nodes start a doctor child; each starts it through ``run_source_child`` only.
-ROW_NODE_MODULES = ("test_sources_hunk_survival_citations.py",)
+ROW_NODE_MODULES = (
+    "test_sources_hunk_survival_citations.py",
+    "test_sources_hunk_survival_counts.py",
+    "test_sources_burn_down_audit.py",
+    "test_sources_burn_down_audit_detectors_row.py",
+)
 
 #: A doctor source's exit domain (``verdict.exit_code_for`` and the ``KeyboardInterrupt`` exit).
 _EXIT_DOMAIN = frozenset({0, 2, 130})

@@ -2,7 +2,7 @@
 title: '78.1: a resolution line a branch writes cites only what exists'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 78-1-a-resolution-line-a-branch-writes-cites-only-what-exists
 spec: spec-pyforge-doctor
 difficulty: 'hard'

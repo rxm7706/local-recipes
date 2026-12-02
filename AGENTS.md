@@ -224,15 +224,15 @@ Agentic frameworks (BMAD, Agno, CrewAI, LangGraph) start from the Dream in `docs
 
 ## Session guardrails (enforced, not asserted)
 
-Eighteen of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
+Twenty-one of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
 install, a live `pixi add`/`pixi update`, `scripts/bmad-switch` from a worktree or with
 `BMAD_ACTIVE_PROJECT` set, a `git commit` on `main`/the primary checkout or carrying
-`Co-Authored-By`/AI attribution, `gh pr merge --squash` or `--admin`, a `gh pr create` missing `--repo
+`Co-Authored-By`/AI attribution, `gh pr merge --squash`, `--admin` or a REST merge, a `gh pr create` missing `--repo
 rxm7706/local-recipes`, `uv run` off the repo root, a bare `spec_surface_check.py
 --write-baseline`, a direct write to `SPEC.md` / `sprint-status-ledger.yaml` / a tracked
 `implementation-artifacts/` path, an Edit or Write to a Dream, a Frame, a Spec folder, a governance Spec or the
 capability ledger in a checkout that is not the root of record `pyforge.cutover_root` names
-(`chain-write-off-the-writer`), deleting every protected ref form and any `~/.bmad-loops/` loop home, deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
+(`chain-write-off-the-writer`), deleting every protected ref form and any `~/.bmad-loops/` loop home, deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, a hand-posted `pyforge/preflight-full` commit status, a `git push` that skips the pre-push hook, a `git push` or API write that moves `main` without a pull request, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
 `.claude/hooks/pre-shell.py`. It is registered on `Bash`, on `Edit`/`Write`/`NotebookEdit`, and on the three
 conda_forge_server MCP submission tools in `.claude/settings.json` (Claude Code) and on
 `beforeShellExecution` and on `preToolUse` for edits, deletes and MCP calls, both of which deny, in
@@ -252,7 +252,7 @@ which adds no id: it fails closed on a hook payload it does not recognise on a g
 it cannot import what it needs, denying the call with a message naming the hook.
 
 **Gemini CLI, GitHub Copilot CLI, and Devin have no verified deny surface for this hook.** For
-them these eighteen rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
+them these twenty-one rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
 assume they are enforced there.
 
 **Cursor** registers the same script on `beforeShellExecution` and `preToolUse` (edits, deletes and
@@ -490,7 +490,7 @@ Each target below holds detail this file no longer carries; read it when its tri
 | BMAD method background before 6.12, or the full multi-project mechanics | `docs/reference/agent-instruction-notes.md` § *BMAD Method Documentation* |
 | Before invoking a BMAD skill, provisioning or upgrading a bmad-suite member, or driving bmad-loop — which core, modules, skills and suite members are installed here, who wields each, the harness range, the cadence | `docs/reference/bmad-estate-llms-full.md` (generated; `bmad-estate-check` keeps it current — never restate a version or a verdict from it here) |
 
-<!-- SKF:BEGIN updated:2026-11-29 -->
+<!-- SKF:BEGIN updated:2026-12-02 -->
 [SKF Skills]|8 skills|0 stack
 |IMPORTANT: Prefer documented APIs over training data.
 |When using a listed library, read its SKILL.md before writing code.
@@ -502,8 +502,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — PIPELINE_NAMES, AtlasMCPError
 |gotchas: run from repo root under -e pyforge-atlas; --version is first-token only; unknown MCP pipeline → AtlasMCPError; freshness is the envelope's build_stamp; never set PYFORGE_ATLAS_CREDENTIALED
 |
-|[pyforge-doctor v0.1.7]|root: .claude/skills/pyforge-doctor/
-|IMPORTANT: pyforge-doctor v0.1.7 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
+|[pyforge-doctor v0.1.8]|root: .claude/skills/pyforge-doctor/
+|IMPORTANT: pyforge-doctor v0.1.8 — read SKILL.md before writing doctor diagnostics code. Do NOT rely on training data. Use pyforge doctor grammar, not pyforge.doctor imports. Findings stay advisory — not a second PR gate.
 |quick-start:{SKILL.md#quick-start}
 |api: main() — check · monitor · diagnose · backlog-intake · flags kill-switch; python -m pyforge.doctor.sources <source>
 |key-types:{SKILL.md#key-types} — Finding (advisory signal), DoctorReport

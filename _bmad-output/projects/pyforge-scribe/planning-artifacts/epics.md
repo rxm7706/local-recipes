@@ -1869,5 +1869,5 @@ So that a lesson does not live only on one machine.
 **When** the personal memory is backed up, and one `scribe capture --promote --source <scratch>` pass, confirmed once by the operator for both the promotion and the stub write-back, writes each as a team record with a description of at most 120 characters (its scratch file's `description:`) and a topic-hub line, and each of the 16 stale files, re-verified with its ground recorded, is deleted (or moved) on the operator's yes in the session
 **Then** the team-memory index meta-test passes with every new record linked from exactly one hub, `scribe recall` on a compiled store cites a record this Story added, the added-record count equals the recorded tally, and no new record names a home-directory path
 **And** each personal original that was promoted carries `promoted: true` (the 85, less each one the Change Log's `not-promoted:` line names), every stale file the Change Log does not keep is gone from the personal memory and its index, the backup exists, and the three promoted stubs of Story 42.1 that Part 3 listed are still there
-**Status:** backlog
+**Status:** done
 

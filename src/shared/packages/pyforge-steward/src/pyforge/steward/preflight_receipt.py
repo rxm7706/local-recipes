@@ -13,6 +13,17 @@ post --sha <sha> --wait <seconds>``, which polls ``repos/<repo>/commits/<sha>`` 
 writes ``<sha>.timeout`` beside the receipt at its bound. The same verb run by hand after a push posts a recorded
 receipt, and refuses (exit 2) a SHA no green full run recorded.
 
+**The run it names (Story 157.3).** The description has one fixed shape, ``pr-preflight full run <run_id> head <sha>
+lanes <n> proved <k> unjudged <m>``: the journal run that earned it, the commit, its lanes, the rows its
+``preflight-prove-rows`` lane proved and the hunks that lane did not judge. The record stores the run's id and the
+worktree whose journal holds it (``repo_root``; records live machine-wide, journals per worktree), and ``receipt
+post`` posts only a record whose run ``after_run`` would itself have recorded: that worktree's journal shows it green,
+full, on that SHA, on a tree that was clean and did not move while it ran, with the prove-rows lane ok or covered. Any
+other record, one of the 2026-11-29 shape included, is refused (exit 2) and nothing is posted; a record written by hand
+that names such a run is the genuine one's twin. A green journal line written by hand beside such a record is not
+caught: those are local files, and that route stays instruction-only, as a ``curl`` that posts a status does; the
+session hook denies a ``gh api`` status write.
+
 **Never a verdict.** A failed post is a warning on stderr; the run's exit code is the preflight's own. Nothing is
 posted for a touched-scope run, a red run, a dirty tree or ``PYFORGE_PREFLIGHT_SKIP=1``, and nothing to any repository
 but this one (``root_layout.CI_DEFAULT_REPOSITORY``).
@@ -98,11 +109,17 @@ def _receipt_path(deps: ReceiptDeps, sha: str) -> Path:
     return deps.receipts / f"{sha}.json"
 
 
-def record(deps: ReceiptDeps, sha: str, *, lanes: int, proved: int = 0, unjudged: int = 0) -> Path:
+def record(
+    deps: ReceiptDeps, sha: str, *, run_id: str, repo_root: Path, lanes: int, proved: int = 0, unjudged: int = 0
+) -> Path:
     path = _receipt_path(deps, sha)
     path.parent.mkdir(parents=True, exist_ok=True)
     payload = {
         "sha": sha,
+        # The journal run that earned the receipt, and the worktree whose journal holds it (Story 157.3): receipts
+        # live machine-wide, journals per worktree, so `receipt post` judges the record against that worktree's.
+        "run_id": run_id,
+        "repo_root": str(repo_root.resolve()),
         "lanes": lanes,
         "proved": proved,
         "unjudged": unjudged,
@@ -118,13 +135,16 @@ def _on_origin(deps: ReceiptDeps, sha: str) -> bool:
     return code == 0
 
 
-def _post(deps: ReceiptDeps, sha: str, lanes: int) -> bool:
+def _post(deps: ReceiptDeps, sha: str, *, run_id: str, lanes: int, proved: int, unjudged: int) -> bool:
+    # The receipt's one shape (Story 157.3), which the Detectors step validates against the pull request's head: at
+    # most 138 characters with three-digit counts, inside GitHub's 140.
+    description = f"pr-preflight full run {run_id} head {sha} lanes {lanes} proved {proved} unjudged {unjudged}"
     code, output = deps.gh(
         [
             "api", "-X", "POST", f"repos/{REPOSITORY}/statuses/{sha}",
             "-f", "state=success",
             "-f", f"context={CONTEXT}",
-            "-f", f"description=a full pr-preflight passed on this commit ({lanes} lanes)",
+            "-f", f"description={description}",
         ]
     )  # fmt: skip
     if code != 0:
@@ -140,11 +160,15 @@ def _post(deps: ReceiptDeps, sha: str, lanes: int) -> bool:
     return True
 
 
-def on_green_full_run(deps: ReceiptDeps, sha: str, *, lanes: int, proved: int = 0, unjudged: int = 0) -> str:
-    """Record the receipt, then post it now (``posted``), or hand it to a detached waiter (``waiting``)."""
-    record(deps, sha, lanes=lanes, proved=proved, unjudged=unjudged)
+def on_green_full_run(
+    deps: ReceiptDeps, sha: str, *, run_id: str, repo_root: Path, lanes: int, proved: int = 0, unjudged: int = 0
+) -> str:
+    """Record the receipt, then post it now (``posted``), or hand it to a detached waiter (``waiting``), which reads
+    the worktree to judge it by from the record (``repo_root``), never its own working directory."""
+    record(deps, sha, run_id=run_id, repo_root=repo_root, lanes=lanes, proved=proved, unjudged=unjudged)
     if _on_origin(deps, sha):
-        return "posted" if _post(deps, sha, lanes) else "post-failed"
+        posted = _post(deps, sha, run_id=run_id, lanes=lanes, proved=proved, unjudged=unjudged)
+        return "posted" if posted else "post-failed"
     deps.spawn(
         [
             sys.executable,
@@ -162,12 +186,59 @@ def on_green_full_run(deps: ReceiptDeps, sha: str, *, lanes: int, proved: int = 
     return "waiting"
 
 
+def _recorded_run(path: Path, sha: str) -> tuple[str, int, int, int] | str:
+    """``(run_id, lanes, proved, unjudged)`` of the journal run a recorded receipt names, or why ``receipt post``
+    refuses it (Story 157.3): the record names a run (``run_id``) and the worktree that recorded it (``repo_root``),
+    and that worktree's journal shows the run green, full and on ``sha``, on a clean tree that did not move while it
+    ran (``tree`` set, as ``after_run`` requires), with the ``preflight-prove-rows`` lane ok (a run's ``lanes``) or
+    covered (a reuse's ``lanes_covered``) and its report readable. Never the caller's journal."""
+    from .preflight import JOURNAL_RELATIVE, SCOPE_FULL  # noqa: PLC0415 -- preflight imports this module
+
+    try:
+        receipt = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, ValueError) as exc:
+        return f"the record {path} cannot be read ({exc.__class__.__name__})"
+    run_id = receipt.get("run_id") if isinstance(receipt, dict) else None
+    root = receipt.get("repo_root") if isinstance(receipt, dict) else None
+    if not isinstance(run_id, str) or not run_id or not isinstance(root, str) or not root:
+        return "the record names no preflight run (a record of the 2026-11-29 shape)"
+    journal = Path(root) / JOURNAL_RELATIVE
+    try:
+        lines = journal.read_text(encoding="utf-8").splitlines()
+    except OSError:
+        return f"the worktree the record names has no preflight journal ({journal})"
+    run: Mapping[str, object] | None = None
+    for line in lines:
+        try:
+            entry = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(entry, dict) and entry.get("run_id") == run_id:
+            run = entry
+    if run is None:
+        return f"no run {run_id} in {journal}"
+    if run.get("verdict") != "ok" or run.get("mode") != SCOPE_FULL or run.get("head_sha") != sha:
+        return f"run {run_id} in {journal} is not a green full run on {sha[:12]}"
+    if run.get("tree") is None:  # `after_run`'s own rule: the tree was dirty, or moved while the lanes ran (review M2)
+        return f"run {run_id} in {journal} ran on a tree that was dirty or changed while it ran"
+    counts = _prove_rows_counts(Path(root), run)
+    if isinstance(counts, str):
+        return counts
+    lanes_run = run.get("lanes") or run.get("lanes_covered") or []
+    return run_id, len(lanes_run) if isinstance(lanes_run, list) else 0, counts[0], counts[1]
+
+
 def post_recorded(deps: ReceiptDeps, sha: str, *, wait_s: int) -> int:
-    """Post the recorded receipt of ``sha`` once it is on ``origin``, polling up to ``wait_s`` seconds."""
+    """Post the recorded receipt of ``sha`` once it is on ``origin``, polling up to ``wait_s`` seconds; refuse (exit 2,
+    nothing posted) a record no green full journal run on ``sha`` stands behind (Story 157.3)."""
     path = _receipt_path(deps, sha)
     if not path.is_file():
         return EXIT_NO_RECEIPT
-    lanes = int(json.loads(path.read_text(encoding="utf-8")).get("lanes", 0))
+    run = _recorded_run(path, sha)
+    if isinstance(run, str):
+        print(f"preflight receipt: {sha[:12]}: {run}", file=sys.stderr)
+        return EXIT_NO_RECEIPT
+    run_id, lanes, proved, unjudged = run
     deadline = deps.clock() + max(wait_s, 0)
     while not _on_origin(deps, sha):
         if deps.clock() >= deadline:
@@ -177,7 +248,8 @@ def post_recorded(deps: ReceiptDeps, sha: str, *, wait_s: int) -> int:
             )
             return EXIT_NOT_POSTED
         deps.sleep(_POLL_S)
-    return EXIT_POSTED if _post(deps, sha, lanes) else EXIT_NOT_POSTED
+    posted = _post(deps, sha, run_id=run_id, lanes=lanes, proved=proved, unjudged=unjudged)
+    return EXIT_POSTED if posted else EXIT_NOT_POSTED
 
 
 def _last_journal_record(repo_root: Path) -> Mapping[str, object] | None:
@@ -223,6 +295,8 @@ def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | N
         outcome = on_green_full_run(
             deps or ReceiptDeps(),
             head,
+            run_id=str(last.get("run_id") or ""),
+            repo_root=repo_root,
             lanes=len(lanes_run) if isinstance(lanes_run, list) else 0,
             proved=proved,
             unjudged=unjudged,

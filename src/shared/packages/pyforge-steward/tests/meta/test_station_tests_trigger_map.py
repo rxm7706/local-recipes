@@ -1702,6 +1702,13 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         "src/shared/packages/pyforge-doctor/tests/meta/test_skf_domain_skill.py": _H["SKF_SKILL_TREE"],
         "src/shared/packages/pyforge-doctor/tests/meta/test_station_persona.py": _H["GIT_PLATFORM_DIFF"],
         "src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py": _H["DOCTOR_WHOLE_CHECK"],
+        # Doctor Story 78.3 (spec-pyforge-doctor:CAP-103): the detectors-row node starts its child, through the crash
+        # guard, at the root, and the child imports scripts/detectors.py from there.
+        "src/shared/packages/pyforge-doctor/tests/unit/doctor_source_child.py": (
+            ("scripts/detectors.py",),
+            "doctor Story 78.3: run_source_child starts the detectors-row node's child at the root it is handed, and "
+            "the child runs detectors-ci's own doctor-source path from scripts/detectors.py",
+        ),
         "src/shared/packages/pyforge-doctor/tests/unit/test_live_checks_env_hygiene.py": _H["PYTHON_SOURCES"],
         # Doctor Story 57.3 (spec-pyforge-doctor:CAP-94, spec-pyforge-doctor:CAP-95,
         # spec-pyforge-doctor:CAP-100): frozen-path-changed, capability-ledger and

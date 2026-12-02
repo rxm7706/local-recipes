@@ -24,13 +24,15 @@ the last fix commit, never ``HEAD``: the hunks outside tests and planning files 
 reverted there, newest first, so a later commit that rewrites the fix's context never stops the revert. The node is
 resolved in that tree and must also exist at ``HEAD``.
 
-**The proof.** The node runs with the fix reverted (it must fail), then restored (it must pass). When the fix commit
+**The proof.** The node runs with the fix reverted (it must fail), then restored (it must pass; under ``--per-hunk``
+every node the line names must pass restored, the 157.2 review's H3). When the fix commit
 is not already on ``origin/main``, the node runs in a detached worktree of ``origin/main`` too (it must not pass), but
 only when ``origin/main``'s copy of the node's file defines the node's test function (and its class); a node it lacks,
 a new test in an existing file included, reads ``absent`` there and counts as not passing (Story 157.1, rule 1). The
 node runs in its environment (``pixi run --manifest-path <root>/pixi.toml --as-is -e <environment> python -m pytest
-<node> --junitxml=<report>``), the worktree's package sources first on ``PYTHONPATH``. ``--as-is`` installs nothing: an
-environment that is not materialized cannot run, and the row cannot be judged.
+<node> --junitxml=<report>``), the worktree's package sources first on ``PYTHONPATH``; a row's nodes run one pytest
+per environment, each from its own directory (rule 2, per node; the 157.2 review's M3). ``--as-is`` installs nothing:
+an environment that is not materialized cannot run, and the row cannot be judged.
 
 **A failure of the node (rule 4).** A run's result is read from pytest's JUnit report, never its exit code. A failure,
 a setup or teardown error, or a collection error is ``unjudged`` only when its exception line (a failure's first
@@ -38,7 +40,8 @@ message line, a setup or teardown error's reason inside pytest's ``failed on ...
 error's last ``E   `` line) begins with ``NameError``, ``AttributeError``, ``ImportError`` or ``ModuleNotFoundError``,
 or carries one straight after a node's crash prefix ``AssertionError: crash: ``, and names a name the reverted hunks
 delete (one the fixed module defines and the reverted one does not) or a module they delete. Every other failure
-fails. An unjudged without-fix run makes the row exit 2.
+fails. An unjudged without-fix run makes the row exit 2. A node that names a parametrized function without an
+``[id]`` reads every case of it: it fails when any case fails (the 157.2 review's H1).
 
 **``--per-hunk`` (rule 5).** After the whole proof, each judged hunk of the fix (``git diff``'s hunks, three lines of
 context, of a ``.py`` file outside tests and planning files whose reversal changes the module's AST, docstrings
@@ -50,7 +53,8 @@ AST equal is ``inert``; a hunk of any other file is ``not-judged`` (``not-python
 ``not-judged`` ones counted. **The preparatory commits (rule 6; ruling D58).** The window is
 ``merge-base(origin/main, <last fix commit>)..<last fix commit>^`` less ``origin/main`` and every branch row's
 fix-writing commits; a window commit that touches the row's ``location:`` files, a ``.py`` file a judged hunk of the
-fix touches, or adds a name the fix's hunks use, is judged: each ``.py`` hunk must be a pure add a ``pinned`` hunk of
+fix touches (a covered ``name-error`` hunk is judged), or adds a name the fix's hunks use, pure add or not, is judged
+(the 157.2 review's M1 and H4): each ``.py`` hunk must be a pure add a ``pinned`` hunk of
 the fix uses (``prepared``), or one another row's fix uses whose last fix commit descends from it (``not-judged``,
 ``prepares <station>:<DW-id>``); any other is ``unpinned``.
 
@@ -59,7 +63,8 @@ that failed (``without-fix``, ``with-fix``, ``origin-main`` or ``hunk``); ``2`` 
 no ``fixed`` line, no test node, no fix commit, hunks that do not revert, a node ``HEAD`` no longer has, a node pytest
 cannot collect, an unjudged without-fix run, or an environment that cannot run). It writes no ledger row and no file
 outside its scratch (``prove-rows`` also writes its report under ``.steward/preflight/prove-rows/`` in a preflight
-run), creates no branch, and removes every scratch worktree and its admin entry on every exit.
+run), creates no branch, and removes every scratch worktree and its admin entry on every exit. ``docs/map.yaml`` and
+the pages it marks ``kind: generated`` at ``HEAD`` are planning files here, never reverted or judged (ruling D74).
 """
 
 from __future__ import annotations
@@ -219,7 +224,33 @@ class _Git:
 
     def fix_files(self, commit: str) -> list[str]:
         out = self.run("diff-tree", "--no-commit-id", "-r", "--name-only", "--no-renames", "-z", commit)
-        return [p for p in out.split("\0") if p and not _is_planning(p)]
+        generated = _generated_pages(self.show("HEAD", _DOCS_MAP))
+        return [p for p in out.split("\0") if p and not _is_planning(p) and p not in generated]
+
+
+#: The docs map (ruling D74): it, and every page it marks ``kind: generated``, is derived output, never a fix.
+_DOCS_MAP = "docs/map.yaml"
+
+
+def _generated_pages(text: str | None) -> frozenset[str]:
+    """Ruling D74 (the 157.2 review, H2): ``docs/map.yaml`` and the repository paths of the pages it marks ``kind:
+    generated``, read as planning files -- never reverted, never judged, never what makes a commit a fix -- since a
+    commit that regenerates one between a row's fix-writing commits would otherwise stop the union's revert."""
+    import yaml  # noqa: PLC0415 -- only a fix's files read the map
+
+    try:
+        data = yaml.safe_load(text or "") or {}
+    except yaml.YAMLError:
+        data = {}
+    pages = data.get("pages") if isinstance(data, dict) else None
+    return frozenset(
+        {_DOCS_MAP}
+        | {
+            f"docs/{page['path']}"
+            for page in (pages if isinstance(pages, list) else [])
+            if isinstance(page, dict) and page.get("kind") == "generated" and isinstance(page.get("path"), str)
+        }
+    )
 
 
 def _find_row(git: _Git, ident: str, station: str | None) -> tuple[str, str, str]:
@@ -370,6 +401,8 @@ _IMPORT_ERROR_RE = re.compile(r"cannot import name '(?P<name>[A-Za-z_]\w*)'")
 _MODULE_ERROR_RE = re.compile(r"No module named '(?P<name>[A-Za-z_][\w.]*)'")
 _CRASH_PREFIX = "AssertionError: crash: "
 _WRAPPER_RE = re.compile(r'^failed on (?:setup|teardown) with "(?P<reason>.*)"?$', re.S)
+#: ``git apply``'s line for a file whose patch does not apply (rule 3, D66: exit 2 names the file; review M2, bug B).
+_STUCK_RE = re.compile(r"^error: (\S+): patch does not apply$", re.M)
 _HUNK_HEADER_RE = re.compile(r"^@@ -(\d+)(?:,(\d+))? \+(\d+)(?:,(\d+))? @@")
 _ORIGIN_MAIN = "refs/remotes/origin/main"
 #: The standard-library bases a pure add's class may reach (rule 5, the seventh look's M-a): read through the
@@ -405,8 +438,13 @@ def _adds_fixed(git: _Git, commit: str, ledger: str, ident: str) -> bool:
 def _fix_commits(git: _Git, ledger: str, ident: str, fix: str) -> list[str]:
     """The row's fix-writing commits, oldest first (rule 3; D64): ``fix``, the earlier commits ``origin/main`` does
     not hold that added a ``fixed`` value and changed code, and the later ones that added a ``fixed`` value and
-    changed tests only (a test-only follow-up)."""
-    history = git.run("log", "--topo-order", "--format=%H", "HEAD", "--", ledger).split()
+    changed tests only (a test-only follow-up). A fix off ``origin/main`` reads the ledger's history off it only: its
+    earlier writers must be off it, and its later ones descend from it (the 157.2 review, M4)."""
+    off_main = git.ok("rev-parse", "--verify", "--quiet", _ORIGIN_MAIN) and not git.ok(
+        "merge-base", "--is-ancestor", fix, _ORIGIN_MAIN
+    )
+    bound = ["--not", _ORIGIN_MAIN] if off_main else []
+    history = git.run("log", "--topo-order", "--format=%H", "HEAD", *bound, "--", ledger).split()
     writers = [commit for commit in history if _adds_fixed(git, commit, ledger, ident)]
     if fix not in writers:
         return [fix]
@@ -443,9 +481,17 @@ def _exception_line(element: object) -> str:
     return message.splitlines()[0] if message else ""
 
 
+def _case_named(case: str, name: str) -> bool:
+    """Is a JUnit ``<testcase>`` named ``case`` a case of the node name ``name``: the name itself, or, for a name with
+    no ``[id]``, one of its parametrized cases ``name[<id>]`` (the 157.2 review, H1)?"""
+    return case == name or ("[" not in name and case.startswith(f"{name}["))
+
+
 def _junit_results(path: Path, nodes: list[str]) -> dict[str, tuple[str, str]]:
     """``{node: (outcome, exception line)}`` from a JUnit report: ``passes`` with no ``<failure>`` or ``<error>``,
-    else ``fails`` with its exception line; a node with no ``<testcase>`` takes its module's collection error."""
+    else ``fails`` with its exception line; a node with no ``<testcase>`` takes its module's collection error. A node
+    that names a parametrized function without an ``[id]`` reads every case of it: it fails when any case fails, with
+    the first failing case's line, and passes when all pass."""
     import xml.etree.ElementTree as ElementTree  # noqa: PLC0415 -- only a node run's report needs it
 
     try:
@@ -461,16 +507,15 @@ def _junit_results(path: Path, nodes: list[str]) -> dict[str, tuple[str, str]]:
         found = [
             case
             for case in cases
-            if case.get("name") == name
+            if _case_named(str(case.get("name", "")), name)
             and str(case.get("classname", ""))
             .replace("::", ".")
             .endswith(".".join([dotted.split(".")[-1], *rest.split("::")[:-1]]))
         ]
-        found = found or [case for case in cases if case.get("name") == name]
+        found = found or [case for case in cases if _case_named(str(case.get("name", "")), name)]
         if found:
-            bad = found[0].find("failure")
-            bad = bad if bad is not None else found[0].find("error")
-            results[node] = ("passes", "") if bad is None else ("fails", _exception_line(bad))
+            bad = [e for case in found for e in (case.find("failure"), case.find("error")) if e is not None]
+            results[node] = ("fails", _exception_line(bad[0])) if bad else ("passes", "")
             continue
         errors = [
             case.find("error")
@@ -510,36 +555,38 @@ def _missing_name(line: str, deleted: tuple[set[str], set[str], set[str]]) -> st
 def _run_nodes(
     run_node: Callable[[Path, str, str], int],
     worktree: Path,
-    environment: str,
-    nodes: list[str],
+    environments: dict[str, str],
     deleted: tuple[set[str], set[str], set[str]],
-) -> tuple[int, dict[str, dict[str, object]]]:
-    """Run ``nodes`` at once; ``(pytest's exit code, {node: {result, missing, crash}})`` (rule 4)."""
+) -> dict[str, dict[str, object]]:
+    """Run the nodes of ``{node: its environment}``, each environment's nodes at once in one pytest run of their own
+    (rule 2, per node; the 157.2 review, M3); ``{node: {result, missing, crash}}`` (rule 4)."""
     report = worktree / JUNIT_NAME
-    report.unlink(missing_ok=True)
-    code = run_node(worktree, environment, " ".join(nodes))
-    if code not in (0, 1, 2, 4):
-        report.unlink(missing_ok=True)
-        if code == 5:
-            raise _Unjudged(f"pytest collected no test for {' '.join(nodes)}")
-        raise _Unjudged(f"pytest exited {code} (an internal or usage error)")
-    try:
-        # A node whose module fails to import is exit 4 by its id, its collection error in the report; a node pytest
-        # cannot find at all (a parametrize id the tree lacks) leaves no result there, and stays exit 2.
-        read = _junit_results(report, nodes)
-    except _Unjudged:
-        if code == 4:
-            raise _Unjudged(f"pytest exited {code} (an internal or usage error)") from None
-        raise
-    finally:
-        report.unlink(missing_ok=True)
     results: dict[str, dict[str, object]] = {}
-    for node, (outcome, line) in read.items():
-        crash = line[len(_CRASH_PREFIX) :] if line.startswith(_CRASH_PREFIX) else None
-        missing = _missing_name(line, deleted) if outcome == "fails" else None
-        result = "passes" if outcome == "passes" else ("unjudged" if missing else "fails")
-        results[node] = {"node": node, "result": result, "missing": missing, "crash": crash}
-    return code, results
+    for environment in dict.fromkeys(environments.values()):
+        nodes = [node for node, each in environments.items() if each == environment]
+        report.unlink(missing_ok=True)
+        code = run_node(worktree, environment, " ".join(nodes))
+        if code not in (0, 1, 2, 4):
+            report.unlink(missing_ok=True)
+            if code == 5:
+                raise _Unjudged(f"pytest collected no test for {' '.join(nodes)}")
+            raise _Unjudged(f"pytest exited {code} (an internal or usage error)")
+        try:
+            # A node whose module fails to import is exit 4 by its id, its collection error in the report; a node
+            # pytest cannot find at all (a parametrize id the tree lacks) leaves no result there, and stays exit 2.
+            read = _junit_results(report, nodes)
+        except _Unjudged:
+            if code == 4:
+                raise _Unjudged(f"pytest exited {code} (an internal or usage error)") from None
+            raise
+        finally:
+            report.unlink(missing_ok=True)
+        for node, (outcome, line) in read.items():
+            crash = line[len(_CRASH_PREFIX) :] if line.startswith(_CRASH_PREFIX) else None
+            missing = _missing_name(line, deleted) if outcome == "fails" else None
+            result = "passes" if outcome == "passes" else ("unjudged" if missing else "fails")
+            results[node] = {"node": node, "result": result, "missing": missing, "crash": crash}
+    return results
 
 
 class _Hunk:
@@ -1290,9 +1337,8 @@ def _uses(
             if scope is None:
                 continue
             if module == target_module and node.id in names and scope["kind"] == "module":
-                bound = scope["imports"].get(node.id)  # type: ignore[attr-defined]
-                if bound is None:
-                    return True
+                # The module's own binding of a name the hunk adds, a definition or an import (G3; review M2, bug A).
+                return True
             bound = scope["imports"].get(node.id)  # type: ignore[attr-defined]
             if bound and bound[0] == "from":
                 source, _, attr = bound[1].rpartition(".")
@@ -1334,6 +1380,16 @@ def _used_by(
     return users
 
 
+def _row_spans(text: str) -> dict[str, str]:
+    """``{row id: its span}`` from one scan of a ledger's text, each id's first heading (``_row_span``'s rule), so a
+    reader of every row scans the text once, never once per row (the 157.2 re-review, M5)."""
+    marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]
+    spans: dict[str, str] = {}
+    for i, (pos, found) in enumerate(marks):
+        spans.setdefault(found, text[pos : marks[i + 1][0] if i + 1 < len(marks) else len(text)])
+    return spans
+
+
 def _branch_rows(git: _Git) -> tuple[str, list[tuple[str, str]]]:
     """``(the merge-base, [(row, station package)])``: every row of a tracked ledger the range
     ``merge-base(origin/main, HEAD)..HEAD`` changes whose set of ``fixed`` values at ``HEAD`` is not a subset of the
@@ -1347,22 +1403,24 @@ def _branch_rows(git: _Git) -> tuple[str, list[tuple[str, str]]]:
         station = _LEDGER_RE.match(ledger).group(1)  # type: ignore[union-attr]
         head = git.show("HEAD", ledger) or ""
         before = git.show(base, ledger) or ""
-        for ident in dict.fromkeys(m.group(1) for m in _ENTRY_RE.finditer(head)):
-            now = set(_fixed_values(_row_span(head, ident) or ""))
-            then = set(_fixed_values(_row_span(before, ident) or ""))
+        head_spans, before_spans = _row_spans(head), _row_spans(before)
+        for ident, span in head_spans.items():
+            now = set(_fixed_values(span))
+            then = set(_fixed_values(before_spans.get(ident, "")))
             if now and not now <= then:
                 rows.append((ident, station))
     return base, rows
 
 
-def _row_fixes(git: _Git) -> list[tuple[str, str, list[str]]]:
-    """``[(row, station, its fix-writing commits)]`` for every row the branch resolves; a row that cannot be read is
-    left out here (its own proof names why)."""
+def _row_fixes(git: _Git, rows: list[tuple[str, str]] | None = None) -> list[tuple[str, str, list[str]]]:
+    """``[(row, station, its fix-writing commits)]`` for every row the branch resolves (``rows``, when the caller has
+    read them already; M5); a row that cannot be read is left out here (its own proof names why)."""
     fixes: list[tuple[str, str, list[str]]] = []
-    try:
-        _base, rows = _branch_rows(git)
-    except _Unjudged:
-        return fixes
+    if rows is None:
+        try:
+            _base, rows = _branch_rows(git)
+        except _Unjudged:
+            return fixes
     for ident, station in rows:
         try:
             ledger, _station, span = _find_row(git, ident, station)
@@ -1404,6 +1462,27 @@ def _commit_hunks(git: _Git, commit: str) -> list[_Hunk]:
     return [h for h in _diff_hunks(diff, commit) if not _is_test_path(h.file) and not _is_planning(h.file)]
 
 
+def _renames(git: _Git, base: str, last: str) -> dict[str, str]:
+    """``{earlier name: later name}`` for every rename in ``base..last`` (rule 6: a commit that touched a file under its
+    earlier name counts; the 157.2 review's M2, bug C)."""
+    renamed: dict[str, str] = {}
+    out = git.run("log", "--format=", "--name-status", "-M", "--diff-filter=R", f"{base}..{last}")
+    for line in out.split("\n"):
+        parts = line.split("\t")
+        if len(parts) == 3 and parts[0].startswith("R"):
+            renamed[parts[1]] = parts[2]
+    return renamed
+
+
+def _renamed_to(renamed: dict[str, str], path: str) -> str:
+    """``path``'s name after the renames of ``renamed`` that follow it, a chain followed link by link."""
+    seen = {path}
+    while path in renamed and renamed[path] not in seen:
+        path = renamed[path]
+        seen.add(path)
+    return path
+
+
 def _judge_window(
     git: _Git,
     ident: str,
@@ -1411,18 +1490,20 @@ def _judge_window(
     span: str,
     fix_commits: list[str],
     fix_hunks: list[_Hunk],
+    others: list[tuple[str, str, list[str]]] | None,
 ) -> tuple[dict[str, object], list[dict[str, object]]]:
     """Rule 6: the preparatory commits and their hunks' verdicts (``prepared``, ``not-judged``, ``inert`` or
-    ``unpinned``)."""
+    ``unpinned``). ``others`` is every branch row's fix-writing commits, found once per ``prove-rows`` run (M4)."""
     last = fix_commits[-1]
     if git.ok("merge-base", "--is-ancestor", last, _ORIGIN_MAIN):
         return {"base": "", "commits": []}, []
     base = git.run("merge-base", _ORIGIN_MAIN, last).strip()
     window = git.run("rev-list", "--topo-order", "--reverse", f"{base}..{last}^", "--not", _ORIGIN_MAIN).split()
-    others = _row_fixes(git)
+    others = _row_fixes(git) if others is None else others
     excluded = {commit for _row, _station, commits in others for commit in commits} | set(fix_commits)
     locations = _location_paths(span)
-    fix_files = {h.file for h in fix_hunks if h.file.endswith(".py") and h.verdict not in ("", "inert", "not-judged")}
+    renamed = _renames(git, base, last)
+    fix_files = {h.file for h in fix_hunks if h.file.endswith(".py") and h.verdict and h.why != "inert"}
     read_last = _reader(git, last)
     pinned = [h for h in fix_hunks if h.verdict == "pinned"]
     judged_commits: list[str] = []
@@ -1454,6 +1535,8 @@ def _judge_window(
                 hunk.verdict, hunk.why = "inert", "inert"
                 entries.append(hunk.entry())
                 continue
+            gone = _deleted({hunk.file: (fixed_text, reverted)})
+            uses_fix = uses_fix or bool(_used_by(hunk, (gone[0], gone[1]), fix_hunks, read_last))
             added = _pure_add(fixed_text, reverted, _module_name(hunk.file), read_at, index)
             if added is None:
                 hunk.verdict, hunk.why = "unpinned", "preparatory, not a pure add"
@@ -1472,7 +1555,8 @@ def _judge_window(
             else:
                 hunk.verdict, hunk.why, hunk.used_by = "unpinned", "preparatory, uncovered", [u.key() for u in users]
             entries.append(hunk.entry())
-        if uses_fix or any(_names_path(locations, path) or path in fix_files for path in names):
+        current = [_renamed_to(renamed, path) for path in names]
+        if uses_fix or any(_names_path(locations, path) or path in fix_files for path in current):
             judged_commits.append(commit)
             verdicts.extend(entries)
     return {"base": base, "commits": judged_commits}, verdicts
@@ -1512,8 +1596,7 @@ def _judge_hunks(
     git: _Git,
     head: Path,
     run_node: Callable[[Path, str, str], int],
-    environment: str,
-    nodes: list[str],
+    environments: dict[str, str],
     union: str,
     last: str,
 ) -> list[_Hunk]:
@@ -1539,11 +1622,11 @@ def _judge_hunks(
             raise _Unjudged(f"the hunk {hunk.header} of {hunk.file} does not revert alone at {last[:10]}")
         try:
             deleted = _deleted({hunk.file: (fixed_text, reverted)})
-            _code, results = _run_nodes(run_node, head, environment, nodes, deleted)
+            results = _run_nodes(run_node, head, environments, deleted)
         finally:
             git.run("reset", "--hard", "--quiet", cwd=head)
             git.run("clean", "-fdq", "-e", JUNIT_NAME, cwd=head)
-        hunk.results = [results[node] for node in nodes]
+        hunk.results = [results[node] for node in environments]
         hunk.pure = _pure_add(fixed_text, reverted, _module_name(hunk.file), read_fixed, index)
         judged.append(hunk)
     for hunk in judged:
@@ -1590,7 +1673,9 @@ def prove_rows(deps: ProveRowDeps, *, per_hunk: bool = False) -> dict[str, objec
             "message": str(exc),
         }
     head = git.run("rev-parse", "HEAD").strip()
-    reports = [prove_row(deps, ident, station=station, per_hunk=per_hunk) for ident, station in rows]
+    # The 157.2 review, M4: every row's window reads the branch rows' fixes, found here once, never once per row.
+    others = _row_fixes(git, rows) if per_hunk else None
+    reports = [prove_row(deps, ident, station=station, per_hunk=per_hunk, others=others) for ident, station in rows]
     codes = {report.exit_code for report in reports}
     code = EXIT_UNJUDGED if EXIT_UNJUDGED in codes else (EXIT_NOT_PROVED if EXIT_NOT_PROVED in codes else EXIT_PROVED)
     return {
@@ -1651,7 +1736,14 @@ def _verdict(code: int) -> str:
     raise _Unjudged(f"pytest exited {code} (an internal or usage error)")
 
 
-def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None, per_hunk: bool = False) -> Report:
+def prove_row(
+    deps: ProveRowDeps,
+    ident: str,
+    *,
+    station: str | None = None,
+    per_hunk: bool = False,
+    others: list[tuple[str, str, list[str]]] | None = None,
+) -> Report:
     from . import preflight  # noqa: PLC0415 -- the scratch root's on-disk rule (Story 155.2); a heavy module
 
     git = _Git(deps)
@@ -1682,14 +1774,16 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None, per
         # Rule 2 (Story 157.1): a node outside the station's package is the root's, run in pyforge-guild.
         node_file, environment = _node_file(git, station, node, last)
         report.environment = environment
+        environments: dict[str, str] = {}
         for each in nodes:
-            each_file, _each_env = _node_file(git, station, each, last)
+            each_file, environments[each] = _node_file(git, station, each, last)
             if not _defines_node(git.show("HEAD", each_file) or "", each):
                 raise _Unjudged(f"{ident}: HEAD no longer has the node {each}, so its proof stands for nothing")
-        if not env_ready(environment):
-            raise _Unjudged(
-                f"{ident}: the {environment} environment cannot run here (`pixi install --frozen -e {environment}`)"
-            )
+        for needed in dict.fromkeys(environments.values()):
+            if not env_ready(needed):
+                raise _Unjudged(
+                    f"{ident}: the {needed} environment cannot run here (`pixi install --frozen -e {needed}`)"
+                )
         reverted = sorted({f for c in fix_commits for f in _code_files(git, c)})
         if not reverted:
             raise _Unjudged(f"{ident}: commit {commit[:10]} changed only tests and planning files, nothing to revert")
@@ -1703,19 +1797,33 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None, per
             if not files:
                 continue
             patch = deps.process.run_bytes(
-                ["git", "diff", "--binary", f"{writer}^", writer, "--", *files], cwd=deps.root, timeout_s=_GIT_TIMEOUT_S
+                ["git", "diff", "--binary", "--full-index", f"{writer}^", writer, "--", *files],
+                cwd=deps.root,
+                timeout_s=_GIT_TIMEOUT_S,
             )
             if patch.returncode != 0 or not patch.stdout:
                 raise _Unjudged(f"{ident}: the diff of {writer[:10]} could not be read")
+            # `--index` keeps the index on the reverted tree, so a later three-way revert can read it.
             undo = deps.process.run_bytes(
-                ["git", "apply", "-R"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
+                ["git", "apply", "-R", "--index"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
             )
+            stuck = _STUCK_RE.findall(undo.stderr.decode(errors="replace"))
+            if undo.returncode != 0:
+                # A later commit changed only the hunks' context (an integration merge between a fix and its
+                # follow-up): a three-way revert, as `git revert` makes, still reverses exactly these lines (D66).
+                undo = deps.process.run_bytes(
+                    ["git", "apply", "-R", "--3way"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
+                )
             if undo.returncode != 0:
                 raise _Unjudged(
                     f"{ident}: the hunks of {writer[:10]} do not revert at {last[:10]} (the fix's own tree)"
+                    + (f": {', '.join(stuck)}" if stuck else "")
                 )
         # The fix's net change, reverted tree to last fix commit (D64): `--per-hunk` reverts its hunks one by one.
-        git.run("add", "-A", "--", *reverted, cwd=head)
+        # The reverts updated the index; a file a revert deleted is no pathspec `git add` takes.
+        remaining = [f for f in reverted if (head / f).exists()]
+        if remaining:
+            git.run("add", "-A", "--", *remaining, cwd=head)
         union = git.run(
             # `-R` swaps the side labels, so the prefixes are swapped too: the patch reads `a/` (reverted) to `b/`.
             "diff", "--cached", "-R", "--src-prefix=b/", "--dst-prefix=a/", "-U3", "--no-renames", "--no-color", "--",
@@ -1726,8 +1834,7 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None, per
             for f in reverted
             if f.endswith(".py")
         }
-        code, results = _run_nodes(run_node, head, environment, [node], _deleted(fixed_files))
-        without = results[node]
+        without = _run_nodes(run_node, head, {node: environment}, _deleted(fixed_files))[node]
         if without["result"] == "unjudged":
             raise _Unjudged(
                 f"{ident}: without its fix {node} only errors on the missing name {without['missing']!r}, which "
@@ -1736,8 +1843,12 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None, per
         report.halves["without-fix"] = str(without["result"])
         git.run("reset", "--hard", "--quiet", cwd=head)
         git.run("clean", "-fdq", "-e", JUNIT_NAME, cwd=head)
-        code, results = _run_nodes(run_node, head, environment, [node], (set(), set(), set()))
-        report.halves["with-fix"] = _verdict(code)
+        # The 157.2 review, H3: under --per-hunk every node must pass at the fixed tree, or a node that fails there
+        # for any reason would pin every hunk.
+        checked = nodes if per_hunk else [node]
+        results = _run_nodes(run_node, head, {each: environments[each] for each in checked}, (set(), set(), set()))
+        failing = [each for each in checked if results[each]["result"] != "passes"]
+        report.halves["with-fix"] = "fails" if failing else "passes"
 
         main = "refs/remotes/origin/main"
         if not git.ok("rev-parse", "--verify", "--quiet", main):
@@ -1761,11 +1872,12 @@ def prove_row(deps: ProveRowDeps, ident: str, *, station: str | None = None, per
         ):
             if report.halves.get(half) == bad:
                 report.exit_code, report.failed_half = EXIT_NOT_PROVED, half
-                report.message = f"{ident} is not proved: {node} {said} (commit {commit[:10]}, {station})"
+                who = failing[0] if half == "with-fix" else node
+                report.message = f"{ident} is not proved: {who} {said} (commit {commit[:10]}, {station})"
                 return report
         if per_hunk:
-            hunks = _judge_hunks(git, head, run_node, environment, nodes, union, last)
-            window, prepared = _judge_window(git, ident, station, span, fix_commits, hunks)
+            hunks = _judge_hunks(git, head, run_node, environments, union, last)
+            window, prepared = _judge_window(git, ident, station, span, fix_commits, hunks, others)
             report.window = window
             report.hunks = [h.entry() for h in hunks] + prepared
             report.not_judged = sum(1 for h in report.hunks if h["verdict"] == "not-judged")

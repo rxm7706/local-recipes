@@ -2193,7 +2193,8 @@ def test_134_2_documented_pushes_stay_allowed(push_fixture: Path, command: str) 
         "git -c",
         "git -C",
         "git status -F",
-        "git push origin +:",
+        # Story 157.4: `git push origin +:` force-pushes every matching branch, main among them, so it moved to
+        # test_157_4_push_to_main_forms_denied_with_its_reason.
         "gh api",
         "gh api -X",
         "gh api --method=",
@@ -2341,7 +2342,9 @@ def test_139_1_substitution_bodies_are_read_and_here_documents_are_not(hook_modu
         "git push -h 2>&1",
         "git push --help 2>/dev/null",
         "git push --dry-run origin main > push.log 2>&1",
-        "git push 2>&1 origin main",
+        # Story 157.4: `git push 2>&1 origin main` pushes main, so it moved to
+        # test_157_4_push_to_main_forms_denied_with_its_reason; the three forms above still show a redirection is
+        # never read as the remote.
     ],
 )
 def test_dw_134_2_1_a_redirection_is_not_the_push_remote(fake_worktree: Path, command: str) -> None:
@@ -2552,3 +2555,401 @@ def test_cursor_hooks_json_registers_pre_tool_use_for_edits_and_mcp_and_no_after
         assert matcher.search(tool), tool
     assert not matcher.search("Read")
     assert hooks["beforeShellExecution"][0]["command"] == "python3 .claude/hooks/pre-shell.py"
+
+
+# --------------------------------------------------------------------------
+# steward Story 157.3 (spec-pyforge-steward CAP-159 and CAP-165, DW-steward-cursor-pilot-2026-11-30-3): a session can
+# neither post the pyforge/preflight-full receipt by hand nor push past the pre-push hook. Each node runs the hook as a
+# subprocess, its payload on stdin, and asserts first that the child left no traceback (`crash: <its last line>`,
+# ruling D49); each deny asserts the roster entry's reason in Claude's and in Cursor's shapes (finding C2).
+# --------------------------------------------------------------------------
+
+_SHA_157_3 = "0123456789abcdef0123456789abcdef01234567"
+
+
+def _hook_child(payload: dict[str, Any], cwd: Path, env_extra: Optional[dict[str, str]] = None) -> subprocess.CompletedProcess:
+    """The hook in a real interpreter; a traceback on its stderr is a crash, never a verdict (D49)."""
+    result = _run_process(payload, cwd, env_extra)
+    if "Traceback (most recent call last)" in result.stderr:
+        lines = [line for line in result.stderr.splitlines() if line.strip()]
+        raise AssertionError(f"crash: {lines[-1]}")
+    return result
+
+
+def _cursor_agent_message(result: subprocess.CompletedProcess) -> Optional[str]:
+    out = result.stdout.strip()
+    if not out:
+        return None
+    data = json.loads(out)
+    return data.get("agent_message") if data.get("permission") == "deny" else None
+
+
+def _shell_payloads(command: str, cwd: Path) -> list[tuple[str, dict[str, Any]]]:
+    """One shell call in Claude's `PreToolUse`, Cursor's `beforeShellExecution` and Cursor's captured `preToolUse`."""
+    return [
+        ("claude", _claude_bash(command, cwd)),
+        ("cursor", _cursor_bash(command, cwd)),
+        ("cursor", _cursor_captured("preToolUse:Shell", cwd, command=command)),
+    ]
+
+
+def _assert_denied_with(rule_id: str, command: str, cwd: Path) -> None:
+    reason = _real_session_denial_reason(rule_id)
+    for harness, payload in _shell_payloads(command, cwd):
+        result = _hook_child(payload, cwd)
+        assert result.returncode == 0, (command, result.stderr)
+        seen = _claude_deny_reason(result) if harness == "claude" else _cursor_agent_message(result)
+        assert seen == reason, (harness, command, result.stdout)
+
+
+def _assert_allowed(command: str, cwd: Path) -> None:
+    for _harness, payload in _shell_payloads(command, cwd):
+        result = _hook_child(payload, cwd)
+        assert result.returncode == 0, (command, result.stderr)
+        assert result.stdout.strip() == "", (command, result.stdout)
+
+
+def test_157_3_receipt_hand_post_denied_with_its_reason(fake_repo: Path) -> None:
+    for command in (
+        f"gh api -X POST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success -f context=pyforge/preflight-full",
+        f"gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success -f context=pyforge/preflight-full",
+        f"gh api --method POST repos/{{owner}}/{{repo}}/statuses/{_SHA_157_3} -F state=success",
+        f"gh api --method=POST /repos/RXM7706/Local-Recipes/statuses/{_SHA_157_3} --raw-field state=success",
+        f"gh api -XPOST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f context=ci/another -f state=success",
+        f"gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} --input body.json",
+        f"GH_TOKEN=x gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"gh api https://api.github.com/repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"gh api -f state=success -H 'Accept: application/json' repos/rxm7706/local-recipes/statuses/{_SHA_157_3}",
+        f"echo ok && gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+    ):
+        _assert_denied_with("preflight-receipt-hand-post", command, fake_repo)
+
+
+def test_157_3_skips_pre_push_hook_denied_with_its_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push --no-verify origin b",
+        "git push origin b --no-verify",
+        "git push --no-veri origin b",
+        "git push --no-verif -u origin b",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push --no-verify origin b",
+        "git -c core.hooksPath=/dev/null push origin b",
+        "git -c CORE.HOOKSPATH=/dev/null push origin b",
+        "git --config-env=core.hooksPath=EMPTY push origin b",
+        "git --config-env core.hooksPath=EMPTY push origin b",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git push origin b",
+        "env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=Core.HooksPath GIT_CONFIG_VALUE_0=/dev/null git push origin b",
+        "GIT_CONFIG_PARAMETERS=\"'core.hooksPath'='/dev/null'\" git push origin b",
+        "GIT_CONFIG_GLOBAL=/tmp/elsewhere.gitconfig git push origin b",
+        "env GIT_CONFIG_SYSTEM=/tmp/elsewhere.gitconfig git push origin b",
+        "SKIP=pre-push-preflight git push origin b",
+        "env SKIP=ruff,pre-push-preflight git push origin b",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_sanctioned_receipt_and_push_forms_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        f"pyforge steward preflight receipt post --sha {_SHA_157_3}",
+        f"pixi run -e pyforge-guild pyforge steward preflight receipt post --sha {_SHA_157_3} --wait 300",
+        f"gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/statuses",
+        f"gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/status",
+        f"gh api -X GET repos/rxm7706/local-recipes/statuses/{_SHA_157_3}",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin feature-x",
+        "PYFORGE_PREFLIGHT_SKIP=1 PYFORGE_PREFLIGHT_SKIP_REASON=offline git push origin feature-x",
+        "git push origin feature-x",
+        "git -c core.pager=cat push origin feature-x",
+        "SKIP=ruff git push origin feature-x",
+        "git commit --no-verify -m x",
+    ):
+        _assert_allowed(command, fake_worktree)
+
+
+# The 157.3 review's H1 and M1: new functions, so the row's first nodes keep their ids (finding C7).
+
+
+def test_157_3_review_runner_prefixed_or_glued_skips_of_the_pre_push_hook_are_denied(push_fixture: Path) -> None:
+    for command in (
+        "pixi run git push --no-verify origin b",
+        "pixi run -e pyforge-guild git push --no-verify origin b",
+        "uv run git push --no-verify origin b",
+        "setsid git push --no-verify origin b",
+        "stdbuf -o0 git push --no-verify origin b",
+        "echo b | xargs git push --no-verify origin",
+        "flock /tmp/push.lock git push --no-verify origin b",
+        "pixi run env SKIP=pre-push-preflight git push origin b",
+        "git push origin b --no-verify>/tmp/push.log",
+        "git push origin b --no-verify&",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_review_included_config_moved_home_attr_source_and_exports_are_denied(push_fixture: Path) -> None:
+    for command in (
+        "git -c include.path=/tmp/hooks.gitconfig push origin b",
+        "git -c includeIf.gitdir:/home/.path=/tmp/hooks.gitconfig push origin b",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=include.path GIT_CONFIG_VALUE_0=/tmp/hooks.gitconfig git push origin b",
+        "GIT_CONFIG_PARAMETERS=\"'include.path'='/tmp/hooks.gitconfig'\" git push origin b",
+        "HOME=/tmp/elsewhere git push origin b",
+        "XDG_CONFIG_HOME=/tmp/elsewhere git push origin b",
+        "git --attr-source HEAD push --no-verify origin b",
+        "git --attr-source HEAD -c core.hooksPath=/dev/null push origin b",
+        "export SKIP=pre-push-preflight; git push origin b",
+        "export SKIP=pre-push-preflight && git push origin b",
+        "declare -x SKIP=pre-push-preflight; git push origin b",
+        "SKIP=pre-push-preflight; export SKIP; git push origin b",
+        "export GIT_CONFIG_GLOBAL=/tmp/elsewhere.gitconfig; git push origin b",
+        "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null; git push origin b",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_review_runner_prefixed_receipt_hand_post_is_denied(fake_repo: Path) -> None:
+    for command in (
+        f"pixi run gh api -X POST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"pixi run -e pyforge-guild gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"setsid gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+    ):
+        _assert_denied_with("preflight-receipt-hand-post", command, fake_repo)
+
+
+def test_157_3_review_look_alikes_of_the_skips_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        "echo git push --no-verify origin feature-x",
+        "pixi run echo git push --no-verify",
+        "git push origin feature-x >/tmp/push.log",
+        "pixi run -e pyforge-guild git push origin feature-x",
+        "export FOO=bar; git push origin feature-x",
+        "export SKIP=ruff; git push origin feature-x",
+        "HOME=/tmp/elsewhere git status",
+        "git --attr-source HEAD log -1",
+        "git -c include.path=/tmp/x.gitconfig log -1",
+        f"pixi run gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/status",
+    ):
+        _assert_allowed(command, fake_worktree)
+
+
+# --------------------------------------------------------------------------
+# steward Story 157.4 (spec-pyforge-steward CAP-165, DW-steward-cursor-pilot-2026-11-30-4): neither a REST merge nor
+# a write that moves main without a pull request passes the session hook; a deletion of main keeps
+# protected-ref-deletion's reason, and marshal finalize's promote push, which runs inside marshal, is never a
+# session's shell. Same node shape as Story 157.3's: the hook as a subprocess, no traceback first (D49).
+# --------------------------------------------------------------------------
+
+
+def test_157_4_rest_merge_denied_with_the_admin_reason(fake_repo: Path) -> None:
+    for command in (
+        "gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge",
+        "gh api --method PUT repos/{owner}/{repo}/pulls/1/merge",
+        "gh api --method=put /repos/RXM7706/Local-Recipes/pulls/2/merge -f merge_method=merge",
+        "GH_TOKEN=x gh api -XPUT repos/rxm7706/local-recipes/pulls/3/merge --input body.json",
+        "pixi run gh api -X PUT repos/rxm7706/local-recipes/pulls/4/merge",
+        "setsid gh api --method PUT repos/{owner}/{repo}/pulls/5/merge",
+    ):
+        _assert_denied_with("gh-pr-merge-admin", command, fake_repo)
+
+
+def test_157_4_push_to_main_forms_denied_with_its_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push origin HEAD:main",
+        "git push origin +HEAD:refs/heads/main",
+        f"git -C {push_fixture} push origin main",
+        "git push 2>&1 origin main",
+        "git push origin main:main",
+        "git push origin b:refs/heads/main",
+        "git push --all origin",
+        "git push --branches origin",
+        "git push origin +:",
+        "git push origin :",
+        "git push origin 'refs/heads/*:refs/heads/*'",
+        "git push",
+        "git push origin",
+        "git push origin HEAD",
+        "git push -u origin @",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin main",
+        "gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc",
+        "gh api --method POST repos/{owner}/{repo}/merges -f base=main -f head=b",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md -f message=x -f content=eA==",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md -f branch=main -f message=x",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md --input body.json",
+        "gh api -X DELETE repos/rxm7706/local-recipes/contents/README.md -f message=x -f sha=abc",
+        # behind a runner, and with a redirect or `&` glued to the refspec (as Story 157.3's review found)
+        "pixi run git push origin HEAD:main",
+        "pixi run -e pyforge-guild git push origin main",
+        "setsid git push origin main",
+        "stdbuf -o0 git push origin +HEAD:refs/heads/main",
+        "git push origin main>/tmp/push.log",
+        "git push origin HEAD:main&",
+        "pixi run gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc",
+    ):
+        _assert_denied_with("git-push-to-main", command, push_fixture)
+
+
+def test_157_4_negated_dry_run_and_matching_default_pushes_denied_with_its_reason(fake_worktree: Path) -> None:
+    for command in (
+        "git push --dry-run --no-dry-run origin main",
+        "git push -n --no-dry-run origin main",
+        "git -c push.default=matching push",
+        "git -c PUSH.DEFAULT=matching push origin",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=push.default GIT_CONFIG_VALUE_0=matching git push",
+        "env GIT_CONFIG_PARAMETERS=\"'push.default'='matching'\" git push",
+        "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=push.default GIT_CONFIG_VALUE_0=matching; git push",
+        # a refspec or upstream the command line configures, with no refspec given
+        "git -c remote.origin.push=HEAD:refs/heads/main push",
+        "git -c remote.origin.push=refs/heads/*:refs/heads/* push origin",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=remote.origin.push GIT_CONFIG_VALUE_0=HEAD:main git push",
+        "git -c push.default=upstream -c branch.feature-x.merge=refs/heads/main push",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _git(["config", "push.default", "matching"], fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push", fake_worktree)
+    _git(["config", "push.default", "upstream"], fake_worktree)
+    _git(["config", "branch.feature-x.remote", "origin"], fake_worktree)
+    _git(["config", "branch.feature-x.merge", "refs/heads/main"], fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push", fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push origin", fake_worktree)
+
+
+def test_157_4_deleting_main_keeps_the_protected_ref_deletion_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push origin --delete main",
+        "git push origin -d main",
+        "git push origin :main",
+        "git push origin +:refs/heads/main",
+        "gh api -X DELETE repos/rxm7706/local-recipes/git/refs/heads/main",
+    ):
+        _assert_denied_with("protected-ref-deletion", command, push_fixture)
+
+
+def test_157_4_a_no_verify_push_to_main_reads_the_push_to_main_reason(push_fixture: Path) -> None:
+    for command in ("git push --no-verify origin main", "SKIP=pre-push-preflight git push origin HEAD:main"):
+        _assert_denied_with("git-push-to-main", command, push_fixture)
+
+
+def test_157_4_pushes_that_write_nothing_or_another_branch_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        "gh pr merge 1 --merge",
+        "gh api repos/rxm7706/local-recipes/pulls/1/merge",
+        "gh api repos/rxm7706/local-recipes/git/refs/heads/main",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md -f branch=feature-x -f message=x",
+        "git push --dry-run origin main > push.log 2>&1",
+        "git push -n origin main",
+        "git push --no-dry-run --dry-run origin main",
+        "git push -h 2>&1",
+        "git push --help 2>/dev/null",
+        "git push origin b",
+        "git push origin feature-x",
+        "git push origin HEAD",
+        "git push",
+        "git push origin HEAD:refs/heads/b",
+        "git push origin main-fix",
+        "git push origin main:main-fix",
+        "git push origin v1.0",
+        "git push origin refs/tags/v1.0:refs/tags/v1.0",
+        "git push --tags origin",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin feature-x",
+        "git push ../elsewhere main",
+        "pixi run -e pyforge-guild git push origin feature-x",
+        "echo git push origin main",
+        "git push origin feature-x>/tmp/push.log",
+        "git -c remote.origin.push=HEAD:refs/heads/feature-x push",
+        "pixi run gh api repos/rxm7706/local-recipes/pulls/1/merge",
+    ):
+        _assert_allowed(command, fake_worktree)
+
+
+def test_157_4_an_xargs_push_reads_only_the_refspec_its_line_shows(push_fixture: Path) -> None:
+    """`xargs` appends its input, so a push it runs with no refspec on the line may push any branch: never guessed
+    to write main (never deny a push of another branch), while a refspec the line shows is read."""
+    _assert_allowed("echo b | xargs git push origin", push_fixture)
+    _assert_allowed("echo origin b | xargs git push", push_fixture)
+    _assert_denied_with("git-push-to-main", "echo x | xargs git push origin main", push_fixture)
+    _assert_denied_with("git-push-to-main", "echo origin | xargs git push --all", push_fixture)
+
+
+def test_157_4_dispatch_land_finalize_session_command_allowed(fake_worktree: Path) -> None:
+    _assert_allowed(
+        "pixi run -e pyforge-guild python -m pyforge.marshal.dispatch_land_finalize example-slug 157-4-key "
+        f"{fake_worktree}",
+        fake_worktree,
+    )
+
+
+# Story 157.4's review follow-up (review-157-4: H1, M1-M6): new functions, so the row's first nodes keep their ids
+# (finding C7). Each form below was allowed at 73e2597304 (M6's, denied there) and git reads it as the comment says.
+
+
+def test_157_4_review_mirror_pushes_to_this_repository_are_denied(fake_worktree: Path) -> None:
+    """H1: a mirror push force-writes main and deletes what the clone lacks; protected-ref-deletion reads only a
+    remote named origin, so every other spelling is git-push-to-main's."""
+    _git(["remote", "add", "upstream", "https://github.com/rxm7706/local-recipes.git"], fake_worktree)
+    for command in (
+        "git push --mirror https://github.com/rxm7706/local-recipes.git",
+        "git push --mirror upstream",
+        "git push --mir upstream",
+        "git -c remote.origin.mirror=true push origin",
+        "git -c remote.origin.mirror push",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+
+
+def test_157_4_review_option_values_repo_abbreviations_and_heads_spellings_are_read_as_git_reads_them(
+    fake_worktree: Path, push_fixture: Path
+) -> None:
+    """M1 and M2: an option's value is no option, the positional repository wins over --repo, a unique prefix of a
+    long option is that option, and heads/main is main."""
+    for command in (
+        "git push --receive-pack -h origin HEAD:main",
+        "git push --exec --dry-run origin HEAD:main",
+        "git push -o --help origin HEAD:main",
+        "git push --receive-pack -n origin main",
+        "git push --repo=fork origin HEAD:main",
+        "git push --repo ../x origin HEAD:main",
+        "git push --al origin",
+        "git push --bra origin",
+        "git push --dry-run --no-dry origin main",
+        "git push origin HEAD:heads/main",
+        "git push origin heads/main",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push --receive-pack -d", push_fixture)
+
+
+def test_157_4_review_eval_function_and_conda_run_routes_are_denied(fake_repo: Path, push_fixture: Path) -> None:
+    """M3: the shell runs an eval's words and a defined function's body again, and conda run is a runner; the
+    receipt's two denials read them too."""
+    for rule_id, command in (
+        ("git-push-to-main", "eval git push origin HEAD:main"),
+        ("git-push-to-main", "f() { git push origin HEAD:main; }; f"),
+        ("git-push-to-main", "function f { git push origin HEAD:main; }; f"),
+        ("git-push-to-main", "conda run -n base git push origin HEAD:main"),
+        ("git-push-to-main", "eval gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc"),
+        ("gh-pr-merge-admin", "eval gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge"),
+        ("git-push-skips-pre-push-hook", "eval git push --no-verify origin b"),
+        ("preflight-receipt-hand-post", f"eval gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success"),
+    ):
+        _assert_denied_with(rule_id, command, push_fixture)
+
+
+def test_157_4_review_url_rewrites_and_query_strings_to_main_are_denied(fake_worktree: Path, fake_repo: Path) -> None:
+    """M4 and M5: a line's url.<base>.insteadOf turns a path into this repository, and GitHub routes a query string
+    as it routes the bare endpoint."""
+    for command in (
+        "git -c url.https://github.com/rxm7706/local-recipes.git.insteadOf=/tmp/lr push /tmp/lr HEAD:main",
+        "git -c url.https://github.com/rxm7706/local-recipes.git.pushInsteadOf=../lr push ../lr HEAD:main",
+        "gh api -X PATCH 'repos/rxm7706/local-recipes/git/refs/heads/main?x=1' -f sha=abc",
+        "gh api -X POST 'repos/rxm7706/local-recipes/merges?x=1' -f base=main -f head=b",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _assert_denied_with("gh-pr-merge-admin", "gh api -X PUT 'repos/rxm7706/local-recipes/pulls/1/merge?x=1'", fake_repo)
+
+
+def test_157_4_review_a_tag_push_or_an_abbreviated_dry_run_on_main_stays_allowed(push_fixture: Path) -> None:
+    """M6: with main checked out, --tags stands for the refspecs (only refs/tags/* is pushed), and --dry is
+    --dry-run; a redirect before a real remote is still no remote (the 134.2 point the moved case made)."""
+    for command in (
+        "git push --tags origin",
+        "git push --tags",
+        "git push --dry origin main",
+        "git push 2>&1 origin feature-x",
+    ):
+        _assert_allowed(command, push_fixture)

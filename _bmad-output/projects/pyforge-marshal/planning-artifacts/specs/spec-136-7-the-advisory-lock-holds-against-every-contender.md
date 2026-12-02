@@ -2,7 +2,7 @@
 title: '136.7: the advisory lock holds against every contender'
 type: 'fix'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 136-7-the-advisory-lock-holds-against-every-contender
 spec: spec-pyforge-marshal
 difficulty: 'medium'

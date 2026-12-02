@@ -273,8 +273,8 @@ development_status:
   156-4-platform-ci-local-reclaims-a-postgres-left-by-an-older-preflight-scratch: done
   156-5-the-session-hook-covers-cursor-s-before-tool-events-and-fails-closed-on-a-payload-it-does-not-know: done
   156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool: done
-  157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix: backlog
-  157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so: backlog
+  157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix: done
+  157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so: done
   157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook: backlog
   157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main: backlog
   158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config: backlog
@@ -739,7 +739,7 @@ development_status:
   epic-155-retrospective: optional
   epic-156: done
   epic-156-retrospective: optional
-  epic-157: backlog
+  epic-157: in-progress
   epic-157-retrospective: optional
   epic-158: backlog
   epic-158-retrospective: optional

@@ -88,7 +88,7 @@ development_status:
   43-2-a-compact-invariants-card-is-re-injected-after-compaction: backlog
   43-3-the-curated-skills-reach-every-harness-through-one-generator: backlog
   43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks: backlog
-  43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted: backlog
+  43-5-the-remaining-personal-rules-are-promoted-and-the-stale-ones-deleted: done
   5-1-skf-skill-ownership-and-bmad-persona-for-scribe: done
   5-2-first-portal-slice-one-recall-query: done
   6-1-the-graphify-ingest-extra-and-its-move-list-verbs: done
@@ -176,7 +176,7 @@ development_status:
   epic-41-retrospective: optional
   epic-42: done
   epic-42-retrospective: optional
-  epic-43: backlog
+  epic-43: in-progress
   epic-43-retrospective: optional
   epic-5: done
   epic-5-retrospective: optional

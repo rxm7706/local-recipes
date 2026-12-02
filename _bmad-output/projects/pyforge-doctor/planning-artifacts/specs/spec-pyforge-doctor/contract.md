@@ -141,6 +141,7 @@ the current working directory (it takes no target), which the `*-check` pixi tas
 | `python -m pyforge.doctor.sources` | `--project` | option `SLUG` | required with `--layers`, refused without it |
 | `python -m pyforge.doctor.sources` | `--base` | option `REV` | `ledger-regression`, `ledger-direction` and `hunk-survival` only; default `refs/remotes/origin/main` |
 | `python -m pyforge.doctor.sources` | `--head` | option `REV` | `ledger-regression` and `hunk-survival` only; default `HEAD` |
+| `python -m pyforge.doctor.sources` | `--fail-unevaluable` | flag | `hunk-survival` only (doctor Story 78.2): its cannot-evaluate WARN, and the outer net's WARN for a gather that raised, are one FAIL `hunk-survival-unevaluable` with evidence `unevaluable: true` (a raised gather's `exception` kept); the blocking Detectors step passes it, the sweep and `hunk-survival-check` never do |
 | `python -m pyforge.doctor.sources` | `--inv` | option `INV...` | `dream-chain` and `chain-completeness` only: keep findings whose evidence `inv` is named |
 
 ## MCP tools
@@ -268,6 +269,7 @@ qualified outcome it mechanizes. Capability ids without a prefix are spec-pyforg
 | `writer-lock` | repo | fleet | yes | CAP-100 | `sources/writer_lock.py` | dispatcher |
 | `deck-currency` | repo | herald | yes | CAP-101 | `sources/deck_currency.py` | dispatcher |
 | `hunk-survival` | repo | fleet | yes | CAP-102 | `sources/hunk_survival.py` | `hunk-survival-check` |
+| `burn-down-audit` | repo | fleet | yes | CAP-103 | `sources/burn_down_audit.py` | `burn-down-audit-check` |
 
 A source that measured nothing reads `unmeasured` on the aggregate: every finding a gather failure (a WARN with
 evidence `unevaluable: true`, a `degrade_on_exception` WARN, the atlas sentinel `doctor.sources.atlas`). A source whose
@@ -330,6 +332,7 @@ warden's DoctorCheck names, which warden's contract lists.
 | `writer-lock` | `sources/writer_lock.py` | `writer-lock`, `writer-lock-unevaluable` |
 | `deck-currency` | `sources/deck_currency.py` | `deck-currency`, `deck-currency-drift`, `deck-currency-unavailable` |
 | `hunk-survival` | `sources/hunk_survival.py` | `hunk-survival`, `hunk-survival-scope`, `hunk-survival-citation`, `hunk-survival-unbacked-fix`, `hunk-survival-unevaluable` |
+| `burn-down-audit` | `sources/burn_down_audit.py` | `burn-down-audit`, `burn-down-audit-unevaluable` |
 
 ## Computed check sites
 
@@ -467,7 +470,8 @@ paths; `<p>` is `_bmad-output/projects/<p>/planning-artifacts`).
 | `frontmatter-duplicate-keys` | every tracked story spec `_bmad-output/projects/*/planning-artifacts/specs/spec-*.md` (`git ls-files`) |
 | `writer-lock` | `src/platform/config/flags.json` and `flag-overlays.json` at the merge base (`git show`); `docs/governance/guild-roster.json` (`roots.this`, the `chain-write-off-the-writer` session denial); the changed paths |
 | `deck-currency` | `scripts/deck_currency.py` from Doctor's checkout (never the judged tree's copy), run with `--json --root <target>`: the judged tree is the `--root` value, read by the script, never by Doctor; the report's `verdict` and `findings` (each finding's `deck`, `surface` and `line`) |
-| `hunk-survival` | each project's tracked `deferred-work-ledger.md` at every commit of `merge-base(--base, --head)..--head` that touched it (`git show`), and at `--head`; each judged commit's diff against its parent (`git diff-tree -p`); `--head`'s tree and blobs (`git ls-tree`, `git show`); for each `resolution:` line the range writes on a row resolved at `--head`, dated or committed (`%cs`) on or after `chain.RESOLUTION_EVIDENCE_CUTOFF` (Story 78.1), each cited path's blob at `--head`, a bare test name's `def` (`git grep` at `--head`) and each cited SHA (`git rev-parse`, `git merge-base --is-ancestor`); every other line is counted as grandfathered |
+| `hunk-survival` | each project's tracked `deferred-work-ledger.md` at every commit of `merge-base(--base, --head)..--head` that touched it (`git show`), and at `--head`; each judged commit's diff against its parent (`git diff-tree -p`) and each changed text file's post-image at that commit (`git show <commit>:<path>`, doctor Story 78.2's count rule); `--head`'s tree and blobs (`git ls-tree`, `git show`); for each `resolution:` line the range writes on a row resolved at `--head`, dated or committed (`%cs`) on or after `chain.RESOLUTION_EVIDENCE_CUTOFF` (Story 78.1), each cited path's blob at `--head`, a bare test name's `def` (`git grep` at `--head`) and each cited SHA (`git rev-parse`, `git merge-base --is-ancestor`); every other line is counted as grandfathered |
+| `burn-down-audit` | every tracked story spec `_bmad-output/projects/*/planning-artifacts/specs/spec-*.md` (`git ls-files`, `frontmatter-duplicate-keys`' own lister): its frontmatter (`chain._frontmatter_parse_text`: `context:` and `status:`), and, for a burn-down story that reads `done`, its `## Audit` section's Markdown tables; the text of a spec whose frontmatter cannot be read, for the burn-down how-to's path |
 
 ## Identity constants
 

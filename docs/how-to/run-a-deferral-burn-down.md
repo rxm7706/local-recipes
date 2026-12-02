@@ -2,6 +2,7 @@
 sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
@@ -136,6 +137,17 @@ pixi run -e pyforge-guild hunk-survival-check
 
 Exit `0` means each row's fix still stands and each test-only row touched tests only. On a FAIL, re-cite the row (a new resolution line naming the commit that fixes it now) or reopen it.
 
+A fix whose line also occurs elsewhere in its file is judged by count (doctor Story 78.2): a later commit that reverts
+one site of a repeated line, or deletes the line at the fix's own site while a copy stays elsewhere, fails the row. A
+refactor that folds two added copies into one helper does not, since the call sites it rewrote do not read as they
+did before the fix. A test removed at its site and rebuilt elsewhere in the file fails its row too: re-cite the row
+with a line naming the commit that holds the test now.
+
+In CI the blocking Detectors step runs the same source with `--fail-unevaluable` (doctor Story 78.2): when it cannot
+read the branch's range (a checkout that lost `origin/main`, a ledger it cannot read) it fails as
+`hunk-survival-unevaluable` instead of passing on a warning. `hunk-survival-check` keeps the warning, so a local run
+on a checkout without `origin/main` says the check could not run rather than failing it.
+
 The same check judges each resolution line the branch writes, once, at the branch's head (doctor Story 78.1): every
 path, line, symbol, test node and SHA it cites must exist there (a path in the tree, a file with that many lines or
 that names the symbol, a test file that defines the test, a commit that is an ancestor of head). A citation that does
@@ -175,15 +187,65 @@ pixi run -e pyforge-guild pyforge steward preflight receipt post --sha "$(git re
 gh run rerun <run-id> --failed --repo rxm7706/local-recipes
 ```
 
-The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit.
+The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit, and nothing was posted.
+
+The receipt names its run. Its description has one shape: `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`. The run id is the journal run that earned it, and the two counts come from that run's `preflight-prove-rows` report. The recorded receipt names the run and the worktree whose journal holds it. `receipt post` posts only when that worktree's `.steward/preflight-runs.jsonl` shows the run green, full scope, on that commit, on a tree that was clean and did not move while it ran, with the prove-rows lane `ok`: a run the preflight would itself have posted for. Any other record, one of the old shape included, exits `2`. A record written by hand that names such a run is the same as the genuine one. Run the full preflight again on a clean tree at that commit. The Detectors step counts only a status of that shape whose `head` is the pull request's head, and quotes any other `success` status of the context in a warning.
+
+What the check proves, plainly: the shape is no secret, and CI cannot read your local journal. It stops a session's hand-made status, an old-shape receipt and a description copied from another commit. It does not stop a person who types a valid one with a token that can post statuses.
+
+The session hook denies the two session routes around the receipt:
+
+- `preflight-receipt-hand-post`: a `gh api` write of a commit status on this repository, whatever its context. Post a receipt only with `pyforge steward preflight receipt post --sha <sha>`.
+- `git-push-skips-pre-push-hook`: `git push --no-verify` (or `--no-veri` and longer), a `core.hooksPath` override or an included config file (`include.path`, `includeIf.<condition>.path`) on git's command line or through `GIT_CONFIG_*` variables, a config file the pre-push hook cannot read (`GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set, or `HOME` or `XDG_CONFIG_HOME` moved), or pre-commit's `SKIP` naming `pre-push-preflight`. Each is read whether it is set before the command, through `env`, or with `export` or `declare -x` earlier on the same line. The one opt-out is `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON`, which the pre-push hook journals to `.steward/preflight-skips.log`.
+
+Both are read behind a runner (`pixi run`, `uv run`, `conda run`, `xargs`, `setsid`, `stdbuf`, `flock` and a few more), inside an `eval` or a function the line defines, and with a redirect or `&` glued to a word.
+
+These routes stay instruction-only, since no command matcher sees them:
+
+- a `curl` or a script that posts a status with a token;
+- a green line appended to `.steward/preflight-runs.jsonl` with a matching record written by hand;
+- a `core.hooksPath` that an earlier command persisted in git config;
+- a git alias that runs a push, whether set in git config or given with `-c alias.<name>=...` on the command line;
+- a variable exported by an earlier command line;
+- `pre-commit uninstall -t pre-push`.
+
+`main` moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green. The ruleset lets an admin token bypass the required checks (ruling D20), so the session hook holds the two admin routes:
+
+- `gh-pr-merge-admin` denies the REST merge, `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge`, as it denies `--admin`.
+- `git-push-to-main` denies a push or API write that moves `main` without a pull request. That covers a refspec that writes `main` (`HEAD:main`, `main`, `heads/main`, a glob, a matching push `+:`), `--all`, `--branches` or `--mirror`, a bare push while `main` is checked out or whose `push.default` targets it, and a `gh api` write of `git/refs/heads/main`, `merges` or a file's `contents` on `main`.
+
+Both are read behind a runner such as `pixi run` or `conda run`, inside an `eval` or a function the line defines, and with a redirect or `&` glued to a word, as the receipt's denials are. A push's words are read as git reads them: an option's value is never an option (`--receive-pack -h` runs `-h`, it prints no help), the repository given as a word wins over `--repo`, and a unique prefix of a long option is that option (`--al` is `--all`). With no refspec on the line, a `remote.<name>.push`, `remote.<name>.mirror` or `branch.<name>.merge` given with `-c` or through `GIT_CONFIG_*` variables is read, and so is a `push.default` exported earlier on the line. A `url.<base>.insteadOf` or `pushInsteadOf` given on the line that points at this repository makes a path or another URL count as this repository. A `gh api` endpoint is read without its query string.
+
+A push that writes nothing (`--dry-run`, `--dry` or `-n`, unless a later `--no-dry-run` turns it off; `-h`) stays allowed, and so does `git push --tags` with no refspec, which pushes only tags. A deletion of `main` keeps `protected-ref-deletion`'s reason. Marshal finalize's promote push runs inside marshal's own process, never in a session's shell, so the hook never sees it.
+
+These routes stay instruction-only:
+
+- GraphQL's `mergePullRequest`, `updateRef` and `createCommitOnBranch` (`gh api graphql` already is);
+- a `curl` or a script that calls the merge or refs API;
+- a git config such as `remote.<name>.push` persisted by an earlier command, which no command matcher sees;
+- a push run by `xargs` whose remote or refspec comes from its input, since the line does not show which branch it pushes.
+
+A mirror push is denied: `protected-ref-deletion` holds it to `origin` (or with no remote named), and `git-push-to-main` holds it to any other name or URL of this repository. For an admin token the server ruleset holds nothing here, since its bypass is `always`.
 
 ### 7. Review in a fresh session
 
 The review runs in a fresh session or in another harness, never as a subagent of the session that wrote the fixes. Give the reviewer the triage list (each row, its verdict and its evidence), not the implementer's summary. The reviewer reads the diff against the rows. A failed review sends the rows back with the failures recorded.
 
+The burn-down story's spec names this page in its frontmatter `context:` list; that is what makes it a burn-down
+story. The reviewer writes the audit into the spec's `## Audit` section as a Markdown table, one row per failure
+class of the gap analysis's § 2, each row naming the gate, the verdict and its evidence (warden Story 38.1's
+Audit table is the model). The Detectors check `burn-down-audit` (doctor Story 78.3) fails a burn-down story spec
+that reads `done` without that table holding at least one complete row (a cell holding only `-`, `—`, `TBD` or
+`TODO` is empty), and a spec whose frontmatter cannot be read but whose text names this page. Run it before
+the story's status moves to `done`:
+
+```bash
+pixi run -e pyforge-guild burn-down-audit-check
+```
+
 ### 8. Meet the merge bar
 
-The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work` and `hunk-survival` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
+The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work`, `hunk-survival` and `burn-down-audit` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
 
 ## How to tell it worked
 
@@ -194,12 +256,13 @@ The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Ru
 | `pyforge steward preflight prove-row <DW-id>` | The row's test fails without its fix and passes with it. |
 | `deferred-work-check` | Every resolution line written since the cutoff carries its evidence. |
 | `hunk-survival-check` | Every fix of a row resolved on the branch still stands. |
+| `burn-down-audit-check` | Every burn-down story that reads `done` has its audit written: an `## Audit` table with a complete row. |
 | `lint-types` | Lint and types pass. |
 | `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The merge bar's preflight is green, and its receipt is recorded for HEAD. |
 | `pyforge steward preflight receipt post --sha <sha>` | The recorded receipt is posted on that commit. |
 
 ## Tips
 
-- The two Doctor checks are sources of `python -m pyforge.doctor.sources`: `deferred-work` and `hunk-survival` (with `--base REV` and `--head REV` to replay any range).
+- The three Doctor checks are sources of `python -m pyforge.doctor.sources`: `deferred-work`, `hunk-survival` (with `--base REV` and `--head REV` to replay any range) and `burn-down-audit`.
 - `hunk-survival` splits a batch commit among its rows by their `location:` lines, then by station. A row that names its files is judged most precisely.
 - Keep the run's dated specifics (the triage list, the close lists, the counts) in the station's Tier-3 `implementation-artifacts/`, not in this page.

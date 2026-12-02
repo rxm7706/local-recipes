@@ -1204,8 +1204,9 @@ capabilities:
     station: pyforge-doctor
     heading: a burn-down story reads done only after its independent audit is written
     path: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md
-    mode: B-only
-    note: never built; doctor Story 78.3 (backlog) carries it (rule 7)
+    mode: rebuild
+    state: planned
+    defaulted: "2026-12-02"
   - id: pyforge-herald:CAP-1
     spec: pyforge-herald
     station: pyforge-herald
