@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-02T16:21:26-06:00'
-      tree: bc3cdbd00e3de86419db18ace9a2859934c7236b
+      derived_at: '2026-12-02T16:58:29-06:00'
+      tree: 00df1a10aa17ea8278ff9d2947e2e504b89cdeb5
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -319,8 +319,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-12-02T16:21:26-06:00'
-      tree: bc3cdbd00e3de86419db18ace9a2859934c7236b
+      derived_at: '2026-12-02T16:58:29-06:00'
+      tree: 00df1a10aa17ea8278ff9d2947e2e504b89cdeb5
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -340,8 +340,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-11-29T07:25:20-06:00'
-      tree: 590b8750de5f7a88b98d06f13f699078315a180a
+      derived_at: '2026-12-02T16:58:29-06:00'
+      tree: 00df1a10aa17ea8278ff9d2947e2e504b89cdeb5
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet
