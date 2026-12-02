@@ -373,7 +373,7 @@ The one computed environment read:
 
 Every import that leaves the package and the standard library. `pyproject.toml` declares `jsonschema`, `mcp`,
 `PyYAML` and `pyforge-core`; `pyforge-warden` is the optional `gate` extra (AD-1); `prometheus_client` and
-`django_pyforge` are undeclared and guarded. Twelve `pyforge.core` modules are imported; no other station's package is,
+`django_pyforge` are undeclared and guarded. Thirteen `pyforge.core` modules are imported; no other station's package is,
 except warden's engines through the one declared relay (`tests/meta/test_source_independence.py`).
 
 | Import | Kind | Imported by | For |
@@ -384,6 +384,7 @@ except warden's engines through the one declared relay (`tests/meta/test_source_
 | `pyforge.core.report` | required | `__main__.py` | `BASE_ENVELOPE_SCHEMA`, `compose`: the DoctorReport envelope (spec-pyforge-core:CAP-4) |
 | `pyforge.core.hooks` | required | `hooks.py` | `HookSpec`, `PluginRegistry`: the `doctor-gather` and `doctor-prescribe` entry points |
 | `pyforge.core.landing_evidence` | required | `bare_merge.py`, `sources/ledger.py`, `sources/marshal.py` | merge-subject and branch-name parsing (CAP-78, CAP-80) |
+| `pyforge.core.loop_home` | required | `sources/marshal.py` | `loop_home_root`: the loop-home root `story-status` reads run records under (spec-pyforge-core:CAP-15, marshal Story 136.1) |
 | `pyforge.core.published_loop` | required, function-local | `sources/marshal.py` | `fetch_story_tasks`: the published loop's run state for `story-status` |
 | `pyforge.core.roster` | required | `sources/chain.py`, `sources/one_chain.py` | `STATIONS` |
 | `pyforge.core.cutover_root` | required | `sources/capability_ledger.py`, `sources/writer_lock.py` | `root_of_record`, `LOCAL_DEV_RELATIVE`, `CutoverRootError` (spec-pyforge-core:CAP-13) |

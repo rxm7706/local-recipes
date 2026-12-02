@@ -75,7 +75,7 @@ one row per loop home (runtime state, current story, elapsed, budget) from
 journals — never a hand-maintained story feed [SRC:src/pyforge/marshal/cli/status.py:L1-L9].
 `--project SLUG` scopes the fleet; `--run RUN_ID` needs `--project`.
 
-**Homes** (`marshal homes`) [AST:src/pyforge/marshal/cli/init.py:L326]:
+**Homes** (`marshal homes`) [AST:src/pyforge/marshal/cli/init.py:L327]:
 lists every discovered `loop/<slug>` worktree and verifies isolation. Read-only.
 
 **Check** (`marshal check`) [AST:src/pyforge/marshal/cli/check.py:L84]:
@@ -214,8 +214,8 @@ most once per run, only for a `pyforge:admin` caller and only while
 **Fleet snapshot:** `run_status` [AST:src/pyforge/marshal/cli/status.py:L1734]
 via `_build_parser` → `status` handler [SRC:src/pyforge/marshal/cli/main.py:L261].
 
-**Isolation audit:** `run_homes` [AST:src/pyforge/marshal/cli/init.py:L1057]
-after `add_homes_subparser` [AST:src/pyforge/marshal/cli/init.py:L326].
+**Isolation audit:** `run_homes` [AST:src/pyforge/marshal/cli/init.py:L1051]
+after `add_homes_subparser` [AST:src/pyforge/marshal/cli/init.py:L327].
 
 **Detector front door:** `run_check` [AST:src/pyforge/marshal/cli/check.py:L195]
 with `--scope` mirrored from `scripts/detectors.py`.
@@ -306,7 +306,7 @@ repository, hand-edited managed content) · `4` `NeverWriteViolation` · `5`
 - **Status** — runtime state from journals, not sprint-status.yaml
   [SRC:src/pyforge/marshal/cli/status.py:L1-L9].
 - **Homes** — structural isolation of loop worktrees
-  [AST:src/pyforge/marshal/cli/init.py:L326].
+  [AST:src/pyforge/marshal/cli/init.py:L327].
 - **Check** — existing detector registry, not a second engine
   [SRC:src/pyforge/marshal/cli/check.py:L1-L10].
 - **Factory** — detached launches: `spin` (bmad-loop) and `dispatch`
@@ -450,15 +450,15 @@ stations call the `marshal` CLI, never these names.
 
 ### `cli/init.py`
 
-- `add_init_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``init`` subcommand on ``main.py``'s subparser tree. [AST:src/pyforge/marshal/cli/init.py:L301]
-- `add_homes_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``homes`` subcommand on ``main.py``'s subparser tree (Story 1.6, FR-4/FR-8). [AST:src/pyforge/marshal/cli/init.py:L326]
-- `published_story_tasks(project_slug: str) -> dict[str, dict] | None` — Published-plane per-story task records; None when the host plane is unreachable. [AST:src/pyforge/marshal/cli/init.py:L349]
-- `run_init(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L630]
-- `run_homes(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L1057]
-- `add_preflight_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``preflight`` subcommand (Story 1.7, FR-7/FR-47/FR-52). [AST:src/pyforge/marshal/cli/init.py:L1253]
-- `run_preflight(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None, harness: HarnessPort | None = None, kit_probe=None, kit_index_builder=None, mcp_probe: McpProbePort | None = None) -> int` — Story 28.3 adds two more DI seams alongside ``vcs``/``fs``/``harness``: ``kit_probe`` (a ``seed.detect.kit.probe_instrument``-shaped callable deciding whether an instrument is available) and ``kit_index_builder`` (a … [AST:src/pyforge/marshal/cli/init.py:L1406]
-- `add_teardown_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``teardown`` subcommand (Story 1.8, NFR-6/AD-29). [AST:src/pyforge/marshal/cli/init.py:L2111]
-- `run_teardown(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L2334]
+- `add_init_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``init`` subcommand on ``main.py``'s subparser tree. [AST:src/pyforge/marshal/cli/init.py:L302]
+- `add_homes_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``homes`` subcommand on ``main.py``'s subparser tree (Story 1.6, FR-4/FR-8). [AST:src/pyforge/marshal/cli/init.py:L327]
+- `published_story_tasks(project_slug: str) -> dict[str, dict] | None` — Published-plane per-story task records; None when the host plane is unreachable. [AST:src/pyforge/marshal/cli/init.py:L350]
+- `run_init(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L624]
+- `run_homes(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L1051]
+- `add_preflight_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``preflight`` subcommand (Story 1.7, FR-7/FR-47/FR-52). [AST:src/pyforge/marshal/cli/init.py:L1247]
+- `run_preflight(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None, harness: HarnessPort | None = None, kit_probe=None, kit_index_builder=None, mcp_probe: McpProbePort | None = None) -> int` — Story 28.3 adds two more DI seams alongside ``vcs``/``fs``/``harness``: ``kit_probe`` (a ``seed.detect.kit.probe_instrument``-shaped callable deciding whether an instrument is available) and ``kit_index_builder`` (a … [AST:src/pyforge/marshal/cli/init.py:L1400]
+- `add_teardown_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``teardown`` subcommand (Story 1.8, NFR-6/AD-29). [AST:src/pyforge/marshal/cli/init.py:L2105]
+- `run_teardown(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L2328]
 
 ### `cli/main.py`
 

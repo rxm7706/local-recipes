@@ -78,8 +78,16 @@ import sys
 import tempfile
 from pathlib import Path
 
+_CORE_SRC = Path(__file__).resolve().parent.parent / "src" / "shared" / "packages" / "pyforge-core" / "src"
+if str(_CORE_SRC) not in sys.path:
+    sys.path.insert(0, str(_CORE_SRC))
+
+from pyforge.core.loop_home import loop_home_root  # noqa: E402
+
 CONFIG = Path.home() / ".claude.json"
-LOOP_ROOT = Path.home() / ".bmad-loops"
+# Marshal Story 136.1: the default root alone (environ={}), so BMAD_LOOP_HOME_ROOT never widens what this seeds
+# (the operator decision of 2026-07-31).
+LOOP_ROOT = loop_home_root(environ={})
 KEYS = {
     "hasTrustDialogAccepted": True,
     "hasClaudeMdExternalIncludesApproved": True,

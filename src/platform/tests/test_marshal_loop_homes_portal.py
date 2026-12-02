@@ -53,9 +53,17 @@ def test_portal_client_empty_root_is_empty_list(
 
 
 def test_portal_client_without_declared_root_lists_nothing(
+    tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
-    """No BMAD_LOOP_HOME_ROOT means no loop homes -- never a home-directory scrape."""
+    """No BMAD_LOOP_HOME_ROOT means no loop homes -- never a home-directory scrape.
+
+    HOME holds a marked loop home under its default root (marshal Story 136.1),
+    so a client that fell back to the home default would list it.
+    """
+    home = tmp_path / "home"
+    _provision(home / ".bmad-loops", "pyforge-x")
+    monkeypatch.setenv("HOME", str(home))
     monkeypatch.delenv("BMAD_LOOP_HOME_ROOT", raising=False)
     assert PortalClient().list_loop_homes() == []
 

@@ -220,7 +220,6 @@ variables `marshal factory dispatch` passes to a session.
 | Variable | Role |
 |---|---|
 | `BMAD_ACTIVE_PROJECT` | Read: the project when `--project` is absent (`config`, `gate`, `deploy`, `seed`, `factory dispatch`, seed's projects index). Set: in a dispatched or skill-invoked session's environment, to the project it serves. |
-| `BMAD_LOOP_HOME_ROOT` | Read: the loop-home root (default `~/.bmad-loops`); a relative value is anchored to the working directory once. |
 | `CLAUDE_CODE_ADDITIONAL_DIRECTORIES_CLAUDE_MD` | Removed from the environment of a `factory challenge` session, so no extra `CLAUDE.md` reaches the reviewer. |
 | `CURSOR_CONFIG_DIR` | Read from a Cursor launch environment: Cursor's config directory, as `cursor-agent` resolves it. |
 | `GIT_ALTERNATE_OBJECT_DIRECTORIES` | Set in a git child environment: the repository's real object store, behind a throwaway one. |

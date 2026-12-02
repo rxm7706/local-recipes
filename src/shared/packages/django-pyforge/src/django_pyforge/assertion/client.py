@@ -9,6 +9,8 @@ from collections.abc import Callable
 from pathlib import Path
 from typing import Any
 
+from pyforge.core.loop_home import loop_home_root_override
+
 InvokeRunner = Callable[..., dict[str, Any]]
 StationJob = Callable[..., dict[str, Any]]
 
@@ -16,7 +18,6 @@ LAST_DIAGNOSE_TOOL = "last_diagnose"
 
 _portal_jobs: dict[tuple[str, str], Callable[..., dict[str, Any]]] = {}
 
-_LOOP_HOME_ROOT_ENV = "BMAD_LOOP_HOME_ROOT"
 _MARKER = Path("_bmad") / "custom" / ".active-project"
 
 
@@ -177,13 +178,8 @@ class PortalClient:
         (tests/test_supervisor_tables.py guards ``Path.home()`` here), and a
         container with no root declared simply lists no loop homes.
         """
-        override = os.environ.get(_LOOP_HOME_ROOT_ENV)
-        if not override:
-            return None
-        root = Path(override).expanduser()
-        if not root.is_absolute():
-            root = Path.cwd() / root
-        return root
+        # Marshal Story 136.1 (spec-pyforge-core:CAP-15): the one resolver, asked for the override alone.
+        return loop_home_root_override()
 
     def last_diagnose(
         self,

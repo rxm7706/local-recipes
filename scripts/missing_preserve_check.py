@@ -70,8 +70,9 @@ if str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 
 from pyforge.core import preserve_refs  # noqa: E402
+from pyforge.core.loop_home import loop_home_root  # noqa: E402
 
-LOOP_ROOT = Path.home() / ".bmad-loops"
+LOOP_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 
 # Closed vocabulary — byte-identical to supervisor/intent_gap_preserve.py
 # Story 20.4 markers. Duplicated so this script never imports marshal or

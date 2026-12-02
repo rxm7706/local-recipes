@@ -151,7 +151,7 @@ capability ledger `docs/foundry/capability-ledger.yaml`; `flip --to
 {local-recipes,foundry}` sets `pyforge.cutover_root` and is refused while a Marshal
 loop runs: a run state under the loop home (`BMAD_LOOP_HOME_ROOT`, else
 `~/.bmad-loops`) or under the checkout's own `.bmad-loop/runs/` that does not show
-its run over, which the refusal names [AST:src/pyforge/steward/cutover.py:L185].
+its run over, which the refusal names [AST:src/pyforge/steward/cutover.py:L179].
 The operator flips the root by hand; an agent runs `plan --check`. The
 verb that copied trees into foundry is retired (Story 121.2): the parser has only
 `plan` and `flip`, and a retired verb is a usage error (exit 2).
@@ -252,7 +252,7 @@ remedy and who may run it (`agent` or `operator`).
 [AST:src/pyforge/steward/pages_duty.py:L526].
 
 **Capability ledger:** `pyforge steward cutover plan --check` → `CutoverDuty`
-[AST:src/pyforge/steward/cutover.py:L271].
+[AST:src/pyforge/steward/cutover.py:L265].
 
 ## Key API Summary
 
@@ -447,10 +447,10 @@ components still act through the CLI (see Usage).
 ### `src/pyforge/steward/cutover.py`
 
 - `def plan(ns: argparse.Namespace, root: Path) -> DutyResult` — `steward cutover plan`: `--check` (the default) judges the ledger and writes nothing; `--regenerate` and `--append` write it unless the kill switch reads off. [AST:src/pyforge/steward/cutover.py:L110]
-- `def running_loop_states(home: Path | None = None, repo_root: Path | None = None) -> list[Path]` — every state file that does not show its loop over, sorted: read under the loop home (`home`, else `BMAD_LOOP_HOME_ROOT`, else `~/.bmad-loops`) and, when `repo_root` is given, under that checkout's `.bmad-loop/runs/`. [AST:src/pyforge/steward/cutover.py:L185]
-- `def loops_running(home: Path | None = None) -> bool` — whether any loop under the loop home is not shown over (`running_loop_states`). [AST:src/pyforge/steward/cutover.py:L206]
-- `def flip_root(flags_path: Path, target: str, realization: Path, *, loop_home: Path | None = None, repo_root: Path | None = None) -> None` — sets the root-of-record flag's `defaultVariant` to `target`; raises `CutoverRootError` on an unknown variant or while a loop runs, naming the running state file. [AST:src/pyforge/steward/cutover.py:L211]
-- `class CutoverDuty` — `name = "cutover"`; `run(ns)` sends `plan` to `plan` and `flip` to `flip_root`. [AST:src/pyforge/steward/cutover.py:L271]
+- `def running_loop_states(home: Path | None = None, repo_root: Path | None = None) -> list[Path]` — every state file that does not show its loop over, sorted: read under the loop home (`home`, else `BMAD_LOOP_HOME_ROOT`, else `~/.bmad-loops`) and, when `repo_root` is given, under that checkout's `.bmad-loop/runs/`. [AST:src/pyforge/steward/cutover.py:L179]
+- `def loops_running(home: Path | None = None) -> bool` — whether any loop under the loop home is not shown over (`running_loop_states`). [AST:src/pyforge/steward/cutover.py:L200]
+- `def flip_root(flags_path: Path, target: str, realization: Path, *, loop_home: Path | None = None, repo_root: Path | None = None) -> None` — sets the root-of-record flag's `defaultVariant` to `target`; raises `CutoverRootError` on an unknown variant or while a loop runs, naming the running state file. [AST:src/pyforge/steward/cutover.py:L205]
+- `class CutoverDuty` — `name = "cutover"`; `run(ns)` sends `plan` to `plan` and `flip` to `flip_root`. [AST:src/pyforge/steward/cutover.py:L265]
 
 ### `src/pyforge/steward/estate.py`
 
