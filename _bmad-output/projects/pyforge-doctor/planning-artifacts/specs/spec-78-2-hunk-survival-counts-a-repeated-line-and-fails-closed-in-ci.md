@@ -2,7 +2,7 @@
 title: '78.2: hunk survival counts a repeated line and fails closed in CI'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-progress'
 story: 78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -599,3 +599,13 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   the story's review and its follow-ups land before Story 78.3's first commit. Any SKF-line edit of `AGENTS.md` lands
   with this story, before marshal Story 136.1 and steward 158.6's edit (M4). No AC or doctor CAP text moves. Still
   `draft`.
+- 2026-12-02: built on the doctor lane of the Phase 3 PR (operator ruling D70), from `35d9068c25`. Red first: the new
+  module `tests/unit/test_sources_hunk_survival_counts.py`, run on the unchanged source, exited 1 (10 failed, 3
+  passed): the three undone row nodes read "stands" (exit 0, no FAIL), the four `--fail-unevaluable` nodes met
+  argparse's refusal of the unknown flag, and the three in-process cases raised `TypeError` on `_undone`'s new
+  argument; the fixtures' own case, the fold node and the unreverted node passed, as they must. AC2's probe test,
+  run against the unchanged `hunk_survival.py`, exited 1 on `DW-5-1-5`. Row -2's fix commit holds the count rule in
+  `_undone` and its post-image read in `_Repo.reverted`; the rule needs no new helper, so there is no preparatory
+  commit (it counts with `list.count` over the stripped lines). Replays with the rule: `29ed526669..870b8c6437`
+  exits 2 with the same 15 `hunk-survival` FAILs as Story 77.2; `29ed526669..3bc0160e1d` exits 2 with 19, 77.2's 18
+  plus `DW-FU-3-2-9`; `71ddb7d220..61a9c63eeb` exits 0. Status `in-progress`.
