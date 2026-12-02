@@ -259,8 +259,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-12-02T13:53:24-06:00'
-      tree: 71ba0282ec585b193882f52d3a7995b5b9751215-dirty
+      derived_at: '2026-12-02T15:02:22-06:00'
+      tree: 5859a3ac86dc6fa98559e75c79ad51c9174c3c0d
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
