@@ -256,6 +256,13 @@ class LocalFs:
         except OSError as exc:
             raise FsError(f"cannot create directory {path}: {exc}") from exc
 
+    def list_dir(self, path: Path) -> tuple[str, ...]:
+        """Story 136.4: ``os.listdir``, sorted -- names only, so no entry is followed."""
+        try:
+            return tuple(sorted(os.listdir(path)))
+        except OSError as exc:
+            raise FsError(f"cannot list directory {path}: {exc}") from exc
+
     def exists(self, path: Path) -> bool:
         # Same suppress-OSError-to-False convention as is_dir above: an
         # unreadable ancestor reports "not usably present", never a raw

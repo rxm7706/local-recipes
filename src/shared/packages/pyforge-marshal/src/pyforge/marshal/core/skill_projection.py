@@ -38,12 +38,26 @@ only ever decides, per DISTINCT declared tree value (never per adapter --
 several packaged profiles commonly share one tree value, and one repoint
 satisfies all of them), whether that tree needs to be projected, and which
 previously-projected trees are now stale (a tree the manifest recorded but
-no configured adapter declares any more)."""
+no configured adapter declares any more).
+
+Story 136.4 (CAP-6 and AD-36 amended 2026-11-30) adds a second layout beside
+the directory symlink, decided from a tree's live state alone, never from the
+platform (``decide_tree_layout``). Scribe Story 43.3 tracks per-skill links
+under ``.agents/skills``; a loop home's fast-forward then replaces the
+directory symlink with a real directory holding only those links. That tree
+is completed beside its links, never replaced: sync adds an ignored link for
+each canonical skill the tree lacks and removes only the links it recorded.
+An entry is skill ``N``'s link when it resolves to the canonical tree's own
+``N``, or to a directory inside the canonical tree whose ``SKILL.md`` names
+``N`` (``links_skill``; the eight station skills' links point below a
+versioned directory, finding B8), so a link's identity is read from its
+target, not its path."""
 
 from __future__ import annotations
 
 from collections.abc import Iterable, Mapping
 from dataclasses import dataclass
+from pathlib import PurePath
 
 # AD-36's one declared table. NFR-13 scopes install targets to
 # linux-64/osx-arm64 (both POSIX); Windows is deferred. Adding a Windows
@@ -54,6 +68,13 @@ PROJECTION_MECHANISM_BY_PLATFORM: Mapping[str, str] = {
 
 # AD-12: the canonical source tree is declared, never inferred.
 CANONICAL_SKILL_TREE_REL = ".claude/skills"
+
+# Story 136.4 (AD-36 amended): a projected tree's layout. `directory` is the
+# one directory symlink; `per-skill` a real directory of per-skill links,
+# completed beside the tracked ones; `conflict` any other real occupant.
+LAYOUT_DIRECTORY = "directory"
+LAYOUT_PER_SKILL = "per-skill"
+LAYOUT_CONFLICT = "conflict"
 
 
 def mechanism_for_platform(platform_name: str) -> str | None:
@@ -148,3 +169,54 @@ def plan_projection(
         to_remove=to_remove,
         unsupported_trees=(),
     )
+
+
+def decide_tree_layout(*, is_symlink: bool, exists: bool, is_dir: bool, has_skill_link: bool) -> str:
+    """Story 136.4: a tree's layout from its live state alone -- never the platform (AD-36's one table stays the
+    only platform branch).
+
+    - ``LAYOUT_DIRECTORY`` when the tree path is a symlink, dangling included, or absent: today's whole-tree link.
+    - ``LAYOUT_PER_SKILL`` when it is a real directory holding at least one skill's link (``links_skill``).
+    - ``LAYOUT_CONFLICT`` otherwise: a real file, or a real directory with no skill's link (``MRS-ADP-007``, as
+      before)."""
+    if is_symlink or not exists:
+        return LAYOUT_DIRECTORY
+    if is_dir and has_skill_link:
+        return LAYOUT_PER_SKILL
+    return LAYOUT_CONFLICT
+
+
+def links_skill(
+    name: str,
+    *,
+    resolved: PurePath,
+    canonical: PurePath,
+    canonical_entry: PurePath,
+    declared_name: str | None,
+) -> bool:
+    """Story 136.4 (finding B8): whether a tree entry named ``name`` is skill ``name``'s link.
+
+    ``resolved`` is the entry's resolved target, ``canonical`` the resolved canonical tree and ``canonical_entry``
+    the canonical tree's own ``name``, resolved. The entry is the skill's link when it resolves to
+    ``canonical_entry``, or to a directory strictly inside ``canonical`` whose ``SKILL.md`` declares ``name``
+    (``declared_name``, ``None`` when the target holds no readable one)."""
+    if resolved == canonical_entry:
+        return True
+    return resolved != canonical and resolved.is_relative_to(canonical) and declared_name == name
+
+
+def skill_md_name(text: str | None) -> str | None:
+    """The ``name`` a ``SKILL.md``'s frontmatter declares (the block between a leading ``---`` line and the next),
+    unquoted; ``None`` when there is no frontmatter or no ``name`` in it."""
+    if not text:
+        return None
+    lines = text.splitlines()
+    if not lines or lines[0].strip() != "---":
+        return None
+    for line in lines[1:]:
+        if line.strip() == "---":
+            return None
+        key, sep, value = line.partition(":")
+        if sep and key.strip() == "name":
+            return value.strip().strip("'\"") or None
+    return None

@@ -183,6 +183,12 @@ class FsPort(Protocol):
         """``True`` if ``path`` exists and is a directory."""
         ...
 
+    def list_dir(self, path: Path) -> tuple[str, ...]:
+        """Story 136.4 (AD-36 amended): the names of ``path``'s entries, sorted, each named as it is -- a symlinked
+        or dangling entry is never followed, since sync and conform judge each link of a per-skill tree by its own
+        target. Raises ``FsError`` when ``path`` is not a readable directory."""
+        ...
+
     def exists(self, path: Path) -> bool:
         """``True`` if ``path`` exists in any non-symlink-aware sense
         (mirrors ``pathlib.Path.exists()``: follows a symlink, so a

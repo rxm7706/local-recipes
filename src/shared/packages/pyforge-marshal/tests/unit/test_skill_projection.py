@@ -117,3 +117,75 @@ def test_plan_projection_desired_trees_sorted_deterministically():
 def test_plan_projection_removal_set_sorted_deterministically():
     plan = plan_projection({}, previously_projected={".z/skills", ".a/skills"}, platform_name="posix")
     assert plan.to_remove == (".a/skills", ".z/skills")
+
+
+# --- Story 136.4 (AD-36 amended, CAP-6 amended): the per-skill layout -----------------------------------------------
+
+
+def test_per_skill_layout_is_decided_from_live_state_alone():
+    """The layout of a projected tree comes from its live state alone, never from the platform: absent or a symlink is
+    ``directory`` (today's one directory symlink), a real directory holding a skill's link is ``per-skill``, and any
+    other real occupant is ``conflict`` (``MRS-ADP-007``, as before)."""
+    import inspect
+
+    from pyforge.marshal.core import skill_projection
+
+    decide = skill_projection.decide_tree_layout
+    assert decide(is_symlink=False, exists=False, is_dir=False, has_skill_link=False) == "directory"
+    assert decide(is_symlink=True, exists=True, is_dir=True, has_skill_link=False) == "directory"
+    assert decide(is_symlink=True, exists=False, is_dir=False, has_skill_link=False) == "directory"
+    assert decide(is_symlink=False, exists=True, is_dir=True, has_skill_link=True) == "per-skill"
+    assert decide(is_symlink=False, exists=True, is_dir=True, has_skill_link=False) == "conflict"
+    assert decide(is_symlink=False, exists=True, is_dir=False, has_skill_link=False) == "conflict"
+    assert "platform_name" not in inspect.signature(decide).parameters
+    assert skill_projection.PROJECTION_MECHANISM_BY_PLATFORM == {"posix": "symlink"}
+
+
+def test_a_link_into_a_versioned_skill_directory_is_identified_by_its_skill_md():
+    """A link's identity is read from its target (finding B8): ``pyforge-x`` -> ``pyforge-x/active/pyforge-x`` is
+    ``pyforge-x``'s link when that directory's ``SKILL.md`` names ``pyforge-x``; a target outside the canonical tree,
+    or one whose ``SKILL.md`` names another skill, is not."""
+    from pathlib import PurePosixPath
+
+    from pyforge.marshal.core import skill_projection
+
+    canonical = PurePosixPath("/h/.claude/skills")
+    links = skill_projection.links_skill
+    assert links(
+        "a", resolved=canonical / "a", canonical=canonical, canonical_entry=canonical / "a", declared_name=None
+    )
+    versioned = canonical / "pyforge-x" / "0.1.0" / "pyforge-x"
+    assert links(
+        "pyforge-x",
+        resolved=versioned,
+        canonical=canonical,
+        canonical_entry=canonical / "pyforge-x",
+        declared_name="pyforge-x",
+    )
+    assert not links(
+        "pyforge-x",
+        resolved=versioned,
+        canonical=canonical,
+        canonical_entry=canonical / "pyforge-x",
+        declared_name="pyforge-y",
+    )
+    assert not links(
+        "a",
+        resolved=PurePosixPath("/elsewhere/a"),
+        canonical=canonical,
+        canonical_entry=canonical / "a",
+        declared_name="a",
+    )
+    assert not links("a", resolved=canonical, canonical=canonical, canonical_entry=canonical / "a", declared_name="a")
+
+
+def test_skill_md_name_reads_the_frontmatter_name():
+    from pyforge.marshal.core import skill_projection
+
+    name = skill_projection.skill_md_name
+    assert name("---\nname: pyforge-x\ndescription: d\n---\n# body\n") == "pyforge-x"
+    assert name("---\nname: 'quoted'\n---\n") == "quoted"
+    assert name("# no frontmatter\nname: x\n") is None
+    assert name("---\ndescription: d\n---\nname: late\n") is None
+    assert name(None) is None
+    assert name("") is None

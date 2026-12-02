@@ -1273,6 +1273,28 @@ def test_acquire_refuses_on_win32_before_any_open(fs, tmp_path, monkeypatch):
     assert not (tmp_path / "ledger.lock").exists()
 
 
+# --- list_dir (Story 136.4, AD-36 amended) ------------------------------------
+
+
+def test_list_dir_names_entries_without_following_links(fs, tmp_path):
+    """A per-skill tree's entries are named as they are, a symlinked or dangling entry included: sync and conform
+    judge each link by its own target, so ``list_dir`` never follows one."""
+    tree = tmp_path / "skills"
+    tree.mkdir()
+    (tree / "plain").write_text("", encoding="utf-8")
+    elsewhere = tmp_path / "elsewhere"
+    elsewhere.mkdir()
+    (elsewhere / "inner").write_text("", encoding="utf-8")
+    (tree / "linked").symlink_to(elsewhere)
+    (tree / "dangling").symlink_to(tmp_path / "missing")
+    assert fs.list_dir(tree) == ("dangling", "linked", "plain")
+
+
+def test_list_dir_raises_fs_error_for_a_missing_directory(fs, tmp_path):
+    with pytest.raises(FsError):
+        fs.list_dir(tmp_path / "absent")
+
+
 # --- open_append / append_held / held_file_state / close_append (Story 82.4) ----
 #
 # The supervisor's held-descriptor journal writer (DW-FU-3-4-8): one descriptor
