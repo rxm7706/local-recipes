@@ -4,9 +4,12 @@ AD-4/AD-11) -- ``LocalFs`` against real ``tmp_path`` I/O.
 
 from __future__ import annotations
 
+import fcntl
 import json
 import os
 import stat
+import subprocess
+import sys
 import threading
 import time
 from pathlib import Path
@@ -842,6 +845,340 @@ def test_release_advisory_lock_never_raises_and_closes_the_descriptor(fs, tmp_pa
     # at the OS level, not merely "didn't crash".
     second = fs.acquire_advisory_lock(target, timeout_s=1.0)
     fs.release_advisory_lock(second)
+
+
+# --- one holder at a time (Story 136.7, AD-42, ruling D50) -------------------
+#
+# DW-marshal-phase3-review-2026-11-30-1: a release that unlocked and closed
+# before it unlinked the sidecar let a waiter on the old inode and a caller
+# that opened a fresh file both hold the lock once three contended.
+# DW-FU-4-9: ``fcntl`` was imported at module level, so ``fs_local`` could not
+# be imported on win-64. Each test below was shown red against the code before
+# Story 136.7 (its Spec Change Log records the failing assertions).
+
+# A worker process for the three-process test: imports only ``fs_local``, runs
+# ``argv[2]`` rounds on the lock at ``argv[1]``, and exits 0 when every round
+# saw no other holder inside the lock, 3 when the marker was already there
+# (two holders overlapped), 4 when an acquire timed out.
+_WORKER = """
+import os
+import sys
+import time
+from pathlib import Path
+
+from pyforge.marshal.adapters.fs_local import FsError, LocalFs
+
+target = Path(sys.argv[1])
+rounds = int(sys.argv[2])
+marker = target.with_name(target.name + ".inside")
+fs = LocalFs()
+for _ in range(rounds):
+    try:
+        lock = fs.acquire_advisory_lock(target, timeout_s=30.0)
+    except FsError:
+        sys.exit(4)
+    try:
+        try:
+            fd = os.open(marker, os.O_CREAT | os.O_EXCL | os.O_WRONLY, 0o600)
+        except FileExistsError:
+            sys.exit(3)
+        os.close(fd)
+        time.sleep(0.001)
+        os.remove(marker)
+    finally:
+        fs.release_advisory_lock(lock)
+    time.sleep(0.002)
+sys.exit(0)
+"""
+
+# A worker process for the no-fcntl test: makes every ``import fcntl`` raise
+# ``ImportError`` and reports itself as win32, then imports ``fs_local`` and
+# tries to lock ``argv[1]``. ``shutil`` and ``tempfile`` are imported before
+# the patches: Python 3.14's ``shutil`` imports ``_winapi`` when
+# ``sys.platform == "win32"``, and ``fs_local`` imports ``shutil`` (and
+# ``pyforge.core.atomic_write`` imports ``tempfile``, which imports ``shutil``),
+# so without them the import fails whatever ``fs_local`` does. Exits 0 when the
+# import succeeds, acquire refuses naming the platform and no sidecar exists;
+# 2 when the import raises ``ImportError``; 3 when acquire returns a lock,
+# refuses without naming the platform, or leaves a sidecar. Anything else
+# crashes with exit 1 and its traceback on stderr.
+_NO_FCNTL_WORKER = """
+import shutil
+import sys
+import tempfile
+from pathlib import Path
+
+sys.modules["fcntl"] = None
+sys.platform = "win32"
+
+try:
+    from pyforge.marshal.adapters.fs_local import FsError, LocalFs
+except ImportError as exc:
+    print(f"import failed: {exc}", file=sys.stderr)
+    sys.exit(2)
+
+target = Path(sys.argv[1])
+try:
+    lock = LocalFs().acquire_advisory_lock(target, timeout_s=1.0)
+except FsError as exc:
+    if "win32" not in str(exc):
+        print(f"refused without naming the platform: {exc}", file=sys.stderr)
+        sys.exit(3)
+else:
+    print(f"acquire returned {lock!r}", file=sys.stderr)
+    sys.exit(3)
+if target.with_suffix(target.suffix + ".lock").exists():
+    print("acquire left a sidecar", file=sys.stderr)
+    sys.exit(3)
+sys.exit(0)
+"""
+
+
+def _child_env() -> dict[str, str]:
+    """The parent's ``sys.path`` as the child's ``PYTHONPATH``, so a worker
+    process imports the same ``fs_local`` this test run imported."""
+    return {**os.environ, "PYTHONPATH": os.pathsep.join(entry for entry in sys.path if entry)}
+
+
+def _crash_line(stderr: str) -> str:
+    lines = [line for line in stderr.strip().splitlines() if line.strip()]
+    return lines[-1] if lines else "(no stderr)"
+
+
+def test_three_contenders_never_hold_the_lock_at_once(fs, tmp_path, monkeypatch):
+    """A holds the lock; B's acquire, in a thread, polls the sidecar; A
+    releases; C acquires from the main thread. Exactly one of B and C may
+    return a lock -- the other times out while that lock is held. ``flock``
+    conflicts between open file descriptions even inside one process, so
+    three descriptors in one process stand for three processes."""
+    target = tmp_path / "ledger"
+    holder_a = fs.acquire_advisory_lock(target, timeout_s=1.0)
+
+    real_flock = fcntl.flock
+    b_polled = threading.Event()
+    outcomes: dict[str, object] = {}
+
+    def _spy_flock(fd, operation):
+        try:
+            return real_flock(fd, operation)
+        except OSError:
+            if threading.current_thread() is contender_b and operation & fcntl.LOCK_NB:
+                b_polled.set()
+            raise
+
+    def _acquire_b():
+        try:
+            outcomes["b"] = LocalFs().acquire_advisory_lock(target, timeout_s=1.0)
+        except BaseException as exc:  # handed to the main thread, re-raised there
+            outcomes["b"] = exc
+
+    monkeypatch.setattr(fcntl, "flock", _spy_flock)
+    contender_b = threading.Thread(target=_acquire_b, daemon=True)
+    contender_b.start()
+    assert b_polled.wait(timeout=5.0), "B never polled the held sidecar"
+
+    fs.release_advisory_lock(holder_a)
+    try:
+        outcomes["c"] = LocalFs().acquire_advisory_lock(target, timeout_s=0.5)
+    except FsError as exc:
+        outcomes["c"] = exc
+    contender_b.join(timeout=5.0)
+    assert not contender_b.is_alive(), "B's acquire ran past its 1 s timeout"
+
+    b, c = outcomes["b"], outcomes["c"]
+    if isinstance(b, BaseException) and not isinstance(b, FsError):
+        raise b
+    locks = [outcome for outcome in (b, c) if isinstance(outcome, AdvisoryLock)]
+    try:
+        assert len(locks) == 1, f"B and C both hold the lock: B={b!r} C={c!r}"
+        assert any(isinstance(outcome, FsError) and "timed out" in str(outcome) for outcome in (b, c)), (
+            f"the contender without the lock did not time out: B={b!r} C={c!r}"
+        )
+    finally:
+        for lock in locks:
+            fs.release_advisory_lock(lock)
+
+
+def test_three_processes_never_overlap_inside_the_lock(tmp_path):
+    """Three worker processes, 100 rounds each, on one lock path: inside the
+    lock each creates a marker with ``O_EXCL`` and removes it, so a second
+    holder inside the lock finds the marker and exits 3. Workers are plain
+    subprocesses (never ``multiprocessing``), so no start method, pickling or
+    monkeypatch reaches them; they share one 120 s wall deadline. Not a row
+    node: its red shows only when the race lands in a run."""
+    target = tmp_path / "ledger"
+    wall_s = 120.0
+    workers = [
+        subprocess.Popen(
+            [sys.executable, "-c", _WORKER, str(target), "100"],
+            stdout=subprocess.PIPE,
+            stderr=subprocess.PIPE,
+            text=True,
+            env=_child_env(),
+        )
+        for _ in range(3)
+    ]
+    deadline = time.monotonic() + wall_s
+    results: list[tuple[int, str]] = []
+    try:
+        for worker in workers:
+            _, stderr = worker.communicate(timeout=max(0.0, deadline - time.monotonic()))
+            results.append((worker.returncode, stderr))
+    except subprocess.TimeoutExpired:
+        for worker in workers:
+            worker.kill()
+        for worker in workers:
+            worker.communicate()
+        pytest.fail(f"three lock workers ran past the {wall_s} s wall time")
+    assert [code for code, _ in results] == [0, 0, 0], results
+
+
+def test_release_unlinks_the_sidecar_before_it_unlocks(fs, tmp_path, monkeypatch):
+    """Release removes the sidecar while it still holds the lock, then
+    unlocks, then closes, and no sidecar is left behind."""
+    lock = fs.acquire_advisory_lock(tmp_path / "ledger", timeout_s=1.0)
+    events: list[str] = []
+    real_unlink, real_remove, real_close, real_flock = os.unlink, os.remove, os.close, fcntl.flock
+
+    def _unlink(path, *args, **kwargs):
+        if Path(path) == lock.path:
+            events.append("unlink")
+        return real_unlink(path, *args, **kwargs)
+
+    def _remove(path, *args, **kwargs):
+        if Path(path) == lock.path:
+            events.append("unlink")
+        return real_remove(path, *args, **kwargs)
+
+    def _close(fd):
+        if fd == lock.handle:
+            events.append("close")
+        return real_close(fd)
+
+    def _flock(fd, operation):
+        if fd == lock.handle and operation == fcntl.LOCK_UN:
+            events.append("unlock")
+        return real_flock(fd, operation)
+
+    with monkeypatch.context() as patch:
+        patch.setattr(os, "unlink", _unlink)
+        patch.setattr(os, "remove", _remove)
+        patch.setattr(os, "close", _close)
+        patch.setattr(fcntl, "flock", _flock)
+        fs.release_advisory_lock(lock)
+
+    assert events == ["unlink", "unlock", "close"]
+    assert not lock.path.exists()
+
+
+def test_release_leaves_a_sidecar_that_names_another_file(fs, tmp_path):
+    """An old-code releaser's unlink by path, then a fresh caller's open,
+    leave another file at the sidecar path. Release must leave that file
+    alone -- it belongs to whoever opened it -- and still unlock and close
+    its own descriptor."""
+    lock = fs.acquire_advisory_lock(tmp_path / "ledger", timeout_s=1.0)
+    lock.path.unlink()
+    lock.path.write_text("", encoding="utf-8")
+    other_inode = lock.path.stat().st_ino
+
+    fs.release_advisory_lock(lock)
+
+    assert lock.path.exists(), "release removed a file it does not hold"
+    assert lock.path.stat().st_ino == other_inode
+    with pytest.raises(OSError):
+        os.fstat(lock.handle)  # the held descriptor is closed
+
+
+def test_acquire_retries_when_the_locked_sidecar_was_unlinked(fs, tmp_path, monkeypatch):
+    """A release landing between this acquire's open and its lock leaves it
+    holding an inode no longer at the path; acquire must close it, reopen
+    the path and lock the file the path names."""
+    target = tmp_path / "ledger"
+    sidecar = tmp_path / "ledger.lock"
+    real_flock = fcntl.flock
+    locked_inodes: list[int] = []
+
+    def _flock(fd, operation):
+        result = real_flock(fd, operation)
+        if operation == fcntl.LOCK_EX | fcntl.LOCK_NB:
+            locked_inodes.append(os.fstat(fd).st_ino)
+            if len(locked_inodes) == 1:
+                sidecar.unlink()
+                sidecar.write_text("", encoding="utf-8")
+        return result
+
+    with monkeypatch.context() as patch:
+        patch.setattr(fcntl, "flock", _flock)
+        lock = fs.acquire_advisory_lock(target, timeout_s=1.0)
+    try:
+        assert len(locked_inodes) == 2, locked_inodes
+        assert locked_inodes[0] != locked_inodes[1]
+        assert os.fstat(lock.handle).st_ino == lock.path.stat().st_ino
+    finally:
+        fs.release_advisory_lock(lock)
+
+
+def test_acquire_times_out_across_retries(fs, tmp_path, monkeypatch):
+    """A sidecar replaced after every successful lock never names the held
+    file, so acquire keeps retrying -- and still raises its timeout once
+    ``timeout_s`` passes, never running past the deadline."""
+    sidecar = tmp_path / "ledger.lock"
+    real_flock = fcntl.flock
+    replaced: list[int] = []
+
+    def _flock(fd, operation):
+        result = real_flock(fd, operation)
+        if operation == fcntl.LOCK_EX | fcntl.LOCK_NB:
+            sidecar.unlink()
+            sidecar.write_text("", encoding="utf-8")
+            replaced.append(fd)
+        return result
+
+    start = time.monotonic()
+    with monkeypatch.context() as patch:
+        patch.setattr(fcntl, "flock", _flock)
+        with pytest.raises(FsError, match="timed out"):
+            fs.acquire_advisory_lock(tmp_path / "ledger", timeout_s=0.3)
+    elapsed = time.monotonic() - start
+    assert len(replaced) >= 2, replaced
+    assert elapsed < 2.0
+
+
+def test_a_negative_timeout_opens_nothing(fs, tmp_path):
+    """The negative-timeout refusal comes before the ``mkdir`` and the open,
+    so it creates no directory, no sidecar and leaks no descriptor."""
+    parent = tmp_path / "absent"
+    with pytest.raises(FsError, match="timeout_s must be >= 0"):
+        fs.acquire_advisory_lock(parent / "ledger", timeout_s=-1)
+    assert not parent.exists()
+    assert not (parent / "ledger.lock").exists()
+
+
+def test_fs_local_imports_and_refuses_without_fcntl(tmp_path):
+    """Where ``fcntl`` does not exist (win-64, which ``pyforge-foundry-full``
+    installs marshal on), ``fs_local`` still imports and its acquire refuses
+    naming the platform, leaving no sidecar (DW-FU-4-9)."""
+    target = tmp_path / "ledger"
+    child = subprocess.run(
+        [sys.executable, "-c", _NO_FCNTL_WORKER, str(target)],
+        capture_output=True,
+        text=True,
+        timeout=60,
+        env=_child_env(),
+    )
+    assert child.returncode != 1, f"crash: {_crash_line(child.stderr)}"
+    assert child.returncode == 0, f"worker exited {child.returncode}: {child.stderr.strip()}"
+
+
+def test_acquire_refuses_on_win32_before_any_open(fs, tmp_path, monkeypatch):
+    """On win32 marshal's locks refuse (no second lock implementation),
+    before acquire creates a directory or opens a sidecar."""
+    target = tmp_path / "ledger"
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "platform", "win32")
+        with pytest.raises(FsError, match="win32"):
+            fs.acquire_advisory_lock(target, timeout_s=1.0)
+    assert not (tmp_path / "ledger.lock").exists()
 
 
 # --- open_append / append_held / held_file_state / close_append (Story 82.4) ----

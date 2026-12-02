@@ -4165,8 +4165,8 @@ class _SpecsDirLockRaisingFs(LocalFs):
     """A ``FsPort`` wrapper (real ``LocalFs``/real ``fcntl.flock`` for the
     lock mechanics otherwise) whose ``acquire_advisory_lock`` raises
     ``FsError`` ONLY when the requested path is ``raising_path`` --
-    proves the ledger's own advisory lock (``ledger_path.parent``, a
-    SEPARATE resource) is independently acquirable even while
+    proves the ledger's own advisory lock (on ``ledger_path``, the ledger
+    file, a SEPARATE resource) is independently acquirable even while
     ``_execute_promotion_plan``'s own ``specs_dir`` lock is contended."""
 
     def __init__(self, *, raising_path: Path) -> None:
@@ -4197,8 +4197,8 @@ def test_reconcile_completions_promotion_lock_failure_is_retried_on_a_later_run(
     first_exit = deploy_module.run_reconcile_completions(_args(), vcs=vcs, fs=promotion_locked_fs, harness=harness)
     first_payload = json.loads(capsys.readouterr().out)
 
-    # The ledger advanced -- its OWN, separate lock on `ledger_path.parent`
-    # succeeded -- even though the promotion lock on `specs_dir` failed.
+    # The ledger advanced -- its OWN, separate lock on `ledger_path` (the
+    # ledger file) succeeded -- even though the promotion lock on `specs_dir` failed.
     codes = [f["code"] for f in first_payload["findings"]]
     assert "MRS-DEPLOY-023" in codes
     assert first_payload["data"]["advanced"] == ["5.9"]
@@ -4223,9 +4223,14 @@ def test_reconcile_completions_promotion_lock_failure_is_retried_on_a_later_run(
     assert dest.read_text(encoding="utf-8") == _VALID_SPEC
 
 
-def test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the_write(tmp_path, capsys, monkeypatch):
+def test_reconcile_completions_ledger_file_lock_contention_reports_warn_and_skips_the_write(
+    tmp_path, capsys, monkeypatch
+):
     """The ledger's own read-modify-write sequence acquires an advisory
-    lock on the ledger's OWN parent directory (a SEPARATE resource from
+    lock on the ledger file, `ledger_path` -- the lock land's sprint-ledger
+    write and `sprint-ledger-sync` take, so all three writers of one ledger
+    serialize on one sidecar (Story 136.7,
+    DW-marshal-phase3-review-2026-11-30-2; a SEPARATE resource from
     `_execute_promotion_plan`'s own `specs_dir` lock) -- proven here
     against a GENUINE, real `fcntl.flock` held by another thread (mirrors
     `test_promote_hits_the_real_contention_path_when_another_holder_has_
@@ -4249,7 +4254,7 @@ def test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the
     held_event = threading.Event()
 
     def _hold_lock():
-        lock = holder_fs.acquire_advisory_lock(ledger_path.parent, timeout_s=5.0)
+        lock = holder_fs.acquire_advisory_lock(ledger_path, timeout_s=5.0)
         held_event.set()
         release_event.wait(timeout=5.0)
         holder_fs.release_advisory_lock(lock)
@@ -4267,6 +4272,8 @@ def test_reconcile_completions_ledger_lock_contention_reports_warn_and_skips_the
     payload = json.loads(capsys.readouterr().out)
     codes = [f["code"] for f in payload["findings"]]
     assert "MRS-DEPLOY-024" in codes
+    lock_messages = [f["message"] for f in payload["findings"] if f["code"] == "MRS-DEPLOY-024"]
+    assert repr(str(ledger_path)) in lock_messages[0]  # the refusal names the ledger file
     assert payload["data"]["advanced"] == []
     assert payload["data"]["advanced_count"] == 0
     assert exit_code == 0  # WARN never blocks

@@ -67,11 +67,17 @@ pair, not a ``contextlib`` context manager (no context manager exists
 anywhere else in ``ports/``/``adapters/``, and this story does not introduce
 the first one) -- a caller wraps the guarded section in its own
 ``try``/``finally``. Deliberately NOT a general-purpose distributed lock or
-lock registry: a single POSIX ``fcntl.flock`` on a sibling ``.lock`` file,
-scoped to whatever ``run_promote`` (this story's sole caller) needs
-serialized. The journal's own two-writer case (``append_line`` above) is a
-DIFFERENT, already-shipped concurrency answer (per-run-directory isolation
-plus a single ``O_APPEND`` write) and stays untouched by this pair.
+lock registry: a single POSIX ``fcntl.flock`` on a sibling ``.lock`` file.
+Story 4.9 built it for ``run_promote``'s tracked ``specs/``; every marshal
+lock now rides it -- the ledger writes of land, ``deploy
+reconcile-completions`` and ``sprint-ledger-sync`` (one lock, on the ledger
+file, Story 136.7), the deferred-work writes, the machine-scoped probe and
+smoke records, the fleet drain's cycle lock and the seed kit -- so Story
+136.7 makes it admit one holder at a time: release unlinks the sidecar while
+it still holds the lock, and acquire re-checks the path and reopens the
+sidecar on a retry. The journal's own two-writer case (``append_line``
+above) is a DIFFERENT, already-shipped concurrency answer (per-run-directory
+isolation plus a single ``O_APPEND`` write) and stays untouched by this pair.
 
 Story 82.4 (``spec-pyforge-marshal`` CAP-2, DW-FU-3-4-8) adds a held-descriptor
 append family -- ``open_append``/``append_held``/``held_file_state``/
@@ -314,6 +320,20 @@ class FsPort(Protocol):
         unwritable parent directory, a permission error). Returns an opaque
         ``AdvisoryLock`` handle for ``release_advisory_lock``.
 
+        Story 136.7 (ruling D50): a negative ``timeout_s``, and any call on
+        win32 (no ``fcntl``; no second lock implementation exists), raise
+        ``FsError`` before anything is created or opened. Once a poll takes
+        the lock, the implementation checks that the sidecar's path still
+        names the file it locked (device and inode); when the path is gone
+        or names another file, it closes, checks the deadline and reopens
+        the path, within the one ``timeout_s``. With release's order below,
+        that admits one holder at a time among processes that run this
+        code: the file at the path changes only when its holder releases
+        it, and that holder unlinks before it unlocks. A process still on
+        the code before Story 136.7 unlocks before it unlinks, so it can
+        still let a second holder in until it restarts (AD-42's
+        mixed-version window).
+
         The lock is ADVISORY, not mandatory: it only serializes two
         processes that both call this method on the same ``path`` -- it
         provides no protection against a writer that bypasses this
@@ -321,8 +341,11 @@ class FsPort(Protocol):
         ...
 
     def release_advisory_lock(self, lock: AdvisoryLock) -> None:
-        """Releases ``lock`` (Story 4.9), closes its underlying descriptor,
-        and best-effort removes the sidecar lock file. Call AT MOST ONCE
+        """Releases ``lock`` (Story 4.9) in Story 136.7's order: when the
+        sidecar's path still names the file ``lock`` holds, removes it while
+        the lock is still held, then unlocks, then closes the descriptor.
+        When the path is gone or names another file, it leaves that file to
+        whoever opened it and only unlocks and closes. Call AT MOST ONCE
         per successful ``acquire_advisory_lock`` (code review, 2026-08-06:
         this is NOT idempotent -- a second call operates on an fd number
         the OS may already have reassigned to an unrelated open file

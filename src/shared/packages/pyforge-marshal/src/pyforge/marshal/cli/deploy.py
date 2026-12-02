@@ -372,10 +372,12 @@ _PROMOTE_LOCK_TIMEOUT_S = 5.0
 
 # Story 5.9's own review-fix pass (AD-42's same pattern, applied to a
 # SECOND, independent resource): how long reconcile-completions waits for
-# a concurrent writer to release the advisory lock on the tracked ledger's
-# own parent directory before refusing cleanly (MRS-DEPLOY-024). Acquired
-# on the ledger's parent, never `specs_dir` -- the two locks guard two
-# independent write sections and must stay independently acquirable,
+# a concurrent writer to release the advisory lock on the tracked ledger
+# file before refusing cleanly (MRS-DEPLOY-024). Acquired on the ledger
+# file itself -- the lock land's sprint-ledger write and
+# `sprint-ledger-sync` take, so the three writers of one ledger serialize
+# on one sidecar (Story 136.7) -- never `specs_dir`: the two locks guard
+# two independent write sections and must stay independently acquirable,
 # never nested/coupled. Same short timeout, same rationale as
 # `_PROMOTE_LOCK_TIMEOUT_S` above.
 _LEDGER_LOCK_TIMEOUT_S = 5.0
@@ -3842,17 +3844,22 @@ def run_reconcile_completions(
     # run's own eligibility decision would be stale by the time it wrote).
     # A lock-acquisition failure is `MRS-DEPLOY-024` -- a clean, re-entrant
     # refusal (the ledger is left untouched; spec promotion for other keys
-    # still proceeds independently below), never a hard error.
+    # still proceeds independently below), never a hard error. The lock is
+    # on the ledger file, the one land's `_promote_sprint_ledger` and
+    # `sprint-ledger-sync` take, so the three writers of one ledger exclude
+    # each other (Story 136.7, DW-marshal-phase3-review-2026-11-30-2); land
+    # holds it across its publish push, so a reconcile during that push
+    # refuses after its timeout and converges on its next run (AD-6).
     try:
-        ledger_lock = fs.acquire_advisory_lock(ledger_path.parent, timeout_s=_LEDGER_LOCK_TIMEOUT_S)
+        ledger_lock = fs.acquire_advisory_lock(ledger_path, timeout_s=_LEDGER_LOCK_TIMEOUT_S)
     except FsError as exc:
         findings.append(
             Finding(
                 code=_MRS_DEPLOY_024,
                 severity=Severity.WARN,
                 message=(
-                    f"cannot acquire the ledger lock on "
-                    f"{str(ledger_path.parent)!r} within "
+                    f"cannot acquire the ledger file's lock on "
+                    f"{str(ledger_path)!r} within "
                     f"{_LEDGER_LOCK_TIMEOUT_S}s -- another writer is "
                     f"plausibly touching the ledger for {project_slug!r} "
                     "concurrently; cannot safely read/write the ledger "

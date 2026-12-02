@@ -2,7 +2,7 @@
 title: '136.7: the advisory lock holds against every contender'
 type: 'fix'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 136-7-the-advisory-lock-holds-against-every-contender
 spec: spec-pyforge-marshal
 difficulty: 'medium'
@@ -790,3 +790,30 @@ four).
     `shutil.py:49-50` imports `_winapi` on win32. Without it the worker exits 2 on `_winapi`, checked on a scratch copy.
   - The contention test's citations read `test_deploy.py:4226`, the `def` line.
   - No CAP text and no AD moves, so no memlog entry is written for this Story.
+- 2026-12-02, implemented in the marshal lane of the Phase 3 PR (ruling D70), in one fix commit on a branch cut from
+  `harness-parity-phase3` at `35d9068c25`. Status `in-review`.
+  - Red first, every new test and the renamed `test_deploy.py` test run against the code at `35d9068c25` (11 failed):
+    - AC1: `test_three_contenders_never_hold_the_lock_at_once` failed `AssertionError: B and C both hold the lock:
+      B=AdvisoryLock(...) C=AdvisoryLock(...)` (`assert 2 == 1`). The race reproduced in that run, so the three-process
+      test's red is recorded too: `assert [3, 0, 3] == [0, 0, 0]` (two workers found another holder inside the lock).
+    - AC1b: the renamed contention test failed `assert 'MRS-DEPLOY-024' in ['MRS-DEPLOY-028', 'MRS-DEPLOY-027']`: the
+      reconcile took the directory's lock past the holder of the ledger file's lock and rewrote the ledger.
+    - AC1c: `assert ['unlock', 'close', 'unlink'] == ['unlink', 'unlock', 'close']`, and `AssertionError: release
+      removed a file it does not hold`.
+    - AC1d: the retry test `assert 1 == 2` (one inode locked, the first one returned); the across-retries test
+      `Failed: DID NOT RAISE FsError`; the negative-timeout test `assert not True` on the parent directory's
+      existence.
+    - AC1e: the no-`fcntl` worker `AssertionError: worker exited 2: import failed: import of fcntl halted; None in
+      sys.modules`; the win32 acquire `Failed: DID NOT RAISE FsError`; the win32 ledger write `Failed: the ledger
+      write exited: sprint-ledger-sync: cannot acquire lock on ...: spy: advisory locks need fcntl, which win32 lacks`.
+    - AC8, AC10 and AC11 on the files at `35d9068c25`: `herald/marshal precedent` found; each `git check-ignore -q`
+      exited 1; the grep matched `cli/deploy.py:376`, `:377`, `:3847` and `:3855`.
+  - The fix commit's judged hunks, as git splits them: the import change (`adapters/fs_local.py:63-79`, one hunk, the
+    guard after `from pathlib import Path`); `_path_names_held_file` (`:121`), a module-level helper the two methods
+    share, a pure add; and the acquire and release rewrites, which git reads as ONE hunk since the methods are
+    adjacent (`:498-593`), not the two hunks the expected split listed. In `cli/deploy.py` the call and the
+    `MRS-DEPLOY-024` message are one hunk too; the comment above `_LEDGER_LOCK_TIMEOUT_S` is a hunk of its own, inert.
+    `scripts/promote_sprint_status.py` is one hunk (the docstring and the win32 branch).
+  - `tests/unit/test_fs_local.py` imports `fcntl`, `subprocess` and `sys` at module level for the new tests; the two
+    worker processes get the parent's `sys.path` as their `PYTHONPATH`, so they import the `fs_local` the run imported.
+  - The three rows are closed `fixed:` in the fix commit, each naming the ten row nodes; AC12 runs on the commit.
