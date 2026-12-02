@@ -14,7 +14,10 @@ THE SAME FILE serves both harnesses; each hook config just points its own
 harness's event(s) at this one script, and this script tells the two apart by
 the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it imports from
 `.claude/settings.json`, with its own `preToolUse` payload (`Shell` for `Bash`, `MCP:<tool>` for an
-`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5).
+`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5). Antigravity registers it on
+`PreToolUse` in `.agents/hooks.json`, run from `.agents/` (hence `../.claude/hooks/pre-shell.py`), with a payload that
+names the tool in `toolCall` and takes `{"decision": "deny", "reason": ...}` (steward Story 158.2, live-verified
+with agy 1.5.22).
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in

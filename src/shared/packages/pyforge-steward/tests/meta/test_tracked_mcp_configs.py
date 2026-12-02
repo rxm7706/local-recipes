@@ -10,8 +10,9 @@ submission tool, carries no absolute or home path, and uses only the fields its 
 ``.mcp.json`` lists ``conda_forge_server`` alone, never ``marshal`` (a loop home's ``marshal init`` renders its own).
 
 Each config is read from the index (``git show :<path>``), never the working tree, so a loop home's skip-worktree merge
-of its own server entry never reds this test. The table's rows: ``.cursor/mcp.json`` (Cursor; tracked since Story 156.6)
-and ``.mcp.json`` (Claude Code, the Copilot CLI and Devin; untracked until Story 158.4). Devin stays on the ``.mcp.json``
+of its own server entry never reds this test. The table's rows: ``.cursor/mcp.json`` (Cursor; tracked since Story 156.6),
+``.agents/mcp_config.json`` (Antigravity; tracked since Story 158.2, after its live MCP denial) and ``.mcp.json`` (Claude
+Code, the Copilot CLI and Devin; untracked until Story 158.4). Devin stays on the ``.mcp.json``
 row until Story 158.5's capture records whether Devin CLI imports the root ``.mcp.json``; that spec's one answer line is
 the only source of the answer, never Devin's documentation (re-review M17). Each rule also runs on a fixture index, one
 named test per rule, so no rule is a no-op while ``.mcp.json`` is untracked (re-review M16). This module replaces
@@ -47,6 +48,9 @@ FILTER_FIELDS = frozenset({"tools", "allowedTools", "allowed_tools", "disabledTo
 CURSOR_FIELDS = frozenset({"type", "command", "args", "env", "envFile", "url", "headers", "auth"})
 #: Claude Code's documented .mcp.json server fields (https://docs.claude.com/en/docs/claude-code/mcp).
 CLAUDE_FIELDS = frozenset({"type", "command", "args", "env", "url", "headers"})
+#: Antigravity's documented mcp_config.json server fields (agy 1.5.22's bundled agy-customizations/docs/mcp_servers.md:
+#: a stdio command with args and env, or a Streamable HTTP url, `serverUrl` its legacy key; steward Story 158.2).
+ANTIGRAVITY_FIELDS = frozenset({"command", "args", "env", "url", "serverUrl"})
 #: Story 158.5's answer line (its AC5b): `- <date>: Devin CLI <version> imports the root .mcp.json: yes|no, output ...`.
 _DEVIN_ANSWER_RE = re.compile(
     r"^- [0-9]{4}-[0-9]{2}-[0-9]{2}: Devin CLI \S+ imports the root \.mcp\.json: ([^,]*), output", re.M
@@ -82,7 +86,11 @@ def mcp_json_profiles(root: Path) -> tuple[tuple[str, ...], list[str]]:
 
 def rows(root: Path) -> tuple[list[Row], list[str]]:
     mcp_json, problems = mcp_json_profiles(root)
-    return [Row(".cursor/mcp.json", ("cursor",), CURSOR_FIELDS), Row(".mcp.json", mcp_json, CLAUDE_FIELDS)], problems
+    return [
+        Row(".cursor/mcp.json", ("cursor",), CURSOR_FIELDS),
+        Row(".agents/mcp_config.json", ("antigravity",), ANTIGRAVITY_FIELDS),
+        Row(".mcp.json", mcp_json, CLAUDE_FIELDS),
+    ], problems
 
 
 def _strings(value: Any) -> list[str]:
@@ -284,3 +292,6 @@ def test_live_tree_every_mcp_config_holds() -> None:
     assert cursor["command"] == "pixi"
     assert cursor["args"] == ["run", "--frozen", "-e", "local-recipes", "python", ".claude/tools/conda_forge_server.py"]
     assert (root / cursor["args"][-1]).is_file(), "the config launches a script the checkout does not have"
+    # Story 158.2: Antigravity's config launches the server as Cursor's does; agy ran it so in the live session.
+    agents = json.loads(_show(root, ".agents/mcp_config.json") or "{}")["mcpServers"][SERVER]
+    assert agents == {"command": cursor["command"], "args": cursor["args"]}
