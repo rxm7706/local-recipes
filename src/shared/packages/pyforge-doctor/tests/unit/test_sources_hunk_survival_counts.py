@@ -474,13 +474,26 @@ def _undone(head: list[str], hunk: hunk_survival._Hunk, post: list[str]) -> bool
 
 
 def test_a_hunk_that_added_two_copies_stands_while_one_copy_is_left() -> None:
+    # Review M1 (78.2): the site reads as it did before the fix, so the guard passes, and one of the two copies the
+    # hunk added lives on elsewhere: the count dropped by one, fewer than the hunk's two copies, so the hunk stands.
     added = ["    total += weight_of(item)", "    total += weight_of(item)"]
     hunk = _hunk(["def f():", "    return total"], ["def f():", *added, "    return total"], [], added)
     post = ["def f():", *added, "    return total"]
-    one_left = ["def f():", added[0], "", "    return total"]
+    one_left_elsewhere = ["def f():", "    return total", "", "def g():", added[0], "    return total"]
 
-    assert not _undone(one_left, hunk, post)
+    assert not _undone(one_left_elsewhere, hunk, post)
     assert _undone(["def f():", "    return total"], hunk, post)
+
+
+def test_a_refined_fix_whose_old_line_returns_elsewhere_stands() -> None:
+    # Review M1 (78.2): the fix's added line still stands as often as the fix left it, so its count did not drop,
+    # though the fix's site was edited and the line it replaced came back in another call.
+    removed, added = ["    argv=['tool', '--version'],"], ["    argv=TOOL_ARGV,"]
+    hunk = _hunk(["call(", *removed, ")"], ["call(", *added, ")"], removed, added)
+    post = ["call(", *added, ")"]
+    refined = ["call(", *added, "    timeout=5,", ")", "other(", *removed, ")"]
+
+    assert not _undone(refined, hunk, post)
 
 
 def test_the_membership_rule_is_the_floor() -> None:

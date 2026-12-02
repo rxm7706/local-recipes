@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "c43afc459eadfdc0d3df7f271ff83348d598e925",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "c484300cbdb5905168c05dc7ae79af3985c0363c",
-   "docs/map.yaml": "ed6c05295b70ffeed3b11377cf3e70170e4b0358",
+   "docs/map.yaml": "593684cc416bdeb3c0cd529b6bf41929c9f6572b",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "0e989d26dd2e7c90e8a7edeb76aa921c0ded2d70",
    "docs/tutorials/local-platform-development.md": "4d653cf4c41ef512570489104fefb2cacca79910",
@@ -814,7 +814,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_honest_reads_41_2.py": "e6b08482528bbd6fc25c3f54036d9e7afe5b352c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival.py": "6c64f7c6f58abc72ab10d9a2a9b86080a7b56ffb",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py": "c180dffad2bb4efc4e48a7914d15acb0224dde61",
-   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py": "c7fe768893fb27ed591d5a2c290f7896a7e456b7",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py": "83fc1def01061c3ad0c2712a094af348c91fdf85",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_hygiene.py": "f05236ea2308ba015f88f5edcd7b04b33c287dd5",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger.py": "48ad6f9c55c88d7044bb7aa8e6b1cf077962f8ed",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_ledger_direction.py": "95f9778e615656ad0bbb8bffa8a5bba76a2d4e62",
@@ -838,7 +838,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "e48e8234b5b7e2a637f5dc643a053f72fedcf755"
+  "memlog": "4e5acb50c18d1671f82ca2687b3032091e22d681"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {

@@ -45,6 +45,14 @@ _INTERPRETER = "${{ steps.py.outputs.cmd }}"
 _BURN_DOWN_BASE = "29ed526669"
 _BURN_DOWN_HEAD = "870b8c6437"
 _BURN_DOWN_ROWS = ("DW-atlas-egm-2026-11-1", "DW-FU-53-3", "DW-2-9-1", "DW-marshal-87-14")
+#: Every row whose fix the burn-down range undid (doctor Story 77.2's 15, which Story 78.2's count rule keeps by id).
+_BURN_DOWN_SURVIVAL = frozenset(
+    {
+        "DW-2-2-10", "DW-2-2-6", "DW-2-2-7", "DW-2-3-3", "DW-2-9-1", "DW-3-7-3", "DW-3-8-1", "DW-5-5-4", "DW-5-9-1",
+        "DW-FU-4-10", "DW-FU-53-3", "DW-atlas-egm-2026-11-1", "DW-mason-25-4-2", "DW-mason-25-4-4",
+        "DW-mason-egm-2026-11-2",
+    }
+)  # fmt: skip
 #: The Cursor pilot audit's base (warden Story 38.1, § Audit, finding D1) and the two warden rows its probes close.
 _PILOT_BASE = "39eade43aa"
 _PILOT_LEDGER = "_bmad-output/projects/pyforge-warden/planning-artifacts/deferred-work-ledger.md"
@@ -110,6 +118,10 @@ def test_detectors_blocking_hunk_survival_step_reds_the_burn_down_range(tmp_path
     findings = json.loads(result.stdout)
     failed = {f["evidence"]["id"] for f in findings if f["status"] == "fail"}
     assert set(_BURN_DOWN_ROWS) <= failed, sorted(set(_BURN_DOWN_ROWS) - failed)
+    # Doctor Story 78.2's review, M1: the exact set Story 77.2's rule reads there, so a count rule that drifts toward
+    # reading refinements as reverts reds here, not only in the one-off replay.
+    survival = {f["evidence"]["id"] for f in findings if f["check"] == "hunk-survival" and f["status"] == "fail"}
+    assert survival == _BURN_DOWN_SURVIVAL, (sorted(survival - _BURN_DOWN_SURVIVAL), sorted(_BURN_DOWN_SURVIVAL - survival))
 
 
 def test_detectors_blocking_hunk_survival_step_reds_a_lost_base(tmp_path: Path) -> None:

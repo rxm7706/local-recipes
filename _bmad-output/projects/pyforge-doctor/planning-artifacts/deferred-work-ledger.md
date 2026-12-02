@@ -3697,3 +3697,39 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   severity: medium
   promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-doctor-78-2-1: hunk-survival never reads a re-indented fix as undone
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: A hunk whose telling line, stripped, is both removed and added (a re-indent: a fix that wraps a call in `try:`/`except` or under an `if`, or the `\ No newline at end of file` pair) can never read undone, under the 2026-11-29 membership rule or Story 78.2's count rule, so a full revert of such a fix reads as "stands".
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py::_undone`: rule (a) needs every telling added line gone, and rule (b) needs each added line's count to drop and each removed line's count to rise, which cannot both hold for one stripped text; the reviewer's in-process probe of a full revert of a try/except-wrapping fix gave `_undone(...) == False`. The class predates Story 78.2 (Story 77.2's floor).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L2; deferred under operator ruling D72
+  fix: drop the stripped lines common to a hunk's removed and added lines from both telling sets before either rule runs, then replay `29ed526669..870b8c6437` and `29ed526669..3bc0160e1d` by id; the change amends CAP-102's survival clause.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-2-2: a worktree cannot run skf-update-skill headless
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: `skf-update-skill` halts at its init in a worktree, because the gitignored forger sidecar `_bmad/_memory/forger-sidecar/forge-tier.yaml` (and the forge-data provenance map of the active export) exist only in the primary checkout, so Story 78.2's 0.1.8 re-anchor was finished through the workflow's helpers instead of the workflow end to end.
+  evidence: Story 78.2's Spec Change Log (the 0.1.8 re-anchor entry) records the halt (`init:forge-tier`, "no forge-tier.yaml; run setup first") and the helpers run in stage order; `.claude/skills/pyforge-doctor/0.1.8/pyforge-doctor/provenance-map.json` is the result, and doctor's `tests/meta/test_skf_domain_skill.py` passes on it.
+  location: .claude/skills/pyforge-doctor/
+  origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L3; deferred under operator ruling D72
+  fix: document the trap where the skill re-anchor steps live (copy or link the forger sidecar into a worktree before a headless `skf-update-skill`), record it in team memory, and optionally re-run the workflow with the sidecar present to confirm the 0.1.8 output is byte-identical.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-2-3: hunk-survival reads each fix commit's post-image even when no hunk needs it
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: `_Repo.reverted` reads the fix commit's post-image with `git show` for every changed text file it judges, even when every hunk's lines still stand, and `_undone` rebuilds the stripped head and post-image lists for each hunk that reaches the count rule, so each such hunk costs O(n) plus O(k·n) for its counts.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py::reverted` reads the post-image before any hunk is judged; the reviewer measured the audited replay `29ed526669..3bc0160e1d` at about 16.2 s against 14.2 s before Story 78.2 (+14%, noisy).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L4; deferred under operator ruling D72
+  fix: read the post-image lazily, only when a hunk's `left` lines no longer read contiguous, and build one stripped `Counter` per file for head and for the post-image.
+  owner: doctor
+  severity: low
+  status: open

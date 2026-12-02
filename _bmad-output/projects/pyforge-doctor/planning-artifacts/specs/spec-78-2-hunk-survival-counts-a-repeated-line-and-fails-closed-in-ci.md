@@ -643,3 +643,15 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   `contract.md`). The page was re-read against the new `--fail-unevaluable` row; it covers the `pyforge doctor` verbs
   and points to the detectors page for the sources dispatcher, so no text changes, and its `verified:` moves to
   2026-12-02. The air-gapped page stays the one pre-existing finding.
+- 2026-12-02: the review's M1 (no test pinned the count rule's added-copies term; dropping `- copies` kept both
+  hunk-survival modules green while the replays moved from 15 to 24 and from 19 to 34 FAILs). Two in-process cases:
+  a refined fix whose added line still stands as often as the fix left it, its old line back in another call (stands;
+  red when the term is dropped), and the two-copies case reworked so its site reads as before the fix and one copy
+  lives on elsewhere (stands; red when the hunk's copies are counted as one). `tests/scripts`'s burn-down case now
+  asserts AC3's exact 15 `hunk-survival` ids. In-process and `tests/scripts` cases are not row nodes, so no row is
+  re-cited. The Lows go to doctor's ledger under ruling D72: L2 (a re-indented fix never reads undone) as
+  `DW-doctor-78-2-1`, L3 (a worktree cannot run `skf-update-skill` headless) as `DW-doctor-78-2-2`, L4 (the
+  post-image is read eagerly) as `DW-doctor-78-2-3`. L1 (row -2's `fixed:` line cites `hunk_survival.py:302` and
+  `:460`, which row -3's docstring moved by three lines) is corrected in place in the next, planning-only commit,
+  naming `0215d609c7` (ruling D69), so that commit backs the line and `0215d609c7` stays the commit the survival pass
+  judges.
