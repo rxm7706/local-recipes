@@ -8312,10 +8312,22 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 
 - source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
   summary: the Landing lines of the 157.3, 157.4, 158.1, 158.2, 158.6, 136.1, 136.2 and 43.1 to 43.4 story specs, marshal's `epics.md` and `docs/dreams/pyforge-marshal.md` still say the Phase 3 PR lands them, and `skill_projection.py` says scribe Story 43.3 tracks per-skill links in the present tense; nothing claims they landed (their keys stay backlog or blocked)
-  evidence: the final review's L5, e.g. `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md` (its Landing line) and `src/shared/packages/pyforge-marshal/src/pyforge/marshal/skill_projection.py`
-  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md; src/shared/packages/pyforge-marshal/src/pyforge/marshal/skill_projection.py
+  evidence: the final review's L5, e.g. `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md` (its Landing line) and `src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py`
+  location: _bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md; src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/skill_projection.py
   origin: PR #2469's final independent review (2026-12-02; `final-review-2469.md` in the Phase 3 side-session notes), finding L5
   fix: in Phase 3b, each moved Story's Landing line names the Phase 3b PR (ruling D75), and the skill-projection comment reads as planned until 43.3 lands
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-2-review-2026-12-02-20: rule 5 never credits a helper whose only user is another covered helper
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so.md`
+  summary: a pure-add hunk is covered only when a `pinned` hunk uses one of its names, so a helper used only by another new helper (itself a covered `name-error` hunk) reads `unpinned` (`name-error, uncovered`) and must be moved into its user's hunk to pass, as `_row_spans` was in `863cb374bc`
+  evidence: PR #2469's all-rows lane run at `31e680a778` read steward row -2's `_row_spans` hunk uncovered; the final review's re-check (`final-review-2469.md` in the Phase 3 side-session notes, N3, 2026-12-02); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py` `_judge_hunks` (coverage through `pinned` users only)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
+  origin: PR #2469's final independent review, re-check at `863cb374bc` (2026-12-02), finding N3
+  fix: a CAP-186 question for the operator: credit coverage transitively (a helper used by a covered helper whose own user is pinned), or keep the rule and say in the burn-down how-to that a helper sits in its user's hunk; with D77's row -12
   owner: steward
   severity: low
   status: open
