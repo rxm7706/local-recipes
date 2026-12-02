@@ -12,6 +12,7 @@ from pathlib import Path
 from typing import Any, Callable, Protocol
 
 import yaml
+from pyforge.core.loop_home import loop_home_root
 
 from .estate import (
     EstateDeps,
@@ -472,8 +473,7 @@ def compute_realize_due_for_refresh(root: Path, moves: list[dict[str, Any]]) -> 
 def default_loop_homes() -> list[Path]:
     from .upgrade import _list_loop_homes  # noqa: PLC0415
 
-    home_root = Path.home() / ".bmad-loops"
-    return _list_loop_homes(home_root)
+    return _list_loop_homes(loop_home_root())
 
 
 def production_realize_deps(root: Path) -> RealizeDeps:

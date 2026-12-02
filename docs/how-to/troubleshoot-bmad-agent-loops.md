@@ -45,7 +45,7 @@ For a paused-on-escalation run, do not re-arm blindly — the re-arm default re-
 
 ## Step 3: Read what the agent recorded
 1. **The Spec's memlog:** `_bmad-output/projects/<slug>/planning-artifacts/specs/spec-<slug>/.memlog.md` is the Spec's append-only, chronological log. Did the dev or review session record a blocker, a deviation, or an escalation there?
-2. **The run journal:** each run's `journal.jsonl` under `~/.bmad-loops/<station>/` is what `marshal status` and the watchdogs read.
+2. **The run journal:** each run's `journal.jsonl` under the station's loop home (`~/.bmad-loops/<station>/`, or under the root `BMAD_LOOP_HOME_ROOT` names) is what `marshal status` and the watchdogs read.
 3. **Team memory:** `scribe recall` answers from the compiled knowledge graph with a citation, or says it has no grounded coverage — useful for "has this trap been seen before?", not for the run's own state:
    ```bash
    pixi run -e pyforge-guild scribe recall "<what you are seeing>" --mode memory

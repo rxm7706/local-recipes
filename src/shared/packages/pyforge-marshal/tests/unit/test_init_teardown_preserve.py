@@ -8,11 +8,12 @@ from pathlib import Path
 
 import pytest
 import test_init as init_fixtures
+from pyforge.core.loop_home import ENV_LOOP_HOME_ROOT
 from pyforge.testing_kit.flags import flag_states
 
 from pyforge.marshal.adapters.fs_local import LocalFs
 from pyforge.marshal.adapters.vcs_git import GitVcs
-from pyforge.marshal.cli.init import ENV_LOOP_HOME_ROOT, run_teardown
+from pyforge.marshal.cli.init import run_teardown
 from pyforge.marshal.core.verdict import EXIT_OK
 
 FakeFs = init_fixtures.FakeFs

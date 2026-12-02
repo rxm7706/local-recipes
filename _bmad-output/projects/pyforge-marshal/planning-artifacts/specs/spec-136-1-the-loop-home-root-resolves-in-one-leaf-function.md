@@ -2,7 +2,7 @@
 title: '136.1: the loop-home root resolves in one leaf function'
 type: 'refactor'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 136-1-the-loop-home-root-resolves-in-one-leaf-function
 spec: spec-pyforge-core
 difficulty: 'medium'
@@ -395,3 +395,37 @@ suites, Platform CI's local twin and `lint-types` exit 0
   `fix_commits`, in the words doctor Stories 78.1 to 78.3 now use, so a commit between a code fix and a test-only
   follow-up is judged. The Landing names 78.3's SKF re-anchor commit among the work that lands before this Story
   (M4). No AC, surface or CAP text moves. Nothing is implemented.
+- 2026-12-02, built in the marshal lane (ruling D70) and committed on the lane branch; it lands in the Phase 3b PR
+  (ruling D75), after doctor 78.3's review and follow-ups, so status `in-progress` until its merge turn. Nothing of
+  its generated output is committed (the lane protocol's merge-train rule 2).
+  - Red first, on the tree before the callers moved:
+    - AC1: exit 2, `ImportError: cannot import name 'loop_home' from 'pyforge.core'`; then 9 passed.
+    - AC2: `test_only_the_resolver_and_the_pins_hold_the_loop_home_root` exit 1, naming the fourteen files:
+      `scripts/bmad_loop_baseline_drift_check.py:84`, `scripts/fleet_picture.py:57`, `scripts/fleet_scan.py:516`,
+      `scripts/index_freshness_check.py:40`, `scripts/loop_stall_check.py:71`, `scripts/missing_preserve_check.py:74`,
+      `scripts/seed_claude_consent.py:82`, `scripts/worktree_sweep.py:105,362`, django-pyforge's
+      `assertion/client.py:19`, doctor's `sources/marshal.py:731`, marshal's `cli/init.py:276,365`, steward's
+      `cutover.py:175,182`, `estate_realize.py:475` and `upgrade.py:3037,3761`; 8 of the 9 guard tests passed. Then
+      9 passed in `-e pyforge-ci`.
+    - AC5: steward `test_loop_home_root_follows_the_resolver.py` 3 failed (the relay enumeration, prove-landed and
+      `default_loop_homes` with the override set); doctor `test_sources_marshal_story_status_loop_home.py` 1 failed
+      (the override case). Marshal's `test_init_loop_home_root.py` passed on the old code too: marshal already read
+      and anchored the override, so its three tests pin that behaviour through the leaf.
+    - AC6: 7 failed (the six moved roots with the override set, and `worktree_sweep.station_of` under the resolved
+      root); `fleet_scan` already read the override.
+    - AC8 is not run in the lane (it has no platform environments); the coordinator runs `platform-ci-local-test` at
+      the Phase 3b merge, and its red against a client defaulting to `loop_home_root()` is recorded then.
+  - Beyond the surface list, each a consequence the suites named:
+    - marshal's `contract.md` drops its `BMAD_LOOP_HOME_ROOT` row: marshal no longer reads the variable itself, and
+      its contract test reads a row the code lacks as stale; the core contract lists it under `pyforge.core.loop_home`;
+    - steward's `oracle-map.md` gains a `spec-pyforge-core:CAP-15` row for its new test module;
+    - doctor's `contract.md` import closure gains `pyforge.core.loop_home` (thirteen core modules);
+    - marshal's `tests/unit/test_index_freshness.py` loads the real script under the override, since the line it
+      text-replaced is gone;
+    - the marshal and steward SKF skills re-point the `cli/init.py` and `cutover.py` lines these edits moved, in
+      `SKILL.md` and `provenance-map.json`;
+    - two docs pages name the override beside `~/.bmad-loops` (`troubleshoot-bmad-agent-loops.md`,
+      `upgrade-bmad-core.md`), and four more are re-verified.
+- 2026-12-02, the Phase 3b merge turn: the lane took `harness-parity-phase3b` at `7ae3a8bcb9` in once (merge
+  `e515e670e4`; memlogs resolved main-first, no `.py` conflict, no cited line of this Story's files moved by the base)
+  and re-ran its suites, so status `in-review`. AC8 (`platform-ci-local-test`) is the coordinator's, at its merge.

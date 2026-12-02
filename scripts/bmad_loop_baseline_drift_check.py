@@ -80,8 +80,9 @@ if str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 
 from pyforge.core import preserve_refs as _preserve_refs  # noqa: E402
+from pyforge.core.loop_home import loop_home_root  # noqa: E402
 
-LOOP_ROOT = Path.home() / ".bmad-loops"
+LOOP_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 
 DRIFT_RE = re.compile(
     r"spec baseline (\S+) does not match orchestrator-recorded baseline (\S+)"

@@ -114,9 +114,10 @@ def test_malformed_fallback_bin_dir_is_rejected(entry):
 # --- packaged set ------------------------------------------------------------
 
 
-def test_packaged_profiles_ship_the_five_declared_clis():
+def test_packaged_profiles_ship_the_six_declared_clis():
+    """Story 136.2 adds ``antigravity`` (the Antigravity CLI, ``agy``) beside ``gemini`` (the Gemini CLI's)."""
     profiles = load_packaged_profiles()
-    assert set(profiles) == {"claude", "cursor", "gemini", "copilot", "devin"}
+    assert set(profiles) == {"claude", "cursor", "gemini", "copilot", "devin", "antigravity"}
 
 
 def test_packaged_cursor_preserves_the_prior_invocation_shape():
@@ -311,7 +312,7 @@ def test_overlay_retargeting_binary_under_a_packaged_prefix_is_refused(tmp_path:
 
 def test_no_repo_root_skips_the_overlay():
     profiles, errors = load_profiles(None)
-    assert set(profiles) == {"claude", "cursor", "gemini", "copilot", "devin"}
+    assert set(profiles) == {"claude", "cursor", "gemini", "copilot", "devin", "antigravity"}
     assert errors == ()
 
 

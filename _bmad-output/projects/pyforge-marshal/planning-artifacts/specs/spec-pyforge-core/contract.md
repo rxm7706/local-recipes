@@ -273,6 +273,21 @@ Estate-bound constants: `MEASURE_CATALOG_RELATIVE`
 (`_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/measure-catalog.md`, relative to
 the repository root).
 
+### `pyforge.core.loop_home`
+
+Governed by: spec-pyforge-core:CAP-15.
+
+The one answer to where bmad-loop homes live (marshal Story 136.1): `loop_home_root_override` reads
+`BMAD_LOOP_HOME_ROOT` from the environment it is given (the process environment by default), stripped, with `~`
+expanded and a relative value anchored at the working directory, or answers `None`; `loop_home_root` answers that
+override, else the home directory's loop-home directory, and lets `Path.home()`'s `RuntimeError` through when neither
+resolves. Every station, portal package and runtime script asks it; `tests/scripts/test_loop_home_has_one_resolver.py`
+reds any other file that holds the name, outside its reasoned pins.
+
+Public names: `ENV_LOOP_HOME_ROOT`, `LOOP_HOME_DIRNAME`, `loop_home_root`, `loop_home_root_override`.
+
+Estate-bound constants: `LOOP_HOME_DIRNAME` (`.bmad-loops`, under the home directory).
+
 ## Environment variables
 
 A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own environment, or hands it to a child).
@@ -292,6 +307,7 @@ A role is `read` (the leaf reads it) or `set` (the leaf sets it in its own envir
 | `GIT_COMMITTER_EMAIL` | `set` | `pyforge.core.preserve_refs` | The snapshot commit's committer email, as the author's. |
 | `PYTHONUNBUFFERED` | `set` | `pyforge.core.process` | `1` in a detached child's environment, so its output reaches its log as written. |
 | `PYTHONSAFEPATH` | `set` | `pyforge.core.process` | `1` in a detached child's environment, so the interpreter's installed packages run, never a module in the working directory. |
+| `BMAD_LOOP_HOME_ROOT` | `read` | `pyforge.core.loop_home` | Where loop homes live. `loop_home_root_override` answers it (stripped, `~` expanded, a relative value anchored at the working directory); `loop_home_root` falls back to the home directory's `.bmad-loops` when it is unset or empty. |
 
 ## Feature-flag keys
 
