@@ -1229,7 +1229,7 @@ def test_prove_rows_finds_the_branch_rows_fixes_once_for_every_row(
     fix.commit("fix the other row")
     calls: list[int] = []
     real = prove_row._row_fixes
-    monkeypatch.setattr(prove_row, "_row_fixes", lambda git: calls.append(1) or real(git))
+    monkeypatch.setattr(prove_row, "_row_fixes", lambda git, rows=None: calls.append(1) or real(git, rows))
     deps = prove_row.ProveRowDeps(
         root=fix.path, run_node=_fake_runner, env_ready=lambda _e: True, scratch_parent=tmp_path / "scratch"
     )
@@ -1238,6 +1238,101 @@ def test_prove_rows_finds_the_branch_rows_fixes_once_for_every_row(
 
     assert report["exit_code"] == prove_row.EXIT_PROVED, report
     assert len(report["rows"]) == 2 and len(calls) == 1, (calls, report["message"])  # type: ignore[arg-type]
+
+
+class _CountingPattern:
+    """``_ENTRY_RE`` with a count of its ``finditer`` calls (re-review M5)."""
+
+    def __init__(self, pattern: object) -> None:
+        self.pattern = pattern
+        self.calls = 0
+
+    def finditer(self, text: str):  # type: ignore[no-untyped-def]
+        self.calls += 1
+        return self.pattern.finditer(text)  # type: ignore[attr-defined]
+
+
+def test_the_branch_rows_scan_each_ledger_once_not_once_per_row(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Re-review M5: reading the branch's fixed rows indexes each ledger text once (head and merge-base), never
+    once per row id, so a long ledger costs a scan, not the square of its rows."""
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER},
+               tuple(f"DW-y-{n}" for n in range(40)))  # fmt: skip
+    fix.put({f"{_ALPHA}/core.py": _blocks("def answer():\n    return 2", "def other():\n    return 'o'", "UNUSED = 1")})
+    fix.close("DW-y-7", "test_answer")
+    fix.commit("fix one row of forty")
+    counting = _CountingPattern(prove_row._ENTRY_RE)
+    monkeypatch.setattr(prove_row, "_ENTRY_RE", counting)
+
+    _base, rows = prove_row._branch_rows(prove_row._Git(prove_row.ProveRowDeps(root=fix.path)))
+
+    assert rows == [("DW-y-7", "pyforge-alpha")], rows
+    assert counting.calls <= 2, counting.calls
+
+
+def test_prove_rows_reads_the_branch_rows_once_a_run(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Re-review M5: ``prove-rows --per-hunk`` reads the branch's fixed rows once and hands them to every row's
+    window."""
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER}, ("DW-y-a",))
+    fix.put({f"{_ALPHA}/core.py": _blocks("def answer():\n    return 2", "def other():\n    return 'o'", "UNUSED = 1")})
+    fix.close("DW-y-a", "test_answer")
+    fix.commit("fix")
+    calls: list[int] = []
+    real = prove_row._branch_rows
+    monkeypatch.setattr(prove_row, "_branch_rows", lambda git: calls.append(1) or real(git))
+    deps = prove_row.ProveRowDeps(
+        root=fix.path, run_node=_fake_runner, env_ready=lambda _e: True, scratch_parent=tmp_path / "scratch"
+    )
+
+    report = prove_row.prove_rows(deps, per_hunk=True)
+
+    assert report["exit_code"] == prove_row.EXIT_PROVED, report
+    assert len(calls) == 1, calls
+
+
+def test_a_commit_between_two_fix_writing_commits_that_changes_only_their_context_never_stops_the_union(
+    tmp_path: Path,
+) -> None:
+    """Rule 3 (D66): a commit between a row's fix-writing commits that changes a line in the first one's hunk context,
+    not the hunk's own lines, leaves the row provable: the revert is three-way, as ``git revert`` is (an integration
+    merge between a fix and its review follow-up, PR #2469). A change on the very next line still conflicts, as in
+    ``git revert``."""
+    conf = f"{_PKG}/alpha.conf"
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER,
+                          conf: "a = 1\nb = 1\nc = 1\nd = 1\n"}, ("DW-z-1",))  # fmt: skip
+    fix.put({f"{_ALPHA}/core.py": _blocks("def answer():\n    return 1 + 0", "def other():\n    return 'o'", "UNUSED = 1"),
+             conf: "a = 1\nb = 1\nc = 2\nd = 1\n"})  # fmt: skip
+    fix.close("DW-z-1", "test_answer")
+    first = fix.commit("a first attempt, with a config line")
+    fix.put({conf: "a = 9\nb = 1\nc = 2\nd = 1\n"})
+    fix.commit("another change, in the hunk's context, one unchanged line away")
+    fix.put(
+        {f"{_ALPHA}/core.py": _blocks("def answer():\n    return 1 + 1", "def other():\n    return 'o'", "UNUSED = 1")}
+    )
+    fix.close("DW-z-1", "test_answer")
+    fix.rows["DW-z-1"][-1] += " (the review's follow-up)"
+    second = fix.commit("the review's follow-up")
+
+    report = fix.prove("DW-z-1")
+
+    assert report.exit_code == prove_row.EXIT_PROVED, report.message
+    assert report.fix_commits == [first, second], report.fix_commits
+
+
+def test_a_fix_that_adds_a_new_module_reverts_to_its_absence(tmp_path: Path) -> None:
+    """Rule 3: a fix-writing commit that adds a file is reverted by deleting it, and the union still reads (the
+    revert updates the index, so the union is staged only for paths that remain; doctor row -3 of PR #2469)."""
+    fix = _Fix(tmp_path, {f"{_ALPHA}/core.py": _CORE_BASE, f"{_PKG}/tests/test_core.py": _TEST_ANSWER}, ("DW-z-2",))
+    fix.put({f"{_ALPHA}/two.py": "def two():\n    return 2\n",
+             f"{_ALPHA}/core.py": _blocks("def answer():\n    from alpha import two\n\n    return two.two()",
+                                         "def other():\n    return 'o'", "UNUSED = 1")})  # fmt: skip
+    fix.close("DW-z-2", "test_answer")
+    fix.commit("fix through a new module")
+
+    report = fix.prove("DW-z-2")
+
+    assert report.exit_code == prove_row.EXIT_PROVED, report.message
 
 
 def test_prove_rows_main_judges_the_branch_hunk_by_hunk_and_writes_its_report(

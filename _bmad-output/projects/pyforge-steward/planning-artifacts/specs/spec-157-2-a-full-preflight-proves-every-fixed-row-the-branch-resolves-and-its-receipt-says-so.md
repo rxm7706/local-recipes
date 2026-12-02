@@ -2,7 +2,7 @@
 title: '157.2: a full preflight proves every fixed row the branch resolves and its receipt says so'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -56,7 +56,7 @@ deferred: []
 
 `contract.md` lists the verb, its flags, its exit codes and the report path; its exit-code rows for `prove_row.EXIT_*` name both verbs. The burn-down how-to names the lane, the `inert` and `not-judged` listing, the report under the run's id, and the rule that every fixed row names a node of its own for each judged hunk. A `pixi.toml` change fires every station suite in CI, so `pyforge-station-tests` runs before the push.
 
-**Cost (measured 2026-11-30, read-only).** The Cursor pilot's transcript (warden `cursor-pilot-2026-11-30/run.jsonl`, tool-call timestamps) shows `prove-row` taking 7.0 to 8.5 s per proved warden row with no origin-main half, and 11.1 to 15.6 s on the first runs. Story 156.1's log records 12 s for `DW-FU-3-2-9` with its origin-main half. `--per-hunk` adds about one node run per judged hunk (about 3 s each, estimated, not measured). A branch that resolves no fixed row costs a `git diff` and a few `git show` reads. Full green runs on 2026-11-29 and 2026-11-30 took 179 to 483 s (the journals of the `harness-parity-gates` and `herald-currency` worktrees), and the lane runs beside the others, so a branch of one to ten rows adds about 0.5 to 4 minutes of lane time, mostly hidden behind the slowest lane. **Measured 2026-12-02 (the independent review, M4):** row -2 alone took 13 min 37 s under `--per-hunk` (22 judged hunks, 18 nodes each, one pool slot), about 37 s a hunk, so the 3 s estimate was an order of magnitude low and the lane is the full preflight's long pole; before any node ran, finding every branch row's fix-writing commits took 30.7 s for three rows and grew with the square of the row count, which the review's follow-up removes (the branch rows' fixes found once a run, a ledger's history read off `origin/main` only).
+**Cost (measured 2026-11-30, read-only).** The Cursor pilot's transcript (warden `cursor-pilot-2026-11-30/run.jsonl`, tool-call timestamps) shows `prove-row` taking 7.0 to 8.5 s per proved warden row with no origin-main half, and 11.1 to 15.6 s on the first runs. Story 156.1's log records 12 s for `DW-FU-3-2-9` with its origin-main half. `--per-hunk` adds about one node run per judged hunk (about 3 s each, estimated, not measured). A branch that resolves no fixed row costs a `git diff` and a few `git show` reads. Full green runs on 2026-11-29 and 2026-11-30 took 179 to 483 s (the journals of the `harness-parity-gates` and `herald-currency` worktrees), and the lane runs beside the others, so a branch of one to ten rows adds about 0.5 to 4 minutes of lane time, mostly hidden behind the slowest lane. **Measured 2026-12-02 (the independent review, M4):** row -2 alone took 13 min 37 s under `--per-hunk` (22 judged hunks, 18 nodes each, one pool slot), about 37 s a hunk, so the 3 s estimate was an order of magnitude low and the lane is the full preflight's long pole; before any node ran, reading the branch's fixed rows took about 30 s a call, nearly all of it rescanning each ledger's text once per row id, three calls a full preflight and one of them serial before any lane starts (the re-review's M5, which corrects the first review's attribution); the second follow-up indexes each ledger text once and reads the branch's rows once a run, and also reads a fix's ledger history off `origin/main` only.
 
 Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so`. Type / Effort / Deps: feature / M / 157.1. Commit order (third look, Lows): doctor 78.1's fix commit, Story 157.1's commit A, commit A's independent review and its follow-ups (D66), then this Story's commit; doctor Story 78.1 reads `done` only after this commit, since its AC9 runs `prove-row --per-hunk`, so the two interleave by commit and form no Story-level cycle. Flag: `flag-exempt: detector-or-gate` (a preflight lane and the receipt it gates).
 
@@ -221,3 +221,22 @@ Ledger key: `157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-a
   commit that touched a file under its earlier name was never judged (bug C). Its two spec-silent observations, and the
   review's suggestion to run a hunk's nodes in parallel, are rows -9 to -11. Its note N1 (a large pure-add block is covered by one pinned use) is a CAP-186 question for the operator, not a
   finding. Status stays `in-review` until the real tool proves row -2 and the follow-up's own review passes.
+- 2026-12-02, the re-review of the follow-up `bfee242ad5` (same reviewer; `rereview-157-2.md`) approved it with
+  follow-ups: every High and Medium it claimed is fixed, row -1 exits 0 under the real tool (1 min 56 s) and row -2
+  exits 0 at `bfee242ad5` (14 min; 21 pinned, 2 covered `name-error`, none unpinned). Its new Medium M5 lands in a
+  second follow-up that re-cites row -2: `_branch_rows` rescanned each ledger's whole text once per row id (3,128
+  scans, about 30 s a call, three calls a full preflight); each ledger text is now indexed once and `prove-rows`
+  reads the branch's rows once a run. The cost paragraph above is corrected. Its Lows L-a, L-b and L-c are rows
+  DW-steward-157-2-review-2026-12-02-13 to -15 (D72); its note on dirty generated stamps is the integration branch's,
+  handled at the PR's close.
+- 2026-12-02, the lane run of `prove-rows --per-hunk` over every row of the integration branch (eight rows, seven
+  proved) read row -2 exit 2: its union, now spanning the doctor and marshal lane merges, stopped on `pixi.toml`,
+  where doctor 78.2 had reworded a context line of this Story's hunk, not the hunk's lines. CAP-186 says such a row is
+  exit 2 only when the later commit rewrote the earlier one's lines, so a third follow-up reverts each fix-writing
+  commit three-way when the plain revert fails (`git apply -R --index`, then `--3way`, as `git revert` merges); a
+  change on the very next line still conflicts. It re-cites row -2 with the fixture that pins it.
+- 2026-12-02, the lane run over all nine branch rows at `31e680a778`: seven proved; doctor row -3 exit 2 because the
+  `--index` revert removes a file its fix commit added from the index too, so the union's `git add -A -- <paths>`
+  rejected that pathspec; and row -2 exit 1, its `_row_spans` hunk a pure add used only by the rules 3-6 block, itself
+  a `name-error` hunk (uncovered, D55). A fourth follow-up stages only the paths a revert leaves, moves `_row_spans`
+  beside `_branch_rows`, its one user, and re-cites row -2 with the fixture that pins the staging.

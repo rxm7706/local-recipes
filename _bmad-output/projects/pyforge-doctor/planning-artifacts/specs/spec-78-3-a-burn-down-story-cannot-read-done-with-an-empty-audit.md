@@ -2,7 +2,7 @@
 title: '78.3: a burn-down story cannot read done with an empty audit'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'done'
 story: 78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -623,3 +623,65 @@ suites exit 0
   `AGENTS.md` edit, keeping D66's order uniform (M4); the hand-order list says doctor's SKF-line edits land inside
   their own Stories. The new blocking step sits beside steward Story 157.3's receipt step, so M2's `detectors.yml`
   order (157.3 and Story 78.2) is applied to this story too. No AC or doctor CAP text moves. Still `draft`.
+- 2026-12-02: built on the doctor lane of the Phase 3 PR (operator ruling D70), after Story 78.2's independent review
+  and its follow-ups landed (`78be993529`; ruling D66). Red first: `tests/unit/test_sources_burn_down_audit.py`, run
+  before the source existed, exited 2 at collection (`ImportError: cannot import name 'burn_down_audit'`). The
+  preparatory commit adds `sources/burn_down_audit.py` as one new file of imports, literal constants and undecorated
+  module-level defs (no `from __future__` import, no `re.compile`; the patterns are raw strings handed to `re`), with
+  the in-process cases; the subject read reuses `frontmatter_duplicate_keys._iter_tracked_story_specs` (its pattern,
+  never a copy). Deviation, recorded: the spec says the preparatory commit passes both doctor suites alone, but two
+  meta-tests that pin registration red there and only there: `tests/meta/test_source_independence.py::test_every_real_sources_file_is_mapped_by_at_least_one_source`
+  (a `sources/` file needs a `SOURCE_MODULE` entry, keyed by the `Source` member) and the live
+  `tests/meta/test_public_contract.py::test_check_codes_match_the_contract` (the module's check codes need contract
+  rows, whose Sources row needs the member). The spec keeps the member in the fix commit (D58), so the fix commit
+  turns both green; every other test of both suites passes at the preparatory commit. Status `in-progress`.
+- 2026-12-02: the fix commit follows the preparatory commit `b792fb6ebe`. It adds the `Source.BURN_DOWN_AUDIT` member,
+  the `REGISTRY` row (and the `degrade_on_exception` docstring's call-site list), the `burn_down_audit` import and
+  `DISPATCH` entry, the module's `gather` (its own hunk, apart from the FAIL hunks), the two FAIL hunks of the inner
+  gather (a `done` burn-down spec with no complete Audit row; an unreadable frontmatter whose text names the page), the
+  report-schema enum, the `scripts/detectors.py` pair, the `burn-down-audit-check` task, the registrations Story 77.2
+  made for `hunk-survival` (`test_models.py`, `test_sources_dispatch.py`, `test_sources_registry.py`,
+  `test_source_independence.py`, `test_sources_unmeasured.py`'s two lists, `tests/scripts/test_detectors_doctor_sources.py`),
+  the contract rows, the blocking step after the hunk-survival step with the header's (3) paragraph naming it, steward's
+  `_BLOCKING` and order test (`[after + 1, after + 2, after + 3]`), the blocking-step case and the green parametrize,
+  and the docs (the burn-down how-to's step 7, step 8, "How to tell it worked" table, Tips and `sources:`;
+  `run-and-understand-detectors.md` line 32, now five blocking steps; `pause-ci.md` line 95), each `verified:`
+  2026-12-02, with `docs/reference/detectors.md` and `docs/how-to/pixi-tasks.md` regenerated. The row nodes: five in
+  `test_sources_burn_down_audit.py` (the three FAIL shapes, the passing and not-judged specs, the unevaluable tree) and
+  the detectors-row node in the new live-tree module `test_sources_burn_down_audit_detectors_row.py`; both modules join
+  `ROW_NODE_MODULES`. `__all__` is left out of the module: in the preparatory commit it would name a `gather` that does
+  not exist yet (ruff F822), and added in the fix commit it would be a hunk no node fails. The compiled doctor skill's
+  0.1.8 is re-anchored in place (the member moves `models.py`'s anchors after `HUNK_SURVIVAL`; the import and entry
+  move `main` in `sources/__main__.py`), so `AGENTS.md`'s SKF line stays `v0.1.8`. On today's tree the source reads
+  2129 tracked story specs, one burn-down story (warden Story 38.1) judged `done` and passing (AC2). Two
+  registrations the spec did not list, both test-side: steward's `tests/meta/test_station_tests_trigger_map.py`
+  declares `tests/unit/doctor_source_child.py` in `doctor_live`'s `ROOT_HANDOFF_INPUTS` (the detectors-row node hands
+  the root to `run_source_child`, whose child imports `scripts/detectors.py` there; a co-governor memlog line on
+  spec-pyforge-steward), and doctor's `test_package_half_is_the_oracle.py` needs an unmarked module to call
+  `burn_down_audit.gather` by attribute, so two in-process cases call it (its counts; a raised inner gather folded
+  into one WARN). Neither is a row node. Status `in-review`.
+- 2026-12-02: the independent review of `b792fb6ebe` and `71ba0282ec` (fresh context; notes `review-78-3.md`, verdict
+  approve with follow-ups). H1 (AC9 exits 1: `sources/__main__.py`'s `burn_down_audit` import hunk reads
+  `name-error, uncovered` because steward's `prove_row._uses` never credits a same-module use of a name a hunk binds by
+  import) is steward's (spec-pyforge-steward:CAP-186, Story 157.1's rule 5); the coordinator was told, and AC9 re-runs once the fix is on
+  the branch. H2: the fix commit made `docs/reference/judgement-vocabulary.md` and
+  `docs/explanation/the-detector-framework.md` stale (their sources `scripts/detectors.py` and `sources/__init__.py`
+  moved); both re-read, no claim changes, `verified:` 2026-12-02. M1: a table row counts complete only when it fills
+  every one of its header's cells (GFM pads a short row with empty cells), and a separator needs the header's width.
+  M2: a spec that cannot be read fails closed, one that is not UTF-8 fails when its bytes name the how-to, and a
+  byte-order mark or blank lines before the fence no longer hide the frontmatter. L1: the status is read case-folded
+  and a `context:` entry without a leading `./` or a `#fragment`. L2's separator-row case: a second separator row is
+  not a complete row. L3: the workflow header names three Doctor sources. L4: `scripts/detectors.py`'s docstrings
+  drop their stale counts. Red first: the three row nodes the follow-up extends failed on `71ba0282ec`'s module by
+  assertion. The follow-up changes the row's code, so it re-cites `DW-doctor-cursor-pilot-2026-11-30-4` with a line
+  naming the six nodes (D64). Deferred under D72: the rest of L2 as `DW-doctor-78-3-1` (Markdown code; `N/A` and an
+  en dash read as filled) and L5 as `DW-doctor-78-3-2` (the per-hunk AC predicates print `uncovered: []`). Status
+  stays `in-review` until AC9 passes.
+- 2026-12-02: H1 landed on steward's side (`bfee242ad5`: a module's own import binding counts as a use), merged into
+  this lane once from `harness-parity-phase3` (at the coordinator's ask; that lane merge stayed on the lane branch). AC9 now exits 0:
+  `prove-row DW-doctor-cursor-pilot-2026-11-30-4 --per-hunk` proves the row at `71ba0282ec` with `fda0b7dbc9`; 8 hunks
+  `pinned`, the member, import and `gather` hunks `name-error` covered by the pinned `DISPATCH` hunk, the preparatory
+  hunk `prepared`, Story 78.1's preparation `prepares`, no hunk `unpinned`. Both doctor suites and the coverage gate
+  pass on the merged tree. Status `in-review`. (Copied from the doctor lane branch's last commit by the coordinator, which never merged it.)
+- 2026-12-02: AC9 re-run on `harness-parity-phase3` at `809b1f8c6b`, exit 0. Status `done`: lands in PR #2469
+  (operator rulings D75 and D76).

@@ -407,6 +407,10 @@ class Source(StrEnum):
     # commit touches test paths only. Plain git, read-only; FAIL per reverted fix
     # and per out-of-scope row. See sources/hunk_survival.py.
     HUNK_SURVIVAL = "hunk-survival"
+    # Story 78.3 (spec-pyforge-doctor CAP-103): a tracked story spec whose context: lists
+    # docs/how-to/run-a-deferral-burn-down.md reads done only with an ## Audit table holding a
+    # complete row. FAIL per such spec. See sources/burn_down_audit.py.
+    BURN_DOWN_AUDIT = "burn-down-audit"
 
 
 class Partition(StrEnum):

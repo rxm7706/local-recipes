@@ -1380,6 +1380,16 @@ def _used_by(
     return users
 
 
+def _row_spans(text: str) -> dict[str, str]:
+    """``{row id: its span}`` from one scan of a ledger's text, each id's first heading (``_row_span``'s rule), so a
+    reader of every row scans the text once, never once per row (the 157.2 re-review, M5)."""
+    marks = [(m.start(), m.group(1)) for m in _ENTRY_RE.finditer(text)]
+    spans: dict[str, str] = {}
+    for i, (pos, found) in enumerate(marks):
+        spans.setdefault(found, text[pos : marks[i + 1][0] if i + 1 < len(marks) else len(text)])
+    return spans
+
+
 def _branch_rows(git: _Git) -> tuple[str, list[tuple[str, str]]]:
     """``(the merge-base, [(row, station package)])``: every row of a tracked ledger the range
     ``merge-base(origin/main, HEAD)..HEAD`` changes whose set of ``fixed`` values at ``HEAD`` is not a subset of the
@@ -1393,22 +1403,24 @@ def _branch_rows(git: _Git) -> tuple[str, list[tuple[str, str]]]:
         station = _LEDGER_RE.match(ledger).group(1)  # type: ignore[union-attr]
         head = git.show("HEAD", ledger) or ""
         before = git.show(base, ledger) or ""
-        for ident in dict.fromkeys(m.group(1) for m in _ENTRY_RE.finditer(head)):
-            now = set(_fixed_values(_row_span(head, ident) or ""))
-            then = set(_fixed_values(_row_span(before, ident) or ""))
+        head_spans, before_spans = _row_spans(head), _row_spans(before)
+        for ident, span in head_spans.items():
+            now = set(_fixed_values(span))
+            then = set(_fixed_values(before_spans.get(ident, "")))
             if now and not now <= then:
                 rows.append((ident, station))
     return base, rows
 
 
-def _row_fixes(git: _Git) -> list[tuple[str, str, list[str]]]:
-    """``[(row, station, its fix-writing commits)]`` for every row the branch resolves; a row that cannot be read is
-    left out here (its own proof names why)."""
+def _row_fixes(git: _Git, rows: list[tuple[str, str]] | None = None) -> list[tuple[str, str, list[str]]]:
+    """``[(row, station, its fix-writing commits)]`` for every row the branch resolves (``rows``, when the caller has
+    read them already; M5); a row that cannot be read is left out here (its own proof names why)."""
     fixes: list[tuple[str, str, list[str]]] = []
-    try:
-        _base, rows = _branch_rows(git)
-    except _Unjudged:
-        return fixes
+    if rows is None:
+        try:
+            _base, rows = _branch_rows(git)
+        except _Unjudged:
+            return fixes
     for ident, station in rows:
         try:
             ledger, _station, span = _find_row(git, ident, station)
@@ -1662,7 +1674,7 @@ def prove_rows(deps: ProveRowDeps, *, per_hunk: bool = False) -> dict[str, objec
         }
     head = git.run("rev-parse", "HEAD").strip()
     # The 157.2 review, M4: every row's window reads the branch rows' fixes, found here once, never once per row.
-    others = _row_fixes(git) if per_hunk else None
+    others = _row_fixes(git, rows) if per_hunk else None
     reports = [prove_row(deps, ident, station=station, per_hunk=per_hunk, others=others) for ident, station in rows]
     codes = {report.exit_code for report in reports}
     code = EXIT_UNJUDGED if EXIT_UNJUDGED in codes else (EXIT_NOT_PROVED if EXIT_NOT_PROVED in codes else EXIT_PROVED)
@@ -1785,21 +1797,33 @@ def prove_row(
             if not files:
                 continue
             patch = deps.process.run_bytes(
-                ["git", "diff", "--binary", f"{writer}^", writer, "--", *files], cwd=deps.root, timeout_s=_GIT_TIMEOUT_S
+                ["git", "diff", "--binary", "--full-index", f"{writer}^", writer, "--", *files],
+                cwd=deps.root,
+                timeout_s=_GIT_TIMEOUT_S,
             )
             if patch.returncode != 0 or not patch.stdout:
                 raise _Unjudged(f"{ident}: the diff of {writer[:10]} could not be read")
+            # `--index` keeps the index on the reverted tree, so a later three-way revert can read it.
             undo = deps.process.run_bytes(
-                ["git", "apply", "-R"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
+                ["git", "apply", "-R", "--index"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
             )
+            stuck = _STUCK_RE.findall(undo.stderr.decode(errors="replace"))
             if undo.returncode != 0:
-                stuck = _STUCK_RE.findall(undo.stderr.decode(errors="replace"))
+                # A later commit changed only the hunks' context (an integration merge between a fix and its
+                # follow-up): a three-way revert, as `git revert` makes, still reverses exactly these lines (D66).
+                undo = deps.process.run_bytes(
+                    ["git", "apply", "-R", "--3way"], cwd=head, input=patch.stdout, timeout_s=_GIT_TIMEOUT_S
+                )
+            if undo.returncode != 0:
                 raise _Unjudged(
                     f"{ident}: the hunks of {writer[:10]} do not revert at {last[:10]} (the fix's own tree)"
                     + (f": {', '.join(stuck)}" if stuck else "")
                 )
         # The fix's net change, reverted tree to last fix commit (D64): `--per-hunk` reverts its hunks one by one.
-        git.run("add", "-A", "--", *reverted, cwd=head)
+        # The reverts updated the index; a file a revert deleted is no pathspec `git add` takes.
+        remaining = [f for f in reverted if (head / f).exists()]
+        if remaining:
+            git.run("add", "-A", "--", *remaining, cwd=head)
         union = git.run(
             # `-R` swaps the side labels, so the prefixes are swapped too: the patch reads `a/` (reverted) to `b/`.
             "diff", "--cached", "-R", "--src-prefix=b/", "--dst-prefix=a/", "-U3", "--no-renames", "--no-color", "--",

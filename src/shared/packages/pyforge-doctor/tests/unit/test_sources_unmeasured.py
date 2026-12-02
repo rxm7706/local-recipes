@@ -65,6 +65,7 @@ DETECTORS_CI_NAMES: tuple[str, ...] = (
     "frontmatter-duplicate-keys",
     "writer-lock",
     "hunk-survival",
+    "burn-down-audit",
 )
 
 #: Unchanged by Story 56.4, each with the reason it stays as it is.
@@ -105,8 +106,8 @@ NEW_UNEVALUABLE_NAMES: tuple[str, ...] = (
 
 #: A source added after Story 56.4 with its cannot-evaluate WARN from the start: Story 56.5's `writer-lock` reads
 #: no roster over an empty tree, so it measured nothing (spec-pyforge-doctor:CAP-100); Story 77.2's `hunk-survival` reads
-#: no base there (doctor Story 78.2).
-BORN_UNEVALUABLE_NAMES: tuple[str, ...] = ("writer-lock", "hunk-survival")
+#: no base there (doctor Story 78.2); Story 78.3's `burn-down-audit` reads no tracked story spec there.
+BORN_UNEVALUABLE_NAMES: tuple[str, ...] = ("writer-lock", "hunk-survival", "burn-down-audit")
 
 _LEAKY_GIT_VARS = (
     "GIT_DIR",
