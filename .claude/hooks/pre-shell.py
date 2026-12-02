@@ -1355,8 +1355,10 @@ def _resolve_ref_tip(refname: str, cwd: str, *, remote: str = "origin") -> Optio
 
 # git's global options that take their value as the next token. `-c <name>=<value>`,
 # `--namespace <name>` and `--config-env <name>=<var>` were read as the subcommand
-# before Story 134.2, so `git -c k=v push ...` reached no rule.
-_GIT_VALUE_OPTIONS = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env")
+# before Story 134.2, so `git -c k=v push ...` reached no rule. `--attr-source <tree-ish>`
+# too: without it `git --attr-source HEAD push ...` read `HEAD` as the subcommand (steward
+# Story 157.3's review, M1).
+_GIT_VALUE_OPTIONS = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env", "--attr-source")
 
 
 def _git_subcommand_tokens(tokens: list[str]) -> Optional[list[str]]:
@@ -2114,42 +2116,126 @@ def match_outward_git_push(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
 
 #: pre-commit's id of the pre-push preflight hook (`.pre-commit-config.yaml`), as its `SKIP` variable names it.
 _PRE_PUSH_HOOK_ID = "pre-push-preflight"
+#: Commands that run the rest of their line and that `_normal_form` does not take off, read by this Story's two
+#: denials only (steward Story 157.3's review, H1): each with the verbs that must follow it (`pixi run`), the options
+#: that take the next word as their value, and the operands that stand before the command it runs (`flock <file>`).
+_RUNNERS: dict[str, tuple[tuple[str, ...], tuple[str, ...], int]] = {
+    "pixi": (("run", "exec"), ("-e", "--environment", "--manifest-path", "-s", "--spec", "-c", "--channel",
+                               "-p", "--platform", "--color"), 0),
+    "uv": (("run",), ("--with", "-w", "--with-editable", "--with-requirements", "--python", "-p", "--project",
+                      "--directory", "--package", "--env-file", "--extra", "--group", "--index", "--color"), 0),
+    "xargs": ((), ("-I", "-L", "-n", "-P", "-s", "-d", "-E", "-a", "--arg-file", "--delimiter", "--max-args",
+                   "--max-procs", "--max-lines", "--max-chars", "--eof", "--replace"), 0),
+    "setsid": ((), (), 0),
+    "stdbuf": ((), ("-i", "-o", "-e", "--input", "--output", "--error"), 0),
+    "flock": ((), ("-w", "--timeout", "-E", "--conflict-exit-code"), 1),
+    "ionice": ((), ("-c", "--class", "-n", "--classdata"), 0),
+    "chrt": ((), ("-T", "--sched-runtime", "-P", "--sched-period", "-D", "--sched-deadline"), 1),
+    "taskset": ((), (), 1),
+    "doas": ((), ("-u", "-C"), 0),
+}  # fmt: skip
+#: Variables that point git at a config file the pre-push hook never reads, where `core.hooksPath` can be set.
+_GIT_CONFIG_FILE_VARIABLES = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "HOME", "XDG_CONFIG_HOME")
+
+
+def _past_runners(tokens: list[str]) -> list[str]:
+    """`tokens` from the command that the runners in front of it run, each runner and its options taken off in turn
+    (`pixi run -e <env>`, `uv run`, `xargs`, `setsid`, `stdbuf -o0`, `flock <file>`, `chrt <priority>`, ...); never
+    past any other command, so `echo git push --no-verify` stays an `echo`."""
+    rest = tokens
+    for _ in range(len(tokens)):
+        runner = _RUNNERS.get(os.path.basename(rest[0])) if rest else None
+        if runner is None:
+            return rest
+        verbs, value_options, operands = runner
+        i = 1
+        if verbs:
+            if len(rest) < 2 or rest[1] not in verbs:
+                return rest
+            i = 2
+        while i < len(rest) and rest[i].startswith("-") and rest[i] != "-":
+            if rest[i] == "--":
+                i += 1
+                break
+            i += 2 if rest[i] in value_options else 1
+        rest = rest[i + operands :]
+    return rest
+
+
+def _bare(token: str) -> str:
+    """`token` up to a redirect, `&`, `;`, `|` or parenthesis glued to it (`--no-verify>log`, `--no-verify&`), as
+    `_has_long_flag` reads a flag."""
+    return re.split(r"[)(;<>|&]", token, maxsplit=1)[0]
 
 
 def _names_hooks_path(spec: str) -> bool:
-    """A `-c` or `--config-env` operand (`<key>[=<value>]`) naming core.hooksPath, the key read in any case, as git
-    reads a section and key name."""
-    return spec.split("=", 1)[0].strip().lower() == "core.hookspath"
+    """A `-c` or `--config-env` operand (`<key>[=<value>]`), or a `GIT_CONFIG_KEY_<n>` value, naming core.hooksPath or
+    a config file git includes (`include.path`, `includeIf.<condition>.path`), which can set it (the review's M1); the
+    key read in any case, as git reads a section and key name."""
+    key = spec.split("=", 1)[0].strip().lower()
+    return key in ("core.hookspath", "include.path") or (key.startswith("includeif.") and key.endswith(".path"))
 
 
 def _env_skips_pre_push(env: dict[str, str]) -> bool:
-    """Assignments that keep git's pre-push hook from running the preflight: core.hooksPath through git's environment
-    (`GIT_CONFIG_KEY_<n>`, `GIT_CONFIG_PARAMETERS`), a config file the hook cannot read (`GIT_CONFIG_GLOBAL`,
-    `GIT_CONFIG_SYSTEM`), or pre-commit's `SKIP` naming the hook."""
-    if "GIT_CONFIG_GLOBAL" in env or "GIT_CONFIG_SYSTEM" in env:
+    """Assignments that keep git's pre-push hook from running the preflight: core.hooksPath or an included file
+    through git's environment (`GIT_CONFIG_KEY_<n>`, `GIT_CONFIG_PARAMETERS`), a config file the hook cannot read
+    (`GIT_CONFIG_GLOBAL`, `GIT_CONFIG_SYSTEM`, or a global one moved with `HOME` or `XDG_CONFIG_HOME`), or
+    pre-commit's `SKIP` naming the hook."""
+    if any(name in env for name in _GIT_CONFIG_FILE_VARIABLES):
         return True
     if any(re.fullmatch(r"GIT_CONFIG_KEY_[0-9]+", key) and _names_hooks_path(value) for key, value in env.items()):
         return True
-    if "core.hookspath" in env.get("GIT_CONFIG_PARAMETERS", "").lower():
+    parameters = env.get("GIT_CONFIG_PARAMETERS", "").lower()
+    if any(key in parameters for key in ("core.hookspath", "include.path", "includeif.")):
         return True
     return _PRE_PUSH_HOOK_ID in [part.strip() for part in env.get("SKIP", "").split(",")]
+
+
+def _exported(tokens: list[str], exported: dict[str, str]) -> None:
+    """Record the variables one subcommand sets for the commands after it on the line (the review's M1): `export`,
+    `declare -x` and `typeset -x` of `NAME=value`, and a subcommand of assignments alone, read as exported, since a
+    variable the shell already exports stays exported when it is assigned (failing closed)."""
+    if tokens and all(_ASSIGNMENT_RE.match(tok) for tok in tokens):
+        assignments = tokens
+    elif tokens and (
+        tokens[0] == "export"
+        or (tokens[0] in ("declare", "typeset") and any(t.startswith("-") and "x" in t[1:] for t in tokens[1:]))
+    ):
+        assignments = [tok for tok in tokens[1:] if _ASSIGNMENT_RE.match(tok)]
+    else:
+        return
+    for tok in assignments:
+        key, _, value = tok.partition("=")
+        exported[key.rstrip("+")] = value
 
 
 def match_git_push_skips_pre_push_hook(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     """`git-push-skips-pre-push-hook` (steward Story 157.3): a `git push` that runs without the pre-push preflight
     and leaves no line in .steward/preflight-skips.log -- `--no-verify` or an abbreviation git takes (`--no-veri` and
-    longer), a core.hooksPath override on git's command line or in its environment, `GIT_CONFIG_GLOBAL` or
-    `GIT_CONFIG_SYSTEM` set, or pre-commit's `SKIP` naming the hook, each set before the command or through `env`.
-    `PYFORGE_PREFLIGHT_SKIP=1`, the journaled opt-out, is not read here."""
+    longer), a core.hooksPath override or an included config file on git's command line or in its environment, a
+    config file the hook cannot read (`GIT_CONFIG_GLOBAL`, `GIT_CONFIG_SYSTEM`, `HOME`, `XDG_CONFIG_HOME`), or
+    pre-commit's `SKIP` naming the hook, each set before the command, through `env` or exported earlier on the line;
+    behind a runner (`pixi run`, `uv run`, `xargs`, ...) too, and with a redirect or `&` glued to a word (the review's
+    H1 and M1). `PYFORGE_PREFLIGHT_SKIP=1`, the journaled opt-out, is not read here. A git alias that runs a push
+    stays instruction-only."""
     reason = str(rule["reason"])
+    exported: dict[str, str] = {}
     for tokens in ctx.subcommands:
-        env: dict[str, str] = {}
-        i = 0
-        while i < len(tokens) and _ASSIGNMENT_RE.match(tokens[i]):
-            key, _, value = tokens[i].partition("=")
-            env[key.rstrip("+")] = value
-            i += 1
-        rest = tokens[i:]
+        _exported(tokens, exported)
+        env = dict(exported)
+        rest = tokens
+        for _ in range(len(tokens) + 1):
+            i = 0
+            while i < len(rest) and _ASSIGNMENT_RE.match(rest[i]):
+                key, _, value = rest[i].partition("=")
+                env[key.rstrip("+")] = value
+                i += 1
+            command = _past_runners(rest[i:])
+            normal = _normal_form(command)
+            if normal == command:
+                rest = command
+                break
+            rest = normal
         if not rest or os.path.basename(rest[0]) != "git":
             continue
         override = False
@@ -2171,9 +2257,9 @@ def match_git_push_skips_pre_push_hook(ctx: Context, rule: dict[str, Any]) -> Op
                 j += 1
                 continue
             break
-        if j >= len(rest) or rest[j] != "push":
+        if j >= len(rest) or _bare(rest[j]) != "push":
             continue
-        args = rest[j + 1 :]
+        args = [_bare(tok) for tok in rest[j + 1 :]]
         if "--" in args:
             args = args[: args.index("--")]
         no_verify = any(len(tok) >= len("--no-veri") and "--no-verify".startswith(tok) for tok in args)
@@ -2295,10 +2381,10 @@ def match_preflight_receipt_hand_post(ctx: Context, rule: dict[str, Any]) -> Opt
     """`preflight-receipt-hand-post` (steward Story 157.3): a commit status written on this repository by hand
     (`repos/<this repository>/statuses/<sha>`), whatever its context, since a body can come from `--input`; the
     receipt is the only status this repository's sessions post, and `pyforge steward preflight receipt post` posts it
-    from steward's own process."""
+    from steward's own process. Read behind a runner too (`pixi run gh api ...`; the 157.3 review's H1)."""
     for tokens in ctx.subcommands:
         _env, body = _strip_env_prefix(tokens)
-        parts = _gh_api_write_endpoint(body)
+        parts = _gh_api_write_endpoint(_past_runners(body))
         if len(parts) >= 4 and parts[0] == "repos" and parts[3] == "statuses" and _is_this_repository(*parts[1:3]):
             return str(rule["reason"])
     return None

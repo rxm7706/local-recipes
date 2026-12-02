@@ -188,20 +188,24 @@ gh run rerun <run-id> --failed --repo rxm7706/local-recipes
 
 The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit, and nothing was posted.
 
-The receipt names its run. Its description has one shape: `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`. The run id is the journal run that earned it, and the two counts come from that run's `preflight-prove-rows` report. The recorded receipt names the run and the worktree whose journal holds it. `receipt post` posts only when that worktree's `.steward/preflight-runs.jsonl` shows the run green, full scope, on that commit, with the prove-rows lane `ok`. So a record of the old shape, or one written by hand, exits `2`. Run the full preflight again on a clean tree at that commit. The Detectors step counts only a status of that shape whose `head` is the pull request's head, and quotes any other `success` status of the context in a warning.
+The receipt names its run. Its description has one shape: `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`. The run id is the journal run that earned it, and the two counts come from that run's `preflight-prove-rows` report. The recorded receipt names the run and the worktree whose journal holds it. `receipt post` posts only when that worktree's `.steward/preflight-runs.jsonl` shows the run green, full scope, on that commit, on a tree that was clean and did not move while it ran, with the prove-rows lane `ok`: a run the preflight would itself have posted for. Any other record, one of the old shape included, exits `2`. A record written by hand that names such a run is the same as the genuine one. Run the full preflight again on a clean tree at that commit. The Detectors step counts only a status of that shape whose `head` is the pull request's head, and quotes any other `success` status of the context in a warning.
 
 What the check proves, plainly: the shape is no secret, and CI cannot read your local journal. It stops a session's hand-made status, an old-shape receipt and a description copied from another commit. It does not stop a person who types a valid one with a token that can post statuses.
 
 The session hook denies the two session routes around the receipt:
 
 - `preflight-receipt-hand-post`: a `gh api` write of a commit status on this repository, whatever its context. Post a receipt only with `pyforge steward preflight receipt post --sha <sha>`.
-- `git-push-skips-pre-push-hook`: `git push --no-verify` (or `--no-veri` and longer), a `core.hooksPath` override on git's command line or through `GIT_CONFIG_*` variables, `GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set, or pre-commit's `SKIP` naming `pre-push-preflight`. The one opt-out is `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON`, which the hook journals to `.steward/preflight-skips.log`.
+- `git-push-skips-pre-push-hook`: `git push --no-verify` (or `--no-veri` and longer), a `core.hooksPath` override or an included config file (`include.path`, `includeIf.<condition>.path`) on git's command line or through `GIT_CONFIG_*` variables, a config file the pre-push hook cannot read (`GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set, or `HOME` or `XDG_CONFIG_HOME` moved), or pre-commit's `SKIP` naming `pre-push-preflight`. Each is read whether it is set before the command, through `env`, or with `export` or `declare -x` earlier on the same line. The one opt-out is `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON`, which the pre-push hook journals to `.steward/preflight-skips.log`.
+
+Both are read behind a runner (`pixi run`, `uv run`, `xargs`, `setsid`, `stdbuf`, `flock` and a few more) and with a redirect or `&` glued to a word.
 
 These routes stay instruction-only, since no command matcher sees them:
 
 - a `curl` or a script that posts a status with a token;
 - a green line appended to `.steward/preflight-runs.jsonl` with a matching record written by hand;
 - a `core.hooksPath` that an earlier command persisted in git config;
+- a git alias that runs a push, whether set in git config or given with `-c alias.<name>=...` on the command line;
+- a variable exported by an earlier command line;
 - `pre-commit uninstall -t pre-push`.
 
 ### 7. Review in a fresh session

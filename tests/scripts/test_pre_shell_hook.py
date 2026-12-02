@@ -2659,3 +2659,67 @@ def test_157_3_sanctioned_receipt_and_push_forms_stay_allowed(fake_worktree: Pat
         "git commit --no-verify -m x",
     ):
         _assert_allowed(command, fake_worktree)
+
+
+# The 157.3 review's H1 and M1: new functions, so the row's first nodes keep their ids (finding C7).
+
+
+def test_157_3_review_runner_prefixed_or_glued_skips_of_the_pre_push_hook_are_denied(push_fixture: Path) -> None:
+    for command in (
+        "pixi run git push --no-verify origin b",
+        "pixi run -e pyforge-guild git push --no-verify origin b",
+        "uv run git push --no-verify origin b",
+        "setsid git push --no-verify origin b",
+        "stdbuf -o0 git push --no-verify origin b",
+        "echo b | xargs git push --no-verify origin",
+        "flock /tmp/push.lock git push --no-verify origin b",
+        "pixi run env SKIP=pre-push-preflight git push origin b",
+        "git push origin b --no-verify>/tmp/push.log",
+        "git push origin b --no-verify&",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_review_included_config_moved_home_attr_source_and_exports_are_denied(push_fixture: Path) -> None:
+    for command in (
+        "git -c include.path=/tmp/hooks.gitconfig push origin b",
+        "git -c includeIf.gitdir:/home/.path=/tmp/hooks.gitconfig push origin b",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=include.path GIT_CONFIG_VALUE_0=/tmp/hooks.gitconfig git push origin b",
+        "GIT_CONFIG_PARAMETERS=\"'include.path'='/tmp/hooks.gitconfig'\" git push origin b",
+        "HOME=/tmp/elsewhere git push origin b",
+        "XDG_CONFIG_HOME=/tmp/elsewhere git push origin b",
+        "git --attr-source HEAD push --no-verify origin b",
+        "git --attr-source HEAD -c core.hooksPath=/dev/null push origin b",
+        "export SKIP=pre-push-preflight; git push origin b",
+        "export SKIP=pre-push-preflight && git push origin b",
+        "declare -x SKIP=pre-push-preflight; git push origin b",
+        "SKIP=pre-push-preflight; export SKIP; git push origin b",
+        "export GIT_CONFIG_GLOBAL=/tmp/elsewhere.gitconfig; git push origin b",
+        "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null; git push origin b",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_review_runner_prefixed_receipt_hand_post_is_denied(fake_repo: Path) -> None:
+    for command in (
+        f"pixi run gh api -X POST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"pixi run -e pyforge-guild gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"setsid gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+    ):
+        _assert_denied_with("preflight-receipt-hand-post", command, fake_repo)
+
+
+def test_157_3_review_look_alikes_of_the_skips_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        "echo git push --no-verify origin feature-x",
+        "pixi run echo git push --no-verify",
+        "git push origin feature-x >/tmp/push.log",
+        "pixi run -e pyforge-guild git push origin feature-x",
+        "export FOO=bar; git push origin feature-x",
+        "export SKIP=ruff; git push origin feature-x",
+        "HOME=/tmp/elsewhere git status",
+        "git --attr-source HEAD log -1",
+        "git -c include.path=/tmp/x.gitconfig log -1",
+        f"pixi run gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/status",
+    ):
+        _assert_allowed(command, fake_worktree)

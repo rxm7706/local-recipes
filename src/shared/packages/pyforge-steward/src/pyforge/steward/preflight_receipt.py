@@ -17,10 +17,12 @@ receipt, and refuses (exit 2) a SHA no green full run recorded.
 lanes <n> proved <k> unjudged <m>``: the journal run that earned it, the commit, its lanes, the rows its
 ``preflight-prove-rows`` lane proved and the hunks that lane did not judge. The record stores the run's id and the
 worktree whose journal holds it (``repo_root``; records live machine-wide, journals per worktree), and ``receipt
-post`` posts only a record whose run that worktree's journal shows green, full, on that SHA with the prove-rows lane ok
-or covered: a hand-written record, or one of the 2026-11-29 shape, is refused (exit 2) and nothing is posted. A green
-journal line written by hand beside such a record is not caught: those are local files, and that route stays
-instruction-only, as a ``curl`` that posts a status does; the session hook denies a ``gh api`` status write.
+post`` posts only a record whose run ``after_run`` would itself have recorded: that worktree's journal shows it green,
+full, on that SHA, on a tree that was clean and did not move while it ran, with the prove-rows lane ok or covered. Any
+other record, one of the 2026-11-29 shape included, is refused (exit 2) and nothing is posted; a record written by hand
+that names such a run is the genuine one's twin. A green journal line written by hand beside such a record is not
+caught: those are local files, and that route stays instruction-only, as a ``curl`` that posts a status does; the
+session hook denies a ``gh api`` status write.
 
 **Never a verdict.** A failed post is a warning on stderr; the run's exit code is the preflight's own. Nothing is
 posted for a touched-scope run, a red run, a dirty tree or ``PYFORGE_PREFLIGHT_SKIP=1``, and nothing to any repository
@@ -187,8 +189,9 @@ def on_green_full_run(
 def _recorded_run(path: Path, sha: str) -> tuple[str, int, int, int] | str:
     """``(run_id, lanes, proved, unjudged)`` of the journal run a recorded receipt names, or why ``receipt post``
     refuses it (Story 157.3): the record names a run (``run_id``) and the worktree that recorded it (``repo_root``),
-    and that worktree's journal shows the run green, full and on ``sha``, with the ``preflight-prove-rows`` lane ok
-    (a run's ``lanes``) or covered (a reuse's ``lanes_covered``) and its report readable. Never the caller's journal."""
+    and that worktree's journal shows the run green, full and on ``sha``, on a clean tree that did not move while it
+    ran (``tree`` set, as ``after_run`` requires), with the ``preflight-prove-rows`` lane ok (a run's ``lanes``) or
+    covered (a reuse's ``lanes_covered``) and its report readable. Never the caller's journal."""
     from .preflight import JOURNAL_RELATIVE, SCOPE_FULL  # noqa: PLC0415 -- preflight imports this module
 
     try:
@@ -216,6 +219,8 @@ def _recorded_run(path: Path, sha: str) -> tuple[str, int, int, int] | str:
         return f"no run {run_id} in {journal}"
     if run.get("verdict") != "ok" or run.get("mode") != SCOPE_FULL or run.get("head_sha") != sha:
         return f"run {run_id} in {journal} is not a green full run on {sha[:12]}"
+    if run.get("tree") is None:  # `after_run`'s own rule: the tree was dirty, or moved while the lanes ran (review M2)
+        return f"run {run_id} in {journal} ran on a tree that was dirty or changed while it ran"
     counts = _prove_rows_counts(Path(root), run)
     if isinstance(counts, str):
         return counts

@@ -529,6 +529,7 @@ def test_157_3_receipt_post_refuses_a_forged_record_the_journal_does_not_show_gr
         "other-sha": ({"head_sha": "f" * 40}, {}),
         "prove-rows-red": ({"lanes": [{"task": "a"}, {**_PROVE_ROWS_LANE, "status": "red"}]}, {}),
         "prove-rows-absent": ({"lanes": [{"task": "a"}]}, {}),
+        "dirty-tree": ({"tree": None}, {}),  # a dirty tree, or one that moved while it ran (the 157.3 review's M2)
     }
     for case, (run, record) in forged.items():
         base = tmp_path / case
