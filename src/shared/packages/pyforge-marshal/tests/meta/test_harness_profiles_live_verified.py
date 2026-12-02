@@ -1,7 +1,8 @@
-"""spec-pyforge-marshal CAP-306's success (marshal Story 135.1; the records are steward Story 156.5's): the packaged
-Claude and Cursor dispatch profiles carry ``hook_live_verified`` with its evidence, each written from a live denial by
-the session hook, Cursor's naming its ``conda_forge_server`` submission denial (ruling D29). No other packaged profile
-carries one until its harness's hook is live-verified (Phase 3).
+"""spec-pyforge-marshal CAP-306's success (marshal Story 135.1): the packaged Claude and Cursor dispatch profiles carry
+``hook_live_verified`` with its evidence, each written from a live denial by the session hook, Cursor's naming its
+``conda_forge_server`` submission denial (ruling D29). Claude's record is steward Story 158.1's, re-verified from
+``claude.toml``'s own argv (ruling D51); Cursor's is steward Story 156.5's until Story 158.7 re-verifies it (ruling
+D57). No other packaged profile carries one until its harness's hook is live-verified (Phase 3).
 
 Dispatch reads ``load_profiles(repo_root)``, where a repo overlay replaces the packaged profile of its name whole, so
 an overlay of a live-verified profile must carry the packaged record too (marshal Story 137.1, operator ruling D60).
@@ -21,6 +22,9 @@ from pyforge.marshal.core.harness_profile import load_packaged_profiles, load_pr
 pytestmark = pytest.mark.live_tree
 
 _VERIFIED = ("claude", "cursor")
+#: The story spec each profile's evidence names (steward Story 158.1, the fourth look's F1): Claude's record moved to
+#: Story 158.1's live session; Cursor's stays Story 156.5's until Story 158.7.
+_RECORDED_BY = {"claude": "spec-158-1", "cursor": "spec-156-5"}
 
 
 def _repo_root() -> Path:
@@ -39,7 +43,7 @@ def test_harness_profiles_live_verified_claude_and_cursor_carry_the_record(name:
     assert isinstance(profile.hook_live_verified, dt.date), f"{name} has no hook_live_verified record"
     assert profile.hook_live_verified >= dt.date(2026, 11, 30)
     evidence = profile.hook_live_verified_evidence
-    assert "spec-156-5" in evidence, "the evidence names the story spec that records the live denials"
+    assert _RECORDED_BY[name] in evidence, "the evidence names the story spec that records the live denials"
     for denied in ("direct-write-governed-path", "pixi-add-or-update", "outward-mcp-submission"):
         assert denied in evidence, f"{name}'s evidence does not name its {denied} denial"
 

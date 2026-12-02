@@ -234,7 +234,7 @@ rxm7706/local-recipes`, `uv run` off the repo root, a bare `spec_surface_check.p
 capability ledger in a checkout that is not the root of record `pyforge.cutover_root` names
 (`chain-write-off-the-writer`), deleting every protected ref form and any `~/.bmad-loops/` loop home, deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, a hand-posted `pyforge/preflight-full` commit status, a `git push` that skips the pre-push hook, a `git push` or API write that moves `main` without a pull request, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
 `.claude/hooks/pre-shell.py`. It is registered on `Bash`, on `Edit`/`Write`/`NotebookEdit`, and on the three
-conda_forge_server MCP submission tools in `.claude/settings.json` (Claude Code) and on
+conda_forge_server MCP submission tools, under any server-name prefix, in `.claude/settings.json` (Claude Code) and on
 `beforeShellExecution` and on `preToolUse` for edits, deletes and MCP calls, both of which deny, in
 `.cursor/hooks.json` (Cursor). **One script serves both harnesses.** The same hook also denies three
 steward operator-consent actions, and these are rules too: never run `pyforge steward estate refresh

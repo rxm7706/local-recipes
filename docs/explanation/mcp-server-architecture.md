@@ -10,7 +10,7 @@ sources:
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/server.py
   - src/shared/packages/django-atlas/src/django_atlas_portal/mcp_asgi.py
   - src/shared/packages/django-pyforge/src/django_pyforge/mcp_http.py
-verified: 2026-11-25
+verified: 2026-12-02
 ---
 
 # MCP Server Architecture for Conda-Forge Recipes
@@ -46,10 +46,11 @@ with the **BMAD Method** — agents use robust, deterministic tools to accomplis
 > channel config — env vars only, never committed config. See [`enterprise-deployment.md`](enterprise-deployment.md).
 
 The repository tracks no `.mcp.json`: each operator registers the server in their own client
-configuration. Register it under the name `conda_forge_server`, because the `PreToolUse` hook in
-`.claude/settings.json` matches `mcp__conda_forge_server__submit_pr`,
-`mcp__conda_forge_server__prepare_submission_branch` and `mcp__conda_forge_server__migrate_to_v1`
-by that name and denies an outward submission whose `dry_run` is not true.
+configuration. The `PreToolUse` hook in `.claude/settings.json` sends every server's `submit_pr`,
+`prepare_submission_branch` and `migrate_to_v1` to `.claude/hooks/pre-shell.py`, which denies an
+outward submission whose `dry_run` is not true when the server is `conda_forge_server` or a name
+ending in `_conda_forge_server` (a prefix such as a Claude plugin's), in every harness spelling
+(steward Story 158.1). Registering it as `conda_forge_server` keeps the tool names plain.
 
 ## 2. Autonomous Recipe Lifecycle
 
