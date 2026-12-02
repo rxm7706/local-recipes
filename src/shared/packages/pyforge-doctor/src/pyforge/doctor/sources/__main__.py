@@ -54,6 +54,7 @@ from . import (
     bmad_config,
     bmad_method,
     board,
+    burn_down_audit,
     capability_effect,
     capability_ledger,
     chain,
@@ -199,6 +200,9 @@ DISPATCH: dict[str, Callable[[Path], tuple[Finding, ...]]] = {
     # the branch, and a test-only row touches only tests; repo-scope, plain git,
     # offline, over the same merge-base range as LEDGER_REGRESSION.
     Source.HUNK_SURVIVAL.value: hunk_survival.gather,
+    # Story 78.3 (spec-pyforge-doctor CAP-103) -- a burn-down story reads done
+    # only with its independent audit written; repo-scope, tracked files only.
+    Source.BURN_DOWN_AUDIT.value: burn_down_audit.gather,
 }
 
 #: The sources that read a revision range: ``--base`` and ``--head`` are theirs.

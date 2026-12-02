@@ -5,10 +5,11 @@ survival.
 one source and let its exit code stand. Ruling D1 adds two of them, in the same shape, after the ``ledger-regression``
 step (ruling 2026-09-14): ``python -m pyforge.doctor.sources deferred-work`` (doctor Story 77.1, the resolution-line
 citation rule) and ``python -m pyforge.doctor.sources hunk-survival --fail-unevaluable`` (doctor Stories 77.2 and
-78.2: the flag makes a range it cannot read a FAIL there). This module pins them: each step exists, runs that exact
-command through the job's chosen interpreter, comes after the ``ledger-regression`` step, and carries nothing that
-would let a FAIL pass (``continue-on-error``, an ``if:``, ``|| true``); the header comment names the ruling beside the
-two earlier ones. ``tests/scripts/test_detectors_blocking_steps.py`` runs each step's command
+78.2: the flag makes a range it cannot read a FAIL there), and a third in their shape,
+``python -m pyforge.doctor.sources burn-down-audit`` (doctor Story 78.3). This module pins them: each step exists, runs
+that exact command through the job's chosen interpreter, comes after the ``ledger-regression`` step, and carries
+nothing that would let a FAIL pass (``continue-on-error``, an ``if:``, ``|| true``); the header comment names the
+ruling beside the two earlier ones. ``tests/scripts/test_detectors_blocking_steps.py`` runs each step's command
 against a fixture that must red it.
 """
 
@@ -27,6 +28,7 @@ _LEDGER_REGRESSION = f"{_INTERPRETER} -m pyforge.doctor.sources ledger-regressio
 _BLOCKING = (
     f"{_INTERPRETER} -m pyforge.doctor.sources deferred-work",
     f"{_INTERPRETER} -m pyforge.doctor.sources hunk-survival --fail-unevaluable",
+    f"{_INTERPRETER} -m pyforge.doctor.sources burn-down-audit",
 )
 
 
@@ -65,7 +67,7 @@ def test_detectors_blocking_steps_follow_the_ledger_regression_step() -> None:
     steps = _detectors_steps()
     after = _index_of(steps, _LEDGER_REGRESSION)
 
-    assert [_index_of(steps, command) for command in _BLOCKING] == [after + 1, after + 2]
+    assert [_index_of(steps, command) for command in _BLOCKING] == [after + 1, after + 2, after + 3]
 
 
 def test_detectors_blocking_header_names_ruling_d1_beside_the_two_earlier_rulings() -> None:

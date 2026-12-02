@@ -101,7 +101,8 @@
             "frontmatter-duplicate-keys",
             "writer-lock",
             "deck-currency",
-            "hunk-survival"
+            "hunk-survival",
+            "burn-down-audit"
           ]
         },
         "check": { "type": "string" },
