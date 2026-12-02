@@ -124,7 +124,6 @@ ALLOW: tuple[tuple[str, str, str], ...] = (
     ("CAP-298", "report.json", "a challenge run's output under implementation-artifacts/egm/<run>/"),
     # Phase 3 of harness parity (2026-11-30 render): names a later Story of the same PR, or a blocked one, creates.
     ("CAP-133", ".mcp.json", "the tracked MCP config steward Story 158.4 lands once Copilot's record exists (D40)"),
-    ("CAP-306", "antigravity.toml", "the Antigravity dispatch profile marshal Story 136.2 creates; drop with it"),
     ("CAP-306", "codex.toml", "the Codex dispatch profile marshal Story 136.3 creates, blocked until codex installs"),
 )
 

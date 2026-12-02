@@ -8,6 +8,7 @@ import os
 import subprocess
 import sys
 from pathlib import Path
+from typing import TYPE_CHECKING
 
 import pytest
 from pyforge.core.process import ProcessError, ProcessResult
@@ -38,6 +39,10 @@ from pyforge.marshal.ports.build_harness import (
 )
 from pyforge.marshal.ports.fs import AdvisoryLock
 from pyforge.marshal.scope import verify_scope
+
+if TYPE_CHECKING:
+    # Story 136.2 (ruling D79): imported at call time in the tests, so a run before it fails those tests only.
+    from pyforge.marshal.ports.build_harness import HookListingResult
 
 # Story 116.2 (spec-pyforge-marshal:CAP-305): a path literal that names a tracked file is joined from its
 # segments, so steward's trigger-map derivation does not read it as a file this suite opens -- each is a
@@ -4701,3 +4706,305 @@ def test_the_spec_binding_refusal_is_re_preflightable_through_classify_attempt(
     assert detail is not None and detail.startswith("MRS-DISP-050:")
     assert dispatch_re_preflight.parse_refuse_gate(detail) == "MRS-DISP-050"
     assert dispatch_re_preflight.is_re_preflightable_gate("MRS-DISP-050")
+
+
+# --- Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e)): the workspace-trust step ---------------------------
+
+_TRUST_SLUG = "pyforge-marshal"
+_TRUST_STORY = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
+
+
+def _trust_settings(home: Path, entries: list[str] | None = None) -> Path:
+    settings = home / ".gemini" / "antigravity-cli" / "settings.json"
+    settings.parent.mkdir(parents=True, exist_ok=True)
+    settings.write_text(json.dumps({"trustedWorkspaces": entries or []}), encoding="utf-8")
+    return settings
+
+
+class _TrustFs(FakeFs):
+    """The dispatch's fake ``FsPort`` with the real resolve, copy and lock the trust step uses."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        from pyforge.marshal.adapters.fs_local import LocalFs
+
+        self.real = LocalFs()
+
+    def resolve_path(self, path: Path) -> Path:
+        return self.real.resolve_path(path)
+
+    def copy_file(self, src: Path, dst: Path) -> None:
+        self.real.copy_file(src, dst)
+
+    # The settings file is the harness's, outside the run: read and written for real, never through FakeFs's cache.
+    def read_text(self, path: Path) -> str | None:
+        if path.name == "settings.json":
+            return self.real.read_text(path)
+        return super().read_text(path)
+
+    def write_text_atomic(self, path: Path, content: str) -> None:
+        if path.name == "settings.json":
+            self.real.write_text_atomic(path, content)
+            return
+        super().write_text_atomic(path, content)
+
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> AdvisoryLock:
+        if path.name == "settings.json":
+            return self.real.acquire_advisory_lock(path, timeout_s=timeout_s)
+        return super().acquire_advisory_lock(path, timeout_s=timeout_s)
+
+    def release_advisory_lock(self, lock: AdvisoryLock) -> None:
+        if lock.path.name == "settings.json.lock":
+            self.real.release_advisory_lock(lock)
+
+
+class _AntigravityHarness(FakeBuildHarness):
+    """Resolves the packaged ``antigravity`` profile, as the walk will once steward Story 158.2 records its hook.
+
+    Its hook listing (ruling D79) reads the guardrail hook enabled unless a test hands it ``on_listing``, which sees
+    the worktree and returns the result to report."""
+
+    def __init__(self, on_listing=None) -> None:
+        super().__init__()
+        self.on_listing = on_listing
+        self.listing_calls: list[Path] = []
+
+    def binary_present(self, preference=(), repo_root=None):
+        from pyforge.marshal.core.harness_profile import load_packaged_profiles
+
+        self.preference_seen = tuple(preference)
+        return HarnessResolution(
+            profile="antigravity", binary_path="/usr/bin/agy", spec=load_packaged_profiles()["antigravity"]
+        )
+
+    def list_hooks(self, worktree: Path, *, resolution: HarnessResolution) -> HookListingResult:
+        from pyforge.marshal.ports.build_harness import HookListingResult
+
+        self.listing_calls.append(worktree)
+        if self.on_listing is not None:
+            return self.on_listing(worktree)
+        return HookListingResult(
+            argv=("/usr/bin/agy", "-p", "/hooks"),
+            worktree=str(worktree),
+            hook="pyforge-session-guardrails",
+            outcome="enabled",
+            returncode=0,
+            row="pyforge-session-guardrails  enabled  PreToolUse",
+        )
+
+
+def _trust_dispatch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fs: FakeFs, harness: _AntigravityHarness | None = None
+) -> tuple[int, dict, _AntigravityHarness]:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo, scope_slug=_TRUST_SLUG)
+    specs = dispatch_core.planning_specs_dir(repo, _TRUST_SLUG)
+    specs.mkdir(parents=True)
+    (specs / f"spec-{_TRUST_STORY}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    monkeypatch.chdir(repo)
+    harness = harness if harness is not None else _AntigravityHarness()
+    import io
+    from contextlib import redirect_stdout
+
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        code = run_dispatch(
+            argparse.Namespace(slug=_TRUST_SLUG, story=_TRUST_STORY, format="json", harness="antigravity"),
+            fs=fs,
+            vcs=FakeVcs(repo),
+            build_harness=harness,
+            process=FakeProcess(),
+        )
+    return code, json.loads(buffer.getvalue()), harness
+
+
+def _journal(fs: FakeFs) -> list[dict]:
+    return [json.loads(line) for _path, line, _fsync in fs.appended if '"run_id"' in line]
+
+
+def test_workspace_trust_on_real_git_trusts_the_provisioned_worktree_and_no_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from pyforge.marshal.adapters.fs_local import LocalFs
+    from pyforge.marshal.adapters.vcs_git import GitVcs
+    from pyforge.marshal.adapters.workspace_trust import trust_dispatch_worktree
+    from pyforge.marshal.cli.dispatch import _ensure_dispatch_worktree
+    from pyforge.marshal.core.harness_profile import load_packaged_profiles
+
+    remote, clone = tmp_path / "remote.git", tmp_path / "clone"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True, capture_output=True)
+    _git_in(clone, "config", "user.email", "t@example.com")
+    _git_in(clone, "config", "user.name", "T")
+    (clone / "README.md").write_text("base\n", encoding="utf-8")
+    _git_in(clone, "add", "-A")
+    _git_in(clone, "commit", "-qm", "base")
+    _git_in(clone, "push", "-q", "origin", "main")
+    home = tmp_path / "home"
+    settings = _trust_settings(home, ["/srv/earlier"])
+    monkeypatch.setenv("HOME", str(home))
+
+    provisioned = _ensure_dispatch_worktree(GitVcs(), clone, _TRUST_SLUG, _TRUST_STORY)
+    expected = dispatch_core.dispatch_worktree_path(clone, _TRUST_SLUG, _TRUST_STORY)
+    trust = load_packaged_profiles()["antigravity"].workspace_trust
+    assert trust is not None and provisioned.worktree is not None
+    result = trust_dispatch_worktree(
+        LocalFs(), trust, worktree=provisioned.worktree, dispatch_path=expected, repo_root=clone
+    )
+
+    assert result.outcome == "added"
+    assert expected.resolve().is_dir()
+    assert json.loads(settings.read_text(encoding="utf-8"))["trustedWorkspaces"] == [
+        "/srv/earlier",
+        str(expected.resolve()),
+    ]
+
+
+@pytest.mark.parametrize("present", [False, True], ids=["refused", "trusted"])
+def test_workspace_trust_runs_after_the_intent_journal_and_a_refusal_launches_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, present: bool
+) -> None:
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    if present:
+        _trust_settings(home)
+    fs = _TrustFs()
+
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs)
+
+    entries = [(e["kind"], e["phase"], e["payload"]) for e in _journal(fs)]
+    kinds = [(kind, phase) for kind, phase, _payload in entries]
+    trust_at = kinds.index(("dispatch-workspace-trust", "observation"))
+    assert kinds[trust_at - 1] == ("dispatch-launch", "intent")
+    trust_payload = entries[trust_at][2]
+    if present:
+        # Ruling D79: the hook listing sits between the trust entry and the launch outcome.
+        assert kinds[trust_at + 1 : trust_at + 3] == [
+            ("dispatch-hook-listing", "observation"),
+            ("dispatch-launch", "outcome"),
+        ]
+        assert trust_payload["outcome"] == "added"
+        assert entries[trust_at + 2][2].get("ok") is not False and len(harness.calls) == 1
+    else:
+        assert kinds[trust_at + 1] == ("dispatch-launch", "outcome")
+        assert harness.listing_calls == [], "a trust refusal runs no hook listing"
+        assert trust_payload["outcome"] == "refused" and "does not exist" in trust_payload["reason"]
+        assert entries[trust_at + 1][2] == {"ok": False, "error": trust_payload["reason"]}
+        assert harness.calls == [] and code != 0
+        refusal = [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+        assert refusal and "does not exist" in refusal[0]["message"]
+
+
+def test_workspace_trust_recheck_right_before_launch_refuses_a_dropped_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "home"
+    settings = _trust_settings(home)
+    monkeypatch.setenv("HOME", str(home))
+
+    class _DroppingFs(_TrustFs):
+        """Releases the settings lock, then drops the new entry by a plain rename that takes no lock -- agy's own
+        read-modify-rename -- so the loss lands after the read-back and before the re-check."""
+
+        def release_advisory_lock(self, lock: AdvisoryLock) -> None:
+            super().release_advisory_lock(lock)
+            if lock.path.name == "settings.json.lock":
+                dropped = settings.with_name("dropped.json")
+                dropped.write_text(json.dumps({"trustedWorkspaces": []}), encoding="utf-8")
+                os.replace(dropped, settings)
+
+    fs = _DroppingFs()
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs)
+
+    assert harness.calls == [] and code != 0
+    refusal = [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+    assert refusal and "re-check" in refusal[0]["message"]
+    trust = [e for e in _journal(fs) if e["kind"] == "dispatch-workspace-trust"]
+    assert trust and trust[0]["payload"]["outcome"] == "added"
+
+
+# --- Story 136.2, operator ruling D79 (2026-12-02): the pre-launch hook listing -----------------------------------
+
+
+def test_hook_listing_runs_in_the_dispatch_worktree_after_the_trust_step_and_before_the_launch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "home"
+    _trust_settings(home)
+    monkeypatch.setenv("HOME", str(home))
+    fs = _TrustFs()
+
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs)
+
+    kinds = [(e["kind"], e["phase"]) for e in _journal(fs)]
+    listing_at = kinds.index(("dispatch-hook-listing", "observation"))
+    assert kinds[listing_at - 1] == ("dispatch-workspace-trust", "observation")
+    trusted = Path(_journal(fs)[listing_at - 1]["payload"]["worktree_path"]).resolve()
+    assert trusted.parent == (tmp_path / "repo" / ".worktrees").resolve(), "the run's own dispatch worktree"
+    assert [Path(w).resolve() for w in harness.listing_calls] == [trusted]
+    assert kinds[listing_at + 1] == ("dispatch-launch", "outcome")
+    assert _journal(fs)[listing_at]["payload"]["outcome"] == "enabled"
+    assert payload["data"]["hook_listing"]["hook"] == "pyforge-session-guardrails"
+    assert len(harness.calls) == 1 and not [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+
+
+def test_hook_listing_not_enabled_refuses_mrs_disp_003_and_launches_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "home"
+    _trust_settings(home)
+    monkeypatch.setenv("HOME", str(home))
+    from pyforge.marshal.ports.build_harness import HookListingResult
+
+    fs = _TrustFs()
+    reason = "the hook listing '/usr/bin/agy -p /hooks' does not list the guardrail hook 'pyforge-session-guardrails'"
+    harness = _AntigravityHarness(
+        on_listing=lambda worktree: HookListingResult(
+            argv=("/usr/bin/agy", "-p", "/hooks"),
+            worktree=str(worktree),
+            hook="pyforge-session-guardrails",
+            outcome="refused",
+            returncode=0,
+            reason=reason,
+        )
+    )
+
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs, harness)
+
+    assert harness.calls == [] and code != 0
+    refusal = [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+    assert refusal and "without its guardrail hook listed enabled" in refusal[0]["message"]
+    assert reason in refusal[0]["message"]
+    entries = [(e["kind"], e["phase"], e["payload"]) for e in _journal(fs)]
+    listing_at = [kind for kind, _phase, _payload in entries].index("dispatch-hook-listing")
+    assert entries[listing_at][2]["outcome"] == "refused"
+    assert entries[listing_at + 1][:2] == ("dispatch-launch", "outcome")
+    assert entries[listing_at + 1][2] == {"ok": False, "error": reason}
+
+
+def test_hook_listing_a_trust_entry_dropped_during_the_listing_is_refused_by_the_recheck(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The listing runs the harness itself, which rewrites its own settings file; the trust re-check stays the last
+    step before the launch, so an entry the listing's run drops is refused, not launched past."""
+    home = tmp_path / "home"
+    settings = _trust_settings(home)
+    monkeypatch.setenv("HOME", str(home))
+    fs = _TrustFs()
+    enabled = _AntigravityHarness()
+
+    def drop_then_list(worktree: Path) -> HookListingResult:
+        dropped = settings.with_name("dropped.json")
+        dropped.write_text(json.dumps({"trustedWorkspaces": []}), encoding="utf-8")
+        os.replace(dropped, settings)
+        return enabled.list_hooks(worktree, resolution=HarnessResolution(profile="antigravity"))
+
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs, _AntigravityHarness(on_listing=drop_then_list))
+
+    assert harness.calls == [] and code != 0
+    refusal = [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+    assert refusal and "re-check" in refusal[0]["message"]
+    listing = [e for e in _journal(fs) if e["kind"] == "dispatch-hook-listing"]
+    assert listing and listing[0]["payload"]["outcome"] == "enabled"

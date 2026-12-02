@@ -75,7 +75,7 @@ one row per loop home (runtime state, current story, elapsed, budget) from
 journals — never a hand-maintained story feed [SRC:src/pyforge/marshal/cli/status.py:L1-L9].
 `--project SLUG` scopes the fleet; `--run RUN_ID` needs `--project`.
 
-**Homes** (`marshal homes`) [AST:src/pyforge/marshal/cli/init.py:L326]:
+**Homes** (`marshal homes`) [AST:src/pyforge/marshal/cli/init.py:L327]:
 lists every discovered `loop/<slug>` worktree and verifies isolation. Read-only.
 
 **Check** (`marshal check`) [AST:src/pyforge/marshal/cli/check.py:L84]:
@@ -101,7 +101,7 @@ every completed run -- an unavailable instrument skips its layer with a
 named finding and never blocks.
 
 **Factory dispatch** (`marshal factory dispatch <slug> [<story>]`)
-[AST:src/pyforge/marshal/cli/dispatch.py:L269-L287]: provisions a fresh
+[AST:src/pyforge/marshal/cli/dispatch.py:L270-L288]: provisions a fresh
 isolated worktree from `origin/main` and launches exactly one detached
 `bmad-build-auto` story session with `BMAD_ACTIVE_PROJECT` set per invocation,
 journals the launch and returns promptly. `--stories K1,K2,…` chains an
@@ -214,8 +214,8 @@ most once per run, only for a `pyforge:admin` caller and only while
 **Fleet snapshot:** `run_status` [AST:src/pyforge/marshal/cli/status.py:L1734]
 via `_build_parser` → `status` handler [SRC:src/pyforge/marshal/cli/main.py:L261].
 
-**Isolation audit:** `run_homes` [AST:src/pyforge/marshal/cli/init.py:L1057]
-after `add_homes_subparser` [AST:src/pyforge/marshal/cli/init.py:L326].
+**Isolation audit:** `run_homes` [AST:src/pyforge/marshal/cli/init.py:L1051]
+after `add_homes_subparser` [AST:src/pyforge/marshal/cli/init.py:L327].
 
 **Detector front door:** `run_check` [AST:src/pyforge/marshal/cli/check.py:L195]
 with `--scope` mirrored from `scripts/detectors.py`.
@@ -228,7 +228,7 @@ intended edit to a tool-owned file is recorded with `marshal seed accept`.
 `marshal preflight` do it) -- Story 28.3's per-home token-economy kit.
 
 **One story, measured:** `marshal factory dispatch <station> <story-key>` →
-`run_dispatch` [AST:src/pyforge/marshal/cli/dispatch.py:L2995]; follow it with
+`run_dispatch` [AST:src/pyforge/marshal/cli/dispatch.py:L2996]; follow it with
 `marshal factory dispatch-attach`. Many stories on a loop home:
 `marshal factory spin <station>` → `run_spin` [AST:src/pyforge/marshal/cli/spin.py:L1570].
 
@@ -306,7 +306,7 @@ repository, hand-edited managed content) · `4` `NeverWriteViolation` · `5`
 - **Status** — runtime state from journals, not sprint-status.yaml
   [SRC:src/pyforge/marshal/cli/status.py:L1-L9].
 - **Homes** — structural isolation of loop worktrees
-  [AST:src/pyforge/marshal/cli/init.py:L326].
+  [AST:src/pyforge/marshal/cli/init.py:L327].
 - **Check** — existing detector registry, not a second engine
   [SRC:src/pyforge/marshal/cli/check.py:L1-L10].
 - **Factory** — detached launches: `spin` (bmad-loop) and `dispatch`
@@ -415,50 +415,50 @@ stations call the `marshal` CLI, never these names.
 
 ### `cli/dispatch.py`
 
-- `add_factory_dispatch_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L269]
-- `one_in_flight_enabled() -> bool` — Whether a second dispatch onto a busy station is refused (CAP-163's kill switch, ON by default). [AST:src/pyforge/marshal/cli/dispatch.py:L347]
-- `dispatch_codegraph_index_enabled() -> bool` — Whether a dispatch worktree is given a codegraph index (CAP-282's kill switch, ON by default). [AST:src/pyforge/marshal/cli/dispatch.py:L352]
-- `story_dispatch_preserve_tag(fs: FsPort, repo_root: Path, slug: str, story_key: str) -> str | None` — Story 87.5: the ``preserve_tag`` from this story's latest dispatch run, if any. [AST:src/pyforge/marshal/cli/dispatch.py:L1553]
-- `gather_fleet_finalize_escalations(*, fs: FsPort, repo_root: Path) -> dict[str, dispatch_fleet.FinalizeEscalation]` — Active supervisor-finalize shell failures (Story 28.24, CAP-7). [AST:src/pyforge/marshal/cli/dispatch.py:L1681]
-- `iter_dispatch_run_dirs(repo_root: Path, slug: str) -> tuple[Path, ...]` [AST:src/pyforge/marshal/cli/dispatch.py:L1813]
-- `latest_dispatch_run_dir(repo_root: Path, slug: str) -> Path | None` [AST:src/pyforge/marshal/cli/dispatch.py:L1829]
-- `gather_dispatch_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> dispatch_core.DispatchJournalFacts` [AST:src/pyforge/marshal/cli/dispatch.py:L1836]
-- `resolve_dispatch_session_verdict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, journal: dispatch_core.DispatchJournalFacts, effective_policy: policy.EffectivePolicy, run_dir: Path | None = None, spec_relative_path: str | None = None) -> DispatchSessionVerdict | None` [AST:src/pyforge/marshal/cli/dispatch.py:L2045]
-- `resolve_max_parallel(effective_policy: policy.EffectivePolicy, *, cli_override: int | None = None, policy_flags: dict[str, object] | None = None) -> int` — Factory-dispatch parallel cap (Story 28.16, CAP-4; Story 33.8, CAP-6). [AST:src/pyforge/marshal/cli/dispatch.py:L2225]
-- `station_finalize_pending_story(*, fs: FsPort, process: ProcessPort, repo_root: Path, slug: str, backlog: Sequence[str], effective_policy: policy.EffectivePolicy) -> tuple[str, str] | None` — ``(story, evidence)`` when this station's head is mid-finalize (50.1). [AST:src/pyforge/marshal/cli/dispatch.py:L2276]
-- `station_in_flight_conflict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, harness_reported_failure: bool = False, candidate_spec_text: str | None = None, deps_graph: Mapping[str, tuple] | None = None, parallel_dispatch: bool = False, preflight_advisories: list[Finding] | None = None) -> DispatchPreflightConflict | None` — Refuse when an in-flight story blocks this candidate (22.5 / 28.16). [AST:src/pyforge/marshal/cli/dispatch.py:L2437]
-- `spin_loop_home_in_flight_conflict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, harness: HarnessPort, home: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, preflight_advisories: list[Finding] | None = None) -> DispatchPreflightConflict | None` — Refuse ``factory spin`` when this loop home already has a live run (34.1). [AST:src/pyforge/marshal/cli/dispatch.py:L2616]
-- `cross_station_surface_overlap_advisories(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, requested_slug: str, requested_story_key: str, requested_spec_text: str) -> tuple[Finding, ...]` — Loud WARN advisories for overlapping declared surfaces (Story 22.5). [AST:src/pyforge/marshal/cli/dispatch.py:L2678]
-- `station_story_block_facts(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, followup_entry: bool = False) -> dispatch_fleet.StationBlockEvidence | None` — Evidence + environment/story classification for a blocked story (34.3). [AST:src/pyforge/marshal/cli/dispatch.py:L2740]
-- `station_story_blocked_evidence(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy) -> str | None` [AST:src/pyforge/marshal/cli/dispatch.py:L2946]
-- `live_dispatch_conflict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, harness_reported_failure: bool = False) -> str | None` — Same-story live redispatch refusal (Story 22.2); delegates to CAP-5 guard. [AST:src/pyforge/marshal/cli/dispatch.py:L2968]
-- `run_dispatch(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, harness: HarnessPort | None = None, context: MarshalContext | None = None) -> int` — ``marshal factory dispatch <slug> <story>`` -- or, with ``--stories`` (Story 22.11, FR-193 CAP-10), a caller-supplied ordered sequence chained on this one station via ``run_fleet_drain``'s existing campaign machinery  … [AST:src/pyforge/marshal/cli/dispatch.py:L2995]
-- `dispatch_once(*, slug: str, story: str, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, policy_flags: dict[str, object] | None = None, parallel_dispatch: bool = False, hold_landing: bool = False) -> DispatchAttempt` — Launch exactly one governed story session and report data + findings. [AST:src/pyforge/marshal/cli/dispatch.py:L3124]
-- `add_factory_dispatch_attach_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L4280]
-- `add_factory_dispatch_resume_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L4294]
-- `run_dispatch_attach(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: VcsPort | None = None, process: ProcessPort | None = None) -> int` [AST:src/pyforge/marshal/cli/dispatch.py:L4314]
-- `run_dispatch_resume(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: VcsPort | None = None, process: ProcessPort | None = None) -> int` [AST:src/pyforge/marshal/cli/dispatch.py:L4411]
-- `add_factory_drain_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L4486]
-- `gather_fleet_missing_spec_escalations(*, fs: FsPort, harness: HarnessPort, vcs: VcsPort, repo_root: Path) -> dict[str, dispatch_fleet.MissingSpecEscalation]` — Active ``MRS-DISP-005`` campaign blocks that still lack a tracked spec. [AST:src/pyforge/marshal/cli/dispatch.py:L4733]
-- `resolve_cycle_slugs(repo_root: Path, station: str | None) -> CycleSlugs` — The live pyforge stations one cycle walks, ``station`` narrowing to one. [AST:src/pyforge/marshal/cli/dispatch.py:L5191]
-- `plan_followup_reviews(*, repo_root: Path, slugs: Sequence[str], vcs: VcsPort, launched: frozenset[tuple[str, StoryKey]] = frozenset(), policy_flags: dict[str, object] | None = None, fetch: bool = True) -> FollowupPlan` — The campaign's follow-up review decision for ``slugs`` (Story 73.2, spec-pyforge-marshal CAP-281). [AST:src/pyforge/marshal/cli/dispatch.py:L5277]
-- `plan_station_cycle(*, repo_root: Path, slug: str, mode: dispatch_fleet.FleetCampaignMode, leave_remaining: int, campaign_blocked: Mapping[str, str], order_override: Sequence[str] | None, station_skips: Mapping[str, str], explicit_stories: tuple[str, ...] | None, policy_flags: dict[str, object] | None, max_in_flight: int | None, retry_environment_blocks: bool, fs: FsPort, vcs: VcsPort, process: ProcessPort, harness: HarnessPort, mint_wave_id: Callable[[], str], followups: Sequence[dispatch_fleet.FollowupCandidate] = ()) -> StationCyclePlan` — One station's per-cycle queue computation -- READ-ONLY (Story 65.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5493]
-- `wave_held_stories(cycle: StationCyclePlan) -> tuple[str, ...]` — Every story a parallel wave holds out of this cycle (pure, Story 81.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5669]
-- `skip_basis(*, story: str, reason: str, station_skips: Mapping[str, str], block_classes: Mapping[str, dispatch_fleet.FleetBlockClass], mode: dispatch_fleet.FleetCampaignMode) -> str` — Why ``plan_station_queue`` stepped past ``story`` -- the wording the cycle's ``MRS-DRAIN-004`` names and ``factory drain --plan`` reports. [AST:src/pyforge/marshal/cli/dispatch.py:L5686]
-- `execute_fleet_cycle(*, repo_root: Path, mode: dispatch_fleet.FleetCampaignMode, leave_remaining: int, campaign_blocked: dict[str, dict[str, str]], fs: FsPort, vcs: CommittingVcs, build_harness: BuildHarnessPort, process: ProcessPort, harness: HarnessPort, station: str | None = None, explicit_stories: tuple[str, ...] | None = None, policy_flags: dict[str, object] | None = None, max_in_flight: int | None = None, retry_environment_blocks: bool = False, followups_launched: frozenset[tuple[str, StoryKey]] = frozenset()) -> FleetCycleReport` — One fleet-drain cycle: plan every station, dispatch the eligible ones. [AST:src/pyforge/marshal/cli/dispatch.py:L5709]
-- `run_fleet_drain(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, harness: HarnessPort | None = None, context: MarshalContext | None = None) -> int` — ``marshal factory drain`` -- the one documented fleet-drain command. [AST:src/pyforge/marshal/cli/dispatch.py:L6421]
+- `add_factory_dispatch_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L270]
+- `one_in_flight_enabled() -> bool` — Whether a second dispatch onto a busy station is refused (CAP-163's kill switch, ON by default). [AST:src/pyforge/marshal/cli/dispatch.py:L348]
+- `dispatch_codegraph_index_enabled() -> bool` — Whether a dispatch worktree is given a codegraph index (CAP-282's kill switch, ON by default). [AST:src/pyforge/marshal/cli/dispatch.py:L353]
+- `story_dispatch_preserve_tag(fs: FsPort, repo_root: Path, slug: str, story_key: str) -> str | None` — Story 87.5: the ``preserve_tag`` from this story's latest dispatch run, if any. [AST:src/pyforge/marshal/cli/dispatch.py:L1554]
+- `gather_fleet_finalize_escalations(*, fs: FsPort, repo_root: Path) -> dict[str, dispatch_fleet.FinalizeEscalation]` — Active supervisor-finalize shell failures (Story 28.24, CAP-7). [AST:src/pyforge/marshal/cli/dispatch.py:L1682]
+- `iter_dispatch_run_dirs(repo_root: Path, slug: str) -> tuple[Path, ...]` [AST:src/pyforge/marshal/cli/dispatch.py:L1814]
+- `latest_dispatch_run_dir(repo_root: Path, slug: str) -> Path | None` [AST:src/pyforge/marshal/cli/dispatch.py:L1830]
+- `gather_dispatch_journal_facts(fs: FsPort, run_dir: Path, run_id: str) -> dispatch_core.DispatchJournalFacts` [AST:src/pyforge/marshal/cli/dispatch.py:L1837]
+- `resolve_dispatch_session_verdict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, journal: dispatch_core.DispatchJournalFacts, effective_policy: policy.EffectivePolicy, run_dir: Path | None = None, spec_relative_path: str | None = None) -> DispatchSessionVerdict | None` [AST:src/pyforge/marshal/cli/dispatch.py:L2046]
+- `resolve_max_parallel(effective_policy: policy.EffectivePolicy, *, cli_override: int | None = None, policy_flags: dict[str, object] | None = None) -> int` — Factory-dispatch parallel cap (Story 28.16, CAP-4; Story 33.8, CAP-6). [AST:src/pyforge/marshal/cli/dispatch.py:L2226]
+- `station_finalize_pending_story(*, fs: FsPort, process: ProcessPort, repo_root: Path, slug: str, backlog: Sequence[str], effective_policy: policy.EffectivePolicy) -> tuple[str, str] | None` — ``(story, evidence)`` when this station's head is mid-finalize (50.1). [AST:src/pyforge/marshal/cli/dispatch.py:L2277]
+- `station_in_flight_conflict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, harness_reported_failure: bool = False, candidate_spec_text: str | None = None, deps_graph: Mapping[str, tuple] | None = None, parallel_dispatch: bool = False, preflight_advisories: list[Finding] | None = None) -> DispatchPreflightConflict | None` — Refuse when an in-flight story blocks this candidate (22.5 / 28.16). [AST:src/pyforge/marshal/cli/dispatch.py:L2438]
+- `spin_loop_home_in_flight_conflict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, harness: HarnessPort, home: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, preflight_advisories: list[Finding] | None = None) -> DispatchPreflightConflict | None` — Refuse ``factory spin`` when this loop home already has a live run (34.1). [AST:src/pyforge/marshal/cli/dispatch.py:L2617]
+- `cross_station_surface_overlap_advisories(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, requested_slug: str, requested_story_key: str, requested_spec_text: str) -> tuple[Finding, ...]` — Loud WARN advisories for overlapping declared surfaces (Story 22.5). [AST:src/pyforge/marshal/cli/dispatch.py:L2679]
+- `station_story_block_facts(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, followup_entry: bool = False) -> dispatch_fleet.StationBlockEvidence | None` — Evidence + environment/story classification for a blocked story (34.3). [AST:src/pyforge/marshal/cli/dispatch.py:L2741]
+- `station_story_blocked_evidence(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy) -> str | None` [AST:src/pyforge/marshal/cli/dispatch.py:L2947]
+- `live_dispatch_conflict(*, fs: FsPort, vcs: VcsPort, process: ProcessPort, repo_root: Path, slug: str, story_key: str, effective_policy: policy.EffectivePolicy, harness_reported_failure: bool = False) -> str | None` — Same-story live redispatch refusal (Story 22.2); delegates to CAP-5 guard. [AST:src/pyforge/marshal/cli/dispatch.py:L2969]
+- `run_dispatch(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, harness: HarnessPort | None = None, context: MarshalContext | None = None) -> int` — ``marshal factory dispatch <slug> <story>`` -- or, with ``--stories`` (Story 22.11, FR-193 CAP-10), a caller-supplied ordered sequence chained on this one station via ``run_fleet_drain``'s existing campaign machinery  … [AST:src/pyforge/marshal/cli/dispatch.py:L2996]
+- `dispatch_once(*, slug: str, story: str, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, policy_flags: dict[str, object] | None = None, parallel_dispatch: bool = False, hold_landing: bool = False) -> DispatchAttempt` — Launch exactly one governed story session and report data + findings. [AST:src/pyforge/marshal/cli/dispatch.py:L3125]
+- `add_factory_dispatch_attach_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L4364]
+- `add_factory_dispatch_resume_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L4378]
+- `run_dispatch_attach(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: VcsPort | None = None, process: ProcessPort | None = None) -> int` [AST:src/pyforge/marshal/cli/dispatch.py:L4398]
+- `run_dispatch_resume(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: VcsPort | None = None, process: ProcessPort | None = None) -> int` [AST:src/pyforge/marshal/cli/dispatch.py:L4495]
+- `add_factory_drain_subparser(factory_subparsers: argparse._SubParsersAction) -> None` [AST:src/pyforge/marshal/cli/dispatch.py:L4570]
+- `gather_fleet_missing_spec_escalations(*, fs: FsPort, harness: HarnessPort, vcs: VcsPort, repo_root: Path) -> dict[str, dispatch_fleet.MissingSpecEscalation]` — Active ``MRS-DISP-005`` campaign blocks that still lack a tracked spec. [AST:src/pyforge/marshal/cli/dispatch.py:L4817]
+- `resolve_cycle_slugs(repo_root: Path, station: str | None) -> CycleSlugs` — The live pyforge stations one cycle walks, ``station`` narrowing to one. [AST:src/pyforge/marshal/cli/dispatch.py:L5275]
+- `plan_followup_reviews(*, repo_root: Path, slugs: Sequence[str], vcs: VcsPort, launched: frozenset[tuple[str, StoryKey]] = frozenset(), policy_flags: dict[str, object] | None = None, fetch: bool = True) -> FollowupPlan` — The campaign's follow-up review decision for ``slugs`` (Story 73.2, spec-pyforge-marshal CAP-281). [AST:src/pyforge/marshal/cli/dispatch.py:L5361]
+- `plan_station_cycle(*, repo_root: Path, slug: str, mode: dispatch_fleet.FleetCampaignMode, leave_remaining: int, campaign_blocked: Mapping[str, str], order_override: Sequence[str] | None, station_skips: Mapping[str, str], explicit_stories: tuple[str, ...] | None, policy_flags: dict[str, object] | None, max_in_flight: int | None, retry_environment_blocks: bool, fs: FsPort, vcs: VcsPort, process: ProcessPort, harness: HarnessPort, mint_wave_id: Callable[[], str], followups: Sequence[dispatch_fleet.FollowupCandidate] = ()) -> StationCyclePlan` — One station's per-cycle queue computation -- READ-ONLY (Story 65.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5577]
+- `wave_held_stories(cycle: StationCyclePlan) -> tuple[str, ...]` — Every story a parallel wave holds out of this cycle (pure, Story 81.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5753]
+- `skip_basis(*, story: str, reason: str, station_skips: Mapping[str, str], block_classes: Mapping[str, dispatch_fleet.FleetBlockClass], mode: dispatch_fleet.FleetCampaignMode) -> str` — Why ``plan_station_queue`` stepped past ``story`` -- the wording the cycle's ``MRS-DRAIN-004`` names and ``factory drain --plan`` reports. [AST:src/pyforge/marshal/cli/dispatch.py:L5770]
+- `execute_fleet_cycle(*, repo_root: Path, mode: dispatch_fleet.FleetCampaignMode, leave_remaining: int, campaign_blocked: dict[str, dict[str, str]], fs: FsPort, vcs: CommittingVcs, build_harness: BuildHarnessPort, process: ProcessPort, harness: HarnessPort, station: str | None = None, explicit_stories: tuple[str, ...] | None = None, policy_flags: dict[str, object] | None = None, max_in_flight: int | None = None, retry_environment_blocks: bool = False, followups_launched: frozenset[tuple[str, StoryKey]] = frozenset()) -> FleetCycleReport` — One fleet-drain cycle: plan every station, dispatch the eligible ones. [AST:src/pyforge/marshal/cli/dispatch.py:L5793]
+- `run_fleet_drain(args: argparse.Namespace, *, fs: FsPort | None = None, vcs: CommittingVcs | None = None, build_harness: BuildHarnessPort | None = None, process: ProcessPort | None = None, harness: HarnessPort | None = None, context: MarshalContext | None = None) -> int` — ``marshal factory drain`` -- the one documented fleet-drain command. [AST:src/pyforge/marshal/cli/dispatch.py:L6505]
 
 ### `cli/init.py`
 
-- `add_init_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``init`` subcommand on ``main.py``'s subparser tree. [AST:src/pyforge/marshal/cli/init.py:L301]
-- `add_homes_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``homes`` subcommand on ``main.py``'s subparser tree (Story 1.6, FR-4/FR-8). [AST:src/pyforge/marshal/cli/init.py:L326]
-- `published_story_tasks(project_slug: str) -> dict[str, dict] | None` — Published-plane per-story task records; None when the host plane is unreachable. [AST:src/pyforge/marshal/cli/init.py:L349]
-- `run_init(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L630]
-- `run_homes(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L1057]
-- `add_preflight_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``preflight`` subcommand (Story 1.7, FR-7/FR-47/FR-52). [AST:src/pyforge/marshal/cli/init.py:L1253]
-- `run_preflight(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None, harness: HarnessPort | None = None, kit_probe=None, kit_index_builder=None, mcp_probe: McpProbePort | None = None) -> int` — Story 28.3 adds two more DI seams alongside ``vcs``/``fs``/``harness``: ``kit_probe`` (a ``seed.detect.kit.probe_instrument``-shaped callable deciding whether an instrument is available) and ``kit_index_builder`` (a … [AST:src/pyforge/marshal/cli/init.py:L1406]
-- `add_teardown_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``teardown`` subcommand (Story 1.8, NFR-6/AD-29). [AST:src/pyforge/marshal/cli/init.py:L2111]
-- `run_teardown(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L2334]
+- `add_init_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``init`` subcommand on ``main.py``'s subparser tree. [AST:src/pyforge/marshal/cli/init.py:L302]
+- `add_homes_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``homes`` subcommand on ``main.py``'s subparser tree (Story 1.6, FR-4/FR-8). [AST:src/pyforge/marshal/cli/init.py:L327]
+- `published_story_tasks(project_slug: str) -> dict[str, dict] | None` — Published-plane per-story task records; None when the host plane is unreachable. [AST:src/pyforge/marshal/cli/init.py:L350]
+- `run_init(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L624]
+- `run_homes(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L1051]
+- `add_preflight_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``preflight`` subcommand (Story 1.7, FR-7/FR-47/FR-52). [AST:src/pyforge/marshal/cli/init.py:L1247]
+- `run_preflight(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None, harness: HarnessPort | None = None, kit_probe=None, kit_index_builder=None, mcp_probe: McpProbePort | None = None) -> int` — Story 28.3 adds two more DI seams alongside ``vcs``/``fs``/``harness``: ``kit_probe`` (a ``seed.detect.kit.probe_instrument``-shaped callable deciding whether an instrument is available) and ``kit_index_builder`` (a … [AST:src/pyforge/marshal/cli/init.py:L1400]
+- `add_teardown_subparser(subparsers: argparse._SubParsersAction) -> None` — Register the ``teardown`` subcommand (Story 1.8, NFR-6/AD-29). [AST:src/pyforge/marshal/cli/init.py:L2105]
+- `run_teardown(args: argparse.Namespace, *, vcs: VcsPort | None = None, fs: FsPort | None = None) -> int` [AST:src/pyforge/marshal/cli/init.py:L2328]
 
 ### `cli/main.py`
 
@@ -536,15 +536,15 @@ Every public class the extract found, by module, in source order.
 
 ### `cli/dispatch.py` types
 
-- `class DispatchPreflightConflict` — A dispatch refusal with its registered finding code (Story 22.2/22.5). [AST:src/pyforge/marshal/cli/dispatch.py:L203]
-- `class DispatchAttempt` — One ``dispatch_once`` outcome: envelope ``data`` plus its findings. [AST:src/pyforge/marshal/cli/dispatch.py:L213]
-- `class FleetCycleReport` — One fleet-drain cycle's per-station results, findings, and data. [AST:src/pyforge/marshal/cli/dispatch.py:L230]
-- `class Cap4VerificationResult` — Independent verify outcome for the harness-done land-only path (Story 22.17). [AST:src/pyforge/marshal/cli/dispatch.py:L358]
-- `class StructureGraphSeed` — ``_seed_dispatch_structure_graph``'s outcome for ONE dispatch (Story 77.1, CAP-282), the ``structure-graph`` twin of ``harness_profile.WireWrap``. [AST:src/pyforge/marshal/cli/dispatch.py:L922]
-- `class DispatchWorktreeResolution` — A provisioned dispatch worktree, or the refusal that stopped it (22.9). [AST:src/pyforge/marshal/cli/dispatch.py:L1765]
-- `class CycleSlugs` — The stations one drain cycle walks (Story 65.1: extracted from ``execute_fleet_cycle`` so ``factory drain --plan`` resolves them the same way). [AST:src/pyforge/marshal/cli/dispatch.py:L5179]
-- `class FollowupPlan` — What a drain campaign does about the follow-up reviews landed stories recommended (Story 73.2, CAP-281). [AST:src/pyforge/marshal/cli/dispatch.py:L5232]
-- `class StationCyclePlan` — One station's queue computation for one drain cycle (Story 65.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5450]
+- `class DispatchPreflightConflict` — A dispatch refusal with its registered finding code (Story 22.2/22.5). [AST:src/pyforge/marshal/cli/dispatch.py:L204]
+- `class DispatchAttempt` — One ``dispatch_once`` outcome: envelope ``data`` plus its findings. [AST:src/pyforge/marshal/cli/dispatch.py:L214]
+- `class FleetCycleReport` — One fleet-drain cycle's per-station results, findings, and data. [AST:src/pyforge/marshal/cli/dispatch.py:L231]
+- `class Cap4VerificationResult` — Independent verify outcome for the harness-done land-only path (Story 22.17). [AST:src/pyforge/marshal/cli/dispatch.py:L359]
+- `class StructureGraphSeed` — ``_seed_dispatch_structure_graph``'s outcome for ONE dispatch (Story 77.1, CAP-282), the ``structure-graph`` twin of ``harness_profile.WireWrap``. [AST:src/pyforge/marshal/cli/dispatch.py:L923]
+- `class DispatchWorktreeResolution` — A provisioned dispatch worktree, or the refusal that stopped it (22.9). [AST:src/pyforge/marshal/cli/dispatch.py:L1766]
+- `class CycleSlugs` — The stations one drain cycle walks (Story 65.1: extracted from ``execute_fleet_cycle`` so ``factory drain --plan`` resolves them the same way). [AST:src/pyforge/marshal/cli/dispatch.py:L5263]
+- `class FollowupPlan` — What a drain campaign does about the follow-up reviews landed stories recommended (Story 73.2, CAP-281). [AST:src/pyforge/marshal/cli/dispatch.py:L5316]
+- `class StationCyclePlan` — One station's queue computation for one drain cycle (Story 65.1). [AST:src/pyforge/marshal/cli/dispatch.py:L5534]
 
 ### `seed/errors.py` types
 

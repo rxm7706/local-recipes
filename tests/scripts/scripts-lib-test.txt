@@ -31,6 +31,7 @@ tests/scripts/test_fleet_picture_pages_liveness.py
 tests/scripts/test_guild_image_package_sources_scan_clean.py
 tests/scripts/test_json_output_spellings.py
 tests/scripts/test_lint_types_gate.py
+tests/scripts/test_loop_home_scripts_follow_the_resolver.py
 tests/scripts/test_nic_config_secret_scan.py
 tests/scripts/test_pin_policy_check.py
 tests/scripts/test_pin_policy_restore.py

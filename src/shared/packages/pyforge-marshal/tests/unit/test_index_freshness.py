@@ -39,19 +39,13 @@ def _repo_root() -> Path:
 
 
 def _load_checker(monkeypatch, loop_root: Path):
-    """Import index_freshness_check with LOOP_ROOT bound to ``loop_root``."""
-    src = (
-        (_repo_root() / "scripts" / "index_freshness_check.py")
-        .read_text(encoding="utf-8")
-        .replace(
-            'LOOP_ROOT = Path.home() / ".bmad-loops"',
-            f"LOOP_ROOT = Path({str(loop_root)!r})",
-        )
+    """Import index_freshness_check with LOOP_ROOT bound to ``loop_root``: the script reads the root through
+    ``pyforge.core.loop_home`` at import (marshal Story 136.1), so the override names it."""
+    monkeypatch.setenv("BMAD_LOOP_HOME_ROOT", str(loop_root))
+    loop_root.mkdir(parents=True, exist_ok=True)
+    spec = importlib.util.spec_from_file_location(
+        "index_freshness_under_test", _repo_root() / "scripts" / "index_freshness_check.py"
     )
-    mod_path = loop_root / "_index_freshness_under_test.py"
-    mod_path.parent.mkdir(parents=True, exist_ok=True)
-    mod_path.write_text(src, encoding="utf-8")
-    spec = importlib.util.spec_from_file_location("index_freshness_under_test", mod_path)
     mod = importlib.util.module_from_spec(spec)
     sys.modules["index_freshness_under_test"] = mod
     spec.loader.exec_module(mod)
@@ -391,8 +385,8 @@ def test_detectors_parse_structured_findings_from_json_output():
 
 def test_run_one_index_freshness_check_wires_json_and_structured_findings(tmp_path, monkeypatch):
     """Exercise detectors.run_one subprocess + --json + structured_findings parse."""
-    _load_checker(monkeypatch, tmp_path)
-    patched_script = tmp_path / "_index_freshness_under_test.py"
+    _load_checker(monkeypatch, tmp_path)  # sets BMAD_LOOP_HOME_ROOT, which the child inherits
+    checker_script = _repo_root() / "scripts" / "index_freshness_check.py"
     _loop_home(
         tmp_path,
         "home-run-one",
@@ -407,7 +401,7 @@ def test_run_one_index_freshness_check_wires_json_and_structured_findings(tmp_pa
 
     def _intercept_run(argv, **kwargs):
         if len(argv) >= 2 and argv[0] == sys.executable and "--json" in argv:
-            argv = [sys.executable, str(patched_script), "--json"]
+            argv = [sys.executable, str(checker_script), "--json"]
         return real_run(argv, **kwargs)
 
     monkeypatch.setattr(subprocess, "run", _intercept_run)

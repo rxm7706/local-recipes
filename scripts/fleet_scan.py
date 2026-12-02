@@ -10,7 +10,6 @@ from __future__ import annotations
 import collections
 import glob
 import json
-import os
 import re
 import subprocess
 import sys
@@ -88,6 +87,12 @@ def _discover_repo_root() -> Path:
 
 HERE = Path(__file__).resolve().parent
 REPO_ROOT = _discover_repo_root()
+
+_CORE_SRC = HERE.parent / "src" / "shared" / "packages" / "pyforge-core" / "src"
+if str(_CORE_SRC) not in sys.path:
+    sys.path.insert(0, str(_CORE_SRC))
+
+from pyforge.core.loop_home import loop_home_root  # noqa: E402
 DATA_JS = REPO_ROOT / "docs" / "dashboard" / "data.js"  # retired; writers unused
 
 sys.path.insert(0, str(REPO_ROOT / "scripts"))
@@ -513,8 +518,7 @@ def apply_sprint_status(projects: dict) -> None:
 # longer resolve. Marshal's first run was live and unrendered for exactly this
 # reason (2026-07-25). Both roots are searched; legacy siblings still work.
 def _discover_loop_homes() -> dict[str, Path]:
-    roots = [Path(os.environ.get("BMAD_LOOP_HOME_ROOT", Path.home() / ".bmad-loops")),
-             REPO_ROOT.parent]
+    roots = [loop_home_root(), REPO_ROOT.parent]  # marshal Story 136.1: the one resolver first
     homes: dict[str, Path] = {}
     for root in roots:
         if not root.is_dir():

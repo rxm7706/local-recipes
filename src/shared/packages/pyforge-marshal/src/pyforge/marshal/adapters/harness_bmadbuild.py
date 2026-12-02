@@ -45,13 +45,14 @@ from pathlib import Path
 from typing import BinaryIO
 
 from pyforge.core.errors import PyforgeError
-from pyforge.core.process import PosixProcess, ProcessError
+from pyforge.core.process import PosixProcess, ProcessError, ProcessPort
 
 from ..core.dispatch_verify_fix import VERIFY_FIX_PROMPT_FILENAME
 from ..core.harness_profile import (
     HarnessProfile,
     HarnessProfileError,
     WireWrap,
+    listed_hook_state,
     load_profiles,
     verify_fix_prompt_on_stdin,
     wire_port_for_worktree,
@@ -60,9 +61,12 @@ from ..core.harness_profile import render_dispatch_argv as _render_dispatch_argv
 from ..core.harness_profile import render_verify_fix_argv as _render_verify_fix_argv
 from ..core.harness_profile import resolve_wire_wrap as _resolve_wire_wrap
 from ..ports.build_harness import (
+    HOOK_LISTING_ENABLED,
+    HOOK_LISTING_REFUSED,
     DispatchLaunchResult,
     HarnessCandidateSkip,
     HarnessResolution,
+    HookListingResult,
 )
 from .cursor_launch_config import CursorLaunchConfigError, cursor_launch_env_overlay
 from .harness_bmadloop import _SURFACE_RECONCILE_COMMAND
@@ -77,6 +81,10 @@ class BuildHarnessError(PyforgeError, Exception):
 #: wedged/prompting CLI -- a probe that cannot answer inside this window is
 #: treated as an auth failure (skip with reason), never a hang.
 _AUTHCHECK_TIMEOUT_S = 20.0
+
+#: Story 136.2 (ruling D79): ceiling for the pre-launch hook listing (``agy -p /hooks`` takes no agent turn). A
+#: listing that cannot answer inside it refuses the dispatch, never hangs it.
+_HOOK_LISTING_TIMEOUT_S = 60.0
 
 #: Story 53.1 (spec-53-1, CAP-261a): states the S-13.7 obligation verbatim
 #: in the dispatched session's OWN prompt. A bmad-loop session reads its
@@ -173,6 +181,64 @@ def _write_private_text(path: Path, text: str) -> None:
 class BmadBuildHarness:
     """``BuildHarnessPort``'s sole implementation (Story 22.1; profile-
     driven since Story 22.8)."""
+
+    def __init__(self, *, process: ProcessPort | None = None) -> None:
+        # Story 136.2 (ruling D79): the hook listing runs through this port, so a test can stand in for the CLI.
+        self._process: ProcessPort = process if process is not None else PosixProcess()
+
+    def list_hooks(self, worktree: Path, *, resolution: HarnessResolution) -> HookListingResult:
+        """Story 136.2 (operator ruling D79; ``BuildHarnessPort.list_hooks``): run ``[hook_listing]``'s argv with the
+        resolved binary in ``worktree`` and read the guardrail hook's row. Refused, naming why, unless the listing
+        exits 0 and the hook's row reads the declared state; never raises."""
+        listing = resolution.spec.hook_listing if resolution.spec is not None else None
+        binary_path = resolution.binary_path or ""
+        argv = (binary_path, *listing.argv) if listing is not None else (binary_path,)
+        hook = listing.hook if listing is not None else ""
+
+        def refused(reason: str, returncode: int | None = None) -> HookListingResult:
+            return HookListingResult(
+                argv=argv,
+                worktree=str(worktree),
+                hook=hook,
+                outcome=HOOK_LISTING_REFUSED,
+                returncode=returncode,
+                reason=reason,
+            )
+
+        if listing is None or not binary_path:
+            return refused("no resolved profile with a [hook_listing] table and a binary")
+        command = " ".join(argv)
+        try:
+            result = self._process.run(argv, cwd=worktree, timeout_s=_HOOK_LISTING_TIMEOUT_S)
+        except ProcessError as exc:
+            return refused(f"the hook listing {command!r} could not run: {exc}")
+        if result.returncode != 0:
+            output = (result.stderr or result.stdout or "").strip()
+            tail = output.splitlines()[-1] if output else ""
+            return refused(
+                f"the hook listing {command!r} exited {result.returncode}" + (f" ({tail})" if tail else ""),
+                result.returncode,
+            )
+        state = listed_hook_state(result.stdout or "", listing.hook)
+        if state is None:
+            return refused(
+                f"the hook listing {command!r} does not list the guardrail hook {listing.hook!r}", result.returncode
+            )
+        if state != listing.state:
+            return refused(
+                f"the hook listing {command!r} lists the guardrail hook {listing.hook!r} as {state!r}, "
+                f"not {listing.state!r}",
+                result.returncode,
+            )
+        row = next(line.strip() for line in (result.stdout or "").splitlines() if line.split()[:1] == [listing.hook])
+        return HookListingResult(
+            argv=argv,
+            worktree=str(worktree),
+            hook=listing.hook,
+            outcome=HOOK_LISTING_ENABLED,
+            returncode=result.returncode,
+            row=row,
+        )
 
     def launch_argv(
         self,

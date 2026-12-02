@@ -89,6 +89,7 @@ if str(REPO_ROOT / "scripts") not in sys.path:
 import _protected_refs_ruleset_lib as pr_rules
 from pyforge.core import preserve_refs
 from pyforge.core.flags import read_boolean
+from pyforge.core.loop_home import loop_home_root
 
 PRESERVE_REFS_FLAG = "pyforge.marshal.preserve_refs"
 # Marshal Story 61.1 (review 3): `main` by its full refname -- a stray tag `main` on a feature
@@ -102,7 +103,7 @@ RULESET_OPERATOR_ACT = (
     "to retire, and remove a loop home only after an explicit operator decision."
 )
 HOME = Path.home()
-LOOP_HOMES_ROOT = HOME / ".bmad-loops"
+LOOP_HOMES_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 DEFAULT_PRESERVE_DIR = HOME / ".local" / "state" / "pyforge-marshal" / "worktree-preserve"
 STATIONS = ("atlas", "doctor", "herald", "marshal", "mason", "scribe", "steward", "warden")
 PROTECTED_BRANCH_PREFIXES = ("attempt-preserve/", "loop/", "recover/", "rescue/")
@@ -359,7 +360,7 @@ def verdict_for_orphan(od: OrphanDir) -> tuple[str, str]:
 # ---------------------------------------------------------------- mapping
 def station_of(path: str, branch: str) -> str | None:
     m = (
-        re.search(r"\.bmad-loops/pyforge-([a-z]+)/", path)
+        re.match(re.escape(str(LOOP_HOMES_ROOT)) + r"/pyforge-([a-z]+)/", path)
         or re.match(r"(%s)/" % "|".join(STATIONS), branch)
         or re.match(r"dispatch/pyforge-([a-z]+)/", branch)
         or re.search(r"-(%s)-\d+-\d+" % "|".join(STATIONS), branch)

@@ -95,7 +95,7 @@ pixi run -e pyforge-guild pyforge steward upgrade prove-landed --no-init
 
 `prove-landed` (alias `verify`) gives one pass or fail verdict from three gates: the `bmad-drift-check` integrity result, the conda-forge-expert skill meta-tests, and a `bmad-loop validate` of each loop home.
 
-By default it first runs `bmad-loop init` in each loop home under `~/.bmad-loops` to refresh the hook relays. That is the duty's one write outside this repository. `--no-init` skips it and only validates; an agent uses `--no-init` and leaves the relay refresh to the operator.
+By default it first runs `bmad-loop init` in each loop home under `~/.bmad-loops` (or the root `BMAD_LOOP_HOME_ROOT` names) to refresh the hook relays. That is the duty's one write outside this repository. `--no-init` skips it and only validates; an agent uses `--no-init` and leaves the relay refresh to the operator.
 
 ### 5. Reconcile what depends on the version
 
