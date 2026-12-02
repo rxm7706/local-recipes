@@ -4764,7 +4764,7 @@ So that a closure with invented evidence fails the pull request that wrote it.
 **When** `hunk-survival` resolves each citation of each line its range writes at the range's head (a path among head's tracked files, its line or symbol, a test node's file and its `def`, a SHA as an ancestor of head), and fails a `fixed:` line written by a planning-only commit that names no commit that changed code, for lines dated or committed on or after `RESOLUTION_EVIDENCE_CUTOFF`
 **Then** each of the audit's probes on `39eade43aa` FAILs, as `hunk-survival-citation` naming the path, the test node or the SHA, and as `hunk-survival-unbacked-fix` for the `fixed:` line committed alone; a URL and an all-digit run id are not judged
 **And** older lines are grandfathered and counted, Story 77.2's calibrated replays keep their verdicts, `hunk-survival-check` and `deferred-work-check` exit 0 on this branch with this story's own closure judged (and all eight pilot rows judged on the PR's final head), the row is proved hunk by hunk (no hunk `unpinned`; the preparatory commit's hunks `prepared`, pure adds that the fix commit's `pinned` hunks use; every `name-error` hunk covered by a `pinned` hunk), and the doctor package and live-tree suites exit 0
-**Status:** backlog
+**Status:** done
 
 ### Story 78.2: hunk survival counts a repeated line and fails closed in CI
 
@@ -4780,7 +4780,7 @@ So that a resolved row whose fix is gone cannot pass on a line that happens to o
 **When** the undone rule counts each telling line against the fix commit's own post-image (a pure addition also needs its own pre-image back at head), keeping the 2026-11-29 rule as its floor, and the blocking step runs the source with `--fail-unevaluable`
 **Then** the audit's two probes FAIL (only the `OsvEngine` site of `03a5cff7a6`, only the `cli.py:1857` line of `6469e67443`), a refactor that folds two copies into one helper passes, and a lost base or a gather that raises FAILs that step as `hunk-survival-unevaluable`
 **And** the burn-down replay keeps Story 77.2's 15 `hunk-survival` FAILs by id, the audited replay reads 19 by id (77.2's 18 plus `DW-FU-3-2-9`, explained in the story spec), the sweep and `hunk-survival-check` keep the WARN, each row is proved hunk by hunk (no hunk `unpinned`; a preparatory commit's hunks `prepared`, pure adds that a `pinned` fix-commit hunk uses; every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward suites exit 0
-**Status:** backlog
+**Status:** done
 
 ### Story 78.3: a burn-down story cannot read done with an empty audit
 
@@ -4796,7 +4796,7 @@ So that same-session review is held by a check, not only by a rule.
 **When** a new Doctor source `burn-down-audit` reads every tracked story spec, treats a spec whose `context:` lists `docs/how-to/run-a-deferral-burn-down.md` as a burn-down story, and fails one that reads `done` without an Audit table holding a complete row, and a blocking Detectors step in ruling D1's shape re-runs it
 **Then** the fixture cases each reach their verdict, the step's own command exits 2 on a fixture tree holding such a spec, and today's tree passes (warden Story 38.1, the one burn-down story, has 13 complete rows)
 **And** the source is registered, dispatched, in the report schema, in `detectors-ci` as `burn-down-audit-check` and in the contract, the how-to says what the check holds, the row is proved hunk by hunk (no hunk `unpinned`; the preparatory commit's hunk `prepared`, a pure add that the fix commit's `pinned` hunks use; every `name-error` hunk, the `Source` member, the import and `gather`, covered by the `pinned` `DISPATCH` hunk), and the doctor and steward suites exit 0
-**Status:** backlog
+**Status:** done
 
 
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
