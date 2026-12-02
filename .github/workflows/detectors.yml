@@ -331,7 +331,10 @@ jobs:
       # runs LAST, waits up to PREFLIGHT_RECEIPT_WAIT seconds for that status on
       # pull_request.head.sha (never the merge ref), passes at once on a
       # recipes-only diff, and exits 1 at the bound. A receipt posted later needs
-      # `gh run rerun <run-id> --failed --repo rxm7706/local-recipes`.
+      # `gh run rerun <run-id> --failed --repo rxm7706/local-recipes`. Story 157.3
+      # (CAP-159): only a description of the receipt's shape counts, `pr-preflight
+      # full run <run_id> head <that head> lanes <n> proved <k> unjudged <m>`; any
+      # other success status of the context is quoted in a ::warning::.
       - name: The pull request's head carries the full preflight's receipt (blocking — ruling D3, 2026-11-29)
         if: github.event_name == 'pull_request'
         env:

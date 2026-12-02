@@ -3,10 +3,11 @@
 
 (steward Story 63.3, spec-pyforge-steward CAP-5)
 
-WHAT THIS IS. A repo-level `PreToolUse` guard for the seventeen AGENTS.md/CLAUDE.md
-session rules that were previously prose only (the seventeenth is the writer
-lock's chain-write denial, steward Story 121.4), plus three steward
-operator-consent denials. Registered on `Bash` and on
+WHAT THIS IS. A repo-level `PreToolUse` guard for the AGENTS.md/CLAUDE.md
+session rules that were previously prose only (the writer lock's chain-write
+denial among them, steward Story 121.4), plus the steward operator-consent
+denials; `session_denials` (THE CLOSED LIST, below) is the one place they are
+counted. Registered on `Bash` and on
 `Edit`/`Write`/`NotebookEdit` in `.claude/settings.json` (Claude Code) and on
 `beforeShellExecution` and `preToolUse` (edits, deletes and MCP calls) in `.cursor/hooks.json` (Cursor) --
 THE SAME FILE serves both harnesses; each hook config just points its own
@@ -2111,6 +2112,76 @@ def match_outward_git_push(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     return None
 
 
+#: pre-commit's id of the pre-push preflight hook (`.pre-commit-config.yaml`), as its `SKIP` variable names it.
+_PRE_PUSH_HOOK_ID = "pre-push-preflight"
+
+
+def _names_hooks_path(spec: str) -> bool:
+    """A `-c` or `--config-env` operand (`<key>[=<value>]`) naming core.hooksPath, the key read in any case, as git
+    reads a section and key name."""
+    return spec.split("=", 1)[0].strip().lower() == "core.hookspath"
+
+
+def _env_skips_pre_push(env: dict[str, str]) -> bool:
+    """Assignments that keep git's pre-push hook from running the preflight: core.hooksPath through git's environment
+    (`GIT_CONFIG_KEY_<n>`, `GIT_CONFIG_PARAMETERS`), a config file the hook cannot read (`GIT_CONFIG_GLOBAL`,
+    `GIT_CONFIG_SYSTEM`), or pre-commit's `SKIP` naming the hook."""
+    if "GIT_CONFIG_GLOBAL" in env or "GIT_CONFIG_SYSTEM" in env:
+        return True
+    if any(re.fullmatch(r"GIT_CONFIG_KEY_[0-9]+", key) and _names_hooks_path(value) for key, value in env.items()):
+        return True
+    if "core.hookspath" in env.get("GIT_CONFIG_PARAMETERS", "").lower():
+        return True
+    return _PRE_PUSH_HOOK_ID in [part.strip() for part in env.get("SKIP", "").split(",")]
+
+
+def match_git_push_skips_pre_push_hook(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """`git-push-skips-pre-push-hook` (steward Story 157.3): a `git push` that runs without the pre-push preflight
+    and leaves no line in .steward/preflight-skips.log -- `--no-verify` or an abbreviation git takes (`--no-veri` and
+    longer), a core.hooksPath override on git's command line or in its environment, `GIT_CONFIG_GLOBAL` or
+    `GIT_CONFIG_SYSTEM` set, or pre-commit's `SKIP` naming the hook, each set before the command or through `env`.
+    `PYFORGE_PREFLIGHT_SKIP=1`, the journaled opt-out, is not read here."""
+    reason = str(rule["reason"])
+    for tokens in ctx.subcommands:
+        env: dict[str, str] = {}
+        i = 0
+        while i < len(tokens) and _ASSIGNMENT_RE.match(tokens[i]):
+            key, _, value = tokens[i].partition("=")
+            env[key.rstrip("+")] = value
+            i += 1
+        rest = tokens[i:]
+        if not rest or os.path.basename(rest[0]) != "git":
+            continue
+        override = False
+        j = 1
+        while j < len(rest):
+            tok = rest[j]
+            if tok in ("-c", "--config-env") and j + 1 < len(rest):
+                override = override or _names_hooks_path(rest[j + 1])
+                j += 2
+                continue
+            if tok.startswith("--config-env="):
+                override = override or _names_hooks_path(tok.split("=", 1)[1])
+                j += 1
+                continue
+            if tok in _GIT_VALUE_OPTIONS and j + 1 < len(rest):
+                j += 2
+                continue
+            if tok.startswith("-"):
+                j += 1
+                continue
+            break
+        if j >= len(rest) or rest[j] != "push":
+            continue
+        args = rest[j + 1 :]
+        if "--" in args:
+            args = args[: args.index("--")]
+        no_verify = any(len(tok) >= len("--no-veri") and "--no-verify".startswith(tok) for tok in args)
+        if override or no_verify or _env_skips_pre_push(env):
+            return reason
+    return None
+
+
 _GH_WRITE_PR = frozenset(
     {"create", "comment", "review", "edit", "merge", "close", "reopen", "ready"}
 )
@@ -2184,6 +2255,52 @@ def match_outward_github_write(ctx: Context, rule: dict[str, Any]) -> Optional[s
                 continue
             if not _is_local_recipes_slug(slug):
                 return reason
+    return None
+
+
+#: `gh api`'s options that take the next word as their value, so it is never the endpoint.
+_GH_API_VALUE_OPTIONS = frozenset(
+    {"-X", "--method", "-f", "-F", "--field", "--raw-field", "--input", "-H", "--header", "-q", "--jq", "-t",
+     "--template", "--hostname", "-p", "--preview", "--cache"}
+)  # fmt: skip
+
+
+def _gh_api_write_endpoint(body: list[str]) -> list[str]:
+    """The endpoint of a `gh api` write (any method or field form `_gh_api_is_write` reads), split on `/`, read past
+    the options that take a value and past a full API URL's host; `[]` for a read or no `gh api` at all."""
+    if len(body) < 3 or body[0] != "gh" or body[1] != "api" or not _gh_api_is_write(body):
+        return []
+    parts: list[str] = []
+    i = 2
+    while i < len(body):
+        if body[i] in _GH_API_VALUE_OPTIONS:
+            i += 2
+        elif body[i].startswith("-"):
+            i += 1
+        else:
+            parts = body[i].strip("/").split("/")
+            break
+    if parts and parts[0].endswith(":"):
+        parts = parts[3:]  # `https:`, ``, the host, then the path
+    return parts
+
+
+def _is_this_repository(owner: str, repo: str) -> bool:
+    """`<owner>/<repo>` of an API path names this checkout's repository: its slug in any case, or gh's
+    `{owner}/{repo}` placeholders, which gh fills from this checkout."""
+    return f"{owner}/{repo}" == "{owner}/{repo}" or _is_local_recipes_slug(f"{owner}/{repo}")
+
+
+def match_preflight_receipt_hand_post(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """`preflight-receipt-hand-post` (steward Story 157.3): a commit status written on this repository by hand
+    (`repos/<this repository>/statuses/<sha>`), whatever its context, since a body can come from `--input`; the
+    receipt is the only status this repository's sessions post, and `pyforge steward preflight receipt post` posts it
+    from steward's own process."""
+    for tokens in ctx.subcommands:
+        _env, body = _strip_env_prefix(tokens)
+        parts = _gh_api_write_endpoint(body)
+        if len(parts) >= 4 and parts[0] == "repos" and parts[3] == "statuses" and _is_this_repository(*parts[1:3]):
+            return str(rule["reason"])
     return None
 
 
@@ -2436,7 +2553,9 @@ MATCHERS: dict[str, Callable[[Context, dict[str, Any]], Optional[str]]] = {
     "direct-write-governed-path": match_direct_write_governed_path,
     "protected-ref-deletion": match_protected_ref_deletion,
     "unreachable-ref-deletion": match_unreachable_ref_deletion,
+    "git-push-skips-pre-push-hook": match_git_push_skips_pre_push_hook,
     "outward-git-push": match_outward_git_push,
+    "preflight-receipt-hand-post": match_preflight_receipt_hand_post,
     "outward-github-write": match_outward_github_write,
     "outward-package-submission": match_outward_package_submission,
     "outward-mcp-submission": match_outward_mcp_submission,

@@ -369,9 +369,10 @@
     "`Edit`/`Write`/`NotebookEdit`; Cursor's `beforeShellExecution` deny and its `preToolUse`",
     "deny on edits, deletes and MCP calls, which also covers the hooks Cursor imports from",
     "`.claude/settings.json` -- steward Story 156.5, ruling D8). Gemini CLI, GitHub Copilot CLI",
-    "and Devin have no verified deny surface for this hook; the eighteen rules (the",
-    "writer lock's `chain-write-off-the-writer` among them) and three steward denials stay",
-    "instruction-only there, as written in AGENTS.md.",
+    "and Devin have no verified deny surface for this hook; every rule and steward denial on",
+    "this list (the writer lock's `chain-write-off-the-writer` among them) stays",
+    "instruction-only there, as written in AGENTS.md. This comment names no count: the list",
+    "below is the count.",
     "",
     "Each entry's `id` MUST have exactly one matching callable in the script's",
     "own `MATCHERS` dict, in both directions -- `load_denial_rules()` raises",
@@ -541,16 +542,28 @@
       }
     },
     {
+      "id": "git-push-skips-pre-push-hook",
+      "applies_to": "bash",
+      "trigger": "git push with --no-verify or an abbreviation git takes (--no-veri and longer); a core.hooksPath override (its key in any case) through git -c or --config-env on git's command line, or through GIT_CONFIG_KEY_<n> or GIT_CONFIG_PARAMETERS; GIT_CONFIG_GLOBAL or GIT_CONFIG_SYSTEM set; pre-commit's SKIP naming pre-push-preflight -- each environment form an assignment before the command or through env (steward Story 157.3)",
+      "reason": "Every push runs the pre-push preflight, and its one opt-out is journaled: set PYFORGE_PREFLIGHT_SKIP=1 with a PYFORGE_PREFLIGHT_SKIP_REASON for `git push`. Never `--no-verify`, a core.hooksPath override (on git's command line, through GIT_CONFIG_* variables, or in a file GIT_CONFIG_GLOBAL or GIT_CONFIG_SYSTEM names) or pre-commit's SKIP: they leave no line in .steward/preflight-skips.log."
+    },
+    {
       "id": "outward-git-push",
       "applies_to": "bash",
       "trigger": "git push to a network destination other than rxm7706/local-recipes; git remote add/set-url of a foreign URL in this repository or a worktree (shared git config)",
-      "reason": "Outward git pushes and foreign remotes in this checkout are the operator's -- hand them the `git push` or `git remote` command and wait for explicit confirmation. Local paths and `git push origin` to rxm7706/local-recipes stay allowed; unresolvable remotes: run `git remote -v`."
+      "reason": "Outward git pushes and foreign remotes in this checkout are the operator's -- hand them the `git push` or `git remote` command and wait for explicit confirmation. Local paths and `git push origin` to rxm7706/local-recipes stay allowed, except a push that skips the pre-push hook (git-push-skips-pre-push-hook); unresolvable remotes: run `git remote -v`."
+    },
+    {
+      "id": "preflight-receipt-hand-post",
+      "applies_to": "bash",
+      "trigger": "a gh api write (any method or field form) to repos/<this repository>/statuses/<sha> -- this checkout's slug, gh's {owner}/{repo} placeholders or a full API URL -- whatever the status's context (steward Story 157.3)",
+      "reason": "The pyforge/preflight-full receipt is posted only by a full preflight that passed: run `pixi run -e pyforge-guild pr-preflight` with PYFORGE_PREFLIGHT_SCOPE=full on a clean tree, and post a recorded receipt with `pyforge steward preflight receipt post --sha <sha>`. Never post a commit status on this repository by hand (`gh api repos/<owner>/<repo>/statuses/<sha>`)."
     },
     {
       "id": "outward-github-write",
       "applies_to": "bash",
       "trigger": "gh repo fork/create, gh gist create|edit|delete; gh pr/issue/release write verbs on another repository; gh api writes outside rxm7706/local-recipes or on fork/user/org repo endpoints",
-      "reason": "Writing on another GitHub repository is outward work -- hand the operator the `gh` command and wait for explicit confirmation. Reads and writes aimed at rxm7706/local-recipes stay allowed; gh api graphql stays instruction-only (AGENTS.md)."
+      "reason": "Writing on another GitHub repository is outward work -- hand the operator the `gh` command and wait for explicit confirmation. Reads and writes aimed at rxm7706/local-recipes stay allowed, except a commit status (preflight-receipt-hand-post); gh api graphql stays instruction-only (AGENTS.md)."
     },
     {
       "id": "outward-package-submission",

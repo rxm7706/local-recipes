@@ -2552,3 +2552,110 @@ def test_cursor_hooks_json_registers_pre_tool_use_for_edits_and_mcp_and_no_after
         assert matcher.search(tool), tool
     assert not matcher.search("Read")
     assert hooks["beforeShellExecution"][0]["command"] == "python3 .claude/hooks/pre-shell.py"
+
+
+# --------------------------------------------------------------------------
+# steward Story 157.3 (spec-pyforge-steward CAP-159 and CAP-165, DW-steward-cursor-pilot-2026-11-30-3): a session can
+# neither post the pyforge/preflight-full receipt by hand nor push past the pre-push hook. Each node runs the hook as a
+# subprocess, its payload on stdin, and asserts first that the child left no traceback (`crash: <its last line>`,
+# ruling D49); each deny asserts the roster entry's reason in Claude's and in Cursor's shapes (finding C2).
+# --------------------------------------------------------------------------
+
+_SHA_157_3 = "0123456789abcdef0123456789abcdef01234567"
+
+
+def _hook_child(payload: dict[str, Any], cwd: Path, env_extra: Optional[dict[str, str]] = None) -> subprocess.CompletedProcess:
+    """The hook in a real interpreter; a traceback on its stderr is a crash, never a verdict (D49)."""
+    result = _run_process(payload, cwd, env_extra)
+    if "Traceback (most recent call last)" in result.stderr:
+        lines = [line for line in result.stderr.splitlines() if line.strip()]
+        raise AssertionError(f"crash: {lines[-1]}")
+    return result
+
+
+def _cursor_agent_message(result: subprocess.CompletedProcess) -> Optional[str]:
+    out = result.stdout.strip()
+    if not out:
+        return None
+    data = json.loads(out)
+    return data.get("agent_message") if data.get("permission") == "deny" else None
+
+
+def _shell_payloads(command: str, cwd: Path) -> list[tuple[str, dict[str, Any]]]:
+    """One shell call in Claude's `PreToolUse`, Cursor's `beforeShellExecution` and Cursor's captured `preToolUse`."""
+    return [
+        ("claude", _claude_bash(command, cwd)),
+        ("cursor", _cursor_bash(command, cwd)),
+        ("cursor", _cursor_captured("preToolUse:Shell", cwd, command=command)),
+    ]
+
+
+def _assert_denied_with(rule_id: str, command: str, cwd: Path) -> None:
+    reason = _real_session_denial_reason(rule_id)
+    for harness, payload in _shell_payloads(command, cwd):
+        result = _hook_child(payload, cwd)
+        assert result.returncode == 0, (command, result.stderr)
+        seen = _claude_deny_reason(result) if harness == "claude" else _cursor_agent_message(result)
+        assert seen == reason, (harness, command, result.stdout)
+
+
+def _assert_allowed(command: str, cwd: Path) -> None:
+    for _harness, payload in _shell_payloads(command, cwd):
+        result = _hook_child(payload, cwd)
+        assert result.returncode == 0, (command, result.stderr)
+        assert result.stdout.strip() == "", (command, result.stdout)
+
+
+def test_157_3_receipt_hand_post_denied_with_its_reason(fake_repo: Path) -> None:
+    for command in (
+        f"gh api -X POST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success -f context=pyforge/preflight-full",
+        f"gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success -f context=pyforge/preflight-full",
+        f"gh api --method POST repos/{{owner}}/{{repo}}/statuses/{_SHA_157_3} -F state=success",
+        f"gh api --method=POST /repos/RXM7706/Local-Recipes/statuses/{_SHA_157_3} --raw-field state=success",
+        f"gh api -XPOST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f context=ci/another -f state=success",
+        f"gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} --input body.json",
+        f"GH_TOKEN=x gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"gh api https://api.github.com/repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"gh api -f state=success -H 'Accept: application/json' repos/rxm7706/local-recipes/statuses/{_SHA_157_3}",
+        f"echo ok && gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+    ):
+        _assert_denied_with("preflight-receipt-hand-post", command, fake_repo)
+
+
+def test_157_3_skips_pre_push_hook_denied_with_its_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push --no-verify origin b",
+        "git push origin b --no-verify",
+        "git push --no-veri origin b",
+        "git push --no-verif -u origin b",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push --no-verify origin b",
+        "git -c core.hooksPath=/dev/null push origin b",
+        "git -c CORE.HOOKSPATH=/dev/null push origin b",
+        "git --config-env=core.hooksPath=EMPTY push origin b",
+        "git --config-env core.hooksPath=EMPTY push origin b",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git push origin b",
+        "env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=Core.HooksPath GIT_CONFIG_VALUE_0=/dev/null git push origin b",
+        "GIT_CONFIG_PARAMETERS=\"'core.hooksPath'='/dev/null'\" git push origin b",
+        "GIT_CONFIG_GLOBAL=/tmp/elsewhere.gitconfig git push origin b",
+        "env GIT_CONFIG_SYSTEM=/tmp/elsewhere.gitconfig git push origin b",
+        "SKIP=pre-push-preflight git push origin b",
+        "env SKIP=ruff,pre-push-preflight git push origin b",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_sanctioned_receipt_and_push_forms_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        f"pyforge steward preflight receipt post --sha {_SHA_157_3}",
+        f"pixi run -e pyforge-guild pyforge steward preflight receipt post --sha {_SHA_157_3} --wait 300",
+        f"gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/statuses",
+        f"gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/status",
+        f"gh api -X GET repos/rxm7706/local-recipes/statuses/{_SHA_157_3}",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin feature-x",
+        "PYFORGE_PREFLIGHT_SKIP=1 PYFORGE_PREFLIGHT_SKIP_REASON=offline git push origin feature-x",
+        "git push origin feature-x",
+        "git -c core.pager=cat push origin feature-x",
+        "SKIP=ruff git push origin feature-x",
+        "git commit --no-verify -m x",
+    ):
+        _assert_allowed(command, fake_worktree)
