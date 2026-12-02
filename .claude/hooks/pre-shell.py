@@ -1157,9 +1157,22 @@ def _admin_flag_on(raw: str) -> bool:
 
 def match_gh_pr_merge_admin(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     """steward Story 155.5 (ruling D20 of 2026-11-29): an admin merge bypasses the checks the ruleset
-    docs/governance/rulesets/required-checks.json requires on main, the blocking steps of ruling D1 among them."""
+    docs/governance/rulesets/required-checks.json requires on main, the blocking steps of ruling D1 among them.
+    Story 157.4: so does the REST merge, `gh api -X PUT repos/<this repository>/pulls/<n>/merge`, which skips gh's
+    wait for green checks as an admin token's merge does."""
     for tokens in ctx.subcommands:
         if _is_gh_pr_merge(tokens) and any(_admin_flag_on(tok) for tok in tokens):
+            return str(rule["reason"])
+        _env, body = _strip_env_prefix(tokens)
+        body = _past_runners(body)
+        parts = _gh_api_write_endpoint(body)
+        if (
+            len(parts) == 6
+            and parts[0] == "repos"
+            and parts[3:6:2] == ["pulls", "merge"]
+            and _is_this_repository(parts[1], parts[2])
+            and "PUT" in _gh_api_methods(body[2:])
+        ):
             return str(rule["reason"])
     return None
 
@@ -1680,6 +1693,225 @@ def match_unreachable_ref_deletion(ctx: Context, rule: dict[str, Any]) -> Option
             if _tip_covered_by_preserve_or_archive_tag(tip, ctx.cwd):
                 continue
             return unreachable
+    return None
+
+
+_MAIN_REF = "refs/heads/main"
+#: `git push`'s options that take the next word as their value, so it is neither the remote nor a refspec.
+_PUSH_VALUE_OPTIONS = frozenset({"-o", "--push-option", "--receive-pack", "--exec", "--repo"})
+_GH_API_FIELD_OPTIONS = ("-f", "-F", "--field", "--raw-field")
+
+
+def _push_writes_nothing(args: list[str]) -> bool:
+    """`git push -h`/`--help`, or a dry run: `--dry-run` and `-n` (alone or in a cluster of push's boolean short
+    options) against `--no-dry-run`, the last one winning, as git reads them."""
+    dry = False
+    for tok in args:
+        if tok in ("-h", "--help"):
+            return True
+        if tok == "--dry-run" or (re.fullmatch(r"-[uvqfnd46]+", tok) and "n" in tok):
+            dry = True
+        elif tok == "--no-dry-run":
+            dry = False
+    return dry
+
+
+def _push_deletes(args: list[str]) -> bool:
+    return any(
+        tok in ("--delete", "-d") or tok.startswith("--delete=") or (re.fullmatch(r"-[uvqfnd46]+", tok) and "d" in tok)
+        for tok in args
+    )
+
+
+def _ref_writes_main(dst: str) -> bool:
+    """A refspec's destination names refs/heads/main: `main`, `refs/heads/main`, or a glob that matches it."""
+    full = dst if dst.startswith("refs/") else f"refs/heads/{dst}"
+    if "*" in full:
+        prefix, _, suffix = full.partition("*")
+        fits = len(_MAIN_REF) >= len(prefix) + len(suffix)
+        return fits and _MAIN_REF.startswith(prefix) and _MAIN_REF.endswith(suffix)
+    return full == _MAIN_REF
+
+
+def _refspec_writes_main(spec: str, branch: Optional[str]) -> bool:
+    """One refspec writes main: its destination does (`HEAD:main`, `+<sha>:refs/heads/main`), or, with no colon, its
+    source does (`main`, or `HEAD`/`@` while main is checked out); `:` and `+:` push every matching branch. A
+    deletion (`:main`) never matches: it is protected-ref-deletion's."""
+    spec = spec.lstrip("+")
+    if spec == ":":
+        return True
+    src, colon, dst = spec.partition(":")
+    if colon and not src:
+        return False
+    target = dst or src
+    if target in ("HEAD", "@"):
+        target = branch or ""
+    return bool(target) and _ref_writes_main(target)
+
+
+def _line_config(globals_: list[str], env: dict[str, str], wanted: Callable[[str], bool]) -> list[str]:
+    """The values this command line gives the config keys `wanted` accepts (each key read in lower case), in the
+    order git applies them: its environment (`GIT_CONFIG_PARAMETERS`, then `GIT_CONFIG_KEY_<n>`/`GIT_CONFIG_VALUE_<n>`),
+    then git's own `-c` options, the last one winning."""
+    values: list[str] = []
+    for key, value in re.findall(r"'([^']*)'(?:='([^']*)')?", env.get("GIT_CONFIG_PARAMETERS", "")):
+        if not value and "=" in key:
+            key, _, value = key.partition("=")
+        if wanted(key.strip().lower()):
+            values.append(value)
+    for name, key in sorted(env.items()):
+        if re.fullmatch(r"GIT_CONFIG_KEY_[0-9]+", name) and wanted(key.strip().lower()):
+            values.append(env.get("GIT_CONFIG_VALUE_" + name.rsplit("_", 1)[1], ""))
+    for i, tok in enumerate(globals_):
+        if tok == "-c" and i + 1 < len(globals_):
+            key, _, value = globals_[i + 1].partition("=")
+            if wanted(key.strip().lower()):
+                values.append(value)
+    return values
+
+
+def _push_default(globals_: list[str], env: dict[str, str], cwd: str) -> str:
+    """`push.default` as this push reads it: its command line (`_line_config`), then the repository's config;
+    `simple`."""
+    values = _line_config(globals_, env, lambda key: key == "push.default")
+    value = values[-1] if values else (_git(["config", "--get", "push.default"], cwd) or "simple")
+    return value.strip().lower()
+
+
+def _git_invocation(tokens: list[str], exported: dict[str, str]) -> tuple[dict[str, str], list[str], bool]:
+    """The environment one subcommand runs with (what the line exported before it, then its own assignments), its
+    words from the command on, the assignments, prefix commands (`env`, `nohup`, ...; `_normal_form`) and runners
+    (`pixi run`, `setsid`, ...; `_past_runners`) taken off in turn, as Story 157.3's review read the push denials;
+    and whether `xargs` was among them, which appends words the line does not show."""
+    env = dict(exported)
+    rest = tokens
+    appends = False
+    for _ in range(len(tokens) + 1):
+        i = 0
+        while i < len(rest) and _ASSIGNMENT_RE.match(rest[i]):
+            key, _, value = rest[i].partition("=")
+            env[key.rstrip("+")] = value
+            i += 1
+        command = _past_runners(rest[i:])
+        appends = appends or any(os.path.basename(tok) == "xargs" for tok in rest[i : len(rest) - len(command)])
+        normal = _normal_form(command)
+        if normal == command:
+            return env, command, appends
+        rest = normal
+    return env, rest, appends
+
+
+def _git_push_moves_main(
+    tokens: list[str], cwd: str, literal: frozenset[str], exported: dict[str, str]
+) -> bool:
+    """A `git push` to this repository that writes main (Story 157.4), read behind a runner or a prefix command and
+    with a redirect or `&` glued to a word (`main>log`), as Story 157.3's review found the push denials must."""
+    env, rest, appends = _git_invocation(tokens, exported)
+    if not rest or rest[0] != "git":
+        return False
+    j = 1
+    while j < len(rest) and rest[j].startswith("-"):
+        j += 2 if rest[j] in _GIT_VALUE_OPTIONS and j + 1 < len(rest) else 1
+    if j >= len(rest) or _bare(rest[j]) != "push":
+        return False
+    globals_, args = rest[1:j], rest[j + 1 :]
+    words = [_bare(tok) for tok in args]
+    if _push_writes_nothing(words) or _push_deletes(words):
+        return False
+    repository: Optional[str] = None
+    positionals: list[str] = []
+    k = 0
+    while k < len(args):
+        span = _redirection_span(args, k, literal)
+        tok = args[k] if args[k] in literal else _bare(args[k])
+        if span:
+            k += span
+        elif not tok:
+            k += 1
+        elif tok == "--repo" and k + 1 < len(args):
+            repository = args[k + 1]
+            k += 2
+        elif tok.startswith("--repo="):
+            repository = tok.split("=", 1)[1]
+            k += 1
+        elif tok in _PUSH_VALUE_OPTIONS:
+            k += 2
+        elif tok.startswith("-") and tok != "--":
+            k += 1
+        else:
+            if tok != "--":
+                positionals.append(tok)
+            k += 1
+    if repository is None and positionals:
+        repository = positionals.pop(0)
+    if appends and not positionals and "--all" not in words and "--branches" not in words:
+        return False  # `xargs` supplies the remote or the refspec from its input: instruction-only, never guessed
+    git_cwd = _git_effective_cwd(rest, cwd)
+    slug, is_local = _resolve_push_destination(repository, git_cwd)
+    if is_local or not _is_local_recipes_slug(slug):
+        return False
+    if "--all" in words or "--branches" in words:
+        return True
+    branch = get_branch(git_cwd)
+    if positionals:
+        return any(_refspec_writes_main(spec, branch) for spec in positionals)
+    # No refspec: a `remote.<name>.push` the command line sets is the refspec (a persisted one stays
+    # instruction-only), else `push.default` picks the target.
+    line_refspecs = _line_config(globals_, env, lambda key: key.startswith("remote.") and key.endswith(".push"))
+    if any(_refspec_writes_main(spec, branch) for spec in line_refspecs):
+        return True
+    mode = _push_default(globals_, env, git_cwd)
+    if mode == "matching":
+        return True
+    if mode == "nothing" or not branch:
+        return False
+    if mode in ("upstream", "tracking"):
+        merges = _line_config(globals_, env, lambda key: key == f"branch.{branch}.merge".lower())
+        merge = merges[-1] if merges else _git(["config", "--get", f"branch.{branch}.merge"], git_cwd)
+        return merge == _MAIN_REF
+    return branch == "main"
+
+
+def _gh_api_moves_main(body: list[str]) -> bool:
+    """A `gh api` write that moves main of this repository (Story 157.4): its ref (any method but DELETE, which is
+    protected-ref-deletion's), a merge into a branch (`merges`), or a file's contents with no field naming another
+    branch (an `--input` body names none)."""
+    parts = _gh_api_write_endpoint(body)
+    if len(parts) < 4 or parts[0] != "repos" or not _is_this_repository(parts[1], parts[2]):
+        return False
+    path = parts[3:]
+    if path == ["git", "refs", "heads", "main"]:
+        return "DELETE" not in _gh_api_methods(body[2:])
+    if path == ["merges"]:
+        return True
+    if path[:1] != ["contents"]:
+        return False
+    branches = []
+    for i, tok in enumerate(body):
+        field = None
+        if tok in _GH_API_FIELD_OPTIONS and i + 1 < len(body):
+            field = body[i + 1]
+        elif tok.startswith(("--field=", "--raw-field=")):
+            field = tok.split("=", 1)[1]
+        elif tok.startswith(("-f", "-F")) and len(tok) > 2:
+            field = tok[2:]
+        if field is not None and field.startswith("branch="):
+            branches.append(field.split("=", 1)[1])
+    return not any(branch not in ("main", _MAIN_REF) for branch in branches)
+
+
+def match_git_push_to_main(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """`git-push-to-main` (steward Story 157.4, ruling D20): a write that moves main of this repository without a
+    pull request -- a `git push` whose refspec, `--all`/`--branches`, or default target writes main, or a `gh api`
+    write of its ref, a merge or a file's contents. A push that writes nothing (`--dry-run`, `-h`) and a deletion
+    (protected-ref-deletion's) never match. Marshal finalize's promote push runs inside marshal's own process."""
+    literal = _quoted_words(ctx.command)
+    exported: dict[str, str] = {}
+    for tokens in ctx.subcommands:
+        _exported(tokens, exported)
+        _env, body = _strip_env_prefix(tokens)
+        if _gh_api_moves_main(_past_runners(body)) or _git_push_moves_main(tokens, ctx.cwd, literal, exported):
+            return str(rule["reason"])
     return None
 
 
@@ -2639,6 +2871,7 @@ MATCHERS: dict[str, Callable[[Context, dict[str, Any]], Optional[str]]] = {
     "direct-write-governed-path": match_direct_write_governed_path,
     "protected-ref-deletion": match_protected_ref_deletion,
     "unreachable-ref-deletion": match_unreachable_ref_deletion,
+    "git-push-to-main": match_git_push_to_main,
     "git-push-skips-pre-push-hook": match_git_push_skips_pre_push_hook,
     "outward-git-push": match_outward_git_push,
     "preflight-receipt-hand-post": match_preflight_receipt_hand_post,

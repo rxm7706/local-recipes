@@ -495,8 +495,8 @@
     {
       "id": "gh-pr-merge-admin",
       "applies_to": "bash",
-      "trigger": "gh pr merge --admin",
-      "reason": "Merge with `gh pr merge <n> --merge` once the checks are green, never `--admin` -- an admin merge bypasses the Detectors and lint-types checks the ruleset docs/governance/rulesets/required-checks.json requires on main (ruling D20 of 2026-11-29)."
+      "trigger": "gh pr merge --admin; gh api with method PUT on repos/<this repository>/pulls/<n>/merge (this checkout's slug, gh's {owner}/{repo} placeholders or a full API URL), the REST merge, also behind a runner such as pixi run (steward Story 157.4)",
+      "reason": "Merge with `gh pr merge <n> --merge` once the checks are green, never `--admin` or a REST merge (`gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge`) -- either bypasses the Detectors and lint-types checks the ruleset docs/governance/rulesets/required-checks.json requires on main (ruling D20 of 2026-11-29)."
     },
     {
       "id": "gh-pr-create-missing-repo",
@@ -542,6 +542,12 @@
       }
     },
     {
+      "id": "git-push-to-main",
+      "applies_to": "bash",
+      "trigger": "a write that moves main of this repository without a pull request: git push whose refspec writes main (main, refs/heads/main, a glob that matches it, HEAD or @ while main is checked out, or a matching push : or +:), --all or --branches, or no refspec while main is checked out, whose configured target is main (push.default upstream or tracking, branch.<b>.merge refs/heads/main) or whose push.default is matching (from git -c, GIT_CONFIG_* variables, exported earlier on the line, or the repository's config), or a remote.<name>.push given on the command line that writes main; gh api writes of repos/<this repository>/git/refs/heads/main (any method but DELETE), /merges, or /contents/<path> with no field naming another branch; git and gh also behind a runner (pixi run, setsid, ...), with a redirect or & glued to a word read off. Never a deletion (protected-ref-deletion's), never a push that writes nothing (--dry-run or -n, last one winning against --no-dry-run; -h, --help), and never a push xargs completes from its input (steward Story 157.4)",
+      "reason": "main moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green: push your branch (`git push origin <branch>`) and open the PR. Marshal finalize's promote push is the one direct writer of main, and it runs inside marshal, never from a session's shell."
+    },
+    {
       "id": "git-push-skips-pre-push-hook",
       "applies_to": "bash",
       "trigger": "git push with --no-verify or an abbreviation git takes (--no-veri and longer), a redirect or & glued to it read off; a core.hooksPath override or an included config file (include.path, includeIf.<condition>.path; each key in any case) through git -c or --config-env on git's command line, or through GIT_CONFIG_KEY_<n> or GIT_CONFIG_PARAMETERS; GIT_CONFIG_GLOBAL, GIT_CONFIG_SYSTEM, HOME or XDG_CONFIG_HOME set; pre-commit's SKIP naming pre-push-preflight -- each environment form an assignment before the command, through env, or exported earlier on the line (export, declare -x, typeset -x); git also behind a runner (pixi run, uv run, xargs, setsid, stdbuf, flock, ionice, chrt, taskset, doas) (steward Story 157.3 and its review)",
@@ -551,7 +557,7 @@
       "id": "outward-git-push",
       "applies_to": "bash",
       "trigger": "git push to a network destination other than rxm7706/local-recipes; git remote add/set-url of a foreign URL in this repository or a worktree (shared git config)",
-      "reason": "Outward git pushes and foreign remotes in this checkout are the operator's -- hand them the `git push` or `git remote` command and wait for explicit confirmation. Local paths and `git push origin` to rxm7706/local-recipes stay allowed, except a push that skips the pre-push hook (git-push-skips-pre-push-hook); unresolvable remotes: run `git remote -v`."
+      "reason": "Outward git pushes and foreign remotes in this checkout are the operator's -- hand them the `git push` or `git remote` command and wait for explicit confirmation. Local paths and `git push origin` to rxm7706/local-recipes stay allowed, except a push that skips the pre-push hook (git-push-skips-pre-push-hook) or moves main (git-push-to-main); unresolvable remotes: run `git remote -v`."
     },
     {
       "id": "preflight-receipt-hand-post",
@@ -563,7 +569,7 @@
       "id": "outward-github-write",
       "applies_to": "bash",
       "trigger": "gh repo fork/create, gh gist create|edit|delete; gh pr/issue/release write verbs on another repository; gh api writes outside rxm7706/local-recipes or on fork/user/org repo endpoints",
-      "reason": "Writing on another GitHub repository is outward work -- hand the operator the `gh` command and wait for explicit confirmation. Reads and writes aimed at rxm7706/local-recipes stay allowed, except a commit status (preflight-receipt-hand-post); gh api graphql stays instruction-only (AGENTS.md)."
+      "reason": "Writing on another GitHub repository is outward work -- hand the operator the `gh` command and wait for explicit confirmation. Reads and writes aimed at rxm7706/local-recipes stay allowed, except a commit status (preflight-receipt-hand-post), a REST merge (gh-pr-merge-admin) or a write that moves main (git-push-to-main); gh api graphql stays instruction-only (AGENTS.md)."
     },
     {
       "id": "outward-package-submission",

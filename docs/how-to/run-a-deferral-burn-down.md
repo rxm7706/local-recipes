@@ -208,6 +208,24 @@ These routes stay instruction-only, since no command matcher sees them:
 - a variable exported by an earlier command line;
 - `pre-commit uninstall -t pre-push`.
 
+`main` moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green. The ruleset lets an admin token bypass the required checks (ruling D20), so the session hook holds the two admin routes:
+
+- `gh-pr-merge-admin` denies the REST merge, `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge`, as it denies `--admin`.
+- `git-push-to-main` denies a push or API write that moves `main` without a pull request. That covers a refspec that writes `main` (`HEAD:main`, `main`, a glob, a matching push `+:`), `--all` or `--branches`, a bare push while `main` is checked out or whose `push.default` targets it, and a `gh api` write of `git/refs/heads/main`, `merges` or a file's `contents` on `main`.
+
+Both are read behind a runner such as `pixi run` and with a redirect or `&` glued to a word, as the receipt's denials are. With no refspec on the line, a `remote.<name>.push` or `branch.<name>.merge` given with `-c` or through `GIT_CONFIG_*` variables is read as git reads it, and so is a `push.default` exported earlier on the line.
+
+A push that writes nothing (`--dry-run` or `-n`, unless a later `--no-dry-run` turns it off; `-h`) stays allowed. A deletion of `main` keeps `protected-ref-deletion`'s reason. Marshal finalize's promote push runs inside marshal's own process, never in a session's shell, so the hook never sees it.
+
+These routes stay instruction-only:
+
+- GraphQL's `mergePullRequest`, `updateRef` and `createCommitOnBranch` (`gh api graphql` already is);
+- a `curl` or a script that calls the merge or refs API;
+- a git config such as `remote.<name>.push` persisted by an earlier command, which no command matcher sees;
+- a push run by `xargs` whose remote or refspec comes from its input, since the line does not show which branch it pushes.
+
+`git push --mirror` is already denied (`protected-ref-deletion`). For an admin token the server ruleset holds nothing here, since its bypass is `always`.
+
 ### 7. Review in a fresh session
 
 The review runs in a fresh session or in another harness, never as a subagent of the session that wrote the fixes. Give the reviewer the triage list (each row, its verdict and its evidence), not the implementer's summary. The reviewer reads the diff against the rows. A failed review sends the rows back with the failures recorded.
