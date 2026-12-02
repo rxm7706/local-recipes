@@ -449,6 +449,93 @@ owner of the facts (the register, `pipeline-truth`), Doctor of any ambient verdi
   no flag (chores and documentation, `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
 
+- **2026-11-30 (every harness reads the whole contract, its card and its skills) — Ruled:** the Cursor pilot of
+  2026-11-30 (warden Epic 38, PR #2465, merged) passed its independent audit. Its eight gate findings are doctor's and
+  steward's rows, none of them scribe's. Its 24-minute run had no compaction, so it did not test whether rules decay
+  under compaction, and the invariants card is still unproven. Phase 3 starts here: `AGENTS.md` is 61,856 bytes and
+  553 lines; its `bmad:context` block alone is 20,365 bytes, past the 16 KiB cap, and its SKF block 7,117 bytes;
+  nothing is tracked under `.agents/skills`, the only skill path of Antigravity and Codex; the parity meta-test checks
+  no harness window, skill path or hook file; and 85 team-relevant rules and three operator-only items live only in
+  one operator's personal memory (gap analysis, Tier 3,
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
+  section 1). Operator rulings of 2026-11-30: D30 (Phase 3, the eight pilot gate rows plus the parity rollout, is one
+  planning commit, one Fable review, then one branch and one PR; amended the same day by D37: the PR lands its ready
+  Stories, and the blocked steward Stories 158.3, 158.4 and 158.5 and marshal Story 136.3 each land later in their
+  own PR, once the operator unblocks that harness), D31 (only `cursor-agent` and `agy` are installed
+  here; the Codex, Copilot cloud agent and Devin Stories are minted `blocked`, each naming what unblocks it, and only
+  the operator flips a blocked key), D32 (keep the SKF index at the root: the `bmad:context` block shrinks through
+  `bmad-project-context`, compact SKF snippets are re-exported, and the root lands near 13.5 KB under the 16 KiB cap;
+  the 10 KiB figure is a target, not a gate) and D33 (`bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep`
+  join D11's curated set, so an Antigravity or Codex dispatch finds the skill its prompt names). The planner's calls
+  of the same day: `AGENTS.md` § Session guardrails drops its typed rule count and points at the roster's
+  `session_denials`; D13's stale deletions are 16, not 19, since Story 42.1 promoted the three D2 and D2a records and
+  CAP-1 never deletes a promoted stub. **For scribe:** this entry binds `spec-pyforge-scribe` CAP-27 (amended: the
+  contract fits every first-class harness whole, an invariants card is re-injected after compaction, the curated
+  skills reach `.agents/skills`, and the parity meta-test checks each harness's window, skills, hooks and shadow
+  files) and CAP-29 (amended: its harness table is read on trigger from `docs/reference/agents-md-on-trigger.md`). It
+  realizes CAP-1 (one `scribe capture --promote` pass) and CAP-36 (each new record under one topic hub) with no text
+  change. No CAP and no FR is minted. It decomposes as Epic 43. Story 43.1 cuts `AGENTS.md` under the 16 KiB cap and
+  200 lines: the block through `bmad-project-context` with the operator, the SKF block through `skf-export-skill`,
+  and the rest read on trigger. Story 43.2 writes an invariants card of at most 2,048 bytes, each line a rule
+  `AGENTS.md` states. Claude Code re-injects it through a `SessionStart` hook on `compact`, the one documented
+  mechanism, observed once before the Story is done; Cursor (an `alwaysApply` rule) and Antigravity (an `always_on`
+  rule) carry it as always-on rules, unverified after compaction. Two deferred-work rows name those two (with Devin
+  CLI) as unverified and Copilot, Codex and Devin cloud as having no mechanism. Story 43.3 links the 18
+  curated skills into `.agents/skills/` as tracked per-skill links that one generator writes, force-added under the
+  unchanged `/.agents/` ignore, and links the eight station skills at depth 1 under `.claude/skills/` for Claude Code;
+  marshal Story 136.4's skills half, which lets a loop home complete such a tree, lands first. Story 43.4 extends the
+  parity meta-test to each harness's window, skill discovery, hook registration for every live-verified harness, and
+  the files that shadow `AGENTS.md`. Story 43.5 promotes the 85
+  remaining rules and the three operator-only items in one confirmed pass, and deletes the 16 stale entries on the
+  operator's yes in the session. No scribe Story is blocked. The clauses of 43.2 and 43.4 that touch Codex, Copilot
+  and Devin assert nothing until steward's blocked Stories 158.3, 158.4 and 158.5 land their records: Codex unblocks
+  when its binary is installed, the Copilot cloud agent when the operator starts a session, Devin when it is
+  installed. One PR with doctor Epic 78, steward Epics 157 and 158 and marshal Epic 136, for their ready Stories
+  (D37). The Fable review of this chain, the same day, brought rulings D37 to D42. Two touch scribe besides D37. D39:
+  the eight station skills are also projected to depth 1 under `.claude/skills/` by Story 43.3's generator, held by
+  its meta-test; CAP-27's "one source in each harness" becomes "one source file, reached by every harness". D42
+  approves the CAP-27 render of the review's fixes: D39, the card's re-injection claimed only where documented or
+  observed, and the card as the one per-tool restatement, each line mapped to an `AGENTS.md` section. D38, D40 and D41
+  touch no scribe Story. The re-review of the fix commit, the same day, brought D45 to D48; D45 touches no scribe
+  Story. D46: CAP-27 and CAP-29 stay shipped for their built part, and each clause added on 2026-11-30 reads
+  "(unbuilt; Story 43.n)" until its Story lands. D47 applies the re-review's fixes. The card is mapped to `AGENTS.md`
+  clause by clause, and three clauses `AGENTS.md` does not state leave it. Story 43.3 alone owns the `/.agents/`
+  comment in `.gitignore`, carries steward's SKF test that its atlas link would red, and records each loop home's
+  `marshal adapters sync` as an operator act, the one record of it. Story 43.1 measured its Read-on-trigger table: a
+  root with one observable-trigger row per relocated section does not fit under 16,384 bytes (about 17,500 to
+  18,300). D48 ("One index pointer row") rules the outcome: the root keeps the table's nine rows and one pointer row
+  to the index of `docs/reference/agents-md-on-trigger.md`, which carries each section's trigger, about 15.9 KB in
+  all, then about 490 bytes under the cap. The cost is accepted and stated: an agent must choose to open the index. If the
+  measured draft still passes the cap, the cut stops and asks the operator. The third look at the fix commit, the same
+  day, brought D49 to D53; D49, D50 and D51 touch no scribe Story. D52 words D48 as Story 43.1 implements it: the
+  table keeps its nine rows, the test-pinned estate-catalog row among them, plus one pointer row; it never becomes one
+  row. D53 approves the render of the text the third look's fixes move, and the scribe fixes move no CAP text. Two
+  rows of the cut were drafted tersely and re-budgeted, so the root sums to about 16.2 KB. The cut also keeps 256
+  bytes for the blocked steward Stories' status lines, so it stops and asks above 16,128 bytes, and a check reads that
+  the draft was recorded before the Story was ready. The observed `/compact` keeps its scrubbed transcript as a tracked
+  fixture, and 43.1's cap test stays beside 43.4's window row. The fourth look, at the third fix commit the same day,
+  brought D57 to D59. D57 moves Cursor's re-verification out of steward 158.1, a 43.1 Dep that now re-verifies
+  Claude only, into steward 158.7, which lands in its own later PR; D58 touches no scribe Story; D59 approves the
+  render of the text the fourth look's fixes move, and the scribe fixes move none. The 16,128-byte line binds 43.1's
+  own cut only: the blocked steward Stories may spend the 256-byte reserve up to the 16,384-byte cap. 43.1's
+  stop-and-ask now needs proof, not a typed number: the draft is kept as a tracked file, a cap ruling is backed by a
+  scribe memlog decision naming the ruling and its bytes, and the root keeps exactly ten trigger rows. A line budget
+  puts the root near 197 of its 199 lines. The scrub of the observed `/compact` fixture is checked. The fifth look,
+  at the fourth fix commit the same day, brought D60 to D62, none of which touches a scribe Story. A cap ruling for
+  43.1's cut binds that cut only, so the blocked steward Stories' bound stays the 16,384-byte cap under any ruling;
+  and 43.1's check reads the final file's four managed-block markers, and its ruling, as the cut's commit left them.
+  The sixth look, at the fifth fix commit the same day, brought D63 to D65, none of which touches a scribe Story.
+  The seventh look, at the sixth fix commit the same day, brought D66 and D67, neither of which touches a scribe
+  Story; 43.1's check now reads the kept rows at the branch's merge-base with `main`. **Constraints:** the `bmad:context` block moves only through `bmad-project-context`, and the
+  SKF block only through `skf-export-skill`; inside the PR, `AGENTS.md` is edited in the order steward 157.3, 157.4,
+  158.1, 158.2 and 158.6, then scribe 43.3, 43.2, the 43.1 cut, and 43.4, with doctor 78.2's and 78.3's SKF-line
+  edits before 43.3, and so before 43.1's cut, and the blocked 158.3 to 158.5 land later onto the cut file; `/.agents/` stays ignored and the tracked links are
+  force-added; no new nested `AGENTS.md`; capture hygiene holds (no secrets, decision-grade facts only, one rule per
+  record, each with a description of at most 120 characters), and a
+  personal file is deleted only on the operator's yes in the session; no flag on the docs and chore Stories, and
+  `flag-exempt: detector-or-gate` on the generator, the card's hook and the meta-test; no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-scribe`.
+
 ## 2026-10-26 — Dream — PyForge Scribe: Team Memory Management (folded from pyforge-scribe-team-memory)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 28.1). The body below is `docs/dreams/pyforge-scribe-team-memory.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/pyforge-scribe-team-memory.md`.*

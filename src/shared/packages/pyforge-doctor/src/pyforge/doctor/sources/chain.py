@@ -5149,6 +5149,12 @@ def _check_project_verified_citations(target: Path, proj: Path, findings: list[d
 #: not a policy knob; moving it is a reviewed act (a unit test pins it).
 RESOLUTION_CITATION_CUTOFF = date(2026, 11, 30)
 
+#: The first day a `resolution:` line a branch writes must cite only what exists (Story 78.1, CAP-29 and CAP-102
+#: amended 2026-11-30): `hunk-survival` judges a line its range writes when the line's own date, or the committer date
+#: of the commit that wrote it, is on or after this day, and counts every other line as grandfathered. The day the
+#: rule landed, a zero-padded ISO date compared as text; moving it is a reviewed act (a unit test pins it).
+RESOLUTION_EVIDENCE_CUTOFF = "2026-12-01"
+
 #: A `resolution:` field's first line, bulleted (`- resolution:`) or not, at any indent.
 _RESOLUTION_START_RE = re.compile(r"^[ \t]*(?:-[ \t]+)?resolution:[ \t]*(.*)$")
 
@@ -5244,6 +5250,54 @@ def resolution_line_gap(value: str, known_ids: Set[str] | None) -> tuple[str, st
         if not _cites_fact(body[verdict_match.end() :]):
             missing.append(_MISSING_FACT)
     return (verdict, ", and ".join(missing)) if missing else None
+
+
+#: A URL: a scheme, `://`, then anything up to a space, a backtick, a quote or a closing bracket. A path citation
+#: inside one is part of the URL, never a file of this repository (Story 78.1).
+_RESOLUTION_URL_RE = re.compile(r"[A-Za-z][A-Za-z0-9+.-]*://[^\s`'\")\]>]+")
+
+#: A host name as a path's first segment (`ghcr.io`, `github.com`): dotted labels ending in an alphabetic one.
+_RESOLUTION_HOST_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9-]*(?:\.[A-Za-z0-9-]+)*\.[A-Za-z]{2,}")
+
+
+def resolution_line_citations(
+    value: str, extensions: Set[str] | None = None, directories: Set[str] | None = None
+) -> tuple[tuple[str, ...], tuple[str, ...], tuple[str, ...]]:
+    """``(paths, nodes, shas)``: the citations of a ``resolution:`` value that ``hunk-survival`` resolves in head's
+    tree (Story 78.1, CAP-29 and CAP-102 amended 2026-11-30), each in order and once.
+
+    - ``paths``: each path with ``:n``, ``:n-m`` or ``::symbol`` that Story 77.1's pattern finds, read on the text
+      with every test node taken out. Not a path citation: a token inside a URL (after ``://``, or starting
+      ``//``); a token whose first segment is a host name (``ghcr.io/...``) and, when ``directories`` (the directory
+      names head's tree carries) is given, names no tracked directory (``jaraco.classes/recipe.yaml:12`` is a path);
+      and, when ``extensions`` (the file
+      suffixes head's tree carries) is given, a token with no ``/`` whose suffix no tracked file carries (a dotted
+      module name such as ``pyforge.doctor.sources.factory::gather``).
+    - ``nodes``: each backticked test node, without its backticks, as 77.1's pattern finds it.
+    - ``shas``: each commit SHA 77.1's pattern finds, but an all-digit token, which may be a run id.
+
+    PUBLIC for the reason ``resolution_line_gap`` is: a writer of resolution lines and its reader share one
+    definition of a citation, built on the same patterns."""
+    nodes = tuple(dict.fromkeys(m.group(0)[1:-1] for m in _RESOLUTION_TEST_NODE_RE.finditer(value)))
+    prose = _RESOLUTION_TEST_NODE_RE.sub(" ", value)
+    urls = [m.span() for m in _RESOLUTION_URL_RE.finditer(prose)]
+    paths: list[str] = []
+    for m in _VERIFIED_PATH_LINE_RE.finditer(prose):
+        token = m.group(0)
+        if token.startswith("//") or any(start <= m.start() < end for start, end in urls):
+            continue
+        cited = re.split(r"::|:(?=\d)", token, maxsplit=1)[0]
+        if "/" in cited:
+            first = cited.split("/", 1)[0]
+            if _RESOLUTION_HOST_RE.fullmatch(first) and (directories is None or first not in directories):
+                continue
+        elif extensions is not None:
+            suffix = PurePosixPath(cited).suffix
+            if suffix and suffix not in extensions:
+                continue
+        paths.append(token)
+    shas = [sha for sha in _RESOLUTION_SHA_RE.findall(value) if not sha.isdigit()]
+    return tuple(dict.fromkeys(paths)), nodes, tuple(dict.fromkeys(shas))
 
 
 def tracked_ledger_entry_ids(target: Path) -> frozenset[str] | None:

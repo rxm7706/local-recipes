@@ -219,9 +219,9 @@ other target is refused before anything runs.
 
 ## Common Workflows
 
-**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2032] parses with
+**Dispatch:** `main(argv)` [AST:src/pyforge/steward/cli.py:L2049] parses with
 `build_parser()` [AST:src/pyforge/steward/cli.py:L331] then
-`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1890]. A duty
+`resolve_duty(ns.duty).run(ns)` [AST:src/pyforge/steward/cli.py:L1907]. A duty
 returns `DutyResult` and never calls `sys.exit()` [SRC:src/pyforge/steward/interfaces.py:L7-L9].
 
 **Machine readiness:** `pyforge steward init [--profile NAME]` → `InitDuty`
@@ -357,7 +357,7 @@ only `main()` acts on it.
 
 **`NullDuty`** [AST:src/pyforge/steward/interfaces.py:L39] — seam for an
 unregistered name; registered duties are real implementations
-[SRC:src/pyforge/steward/cli.py:L2016].
+[SRC:src/pyforge/steward/cli.py:L2033].
 
 ## Architecture at a Glance
 
@@ -426,8 +426,8 @@ components still act through the CLI (see Usage).
 - `def retrofit_verb_path(ns: argparse.Namespace) -> tuple[str, ...]` — the invoked path: the duty plus its `<duty>_verb` sub-verb when the parser set one. [AST:src/pyforge/steward/cli.py:L308]
 - `def require_retrofit_flags(ns: argparse.Namespace) -> None` — raises `FlagOff` naming the first OFF switch that gates the invoked duty; returns when every one reads ON. [AST:src/pyforge/steward/cli.py:L317]
 - `def build_parser() -> argparse.ArgumentParser` — the `prog="steward"` parser, one subparser per name in `DUTIES`. [AST:src/pyforge/steward/cli.py:L331]
-- `def resolve_duty(name: str) -> Duty` — the duty implementation for `name`. [AST:src/pyforge/steward/cli.py:L1890]
-- `def main(argv: Sequence[str] | None = None) -> int` — parses, checks the invoked duty's kill switches, runs `resolve_duty(ns.duty).run(ns)` and returns the exit code; a `SystemExit` with an integer outside the documented codes returns 70. [AST:src/pyforge/steward/cli.py:L2032]
+- `def resolve_duty(name: str) -> Duty` — the duty implementation for `name`. [AST:src/pyforge/steward/cli.py:L1907]
+- `def main(argv: Sequence[str] | None = None) -> int` — parses, checks the invoked duty's kill switches, runs `resolve_duty(ns.duty).run(ns)` and returns the exit code; a `SystemExit` with an integer outside the documented codes returns 70. [AST:src/pyforge/steward/cli.py:L2049]
 
 ### `src/pyforge/steward/interfaces.py`
 

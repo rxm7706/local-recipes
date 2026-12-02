@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: scribe
-source_fingerprint: 9ed832137fe27872
-story_count: 83
+source_fingerprint: 8b56e663aff1e758
+story_count: 88
 test_file_count: 33
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-scribe`
-- **Stories parsed:** 83
-- **Epics parsed:** 42
+- **Stories parsed:** 88
+- **Epics parsed:** 43
 - **Test files inventoried:** 33 under `src/shared/packages/pyforge-scribe/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9ed832137fe27872`
+- **Source fingerprint:** `8b56e663aff1e758`
 
 ## Risk Assessment
 
@@ -71,6 +71,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 40: The Sentinel text comes home (spec-pyforge-scribe CAP-37; CAP-27 realized)
 - Epic 41: The deferral burn-down closes what is done and fixes what is small
 - Epic 42: The rulings and the lessons reach every harness (spec-pyforge-scribe CAP-27 amended; CAP-1 realized)
+- Epic 43: Every harness reads the whole contract, its card and its skills (spec-pyforge-scribe CAP-27 and CAP-29 amended; CAP-1 and CAP-36 realized)
 
 ### Low-risk epics
 
@@ -205,6 +206,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 42.2 | the audit's minors and reopened rows are written into their stations' ledgers | none observed |
 | 42.3 | AGENTS.md opens with its non-negotiable rules | none observed |
 | 42.4 | the legacy instruction files and the export debris retire | none observed |
+| 43.1 | the AGENTS.md root is cut under a 16 KiB cap | none observed |
+| 43.2 | a compact invariants card is re-injected after compaction | none observed |
+| 43.3 | the curated skills reach every harness through one generator | none observed |
+| 43.4 | the parity meta-test checks each harness's caps and skills and hooks | none observed |
+| 43.5 | the remaining personal rules are promoted and the stale ones deleted | none observed |
 
 ## Quality Gates
 

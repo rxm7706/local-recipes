@@ -7,7 +7,7 @@ paradigm: 'hexagonal (ports-and-adapters): CLI as driving adapter, each duty a t
 scope: 'Steward v1 — pyforge-steward CLI (keys, deploy, provision, budget duties; FR-1..FR-18), packaged as a pixi workspace member mirroring pyforge-warden'
 status: final
 created: '2026-07-25'
-updated: "2026-11-29"   # RE-STAMPED 2026-11-29, later (chain-currency cascade, PRD -> arch, for FR-60 <- CAP-186 and FR-32, FR-38 and FR-57 as amended in Epics 155 and 156; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-29 (chain-currency cascade, PRD -> arch, for FR-32 as amended with CAP-159 in Epic 153; no AD added, amended or removed). Prior 2026-11-26: RE-STAMPED 2026-11-26 (chain-currency cascade, PRD -> arch, for FR-58 as amended with CAP-184; no AD added, amended or removed). Prior 2026-11-25: RE-STAMPED 2026-11-25 (chain-currency prd->arch cascade after canopy:FR-52 ← unifying-strategy CAP-21; the broker's TLS posture is Story 41.4's, already built; no AD added, amended or removed). Earlier the same day: RE-STAMPED 2026-11-25 (chain-currency prd->arch cascade after FR-58 ← CAP-184; the declaration follows the CAP-137 roster mirror and spec-pyforge-core:CAP-3; no AD added, amended or removed). Earlier the same day: RE-STAMPED 2026-11-25 (chain-currency prd->arch cascade after FR-57 ← CAP-183; no AD added, amended or removed). Prior "2026-11-22"  # RE-STAMPED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (PRD -> arch) for FR-8's and FR-44's amendments; no AD moves. Prior 2026-11-13: RE-STAMPED 2026-11-13 (steward Story 122.5, the chain close): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-13 (Story 122.5): markers only; no AD added, amended or removed. Prior '2026-11-11'   # RE-STAMPED 2026-11-11 (steward Story 122.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (Story 122.1): spec-pyforge-steward re-derived and the three cutover Specs re-derived the same day; FR delta FR-53..FR-56 (at mint); no AD added, amended or removed; a pointer on AD-4's v1 Rule line and the 2026-10-27 driver bullet corrected.
+updated: "2026-11-30"   # RE-STAMPED 2026-11-30, eighth look (chain-currency cascade, PRD -> arch, for FR-60 as amended again with CAP-186 on the eighth look at 2629c7dd22, ruling D68; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, seventh look (chain-currency cascade, PRD -> arch, for FR-60 as amended again with CAP-186 on the seventh look at a68f8a10f1, rulings D66 and D67; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, sixth look (chain-currency cascade, PRD -> arch, for FR-60 as amended again with CAP-186 on the sixth look at 8c4eb8103d, rulings D63 to D65; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, fifth look (chain-currency cascade, PRD -> arch, for FR-38 and FR-60 as amended again with CAP-165 and CAP-186 on the fifth look at 5719903647, rulings D60 to D62; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, fourth look (chain-currency cascade, PRD -> arch, for FR-38 and FR-60 as amended again with CAP-165 and CAP-186 on the fourth look at af667ccc03, rulings D57 to D59; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, third look (chain-currency cascade, PRD -> arch, for FR-60 as amended again with CAP-186 on the third look at 61b3b08a40, rulings D49 and D53; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, later again (chain-currency cascade, PRD -> arch, for FR-32, FR-38, FR-57 and FR-60 as amended again with CAP-159, CAP-165, CAP-183 and CAP-186 on the re-review of ee376d331d, rulings D45 to D47; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30, later (chain-currency cascade, PRD -> arch, for FR-38 and FR-60 as amended again with CAP-165 and CAP-186 on the Fable planning review, rulings D37 to D42; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-30 (chain-currency cascade, PRD -> arch, for FR-32, FR-38, FR-57 and FR-60 as amended with CAP-159, CAP-165, CAP-183 and CAP-186 in Epics 157 and 158; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-29, later (chain-currency cascade, PRD -> arch, for FR-60 <- CAP-186 and FR-32, FR-38 and FR-57 as amended in Epics 155 and 156; no AD added, amended or removed). Earlier: RE-STAMPED 2026-11-29 (chain-currency cascade, PRD -> arch, for FR-32 as amended with CAP-159 in Epic 153; no AD added, amended or removed). Prior 2026-11-26: RE-STAMPED 2026-11-26 (chain-currency cascade, PRD -> arch, for FR-58 as amended with CAP-184; no AD added, amended or removed). Prior 2026-11-25: RE-STAMPED 2026-11-25 (chain-currency prd->arch cascade after canopy:FR-52 ← unifying-strategy CAP-21; the broker's TLS posture is Story 41.4's, already built; no AD added, amended or removed). Earlier the same day: RE-STAMPED 2026-11-25 (chain-currency prd->arch cascade after FR-58 ← CAP-184; the declaration follows the CAP-137 roster mirror and spec-pyforge-core:CAP-3; no AD added, amended or removed). Earlier the same day: RE-STAMPED 2026-11-25 (chain-currency prd->arch cascade after FR-57 ← CAP-183; no AD added, amended or removed). Prior "2026-11-22"  # RE-STAMPED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (PRD -> arch) for FR-8's and FR-44's amendments; no AD moves. Prior 2026-11-13: RE-STAMPED 2026-11-13 (steward Story 122.5, the chain close): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-13 (Story 122.5): markers only; no AD added, amended or removed. Prior '2026-11-11'   # RE-STAMPED 2026-11-11 (steward Story 122.1): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-11 (Story 122.1): spec-pyforge-steward re-derived and the three cutover Specs re-derived the same day; FR delta FR-53..FR-56 (at mint); no AD added, amended or removed; a pointer on AD-4's v1 Rule line and the 2026-10-27 driver bullet corrected.
 # 2026-11-06  # RE-STAMPED 2026-11-06 (CAP-20, Epic 119): prd->arch cascade for canopy:FR-51; canopy:AD-24 added.
 # 2026-11-05  # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (PRD -> arch); no CAP, FR or AD is minted. Prior '2026-11-04'   # RE-STAMPED 2026-11-04: chain-currency cascade (prd -> arch) (the PRD's § Currency reconciliation — 2026-11-04); no CAP, FR, AD, epic or story moved. See § Currency reconciliation — 2026-11-04.
 # 2026-11-01  # RE-STAMPED 2026-11-01 (EGM fleet audit, marshal Story 113.7): prd->arch cascade for the PRD's § Currency reconciliation — 2026-11-01 (EGM fleet audit): FR-50 and FR-51 amended in place from the re-derived CAP-176 and CAP-177, FR-52 unchanged; no AD added, amended or removed; the 2026-10-31 pap:AD-16 line gains a dated note (kubectl and helm not yet in the pyforge-steward environment, Story 118.7). See § Currency reconciliation — 2026-11-01 (EGM fleet audit). Prior '2026-10-31'
@@ -2685,3 +2685,87 @@ probe kind would be code (CAP-183 as written); the required-checks ruleset is on
 `protected-refs.json`, applied by the operator; the session hook stays one script for every harness, its denials the
 roster's closed list. `src/platform` still imports no `pyforge.*`. **Content changed:** this section added; the
 `updated:` note extended.
+
+## Currency reconciliation — 2026-11-30 (the Cursor pilot's gate gaps close, and the session hook reaches every first-class harness)
+
+*Chain-currency cascade (PRD -> arch), CAP-159, CAP-165, CAP-183 and CAP-186 amended, Epics 157 and 158.*
+
+FR-32, FR-38, FR-57 and FR-60 gain dated clauses; no FR is registered. No decision moves: `prove-rows` is a verb of the
+existing `preflight` duty (AD-7, one `Duty` protocol), so no duty is added, and its exit codes and the receipt's stay
+inside steward's declared domain (AD-8); the `preflight-prove-rows` lane is one more lane of the declared aggregate in
+`pixi.toml`; the receipt's provenance shape and the three new `session_denials` ids are decisions inside CAP-159 and
+CAP-165; the session hook stays one script for every harness, each harness's hook file pointing its own events at it,
+its denials the roster's closed list; the six readiness rows are rows of the existing data file with existing probe
+kinds (CAP-183 as written); the loop-home row and the hook's guard read `pyforge-core`'s resolver
+(spec-pyforge-core:CAP-15) rather than a second copy; `required-checks.json`'s bypass for marshal finalize does not move
+(ruling D20). `src/platform` still imports no `pyforge.*`. **Content changed:** this section added; the `updated:` note
+extended.
+
+**The planning review, later the same day.** The Fable planning review of `5018d3cb6f` and the operator's rulings D37
+to D42 amended CAP-165 and CAP-186 again, and FR-38's and FR-60's 2026-11-30 clauses follow them. No decision of this
+spine moves: `prove-row` judging a row at its own fix commit, reading a failure from JUnit XML, and listing the hunks it
+does not judge (D41) stay inside the `preflight` duty (AD-7) and steward's exit-code domain (AD-8); the hook's loop-home
+guard reads both roots of the one resolver, still no second copy; no tracked MCP config before every harness that reads
+it is verified (D40) is a rule of CAP-165, not a seam. The dispatch-worktree trust a live verification relies on (D38)
+is marshal's decision, `pyforge-marshal:AD-11` (e), amended in marshal's spine. **Content changed:** this paragraph;
+the `updated:` note extended.
+
+**The re-review, later again the same day.** The re-review of the fix commit `ee376d331d` and the operator's rulings
+D45 to D47 amended CAP-159, CAP-165, CAP-183 and CAP-186 again, and FR-32's, FR-38's, FR-57's and FR-60's 2026-11-30
+clauses follow them. No decision of this spine moves. The narrowed `name-error` rule (D45), the missing-name rule read
+against the reversal, and a row's own nodes stay inside the `preflight` duty (AD-7) and steward's exit-code domain
+(AD-8). The lane's report under the run's id lands in `.steward/preflight/`, beside the journal that already lives
+under `.steward/`, so no new state location is decided. The hook's new matcher order and its environment and
+dry-run readings are rules of CAP-165, inside the one script. A command probe that names a signal is one rule of the
+existing `command` probe kind (CAP-183 as written). D46's unbuilt tags mark CAP text, not structure. **Content
+changed:** this paragraph; the `updated:` note extended.
+
+**The third look, later still the same day.** The third look at the fix commit `61b3b08a40` and the operator's rulings
+D49 and D53 amended CAP-186 again, and FR-60's 2026-11-30 clause follows it. No decision of this spine moves. Reading a
+collection error's exception from its last `E   ` line, reading a crash through steward's `main` (its AD-8 exit 70,
+the traceback it prints) by the same missing-name rule, and naming the hunks that use a `name-error` hunk are rules of
+the `preflight` duty's verb (AD-7) inside steward's exit-code domain (AD-8); the crash prefix is a test convention, not
+a seam. Ruling D51 applies CAP-165's existing observed-reason rule to every harness's live record, a record kept in
+marshal's dispatch profiles, so no decision of this spine moves for it. **Content changed:** this paragraph; the
+`updated:` note extended.
+
+**The fourth look, later still the same day.** The fourth look at the fix commit `af667ccc03` and the operator's
+rulings D57 to D59 amended CAP-165 and CAP-186 again, and FR-38's and FR-60's 2026-11-30 clauses follow them. No
+decision of this spine moves. Judging a row's preparatory commits (D58), binding a `name-error` hunk's uses to the
+name's binding and failing an uncovered one are rules of the `preflight` duty's verb (AD-7) inside steward's exit-code
+domain (AD-8). Cursor's re-verification moving to Story 158.7 (D57), its argv and its masked MCP reason are a record
+and an argv in marshal's dispatch profile, read by the one session hook, so no seam moves. **Content changed:** this
+paragraph; the `updated:` note extended.
+
+**The fifth look, later still the same day.** The fifth look at the fix commit `5719903647` and the operator's rulings
+D60 to D62 amended CAP-165 and CAP-186 again, and FR-38's and FR-60's 2026-11-30 clauses follow them. No decision of
+this spine moves. Widening `name-error` to D58's pure-add set, judging a row's preparation from the merge-base and
+leaving another row's preparation to that row's proof are rules of the `preflight` duty's verb (AD-7) inside steward's
+exit-code domain (AD-8). The record living where dispatch loads it, a repository overlay and its packaged profile
+written identically (D60), and `--approve-mcps` kept out of Cursor's dispatch argv (D61) are marshal's profile data
+and its loader, read by the one session hook, so no seam of this spine moves. **Content changed:** this paragraph; the
+`updated:` note extended.
+
+**The sixth look, later still the same day.** The sixth look at the fix commit `8c4eb8103d` and the operator's rulings
+D63 to D65 amended CAP-186 again, and FR-60's 2026-11-30 clause follows it. No decision of this spine moves. Reading a
+pure add's mixed case as `name-error` (D63), judging a row's fix-writing commits as one fix (D64), holding a pure add to
+unbound names and to no code at load, and checking the order of a `prepares` claim are rules of the `preflight` duty's
+verb (AD-7) inside steward's exit-code domain (AD-8). Story 158.7's sharper checks are Story text, and the amendment of
+spec-pyforge-marshal:CAP-306 under D65 is marshal's profile rule, so no seam of this spine moves. **Content changed:**
+this paragraph; the `updated:` note extended.
+
+**The seventh look, later still the same day.** The seventh look at the fix commit `a68f8a10f1` and the operator's
+rulings D66 and D67 amended CAP-186 again, and FR-60's 2026-11-30 clause follows it. No decision of this spine moves.
+Reading a name as unbound through the builtins and the class's MRO, keeping members of decorated classes and of classes
+on outside bases out of the pure-add set, letting a test-only follow-up join a row's fix and letting a failing node pin a
+hunk whatever the others read are rules of the `preflight` duty's verb (AD-7) inside steward's exit-code domain (AD-8).
+D66's review order is a landing order for Stories, and Story 158.7's behaviour proofs (J2) are Story text, so no seam of
+this spine moves. **Content changed:** this paragraph; the `updated:` note extended.
+
+**The eighth look, later still the same day.** The eighth look at the fix commit `2629c7dd22` and the operator's ruling
+D68 amended CAP-186 again, and FR-60's 2026-11-30 clause follows it. No decision of this spine moves. Ending a row's
+preparatory window at its last fix commit, a test-only follow-up included, and reading a standard-library base through
+the `__dict__` of each class in its `__mro__` are rules of the `preflight` duty's verb (AD-7) inside steward's exit-code
+domain (AD-8). The `detectors.yml` and SKF-line orders are landing order for Stories, and Story 158.7's session order and
+approval-store check are Story text, so no seam of this spine moves. **Content changed:** this paragraph; the `updated:`
+note extended.

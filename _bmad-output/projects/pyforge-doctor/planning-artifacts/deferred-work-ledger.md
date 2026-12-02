@@ -3607,7 +3607,10 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: resolve each cited path at HEAD and check the line exists, `git cat-file -e` each cited SHA, and fail a `fixed:` line (as distinct from `already fixed:`) whose writing commit is planning-only and which names no SHA that changed a non-planning file.
   owner: doctor
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-01 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:758` resolves each citation of each resolution line the range writes at its head (path, line, symbol, test node, SHA as an ancestor), and a `fixed:` line a planning-only commit writes must name a commit that changed code; proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_fails_each_line_whose_citation_does_not_exist`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_unbacked_fix_fails_a_planning_only_fixed_line_that_names_no_code_commit` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_reports_its_counts_and_leaves_urls_run_ids_hosts_and_modules_alone` (doctor Story 78.1)
+  resolution: 2026-12-01 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:561` judges the resolution lines that stand on the row at head (operator ruling D69), a file that is not text answers no line, symbol or test of its citation instead of turning the source into one WARN, a fixed: line naming its landing merge is backed by the merge's first-parent change, and a tail path under a host-shaped directory head tracks is judged (doctor 78.1's independent review, H2, M1, M2, L3 and L4); the fix is this commit with 5484c30326, proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_fails_each_line_whose_citation_does_not_exist`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_unbacked_fix_fails_a_planning_only_fixed_line_that_names_no_code_commit`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_reports_its_counts_and_leaves_urls_run_ids_hosts_and_modules_alone`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_line_the_branch_corrected_is_judged_as_corrected`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_citation_of_a_file_that_is_not_text_fails_only_its_line`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_planning_only_fixed_line_that_names_its_landing_merge_is_backed`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_tail_path_under_a_host_shaped_directory_is_judged`
+  resolution: 2026-12-01 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:564` judges each standing text once, inside one commit too, and the corrected-line node now proves a corrected row clears every FAIL (doctor 78.1's re-review, H1 and L1); the fix is this commit with 5484c30326 and 62c8cd4a0b, proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_fails_each_line_whose_citation_does_not_exist`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_unbacked_fix_fails_a_planning_only_fixed_line_that_names_no_code_commit`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_citation_pass_reports_its_counts_and_leaves_urls_run_ids_hosts_and_modules_alone`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_line_the_branch_corrected_is_judged_as_corrected`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_citation_of_a_file_that_is_not_text_fails_only_its_line`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_planning_only_fixed_line_that_names_its_landing_merge_is_backed`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_citations.py::test_row_a_tail_path_under_a_host_shaped_directory_is_judged`
 
 ### DW-doctor-cursor-pilot-2026-11-30-2: hunk-survival misses a revert whose fix line repeats elsewhere in the file
 
@@ -3619,7 +3622,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: count occurrences base against head instead of testing membership, or anchor each `+` line to its hunk's context window.
   owner: doctor
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py::_undone` counts each telling line of a hunk at head against the fix commit's own post-image (read in `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py::reverted`), so a revert of one site of a line the file repeats reads as undone, while a pure addition also needs its own pre-image back at head, so a refactor that folds two added copies into one helper stands; the 2026-11-29 membership rule stays the floor (doctor Story 78.2; the fix is commit 0215d609c7). Proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_a_revert_of_one_site_of_a_repeated_line_is_undone`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_a_repeated_line_deleted_at_its_own_site_is_undone`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_a_test_removed_at_its_site_and_rebuilt_elsewhere_is_undone`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_two_added_copies_folded_into_one_helper_stand` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_an_unreverted_fix_of_a_repeated_line_stands`
 
 ### DW-doctor-cursor-pilot-2026-11-30-3: hunk-survival exits 0 when it cannot evaluate
 
@@ -3631,7 +3635,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: make the blocking CI step fail on `hunk-survival-unevaluable` (a flag on the source, or the step reading the finding), keeping the advisory sweep's WARN.
   owner: doctor
   severity: low
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py:968` turns the cannot-evaluate WARN, and the outer net's WARN for a gather that raised, into one FAIL `hunk-survival-unevaluable` with `unevaluable: true` under `--fail-unevaluable`, which `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py:333` accepts for `hunk-survival` only, and the blocking Detectors step (`.github/workflows/detectors.yml`) now passes it, while the advisory sweep and `hunk-survival-check` keep the WARN (doctor Story 78.2). Proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_fails_an_unresolvable_base`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_fails_the_blocking_steps_command_without_origin_main`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_fails_a_gather_that_raises` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_hunk_survival_counts.py::test_row_fail_unevaluable_is_refused_for_another_source`
 
 ### DW-doctor-cursor-pilot-2026-11-30-4: no gate holds a burn-down story to an independent audit before done
 
@@ -3643,7 +3648,9 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: a `story-status` or chain check that fails a story spec citing `docs/how-to/run-a-deferral-burn-down.md` when it reads `done` with an empty Audit table.
   owner: doctor
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_gather` FAILs a tracked story spec whose frontmatter `context:` lists `docs/how-to/run-a-deferral-burn-down.md` when it reads `done` without an `## Audit` table holding a complete row, and a spec whose frontmatter cannot be read but whose text names that page; the new source `burn-down-audit` is registered (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py::BURN_DOWN_AUDIT`), dispatched, in `detectors-ci` as `burn-down-audit-check` (`scripts/detectors.py::_DOCTOR_SOURCE_TASKS`), and its own blocking Detectors step re-runs it (doctor Story 78.3). Proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_with_no_audit_section_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_tree_with_no_tracked_story_spec_is_unevaluable` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py::test_row_detectors_ci_runs_burn_down_audit_as_its_own_row`
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_audit_missing` counts a table row complete only when it fills every one of its header's cells and is not one more separator row, and `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_gather` fails closed on a spec it cannot read, or cannot decode while it names the burn-down how-to, and reads past a byte-order mark or blank lines before the frontmatter; the status is read case-folded and a `context:` entry without its `./` or `#fragment` (doctor 78.3's independent review, M1, M2 and L1); the fix is this commit with 71ba0282ec, proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_with_no_audit_section_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_tree_with_no_tracked_story_spec_is_unevaluable` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py::test_row_detectors_ci_runs_burn_down_audit_as_its_own_row`
 
 ### DW-doctor-80-1-1: two more doctor greps can load a large ignored file whole
 
@@ -3655,4 +3662,100 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: bound what each grep may open, for example an exclusion for `.claude/data/**` or the pathspec of the file kinds its count keeps, proved on a fixture holding a large ignored file; remove `_grep_other_paths` if it stays unused.
   owner: doctor
   severity: medium
+  status: open
+
+### DW-doctor-78-2: `ledger-regression` has the lost-base hole this story closes for `hunk-survival`: an unresolvable base or head is a cannot-evaluate WARN, which exits 0 in its blocking Detectors step.
+
+- source_spec: `planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: `ledger-regression` has the lost-base hole this story closes for `hunk-survival`: an unresolvable base or head is a cannot-evaluate WARN, which exits 0 in its blocking Detectors step.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py:513-532` returns one WARN for an unresolvable base (`:534-549` for head), and `.github/workflows/detectors.yml:297-298` runs the source bare in its blocking step (ruling 2026-09-14). This story makes `--fail-unevaluable` valid for `hunk-survival` only. The planner's call of 2026-11-30 (section 1 of the gap analysis, listed after ruling D35) keeps the hole out of this story. This deferral is its record, for a later Story to close.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ledger.py
+  origin: spec-deferred a494a19f3cbc — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  owner: doctor
+  severity: medium
+  promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-78-1: `hunk-survival-unbacked-fix` passes a planning-only `fixed:` line that names any commit that changed code, even one that never touched the row's `location:` paths.
+
+- source_spec: `planning-artifacts/specs/spec-78-1-a-resolution-line-a-branch-writes-cites-only-what-exists.md`
+  summary: `hunk-survival-unbacked-fix` passes a planning-only `fixed:` line that names any commit that changed code, even one that never touched the row's `location:` paths.
+  evidence: CAP-102 (amended 2026-11-30) fails such a line only when it "names no commit that changed a file outside" the ledgers and planning files, and Story 78.1 builds exactly that rule (`hunk_survival.py`, `_judged_rows` and the new unbacked-fix check). Tying the named commit to the row's `location:` paths would amend CAP-102's text, which the Phase 3 review fixes of 2026-11-30 do not render (finding "Unbacked-fix accepts any code SHA" of the Fable review of `5018d3cb6f`). This deferral is its record, for a later Story to close.
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: spec-deferred 716c22509c9a — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  owner: doctor
+  severity: low
+  promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-78-3: `burn-down-audit`'s blocking Detectors step fails open: with no tracked story spec, or a file list it cannot read, the source gives one `burn-down-audit-unevaluable` WARN, and a gather that raises gives `degrade_on_exception`'s WARN; each exits 0 in that step.
+
+- source_spec: `planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
+  summary: `burn-down-audit`'s blocking Detectors step fails open: with no tracked story spec, or a file list it cannot read, the source gives one `burn-down-audit-unevaluable` WARN, and a gather that raises gives `degrade_on_exception`'s WARN; each exits 0 in that step.
+  evidence: CAP-103 makes an absent subject the source's unevaluable WARN (AD-15), and Story 78.2 makes `--fail-unevaluable` valid for `hunk-survival` only (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py` validates the source-scoped flags). A gather that raises is the second path: `degrade_on_exception` (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py:646`), which this source's gather calls as `hunk_survival`'s does, leaves one WARN with check `burn-down-audit` and evidence `{"exception": <class name>}`, read as a gather failure by `models.is_gather_failure`; Story 78.2 turns that WARN into a FAIL under `--fail-unevaluable` for `hunk-survival` only. The hole is latent: every Detectors checkout holds about 2,100 tracked story specs, and the source reads tracked files only. Widening the flag to this source would amend CAP-103's text and AD-15's clause, which the Phase 3 review fixes of 2026-11-30 do not render (the doctor section of the Fable review of `5018d3cb6f`, and M18 of its re-review of `ee376d331d`). This deferral is its record, for a later Story to close, beside `DW-doctor-78-2` (the same hole in `ledger-regression`).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__main__.py
+  origin: spec-deferred 2870d78d077f — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  owner: doctor
+  severity: medium
+  promoted: 2026-11-30 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-doctor-78-2-1: hunk-survival never reads a re-indented fix as undone
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: A hunk whose telling line, stripped, is both removed and added (a re-indent: a fix that wraps a call in `try:`/`except` or under an `if`, or the `\ No newline at end of file` pair) can never read undone, under the 2026-11-29 membership rule or Story 78.2's count rule, so a full revert of such a fix reads as "stands".
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py::_undone`: rule (a) needs every telling added line gone, and rule (b) needs each added line's count to drop and each removed line's count to rise, which cannot both hold for one stripped text; the reviewer's in-process probe of a full revert of a try/except-wrapping fix gave `_undone(...) == False`. The class predates Story 78.2 (Story 77.2's floor).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L2; deferred under operator ruling D72
+  fix: drop the stripped lines common to a hunk's removed and added lines from both telling sets before either rule runs, then replay `29ed526669..870b8c6437` and `29ed526669..3bc0160e1d` by id; the change amends CAP-102's survival clause.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-2-2: a worktree cannot run skf-update-skill headless
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: `skf-update-skill` halts at its init in a worktree, because the gitignored forger sidecar `_bmad/_memory/forger-sidecar/forge-tier.yaml` (and the forge-data provenance map of the active export) exist only in the primary checkout, so Story 78.2's 0.1.8 re-anchor was finished through the workflow's helpers instead of the workflow end to end.
+  evidence: Story 78.2's Spec Change Log (the 0.1.8 re-anchor entry) records the halt (`init:forge-tier`, "no forge-tier.yaml; run setup first") and the helpers run in stage order; `.claude/skills/pyforge-doctor/0.1.8/pyforge-doctor/provenance-map.json` is the result, and doctor's `tests/meta/test_skf_domain_skill.py` passes on it.
+  location: .claude/skills/pyforge-doctor/
+  origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L3; deferred under operator ruling D72
+  fix: document the trap where the skill re-anchor steps live (copy or link the forger sidecar into a worktree before a headless `skf-update-skill`), record it in team memory, and optionally re-run the workflow with the sidecar present to confirm the 0.1.8 output is byte-identical.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-2-3: hunk-survival reads each fix commit's post-image even when no hunk needs it
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci.md`
+  summary: `_Repo.reverted` reads the fix commit's post-image with `git show` for every changed text file it judges, even when every hunk's lines still stand, and `_undone` rebuilds the stripped head and post-image lists for each hunk that reaches the count rule, so each such hunk costs O(n) plus O(k·n) for its counts.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py::reverted` reads the post-image before any hunk is judged; the reviewer measured the audited replay `29ed526669..3bc0160e1d` at about 16.2 s against 14.2 s before Story 78.2 (+14%, noisy).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  origin: doctor Story 78.2's independent review (`review-78-2`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L4; deferred under operator ruling D72
+  fix: read the post-image lazily, only when a hunk's `left` lines no longer read contiguous, and build one stripped `Counter` per file for head and for the post-image.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-3-1: burn-down-audit reads a table or heading inside Markdown code, and counts N/A or an en dash as filled
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
+  summary: `burn-down-audit`'s Audit reader does not model Markdown code: an `## Audit` heading and a complete example table inside a fenced code block pass a `done` spec with no real audit, a fenced `## Audit` placed before the real section fails a spec whose audit is complete, and a table in a four-space indented code block counts. Only `-`, `—`, `TBD` and `TODO` read as empty, so `N/A`, `?` and an en dash read as filled.
+  evidence: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_audit_section` matches the first `## Audit` line and `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_audit_missing` reads every pipe-led line of the section, neither skipping fenced or indented code; the reviewer's probes at `71ba0282ec` show each effect. No tracked burn-down spec has such a section today (warden Story 38.1 is the one burn-down story).
+  location: src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py
+  origin: doctor Story 78.3's independent review (`review-78-3`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L2 (the separator-row part landed as a review follow-up); deferred under operator ruling D72
+  fix: skip fenced and indented code in both readers, and decide (a CAP-103 reading, recorded in the Spec's memlog) whether `N/A`, `?` and an en dash are placeholders.
+  owner: doctor
+  severity: low
+  status: open
+
+### DW-doctor-78-3-2: the 78.x per-hunk AC predicates print uncovered: [] for an unpinned name-error hunk
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit.md`
+  summary: The AC predicate of doctor Stories 78.2 (AC10) and 78.3 (AC9) collects uncovered hunks by `why == 'name-error'`, but prove-row writes `why: 'name-error, uncovered'` on the hunk it unpins, so the predicate prints `uncovered: []` while it exits 1; the exit code is right and the printed list misleads.
+  evidence: Story 78.3's AC9 run at `71ba0282ec` printed `uncovered: []` and exited 1 on `sources/__main__.py @@ -54` (`name-error, uncovered`); `src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py::_judge_hunks` sets that `why`.
+  location: _bmad-output/projects/pyforge-doctor/planning-artifacts/specs/
+  origin: doctor Story 78.3's independent review (`review-78-3`, branch `claude/phase3-lane-doctor-456e8f`, 2026-12-02), finding L5; deferred under operator ruling D72
+  fix: match `why` by prefix (`startswith('name-error')`) in the story specs' predicates at their next re-derive, or print the unpinned hunks' `why` beside the list.
+  owner: doctor
+  severity: low
   status: open

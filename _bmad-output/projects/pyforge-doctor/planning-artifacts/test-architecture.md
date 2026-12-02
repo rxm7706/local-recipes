@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: 3e2546ac94ff89f0
-story_count: 219
+source_fingerprint: feae2920b2e0f6b0
+story_count: 222
 test_file_count: 134
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 219
-- **Epics parsed:** 79
+- **Stories parsed:** 222
+- **Epics parsed:** 80
 - **Test files inventoried:** 134 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `3e2546ac94ff89f0`
+- **Source fingerprint:** `feae2920b2e0f6b0`
 
 ## Risk Assessment
 
@@ -115,6 +115,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 79: The skills catalog reads only the skill directories git keeps (spec-pyforge-doctor CAP-84)
 - Epic 80: Capability-effect greps only the Python files it counts (spec-pyforge-doctor CAP-17)
 - Epic 81: The review's findings on Stories 79.1 and 80.1 are fixed (spec-pyforge-doctor CAP-84 and CAP-17)
+- Epic 78: The Cursor pilot's audit closes doctor's four gate gaps (spec-pyforge-doctor CAP-29 and CAP-102 amended; CAP-103)
 
 ## Test Inventory
 
@@ -475,6 +476,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 76.2 | the burn-down's quick fixes | none observed |
 | 77.1 | deferred-work-check holds a resolution line to the evidence its verdict needs | none observed |
 | 77.2 | a resolved row's fix survives the branch and a test-only row touches only tests | none observed |
+| 78.1 | a resolution line a branch writes cites only what exists | none observed |
+| 78.2 | hunk survival counts a repeated line and fails closed in CI | none observed |
+| 78.3 | a burn-down story cannot read done with an empty audit | none observed |
 | 79.1 | The skills catalog reads only the skill directories git keeps | none observed |
 | 80.1 | Capability-effect greps only the Python files it counts | none observed |
 | 81.1 | the skills catalog says when git cannot list its skills, and two texts are co... | none observed |

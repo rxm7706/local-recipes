@@ -8,7 +8,7 @@ sources:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md
   - docs/governance/ci-surfaces.yaml
   - scripts/platform-ci-local.sh
-verified: 2026-11-30
+verified: 2026-12-02
 ---
 
 # How to run and read the pre-push preflight
@@ -75,7 +75,7 @@ A run has one of two scopes, chosen by the variable `PYFORGE_PREFLIGHT_SCOPE`:
 
 | Scope | What runs |
 | --- | --- |
-| `full` | Every lane CI selects for the diff. This is the merge bar. |
+| `full` | Every lane CI selects for the diff, and `preflight-prove-rows`, which proves every fixed deferred-work row the branch resolves, hunk by hunk, in the station environments the run installs first (steward Story 157.2). It has no CI counterpart, so the full scope always runs it, and the `pyforge/preflight-full` receipt requires it green. This is the merge bar. |
 | `touched` | Only the lanes the diff changes, five fast detectors in place of `detectors-ci`, and lint and types when Python under `src/` changed. Every other lane is journaled as deferred: CI arbitrates it. |
 
 When the variable is unset, the feature flag `pyforge.steward.preflight_ci_arbitrates` decides: on means `touched`. The flag is on in the `dev` environment, so a bare run on a laptop is a `touched` run.

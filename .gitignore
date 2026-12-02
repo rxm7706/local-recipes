@@ -827,6 +827,11 @@ data.locks/
 # acquire, only a live flock hold does), so it's ignored rather than
 # tracked either way.
 _bmad-output/projects/*/planning-artifacts/specs.lock
+# Story 136.7 (AD-42): every other marshal lock's sidecar; release removes each, so only a crashed holder leaves one.
+_bmad-output/projects/*/planning-artifacts.lock
+_bmad-output/projects/*/planning-artifacts/sprint-status-ledger.yaml.lock
+_bmad-output/projects/*/planning-artifacts/deferred-work-ledger.md.lock
+/.marshal-kit.lock
 
 # spec_surface_check.py --write-baseline (Story 12.5, DW-13-5-2/-3): the
 # advisory-flock sidecar (deliberately never unlinked) and the atomic-replace

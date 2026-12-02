@@ -30,6 +30,7 @@ from pyforge.doctor.sources import (
     bmad_config,
     bmad_method,
     board,
+    burn_down_audit,
     capability_effect,
     capability_ledger,
     chain,
@@ -117,6 +118,8 @@ _EXPECTED_DISPATCH = {
     "writer-lock": writer_lock.gather,
     # Story 77.2 (spec-pyforge-doctor CAP-102) -- a resolved row's fix survives the branch.
     "hunk-survival": hunk_survival.gather,
+    # Story 78.3 (spec-pyforge-doctor CAP-103) -- a burn-down story reads done only with its audit written.
+    "burn-down-audit": burn_down_audit.gather,
 }
 
 

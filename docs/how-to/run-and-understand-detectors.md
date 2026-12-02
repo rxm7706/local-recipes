@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py
   - docs/reference/judgement-vocabulary.md
   - docs/governance/guild-roster.json
-verified: 2026-11-30
+verified: 2026-12-02
 ---
 
 # How to run and understand Detectors
@@ -29,7 +29,7 @@ pixi run -e pyforge-guild detectors -- --json   # machine-readable rows
 pixi run -e pyforge-guild detectors -- --jobs auto   # run script detectors in parallel
 ```
 
-In CI (`.github/workflows/detectors.yml`) the sweep itself is advisory: its findings are annotations and the step exits `0`. Four steps block on their own, each re-running one check after the sweep with its exit code standing, by an operator ruling: `cfe_rebuild_guard_check.py`, Doctor's `ledger-regression`, and, since ruling D1 of 2026-11-29, Doctor's `deferred-work` (a resolution line carries its evidence) and `hunk-survival` (a resolved row's fix survives the branch). [How to run a deferral burn-down](run-a-deferral-burn-down.md) uses the last two.
+In CI (`.github/workflows/detectors.yml`) the sweep itself is advisory: its findings are annotations and the step exits `0`. Five steps block on their own, each re-running one check after the sweep with its exit code standing, by an operator ruling: `cfe_rebuild_guard_check.py`, Doctor's `ledger-regression`, and, since ruling D1 of 2026-11-29, Doctor's `deferred-work` (a resolution line carries its evidence) and `hunk-survival` (a resolved row's fix survives the branch), which the step runs with `--fail-unevaluable` so that a range it cannot read fails the step instead of passing on a warning (doctor Story 78.2), and Doctor's `burn-down-audit` (a burn-down story reads `done` only with its independent audit written, doctor Story 78.3). [How to run a deferral burn-down](run-a-deferral-burn-down.md) uses the last three.
 
 `--jobs N` runs up to N script detectors at once (`auto` is the logical CPU count; the default is 1). Results keep the registry's order either way.
 

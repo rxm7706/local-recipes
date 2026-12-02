@@ -14164,6 +14164,110 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `spec-feature-flag-governance` Q1); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
   `spec-pyforge-marshal`.
 
+- **2026-11-30 (Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked
+  files) — Ruled:** the Cursor pilot ran on 2026-11-30 (warden Story 38.1, PR #2465, merged as `61a9c63eeb`), and its
+  independent audit passed it. Its eight gate rows are doctor's and steward's; none is marshal's. Operator rulings of
+  2026-11-30: D30 ("One PR for all": Phase 3, the eight gate rows and the parity rollout, is one planning commit, one
+  Fable review, then one branch and one PR; amended the same day by D37: the Phase 3 PR lands its ready Stories, and
+  each blocked Story lands later in its own PR once the operator unblocks that harness); D31 ("Mint all, others
+  blocked": only `cursor-agent` and `agy` are installed here, so Antigravity Stories are minted ready to build, and
+  Codex, Copilot and Devin Stories are minted blocked, each naming the install or session that unblocks it); D33
+  (`bmad-build-auto`, `bmad-loop-resolve` and `bmad-loop-sweep` join the curated `.agents/skills` set, so an
+  Antigravity or Codex dispatch finds the skill its prompt names); D34 ("Yes, dispatch worktrees only": marshal writes
+  agy workspace trust only for its own dispatch worktrees, journaled, as `seed-claude-consent` does for Claude; the
+  same rule holds for Codex when its Story unblocks; restated the same day by D38). The Fable planning review of
+  `5018d3cb6f` brought four more rulings that touch marshal, all 2026-11-30 ("agree with all recommendation, all
+  approved"): D37 (above); D38 (D34 as first worded could never fire, since every dispatch worktree sits at
+  `<primary>/.worktrees/dispatch-<slug>-<key>`, never under a loop home: marshal trusts exactly the path
+  `dispatch_worktree_path()` returns for the run, never `~`, the primary checkout, a loop-home root or a prefix, and
+  refuses the run with `MRS-DISP-003` when that path is not trusted after the write; Codex follows the same rule); D39
+  (a generated depth-1 projection of the eight station skills under `.claude/skills/`, from scribe Story 43.3's
+  generator, so a tracked station link may point below a versioned skill directory); D40 (no tracked `.mcp.json` until
+  the Copilot CLI's record exists, steward Story 158.4, so marshal's `.mcp.json` half of Story 136.4 waits with it as
+  Story 136.5). The re-review of the fix commit `ee376d331d` brought two more that touch marshal, both 2026-11-30:
+  D46 (an amended CAP that reads `shipped` keeps it for its built part, and each clause a 2026-11-30 amendment added
+  reads `(unbuilt; Story n.m)`, or `(unbuilt; Story n.m, blocked)`, until that Story lands; for marshal, CAP-6,
+  CAP-133, CAP-165 and CAP-306, with CAP-133's comparison corrected to HEAD's tracked content plus the entries `init`
+  recorded); D47 (the re-review's fixes applied: 43.3 need only land before the first live Antigravity dispatch, so
+  136.2 no longer waits for it; marshal's trust write holds the settings file's advisory lock across its read, write
+  and read-back, runs after the run's intent is journaled, and is re-read right before the launch, with agy's own
+  unlocked writes named as residual risk in AD-11; the per-home `adapters sync` after 43.3's merge is scribe's
+  deferred-work row `DW-scribe-43-3-1` and a team-memory record, which Story 136.4 cites). The third look at
+  `61b3b08a40` brought two more that touch marshal, both 2026-11-30 ("Accept all four", confirmed as read): D50 (the
+  advisory lock every marshal lock rides on, Story 4.9's primitive under AD-42, unlocks and closes before it unlinks
+  its sidecar, so a waiter on the old file and a caller that opens a fresh one can both hold it when three contend; a
+  marshal Story fixes it in the Phase 3 PR: release unlinks while it still holds the lock, then unlocks and closes,
+  and acquire re-checks the inode after `flock` and retries on a mismatch; 136.2's trust write depends on it, and its
+  "cannot lose" wording holds only with it); D51 (every harness's live record carries an observed reason equal to the
+  roster entry's, and steward Story 158.1 re-verifies Claude from marshal's `claude.toml` argv and rewrites that
+  profile's evidence, with a marshal co-governor line). D49 and D52 are doctor's, steward's and scribe's, and D53's
+  render moves no marshal CAP text. The fourth look at `af667ccc03` brought one more that touches marshal, 2026-11-30
+  ("Accept (a) for both", confirmed as read): D57 (it reverses D56, which had added Cursor to 158.1). Cursor's
+  re-verification moves to a new steward Story, 158.7, in its own later PR. Cursor's 2026-11-30 record in marshal's
+  `cursor.toml` stands until 158.7 writes a new one from an observed denial, since every station's
+  `harness_preference` is cursor. 158.7 also settles the argv marshal launches Cursor with (D57 named
+  `--approve-mcps --force`, as Story 156.5's session used; D61 below keeps `--approve-mcps` in the probe only) and
+  what counts as Cursor's observed reason, given that Cursor masks an MCP denial as a generic hook block. So marshal's co-governor line for `cursor.toml` belongs to 158.7. Story 158.1
+  re-verifies Claude only, and in marshal's `tests/meta/test_harness_profiles_live_verified.py` it moves only
+  Claude's evidence assertion; Cursor's still names `spec-156-5`. D58 is doctor's and steward's, and D59's render
+  moves no marshal CAP text. That look's lock findings, the Medium "136.7: residual races" and the 136.x Lows, ride
+  Story 136.7 with no ruling, fix-now as the default. The fifth look at `5719903647` brought two more that touch
+  marshal's Cursor profile, not Epic 136, both 2026-11-30 ("Accept (a) for both", confirmed as read): D60 (dispatch
+  reads the tracked overlay `_bmad-output/harness-profiles/cursor.toml`, which carries no hook record; marshal Story
+  137.1, on `main` in its own PR, and steward 158.7 handle that overlay, and no 136.x Story touches it) and D61
+  (`--approve-mcps` never enters Cursor's `argv` or `fix_only_argv`; `--force` is already the live posture through
+  that overlay). D62's render moves no marshal CAP text. That look's win-64 Medium and its 136/43 Lows ride Story
+  136.7, fix-now as the default. The seventh look at `a68f8a10f1` brought one more that touches marshal, 2026-11-30:
+  D66 (each row-fixing Story's independent review, and its follow-ups, land before any dependent Story's first
+  commit, so Story 136.1 waits for doctor Story 78.3's, and Story 136.4 for Story 136.7's). That look's Medium on
+  136.7's import guard and its 136.x Lows ride Stories 136.7 and 136.1, fix-now. The eighth look at `2629c7dd22`
+  brought one more that touches marshal, 2026-11-30: D68 (the chain approved for implementation once its M1-M4 land;
+  M1 ends rule 6's window at a row's last fix commit, as Story 136.1's Binding reads doctor Story 78.3's row, and M4
+  lands 78.3's SKF re-anchor commit before Story 136.1). No marshal CAP text moves. Three facts were found at
+  `61a9c63eeb`. The loop-home root is resolved in fourteen
+  files, four ways, and
+  ten of them ignore `BMAD_LOOP_HOME_ROOT`, so marshal can provision homes where steward's gates, doctor's gather and
+  the watchdogs never look. No marshal profile launches `agy` (the `gemini` profile is the Gemini CLI's), and Codex has
+  none. Once scribe Story 43.3 tracks `.agents/skills/<name>` links and steward Story 158.4 (D40) tracks a root
+  `.mcp.json` without `marshal`, a loop home's fast-forward silently replaces marshal's derived skill link and its
+  rendered `.mcp.json`, and sync, conform and preflight go red. **For marshal:** this entry binds four capabilities,
+  realizes a fifth (CAP-4, under which Story 4.9 built the advisory lock, with no text change), and decomposes as Epic
+  136, seven Stories. `spec-pyforge-core` CAP-15 is minted (this file is the core Spec's owner
+  Dream): the loop-home root resolves in one leaf function, `pyforge.core.loop_home`, and no other file holds the
+  directory name or the variable outside reasoned pins (Story 136.1, which moves all fourteen callers and pins the
+  session hook's guard, `pre-shell.py:1251`, until steward Story 158.6 moves it and removes the pin).
+  `spec-pyforge-marshal` CAP-306 is amended: Antigravity gets its own profile, `antigravity.toml`, launching `agy`;
+  Codex gets `codex.toml`; each ships without the hook record and stays refused until steward's live verification
+  writes it from an observed denial (158.2, 158.3); marshal writes a harness's workspace trust only as D38 restates
+  D34; the success names the recorded profiles by rule (Story 136.2, ready, and Story 136.3, blocked by D31 until the
+  operator installs the `codex` CLI, 0.139 or later, signs it in and trusts this repository as a Codex project). CAP-6
+  is amended: a tracked per-skill tree is completed beside its links, never replaced, and only the links the
+  projection made are removed (Story 136.4; its spine rule, AD-36, reads a link's identity from its target's
+  `SKILL.md` when the link points below a versioned skill directory). CAP-133 is amended: refresh restores marshal's own merged `.mcp.json` before a fast-forward and
+  re-merges it after, and refuses a hand edit it did not write (Story 136.5, blocked with steward 158.4 by D40). Copilot
+  keeps its profile, and steward 158.4 writes its record. Devin's profile is a stub with a guessed argv, and steward
+  158.5 leaves its correction to marshal, so Story 136.6 corrects it from the installed CLI before 158.5 records it
+  (the review's finding C9; blocked by D31). Story 136.7 makes the advisory lock admit one holder at a time however
+  many contend (D50; AD-42 amended; it carries `DW-marshal-phase3-review-2026-11-30-1`), and Story 136.2 depends on it.
+  The fourth look widened 136.7 in four ways. `deploy reconcile-completions` locks the ledger file, the one land and
+  `sprint-ledger-sync` lock, instead of its directory, so the three writers of a ledger exclude each other
+  (`DW-marshal-phase3-review-2026-11-30-2`). Release removes only the file it holds, and AD-42 names a process still
+  on old code as residual risk. `fs_local` imports `fcntl` only off win32, where `pyforge-foundry-full` installs
+  marshal (`DW-FU-4-9`). The four unignored sidecars get `.gitignore` lines. The fifth look adds two more.
+  `sprint-ledger-sync` keeps its direct write on win32, where marshal's lock refuses, so the script does not exit on
+  every write there. A reconcile during a land push now waits on land's ledger lock and refuses after its 5 s, which
+  136.7 states as intended.
+  **Constraints:** no new exit code; with `BMAD_LOOP_HOME_ROOT` unset every
+  caller answers as before; `seed_claude_consent.py` keeps its `~/.bmad-loops` scope; the tracked `.mcp.json` never
+  lists `marshal`, which marshal merges inside loop homes only; no user setting of any harness is written except D38's
+  exact-path trust entry, journaled; no flag (the resolver is a refactor, the profiles are a gate's input, and 136.4,
+  136.5, 136.6 and 136.7 are fixes); no caller of the advisory lock changes except `deploy reconcile-completions`,
+  whose lock moves from the ledger's directory to the ledger file, and `sprint-ledger-sync`'s win32 branch, which
+  keeps its direct write (136.7); the Phase 3 PR lands 136.1,
+  136.7, 136.2 and 136.4 with doctor Epic 78, steward Epics 157 and 158 and scribe Epic 43, and 136.3, 136.5 and 136.6
+  land later in their own PRs (D30 as amended by D37); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+  Owners `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.7).
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream

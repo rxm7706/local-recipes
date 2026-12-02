@@ -1469,6 +1469,23 @@ def _add_preflight_subparsers(preflight_parser: argparse.ArgumentParser) -> None
         help="the station whose ledger holds the row (row ids repeat across stations' ledgers)",
     )
     prove.add_argument("--json", action="store_true", help="print the report as one JSON document")
+    prove.add_argument(
+        "--per-hunk",
+        action="store_true",
+        help=(
+            "also revert each judged hunk of the fix alone and run every node the row names against it; exit 1 on a "
+            "hunk no test pins (Story 157.1)"
+        ),
+    )
+    prove_all = preflight_subs.add_parser(
+        "prove-rows",
+        help=(
+            "prove every fixed deferred-work row the branch resolves since its merge-base with origin/main (exit 0 "
+            "every row proved or none resolved, 1 a row not proved, 2 a row cannot be judged; Story 157.2 / CAP-186)"
+        ),
+    )
+    prove_all.add_argument("--per-hunk", action="store_true", help="judge every row hunk by hunk (Story 157.1)")
+    prove_all.add_argument("--json", action="store_true", help="print the report as one JSON document")
     receipt = preflight_subs.add_parser(
         "receipt",
         help="the full preflight's receipt, the commit status pyforge/preflight-full (Story 156.2 / CAP-159)",

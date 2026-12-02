@@ -400,11 +400,13 @@ def _baseline_lock():
     # os.replace swaps the baseline's inode, so a lock held on the baseline
     # would not exclude the next locker. Holding an advisory flock across the
     # whole read -> merge -> write span closes the DW-13-5-2/DW-13-5-3
-    # lost-write race. No timeout, no staleness detection, no retry, and the
-    # lockfile is never unlinked (unlink-while-others-wait recreates the
-    # race) -- the herald/marshal precedent (pyforge.herald.locking,
-    # fs_local.acquire_advisory_lock) mirrored inline, since this script must
-    # stay stdlib-only. Path resolved here at call time so the sidecar always
+    # lost-write race. No timeout, no staleness detection, no retry, and this
+    # script's lockfile is never unlinked (an unlink while others wait would
+    # recreate the race), inline since this script must stay stdlib-only.
+    # Marshal's primitive (fs_local.acquire_advisory_lock) differs: its release
+    # unlinks its sidecar while it still holds the lock, then unlocks and
+    # closes, and its acquire re-checks the inode and retries (Story 136.7).
+    # Path resolved here at call time so the sidecar always
     # sits beside whatever BASELINE currently points at (the test harness
     # repoints REPO_ROOT in a patched copy of this script, which moves
     # BASELINE and the sidecar together).

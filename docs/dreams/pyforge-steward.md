@@ -8993,3 +8993,141 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   recorded only from a live denial; no `pixi add` or `pixi update`; flags: the gates, the hook and the checks carry
   `flag-exempt: detector-or-gate`, the how-to is documentation, the fixes carry none; no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-steward`.
+
+- **2026-11-30 (the Cursor pilot's gate gaps close, and the session hook reaches every first-class harness) — Ruled:**
+  the Cursor pilot (warden Story 38.1, PR #2465) passed. Its independent audit found four places where steward's gates
+  let a burn-down's failure through (warden `spec-38-1-the-cursor-pilot-s-four-warden-fixes.md` § Audit, findings S1 to
+  S4; rows DW-steward-cursor-pilot-2026-11-30-1 to -4). `prove-row` cannot judge a new test in an existing test file,
+  and it judges a fix only as a whole, so the pilot's unpinned sub-fixes would have passed. Nothing runs it. The receipt
+  can be posted by hand, and a push can skip the pre-push hook with no line in the skip journal. Two admin routes around
+  the required checks, the REST merge and a direct push to `main`, pass the session hook. Phase 3 of harness parity
+  also carries the rest of the hook's rollout named in the 2026-11-29 entry. Operator rulings of 2026-11-30 (the gap
+  analysis, Tier 3,
+  `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`,
+  section 1): D30 (Phase 3 is one planning commit, one review and one branch; as amended by D37 the same day, its PR
+  lands the ready Stories, and each blocked Story lands later in its own PR once the operator unblocks its harness, so
+  the gate fixes do not wait for those live verifications), D31 (only `cursor-agent` and `agy` are installed here; the Codex, Copilot and Devin
+  Stories are minted blocked, each naming the act that unblocks it) and D35 (a fixed row whose fix has a hunk no test
+  pins reds the full preflight, and so the receipt). D34 (marshal writes `agy` trust only for the dispatch worktrees it
+  creates; restated by D38 as exactly the path `dispatch_worktree_path()` returns) is marshal's. **For steward:** this entry binds `spec-pyforge-steward` CAP-186 (amended: a node that
+  `origin/main` does not define is `absent`, a node under the repository's `tests/` runs in `pyforge-guild`,
+  `--per-hunk` proves each hunk of a fix, and `prove-rows` judges every fixed row a branch resolves), CAP-159 (amended:
+  a full run carries the blocking lane `preflight-prove-rows`, and the receipt names the journal run that earned it, in
+  a shape the CI step checks against the pull request's head), CAP-165 (amended: three new denials,
+  `preflight-receipt-hand-post`, `git-push-skips-pre-push-hook` and `git-push-to-main`, and the REST merge under
+  `gh-pr-merge-admin`; the MCP rule reads every harness's spelling and any server-name prefix; Antigravity, Codex, the
+  Copilot cloud agent and Devin register the hook, each recorded only from a live denial; the root `.mcp.json` is
+  tracked once Copilot's record exists; the loop-home guard covers both roots core's resolver names; the success names
+  no count of ids) and CAP-183 (amended: six
+  advisory desktop rows). It realizes `spec-pyforge-marshal:CAP-306`, `spec-pyforge-mason:CAP-25`,
+  `spec-pyforge-core:CAP-15` and `spec-pyforge-scribe:CAP-27` with no text change. It decomposes as two Epics. Epic 157,
+  the pilot's four gate gaps: Stories 157.1 (`prove-row` judges a new test in an existing file and proves each hunk),
+  157.2 (a full preflight proves every fixed row the branch resolves, and the receipt requires that lane), 157.3 (the
+  receipt names its run; a hand-posted receipt and a push that skips the pre-push hook are denied) and 157.4 (the REST
+  merge and a direct write to `main` are denied; marshal finalize's promote push keeps working, since it runs inside
+  marshal's own process). Epic 158, the hook's rollout: Stories 158.1 (the MCP rule reads any spelling and prefix, and
+  one meta-test holds every MCP config to one rule), 158.2 (Antigravity, live-verified with `agy -p`, and its tracked
+  `.agents/mcp_config.json`), 158.3 (Codex), 158.4 (the Copilot cloud agent, and the Copilot CLI that marshal's Copilot
+  profile launches; then the root `.mcp.json` that Claude Code and the Copilot CLI share, with `conda_forge_server`
+  alone, never `marshal`, whose MCP server carries an outward push no hook gates; marshal Story 136.5 merges marshal's
+  entry inside loop homes), 158.5 (Devin CLI, after marshal Story 136.6 corrects its profile) and 158.6 (six advisory `steward init` rows:
+  the Claude instruction-file mode, the MCP server's environment, the CFE data set, `GH_TOKEN` by presence, the
+  loop-home root and tmux; the hook's loop-home guard reads the same resolver, a governance act on its `trigger`
+  text). Three Stories are blocked (D31). 158.3 waits for the operator to install the `codex` CLI here (0.139 or
+  later), sign it in and trust this project in Codex. 158.4 waits for the operator to start a Copilot cloud agent session on a branch of this
+  repository, with `conda_forge_server` in its cloud-agent MCP settings, and to install and sign in the Copilot CLI;
+  the profile's record needs a denial in both. 158.5 waits for the operator to install the Devin CLI here and sign it
+  in. Doctor's Epic 78, scribe's Epic 43 and marshal's Epic 136 land in the same PR, except the blocked Stories (D37).
+  **Amended the same day after the Fable planning review of `5018d3cb6f`** (operator rulings D37 to D42, the gap
+  analysis section 1): D37 lands the Phase 3 PR without the blocked Stories 158.3, 158.4 and 158.5, each later in its
+  own PR; D38 has Antigravity and Codex live-verified in a worktree at the exact path `dispatch_worktree_path()`
+  returns, trusted at that path only; D40 tracks no MCP config before every harness that reads it is live-verified,
+  so 158.1 lands the parser and the matcher only and the root `.mcp.json` moves into 158.4; D41 accepts `--per-hunk`
+  judging `.py` hunks with an AST change only, as a planner's deviation from D35, each other hunk listed by path and
+  counted in the receipt; D42 approves the render of CAP-165 and CAP-186 these fixes move. The review's other fixes
+  ride the same Stories: a row is judged at its own fix commit, a failure is read from the node's JUnit XML and never
+  from a missing name, the receipt is posted only from a green full journal record, the hook-skip denial reads git's
+  environment, and the loop-home guard covers both roots. **Amended again the same day after the re-review of the fix
+  commit `ee376d331d`** (operator rulings D45 to D47, the gap analysis section 1): D45 narrows the `name-error` case, so a
+  hunk is set aside only when it does nothing but add top-level definitions and every test errors on one of their names;
+  every other such hunk, the mixed case included, is unpinned and blocks, and doctor's row tests run as subprocesses.
+  D46 keeps CAP-159, CAP-183 and CAP-186 `shipped` for what is built and marks each clause added on 2026-11-30 unbuilt
+  until its Story lands; CAP-165 reads `ready`, so it needs no mark. D47 applies the re-review's other fixes: a test
+  errors only on a name the reversal removes, a row is judged with its own tests, the lane's report outlives its scratch,
+  a hand-written journal is named instruction-only, a deletion of `main` keeps its own denial, the live Claude denial
+  runs as marshal dispatches it, Devin's own capture answers whether it reads `.mcp.json`, the blocked Stories write
+  where scribe's cut moves the session-guardrails text, and scribe alone rewrites the `/.agents/` ignore comment.
+  Doctor's citation check lands before the first steward closure, so it judges every one. **Amended a third time the
+  same day after the third look at `61b3b08a40`** (operator rulings D49 and D51 to D56, the gap analysis section 1):
+  D49 stops a crash from counting as proof. Each test first asserts that its entry point did not crash, carrying the
+  exception line, and `prove-row` reads that line as it reads any failure: a crash on a name the reverted fix removes
+  proves nothing, and any other crash still fails (D54 confirms that reading). A collection error's missing name is
+  read from its last error line, never its fixed message. Since a helper reverted apart from its use now reads as set
+  aside, each set-aside hunk names the hunk that uses it, which must be pinned (D55, which amends D45). D51 holds every
+  harness's live record to the observed reason CAP-165 already requires: each live denial is recorded from the
+  session's own kept output. D56 has Story 158.1 re-verify both harnesses already recorded, Claude with the argv
+  marshal dispatches it with and Cursor with `cursor.toml`'s, and rewrite both records. D52 corrects only scribe's
+  wording, and D53 approves the one render of CAP-186 these fixes move; CAP-165's text does not move. **Amended a
+  fourth time the same day after the fourth look at `af667ccc03`** (operator rulings D57 to D59, the gap analysis
+  section 1): D57 reverses D56. Cursor's re-verification leaves Story 158.1 for a new Story, 158.7, which is not
+  blocked (`cursor-agent` is installed) but lands in its own PR after this one; Cursor's 2026-11-30 record stands until
+  158.7 writes a new one, since every station dispatches to Cursor first. 158.1 keeps Claude only. Both probes install
+  the `local-recipes` environment first, and a re-verification that fails leaves the old record standing. 158.7 settles
+  Cursor's argv (`--approve-mcps --force`, as Story 156.5's session used) and what counts as Cursor's observed reason
+  when it shows its own text instead of the hook's for an MCP denial: that text, with the hook's reason for the same
+  call replayed from the kept output. D58 judges the commits that prepare a fix: the commits after a ledger's previous
+  closure that touch a row's files may only add names, each used by a pinned hunk of the fix commit, so registrations
+  and wiring go in the fix commit; and a set-aside hunk no pinned hunk uses now fails the row outright. The blocked
+  Stories may spend the 256 bytes scribe's cut keeps, up to the 16 KiB cap itself. D59 approves the render of the
+  CAP-165 and CAP-186 text these fixes move: an observed reason contains the roster's, and the preparatory-commit and
+  uncovered-hunk rules. **Amended a fifth time the same day after the fifth look at `5719903647`** (operator rulings
+  D60 to D62, the gap analysis section 1): D60 found that dispatch never read Cursor's packaged record, since the
+  repository's own Cursor overlay replaces the packaged profile whole and carried none, so every unattended Cursor
+  dispatch was refused; a small marshal Story, 137.1, restored the record in the overlay on `main` ahead of this PR,
+  and 158.7 writes its new record into both files alike and reads it the way dispatch does. D61 keeps
+  `--approve-mcps` out of Cursor's dispatch argv, where it would load the 10 GB recipe environment in every worktree
+  and approve every MCP server Cursor finds: it stays in the probe, so Cursor's dispatch record covers the shell and
+  edit denials and its MCP denial is shown under the probe; `--force` was already live. 158.7 replays the payload
+  Cursor really sent, beside a control call that runs, and now waits, blocked, until this PR merges and the operator is
+  present, since a serial drain would otherwise dispatch it unattended. D62 approves the render of the CAP-165 and
+  CAP-186 text these fixes move: a set-aside hunk may be any pure add, an import or a class member included, and a
+  fix's preparation is judged from the branch's start, merges and the fix's own files included, while another row's
+  preparation is left to that row. A size ruling for scribe's cut never shrinks the blocked Stories' room under the
+  16 KiB cap. **Amended a sixth time the same day after the sixth look at `8c4eb8103d`** (operator rulings D63 to D65,
+  the gap analysis section 1): D63 amends D45. A hunk that only adds names, reached by some of a row's tests and left
+  alone by the rest, is set aside rather than failed, and still needs a pinned hunk that uses it; a name reached only
+  through a lookup with a fallback is the risk this accepts, and the how-to says so. A hunk that does more than add
+  names still fails when any test cannot reach it. D64 lets a fix take a second commit: when a review sends a fix back
+  and the follow-up re-cites the row, all the row's fix commits are judged together as one fix, at the last one's
+  tree, and history is never rewritten. A hunk counts as only adding names when every name is new and nothing runs as
+  the module loads, in the fix itself as in its preparation, and another row claims a preparatory commit only when its
+  fix comes after it. A Story that closes no row lands after the fix of any later row whose files it touches. 158.7
+  keeps both control sessions' first events, compares the permission field as data, ties each denial in its record to
+  the argv that ran it, and observes which servers a dispatch session loads, the premise of D61; marshal Story 137.1
+  merged as PR #2466. D65 approves the render of the CAP-186 text these fixes move, and of
+  spec-pyforge-marshal:CAP-306's, which now lets an overlay repeat the packaged record verbatim. **Amended a seventh
+  time the same day after the seventh look at `a68f8a10f1`** (operator rulings D66 and D67, the gap analysis section
+  1): D66 orders the reviews. A review follow-up that lands after a Story built on its fix pulls that Story's commit into
+  the fix being judged, where it fails, so each fix's own review and its follow-ups now land before the first commit of
+  any Story that depends on it; a follow-up too late for that order re-cites the latest row whose fix touched the same
+  lines. A hunk only adds names when no builtin and no base class already binds them, and never on a decorated class or
+  a class built on something from outside the repository, which also retires the Django risk the how-to named; a
+  follow-up that only adds a test joins the fix it re-cites; and a failing test pins a hunk whatever the other tests
+  show. 158.7 stops reading Cursor's first event, which always says "default" and lists no server, and shows instead
+  what `--force` lets through and what a session without it is refused, and that a dispatch session never reaches the
+  recipe server. D67 approves the one render of the CAP-186 text these fixes move. **Amended an eighth time the same
+  day after the eighth look at `2629c7dd22`** (operator ruling D68, the gap analysis section 1): D68 approves the chain
+  for implementation once four small fixes land. A fix's preparation is judged right up to its last commit, so nothing
+  slipped in between a fix and a follow-up that only adds a test escapes the proof. Two Stories that edit the same CI
+  workflow lines take turns, each finishing its review first, and doctor's skill re-anchor lands inside its own Story.
+  158.7 runs the dispatch session first, checks that Cursor holds no standing approval for the recipe server, shows the
+  server's tool missing in that session, and leaves removing the probe's approval to the operator.
+  **Constraints:** one script serves
+  every harness; a record is written only from an observed live denial of a governed write, a gated shell command and a
+  `conda_forge_server` submission for a recipe that does not exist (D29); a harness gets a tracked MCP config only after
+  the live MCP denial of every harness that reads it, and none before (D40); each `session_denials` change, a `trigger` text included, is a
+  governance act landed with its matcher, and a fail-closed refusal adds no id; the receipt's shape is no secret, so it
+  stops an agent, not a person holding the token; `PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out; marshal
+  finalize's push and the ruleset's bypass do not move (D20); only the operator installs a CLI, trusts a project,
+  starts a cloud session or flips a `blocked` key; no `pixi add` or `pixi update`; no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-steward`.

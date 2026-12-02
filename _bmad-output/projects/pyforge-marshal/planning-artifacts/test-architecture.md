@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: aeecc1ca89e1f544
-story_count: 572
+source_fingerprint: f8b06bcefe34f99f
+story_count: 579
 test_file_count: 312
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 572
-- **Epics parsed:** 134
+- **Stories parsed:** 579
+- **Epics parsed:** 135
 - **Test files inventoried:** 312 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `aeecc1ca89e1f544`
+- **Source fingerprint:** `f8b06bcefe34f99f`
 
 ## Risk Assessment
 
@@ -155,6 +155,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 134: The deferral burn-down closes what is done and fixes what is small
 - Epic 135: An unattended dispatch waits for a live-verified hook (spec-pyforge-marshal CAP-306)
 - Epic 137: Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)
+- Epic 136: Loop homes resolve in one place, Antigravity and Codex get dispatch profiles, and a loop home lives with the tracked skill links and .mcp.json (spec-pyforge-core:CAP-15; spec-pyforge-marshal:CAP-306, CAP-6 and CAP-133 amended)
 
 ### Low-risk epics
 
@@ -1063,6 +1064,13 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 134.1 | the ledger closes the rows the burn-down found done | none observed |
 | 134.2 | the burn-down's quick fixes | none observed |
 | 135.1 | an unattended dispatch runs only on a harness whose deny hook is live-verified | none observed |
+| 136.1 | the loop-home root resolves in one leaf function | none observed |
+| 136.2 | an Antigravity dispatch profile launches agy once its hook is live-verified | none observed |
+| 136.3 | a Codex dispatch profile launches codex once its hook is live-verified | none observed |
+| 136.4 | marshal completes the tracked skill links in a loop home | none observed |
+| 136.5 | marshal merges its MCP entry into the tracked .mcp.json in a loop home | none observed |
+| 136.6 | the Devin dispatch profile launches the installed Devin CLI | none observed |
+| 136.7 | the advisory lock holds against every contender | none observed |
 | 137.1 | dispatch reads the Cursor hook record through the repo overlay | none observed |
 
 ## Quality Gates

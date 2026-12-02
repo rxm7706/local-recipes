@@ -515,3 +515,101 @@ def test_the_tracked_budgets_seed_real_lanes() -> None:
     assert work and set(work) <= set(seeds)
     assert ("pyforge-steward-live-test", "pyforge-steward") in seeds
     assert ("pyforge-herald-live-test", "pyforge-herald") in seeds
+
+
+# --- Story 157.2: the prove-rows lane's environments install first, each lane knows the run's id, a crash says its class
+
+
+def _guarded(call):  # type: ignore[no-untyped-def]
+    """Run ``call``; any exception it raises becomes ``AssertionError("crash: <its exception line>")`` (D49), so a
+    node's result reads the crash, never a bare traceback."""
+    import traceback
+
+    try:
+        return call()
+    except Exception as exc:  # noqa: BLE001 -- the guard is the point
+        raise AssertionError(f"crash: {traceback.format_exception_only(exc)[0].strip()}") from None
+
+
+def _branch_with_a_fixed_row(tmp_path: Path) -> Path:
+    import subprocess
+
+    repo = tmp_path / "repo"
+    ledger = repo / "_bmad-output" / "projects" / "pyforge-alpha" / "planning-artifacts" / "deferred-work-ledger.md"
+    ledger.parent.mkdir(parents=True)
+
+    def git(*args: str) -> str:
+        return subprocess.run(["git", *args], cwd=repo, check=True, capture_output=True, text=True).stdout
+
+    git("init", "-q", "--initial-branch=main")
+    for key, value in (("user.email", "t@example.com"), ("user.name", "T"), ("commit.gpgsign", "false")):
+        git("config", key, value)
+    git("config", "core.hooksPath", "/dev/null")
+    ledger.write_text("# Deferred work\n\n## DW-a-1: a finding\n  status: open\n", encoding="utf-8")
+    git("add", "-A")
+    git("commit", "-q", "-m", "seed")
+    git("update-ref", "refs/remotes/origin/main", git("rev-parse", "HEAD").strip())
+    git("checkout", "-q", "-b", "burn-down")
+    ledger.write_text(
+        "# Deferred work\n\n## DW-a-1: a finding\n  status: resolved\n"
+        "  resolution: 2026-12-01 — fixed: `core.py:1`; `tests/test_core.py::test_a`\n",
+        encoding="utf-8",
+    )
+    git("add", "-A")
+    git("commit", "-q", "-m", "close a row")
+    return repo
+
+
+_PROVE_ROWS_TOML = (
+    "[feature.guild-tasks.tasks.pr-preflight-lanes]\n"
+    'depends-on = ["a", "preflight-prove-rows"]\n'
+    "[feature.guild-tasks.tasks.a]\ncmd = 'true'\n"
+    "[feature.guild-tasks.tasks.preflight-prove-rows]\ncmd = 'true'\n"
+)
+
+
+def test_a_run_with_the_prove_rows_lane_installs_the_rows_environments_and_hands_each_lane_its_run_id(
+    tmp_path: Path,
+) -> None:
+    repo = _branch_with_a_fixed_row(tmp_path)
+    pixi_path = tmp_path / "pixi.toml"
+    pixi_path.write_text(_PROVE_ROWS_TOML, encoding="utf-8")
+    installed: list[str] = []
+    run_ids: dict[str, str] = {}
+
+    def run_ctx(ctx: preflight.LaneRunContext) -> int:
+        run_ids[ctx.lane.task] = ctx.env.get("PYFORGE_PREFLIGHT_RUN_ID", "")
+        return 0
+
+    code = _guarded(
+        lambda: preflight.run_preflight(
+            repo,
+            pixi_path=pixi_path,
+            run_lane_ctx=run_ctx,
+            jobs=1,
+            install_environment=lambda env: installed.append(env) or 0,
+            scratch_parent=tmp_path / "scratch",
+        )
+    )
+
+    assert code == preflight.EXIT_OK
+    assert "pyforge-alpha" in installed and installed.index("pyforge-alpha") >= 0
+    record = _run_journal_record(repo)
+    assert run_ids == {"a": record["run_id"], "preflight-prove-rows": record["run_id"]}
+
+
+def test_a_lane_that_crashes_is_red_and_said_with_its_class(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+    pixi_path = tmp_path / "pixi.toml"
+    pixi_path.write_text(
+        "[feature.guild-tasks.tasks.pr-preflight-lanes]\ndepends-on = [\"a\"]\n[feature.guild-tasks.tasks.a]\ncmd = 'true'\n",
+        encoding="utf-8",
+    )
+
+    def crash(_lane: preflight.Lane) -> int:
+        raise NameError("name 'gone' is not defined")
+
+    code = _guarded(lambda: preflight.run_preflight(tmp_path, pixi_path=pixi_path, run_lane=crash, **_SERIAL))
+
+    assert code == preflight.EXIT_LANE_RED
+    err = capsys.readouterr().err
+    assert "preflight: lane a@" in err and "crashed: NameError: name 'gone' is not defined" in err, err

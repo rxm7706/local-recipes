@@ -248,6 +248,78 @@ def evaluate_conformance(
     return ConformanceReport(mechanism=mechanism, checks=checks, unevaluated_trees=tuple(unevaluated_trees))
 
 
+@dataclass(frozen=True)
+class SkillLinkState:
+    """Story 136.4 (CAP-6 and AD-36 amended): one canonical skill's already-read facts in a per-skill tree, gathered
+    by ``cli/adapters.py::gather_conformance_findings`` (AD-4: nothing is read here).
+
+    - ``skill`` -- the canonical skill's name;
+    - ``present`` -- the tree holds an entry of that name (a link, dangling included, or a real occupant);
+    - ``links_skill`` -- that entry is the skill's link (``skill_projection.links_skill``: it resolves to the
+      canonical tree's own entry, or to a directory inside the canonical tree whose ``SKILL.md`` names the skill);
+    - ``synced`` -- ``marshal adapters sync`` made this skill's link before (its per-skill record lists it, or the
+      tree was projected whole as one directory symlink);
+    - ``live_target`` -- the entry's raw link target, ``None`` for a real occupant or none."""
+
+    skill: str
+    present: bool
+    links_skill: bool
+    synced: bool
+    live_target: str | None
+
+
+def check_per_skill_tree(
+    tree: str, adapters: tuple[str, ...], states: Iterable[SkillLinkState]
+) -> tuple[TreeConformance, ...]:
+    """Story 136.4: one outcome per canonical skill of a per-skill tree, each named ``<tree>/<skill>``. A skill's link
+    is ``STATUS_LINK_TARGET_CONFIRMED``; an entry of the skill's name that is not its link is ``STATUS_MODIFIED``; no
+    entry is ``STATUS_REMOVED`` when sync made the link before, else ``STATUS_ADDED``. The check can still fail
+    (AD-31, AD-36)."""
+    checks: list[TreeConformance] = []
+    for state in states:
+        name = f"{tree}/{state.skill}"
+        if state.present and state.links_skill:
+            checks.append(
+                TreeConformance(
+                    name,
+                    adapters,
+                    STATUS_LINK_TARGET_CONFIRMED,
+                    f"the link resolves to skill {state.skill!r} in the canonical tree",
+                )
+            )
+        elif state.present:
+            target = f"target {state.live_target!r}" if state.live_target is not None else "a real file or directory"
+            checks.append(
+                TreeConformance(
+                    name,
+                    adapters,
+                    STATUS_MODIFIED,
+                    f"{target} is not skill {state.skill!r}: it resolves outside the canonical tree, or to a "
+                    "SKILL.md that names another skill",
+                )
+            )
+        elif state.synced:
+            checks.append(
+                TreeConformance(
+                    name,
+                    adapters,
+                    STATUS_REMOVED,
+                    f"sync linked skill {state.skill!r} before, but the tree no longer holds it -- run "
+                    "'marshal adapters sync'",
+                )
+            )
+        else:
+            checks.append(
+                TreeConformance(
+                    name,
+                    adapters,
+                    STATUS_ADDED,
+                    f"skill {state.skill!r} has no link in this tree yet -- run 'marshal adapters sync'",
+                )
+            )
+    return tuple(checks)
+
+
 def build_probe_record(probe: AdapterProbe) -> dict[str, object]:
     """Shape an already-observed ``AdapterProbe`` (Story 6.4, FR-43) into the
     plain dict ``cli/adapters.py::run_adapters_probe`` reports as

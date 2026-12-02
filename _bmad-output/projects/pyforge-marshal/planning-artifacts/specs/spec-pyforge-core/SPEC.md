@@ -2,7 +2,7 @@
 id: SPEC-pyforge-core
 spec: pyforge-core
 status: ready
-updated: "2026-11-12"   # RE-DERIVED 2026-11-12 (marshal Story 117.8, the cutover-readiness integration; operator ruling (e) of 2026-11-10): CAP-7, CAP-8 and CAP-12..CAP-14 flip from (ready 2026-11-10) to (shipped 2026-11-12). Prior: RE-DERIVED 2026-11-10 (marshal Story 117.5, the cutover-readiness mint; operator rulings of 2026-11-10): every capability carries a dated marker; CAP-12..CAP-14 rendered from the mint's capability entries; CAP-1 and CAP-5..CAP-10 re-derived as built; Q1..Q3 closed; the Non-goals and two Constraints re-worded; owner-dream points at the station Dream; contract.md a companion; the surface: paths unchanged.
+updated: "2026-11-30"   # RENDERED 2026-11-30 (operator ruling D36 of that day; the marshal Dream entry "Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked files" and the memlog decision entry of that date; operator rulings D30 and D31 of 2026-11-30 and D21 of 2026-11-29): CAP-15 minted (ready 2026-11-30, marshal Epic 136, Story 136.1) after CAP-14; FR-256 is the marshal PRD's; nothing else re-derived. Prior "2026-11-12"   # RE-DERIVED 2026-11-12 (marshal Story 117.8, the cutover-readiness integration; operator ruling (e) of 2026-11-10): CAP-7, CAP-8 and CAP-12..CAP-14 flip from (ready 2026-11-10) to (shipped 2026-11-12). Prior: RE-DERIVED 2026-11-10 (marshal Story 117.5, the cutover-readiness mint; operator rulings of 2026-11-10): every capability carries a dated marker; CAP-12..CAP-14 rendered from the mint's capability entries; CAP-1 and CAP-5..CAP-10 re-derived as built; Q1..Q3 closed; the Non-goals and two Constraints re-worded; owner-dream points at the station Dream; contract.md a companion; the surface: paths unchanged.
 owner-dream: docs/dreams/pyforge-marshal.md
 surface:
   - src/shared/packages/pyforge-core/**            # the leaf itself
@@ -240,6 +240,34 @@ costs two stories of rework; deciding it now costs an epic ordering.
     add up to the whole collection; steward's
     trigger-map derivation finds no outside read and no root handoff in an unmarked core
     test module.
+- **CAP-15 — the loop-home root resolves in one leaf function.** (ready 2026-11-30) *(minted 2026-11-30)*
+  - **intent:** `pyforge.core.loop_home` answers where bmad-loop homes live.
+    `loop_home_root_override(environ=None)` returns the `BMAD_LOOP_HOME_ROOT` value from
+    `environ` (default the process environment), stripped, with `~` expanded and a relative
+    value anchored at the working directory, or `None` when it is unset or empty.
+    `loop_home_root(environ=None)` returns that override, else
+    `Path.home() / ".bmad-loops"`, and lets `Path.home()`'s `RuntimeError` through when
+    neither resolves. Every station, portal package and runtime script that needs the root
+    calls one of the two, and none holds the directory name or the variable name. A caller
+    keeps its own rule for which children are homes. A caller scoped by an operator decision
+    may ask for the default root alone (`environ={}`). The front door asks for the override
+    alone, so it never reads a home directory. Where the leaf cannot reach, the name stays,
+    pinned by path: a seeded script that runs in repositories without the leaf, a shell
+    script, a container mount point and steward's session hook. The pins only shrink.
+  - **success:**
+    `pixi run --frozen -e pyforge-core pytest src/shared/packages/pyforge-core/tests/unit/test_loop_home.py -q`
+    exits 0, from the package alone. It has cases for an absolute, a `~` and a relative
+    override, an empty and a whitespace-only value, the unset default, `environ={}`, and a
+    `RuntimeError` from `Path.home()` with and without an override.
+    `pytest tests/scripts/test_loop_home_has_one_resolver.py` exits 0 on the tree. It exits
+    1 naming the file when one of these appears outside `pyforge/core/loop_home.py` and its
+    pins: in a Python file under `src/shared/packages/*/src/`, `scripts/` (tests excluded)
+    or `.claude/hooks/`, a string constant with no whitespace that holds `.bmad-loops`, or
+    one equal to `BMAD_LOOP_HOME_ROOT`; or a non-comment line holding `.bmad-loops` in a
+    `scripts/*.sh`. A stale pin also exits 1, and both directions are proven on synthetic
+    input. `contract.md` lists the module, its public names and `BMAD_LOOP_HOME_ROOT`
+    (`read`), and `test_public_contract.py` exits 0. With the variable unset, every moved
+    caller answers `~/.bmad-loops` as before, and the portal still lists none.
 
 ## Constraints
 

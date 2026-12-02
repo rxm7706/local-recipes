@@ -5,7 +5,7 @@ extends the same posture to story ``blocked`` and twin-only missing keys.
 
 Story 116.2 (spec-pyforge-marshal:CAP-305): every test here loads the repository's own
 ``scripts/promote_sprint_status.py`` (and ``scripts/fleet_scan.py``), so the module is marked whole into the
-live-tree half. It keeps the regression guards and the bare-sync repair (19 tests, among them
+live-tree half. It keeps the regression guards and the bare-sync repair (20 tests, among them
 ``test_main_bare_sync_doctor_24_2_fixture``, which steward's cutover case list and launch slice cite by node id);
 the epic roll-ups, ``--rekey`` and the Story 107.1 stale-slug and ``--feed-only`` cases moved to
 ``test_promote_sprint_status_regressions_live_tree.py``, which imports the helpers below. The scripts are loaded
@@ -370,3 +370,29 @@ def test_main_restores_twin_blocked_from_feed_backlog(tmp_path, promote, monkeyp
     assert _parse_status_file(feed)[key] == "blocked"
     out = capsys.readouterr().out
     assert f"{key}: feed backlog -> twin blocked" in out
+
+
+def test_sprint_ledger_sync_writes_directly_on_win32(tmp_path, promote, monkeypatch):
+    """Story 136.7 (DW-FU-4-9): once ``fs_local`` imports on win-64, its acquire refuses there, so
+    ``_write_ledger_locked`` must keep the direct write it makes on win32 today -- checking the platform
+    before it imports the lock -- rather than turn the refusal into ``SystemExit`` on every write."""
+    from pyforge.marshal.adapters.fs_local import FsError, LocalFs
+
+    calls: list[Path] = []
+
+    def _spy_acquire(self, path, *, timeout_s):
+        calls.append(path)
+        raise FsError("spy: advisory locks need fcntl, which win32 lacks")
+
+    monkeypatch.setattr(LocalFs, "acquire_advisory_lock", _spy_acquire)
+    dest = tmp_path / "sprint-status-ledger.yaml"
+    text = "development_status:\n  1-1-demo: done\n"
+    with monkeypatch.context() as patch:
+        patch.setattr(sys, "platform", "win32")
+        try:
+            promote._write_ledger_locked(dest, text)
+        except SystemExit as exc:
+            pytest.fail(f"the ledger write exited: {exc}")
+    assert dest.read_text(encoding="utf-8") == text
+    assert calls == []
+    assert not dest.with_name(dest.name + ".lock").exists()

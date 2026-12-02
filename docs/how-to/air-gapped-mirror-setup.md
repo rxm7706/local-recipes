@@ -5,7 +5,7 @@ sources:
   - docs/explanation/enterprise-deployment.md
   - docs/reference/pixi-config-jfrog.example.toml
   - .scripts/build_steps.sh
-verified: 2026-11-30
+verified: 2026-12-02
 ---
 
 # Air-gapped mirror setup

@@ -2,7 +2,7 @@
 fr-derivation-from: "2026-09-17"
 title: Steward (pyforge-steward)
 created: 2026-07-25
-updated: "2026-11-29"   # AMENDED 2026-11-29, later (steward Epics 155 and 156, spec->PRD after CAP-154, CAP-159, CAP-165 and CAP-183 were amended and CAP-186 minted that day, the operator rulings of 2026-11-29 on harness parity and the burn-down gates): FR-32, FR-38 and FR-57 gain dated clauses; FR-60 registered, citing CAP-186; FR-61 is the next free id; no FR renumbered or removed; see the section of that date. Earlier: AMENDED 2026-11-29 (steward Epic 153, spec->PRD after CAP-153 and CAP-159 were amended that day, the operator rulings "how to fix this so it doesnt happen again" and "Own PR, after #2458"): FR-32 gains the registered-twin clause; no FR added or renumbered, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-28, later still (steward Story 152.1, spec->PRD after CAP-135's amendment of the same day, the operator rulings "Repo-first" and "Everything in one PR"): no FR, arrow or AD moves, because none cited the clause that left; see the section below. Earlier the same day: AMENDED 2026-11-28, later (steward Story 151.1 review round 1, spec->PRD after CAP-176's second amendment of the day, the operator ruling "Widen to all platforms"): FR-50's nic clause adds "on every platform the feature solves"; no FR added or renumbered, no arrow moves. Earlier the same day: AMENDED 2026-11-28 (steward Story 151.1, spec->PRD after CAP-176's amendment of the same day): FR-50 names conda-forge and the floor >=0.18.0 for nic; no FR added or renumbered, no arrow moves. Prior "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
+updated: "2026-11-30"   # AMENDED 2026-11-30, eighth look (the eighth look at 2629c7dd22, spec->PRD after CAP-186 was amended again that day, operator ruling D68): FR-60's 2026-11-30 clause follows it; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, seventh look (the seventh look at a68f8a10f1, spec->PRD after CAP-186 was amended again that day, operator rulings D66 and D67): FR-60's 2026-11-30 clause follows it; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, sixth look (the sixth look at 8c4eb8103d, spec->PRD after CAP-186 was amended again that day, operator rulings D63 to D65): FR-60's 2026-11-30 clause follows it; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, fifth look (the fifth look at 5719903647, spec->PRD after CAP-165 and CAP-186 were amended again that day, operator rulings D60 to D62): FR-38's and FR-60's 2026-11-30 clauses follow them; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, fourth look (the fourth look at af667ccc03, spec->PRD after CAP-165 and CAP-186 were amended again that day, operator rulings D57 to D59): FR-38's and FR-60's 2026-11-30 clauses follow them; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, third look (the third look at 61b3b08a40, spec->PRD after CAP-186 was amended again that day, operator rulings D49 and D53): FR-60's 2026-11-30 clause follows it; CAP-165's text does not move, so FR-38 does not; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, later again (the re-review of ee376d331d, spec->PRD after CAP-159, CAP-165, CAP-183 and CAP-186 were amended again that day, operator rulings D45 to D47): FR-32's, FR-38's, FR-57's and FR-60's 2026-11-30 clauses follow them; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30, later (the Fable planning review's fixes, spec->PRD after CAP-165 and CAP-186 were amended again that day, operator rulings D37 to D42): FR-38's and FR-60's 2026-11-30 clauses follow them; FR-32 does not move; no FR registered, renumbered or removed, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-30 (steward Epics 157 and 158, spec->PRD after CAP-159, CAP-165, CAP-183 and CAP-186 were amended that day, the operator rulings D30, D31 and D35 of 2026-11-30 on Phase 3 of harness parity): FR-32, FR-38, FR-57 and FR-60 gain dated clauses; no FR registered, renumbered or removed, no arrow moves; FR-61 stays the next free id; see the section of that date. Earlier: AMENDED 2026-11-29, later (steward Epics 155 and 156, spec->PRD after CAP-154, CAP-159, CAP-165 and CAP-183 were amended and CAP-186 minted that day, the operator rulings of 2026-11-29 on harness parity and the burn-down gates): FR-32, FR-38 and FR-57 gain dated clauses; FR-60 registered, citing CAP-186; FR-61 is the next free id; no FR renumbered or removed; see the section of that date. Earlier: AMENDED 2026-11-29 (steward Epic 153, spec->PRD after CAP-153 and CAP-159 were amended that day, the operator rulings "how to fix this so it doesnt happen again" and "Own PR, after #2458"): FR-32 gains the registered-twin clause; no FR added or renumbered, no arrow moves; see the section of that date. Earlier: AMENDED 2026-11-28, later still (steward Story 152.1, spec->PRD after CAP-135's amendment of the same day, the operator rulings "Repo-first" and "Everything in one PR"): no FR, arrow or AD moves, because none cited the clause that left; see the section below. Earlier the same day: AMENDED 2026-11-28, later (steward Story 151.1 review round 1, spec->PRD after CAP-176's second amendment of the day, the operator ruling "Widen to all platforms"): FR-50's nic clause adds "on every platform the feature solves"; no FR added or renumbered, no arrow moves. Earlier the same day: AMENDED 2026-11-28 (steward Story 151.1, spec->PRD after CAP-176's amendment of the same day): FR-50 names conda-forge and the floor >=0.18.0 for nic; no FR added or renumbered, no arrow moves. Prior "2026-11-26"   # AMENDED 2026-11-26 (spec-pyforge-unifying-strategy CAP-18 amended: a plugin's registration name says whose it is; canopy:FR-43 gains one consequence, no FR added, renumbered or removed). Prior: AMENDED 2026-11-26 (steward CAP-184 amended from the station Dream entry of that date: five more exit-code domains; FR-58 amended, no FR added, renumbered or removed). Prior 2026-11-25: AMENDED 2026-11-25 (spec-pyforge-unifying-strategy CAP-21 minted: canopy:FR-52 registered, traced from CAP-21; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-184 minted from the station Dream entry of that date: FR-58 registered, traced from CAP-184; no FR renumbered or removed). Earlier the same day: AMENDED 2026-11-25 (steward CAP-183 minted from the station Dream entry of that date: FR-57 registered, traced from CAP-183; no FR renumbered or removed). Prior "2026-11-22"  # AMENDED 2026-11-22 (the changes input and the marketplace's theme): chain-currency cascade (spec -> PRD) for CAP-168 and CAP-171 (amended); FR-8 and FR-44 amended in place.
 # 2026-11-13  # RE-STAMPED 2026-11-13 (steward Story 122.5, the chain close): chain-currency cascade (spec -> PRD) for the re-derive of spec-pyforge-steward that flips the markers of CAP-153, CAP-166, CAP-179, CAP-181 and CAP-182 to shipped; no FR registered, renumbered, removed or amended. See § Currency reconciliation — 2026-11-13 (Story 122.5). Prior "2026-11-11"   # RE-STAMPED 2026-11-11 (steward Story 122.1): chain-currency cascade (spec -> PRD) for this PR's one re-derive of spec-pyforge-steward and the 2026-11-11 re-derives of spec-python-foundry-cutover, spec-foundry-regenerate-not-fold and spec-foundry-capability-ledger; FR delta FR-53..FR-56 (registered at mint); pointers on the UJ-2, FR-8..FR-11, In Scope, SM-2, D6 and 2026-08-26 lines; FR-49's driver line corrected; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-11 (Story 122.1). Prior "2026-11-11"   # AMENDED 2026-11-11 (fix pass of the cutover-readiness mint): FR-54's Consequence follows CAP-180's corrected success (exit 1, never 70, the host command's own error; no message names --python); no FR registered, renumbered or removed. Prior "2026-11-10"   # AMENDED 2026-11-10 (cutover-readiness mint, steward-station unit): FR-53 <- CAP-179, FR-54 <- CAP-180, FR-55 <- CAP-181 and FR-56 <- CAP-182 registered, each traced from its capability; no FR renumbered or removed. See § Currency reconciliation — 2026-11-10 (CAP-179..CAP-182). Story 122.1 writes the rest of the cascade (pointers, the driver line). Prior "2026-11-06"   # RE-STAMPED 2026-11-06 (CAP-20, Epic 119): chain-currency cascade (spec -> PRD); canopy:FR-51 registered, no other FR moves.
 # 2026-11-05  # RE-STAMPED 2026-11-05 (EGM audit, marshal Story 113.18): chain-currency cascade (research -> brief -> PRD and spec -> PRD); no CAP, FR or AD is minted. Prior "2026-11-04"   # RE-STAMPED 2026-11-04: chain-currency cascade (spec -> PRD) (the Surface reconcile of Stories 118.7 and 118.8 on spec-pyforge-steward and spec-pyforge-unifying-strategy); no CAP, FR, AD, epic or story moved. See § Currency reconciliation — 2026-11-04.
 # 2026-11-01  # RE-STAMPED 2026-11-01 (steward Stories 118.7 and 118.8): chain-currency cascade (spec -> PRD) for spec-pyforge-steward's amendments of CAP-176, CAP-177 and CAP-178; FR-50, FR-51 and FR-52 amended in place; no FR registered, renumbered or removed. See § Currency reconciliation — 2026-11-01 (Stories 118.7 and 118.8). Prior "2026-11-01"
@@ -2331,7 +2331,17 @@ does not grow. Stories 71.1–71.7. (Amended 2026-11-29 from CAP-159, Stories 15
 disk, `~/.cache/pyforge-preflight-tmp` when `TMPDIR` is unset or on tmpfs; a full run that exits 0 on a clean tree
 posts the commit status `pyforge/preflight-full` on the `HEAD` it ran, and a touched run, a red run, a dirty tree or a
 skip posts none; a blocking CI step reds a pull request that changes a path outside `recipes/` when its head carries
-no such status.)
+no such status.) (Amended 2026-11-30 from CAP-159, Stories 157.2 and 157.3: a full run carries the lane
+`preflight-prove-rows`, and a green run whose journal does not show that lane green posts no receipt; the lane blocks,
+so a fixed row whose fix has a hunk no test pins reds the full preflight and so the receipt (ruling D35); the receipt's
+description names the journal run that earned it, the head SHA, the lane count, the proved-row count and the count of
+hunks the lane did not judge in one fixed shape (rulings D41 and D43), and the blocking CI step counts only a status of
+that shape naming the pull request's head; the counts come from the lane's report, kept outside the scratch under the
+run's id, and a green full run with no readable report posts nothing; `receipt post` refuses a receipt recorded without
+a run id, and one whose run id names no green full journal run on that SHA with the lane green. The shape is no secret:
+it stops an agent's hand-made status and a stale or copied receipt, not a person with the token, nor a session that
+writes the journal and a record by hand; both routes stay instruction-only. Each of these clauses is unbuilt until
+Story 157.2 or 157.3 lands, as CAP-159 marks it (ruling D46).)
 
 **ONE kernel FR space now FR-1..FR-32** (FR-33 = next free id; the `canopy:`, `suite:` and other
 prefixed satellite FR spaces are unchanged).
@@ -2560,6 +2570,40 @@ the server rulesets — enforces that one list, while a reachability guard cover
   naming the hook; `gh pr merge --admin` is a denial; Cursor's `preToolUse` events carry the hook before an edit or an
   MCP call lands; a harness's denials count as live-verified only from a live denial, recorded in marshal's dispatch
   profile for it; a tracked MCP config omits the submission tools until that harness's MCP denial is verified.
+- (Amended 2026-11-30 from CAP-165, Stories 157.3 and 157.4.) The session hook also denies a hand-posted commit status on
+  this repository, a push that skips the pre-push hook (`PYFORGE_PREFLIGHT_SKIP=1` stays the one journaled opt-out; a
+  `core.hooksPath` set on git's command line, its key in any case, or in its environment is a skip, and so is a push
+  with `GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set), a REST merge of a pull request, and a push or API write that
+  moves `main` without a pull request (a bare push under `push.default=matching` from any branch among them); a push that
+  writes nothing (`--dry-run` as the last dry-run option, `--help`) stays allowed, and a deletion of `main` keeps
+  `protected-ref-deletion`'s reason. Marshal finalize's promote push runs inside marshal's process, unseen by the hook,
+  and the ruleset's admin bypass still lands it. The routes no command matcher sees (a persisted `core.hooksPath`,
+  `pre-commit uninstall`, a `remote.<name>.push` config, GraphQL writes, a `curl` or script, a journal line and receipt
+  record written by hand) are named instruction-only.
+- (Amended 2026-11-30 from CAP-165, Stories 158.1 to 158.6.) The hook's MCP rule denies a `conda_forge_server`
+  submission in every harness's spelling, in every harness's envelope, and under any server-name prefix ending in
+  `conda_forge_server`, whatever its case; Claude's settings matcher sends every server's tool of the three names to the
+  hook, which decides. A live denial counts only from a session run as marshal's profile launches it, so only the hook
+  can refuse the call, with its observed reason containing the roster's. As fixed on the fourth look (rulings D57 and
+  D59): a re-verification that fails leaves the old record standing, and Cursor's 2026-11-30 record stands until Story
+  158.7 re-verifies Cursor under the argv marshal then dispatches it with, where an MCP denial Cursor masks with its own
+  text is read with the hook's reason replayed from the kept output. As fixed on the fifth look (rulings D60 to D62):
+  the record counted is the one dispatch loads, `load_profiles(repo_root)`, so where a repository overlay replaces a
+  packaged profile the record is written into both identically; Cursor's dispatch argv is its overlay's, `--force`
+  among it and never `--approve-mcps`, so its dispatch record covers the shell and edit denials and its MCP denial is
+  shown under the probe argv; and the masked MCP reason is a rule inferred by replay of the payload captured live,
+  beside a `dry_run: true` control call that runs. Antigravity,
+  Codex, the Copilot cloud agent and Devin each register the hook on their own before-tool event, read from payloads
+  captured as fixtures, each answered in its own deny shape and failing closed on a gated payload the hook cannot read;
+  each counts as live-verified only from a live denial recorded in marshal's dispatch profile for it, and Copilot's
+  record needs a denial in both the cloud agent and the Copilot CLI its profile launches (Codex, Copilot and Devin are
+  blocked until the operator installs the CLI or starts the session). A harness that loads the hook only in a folder it
+  trusts is verified in a worktree at the exact path a dispatch would use, trusted at that path only (ruling D38). An
+  MCP config is tracked only once every harness that reads it has a live MCP denial, never as an empty or filtered
+  stand-in (ruling D40); so the root `.mcp.json`, which Claude Code and the Copilot CLI share, waits for Copilot's
+  record and for Devin CLI's recorded answer on whether it reads the file too, and then lists `conda_forge_server` alone,
+  never `marshal`. The hook's loop-home deletion guard covers both
+  roots `pyforge-core`'s resolver names, `BMAD_LOOP_HOME_ROOT` and the default `~/.bmad-loops`.
 
 Decomposes into **Epic 85** (Stories 85.2–85.5, beside the already-chained fix Story 85.1, amended to the roster key's
 new shape). Story 85.5 is minted `blocked` on marshal's Story 87.3, which ships `pyforge.core.preserve_refs`.
@@ -3301,7 +3345,8 @@ and `updated:`.
 
 #### FR-57: One read-only verb says whether this machine can do desktop, container or pod work, from a tracked list of checks ← CAP-183
 
-A developer or an agent on a machine that has never built this repository can run `steward init [--profile NAME ...]` and read, for the desktop, container, pod, ocp and nkp profiles, whether the machine is ready for that kind of work, from the rows of `docs/governance/machine-readiness.yaml` (required software, required configuration, environments, usable); each row that is not ok names its remedy as an exact command and says whether an agent may run it or it is the operator's, and the verb installs nothing and writes nothing. Consequence: `test_machine.py` and `test_machine_readiness_data.py` exit 0 and fail when a row names an environment, register package or session finding that does not exist, a remedy without `who`, or a floor that differs from its declared file; `steward init --profile container` exits 1 with an operator remedy when no container engine is on PATH while `steward init` and `steward validate-fast` exit 0 on that machine; `--profile nkp` reports `unsupported` off linux-64; a missing or schema-invalid data file exits 3 and an unknown profile 2. (Amended 2026-11-29 from CAP-183, Stories 155.2 and 156.2: the desktop rows also report `tmpdir-on-disk`, `hook-python` and `gh-status-write`, so a temp dir on tmpfs, a host Python the session hook cannot run on, and an account that cannot post the preflight receipt are each a named row with its remedy.)
+A developer or an agent on a machine that has never built this repository can run `steward init [--profile NAME ...]` and read, for the desktop, container, pod, ocp and nkp profiles, whether the machine is ready for that kind of work, from the rows of `docs/governance/machine-readiness.yaml` (required software, required configuration, environments, usable); each row that is not ok names its remedy as an exact command and says whether an agent may run it or it is the operator's, and the verb installs nothing and writes nothing. Consequence: `test_machine.py` and `test_machine_readiness_data.py` exit 0 and fail when a row names an environment, register package or session finding that does not exist, a remedy without `who`, or a floor that differs from its declared file; `steward init --profile container` exits 1 with an operator remedy when no container engine is on PATH while `steward init` and `steward validate-fast` exit 0 on that machine; `--profile nkp` reports `unsupported` off linux-64; a missing or schema-invalid data file exits 3 and an unknown profile 2. (Amended 2026-11-29 from CAP-183, Stories 155.2 and 156.2: the desktop rows also report `tmpdir-on-disk`, `hook-python` and `gh-status-write`, so a temp dir on tmpfs, a host Python the session hook cannot run on, and an account that cannot post the preflight receipt are each a named row with its remedy.) (Amended 2026-11-30 from CAP-183, Story 158.6: six advisory desktop rows also report `claude-instruction-mode`, `mcp-conda-forge-server`, `cfe-data`, `gh-token`, `loop-homes` and `tmux`, so Claude's instruction-file mode, the MCP server's environment, the CFE data set, a GitHub token, the loop-home root and the multiplexer are each a named row with its remedy, and none moves a verdict; a command probe
+killed by a signal names the signal, never its output. Unbuilt until Story 158.6 lands, as CAP-183 marks it, ruling D46.)
 
 **Content changed:** this section added; FR-57 registered, derived from its CAP; no FR renumbered or removed. `updated:` bumped.
 
@@ -3353,7 +3398,42 @@ worktree, runs the node in the row's station environment, restores them and runs
 `origin/main`. **Consequences (testable):** exit 0 only when the node fails with the fix reverted, passes with it
 restored and does not pass on `origin/main`; exit 1 naming the row and the half that failed; exit 2 for a row it cannot
 judge; no run leaves a worktree, a branch or a changed file behind, and the verb writes no row; it is a verb of the
-existing `preflight` duty, so the duty count does not move.
+existing `preflight` duty, so the duty count does not move. (Amended 2026-11-30 from CAP-186, Stories 157.1 and 157.2:
+a node its `origin/main` file does not define is `absent` and counts as not passing; a node under the repository's
+`tests/` runs from the worktree root in `pyforge-guild`; `--per-hunk` shows each judged hunk of the fix pinned by a
+named test node, exit 1 naming one that is not; `steward preflight prove-rows` judges every fixed row a branch
+resolves, and a full preflight runs it as a blocking lane, so an unpinned hunk reds the preflight and its receipt. As
+reviewed the same day, rulings D41 and D42: a row is judged at its own fix commit; a node fails without its fix only by
+failing, never on a missing name; `--per-hunk` judges `.py` hunks with an AST change only, and every hunk it does not
+judge is listed by path and counted in the receipt; the preflight installs the station environments the rows run in
+before any lane starts. As re-reviewed, rulings D45 to D47: a run is unjudged only on a missing name the reversal
+removes, so a bug that shows as an `AttributeError` still fails; a hunk is `name-error` only when it purely adds
+top-level definitions and every node errors on one of their names, and every other such hunk, the mixed case included,
+is unpinned and blocks; a row's hunks are judged against its own nodes, resolved at the fix commit and present at
+`HEAD`; `inert` hunks are listed too; the lane's report outlives the scratch under the run's id. On the third look,
+rulings D49 and D53: a collection error's missing name is read from its last `E   ` line, and a missing name counts only
+when the exception line begins with its class; a crash through an entry point goes through the same rule, each node
+asserting first that it did not crash, so a crash on a missing name the reversal removes is unjudged and any other crash
+fails; a `name-error` hunk names the hunks that use it and is covered when one is pinned; a top-level definition
+includes an assignment to a new module-level name. On the fourth look, rulings D58 and D59: a `name-error` hunk is
+covered only by a pinned hunk that uses its name through its binding, and an uncovered one fails the row; the commits
+that prepare a fix are judged too, each hunk a pure add a pinned hunk of the fix commit uses, so registrations and
+wiring go in the fix commit; a setup error's missing name is read inside pytest's wrapper, and a crash's from the
+raised exception's own line. On the fifth look, ruling D62: a `name-error` hunk is any pure add, an import or a
+class-body member included; a fix's preparation is judged from the merge-base, merges and the fix commit's own `.py`
+files included, other rows' fix commits excluded and another row's preparation left to that row's proof; a
+preparatory hunk carries no decorator, computed value or dataclass field; a use is resolved through its own scopes;
+and an exception group's indented header is read. On the sixth look, rulings D63 to D65: a hunk that only adds names, some
+tests erroring on them and the rest passing, is `name-error` and needs a pinned hunk that uses it, while a hunk that does
+more keeps the stricter rule; a hunk only adds names when every name is new and nothing in it runs at load, in the fix
+as in its preparation; a row whose fix took a second commit, re-cited by a review follow-up, is judged as one fix at the
+last commit's tree; and another row claims a preparatory commit only when its fix commit descends from it. On the
+seventh look, rulings D66 and D67: a name is new only when the builtins and the class's bases leave it unbound, and a
+hunk on a decorated class, or on a class built from outside the repository, never only adds names; a follow-up that only
+adds a test joins the fix it re-cites; a failing test pins a hunk whatever the others show; and a fix whose commits cannot
+be reverted together is not judged. On the eighth look, ruling D68: a fix's preparation is judged up to its last commit,
+so a commit between the fix and a follow-up that only adds a test is judged too. Each clause of
+2026-11-30 is unbuilt until Story 157.1, 157.2 or 157.3 lands, as CAP-186 marks it, ruling D46.)
 
 **Content changed:** this section added; FR-60 registered, derived from its CAP; no FR renumbered or removed.
 
@@ -3416,3 +3496,100 @@ fail-closed coverage; FR-57 (← CAP-183) gains the three desktop rows. CAP-154'
 no FR arrow names CAP-154 (checked by grep of this file on 2026-11-29); CAP-5 does not move. No FR is renumbered or removed; FR-61 is the next free id.
 
 **Content changed:** FR-32's, FR-38's and FR-57's bodies; FR-60 and this section added; the `updated:` note extended.
+
+## Currency reconciliation — 2026-11-30 (the Cursor pilot's gate gaps close, and the session hook reaches every first-class harness)
+
+*`spec→prd` edge: on 2026-11-30 the station Dream's entry of that date for Phase 3 of harness parity and the operator's
+rulings D30, D31 and D35 of that day (with D3, D8, D9, D10, D14, D16, D17, D20, D21 and D29 of 2026-11-29) amended
+CAP-159, CAP-165, CAP-183 and CAP-186, from the Cursor pilot audit's findings S1 to S4 (warden Story 38.1 § Audit) and
+the hook's Phase 3 rollout; Epics 157 and 158 decompose them.*
+
+**FR delta.** FR-32 (← CAP-159) gains the blocking prove-rows lane and the receipt's provenance shape; FR-38
+(← CAP-165) gains the receipt, skip, REST-merge and direct-to-main denials, the MCP rule's spellings and prefixes, the
+four further harnesses' hook coverage and live records, the tracked `.mcp.json`, and the loop-home guard's resolver;
+FR-57 (← CAP-183) gains the six advisory desktop rows; FR-60 (← CAP-186) gains the absent node, the repository `tests/`
+node, `--per-hunk` and `prove-rows`. No FR is registered, renumbered or removed and no arrow moves; FR-61 stays the next
+free id.
+
+**FR delta, the planning review (same day).** The Fable planning review of `5018d3cb6f` and the operator's rulings D37
+to D42 amended CAP-165 and CAP-186 again (D42 approved their render). FR-38's 2026-11-30 clauses follow CAP-165: the
+hook-skip denial reads `core.hooksPath` in git's environment, a push that writes nothing stays allowed, the routes no
+matcher sees are named instruction-only, a trusted-folder harness is verified at the exact dispatch path (D38), no MCP
+config is tracked before every harness that reads it is verified, so the root `.mcp.json` waits for Copilot's record
+(D40), and the loop-home guard covers both roots. FR-60's clause follows CAP-186: the fix commit's own tree, a failure
+of the node, the `not-judged` listing and count (D41), and the station environments installed first. CAP-159 was
+re-rendered the same day under ruling D43 (its receipt shape gained the `not-judged` count), and FR-32's clause
+follows it in the re-review delta below. No FR is registered, renumbered or removed and no arrow moves.
+
+**FR delta, the re-review (same day).** The re-review of the fix commit `ee376d331d` and the operator's rulings D45 to
+D47 amended CAP-159, CAP-165, CAP-183 and CAP-186 again. FR-32 follows CAP-159: the receipt's shape counts the hunks the
+lane did not judge, the counts come from the lane's report kept outside the scratch under the run's id, `receipt post`
+refuses a record no green full journal run wrote, and a hand-written journal stays instruction-only. FR-38 follows
+CAP-165: the hooksPath key in any case and `GIT_CONFIG_GLOBAL`/`GIT_CONFIG_SYSTEM`, the last-wins dry-run options and
+`push.default=matching`, a deletion of `main` keeping its own reason, every spelling in every envelope and in any case,
+a live denial only with the permission layer out of the way, and the `.mcp.json` waiting for Devin's recorded answer.
+FR-57 follows CAP-183: a probe killed by a signal names the signal, never its output. FR-60 follows CAP-186: the
+missing-name rule read against the reversal, `name-error` narrowed (D45), a row's own nodes present at `HEAD`, `inert`
+hunks listed and the lane's report under the run's id. Each FR clause of 2026-11-30 notes that its CAP marks it unbuilt
+until its Story lands (D46; CAP-165 reads `ready`, so it carries no such tag). No FR is registered, renumbered or
+removed and no arrow moves; FR-61 stays the next free id.
+
+**FR delta, the third look (same day).** The third look at the fix commit `61b3b08a40` and the operator's rulings D49
+and D53 amended CAP-186 again. FR-60 follows it: a collection error's missing name read from its last `E   ` line and
+anchored on the exception class, a crash through an entry point read by the same rule (D49), a `name-error` hunk
+covered by a pinned hunk that uses it, and constants counted as top-level definitions. CAP-165's text does not move:
+ruling D51 applies its existing observed-reason rule to every harness's live record through Stories 158.1 to 158.5, so
+FR-38 does not move. No FR is registered, renumbered or removed and no arrow moves; FR-61 stays the next free id.
+
+**FR delta, the fourth look (same day).** The fourth look at the fix commit `af667ccc03` and the operator's rulings D57
+to D59 amended CAP-165 and CAP-186 again. FR-38 follows CAP-165: an observed reason contains the roster's; a failed
+re-verification leaves the old record standing; Cursor's 2026-11-30 record stands until Story 158.7 re-verifies it
+under the argv dispatch uses, a masked MCP denial read with the hook's replayed reason. FR-60 follows CAP-186: an
+uncovered `name-error` hunk fails the row, a use is bound to the name's binding, the preparatory commits are judged
+(D58), and a setup error's and a crash's exception lines are read as Story 157.1 states. No FR is registered,
+renumbered or removed and no arrow moves; FR-61 stays the next free id.
+
+**FR delta, the fifth look (same day).** The fifth look at the fix commit `5719903647` and the operator's rulings D60 to
+D62 amended CAP-165 and CAP-186 again. FR-38 follows CAP-165: the record counted is the one `load_profiles(repo_root)`
+returns, written into a repository overlay and its packaged profile identically (D60); Cursor's dispatch argv keeps
+`--force` and never gains `--approve-mcps`, its MCP denial shown under the probe argv (D61); a masked MCP reason is a
+rule inferred by replay of the live-captured payload. FR-60 follows CAP-186: `name-error` covers every pure add (G3,
+D62), and the preparatory window starts at the merge-base, takes in merges and the fix commit's own `.py` files (G4),
+excludes other rows' fix commits and leaves their preparation to their own proofs; a preparatory hunk carries no
+decorator, computed value or dataclass field; a use is resolved through its scopes; an exception group's header is
+read. No FR is registered, renumbered or removed and no arrow moves; FR-61 stays the next free id.
+
+**FR delta, the sixth look (same day).** The sixth look at the fix commit `8c4eb8103d` and the operator's rulings D63 to
+D65 amended CAP-186 again; CAP-165's text does not move. FR-60 follows CAP-186: a pure add's mixed case reads
+`name-error` and coverage decides (D63, which amends D45); a pure add binds only unbound names and runs nothing at load,
+in the fix commit too (N2, N3); a row's fix-writing commits are one fix (D64); and `prepares` names the station and is
+claimed only by a fix commit that descends from the preparatory commit (N2). FR-38 does not move: the 158.7 fixes (the
+merge-base check, the argv tie in the evidence, the kept control events, the observed server list) are Story text, and
+the amendment of spec-pyforge-marshal:CAP-306 under D65 is marshal's chain. No FR is registered, renumbered or removed and no arrow moves;
+FR-61 stays the next free id.
+
+**FR delta, the seventh look (same day).** The seventh look at the fix commit `a68f8a10f1` and the operator's rulings D66
+and D67 amended CAP-186 again; CAP-165's text does not move. FR-60 follows CAP-186: a name is unbound only through the
+builtins and the class's MRO, and a member of a decorated class, or a class or member on a base from outside the
+repository and a short standard-library list, is no pure add (M-a); a test-only follow-up that re-cites a row joins its
+fix (M-b); a failing node pins a hunk whatever the others read (M-c); and a union that does not reverse-apply is exit 2.
+D66's review order is process, carried by the Stories and the burn-down how-to. FR-38 does not move: the 158.7 fixes
+(`--force` and D61's premise shown by behaviour, J2; the derived argv clauses, M-e; each line's own stream, M-f) are
+Story text. No FR is registered, renumbered or removed and no arrow moves; FR-61 stays the next free id.
+
+**FR delta, the eighth look (same day).** The eighth look at the fix commit `2629c7dd22` and the operator's ruling D68
+amended CAP-186 again; CAP-165's text does not move. FR-60 follows CAP-186: a fix's preparation is judged up to its last
+fix commit, a follow-up that only adds a test included, so no commit between the fix and that follow-up escapes it (M1);
+reading a standard-library base through each class's own names (a Low) sharpens how the seventh look's "the class's
+bases" is read, so the body does not move for it. FR-38 does not move: the 158.7 fixes
+(the dispatch session first, the approval store read before it, the MCP attempt shown unavailable, M3; the payload
+files' sha256, a Low) are Story text, and the `detectors.yml` and SKF-line orders (M2, M4) are landing order. No FR is
+registered, renumbered or removed and no arrow moves; FR-61 stays the next free id.
+
+**Content changed:** FR-32's, FR-38's, FR-57's and FR-60's bodies; this section added; the `updated:` note extended;
+later the same day, FR-38's and FR-60's 2026-11-30 clauses and the review's FR delta; later again, the re-review's FR
+delta and the 2026-11-30 clauses of FR-32, FR-38, FR-57 and FR-60, and the sentence that said CAP-159 was not
+re-rendered; on the third look, FR-60's 2026-11-30 clause and the third look's FR delta; on the fourth look, FR-38's
+and FR-60's 2026-11-30 clauses and the fourth look's FR delta; on the fifth look, FR-38's and FR-60's 2026-11-30
+clauses and the fifth look's FR delta; on the sixth look, FR-60's 2026-11-30 clause and the sixth look's FR delta; on the seventh look, FR-60's 2026-11-30
+clause and the seventh look's FR delta; on the eighth look, FR-60's 2026-11-30 clause and the eighth look's FR delta.

@@ -256,10 +256,14 @@ class PreflightDuty:
         verb = getattr(ns, "preflight_verb", None)
         if verb == "prove-row":
             return _prove_row(ns)
+        if verb == "prove-rows":
+            return _prove_rows(ns)
         if verb == "receipt":
             return _receipt(ns)
         if verb != "verify-deferred":
-            return DutyResult(ok=False, summary="preflight: need verify-deferred, prove-row or receipt post")
+            return DutyResult(
+                ok=False, summary="preflight: need verify-deferred, prove-row, prove-rows or receipt post"
+            )
         deps: VerifyDeps | None = getattr(ns, "_preflight_deps", None)
         if deps is None:
             from .bootstrap import repo_root
@@ -278,11 +282,32 @@ def _prove_row(ns: argparse.Namespace) -> DutyResult:
         from .bootstrap import repo_root  # noqa: PLC0415
 
         deps = prove_row.ProveRowDeps(root=repo_root())
-    report = prove_row.prove_row(deps, ns.row, station=getattr(ns, "station", None))
+    report = prove_row.prove_row(
+        deps, ns.row, station=getattr(ns, "station", None), per_hunk=bool(getattr(ns, "per_hunk", False))
+    )
     return DutyResult(
         ok=report.exit_code == prove_row.EXIT_PROVED,
         summary=prove_row.render(report, as_json=bool(getattr(ns, "json", False))),
         details={"exit_code": report.exit_code, "summary_stream": "stdout", **report.payload()},
+    )
+
+
+def _prove_rows(ns: argparse.Namespace) -> DutyResult:
+    """``steward preflight prove-rows [--per-hunk]``: every fixed row the branch resolves (Story 157.2); under a
+    preflight run its report also lands at ``.steward/preflight/prove-rows/<run_id>.json`` for the receipt."""
+    from . import prove_row  # noqa: PLC0415 -- only this verb needs it
+
+    deps = getattr(ns, "_prove_row_deps", None)
+    if deps is None:
+        from .bootstrap import repo_root  # noqa: PLC0415
+
+        deps = prove_row.ProveRowDeps(root=repo_root())
+    report = prove_row.prove_rows(deps, per_hunk=bool(getattr(ns, "per_hunk", False)))
+    prove_row.write_rows_report(deps.root, report)
+    return DutyResult(
+        ok=report["exit_code"] == prove_row.EXIT_PROVED,
+        summary=prove_row.render_rows(report, as_json=bool(getattr(ns, "json", False))),
+        details={"exit_code": report["exit_code"], "summary_stream": "stdout"},
     )
 
 

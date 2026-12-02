@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: atlas
-source_fingerprint: f02367b958775df9
+source_fingerprint: beb64f0b6abb36d1
 story_count: 179
-test_file_count: 191
+test_file_count: 192
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-atlas`
 - **Stories parsed:** 179
 - **Epics parsed:** 55
-- **Test files inventoried:** 191 under `src/shared/packages/pyforge-atlas/tests/`
+- **Test files inventoried:** 192 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f02367b958775df9`
+- **Source fingerprint:** `beb64f0b6abb36d1`
 
 ## Risk Assessment
 
@@ -282,6 +282,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-atlas/tests/unit/test_viz_export_artifact.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_viz_publish_build.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/test_vizro_static_boards.py` | unit | none observed |
+| `src/shared/packages/pyforge-atlas/tests/unit/test_wasm_index_sql.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_handoff.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_main.py` | unit | none observed |
 | `src/shared/packages/pyforge-atlas/tests/unit/trending_candidates/test_query.py` | unit | none observed |

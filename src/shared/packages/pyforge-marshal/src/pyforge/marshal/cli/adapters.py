@@ -95,11 +95,14 @@ from ..core.conformance import (
     STATUS_SMOKE_FAIL,
     EntryFileState,
     MatrixRow,
+    SkillLinkState,
     SmokeFacts,
+    TreeConformance,
     TreeLiveState,
     build_matrix_row,
     build_probe_record,
     build_smoke_record,
+    check_per_skill_tree,
     evaluate_conformance,
     evaluate_entry_file_family,
     evaluate_smoke,
@@ -128,7 +131,14 @@ from ..core.model_list_refresh import (
     unchecked_catalog_providers,
 )
 from ..core.refs import local_branch_ref
-from ..core.skill_projection import CANONICAL_SKILL_TREE_REL, plan_projection
+from ..core.skill_projection import (
+    CANONICAL_SKILL_TREE_REL,
+    LAYOUT_PER_SKILL,
+    decide_tree_layout,
+    links_skill,
+    plan_projection,
+    skill_md_name,
+)
 from ..core.verdict import compute_verdict, exit_code_for
 from ..ports.fs import FsPort
 from ..ports.harness import HarnessPort
@@ -709,6 +719,158 @@ def _confine_skill_trees(
     return safe_skill_trees, findings
 
 
+def _canonical_skills(fs: FsPort, canonical_dir: Path) -> tuple[str, ...]:
+    """Story 136.4: the canonical tree's skills -- each directory directly under it, a hidden entry aside."""
+    return tuple(
+        name for name in fs.list_dir(canonical_dir) if not name.startswith(".") and fs.is_dir(canonical_dir / name)
+    )
+
+
+def _entry_links_skill(fs: FsPort, entry_path: Path, canonical_dir: Path, canonical_resolved: Path) -> bool:
+    """Story 136.4 (finding B8): whether the tree entry at ``entry_path`` is the link of the skill it is named after
+    (``skill_projection.links_skill``), its target's ``SKILL.md`` read through ``FsPort``. A real occupant is never a
+    link. Raises ``FsError`` when the entry cannot be read."""
+    if fs.read_symlink_target(entry_path) is None:
+        return False
+    name = entry_path.name
+    resolved = fs.resolve_path(entry_path)
+    canonical_entry = fs.resolve_path(canonical_dir / name)
+    declared = None
+    if resolved != canonical_entry and fs.is_dir(resolved):
+        declared = skill_md_name(fs.read_text(resolved / "SKILL.md"))
+    return links_skill(
+        name, resolved=resolved, canonical=canonical_resolved, canonical_entry=canonical_entry, declared_name=declared
+    )
+
+
+def _per_skill_links(fs: FsPort, tree_path: Path, canonical_dir: Path) -> tuple[tuple[str, ...], frozenset[str]] | None:
+    """Story 136.4: when ``tree_path`` is a per-skill tree (``decide_tree_layout``), its entries and the names of
+    those that are their skill's link; ``None`` for any other layout. Raises ``FsError`` on a read failure."""
+    is_dir = fs.is_dir(tree_path)
+    entries = fs.list_dir(tree_path) if is_dir else ()
+    canonical_resolved = fs.resolve_path(canonical_dir)
+    skill_links = frozenset(
+        name for name in entries if _entry_links_skill(fs, tree_path / name, canonical_dir, canonical_resolved)
+    )
+    layout = decide_tree_layout(is_symlink=False, exists=True, is_dir=is_dir, has_skill_link=bool(skill_links))
+    if layout != LAYOUT_PER_SKILL:
+        return None
+    return entries, skill_links
+
+
+def _is_per_skill_record(record: object) -> bool:
+    """Story 136.4: a manifest record of a per-skill tree, ``{"layout": "per-skill", "links": [...]}``."""
+    return isinstance(record, dict) and record.get("layout") == LAYOUT_PER_SKILL
+
+
+def _recorded_links(record: object) -> frozenset[str]:
+    """Story 136.4: the links a per-skill manifest record says sync created; empty for a directory-symlink record or
+    anything else."""
+    if not isinstance(record, dict) or not _is_per_skill_record(record):
+        return frozenset()
+    links = record.get("links")
+    if not isinstance(links, list):
+        return frozenset()
+    return frozenset(link for link in links if isinstance(link, str))
+
+
+def _live_link_target(fs: FsPort, entry_path: Path) -> str | None:
+    """Story 136.4: an entry's raw link target, for a conform detail; ``None`` for a real occupant."""
+    target = fs.read_symlink_target(entry_path)
+    return str(target) if target is not None else None
+
+
+def _sync_per_skill_tree(
+    fs: FsPort,
+    *,
+    tree_path: Path,
+    canonical_dir: Path,
+    record: object,
+    findings: list[Finding],
+) -> tuple[dict[str, object], dict[str, object]] | None:
+    """Story 136.4 (CAP-6 and AD-36 amended): complete a per-skill tree beside its links, never replace it.
+
+    Returns the projection entry's fields and the tree's new manifest record, or ``None`` when the tree is not
+    per-skill (the caller's ``MRS-ADP-007`` conflict, as before). It adds a relative link for each canonical skill the
+    tree lacks, never touches an existing entry, names each entry that is neither a skill's link nor one of its own
+    links in ``MRS-ADP-007``, and removes only the links its record lists whose skill left the canonical tree -- a
+    tracked link is never removed. A directory-symlink record converts to the per-skill record with no conflict."""
+    try:
+        found = _per_skill_links(fs, tree_path, canonical_dir)
+        if found is None:
+            return None
+        entries, skill_links = found
+        canonical = frozenset(_canonical_skills(fs, canonical_dir))
+    except FsError as exc:
+        findings.append(
+            Finding(
+                code="MRS-ADP-006",
+                severity=Severity.ERROR,
+                message=f"cannot read the per-skill tree {str(tree_path)!r}: {exc}",
+                path=str(tree_path),
+            )
+        )
+        return {"action": "failed"}, (record if isinstance(record, dict) else {})
+    own = _recorded_links(record)
+    present = frozenset(entries)
+    for name in entries:
+        if name not in skill_links and name not in own:
+            findings.append(
+                Finding(
+                    code="MRS-ADP-007",
+                    severity=Severity.WARN,
+                    message=(
+                        f"{str(tree_path / name)!r} is neither a skill's link nor one sync made -- left as it is "
+                        "in the per-skill tree"
+                    ),
+                    path=str(tree_path / name),
+                )
+            )
+    removed: list[str] = []
+    kept: set[str] = set()
+    for name in sorted(own & present):
+        if name in canonical:
+            kept.add(name)
+            continue
+        try:
+            fs.remove_symlink(tree_path / name)
+        except FsError as exc:
+            kept.add(name)
+            findings.append(
+                Finding(
+                    code="MRS-ADP-008",
+                    severity=Severity.ERROR,
+                    message=f"cannot remove the stale skill link {str(tree_path / name)!r}: {exc}",
+                    path=str(tree_path / name),
+                )
+            )
+        else:
+            removed.append(name)
+    added: list[str] = []
+    for name in sorted(canonical - present):
+        link = tree_path / name
+        try:
+            fs.repoint_symlink_atomic(link, Path(os.path.relpath(str(canonical_dir / name), start=str(tree_path))))
+        except FsError as exc:
+            findings.append(
+                Finding(
+                    code="MRS-ADP-006",
+                    severity=Severity.ERROR,
+                    message=f"cannot link skill {name!r} into {str(tree_path)!r}: {exc}",
+                    path=str(link),
+                )
+            )
+        else:
+            added.append(name)
+    fields: dict[str, object] = {
+        "layout": LAYOUT_PER_SKILL,
+        "action": "completed" if added or removed else "unchanged",
+        "links_added": added,
+        "links_removed": removed,
+    }
+    return fields, {"layout": LAYOUT_PER_SKILL, "links": sorted(kept | set(added))}
+
+
 def run_adapters_sync(
     args: argparse.Namespace,
     *,
@@ -848,18 +1010,33 @@ def run_adapters_sync(
                     "target": desired_target_str,
                 }
             elif current_target is None and fs.exists(tree_path):
-                entry["action"] = "conflict"
-                findings.append(
-                    Finding(
-                        code="MRS-ADP-007",
-                        severity=Severity.WARN,
-                        message=(
-                            f"{str(tree_path)!r} exists and is not a symlink -- refusing "
-                            "to project the canonical skill tree over it"
-                        ),
-                        path=str(tree_path),
-                    )
+                # Story 136.4: a real directory of tracked per-skill links is completed beside them; any other real
+                # occupant is still refused.
+                per_skill = _sync_per_skill_tree(
+                    fs,
+                    tree_path=tree_path,
+                    canonical_dir=canonical_dir,
+                    record=new_projected.get(action.tree),
+                    findings=findings,
                 )
+                if per_skill is not None:
+                    fields, record = per_skill
+                    entry.update(fields)
+                    if fields["action"] != "failed":
+                        new_projected[action.tree] = record
+                else:
+                    entry["action"] = "conflict"
+                    findings.append(
+                        Finding(
+                            code="MRS-ADP-007",
+                            severity=Severity.WARN,
+                            message=(
+                                f"{str(tree_path)!r} exists and is not a symlink -- refusing "
+                                "to project the canonical skill tree over it"
+                            ),
+                            path=str(tree_path),
+                        )
+                    )
             else:
                 try:
                     fs.ensure_dir(tree_path.parent)
@@ -1128,6 +1305,10 @@ def gather_conformance_findings(
 
     live_states: list[TreeLiveState] = []
     unreadable_trees: list[str] = []
+    per_skill_checks: list[TreeConformance] = []
+    projected_records = manifest.get("projected", {})
+    if not isinstance(projected_records, dict):
+        projected_records = {}
     for tree in all_trees:
         tree_path = _rel_path(home, tree)
         expected_target = os.path.relpath(str(canonical_dir), start=str(tree_path.parent))
@@ -1146,6 +1327,14 @@ def gather_conformance_findings(
         try:
             raw_target = fs.read_symlink_target(tree_path)
             live_exists = fs.exists(tree_path)
+            # Story 136.4: a real directory of per-skill links is checked skill by skill.
+            per_skill = _per_skill_links(fs, tree_path, canonical_dir) if raw_target is None and live_exists else None
+            skills = _canonical_skills(fs, canonical_dir) if per_skill is not None else ()
+            targets = {
+                skill: _live_link_target(fs, tree_path / skill)
+                for skill in skills
+                if per_skill and skill in per_skill[0]
+            }
         except FsError as exc:
             findings.append(
                 Finding(
@@ -1160,6 +1349,29 @@ def gather_conformance_findings(
             )
             unreadable_trees.append(tree)
             continue
+        if per_skill is not None:
+            entries, skill_links = per_skill
+            record = projected_records.get(tree)
+            own = _recorded_links(record)
+            # A tree sync projected whole (one directory symlink) had every skill linked before.
+            whole = tree in previously_projected and not _is_per_skill_record(record)
+            per_skill_checks.extend(
+                check_per_skill_tree(
+                    tree,
+                    tuple(desired_adapters_by_tree.get(tree, ())),
+                    (
+                        SkillLinkState(
+                            skill=skill,
+                            present=skill in entries,
+                            links_skill=skill in skill_links,
+                            synced=whole or skill in own,
+                            live_target=targets.get(skill),
+                        )
+                        for skill in skills
+                    ),
+                )
+            )
+            continue
         live_states.append(
             TreeLiveState(
                 tree=tree,
@@ -1173,9 +1385,10 @@ def gather_conformance_findings(
         )
 
     report = evaluate_conformance(live_states, mechanism=plan.platform_mechanism)
+    checks = sorted((*report.checks, *per_skill_checks), key=lambda check: check.tree)
     data["checks"] = [
         {"tree": check.tree, "adapters": list(check.adapters), "status": check.status, "detail": check.detail}
-        for check in report.checks
+        for check in checks
     ]
     # `unreadable_trees` (an I/O failure reading this tree's own live
     # symlink state, already reported via MRS-ADP-012 above) is a tree
@@ -1194,7 +1407,7 @@ def gather_conformance_findings(
             )
         )
 
-    drift = [check for check in report.checks if check.status != STATUS_LINK_TARGET_CONFIRMED]
+    drift = [check for check in checks if check.status != STATUS_LINK_TARGET_CONFIRMED]
     if not treat_never_synced_as_drift:
         drift = [check for check in drift if check.status != STATUS_ADDED]
     if drift:

@@ -2,12 +2,14 @@
 sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
+  - src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-11-30
+verified: 2026-12-02
 ---
 
 # How to run a deferral burn-down
@@ -83,7 +85,27 @@ For each row you close as `fixed`, prove that its test fails with the fix revert
 pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station <station>
 ```
 
-It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
+It reverts the fix in a scratch worktree, never in your checkout, and runs the test node in the station's environment, which must be installed (`pixi install --frozen -e pyforge-<station>`). `--station` names the ledger, since row ids repeat across stations. Exit `0` means the row is proved. Exit `1` names the half that failed: a test that passes without the fix, one that fails with it, or one that already passes on `origin/main`. Exit `2` means the row cannot be judged, and the message says why: no test node in its line, or no commit that changed code. A new test may go in a test file that already exists: on `origin/main` it reads `absent`, which counts as not passing. A test under the repository's own `tests/` (such as `tests/scripts/`) runs from the root in `pyforge-guild`. On a branch without `prove-row`, do it by hand: revert the fix's hunks outside the tests, run the test node in the station's environment and see it fail, then restore the hunks and see it pass.
+
+Prove it hunk by hunk too, as the full preflight's blocking lane `preflight-prove-rows` does for every fixed row the branch resolves (steward Stories 157.1 and 157.2, ruling D35):
+
+```bash
+pixi run -e pyforge-guild pyforge steward preflight prove-row <DW-id> --station <station> --per-hunk
+pixi run -e pyforge-guild pyforge steward preflight prove-rows --per-hunk
+```
+
+Each judged hunk of the fix (a `.py` file outside tests and planning files, `git diff`'s three-line hunks) is reverted alone at the fix's own tree, and every node the row's newest `fixed` line names runs against it. Write the row so the lane can pass:
+
+- The proof runs at the row's own fix commit, never at `HEAD`, so a later commit that rewrites the fix's context does not stop it; the node must still exist at `HEAD`.
+- A test reaches new code through an entry point that exists without the fix (steward's `main([...])`, or a subprocess), and first asserts that its entry point did not crash, with the message `crash: <the exception line>` (the line Python prints for the exception raised, never a note, a chained cause or a group member). A crash or error on a name the reversal removes is unjudged, never proof.
+- A new name goes in the hunk that uses it wherever its file allows. A name another file or a table uses reads `name-error`, and a `pinned` hunk must use it through its binding (a function-local import counts; a call on a parameter never does), or the row is exit 1.
+- A pure add binds only names the module, the builtins and the class's bases leave unbound, and runs nothing at load: no decorator but `property`, `staticmethod` or `classmethod` (and `abstractmethod` in a class the hunk adds), no call in a value, a default or a base but `frozenset`, `tuple`, `set`, `dict`, `list`, `re.compile` or `enum.auto` over arguments that call nothing, no class keyword, no bare call in a class body, no member of a decorated class, no class on a base from outside the repository but `object`, `str`, `int`, a built-in exception, `abc.ABC`, the `enum` bases, `typing.Protocol` or `typing.Generic`, and no `from __future__` import.
+- A pure-add hunk that some nodes error on while the rest pass reads `name-error`, so a pinned hunk must use it. A node that reaches an added name only through a dynamic lookup with a fallback (`getattr(mod, "x", default)`, `hasattr`, `try: from … import x` / `except ImportError`) passes through the fallback and proves nothing about it: reach new code by a static import or attribute. A node that fails pins a hunk whatever the other nodes read.
+- A preparatory commit is any commit after the merge-base and before the row's last fix commit, a merge included, that touches the row's `location:` files or the `.py` files its fix's judged hunks touch, or adds a name they use. It adds names only (pure adds, each used by a pinned hunk of the fix, or left to another row whose later fix uses it: `prepares <station>:<DW-id>`); registrations and wiring (a registry row, a dispatch entry, a task, a CLI flag, a signature change, a dataclass field, a decorated definition, a computed value) go in the fix commit.
+- Land each row's fix commit, its independent review and the review's follow-ups before any other work on its files: a commit that touches them before the fix commit is judged as its preparation, and one between the fix and a follow-up sits in the follow-up's window. Merge `origin/main` in after the fix commits of the rows whose `.py` files the merge resolves a conflict in.
+- A review follow-up that changes a row's fix re-cites the row in the same commit, its `fixed` line naming a node for each judged hunk; the row's fix-writing commits are then judged as one fix (ruling D64). A test-only follow-up that adds a node re-cites the row too.
+- A node proves only its own row's hunks, so a commit that resolves two rows names, in each, a node for each judged hunk. A source-reading meta-test (one that reads a file's text instead of running its code) is never a row's proof node.
+- The lane lists every `inert` and `not-judged` hunk by path with its `why`, and writes its report under the preflight run's id (`.steward/preflight/prove-rows/<run_id>.json`); the `pyforge/preflight-full` receipt requires the lane green and records the proved rows and the `not-judged` count.
 
 ### 3. Write a resolution line that carries its evidence
 
@@ -114,6 +136,27 @@ pixi run -e pyforge-guild hunk-survival-check
 ```
 
 Exit `0` means each row's fix still stands and each test-only row touched tests only. On a FAIL, re-cite the row (a new resolution line naming the commit that fixes it now) or reopen it.
+
+A fix whose line also occurs elsewhere in its file is judged by count (doctor Story 78.2): a later commit that reverts
+one site of a repeated line, or deletes the line at the fix's own site while a copy stays elsewhere, fails the row. A
+refactor that folds two added copies into one helper does not, since the call sites it rewrote do not read as they
+did before the fix. A test removed at its site and rebuilt elsewhere in the file fails its row too: re-cite the row
+with a line naming the commit that holds the test now.
+
+In CI the blocking Detectors step runs the same source with `--fail-unevaluable` (doctor Story 78.2): when it cannot
+read the branch's range (a checkout that lost `origin/main`, a ledger it cannot read) it fails as
+`hunk-survival-unevaluable` instead of passing on a warning. `hunk-survival-check` keeps the warning, so a local run
+on a checkout without `origin/main` says the check could not run rather than failing it.
+
+The same check judges each resolution line the branch writes, once, at the branch's head (doctor Story 78.1): every
+path, line, symbol, test node and SHA it cites must exist there (a path in the tree, a file with that many lines or
+that names the symbol, a test file that defines the test, a commit that is an ancestor of head). A citation that does
+not exist is a `hunk-survival-citation` FAIL. A `fixed:` line written in a commit that changes only planning files must
+name the SHA of the commit that changed the code, or it is a `hunk-survival-unbacked-fix` FAIL. Lines dated, and
+written, before the rule landed are counted, not judged. Only the lines that stand on the row at the branch's head
+are judged (ruling D69): a line this branch wrote and `main` does not yet hold may be corrected in place, and the
+corrected line is what the check reads. A line on `main` is never rewritten; reopen the row instead. A `fixed:` line corrected in a commit that changes only
+planning files must name the SHA of the commit that changed the code, as any such line must.
 
 ### 5. The last mile
 
@@ -150,9 +193,21 @@ The post needs a `gh` account that can push to the repository: `steward init` ch
 
 The review runs in a fresh session or in another harness, never as a subagent of the session that wrote the fixes. Give the reviewer the triage list (each row, its verdict and its evidence), not the implementer's summary. The reviewer reads the diff against the rows. A failed review sends the rows back with the failures recorded.
 
+The burn-down story's spec names this page in its frontmatter `context:` list; that is what makes it a burn-down
+story. The reviewer writes the audit into the spec's `## Audit` section as a Markdown table, one row per failure
+class of the gap analysis's § 2, each row naming the gate, the verdict and its evidence (warden Story 38.1's
+Audit table is the model). The Detectors check `burn-down-audit` (doctor Story 78.3) fails a burn-down story spec
+that reads `done` without that table holding at least one complete row (a cell holding only `-`, `—`, `TBD` or
+`TODO` is empty), and a spec whose frontmatter cannot be read but whose text names this page. Run it before
+the story's status moves to `done`:
+
+```bash
+pixi run -e pyforge-guild burn-down-audit-check
+```
+
 ### 8. Meet the merge bar
 
-The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work` and `hunk-survival` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
+The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work`, `hunk-survival` and `burn-down-audit` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
 
 ## How to tell it worked
 
@@ -163,12 +218,13 @@ The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Ru
 | `pyforge steward preflight prove-row <DW-id>` | The row's test fails without its fix and passes with it. |
 | `deferred-work-check` | Every resolution line written since the cutoff carries its evidence. |
 | `hunk-survival-check` | Every fix of a row resolved on the branch still stands. |
+| `burn-down-audit-check` | Every burn-down story that reads `done` has its audit written: an `## Audit` table with a complete row. |
 | `lint-types` | Lint and types pass. |
 | `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The merge bar's preflight is green, and its receipt is recorded for HEAD. |
 | `pyforge steward preflight receipt post --sha <sha>` | The recorded receipt is posted on that commit. |
 
 ## Tips
 
-- The two Doctor checks are sources of `python -m pyforge.doctor.sources`: `deferred-work` and `hunk-survival` (with `--base REV` and `--head REV` to replay any range).
+- The three Doctor checks are sources of `python -m pyforge.doctor.sources`: `deferred-work`, `hunk-survival` (with `--base REV` and `--head REV` to replay any range) and `burn-down-audit`.
 - `hunk-survival` splits a batch commit among its rows by their `location:` lines, then by station. A row that names its files is judged most precisely.
 - Keep the run's dated specifics (the triage list, the close lists, the counts) in the station's Tier-3 `implementation-artifacts/`, not in this page.

@@ -98,10 +98,17 @@ def _receipt_path(deps: ReceiptDeps, sha: str) -> Path:
     return deps.receipts / f"{sha}.json"
 
 
-def record(deps: ReceiptDeps, sha: str, *, lanes: int) -> Path:
+def record(deps: ReceiptDeps, sha: str, *, lanes: int, proved: int = 0, unjudged: int = 0) -> Path:
     path = _receipt_path(deps, sha)
     path.parent.mkdir(parents=True, exist_ok=True)
-    payload = {"sha": sha, "lanes": lanes, "recorded_at": datetime.now(tz=UTC).isoformat(), "posted": False}
+    payload = {
+        "sha": sha,
+        "lanes": lanes,
+        "proved": proved,
+        "unjudged": unjudged,
+        "recorded_at": datetime.now(tz=UTC).isoformat(),
+        "posted": False,
+    }
     path.write_text(json.dumps(payload, indent=2) + "\n", encoding="utf-8")
     return path
 
@@ -133,9 +140,9 @@ def _post(deps: ReceiptDeps, sha: str, lanes: int) -> bool:
     return True
 
 
-def on_green_full_run(deps: ReceiptDeps, sha: str, *, lanes: int) -> str:
+def on_green_full_run(deps: ReceiptDeps, sha: str, *, lanes: int, proved: int = 0, unjudged: int = 0) -> str:
     """Record the receipt, then post it now (``posted``), or hand it to a detached waiter (``waiting``)."""
-    record(deps, sha, lanes=lanes)
+    record(deps, sha, lanes=lanes, proved=proved, unjudged=unjudged)
     if _on_origin(deps, sha):
         return "posted" if _post(deps, sha, lanes) else "post-failed"
     deps.spawn(
@@ -206,11 +213,64 @@ def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | N
         if last.get("tree") is None:
             return None
         lanes_run = last.get("lanes") or last.get("lanes_covered") or []
+        # Story 157.2 (ruling D35): no receipt unless the run proved the branch's fixed rows -- the lane green in the
+        # journal, and its report, under the run's id (or the reused run's), outside the scratch.
+        counts = _prove_rows_counts(repo_root, last)
+        if isinstance(counts, str):
+            print(f"preflight: {CONTEXT} receipt for {head[:12]}: not posted, {counts}", file=sys.stderr)
+            return None
+        proved, unjudged = counts
         outcome = on_green_full_run(
-            deps or ReceiptDeps(), head, lanes=len(lanes_run) if isinstance(lanes_run, list) else 0
+            deps or ReceiptDeps(),
+            head,
+            lanes=len(lanes_run) if isinstance(lanes_run, list) else 0,
+            proved=proved,
+            unjudged=unjudged,
         )
         print(f"preflight: {CONTEXT} receipt for {head[:12]}: {outcome}", file=sys.stderr)
         return outcome
     except Exception as exc:  # noqa: BLE001 -- the receipt is never the run's verdict
-        print(f"preflight: warning: the {CONTEXT} receipt was not handled: {exc}", file=sys.stderr)
+        import traceback  # noqa: PLC0415
+
+        line = traceback.format_exception_only(exc)[0].strip()
+        print(f"preflight: warning: the {CONTEXT} receipt was not handled: {line}", file=sys.stderr)
         return None
+
+
+#: The blocking lane whose report the receipt reads (Story 157.2): its task and environment, as the journal names it.
+PROVE_ROWS_LANE = ("preflight-prove-rows", "pyforge-guild")
+
+
+def _prove_rows_counts(repo_root: Path, last: Mapping[str, object]) -> tuple[int, int] | str:
+    """``(proved rows, not-judged hunks)`` from the ``preflight-prove-rows`` lane's report for the record's run (a
+    reuse record's ``reused_run_id``), or why there is no receipt: the lane is not green in the record, or its report
+    is missing or unreadable (fail closed)."""
+    task, environment = PROVE_ROWS_LANE
+    lanes = last.get("lanes")
+    covered = last.get("lanes_covered")
+    if isinstance(lanes, list):
+        green = any(
+            isinstance(lane, Mapping)
+            and lane.get("task") == task
+            and lane.get("environment") == environment
+            and lane.get("status") == "ok"
+            for lane in lanes
+        )
+        run_id = last.get("run_id")
+    elif isinstance(covered, list):
+        green = f"{task}@{environment}" in covered
+        run_id = last.get("reused_run_id")
+    else:
+        green, run_id = False, None
+    if not green:
+        return f"the {task} lane is not green in the run's journal record"
+    path = repo_root / ".steward" / "preflight" / "prove-rows" / f"{run_id}.json"
+    try:
+        report = json.loads(path.read_text(encoding="utf-8"))
+        rows = report["rows"]
+        unjudged = int(report["not_judged"])
+    except (OSError, ValueError, KeyError, TypeError) as exc:
+        return f"the {task} lane's report {path} cannot be read ({exc.__class__.__name__})"
+    if report.get("exit_code") != 0 or not isinstance(rows, list):
+        return f"the {task} lane's report {path} is not green"
+    return len(rows), unjudged
