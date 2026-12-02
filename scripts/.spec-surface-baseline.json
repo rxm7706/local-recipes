@@ -532,7 +532,7 @@
    "docs/how-to/configure-your-coding-agent.md": "abfb0215891c4483337f892e1b6fe496e3aec256",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "524100aa6a7f3a71c1943f7c80f0f01f9116c213",
    "docs/how-to/detect-concurrent-agent-activity.md": "a4f97319f0244856904079719c623f492abd8e0a",
-   "docs/how-to/diagnose-with-doctor.md": "d24a24c8670e91519dd664f25613a7302db7feee",
+   "docs/how-to/diagnose-with-doctor.md": "3a21fbdb7b7b21caa19667159f0d627d1de08a17",
    "docs/how-to/disaster-recovery.md": "fcf31b06d078b8530daa8b6011d5f05865e2517d",
    "docs/how-to/driving-a-pyforge-station-backlog.md": "92cdead1293043f7d34992602199277cba15386a",
    "docs/how-to/feedstock-failure-remediation.md": "9cc25d957bb5f01e023fd375a11ec77fce1e214c",
@@ -838,7 +838,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "76feb584a850e69ff0543171aad89c5380da2cc8"
+  "memlog": "e48e8234b5b7e2a637f5dc643a053f72fedcf755"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {

@@ -637,3 +637,9 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   `skf-extract-public-api --mode full` confirmed `main` is the one export that moved. `skf-export-skill` ran end to
   end and wrote `AGENTS.md`'s SKF block (its marker's date now reads 2026-12-02) and the export manifest. Status
   `in-review`.
+- 2026-12-02: the independent review of `0215d609c7` and `8940eae341` (fresh context; notes `review-78-2.md`, verdict
+  approve with follow-ups). H1: the entry above was wrong to call the air-gapped page `docs-currency-check`'s only
+  finding: `8940eae341`'s contract row made `docs/how-to/diagnose-with-doctor.md` stale too (its `sources:` name
+  `contract.md`). The page was re-read against the new `--fail-unevaluable` row; it covers the `pyforge doctor` verbs
+  and points to the detectors page for the sources dispatcher, so no text changes, and its `verified:` moves to
+  2026-12-02. The air-gapped page stays the one pre-existing finding.
