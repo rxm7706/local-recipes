@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "c43afc459eadfdc0d3df7f271ff83348d598e925",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "c484300cbdb5905168c05dc7ae79af3985c0363c",
-   "docs/map.yaml": "593684cc416bdeb3c0cd529b6bf41929c9f6572b",
+   "docs/map.yaml": "9eeb567a89a37eb099e5cd6a4e9825cede754d3a",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "0e989d26dd2e7c90e8a7edeb76aa921c0ded2d70",
    "docs/tutorials/local-platform-development.md": "4d653cf4c41ef512570489104fefb2cacca79910",
@@ -615,6 +615,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py": "ad99e8101bce8eb61053ea1760b4387f9f69a2ac",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py": "6819d12aae140e48b43fe452c5ac7de1817d58ee",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py": "a72c220aa4d5f364fb4a13b6f2242b58c1482130",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py": "d8db7207be8a6693ab5238a5ea723b3ca5d8b2d3",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py": "a27067cc5b221b872e7da59423841ae173c778f8",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py": "4ab1956b5a3ca4188fac94f9ce3cfa0215ad4d0e",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
@@ -790,6 +791,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_chain_layers_audit.py": "34f34cdf484c14e8867d5d2f38efe638e437af8c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_check_layout.py": "ed9f4d5fe0c933e39d4dc3ba838d81b311378ad2",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_dashboard_drift.py": "5baec4453fcc1cabce94da352895dbead2896701",
+   "src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py": "bc85d44aa1f084ff5c783fb1a2c863772352a324",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_caller_reach.py": "6f7789788a4ca4bc9205256c998aeaaec220d13c",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_capability_effect_verified.py": "baf20997446eaa4417173f7c5a9bf010fd0989a2",
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain.py": "9d4075e44e27821ba457733e31a3bb030e0def90",
@@ -838,7 +840,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "4e5acb50c18d1671f82ca2687b3032091e22d681"
+  "memlog": "200e911e831254526a2ce42e7eee5316ad80a328"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -2205,6 +2207,7 @@
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/backlog_intake.py": "e358154551e49424ea40980b7de3167727cde589",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_config.py": "ad99e8101bce8eb61053ea1760b4387f9f69a2ac",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/bmad_method.py": "6819d12aae140e48b43fe452c5ac7de1817d58ee",
+   "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py": "d8db7207be8a6693ab5238a5ea723b3ca5d8b2d3",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_effect.py": "280e804e4c87a852c126e2ef218d6de73ea0b8b4",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/capability_ledger.py": "a27067cc5b221b872e7da59423841ae173c778f8",
    "src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/ci_pause_drift.py": "054bb7bedbd7abde650b0cd3f8980d373859f3c5",
@@ -2686,7 +2689,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "88fd8eb5fcaba7500d67a4d3f83afc5aa9901920"
+  "memlog": "2f13dbd0a0f166853bb9cfe6dde536bb20d4793c"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {

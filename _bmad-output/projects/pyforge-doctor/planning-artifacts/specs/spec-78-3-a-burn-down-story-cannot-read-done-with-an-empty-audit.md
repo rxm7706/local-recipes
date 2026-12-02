@@ -2,7 +2,7 @@
 title: '78.3: a burn-down story cannot read done with an empty audit'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-progress'
 story: 78-3-a-burn-down-story-cannot-read-done-with-an-empty-audit
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -623,3 +623,15 @@ suites exit 0
   `AGENTS.md` edit, keeping D66's order uniform (M4); the hand-order list says doctor's SKF-line edits land inside
   their own Stories. The new blocking step sits beside steward Story 157.3's receipt step, so M2's `detectors.yml`
   order (157.3 and Story 78.2) is applied to this story too. No AC or doctor CAP text moves. Still `draft`.
+- 2026-12-02: built on the doctor lane of the Phase 3 PR (operator ruling D70), after Story 78.2's independent review
+  and its follow-ups landed (`78be993529`; ruling D66). Red first: `tests/unit/test_sources_burn_down_audit.py`, run
+  before the source existed, exited 2 at collection (`ImportError: cannot import name 'burn_down_audit'`). The
+  preparatory commit adds `sources/burn_down_audit.py` as one new file of imports, literal constants and undecorated
+  module-level defs (no `from __future__` import, no `re.compile`; the patterns are raw strings handed to `re`), with
+  the in-process cases; the subject read reuses `frontmatter_duplicate_keys._iter_tracked_story_specs` (its pattern,
+  never a copy). Deviation, recorded: the spec says the preparatory commit passes both doctor suites alone, but two
+  meta-tests that pin registration red there and only there: `tests/meta/test_source_independence.py::test_every_real_sources_file_is_mapped_by_at_least_one_source`
+  (a `sources/` file needs a `SOURCE_MODULE` entry, keyed by the `Source` member) and the live
+  `tests/meta/test_public_contract.py::test_check_codes_match_the_contract` (the module's check codes need contract
+  rows, whose Sources row needs the member). The spec keeps the member in the fix commit (D58), so the fix commit
+  turns both green; every other test of both suites passes at the preparatory commit. Status `in-progress`.
