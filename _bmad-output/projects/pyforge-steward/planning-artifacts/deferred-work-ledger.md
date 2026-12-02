@@ -8054,7 +8054,9 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   fix: a `session_denials` entry (a governance act) for a hand-posted `pyforge/preflight-full` status and for `git push --no-verify`, and a receipt the check can verify came from a preflight run (for example a description carrying the run's journal id).
   owner: steward
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `.claude/hooks/pre-shell.py:2138` denies a `git push` that skips the pre-push hook (`--no-verify` and its abbreviations, a `core.hooksPath` override on git's command line or through `GIT_CONFIG_*`, `GIT_CONFIG_GLOBAL`/`GIT_CONFIG_SYSTEM`, pre-commit's `SKIP` naming `pre-push-preflight`) and `.claude/hooks/pre-shell.py:2294` a `gh api` write of a commit status on this repository, both registered in `MATCHERS` (`.claude/hooks/pre-shell.py:2556`, `.claude/hooks/pre-shell.py:2558`) and declared as the session denials `git-push-skips-pre-push-hook` (`docs/governance/guild-roster.json:545`) and `preflight-receipt-hand-post` (`docs/governance/guild-roster.json:557`), the governance act; `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:136` posts the receipt's one shape, `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`, `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:110` records the run and the worktree whose journal holds it, handed over at `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:293`, and `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:187` makes `receipt post` refuse (exit 2, nothing posted) a record no green full journal run on that commit stands behind; `scripts/preflight_receipt_check.py:69` is that shape and `scripts/preflight_receipt_check.py:75` counts only a status of it on the pull request's head, quoting any other in a warning (steward Story 157.3); proved by `tests/scripts/test_pre_shell_hook.py::test_157_3_receipt_hand_post_denied_with_its_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_3_skips_pre_push_hook_denied_with_its_reason`, `tests/scripts/test_preflight_receipt_check.py::test_157_3_check_fails_an_old_shape_receipt_at_the_bound_and_quotes_it`, `tests/scripts/test_preflight_receipt_check.py::test_157_3_check_fails_a_malformed_run_id_or_another_commits_sha`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_the_waiter_posts_a_receipt_naming_the_journal_run_through_main`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_the_longest_receipt_description_fits_githubs_140_characters`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_receipt_post_refuses_an_old_shape_record_and_posts_nothing`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_receipt_post_refuses_a_forged_record_the_journal_does_not_show_green_full_on_that_sha`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_receipt_post_refuses_a_record_whose_worktree_is_gone`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_a_genuine_record_posted_from_another_worktree_is_judged_by_its_own_journal`
+  resolution: 2026-12-02 — fixed: the independent review's follow-up (review-157-3: H1, M1, M2): `.claude/hooks/pre-shell.py:2141` takes a runner off before the command (`pixi run`, `uv run`, `xargs`, `setsid`, `stdbuf`, `flock`, `ionice`, `chrt`, `taskset`, `doas`; the table at `.claude/hooks/pre-shell.py:2122`), which both denials read (`.claude/hooks/pre-shell.py:2212`, `.claude/hooks/pre-shell.py:2387`), and `.claude/hooks/pre-shell.py:2165` reads a word up to a redirect or `&` glued to it (H1); `.claude/hooks/pre-shell.py:2171` reads an included config file (`include.path`, `includeIf.<condition>.path`) like `core.hooksPath`, `.claude/hooks/pre-shell.py:2179` a moved `HOME` or `XDG_CONFIG_HOME` like `GIT_CONFIG_GLOBAL`, `.claude/hooks/pre-shell.py:2194` what `export`, `declare -x` or an assignment earlier on the line sets, and `.claude/hooks/pre-shell.py:1361` takes `--attr-source <tree-ish>` as a value option of git's (M1), the roster entries saying so (`docs/governance/guild-roster.json:545`, `docs/governance/guild-roster.json:557`), with a git alias and a variable exported by an earlier command line named instruction-only; `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:222` makes `receipt post` refuse a record whose run's tree was dirty or moved, as `after_run` does (M2); proved by `tests/scripts/test_pre_shell_hook.py::test_157_3_review_runner_prefixed_or_glued_skips_of_the_pre_push_hook_are_denied`, `tests/scripts/test_pre_shell_hook.py::test_157_3_review_included_config_moved_home_attr_source_and_exports_are_denied`, `tests/scripts/test_pre_shell_hook.py::test_157_3_review_runner_prefixed_receipt_hand_post_is_denied`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_receipt_post_refuses_a_forged_record_the_journal_does_not_show_green_full_on_that_sha`, `tests/scripts/test_pre_shell_hook.py::test_157_3_receipt_hand_post_denied_with_its_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_3_skips_pre_push_hook_denied_with_its_reason`, `tests/scripts/test_preflight_receipt_check.py::test_157_3_check_fails_an_old_shape_receipt_at_the_bound_and_quotes_it`, `tests/scripts/test_preflight_receipt_check.py::test_157_3_check_fails_a_malformed_run_id_or_another_commits_sha`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_the_waiter_posts_a_receipt_naming_the_journal_run_through_main`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_the_longest_receipt_description_fits_githubs_140_characters`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_receipt_post_refuses_an_old_shape_record_and_posts_nothing`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_receipt_post_refuses_a_record_whose_worktree_is_gone`, `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py::test_157_3_a_genuine_record_posted_from_another_worktree_is_judged_by_its_own_journal`
 
 ### DW-steward-cursor-pilot-2026-11-30-4: admin routes around the required checks pass the session hook
 
@@ -8066,7 +8068,9 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   fix: extend the `gh-pr-merge-admin` and `outward-git-push` matchers to the API merge and a direct push to `main` (a governance act on `session_denials`), keeping marshal finalize's sanctioned path.
   owner: steward
   severity: low
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `.claude/hooks/pre-shell.py:1158` makes `gh-pr-merge-admin` deny the REST merge, a `gh api` PUT on `repos/<this repository>/pulls/<n>/merge` (its trigger and reason at `docs/governance/guild-roster.json:496`); the new session denial `git-push-to-main` (`docs/governance/guild-roster.json:545`, the governance act), registered at `.claude/hooks/pre-shell.py:2874` after the deletion denials and before `git-push-skips-pre-push-hook`, denies a write that moves `main` without a pull request: `.claude/hooks/pre-shell.py:1804` reads a `git push` whose refspec, `--all`/`--branches`, default target, matching `push.default` or command-line `remote.<name>.push` writes `main` (the command line's config read at `.claude/hooks/pre-shell.py:1752`, the command past runners and prefix commands at `.claude/hooks/pre-shell.py:1781`), and `.claude/hooks/pre-shell.py:1875` a `gh api` write of the ref, a merge or a file's contents on `main`, both through `.claude/hooks/pre-shell.py:1903`; a deletion keeps `protected-ref-deletion`'s reason, a push that writes nothing and one `xargs` completes from its input stay allowed, and marshal finalize's promote push, inside marshal's own process, never meets the hook (steward Story 157.4); proved by `tests/scripts/test_pre_shell_hook.py::test_157_4_push_to_main_forms_denied_with_its_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_rest_merge_denied_with_the_admin_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_negated_dry_run_and_matching_default_pushes_denied_with_its_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_a_no_verify_push_to_main_reads_the_push_to_main_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_an_xargs_push_reads_only_the_refspec_its_line_shows`
+  resolution: 2026-12-02 — fixed: the independent review's follow-up (review-157-4: H1, M1 to M6): `.claude/hooks/pre-shell.py:1915` reads `--mirror` like `--all` for any name or URL of this repository, and a command-line `remote.<name>.mirror` too (H1); `.claude/hooks/pre-shell.py:1723` reads a push's words as git does, an option's value never an option and the repository given as a word winning over `--repo` (M1), and `.claude/hooks/pre-shell.py:1713` a unique prefix of a long option as that option, with `.claude/hooks/pre-shell.py:1805` reading `heads/main` as `main` (M2); `.claude/hooks/pre-shell.py:1791` reads an `eval`'s words and a defined function's body again in the REST merge's, main's and the receipt's denials (`.claude/hooks/pre-shell.py:1158`, `.claude/hooks/pre-shell.py:1983`, `.claude/hooks/pre-shell.py:2529`, `.claude/hooks/pre-shell.py:2698`), and `.claude/hooks/pre-shell.py:2436` adds `conda`, `mamba` and `micromamba run` as runners (M3); `.claude/hooks/pre-shell.py:1921` counts a line's `url.<base>.insteadOf` or `pushInsteadOf` that points at this repository (M4); `.claude/hooks/pre-shell.py:2684` reads a `gh api` endpoint without its query string (M5); `.claude/hooks/pre-shell.py:1891` leaves a `--tags` push with no refspec, and `--dry`, allowed (M6); the roster's four triggers say so (`docs/governance/guild-roster.json:496`, `docs/governance/guild-roster.json:545`); proved by `tests/scripts/test_pre_shell_hook.py::test_157_4_review_mirror_pushes_to_this_repository_are_denied`, `tests/scripts/test_pre_shell_hook.py::test_157_4_review_option_values_repo_abbreviations_and_heads_spellings_are_read_as_git_reads_them`, `tests/scripts/test_pre_shell_hook.py::test_157_4_review_eval_function_and_conda_run_routes_are_denied`, `tests/scripts/test_pre_shell_hook.py::test_157_4_review_url_rewrites_and_query_strings_to_main_are_denied`, `tests/scripts/test_pre_shell_hook.py::test_157_4_push_to_main_forms_denied_with_its_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_rest_merge_denied_with_the_admin_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_negated_dry_run_and_matching_default_pushes_denied_with_its_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_a_no_verify_push_to_main_reads_the_push_to_main_reason`, `tests/scripts/test_pre_shell_hook.py::test_157_4_an_xargs_push_reads_only_the_refspec_its_line_shows`
 
 ### DW-steward-phase3-review-2026-11-30-1: marshal's skill-invocation Cursor launch runs under an argv no live hook record covers
 
@@ -8328,6 +8332,138 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   location: src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
   origin: PR #2469's final independent review, re-check at `863cb374bc` (2026-12-02), finding N3
   fix: a CAP-186 question for the operator: credit coverage transitively (a helper used by a covered helper whose own user is pinned), or keep the rule and say in the burn-down how-to that a helper sits in its user's hunk; with D77's row -12
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-3-review-2026-12-02-1: no test drives a reuse record through receipt post
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook.md`
+  summary: `_recorded_run` reads a reuse record's `lanes_covered` and its prove-rows report under `reused_run_id`, but every `receipt post` test journals a plain run record, so that branch is pinned by no test; the review's probe showed it works (a genuine reuse record posts; a missing reused report, or the prove-rows lane not covered, exits 2)
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py` `_recorded_run` (the `lanes_covered` and `_prove_rows_counts` reads); `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` (`_run_worktree` journals `_green` only); the review's `reuse_probe.py`
+  location: src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py
+  origin: the independent review of steward Story 157.3's fix commit `4c833e0e98` (2026-12-02), finding L1; report `review-157-3.md` in the Phase 3 side-session notes; recorded under operator ruling D72 (a Low finding of a mid-stream review becomes a row instead of landing first)
+  fix: add a `receipt post` case whose journal holds a reuse record (`reused_run_id`, `lanes_covered` with the prove-rows lane) and its reused run's report, posting, plus the two refusals the probe showed
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-3-review-2026-12-02-2: the receipt's shape lives in two copies that no test ties together
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook.md`
+  summary: `_post` builds the description with an f-string and the Detectors check matches it with `RECEIPT_RE`; each half is pinned by its own hand-written expectation, so a drift in either one (a word, a separator, the run id's form) passes both suites and reds every pull request's receipt step
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py` `_post` (the `description` f-string); `scripts/preflight_receipt_check.py` `RECEIPT_RE`
+  location: src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py
+  origin: the independent review of steward Story 157.3's fix commit `4c833e0e98` (2026-12-02), finding L2; report `review-157-3.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: a test that builds the description `_post` posts from `str(uuid.uuid4())` and a 40-hex SHA and fullmatches it against `RECEIPT_RE`, loading `scripts/preflight_receipt_check.py` by path (the script stays stdlib-only)
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-3-review-2026-12-02-3: outward-github-write reads gh api the old way, so a template value or a runner lets a foreign write through
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook.md`
+  summary: `outward-github-write` finds a `gh api` endpoint with `_gh_api_endpoint_parts`, which skips only `-X`/`--method` values, so a `-t` (`--template`) or other value-taking option whose value names this repository is read as the endpoint and a foreign write passes; it also anchors on `body[0] == "gh"`, so a foreign write behind a runner (`pixi run gh api ...`, `setsid gh api ...`) passes. Story 157.3 added `_gh_api_write_endpoint` and `_past_runners` beside it for its own denial, so the file now holds two endpoint readers that disagree. Pre-existing; tightening another matcher needs its own Story (AGENTS.md guideline 3).
+  evidence: `.claude/hooks/pre-shell.py` `_gh_api_endpoint_parts` and `match_outward_github_write`; the review probed `gh api -t repos/rxm7706/local-recipes -X POST repos/someone/else/issues -f title=x` (allowed) and showed gh takes a literal `-t` value on a read
+  location: .claude/hooks/pre-shell.py
+  origin: the independent review of steward Story 157.3's fix commit `4c833e0e98` (2026-12-02), finding L3 and the sibling gap named in finding H1; report `review-157-3.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: have `outward-github-write` read the endpoint with `_gh_api_write_endpoint` (every `gh api` value option, a full API URL) and the command past `_past_runners`, with deny tests for both forms
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-3-review-2026-12-02-4: steward preflight verify's receipt step names only one reason for exit 2
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook.md`
+  summary: `_receipt`'s docstring and its exit-2 summary still say only "no green full run recorded <sha>", which reads oddly when `receipt post` refused a record that names no run, or a run its journal does not show green, full and clean on that commit; the stderr line carries the real reason
+  evidence: `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py` `_receipt` (the exit-2 summary)
+  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py
+  origin: the independent review of steward Story 157.3's fix commit `4c833e0e98` (2026-12-02), finding L4's first half (its second half, the how-to's "the hook journals", was rewritten in the review's follow-up); report `review-157-3.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: say "no green full run recorded <sha>, or the record names no run its journal stands behind" in the docstring and the summary, with a test of the summary
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-3-review-2026-12-02-5: the burn-down how-to does not say a branch cut before the new receipt shape reds the Detectors receipt step
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook.md`
+  summary: once Story 157.3 is on `main`, any open non-recipe pull request runs the new check from its merge ref while its branch's preflight still posts the old description, so its Detectors receipt step reds until the branch merges `main` and runs the full preflight again; the step's warning quotes the old description, but the how-to does not name the cause or the remedy
+  evidence: `docs/how-to/run-a-deferral-burn-down.md` (the receipt section); `scripts/preflight_receipt_check.py` (`RECEIPT_RE`, the warning)
+  location: docs/how-to/run-a-deferral-burn-down.md
+  origin: the independent review of steward Story 157.3's fix commit `4c833e0e98` (2026-12-02), finding L5; report `review-157-3.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: one sentence in the receipt section: a branch whose preflight predates the shape merges `main` and runs the full preflight again, and the warning quoting an old-shape description is that case
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-4-review-2026-12-02-1: a refspec the shell computes is unreadable to git-push-to-main and named nowhere
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main.md`
+  summary: the hook reads a refspec as written, so one the shell computes passes: a variable (`M=main; git push origin HEAD:$M`, or exported), a command substitution (`"$(git branch --show-current)"` on `main`), ANSI-C quoting (`$'main'`) and a backslash-newline; the spec's Never list rules out a blanket deny of a `$` refspec, and the how-to's instruction-only list does not name the route
+  evidence: `.claude/hooks/pre-shell.py` `_git_push_moves_main` (refspecs read as tokens); the review's "shell words" checks in `review-157-4/gitverify-out.txt`
+  location: .claude/hooks/pre-shell.py; docs/how-to/run-a-deferral-burn-down.md
+  origin: the independent review of steward Story 157.4's fix commit `73e2597304` (2026-12-02), finding L1; report `review-157-4.md` in the Phase 3 side-session notes; recorded under operator ruling D72 (a Low finding of a mid-stream review becomes a row instead of landing first)
+  fix: substitute `$NAME` from the assignments and exports the matcher already collects, and name what stays unreadable (substitutions, ANSI-C quoting) in the how-to's instruction-only list and the roster trigger
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-4-review-2026-12-02-2: other routes that move main are neither denied nor named instruction-only
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main.md`
+  summary: renaming `main` through the branches API then recreating it with a `POST git/refs`; `gh repo sync --branch main --force`; `git send-pack ... HEAD:refs/heads/main`; a `gh api` endpoint `xargs` supplies; `cd` into the main checkout before a bare push; a git alias on the line; a contents write whose `branch` field reads stdin or a file (`-F branch=@-`) or is given twice. The duplicate-field case and the GitHub side of `send-pack` and `repo sync` are unverified
+  evidence: the review's probes (`review-157-4/probe-*-out.txt`); `.claude/hooks/pre-shell.py` `_gh_api_moves_main` and `_git_push_moves_main`
+  location: .claude/hooks/pre-shell.py; docs/how-to/run-a-deferral-burn-down.md
+  origin: the independent review of steward Story 157.4's fix commit `73e2597304` (2026-12-02), finding L2; report `review-157-4.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: deny the cheap ones (the rename, a `POST git/refs` with `ref=refs/heads/main`, a `branch` field starting with `@` or given twice, `git send-pack` to this repository writing main) and name the rest in the how-to's instruction-only list
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-4-review-2026-12-02-3: the line's config is not read in git's order
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main.md`
+  summary: `_line_config_items` reads `GIT_CONFIG_PARAMETERS` before the `GIT_CONFIG_COUNT` entries (git applies them the other way), sorts `GIT_CONFIG_KEY_<n>` as strings (git applies them numerically), reads keys with no `GIT_CONFIG_COUNT` (git ignores them) and reads every remote's `.push` and `.mirror` (git reads only the pushed remote's); two exotic spellings of `push.default=matching` pass, and two forms are falsely denied (`git -c remote.fork.push=HEAD:main push origin`, `GIT_CONFIG_KEY_0=push.default GIT_CONFIG_VALUE_0=matching git push` with no count)
+  evidence: `.claude/hooks/pre-shell.py` `_line_config_items`; the review's `git config --get-all` checks in `review-157-4/gitverify-out.txt`
+  location: .claude/hooks/pre-shell.py
+  origin: the independent review of steward Story 157.4's fix commit `73e2597304` (2026-12-02), finding L3; report `review-157-4.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: honour `GIT_CONFIG_COUNT`, read entries `0..COUNT-1` numerically and before `GIT_CONFIG_PARAMETERS`, and read only the pushed remote's `.push` and `.mirror`, with allow cases for the two false denials
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-4-review-2026-12-02-4: four single-line breaks of git-push-to-main survive its tests
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main.md`
+  summary: the review's mutation run left four survivors: ignoring `-C` (the AC's `git -C <repo> push origin main` runs with its cwd equal to the `-C` path), ignoring `--branches` (tried only with `main` checked out, where the default target denies anyway), ignoring `--repo` (the follow-up's M1 function now drives it), and dropping the deletion exemption (unpinnable while `protected-ref-deletion` sits first; expected, but no test says so)
+  evidence: the review's mutation table (`review-157-4.md`, finding L4); `tests/scripts/test_pre_shell_hook.py` `test_157_4_push_to_main_forms_denied_with_its_reason`
+  location: tests/scripts/test_pre_shell_hook.py
+  origin: the independent review of steward Story 157.4's fix commit `73e2597304` (2026-12-02), finding L4; report `review-157-4.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: run the `-C` case from another cwd and `--branches` from `feature-x`, and comment why the deletion exemption cannot be pinned
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-4-review-2026-12-02-5: the burn-down how-to does not list the hook or the roster among its sources
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main.md`
+  summary: two sections of `docs/how-to/run-a-deferral-burn-down.md` now describe the session hook's denials, but its `sources:` names neither `.claude/hooks/pre-shell.py` nor `docs/governance/guild-roster.json`, so docs-currency will not flag the page when a later Story changes them (the stale `_RUNNERS` comment, the finding's other half, was rewritten in the follow-up)
+  evidence: `docs/how-to/run-a-deferral-burn-down.md` frontmatter (`sources:`)
+  location: docs/how-to/run-a-deferral-burn-down.md
+  origin: the independent review of steward Story 157.4's fix commit `73e2597304` (2026-12-02), finding L5; report `review-157-4.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: add the two paths to the page's `sources:` and re-verify the page
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-157-4-review-2026-12-02-6: some writes of main are denied with an outward rule's reason
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main.md`
+  summary: pre-existing outward parsing reads some forms as foreign, so the session is stopped but sent to the wrong remedy: gh's `:owner/:repo` placeholders and, on `main`, `{branch}` read `outward-github-write`'s "another repository" reason; `git push -uo x origin HEAD:main`, an `ssh://...:22/` URL, and `GIT_DIR=` or `--git-dir=` from a cwd outside a repository read `outward-git-push`'s
+  evidence: the review's probes (`review-157-4/probe-*-out.txt`); `.claude/hooks/pre-shell.py` `match_outward_github_write`, `_parse_git_push_repository`
+  location: .claude/hooks/pre-shell.py
+  origin: the independent review of steward Story 157.4's fix commit `73e2597304` (2026-12-02), finding L6; report `review-157-4.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: read `:owner/:repo` and `{branch}` as gh fills them, the push's `-o` cluster and an ssh port as git does, and resolve `GIT_DIR`/`--git-dir` before the outward rules; a tightening of other matchers, so its own Story
   owner: steward
   severity: low
   status: open

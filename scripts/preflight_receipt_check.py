@@ -6,9 +6,18 @@ that exits 0 on a clean tree posts the commit status ``pyforge/preflight-full`` 
 ran (``pyforge.steward.preflight_receipt``). The ``pre-push`` hook runs that preflight before the push, so the status
 can land a little after the pull request's checks start: this step polls the statuses of the pull request's head
 commit -- ``pull_request.head.sha``, never the merge ref ``GITHUB_SHA`` -- for a bounded time
-(``PREFLIGHT_RECEIPT_WAIT``, default 600 s), passes as soon as a success status from that context appears, and exits 1
-at the bound. A pull request whose diff touches only ``recipes/`` needs no receipt and passes at once; so does any run
-that is not on a pull request.
+(``PREFLIGHT_RECEIPT_WAIT``, default 600 s), passes as soon as a success status from that context carries the
+receipt's shape on that head, and exits 1 at the bound. A pull request whose diff touches only ``recipes/`` needs no
+receipt and passes at once; so does any run that is not on a pull request.
+
+**The shape (steward Story 157.3, CAP-159).** The description must read ``pr-preflight full run <uuid4> head <the pull
+request's head SHA> lanes <1 or more> proved <0 or more> unjudged <0 or more>``. A success status of the context that
+does not is quoted in a ``::warning::`` and does not count; the step waits on to its bound. What that proves, plainly:
+the shape is no secret, and CI cannot read the local journal the run id names. It stops an agent's hand-made status, a
+receipt of the old shape and a description copied from another commit. A person holding a token that can post statuses
+can still type a valid one, and so can a ``curl`` or a script that calls the statuses API with a token: those routes
+stay instruction-only. The gate targets agents; the session hook's ``preflight-receipt-hand-post`` denial is its other
+half, and ``pyforge steward preflight receipt post`` posts only a record a green full journal run stands behind.
 
 A receipt posted after the bound is not seen by this run: re-run the failed job once it is posted
 (``gh run rerun <run-id> --failed --repo rxm7706/local-recipes``).
@@ -22,6 +31,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import subprocess
 import sys
 import time
@@ -54,10 +64,33 @@ def bound_from(environ: Mapping[str, str]) -> int:
     return value if value > 0 else DEFAULT_BOUND_S
 
 
-def _has_receipt(statuses: Iterable[Mapping[str, Any]]) -> bool:
-    return any(
-        s.get("context") == CONTEXT and s.get("state") == "success" for s in statuses
-    )
+#: The receipt's one shape (Story 157.3): the journal run, the commit it ran, its lanes, the rows its prove-rows lane
+#: proved and the hunks that lane did not judge.
+RECEIPT_RE = re.compile(
+    r"pr-preflight full run [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} "
+    r"head (?P<head>[0-9a-f]{40}) lanes [1-9][0-9]* proved [0-9]+ unjudged [0-9]+"
+)
+
+
+def _has_receipt(statuses: Iterable[Mapping[str, Any]], head: str, warned: set[str]) -> bool:
+    """A success status of the context whose description has the receipt's shape on ``head``; each one that does not
+    is quoted once in a ``::warning::`` (its ``repr``, so no text of it can start a workflow command) and never counts."""
+    found = False
+    for status in statuses:
+        if status.get("context") != CONTEXT or status.get("state") != "success":
+            continue
+        description = str(status.get("description") or "")
+        match = RECEIPT_RE.fullmatch(description)
+        if match is not None and match.group("head") == head:
+            found = True
+        elif description not in warned:
+            warned.add(description)
+            print(
+                f"::warning::a {CONTEXT} success status on {head[:12]} does not have the receipt's shape "
+                f"(pr-preflight full run <run id> head <this head> lanes <n> proved <k> unjudged <m>) and does not "
+                f"count: {description!r}"
+            )
+    return found
 
 
 def wait_for_receipt(
@@ -70,8 +103,9 @@ def wait_for_receipt(
     interval_s: int = DEFAULT_INTERVAL_S,
 ) -> int:
     deadline = clock() + bound_s
+    warned: set[str] = set()
     while True:
-        if _has_receipt(fetch(sha)):
+        if _has_receipt(fetch(sha), sha, warned):
             print(
                 f"preflight-receipt: {CONTEXT} is on {sha[:12]}: a full pr-preflight passed on this commit"
             )
