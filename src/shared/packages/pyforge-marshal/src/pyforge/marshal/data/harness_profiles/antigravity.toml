@@ -1,0 +1,37 @@
+# The Antigravity CLI, `agy` (marshal Story 136.2, spec-pyforge-marshal CAP-306 as amended 2026-11-30; operator
+# rulings D9, D21, D34 restated by D38). Read 2026-12-02: `agy --version` prints 1.1.19, from the operator's PATH
+# (~/.local/bin/agy). Its `--help` lists `-p`/`--print` (one prompt, non-interactive), `--print-timeout` (default
+# 5m0s), `--dangerously-skip-permissions`, `--model`, `--output-format`, `--add-dir` and `--sandbox`, and no
+# subcommand that checks auth. The usage header is Go's `flag` package ("Usage of agy:"), so flags stop at the first
+# positional: every flag below precedes `-p {prompt}`.
+#
+# Kept apart from `gemini.toml` (the Gemini CLI's): a hook record proves one hook surface, and agy reads
+# `.agents/hooks.json` `PreToolUse` where the Gemini CLI reads `.gemini/settings.json` `BeforeTool`; bmad-loop
+# already names this harness `antigravity`.
+#
+# `--print-timeout 24h` matches marshal's default per-story ceiling (`max_wall_clock_minutes_per_story`, 1,440):
+# agy's 5-minute default would end every story session early, and the supervisor owns the stop condition.
+#
+# No `model_args` and no `[model_map]`: no marshal tier is a verified agy model id, so the walk omits the model with
+# MRS-DISP-029, as `copilot` does. No `resume_argv` or `fix_only_argv`: a verify fix turn refuses naming this profile
+# (CAP-286). No `fallback_bin_dirs`. No hook record: the walk skips this profile with MRS-DISP-068 until steward
+# Story 158.2 writes `hook_live_verified` from a live denial.
+name = "antigravity"
+binary = "agy"
+argv = ["--dangerously-skip-permissions", "--print-timeout", "24h", "-p", "{prompt}"]
+authcheck_note = "agy 1.1.19 has no auth-status subcommand; a failed sign-in surfaces in session.log."
+verified = false
+notes = "Not yet smoke-tested by marshal Story 136.2's attended live smoke; set verified = true, with its date here, only when that smoke exits 0 with its word."
+
+# agy gates every workspace on an exact-path trust list and blocks on an interactive trust dialog that
+# --dangerously-skip-permissions does not bypass (bmad-loop's antigravity adapter profile, verified against agy 1.1.3);
+# hooks in <workspace>/.agents/hooks.json load only once the folder is trusted (`agy changelog`). agy 1.1.19 keeps
+# the list in this file, under this key (read 2026-11-30). Marshal adds exactly the run's dispatch worktree path,
+# under the file's advisory lock, and re-reads it before the launch (AD-11 target (e); D38; Story 136.7's lock).
+[workspace_trust]
+settings_file = "~/.gemini/antigravity-cli/settings.json"
+list_key = "trustedWorkspaces"
+
+# Wire seam probed 2026-12-02 (CAP-197's matrix): `headroom wrap --help` on headroom-ai 0.37.0, read in the Guild
+# environment, lists no agy or antigravity subcommand. No `[wrapper]` until headroom ships one; the wire layer
+# auto-skips with its named reason. Matrix cell: wire = probed, none (evidence: this comment).

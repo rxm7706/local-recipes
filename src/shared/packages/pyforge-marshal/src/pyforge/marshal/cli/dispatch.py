@@ -58,6 +58,7 @@ from ..adapters.harness_bmadloop import (
     resolve_loop_runner,
 )
 from ..adapters.vcs_git import GitVcs, VcsCommandError
+from ..adapters.workspace_trust import recheck_trust, trust_dispatch_worktree
 from ..core import (
     deferred_work,
     dispatch_flag_gate,
@@ -3900,11 +3901,69 @@ def dispatch_once(
         )
         return _done()
 
+    # Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e), D38): a profile that declares `[workspace_trust]`
+    # gets exactly this run's dispatch worktree trusted, journaled after the intent; any refusal fails closed with
+    # MRS-DISP-003 and a launch outcome `{"ok": false}`, and nothing launches. The launch outcome's counter follows
+    # the trust entry's (a per-writer monotonic counter, AD-28).
+    launch_counter = 1
+    trust_spec = resolution.spec.workspace_trust if resolution.spec is not None else None
+    trust_dispatch_path = dispatch_core.dispatch_worktree_path(repo_root, slug, render_feed_key(story_key))
+
+    def _refuse_untrusted(reason: str) -> DispatchAttempt:
+        findings.append(
+            Finding(
+                code="MRS-DISP-003",
+                severity=Severity.ERROR,
+                message=f"harness profile {resolution.profile!r} cannot launch in an untrusted workspace: {reason}",
+            )
+        )
+        refused_outcome = build_entry(
+            id=JournalEntryId(writer_id, launch_counter),
+            ts=_format_entry_ts(_now_utc()),
+            run_id=run_id,
+            kind=dispatch_core.KIND_DISPATCH_LAUNCH,
+            phase=Phase.OUTCOME,
+            intent_id=intent_entry.id,
+            payload={"ok": False, "error": reason},
+        )
+        try:
+            _append_entry(fs, run_dir, refused_outcome, fsync=False)
+        except FsError:
+            pass
+        return _done()
+
+    if trust_spec is not None:
+        trust = trust_dispatch_worktree(
+            fs, trust_spec, worktree=worktree, dispatch_path=trust_dispatch_path, repo_root=repo_root
+        )
+        data["workspace_trust"] = trust.journal_payload()
+        trust_entry = build_entry(
+            id=JournalEntryId(writer_id, launch_counter),
+            ts=_format_entry_ts(_now_utc()),
+            run_id=run_id,
+            kind=dispatch_core.KIND_DISPATCH_WORKSPACE_TRUST,
+            phase=Phase.OBSERVATION,
+            payload=trust.journal_payload(),
+        )
+        launch_counter += 1
+        try:
+            _append_entry(fs, run_dir, trust_entry, fsync=True)
+        except FsError as exc:
+            return _refuse_untrusted(f"cannot journal the workspace-trust step: {exc}")
+        if not trust.ok:
+            return _refuse_untrusted(trust.reason)
+
     log_path = run_dir / _LOG_FILENAME
     data["log"] = str(log_path)
     # Story 85.3: a harness-native session id the profile's launch argv may pin (`{session_id}`, Claude's
     # `--session-id`); it is journaled -- and a fix turn may resume it -- only when the launch really carried it.
     harness_session_id = str(uuid.uuid4())
+    if trust_spec is not None:
+        # Story 136.2 (R4, M5): the last step before the launch, with no write in between -- an unlocked writer
+        # (agy itself, a hand edit) that dropped the entry since the read-back turns into a refusal here.
+        recheck = recheck_trust(fs, trust_spec, dispatch_path=trust_dispatch_path)
+        if recheck is not None:
+            return _refuse_untrusted(recheck)
     try:
         launch = build_harness.dispatch(
             worktree,
@@ -3931,7 +3990,7 @@ def dispatch_once(
             )
         )
         outcome_entry = build_entry(
-            id=JournalEntryId(writer_id, 1),
+            id=JournalEntryId(writer_id, launch_counter),
             ts=_format_entry_ts(_now_utc()),
             run_id=run_id,
             kind=dispatch_core.KIND_DISPATCH_LAUNCH,
@@ -3983,7 +4042,7 @@ def dispatch_once(
         else {}
     )
     outcome_entry = build_entry(
-        id=JournalEntryId(writer_id, 1),
+        id=JournalEntryId(writer_id, launch_counter),
         ts=_format_entry_ts(_now_utc()),
         run_id=run_id,
         kind=dispatch_core.KIND_DISPATCH_LAUNCH,
@@ -4065,7 +4124,7 @@ def dispatch_once(
     else:
         data["supervisor_pid"] = supervisor_pid
         supervisor_outcome = build_entry(
-            id=JournalEntryId(writer_id, 2),
+            id=JournalEntryId(writer_id, launch_counter + 1),
             ts=_format_entry_ts(_now_utc()),
             run_id=run_id,
             kind=dispatch_core.KIND_DISPATCH_LAUNCH,

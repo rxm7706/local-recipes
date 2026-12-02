@@ -2,7 +2,7 @@
 title: '136.2: an Antigravity dispatch profile launches agy once its hook is live-verified'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-progress'
 story: 136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified
 spec: spec-pyforge-marshal
 difficulty: 'medium'
@@ -585,3 +585,28 @@ recorded as observed, and marshal's suites pass
   independent review, and its follow-ups, land before any dependent Story's first commit. The hand order now reads
   doctor 78.3 with its review and follow-ups, 136.1, 136.7 with its review and follow-ups, 136.4, 136.2, then steward
   158.2. No AC, surface or CAP text moves. Nothing is implemented.
+- 2026-12-02, built in the marshal lane (ruling D70) and committed on the lane branch after Story 136.1; it lands in the
+  Phase 3b PR (ruling D75), so status `in-progress` until its merge turn and AC6's attended smoke. Nothing of its
+  generated output is committed (the lane protocol's merge-train rule 2).
+  - Red first, against the code before this Story, each exit 1:
+    - AC1: 9 failed, 1 passed (`test_antigravity_is_not_in_bmadloop_adapter_by_profile` pins a table that does not
+      move): `KeyError: 'antigravity'` (no packaged profile), `KeyError: 'MRS-DISP-068'`, the preference walk
+      skipping `antigravity` as `MRS-DISP-027` (unknown name) not `MRS-DISP-068`, and
+      `AttributeError: 'HarnessProfile' object has no attribute 'workspace_trust'`.
+    - AC3: `test_workspace_trust.py` 21 failed (`ModuleNotFoundError: No module named
+      'pyforge.marshal.adapters.workspace_trust'`, `KeyError: 'antigravity'`); the three `test_dispatch.py` tests
+      (four nodes, the ordering test run with the settings file absent and present) failed the same way.
+  - Green: AC1 10 passed; AC2's packaged set reads six; AC3 21 passed in `test_workspace_trust.py` (stable over five
+    runs at three workers, the writer tests real processes meeting at a file barrier) and 4 in `test_dispatch.py`;
+    AD-11's write-boundary meta-test adds `test_workspace_trust_writes_only_target_e_and_its_sidecar_lock`.
+  - AC5: `agy --version` printed `1.1.19` (2026-12-02).
+  - AC6, the attended live smoke, is the operator's (ruling D73), requested through the coordinator; the profile ships
+    `verified = false` until it exits 0 with the word.
+  - Built as specified, with these choices: the trust step is `adapters/workspace_trust.py`
+    (`trust_dispatch_worktree`, `recheck_trust`, a `TrustResult` journaled whole); the journal kind is
+    `dispatch-workspace-trust`, an observation; the launch outcome's counter follows the trust entry's, since a
+    writer's counter is monotonic (AD-28); the previous settings file is kept as `<file>.bak`; a missing list key
+    reads as an empty list. `test_packaged_profiles_ship_the_five_declared_clis` is renamed `_six_`, and its
+    durations key moves. The `CAP-306` ALLOW entry for `antigravity.toml` in
+    `tests/meta/test_spec_names_live_paths.py` is dropped. The wire cell, from `headroom wrap --help` on headroom-ai
+    0.37.0: probed, none.

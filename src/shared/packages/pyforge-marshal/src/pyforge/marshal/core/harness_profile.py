@@ -218,8 +218,12 @@ _PROFILE_KEYS: frozenset[str] = frozenset(
         # Story 135.1 (CAP-306): the live-verified deny-hook record, written only by steward Story 156.5.
         "hook_live_verified",
         "hook_live_verified_evidence",
+        # Story 136.2 (CAP-306 amended 2026-11-30, D38): where the harness keeps workspace trust (AD-11 target (e)).
+        "workspace_trust",
     }
 )
+
+_WORKSPACE_TRUST_KEYS: frozenset[str] = frozenset({"settings_file", "list_key"})
 
 _MODEL_LIST_KEYS: frozenset[str] = frozenset(
     {
@@ -405,6 +409,16 @@ class ModelListSource:
 
 
 @dataclass(frozen=True)
+class WorkspaceTrust:
+    """Where a harness keeps its workspace-trust list (Story 136.2, CAP-306 amended 2026-11-30; AD-11 target (e)):
+    ``settings_file`` (a leading ``~`` expands against ``HOME``) holds a JSON object whose ``list_key`` is the list
+    of trusted folder paths. Marshal adds exactly the run's dispatch worktree to it (ruling D38)."""
+
+    settings_file: str
+    list_key: str
+
+
+@dataclass(frozen=True)
 class HarnessProfile:
     """One declarative session-harness CLI profile -- see the module
     docstring for the field-by-field contract."""
@@ -430,6 +444,8 @@ class HarnessProfile:
     hook_live_verified_evidence: str = ""
     #: Why a declared record does not count, or ``""``; the walk names it when it skips the profile.
     hook_record_error: str = ""
+    #: Story 136.2: where the harness keeps workspace trust, or ``None`` when it gates no workspace.
+    workspace_trust: WorkspaceTrust | None = None
 
     def __post_init__(self) -> None:
         object.__setattr__(self, "model_map", MappingProxyType(dict(self.model_map)))
@@ -638,6 +654,21 @@ def _parse_hook_record(data: Mapping[str, object], source: str) -> tuple[dt.date
     return when, raw_evidence.strip(), ""
 
 
+def parse_workspace_trust(data: object, *, source: str) -> WorkspaceTrust:
+    """Story 136.2: validate a ``[workspace_trust]`` table -- exactly ``settings_file`` and ``list_key``, each a
+    non-empty string."""
+    if isinstance(data, str) or not isinstance(data, Mapping):
+        raise HarnessProfileError(f"{source}: 'workspace_trust' must be a table, got {data!r}")
+    unknown = set(data.keys()) - _WORKSPACE_TRUST_KEYS
+    if unknown:
+        raise HarnessProfileError(f"{source}: unknown 'workspace_trust' key(s) {sorted(unknown)}")
+    settings_file = _require_str(data, "settings_file", source)
+    list_key = _require_str(data, "list_key", source)
+    if not settings_file or not list_key:
+        raise HarnessProfileError(f"{source}: 'workspace_trust' needs a non-empty 'settings_file' and 'list_key'")
+    return WorkspaceTrust(settings_file=settings_file, list_key=list_key)
+
+
 def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
     """Validate one already-parsed profile document into a
     ``HarnessProfile``; raises ``HarnessProfileError`` naming ``source`` on
@@ -750,6 +781,8 @@ def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
             )
 
     hook_live_verified, hook_live_verified_evidence, hook_record_error = _parse_hook_record(data, source)
+    trust_data = data.get("workspace_trust")
+    workspace_trust = None if trust_data is None else parse_workspace_trust(trust_data, source=source)
     return HarnessProfile(
         name=name,
         binary=binary,
@@ -771,6 +804,7 @@ def parse_profile(data: Mapping[str, object], *, source: str) -> HarnessProfile:
         hook_live_verified=hook_live_verified,
         hook_live_verified_evidence=hook_live_verified_evidence,
         hook_record_error=hook_record_error,
+        workspace_trust=workspace_trust,
     )
 
 
@@ -826,6 +860,19 @@ def _overlay_hook_record_error(base: HarnessProfile | None, overlay: HarnessProf
     )
 
 
+def _overlay_workspace_trust_error(base: HarnessProfile | None, overlay: HarnessProfile, source: str) -> str | None:
+    """An overlay may clear ``[workspace_trust]``, never set or change it (Story 136.2, AD-27): only the packaged
+    profile names a file marshal writes the user's trust into."""
+    if overlay.workspace_trust is None:
+        return None
+    if base is not None and overlay.workspace_trust == base.workspace_trust:
+        return None
+    return (
+        f"{source}: an overlay may clear 'workspace_trust', never set or change it -- only the packaged profile "
+        "names the file marshal writes workspace trust into"
+    )
+
+
 def load_profiles(
     repo_root: Path | None,
 ) -> tuple[dict[str, HarnessProfile], tuple[str, ...]]:
@@ -850,6 +897,9 @@ def load_profiles(
             record_error = _overlay_hook_record_error(base, overlay, f"overlay profile {path}")
             if record_error is not None:
                 raise HarnessProfileError(record_error)
+            trust_error = _overlay_workspace_trust_error(base, overlay, f"overlay profile {path}")
+            if trust_error is not None:
+                raise HarnessProfileError(trust_error)
             if base is not None:
                 overlay = _inherit_packaged_model_list(base, overlay)
             profiles[path.stem] = overlay

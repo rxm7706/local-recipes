@@ -4701,3 +4701,189 @@ def test_the_spec_binding_refusal_is_re_preflightable_through_classify_attempt(
     assert detail is not None and detail.startswith("MRS-DISP-050:")
     assert dispatch_re_preflight.parse_refuse_gate(detail) == "MRS-DISP-050"
     assert dispatch_re_preflight.is_re_preflightable_gate("MRS-DISP-050")
+
+
+# --- Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e)): the workspace-trust step ---------------------------
+
+_TRUST_SLUG = "pyforge-marshal"
+_TRUST_STORY = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
+
+
+def _trust_settings(home: Path, entries: list[str] | None = None) -> Path:
+    settings = home / ".gemini" / "antigravity-cli" / "settings.json"
+    settings.parent.mkdir(parents=True, exist_ok=True)
+    settings.write_text(json.dumps({"trustedWorkspaces": entries or []}), encoding="utf-8")
+    return settings
+
+
+class _TrustFs(FakeFs):
+    """The dispatch's fake ``FsPort`` with the real resolve, copy and lock the trust step uses."""
+
+    def __init__(self) -> None:
+        super().__init__()
+        from pyforge.marshal.adapters.fs_local import LocalFs
+
+        self.real = LocalFs()
+
+    def resolve_path(self, path: Path) -> Path:
+        return self.real.resolve_path(path)
+
+    def copy_file(self, src: Path, dst: Path) -> None:
+        self.real.copy_file(src, dst)
+
+    # The settings file is the harness's, outside the run: read and written for real, never through FakeFs's cache.
+    def read_text(self, path: Path) -> str | None:
+        if path.name == "settings.json":
+            return self.real.read_text(path)
+        return super().read_text(path)
+
+    def write_text_atomic(self, path: Path, content: str) -> None:
+        if path.name == "settings.json":
+            self.real.write_text_atomic(path, content)
+            return
+        super().write_text_atomic(path, content)
+
+    def acquire_advisory_lock(self, path: Path, *, timeout_s: float) -> AdvisoryLock:
+        if path.name == "settings.json":
+            return self.real.acquire_advisory_lock(path, timeout_s=timeout_s)
+        return super().acquire_advisory_lock(path, timeout_s=timeout_s)
+
+    def release_advisory_lock(self, lock: AdvisoryLock) -> None:
+        if lock.path.name == "settings.json.lock":
+            self.real.release_advisory_lock(lock)
+
+
+class _AntigravityHarness(FakeBuildHarness):
+    """Resolves the packaged ``antigravity`` profile, as the walk will once steward Story 158.2 records its hook."""
+
+    def binary_present(self, preference=(), repo_root=None):
+        from pyforge.marshal.core.harness_profile import load_packaged_profiles
+
+        self.preference_seen = tuple(preference)
+        return HarnessResolution(
+            profile="antigravity", binary_path="/usr/bin/agy", spec=load_packaged_profiles()["antigravity"]
+        )
+
+
+def _trust_dispatch(tmp_path: Path, monkeypatch: pytest.MonkeyPatch, fs: FakeFs) -> tuple[int, dict, FakeBuildHarness]:
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    _init_git_repo(repo, scope_slug=_TRUST_SLUG)
+    specs = dispatch_core.planning_specs_dir(repo, _TRUST_SLUG)
+    specs.mkdir(parents=True)
+    (specs / f"spec-{_TRUST_STORY}.md").write_text(f"---\n---\n# spec\n{_BINDING_VERIFICATION_TAIL}", encoding="utf-8")
+    monkeypatch.chdir(repo)
+    harness = _AntigravityHarness()
+    import io
+    from contextlib import redirect_stdout
+
+    buffer = io.StringIO()
+    with redirect_stdout(buffer):
+        code = run_dispatch(
+            argparse.Namespace(slug=_TRUST_SLUG, story=_TRUST_STORY, format="json", harness="antigravity"),
+            fs=fs,
+            vcs=FakeVcs(repo),
+            build_harness=harness,
+            process=FakeProcess(),
+        )
+    return code, json.loads(buffer.getvalue()), harness
+
+
+def _journal(fs: FakeFs) -> list[dict]:
+    return [json.loads(line) for _path, line, _fsync in fs.appended if '"run_id"' in line]
+
+
+def test_workspace_trust_on_real_git_trusts_the_provisioned_worktree_and_no_other(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    from pyforge.marshal.adapters.fs_local import LocalFs
+    from pyforge.marshal.adapters.vcs_git import GitVcs
+    from pyforge.marshal.adapters.workspace_trust import trust_dispatch_worktree
+    from pyforge.marshal.cli.dispatch import _ensure_dispatch_worktree
+    from pyforge.marshal.core.harness_profile import load_packaged_profiles
+
+    remote, clone = tmp_path / "remote.git", tmp_path / "clone"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(remote)], check=True)
+    subprocess.run(["git", "clone", "-q", str(remote), str(clone)], check=True, capture_output=True)
+    _git_in(clone, "config", "user.email", "t@example.com")
+    _git_in(clone, "config", "user.name", "T")
+    (clone / "README.md").write_text("base\n", encoding="utf-8")
+    _git_in(clone, "add", "-A")
+    _git_in(clone, "commit", "-qm", "base")
+    _git_in(clone, "push", "-q", "origin", "main")
+    home = tmp_path / "home"
+    settings = _trust_settings(home, ["/srv/earlier"])
+    monkeypatch.setenv("HOME", str(home))
+
+    provisioned = _ensure_dispatch_worktree(GitVcs(), clone, _TRUST_SLUG, _TRUST_STORY)
+    expected = dispatch_core.dispatch_worktree_path(clone, _TRUST_SLUG, _TRUST_STORY)
+    trust = load_packaged_profiles()["antigravity"].workspace_trust
+    assert trust is not None and provisioned.worktree is not None
+    result = trust_dispatch_worktree(
+        LocalFs(), trust, worktree=provisioned.worktree, dispatch_path=expected, repo_root=clone
+    )
+
+    assert result.outcome == "added"
+    assert expected.resolve().is_dir()
+    assert json.loads(settings.read_text(encoding="utf-8"))["trustedWorkspaces"] == [
+        "/srv/earlier",
+        str(expected.resolve()),
+    ]
+
+
+@pytest.mark.parametrize("present", [False, True], ids=["refused", "trusted"])
+def test_workspace_trust_runs_after_the_intent_journal_and_a_refusal_launches_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, present: bool
+) -> None:
+    home = tmp_path / "home"
+    home.mkdir()
+    monkeypatch.setenv("HOME", str(home))
+    if present:
+        _trust_settings(home)
+    fs = _TrustFs()
+
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs)
+
+    entries = [(e["kind"], e["phase"], e["payload"]) for e in _journal(fs)]
+    kinds = [(kind, phase) for kind, phase, _payload in entries]
+    trust_at = kinds.index(("dispatch-workspace-trust", "observation"))
+    assert kinds[trust_at - 1] == ("dispatch-launch", "intent")
+    assert kinds[trust_at + 1] == ("dispatch-launch", "outcome")
+    trust_payload = entries[trust_at][2]
+    if present:
+        assert trust_payload["outcome"] == "added"
+        assert entries[trust_at + 1][2].get("ok") is not False and len(harness.calls) == 1
+    else:
+        assert trust_payload["outcome"] == "refused" and "does not exist" in trust_payload["reason"]
+        assert entries[trust_at + 1][2] == {"ok": False, "error": trust_payload["reason"]}
+        assert harness.calls == [] and code != 0
+        refusal = [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+        assert refusal and "does not exist" in refusal[0]["message"]
+
+
+def test_workspace_trust_recheck_right_before_launch_refuses_a_dropped_entry(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    home = tmp_path / "home"
+    settings = _trust_settings(home)
+    monkeypatch.setenv("HOME", str(home))
+
+    class _DroppingFs(_TrustFs):
+        """Releases the settings lock, then drops the new entry by a plain rename that takes no lock -- agy's own
+        read-modify-rename -- so the loss lands after the read-back and before the re-check."""
+
+        def release_advisory_lock(self, lock: AdvisoryLock) -> None:
+            super().release_advisory_lock(lock)
+            if lock.path.name == "settings.json.lock":
+                dropped = settings.with_name("dropped.json")
+                dropped.write_text(json.dumps({"trustedWorkspaces": []}), encoding="utf-8")
+                os.replace(dropped, settings)
+
+    fs = _DroppingFs()
+    code, payload, harness = _trust_dispatch(tmp_path, monkeypatch, fs)
+
+    assert harness.calls == [] and code != 0
+    refusal = [f for f in payload["findings"] if f["code"] == "MRS-DISP-003"]
+    assert refusal and "re-check" in refusal[0]["message"]
+    trust = [e for e in _journal(fs) if e["kind"] == "dispatch-workspace-trust"]
+    assert trust and trust[0]["payload"]["outcome"] == "added"

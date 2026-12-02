@@ -584,3 +584,52 @@ def test_spin_writes_resolve_under_the_home_and_reach_it_through_the_tier3_backl
     assert fs.symlink_reads == [tier3_local], (
         f"run_spin wrote without first confirming the Tier-3 backlink -- symlink reads were {fs.symlink_reads}"
     )
+
+
+def test_workspace_trust_writes_only_target_e_and_its_sidecar_lock(tmp_path, monkeypatch):
+    """Story 136.2 (AD-11 target (e), amended 2026-11-30): the workspace-trust step writes the declared settings file,
+    the previous file it keeps beside it, and that file's advisory-lock sidecar -- nothing wider. Driven through a
+    recording ``FsPort`` over the real ``LocalFs``, like the rest of this guard."""
+    import json
+
+    from pyforge.marshal.adapters.fs_local import LocalFs
+    from pyforge.marshal.adapters.workspace_trust import trust_dispatch_worktree
+    from pyforge.marshal.core import dispatch as dispatch_core
+    from pyforge.marshal.core.harness_profile import WorkspaceTrust
+
+    home = tmp_path / "home"
+    settings = home / ".gemini" / "antigravity-cli" / "settings.json"
+    settings.parent.mkdir(parents=True)
+    settings.write_text(json.dumps({"trustedWorkspaces": []}), encoding="utf-8")
+    monkeypatch.setenv("HOME", str(home))
+    repo = tmp_path / "repo"
+    repo.mkdir()
+    dispatch_path = dispatch_core.dispatch_worktree_path(repo, "pyforge-marshal", "136-2-x")
+    writes: list[Path] = []
+
+    class _Recording(LocalFs):
+        def write_text_atomic(self, path, content):
+            writes.append(Path(path))
+            return super().write_text_atomic(path, content)
+
+        def copy_file(self, src, dst):
+            writes.append(Path(dst))
+            return super().copy_file(src, dst)
+
+        def acquire_advisory_lock(self, path, *, timeout_s):
+            lock = super().acquire_advisory_lock(path, timeout_s=timeout_s)
+            writes.append(lock.path)
+            return lock
+
+    result = trust_dispatch_worktree(
+        _Recording(),
+        WorkspaceTrust(settings_file=str(settings), list_key="trustedWorkspaces"),
+        worktree=dispatch_path,
+        dispatch_path=dispatch_path,
+        repo_root=repo,
+    )
+
+    assert result.outcome == "added"
+    allowed = {settings, settings.with_name("settings.json.bak"), settings.with_name("settings.json.lock")}
+    assert writes and set(writes) <= allowed, sorted(set(writes) - allowed)
+    assert not settings.with_name("settings.json.lock").exists(), "the sidecar is removed on release"
