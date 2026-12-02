@@ -4,10 +4,11 @@ survival.
 ``.github/workflows/detectors.yml`` runs the repo-scope sweep as advisory and blocks only on dedicated steps that re-run
 one source and let its exit code stand. Ruling D1 adds two of them, in the same shape, after the ``ledger-regression``
 step (ruling 2026-09-14): ``python -m pyforge.doctor.sources deferred-work`` (doctor Story 77.1, the resolution-line
-citation rule) and ``python -m pyforge.doctor.sources hunk-survival`` (doctor Story 77.2). This module pins them: each
-step exists, runs that exact command through the job's chosen interpreter, comes after the ``ledger-regression`` step,
-and carries nothing that would let a FAIL pass (``continue-on-error``, an ``if:``, ``|| true``); the header comment names
-the ruling beside the two earlier ones. ``tests/scripts/test_detectors_blocking_steps.py`` runs each step's command
+citation rule) and ``python -m pyforge.doctor.sources hunk-survival --fail-unevaluable`` (doctor Stories 77.2 and
+78.2: the flag makes a range it cannot read a FAIL there). This module pins them: each step exists, runs that exact
+command through the job's chosen interpreter, comes after the ``ledger-regression`` step, and carries nothing that
+would let a FAIL pass (``continue-on-error``, an ``if:``, ``|| true``); the header comment names the ruling beside the
+two earlier ones. ``tests/scripts/test_detectors_blocking_steps.py`` runs each step's command
 against a fixture that must red it.
 """
 
@@ -25,7 +26,7 @@ _INTERPRETER = "${{ steps.py.outputs.cmd }}"
 _LEDGER_REGRESSION = f"{_INTERPRETER} -m pyforge.doctor.sources ledger-regression"
 _BLOCKING = (
     f"{_INTERPRETER} -m pyforge.doctor.sources deferred-work",
-    f"{_INTERPRETER} -m pyforge.doctor.sources hunk-survival",
+    f"{_INTERPRETER} -m pyforge.doctor.sources hunk-survival --fail-unevaluable",
 )
 
 

@@ -14,6 +14,8 @@ the two lists cannot drift apart unnoticed. New cases for this story live here, 
 58.2 split -- including the one rider with behaviour: ``one_chain``'s station fallback is the core roster.
 Story 56.5 (spec-pyforge-doctor:CAP-100) added ``writer-lock``: with no roster to read, it is one
 ``writer-lock-unevaluable`` WARN, so it reads ``unmeasured`` too.
+Doctor Story 78.2 adds ``hunk-survival``, a ``detectors-ci`` row since Story 77.2: an empty tree has no base to read,
+so it is one ``hunk-survival-unevaluable`` WARN and reads ``unmeasured``.
 """
 
 from __future__ import annotations
@@ -62,6 +64,7 @@ DETECTORS_CI_NAMES: tuple[str, ...] = (
     "dreams-hygiene",
     "frontmatter-duplicate-keys",
     "writer-lock",
+    "hunk-survival",
 )
 
 #: Unchanged by Story 56.4, each with the reason it stays as it is.
@@ -101,8 +104,9 @@ NEW_UNEVALUABLE_NAMES: tuple[str, ...] = (
 )
 
 #: A source added after Story 56.4 with its cannot-evaluate WARN from the start: Story 56.5's `writer-lock` reads
-#: no roster over an empty tree, so it measured nothing (spec-pyforge-doctor:CAP-100).
-BORN_UNEVALUABLE_NAMES: tuple[str, ...] = ("writer-lock",)
+#: no roster over an empty tree, so it measured nothing (spec-pyforge-doctor:CAP-100); Story 77.2's `hunk-survival` reads
+#: no base there (doctor Story 78.2).
+BORN_UNEVALUABLE_NAMES: tuple[str, ...] = ("writer-lock", "hunk-survival")
 
 _LEAKY_GIT_VARS = (
     "GIT_DIR",

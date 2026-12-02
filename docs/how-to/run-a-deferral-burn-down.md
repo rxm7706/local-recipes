@@ -136,6 +136,17 @@ pixi run -e pyforge-guild hunk-survival-check
 
 Exit `0` means each row's fix still stands and each test-only row touched tests only. On a FAIL, re-cite the row (a new resolution line naming the commit that fixes it now) or reopen it.
 
+A fix whose line also occurs elsewhere in its file is judged by count (doctor Story 78.2): a later commit that reverts
+one site of a repeated line, or deletes the line at the fix's own site while a copy stays elsewhere, fails the row. A
+refactor that folds two added copies into one helper does not, since the call sites it rewrote do not read as they
+did before the fix. A test removed at its site and rebuilt elsewhere in the file fails its row too: re-cite the row
+with a line naming the commit that holds the test now.
+
+In CI the blocking Detectors step runs the same source with `--fail-unevaluable` (doctor Story 78.2): when it cannot
+read the branch's range (a checkout that lost `origin/main`, a ledger it cannot read) it fails as
+`hunk-survival-unevaluable` instead of passing on a warning. `hunk-survival-check` keeps the warning, so a local run
+on a checkout without `origin/main` says the check could not run rather than failing it.
+
 The same check judges each resolution line the branch writes, once, at the branch's head (doctor Story 78.1): every
 path, line, symbol, test node and SHA it cites must exist there (a path in the tree, a file with that many lines or
 that names the symbol, a test file that defines the test, a commit that is an ancestor of head). A citation that does

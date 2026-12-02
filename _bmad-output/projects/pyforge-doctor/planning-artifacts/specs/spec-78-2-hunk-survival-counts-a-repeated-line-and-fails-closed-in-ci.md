@@ -2,7 +2,7 @@
 title: '78.2: hunk survival counts a repeated line and fails closed in CI'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 78-2-hunk-survival-counts-a-repeated-line-and-fails-closed-in-ci
 spec: spec-pyforge-doctor
 difficulty: 'medium'
@@ -599,3 +599,65 @@ every `name-error` hunk covered by a `pinned` hunk), and the doctor and steward 
   the story's review and its follow-ups land before Story 78.3's first commit. Any SKF-line edit of `AGENTS.md` lands
   with this story, before marshal Story 136.1 and steward 158.6's edit (M4). No AC or doctor CAP text moves. Still
   `draft`.
+- 2026-12-02: built on the doctor lane of the Phase 3 PR (operator ruling D70), from `35d9068c25`. Red first: the new
+  module `tests/unit/test_sources_hunk_survival_counts.py`, run on the unchanged source, exited 1 (10 failed, 3
+  passed): the three undone row nodes read "stands" (exit 0, no FAIL), the four `--fail-unevaluable` nodes met
+  argparse's refusal of the unknown flag, and the three in-process cases raised `TypeError` on `_undone`'s new
+  argument; the fixtures' own case, the fold node and the unreverted node passed, as they must. AC2's probe test,
+  run against the unchanged `hunk_survival.py`, exited 1 on `DW-5-1-5`. Row -2's fix commit holds the count rule in
+  `_undone` and its post-image read in `_Repo.reverted`; the rule needs no new helper, so there is no preparatory
+  commit (it counts with `list.count` over the stripped lines). Replays with the rule: `29ed526669..870b8c6437`
+  exits 2 with the same 15 `hunk-survival` FAILs as Story 77.2; `29ed526669..3bc0160e1d` exits 2 with 19, 77.2's 18
+  plus `DW-FU-3-2-9`; `71ddb7d220..61a9c63eeb` exits 0. Status `in-progress`.
+- 2026-12-02: row -2's fix commit `0215d609c7`; `prove-row DW-doctor-cursor-pilot-2026-11-30-2 --per-hunk` exits 0:
+  its three judged hunks (`_undone`'s signature, its body, `_Repo.reverted`'s post-image read) read `pinned`, the
+  module docstring `inert`, Story 78.1's preparatory commit `63fd215436` `prepares` row -1, and AC10's check passes.
+  Row -3's fix commit follows it directly. `--fail-unevaluable` is added in `_build_parser`, so `main` in
+  `sources/__main__.py` moves from `:297` to `:306` and the compiled doctor skill is re-anchored as 0.1.8 in the same
+  commit (`AGENTS.md`'s SKF line and `.claude/skills/.export-manifest.json` follow; Story 78.3 re-anchors again for
+  its own moves). Deviation, recorded: `main` keeps its no-flag, no-base `hunk-survival` path on `DISPATCH` (which
+  `test_main_calls_through_the_dispatch_entry_by_name` pins), and takes the direct `gather` call, now passing
+  `unevaluable_fails=args.fail_unevaluable`, when `--base`, `--head` or the flag is given; so both of its paths pass
+  the flag, the blocking step's (no `--base`) included. `gather` converts a WARN whose check is
+  `hunk-survival-unevaluable`, or whose evidence carries `exception`, since `_gather` reports no other WARN. The
+  row -3 nodes failed on the unchanged source (the red run above); a fourth, the blocking step's own command on a
+  checkout with no `refs/remotes/origin/main`, joins them. `tests/scripts/test_detectors_blocking_steps.py`'s
+  `_step_argv` reads the one step whose `run:` starts with the source's command, and a new case clones with no
+  `origin/main` and asserts the step's command exits 2 with one `hunk-survival-unevaluable` FAIL. `hunk-survival`
+  joins `test_sources_unmeasured.py`'s `DETECTORS_CI_NAMES` and `BORN_UNEVALUABLE_NAMES`. The `pixi.toml`
+  description changes only, so `environment.yaml` needs no change and `pyforge steward estate reconcile` was not run
+  (as Story 78.1 recorded). Pre-existing on the branch, not this story's: `docs-currency-check` exits 2 on
+  `docs/how-to/air-gapped-mirror-setup.md`, whose source `docs/explanation/enterprise-deployment.md` moved in
+  `aacf2fc967`; reported to the coordinator. The 0.1.8 re-anchor, recorded: `skf-update-skill` run headless halted at
+  its init (this worktree has no `_bmad/_memory/forger-sidecar/forge-tier.yaml`, and no forge-data provenance map for
+  0.1.7), so its moved-export path was carried through the workflow's own helpers in stage order (the [MANUAL]
+  inventory and verify, `skf-skill-inventory version next-patch`, the staged copy, `skf-validate-output`,
+  `skf-verify-provenance-completeness`, `skf-update-active-symlink`), with the moved line values (`main` `:306`, one
+  `[SRC:...:L293]` citation now `:302`) and the 0.1.8 note written into the staged package; a fresh
+  `skf-extract-public-api --mode full` confirmed `main` is the one export that moved. `skf-export-skill` ran end to
+  end and wrote `AGENTS.md`'s SKF block (its marker's date now reads 2026-12-02) and the export manifest. Status
+  `in-review`.
+- 2026-12-02: the independent review of `0215d609c7` and `8940eae341` (fresh context; notes `review-78-2.md`, verdict
+  approve with follow-ups). H1: the entry above was wrong to call the air-gapped page `docs-currency-check`'s only
+  finding: `8940eae341`'s contract row made `docs/how-to/diagnose-with-doctor.md` stale too (its `sources:` name
+  `contract.md`). The page was re-read against the new `--fail-unevaluable` row; it covers the `pyforge doctor` verbs
+  and points to the detectors page for the sources dispatcher, so no text changes, and its `verified:` moves to
+  2026-12-02. The air-gapped page stays the one pre-existing finding.
+- 2026-12-02: the review's M1 (no test pinned the count rule's added-copies term; dropping `- copies` kept both
+  hunk-survival modules green while the replays moved from 15 to 24 and from 19 to 34 FAILs). Two in-process cases:
+  a refined fix whose added line still stands as often as the fix left it, its old line back in another call (stands;
+  red when the term is dropped), and the two-copies case reworked so its site reads as before the fix and one copy
+  lives on elsewhere (stands; red when the hunk's copies are counted as one). `tests/scripts`'s burn-down case now
+  asserts AC3's exact 15 `hunk-survival` ids. In-process and `tests/scripts` cases are not row nodes, so no row is
+  re-cited. The Lows go to doctor's ledger under ruling D72: L2 (a re-indented fix never reads undone) as
+  `DW-doctor-78-2-1`, L3 (a worktree cannot run `skf-update-skill` headless) as `DW-doctor-78-2-2`, L4 (the
+  post-image is read eagerly) as `DW-doctor-78-2-3`. L1 (row -2's `fixed:` line cites `hunk_survival.py:302` and
+  `:460`, which row -3's docstring moved by three lines) is corrected in place in the next, planning-only commit,
+  naming `0215d609c7` (ruling D69), so that commit backs the line and `0215d609c7` stays the commit the survival pass
+  judges.
+- 2026-12-02: the review's L1, corrected in place (ruling D69): row -2's `fixed:` line cites `hunk_survival.py::_undone`
+  and `::reverted` instead of the line numbers row -3's docstring moved, and names its fix commit `0215d609c7`. This
+  commit changes planning files only, so it owns no file of the row: `0215d609c7` stays the commit the survival pass
+  judges, and `prove-row` takes this commit as a test-only follow-up and proves `0215d609c7`'s hunks at its tree.
+  The story's review follow-ups are complete; status stays `in-review` (it reads `done` once the coordinator's AC14
+  and the PR bar pass).
