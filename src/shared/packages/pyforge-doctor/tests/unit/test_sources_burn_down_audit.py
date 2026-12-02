@@ -112,6 +112,78 @@ def _rel(name: str) -> str:
 
 
 # ---------------------------------------------------------------------------------------------------------------
+# The row nodes: the source as a subprocess, judged on its exit code and JSON.
+# ---------------------------------------------------------------------------------------------------------------
+
+
+def test_row_a_done_burn_down_story_with_no_audit_section_fails(tmp_path: Path) -> None:
+    code, findings = _run(_tree(tmp_path, {"1-none": _spec("done")}))
+
+    assert code == 2, findings
+    failed = _failed(findings)
+    assert set(failed) == {_rel("1-none")}, findings
+    assert failed[_rel("1-none")]["evidence"]["missing"] == "no section"
+    assert failed[_rel("1-none")]["evidence"]["status"] == "done"
+
+
+def test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails(tmp_path: Path) -> None:
+    specs = {
+        "2-header": _spec("done", audit=_HEADER_ONLY),
+        "3-placeholders": _spec("done", audit=_PLACEHOLDERS),
+        "4-prose": _spec("done", audit="The audit ran and found nothing.\n"),
+    }
+
+    code, findings = _run(_tree(tmp_path, specs))
+
+    assert code == 2, findings
+    failed = _failed(findings)
+    assert set(failed) == {_rel("2-header"), _rel("3-placeholders"), _rel("4-prose")}, findings
+    assert failed[_rel("2-header")]["evidence"]["missing"] == "no complete row"
+    assert failed[_rel("3-placeholders")]["evidence"]["missing"] == "no complete row"
+    assert failed[_rel("4-prose")]["evidence"]["missing"] == "no table"
+    assert "no complete row" in failed[_rel("2-header")]["message"]
+    assert _rel("2-header") in failed[_rel("2-header")]["message"]
+
+
+def test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails(tmp_path: Path) -> None:
+    unreadable = f"---\ntitle: 'n.m: a story\nstatus: done\n---\n\n## Intent\n\nThis run follows `{_PAGE}`.\n"
+    unclosed = f"---\ntitle: 'n.m: a story'\nstatus: 'done'\n\n## Intent\n\nThis run follows `{_PAGE}`.\n"
+    unrelated = "---\ntitle: 'n.m: a story\nstatus: done\n---\n\n## Intent\n\nNo burn-down here.\n"
+
+    code, findings = _run(_tree(tmp_path, {"5-broken": unreadable, "6-unclosed": unclosed, "7-unrelated": unrelated}))
+
+    assert code == 2, findings
+    failed = _failed(findings)
+    assert set(failed) == {_rel("5-broken"), _rel("6-unclosed")}, findings
+    assert failed[_rel("5-broken")]["evidence"]["missing"] == "unreadable frontmatter"
+
+
+def test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass(tmp_path: Path) -> None:
+    specs = {
+        "8-complete": _spec("done", audit=_COMPLETE),
+        "9-in-review": _spec("in-review"),
+        "10-surface-only": _spec("done", context=False, surface=True),
+        "11-body-only": _spec("done", context=False) + f"\nThe how-to `{_PAGE}` is named in the body only.\n",
+    }
+
+    code, findings = _run(_tree(tmp_path, specs))
+
+    assert code == 0, findings
+    assert not _failed(findings), findings
+    (ok,) = [f for f in findings if f["check"] == _CHECK and f["status"] == "ok"]
+    assert (ok["evidence"]["specs"], ok["evidence"]["burn_down"], ok["evidence"]["judged"]) == (4, 2, 1), ok
+
+
+def test_row_a_tree_with_no_tracked_story_spec_is_unevaluable(tmp_path: Path) -> None:
+    code, findings = _run(_tree(tmp_path, {}))
+
+    assert code == 0, findings
+    assert [(f["check"], f["status"], f["evidence"].get("unevaluable")) for f in findings] == [
+        (_UNEVALUABLE, "warn", True)
+    ], findings
+
+
+# ---------------------------------------------------------------------------------------------------------------
 # The in-process cases: the module's helpers.
 # ---------------------------------------------------------------------------------------------------------------
 
@@ -184,3 +256,19 @@ def test_the_subject_is_every_tracked_story_spec(tmp_path: Path) -> None:
 
 def test_no_git_is_no_subject(tmp_path: Path) -> None:
     assert burn_down_audit._story_specs(tmp_path) == ()
+
+
+def test_gather_reports_the_counts_in_process(tmp_path: Path) -> None:
+    findings = burn_down_audit.gather(_tree(tmp_path, {"1-complete": _spec("done", audit=_COMPLETE)}))
+
+    assert [(f.check, f.status.value, f.evidence["judged"]) for f in findings] == [(_CHECK, "ok", 1)]
+
+
+def test_gather_folds_a_raised_inner_gather_into_one_warn(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    def _raise(*_args: object) -> tuple[()]:
+        raise RuntimeError("the inner gather raised")
+
+    monkeypatch.setattr(burn_down_audit, "_gather", _raise)
+
+    (finding,) = burn_down_audit.gather(tmp_path)
+    assert (finding.check, finding.status.value, finding.evidence) == (_CHECK, "warn", {"exception": "RuntimeError"})

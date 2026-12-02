@@ -2,6 +2,7 @@
 sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/chain.py
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/hunk_survival.py
+  - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/prove_row.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py
@@ -192,9 +193,21 @@ The post needs a `gh` account that can push to the repository: `steward init` ch
 
 The review runs in a fresh session or in another harness, never as a subagent of the session that wrote the fixes. Give the reviewer the triage list (each row, its verdict and its evidence), not the implementer's summary. The reviewer reads the diff against the rows. A failed review sends the rows back with the failures recorded.
 
+The burn-down story's spec names this page in its frontmatter `context:` list; that is what makes it a burn-down
+story. The reviewer writes the audit into the spec's `## Audit` section as a Markdown table, one row per failure
+class of the gap analysis's § 2, each row naming the gate, the verdict and its evidence (warden Story 38.1's
+Audit table is the model). The Detectors check `burn-down-audit` (doctor Story 78.3) fails a burn-down story spec
+that reads `done` without that table holding at least one complete row (a cell holding only `-`, `—`, `TBD` or
+`TODO` is empty), and a spec whose frontmatter cannot be read but whose text names this page. Run it before
+the story's status moves to `done`:
+
+```bash
+pixi run -e pyforge-guild burn-down-audit-check
+```
+
 ### 8. Meet the merge bar
 
-The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work` and `hunk-survival` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
+The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Running and verifying*), then the independent review. In CI, the Detectors workflow blocks on `deferred-work`, `hunk-survival` and `burn-down-audit` for every pull request, and on the `pyforge/preflight-full` receipt for every pull request that touches a path outside `recipes/`.
 
 ## How to tell it worked
 
@@ -205,12 +218,13 @@ The merge bar is `AGENTS.md`'s: one full `pr-preflight` exit `0` on HEAD (§ *Ru
 | `pyforge steward preflight prove-row <DW-id>` | The row's test fails without its fix and passes with it. |
 | `deferred-work-check` | Every resolution line written since the cutoff carries its evidence. |
 | `hunk-survival-check` | Every fix of a row resolved on the branch still stands. |
+| `burn-down-audit-check` | Every burn-down story that reads `done` has its audit written: an `## Audit` table with a complete row. |
 | `lint-types` | Lint and types pass. |
 | `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight` | The merge bar's preflight is green, and its receipt is recorded for HEAD. |
 | `pyforge steward preflight receipt post --sha <sha>` | The recorded receipt is posted on that commit. |
 
 ## Tips
 
-- The two Doctor checks are sources of `python -m pyforge.doctor.sources`: `deferred-work` and `hunk-survival` (with `--base REV` and `--head REV` to replay any range).
+- The three Doctor checks are sources of `python -m pyforge.doctor.sources`: `deferred-work`, `hunk-survival` (with `--base REV` and `--head REV` to replay any range) and `burn-down-audit`.
 - `hunk-survival` splits a batch commit among its rows by their `location:` lines, then by station. A row that names its files is judged most precisely.
 - Keep the run's dated specifics (the triage list, the close lists, the counts) in the station's Tier-3 `implementation-artifacts/`, not in this page.

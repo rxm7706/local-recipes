@@ -31,7 +31,7 @@ import re
 from pathlib import Path
 
 from ..models import UNEVALUABLE_EVIDENCE_KEY, DoctorStatus, Finding, Source
-from . import chain, degrade_on_exception  # noqa: F401 -- `gather` (Story 78.3's fix) calls it
+from . import chain, degrade_on_exception
 from .frontmatter_duplicate_keys import _iter_tracked_story_specs
 
 #: The how-to a burn-down story follows, named in its frontmatter ``context:``.
@@ -164,6 +164,8 @@ def _gather(target: Path, source: Source) -> tuple[Finding, ...]:
             continue
         frontmatter, invalid = chain._frontmatter_parse_text(text)
         if invalid:
+            if _PAGE in text:  # fail closed: its context: and its status cannot be read
+                failures.append(_failure(source, rel, "unreadable", "unreadable frontmatter"))
             continue
         if not _is_burn_down(frontmatter):
             continue
@@ -172,6 +174,9 @@ def _gather(target: Path, source: Source) -> tuple[Finding, ...]:
         if status != "done":
             continue
         judged += 1
+        missing = _audit_missing(text)
+        if missing is not None:
+            failures.append(_failure(source, rel, status, missing))
     if failures:
         return tuple(failures)
     return (
@@ -186,3 +191,14 @@ def _gather(target: Path, source: Source) -> tuple[Finding, ...]:
             evidence={"specs": len(specs), "burn_down": burn_down, "judged": judged, "unread": unread},
         ),
     )
+
+
+def gather(target: Path) -> tuple[Finding, ...]:
+    """Judge each burn-down story among ``target``'s tracked story specs by its audit (``spec-pyforge-doctor:CAP-103``).
+
+    One FAIL per burn-down story that reads ``done`` without an ``## Audit`` table holding a complete row, and per spec
+    whose frontmatter cannot be read but whose text names the burn-down how-to; else one OK with the counts; one
+    cannot-evaluate WARN when no tracked story spec is found. The outer ``degrade_on_exception`` net folds anything
+    else into one WARN.
+    """
+    return degrade_on_exception(Source.BURN_DOWN_AUDIT, _CHECK, lambda: _gather(target, Source.BURN_DOWN_AUDIT))

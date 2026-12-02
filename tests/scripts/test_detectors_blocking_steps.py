@@ -19,7 +19,9 @@ directly. No ``act``:
   ``03a5cff7a6`` or only the ``cli.py:1857`` line of ``6469e67443``, each line still standing elsewhere in its file;
 * the hunk-survival step runs with ``--fail-unevaluable`` and exits 2 on a clone with no ``refs/remotes/origin/main``,
   naming ``hunk-survival-unevaluable`` (doctor Story 78.2, row ``DW-doctor-cursor-pilot-2026-11-30-3``);
-* both exit 0 on this branch.
+* the burn-down-audit step (doctor Story 78.3, row ``DW-doctor-cursor-pilot-2026-11-30-4``) exits 2 on a tree whose
+  one tracked burn-down story spec reads ``done`` with an empty Audit table, naming the spec and "no complete row";
+* each exits 0 on this branch.
 
 The hunk-survival case needs this repository's history (the Detectors scripts-suite job checks out with
 ``fetch-depth: 0``). Doctor's sources must be importable, so the module skips in the stdlib-only ``pyforge-ci``
@@ -142,7 +144,28 @@ def test_detectors_blocking_hunk_survival_step_reds_a_lost_base(tmp_path: Path) 
     ], findings
 
 
-@pytest.mark.parametrize("source", ["deferred-work", "hunk-survival"])
+def test_detectors_blocking_burn_down_audit_step_reds_an_empty_audit(tmp_path: Path) -> None:
+    spec = "_bmad-output/projects/proj/planning-artifacts/specs/spec-1-1-a-burn-down.md"
+    path = tmp_path.joinpath(*spec.split("/"))
+    path.parent.mkdir(parents=True)
+    path.write_text(
+        "---\ntitle: '1.1: a burn-down'\nstatus: 'done'\ncontext:\n  - docs/how-to/run-a-deferral-burn-down.md\n---\n\n"
+        "## Audit\n\n| Failure class | Gate | Verdict | Evidence |\n|---|---|---|---|\n\n## Spec Change Log\n",
+        encoding="utf-8",
+    )
+    for args in (("init", "-q"), ("add", "-A")):
+        _git(tmp_path, *args)
+
+    result = _run([*_step_argv("burn-down-audit"), "--json"], tmp_path)
+
+    assert result.returncode == 2, result.stdout[-2000:] + result.stderr[-2000:]
+    failed = [f for f in json.loads(result.stdout) if f["check"] == "burn-down-audit" and f["status"] == "fail"]
+    assert len(failed) == 1, result.stdout
+    assert failed[0]["evidence"]["path"] == spec and failed[0]["evidence"]["missing"] == "no complete row", failed
+    assert spec in failed[0]["message"] and "no complete row" in failed[0]["message"], failed
+
+
+@pytest.mark.parametrize("source", ["deferred-work", "hunk-survival", "burn-down-audit"])
 def test_detectors_blocking_step_is_green_on_this_branch(source: str) -> None:
     result = _run(_step_argv(source), _ROOT)
 

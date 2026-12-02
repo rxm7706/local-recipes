@@ -338,6 +338,7 @@ _DEGRADE_CALL_SITES = {
     "writer_lock": 1,
     "deck_currency": 1,
     "hunk_survival": 1,
+    "burn_down_audit": 1,
 }
 
 

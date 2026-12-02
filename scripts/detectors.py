@@ -371,6 +371,11 @@ _DOCTOR_SOURCE_TASKS: tuple[tuple[str, str], ...] = (
     # commit touches tests only. Offline: plain git over the merge-base range.
     # steward Story 155.1 re-runs it as a blocking step of the Detectors job.
     ("hunk-survival", "hunk-survival-check"),
+    # doctor Story 78.3 (spec-pyforge-doctor CAP-103): a burn-down story reads
+    # done only with its independent audit written (an ## Audit table with a
+    # complete row). Offline: tracked story specs only. Its own blocking step
+    # re-runs it in the Detectors job.
+    ("burn-down-audit", "burn-down-audit-check"),
 )
 
 

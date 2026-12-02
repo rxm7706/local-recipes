@@ -91,6 +91,18 @@ scope:
     of one site of a repeated line reads as undone; a pure addition also needs
     its pre-image back, so a refactor folding two added copies into one helper
     stands).
+    Re-anchored in place 2026-12-02 at 0.1.8 (after doctor Story 78.3,
+    spec-pyforge-doctor CAP-103): six exports moved in models.py and
+    sources/__main__.py (Partition, Finding, is_gather_failure, Prescription,
+    DoctorReport and the dispatcher's main, each by 4 lines), none added or
+    removed. Carry: the sources dispatcher gains the burn-down-audit Source; a
+    tracked story spec whose frontmatter context: lists
+    docs/how-to/run-a-deferral-burn-down.md is a burn-down story, and one that
+    reads done without an ## Audit table holding a complete row is a FAIL, as is
+    a spec whose frontmatter cannot be read but whose text names the page; no
+    tracked story spec is one burn-down-audit-unevaluable WARN; it is a
+    detectors-ci row, burn-down-audit-check, and its own blocking Detectors step
+    re-runs it.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

@@ -3648,7 +3648,8 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   fix: a `story-status` or chain check that fails a story spec citing `docs/how-to/run-a-deferral-burn-down.md` when it reads `done` with an empty Audit table.
   owner: doctor
   severity: medium
-  status: open
+  status: resolved
+  resolution: 2026-12-02 — fixed: `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/burn_down_audit.py::_gather` FAILs a tracked story spec whose frontmatter `context:` lists `docs/how-to/run-a-deferral-burn-down.md` when it reads `done` without an `## Audit` table holding a complete row, and a spec whose frontmatter cannot be read but whose text names that page; the new source `burn-down-audit` is registered (`src/shared/packages/pyforge-doctor/src/pyforge/doctor/models.py::BURN_DOWN_AUDIT`), dispatched, in `detectors-ci` as `burn-down-audit-check` (`scripts/detectors.py::_DOCTOR_SOURCE_TASKS`), and its own blocking Detectors step re-runs it (doctor Story 78.3). Proved by `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_with_no_audit_section_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_done_burn_down_story_whose_audit_table_has_no_complete_row_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_burn_down_spec_whose_frontmatter_cannot_be_read_fails`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_complete_audit_and_the_stories_it_does_not_judge_pass`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit.py::test_row_a_tree_with_no_tracked_story_spec_is_unevaluable` and `src/shared/packages/pyforge-doctor/tests/unit/test_sources_burn_down_audit_detectors_row.py::test_row_detectors_ci_runs_burn_down_audit_as_its_own_row`
 
 ### DW-doctor-80-1-1: two more doctor greps can load a large ignored file whole
 

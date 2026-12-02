@@ -42,7 +42,9 @@ name: Detectors
 # was local and skippable. Two Doctor sources block on every pull request:
 # `deferred-work` (a resolution line carries its verdict's evidence, doctor
 # Story 77.1) and `hunk-survival` (a resolved row's fix survives the branch and
-# a test-only row touches only tests, doctor Story 77.2). (4) Operator ruling
+# a test-only row touches only tests, doctor Story 77.2); a third step in the
+# same shape runs `burn-down-audit` (a burn-down story reads done only with its
+# independent audit written, doctor Story 78.3). (4) Operator ruling
 # D3 of 2026-11-29 (steward Story 156.2): the job's last step waits for the
 # full preflight's receipt, the `pyforge/preflight-full` commit status, on the
 # pull request's head. Every other
@@ -322,6 +324,15 @@ jobs:
       # advisory sweep and hunk-survival-check run the source without it.
       - name: A resolved row's fix survives the branch (blocking — ruling D1, 2026-11-29)
         run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources hunk-survival --fail-unevaluable
+
+      # `burn-down-audit` (doctor Story 78.3, spec-pyforge-doctor CAP-103): a story
+      # spec whose context: lists docs/how-to/run-a-deferral-burn-down.md is a
+      # burn-down story, and one that reads done FAILs without an ## Audit table
+      # holding a complete row, the independent audit the how-to's step 7 asks for
+      # (DW-doctor-cursor-pilot-2026-11-30-4). Same shape as the two steps above,
+      # under ruling D1: no path filter, no ledger-diff gate. Tracked files only.
+      - name: A burn-down story reads done only with its audit written (blocking — ruling D1, 2026-11-29)
+        run: ${{ steps.py.outputs.cmd }} -m pyforge.doctor.sources burn-down-audit
 
       # Operator ruling D3 of 2026-11-29 (steward Story 156.2, spec-pyforge-steward
       # CAP-159): a pull request's head carries the full preflight's receipt. A full
