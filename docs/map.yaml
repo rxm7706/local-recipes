@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-02T18:52:50-06:00'
-      tree: b83661463f02d431890b857ed380fa93392ffc73
+      derived_at: '2026-12-02T20:37:35-06:00'
+      tree: 6563fdcdd78f92bcf00b687fa98517e21389b59b
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -259,8 +259,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-12-02T18:52:50-06:00'
-      tree: b83661463f02d431890b857ed380fa93392ffc73
+      derived_at: '2026-12-02T20:37:35-06:00'
+      tree: 6563fdcdd78f92bcf00b687fa98517e21389b59b
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
@@ -283,8 +283,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-12-02T18:52:50-06:00'
-      tree: b83661463f02d431890b857ed380fa93392ffc73
+      derived_at: '2026-12-02T20:37:35-06:00'
+      tree: 6563fdcdd78f92bcf00b687fa98517e21389b59b
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -319,8 +319,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-12-02T18:52:50-06:00'
-      tree: b83661463f02d431890b857ed380fa93392ffc73
+      derived_at: '2026-12-02T20:37:35-06:00'
+      tree: 6563fdcdd78f92bcf00b687fa98517e21389b59b
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -340,8 +340,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-12-02T18:52:50-06:00'
-      tree: b83661463f02d431890b857ed380fa93392ffc73
+      derived_at: '2026-12-02T20:37:35-06:00'
+      tree: 6563fdcdd78f92bcf00b687fa98517e21389b59b
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet
