@@ -2594,10 +2594,12 @@ the server rulesets — enforces that one list, while a reachability guard cover
   shown under the probe argv; and the masked MCP reason is a rule inferred by replay of the payload captured live,
   beside a `dry_run: true` control call that runs. Antigravity,
   Codex, the Copilot cloud agent and Devin each register the hook on their own before-tool event, read from payloads
-  captured as fixtures, each answered in its own deny shape and failing closed on a gated payload the hook cannot read (Antigravity's
-  `sed_file`, `notebook_edit` and `send_command_input`, which no live capture has shown, are sent to the hook and
-  denied as not yet verified unless they carry the path or command line their captured siblings do; amended
-  2026-12-02 from CAP-165, the review of Story 158.2);
+  captured as fixtures, each answered in its own deny shape and failing closed on a gated payload the hook cannot read (the matcher
+  also names Antigravity's model-facing `sed_file`, `notebook_edit`, `send_command_input` and `notebook_execution`:
+  a call that reaches the hook under one of those names is read by the path or command line it carries, or denied
+  as not yet verified; their hook-facing names are unverified, since `agy` renames tools before the hook sees them,
+  so a call under another name passes unexamined until a capture shows it; amended 2026-12-02 from CAP-165, the
+  review of Story 158.2 and the Phase 3b final review);
   each counts as live-verified only from a live denial recorded in marshal's dispatch profile for it, and Copilot's
   record needs a denial in both the cloud agent and the Copilot CLI its profile launches (Codex, Copilot and Devin are
   blocked until the operator installs the CLI or starts the session). A harness that loads the hook only in a folder it
@@ -2607,8 +2609,9 @@ the server rulesets — enforces that one list, while a reachability guard cover
   record and for Devin CLI's recorded answer on whether it reads the file too, and then lists `conda_forge_server` alone,
   never `marshal`. The hook's loop-home deletion guard covers both
   roots `pyforge-core`'s resolver names, `BMAD_LOOP_HOME_ROOT` and the default `~/.bmad-loops`, and reads a
-  target as the session's shell reads it, against the payload's `cwd` (amended 2026-12-02 from CAP-165, the
-  review of Stories 158.2 and 158.6).
+  target as the session's shell reads it, against the payload's `cwd`, an operand it cannot expand counting as a
+  loop home when it names a root's directory (amended 2026-12-02 from CAP-165, the review of Stories 158.2 and
+  158.6 and the Phase 3b final review).
 
 Decomposes into **Epic 85** (Stories 85.2–85.5, beside the already-chained fix Story 85.1, amended to the roster key's
 new shape). Story 85.5 is minted `blocked` on marshal's Story 87.3, which ships `pyforge.core.preserve_refs`.
@@ -3604,13 +3607,15 @@ clause and the seventh look's FR delta; on the eighth look, FR-60's 2026-11-30 c
 *`spec→prd` edge: on 2026-12-02 `spec-pyforge-steward` was rendered twice under the operator's ruling D83 (the Phase 3b
 close). The first pass dropped the `(unbuilt; Story n.m)` tags of Stories 157.3, 157.4 and 158.6 and the
 D46 markers of CAP-159, CAP-183 and CAP-186, and took the lanes' CAP-165 wording; the second took CAP-165's clauses from
-the review of Stories 158.2 and 158.6 (review-158-x M1, M2 and M3).*
+the review of Stories 158.2 and 158.6 (review-158-x M1, M2 and M3); the third took the Phase 3b final
+integration review's M1 and M2 wording for the same two clauses.*
 
 **FR delta.** FR-32 (← CAP-159), FR-57 (← CAP-183) and FR-60 (← CAP-186) each said a 2026-11-30 clause was unbuilt
 until its Story landed (D46); every such Story has landed (157.1 and 157.2 in PR #2469; 157.3, 157.4 and 158.6 in the
 Phase 3b PR), so each note now says which Story built it. FR-38 (← CAP-165) follows CAP-165's two new clauses: agy's
-three tools that no live capture has shown fail closed unless they carry what their captured siblings do, and the
-loop-home guard reads a target against the payload's `cwd`. The lanes' first-pass CAP-165 wording (the reading rules of
+four further model-facing tool names are read or denied when a call reaches the hook under one of them, their
+hook-facing names unverified, and the loop-home guard reads a target against the payload's `cwd`, an operand it
+cannot expand counting as a loop home when it names a root's directory. The lanes' first-pass CAP-165 wording (the reading rules of
 the 157.3 and 157.4 follow-ups, Story 158.1's server-name rule, Story 158.2's Antigravity record under D79 and D80) is
 already in FR-38's 2026-11-30 clauses, so it does not move them. No FR is registered, renumbered or removed and no arrow
 moves; FR-61 stays the next free id.
