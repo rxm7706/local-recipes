@@ -117,9 +117,9 @@ presentations/
 # `conf/**/*credentials*`); without a counterpart here the stub -- or a
 # maintainer's real token, once they follow that instruction -- lands in a
 # shareable image layer with nothing reporting it. `**/` because there are
-# three `conf/` trees (root, pyforge-atlas, pyforge-atlas-kedro-viz) and two
-# of them have a `local/`. The `.gitkeep` negations are mandatory: both are
-# git-tracked.
+# two `conf/` trees (root, pyforge-atlas) and either may gain a `local/`;
+# today only pyforge-atlas's has one. The `.gitkeep` negation is mandatory:
+# that file is git-tracked.
 .env
 .env.github
 .secrets
