@@ -203,6 +203,8 @@ def _hook_env(env_extra: Optional[dict[str, str]]) -> dict[str, str]:
     # The writer lock reads the flag tree these name (Story 121.4); each test says its own.
     env.pop("PYFORGE_FLAGS_PATH", None)
     env.pop("PYFORGE_ENVIRONMENT", None)
+    # The loop-home guard reads the override through pyforge-core's resolver (Story 158.6); each test says its own.
+    env.pop("BMAD_LOOP_HOME_ROOT", None)
     if env_extra:
         env.update(env_extra)
     return env
@@ -962,6 +964,44 @@ def test_rm_rf_loop_home_path_with_nul_does_not_crash(fake_repo: Path, tmp_path:
     assert "Traceback" not in nul.stderr
     clean = _run(_claude_bash(f"rm -rf {loop_home}/ab", fake_repo), fake_repo, env_extra=env)
     assert _claude_deny_reason(clean) is not None
+
+
+def _assert_loop_home_guarded(home: Path, cwd: Path, env: dict[str, str]) -> None:
+    """`rm -rf` and `git worktree remove` of ``home`` are each denied with protected-ref-deletion's roster reason."""
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    for command in (f"rm -rf {home}", f"git worktree remove --force {home}"):
+        result = _run(_claude_bash(command, cwd), cwd, env_extra=env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _claude_deny_reason(result) == reason, (command, result.stdout)
+
+
+def test_158_6_loop_home_under_the_override_root_denied_with_its_reason(fake_repo: Path, tmp_path: Path) -> None:
+    """Steward Story 158.6 (CAP-165): the guard reads pyforge-core's loop-home resolver, so a home under the root
+    `BMAD_LOOP_HOME_ROOT` names is guarded as one under the default is."""
+    root = tmp_path / "loop-homes-override"
+    home = root / "pyforge-x"
+    home.mkdir(parents=True)
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": str(root)})
+
+
+def test_158_6_default_loop_home_still_denied_while_the_override_names_another_root(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    """Review finding B6: the override never unguards the default root, `~/.bmad-loops`."""
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    elsewhere = tmp_path / "another-root"
+    elsewhere.mkdir()
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path), "BMAD_LOOP_HOME_ROOT": str(elsewhere)})
+
+
+def test_158_6_default_loop_home_denied_with_no_override(fake_repo: Path, tmp_path: Path) -> None:
+    """With `BMAD_LOOP_HOME_ROOT` unset the resolver names `~/.bmad-loops`, and a home there is guarded."""
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path)})
+    allowed = _run(_claude_bash(f"rm -rf {tmp_path / 'not-a-loop-home'}", fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (allowed.returncode, allowed.stdout.strip()) == (0, "")
 
 
 def test_gh_pr_merge_delete_branch_explicit_loop_head_denied(fake_repo: Path) -> None:

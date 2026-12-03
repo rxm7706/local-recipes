@@ -62,6 +62,8 @@ desktop - a clone, the environments, the station CLIs, the tests and the full pr
 steward init: desktop READY (software checks only)
 ```
 
+Since 2026-12-02 a software run also lists `tmux`, an advisory row (see Tips), so it never changes that verdict.
+
 A check that is not ok prints its remedy as an exact command, marked `remedy (agent)` when a coding agent may run it and `remedy (operator)` when it is yours (an installer, a sign-in, a shell change). The pixi floor is read from the repository's own `requires-pixi` pin.
 
 | Flag | Effect |
@@ -151,5 +153,6 @@ A machine is ready for desktop work when `init`, `validate-fast` and `session ch
 - A failing `gh-auth` also means GitHub probes elsewhere may fail open. Fix it before you trust a drift verdict.
 - `tmpdir-on-disk` fails when the temporary directory (`TMPDIR`, else `TEMP` or `TMP`, else `/tmp`) is on tmpfs or ramfs. Its remedy is yours to run as an agent: `mkdir -p "$HOME/.cache/pyforge-preflight-tmp" && export TMPDIR="$HOME/.cache/pyforge-preflight-tmp"`. `pr-preflight` already puts its own scratch there when `TMPDIR` is unset or on tmpfs; the export also covers the commands you run yourself. A tmpfs `/tmp` failed a preflight lane on 2026-11-29 and started a run of skipped pushes. Checked on 2026-11-30 with `TMPDIR=/dev/shm`: the row reads `fail`, naming `/dev/shm` as tmpfs.
 - `hook-python` runs the session hook's own imports and parse with the `python3` on `PATH`. The hook needs Python 3.11 or newer (for `tomllib`). With an older one, the hook exits `2` with a one-line message, so every guarded tool call stops until you install a newer `python3` and put it first on `PATH`.
+- Six `desktop` checks are advisory: each reports, and none changes the verdict or the exit code. Each reads by presence and never prints a value it checks. `claude-instruction-mode`: Claude Code loads nested `AGENTS.md` files (see [How to configure your coding agent](configure-your-coding-agent.md)). `mcp-conda-forge-server`: the `local-recipes` environment the tracked MCP configs launch `conda_forge_server` in; `WARN` (`blocked` in `--json`) until that environment is installed. `cfe-data`: this checkout's conda-forge-expert data set, about 13 GB. `gh-token`: `GH_TOKEN` in the environment or in `.env.github`. `loop-homes`: the loop-home root (`BMAD_LOOP_HOME_ROOT`, else `~/.bmad-loops`), which only `marshal factory dispatch` and `spin` need. `tmux`: only `marshal factory spin` needs it; `n/a` on Windows. A command check stopped by a signal says `killed by signal <n>` and prints none of its output. Checked on 2026-12-02 on linux-64: `gh-token` was `WARN` and the other five `ok`.
 - The full laptop install, with every station, is `pixi install -e pyforge-foundry-full`; [`environments.md`](../reference/environments.md) lists what each environment carries.
 - Every flag and exit code is a row of the station contract, `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/contract.md`.

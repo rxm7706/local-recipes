@@ -27,9 +27,10 @@
 #   declared_in the tracked file a floor or a list in the row is read from (a meta-test holds the two together)
 #
 # Probe kinds (closed): tool, command, environments, session-finding, register-probe, env-sync, git-config,
-# git-hooks, locale-utf8, env-or-file, file, sysctl. `{found:<id>}` in a command's argv is the tool the row <id>
-# found; `{platform}` in a command's argv, stdout_match or miss_note is this machine's pixi platform name. A command's
-# miss_note replaces its last output line in the detail when stdout_match finds nothing.
+# git-hooks, locale-utf8, env-or-file, file, sysctl, tmpdir-on-disk. `{found:<id>}` in a command's argv is the tool
+# the row <id> found; `{platform}` in a command's argv, stdout_match or miss_note is this machine's pixi platform name.
+# A command's miss_note replaces its last output line in the detail when stdout_match finds nothing, and a command
+# killed by a signal is named by the signal, never by its output.
 version: 1
 
 profiles:
@@ -368,6 +369,94 @@ checks:
       who: agent
       note: "it installs the default tier into a detached worktree, runs its lanes and writes a journal under .steward/estate-refresh/; a red row in that journal names the environment or lane to fix (long-running)"
       doc: docs/how-to/refresh-the-estate.md
+
+  - id: claude-instruction-mode
+    profile: desktop
+    class: configuration
+    severity: advisory
+    what: Claude Code loads nested AGENTS.md files (2.1.277 or newer, with the user setting instructionFiles pinned to claude-md-and-agents-md), read through scripts/claude_instruction_mode_check.py, which passes when no claude is on PATH; the setting's value is never printed.
+    probe:
+      kind: command
+      argv: [python3, scripts/claude_instruction_mode_check.py]
+      exit_notes:
+        "1": "Claude Code predates 2.1.277, or its user settings do not pin instructionFiles to claude-md-and-agents-md, so interactive sessions do not load nested AGENTS.md files"
+        "2": "the check could not read `claude --version`"
+        "124": "the check timed out"
+        "127": "python3 could not launch the check"
+    remedy:
+      command: pixi run -e pyforge-guild claude-instruction-mode-check
+      who: operator
+      note: "it prints what to change: the user setting pluginConfigs.\"agents-md@builtin\".options.instructionFiles = \"claude-md-and-agents-md\" in ~/.claude/settings.json, or a Claude Code upgrade"
+      doc: docs/how-to/configure-your-coding-agent.md
+
+  - id: mcp-conda-forge-server
+    profile: desktop
+    class: usable
+    severity: advisory
+    needs: [pixi]
+    what: the local-recipes environment, where the tracked MCP configs (.cursor/mcp.json, .agents/mcp_config.json) launch conda_forge_server, is materialized, imports the MCP SDK the server uses and parses the server script.
+    probe:
+      kind: command
+      env: local-recipes
+      argv: [python, -c, "import ast, mcp.server.mcpserver; ast.parse(open('.claude/tools/conda_forge_server.py', encoding='utf-8').read())"]
+    remedy:
+      command: pixi install --frozen -e {env}
+      who: agent
+      note: local-recipes is the recipe factory's environment, about 10 GB; only an MCP session that uses conda_forge_server needs it
+
+  - id: cfe-data
+    profile: desktop
+    class: usable
+    severity: advisory
+    what: this checkout's conda-forge-expert data set exists (cf_atlas.db and cf_atlas_meta.json under .claude/data/conda-forge-expert/, which is per checkout); the files are never read.
+    probe:
+      - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas.db}
+      - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas_meta.json}
+    remedy:
+      command: pixi run -e local-recipes bootstrap-data --profile maintainer
+      who: operator
+      note: it downloads and builds about 13 GB under .claude/data/conda-forge-expert/ and runs for a long time; recipe-factory and atlas work need it
+
+  - id: gh-token
+    profile: desktop
+    class: configuration
+    severity: advisory
+    what: GH_TOKEN is set in the environment or is a key of the untracked .env.github (read by presence; the value is never read out); without it GitHub probes run at 60 requests an hour and fail open.
+    probe: {kind: env-or-file, var: GH_TOKEN, file: .env.github}
+    remedy:
+      command: export GH_TOKEN="$(gh auth token)"
+      who: operator
+      note: add the line to the shell profile so every new shell has it
+
+  - id: loop-homes
+    profile: desktop
+    class: configuration
+    severity: advisory
+    needs: [env-guild]
+    what: the loop-home root pyforge-core's resolver names (BMAD_LOOP_HOME_ROOT when it is set, else ~/.bmad-loops) is a directory; nothing under it is read.
+    probe:
+      kind: command
+      env: pyforge-guild
+      argv: [python, -c, "import sys; from pyforge.core.loop_home import loop_home_root; sys.exit(0 if loop_home_root().is_dir() else 1)"]
+      exit_notes:
+        "1": "the loop-home root pyforge-core's resolver names is not a directory, so this machine has no loop home"
+    remedy:
+      command: pixi run -e pyforge-guild marshal init <station-slug>
+      who: operator
+      note: only `marshal factory dispatch` and `spin` need a loop home; `marshal init` provisions one under that root
+
+  - id: tmux
+    profile: desktop
+    class: software
+    severity: advisory
+    platforms: [linux-64, osx-arm64]
+    needs: [pixi]
+    what: tmux, bmad-loop's spin multiplexer, resolves inside pyforge-guild, where marshal's spin and the loop detectors run (the environment's own on linux-64, the host's elsewhere).
+    probe: {kind: command, env: pyforge-guild, argv: [tmux, -V]}
+    remedy:
+      command: pixi global install tmux
+      who: operator
+      note: only `marshal factory spin` and the loop watchdogs need it
 
   # ── container ──────────────────────────────────────────────────────────────────────────────────────────────
   - id: engine

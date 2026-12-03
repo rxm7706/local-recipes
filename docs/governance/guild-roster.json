@@ -531,7 +531,7 @@
     {
       "id": "protected-ref-deletion",
       "applies_to": "bash",
-      "trigger": "any deletion form for a protected_refs entry (tag or branch): git tag -d; push delete or :refs/… refspec; gh api DELETE on refs/heads or refs/tags; git update-ref -d; git push --mirror; push/fetch --prune covering a listed prefix; rm -rf or git worktree remove under ~/.bmad-loops/; gh pr merge --delete-branch with an explicit loop/ head",
+      "trigger": "any deletion form for a protected_refs entry (tag or branch): git tag -d; push delete or :refs/… refspec; gh api DELETE on refs/heads or refs/tags; git update-ref -d; git push --mirror; push/fetch --prune covering a listed prefix; rm -rf or git worktree remove under ~/.bmad-loops/, and under BMAD_LOOP_HOME_ROOT when it is set (both roots pyforge-core's loop-home resolver names); gh pr merge --delete-branch with an explicit loop/ head",
       "reason": "Protected refs and loop homes are not deleted from an agent session -- hand the operator the branch or loop home to retire, and remove a loop home only after an explicit operator decision."
     },
     {
