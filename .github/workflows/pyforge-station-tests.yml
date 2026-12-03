@@ -48,6 +48,7 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.agents/mcp_config.json'
       - '.cursor/**'
       - '.cursorrules'
       - '.dockerignore'
@@ -106,6 +107,7 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.agents/mcp_config.json'
       - '.cursor/**'
       - '.cursorrules'
       - '.dockerignore'
@@ -507,6 +509,7 @@ jobs:
             .claude/settings.json
             .claude/skills
             .claude/tools/conda_forge_server.py
+            .agents/mcp_config.json
             .cursor/environment.json
             .cursor/mcp.json
             .github/workflows

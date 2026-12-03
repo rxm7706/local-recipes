@@ -1861,6 +1861,7 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             (
                 ".claude/tools/conda_forge_server.py",
                 ".cursor/mcp.json",
+                ".agents/mcp_config.json",
                 # `.mcp.json` joins this list when Story 158.4 tracks it: a declared input must match a tracked path.
                 "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/*.toml",
                 "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/"

@@ -8,7 +8,10 @@ sources:
   - scripts/claude_instruction_mode_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml
   - .cursor/hooks.json
+  - .agents/hooks.json
+  - .agents/mcp_config.json
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
 verified: 2026-12-02
 ---
@@ -75,6 +78,8 @@ There is nothing to set per machine, because the repo's `.gemini/settings.json` 
 ```
 
 `GEMINI.md` carries the Gemini-only additions and points back at `AGENTS.md` for everything else, so an agent asked for the pre-PR checklist should quote `AGENTS.md`'s numbered list.
+
+Antigravity (`agy`) also reads two tracked files under `.agents/`. `.agents/hooks.json` registers the session hook, `.claude/hooks/pre-shell.py`, on `PreToolUse` for `agy`'s shell, file-write and MCP tools, and the hook denies there in Antigravity's own shape. `.agents/mcp_config.json` gives it `conda_forge_server`, launched as `.cursor/mcp.json` launches it. Both are tracked because a live `agy` 1.5.22 session was denied a governed write, a `pixi add` and a `conda_forge_server` submission (steward Story 158.2). Gemini CLI has no verified deny surface, so the rules stay instruction-only there.
 
 ## VS Code with Copilot chat
 

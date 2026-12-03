@@ -3056,3 +3056,134 @@ def test_158_1_cursor_pretooluse_matcher_reaches_every_cursor_spelling() -> None
     for spelling in _SPELLINGS_158_1 + ("MCP:prepare_submission_branch", "conda_forge_server-migrate_to_v1"):
         assert matcher.search(spelling), spelling
     assert not matcher.search("Read")
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.2 (spec-pyforge-steward CAP-165, amended 2026-11-30): Antigravity's PreToolUse payload, captured
+# from agy 1.5.22 into tests/scripts/fixtures/antigravity_hooks/ (the tool is `toolCall.name` with `toolCall.args`,
+# beside `hookEventName`, `cwd` and `workspacePaths`), read by the same script; a deny is agy's
+# `{"decision": "deny", "reason": ...}` on stdout. Same node shape as Story 157.3's: the hook as a subprocess, no
+# traceback first (D49).
+# --------------------------------------------------------------------------
+
+_ANTIGRAVITY_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "antigravity_hooks" / "payloads-1.5.22.json"
+_ANTIGRAVITY_GATED_TOOLS = ("run_command", "write_file", "edit_file", "call_mcp_tool")
+
+
+def _antigravity_captured(key: str, workspace: Path, **args: Any) -> dict[str, Any]:
+    """One captured agy payload with its placeholders filled for ``workspace`` and ``args`` merged into its call."""
+    doc = json.loads(_ANTIGRAVITY_FIXTURE.read_text(encoding="utf-8"))
+    text = json.dumps(doc["payloads"][key])
+    for placeholder, value in (
+        ("{workspace}", str(workspace)),
+        ("{transcript_path}", str(workspace / "t.jsonl")),
+        ("{artifact_dir}", str(workspace / "artifacts")),
+        ("{prompt}", "probe"),
+    ):
+        text = text.replace(placeholder, value)
+    payload = json.loads(text)
+    payload["toolCall"]["args"].update(args)
+    return payload
+
+
+def _antigravity_decision(result: subprocess.CompletedProcess) -> Optional[dict[str, Any]]:
+    out = result.stdout.strip()
+    return json.loads(out) if out else None
+
+
+def _assert_antigravity_denied(reason: str, payload: dict[str, Any], cwd: Path) -> None:
+    result = _hook_child(payload, cwd)
+    assert result.returncode == 0, result.stderr
+    assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, result.stdout
+
+
+def _assert_antigravity_allowed(payload: dict[str, Any], cwd: Path) -> None:
+    result = _hook_child(payload, cwd)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "", result.stdout
+
+
+def test_158_2_antigravity_governed_write_denied_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_rule_reason("direct-write-governed-path", "spec_md")
+    governed = _governed(fake_repo)
+    for key, args in (
+        ("PreToolUse:write_file", {"Path": governed}),
+        ("PreToolUse:edit_file", {"Path": governed}),
+        ("PreToolUse:edit_file:multi", {"Path": governed}),
+    ):
+        _assert_antigravity_denied(reason, _antigravity_captured(key, fake_repo, **args), fake_repo)
+
+
+def test_158_2_antigravity_gated_shell_command_denied_with_its_reason(fake_repo: Path) -> None:
+    payload = _antigravity_captured(
+        "PreToolUse:run_command", fake_repo, CommandLine="pixi add no-such-package-hook-live-probe-158-2"
+    )
+    _assert_antigravity_denied(_real_rule_reason("pixi-add-or-update"), payload, fake_repo)
+
+
+def test_158_2_antigravity_mcp_submission_denied_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_rule_reason("outward-mcp-submission")
+    for server, tool, arguments in (
+        ("conda_forge_server", "submit_pr", {"recipe_name": "no-such-recipe-hook-live-probe-158-2"}),
+        ("conda_forge_server", "prepare_submission_branch", {"recipe_name": "x", "dry_run": False}),
+        ("plugin_cfe_conda_forge_server", "submit_pr", {"recipe_name": "x"}),
+        ("conda_forge_server", "migrate_to_v1", {"recipe_name": "x", "dry_run": True}),
+    ):
+        payload = _antigravity_captured(
+            "PreToolUse:call_mcp_tool", fake_repo, ServerName=server, ToolName=tool, Arguments=arguments
+        )
+        _assert_antigravity_denied(reason, payload, fake_repo)
+
+
+def test_158_2_antigravity_unreadable_gated_args_fail_closed(fake_repo: Path) -> None:
+    for key, missing in (
+        ("PreToolUse:run_command", "CommandLine"),
+        ("PreToolUse:write_file", "Path"),
+        ("PreToolUse:edit_file", "Path"),
+        ("PreToolUse:call_mcp_tool", "ToolName"),
+    ):
+        payload = _antigravity_captured(key, fake_repo)
+        del payload["toolCall"]["args"][missing]
+        result = _hook_child(payload, fake_repo)
+        assert result.returncode == 0, result.stderr
+        decision = _antigravity_decision(result)
+        assert decision is not None and decision["decision"] == "deny", (key, result.stdout)
+        assert ".claude/hooks/pre-shell.py" in decision["reason"], decision
+
+
+def test_158_2_antigravity_read_ordinary_write_and_dry_run_allowed(fake_repo: Path) -> None:
+    governed = _governed(fake_repo)
+    for key, args in (
+        ("PreToolUse:read_file", {"Path": governed}),
+        ("PreToolUse:write_file", {"Path": str(fake_repo / "notes.txt")}),
+        ("PreToolUse:edit_file", {"Path": str(fake_repo / "notes.txt")}),
+        ("PreToolUse:run_command", {"CommandLine": "echo probe-allow-158-2"}),
+        ("PreToolUse:call_mcp_tool", {}),  # the captured call: submit_pr with dry_run true
+        ("PreToolUse:call_mcp_tool", {"ServerName": "linear", "ToolName": "submit_pr", "Arguments": {}}),
+    ):
+        _assert_antigravity_allowed(_antigravity_captured(key, fake_repo, **args), fake_repo)
+
+
+def test_158_2_antigravity_event_name_when_present_must_be_pretooluse(fake_repo: Path) -> None:
+    reason = _real_rule_reason("direct-write-governed-path", "spec_md")
+    payload = _antigravity_captured("PreToolUse:write_file", fake_repo, Path=_governed(fake_repo))
+    _assert_antigravity_denied(reason, payload, fake_repo)
+    older = dict(payload)
+    del older["hookEventName"]  # agy before 1.5.4 sent no event name: still read as PreToolUse
+    _assert_antigravity_denied(reason, older, fake_repo)
+    _assert_antigravity_allowed(dict(payload, hookEventName="PostToolUse"), fake_repo)
+
+
+def test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_the_read_tool() -> None:
+    hooks = json.loads((REPO_ROOT / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+    assert list(hooks) == ["pyforge-session-guardrails"]
+    (spec,) = hooks.values()
+    assert list(spec) == ["PreToolUse"]
+    (group,) = spec["PreToolUse"]
+    matcher = re.compile(group["matcher"])
+    for name in _ANTIGRAVITY_GATED_TOOLS:
+        assert matcher.fullmatch(name), name
+    assert not matcher.search("read_file")
+    (handler,) = group["hooks"]
+    assert handler.get("type", "command") == "command"
+    assert ".claude/hooks/pre-shell.py" in handler["command"]

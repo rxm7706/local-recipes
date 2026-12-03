@@ -14,7 +14,10 @@ THE SAME FILE serves both harnesses; each hook config just points its own
 harness's event(s) at this one script, and this script tells the two apart by
 the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it imports from
 `.claude/settings.json`, with its own `preToolUse` payload (`Shell` for `Bash`, `MCP:<tool>` for an
-`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5).
+`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5). Antigravity registers it on
+`PreToolUse` in `.agents/hooks.json`, run from `.agents/` (hence `../.claude/hooks/pre-shell.py`), with a payload that
+names the tool in `toolCall` and takes `{"decision": "deny", "reason": ...}` (steward Story 158.2, live-verified
+with agy 1.5.22).
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in
@@ -148,8 +151,43 @@ def _mcp_submission_tool(name: str, server: Optional[str] = None) -> Optional[st
     return None
 
 
+#: Antigravity's tools a session denial can apply to, as `agy` 1.5.22 names them in `toolCall.name` (steward Story 158.2,
+#: captured into tests/scripts/fixtures/antigravity_hooks/): its shell, its file writes (it has no delete tool), and the
+#: one tool through which it calls every MCP server, naming the server and the tool in its args.
+_ANTIGRAVITY_SHELL_TOOLS = frozenset({"run_command"})
+_ANTIGRAVITY_EDIT_TOOLS = frozenset({"write_file", "edit_file"})
+_ANTIGRAVITY_MCP_TOOL = "call_mcp_tool"
+
+
+def _antigravity_call(payload: dict[str, Any]) -> Optional[tuple[str, dict[str, Any]]]:
+    """`(toolCall.name, toolCall.args)` of an Antigravity payload, the args `{}` when they are not an object; `None`
+    for a payload with no `toolCall` object naming a tool (every other harness's)."""
+    call = payload.get("toolCall")
+    if not isinstance(call, dict) or not isinstance(call.get("name"), str):
+        return None
+    args = call.get("args")
+    return call["name"], args if isinstance(args, dict) else {}
+
+
+def _antigravity_kind(name: str, args: dict[str, Any]) -> Optional[str]:
+    """The kind of an Antigravity call: `bash`, `edit_write` or `mcp` when its args carry the key the hook reads
+    (`CommandLine`, `Path`, `ToolName`), `other` for a tool no denial covers, `None` for a gated tool whose args lack
+    that key."""
+    if name in _ANTIGRAVITY_SHELL_TOOLS:
+        return "bash" if isinstance(args.get("CommandLine"), str) else None
+    if name in _ANTIGRAVITY_EDIT_TOOLS:
+        return "edit_write" if isinstance(args.get("Path"), str) else None
+    if name == _ANTIGRAVITY_MCP_TOOL:
+        return "mcp" if isinstance(args.get("ToolName"), str) else None
+    return "other"
+
+
 def _is_gated_tool(payload: dict[str, Any]) -> bool:
     """Whether a payload names a tool a session denial can apply to, in any harness's spelling."""
+    antigravity = _antigravity_call(payload)
+    if antigravity is not None:
+        name = antigravity[0]
+        return name in _ANTIGRAVITY_SHELL_TOOLS or name in _ANTIGRAVITY_EDIT_TOOLS or name == _ANTIGRAVITY_MCP_TOOL
     tool_name = payload.get("tool_name")
     if not isinstance(tool_name, str):
         return False
@@ -193,6 +231,16 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
         return "cursor", "mcp"
     if event == "afterFileEdit":
         return "cursor", "edit_write"
+    # Story 158.2: Antigravity names the tool in `toolCall`, beside `hookEventName` (agy 1.5.4 and later; earlier
+    # versions sent none, read as PreToolUse). A gated tool whose args lack the key the hook reads fails closed.
+    antigravity = _antigravity_call(payload)
+    if antigravity is not None and event is None and tool_name is None:
+        if payload.get("hookEventName", "PreToolUse") != "PreToolUse":
+            return "antigravity", "other"
+        kind = _antigravity_kind(*antigravity)
+        if kind is None:
+            return "antigravity", "gated-unknown" if _is_gated_tool(payload) else "other"
+        return "antigravity", kind
     if _is_gated_tool(payload):
         return "unknown", "gated-unknown"
     return "unknown", "other"
@@ -210,6 +258,16 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
         else:
             # Edit/Write carry `file_path`; NotebookEdit carries `notebook_path`.
             file_path = tool_input.get("file_path") or tool_input.get("notebook_path")
+    elif harness == "antigravity":
+        # Story 158.2: the agent's working directory is `cwd` (agy 1.5.4+), else its first workspace path; the shell
+        # command is `CommandLine` and a file tool's path `Path`, absolute (the captured fixtures).
+        _name, agy_args = _antigravity_call(payload) or ("", {})
+        workspaces = payload.get("workspacePaths") or []
+        cwd = payload.get("cwd") or (workspaces[0] if workspaces else os.getcwd())
+        if kind == "bash":
+            command = agy_args.get("CommandLine")
+        elif kind == "edit_write":
+            file_path = agy_args.get("Path")
     else:  # cursor
         roots = payload.get("workspace_roots") or []
         tool_input = payload.get("tool_input")
@@ -228,11 +286,14 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
     if kind == "mcp":
         # Claude's PreToolUse and Cursor's preToolUse: the tool's name in any spelling, with an object input;
         # Cursor's beforeMCPExecution: the bare tool name, `mcp_server_name` and the input as a JSON string.
-        name = payload.get("tool_name")
-        server = payload.get("mcp_server_name")
+        # Antigravity's call_mcp_tool names the server and the tool in its args, the input as `Arguments` (Story 158.2).
+        if harness == "antigravity":
+            _name, agy_args = _antigravity_call(payload) or ("", {})
+            name, server, raw_input = agy_args.get("ToolName"), agy_args.get("ServerName"), agy_args.get("Arguments")
+        else:
+            name, server, raw_input = payload.get("tool_name"), payload.get("mcp_server_name"), payload.get("tool_input")
         if isinstance(name, str):
             mcp_tool_name = _mcp_submission_tool(name, server if isinstance(server, str) else None)
-        raw_input = payload.get("tool_input")
         if isinstance(raw_input, str):
             try:
                 raw_input = json.loads(raw_input)
@@ -3038,6 +3099,10 @@ def emit_deny(harness: str, kind: str, reason: str) -> None:
             )
         )
         return
+    if harness == "antigravity":
+        # Story 158.2: agy's PreToolUse decision on stdout, honored with exit 0 (the capture of 2026-12-02).
+        print(json.dumps({"decision": "deny", "reason": reason}))
+        return
     # Cursor's afterFileEdit has no deny/message-injection output (see module
     # docstring) -- the best available signal is a loud, visible stderr line
     # plus a non-zero exit, which is why emit_deny is not called for this
@@ -3064,6 +3129,17 @@ def main() -> int:
         return 0
 
     harness, kind = detect(payload)
+    if kind == "gated-unknown" and harness == "antigravity":
+        # Story 158.2: a gated Antigravity tool whose args lack the key the hook reads; agy's deny shape, exit 0.
+        name = (_antigravity_call(payload) or ("?", {}))[0]
+        emit_deny(
+            harness,
+            kind,
+            ".claude/hooks/pre-shell.py cannot read the args of this Antigravity tool call "
+            f"(tool {name!r}), a tool a session denial covers, so it denies the call (fail closed); teach "
+            "build_context() the args key, with a captured fixture",
+        )
+        return 0
     if kind == "gated-unknown":
         # Story 156.5 (ruling D8): fail closed. Exit 2 blocks in Claude Code and in Cursor alike; the JSON line is
         # Cursor's deny shape, for a harness that reads stdout.
