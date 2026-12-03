@@ -240,7 +240,7 @@ Everything runs through pixi (`pixi.toml` is the task registry). **Laptop instal
 
 **Recipes:**
 - Build one recipe natively (recommended default): `pixi run -e cfe recipe-build recipes/<name>` — rattler-build, auto-detects platform, layers conda-forge-pinning so `${{ python_min }}` resolves like upstream CI. Variants: `recipe-build-docker`, `recipe-build-cross`.
-- Lint all recipes: `pixi run -e cfe lint` — it runs `pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy recipe-lint --conda-forge`, the pin set once in `pixi.toml` `[activation.env]`.
+- Lint all recipes: `pixi run -e cfe lint` — it runs `pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy recipe-lint --conda-forge`, the pin set once in `pixi.toml` `[feature.cfe-tasks.activation.env]`.
 - Generate a recipe: `pixi run -e grayskull pypi <pkg>` (v1 format), or `pixi run -e cfe generate-recipe`; `generate-npm` / `generate-cran` / `generate-cpan` / `generate-luarocks` for other ecosystems.
 - Full staged-recipes-style build of changed recipes: `python build-locally.py`.
 

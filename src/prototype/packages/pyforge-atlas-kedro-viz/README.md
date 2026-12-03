@@ -20,7 +20,7 @@ whenever pyforge-atlas changes so the viz never drifts.
 ## Regenerate + run
 
 ```bash
-pixi run -e pyforge-atlas regenerate-kedro-viz-proto   # re-mirror + render docs/dag.svg + dag.drawio
+pixi run -e pyforge-atlas regenerate-kedro-viz-proto   # re-mirror + render docs/dag.svg (dag.drawio needs graphviz2drawio)
 pixi run -e pyforge-atlas kedro-run-proto              # <1 s smoke run (77 stub tasks)
 pixi run -e pyforge-atlas kedro-viz-proto              # interactive DAG in the browser
 pixi run -e pyforge-atlas capture-kedro-viz-proto      # snapshot the REAL kedro-viz UI (dark), full + per-pipeline → docs/kedro-viz-*.png + gallery.html
@@ -73,7 +73,9 @@ zoomed and never goes stale:
   storage layer, function nodes clustered per pipeline). Plus
   **`docs/dag-<pipeline>.svg`** — one per pipeline.
 - **`docs/dag.drawio`** — the same DAG as an **editable** diagrams.net file (open
-  in draw.io, the VS Code Draw.io Integration extension, or diagrams.net web).
+  in draw.io, the VS Code Draw.io Integration extension, or diagrams.net web). Written only where `graphviz2drawio`
+  is installed: no estate environment carries it since the task moved to `pyforge-atlas` (steward Epic 159, ruling 8),
+  so a regeneration there prints `graphviz2drawio unavailable` and keeps the committed file.
 
 Dataset **layers** (the kedro-viz left rail) are copied from the real
 `pyforge-atlas` catalog's `kedro-viz.layer` metadata (`raw` API feeds → `atlas`

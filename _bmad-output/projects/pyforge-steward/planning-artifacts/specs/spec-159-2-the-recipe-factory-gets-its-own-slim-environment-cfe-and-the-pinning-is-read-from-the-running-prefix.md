@@ -89,3 +89,4 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 ## Spec Change Log
 
 - 2026-12-03: minted from Epic 159 and its amendment. `cfe` measured 1,984,670,501 bytes on disk (1.85 GiB); `conda_build_config.yaml` is present at the `cfe` and `pyforge-guild` prefixes; `pixi lock` exits 0 with no warning.
+- 2026-12-03, the independent review: it read `cfe` at about 2,041 MiB with `du -sm` (allocated blocks); `du -sb` reads 2,000,693,090 bytes (1.86 GiB) after the suites ran in it. Both are under the 2.5 GiB bound.

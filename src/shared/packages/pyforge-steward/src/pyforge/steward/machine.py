@@ -962,19 +962,18 @@ def _probe_tmpdir(run: _Run, probe: Mapping[str, Any]) -> Outcome:
 
 
 def _tool_entries_under(doc: Any, prefix: str) -> list[str]:
-    """Names of the MCP server entries in a tool's config whose command or arguments sit under ``prefix``.
-
-    Reads the top-level ``mcpServers`` table and each project's (``projects.<path>.mcpServers``, the shape of
-    ``~/.claude.json``). Only entry names leave this function: never a command, an argument or an env value.
-    """
-    tables: list[tuple[str, Any]] = []
-    if isinstance(doc, dict):
-        tables.append(("", doc.get("mcpServers")))
-        projects = doc.get("projects")
-        if isinstance(projects, dict):
-            tables.extend(
-                (f"{name} > ", value.get("mcpServers")) for name, value in projects.items() if isinstance(value, dict)
-            )
+    """Names of the MCP server entries in a tool's config that run a command in the environment at ``prefix``: a word
+    of the command or its arguments under ``prefix``, or ``-e`` / ``--environment`` naming that environment
+    (``pixi run -e local-recipes ...``; the review of steward Epic 159). Reads the top-level ``mcpServers`` table and
+    each project's (``projects.<path>.mcpServers``, the shape of ``~/.claude.json``). Only entry names leave this
+    function: never a command, an argument or an env value."""
+    env = prefix.rstrip("/").rsplit("/", 1)[-1]
+    tables: list[tuple[str, Any]] = [("", doc.get("mcpServers"))] if isinstance(doc, dict) else []
+    projects = doc.get("projects") if isinstance(doc, dict) else None
+    if isinstance(projects, dict):
+        tables.extend(
+            (f"{name} > ", value.get("mcpServers")) for name, value in projects.items() if isinstance(value, dict)
+        )
     names: list[str] = []
     for where, table in tables:
         if not isinstance(table, dict):
@@ -982,8 +981,9 @@ def _tool_entries_under(doc: Any, prefix: str) -> list[str]:
         for name, entry in table.items():
             if not isinstance(entry, dict):
                 continue
-            words = [entry.get("command"), *list(entry.get("args") or [])]
-            if any(isinstance(word, str) and prefix in word for word in words):
+            words = [w for w in (entry.get("command"), *list(entry.get("args") or [])) if isinstance(w, str)]
+            joined = [*words, *(f"{p}={w}" for p, w in zip(words, words[1:], strict=False))]
+            if any(prefix in w or w in (f"-e{env}", f"-e={env}", f"--environment={env}") for w in joined):
                 names.append(f"{where}{name}")
     return sorted(names)
 

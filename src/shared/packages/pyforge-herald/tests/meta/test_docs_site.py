@@ -55,7 +55,9 @@ def test_the_site_environment_takes_the_estate_nodejs() -> None:
     pixi = tomllib.loads((root / "pixi.toml").read_text(encoding="utf-8"))
     assert "nodejs" not in pixi["feature"]["site"]["dependencies"]
     assert "nodejs" not in pixi["feature"]["python"]["dependencies"]
-    assert "node" in pixi["environments"]["site"]
+    site = pixi["environments"]["site"]
+    # A table since `site` joined the `estate` solve-group (steward Story 159.5); a bare feature list before.
+    assert "node" in (site["features"] if isinstance(site, dict) else site)
 
 
 def test_docs_site_pixi_tasks() -> None:

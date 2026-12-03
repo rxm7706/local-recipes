@@ -1017,31 +1017,6 @@ def _read_message_file(name: str, cwd: str) -> str:
 # --------------------------------------------------------------------------
 
 
-def _pixi_run_env(tokens: list[str]) -> tuple[Optional[str], list[str]]:
-    """For `['pixi', 'run', ...]`, return (environment, other positional tokens)."""
-    env: Optional[str] = None
-    rest: list[str] = []
-    i = 2
-    while i < len(tokens):
-        tok = tokens[i]
-        if tok in ("-e", "--environment"):
-            if i + 1 < len(tokens):
-                env = tokens[i + 1]
-            i += 2
-            continue
-        if tok.startswith("--environment="):
-            env = tok.split("=", 1)[1]
-            i += 1
-            continue
-        if tok.startswith("-e") and len(tok) > 2:
-            env = tok[2:]
-            i += 1
-            continue
-        rest.append(tok)
-        i += 1
-    return env, rest
-
-
 _PY_INTERPRETER_RE = re.compile(r"python3?(\.\d+)?")
 
 
@@ -2524,8 +2499,10 @@ _RUNNERS: dict[str, tuple[tuple[str, ...], tuple[str, ...], int]] = {
     "conda": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
     "mamba": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
     "micromamba": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
-    "pixi": (("run", "exec"), ("-e", "--environment", "--manifest-path", "-s", "--spec", "-c", "--channel",
-                               "-p", "--platform", "--color"), 0),
+    "pixi": (("run", "r", "exec"), ("-e", "--environment", "--manifest-path", "-m", "-w", "--workspace", "-s",
+                                    "--spec", "-c", "--channel", "-p", "--platform", "--color", "--config-file",
+                                    "--auth-file", "--concurrent-downloads", "--concurrent-solves",
+                                    "--pinning-strategy", "--pypi-keyring-provider", "--tls-root-certs"), 0),
     "uv": (("run",), ("--with", "-w", "--with-editable", "--with-requirements", "--python", "-p", "--project",
                       "--directory", "--package", "--env-file", "--extra", "--group", "--index", "--color"), 0),
     "xargs": ((), ("-I", "-L", "-n", "-P", "-s", "-d", "-E", "-a", "--arg-file", "--delimiter", "--max-args",
@@ -2554,9 +2531,11 @@ def _past_runners(tokens: list[str]) -> list[str]:
         verbs, value_options, operands = runner
         i = 1
         if verbs:
-            if len(rest) < 2 or rest[1] not in verbs:
+            while i < len(rest) and rest[i].startswith("-") and rest[i] != "--":
+                i += 2 if rest[i] in value_options else 1  # an option before the verb (`pixi -v run`)
+            if i >= len(rest) or rest[i] not in verbs:
                 return rest
-            i = 2
+            i += 1
         while i < len(rest) and rest[i].startswith("-") and rest[i] != "-":
             if rest[i] == "--":
                 i += 1
@@ -2832,28 +2811,56 @@ def _mason_submit_denied(tokens: list[str]) -> bool:
     return False
 
 
+#: The factory's outward submission tasks and the scripts they run.
+_SUBMIT_TASKS = frozenset({"submit-pr", "prepare-pr"})
+_SUBMIT_SCRIPTS = frozenset({"submit_pr.sh", "submit_pr.py", "prepare_pr.py"})
+#: An interpreter that runs the script named after its own options.
+_SCRIPT_INTERPRETER_RE = re.compile(r"(python3?(\.\d+)?|bash|sh|zsh|dash|ksh)")
+
+
+def _uncommented(tokens: list[str]) -> list[str]:
+    """`tokens` up to a word that opens a shell comment: `# --dry-run` after a command is not an argument."""
+    for i, token in enumerate(tokens):
+        if token.startswith("#"):
+            return tokens[:i]
+    return tokens
+
+
+def _script_run(program: list[str]) -> Optional[str]:
+    """The file a command executes: the executable itself, or the script an interpreter runs (`python <script>`,
+    `bash <script>`); `None` for `python -c` / `-m` and for any other command, which only reads its operands."""
+    if not program:
+        return None
+    if not _SCRIPT_INTERPRETER_RE.fullmatch(Path(program[0]).name):
+        return program[0]
+    for word in program[1:]:
+        if word in ("-c", "-m"):
+            return None
+        if not word.startswith("-"):
+            return word
+    return None
+
+
 def _cfe_submit_denied(tokens: list[str]) -> bool:
     """An outward CFE submission: the `submit-pr` / `prepare-pr` task, or its script, without `--dry-run`.
 
     Keyed on the task name and never on the environment's name (steward Story 159.1,
     spec-pyforge-steward CAP-188): the factory's tasks move from `local-recipes` to `cfe`, and the
-    denial holds in whichever environment runs them, the default one included.
+    denial holds in whichever environment runs them, the default one included. The command is read past
+    its runners (`pixi run|r` with any option, `uv run`, ...) and without a commented-out tail; a script
+    counts only where it is executed, so `cat`, `grep` or `ruff check` of it never does (the review of
+    steward Epic 159).
     """
-    command = _command_tokens(tokens)
-    if len(command) >= 2 and command[0] == "pixi" and command[1] == "run":
-        _env, rest = _pixi_run_env(command)
-        task = next((tok for tok in rest if not tok.startswith("-")), None)
-        if task in ("submit-pr", "prepare-pr") and "--dry-run" not in tokens:
-            return True
-    for tok in tokens:
-        # The script itself, by its file name: a test module such as `test_submit_pr.py` is not it.
-        name = Path(tok).name
-        if name == "submit_pr.sh":
-            return True
-        if name in ("submit_pr.py", "prepare_pr.py"):
-            if "--dry-run" not in tokens:
-                return True
-    return False
+    words = _uncommented(_command_tokens(_normal_form(tokens)))
+    dry_run = "--dry-run" in words
+    program = _past_runners(words)
+    if program and program[0] in _SUBMIT_TASKS:
+        return not dry_run
+    script = _script_run(program)
+    name = Path(script).name if script else ""
+    if name == "submit_pr.sh":
+        return True
+    return name in _SUBMIT_SCRIPTS and not dry_run
 
 
 def match_outward_package_submission(ctx: Context, rule: dict[str, Any]) -> Optional[str]:

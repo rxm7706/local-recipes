@@ -456,7 +456,13 @@ def test_the_pixi_task_runs_the_tool_in_pyforge_atlas() -> None:
     features = tomllib.loads(PIXI.read_text(encoding="utf-8"))["feature"]
     task = features["pyforge-atlas"]["tasks"]["vizro-static-export"]
     assert task["cmd"] == "python src/shared/packages/pyforge-atlas/tools/vizro_static_export.py"
-    assert "vizro-static-export" not in features["local-recipes"]["tasks"]
+    # steward Story 159.2: the factory's old feature carries no task table, so the task lives in this feature alone.
+    elsewhere = [
+        name
+        for name, body in features.items()
+        if name != "pyforge-atlas" and "vizro-static-export" in body.get("tasks", {})
+    ]
+    assert not elsewhere, elsewhere
 
 
 def test_every_producer_job_carries_its_own_render_marker() -> None:

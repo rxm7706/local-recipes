@@ -41,10 +41,26 @@ def test_reintroduced_data_js_fails(tmp_path: Path) -> None:
         "[feature.cfe-tasks.tasks.dashboard-gen]",
         "[feature.guild-tasks.tasks.dashboard-gen]",
         "[tasks.dashboard-gen]",
+        "[feature.cfe-tasks.target.linux-64.tasks.dashboard-gen]",
     ],
 )
 def test_reintroduced_pixi_task_fails(tmp_path: Path, header: str) -> None:
     (tmp_path / "pixi.toml").write_text(f'{header}\ncmd = "true"\n', encoding="utf-8")
+    findings = board.gather_dashboard_drift(tmp_path)
+    assert any(f.status is DoctorStatus.FAIL and "dashboard-gen" in f.message for f in findings)
+
+
+@pytest.mark.parametrize(
+    "body",
+    [
+        # the review of steward Epic 159: an inline key in a tasks table is a task too
+        '[feature.guild-tasks.tasks]\ndashboard-gen = "true"\n',
+        '[tasks]\ndashboard-gen = { cmd = "true" }\n',
+        '[target.win-64.tasks]\ndashboard-gen = "true"\n',
+    ],
+)
+def test_reintroduced_pixi_task_as_an_inline_key_fails(tmp_path: Path, body: str) -> None:
+    (tmp_path / "pixi.toml").write_text(body, encoding="utf-8")
     findings = board.gather_dashboard_drift(tmp_path)
     assert any(f.status is DoctorStatus.FAIL and "dashboard-gen" in f.message for f in findings)
 

@@ -82,3 +82,4 @@ Ledger key: `159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-an
 ## Spec Change Log
 
 - 2026-12-03: minted from Epic 159 and its amendment. `lock-parity-check` reads "no package at two versions inside estate (31), platform (2) on linux-64, osx-arm64-min, win-64"; `solve-group-edge-check` reads five environments outside `estate`.
+- 2026-12-03, the independent review (a fresh read-only session): an unparseable lock, or one that is not a mapping, now exits 2 with a message instead of a traceback (2 red first); path-built `conda_source` entries are documented as not compared (no version in their locator, one source path).

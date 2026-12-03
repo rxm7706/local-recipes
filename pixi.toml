@@ -65,13 +65,6 @@ truststore = ">=0.10.5"           # OS trust store for corporate CA / JFrog TLS
 [feature.spec-kit.dependencies]
 spec-kit = ">=1.2.0"             # Spec-kit for spec-driven development
 
-[activation.env]
-# steward Story 159.3 (spec-pyforge-steward CAP-188): THE one spelling of the conda-smithy the recipe lint runs,
-# through `pixi exec` (conda-smithy cannot join an environment: `sbom-conda-smithy-co-solve`). Every environment
-# that composes the default feature exports it -- `cfe`, `conda-smithy` and the lab. A meta-test fails on a
-# second spelling of a conda-smithy version in code or configuration.
-CFE_CONDA_SMITHY_SPEC = "conda-smithy==2026.12.2"
-
 [feature.build.dependencies]
 conda = ">=26.5.0"                # conda package manager
 conda-libmamba-solver = ">=24.9.0"  # fast libmamba-backed solver for conda
@@ -603,7 +596,7 @@ cmd = "pytest src/shared/packages/pyforge-mason/tests/unit src/shared/packages/p
 env = { PYTHONPATH = "src/shared/packages/pyforge-mason/src:scripts" }
 
 [feature.pyforge-mason.tasks.pyforge-mason-recipe-build-smoke]
-description = "Story 16.2: the first real estate caller of `mason recipe build` (FR-9's use-case, wired outside mason's own test tree) -- builds recipes/click-help-colors (a tiny, already-graduated noarch: python recipe with an explicit setuptools host dep and no ${{ python_min }} reference, chosen for a fast, dependency-light smoke build that needs neither the conda-forge-pinning overlay nor an isolated pip build-backend fetch) through `mason recipe build` against mason's own env, rather than `pixi run -e cfe recipe-build`. Wired into .github/workflows/pyforge-station-tests.yml's mason-live-test job (steward Story 124.2 moved it there from mason-test) so it runs on every execution of that lane, not only on demand. Does not replace the local-recipes route as the estate's primary recipe-build path."
+description = "Story 16.2: the first real estate caller of `mason recipe build` (FR-9's use-case, wired outside mason's own test tree) -- builds recipes/click-help-colors (a tiny, already-graduated noarch: python recipe with an explicit setuptools host dep and no ${{ python_min }} reference, chosen for a fast, dependency-light smoke build that needs neither the conda-forge-pinning overlay nor an isolated pip build-backend fetch) through `mason recipe build` against mason's own env, rather than `pixi run -e cfe recipe-build`. Wired into .github/workflows/pyforge-station-tests.yml's mason-live-test job (steward Story 124.2 moved it there from mason-test) so it runs on every execution of that lane, not only on demand. Does not replace `pixi run -e cfe recipe-build` as the estate's primary recipe-build path (steward Story 159.2)."
 cmd = "mason recipe build recipes/click-help-colors"
 
 [feature.pyforge-mason.tasks.pyforge-mason-coverage-gate]
@@ -1132,6 +1125,13 @@ pyarrow = ">=25.0.0"
 
 [feature.cfe.activation]
 scripts = ["scripts/load-env.sh"]  # the factory reads .env as `local-recipes` did (CAP-188)
+
+[feature.cfe-tasks.activation.env]
+# steward Story 159.3 (spec-pyforge-steward CAP-188): THE one spelling of the conda-smithy the recipe lint runs,
+# through `pixi exec` (it cannot join the estate solve-group: `sbom-conda-smithy-co-solve`). It lives with the
+# tasks that run the linter, so every environment that has them exports it: `cfe` and the foundry unions, which
+# compose no default feature (the review of Epic 159). A meta-test fails on a second spelling in code or config.
+CFE_CONDA_SMITHY_SPEC = "conda-smithy==2026.12.2"
 
 [environments]
 # default-env: pyforge-guild

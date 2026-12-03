@@ -93,3 +93,13 @@ def test_a_conda_url_names_its_package_and_version() -> None:
     )
     assert parse("https://x/linux-64/libgcc-15.2.0-h767d61c_7.tar.bz2") == ("libgcc", "15.2.0")
     assert parse("src/shared/packages/pyforge-core") is None
+
+
+@pytest.mark.parametrize("text", ["version: [unclosed\n", "- a list, not a lock\n"])
+def test_a_lock_it_cannot_read_exits_2(tmp_path: Path, text: str) -> None:
+    """The review of steward Epic 159: an unparseable lock, or one that is not a mapping, is exit 2 (could not read),
+    never a traceback and never a finding."""
+    module = _load()
+    (tmp_path / "pixi.toml").write_text(MANIFEST, encoding="utf-8")
+    (tmp_path / "pixi.lock").write_text(text, encoding="utf-8")
+    assert module.main(["--manifest", str(tmp_path / "pixi.toml"), "--lock", str(tmp_path / "pixi.lock")]) == 2

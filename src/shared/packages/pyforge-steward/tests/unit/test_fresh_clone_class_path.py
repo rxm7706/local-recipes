@@ -252,6 +252,11 @@ def test_cli_prove_class_path_on_live_checkout(capsys):
         ('[feature.cfe-tasks.tasks.dashboard-gen]\ncmd = "true"\n', True),
         ('[feature.guild-tasks.tasks.dashboard-gen]\ncmd = "true"\n', True),
         ('[tasks.dashboard-gen]\ncmd = "true"\n', True),
+        # the review of steward Epic 159: an inline key in a tasks table, and a target's tasks
+        ('[feature.guild-tasks.tasks]\ndashboard-gen = "true"\n', True),
+        ('[tasks]\ndashboard-gen = { cmd = "true" }\n', True),
+        ('[feature.cfe-tasks.target.linux-64.tasks.dashboard-gen]\ncmd = "true"\n', True),
+        ('[target.win-64.tasks]\ndashboard-gen = "true"\n', True),
         ('[feature.guild-tasks.tasks.dashboard-gen-docs]\ncmd = "true"\n', False),
         ("# [feature.cfe-tasks.tasks.dashboard-gen]\n", False),
     ],

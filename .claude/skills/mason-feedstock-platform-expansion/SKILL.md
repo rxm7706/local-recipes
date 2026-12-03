@@ -344,7 +344,7 @@ pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy rerender
 ```
 
 The `conda-smithy` environment is retired; `CFE_CONDA_SMITHY_SPEC` is the one
-conda-smithy pin, set in `pixi.toml` `[activation.env]`, so run this from a
+conda-smithy pin, set in `pixi.toml` `[feature.cfe-tasks.activation.env]`, so run this from a
 `pixi shell -e cfe`.
 
 Confirms generation of new variant configs per target × Python variant

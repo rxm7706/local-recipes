@@ -50,6 +50,7 @@ import importlib.util
 import json
 import re
 import sys
+import tomllib
 from collections.abc import Iterable
 from functools import partial
 from pathlib import Path
@@ -1689,6 +1690,26 @@ _RETIRED_CONSOLE_FILES = (
     Path("docs/dashboard/check_render.js"),
     Path("scripts/dashboard_watch.py"),
 )
+
+
+def _manifest_task_names(text: str) -> set[str]:
+    """Every task name a pixi manifest defines: the top-level table, each feature's, and each target's of either, as a
+    table header or an inline key (steward Story 159.4 and its review: the factory's tasks left `local-recipes`, so a
+    retired task can return in any of them). A manifest that does not parse falls back to table headers."""
+    try:
+        manifest = tomllib.loads(text)
+    except tomllib.TOMLDecodeError:
+        return set(re.findall(r"^\[(?:feature\.[\w-]+\.)?(?:target\.[\w-]+\.)?tasks\.([\w-]+)\]", text, re.MULTILINE))
+    tables = [manifest, *(f for f in (manifest.get("feature") or {}).values() if isinstance(f, dict))]
+    names: set[str] = set()
+    for table in tables:
+        names.update(table.get("tasks") or {})
+        for target in (table.get("target") or {}).values():
+            if isinstance(target, dict):
+                names.update(target.get("tasks") or {})
+    return names
+
+
 _RETIRED_CONSOLE_TASKS = (
     "dashboard-gen",
     "dashboard-watch",
@@ -1724,10 +1745,9 @@ def _gather_dashboard_drift(target: Path) -> tuple[Finding, ...]:
             )
     pixi = target / "pixi.toml"
     if pixi.is_file():
-        text = pixi.read_text(encoding="utf-8")
+        defined = _manifest_task_names(pixi.read_text(encoding="utf-8"))
         for task in _RETIRED_CONSOLE_TASKS:
-            needle = rf"^\[(?:feature\.[\w-]+\.)?tasks\.{re.escape(task)}\]"  # in any feature (steward Story 159.4)
-            if re.search(needle, text, re.MULTILINE):
+            if task in defined:
                 findings.append(
                     Finding(
                         source=Source.DASHBOARD_DRIFT,

@@ -140,11 +140,15 @@ def test_guard_sees_an_argv_and_a_path_but_not_a_docstring(tmp_path: Path) -> No
 #: that names it as the environment to run in.
 _ACTIVE_REF = re.compile(
     r"(\.pixi/envs/local-recipes\b"
-    r"|(?:^|[\s\"'\[,(=`])-e[\s\"',=]+local-recipes\b"
+    r"|(?:^|[\s\"'\[,(=`])-e[\s\"',=]*local-recipes\b"
     r"|--environment[\s\"',=]+local-recipes\b"
     r"|\benvironments?\s*[:=]\s*\[?[^\n#]*\blocal-recipes\b"
     r"|\benvironment\s*=\s*[\"']local-recipes[\"'])"
 )
+#: An `environments:` key whose value is a block below it: a folded or literal scalar (`>-`, `|`) or a YAML list.
+_BLOCK_KEY = re.compile(r"\benvironments?\s*:\s*(?:[>|][-+]?)?\s*$")
+#: The environment's name as one word of such a block (`local-recipes`, `- local-recipes`).
+_BLOCK_ENV = re.compile(r"^\s*(?:-\s*)?[\"']?local-recipes[\"']?\s*$")
 _SCANNED_SUFFIXES = frozenset({".py", ".sh", ".bash", ".yml", ".yaml", ".toml", ".json", ".cfg", ".ini"})
 #: Not executable or configuration text the estate runs: archives, Tier-2 planning artifacts, harness-owned operator
 #: records, frozen skill snapshots, decks, and generated locks.
@@ -232,8 +236,19 @@ def _active_refs(path: Path, rel: str) -> list[tuple[int, str]]:
         return sorted(set(found))
     found = []
     strip = not rel.endswith(".json")
+    block: int | None = None  # the indent of an `environments:` key whose value continues on the lines below
     for number, line in enumerate(text.splitlines(), 1):
         code = _strip_comment(line) if strip else line
+        indent = len(code) - len(code.lstrip())
+        if block is not None and code.strip():
+            if indent > block:
+                if _BLOCK_ENV.search(code):
+                    found.append((number, code.strip()[:100]))
+                continue
+            block = None
+        if _BLOCK_KEY.search(code):
+            block = indent
+            continue
         if "local-recipes" in code and _ACTIVE_REF.search(code) and not _NAME_NOT_ENV.search(code):
             found.append((number, code.strip()[:100]))
     return found
@@ -279,6 +294,12 @@ def test_every_exemption_names_a_tracked_file_that_still_names_the_env() -> None
     tracked = set(_tracked_files())
     stale = [rel for rel in _EXEMPT if rel not in tracked]
     assert not stale, f"exemptions for files that are gone: {stale}"
+    # An exemption outlives its reason once the file no longer cites the environment (the review of steward Epic 159).
+    idle = [rel for rel in _EXEMPT if not _active_refs(ROOT / rel, rel)]
+    assert not idle, f"exemptions for files that no longer name the environment: {idle}"
+    # An exemption outlives its reason once the file no longer cites the environment (the review of steward Epic 159).
+    idle = [rel for rel in _EXEMPT if not _active_refs(ROOT / rel, rel)]
+    assert not idle, f"exemptions for files that no longer name the environment: {idle}"
 
 
 def test_repo_guard_reads_code_and_config_but_not_prose(tmp_path: Path) -> None:
@@ -298,8 +319,20 @@ def test_repo_guard_reads_code_and_config_but_not_prose(tmp_path: Path) -> None:
             "      - uses: prefix-dev/setup-pixi@v0\n"
             "        with:\n"
             "          environments: local-recipes\n"
-            "      - run: pixi run --frozen -e local-recipes test-ci  # trailing comment\n",
-            [7, 8],
+            "      - run: pixi run --frozen -e local-recipes test-ci  # trailing comment\n"
+            "      - uses: prefix-dev/setup-pixi@v0\n"
+            "        with:\n"
+            "          environments: >-\n"
+            "            pyforge-guild\n"
+            "            local-recipes\n"
+            "          cache: true\n"
+            "      - run: pixi run -elocal-recipes test-ci\n"
+            "      - run: echo local-recipes is the lab\n",
+            [7, 8, 13, 15],
+        ),
+        "list.yaml": (
+            "environments:\n  - cfe\n  - local-recipes\nname: rxm7706/local-recipes\n",
+            [3],
         ),
         "mcp.json": (
             '{"mcpServers": {"cf": {"command": "pixi", "args": ["run", "-e", "local-recipes", "python", "x.py"]}}}\n',

@@ -167,7 +167,7 @@ def emit_graphviz(parsed, assigned, real_layers, docs_dir) -> int:
         print(f"graphviz unavailable ({exc}); skipped DAG images")
         return 0
     docs_dir.mkdir(parents=True, exist_ok=True)
-    for f in [*docs_dir.glob("dag*.svg"), *docs_dir.glob("dag*.drawio")]:
+    for f in docs_dir.glob("dag*.svg"):
         f.unlink()
 
     n = 0
@@ -180,13 +180,18 @@ def emit_graphviz(parsed, assigned, real_layers, docs_dir) -> int:
         n += 1
 
     # editable drawio (diagrams.net) of the full DAG — via graphviz2drawio
+    # graphviz2drawio is in no estate environment since the task moved to pyforge-atlas (steward Epic 159, ruling
+    # 8): without it the committed dag.drawio is kept, never deleted unreplaced.
     try:
         from graphviz2drawio import graphviz2drawio
-        (docs_dir / "dag.drawio").write_text(
-            graphviz2drawio.convert(full.source), encoding="utf-8")
-        n += 1
     except Exception as exc:  # pragma: no cover
-        print(f"graphviz2drawio unavailable ({exc}); skipped dag.drawio")
+        print(f"graphviz2drawio unavailable ({exc}); kept the committed dag.drawio")
+        return n
+    for f in docs_dir.glob("dag*.drawio"):
+        f.unlink()
+    (docs_dir / "dag.drawio").write_text(
+        graphviz2drawio.convert(full.source), encoding="utf-8")
+    n += 1
     return n
 
 

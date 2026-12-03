@@ -6,7 +6,8 @@ steward Story 159.5 (spec-pyforge-steward CAP-189). `pixi.toml` puts the estate'
 member. This check reads the lock pixi wrote and fails, naming the package, the versions and the environments, on
 any group member that resolved a package to another version than the rest -- a lock edited by hand, or a member that
 left its group without the manifest saying so. It also fails when a platform it is asked to judge is absent from the
-lock.
+lock. Path-built source packages (the lock's `conda_source` entries, the estate's own `pyforge-*` packages) carry no
+version in their locator and build from one path, so they are not compared.
 
 Exit codes: 0 parity holds, 1 a finding, 2 the manifest or the lock could not be read.
 """
@@ -112,8 +113,14 @@ def main(argv: list[str] | None = None) -> int:
     except (OSError, ImportError, tomllib.TOMLDecodeError, ValueError) as exc:
         print(f"lock-parity: could not read the manifest or the lock: {exc}", file=sys.stderr)
         return 2
+    except Exception as exc:  # noqa: BLE001 -- yaml.YAMLError, whose module is imported inside the try
+        print(f"lock-parity: could not parse the lock: {exc}", file=sys.stderr)
+        return 2
+    if not isinstance(lock, dict):
+        print("lock-parity: the lock is not a mapping", file=sys.stderr)
+        return 2
     platforms = tuple(args.platforms) if args.platforms else DEFAULT_PLATFORMS
-    findings = parity_findings(manifest, lock if isinstance(lock, dict) else {}, platforms)
+    findings = parity_findings(manifest, lock, platforms)
     groups = solve_groups(manifest)
     if findings:
         for finding in findings:

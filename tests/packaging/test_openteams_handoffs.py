@@ -22,7 +22,8 @@ credentials or the network: every `gh` call a test makes goes through a fake
 `subprocess.run`, and the autouse `_forbid_unmocked_gh` guard fails any test that
 would start a real `gh` -- by bare name or absolute path, through `subprocess.run`
 or any `subprocess.Popen` caller (`check_output`, `check_call`, `call`) -- and pins
-`identity.gh_bin()` / `identity.DEFAULT_GH` to a sentinel path that cannot exist.
+`identity.gh_bin()` to a sentinel path that cannot exist (steward Story 159.4 dropped `DEFAULT_GH`: `gh_bin()`
+reads `shutil.which("gh")`).
 """
 
 from __future__ import annotations
@@ -107,7 +108,7 @@ def _forbid_unmocked_gh(monkeypatch):
 
     ``subprocess.run``, ``check_output``, ``check_call`` and ``call`` all construct a
     ``subprocess.Popen``; guarding ``Popen`` on the basename of argv[0] catches a bare
-    ``gh`` and an absolute path alike. ``gh_bin()`` / ``DEFAULT_GH`` point at a sentinel
+    ``gh`` and an absolute path alike. ``gh_bin()`` points at a sentinel
     that cannot exist, so even an unguarded path could only fail to start."""
     real_popen = subprocess.Popen
     real_run = subprocess.run
@@ -125,7 +126,6 @@ def _forbid_unmocked_gh(monkeypatch):
 
     monkeypatch.setattr(subprocess, "Popen", _GuardedPopen)
     monkeypatch.setattr(subprocess, "run", guarded_run)
-    monkeypatch.setattr(identity, "DEFAULT_GH", Path(_GH_SENTINEL))
     monkeypatch.setattr(identity, "gh_bin", lambda: _GH_SENTINEL)
 
 
@@ -152,9 +152,9 @@ def test_gh_guard_blocks_every_launch_path(launch):
         launch()
 
 
-def test_gh_bin_and_default_gh_are_pinned_to_the_sentinel():
+def test_gh_bin_is_pinned_to_the_sentinel():
     assert identity.gh_bin() == _GH_SENTINEL
-    assert identity.DEFAULT_GH == Path(_GH_SENTINEL)
+    assert not hasattr(identity, "DEFAULT_GH"), "the hard-coded gh path is gone (steward Story 159.4)"
     assert not Path(_GH_SENTINEL).exists()
 
 

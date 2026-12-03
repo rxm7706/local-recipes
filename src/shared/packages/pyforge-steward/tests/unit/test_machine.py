@@ -1902,3 +1902,30 @@ def test_a_prerequisite_the_remedy_table_lacks_points_at_init(monkeypatch: pytes
     monkeypatch.setattr(bootstrap.shutil, "which", lambda _name: None)
     result = bootstrap.check_prereq("jq", pixi_floor="0.80.0")
     assert (result.ok, result.remedy) == (False, "install-jq: run `steward init` for the remedy of the jq check")
+
+
+@pytest.mark.parametrize(
+    ("args", "marked"),
+    [
+        (["run", "--frozen", "-e", "local-recipes", "python", "server.py"], True),
+        (["run", "--environment", "local-recipes", "python", "server.py"], True),
+        (["run", "--environment=local-recipes", "python", "server.py"], True),
+        (["run", "-elocal-recipes", "python", "server.py"], True),
+        (["run", "--frozen", "-e", "cfe", "python", "server.py"], False),
+        (["run", "-e", "cfe", "python", "local-recipes.py"], False),
+    ],
+)
+def test_a_tool_entry_that_runs_in_the_factory_env_by_name_is_marked(
+    tmp_path: Path, args: list[str], marked: bool
+) -> None:
+    """The review of steward Epic 159: an entry that runs `pixi run -e local-recipes ...`, the form the tracked MCP
+    configs used until Story 159.4, runs in the environment as surely as one whose command sits under its prefix."""
+    doc = _doc(
+        _row("tool-entry", {"kind": "tool-entries", "file": "~/.claude.json", "prefix": ".pixi/envs/local-recipes"})
+    )
+    _checkout(tmp_path, doc)
+    (tmp_path / "home").mkdir()
+    config = {"mcpServers": {"conda_forge_server": {"command": "pixi", "args": args}}}
+    (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
+    found = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (found.status == FAIL) is marked, found.detail
