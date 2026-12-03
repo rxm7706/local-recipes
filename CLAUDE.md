@@ -34,7 +34,8 @@ lands here: where each went, and its full former text, are in
 
 ### Spec-driven, framework-neutral layout
 
-Now `AGENTS.md` § *The tiers* (including the durable story-spec rule) and § *Dream-first workflow*.
+Now `AGENTS.md` § *The tiers* and § *Dream-first workflow*; the full tier rules, the durable story-spec rule among
+them, are in `docs/reference/agents-md-on-trigger.md` § *The tiers*.
 
 ### Multi-Project Pattern
 

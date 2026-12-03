@@ -3602,7 +3602,7 @@ clause and the seventh look's FR delta; on the eighth look, FR-60's 2026-11-30 c
 ## Currency reconciliation — 2026-12-02 (the Phase 3b close)
 
 *`spec→prd` edge: on 2026-12-02 `spec-pyforge-steward` was rendered twice under the operator's ruling D83 (the Phase 3b
-close). The first pass dropped the `(unbuilt; Story n.m)` tags of Stories 157.3, 157.4, 158.1, 158.2 and 158.6 and the
+close). The first pass dropped the `(unbuilt; Story n.m)` tags of Stories 157.3, 157.4 and 158.6 and the
 D46 markers of CAP-159, CAP-183 and CAP-186, and took the lanes' CAP-165 wording; the second took CAP-165's clauses from
 the review of Stories 158.2 and 158.6 (review-158-x M1, M2 and M3).*
 
