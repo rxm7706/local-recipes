@@ -6,7 +6,7 @@ or that equals ``BMAD_LOOP_HOME_ROOT``; in a ``scripts/*.sh`` file, a line outsi
 ``.bmad-loops``. A Python file is a ``*.py`` file, or a file with no extension whose first line is a ``#!`` naming
 ``python`` (the pinned ``scripts/bmad-loop-worktree`` is one). Nothing under a ``tests/`` directory is scanned.
 
-Four files hold the name where the leaf cannot reach. Each is pinned with its reason, and a pin whose file no longer
+Three files hold the name where the leaf cannot reach. Each is pinned with its reason, and a pin whose file no longer
 holds the name is stale and reds too, so the pins only shrink (the Story 117.6 pattern). Stdlib only: it runs in
 ``-e pyforge-ci``, in the Detectors workflow's scripts-suite step, on every pull request.
 """
@@ -34,11 +34,6 @@ PINS: Mapping[str, str] = {
     "scripts/fleet-poll-hourly.sh": "a shell script, which cannot import the leaf",
     "scripts/guild_image_ci.sh": (
         "the Guild image's own mount point inside the container (/root/.bmad-loops), not a host resolution"
-    ),
-    ".claude/hooks/pre-shell.py": (
-        "steward's session hook: its loop-home guard is a session_denials trigger whose text names ~/.bmad-loops/ "
-        "(docs/governance/guild-roster.json), so moving it is a governance act; steward Story 158.6 moves it to the "
-        "resolver and removes this pin"
     ),
 }
 

@@ -57,9 +57,10 @@ as it always did).
 
 This file is intentionally stdlib-only (json/re/shlex/subprocess/tomllib) --
 it has to run bare via `python3`, outside any pixi environment, on whatever
-interpreter launched the agent. Its one reuse is pyforge-core's stdlib-only
-`pyforge.core.cutover_root` (the root of record and each root's forge slug),
-installed or loaded from this tree's core source (see `_cutover_root()`).
+interpreter launched the agent. Its reuses are pyforge-core's stdlib-only
+`pyforge.core.cutover_root` (the root of record and each root's forge slug)
+and `pyforge.core.loop_home` (the loop-home roots), each installed or loaded
+from this tree's core source (see `_core_module()`).
 """
 
 from __future__ import annotations
@@ -1333,7 +1334,6 @@ def match_direct_write_governed_path(ctx: Context, rule: dict[str, Any]) -> Opti
     return None
 
 
-_LOOP_HOMES_ROOT = Path.home() / ".bmad-loops"
 _PROTECTED_BRANCH_FLOOR = frozenset({"refs/heads/main", "refs/heads/loop/"})
 _PROTECTED_BRANCH_KINDS = frozenset({"operational-branch", "legacy"})
 _ORIGIN_MAIN = "refs/remotes/origin/main"
@@ -1561,13 +1561,22 @@ def _worktree_remove_target(args: list[str]) -> Optional[Path]:
     return None
 
 
+def _loop_home_roots() -> list[Path]:
+    """Both roots `pyforge.core.loop_home` names (steward Story 158.6, CAP-165):
+    the one this session's environment names (`BMAD_LOOP_HOME_ROOT` when it is
+    set) and the default it names for an empty environment, so an override
+    never unguards the default. Read through core's resolver, never named here."""
+    module = _core_module(_LOOP_HOME_MODULE)
+    roots = (module.loop_home_root(), module.loop_home_root(environ={}))
+    return [Path(os.path.realpath(str(root))) for root in roots]
+
+
 def _is_loop_home(path: Path) -> bool:
     try:
         resolved = Path(os.path.realpath(os.path.expanduser(str(path))))
-        root = Path(os.path.realpath(str(_LOOP_HOMES_ROOT)))
     except (OSError, ValueError):  # ValueError: an embedded NUL; unusable, as a missing path
         return False
-    return resolved == root or root in resolved.parents
+    return any(resolved == root or root in resolved.parents for root in _loop_home_roots())
 
 
 def _gh_api_delete_ref(tokens: list[str]) -> Optional[str]:
@@ -2866,40 +2875,46 @@ def match_outward_mcp_submission(ctx: Context, rule: dict[str, Any]) -> Optional
 # --------------------------------------------------------------------------
 
 _CUTOVER_ROOT_MODULE = "pyforge.core.cutover_root"
+_LOOP_HOME_MODULE = "pyforge.core.loop_home"
 _CORE_SOURCE = Path("src") / "shared" / "packages" / "pyforge-core" / "src"
 _ROOTS_CACHE: dict[str, Any] = {}
 
 
-def _cutover_root() -> Any:
-    """`pyforge.core.cutover_root`: the one home of the root of record and of
-    each root's forge slug (`FORGE_SLUGS`; marshal Story 117.2,
-    spec-pyforge-core:CAP-13), reused here and never copied.
+def _core_module(name: str) -> Any:
+    """A stdlib-only `pyforge.core` module, reused here and never copied.
 
     The installed module when this interpreter carries pyforge-core; otherwise
     this hook's own tree's core source, put on `sys.path` for the one import
     (the `_commit_msg_hook` precedent: reuse by path). The module is
     stdlib-only, so the bare `python3` that runs this hook imports it. Neither
-    is a RuntimeError -- fail loud (exit 2), never a guessed slug or root.
+    is a RuntimeError -- fail loud (exit 2), never a guessed value.
     """
-    cached = _ROOTS_CACHE.get("module")
+    cached = _ROOTS_CACHE.get(name)
     if cached is not None:
         return cached
     try:
-        module = importlib.import_module(_CUTOVER_ROOT_MODULE)
+        module = importlib.import_module(name)
     except ImportError:
         source = _hook_install_repo_root() / _CORE_SOURCE
-        if not (source / "pyforge" / "core" / "cutover_root.py").is_file():
+        if not (source / Path(*name.split("."))).with_suffix(".py").is_file():
             raise RuntimeError(
-                f"cannot load {_CUTOVER_ROOT_MODULE}: pyforge-core is not installed "
+                f"cannot load {name}: pyforge-core is not installed "
                 f"and {source} holds no core source"
             ) from None
         sys.path.insert(0, str(source))
         try:
-            module = importlib.import_module(_CUTOVER_ROOT_MODULE)
+            module = importlib.import_module(name)
         finally:
             sys.path.remove(str(source))
-    _ROOTS_CACHE["module"] = module
+    _ROOTS_CACHE[name] = module
     return module
+
+
+def _cutover_root() -> Any:
+    """`pyforge.core.cutover_root`: the one home of the root of record and of
+    each root's forge slug (`FORGE_SLUGS`; marshal Story 117.2,
+    spec-pyforge-core:CAP-13), loaded by `_core_module`."""
+    return _core_module(_CUTOVER_ROOT_MODULE)
 
 
 def _this_root() -> str:

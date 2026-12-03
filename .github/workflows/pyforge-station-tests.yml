@@ -531,6 +531,7 @@ jobs:
             docs/governance
             docs/index.md
             docs/map.yaml
+            docs/how-to/configure-your-coding-agent.md
             docs/how-to/host-nebari.md
             docs/how-to/ocp-cluster-bringup.md
             docs/how-to/pixi-tasks.md
@@ -541,6 +542,7 @@ jobs:
             recipes/click-help-colors
             scripts/bmad-loop-worktree
             scripts/ci_canary.py
+            scripts/claude_instruction_mode_check.py
             scripts/coverage_gates_ci.py
             scripts/detectors.py
             scripts/lint_types.py

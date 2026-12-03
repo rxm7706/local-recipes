@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 import hashlib
 import json
+import os
 import subprocess
 import sys
 from collections.abc import Sequence
@@ -908,6 +909,285 @@ def test_sysctl_compares_the_kernel_value_on_linux(
     result = _status(_one(tmp_path, doc, _deps(tmp_path, runner=runner, platform="linux-64")), "inotify")
     assert result.status == status
     assert fragment in result.detail
+
+
+# ── Story 158.6: six advisory desktop rows ──────────────────────────────────────────────────────────────────────
+#
+# Each probe below has the shape of its tracked row in docs/governance/machine-readiness.yaml, which
+# tests/meta/test_machine_readiness_data.py pins (kind, class, severity, who and the probe itself); here each is run
+# with fakes against a checkout under tmp_path.
+
+#: The tracked row runs scripts/claude_instruction_mode_check.py; a package-half test names no path outside the package.
+_INSTRUCTION_MODE_ARGV = ["python3", "instruction_mode_check.py"]
+_INSTRUCTION_MODE_NOTES = {
+    "1": "the instruction-file mode is not pinned",
+    "2": "claude --version could not be read",
+    "124": "the check timed out",
+    "127": "python3 could not launch the check",
+}
+_MCP_CODE = (
+    "import ast, mcp.server.mcpserver; ast.parse(open('.claude/tools/conda_forge_server.py', encoding='utf-8').read())"
+)
+_LOOP_HOMES_CODE = (
+    "import sys; from pyforge.core.loop_home import loop_home_root; sys.exit(0 if loop_home_root().is_dir() else 1)"
+)
+
+
+def _advisory(row_id: str, probe: Any, row_class: str, command: str, who: str = "operator", **extra: Any) -> Any:
+    return _row(
+        row_id, probe, severity="advisory", remedy={"command": command, "who": who}, **{"class": row_class}, **extra
+    )
+
+
+def _rows_158_6() -> list[dict[str, Any]]:
+    return [
+        _advisory(
+            "claude-instruction-mode",
+            {"kind": "command", "argv": _INSTRUCTION_MODE_ARGV, "exit_notes": _INSTRUCTION_MODE_NOTES},
+            "configuration",
+            "pixi run -e pyforge-guild claude-instruction-mode-check",
+        ),
+        _advisory(
+            "mcp-conda-forge-server",
+            {"kind": "command", "env": "local-recipes", "argv": ["python", "-c", _MCP_CODE]},
+            "usable",
+            "pixi install --frozen -e {env}",
+            who="agent",
+        ),
+        _advisory(
+            "cfe-data",
+            [
+                {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas.db"},
+                {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas_meta.json"},
+            ],
+            "usable",
+            "pixi run -e local-recipes bootstrap-data --profile maintainer",
+        ),
+        _advisory(
+            "gh-token",
+            {"kind": "env-or-file", "var": "GH_TOKEN", "file": ".env.github"},
+            "configuration",
+            'export GH_TOKEN="$(gh auth token)"',
+        ),
+        _advisory(
+            "loop-homes",
+            {
+                "kind": "command",
+                "env": "guild",
+                "argv": ["python", "-c", _LOOP_HOMES_CODE],
+                "exit_notes": {"1": "the loop-home root is not a directory"},
+            },
+            "configuration",
+            "pixi run -e pyforge-guild marshal init <station-slug>",
+        ),
+        _advisory(
+            "tmux",
+            {"kind": "command", "env": "guild", "argv": ["tmux", "-V"]},
+            "software",
+            "pixi global install tmux",
+            platforms=["linux-64", "osx-arm64"],
+        ),
+    ]
+
+
+def _row_158_6(row_id: str) -> dict[str, Any]:
+    return next(row for row in _rows_158_6() if row["id"] == row_id)
+
+
+def _payload_check(report: machine.Report, row_id: str) -> dict[str, Any]:
+    payload = machine.report_payload(report)
+    return next(check for check in payload["checks"] if check["id"] == row_id)  # type: ignore[union-attr]
+
+
+def test_claude_instruction_mode_row_ok_and_fail_with_its_remedy(tmp_path: Path) -> None:
+    doc = _doc(_row_158_6("claude-instruction-mode"))
+    ok = FakeRunner({tuple(_INSTRUCTION_MODE_ARGV): _done()})
+    report = _one(tmp_path, doc, _deps(tmp_path, runner=ok, on_path=["python3"]))
+    assert (_status(report, "claude-instruction-mode").status, report.ok) == (OK, True)
+    assert ok.calls == [_INSTRUCTION_MODE_ARGV]
+
+    not_pinned = FakeRunner({tuple(_INSTRUCTION_MODE_ARGV): _done(1, out="warn -- not pinned\n")})
+    report = _one(tmp_path, doc, _deps(tmp_path, runner=not_pinned, on_path=["python3"]))
+    check = _payload_check(report, "claude-instruction-mode")
+    assert check["status"] == "fail"
+    assert check["detail"].endswith(": the instruction-file mode is not pinned"), check["detail"]
+    assert check["remedy"]["who"] == "operator"
+    assert check["remedy"]["command"] == "pixi run -e pyforge-guild claude-instruction-mode-check"
+    assert report.ok, "an advisory row never changes the verdict"
+
+
+SETTING = 'instructionFiles="sentinel-setting-value-158-6"'
+
+
+@pytest.mark.parametrize("code", [0, 1, 2, 124, 127, -9])
+def test_claude_instruction_mode_detail_never_carries_the_script_output(tmp_path: Path, code: int) -> None:
+    """The script quotes the setting's value; the row declares a note for every exit, and a signal names itself."""
+    doc = _doc(_row_158_6("claude-instruction-mode"))
+    runner = FakeRunner({tuple(_INSTRUCTION_MODE_ARGV): _done(code, out=f"x {SETTING}\n", err=f"y {SETTING}\n")})
+    report = _one(tmp_path, doc, _deps(tmp_path, runner=runner, on_path=["python3"]))
+    result = _status(report, "claude-instruction-mode")
+    assert result.status == (OK if code == 0 else FAIL)
+    for rendered in (result.detail, machine.format_report(report), json.dumps(machine.report_payload(report))):
+        assert "sentinel-setting-value" not in rendered, rendered
+    if code < 0:
+        assert result.detail == "`python3 instruction_mode_check.py` killed by signal 9"
+
+
+def test_a_command_probe_killed_by_a_signal_names_the_signal_not_its_output(tmp_path: Path) -> None:
+    doc = _doc(
+        _row("bare", {"kind": "command", "argv": ["oc", "whoami"]}),
+        _row("noted", {"kind": "command", "argv": ["oc", "status"], "exit_notes": {"1": "a note"}}),
+        _row("inside", {"kind": "command", "env": "guild", "argv": ["steward", "--version"]}),
+    )
+    _checkout(tmp_path, doc, lock={"guild": ["osx-arm64-min"]}, materialized=["guild"])
+    runner = FakeRunner(
+        {
+            ("oc", "whoami"): _done(-15, out=f"partial {SECRET}\n"),
+            ("oc", "status"): _done(-9, err=f"{SECRET}\n"),
+            ("pixi", "run", "--as-is"): _done(-2, out=f"{SECRET}\n"),
+        }
+    )
+    report = _one(tmp_path, doc, _deps(tmp_path, runner=runner, on_path=["oc"]))
+    assert [(_status(report, row).status, _status(report, row).detail) for row in ("bare", "noted", "inside")] == [
+        (FAIL, "`oc whoami` killed by signal 15"),
+        (FAIL, "`oc status` killed by signal 9"),
+        (FAIL, "`pixi run --as-is -e guild steward --version` killed by signal 2"),
+    ]
+    assert SECRET not in machine.format_report(report)
+
+
+def test_mcp_conda_forge_server_row_blocked_when_local_recipes_is_not_materialized(tmp_path: Path) -> None:
+    doc = _doc(_row_158_6("mcp-conda-forge-server"))
+    _checkout(tmp_path, doc, lock={"local-recipes": ["osx-arm64-min"]})
+    runner = FakeRunner()
+    report = _one(tmp_path, doc, _deps(tmp_path, runner=runner))
+    result = _status(report, "mcp-conda-forge-server")
+    assert (result.status, result.missing, runner.calls) == (BLOCKED, ("local-recipes",), [])
+    assert "remedy (agent): pixi install --frozen -e local-recipes" in machine.format_report(report)
+    assert report.ok, "an advisory row never changes the verdict"
+
+    _checkout(tmp_path, doc, lock={"local-recipes": ["osx-arm64-min"]}, materialized=["local-recipes"])
+    argv = ("pixi", "run", "--as-is", "-x", "-e", "local-recipes", "python", "-c", _MCP_CODE)
+    for answer, status in ((_done(), OK), (_done(1, err="No module named 'mcp'"), FAIL)):
+        runner = FakeRunner({argv: answer})
+        assert _status(_one(tmp_path, doc, _deps(tmp_path, runner=runner)), "mcp-conda-forge-server").status == status
+        assert runner.calls == [list(argv)]
+
+
+def test_cfe_data_row_reads_presence_only(tmp_path: Path) -> None:
+    doc = _doc(_row_158_6("cfe-data"))
+    _checkout(tmp_path, doc)
+    absent = _payload_check(_one(tmp_path, doc, _deps(tmp_path)), "cfe-data")
+    assert absent["status"] == "fail"
+    assert ".claude/data/conda-forge-expert/cf_atlas.db does not exist" in absent["detail"]
+    assert absent["remedy"]["command"] == "pixi run -e local-recipes bootstrap-data --profile maintainer"
+    assert absent["remedy"]["who"] == "operator"
+
+    data = tmp_path / ".claude" / "data" / "conda-forge-expert"
+    data.mkdir(parents=True)
+    (data / "cf_atlas.db").write_text(SECRET, encoding="utf-8")
+    (data / "cf_atlas_meta.json").write_text(json.dumps({"x": SECRET}), encoding="utf-8")
+    report = _one(tmp_path, doc, _deps(tmp_path))
+    assert _status(report, "cfe-data").status == OK
+    for rendered in (machine.format_report(report), json.dumps(machine.report_payload(report))):
+        assert SECRET not in rendered
+
+
+def test_gh_token_row_reads_presence_only(tmp_path: Path) -> None:
+    doc = _doc(_row_158_6("gh-token"))
+    _checkout(tmp_path, doc)
+    absent = _payload_check(_one(tmp_path, doc, _deps(tmp_path)), "gh-token")
+    assert (absent["status"], absent["detail"]) == (
+        "fail",
+        "GH_TOKEN is not set in the environment and .env.github has no GH_TOKEN",
+    )
+    assert (absent["remedy"]["command"], absent["remedy"]["who"]) == ('export GH_TOKEN="$(gh auth token)"', "operator")
+
+    from_env = _one(tmp_path, doc, _deps(tmp_path, environ={"GH_TOKEN": SECRET}))
+    (tmp_path / ".env.github").write_text(f"GH_TOKEN={SECRET}\n", encoding="utf-8")
+    from_file = _one(tmp_path, doc, _deps(tmp_path))
+    for report in (from_env, from_file):
+        assert _status(report, "gh-token").status == OK
+        for rendered in (machine.format_report(report), json.dumps(machine.report_payload(report))):
+            assert SECRET not in rendered
+
+
+class _InterpreterRunner:
+    """Runs the probe's ``python -c`` itself, after pixi's ``run --as-is -x -e <env>``, in the environment given."""
+
+    def __init__(self, environ: dict[str, str]) -> None:
+        self.environ = environ
+
+    def __call__(self, argv: Sequence[str], cwd: Path, timeout: float) -> subprocess.CompletedProcess[str]:
+        words = list(argv)[6:]
+        assert words[:2] == ["python", "-c"], argv
+        return subprocess.run(
+            [sys.executable, "-c", words[2]], cwd=cwd, env=self.environ, capture_output=True, text=True, timeout=60
+        )
+
+
+@pytest.mark.parametrize(("override", "exists", "status"), [(True, True, OK), (True, False, FAIL), (False, True, OK)])
+def test_loop_homes_row_follows_bmad_loop_home_root(tmp_path: Path, override: bool, exists: bool, status: str) -> None:
+    """The row asks pyforge-core's resolver: ``BMAD_LOOP_HOME_ROOT`` when it is set, else ``~/.bmad-loops``."""
+    doc = _doc(_row_158_6("loop-homes"))
+    _checkout(tmp_path, doc, lock={"guild": ["osx-arm64-min"]}, materialized=["guild"])
+    home = tmp_path / "home"
+    root = tmp_path / "loops" if override else home / ".bmad-loops"
+    if exists:
+        root.mkdir(parents=True)
+    environ = {k: v for k, v in os.environ.items() if k != "BMAD_LOOP_HOME_ROOT"} | {"HOME": str(home)}
+    if override:
+        environ["BMAD_LOOP_HOME_ROOT"] = str(root)
+    result = _status(_one(tmp_path, doc, _deps(tmp_path, runner=_InterpreterRunner(environ))), "loop-homes")
+    assert result.status == status, result.detail
+    if status == FAIL:
+        assert result.detail.endswith("exited 1: the loop-home root is not a directory"), result.detail
+
+
+@pytest.mark.parametrize(("platform", "status"), [("win-64", NA), ("linux-64", OK), ("osx-arm64", OK)])
+def test_tmux_row_is_na_on_win_64(tmp_path: Path, platform: str, status: str) -> None:
+    doc = _doc(_row_158_6("tmux"))
+    _checkout(tmp_path, doc, lock={"guild": ["linux-64", "osx-arm64-min"]}, materialized=["guild"])
+    runner = FakeRunner({("pixi", "run", "--as-is", "-x", "-e", "guild", "tmux", "-V"): _done(out="tmux 3.5a\n")})
+    report = _one(tmp_path, doc, _deps(tmp_path, runner=runner, platform=platform))
+    assert _status(report, "tmux").status == status
+    assert runner.calls == ([] if status == NA else [["pixi", "run", "--as-is", "-x", "-e", "guild", "tmux", "-V"]])
+
+
+def test_new_advisory_rows_never_move_the_desktop_verdict(tmp_path: Path) -> None:
+    """Each of the six rows absent, blocked or failed: the desktop verdict and the exit code are the ones without them."""
+    required = _row("pixi", {"kind": "tool", "name": "pixi"})
+    without = _doc(required)
+    with_rows = _doc(required, *_rows_158_6())
+    runner = FakeRunner(
+        {
+            ("pixi", "--version"): _done(out="pixi 0.85.0"),
+            tuple(_INSTRUCTION_MODE_ARGV): _done(1),
+            ("pixi", "run", "--as-is"): _done(1),
+        }
+    )
+    verdicts = []
+    for name, doc in (("without", without), ("with", with_rows)):
+        root = tmp_path / name
+        _checkout(
+            root, doc, lock={"guild": ["osx-arm64-min"], "local-recipes": ["osx-arm64-min"]}, materialized=["guild"]
+        )
+        deps = _deps(root, runner=runner, on_path=["pixi", "python3"])
+        result = machine.run_init(_ns(json=True), deps=deps)
+        payload = json.loads(result.summary)
+        verdicts.append((result.ok, [(p["id"], p["ready"]) for p in payload["profiles"]]))
+        if name == "with":
+            statuses = {check["id"]: check["status"] for check in payload["checks"]}
+            assert statuses == {
+                "pixi": "ok",
+                "claude-instruction-mode": "fail",
+                "mcp-conda-forge-server": "blocked",
+                "cfe-data": "fail",
+                "gh-token": "fail",
+                "loop-homes": "fail",
+                "tmux": "fail",
+            }
+    assert verdicts[0] == verdicts[1] == (True, [("desktop", True)])
 
 
 # ── statuses and verdicts ───────────────────────────────────────────────────────────────────────────────────────
