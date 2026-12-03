@@ -2,7 +2,7 @@
 title: '159.4: every caller of the factory environment moves to cfe or the Guild, and the dead tasks retire'
 type: 'chore'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 story: 159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire
 spec: spec-pyforge-steward
 difficulty: 'hard'
@@ -95,3 +95,4 @@ Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-g
 
 - 2026-12-03: minted from Epic 159 and its amendment. New tests shown red first: the feedrattler fallback (1 red), the resurrected-task checks (3 red each in doctor and steward), the platform worker's prefix (1 red), `steward estate verify` preferring `cfe` (red with the fix reverted). The guard reads zero offenders with seven named exemptions.
 - 2026-12-03, the independent review (a fresh read-only session): the draft's `migrate_to_v1` fallback handed feedrattler a local path, which can only 404 or act on a same-named feedstock outward; reverted to G84's answer with no process (test red first; an accidental cut of the server's `ATLAS_*` constants, made while editing, was restored and the module's names checked). In-process pinning readers read `sys.prefix`, not the shell's `$CONDA_PREFIX` (red first). Doctor's and steward's resurrected-task checks parse the manifest, so an inline key or a target's task counts (4 red first each). Three tests that read the old shapes follow: herald's site environment (a table since the solve-group), atlas's vizro task (no `local-recipes` task table) and the packaging test that pinned the removed `DEFAULT_GH`. The Kedro regenerator keeps the committed `dag.drawio` when `graphviz2drawio` is absent instead of deleting it (shown by a run in `pyforge-atlas`). The atlas chain's currency follows atlas's manifest motion: a retro for 2026-11-12 to 2026-12-03 and truth-up notes on its PRD, spine and epics.
+- 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.

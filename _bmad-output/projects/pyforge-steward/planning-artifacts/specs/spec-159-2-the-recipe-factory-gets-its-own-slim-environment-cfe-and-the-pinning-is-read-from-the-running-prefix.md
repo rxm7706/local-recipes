@@ -2,7 +2,7 @@
 title: '159.2: the recipe factory gets its own slim environment, cfe, and the pinning is read from the running prefix'
 type: 'chore'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 story: 159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix
 spec: spec-pyforge-steward
 difficulty: 'hard'
@@ -90,3 +90,4 @@ Ledger key: `159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-
 
 - 2026-12-03: minted from Epic 159 and its amendment. `cfe` measured 1,984,670,501 bytes on disk (1.85 GiB); `conda_build_config.yaml` is present at the `cfe` and `pyforge-guild` prefixes; `pixi lock` exits 0 with no warning.
 - 2026-12-03, the independent review: it read `cfe` at about 2,041 MiB with `du -sm` (allocated blocks); `du -sb` reads 2,000,693,090 bytes (1.86 GiB) after the suites ran in it. Both are under the 2.5 GiB bound.
+- 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.

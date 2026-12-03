@@ -2,7 +2,7 @@
 title: '159.1: a guard names every active reference to the factory environment, and the hook denies an outward submission whatever environment runs it'
 type: 'feature'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 story: 159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -82,3 +82,4 @@ Ledger key: `159-1-a-guard-names-every-active-reference-to-the-factory-environme
 
 - 2026-12-03: minted from Epic 159 and its amendment of the same date; implemented in commit `09a9bc8b6d`. Nine new hook cases were red on `main`'s hook and green after; the hook file's 728 tests pass. The guard's repository-scope half found 118 active references in 57 files on the branch's base, which Stories 159.2 to 159.4 cleared.
 - 2026-12-03, the independent review (a fresh read-only session): four outward-submission forms passed the hook (`pixi run -p linux-64 -e cfe submit-pr`, `--manifest-path`, the `pixi r` alias, a `# --dry-run` comment) and `ruff check`/`cat`/`grep` of the scripts were denied. The denial now reads the command past its runners (`_past_runners`, whose `pixi` row gains `r`, every value-taking `pixi run` option and options before the verb), drops a commented-out tail, and counts a script only where it is executed; 13 new hook cases, 9 red first. The `tool-entries` probe also names an entry that runs `pixi run -e local-recipes` (4 red first), with `machine.py`'s line count unchanged so the skill's anchors hold. The guard reads `environments:` block values (`>-`, lists) and `-elocal-recipes` (red first), and fails an exemption whose file no longer cites the environment.
+- 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.

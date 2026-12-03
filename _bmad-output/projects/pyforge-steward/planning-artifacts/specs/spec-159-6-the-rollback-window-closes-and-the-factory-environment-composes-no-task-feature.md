@@ -2,7 +2,7 @@
 title: '159.6: the rollback window closes and the factory environment composes no task feature'
 type: 'chore'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 story: 159-6-the-rollback-window-closes-and-the-factory-environment-composes-no-task-feature
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -72,3 +72,4 @@ Ledger key: `159-6-the-rollback-window-closes-and-the-factory-environment-compos
 ## Spec Change Log
 
 - 2026-12-03: minted from Epic 159 and its amendment; the window never reached `main` (ruling 17).
+- 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.

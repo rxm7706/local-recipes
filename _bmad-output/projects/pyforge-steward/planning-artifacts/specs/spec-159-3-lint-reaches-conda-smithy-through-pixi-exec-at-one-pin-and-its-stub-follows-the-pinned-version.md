@@ -2,7 +2,7 @@
 title: '159.3: lint reaches conda-smithy through pixi exec at one pin, and its stub follows the pinned version'
 type: 'chore'
 created: '2026-12-03'
-status: 'in-review'
+status: 'done'
 story: 159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -72,3 +72,4 @@ Ledger key: `159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-it
 
 - 2026-12-03: minted from Epic 159 and its amendment. A cold `pixi exec --spec "conda-smithy==2026.12.2" conda-smithy --version` with an empty cache took 7.6 s and wrote about 1.0 GB of package cache; warm, 1.1 s. The first lint on a machine pays that once.
 - 2026-12-03, the independent review (a fresh read-only session): the pin sat in the default feature's `[activation.env]`, which `pyforge-foundry-full` (it composes `cfe-tasks` with no default feature) never reads, so its `lint` ran `pixi exec --spec ""`. It moves to `[feature.cfe-tasks.activation.env]`; the pin-once test fails if it returns to the default feature (red first), `environment.yaml` drops the variable, and both `cfe` and `pyforge-foundry-full` export it. Docs that said `pixi run -e conda-smithy lint recipes/<name>` (a retired environment, and a task that takes no path) name `pixi run -e cfe validate <recipe.yaml>` and `pixi run -e cfe lint`.
+- 2026-12-03: status done after the independent review's fixes; the full-scope pr-preflight on the committed tree is the merge bar.
