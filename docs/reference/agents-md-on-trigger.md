@@ -340,9 +340,10 @@ the same script (steward Story 156.5); `gh api graphql` stays instruction-only o
 **Antigravity** (`agy`) registers the same script as one hook, `pyforge-session-guardrails`, on `PreToolUse` in
 `.agents/hooks.json`, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, and the hook denies in
 Antigravity's own shape; a call whose arguments it cannot read on one of those tools is denied, naming the hook
-(steward Story 158.2, live-verified with agy 1.5.22). `sed_file`, `notebook_edit` and `send_command_input`, whose
-payloads no live capture has shown yet, also reach the hook: it reads the `Path` or `CommandLine` such a call
-carries and otherwise denies the call, naming the hook.
+(steward Story 158.2, live-verified with agy 1.5.22). The matcher also names `agy`'s model-facing `sed_file`,
+`notebook_edit`, `send_command_input` and `notebook_execution`: a call that reaches the hook under one of those names
+is read (its `Path` or `CommandLine`) or denied, naming the hook, but their hook-facing names are unverified
+(`DW-steward-158-2-review-2026-12-02-1`).
 
 The hook matchers are a command-line denylist only — git config such as `fetch.pruneTags=true` can
 still prune protected tags without passing through Bash, so the server rulesets in
