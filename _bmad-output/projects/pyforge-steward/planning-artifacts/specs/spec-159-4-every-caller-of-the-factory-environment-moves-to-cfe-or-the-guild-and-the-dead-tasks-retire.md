@@ -88,7 +88,7 @@ Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-g
 **Commands:**
 - `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py -q` -- expected: exit 0.
 - `pixi run --frozen -e cfe verify-env` -- expected: exit 0.
-- `pixi run --frozen -e cfe python -m pytest .claude/skills/conda-forge-expert/tests/unit/test_migrate_to_v1_reaches_feedrattler.py -q` -- expected: exit 0.
+- `pixi run --frozen -e cfe python -m pytest .claude/skills/conda-forge-expert/tests/unit/test_migrate_to_v1_refuses_a_local_recipe.py -q` -- expected: exit 0.
 - `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_dashboard_drift.py -q` -- expected: exit 0.
 
 ## Spec Change Log
