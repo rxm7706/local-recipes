@@ -71,7 +71,7 @@ and D52). Open the section the index names when its trigger fires.
    (a dated entry on the owning station's Dream that names every chain it binds) and `bmad-spec`
    deriving the Spec from it — never with "draft the story specs and dispatch". Operator ruling
    2026-09-12, minted on the CAP-17 run-state gap; that seed,
-   [`archive/docs/dreams/run-state-one-publisher.md`](archive/docs/dreams/run-state-one-publisher.md),
+   [`archive/docs/dreams/run-state-one-publisher.md`](https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/run-state-one-publisher.md),
    is the archived pre-fold form (a standalone `status: dreamt` file, which now needs a
    `fold-exemption:`).
 5. **Spec → Story before code.** A `ready` Spec is a contract, not a work order. Once `bmad-spec`
