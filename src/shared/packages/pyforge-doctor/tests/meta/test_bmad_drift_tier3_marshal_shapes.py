@@ -38,6 +38,8 @@ MARSHAL_SRC = REPO_ROOT / "src" / "shared" / "packages" / "pyforge-marshal" / "s
 BMAD_BUILD_AUTO_WORKFLOW = REPO_ROOT / ".claude" / "skills" / "bmad-build-auto" / "workflow.md"
 BMAD_BUILD_REVIEW_STEP = REPO_ROOT / ".claude" / "skills" / "bmad-build" / "step-04-review.md"
 WORKTREE_SWEEP = REPO_ROOT / "scripts" / "worktree_sweep.py"
+MARSHAL_PLANNING = REPO_ROOT / "_bmad-output" / "projects" / "pyforge-marshal" / "planning-artifacts"
+_STORY_136_2_SPEC = "spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md"
 
 #: What the scan must keep collecting from live marshal: the twelve segments the planning
 #: prototype found at the story's baseline (``70975ae790``), plus ``sessions``, which only
@@ -231,6 +233,15 @@ _SHAPE_TABLE: tuple[_ShapeRow, ...] = (
         '"changes.patch"',
     ),
     _ShapeRow(
+        # The operator's attended `agy` smoke record, copied into marshal Story 136.2's spec:
+        # no code writes it, so the cited writer is the story spec that names the shape.
+        (),
+        "implementation-artifacts/agy-smoke-136-2-2026-12-02.md",
+        "local:smoke-record",
+        MARSHAL_PLANNING / "specs" / _STORY_136_2_SPEC,
+        "implementation-artifacts/agy-smoke-",
+    ),
+    _ShapeRow(
         # `fleet_cycle_lock_path` names `fleet-drain-runs/campaign`; the advisory lock
         # adds the `.lock` suffix (`adapters/fs_local.py`), beyond what the scan reads.
         (),
@@ -276,6 +287,7 @@ _WRITER_TOKENS: dict[str, str | tuple[str, ...]] = {
     ),
     r"^implementation-artifacts/bmad-build-auto-result-[A-Za-z0-9._-]+\.md": "bmad-build-auto-result-<slug-or-timestamp>.md",
     r"^implementation-artifacts/[^/]*attempted-change[^/]*\.patch$": 'rglob("*attempted-change*.patch")',
+    r"^implementation-artifacts/agy-smoke-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md$": "implementation-artifacts/agy-smoke-",
 }
 
 _ROWS_BY_SEGMENT: dict[str, _ShapeRow] = {segment: row for row in _SHAPE_TABLE for segment in row.segments}
@@ -709,7 +721,7 @@ def _symbol_source(path: Path, symbol: str) -> str:
 
 def test_every_tier3_rule_names_a_real_writer() -> None:
     """Each ``TIER3_RUN_ARTIFACTS`` writer is a repo-relative ``file::symbol`` (or a skill
-    file) whose cited source still carries the row's own token."""
+    file, or a story spec) whose cited source still carries the row's own token."""
     rules = {rule.pattern.pattern: rule for rule in factory.TIER3_RUN_ARTIFACTS}
     assert set(_WRITER_TOKENS) == set(rules), (
         "rows without a writer token",

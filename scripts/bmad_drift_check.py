@@ -168,6 +168,8 @@ _TIER3_RUN_ARTIFACT_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"^implementation-artifacts/bmad-build-auto-result-[A-Za-z0-9._-]+\.md", "local:run-result"),
     # A blocked session's Tier-3-root attempted-change patch: the only copy, kept by --fix.
     (r"^implementation-artifacts/[^/]*attempted-change[^/]*\.patch$", "local:attempted-change"),
+    # The operator's attended-smoke record, `agy-smoke-<story>-<date>.md` (2026-12-03, doctor Story 82.1).
+    (r"^implementation-artifacts/agy-smoke-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md$", "local:smoke-record"),
 )
 _TIER3_RUN_ARTIFACT_RULES = tuple((re.compile(p), c) for p, c in _TIER3_RUN_ARTIFACT_PATTERNS)
 

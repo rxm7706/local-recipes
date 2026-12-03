@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: doctor
-source_fingerprint: d69050d1357bce96
-story_count: 222
+source_fingerprint: 9dfbc30fc765464c
+story_count: 223
 test_file_count: 139
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-doctor`
-- **Stories parsed:** 222
-- **Epics parsed:** 80
+- **Stories parsed:** 223
+- **Epics parsed:** 81
 - **Test files inventoried:** 139 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `d69050d1357bce96`
+- **Source fingerprint:** `9dfbc30fc765464c`
 
 ## Risk Assessment
 
@@ -116,6 +116,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 80: Capability-effect greps only the Python files it counts (spec-pyforge-doctor CAP-17)
 - Epic 81: The review's findings on Stories 79.1 and 80.1 are fixed (spec-pyforge-doctor CAP-84 and CAP-17)
 - Epic 78: The Cursor pilot's audit closes doctor's four gate gaps (spec-pyforge-doctor CAP-29 and CAP-102 amended; CAP-103)
+- Epic 82: The drift check classifies an attended-smoke record (spec-pyforge-doctor CAP-11 and CAP-12; no capability text moves)
 
 ## Test Inventory
 
@@ -487,6 +488,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 79.1 | The skills catalog reads only the skill directories git keeps | none observed |
 | 80.1 | Capability-effect greps only the Python files it counts | none observed |
 | 81.1 | the skills catalog says when git cannot list its skills, and two texts are co... | none observed |
+| 82.1 | the drift check classifies an attended-smoke record | none observed |
 
 ## Quality Gates
 
