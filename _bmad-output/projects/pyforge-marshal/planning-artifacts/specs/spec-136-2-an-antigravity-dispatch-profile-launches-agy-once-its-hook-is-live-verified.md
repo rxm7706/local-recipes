@@ -339,14 +339,17 @@ independent review and its follow-ups (ruling D66), 136.1, 136.7 with its indepe
 loads a workspace's hooks whether or not it trusts the folder (D79), and CAP-306 refuses an unattended dispatch to any
 profile without a live-verified hook record
 **When** a packaged `antigravity` profile launches `agy` with `--dangerously-skip-permissions`,
-`--print-timeout 24h` and `-p {prompt}`, with no model flags, no wrapper, no fix templates and no hook record, and
+`--print-timeout 24h` and `-p {prompt}`, with no model flags, no wrapper, no fix templates and no hook record of its
+own (steward Story 158.2 writes it), and
 declares agy's workspace-trust file and key, which marshal writes only for exactly the path
 `dispatch_worktree_path()` returns for the run (D34 restated by D38), after the run's intent is journaled and before
 the launch, under the settings file's advisory lock as Story 136.7 corrects it (D50), with a re-read right before the
 launch (R4, M5), and declares how agy lists its hooks, which marshal runs in the run's dispatch worktree after the
 trust step and before the re-check and the launch (D79)
-**Then** `--harness antigravity` refuses with `MRS-DISP-003` and its skip reads `MRS-DISP-068`. A preference
-`[antigravity, cursor]` resolves `cursor`. With a fixture record, the walk reaches `agy`'s binary check. The rendered
+**Then** without a hook record `--harness antigravity` refuses with `MRS-DISP-003` and its skip reads `MRS-DISP-068`,
+and a preference `[antigravity, cursor]` resolves `cursor`; once steward Story 158.2's record is in the packaged
+profile, that preference resolves `antigravity` with no skip. With a fixture record, the walk reaches `agy`'s binary
+check. The rendered
 launch ends with `-p` and the prompt, and every flag comes before them. The run's dispatch worktree gets its exact
 path trusted once, journaled; `~`, the primary checkout, the loop-home root and a path-component ancestor are refused
 with no write, and `…-136-2` is not taken for a prefix of `…-136-20`; the profile's `~` is expanded and a missing
@@ -359,21 +362,23 @@ between the trust entry and the launch outcome
 **And** `gemini.toml` and the bmad-loop adapter map are unchanged, the packaged set is six, the attended live smoke is
 recorded as observed, and marshal's suites pass
 
-- **AC1 — The profile parses, renders and is refused unattended.** Ten new tests in the new
+- **AC1 — The profile parses, renders and is refused unattended without a record.** Eleven tests in the new
   `tests/unit/test_harness_profile_antigravity.py`, run by file, never selected with `-k` (the third look, a low
   finding: a keyword can deselect a test whose name drifts):
   - `test_antigravity_profile_parses_with_binary_agy_and_no_fallback_dir`;
   - `test_antigravity_render_dispatch_argv_ends_with_p_and_the_prompt`;
   - `test_antigravity_tier_yields_the_mrs_disp_029_omission`;
-  - `test_antigravity_has_no_hook_record_and_no_hook_record_error`;
-  - `test_antigravity_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068`;
-  - `test_antigravity_then_cursor_resolves_cursor`;
+  - `test_antigravity_carries_steward_158_2_hook_record_and_no_hook_record_error`;
+  - `test_antigravity_without_a_hook_record_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068`;
+  - `test_antigravity_with_its_hook_record_then_cursor_resolves_antigravity_with_no_skip`;
+  - `test_antigravity_without_a_hook_record_then_cursor_resolves_cursor`;
   - `test_antigravity_fixture_record_reaches_the_binary_check`;
   - `test_antigravity_fix_turn_raises_naming_antigravity`;
   - `test_antigravity_is_not_in_bmadloop_adapter_by_profile`;
   - `test_antigravity_leaves_the_gemini_binary_and_argv_pinned`.
 
-  Expected: exit 0, 10 passed. Red first (exit 1, recorded).
+  The no-record cases read the packaged profile with its record cleared (`dataclasses.replace`), since steward
+  Story 158.2's record ships in `antigravity.toml`. Expected: exit 0, 11 passed. Red first (exit 1, recorded).
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py -q
@@ -463,7 +468,8 @@ recorded as observed, and marshal's suites pass
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py -q
   ```
 
-- **AC4 — No profile but Claude and Cursor carries a record yet** (`tests/meta/test_harness_profiles_live_verified.py`,
+- **AC4 — No profile but Claude, Cursor and, from steward Story 158.2, Antigravity carries a record**
+  (`tests/meta/test_harness_profiles_live_verified.py`,
   its test `test_harness_profiles_live_verified_no_other_profile_carries_a_record`, unchanged by this Story). Steward
   Story 158.1 edits the same file: Claude's evidence assertion moves to `spec-158-1` (the fourth look's F1), while
   Cursor's record in `cursor.toml`, and its assertion, stay on `spec-156-5` until steward Story 158.7 writes a new
@@ -773,3 +779,14 @@ recorded as observed, and marshal's suites pass
     `adapters/workspace_trust.py`'s internal `_Malformed(Exception)`, a bare exception root this Story added; it
     now subclasses `PyforgeError` beside `Exception` (memlog events on `spec-pyforge-marshal` and
     `spec-pyforge-core`).
+- 2026-12-02, after steward Story 158.2's record: its merge into `harness-parity-phase3b` (`2b2baf26a0`) set
+  `antigravity.toml`'s `hook_live_verified = 2026-12-02`, and `pyforge-marshal-test` went red at `06ca3efe7b`. The lane
+  took `harness-parity-phase3b` at `06ca3efe7b` in once (merge `bfc7949ded`, no conflict).
+  - Red, exit 1, 4 failed: AC1's no-record test, its `--harness antigravity` refusal (the walk now resolves the profile,
+    and the trust step calls `resolve_path`, which `test_dispatch.FakeFs` lacks), its `[antigravity, cursor]`
+    preference (now `antigravity`), and `tests/meta/test_no_hardcoded_forge_repo.py` (the record's evidence named the
+    dispatch-shaped worktree by its absolute path, which spells a repository slug).
+  - Fix: AC1's no-record cases read the packaged profile with its record cleared; one test now pins 158.2's record,
+    and one resolves `antigravity` with no skip from `[antigravity, cursor]`, so AC1 names eleven tests. The evidence
+    names the worktree as `.worktrees/dispatch-pyforge-steward-158-2-hook-live-probe` under the primary checkout, the
+    same path with no slug. Green: AC1 11 passed.
