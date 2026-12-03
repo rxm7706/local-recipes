@@ -312,8 +312,8 @@ capability ledger in a checkout that is not the root of record `pyforge.cutover_
 `.claude/hooks/pre-shell.py`. It is registered on `Bash`, on `Edit`/`Write`/`NotebookEdit`, and on the three
 conda_forge_server MCP submission tools, under any server-name prefix, in `.claude/settings.json` (Claude Code) and on
 `beforeShellExecution` and on `preToolUse` for edits, deletes and MCP calls, both of which deny, in
-`.cursor/hooks.json` (Cursor), and on `PreToolUse` for its shell, file-write and MCP tools in `.agents/hooks.json`
-(Antigravity). **One script serves every harness that registers it.** The same hook also denies three
+`.cursor/hooks.json` (Cursor), and on `PreToolUse` for `run_command`, `write_file`, `edit_file` and `call_mcp_tool` in
+`.agents/hooks.json` (Antigravity). **One script serves every harness that registers it.** The same hook also denies three
 steward operator-consent actions, and these are rules too: never run `pyforge steward estate refresh
 --transitive` (`pixi update` is operator-only; run `estate refresh` without it, in a worktree that
 lands through a PR); never run `pyforge steward estate realize --yes` (agents run `--plan`); never run
@@ -340,7 +340,9 @@ the same script (steward Story 156.5); `gh api graphql` stays instruction-only o
 **Antigravity** (`agy`) registers the same script as one hook, `pyforge-session-guardrails`, on `PreToolUse` in
 `.agents/hooks.json`, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, and the hook denies in
 Antigravity's own shape; a call whose arguments it cannot read on one of those tools is denied, naming the hook
-(steward Story 158.2, live-verified with agy 1.5.22).
+(steward Story 158.2, live-verified with agy 1.5.22). `sed_file`, `notebook_edit` and `send_command_input`, whose
+payloads no live capture has shown yet, also reach the hook: it reads the `Path` or `CommandLine` such a call
+carries and otherwise denies the call, naming the hook.
 
 The hook matchers are a command-line denylist only — git config such as `fetch.pruneTags=true` can
 still prune protected tags without passing through Bash, so the server rulesets in
