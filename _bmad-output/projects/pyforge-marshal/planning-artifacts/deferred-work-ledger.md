@@ -10063,3 +10063,27 @@ status: open
   owner: marshal
   severity: low
   status: open
+
+### DW-marshal-136-review-2026-12-02-1: worktree_sweep.station_of reads the unresolved loop-home root
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-1-the-loop-home-root-resolves-in-one-leaf-function.md`
+  summary: `station_of` now matches a string prefix of `LOOP_HOMES_ROOT` (Path.home() unresolved) where it once searched a substring, so on a host whose HOME sits behind a symlink, nested loop-home worktrees lose their station with the variable unset
+  evidence: `scripts/worktree_sweep.py` `station_of` (review, 2026-12-02); this host is unaffected (HOME resolves to itself)
+  location: scripts/worktree_sweep.py
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L2
+  fix: compare resolved paths (`Path(path).resolve().relative_to(LOOP_HOMES_ROOT.resolve())`) and add a symlinked-HOME case to tests/scripts/test_loop_home_scripts_follow_the_resolver.py
+  owner: marshal
+  severity: low
+  status: open
+
+### DW-marshal-136-review-2026-12-02-2: the agy trust write replaces a symlinked settings.json and resets its mode
+
+- source_spec: `_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md`
+  summary: the trust write goes through an atomic mkstemp-and-replace with an umask mode, so a dotfile-managed (symlinked) ~/.gemini/antigravity-cli/settings.json becomes a regular file and a 0600 file can come back wider
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py` (the write through `write_text_atomic`); `pyforge.core.atomic_write.atomic_write_text`
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L3
+  fix: refuse a symlinked settings file before the lock (the reason named, nothing written), and pass the existing file's mode to the atomic write, with a test each
+  owner: marshal
+  severity: low
+  status: open
