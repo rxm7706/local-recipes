@@ -5857,7 +5857,7 @@ capabilities:
     heading: nothing the estate runs invokes the `local-recipes` environment
     path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
     mode: B-only
-    note: never built; Stories 159.1, 159.4 and 159.6 (blocked) carry it (modes.md rule 7); rule 6 does not apply, the guard's subject is the whole estate
+    note: never built; Stories 159.1, 159.4 and 159.6 (backlog) carry it (modes.md rule 7); rule 6 does not apply, the guard's subject is the whole estate
   - id: pyforge-steward:CAP-188
     spec: pyforge-steward
     station: pyforge-steward
@@ -5872,7 +5872,7 @@ capabilities:
     heading: the environments that can share a solve do, and none of them drifts
     path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
     mode: B-only
-    note: never built; Story 159.5 (blocked) carries it (modes.md rule 7)
+    note: never built; Story 159.5 (backlog) carries it (modes.md rule 7)
   - id: pyforge-steward:CAP-190
     spec: pyforge-steward
     station: pyforge-steward

@@ -9272,7 +9272,7 @@ Both fail on today's lock, on this checkout only, and CI's clean checkout is gre
 ### Operator rulings (accepted 2026-12-03)
 
 The operator accepted the seven recommendations this section was drafted on, the same day, and then ruled
-on the one question that had none (13); rulings 14 and 15 confirm the two assumptions the Spec pass made. They continue the numbering of the rulings above.
+on the one question that had none (13); rulings 14 and 15 confirm the two assumptions the Spec pass made, and ruling 16 releases the Epic. They continue the numbering of the rulings above.
 
 6. **`local-recipes` after the move.** It is frozen as it is. It keeps composing the task features for one
    rollback window, during which the hook refuses any task a slim environment provides, and then loses
@@ -9304,6 +9304,7 @@ on the one question that had none (13); rulings 14 and 15 confirm the two assump
     drift.
 14. **The rollback window ends with Story 159.6.** Ruling 6 left its length to the Spec pass, which read it as the merge of the Epic's last Story, the one that stops the environment composing task features, after the solve-group landing. The operator confirmed that reading on 2026-12-03 ("Confirm both"), so the window covers the solve-group landing as well as the move of the tasks.
 15. **`cfe`'s size bound is 2.5 GiB on disk.** The bound CAP-5 holds the Guild to, against about 1.9 GB measured in the trial (462 packages, 533 MB download). The operator confirmed it on 2026-12-03 ("Confirm both").
+16. **Epic 159 is released: all six Stories leave `blocked` for `backlog`.** The operator ruled it on 2026-12-03 ("Release all six"), after being told that a `backlog` key is something an unattended drain can pick up. `backlog` makes the six drain-queueable, and none can launch until its story spec exists (`MRS-DISP-005`: no `spec-159-*` is tracked on 2026-12-03). Steward drains serially (`max_parallel = 1`); serial mode only orders by Deps and never gates on them, and the Deps parser reads only `S-`-prefixed ids, so it reads none of this Epic's. Author the story specs in Deps order and start each run only after its predecessor is `done`; only a parallel wave holds a Story whose declared Deps are not all done. The release went through an isolated feed and `sprint-ledger-sync --allow-regression`, which names each key.
 
 **Constraints:** `local-recipes` is never deleted and `[feature.local-recipes.dependencies]` keeps its
 name, because four readers parse it as data; a task name lives in one feature of an environment; a
