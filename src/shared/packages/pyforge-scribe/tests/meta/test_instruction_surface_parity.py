@@ -1080,11 +1080,25 @@ def on_trigger_breaks(agents_text: str, kept_when: list[str], page_text: str | N
     return problems
 
 
+ORIGIN_MAIN = "refs/remotes/origin/main"
+
+
 def _kept_when_cells() -> list[str]:
-    """The nine ``When`` cells of the root's Read-on-trigger table at the branch's merge-base with ``origin/main``."""
+    """The nine ``When`` cells of the root's Read-on-trigger table at the branch's merge-base with ``origin/main``.
+
+    ``origin/main`` is read by its full refname, so a stray local branch of that name never stands in for it (marshal
+    Story 62.1). A checkout without it skips loudly, as the testing kit's branch-diff guards do: CI checks a pull
+    request out as its merge commit at depth 2, with no ``origin/main`` ref, and the local full preflight runs this."""
     root = _repo_root()
+    have = subprocess.run(
+        ["git", "-C", str(root), "rev-parse", "--verify", "--quiet", f"{ORIGIN_MAIN}^{{commit}}"],
+        capture_output=True,
+        text=True,
+    )
+    if have.returncode != 0:
+        pytest.skip(f"{ORIGIN_MAIN} is not in this checkout; the kept rows are read at its merge-base with HEAD")
     base = subprocess.run(
-        ["git", "-C", str(root), "merge-base", "origin/main", "HEAD"], capture_output=True, text=True, check=True
+        ["git", "-C", str(root), "merge-base", ORIGIN_MAIN, "HEAD"], capture_output=True, text=True, check=True
     ).stdout.strip()
     text = subprocess.run(
         ["git", "-C", str(root), "show", f"{base}:AGENTS.md"], capture_output=True, text=True, check=True
