@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 4ea19fc32125427c
-story_count: 598
+source_fingerprint: 943a160a702b4430
+story_count: 604
 test_file_count: 188
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 598
-- **Epics parsed:** 158
+- **Stories parsed:** 604
+- **Epics parsed:** 159
 - **Test files inventoried:** 188 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4ea19fc32125427c`
+- **Source fingerprint:** `943a160a702b4430`
 
 ## Risk Assessment
 
@@ -179,6 +179,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 155: The gates bind every machine and every PR (spec-pyforge-steward CAP-154, CAP-159, CAP-165 and CAP-183, amended)
 - Epic 156: The Cursor pilot runs under the same gates (spec-pyforge-steward CAP-186; CAP-159, CAP-165 and CAP-183 amended)
 - Epic 157: The pilot's four steward gate gaps close (spec-pyforge-steward CAP-159, CAP-165 and CAP-186, amended)
+- Epic 159: Nothing the estate runs needs the recipe factory's environment, and the estate's environments solve as one (spec-pyforge-steward CAP-187, CAP-188, CAP-189 and CAP-190)
 
 ### Low-risk epics
 
@@ -990,6 +991,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 158.5 | the session hook covers Devin, and Devin gets a tracked MCP config | none observed |
 | 158.6 | steward init says whether this machine has the instruction mode, MCP, CFE dat... | none observed |
 | 158.7 | Cursor's hook record is re-verified under the argv marshal dispatches with | none observed |
+| 159.1 | a guard names every active reference to the factory environment, and the hook... | none observed |
+| 159.2 | the recipe factory gets its own slim environment, cfe, and the pinning is rea... | none observed |
+| 159.3 | lint reaches conda-smithy through pixi exec at one pin, and its stub follows ... | none observed |
+| 159.4 | every caller of the factory environment moves to cfe or the Guild, and the de... | none observed |
+| 159.5 | the environments that can share a solve do, with pyarrow 25, and a parity che... | none observed |
+| 159.6 | the rollback window closes and the factory environment composes no task feature | none observed |
 
 ## Quality Gates
 
