@@ -9267,6 +9267,8 @@ Both fail on today's lock, on this checkout only, and CI's clean checkout is gre
   has no classification rule for it. That reds `test-ci-meta`, the pull-request lane's local twin, on any
   machine that holds the file. Doctor's to fix.
 
+**Closed 2026-12-03.** The operator ruled "Yes, fix both" and both were fixed through their own stations' chains, not as deferred-work rows: herald Epic 71 / Story 71.1 and doctor Epic 82 / Story 82.1 (PR #2473, merged). This section stays as the record of why this effort left them out.
+
 ### Operator rulings (accepted 2026-12-03)
 
 The operator accepted the seven recommendations this section was drafted on, the same day, and then ruled
@@ -9300,6 +9302,8 @@ on the one question that had none (13). They continue the numbering of the rulin
     takes mason as a package and not through that feature; with the same line in the Guild feature,
     `pyforge-guild` and `default` gain the package, no other environment moves and the group stays without
     drift.
+14. **The rollback window ends with Story 159.6.** Ruling 6 left its length to the Spec pass, which read it as the merge of the Epic's last Story, the one that stops the environment composing task features, after the solve-group landing. The operator confirmed that reading on 2026-12-03 ("Confirm both"), so the window covers the solve-group landing, the riskiest change, and not only the move of the tasks.
+15. **`cfe`'s size bound is 2.5 GiB on disk.** The bound CAP-5 holds the Guild to, against about 1.9 GB measured in the trial (462 packages, 533 MB download). The operator confirmed it on 2026-12-03 ("Confirm both").
 
 **Constraints:** `local-recipes` is never deleted and `[feature.local-recipes.dependencies]` keeps its
 name, because four readers parse it as data; a task name lives in one feature of an environment; a
