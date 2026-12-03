@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: aa74eeceaedb323a
+source_fingerprint: 4ea19fc32125427c
 story_count: 598
-test_file_count: 187
+test_file_count: 188
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-steward`
 - **Stories parsed:** 598
 - **Epics parsed:** 158
-- **Test files inventoried:** 187 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 188 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `aa74eeceaedb323a`
+- **Source fingerprint:** `4ea19fc32125427c`
 
 ## Risk Assessment
 
@@ -209,7 +209,6 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_capability_ledger_live.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cfe_regression_net_paths.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py` | meta | none observed |
-| `src/shared/packages/pyforge-steward/tests/meta/test_cursor_mcp_config.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_cutover_case_list.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_blocking_steps.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_detectors_receipt_step.py` | meta | none observed |
@@ -245,6 +244,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_stations_index_boundaries.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_persona.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_steward_single_flag_tree.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflow_path_filters_match.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workflows_have_no_duplicate_keys.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_workspace_lock_sentinels_are_ignored.py` | meta | none observed |
@@ -301,6 +301,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_keys_rotate.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_mypy_cache.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_lint_types_not_yet_clean.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_loop_home_root_follows_the_resolver.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_machine.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_flag_env.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_marketplace_listing.py` | unit | none observed |
