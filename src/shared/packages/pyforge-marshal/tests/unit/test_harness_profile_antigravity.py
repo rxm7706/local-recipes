@@ -1,10 +1,11 @@
 """marshal Story 136.2 (spec-pyforge-marshal CAP-306 as amended 2026-11-30): a packaged ``antigravity`` profile launches
-the Antigravity CLI, ``agy``, and is refused unattended until steward Story 158.2 writes its live-verified hook record.
+the Antigravity CLI, ``agy``, and is refused unattended without a live-verified hook record.
 
-The profile is read from the packaged set, never a fixture, so each test pins what ships: ``agy`` with every flag
-before ``-p {prompt}`` (agy parses with Go's ``flag`` package, so flags stop at the first positional), no model flags
-(no marshal tier is a verified agy model id: ``MRS-DISP-029``), no wrapper, no fix templates and no hook record. The
-``gemini`` profile, the Gemini CLI's, stays as it was.
+The profile is read from the packaged set, so each test pins what ships: ``agy`` with every flag before
+``-p {prompt}`` (agy parses with Go's ``flag`` package, so flags stop at the first positional), no model flags (no
+marshal tier is a verified agy model id: ``MRS-DISP-029``), no wrapper, no fix templates, and steward Story 158.2's hook
+record (2026-12-02), with which the walk resolves the profile. The refusal without a record is read from the packaged
+profile with its record cleared, the one fixture here. The ``gemini`` profile, the Gemini CLI's, stays as it was.
 """
 
 from __future__ import annotations
@@ -31,6 +32,15 @@ from pyforge.marshal.core.harness_profile import (
 
 def _antigravity():
     return load_packaged_profiles()["antigravity"]
+
+
+def _without_record(monkeypatch: pytest.MonkeyPatch) -> None:
+    """The walk reads the packaged set with antigravity's hook record cleared, as it shipped before steward Story 158.2."""
+    profiles = load_packaged_profiles()
+    profiles["antigravity"] = dataclasses.replace(
+        profiles["antigravity"], hook_live_verified=None, hook_live_verified_evidence=""
+    )
+    monkeypatch.setattr(harness_bmadbuild, "load_profiles", lambda _root: (profiles, ()))
 
 
 @pytest.fixture
@@ -79,15 +89,15 @@ def test_antigravity_tier_yields_the_mrs_disp_029_omission(tmp_path: Path) -> No
     assert "sonnet" not in argv
 
 
-def test_antigravity_has_no_hook_record_and_no_hook_record_error() -> None:
+def test_antigravity_carries_steward_158_2_hook_record_and_no_hook_record_error() -> None:
     profile = _antigravity()
 
-    assert profile.hook_live_verified is None
-    assert profile.hook_live_verified_evidence == ""
+    assert profile.hook_live_verified == dt.date(2026, 12, 2)
+    assert "spec-158-2" in profile.hook_live_verified_evidence
     assert profile.hook_record_error == ""
 
 
-def test_antigravity_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068(
+def test_antigravity_without_a_hook_record_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str], walk: BmadBuildHarness
 ) -> None:
     from test_dispatch import (  # the dispatch fixtures every dispatch test shares
@@ -102,6 +112,7 @@ def test_antigravity_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068(
     from pyforge.marshal.cli.dispatch import run_dispatch
     from pyforge.marshal.core import dispatch as dispatch_core
 
+    _without_record(monkeypatch)
     slug = "pyforge-marshal"
     _init_git_repo(tmp_path, scope_slug=slug)
     story = "136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified"
@@ -129,7 +140,20 @@ def test_antigravity_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068(
     assert codes["MRS-DISP-003"]["severity"] == "error" and "antigravity" in codes["MRS-DISP-003"]["message"]
 
 
-def test_antigravity_then_cursor_resolves_cursor(walk: BmadBuildHarness) -> None:
+def test_antigravity_with_its_hook_record_then_cursor_resolves_antigravity_with_no_skip(
+    walk: BmadBuildHarness,
+) -> None:
+    resolution = walk.binary_present(("antigravity", "cursor"))
+
+    assert (resolution.profile, resolution.binary_path) == ("antigravity", "/usr/bin/agy")
+    assert resolution.skipped == ()
+
+
+def test_antigravity_without_a_hook_record_then_cursor_resolves_cursor(
+    walk: BmadBuildHarness, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    _without_record(monkeypatch)
+
     resolution = walk.binary_present(("antigravity", "cursor"))
 
     assert resolution.profile == "cursor"
