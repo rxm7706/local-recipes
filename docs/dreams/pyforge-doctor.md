@@ -1142,6 +1142,21 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   ran in a fresh session (no file records it). No flag (`flag-exempt: detector-or-gate`); no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
 
+- **2026-12-03 (the drift check classifies an attended-smoke record) — Ruled:** the steward effort of the
+  same day found `test_bmad_artifacts_integrity` red on any machine that holds the untracked Tier-3 file
+  `pyforge-marshal/implementation-artifacts/agy-smoke-136-2-2026-12-02.md`: the operator ran `agy` by hand
+  ahead of marshal Story 136.2, saved the observation there and copied it into that story's spec, and
+  `check_coverage` HARD-fails the file as `uncovered` because no classification rule names its shape. CI's
+  fresh clone holds no Tier-3 files, so it is green. Operator ruling of 2026-12-03 ("Yes, fix both"): fix it
+  now, through doctor's own chain, and do not mint a deferred-work row. **For doctor:** this entry binds no
+  new capability — CAP-11 and CAP-12 (a new shape ships as one classification rule in the file's
+  dated-comment convention, the fail-closed default unchanged), realized with no text change — and
+  decomposes as Epic 82, one story (82.1). **Constraints:** one `TIER3_RUN_ARTIFACTS` row with its writer,
+  its row in the Tier-3 shape meta-test and its writer token; the date is part of the shape, so a look-alike
+  without one still HARD-fails as `uncovered`; `check_coverage` itself does not change; the operator's file
+  is classified, not deleted; advisory behavior and every other finding stay as they are; no flag (a fix);
+  no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.
+
 ## 2026-10-26 — A spike report is not a corrupt file, and the classifier can't yet tell the difference (folded from bmad-drift-new-artifact-shape)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 53.1). The body below is `docs/dreams/bmad-drift-new-artifact-shape.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/bmad-drift-new-artifact-shape.md`.*

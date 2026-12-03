@@ -467,6 +467,20 @@ TIER3_RUN_ARTIFACTS: tuple[Tier3RunArtifactRule, ...] = (
         "local:attempted-change",
         f"{_MARSHAL_SRC_REL}/dispatch_supervisor/__main__.py::_attempted_change_patch_paths",
     ),
+    # The attended-smoke record shape (2026-12-03, spec-pyforge-doctor CAP-11/CAP-12): the
+    # operator ran `agy` by hand ahead of marshal Story 136.2, saved the observation at
+    # marshal's implementation-artifacts root (`agy-smoke-<story>-<date>.md`) and copied it
+    # into that story's spec; the file fell through to UNKNOWN and tripped `uncovered` on
+    # any machine that holds it, while CI's fresh clone (no Tier-3 files) stayed green.
+    # Tier-3, gitignored, written by hand, never pin-gated. The date is required, so a
+    # look-alike without one still HARD-fails. The cited writer is the story spec that
+    # names the shape.
+    _tier3_run_rule(
+        r"^implementation-artifacts/agy-smoke-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md$",
+        "local:smoke-record",
+        "_bmad-output/projects/pyforge-marshal/planning-artifacts/specs/"
+        "spec-136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified.md",
+    ),
 )
 
 

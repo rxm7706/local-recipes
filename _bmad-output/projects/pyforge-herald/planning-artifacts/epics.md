@@ -3594,3 +3594,30 @@ So that the row can close without a new capability.
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `herald`'s package suite, live-tree suite and `lint-types` exit 0
 **And** a fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays `open` and is named in the story spec's Spec Change Log
 **Status:** done
+
+## Epic 71: A stale bytecode directory does not fail the retired-transport test (spec-pyforge-herald CAP-4 and CAP-25, retired 2026-11-28; no capability text moves)
+
+Minted 2026-12-03 from the station Dream's entry of the same date, "a stale bytecode directory does not fail the retired-transport test", on the operator ruling of the same day ("Yes, fix both"). The steward effort of that date found one herald test red on a long-lived checkout and green in CI. No capability text moves.
+
+**HARD boundaries:**
+- No capability text moves: the test proves CAP-4 and CAP-25's retirement ("`transport/` leaves the tree"), realized with no text change.
+- Only the test changes. No production code, no package manifest, no governance file.
+- The new test fails before the change and passes after it, and a transport module or package that is really present still fails the check.
+- No flag: Story 71.1 is a fix (`spec-feature-flag-governance` Q1).
+- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 71.1: the retired-transport test judges importable source, not leftover bytecode
+
+As an operator running herald's suite on a long-lived checkout,
+I want the test that proves herald ships no Claude Design transport to ignore a stale `__pycache__` directory,
+So that a leftover directory cannot turn a retired capability's proof red.
+
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** CAP-4 and CAP-25 (retired 2026-11-28, realized with no text change); no AD moves
+**Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
+**Surface:** `src/shared/packages/pyforge-herald/tests/unit/test_cli_deck_qa.py`
+**Spec:** `planning-artifacts/specs/spec-71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode.md`
+**Given** a checkout holding an untracked `pyforge/herald/transport/` that contains only `__pycache__`, where `importlib.util.find_spec("pyforge.herald.transport")` returns a namespace spec
+**When** `test_herald_has_no_design_transport_left_to_construct` asks for the importable source under that name instead of for a spec
+**Then** the test passes there and in a clean checkout, and fails when a `transport` module or package with source is present
+**And** two new tests, one with a bytecode-only directory and one with a real module and a real package, pin both directions
+**Status:** done

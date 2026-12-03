@@ -49,11 +49,51 @@ def test_deck_qa_defaults_repo_root_to_cwd(monkeypatch, tmp_path: Path, capsys):
     assert seen["repo_root"] == tmp_path
 
 
+def _transport_sources(search_path: list[str]) -> list[Path]:
+    """The importable source of a ``transport`` module or package on ``search_path``.
+
+    ``importlib.util.find_spec`` is not that question: a directory holding nothing but a
+    stale ``__pycache__`` -- what an untracked ``transport/`` leaves behind once git has
+    removed its sources -- reads as a namespace package and returns a spec, though it
+    ships no module.
+    """
+    from importlib.machinery import PathFinder
+
+    spec = PathFinder.find_spec("transport", search_path)
+    if spec is None:
+        return []
+    roots = list(spec.submodule_search_locations or [])
+    if not roots:
+        return [Path(spec.origin)] if spec.origin else []
+    return sorted(source for root in roots for source in Path(root).rglob("*.py"))
+
+
 def test_herald_has_no_design_transport_left_to_construct():
     """spec-pyforge-herald CAP-4/CAP-25 retired 2026-11-28: ``deck qa`` (and
     every other verb) runs locally, and there is no Claude Design transport
     in the package for any of them to reach."""
-    import importlib.util
+    import pyforge.herald as herald_package
 
     assert not hasattr(cli, "McpTransport")
-    assert importlib.util.find_spec("pyforge.herald.transport") is None
+    assert _transport_sources(list(herald_package.__path__)) == []
+
+
+def test_a_stale_bytecode_directory_is_not_a_transport(tmp_path: Path):
+    """An untracked ``transport/`` holding only ``__pycache__`` ships nothing to construct."""
+    (tmp_path / "transport" / "__pycache__").mkdir(parents=True)
+    (tmp_path / "transport" / "__pycache__" / "mcp_transport.cpython-314.pyc").write_bytes(b"\0")
+
+    assert _transport_sources([str(tmp_path)]) == []
+
+
+def test_a_transport_package_or_module_with_source_is_found(tmp_path: Path):
+    """The same check still fails when a transport is really there."""
+    package = tmp_path / "package" / "transport"
+    package.mkdir(parents=True)
+    (package / "__init__.py").write_text("")
+    module = tmp_path / "module"
+    module.mkdir()
+    (module / "transport.py").write_text("")
+
+    assert _transport_sources([str(tmp_path / "package")]) == [package / "__init__.py"]
+    assert _transport_sources([str(module)]) == [module / "transport.py"]

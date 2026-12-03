@@ -4799,6 +4799,33 @@ So that same-session review is held by a check, not only by a rule.
 **Status:** done
 
 
+## Epic 82: The drift check classifies an attended-smoke record (spec-pyforge-doctor CAP-11 and CAP-12; no capability text moves)
+
+Minted 2026-12-03 from the station Dream's entry of the same date, "the drift check classifies an attended-smoke record", on the operator ruling of the same day ("Yes, fix both"). The steward effort of that date found `test_bmad_artifacts_integrity` red on any machine that holds an untracked Tier-3 smoke record, and green in CI. No capability text moves.
+
+**HARD boundaries:**
+- No capability text moves: CAP-11 and CAP-12 already say a new artifact shape ships as one classification rule, with the fail-closed default for a file no rule matches left as it was.
+- One `TIER3_RUN_ARTIFACTS` row, its row in the Tier-3 shape meta-test and its writer token. `check_coverage` does not change.
+- A look-alike without a date still fails as `uncovered`.
+- The operator's file is classified, not deleted: its content is the original of what marshal Story 136.2's spec copies.
+- No flag: Story 82.1 is a fix (`spec-feature-flag-governance` Q1).
+- No hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
+
+### Story 82.1: the drift check classifies an attended-smoke record
+
+As an operator whose checkout holds a hand-saved smoke record under a project's Tier-3 directory,
+I want the drift check to know that shape,
+So that a gitignored note cannot turn the integrity test red on my machine while CI stays green.
+
+**Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** CAP-11 and CAP-12 (realized with no text change); no AD moves
+**Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
+**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py`
+**Spec:** `planning-artifacts/specs/spec-82-1-the-drift-check-classifies-an-attended-smoke-record.md`
+**Given** `implementation-artifacts/agy-smoke-136-2-2026-12-02.md` under `pyforge-marshal`, which no classification rule names
+**When** one row for the shape `agy-smoke-<story>-<date>.md` joins `TIER3_RUN_ARTIFACTS`, citing the story spec that names it as its writer, with its meta-test row and writer token
+**Then** `check_coverage` reports no `uncovered` finding for the file, `test_bmad_artifacts_integrity` exits 0 on a checkout that holds it, and a look-alike without a date still reports `uncovered`
+**Status:** done
+
 ## Currency reconciliation — 2026-11-26 (the tag rule reaches station source)
 
 *Chain-currency cascade (arch -> epics).* 2026-11-26: Epic 64 / Story 64.1 minted under `spec-one-chain-per-station` (its capability 9, realized with no text change); no AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** the Epic, this section and `updated:`.
