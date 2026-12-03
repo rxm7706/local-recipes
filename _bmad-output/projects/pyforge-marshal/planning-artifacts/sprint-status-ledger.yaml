@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: marshal
-# stories: 849
+# stories: 852
 development_status:
   1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them: done
   1-10-render-the-harness-policy-from-the-canonical-effectivepolicy: done
@@ -175,6 +175,7 @@ development_status:
   136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli: blocked
   136-7-the-advisory-lock-holds-against-every-contender: done
   137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay: done
+  138-1-marshal-reads-a-deps-field-through-one-grammar: done
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
   14-3-one-lattice-one-envelope-one-exception-root: done
@@ -679,6 +680,8 @@ development_status:
   epic-136-retrospective: optional
   epic-137: done
   epic-137-retrospective: optional
+  epic-138: done
+  epic-138-retrospective: optional
   epic-14: done
   epic-14-retrospective: optional
   epic-15: done

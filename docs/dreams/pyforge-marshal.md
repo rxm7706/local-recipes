@@ -14268,6 +14268,23 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   land later in their own PRs (D30 as amended by D37); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
   Owners `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.7).
 
+- **2026-12-03 (marshal reads a story's Deps field through one grammar) — Ruled:** the independent review of the
+  steward Epic 159 release (PR #2475) found marshal's two Deps parsers disagreeing. `spec_deps`, the gate
+  (`ready_backlog`), reads a bare id (`159.1`) and a prefixed one (`S-159.1`) alike. `dispatch_fleet.parse_epics_dependencies`,
+  which orders a serial queue, required the `S-` prefix, so on the 207 Deps fields that write bare ids and no `S-` id
+  (steward 90, mason 29, atlas 27, marshal 25, herald 17, doctor 12, scribe 5, warden 2) a serial drain ordered by
+  nothing, and 190 Stories gain edges in the queue's order; and the gate counted a `station:`-qualified id
+  (`marshal:136.3`) as an id of its own station. Operator instruction of 2026-12-03 ("Do this task here"): fix it now,
+  not as a deferred-work row. **For marshal:** this entry binds no new capability — CAP-187 (the drain's order never
+  violates a declared Deps edge) and CAP-152 (fan-out reuses the shared dependency-graph helper, never a second
+  topo-sort), realized with no text change — and decomposes as Epic 138, one story (138.1). **Constraints:** one
+  grammar, in `spec_deps`, read by both parsers; the `S-` prefix is optional; a `station:` qualifier is another
+  station's id, and so is another station's name in front of an id when the owning station is known (both call sites
+  pass it), while a station's own name in front of its own id is an own dependency; `S-12.*` stays a whole-epic
+  dependency; the two parsers read every Story of every station's epics alike, held by a live-tree test, and the two
+  call sites are pinned by tests that fail without the station; no flag (a fix); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
