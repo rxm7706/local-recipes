@@ -165,11 +165,10 @@ def _live_floor() -> str:
         r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(\d+\.\d+)['\"]?",
         re.MULTILINE,
     )
-    import os
     import sys
 
     del here  # the pinning is the running environment's (steward Story 159.2)
-    pinning = Path(os.environ.get("CONDA_PREFIX") or sys.prefix) / "conda_build_config.yaml"
+    pinning = Path(sys.prefix) / "conda_build_config.yaml"
     if pinning.is_file():
         m = pat.search(pinning.read_text(encoding="utf-8"))
         if m:

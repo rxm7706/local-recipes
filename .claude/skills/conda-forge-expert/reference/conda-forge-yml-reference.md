@@ -791,7 +791,8 @@ expansion PR is safer than a red feedstock.
 Local lint before you push:
 
 ```bash
-pixi run -e conda-smithy lint recipes/<name>
+pixi run -e cfe validate recipes/<name>/recipe.yaml   # one recipe, with the pinned conda-smithy recipe-lint
+pixi run -e cfe lint                                   # every recipe
 ```
 
 `conda-smithy lint` reads `conda-forge.yml` and reports unrecognized keys

@@ -2,7 +2,8 @@
 
 conda-smithy cannot join an environment (its 3.x line caps `py-rattler`; the CalVer line needs the `conda` package;
 `sbom-conda-smithy-co-solve`), so the lint reaches it through `pixi exec --spec <pin>`. The pin lives in pixi.toml's
-`[activation.env]` as `CFE_CONDA_SMITHY_SPEC`; `validate_recipe.run_external_lint`, the `lint` task and the stub tests
+`[feature.cfe-tasks.activation.env]` as `CFE_CONDA_SMITHY_SPEC`, exported to every environment that has the
+factory's tasks (`cfe` and the foundry unions); `validate_recipe.run_external_lint`, the `lint` task and the stub tests
 read it from there. A second spelling of a CalVer conda-smithy version in code or configuration is how two lint legs
 would drift apart, so this test fails on one. Prose (`.md`) and archives are not read.
 """
@@ -49,11 +50,15 @@ def _spellings() -> list[str]:
 
 def test_the_lint_pin_is_spelled_once_in_pixi_toml() -> None:
     manifest = tomllib.loads((REPO_ROOT / "pixi.toml").read_text(encoding="utf-8"))
-    spec = manifest["activation"]["env"]["CFE_CONDA_SMITHY_SPEC"]
+    spec = manifest["feature"]["cfe-tasks"]["activation"]["env"]["CFE_CONDA_SMITHY_SPEC"]
+    assert "CFE_CONDA_SMITHY_SPEC" not in manifest.get("activation", {}).get("env", {}), (
+        "the pin lives with the tasks that run the linter, not in the default feature (which `no-default-feature`"
+        " environments such as pyforge-foundry-full never compose)"
+    )
     assert re.fullmatch(r"conda-smithy==20\d\d\.\d+\.\d+", spec), spec
     spellings = _spellings()
     assert len(spellings) == 1 and spellings[0].startswith("pixi.toml:"), (
-        "the conda-smithy the lint runs is spelled once, as pixi.toml's [activation.env] CFE_CONDA_SMITHY_SPEC; "
+        "the conda-smithy the lint runs is spelled once, as pixi.toml's [feature.cfe-tasks.activation.env] CFE_CONDA_SMITHY_SPEC; "
         f"read it from there instead of spelling it again: {spellings}"
     )
 

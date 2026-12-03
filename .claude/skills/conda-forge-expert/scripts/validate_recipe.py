@@ -56,7 +56,8 @@ def normalize_path(path: Path) -> Path:
     raise FileNotFoundError(f"No recipe file found in {path}")
 
 
-#: The pixi.toml ``[activation.env]`` key that spells the conda-smithy the lint runs (steward Story 159.3).
+#: The pixi.toml ``[feature.cfe-tasks.activation.env]`` key that spells the conda-smithy the lint runs (steward
+#: Story 159.3).
 SMITHY_SPEC_ENV = "CFE_CONDA_SMITHY_SPEC"
 #: A machine's first ``pixi exec`` solve downloads the linter's own environment; a timeout is then a reported
 #: failure, never "not available".
@@ -66,7 +67,8 @@ LINT_TIMEOUT_S = 600
 def conda_smithy_spec() -> str | None:
     """The one pinned spelling of the conda-smithy the lint runs (``conda-smithy==<version>``).
 
-    ``pixi run`` exports it from pixi.toml's ``[activation.env]``; a process pixi did not start reads the
+    ``pixi run`` exports it from pixi.toml's ``[feature.cfe-tasks.activation.env]``; a process pixi did not start
+    reads the
     same key from the manifest. ``None`` when neither says.
     """
     spec = os.environ.get(SMITHY_SPEC_ENV)
@@ -81,7 +83,8 @@ def conda_smithy_spec() -> str | None:
         manifest = tomllib.loads((root / "pixi.toml").read_text(encoding="utf-8"))
     except (OSError, tomllib.TOMLDecodeError):
         return None
-    value = manifest.get("activation", {}).get("env", {}).get(SMITHY_SPEC_ENV)
+    tasks = manifest.get("feature", {}).get("cfe-tasks", {})
+    value = tasks.get("activation", {}).get("env", {}).get(SMITHY_SPEC_ENV)
     return value if isinstance(value, str) and value else None
 
 

@@ -147,7 +147,7 @@ every step:
   COMPLETE.** `recipes/<feedstock>/` mirrors the entire feedstock's
   recipe-side state, not just `recipe.yaml`. Always-required files:
   `recipes/<feedstock>/recipe.yaml`, `recipes/<feedstock>/conda-forge.yml`
-  (so `pixi run -e conda-smithy lint recipes/<feedstock>` works locally
+  (so `pixi run -e cfe validate recipes/<feedstock>/recipe.yaml` lints it locally
   and the operator can preview smithy config alongside the recipe),
   `recipes/<feedstock>/LICENSE` (if upstream omits it from the sdist
   and the recipe ships its own), `recipes/<feedstock>/patches/*.patch`,

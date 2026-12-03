@@ -8,9 +8,12 @@ never exist on any real checkout, and the function silently fell back to
 the hardcoded default on every call — SEL-004 never actually worked. The
 function then resolved through the shared `_paths.get_repo_root()`; since steward
 Story 159.2 it reads the running environment's prefix through
-`_paths.get_pinning_config()` ($CONDA_PREFIX), so these tests fake the prefix.
+`_paths.get_pinning_config()`: the interpreter's own prefix (`sys.prefix`; the review of steward Epic 159 moved it
+off `$CONDA_PREFIX`, which names whatever environment the calling shell activated), so these tests fake the prefix.
 """
 from __future__ import annotations
+
+import sys
 
 
 class TestReadCondaForgePythonFloor:
@@ -26,7 +29,7 @@ class TestReadCondaForgePythonFloor:
         (pinning_dir / "conda_build_config.yaml").write_text(
             "python_min:\n  - 3.13\n"
         )
-        monkeypatch.setenv("CONDA_PREFIX", str(pinning_dir))
+        monkeypatch.setattr(sys, "prefix", str(pinning_dir))
 
         optimizer = load_module("recipe_optimizer.py")
         result = optimizer._read_conda_forge_python_floor()
@@ -41,7 +44,7 @@ class TestReadCondaForgePythonFloor:
         test would pass even if the monkeypatch silently failed to apply.
         Re-point the default at a sentinel so only the fallback path can
         produce it."""
-        monkeypatch.setenv("CONDA_PREFIX", str(tmp_path))
+        monkeypatch.setattr(sys, "prefix", str(tmp_path))
         optimizer = load_module("recipe_optimizer.py")
         monkeypatch.setattr(
             optimizer, "_DEFAULT_CONDA_FORGE_PYTHON_FLOOR", "0.0-sentinel"
@@ -56,7 +59,7 @@ class TestReadCondaForgePythonFloor:
         as a file (here a directory) must degrade to the documented default,
         not raise."""
         (tmp_path / "conda_build_config.yaml").mkdir()
-        monkeypatch.setenv("CONDA_PREFIX", str(tmp_path))
+        monkeypatch.setattr(sys, "prefix", str(tmp_path))
         optimizer = load_module("recipe_optimizer.py")
         # Sentinel for the same reason as the test above: the real file's
         # value equals the default, so a plain default-comparison could not
@@ -71,6 +74,19 @@ class TestReadCondaForgePythonFloor:
 _SENTINEL = "0.0-sentinel"
 
 
+def test_the_interpreter_prefix_wins_over_a_foreign_conda_prefix(load_module, tmp_path, monkeypatch):
+    """A process started by its interpreter's path from a shell that activated another environment reads its own
+    prefix's pinning, never the shell's (the review of steward Epic 159, finding 9)."""
+    own, foreign = tmp_path / "own", tmp_path / "foreign"
+    for prefix, floor in ((own, "3.13"), (foreign, "3.10")):
+        prefix.mkdir()
+        (prefix / "conda_build_config.yaml").write_text(f"python_min:\n  - {floor}\n")
+    monkeypatch.setattr(sys, "prefix", str(own))
+    monkeypatch.setenv("CONDA_PREFIX", str(foreign))
+    optimizer = load_module("recipe_optimizer.py")
+    assert optimizer._read_conda_forge_python_floor() == "3.13"
+
+
 def _floor_from_pinning(load_module, tmp_path, monkeypatch, pinning_text):
     """Run `_read_conda_forge_python_floor` against a pinning file we wrote.
 
@@ -78,7 +94,7 @@ def _floor_from_pinning(load_module, tmp_path, monkeypatch, pinning_text):
     only come from the fallback path, never from a coincidentally equal read.
     """
     (tmp_path / "conda_build_config.yaml").write_text(pinning_text)
-    monkeypatch.setenv("CONDA_PREFIX", str(tmp_path))
+    monkeypatch.setattr(sys, "prefix", str(tmp_path))
     optimizer = load_module("recipe_optimizer.py")
     monkeypatch.setattr(
         optimizer, "_DEFAULT_CONDA_FORGE_PYTHON_FLOOR", _SENTINEL

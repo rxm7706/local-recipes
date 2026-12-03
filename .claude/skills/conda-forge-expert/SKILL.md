@@ -4725,7 +4725,7 @@ To run an off-cycle audit locally: `.claude/skills/conda-forge-expert/automation
 | `pixi run -e cfe update-mapping-cache` | Refresh the PyPI name mapping cache |
 | `python build-locally.py linux-64` | Build for a specific platform (Docker on Linux) |
 | `python build-locally.py --filter 'linux*'` | Build all matching platform configs |
-| `pixi run -e conda-smithy lint recipes/<name>` | Lint a recipe with conda-smithy |
+| `pixi run -e cfe validate recipes/<name>/recipe.yaml` | Validate one recipe: schema, then the pinned conda-smithy `recipe-lint` through `pixi exec` (`pixi run -e cfe lint` lints every recipe) |
 | `feedrattler <name>-feedstock <github-user>` | Migrate a REMOTE feedstock v0→v1 (clones conda-forge/`<name>`-feedstock + opens a fork PR — NOT a local-dir converter, G84) |
 
 ---

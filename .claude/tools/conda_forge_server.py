@@ -7,9 +7,7 @@ without needing to parse bash output.
 import json
 import platform
 import re
-import shutil
 import subprocess
-import os
 import sys
 import time
 from pathlib import Path
@@ -445,9 +443,9 @@ _PINNING_PYTHON_MIN_RE = re.compile(
 def _pinning_config_path() -> Path:
     """The conda-forge pinning file of the environment this server runs in (steward Story 159.2,
     spec-pyforge-steward CAP-190): the tracked MCP configs launch it in ``cfe``, whose ``build``
-    feature installs ``conda-forge-pinning`` at the prefix. ``$CONDA_PREFIX`` first, then the
-    interpreter's own prefix."""
-    return Path(os.environ.get("CONDA_PREFIX") or sys.prefix) / "conda_build_config.yaml"
+    feature installs ``conda-forge-pinning`` at the prefix. The interpreter's own prefix, never
+    ``$CONDA_PREFIX``, which names the calling shell's environment (the review of Epic 159)."""
+    return Path(sys.prefix) / "conda_build_config.yaml"
 
 
 def _read_conda_forge_python_floor() -> str:
@@ -1383,14 +1381,14 @@ def check_github_version(recipe_path: str | None = None, github_repo: str | None
 
 @mcp.tool()
 def migrate_to_v1(recipe_path: str) -> str:
-    """Convert a meta.yaml (v0) recipe to the modern recipe.yaml (v1) format using feedrattler.
+    """Answer a request to convert a local meta.yaml (v0) recipe to recipe.yaml (v1) with gotcha G84's guidance.
 
-    feedrattler produces a recipe.yaml alongside the existing meta.yaml. The original
-    meta.yaml is NOT deleted — review the generated recipe.yaml with validate_recipe and
-    optimize_recipe, then remove meta.yaml manually once satisfied.
-
-    Uses a feedrattler on PATH, else runs it with `pixi run --frozen -e grayskull feedrattler` (the crm feature
-    carries it, and only the grayskull environment composes that feature).
+    feedrattler, the converter this tool once wrapped, takes a conda-forge feedstock NAME: it clones that feedstock,
+    forks it and opens a pull request. It has no local-directory mode, so a recipe path either fails with a GitHub 404
+    or, for a path named like a real feedstock, acts on that feedstock outward. The tool therefore runs no process
+    (steward Story 159.4 review): hand-author recipe.yaml from meta.yaml (G84), then run validate_recipe and
+    optimize_recipe. A deployed feedstock's migration is `feedrattler <name>-feedstock <github-user>`, run by the
+    operator, never by this server.
 
     Args:
         recipe_path: Path to a meta.yaml file or its parent directory.
@@ -1415,49 +1413,14 @@ def migrate_to_v1(recipe_path: str) -> str:
             ),
         })
 
-    # The server runs in `cfe`; feedrattler ships in the `crm` feature, which only the `grayskull` environment
-    # composes (steward Story 159.4). Without one on PATH, run it there, as generate_recipe_from_pypi runs grayskull.
-    feedrattler_bin = shutil.which("feedrattler")
-    if feedrattler_bin:
-        argv, timeout_s = [feedrattler_bin, str(recipe_dir)], 60
-    else:
-        argv = ["pixi", "run", "--frozen", "-e", "grayskull", "feedrattler", str(recipe_dir)]
-        timeout_s = 600  # the first run on a machine may install the grayskull environment
-
-    try:
-        result = subprocess.run(
-            argv,
-            cwd=str(Path(__file__).parent.parent.parent),
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=timeout_s,
-        )
-    except subprocess.TimeoutExpired:
-        return json.dumps({"success": False, "error": f"feedrattler timed out after {timeout_s}s."})
-    except Exception as e:
-        return json.dumps({"success": False, "error": str(e)})
-
-    if recipe_yaml.exists():
-        return json.dumps({
-            "success": True,
-            "message": (
-                f"Converted {meta_yaml} → {recipe_yaml}. "
-                "Run validate_recipe and optimize_recipe to verify quality. "
-                "Remove meta.yaml only after review."
-            ),
-            "recipe_yaml": str(recipe_yaml),
-            "meta_yaml_preserved": str(meta_yaml),
-            "stdout": result.stdout,
-            "stderr": result.stderr,
-        }, indent=2)
-
     return json.dumps({
         "success": False,
-        "error": "feedrattler ran but recipe.yaml was not created. Check stdout/stderr.",
-        "stdout": result.stdout,
-        "stderr": result.stderr,
-        "exit_code": result.returncode,
+        "gotcha": "G84",
+        "error": (
+            "feedrattler converts a remote conda-forge feedstock by name and opens a fork pull request; it cannot "
+            f"convert a local recipe directory ({recipe_dir}). Hand-author recipe.yaml from {meta_yaml}, modeled on the "
+            "nearest same-class recipe, then run validate_recipe and optimize_recipe (SKILL.md gotcha G84)."
+        ),
     }, indent=2)
 
 

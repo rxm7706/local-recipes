@@ -7,7 +7,7 @@ for new recipes; the optimizer (Wave B SEL-004) flags hand-edits or migrations;
 this meta-test catches what survives into the committed corpus.
 
 The floor is read dynamically from the running environment's
-`conda_build_config.yaml` (`$CONDA_PREFIX`, steward Story 159.2)'s `python_min:`
+`conda_build_config.yaml` (`sys.prefix`, steward Story 159.2)'s `python_min:`
 list (materialised from conda-forge-pinning). When the floor moves, this test
 moves with it.
 
@@ -18,7 +18,6 @@ NEVER allowed to be added — the test fails fast for any new drift.
 """
 from __future__ import annotations
 
-import os
 import re
 import sys
 from pathlib import Path
@@ -28,7 +27,7 @@ import pytest
 
 _REPO_ROOT = Path(__file__).resolve().parents[5]
 _RECIPES_DIR = _REPO_ROOT / "recipes"
-_PINNING_CONFIG = Path(os.environ.get("CONDA_PREFIX") or sys.prefix) / "conda_build_config.yaml"
+_PINNING_CONFIG = Path(sys.prefix) / "conda_build_config.yaml"
 _PINNING_PYTHON_MIN_RE = re.compile(
     r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?",
     re.MULTILINE,
