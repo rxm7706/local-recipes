@@ -5626,3 +5626,56 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   fix: for each of the fifteen rows, re-cite the commit and path:line that fixes it at HEAD, or reopen it; then `pixi run -e pyforge-guild hunk-survival-check` holds the range.
   severity: medium
   status: open
+
+### DW-atlas-47-1-1: The public-contract meta-test does not derive environment reads through an `env` mapping or outside `src/` and `tools/`
+
+- source_spec: `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-47-1-atlas-s-public-contract-is-written-beside-the-spec-and-a-meta-test-holds-the-code-to-it.md`
+  summary: The meta-test derives environment reads exactly as Story 47.1's Approach names them (`os.environ.get`, `os.environ[...]`, `os.getenv`, the five reads through a variable, and `${env_or:…}` in `conf/base/*.yml`), in `src/` and `tools/`. Two reads stay outside that derivation, and `contract.md` lists both as prose the test does not judge: (1) four modules read through an `env` mapping that defaults to `os.environ` (`factory/lasuite.py`, `nl/backend.py`, `orchestration/definitions.py`, `pipelines/universal_sbom/gate.py`; 13 names, among them the five `PYFORGE_ATLAS_<KEY>` profile overrides built from `PROFILES` in a loop); (2) `wasm/build.py`, outside `src/` and `tools/`, whose `sys.exit("<message>")` exits `1`.
+  evidence: At HEAD `a8f545a672` (2026-12-03): `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/contract.md:351-352` and `:399-401` still name the two reads as underived (DW-atlas-47-1-1); spec-47-1 § Planned deferral (lines 139-149) handed the row to "the atlas station closer", and spec-48-4 lines 192-200 to the change's ledger close, which never wrote it.
+  location: src/shared/packages/pyforge-atlas/tests/meta/test_public_contract.py
+  fix: Extend the derivation to a mapping parameter whose default is `os.environ` (the profile loop needs its table resolved from `PROFILES`'s keys) and to the member's other script roots, then move those rows into the judged tables (spec-pyforge-atlas:CAP-73).
+  owner: atlas (spec-pyforge-atlas:CAP-73)
+  origin: Story 47.1's planned deferral (written at build, 2026-11-10); retro 2026-11-12 action 1; retro 2026-12-03 finding 6
+  severity: low
+  promoted: 2026-12-03 — atlas's 2026-12-03 retrospective, action 2 (`planning-artifacts/retros/retro-pyforge-atlas-2026-12-03.md`, finding 6)
+  status: open
+
+### DW-atlas-41-2-1: Doctor's live test still asserted atlas's `fr-duplicate-id` after the satellite sections became record sections
+
+- source_spec: `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-41-2-the-satellite-prds-fr-ids-leave-the-kernel-s-id-space.md`
+  summary: Story 41.2 retitled the two satellite PRD sections to `Fold provenance` record sections, which ends atlas's `fr-duplicate-id` findings by design (`sources/one_chain.py` `_fr_definitions` suppresses second definitions in a record section). Doctor's live test `test_live_tree_reference_headings_never_duplicate_and_satellites_do` still asserted `"fr-duplicate-id:FR-1" in dups["pyforge-atlas"]`, so it failed (reproduced 2026-11-11). The fix is a one-line flip to `dups["pyforge-atlas"] == []`, in a file outside 41.2's `files_owned`; owner doctor:S-56.4 (wave BUILD-4).
+  evidence: At HEAD `a8f545a672` (2026-12-03): `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py:179` reads `assert dups["pyforge-atlas"] == []  # atlas 41.2: the Unity / Wasm satellites are Fold provenance record sections`.
+  location: src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py
+  fix: Flip the assertion to `dups["pyforge-atlas"] == []` and drop the satellite comment.
+  owner: doctor (doctor:S-56.4)
+  origin: Story 41.2's planned deferral (written at build, 2026-11-11); retro 2026-11-12 action 1; retro 2026-12-03 finding 6
+  severity: medium
+  promoted: 2026-12-03 — atlas's 2026-12-03 retrospective, action 2 (`planning-artifacts/retros/retro-pyforge-atlas-2026-12-03.md`, finding 6)
+  status: resolved
+  resolution: 2026-12-03 — already fixed: `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py:179` — the assertion reads `dups["pyforge-atlas"] == []`; filed resolved so the row the specs cite exists (spec-48-4 lines 197-200)
+
+### DW-atlas-48-4-1: The gate contract accepts a table row whose task runs no pytest over the package
+
+- source_spec: `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-48-4-one-memlog-event-reconciles-every-atlas-path-this-effort-moved.md`
+  summary: `_gate_problems` (lines 268-273) checks a `gate-contract.md` table row only for its task existing in the feature it names, so a row for a task that runs no pytest over the package passes (the `kedro-test` alias row today; a `viz` row passes too, reproduced 2026-11-12 with the module's helpers).
+  evidence: At HEAD `a8f545a672` (2026-12-03): `src/shared/packages/pyforge-atlas/tests/meta/test_catalog_contract.py:268-273` still only reports a row whose named feature holds no such task, and `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-pyforge-atlas/gate-contract.md:41` keeps the `kedro-test` alias row ("none of its own").
+  location: src/shared/packages/pyforge-atlas/tests/meta/test_catalog_contract.py
+  fix: Refuse a table row whose task is not a derived gate, or move the alias row out of the table (spec-pyforge-atlas:CAP-73, the other direction of its success).
+  owner: atlas (spec-pyforge-atlas:CAP-73)
+  origin: retro 2026-11-12 finding 7, minted as a planned row by spec-48-4 (lines 201-206); retro 2026-12-03 finding 6
+  severity: low
+  promoted: 2026-12-03 — atlas's 2026-12-03 retrospective, action 2 (`planning-artifacts/retros/retro-pyforge-atlas-2026-12-03.md`, finding 6)
+  status: open
+
+### DW-atlas-48-4-2: The one member-root rule has four resolvers
+
+- source_spec: `_bmad-output/projects/pyforge-atlas/planning-artifacts/specs/spec-48-4-one-memlog-event-reconciles-every-atlas-path-this-effort-moved.md`
+  summary: The one member-root rule has four resolvers: `query_plane_boot._member_root` (line 81) and `dashboard/identity_gist._member_root` (line 204, the same body, Story 48.2), `dashboard/data.default_data_root` (line 127) and `admission._resolve_base` (line 328).
+  evidence: At HEAD `a8f545a672` (2026-12-03): the four definitions still sit at `src/shared/packages/pyforge-atlas/src/pyforge/atlas/query_plane_boot.py:81`, `dashboard/identity_gist.py:204`, `dashboard/data.py:127` and `admission.py:328`; Stories 53.3 and 54.1 edited `admission.py` (`7a323dc44a`, `deb12951c7`) but not `_resolve_base`.
+  location: src/shared/packages/pyforge-atlas/src/pyforge/atlas/
+  fix: Fold them into one helper in the next story that touches one (spec-pyforge-atlas:CAP-69).
+  owner: atlas (spec-pyforge-atlas:CAP-69)
+  origin: retro 2026-11-12 finding 9, minted as a planned row by spec-48-4 (lines 207-211); retro 2026-12-03 finding 6
+  severity: low
+  promoted: 2026-12-03 — atlas's 2026-12-03 retrospective, action 2 (`planning-artifacts/retros/retro-pyforge-atlas-2026-12-03.md`, finding 6)
+  status: open
