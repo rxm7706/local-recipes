@@ -2402,7 +2402,7 @@
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/__init__.py": "b5c8b202de785be9e78cba285273a47391d95146",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/bmad_loop_plugins/marshal-recall/marshal_recall_plugin.py": "2efb167bdad1cda8342066d6cccaa8c32fb8084b",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/bmad_loop_plugins/marshal-recall/plugin.toml": "61c297ba02f1374561a3e403d4e6c33cd966c019",
-   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml": "8137820aaa008a4486e7e9d7c53abd688bffe0a2",
+   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml": "42c4d22da22bd4f310e2af97837b298654774d10",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml": "4fbb7a791a7ace2fcccfa995b3686c26e0acf88e",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/copilot.toml": "acfc50867adba115dfaa9404788a41e1fe736b05",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml": "85893a95c69e5aacf60aae9077cb051d1d3b4913",
@@ -2695,7 +2695,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "54a525614593b6e2616a7e70fd399ef2816a4a23"
+  "memlog": "a6089cc94cf80b42c1743d779e6b8f0e9ea80c7c"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -2953,7 +2953,7 @@
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/__init__.py": "b5c8b202de785be9e78cba285273a47391d95146",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/bmad_loop_plugins/marshal-recall/marshal_recall_plugin.py": "2efb167bdad1cda8342066d6cccaa8c32fb8084b",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/bmad_loop_plugins/marshal-recall/plugin.toml": "61c297ba02f1374561a3e403d4e6c33cd966c019",
-   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml": "8137820aaa008a4486e7e9d7c53abd688bffe0a2",
+   "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml": "42c4d22da22bd4f310e2af97837b298654774d10",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/copilot.toml": "acfc50867adba115dfaa9404788a41e1fe736b05",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/devin.toml": "26b689dee91f8c44a8a161eb1281db7de2f0516b",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/gemini.toml": "4dfad8afbd4df5fc3766874c24936c318b6622b2",
@@ -3251,7 +3251,7 @@
    "src/shared/packages/pyforge-marshal/tests/unit/test_harness_hook_live_verified.py": "c9e43139c695b522c8614bbf4c502e62eb572f60",
    "src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render_live_tree.py": "96ebd9ea72a1b50f11097e4e7a69e8658ed54ca4",
    "src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py": "ed91b5f448f78cc99225fc8e675ec60bde4fb5d8",
-   "src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py": "68605e72cc3a721ef45c253688f7425296182725",
+   "src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py": "049707408e17e626437379b5ad4b11ce8a89f591",
    "src/shared/packages/pyforge-marshal/tests/unit/test_hook_listing.py": "6674ce494155a033b95986a2388e89b66381bb5b",
    "src/shared/packages/pyforge-marshal/tests/unit/test_identity.py": "6a297773a487690480383b71aa6fc562a389035f",
    "src/shared/packages/pyforge-marshal/tests/unit/test_index_freshness.py": "c9d451742a18f9ed259574c849d4004e8a155103",
@@ -3383,7 +3383,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "d99a9fd0ee4a0f1cbd189b84bf6ea06cf781ade7"
+  "memlog": "b7975d73e1a3d4ad1f0f5bc14e3991c883b1e1ce"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
