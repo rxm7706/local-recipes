@@ -10,7 +10,7 @@ sources:
   - .claude/skills/bmad-loop-resolve/SKILL.md
   - .claude/memory/reference/bmad-loop-escalation-and-landing-traps.md
   - .claude/memory/reference/fleet-landing-pass-liveness.md
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Troubleshoot BMAD Agent Loops
