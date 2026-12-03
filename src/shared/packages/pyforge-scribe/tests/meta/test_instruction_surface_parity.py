@@ -19,6 +19,7 @@ import re
 import stat
 import subprocess
 import sys
+from collections.abc import Callable
 from pathlib import Path
 
 import pytest
@@ -681,3 +682,311 @@ def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> 
     mutated = (text.replace(clause, "", 1) + "\n" + clause + "\n").encode("utf-8")
 
     assert first_read_gaps(mutated) == [clause]
+
+
+# ---------------------------------------------------------------- Story 43.2: the invariants card
+# Story 43.2 (spec-pyforge-scribe CAP-27 as amended 2026-11-30 under rulings D42 and D47; rulings D6, D31, D37):
+# one invariants card of at most 2,048 bytes, re-read after compaction. Claude Code prints it from a
+# `SessionStart` hook matched on `compact` (documented, and observed once before `done`); Cursor and Antigravity
+# carry it as always-on rules, unverified after compaction. The card is the one per-tool restatement scribe's
+# Constraint *Managed block and per-tool files* allows (the D42 memlog decision): it adds no rule of its own, and
+# CARD_ANCHORS maps each clause to the AGENTS.md section that states it.
+
+INVARIANTS_CARD = ".agents/rules/invariants-card.md"
+CURSOR_INVARIANTS_RULE = ".cursor/rules/invariants-card.mdc"
+CARD_MAX_BYTES = 2048
+CARD_HOOK_COMMAND = 'cat "$CLAUDE_PROJECT_DIR"/.agents/rules/invariants-card.md'
+_CARD_MISSING = f"the invariants card {INVARIANTS_CARD} is missing"
+_FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+_CARD_ITEM = re.compile(r"^\d+\. (.+)$", re.M)
+
+#: One row per card clause (the text between `; ` separators of an item, its closing full stop dropped), keyed by
+#: the clause verbatim: a reworded clause has no row until it is re-anchored (re-review M2). Each row names the
+#: AGENTS.md H2 (matched by normalised prefix) and a phrase that section carries once whitespace collapses.
+CARD_ANCHORS: dict[str, tuple[tuple[str, str], ...]] = {
+    "No code without a Dream entry, its Spec and a numbered Story": (
+        ("Dream-first workflow", "No work without a Dream + Spec"),
+        ("Dream-first workflow", "Spec → Story before code"),
+    ),
+    "a standalone `recipes/` change is the one carve-out": (
+        ("Behavioural guidelines", "a standalone `recipes/` change is the one carve-out"),
+    ),
+    "Work in your own worktree and land through a PR": (
+        ("Trunk, worktrees, PRs", "works in its own worktree and lands through a PR"),
+    ),
+    "never commit on the shared checkout": (("Trunk, worktrees, PRs", "Never commit on the shared checkout"),),
+    "Write the test first and run it red before the fix": (("Behavioural guidelines", "shown red first"),),
+    "a test that passes with its fix reverted proves nothing": (
+        ("Behavioural guidelines", "fails with its fix reverted"),
+    ),
+    "Read every verdict from its exit code, never through a pipe": (
+        ("Pre-PR Pre-flight Checklist", "every verdict from the exit code"),
+        ("Pre-PR Pre-flight Checklist", "never through a pipe"),
+    ),
+    "Close a row only on file:line evidence read in this session": (
+        ("Behavioural guidelines", "file:line evidence read in this session"),
+    ),
+    "your own earlier claim is not evidence": (("Behavioural guidelines", "your own earlier claim is not evidence"),),
+    "Before any push, run the full local `pr-preflight` (`PYFORGE_PREFLIGHT_SCOPE=full`) to exit 0": (
+        ("Pre-PR Pre-flight Checklist", "before any push"),
+        ("Pre-PR Pre-flight Checklist", "PYFORGE_PREFLIGHT_SCOPE=full"),
+    ),
+    "Run a station's two suites in its own env (`-e pyforge-<station>`)": (
+        ("Pre-PR Pre-flight Checklist", "Run both halves of the station's suite"),
+        ("Pre-PR Pre-flight Checklist", "-e pyforge-<station>"),
+    ),
+    "put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`) before a full preflight": (
+        ("Pre-PR Pre-flight Checklist", "~/.cache/pyforge-preflight-tmp"),
+    ),
+    "Never hand-edit `SPEC.md`, `sprint-status-ledger.yaml` or the `bmad:context` block": (
+        ("Policy", "Never hand-edit a `SPEC.md`"),
+        ("Policy", "Never hand-edit `sprint-status-ledger.yaml`"),
+        ("Pre-PR Pre-flight Checklist", "refresh it with the skill, never by hand"),
+    ),
+    "append a memlog line and re-derive": (("Policy", "re-derive with `bmad-spec`"),),
+    "Review in a session other than the one that implemented": (
+        ("Behavioural guidelines", "never run as one persona in one session"),
+    ),
+    "a failed review sends the story back": (("Behavioural guidelines", "a failed review sends the story back"),),
+    "No `Co-Authored-By` line and no AI attribution in a commit": (
+        ("Policy", "no `Co-Authored-By` line and no AI attribution"),
+    ),
+    "No feedstock, staged-recipes or upstream PR without an explicit ask": (
+        ("Policy", "feedstock, staged-recipes or upstream PR without an explicit ask"),
+    ),
+    "no ledger `blocked` key flip without the operator": (("Policy", "Never flip a ledger `blocked` key"),),
+    "Before the session ends, `scribe capture` each decision made": (
+        ("Team memory", "The session-close ritual, in every harness, is `scribe capture`"),
+    ),
+    "decision-grade facts only, no secrets": (("Team memory", "no secrets, decision-grade facts only"),),
+}
+
+
+def _card_text() -> str:
+    path = _repo_root() / INVARIANTS_CARD
+    if not path.is_file():
+        raise AssertionError(_CARD_MISSING)
+    return path.read_text(encoding="utf-8")
+
+
+def _frontmatter(text: str) -> tuple[dict[str, str], str] | None:
+    """The `key: value` frontmatter of a rule file and the body after it; None when it opens with none."""
+    match = _FRONTMATTER.match(text)
+    if match is None:
+        return None
+    fields: dict[str, str] = {}
+    for line in match.group(1).splitlines():
+        key, sep, value = line.partition(":")
+        if not sep or not key.strip():
+            return None
+        fields[key.strip()] = value.strip()
+    return fields, text[match.end() :]
+
+
+def _card_breaks(card: str) -> list[str]:
+    """The card's size and frontmatter: Antigravity silently discards a rule whose frontmatter is missing."""
+    breaks: list[str] = []
+    size = len(card.encode("utf-8"))
+    if size > CARD_MAX_BYTES:
+        breaks.append(f"the invariants card is {size} bytes, past {CARD_MAX_BYTES}; cut a line")
+    parsed = _frontmatter(card)
+    if parsed is None:
+        return [*breaks, "the invariants card has no frontmatter; Antigravity discards such a rule silently"]
+    fields, _ = parsed
+    if fields.get("trigger") != "always_on":
+        breaks.append(f"the invariants card's trigger is {fields.get('trigger')!r}, not 'always_on'")
+    if not fields.get("description"):
+        breaks.append("the invariants card's frontmatter has no description")
+    return breaks
+
+
+def _cursor_rule_breaks(card: str, rule: str) -> list[str]:
+    """The Cursor rule is the card's body byte for byte under `alwaysApply: true`."""
+    parsed = _frontmatter(rule)
+    if parsed is None:
+        return [f"{CURSOR_INVARIANTS_RULE} has no frontmatter; run scripts/harness_projection.py --write"]
+    fields, body = parsed
+    breaks: list[str] = []
+    if fields.get("alwaysApply") != "true":
+        breaks.append(f"{CURSOR_INVARIANTS_RULE} does not set alwaysApply: true")
+    card_parsed = _frontmatter(card)
+    if card_parsed is None or body != card_parsed[1]:
+        breaks.append(
+            f"{CURSOR_INVARIANTS_RULE}'s body differs from the card; run scripts/harness_projection.py --write"
+        )
+    return breaks
+
+
+def _compact_hook_breaks(settings: dict[str, object], root: Path, card: str) -> list[str]:
+    """A `SessionStart` entry matched on `compact` whose command prints the card and exits 0."""
+    hooks = settings.get("hooks")
+    entries = hooks.get("SessionStart", []) if isinstance(hooks, dict) else []
+    commands = [
+        hook["command"]
+        for entry in entries
+        if isinstance(entry, dict) and entry.get("matcher") == "compact"
+        for hook in entry.get("hooks", [])
+        if isinstance(hook, dict) and hook.get("type") == "command" and isinstance(hook.get("command"), str)
+    ]
+    if not commands:
+        return [".claude/settings.json has no SessionStart hook with matcher 'compact'"]
+    env = {**os.environ, "CLAUDE_PROJECT_DIR": str(root)}
+    for command in commands:
+        run = subprocess.run(["sh", "-c", command], capture_output=True, text=True, env=env, check=False)
+        if run.returncode == 0 and run.stdout == card:
+            return []
+    return [f"no SessionStart 'compact' hook prints the invariants card and exits 0 (commands: {commands})"]
+
+
+def _card_clauses(card: str) -> list[str]:
+    return [clause.rstrip(".") for item in _CARD_ITEM.findall(card) for clause in item.split("; ")]
+
+
+def _agents_sections(agents_text: str) -> dict[str, str]:
+    """Each AGENTS.md H2 and its section's text, whitespace collapsed to one space."""
+    parts = re.split(r"^## +", agents_text, flags=re.M)
+    sections: dict[str, str] = {}
+    for part in parts[1:]:
+        heading, _, body = part.partition("\n")
+        sections[heading.strip()] = " ".join(body.split())
+    return sections
+
+
+def _anchor_breaks(card: str, agents_text: str, anchors: dict[str, tuple[tuple[str, str], ...]]) -> list[str]:
+    """A card clause with no row, a row whose H2 is not one AGENTS.md section, a phrase its section lacks."""
+    sections = _agents_sections(agents_text)
+    breaks: list[str] = []
+    for clause in _card_clauses(card):
+        if clause not in anchors:
+            breaks.append(f"card clause {clause!r} has no CARD_ANCHORS row; anchor it in AGENTS.md or cut it")
+            continue
+        for heading, phrase in anchors[clause]:
+            hits = [h for h in sections if _normalise_heading(h).startswith(_normalise_heading(heading))]
+            if len(hits) != 1:
+                breaks.append(f"card clause {clause!r}: AGENTS.md H2 {heading!r} matches {hits}, not one section")
+            elif " ".join(phrase.split()) not in sections[hits[0]]:
+                breaks.append(f"card clause {clause!r}: AGENTS.md § {hits[0]!r} no longer carries {phrase!r}")
+    return breaks
+
+
+def _agents_md_card_line_breaks(agents_text: str) -> list[str]:
+    outside = agents_text.replace(_managed_block(agents_text), "")
+    if INVARIANTS_CARD not in outside:
+        return [f"AGENTS.md no longer names the invariants card {INVARIANTS_CARD} outside the bmad:context block"]
+    return []
+
+
+def test_invariants_card_fits_with_always_on_frontmatter() -> None:
+    breaks = _card_breaks(_card_text())
+    assert not breaks, "; ".join(breaks)
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected"),
+    [
+        (lambda card: card + "x" * CARD_MAX_BYTES, "past 2048"),
+        (lambda card: card.split("---\n", 2)[2], "no frontmatter"),
+        (lambda card: card.replace("trigger: always_on", "trigger: manual"), "not 'always_on'"),
+        (lambda card: re.sub(r"^description:.*\n", "", card, flags=re.M), "no description"),
+    ],
+    ids=["oversized", "no-frontmatter", "wrong-trigger", "no-description"],
+)
+def test_card_check_reds_each_planted_break(mutation: Callable[[str], str], expected: str) -> None:
+    card = _card_text()
+    assert _card_breaks(card) == []
+    assert any(expected in b for b in _card_breaks(mutation(card))), _card_breaks(mutation(card))
+
+
+def test_cursor_invariants_rule_is_the_card_with_always_apply() -> None:
+    card = _card_text()
+    rule = _repo_root() / CURSOR_INVARIANTS_RULE
+    assert rule.is_file(), f"{CURSOR_INVARIANTS_RULE} is missing; run scripts/harness_projection.py --write"
+    breaks = _cursor_rule_breaks(card, rule.read_text(encoding="utf-8"))
+    assert not breaks, "; ".join(breaks)
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected"),
+    [
+        (lambda rule: rule.replace("alwaysApply: true", "alwaysApply: false"), "alwaysApply: true"),
+        (lambda rule: rule + "13. A rule the card lacks.\n", "body differs"),
+        (lambda rule: rule.split("---\n", 2)[2], "no frontmatter"),
+    ],
+    ids=["always-apply-off", "body-drift", "no-frontmatter"],
+)
+def test_cursor_rule_check_reds_each_planted_break(mutation: Callable[[str], str], expected: str) -> None:
+    card = _card_text()
+    rule = (_repo_root() / CURSOR_INVARIANTS_RULE).read_text(encoding="utf-8")
+    assert _cursor_rule_breaks(card, rule) == []
+    assert any(expected in b for b in _cursor_rule_breaks(card, mutation(rule)))
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the hook command runs under sh")
+def test_claude_compact_hook_prints_the_invariants_card() -> None:
+    card = _card_text()
+    settings = json.loads((_repo_root() / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    breaks = _compact_hook_breaks(settings, _repo_root(), card)
+    assert not breaks, "; ".join(breaks)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the hook command runs under sh")
+@pytest.mark.parametrize(
+    ("command", "matcher", "expected"),
+    [
+        (CARD_HOOK_COMMAND, "startup", "no SessionStart hook"),
+        ("echo not the card", "compact", "prints the invariants card"),
+        (f"{CARD_HOOK_COMMAND}; false", "compact", "exits 0"),
+    ],
+    ids=["no-compact-matcher", "wrong-output", "non-zero-exit"],
+)
+def test_compact_hook_check_reds_each_planted_break(tmp_path: Path, command: str, matcher: str, expected: str) -> None:
+    card = _card_text()
+    (tmp_path / ".agents" / "rules").mkdir(parents=True)
+    (tmp_path / INVARIANTS_CARD).write_text(card, encoding="utf-8")
+
+    def settings(matcher: str, command: str) -> dict[str, object]:
+        return {"hooks": {"SessionStart": [{"matcher": matcher, "hooks": [{"type": "command", "command": command}]}]}}
+
+    assert _compact_hook_breaks(settings("compact", CARD_HOOK_COMMAND), tmp_path, card) == []
+    bad = settings(matcher, command)
+    assert any(expected in b for b in _compact_hook_breaks(bad, tmp_path, card))
+
+
+def test_invariants_card_repeats_no_agents_md_heading() -> None:
+    dup = _duplicate_h2(_agents_md().read_text(encoding="utf-8"), _card_text())
+    assert not dup, f"{INVARIANTS_CARD} repeats AGENTS.md section(s) {dup}; the card restates rules, never sections"
+
+
+def test_card_heading_guard_reports_a_planted_agents_md_heading() -> None:
+    agents = _agents_md().read_text(encoding="utf-8")
+    assert _duplicate_h2(agents, _card_text() + "\n## Policy\n") == ["policy"]
+
+
+def test_every_invariants_card_clause_maps_to_an_agents_md_anchor() -> None:
+    breaks = _anchor_breaks(_card_text(), _agents_md().read_text(encoding="utf-8"), CARD_ANCHORS)
+    assert not breaks, "\n".join(breaks)
+
+
+def test_anchor_check_reds_an_unanchored_clause_and_a_dropped_phrase() -> None:
+    card, agents = _card_text(), _agents_md().read_text(encoding="utf-8")
+    assert _anchor_breaks(card, agents, CARD_ANCHORS) == []
+    planted = card.replace("never through a pipe.", "never through a pipe; trust a green CI tick.")
+    assert any(
+        "'trust a green CI tick' has no CARD_ANCHORS row" in b for b in _anchor_breaks(planted, agents, CARD_ANCHORS)
+    )
+    dropped = agents.replace("fails with its fix reverted", "fails without its fix")
+    assert any(
+        "no longer carries 'fails with its fix reverted'" in b for b in _anchor_breaks(card, dropped, CARD_ANCHORS)
+    )
+
+
+def test_agents_md_names_the_invariants_card() -> None:
+    breaks = _agents_md_card_line_breaks(_agents_md().read_text(encoding="utf-8"))
+    assert not breaks, "; ".join(breaks)
+
+
+def test_card_line_check_reds_when_agents_md_drops_the_line() -> None:
+    agents = _agents_md().read_text(encoding="utf-8")
+    assert _agents_md_card_line_breaks(agents) == []
+    dropped = "\n".join(line for line in agents.splitlines() if INVARIANTS_CARD not in line)
+    assert _agents_md_card_line_breaks(dropped) != []

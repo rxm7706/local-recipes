@@ -698,3 +698,33 @@ sibling ledgers and the detector both use.
   recorded: 2026-12-02
   status: open
   close_when: each loop home `marshal homes` lists has run `marshal adapters sync <slug>` once since the merge, and each home's preflight exits without `MRS-CONFORM-001`
+
+### DW-scribe-43-2-1: Copilot, Codex and Devin cloud have no documented way to re-read the invariants card after compaction
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
+  summary: Story 43.2 re-injects the invariants card (`.agents/rules/invariants-card.md`) after compaction only where a harness documents a mechanism. Copilot (cloud agent and CLI), Codex and Devin cloud document none: whether their custom instructions, `AGENTS.md` or hook output come back after compaction is not stated, so a session on them can lose the card's rules mid-run.
+  evidence: harness capability matrix of 2026-11-29 (Tier-3 `harness-parity-research/01-harness-capability-matrix.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only): Copilot `preCompact` is observational and `sessionStart` takes `additionalContext` at session start only (`01:220`, `:266-270`); Codex `PostCompact` exists, re-injection "docs silent" (`01:491-494`); Devin cloud "Docs silent for cloud" (`01:425-426`). Stories 158.3, 158.4 and 158.5, which own those harnesses' hook files, are blocked (ruling D31).
+  location: .agents/rules/invariants-card.md
+  origin: scribe Story 43.2 step 6 (ruling D6; the Fable review's B12, 2026-11-30); minted by that Story
+  fix: when steward Stories 158.3 (Copilot), 158.4 (Codex) and 158.5 (Devin) unblock, re-read each vendor's current documentation; where a post-compaction hook or re-read is documented, wire the card through it in that Story and observe one compaction, as Story 43.2 did for Claude Code.
+  owner: scribe
+  severity: low
+  reason: named blocker: Stories 158.3, 158.4 and 158.5 are blocked (D31) and land later, each in its own PR (D37)
+  recorded: 2026-12-02
+  status: open
+  close_when: each of Copilot, Codex and Devin cloud either re-reads the card after an observed compaction, or its current documentation is re-read when its Story unblocks and still names no mechanism (then the row records that and stays open for the next re-check)
+
+### DW-scribe-43-2-2: Cursor, Antigravity and Devin CLI carry the invariants card as an always-on rule, unverified after compaction
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
+  summary: Cursor (`.cursor/rules/invariants-card.mdc`, `alwaysApply: true`, rendered by `scripts/harness_projection.py`), Antigravity (`.agents/rules/invariants-card.md`, `trigger: always_on`) and Devin CLI (the same `.mdc` rule, honoured at session start) load the invariants card as an always-on rule, but no vendor document states that such a rule survives compaction; only Claude Code's `SessionStart` `compact` hook is documented and observed.
+  evidence: harness capability matrix of 2026-11-29 (Tier-3, provenance only, as in DW-scribe-43-2-1): Cursor's docs are silent on rule re-injection; a forum post says always-apply rules sit in a section summarization does not rewrite, and another says alwaysApply is sometimes not applied at conversation start (`01:43`, `:154-156`, `:163-165`); Antigravity says loaded rules "remain active" after `/compact` but does not describe re-injection (`01:296-297`, `:355-357`); Devin CLI applies the rule at session start, and its `PostCompaction` hook is unverified (`01:377-378`, `:392`, `:426`).
+  location: .cursor/rules/invariants-card.mdc
+  origin: scribe Story 43.2 step 6 (the Fable review's B12, 2026-11-30); minted by that Story
+  fix: run one live compaction in each harness (`agy` `/compact`; `cursor-agent`, if it has on-demand compaction; Devin CLI), then ask the agent to quote card item 3; record each result with the harness version in this row, and wire Devin CLI's `PostCompaction` hook if the rule does not survive.
+  owner: scribe
+  severity: low
+  reason: named blocker: a live session in each harness, attended (ruling D73: live checks go through the coordinator)
+  recorded: 2026-12-02
+  status: open
+  close_when: each of Cursor, Antigravity and Devin CLI has one recorded compaction after which the agent quoted a card item, or a recorded observation that it did not and the mechanism that now carries the card

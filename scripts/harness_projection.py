@@ -1,5 +1,6 @@
 """Generator: project the curated skills to the path every harness scans (scribe Story 43.3,
-spec-pyforge-scribe CAP-27, operator rulings D11, D33 and D39).
+spec-pyforge-scribe CAP-27, operator rulings D11, D33 and D39), and render the Cursor rule from the
+invariants card (scribe Story 43.2, rulings D6 and D42).
 
 Antigravity and Codex read skills only from ``.agents/skills/<name>/SKILL.md``; Claude Code reads
 only ``.claude/skills/<name>/SKILL.md``, one level deep. The eight station skills sit three levels
@@ -14,27 +15,34 @@ relative links, both derived from the one tuple below, so every harness reaches 
   station skill, beside the SKF-managed ``active`` link it reads through. A version bump moves
   ``active``, and the link follows it with no regeneration.
 
-A link cannot drift in content, only in target, which the check reads. The script writes links
-only: it never copies a skill's files, never touches a real file or directory, and never touches
-the SKF-managed files of a station skill (``active``, the version directories,
-``skill-brief.yaml``). It is a repository script, not a registered detector, and imports nothing
-from ``pyforge``.
+* ``.cursor/rules/invariants-card.mdc``, the one file it writes: the invariants card's body byte
+  for byte under ``alwaysApply: true``, rendered from ``.agents/rules/invariants-card.md`` (the one
+  source, an Antigravity always-on rule). Both are force-added; ``.cursor/`` stays ignored.
+
+A link cannot drift in content, only in target, which the check reads; the rendered rule drifts in
+content, which the check compares. Apart from that one file the script writes links only: it never
+copies a skill's files, never touches another real file or directory, and never touches the
+SKF-managed files of a station skill (``active``, the version directories, ``skill-brief.yaml``).
+It is a repository script, not a registered detector, and imports nothing from ``pyforge``.
 
 Usage::
 
     python scripts/harness_projection.py            # check: exit 0 clean, 1 drift, 2 could not run
-    python scripts/harness_projection.py --write    # create or repoint every link, remove a retired one
+    python scripts/harness_projection.py --write    # create or repoint every link, render the Cursor rule, remove a retired link
 
 Drift (exit 1) is a link that is missing, points elsewhere, is not tracked by git, or is a tracked
-link under ``.agents/skills`` whose name left the curated set; each line names the path and the fix.
-Could-not-run (exit 2) is a curated source with no ``SKILL.md``, a real file or directory where a
-link belongs, or a git listing that fails inside a work tree.
+link under ``.agents/skills`` whose name left the curated set, and a Cursor rule that is missing,
+differs from the card, or is untracked, or a card that is untracked; each line names the path and
+the fix. Could-not-run (exit 2) is a curated source with no ``SKILL.md``, a real file or directory
+where a link belongs, a card that is missing or has no description in its frontmatter, a link or
+directory where the Cursor rule belongs, or a git listing that fails inside a work tree.
 """
 
 from __future__ import annotations
 
 import argparse
 import os
+import re
 import subprocess
 import sys
 from dataclasses import dataclass
@@ -70,6 +78,10 @@ CURATED_SKILLS = (
 
 AGENTS_SKILLS = ".agents/skills"
 CLAUDE_SKILLS = ".claude/skills"
+#: Story 43.2: the invariants card, the one source, and the Cursor rule rendered from it.
+INVARIANTS_CARD = ".agents/rules/invariants-card.md"
+CURSOR_INVARIANTS_RULE = ".cursor/rules/invariants-card.mdc"
+_FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
 
 EXIT_CLEAN = 0
 EXIT_DRIFT = 1
@@ -105,19 +117,61 @@ def planned_links() -> tuple[Link, ...]:
     return agents + depth_one
 
 
+class CardError(ValueError):
+    """The invariants card is missing or carries no description, so the Cursor rule cannot be rendered."""
+
+
+def render_cursor_rule(card: str) -> str:
+    """The Cursor rule: the card's description under ``alwaysApply: true``, then the card's body byte for byte."""
+    match = _FRONTMATTER.match(card)
+    if match is None:
+        raise CardError(f"{INVARIANTS_CARD} has no frontmatter")
+    fields = dict(line.split(":", 1) for line in match.group(1).splitlines() if ":" in line)
+    description = fields.get("description", "").strip()
+    if not description:
+        raise CardError(f"{INVARIANTS_CARD} has no description in its frontmatter")
+    return f"---\ndescription: {description}\nalwaysApply: true\n---\n{card[match.end() :]}"
+
+
+def _expected_rule(root: Path) -> str:
+    card = root / INVARIANTS_CARD
+    if not card.is_file():
+        raise CardError(f"{INVARIANTS_CARD} is missing; the Cursor rule is rendered from it")
+    return render_cursor_rule(card.read_text(encoding="utf-8"))
+
+
+def _rule_blocked(root: Path) -> bool:
+    """A link or a directory sits where the rendered Cursor rule belongs."""
+    rule = root / CURSOR_INVARIANTS_RULE
+    return rule.is_symlink() or (rule.exists() and not rule.is_file())
+
+
 class ListingError(RuntimeError):
     """``git ls-files`` failed inside a work tree, so which links git tracks is unknown."""
 
 
 def _tracked_links(root: Path) -> dict[str, str] | None:
-    """Tracked paths under the two projected trees and their git modes, or ``None`` outside a work tree."""
+    """Tracked paths under the two projected trees and the two rule files, with their git modes, or ``None``
+    outside a work tree."""
     probe = subprocess.run(
         ["git", "-C", str(root), "rev-parse", "--show-toplevel"], capture_output=True, text=True, check=False
     )
     if probe.returncode != 0 or Path(probe.stdout.strip()).resolve() != root.resolve():
         return None
     listing = subprocess.run(
-        ["git", "-C", str(root), "ls-files", "-s", "-z", "--", AGENTS_SKILLS, *(link.path for link in planned_links())],
+        [
+            "git",
+            "-C",
+            str(root),
+            "ls-files",
+            "-s",
+            "-z",
+            "--",
+            AGENTS_SKILLS,
+            INVARIANTS_CARD,
+            CURSOR_INVARIANTS_RULE,
+            *(link.path for link in planned_links()),
+        ],
         capture_output=True,
         text=True,
         check=False,
@@ -178,7 +232,32 @@ def check(root: Path, *, require_tracked: bool = True) -> tuple[list[str], list[
             drift.append(f"{link.path}: not tracked as a link; run {link.add}")
     for path in _retired(root, tracked):
         drift.append(f"{path}: its name left the curated set; run --write, then git rm --cached {path}")
-    return drift, errors
+    rule_drift, rule_errors = _check_rule(root, tracked if require_tracked else None)
+    return drift + rule_drift, errors + rule_errors
+
+
+def _check_rule(root: Path, tracked: dict[str, str] | None) -> tuple[list[str], list[str]]:
+    """The rendered Cursor rule against the card; with ``tracked``, both files tracked as regular files."""
+    try:
+        expected = _expected_rule(root)
+    except CardError as exc:
+        return [], [str(exc)]
+    if _rule_blocked(root):
+        return [], [
+            f"{CURSOR_INVARIANTS_RULE}: a link or directory sits where the rendered rule belongs; move it aside"
+        ]
+    rule = root / CURSOR_INVARIANTS_RULE
+    add = f"git add -f {CURSOR_INVARIANTS_RULE}"
+    drift: list[str] = []
+    if not rule.is_file():
+        drift.append(f"{CURSOR_INVARIANTS_RULE}: missing; run --write, then {add}")
+    elif rule.read_text(encoding="utf-8") != expected:
+        drift.append(f"{CURSOR_INVARIANTS_RULE}: differs from {INVARIANTS_CARD}; run --write, then {add}")
+    elif tracked is not None and tracked.get(CURSOR_INVARIANTS_RULE) != "100644":
+        drift.append(f"{CURSOR_INVARIANTS_RULE}: not tracked as a file; run {add}")
+    if tracked is not None and tracked.get(INVARIANTS_CARD) != "100644":
+        drift.append(f"{INVARIANTS_CARD}: not tracked as a file; run git add -f {INVARIANTS_CARD}")
+    return drift, []
 
 
 def _link_atomically(path: Path, target: str) -> None:
@@ -194,9 +273,12 @@ def write(root: Path) -> list[str]:
     """Create or repoint every link and remove each retired one; return the paths changed.
 
     Refuses (raises ``FileExistsError``, before any write) when a real file or directory sits where
-    a link belongs: this script never touches a non-link."""
+    a link belongs, or a link or directory where the rendered Cursor rule belongs: this script never
+    touches a non-link, the rule apart. A missing card writes no rule; the check then names it."""
     links = planned_links()
     blocked = [link.path for link in links if (root / link.path).exists() and not (root / link.path).is_symlink()]
+    if _rule_blocked(root):
+        blocked.append(CURSOR_INVARIANTS_RULE)
     if blocked:
         raise FileExistsError(f"a real file or directory sits where a link belongs: {', '.join(blocked)}")
     changed: list[str] = []
@@ -215,6 +297,17 @@ def write(root: Path) -> list[str]:
         if path.is_symlink():
             path.unlink()
             changed.append(rel)
+    try:
+        expected = _expected_rule(root)
+    except CardError:
+        return changed
+    rule = root / CURSOR_INVARIANTS_RULE
+    if not rule.is_file() or rule.read_text(encoding="utf-8") != expected:
+        rule.parent.mkdir(parents=True, exist_ok=True)
+        scratch = rule.with_name(f".{rule.name}.harness-projection-tmp")
+        scratch.write_text(expected, encoding="utf-8")
+        os.replace(scratch, rule)
+        changed.append(CURSOR_INVARIANTS_RULE)
     return changed
 
 
@@ -235,9 +328,12 @@ def main(argv: list[str] | None = None) -> int:
             return EXIT_COULD_NOT_RUN
         for rel in changed:
             print(f"wrote: {rel}")
-        print(f"harness-projection: {len(changed)} link(s) changed")
+        print(f"harness-projection: {len(changed)} path(s) changed")
         if changed:
-            print(f"next: git add -f {AGENTS_SKILLS} && git add {CLAUDE_SKILLS}/pyforge-*/SKILL.md")
+            print(
+                f"next: git add -f {AGENTS_SKILLS} {INVARIANTS_CARD} {CURSOR_INVARIANTS_RULE}"
+                f" && git add {CLAUDE_SKILLS}/pyforge-*/SKILL.md"
+            )
 
     drift, errors = check(root, require_tracked=not args.write)
     for line in errors:
@@ -249,7 +345,7 @@ def main(argv: list[str] | None = None) -> int:
     if drift:
         return EXIT_DRIFT
     if not args.write:
-        print(f"harness-projection: clean ({len(planned_links())} links)")
+        print(f"harness-projection: clean ({len(planned_links())} links and the Cursor rule)")
     return EXIT_CLEAN
 
 

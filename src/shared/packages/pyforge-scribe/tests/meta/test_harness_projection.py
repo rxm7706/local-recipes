@@ -5,7 +5,8 @@ of ``.claude/skills``. ``scripts/harness_projection.py`` writes one tracked rela
 ``.agents/skills/`` (force-added under the unchanged ``/.agents/`` ignore rule) and one tracked ``SKILL.md`` file
 link per station skill at ``.claude/skills/pyforge-<s>/SKILL.md``. This module holds that shape from git's own
 listing and the filesystem, never from the generator's check alone: it imports only the generator's tuple, so the
-curated set is stated once.
+curated set is stated once. Story 43.2 adds the one file the generator renders: the Cursor rule, the invariants
+card's body under ``alwaysApply: true``.
 
 The generator is imported lazily, inside each test, so a missing name reds that test instead of erroring at
 collection. The module reads the repository outside the package, so it is marked ``live_tree``; planted fixture
@@ -265,6 +266,32 @@ def test_two_trees_resolving_to_different_files_are_found(tmp_path: Path) -> Non
     assert any(f.startswith("plain-skill: ") and "!=" in f for f in one_source_findings(root, _FIXTURE_CURATED))
 
 
+_CARD = """---
+trigger: always_on
+description: Fixture card.
+---
+
+# Fixture card
+
+1. One rule; a second clause.
+"""
+
+
+def _live_tree(root: Path, *, card: bool = True) -> ModuleType:
+    """Every curated source the live tuple names, and the invariants card unless ``card`` is false."""
+    gen = _generator(_repo_root())
+    for name in gen.CURATED_SKILLS:
+        if name in gen.STATION_SKILLS:
+            _skill(root / CLAUDE / name / "0.1.0" / name, name)
+            os.symlink("0.1.0", root / CLAUDE / name / "active")
+        else:
+            _skill(root / CLAUDE / name, name)
+    if card:
+        (root / gen.INVARIANTS_CARD).parent.mkdir(parents=True, exist_ok=True)
+        (root / gen.INVARIANTS_CARD).write_text(_CARD, encoding="utf-8")
+    return gen
+
+
 def _run_generator(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         [sys.executable, str(_repo_root() / "scripts" / "harness_projection.py"), "--root", str(root), *args],
@@ -277,13 +304,7 @@ def _run_generator(root: Path, *args: str) -> subprocess.CompletedProcess[str]:
 def test_the_generator_check_exits_one_naming_a_drifted_path(tmp_path: Path) -> None:
     """The live tuple against a fixture with none of its links: exit 1, each drifted path named."""
     root = tmp_path / "bare"
-    gen = _generator(_repo_root())
-    for name in gen.CURATED_SKILLS:
-        if name in gen.STATION_SKILLS:
-            _skill(root / CLAUDE / name / "0.1.0" / name, name)
-            os.symlink("0.1.0", root / CLAUDE / name / "active")
-        else:
-            _skill(root / CLAUDE / name, name)
+    _live_tree(root)
     result = _run_generator(root)
     assert result.returncode == 1, result.stdout + result.stderr
     assert f"{AGENTS}/bmad-spec: missing" in result.stdout
@@ -297,14 +318,57 @@ def test_the_generator_check_exits_one_naming_a_drifted_path(tmp_path: Path) -> 
 
 def test_the_generator_refuses_a_real_file_where_a_link_belongs(tmp_path: Path) -> None:
     root = tmp_path / "blocked"
-    gen = _generator(_repo_root())
-    for name in gen.CURATED_SKILLS:
-        if name in gen.STATION_SKILLS:
-            _skill(root / CLAUDE / name / "0.1.0" / name, name)
-            os.symlink("0.1.0", root / CLAUDE / name / "active")
-        else:
-            _skill(root / CLAUDE / name, name)
+    _live_tree(root)
     _skill(root / AGENTS / "bmad-spec", "bmad-spec")
     assert _run_generator(root, "--write").returncode == 2
     assert not (root / AGENTS / "bmad-build").exists(), "--write must refuse before any write"
     assert _run_generator(root).returncode == 2
+
+
+def test_the_generator_renders_the_cursor_rule_from_the_card(tmp_path: Path) -> None:
+    """Story 43.2: the rule is missing, then rendered, then drifts with the card, then re-rendered."""
+    root = tmp_path / "card"
+    gen = _live_tree(root)
+    assert _run_generator(root, "--write").returncode == 0
+    rule = root / gen.CURSOR_INVARIANTS_RULE
+    assert rule.read_text(encoding="utf-8") == (
+        "---\ndescription: Fixture card.\nalwaysApply: true\n---\n\n# Fixture card\n\n1. One rule; a second clause.\n"
+    )
+    assert _run_generator(root).returncode == 0
+    (root / gen.INVARIANTS_CARD).write_text(_CARD + "2. Another rule.\n", encoding="utf-8")
+    drifted = _run_generator(root)
+    assert drifted.returncode == 1, drifted.stdout + drifted.stderr
+    assert f"{gen.CURSOR_INVARIANTS_RULE}: differs from {gen.INVARIANTS_CARD}" in drifted.stdout
+    rule.unlink()
+    missing = _run_generator(root)
+    assert missing.returncode == 1 and f"{gen.CURSOR_INVARIANTS_RULE}: missing" in missing.stdout
+    assert _run_generator(root, "--write").returncode == 0
+    assert rule.read_text(encoding="utf-8").endswith("2. Another rule.\n")
+
+
+@pytest.mark.parametrize(
+    ("card", "expected"),
+    [(None, "is missing"), ("---\ntrigger: always_on\n---\n\n1. A rule.\n", "has no description")],
+    ids=["no-card", "no-description"],
+)
+def test_the_generator_cannot_run_without_a_renderable_card(tmp_path: Path, card: str | None, expected: str) -> None:
+    root = tmp_path / "nocard"
+    gen = _live_tree(root, card=False)
+    if card is not None:
+        (root / gen.INVARIANTS_CARD).parent.mkdir(parents=True)
+        (root / gen.INVARIANTS_CARD).write_text(card, encoding="utf-8")
+    for args in ((), ("--write",)):
+        result = _run_generator(root, *args)
+        assert result.returncode == 2, result.stdout + result.stderr
+        assert expected in result.stderr
+    assert not (root / gen.CURSOR_INVARIANTS_RULE).exists()
+
+
+def test_the_generator_refuses_a_link_where_the_cursor_rule_belongs(tmp_path: Path) -> None:
+    root = tmp_path / "rulelink"
+    gen = _live_tree(root)
+    (root / gen.CURSOR_INVARIANTS_RULE).parent.mkdir(parents=True)
+    os.symlink("elsewhere.mdc", root / gen.CURSOR_INVARIANTS_RULE)
+    assert _run_generator(root, "--write").returncode == 2
+    assert not (root / AGENTS / "bmad-build").exists(), "--write must refuse before any write"
+    assert os.readlink(root / gen.CURSOR_INVARIANTS_RULE) == "elsewhere.mdc"

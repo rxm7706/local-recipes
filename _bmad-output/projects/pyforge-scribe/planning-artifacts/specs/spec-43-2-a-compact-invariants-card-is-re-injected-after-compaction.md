@@ -2,7 +2,7 @@
 title: '43.2: a compact invariants card is re-injected after compaction'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'in-review'
 story: 43-2-a-compact-invariants-card-is-re-injected-after-compaction
 spec: spec-pyforge-scribe
 difficulty: 'medium'
@@ -284,3 +284,4 @@ Ledger key: `43-2-a-compact-invariants-card-is-re-injected-after-compaction`. Ty
 
   No CAP text moves: CAP-27 already says "observed once".
 - 2026-11-30: the fourth look at `af667ccc03`, under the operator's ruling D59 of that day. Low: step 7 said "those six fields" for the attachment but named five (`type`, `hookName`, `exitCode`, `command`, `stdout`), and its "no path stays" contradicted AC11, which reads the card path in `command`. Step 7 now names the five, keeps the repository-relative card path in `command`, and writes an absolute project path back as `$CLAUDE_PROJECT_DIR`. The fixture is published in a public repository, and the scrub Medium of 158.1 and 158.4 holds for it too, so a new AC13 checks it: named keys only, no home path, email address or token prefix. It was run on six scratch fixtures on 2026-11-30. The And line says so. No CAP text and no AD moves.
+- 2026-12-02: built on the scribe lane after 43.3 (`8eaf103a24`). AC1 red before the card existed (the six named tests exit 1, the missing-card text present), then the parity and generator modules pass (102 tests, the mutation cases included). AC2 to AC7, AC10 and AC12 exit 0. All 21 `CARD_ANCHORS` phrases hold on the merged `AGENTS.md` (steward 158.x edits included) once step 5's three clauses and the card paragraph land. The two `win32` skip sites the hook tests carry join `tests/meta/test_live_tree_split.py`'s closed list (the command runs under `sh`). Station suites: every one passes except the base's four `pyforge-marshal-test` failures and its scribe live-tree `test_spec_not_behind_memlog` failure (memlog entries held for the end-of-PR render). AC11 (one observed Claude Code `/compact` and its scrubbed fixture) and AC13 wait on that live session, which goes through the coordinator (D73); step 8's `agy` and Cursor observations too.

@@ -151,7 +151,9 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
    2026-09-29, `.claude/memory/project/2026-09-29-operator-ruling-a-test-only-cfe-fix-that-was-alre.md`),
    and so does any fix to repo tooling (a detector, a check script), under the Spec that owns it.
 4. **Goal-driven execution** — turn the task into verifiable goals and loop until they are verified
-   locally; GitHub Actions is the arbiter, not the debugger.
+   locally; GitHub Actions is the arbiter, not the debugger. A new test fails with its fix reverted,
+   shown red first; a row closes only on file:line evidence read in this session, and your own
+   earlier claim is not evidence.
 5. **Dream to code, always** — every effort enters as a Dream seed, a dated entry on its station's
    `docs/dreams/pyforge-<station>.md` (§ Pre-PR checklist item 6), `bmad-spec` derives the Spec, a
    numbered Story precedes code (§ *Dream-first workflow* below). Gap-closure and small fixes are
@@ -211,6 +213,11 @@ tool-specific addenda, and `src/shared/packages/pyforge-scribe/tests/meta/test_i
 reds a missing pointer or a duplicated section (`spec-pyforge-scribe` CAP-27; research:
 `_bmad-output/projects/pyforge-scribe/planning-artifacts/research/multi-harness-instruction-surface-2026-09-19.md`).
 Agentic frameworks (BMAD, Agno, CrewAI, LangGraph) start from the Dream in `docs/dreams/`.
+
+The invariants card, `.agents/rules/invariants-card.md` (at most 2,048 bytes; each clause a rule this file
+states), is re-read after compaction: Claude Code prints it from a `SessionStart` hook matched on `compact`
+(documented); Cursor (the generated `.cursor/rules/invariants-card.mdc`) and Antigravity load it as an
+always-on rule, unverified after compaction.
 
 | Harness | How it reaches `AGENTS.md` |
 |---|---|
@@ -364,7 +371,8 @@ Before creating or pushing any PR touching `src/shared/packages/pyforge-<station
    one push per batch of locally green fixes. `pr-preflight` does not cover container /
    `guild-container` (Docker/podman), atlas's Chromium/DuckDB/WASM gate (required under `CI=1`),
    herald's browser check or scribe's Postgres (`scribe-pg-up` first) — run those by hand when
-   your diff touches them.
+   your diff touches them. Before a full run, put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`),
+   never on a tmpfs `/tmp`.
 3. **Django Models & Migration Invariants**:
    When creating or modifying Django models in `src/shared/packages/pyforge-<station>/src/pyforge/<station>/dashboard/models.py`:
    - Generate the corresponding Django migration file (`000x_*.py`).

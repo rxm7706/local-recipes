@@ -49,6 +49,7 @@ on:
       - 'pixi.lock'
       - '.claude/**'
       - '.agents/mcp_config.json'
+      - '.agents/rules/invariants-card.md'
       - '.agents/skills/**'
       - '.cursor/**'
       - '.cursorrules'
@@ -109,6 +110,7 @@ on:
       - 'pixi.lock'
       - '.claude/**'
       - '.agents/mcp_config.json'
+      - '.agents/rules/invariants-card.md'
       - '.agents/skills/**'
       - '.cursor/**'
       - '.cursorrules'
@@ -446,6 +448,7 @@ jobs:
             src/shared/packages/pyforge-scribe
           )
           scribe_live_paths=(
+            .agents/rules/invariants-card.md
             .agents/skills
             .claude/memory
             .claude/settings.json
