@@ -96,7 +96,7 @@ env:
   # 2026.09.09.05.43.13 that value is a SINGLE `11.0` covering both
   # architectures -- osx-64 is no longer pinned lower than osx-arm64, so the
   # long-standing 10.15 here was stale. Re-read it, never hardcode:
-  #   grep -A6 '^c_stdlib_version:' .pixi/envs/local-recipes/conda_build_config.yaml
+  #   grep -A6 '^c_stdlib_version:' .pixi/envs/cfe/conda_build_config.yaml
   DEFAULT_OSX_64_DEPLOYMENT_TARGET: '11.0'
   DEFAULT_OSX_ARM64_DEPLOYMENT_TARGET: '11.0'
 

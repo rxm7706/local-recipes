@@ -6,7 +6,8 @@ module loads that file, runs each chosen row's probe and reports one verdict per
 row; the only code here is the closed set of probe KINDS, each written once:
 
 ``tool``, ``command``, ``environments``, ``session-finding``, ``register-probe``, ``env-sync``, ``git-config``,
-``git-hooks``, ``locale-utf8``, ``env-or-file``, ``file``, ``sysctl`` and ``tmpdir-on-disk``.
+``git-hooks``, ``locale-utf8``, ``env-or-file``, ``file``, ``sysctl``, ``tmpdir-on-disk`` and
+``tool-entries``.
 
 Where another duty already measures something it is composed, never written again: ``session.py``'s findings,
 ``provision.check_environment_sync``, the realization register's probes (``estate_realize.run_probe``) and the
@@ -100,6 +101,7 @@ _PROBE_KEYS: dict[str, tuple[tuple[tuple[str, ...], ...], frozenset[str]]] = {
     "file": ((("path",),), frozenset({"path"})),
     "sysctl": ((("key", "min"),), frozenset({"key", "min"})),
     "tmpdir-on-disk": ((), frozenset()),
+    "tool-entries": ((("file", "prefix"),), frozenset({"file", "prefix"})),
 }
 PROBE_KINDS: tuple[str, ...] = tuple(_PROBE_KEYS)
 #: (kind, the group's keys) -> every key that group allows: a `tool` with `any_of` takes no top-level `version_argv`.
@@ -353,7 +355,9 @@ def _probe_problems(where: str, probe: object) -> list[str]:
             problems.append(f"{where}: `{key}` {probe[key]!r} does not match {pattern.pattern}")
     if "miss_note" in probe and "stdout_match" not in probe:
         problems.append(f"{where}: `miss_note` explains a missed `stdout_match`, which the probe lacks")
-    for key in ("name", "package", "var", "file", "path", "key", "env", "stdout_match", "miss_note", "found_note"):
+    for key in (
+        "name", "package", "var", "file", "path", "key", "env", "stdout_match", "miss_note", "found_note", "prefix",
+    ):  # fmt: skip
         if key in probe and (not isinstance(probe[key], str) or not probe[key]):
             problems.append(f"{where}: `{key}` is a non-empty string")
     if "stdout_match" in probe and isinstance(probe["stdout_match"], str):
@@ -957,6 +961,53 @@ def _probe_tmpdir(run: _Run, probe: Mapping[str, Any]) -> Outcome:
     return Outcome(OK, f"the temporary directory {path} is on {kind} ({point})", found=kind)
 
 
+def _tool_entries_under(doc: Any, prefix: str) -> list[str]:
+    """Names of the MCP server entries in a tool's config that run a command in the environment at ``prefix``: a word
+    of the command or its arguments under ``prefix``, or ``-e`` / ``--environment`` naming that environment
+    (``pixi run -e local-recipes ...``; the review of steward Epic 159). Reads the top-level ``mcpServers`` table and
+    each project's (``projects.<path>.mcpServers``, the shape of ``~/.claude.json``). Only entry names leave this
+    function: never a command, an argument or an env value."""
+    env = prefix.rstrip("/").rsplit("/", 1)[-1]
+    tables: list[tuple[str, Any]] = [("", doc.get("mcpServers"))] if isinstance(doc, dict) else []
+    projects = doc.get("projects") if isinstance(doc, dict) else None
+    if isinstance(projects, dict):
+        tables.extend(
+            (f"{name} > ", value.get("mcpServers")) for name, value in projects.items() if isinstance(value, dict)
+        )
+    names: list[str] = []
+    for where, table in tables:
+        if not isinstance(table, dict):
+            continue
+        for name, entry in table.items():
+            if not isinstance(entry, dict):
+                continue
+            words = [w for w in (entry.get("command"), *list(entry.get("args") or [])) if isinstance(w, str)]
+            joined = [*words, *(f"{p}={w}" for p, w in zip(words, words[1:], strict=False))]
+            if any(prefix in w or w in (f"-e{env}", f"-e={env}", f"--environment={env}") for w in joined):
+                names.append(f"{where}{name}")
+    return sorted(names)
+
+
+def _probe_tool_entries(run: _Run, probe: Mapping[str, Any]) -> Outcome:
+    """No entry of an operator's tool config runs a command under ``prefix`` (steward Story 159.1,
+    spec-pyforge-steward CAP-187): the recipe factory's environment is the operator's personal lab, and nothing the
+    estate relies on runs in it. Read-only, and only entry names are reported; the config is the operator's to change,
+    never an agent's."""
+    raw = str(probe["file"])
+    path = run.deps.home / raw[2:] if raw == "~" or raw.startswith("~/") else Path(raw)
+    prefix = str(probe["prefix"])
+    if not path.is_file():
+        return Outcome(OK, f"{raw} does not exist, so no entry of it runs a command under {prefix}")
+    try:
+        doc = json.loads(path.read_text(encoding="utf-8"))
+    except OSError, UnicodeDecodeError, ValueError:
+        return Outcome(FAIL, f"{raw} could not be read as JSON, so its entries could not be checked")
+    names = _tool_entries_under(doc, prefix)
+    if names:
+        return Outcome(FAIL, f"{raw}: {', '.join(names)} run a command under {prefix}")
+    return Outcome(OK, f"no entry of {raw} runs a command under {prefix}")
+
+
 _PROBE_RUNNERS: dict[str, Callable[[_Run, Mapping[str, Any]], Outcome]] = {
     "tool": _probe_tool,
     "command": _probe_command,
@@ -971,6 +1022,7 @@ _PROBE_RUNNERS: dict[str, Callable[[_Run, Mapping[str, Any]], Outcome]] = {
     "file": _probe_file,
     "sysctl": _probe_sysctl,
     "tmpdir-on-disk": _probe_tmpdir,
+    "tool-entries": _probe_tool_entries,
 }
 
 

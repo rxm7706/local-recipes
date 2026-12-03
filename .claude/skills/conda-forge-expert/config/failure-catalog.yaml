@@ -1,10 +1,10 @@
 # GENERATED FILE — DO NOT HAND-EDIT.
-# Regenerate with: pixi run -e local-recipes generate-failure-catalog
+# Regenerate with: pixi run -e cfe generate-failure-catalog
 # Derived deterministically from .claude/skills/conda-forge-expert/SKILL.md's
 # "Recipe Authoring Gotchas" section. Hand edits are detectably wrong —
 # regenerating overwrites them; see tests/meta/test_failure_catalog_freshness.py.
 schema_version: 1
-source_sha256: "059e061091052c9cec3a516e92c96c050c908068358e2c593e65cc4dfe438d97"
+source_sha256: "4b801df50994a9a9390be7580e843eede955e8a99defb1f9af1562c127255954"
 rows:
   - id: G1
     title: "Don't rely on env vars carrying across `script:` list entries — older rattler-build ran each entry in its own shell"
@@ -107,6 +107,7 @@ rows:
       - "pkg-1.0.0-h00.conda"
       - "rattler-build build"
       - "changed"
+      - "pixi run -e cfe rattler-build build --recipe recipes/X/recipe.yaml ..."
       - "✔ all tests passed!"
       - "pixi run rattler-index"
     enforced_by: null
@@ -921,7 +922,7 @@ rows:
       - "if: unix"
       - "call"
       - "build.bat"
-      - "pixi run -e local-recipes recipe-build"
+      - "pixi run -e cfe recipe-build"
       - "cmd.exe"
     enforced_by: null
   - id: G115

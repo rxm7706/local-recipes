@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """
-System Health Check for the local-recipes development environment.
+System Health Check for the recipe factory's `cfe` pixi environment.
 
 Verifies that all required tools, configurations, and network connections
 are in place for a smooth development workflow.
@@ -209,7 +209,7 @@ def print_results(results: List[Dict[str, Any]], use_json: bool) -> int:
 
 
 def main():
-    parser = argparse.ArgumentParser(description="Run a health check on the local-recipes environment.")
+    parser = argparse.ArgumentParser(description="Run a health check on the recipe factory's cfe environment.")
     parser.add_argument("--json", action="store_true", help="Output results in JSON format.")
     args = parser.parse_args()
 

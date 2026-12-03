@@ -163,7 +163,7 @@ def main() -> int:
     if args.check:
         if gaps:
             print(f"\n{len(gaps)} loop home(s) can stall a run on an interactive dialog.")
-            print("Fix: pixi run -e local-recipes seed-claude-consent -- --all-loop-homes")
+            print("Fix: pixi run -e pyforge-guild seed-claude-consent -- --all-loop-homes")
             return 1
         print("\nOK: every loop home is pre-approved; no startup dialog can stall a run.")
         return 0

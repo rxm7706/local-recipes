@@ -3362,6 +3362,13 @@ is narrower and repo-local rather than factory-wide)
   ledgers exist; remaining per-package currency is maintenance, not a second
   decompose. Record:
   `_bmad-output/projects/pyforge-steward/planning-artifacts/research/fleet-inbox-disposition-2026-09-16.md`.
+- **2026-12-03 addendum (steward Story 159.5)** — the `pyarrow-core` 25 platform gap recorded above
+  (the 2026-08-30 entries, the 🟠 platform-gap row and the `pyarrow-core` / `orc` rows of the
+  same-family table) no longer holds: `pyarrow-core` 25.0.0 now resolves on osx-arm64 with
+  python 3.14. Steward Epic 159 moved every `pyarrow` floor in the estate solve-group to
+  `>=25.0.0`, and `pixi lock` solved it on linux-64, osx-arm64-min and win-64 with no package at two
+  versions inside the group (`pixi run -e pyforge-guild lock-parity-check`). The rows above stay as
+  the record of that day; this addendum, not an edit in place, corrects them.
 
 ## 2026-10-26 — Dream — PyForge Doctor: Dependency Health Diagnostics (folded from pyforge-doctor-dependency-health)
 

@@ -5,7 +5,7 @@ metadata:
   type: reference
 ---
 
-PyForge fleet landing passes call `pixi run -e local-recipes fleet-picture` first,
+PyForge fleet landing passes call `pixi run -e pyforge-guild fleet-picture` first,
 then **STEP 2 — verify engine liveness** for every station fleet-picture labels
 RUNNING **or UNSUPERVISED** (or whenever a single action needs a cheap confirm).
 The supported answer is one documented command — never hand-parse `engine.pid`,

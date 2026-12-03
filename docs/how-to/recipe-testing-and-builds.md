@@ -8,7 +8,7 @@ sources:
   - scripts/platform-ci-local.sh
   - .github/workflows/platform-ci.yml
   - .github/workflows/pyforge-station-tests.yml
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Recipe testing and builds
@@ -17,13 +17,13 @@ Task-oriented instructions for building and testing individual recipes locally.
 
 For first-time environment setup, see [Getting started](../tutorials/getting-started.md).
 
-> **Install:** everyday PyForge work uses `pixi install -e pyforge-foundry-full` (laptop SBOM). Recipe builds need the factory env too: `pixi install -e local-recipes` (~10 GB). See [Getting started](../tutorials/getting-started.md).
+> **Install:** everyday PyForge work uses `pixi install -e pyforge-foundry-full` (laptop SBOM). Recipe builds need the factory env too: `pixi install -e cfe` (~1.9 GB). See [Getting started](../tutorials/getting-started.md).
 >
-> **Everyday rattler-build route:** prefer `pixi run -e local-recipes recipe-build recipes/<name>` (native, fast, host platform only). The smaller `build` env carries both conda-build and rattler-build (0.76.1 in the lock on 2026-11-17) and is what `test-recipes.py` runs in; `local-recipes` adds the recipe-factory tasks. Never mix `meta.yaml` and `recipe.yaml` recipes in one build run: `.ci_support/build_all.py` rejects it.
+> **Everyday rattler-build route:** prefer `pixi run -e cfe recipe-build recipes/<name>` (native, fast, host platform only). The smaller `build` env carries both conda-build and rattler-build (0.76.1 in the lock on 2026-11-17) and is what `test-recipes.py` runs in; `cfe` adds the recipe-factory tasks. Never mix `meta.yaml` and `recipe.yaml` recipes in one build run: `.ci_support/build_all.py` rejects it.
 
 > **Mason-backed route** (mason Story 16.2): same native rattler-build,
-> invoked through the `mason` CLI's `recipe build` verb instead of the bare `local-recipes`
-> task. `mason` still wraps `conda-forge-expert` by subprocess underneath (it adds no recipe
+> invoked through the `mason` CLI's `recipe build` verb instead of the bare `recipe-build`
+> task in `cfe`. `mason` still wraps `conda-forge-expert` by subprocess underneath (it adds no recipe
 > judgment of its own); this is one real estate caller wired to prove the `pyforge-mason`
 > `recipe` verb family is exercised in CI, not just built.
 >
@@ -160,11 +160,11 @@ macOS builds require a Mac, and `test-recipes.py` warns when `OSX_SDK_DIR` is un
 # Install pixi in WSL
 wsl bash -c "curl -fsSL https://pixi.sh/install.sh | bash"
 
-# Install the local-recipes environment in WSL (the recipe-factory tasks live here)
-wsl bash -c "cd /mnt/c/path/to/local-recipes && ~/.pixi/bin/pixi install -e pyforge-foundry-full && ~/.pixi/bin/pixi install -e local-recipes"
+# Install the cfe environment in WSL (the recipe-factory tasks live here)
+wsl bash -c "cd /mnt/c/path/to/local-recipes && ~/.pixi/bin/pixi install -e pyforge-foundry-full && ~/.pixi/bin/pixi install -e cfe"
 
 # Verify rattler-build works
-wsl bash -c "cd /mnt/c/path/to/local-recipes && ~/.pixi/bin/pixi run -e local-recipes rattler-build --version"
+wsl bash -c "cd /mnt/c/path/to/local-recipes && ~/.pixi/bin/pixi run -e cfe rattler-build --version"
 ```
 
 `conda-build` has compatibility issues when the project is on a Windows filesystem accessed via WSL. For `meta.yaml` recipes on Linux, use Docker instead.
@@ -214,7 +214,7 @@ Commonly used variables (some set by our scripts):
 
 ## Useful scripts and entry points
 
-- `build-locally.py` — Cross-platform entry; chooses Windows/Linux/macOS backend based on host OS and `CONFIG`/`--filter`. It refuses to run from `main`; the pixi wrapper is `pixi run -e local-recipes recipe-build-docker <config>`.
+- `build-locally.py` — Cross-platform entry; chooses Windows/Linux/macOS backend based on host OS and `CONFIG`/`--filter`. It refuses to run from `main`; the pixi wrapper is `pixi run -e cfe recipe-build-docker <config>`.
 - `test-recipes.py` — Builds named, filtered or random recipes on the platforms the host can reach.
 - `.scripts\run_win_build.bat` — Windows provision + build runner.
 - `.ci_support\build_all.py` — Orchestrates builds; determines if the repo contains `meta.yaml` or `recipe.yaml` recipes (mixing is rejected), constructs dependency graphs (conda-build), and shells out to Rattler Build as needed.

@@ -12,7 +12,7 @@
 
 skill:
   name: conda-forge-expert
-  version: 8.106.12
+  version: 8.107.0
   type: standalone-portable
 
 # Where this skill expects to live within a host repo.
@@ -71,7 +71,7 @@ python_dependencies:
 # Pixi tasks the skill expects to find in the host repo's pixi.toml.
 # install.py can inject these (idempotently) into [feature.<env>.tasks.*].
 pixi_tasks:
-  feature: local-recipes
+  feature: cfe-tasks   # composed into the `cfe` environment (steward Story 159.2)
   tasks:
     # Recipe authoring
     - validate
@@ -116,7 +116,7 @@ runtime_data:
 # Integration points with the host repo.
 host_integration:
   required:
-    - pixi.toml at repo root with `[feature.local-recipes]` defined
+    - pixi.toml at repo root with `[feature.cfe-tasks]` defined and composed into an environment (here `cfe`)
     - .gitignore must exclude .claude/data/
   optional:
     - CLAUDE.md mentioning the skill (for Claude Code agent discoverability)

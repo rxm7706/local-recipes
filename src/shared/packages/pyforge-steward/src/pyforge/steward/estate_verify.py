@@ -131,7 +131,7 @@ def _environment_holding_task(
 ) -> str | None:
     """Resolve which ``[environments]`` row composes the feature that owns ``task``.
 
-    A task composed into several envs (the guild tasks reach ``local-recipes`` too) runs in
+    A task composed into several envs (the guild tasks reach ``pyforge-foundry-full`` too) runs in
     the first ``prefer`` env that holds it, so a register test runs where its row lives.
     """
     owning_features: set[str] = set()
@@ -528,7 +528,8 @@ def run_verify(
         )
 
     if run_full and (lane_filter is None or lane_filter == "verify-env"):
-        verify_env = _environment_holding_task(pixi_data, "verify-env", root=deps.root)
+        # verify-env checks it runs in `cfe` (steward Story 159.4); pyforge-foundry-full composes the same task.
+        verify_env = _environment_holding_task(pixi_data, "verify-env", root=deps.root, prefer=("cfe",))
         if verify_env is not None:
             argv = ["pixi", "run", "--frozen", "-e", verify_env, "verify-env"]
             proc, seconds, special = _run_timed(deps, argv, wt, budget_seconds=budget_seconds, started=install_started)
@@ -656,7 +657,7 @@ def run_verify(
                 continue
             words = shlex.split(t)
             # Run the test in an env that holds its task (pyforge-steward-test is a
-            # pyforge-steward task, platform-ci-local a local-recipes one), preferring the
+            # pyforge-steward task, platform-ci-local a Guild one), preferring the
             # row's env, then pyforge-guild; a task no env holds runs in the row's env.
             row_env = str(row.get("env") or "pyforge-guild")
             test_env = (

@@ -442,12 +442,6 @@
   ],
   "session_denials": [
     {
-      "id": "guild-task-via-local-recipes",
-      "applies_to": "bash",
-      "trigger": "pixi run -e local-recipes <task>, where <task> is in the guild-tasks set read live from pixi.toml's [feature.guild-tasks.tasks] -- never a copy",
-      "reason": "'{task}' is a Guild task -- rerun as `pixi run -e pyforge-guild {task}`; -e local-recipes only carries it for back-compat."
-    },
-    {
       "id": "adhoc-package-install",
       "applies_to": "bash",
       "trigger": "pip install / uv pip install / conda install / npx <x> other than npx skills add",
@@ -580,7 +574,7 @@
     {
       "id": "outward-package-submission",
       "applies_to": "bash",
-      "trigger": "mason recipe submit or package ship with --yes; CFE submit-pr/prepare-pr without --dry-run; feedrattler; conda-smithy register-github/register-ci/register-feedstock-token/update-anaconda-token and aliases",
+      "trigger": "mason recipe submit or package ship with --yes; CFE submit-pr/prepare-pr without --dry-run, as a pixi task in any environment or as the script itself (steward Story 159.1); feedrattler; conda-smithy register-github/register-ci/register-feedstock-token/update-anaconda-token and aliases",
       "reason": "Package and feedstock submission is outward work -- hand the operator `pyforge mason recipe submit <recipe_dir> --yes` or `pyforge mason package ship --to <targets>` and wait for explicit confirmation; dry-run submit/prepare only until they approve a real run."
     },
     {

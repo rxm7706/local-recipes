@@ -10,9 +10,9 @@ CLI:
   whodepends <name> [--reverse] [--type build|host|run|test] [--limit N] [--json]
 
 Pixi:
-  pixi run -e local-recipes whodepends -- numpy --reverse --limit 20
-  pixi run -e local-recipes whodepends -- llms-py
-  pixi run -e local-recipes whodepends -- opentelemetry-api --reverse --type run
+  pixi run -e cfe whodepends -- numpy --reverse --limit 20
+  pixi run -e cfe whodepends -- llms-py
+  pixi run -e cfe whodepends -- opentelemetry-api --reverse --type run
 """
 from __future__ import annotations
 

@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-The `tea-test-review` CLI (`pixi run -e local-recipes tea-test-review`, the TEA lens of a bmad-review run) writes its markdown report to `--output`, which defaults to `test-review.md` under `--project-root`, the cwd. That is beside the `--json` verdict file a lens deletes. The report is not gitignored, so `git add -A` stages it and spec-surface-check fails: "ungoverned: fail -- test-review.md: no spec surface and no allowlist entry".
+The `tea-test-review` CLI (`pixi run -e pyforge-guild tea-test-review`, the TEA lens of a bmad-review run; `-e local-recipes` until 2026-12-03) writes its markdown report to `--output`, which defaults to `test-review.md` under `--project-root`, the cwd. That is beside the `--json` verdict file a lens deletes. The report is not gitignored, so `git add -A` stages it and spec-surface-check fails: "ungoverned: fail -- test-review.md: no spec surface and no allowlist entry".
 
 **Why:** on 2026-10-29 the loop-4 review of PR #2274 ran the lens, staged everything, and spec-surface-check redded on the stray report.
 

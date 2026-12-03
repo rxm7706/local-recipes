@@ -2,7 +2,7 @@
 
 > **Auto-generated** by `.claude/skills/conda-forge-expert/scripts/gen_yml_reference.py`
 > from the upstream JSON Schema. Do not edit by hand — re-run
-> `pixi run -e local-recipes gen-yml-reference` after the upstream schema changes.
+> `pixi run -e cfe gen-yml-reference` after the upstream schema changes.
 >
 > **Schema source**: <https://raw.githubusercontent.com/conda-forge/conda-smithy/main/conda_smithy/data/conda-forge.json>
 >

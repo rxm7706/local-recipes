@@ -214,21 +214,21 @@ class TestSkillMdConsistency:
         assert not unwrapped, (
             "These conda-forge-expert scripts have no pixi-task wrapper "
             "and aren't in the no_task_allowlist. Either add a `[feature."
-            "local-recipes.tasks.<name>]` entry to pixi.toml, or list them "
+            "cfe-tasks.tasks.<name>]` entry to pixi.toml, or list them "
             "with a justification in the allow-list inside this test:\n"
             f"  {sorted(unwrapped)}"
         )
 
     def test_commands_cheatsheet_lists_cfe_test_pixi_tasks(self):
-        """Every user-facing `local-recipes` test task must appear in the
+        """Every user-facing `cfe` test task must appear in the
         commands cheatsheet (Story 27.2 / DW-12-2-3)."""
         cheatsheet = (SKILL_DIR / "quickref" / "commands-cheatsheet.md").read_text()
         required = (
-            "pixi run -e local-recipes test",
-            "pixi run -e local-recipes test-ci",
-            "pixi run -e local-recipes test-all",
-            "pixi run -e local-recipes test-coverage",
-            "pixi run -e local-recipes test-recipes",
+            "pixi run -e cfe test",
+            "pixi run -e cfe test-ci",
+            "pixi run -e cfe test-all",
+            "pixi run -e cfe test-coverage",
+            "pixi run -e cfe test-recipes",
         )
         missing = [line for line in required if line not in cheatsheet]
         assert not missing, (

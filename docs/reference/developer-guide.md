@@ -4,7 +4,7 @@ sources:
   - .ci_support
   - test-recipes.py
   - .github/workflows/test-linux.yml
-verified: 2026-11-27
+verified: 2026-12-03
 ---
 
 # Local-Recipes Developer Guide
@@ -250,13 +250,13 @@ The environments recipe work uses. The repository has many more (one per station
 
 | Environment | Purpose | Features |
 |-------------|---------|----------|
-| `local-recipes` | **Recipe factory, full development** | python + spec-kit + build + grayskull + conda-smithy + local-recipes + guild-tasks (incl. rattler-build, recipe-build tasks, data/ML/agent stack) |
-| `build` | Minimal `meta.yaml` builds | python + spec-kit + build (`conda-build` only — **no** rattler-build) |
+| `cfe` | **Recipe factory** (about 1.9 GB) | python + spec-kit + build + grayskull + cfe + cfe-tasks, with the marshal, doctor and mason features (rattler-build, the recipe-build and `lint` tasks, the recipe MCP server) |
+| `local-recipes` | The operator's personal lab | outside every solve-group; runs no task (the recipe factory left it for `cfe` on 2026-12-03) |
+| `build` | Minimal `meta.yaml` builds | python + spec-kit + build (`conda-build`, and `rattler-build` through the lock; none of the recipe-factory tasks) |
 | `linux` | Linux builds via Docker | linux + python + spec-kit |
 | `win` | Windows builds | win + python + spec-kit + build |
 | `osx` | macOS builds | osx + python + spec-kit + build |
 | `grayskull` | Recipe generation only | python + spec-kit + grayskull + crm (`pypi`, `cran` tasks) |
-| `conda-smithy` | Recipe linting only | python + spec-kit + conda-smithy + shellcheck (`lint` task) |
 | `vuln-db` | CVE DB / SBOM work | python + spec-kit + vuln-db (AppThreat multi-source; `vdb-refresh`, `build-cf-atlas`, `atlas-phase`) |
 | `gcloud` | One-time GCP auth | python + spec-kit + gcloud-sdk (linux-64 and osx-arm64 only) |
 | `pyforge-guild` | Session default for everything outside recipe work | station CLIs and the Guild tasks; a bare `pixi run <task>` resolves here (`default` is its alias) |

@@ -245,7 +245,7 @@ def main():
 
     if not METADATA_AVAILABLE:
         print("Error: This script requires the 'conda-forge-metadata' package.", file=sys.stderr)
-        print("Install it via the local-recipes pixi env (already pinned in pixi.toml).", file=sys.stderr)
+        print("Run it in the cfe pixi env (`pixi run -e cfe update-mapping-cache`), which pins it.", file=sys.stderr)
         sys.exit(1)
 
     update_mapping_cache(force=args.force)

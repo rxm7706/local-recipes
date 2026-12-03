@@ -127,7 +127,7 @@ def check() -> int:
         if actual != expected:
             findings.append(
                 f"{dest.relative_to(ROOT)}: stale vs {src.relative_to(ROOT)} "
-                f"(run pixi run -e local-recipes bmad-cursor-mdc-generate)"
+                f"(run pixi run -e pyforge-guild bmad-cursor-mdc-generate)"
             )
     if findings:
         print(f"[bmad-cursor-mdc] {len(findings)} NEW issue(s):")

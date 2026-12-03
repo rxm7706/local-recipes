@@ -5,7 +5,7 @@ sources:
   - docs/explanation/enterprise-deployment.md
   - docs/reference/pixi-config-jfrog.example.toml
   - .scripts/build_steps.sh
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Air-gapped mirror setup
@@ -163,11 +163,11 @@ proxy architecture), use this checklist instead of Steps 1-6.
 - [ ] Set up corporate CA in OS trust store, or set `REQUESTS_CA_BUNDLE` env var, or pixi's `tls-root-certs = "system"`
 - [ ] Author `~/.pixi/config.toml` from the template at `docs/reference/pixi-config-jfrog.example.toml` (never overwrite the tracked project file `.pixi/config.toml`)
 - [ ] Set up `*_BASE_URL` env vars in `~/.bashrc` / `.envrc` / pixi env activation (see [`docs/explanation/enterprise-deployment.md`](../explanation/enterprise-deployment.md) § 6 for the full table)
-- [ ] Bootstrap the CVE database from the internal mirror: `pixi run -e local-recipes update-cve-db`
-- [ ] Bootstrap the atlas: `pixi run -e local-recipes bootstrap-data -- --fresh` (30-45 min cold; uses your `*_BASE_URL` overrides)
-- [ ] Validate: `pixi run -e local-recipes health-check` (expects no public-host errors)
+- [ ] Bootstrap the CVE database from the internal mirror: `pixi run -e cfe update-cve-db`
+- [ ] Bootstrap the atlas: `pixi run -e cfe bootstrap-data -- --fresh` (30-45 min cold; uses your `*_BASE_URL` overrides)
+- [ ] Validate: `pixi run -e cfe health-check` (expects no public-host errors)
 - [ ] Confirm the `build` env resolves — `environment.yaml` is exported from it, and the Docker build lane (`.scripts/build_steps.sh`) installs that file
-- [ ] Decide which `pyforge-*` envs you need; they are `no-default-feature`, so each pulls only its own run-deps (`pyforge-guild` is the session default, `local-recipes` is the recipe factory)
+- [ ] Decide which `pyforge-*` envs you need; they are `no-default-feature`, so each pulls only its own run-deps (`pyforge-guild` is the session default, `cfe` is the recipe factory)
 - [ ] Run `pixi run -e pyforge-guild bmad-preflight` (it calls `pyforge steward session check`) to confirm the environment, the BMAD installation and the active project
 
 ### Per-session

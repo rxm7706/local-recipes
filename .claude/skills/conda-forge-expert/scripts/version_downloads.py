@@ -9,9 +9,9 @@ CLI:
   version-downloads <name> [--limit N] [--by-downloads] [--json]
 
 Pixi:
-  pixi run -e local-recipes version-downloads -- llms-py
-  pixi run -e local-recipes version-downloads -- numpy --limit 50
-  pixi run -e local-recipes version-downloads -- cachetools --by-downloads
+  pixi run -e cfe version-downloads -- llms-py
+  pixi run -e cfe version-downloads -- numpy --limit 50
+  pixi run -e cfe version-downloads -- cachetools --by-downloads
 """
 from __future__ import annotations
 
@@ -48,7 +48,7 @@ def query(name: str, limit: int, by_downloads: bool) -> list[dict[str, Any]]:
 
 def render_table(rows: list[dict[str, Any]], name: str, by_downloads: bool) -> str:
     if not rows:
-        return (f"No per-version data for {name}. Run `pixi run -e local-recipes "
+        return (f"No per-version data for {name}. Run `pixi run -e cfe "
                 f"build-cf-atlas` (with TTL-expired Phase F) to populate.\n")
     out: list[str] = []
     sort_label = "by downloads" if by_downloads else "newest first"

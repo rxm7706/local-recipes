@@ -299,7 +299,7 @@ def test_watch_lines_count_line_format():
     assert lines == [
         (
             "2 Dream(s) with no Spec (e.g. alpha, beta) -- run "
-            "`pixi run -e local-recipes dream-chain-check` for the full list"
+            "`pixi run -e pyforge-guild dream-chain-check` for the full list"
         )
     ]
 

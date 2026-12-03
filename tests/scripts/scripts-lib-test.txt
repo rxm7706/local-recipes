@@ -31,6 +31,7 @@ tests/scripts/test_fleet_picture_pages_liveness.py
 tests/scripts/test_guild_image_package_sources_scan_clean.py
 tests/scripts/test_json_output_spellings.py
 tests/scripts/test_lint_types_gate.py
+tests/scripts/test_lock_parity_check.py
 tests/scripts/test_loop_home_scripts_follow_the_resolver.py
 tests/scripts/test_nic_config_secret_scan.py
 tests/scripts/test_pin_policy_check.py
@@ -41,6 +42,7 @@ tests/scripts/test_realization_register_check.py
 tests/scripts/test_sbom_laptop_gate.py
 tests/scripts/test_session_denial_forms.py
 tests/scripts/test_skf_provenance_gap_dispatch.py
+tests/scripts/test_solve_group_edge_check.py
 tests/scripts/test_station_tests_shard_counts.py
 tests/scripts/test_upstream_todos_check.py
 tests/scripts/test_workflow_push_tag_filters.py

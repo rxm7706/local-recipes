@@ -145,7 +145,7 @@ pixi exec --spec skopeo skopeo --registries-conf /tmp/registries.conf copy \
 SYFT_BIN=$(dirname "$(pixi exec --spec syft -- sh -c 'command -v syft')")
 PATH="$SYFT_BIN:$PATH" pixi run -e vuln-db scan-project -- \
     --oci-archive /tmp/img.oci.tar --sbom cyclonedx --sbom-out /tmp/img.cdx.json
-# then: pixi run -e local-recipes inventory-match -- --sbom-in /tmp/img.cdx.json
+# then: pixi run -e cfe inventory-match -- --sbom-in /tmp/img.cdx.json
 ```
 
 **Authentication**: image references that require registry auth use the

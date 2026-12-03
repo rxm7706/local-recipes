@@ -14,8 +14,8 @@ CLI:
   release-cadence [--package NAME | --maintainer HANDLE] [--limit N] [--json]
 
 Pixi:
-  pixi run -e local-recipes release-cadence -- --package wagtail
-  pixi run -e local-recipes release-cadence -- --maintainer rxm7706 --limit 30
+  pixi run -e cfe release-cadence -- --package wagtail
+  pixi run -e cfe release-cadence -- --maintainer rxm7706 --limit 30
 """
 from __future__ import annotations
 

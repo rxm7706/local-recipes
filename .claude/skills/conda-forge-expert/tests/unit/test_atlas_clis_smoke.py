@@ -34,7 +34,7 @@ def _db_has_packages() -> bool:
 
 needs_atlas = pytest.mark.skipif(
     not _db_has_packages(),
-    reason="cf_atlas.db missing or empty; build via `pixi run -e local-recipes build-cf-atlas`",
+    reason="cf_atlas.db missing or empty; build via `pixi run -e cfe build-cf-atlas`",
 )
 
 
@@ -64,9 +64,9 @@ needs_dependencies = pytest.mark.skipif(
     reason=(
         "cf_atlas.db has no dependency edges and predates the split-repo cf-graph "
         "cache (Phase J fills `dependencies` from the node_attrs archive Phase E "
-        "fetches); rebuild via `PHASE_E_ENABLED=1 pixi run -e local-recipes "
+        "fetches); rebuild via `PHASE_E_ENABLED=1 pixi run -e cfe "
         "build-cf-atlas`, or refresh only those phases: `PHASE_E_ENABLED=1 pixi run "
-        "-e local-recipes atlas-phase E` then `pixi run -e local-recipes atlas-phase J`"
+        "-e cfe atlas-phase E` then `pixi run -e cfe atlas-phase J`"
     ),
 )
 
@@ -130,7 +130,7 @@ def test_whodepends_reverse_json(script_runner):
     if not rows and _db_dependency_edges() == 0:
         pytest.fail(
             f"{NODE_ATTRS_CACHE.name} exists but `dependencies` is empty: run "
-            "`pixi run -e local-recipes atlas-phase J`; if Phase J reports 0 edges "
+            "`pixi run -e cfe atlas-phase J`; if Phase J reports 0 edges "
             "or skips, the bot's graph moved again (SKILL.md G123)"
         )
     # python should have many dependents

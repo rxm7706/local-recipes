@@ -557,7 +557,7 @@ click-through, no PAT, no `az login`. Useful for reviewer smoke-tests
 
 ```bash
 # 1. Fetch every conda_pkgs_* artifact from a PR (default = latest run).
-pixi run -e local-recipes pr-artifacts 33693
+pixi run -e cfe pr-artifacts 33693
 # → build_artifacts/pr/33693/<buildId>/extracted/{linux-64,osx-64,win-64}/*.conda
 # → build_artifacts/pr/33693/<buildId>/pr-artifacts.json  (manifest + cache key)
 

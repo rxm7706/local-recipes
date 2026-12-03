@@ -42,8 +42,8 @@ _PRE_COMMIT_CONFIG_RELATIVE_PATH = Path(
 _PYFORGE_TOML_RELATIVE_PATH = Path("pyforge.toml")
 _DEFAULT_REPO_URL = BOOTSTRAP_DEFAULT_URL
 # Story 63.6 (spec-pyforge-steward CAP-152): the default a bare clone bootstraps is the
-# Guild env -- the bare minimum every harness gets at runtime. `local-recipes` (the recipe
-# factory, 10 GB) is an explicit `--env local-recipes` for recipe work, never the default.
+# Guild env -- the bare minimum every harness gets at runtime. `cfe` (the recipe factory,
+# steward Story 159.2) is an explicit `--env cfe` for recipe work, never the default.
 _DEFAULT_PIXI_ENV = "pyforge-guild"
 _REQUIRES_PIXI_RE = re.compile(r'requires-pixi = ">=([^"]+)"')
 _SHELL_INIT_MARKER = "# pyforge-steward shell-init"

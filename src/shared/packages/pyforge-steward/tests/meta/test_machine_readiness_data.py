@@ -44,6 +44,7 @@ DESKTOP_ROWS = (
     "env-guild", "env-preflight-lanes",
     "env-yaml-sync", "bmad-method", "station-clis", "station-clis-own-env", "warden-doctor", "mason-recipe",
     "token-kit", "scribe-pg", "platform-servers", "playwright-chromium", "manticore-studio", "estate-verified",
+    "tool-entry-in-factory-env",
     "claude-instruction-mode", "mcp-conda-forge-server", "cfe-data", "gh-token", "loop-homes", "tmux",
 )  # fmt: skip
 OTHER_ROWS = {
@@ -944,7 +945,7 @@ def test_desktop_rows_pin_the_six_advisory_rows(doc: dict[str, Any], repo_root: 
     mcp = rows["mcp-conda-forge-server"]
     assert (mcp["probe"]["kind"], mcp["probe"]["env"], mcp["probe"]["argv"][:2]) == (
         "command",
-        "local-recipes",
+        "cfe",
         ["python", "-c"],
     )
     sdk = re.search(r"^from (mcp\.[\w.]+) import", _read(repo_root, ".claude/tools/conda_forge_server.py"), re.M)
@@ -961,7 +962,7 @@ def test_desktop_rows_pin_the_six_advisory_rows(doc: dict[str, Any], repo_root: 
     assert cfe["probe"] == [{"kind": "file", "path": f".claude/data/conda-forge-expert/{name}"} for name in CFE_DATA]
     atlas = _read(repo_root, ".claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py")
     assert all(f'"{name}"' in atlas for name in CFE_DATA), "the atlas script writes both files"
-    assert cfe["remedy"]["command"] == "pixi run -e local-recipes bootstrap-data --profile maintainer"
+    assert cfe["remedy"]["command"] == "pixi run -e cfe bootstrap-data --profile maintainer"
 
     assert rows["gh-token"]["probe"] == {"kind": "env-or-file", "var": "GH_TOKEN", "file": ".env.github"}
     assert rows["gh-token"]["remedy"]["command"] == 'export GH_TOKEN="$(gh auth token)"'
@@ -987,9 +988,9 @@ def test_desktop_rows_pin_the_six_advisory_rows(doc: dict[str, Any], repo_root: 
     assert tmux["remedy"]["command"] == "pixi global install tmux"
 
 
-def test_probe_kind_lists_name_all_thirteen_kinds(repo_root: Path) -> None:
+def test_probe_kind_lists_name_all_fourteen_kinds(repo_root: Path) -> None:
     """Story 158.6: the data file's header and machine.py's docstring name the closed set ``_PROBE_KEYS`` holds."""
-    assert len(machine.PROBE_KINDS) == 13
+    assert len(machine.PROBE_KINDS) == 14
     text = _read(repo_root, machine.DATA_REL.as_posix())
     header = " ".join(line[2:] for line in text.splitlines() if line.startswith("# "))
     listed = re.search(r"Probe kinds \(closed\): ([^.]*)\.", header)
@@ -1014,7 +1015,7 @@ def test_the_six_advisory_rows_fail_with_their_remedy_and_never_move_the_desktop
         return recorder(argv, cwd, timeout)
 
     shutil.rmtree(tmp_path / ".claude" / "data")
-    shutil.rmtree(tmp_path / ".pixi" / "envs" / "local-recipes")
+    shutil.rmtree(tmp_path / ".pixi" / "envs" / "cfe")
     without = dataclasses.replace(
         deps, runner=absent, environ={key: value for key, value in deps.environ.items() if key != "GH_TOKEN"}
     )

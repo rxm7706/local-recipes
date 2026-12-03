@@ -16,8 +16,8 @@ CLI:
   pypi-only-candidates [--limit N] [--min-serial M] [--json]
 
 Pixi:
-  pixi run -e local-recipes pypi-only-candidates -- --limit 50
-  pixi run -e local-recipes pypi-only-candidates -- --min-serial 100000000 --json
+  pixi run -e cfe pypi-only-candidates -- --limit 50
+  pixi run -e cfe pypi-only-candidates -- --min-serial 100000000 --json
 
 If `pypi_universe` is empty, prints an actionable hint to run Phase D
 first and exits with rc=0 (informational, not an error).
@@ -107,7 +107,7 @@ def main() -> int:
     if not DB_PATH.exists():
         sys.stderr.write(
             f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e local-recipes build-cf-atlas` first.\n"
+            "Run `pixi run -e cfe build-cf-atlas` first.\n"
         )
         return 1
 
@@ -121,7 +121,7 @@ def main() -> int:
     if not _universe_is_populated(conn):
         sys.stdout.write(
             "  pypi_universe is empty. Run "
-            "`pixi run -e local-recipes atlas-phase D` to populate it "
+            "`pixi run -e cfe atlas-phase D` to populate it "
             "(the universe upsert branch is TTL-gated; the first run on a "
             "fresh atlas always upserts).\n"
         )

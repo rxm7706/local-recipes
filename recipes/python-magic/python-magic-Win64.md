@@ -188,7 +188,7 @@ These are sequenced. Do not skip ahead.
 **Why it's first:** every downstream step assumes `libmagic.dll` actually compiles, links, and the magic.mgc database loads correctly under MSVC. AppVeyor green for `julian-r/file-windows v5.44` from 2023 is suggestive but not definitive that it builds inside a *conda-build* environment with the conda-forge MSVC toolchain.
 
 **Acceptance:**
-- `pixi run -e local-recipes rattler-build build --recipe recipes/file/recipe.yaml --target-platform win-64 -m .ci_support/win64.yaml` produces:
+- `pixi run -e cfe rattler-build build --recipe recipes/file/recipe.yaml --target-platform win-64 -m .ci_support/win64.yaml` produces:
   - `output/win-64/libmagic-5.44-*_0.conda`
   - `output/win-64/file-5.44-*_0.conda`
 - Smoke test the produced packages: `conda install ./libmagic-*.conda ./file-*.conda` in a fresh win-64 env, then `file --version` returns `5.44`.
@@ -317,30 +317,30 @@ All of these run from the repo root.
 
 ```bash
 # Render only — fast structural validation
-pixi run -e local-recipes rattler-build build \
+pixi run -e cfe rattler-build build \
     --recipe recipes/file/recipe.yaml \
     --render-only --target-platform linux-64 \
     -m .ci_support/linux64.yaml
 
-pixi run -e local-recipes rattler-build build \
+pixi run -e cfe rattler-build build \
     --recipe recipes/file/recipe.yaml \
     --render-only --target-platform win-64 \
     -m .ci_support/win64.yaml
 
 # Quality gates
-pixi run -e local-recipes validate recipes/file
-pixi run -e local-recipes lint-optimize recipes/file
-pixi run -e local-recipes scan-vulnerabilities recipes/file
-pixi run -e local-recipes license-check recipes/file
+pixi run -e cfe validate recipes/file
+pixi run -e cfe lint-optimize recipes/file
+pixi run -e cfe scan-vulnerabilities recipes/file
+pixi run -e cfe license-check recipes/file
 
 # Full builds
-pixi run -e local-recipes rattler-build build \
+pixi run -e cfe rattler-build build \
     --recipe recipes/python-magic/recipe.yaml \
     --target-platform linux-64 \
     -m .ci_support/linux64.yaml
 
 # On a Windows host (NOT possible from Linux):
-pixi run -e local-recipes rattler-build build ^
+pixi run -e cfe rattler-build build ^
     --recipe recipes/file/recipe.yaml ^
     --target-platform win-64 ^
     -m .ci_support/win64.yaml

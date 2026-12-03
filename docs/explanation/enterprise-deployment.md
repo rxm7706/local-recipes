@@ -12,7 +12,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - .claude/skills/conda-forge-expert/scripts/vulnerability_scanner.py
   - .claude/skills/conda-forge-expert/scripts/cve_manager.py
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Enterprise Deployment & Air-Gapped Environments
@@ -32,14 +32,16 @@ means something different for each surface:
 | Thing | Deploys? | Detail |
 |---|---|---|
 | **GitHub Pages docs artifact** (`docs-site/build/site/`) | **Yes — CI deploys one artifact** | Starlight shelf at the site root, herald dossier at `/herald/`, Kedro-Viz at `/dashboard/kedro-viz/` when atlas's `kedro-viz-export` artifact is mounted (skipped, never failed, when absent); built in the `site` env and published by `.github/workflows/pages.yml` (the sole `deploy-pages` caller) to `https://rxm7706.github.io/local-recipes/` |
-| Feedstocks / conda packages | **No** | No feedstock-creation workflow exists in this repo; the `pyforge-atlas` tasks `publish` and `publish-range` and the `local-recipes` task `submit-pr` are operator-invoked, never CI-invoked |
+| Feedstocks / conda packages | **No** | No feedstock-creation workflow exists in this repo; the `pyforge-atlas` tasks `publish` and `publish-range` and the `cfe` task `submit-pr` are operator-invoked, never CI-invoked |
 | The **platform** Helm chart (`src/platform/deploy/charts/platform/`) | **Yes, but human-triggered** | Deploys the Django platform (web/worker/beat/consumers, Postgres, Redis, optional Keycloak) via manual `helm install` or the `workflow_dispatch`-only `.github/workflows/platform-deploy.yml` against a Warden-verified digest — never automatic on push. See [`platform-deployment-architecture.md`](platform-deployment-architecture.md) and §§ 7-8 below |
 | Other containers (root `Containerfile`, the two `src/platform/compose/*/Containerfile` sidecars) | **No — built and gate-checked in CI only** | The root Guild `Containerfile` and the sidecar Containerfiles are built by `.github/workflows/pyforge-station-tests.yml` / `platform-ci.yml` and run through `scripts/container-gates` (secrets-scan, volumes), but nothing pushes or runs them as a deployed service — CI build-time verification, not deployment |
 | `helm/lasuite-docs/values.yaml` | **No** | A values override with no chart and no apply step — a design/intent artifact, unreferenced by any in-repo code path |
-| `conf/base/knowledge.yml` | **No** | Config for the `sentinel` wiki agent (`src/sentinel/`); unreferenced by any deploy path |
 
-Treat `helm/lasuite-docs/` and `conf/` as design/intent artifacts, not deployable units — nothing
-in this repo applies them automatically.
+The `sentinel` wiki agent and its `conf/base/knowledge.yml` were archived on 2026-12-03 (`archive/src/sentinel/`,
+`archive/conf/base/knowledge.yml`); no deploy path ever read them.
+
+Treat `helm/lasuite-docs/` as a design/intent artifact, not a deployable unit — nothing
+in this repo applies it automatically.
 
 Air-gapped environments require:
 1. **Package Mirror** - Local copy of required packages

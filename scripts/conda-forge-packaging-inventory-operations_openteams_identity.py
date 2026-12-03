@@ -70,7 +70,6 @@ COLUMNS = [
 OSS_MILESTONE = "OSS Enhancements (Conda Forge, Pixi, ect)"
 _DEFAULT_EXPORT_TAB_LABEL = "identity_complete_export"
 PACKAGING_TITLE_RE = re.compile(r"^\[Conda-Forge Packaging\]\s+(.+?)\s*$", re.I)
-DEFAULT_GH = Path(__file__).resolve().parent.parent / ".pixi/envs/local-recipes/bin/gh"
 REPO_ROOT = Path(__file__).resolve().parent.parent
 CACHE_DIR = Path("/tmp/openteams-identity")
 # Story 21.7 (CAP-4, quartet thin-out): identity rows come from the Atlas
@@ -190,8 +189,7 @@ def packaging_name_from_title(title: str) -> str | None:
 
 
 def gh_bin() -> str | None:
-    if DEFAULT_GH.is_file():
-        return str(DEFAULT_GH)
+    """The `gh` on PATH: `pixi run` puts the running environment's own `gh` there (steward Story 159.4)."""
     return shutil.which("gh")
 
 

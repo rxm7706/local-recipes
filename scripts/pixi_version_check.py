@@ -32,7 +32,7 @@ Findings:
                        `==`, `~=`, a bare or wildcard pin, a pinned source)
   manifest-unreadable  a scanned manifest is not valid TOML
 
-Reconciler: `pixi run -e local-recipes bump-pixi-version -- <version>` for
+Reconciler: `pixi run -e pyforge-guild bump-pixi-version -- <version>` for
 the first three; a `pixi-upper-bound` is fixed by hand (floor only).
 
 Exit codes: 0 clean, 1 drift found, 2 pixi.toml itself unreadable.
@@ -225,7 +225,7 @@ def main() -> int:
         print(f"  {f['kind']}: {f['site']} — {f['detail']}")
     print(f"\nDRIFT: {len(findings)} finding(s).")
     if any(f["kind"] in {"version-mismatch", "hit-count-drift", "missing-file"} for f in findings):
-        print(f"Reconcile pin sites with `pixi run -e local-recipes bump-pixi-version -- "
+        print(f"Reconcile pin sites with `pixi run -e pyforge-guild bump-pixi-version -- "
               f"{stats['master_version']}`.")
     if any(f["kind"] in {"pixi-upper-bound", "manifest-unreadable"} for f in findings):
         print("Remove each pixi ceiling by hand: a floor (>=X.Y.Z) only.")

@@ -17,33 +17,33 @@ operator (a feedstock maintainer running daily on their own scope).
 ```bash
 # Recommended default — maintainer-scoped: Phase E + Phase N auto-scoped
 # to `gh api user`; PHASE_L_SOURCES auto-restricted to populated registries.
-pixi run -e local-recipes bootstrap-data --profile maintainer
+pixi run -e cfe bootstrap-data --profile maintainer
 
 # Weekly channel-wide sweep (mark-broken / archive audits / cross-channel CVE)
-pixi run -e local-recipes bootstrap-data --profile admin
+pixi run -e cfe bootstrap-data --profile admin
 
 # Air-gapped / firewall-blocked: Phase F=s3-parquet, Phase H=cf-graph,
 # no Phase N, no Phase D universe upsert
-pixi run -e local-recipes bootstrap-data --profile consumer
+pixi run -e cfe bootstrap-data --profile consumer
 
 # Legacy invocation (kept for backward compat) — silently skips Phase E
 # and Phase N; end-of-run advisory recommends `--profile maintainer`
-pixi run -e local-recipes bootstrap-data
+pixi run -e cfe bootstrap-data
 
 # Hard reset — wipe `.claude/data/conda-forge-expert/` first
-pixi run -e local-recipes bootstrap-data --profile maintainer --fresh
+pixi run -e cfe bootstrap-data --profile maintainer --fresh
 
 # Skip the heavy 2.5 GB vdb refresh
-pixi run -e local-recipes bootstrap-data --profile maintainer --no-vdb
+pixi run -e cfe bootstrap-data --profile maintainer --no-vdb
 
 # Add per-version vuln scoring (Phase G') — needs the vuln-db env
-pixi run -e local-recipes bootstrap-data --profile maintainer --with-per-version-vulns
+pixi run -e cfe bootstrap-data --profile maintainer --with-per-version-vulns
 
 # See what would happen without executing
-pixi run -e local-recipes bootstrap-data --profile maintainer --dry-run
+pixi run -e cfe bootstrap-data --profile maintainer --dry-run
 
 # Silence the end-of-run no-profile advisory (when running legacy by design)
-BUILD_CF_ATLAS_QUIET=1 pixi run -e local-recipes bootstrap-data
+BUILD_CF_ATLAS_QUIET=1 pixi run -e cfe bootstrap-data
 ```
 
 Explicit env vars and explicit CLI flags always win over profile
@@ -69,9 +69,9 @@ thanks to the schema v21 serial-aware eligible-rows gate).
 > F/K/N — even though the core phases actually *finished* (the atlas
 > process is an orphaned grandchild of the killed `pixi` wrapper, so it
 > completes and stamps the DB). **Workaround:** raise the cap —
-> `BOOTSTRAP_CF_ATLAS_CORE_TIMEOUT=5400 pixi run -e local-recipes
+> `BOOTSTRAP_CF_ATLAS_CORE_TIMEOUT=5400 pixi run -e cfe
 > bootstrap-data --profile admin` — or run the dropped phases afterward
-> with `pixi run -e local-recipes atlas-phase F` / `atlas-phase K` /
+> with `pixi run -e cfe atlas-phase F` / `atlas-phase K` /
 > `atlas-phase N` (note: `atlas-phase` writes the DB but does **not** update
 > `cf_atlas_meta.json`'s `phases_run`/`built_at`). **Fix candidates:** size
 > the cap from the cold Phase-R pull, or move Phase R (and E/H) into their
@@ -95,8 +95,8 @@ After every atlas rebuild, regenerate the derived purl/SBOM artifacts —
 they snapshot the DB and go stale with it:
 
 ```bash
-pixi run -e local-recipes export-purls -- --json     # six purl+mapping artifacts
-pixi run -e local-recipes universe-sbom -- --json    # BOM → data dir; --json prints the run summary
+pixi run -e cfe export-purls -- --json     # six purl+mapping artifacts
+pixi run -e cfe universe-sbom -- --json    # BOM → data dir; --json prints the run summary
 ```
 
 No automatic hook is wired (optional follow-up); the enforcement is
@@ -137,7 +137,7 @@ has run.
 # Phase L sources. Phase H is serial-gated under schema v21 so the
 # warm run only re-fetches packages whose PyPI serial moved (~30 s).
 0 3 * * *  cd /path/to/repo && \
-    pixi run -e local-recipes bootstrap-data --profile maintainer --no-vdb \
+    pixi run -e cfe bootstrap-data --profile maintainer --no-vdb \
         >> ~/.cache/cf-atlas.log 2>&1
 
 # Daily 04:00 — vdb risk summary (Phase G needs vuln-db env)
@@ -148,7 +148,7 @@ has run.
 # (mark-broken, archive sweeps, cross-channel CVE; Phase N is channel-wide
 # under --profile admin, ~30-60 s for ~700 batched GraphQL POSTs).
 0 2 * * 0  cd /path/to/repo && \
-    pixi run -e local-recipes bootstrap-data --profile admin \
+    pixi run -e cfe bootstrap-data --profile admin \
         >> ~/.cache/cf-atlas.log 2>&1
 ```
 
@@ -160,7 +160,7 @@ For air-gapped / firewall-blocked environments, swap the daily line:
 # PHASE_F_SOURCE / PHASE_H_SOURCE via env can drop those and use the
 # profile instead — explicit env still wins if you need to override one.
 0 3 * * *  cd /path/to/repo && \
-    pixi run -e local-recipes bootstrap-data --profile consumer --no-vdb \
+    pixi run -e cfe bootstrap-data --profile consumer --no-vdb \
         >> ~/.cache/cf-atlas.log 2>&1
 ```
 
@@ -200,12 +200,12 @@ recoverable via TTL re-fetch):
 
 ```bash
 # Nuke everything and rebuild (preserves cache/parquet by default since v7.7)
-pixi run -e local-recipes bootstrap-data --fresh
+pixi run -e cfe bootstrap-data --fresh
 
 # Keep vdb but rebuild atlas
 rm .claude/data/conda-forge-expert/cf_atlas.db
-pixi run -e local-recipes build-cf-atlas
-PHASE_E_ENABLED=1 pixi run -e local-recipes build-cf-atlas
+pixi run -e cfe build-cf-atlas
+PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas
 ```
 
 ### Recovery playbook — when phase X fails, do Y
@@ -245,13 +245,13 @@ for one package):
 
 ```bash
 # Example: force Phase H to re-fetch numpy on the next run
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 import sqlite3
 conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
 conn.execute('UPDATE packages SET pypi_version_fetched_at=NULL WHERE conda_name=?', ('numpy',))
 conn.commit()
 "
-pixi run -e local-recipes atlas-phase H
+pixi run -e cfe atlas-phase H
 ```
 
 Force a specific phase to re-process *every* eligible row (drop the
@@ -259,14 +259,14 @@ entire TTL gate for that phase):
 
 ```bash
 # Single command — atlas-phase has built-in --reset-ttl
-pixi run -e local-recipes atlas-phase H --reset-ttl
+pixi run -e cfe atlas-phase H --reset-ttl
 ```
 
 Backfill PEP 592 yanked status after a cf-graph cold start:
 
 ```bash
 # Reset just the cf-graph-tagged rows so pypi-json can repopulate yanked
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 import sqlite3
 conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
 conn.execute(\"UPDATE packages SET pypi_version_fetched_at=NULL \"
@@ -274,14 +274,14 @@ conn.execute(\"UPDATE packages SET pypi_version_fetched_at=NULL \"
 conn.commit()
 print(f'reset rows: {conn.total_changes}')
 "
-PHASE_H_SOURCE=pypi-json pixi run -e local-recipes atlas-phase H
+PHASE_H_SOURCE=pypi-json pixi run -e cfe atlas-phase H
 ```
 
 Retry just the rows that errored in the last run:
 
 ```bash
 # Phase F example — same pattern works for any phase with a *_last_error column
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 import sqlite3
 conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
 conn.execute('UPDATE packages SET downloads_fetched_at=NULL '
@@ -289,7 +289,7 @@ conn.execute('UPDATE packages SET downloads_fetched_at=NULL '
 conn.commit()
 print(f'reset rows: {conn.total_changes}')
 "
-pixi run -e local-recipes atlas-phase F
+pixi run -e cfe atlas-phase F
 ```
 
 ### Phase N resume
@@ -299,7 +299,7 @@ progress to the `phase_state` table after every batch. To check resume
 state without running anything:
 
 ```bash
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 import sqlite3
 conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
 conn.row_factory = sqlite3.Row
@@ -312,7 +312,7 @@ To force a fresh Phase N run (ignore checkpoint), mark the prior
 checkpoint completed:
 
 ```bash
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 import sqlite3, time
 conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
 conn.execute(\"UPDATE phase_state SET status='completed', \"
@@ -352,17 +352,17 @@ v7.6.0, Phase F has an `s3-parquet` backend that reads
 
 ```bash
 # Default: auto-probe api.anaconda.org once, fall through to S3 on failure
-pixi run -e local-recipes build-cf-atlas
+pixi run -e cfe build-cf-atlas
 
 # Force S3 (skip the probe — useful behind a strict firewall)
-PHASE_F_SOURCE=s3-parquet pixi run -e local-recipes build-cf-atlas
+PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
 
 # Reduced footprint: trailing 24 months instead of full 9+ years
-PHASE_F_S3_MONTHS=24 PHASE_F_SOURCE=s3-parquet pixi run -e local-recipes build-cf-atlas
+PHASE_F_S3_MONTHS=24 PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
 
 # JFrog mirror of the bucket (parquet files served from your Artifactory)
 export S3_PARQUET_BASE_URL=https://artifactory.example.com/artifactory/anaconda-package-data
-PHASE_F_SOURCE=s3-parquet pixi run -e local-recipes build-cf-atlas
+PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
 ```
 
 Every populated `packages` row carries a `downloads_source` discriminator
@@ -394,16 +394,16 @@ locally; the read is offline and finishes in ~30 seconds.
 
 ```bash
 # Default cold-start: bootstrap-data --fresh auto-picks cf-graph for Phase H
-pixi run -e local-recipes bootstrap-data --fresh
+pixi run -e cfe bootstrap-data --fresh
 
 # Force cf-graph on a warm run (e.g. behind a pypi.org firewall)
-PHASE_H_SOURCE=cf-graph pixi run -e local-recipes build-cf-atlas
+PHASE_H_SOURCE=cf-graph pixi run -e cfe build-cf-atlas
 
 # Force pypi-json (real-time, carries PEP 592 yanked)
-PHASE_H_SOURCE=pypi-json pixi run -e local-recipes build-cf-atlas
+PHASE_H_SOURCE=pypi-json pixi run -e cfe build-cf-atlas
 
 # bootstrap-data: explicit override (default 'auto' = cf-graph on --fresh)
-pixi run -e local-recipes bootstrap-data --phase-h-source pypi-json
+pixi run -e cfe bootstrap-data --phase-h-source pypi-json
 ```
 
 Every populated `packages` row carries a `pypi_version_source`
@@ -425,7 +425,7 @@ Phase H is TTL-gated like Phase F. To force a re-fetch of specific rows
 without lowering the global TTL, NULL their `pypi_version_fetched_at`:
 
 ```bash
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 import sqlite3
 conn = sqlite3.connect('.claude/data/conda-forge-expert/cf_atlas.db')
 conn.execute(\"UPDATE packages SET pypi_version_fetched_at=NULL \"
@@ -434,7 +434,7 @@ conn.commit()
 print(f'reset rows: {conn.total_changes}')
 "
 # Now backfill yanked precisely:
-PHASE_H_SOURCE=pypi-json pixi run -e local-recipes build-cf-atlas
+PHASE_H_SOURCE=pypi-json pixi run -e cfe build-cf-atlas
 ```
 
 ---

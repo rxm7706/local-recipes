@@ -23,9 +23,9 @@ CLI:
   detail-cf-atlas <package_name> [--deep] [--files] [--subdir SUBDIR] [--json]
 
 Pixi:
-  pixi run -e local-recipes detail-cf-atlas -- bmad-method
-  pixi run -e local-recipes detail-cf-atlas -- bmad-method --deep
-  pixi run -e local-recipes detail-cf-atlas -- bmad-method --deep --files
+  pixi run -e cfe detail-cf-atlas -- bmad-method
+  pixi run -e cfe detail-cf-atlas -- bmad-method --deep
+  pixi run -e cfe detail-cf-atlas -- bmad-method --deep --files
 """
 from __future__ import annotations
 
@@ -876,7 +876,7 @@ def render(record: dict[str, Any] | None,
     # ── Cached VDB risk (atlas v6+) ────────────────────────────────────────
     # Renders only when live vdb data is NOT shown (no --vdb, or --no-vdb,
     # or vdb library unavailable) AND the atlas has a cached scan. Lets
-    # local-recipes-env callers see the risk signal without spinning up
+    # cfe-env callers see the risk signal without spinning up
     # the heavy vuln-db env. Phase G populates these columns.
     cached_scan_ts = record.get("vdb_scanned_at") if record else None
     show_cached_vdb = (

@@ -103,17 +103,17 @@ SBOM, no vuln-db env required) · `--license-check --target-license <X>`
 
 ```bash
 # Default phases (B/B.5/B.6/C/C.5/D/F/G/J/L/M)
-pixi run -e local-recipes build-cf-atlas
+pixi run -e cfe build-cf-atlas
 
 # Add cf-graph enrichment (Phase E ~150 MB tarball)
-PHASE_E_ENABLED=1 pixi run -e local-recipes build-cf-atlas
+PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas
 
 # Add per-version vuln scoring (Phase G' — needs vuln-db env)
 PHASE_GP_ENABLED=1 pixi run -e vuln-db build-cf-atlas
 
 # Add live GitHub data (Phase N — needs gh auth)
 PHASE_N_ENABLED=1 PHASE_N_MAINTAINER=<handle> \
-    pixi run -e local-recipes build-cf-atlas
+    pixi run -e cfe build-cf-atlas
 
 # Refresh just the vdb (vulnerability database) for fresh vdb scans
 pixi run -e vuln-db vdb-refresh
@@ -161,7 +161,7 @@ CI/issues/PRs).
 | MCP server (official SDK `MCPServer`, 46 tools) | `.claude/tools/conda_forge_server.py` |
 | Canonical Python implementations | `.claude/skills/conda-forge-expert/scripts/` |
 | Public CLI wrapper layer | `.claude/scripts/conda-forge-expert/` |
-| Pixi tasks (preferred shell entrypoint) | repo `pixi.toml` § `[feature.local-recipes.tasks.*]` and `[feature.vuln-db.tasks.*]` |
+| Pixi tasks (preferred shell entrypoint) | repo `pixi.toml` § `[feature.cfe-tasks.tasks.*]` and `[feature.vuln-db.tasks.*]` |
 | Mutable runtime data (gitignored) | `.claude/data/conda-forge-expert/` |
 
 ---

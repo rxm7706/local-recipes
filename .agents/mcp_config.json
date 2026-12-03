@@ -6,7 +6,7 @@
         "run",
         "--frozen",
         "-e",
-        "local-recipes",
+        "cfe",
         "python",
         ".claude/tools/conda_forge_server.py"
       ]

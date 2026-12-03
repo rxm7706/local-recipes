@@ -181,7 +181,7 @@ def check_drift(root: pathlib.Path) -> list[dict]:
             "kind": "catalog-drift", "id": None,
             "detail": "failure-catalog.yaml is out of sync with SKILL.md's "
                       "gotcha corpus — regenerate with `pixi run -e "
-                      "local-recipes generate-failure-catalog`.\n"
+                      "cfe generate-failure-catalog`.\n"
                       + (proc.stdout + proc.stderr).strip(),
         }]
     raise CouldNotRunError(
@@ -267,7 +267,7 @@ def main() -> int:
         print(f"  {f['kind']}: {f['id']} — {f['detail']}")
     print(f"\nFAIL: {len(findings)} finding(s). Non-null pointers must resolve "
           "against the live check surface; regenerate with `pixi run -e "
-          "local-recipes generate-failure-catalog` after any SKILL.md gotcha "
+          "cfe generate-failure-catalog` after any SKILL.md gotcha "
           "edit.")
     return 1
 

@@ -598,7 +598,7 @@ def main() -> int:
     if not DB_PATH.exists():
         sys.stderr.write(
             f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e local-recipes build-cf-atlas` first.\n"
+            "Run `pixi run -e cfe build-cf-atlas` first.\n"
         )
         return 1
 
@@ -612,7 +612,7 @@ def main() -> int:
     except sqlite3.OperationalError as exc:
         sys.stderr.write(
             f"atlas schema too old or incomplete ({exc}). "
-            "Re-run `pixi run -e local-recipes build-cf-atlas` (schema v29+ "
+            "Re-run `pixi run -e cfe build-cf-atlas` (schema v29+ "
             "adds v_pypi_intelligence_valid; v20+ adds pypi_universe).\n"
         )
         return 1

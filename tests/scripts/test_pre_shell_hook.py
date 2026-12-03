@@ -347,40 +347,6 @@ def _cursor_deny_reason(result: subprocess.CompletedProcess) -> Optional[str]:
 
 
 # --------------------------------------------------------------------------
-# Rule 1: guild-task-via-local-recipes
-# --------------------------------------------------------------------------
-
-
-def test_guild_task_via_local_recipes_denied(fake_repo: Path) -> None:
-    result = _run(_claude_bash("pixi run -e local-recipes detectors-ci", fake_repo), fake_repo)
-    assert result.returncode == 0
-    reason = _claude_deny_reason(result)
-    assert reason is not None
-    assert "pyforge-guild detectors-ci" in reason
-
-
-def test_guild_task_via_pyforge_guild_allowed(fake_repo: Path) -> None:
-    result = _run(_claude_bash("pixi run -e pyforge-guild detectors-ci", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-def test_non_guild_task_via_local_recipes_allowed(fake_repo: Path) -> None:
-    result = _run(_claude_bash("pixi run -e local-recipes recipe-build", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-def test_guild_task_name_as_argument_not_task_position_allowed(fake_repo: Path) -> None:
-    """`resolve-name` is the real local-recipes-only task; `mypy` is just a
-    positional argument value that happens to equal a Guild task's name --
-    only the task-name position (the first non-flag token) is checked."""
-    result = _run(_claude_bash("pixi run -e local-recipes resolve-name mypy", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-# --------------------------------------------------------------------------
 # Rule 2: adhoc-package-install
 # --------------------------------------------------------------------------
 
@@ -1278,9 +1244,29 @@ def test_outward_github_write_allows_patch_local_recipes(fake_repo: Path) -> Non
         "python -m pyforge.mason package --ship pypi-test --yes",
         "pixi run -e local-recipes submit-pr x",
         "pixi run -e local-recipes prepare-pr x",
+        # steward Story 159.1 (spec-pyforge-steward CAP-188): keyed on the task, whatever environment runs it
+        "pixi run -e cfe submit-pr x",
+        "pixi run -e cfe prepare-pr x",
+        "pixi run --frozen -e pyforge-guild submit-pr x",
+        "pixi run --environment=cfe prepare-pr x",
+        "pixi run -ecfe submit-pr x",
+        "pixi run submit-pr x",
+        "FOO=1 pixi run -e cfe submit-pr x",
+        "pixi run -e cfe python .claude/scripts/conda-forge-expert/submit_pr.py x",
         "python .claude/scripts/conda-forge-expert/submit_pr.py x",
         "python .claude/scripts/conda-forge-expert/prepare_pr.py x",
         "bash scripts/submit_pr.sh x",
+        # the review of steward Epic 159: a flag that takes a value, the `r` alias, a commented-out --dry-run,
+        # a pixi option before the subcommand, a prefix command, and the script run directly
+        "pixi run -p linux-64 -e cfe submit-pr x",
+        "pixi run --manifest-path pixi.toml -e cfe submit-pr x",
+        "pixi run -m pixi.toml prepare-pr x",
+        "pixi r -e cfe submit-pr x",
+        "pixi run -e cfe submit-pr x # --dry-run",
+        "pixi -v run -e cfe submit-pr x",
+        "env pixi run -e cfe submit-pr x",
+        "pixi run -e cfe bash .claude/scripts/conda-forge-expert/submit_pr.sh x",
+        "./.claude/scripts/conda-forge-expert/submit_pr.sh x",
         "feedrattler x-feedstock someone",
         "conda-smithy register-github .",
         "conda-smithy rotate-anaconda-token",
@@ -1297,6 +1283,18 @@ def test_outward_package_submission_denied(fake_repo: Path, command: str) -> Non
         "pyforge mason recipe submit recipes/x",
         "mason package ship --to pypi",
         "pixi run -e local-recipes submit-pr x --dry-run",
+        # steward Story 159.1: --dry-run stays allowed in every environment, and a test module is not the script
+        "pixi run -e cfe submit-pr x --dry-run",
+        "pixi run -e cfe prepare-pr x --dry-run",
+        "pixi run submit-pr x --dry-run",
+        "pixi run -e cfe pytest .claude/skills/conda-forge-expert/tests/unit/test_submit_pr.py",
+        "pytest .claude/skills/conda-forge-expert/tests/unit/test_submit_pr.py",
+        # the review of steward Epic 159: reading, linting or diffing the scripts never runs them
+        "pixi run -e pyforge-guild ruff check .claude/skills/conda-forge-expert/scripts/submit_pr.py",
+        "cat .claude/scripts/conda-forge-expert/submit_pr.sh",
+        "grep -n token .claude/skills/conda-forge-expert/scripts/prepare_pr.py",
+        "pixi run -p linux-64 -e cfe submit-pr x --dry-run",
+        "pixi r -e cfe prepare-pr x --dry-run",
         "feedrattler --help",
         "conda-smithy rerender",
         "conda-smithy recipe-lint .",
@@ -1840,13 +1838,6 @@ def test_134_2_prefixed_gh_pr_merge_squash_denied(fake_repo: Path, prefix_id: st
     result = _run(_claude_bash(_prefixed(prefix_id, "gh pr merge 123 --squash"), fake_repo), fake_repo)
     assert result.returncode == 0
     assert _claude_deny_reason(result) == _real_rule_reason("gh-pr-merge-squash")
-
-
-@pytest.mark.parametrize("prefix_id", ["assignment", "env", "time", "subshell", "absolute-path"])
-def test_134_2_prefixed_guild_task_via_local_recipes_denied(fake_repo: Path, prefix_id: str) -> None:
-    command = _prefixed(prefix_id, "pixi run -e local-recipes detectors-ci")
-    reason = _claude_deny_reason(_run(_claude_bash(command, fake_repo), fake_repo))
-    assert reason is not None and "pyforge-guild detectors-ci" in reason
 
 
 @pytest.mark.parametrize("prefix_id", ["assignment", "env", "time", "subshell", "absolute-path"])

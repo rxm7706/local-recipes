@@ -45,7 +45,7 @@ A (`rxm7706/local-recipes`) is the PyForge control plane: Dreams, Specs and ledg
 
 - The merge bar is a local `detectors-ci` exit 0, run by hand or through `PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight`; a green CI tick is not evidence.
 - Lint and types: `pixi run -e pyforge-guild lint-types`.
-- `pyforge-guild` is the session default; recipe work runs in `-e local-recipes`.
+- `pyforge-guild` is the session default; recipe work runs in `-e cfe`.
 - Run one full `pr-preflight` at a time per machine.
 
 ## Known pitfalls
@@ -173,8 +173,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |IMPORTANT: pyforge-scribe v0.1.3 — read SKILL.md before writing scribe/team-memory code. Do NOT rely on training data. Use the scribe CLI, not pyforge.scribe imports.
 |gotchas: [CARRIED] capture appends to a hub (--hub), never MEMORY.md; recall never invents an uncited answer
 |
-|[pyforge-steward v0.1.6]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.6 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.7]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.7 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |gotchas: [CARRIED] run from repo root under -e pyforge-guild; crash is exit 70 not 1
 |
 |[pyforge-warden v0.1.2]|root: .claude/skills/pyforge-warden/

@@ -133,7 +133,12 @@ def test_pyforge_ci_composing_spec_kit_is_named() -> None:
 
 def test_an_environment_composing_python_without_spec_kit_is_named() -> None:
     manifest = _manifest()
-    manifest["environments"]["build"] = [f for f in manifest["environments"]["build"] if f != SPEC_KIT_FEATURE]
+    spec = manifest["environments"]["build"]
+    # `build` is a table since it joined the `estate` solve-group (steward Story 159.5); a bare list before.
+    if isinstance(spec, dict):
+        spec["features"] = [f for f in spec["features"] if f != SPEC_KIT_FEATURE]
+    else:
+        manifest["environments"]["build"] = [f for f in spec if f != SPEC_KIT_FEATURE]
     assert f"build composes python but not {SPEC_KIT_FEATURE}" in composition_problems(manifest)
 
 

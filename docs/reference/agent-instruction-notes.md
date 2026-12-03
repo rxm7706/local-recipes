@@ -7,7 +7,7 @@ sources:
   - archive/docs/specs
   - docs/reference/library-llms-full.md
   - scripts/llms_full_check.py
-verified: 2026-11-28
+verified: 2026-12-03
 ---
 
 # Agent instruction notes
@@ -16,8 +16,8 @@ Detail that `AGENTS.md` and `CLAUDE.md` stopped carrying on 2026-09-26 (scribe S
 `spec-python-foundry-cutover` fnd:CAP-15): the incident behind a rule, and the reference
 material that lived in `CLAUDE.md`. The rules themselves stay in `AGENTS.md`; read this file on
 the triggers in `AGENTS.md` § *Read on trigger*. The text below is moved verbatim, headings
-demoted one level, with two exceptions, both marked in square brackets where they stand: five
-dated notes on pointers that no longer resolve, and two citations of one operator's
+demoted one level, with two exceptions, both marked in square brackets where they stand: dated
+notes on pointers and commands that no longer resolve, and two citations of one operator's
 home-directory auto-memory, which were removed because repo documents never cite a
 home-directory file. Where the text says "this file", it means the file it came from, as that
 file stood before the move; its pointers into those files may name sections that have since
@@ -153,8 +153,8 @@ derived from `pixi.toml` (the source of truth; regeneration prompt in its header
 before importing a library or proposing a new dependency, and run all work through pixi:
 `pixi run -e pyforge-guild …` for planning-chain work (the session default for every harness —
 detectors, ledger sync, surface stamps, marshal dispatch/spin, the token-economy kit, and since
-2026-09-19 `scribe capture` / `scribe recall` (scribe Story 19.2); ~860 MB), `-e local-recipes`
-only for recipe-factory work (Mason's environment, 10 GB, includes every Guild task), `-e pyforge-scribe`
+2026-09-19 `scribe capture` / `scribe recall` (scribe Story 19.2); ~860 MB), `-e cfe`
+only for recipe-factory work [this text said `-e local-recipes` (Mason's environment, 10 GB, includes every Guild task) until 2026-12-03, when steward Epic 159 moved the factory to `cfe`, about 1.9 GB; `local-recipes` runs no task], `-e pyforge-scribe`
 only for `scribe graph compile` with the graphify / cocoindex / postgres extras (steward Story 63.1,
 `spec-pyforge-steward` CAP-5). Staleness check: `pixi run -e pyforge-guild llms-full-check`
 exits non-zero when the catalog drifts from `pixi.toml`.
@@ -234,16 +234,18 @@ Recipe-only PRs (touching only `recipes/**`) need neither.
 
 ### Common Commands
 
-Everything runs through pixi (`pixi.toml` is the task registry). **Laptop install:** `pixi install -e pyforge-foundry-full` (fnd:CAP-12 SBOM — every station plus `build`/`grayskull`; steward Story 63.5 / 67.5). **`pyforge-guild` is the session default env name** for planning-chain work (detectors, ledger sync, surface stamps, `fleet-picture`, marshal dispatch/spin, the token-economy kit — ~860 MB resolve; steward Story 63.1, `spec-pyforge-steward` CAP-5); it is composed into `pyforge-foundry-full`. **`local-recipes` (10 GB)** is Mason's recipe-factory environment — install it only for recipe/atlas factory scale; it includes every Guild task, so `-e local-recipes <guild task>` still works. `scribe capture` / `scribe recall` run in `pyforge-guild` too (scribe Story 19.2, 2026-09-19); only `scribe graph compile` with the graphify / cocoindex / postgres extras needs `-e pyforge-scribe`. Full recipe-lifecycle reference: `.claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md`.
+[As of 2026-12-03, steward Epic 159 moved the recipe factory from `local-recipes` (10 GB) to `cfe` (about 1.9 GB) and retired the `conda-smithy` environment. The commands below name `cfe`; `local-recipes` runs no task and no longer carries the Guild tasks.]
+
+Everything runs through pixi (`pixi.toml` is the task registry). **Laptop install:** `pixi install -e pyforge-foundry-full` (fnd:CAP-12 SBOM — every station plus `build`/`grayskull`; steward Story 63.5 / 67.5). **`pyforge-guild` is the session default env name** for planning-chain work (detectors, ledger sync, surface stamps, `fleet-picture`, marshal dispatch/spin, the token-economy kit — ~860 MB resolve; steward Story 63.1, `spec-pyforge-steward` CAP-5); it is composed into `pyforge-foundry-full`. **`cfe` (about 1.9 GB)** is the recipe-factory environment — install it only for recipe/atlas factory work; it carries no Guild task, so run those with `-e pyforge-guild`. `scribe capture` / `scribe recall` run in `pyforge-guild` too (scribe Story 19.2, 2026-09-19); only `scribe graph compile` with the graphify / cocoindex / postgres extras needs `-e pyforge-scribe`. Full recipe-lifecycle reference: `.claude/skills/conda-forge-expert/quickref/commands-cheatsheet.md`.
 
 **Recipes:**
-- Build one recipe natively (recommended default): `pixi run -e local-recipes recipe-build recipes/<name>` — rattler-build, auto-detects platform, layers conda-forge-pinning so `${{ python_min }}` resolves like upstream CI. Variants: `recipe-build-docker`, `recipe-build-cross`.
-- Lint all recipes: `pixi run -e conda-smithy lint` (CI-parity alternative: `pixi exec conda-smithy recipe-lint`).
-- Generate a recipe: `pixi run -e grayskull pypi <pkg>` (v1 format), or `pixi run -e local-recipes generate-recipe`; `generate-npm` / `generate-cran` / `generate-cpan` / `generate-luarocks` for other ecosystems.
+- Build one recipe natively (recommended default): `pixi run -e cfe recipe-build recipes/<name>` — rattler-build, auto-detects platform, layers conda-forge-pinning so `${{ python_min }}` resolves like upstream CI. Variants: `recipe-build-docker`, `recipe-build-cross`.
+- Lint all recipes: `pixi run -e cfe lint` — it runs `pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy recipe-lint --conda-forge`, the pin set once in `pixi.toml` `[feature.cfe-tasks.activation.env]`.
+- Generate a recipe: `pixi run -e grayskull pypi <pkg>` (v1 format), or `pixi run -e cfe generate-recipe`; `generate-npm` / `generate-cran` / `generate-cpan` / `generate-luarocks` for other ecosystems.
 - Full staged-recipes-style build of changed recipes: `python build-locally.py`.
 
 **Tests:**
-- CFE skill suite: `pixi run -e local-recipes test-skill` — scope with `--unit` / `--integration` / `--meta`, single test via `--keyword <expr>`; network tests are opt-in (`-m network`).
+- CFE skill suite: `pixi run -e cfe test-skill` — scope with `--unit` / `--integration` / `--meta`, single test via `--keyword <expr>`; network tests are opt-in (`-m network`).
 - A PyForge station: `pixi run -e pyforge-<station> pyforge-<station>-test` (e.g. `pixi run -e pyforge-warden pyforge-warden-test`).
 - **`pyforge-core` + all 8 PyForge stations** (mirrors `.github/workflows/pyforge-station-tests.yml`'s `core-test` + per-station jobs): `pixi run -e pyforge-guild pyforge-station-tests`. The `pyforge-core` leg runs first (Story 52.2: the sole-ownership meta-tests scan every station's tree, so CI fires it on any station change, not only shared surface). That workflow runs every station together whenever `pixi.toml`/`pixi.lock`/`pyforge-core`/`pyforge-testing-kit` changes ("shared surface") — easy to miss locally since most PRs touch only one station. Run this before pushing any change to those shared files; covers `pyforge-core-test` and each station's own `-test` task only, not atlas's Chromium/DuckDB/WASM setup, herald's browser check, or scribe's Postgres+pgvector service (`scribe-pg-up`).
 - Dashboard structural gate: `pixi run -e pyforge-atlas dashboard-dryrun` — builds the Dashboard object offline, but also runs the Playwright e2e/ARIA suite, which launches a real local server (not fully offline despite the gate's name).
@@ -370,7 +372,7 @@ When a BMAD agent's current story, task, or sub-task involves any of:
 - responding to a conda-forge build failure or staged-recipes review comment
 - packaging a PyPI / npm / CRAN / CPAN / LuaRocks / GitHub source as a conda artifact
 - working with `pin_subpackage`, `compiler()`, `stdlib()`, `noarch: python`, conda-forge selectors, or rattler-build features
-- interacting with `pixi run -e local-recipes …` recipe-build / autotick / submit-pr tasks
+- interacting with `pixi run -e cfe …` recipe-build / autotick / submit-pr tasks [`-e local-recipes` until 2026-12-03, steward Epic 159]
 - reading or modifying anything under `.claude/skills/conda-forge-expert/`, `.claude/scripts/conda-forge-expert/`, `.claude/data/conda-forge-expert/`
 
 …the agent **must** invoke the `conda-forge-expert` skill (via the `Skill` tool with `skill: conda-forge-expert`) before producing recipe code or running recipe-related tooling. The skill's 9-step autonomous loop, Operating Principles, Critical Constraints, and Build Failure Protocol are authoritative — the BMAD story file does not override them.
@@ -490,7 +492,7 @@ Skill-internal documentation (loaded on-demand when the skill activates):
 - **`.claude/data/conda-forge-expert/`** — mutable runtime state (cf_atlas.db, vdb/, cve/, mappings, caches). Gitignored.
 - **`.claude/tools/conda_forge_server.py`** — MCP server (the SDK's `MCPServer`; 46 tools on 2026-11-18) exposing tools across recipe-authoring + atlas-intelligence + project-scanning surfaces. Started by Claude Code at session boot; tool schemas surface at call time.
 
-**Three-place rule for a new CI script:** (1) canonical implementation at `.claude/skills/conda-forge-expert/scripts/<name>.py`; (2) thin CLI wrapper at `.claude/scripts/conda-forge-expert/<name>.py`; (3) a pixi task (`[feature.local-recipes.tasks.<name>]` in `pixi.toml`) plus an entry in the `SCRIPTS` list in `.claude/skills/conda-forge-expert/tests/meta/test_all_scripts_runnable.py`. Missing any one breaks that meta-test.
+**Three-place rule for a new CI script:** (1) canonical implementation at `.claude/skills/conda-forge-expert/scripts/<name>.py`; (2) thin CLI wrapper at `.claude/scripts/conda-forge-expert/<name>.py`; (3) a pixi task (`[feature.cfe-tasks.tasks.<name>]` in `pixi.toml` [`[feature.local-recipes.tasks.<name>]` until 2026-12-03, steward Epic 159]) plus an entry in the `SCRIPTS` list in `.claude/skills/conda-forge-expert/tests/meta/test_all_scripts_runnable.py`. Missing any one breaks that meta-test.
 
 **Atlas intelligence (v7.0+)** — `cf_atlas.db` ships 16 schema versions, 15 pipeline phases (B → N), and 17 CLIs. Daily-use entrypoints: `detail-cf-atlas`, `staleness-report`, `feedstock-health`, `whodepends`, `behind-upstream`, `cve-watcher`, `version-downloads`, `release-cadence`, `find-alternative`, `adoption-stage`, `scan-project`. All read-side CLIs are offline-safe. See `.claude/skills/conda-forge-expert/SKILL.md` § "Atlas Intelligence Layer" for the persona-mapped guide.
 

@@ -86,7 +86,7 @@ row C5:
    true today for all eleven files this repo customizes this way — Story
    31.4 widened the pool from 7 to 11 and closed the "4 ungoverned" gap).
 3. Record the edit in that spec's own `.memlog.md` — `spec-surface-check`
-   (run every session via `pixi run -e local-recipes detectors`) reds
+   (run every session via `pixi run -e pyforge-guild detectors`) reds
    `drift` on any planted edit to a governed file with no matching memlog
    line, and reports `uncovered` for a customized file named in no spec at
    all.

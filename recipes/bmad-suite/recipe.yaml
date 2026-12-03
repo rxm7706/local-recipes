@@ -3,9 +3,9 @@ schema_version: 1
 
 # BMAD suite metapackage — one install pulls every channel product at
 # upstream-aligned floors. Regenerate run pins with:
-#   pixi run -e local-recipes generate-bmad-suite
+#   pixi run -e cfe generate-bmad-suite
 # Build all members + metapackage locally:
-#   pixi run -e local-recipes build-bmad-suite
+#   pixi run -e cfe build-bmad-suite
 # Manifest: recipes/bmad-suite/suite-members.yaml
 
 context:

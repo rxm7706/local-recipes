@@ -221,7 +221,7 @@ def render_doc(target: str, schema: dict) -> str:
     lines.append("")
     lines.append("> **Auto-generated** by `.claude/skills/conda-forge-expert/scripts/gen_yml_reference.py`")
     lines.append("> from the upstream JSON Schema. Do not edit by hand — re-run")
-    lines.append("> `pixi run -e local-recipes gen-yml-reference` after the upstream schema changes.")
+    lines.append("> `pixi run -e cfe gen-yml-reference` after the upstream schema changes.")
     lines.append(">")
     lines.append(f"> **Schema source**: <{meta['url']}>")
     lines.append(">")

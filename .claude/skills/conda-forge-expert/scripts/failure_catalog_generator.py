@@ -88,7 +88,7 @@ _NEAR_ENFORCED_BY_RE = re.compile(
 
 CATALOG_HEADER = (
     "# GENERATED FILE — DO NOT HAND-EDIT.\n"
-    "# Regenerate with: pixi run -e local-recipes generate-failure-catalog\n"
+    "# Regenerate with: pixi run -e cfe generate-failure-catalog\n"
     "# Derived deterministically from .claude/skills/conda-forge-expert/SKILL.md's\n"
     '# "Recipe Authoring Gotchas" section. Hand edits are detectably wrong —\n'
     "# regenerating overwrites them; see tests/meta/test_failure_catalog_freshness.py.\n"

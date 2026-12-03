@@ -210,6 +210,15 @@
           "properties": { "kind": { "const": "tmpdir-on-disk" } }
         },
         {
+          "required": ["kind", "file", "prefix"],
+          "additionalProperties": false,
+          "properties": {
+            "kind": { "const": "tool-entries" },
+            "file": { "type": "string", "minLength": 1 },
+            "prefix": { "type": "string", "minLength": 1 }
+          }
+        },
+        {
           "required": ["kind", "var", "file"],
           "additionalProperties": false,
           "properties": {
