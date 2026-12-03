@@ -7,7 +7,7 @@ description: |
 
   USE THIS SKILL WHEN: creating or updating conda recipes, fixing conda-forge
   build failures, or performing any task related to conda packaging.
-version: 8.106.11
+version: 8.106.12
 allowed-tools: [conda_forge_server]
 ---
 
@@ -4732,6 +4732,7 @@ To run an off-cycle audit locally: `.claude/skills/conda-forge-expert/automation
 
 ## Version History
 
+- **v8.106.12** (Dec 3, 2026) — **the `read_pixi_config` tests pin the repository root, so the checkout's own `.pixi/config.toml` no longer leaks into them (PATCH; a test fixture only, no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.11** (Nov 29, 2026) — **mason deferral burn-down retro: the selector-gated `python_min` skip gets its test, the dead regex goes, and the pinning key is read at column 0 only (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.10** (Nov 29, 2026) — **mason deferral burn-down retro: a source URL is judged on a render with a probe version, and the platform-expansion guide cites G85 (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.9** (Nov 29, 2026) — **mason deferral burn-down: the hand-rolled data-directory list is frozen (PATCH; no new gotcha).** See `CHANGELOG.md`.
