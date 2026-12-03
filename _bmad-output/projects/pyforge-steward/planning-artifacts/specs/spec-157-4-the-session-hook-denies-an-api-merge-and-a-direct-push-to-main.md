@@ -2,7 +2,7 @@
 title: '157.4: the session hook denies an API merge and a direct push to main'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main
 spec: spec-pyforge-steward
 difficulty: 'medium'

@@ -728,3 +728,63 @@ sibling ledgers and the detector both use.
   recorded: 2026-12-02
   status: open
   close_when: each of Cursor, Antigravity and Devin CLI has one recorded compaction after which the agent quoted a card item, or a recorded observation that it did not and the mechanism that now carries the card
+
+### DW-scribe-43-review-2026-12-02-1: the parity meta-test reads a hook registration as present from a substring of its command
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks.md`
+  summary: `hook_registration_breaks` accepts any command under the event key that contains the hook script's path, so a matcher of `^$`, an `echo` of the path, or a `NoSuchTool` matcher all leave `test_every_live_verified_harness_registers_the_hook` passing
+  evidence: review mutations (three scratch edits, each exit 0); `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` `hook_registration_breaks`
+  location: src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L1
+  fix: give each harness the tool names its registering matcher must cover (Antigravity run_command, write_file, edit_file, call_mcp_tool; Claude Bash, Edit, Write, NotebookEdit and the MCP tools), require an interpreter token before the script path, and add a mutation case each
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-2: the moved Session guardrails section types a rule count no detector reads
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+  summary: `docs/reference/agents-md-on-trigger.md`'s moved § Session guardrails says "Twenty-one of this file's own rules", true today (24 session_denials, 21 plus 3 steward), but the next roster id makes it stale and nothing checks it
+  evidence: `docs/reference/agents-md-on-trigger.md` § Session guardrails; `docs/governance/guild-roster.json` session_denials
+  location: docs/reference/agents-md-on-trigger.md
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L4
+  fix: reword the sentence to point at `session_denials` without a number at the next guardrails Story (steward 158.3 to 158.5), or add a governance-currency rule for typed counts there
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-3: the bmad:context provenance line carries words the approved block does not
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+  summary: `AGENTS.md`'s bmad:context provenance line adds ", the operator's approval under ruling D82" to the approved block.md's "(scribe Story 43.1 cut)"; everything else inside the markers matches the approved block line for line
+  evidence: `AGENTS.md` the provenance line inside the bmad:context markers; the approved `block.md` (Phase 3 side-session notes, scribe-43-1-drafts)
+  location: AGENTS.md
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L5
+  fix: restore the approved wording at the next bmad-project-context refresh, or record the deviation in 43.1's Change Log
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-4: some dropped SKF gotchas survive only in older skill versions
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+  summary: the SKF house style (two gotchas a skill, D32) dropped about 36 of 58 prior gotcha items from the root; most still live in each active SKILL.md, but some (doctor "monitor requires --fleet", herald "deck exports needs --json", steward "MCP runs 3 read-only targets") survive only in older version directories' context-snippet.md
+  evidence: the review's per-item script (scratch); `.claude/skills/pyforge-*/active/pyforge-*/SKILL.md`
+  location: .claude/skills/pyforge-doctor/active/pyforge-doctor/SKILL.md; .claude/skills/pyforge-herald/active/pyforge-herald/SKILL.md; .claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L6
+  fix: check through skf-update-skill that each dropped gotcha is stated in its active SKILL.md, and add the ones that are not
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-5: harness_projection.py --write exits 1 after it removes a retired link
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
+  summary: `check()` judges a retired link from git's index even when `require_tracked` is false, so `--write` prints drift and exits 1 after a successful removal, though its docstring says post-write reminders are not drift
+  evidence: review reproduction in scratch (write rc 1); `scripts/harness_projection.py` `check`
+  location: scripts/harness_projection.py
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L8
+  fix: report a retired-but-still-indexed entry as a reminder after --write, or have --write run `git rm --cached` itself
+  owner: scribe
+  severity: low
+  status: open

@@ -2,7 +2,7 @@
 title: '136.1: the loop-home root resolves in one leaf function'
 type: 'refactor'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 136-1-the-loop-home-root-resolves-in-one-leaf-function
 spec: spec-pyforge-core
 difficulty: 'medium'
@@ -429,3 +429,4 @@ suites, Platform CI's local twin and `lint-types` exit 0
 - 2026-12-02, the Phase 3b merge turn: the lane took `harness-parity-phase3b` at `7ae3a8bcb9` in once (merge
   `e515e670e4`; memlogs resolved main-first, no `.py` conflict, no cited line of this Story's files moved by the base)
   and re-ran its suites, so status `in-review`. AC8 (`platform-ci-local-test`) is the coordinator's, at its merge.
+- 2026-12-02: AC8 evidenced by the coordinator on `harness-parity-phase3b` (the Phase 3b review's M3). Red first: with `client.py`'s `_loop_home_root` temporarily returning `loop_home_root()` (a scratch mutant, never committed), `pixi run --frozen -e pyforge-guild platform-ci-local-test` exits 1, failing `tests/test_marshal_loop_homes_portal.py::test_portal_client_without_declared_root_lists_nothing` (1 failed, 1625 passed); restored, it exits 0 (ruff clean; 101 and 1626 passed) at `f62008fce0`. Status `done`: lands in the Phase 3b PR (ruling D75).

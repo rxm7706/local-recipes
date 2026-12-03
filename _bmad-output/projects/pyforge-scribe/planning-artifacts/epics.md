@@ -1805,7 +1805,7 @@ So that no rule is cut off by a window I cannot see.
 **When** the measured draft is recorded before `ready-for-dev`, every other ready Phase 3 `AGENTS.md` edit has landed, the prose outside the managed blocks is cut by hand, the block is cut through `bmad-project-context` and the SKF block, kept at the root (D32), through `skf-export-skill`, every relocated section lands verbatim in `docs/reference/agents-md-on-trigger.md` behind a row of that doc's `## Index`, which one pointer row, added beside the root Read-on-trigger table's nine kept rows, names (ruling D48, worded by D52), and `governance-currency` reads that doc
 **Then** the root is at most 16,384 bytes and under 200 lines, the parity module asserts it, with a mutation case for each clause, Story 42.3's first-read mutation still reds a clause pushed past the first 16,384 bytes, and the draft, kept as a tracked companion file, and the final size each sit at most 16,128 bytes or within an operator's cap ruling recorded in the Change Log and the scribe memlog, the draft recorded before `ready-for-dev`
 **And** every H2 another file cites survives, the root's Read-on-trigger table holds exactly ten rows, its nine kept rows with their `When` cells unchanged and one more that names the on-trigger index, and that index names each relocated section and each of the twelve relocated pitfalls (D48, D52), § Session guardrails points at the roster's `session_denials` with no typed rule count, every station's tests that read `AGENTS.md` pass, and `governance-currency`, the docs map, the pixi-tasks page, steward's trigger-map test and spec-surface checks pass
-**Status:** backlog
+**Status:** done
 
 ### Story 43.2: a compact invariants card is re-injected after compaction
 
@@ -1821,7 +1821,7 @@ So that a long session keeps "the test fails before the change" to its end.
 **When** the card is written at `.agents/rules/invariants-card.md` (at most 2,048 bytes, `trigger: always_on`), each of its clauses maps to the `AGENTS.md` section that states it, the Cursor rule is generated from it with `alwaysApply: true`, and Claude Code prints it from a `SessionStart` hook matched on `compact`
 **Then** the parity module reds a card past 2,048 bytes, a bad frontmatter, a Cursor rule that differs from the card, a missing or failing `compact` hook, a card clause with no `AGENTS.md` anchor, and an `AGENTS.md` that stops naming the card, each with a mutation case
 **And** `AGENTS.md` names the card and its mechanisms in one line, the Change Log records one observed Claude Code `/compact` that re-injected the card, backed by a tracked transcript fixture whose hash, session and hook output the AC parses and whose scrub (named keys only, no home path, email or token) an AC checks, and two scribe deferred-work rows name Copilot, Codex and Devin cloud (no documented mechanism) and Cursor, Antigravity and Devin CLI (always-on, unverified after compaction)
-**Status:** backlog
+**Status:** done
 
 ### Story 43.3: the curated skills reach every harness through one generator
 
@@ -1837,7 +1837,7 @@ So that I can load the skill a task needs instead of guessing its rules.
 **When** `scripts/harness_projection.py --write` writes one relative link per curated skill (D11's fifteen and D33's three, eighteen) under `.agents/skills/`, which are force-added under the unchanged `/.agents/` rule, and one relative `SKILL.md` link per station skill at `.claude/skills/pyforge-<station>/SKILL.md` (D39), after marshal Story 136.4's skills half has landed
 **Then** the meta-test reds a missing, extra, dangling or misnamed link, a tracked entry that is not a link, a missing depth-1 station link, and a curated name whose two trees resolve to different files, and the generator's check exits 1 naming each drifted path
 **And** `.gitignore` keeps its `/.agents/` line, marshal's meta-test checks an untracked path under the tree and passes, the `.gitignore` comment (this Story's alone) says tracked entries there are force-added, steward's SKF test accepts the atlas depth-1 link but no flat package, every station suite and steward's trigger-map test pass, the estate and skills catalogs stay current, and a scribe deferred-work row and a team record name each loop home's `marshal adapters sync`
-**Status:** backlog
+**Status:** done
 
 ### Story 43.4: the parity meta-test checks each harness's caps and skills and hooks
 
@@ -1853,7 +1853,7 @@ So that parity is a gate, not a promise.
 **When** it gains `harness_window_breaks`, `skill_discovery_breaks`, `hook_registration_breaks` and `shadow_file_breaks`, each with fixture trees, a live assertion and a mutation case per clause, the fixture cases shown red against a stub first
 **Then** it exits 1, naming the clause, for an `AGENTS.md` past a harness's window, a curated skill a first-class harness cannot reach or reaches through a second file, a live-verified harness whose file does not register the session hook, or a tracked shadow file
 **And** it exits 0 on the live tree once 43.1, 43.3 and 158.2 have landed, and scribe's suites and steward's trigger-map test pass
-**Status:** backlog
+**Status:** done
 
 ### Story 43.5: the remaining personal rules are promoted and the stale ones deleted
 

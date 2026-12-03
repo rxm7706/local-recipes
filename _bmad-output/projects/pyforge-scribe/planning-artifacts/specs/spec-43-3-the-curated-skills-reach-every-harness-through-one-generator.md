@@ -2,7 +2,7 @@
 title: '43.3: the curated skills reach every harness through one generator'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 43-3-the-curated-skills-reach-every-harness-through-one-generator
 spec: spec-pyforge-scribe
 difficulty: 'medium'

@@ -2,7 +2,7 @@
 title: '136.2: an Antigravity dispatch profile launches agy once its hook is live-verified'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified
 spec: spec-pyforge-marshal
 difficulty: 'medium'

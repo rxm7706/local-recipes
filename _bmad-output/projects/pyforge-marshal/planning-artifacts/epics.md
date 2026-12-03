@@ -12394,7 +12394,7 @@ and on a stale pin, and passes on the moved tree, in CI's `pyforge-ci` environme
 **And** `contract.md` and the README list the module and the variable. Each station skill's citations that moved are
 re-pointed. The core, marshal, steward and doctor suites, `scripts-lib-test`, CI's scripts-suite step
 (`pixi run --frozen -e pyforge-ci pyforge-doctor-scripts-test`), `platform-ci-local-test` and `lint-types` exit 0.
-**Status:** backlog
+**Status:** done
 
 ### Story 136.2: an Antigravity dispatch profile launches agy once its hook is live-verified
 
@@ -12435,7 +12435,7 @@ overlay may clear `[workspace_trust]`, never set it.
 **And** an attended live smoke, in a fresh worktree agy has never trusted, is recorded only as observed (exit 0 with
 the word, or the trust prompt as seen). `verified` follows it. The marshal skill's moved citations are re-pointed.
 Marshal's suites and `lint-types` exit 0.
-**Status:** backlog
+**Status:** done
 
 ### Story 136.3: a Codex dispatch profile launches codex once its hook is live-verified
 

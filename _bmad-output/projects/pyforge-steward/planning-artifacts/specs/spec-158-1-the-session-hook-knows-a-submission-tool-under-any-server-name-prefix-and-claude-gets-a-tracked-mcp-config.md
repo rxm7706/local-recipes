@@ -2,7 +2,7 @@
 title: '158.1: the session hook knows a submission tool under any server-name prefix, and one meta-test holds every MCP config to one rule'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config
 spec: spec-pyforge-steward
 difficulty: 'medium'
