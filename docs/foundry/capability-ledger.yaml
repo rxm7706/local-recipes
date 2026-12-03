@@ -5,8 +5,8 @@
 # `pyforge steward cutover plan` writes it. verified-in-foundry is a state on a rebuild row, never a mode.
 schema: pyforge.capability-ledger/v1
 generated_by: pyforge steward cutover plan
-updated: "2026-11-30"
-source_sha: "61a9c63eeb4853012b64da3980986df55c9cce0b"
+updated: "2026-12-03"
+source_sha: "0554b21eb6ebe1b73153c77bdf69e44bb062252a"
 extract: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-foundry-capability-ledger/extract.md
 modes: [rebuild, retire, A-only, B-only, pending]
 states: [planned, rebuilding, verified-in-foundry, cut]
@@ -5851,6 +5851,36 @@ capabilities:
     mode: rebuild
     state: planned
     defaulted: "2026-11-30"
+  - id: pyforge-steward:CAP-187
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: nothing the estate runs invokes the `local-recipes` environment
+    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+    mode: B-only
+    note: never built; Stories 159.1, 159.4 and 159.6 (blocked) carry it (modes.md rule 7); rule 6 does not apply, the guard's subject is the whole estate
+  - id: pyforge-steward:CAP-188
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: the recipe factory runs in one slim environment, `cfe`
+    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+    mode: A-only
+    expiry: "mason:39.2"
+    note: runs through conda-forge-expert (modes.md rule 6); expiry anchored on mason Story 39.2 (blocked)
+  - id: pyforge-steward:CAP-189
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: the environments that can share a solve do, and none of them drifts
+    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+    mode: B-only
+    note: never built; Story 159.5 (blocked) carries it (modes.md rule 7)
+  - id: pyforge-steward:CAP-190
+    spec: pyforge-steward
+    station: pyforge-steward
+    heading: a recipe build finds the conda-forge pinning in the environment that runs it
+    path: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+    mode: A-only
+    expiry: "mason:39.2"
+    note: runs through conda-forge-expert (modes.md rule 6); expiry anchored on mason Story 39.2 (blocked)
   - id: pyforge-unifying-strategy:CAP-1
     spec: pyforge-unifying-strategy
     station: pyforge-steward
