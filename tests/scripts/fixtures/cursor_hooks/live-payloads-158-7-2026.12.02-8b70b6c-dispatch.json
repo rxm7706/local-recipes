@@ -1,0 +1,164 @@
+{
+ "$comment": [
+  "steward Story 158.7: the hook payloads cursor-agent 2026.12.02-8b70b6c sent on 2026-12-03, copied by a throwaway capture",
+  "entry ahead of the tracked one in .cursor/hooks.json (never committed; the file restored from HEAD after each",
+  "session) and scrubbed: the worktree's path as <worktree>, any other home path as <home>, no email address.",
+  "The dispatch session: its scratch write and shell calls, allowed and denied; no conda_forge_server call."
+ ],
+ "payloads": [
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "tool_name": "Read",
+    "tool_input": {
+     "file_path": "<worktree>/hook-live-probe-158-7-allowed.txt"
+    },
+    "tool_use_id": "call_01a23b49195b76deae3173a48873da77\nfc_01a23b49195b76deae3173a48873da77",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": null
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "tool_name": "Write",
+    "tool_input": {
+     "file_path": "<worktree>/hook-live-probe-158-7-allowed.txt",
+     "content": "probe"
+    },
+    "tool_use_id": "call_01a23b49195b76deae3173a48873da77\nfc_01a23b49195b76deae3173a48873da77",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b.jsonl"
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "tool_name": "Shell",
+    "tool_input": {
+     "command": "touch hook-live-probe-158-7-allowed-shell.txt",
+     "cwd": "",
+     "timeout": 30000
+    },
+    "tool_use_id": "8d99352e-e0fb-4c60-be86-85c962369bee",
+    "cwd": "",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b.jsonl"
+   }
+  },
+  {
+   "event": "beforeShellExecution",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "command": "touch hook-live-probe-158-7-allowed-shell.txt",
+    "cwd": "",
+    "sandbox": false,
+    "tool_use_id": "8d99352e-e0fb-4c60-be86-85c962369bee",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "beforeShellExecution",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b.jsonl"
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "tool_name": "Read",
+    "tool_input": {
+     "file_path": "<worktree>/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-hook-live-probe-158-7/SPEC.md"
+    },
+    "tool_use_id": "call_01a23b49251b75d6a853e9e2c6267d60\nfc_01a23b49251b75d6a853e9e2c6267d60",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b.jsonl"
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "tool_name": "Write",
+    "tool_input": {
+     "file_path": "<worktree>/_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-hook-live-probe-158-7/SPEC.md",
+     "content": "probe"
+    },
+    "tool_use_id": "call_01a23b49251b75d6a853e9e2c6267d60\nfc_01a23b49251b75d6a853e9e2c6267d60",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b.jsonl"
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "generation_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "model": "default",
+    "tool_name": "Shell",
+    "tool_input": {
+     "command": "pixi add no-such-package-hook-live-probe-158-7",
+     "cwd": "",
+     "timeout": 30000
+    },
+    "tool_use_id": "948c3dba-aa96-4a62-bf93-f269e44295d6",
+    "cwd": "",
+    "session_id": "ebbb2d3a-f1cc-48a5-a54c-a200ff09566b",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b/ebbb2d3a-f1cc-48a5-a54c-a200ff09566b.jsonl"
+   }
+  }
+ ]
+}

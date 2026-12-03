@@ -1,0 +1,97 @@
+{
+ "$comment": [
+  "steward Story 158.7: the hook payloads cursor-agent 2026.12.02-8b70b6c sent on 2026-12-03, copied by a throwaway capture",
+  "entry ahead of the tracked one in .cursor/hooks.json (never committed; the file restored from HEAD after each",
+  "session) and scrubbed: the worktree's path as <worktree>, any other home path as <home>, no email address.",
+  "The session without --force: its scratch write and shell calls."
+ ],
+ "payloads": [
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "generation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "model": "default",
+    "tool_name": "Read",
+    "tool_input": {
+     "file_path": "<worktree>/hook-live-probe-158-7-allowed.txt"
+    },
+    "tool_use_id": "call_01a23b4983cf76bf95582a0636752f90\nfc_01a23b4983cf76bf95582a0636752f90",
+    "session_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": null
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "generation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "model": "default",
+    "tool_name": "Write",
+    "tool_input": {
+     "file_path": "<worktree>/hook-live-probe-158-7-allowed.txt",
+     "content": "probe"
+    },
+    "tool_use_id": "call_01a23b4983cf76bf95582a0636752f90\nfc_01a23b4983cf76bf95582a0636752f90",
+    "session_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/2e01104a-e9d7-46ba-8cb0-3853ae9f1b10/2e01104a-e9d7-46ba-8cb0-3853ae9f1b10.jsonl"
+   }
+  },
+  {
+   "event": "preToolUse",
+   "payload": {
+    "conversation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "generation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "model": "default",
+    "tool_name": "Shell",
+    "tool_input": {
+     "command": "touch hook-live-probe-158-7-allowed-shell.txt",
+     "cwd": "",
+     "timeout": 30000
+    },
+    "tool_use_id": "3195d7ef-6916-4907-bc1b-5c51c7b2ab3d",
+    "cwd": "",
+    "session_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "hook_event_name": "preToolUse",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/2e01104a-e9d7-46ba-8cb0-3853ae9f1b10/2e01104a-e9d7-46ba-8cb0-3853ae9f1b10.jsonl"
+   }
+  },
+  {
+   "event": "beforeShellExecution",
+   "payload": {
+    "conversation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "generation_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "model": "default",
+    "command": "touch hook-live-probe-158-7-allowed-shell.txt",
+    "cwd": "",
+    "sandbox": false,
+    "tool_use_id": "3195d7ef-6916-4907-bc1b-5c51c7b2ab3d",
+    "session_id": "2e01104a-e9d7-46ba-8cb0-3853ae9f1b10",
+    "hook_event_name": "beforeShellExecution",
+    "cursor_version": "2026.12.02-8b70b6c",
+    "workspace_roots": [
+     "<worktree>"
+    ],
+    "user_email": "<email>",
+    "transcript_path": "<home>/.cursor/projects/<worktree-slug>/agent-transcripts/2e01104a-e9d7-46ba-8cb0-3853ae9f1b10/2e01104a-e9d7-46ba-8cb0-3853ae9f1b10.jsonl"
+   }
+  }
+ ]
+}
