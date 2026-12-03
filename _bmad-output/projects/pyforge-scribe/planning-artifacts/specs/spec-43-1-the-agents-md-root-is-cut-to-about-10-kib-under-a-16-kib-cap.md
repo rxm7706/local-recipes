@@ -2,7 +2,7 @@
 title: '43.1: the AGENTS.md root is cut under a 16 KiB cap'
 type: 'docs'
 created: '2026-11-30'
-status: 'draft'
+status: 'ready-for-dev'
 story: 43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap
 spec: spec-pyforge-scribe
 difficulty: 'hard'
