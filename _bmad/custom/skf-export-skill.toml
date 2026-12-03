@@ -1,0 +1,7 @@
+# Team override for skf-export-skill — local-recipes / PyForge estate.
+# Scribe Story 43.1 (rulings D6 and D32): the SKF managed section stays in the root AGENTS.md under D6's
+# 16,384-byte cap, so each station skill's snippet keeps only the lines scripts parse; the house style below.
+
+[workflow]
+
+snippet_format_path = "{project-root}/_bmad/custom/skf-snippet-format.md"

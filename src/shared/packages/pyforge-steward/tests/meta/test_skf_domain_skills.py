@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import json
+import os
 import re
 import subprocess
 import sys
@@ -55,7 +56,16 @@ def test_proof_station_had_no_skill_is_scribe_not_atlas():
     atlas_legacy = root / ".claude" / "skills" / "cf-atlas-legacy"
     assert atlas_legacy.is_dir()
     assert SKILL_NAME != "cf-atlas-legacy"
-    assert not (root / ".claude" / "skills" / "pyforge-atlas" / "SKILL.md").exists()
+    # No SKF flat package for atlas: the path is absent, or it is scribe Story 43.3's depth-1 link to the
+    # SKILL.md behind atlas's `active` link. A regular file, or a link that resolves elsewhere, is a flat package.
+    flat = root / ".claude" / "skills" / "pyforge-atlas" / "SKILL.md"
+    active = root / ".claude" / "skills" / "pyforge-atlas" / "active" / "pyforge-atlas" / "SKILL.md"
+    if flat.is_symlink():
+        assert os.path.realpath(flat) == os.path.realpath(active), (
+            f"{flat.relative_to(root)} is a link that resolves to {os.path.realpath(flat)}, not atlas's active SKILL.md"
+        )
+    else:
+        assert not flat.exists(), f"{flat.relative_to(root)} is an SKF flat package for atlas, not a depth-1 link"
 
 
 def test_compiled_skill_is_agentskills_compliant_with_provenance():

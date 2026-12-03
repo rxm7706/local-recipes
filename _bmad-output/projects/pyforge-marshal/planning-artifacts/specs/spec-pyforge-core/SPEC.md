@@ -2,7 +2,7 @@
 id: SPEC-pyforge-core
 spec: pyforge-core
 status: ready
-updated: "2026-11-30"   # RENDERED 2026-11-30 (operator ruling D36 of that day; the marshal Dream entry "Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked files" and the memlog decision entry of that date; operator rulings D30 and D31 of 2026-11-30 and D21 of 2026-11-29): CAP-15 minted (ready 2026-11-30, marshal Epic 136, Story 136.1) after CAP-14; FR-256 is the marshal PRD's; nothing else re-derived. Prior "2026-11-12"   # RE-DERIVED 2026-11-12 (marshal Story 117.8, the cutover-readiness integration; operator ruling (e) of 2026-11-10): CAP-7, CAP-8 and CAP-12..CAP-14 flip from (ready 2026-11-10) to (shipped 2026-11-12). Prior: RE-DERIVED 2026-11-10 (marshal Story 117.5, the cutover-readiness mint; operator rulings of 2026-11-10): every capability carries a dated marker; CAP-12..CAP-14 rendered from the mint's capability entries; CAP-1 and CAP-5..CAP-10 re-derived as built; Q1..Q3 closed; the Non-goals and two Constraints re-worded; owner-dream points at the station Dream; contract.md a companion; the surface: paths unchanged.
+updated: "2026-12-02"   # RENDERED 2026-12-02 (operator ruling D83, Phase 3b close): CAP-15 moves from ready to shipped 2026-12-02 (marshal Story 136.1 landed; CHAIN-STANDARD § 4); no capability text changes. Earlier   # RENDERED 2026-11-30 (operator ruling D36 of that day; the marshal Dream entry "Phase 3: one loop-home root, two new dispatch profiles, and loop homes that live with tracked files" and the memlog decision entry of that date; operator rulings D30 and D31 of 2026-11-30 and D21 of 2026-11-29): CAP-15 minted (ready 2026-11-30, marshal Epic 136, Story 136.1) after CAP-14; FR-256 is the marshal PRD's; nothing else re-derived. Prior "2026-11-12"   # RE-DERIVED 2026-11-12 (marshal Story 117.8, the cutover-readiness integration; operator ruling (e) of 2026-11-10): CAP-7, CAP-8 and CAP-12..CAP-14 flip from (ready 2026-11-10) to (shipped 2026-11-12). Prior: RE-DERIVED 2026-11-10 (marshal Story 117.5, the cutover-readiness mint; operator rulings of 2026-11-10): every capability carries a dated marker; CAP-12..CAP-14 rendered from the mint's capability entries; CAP-1 and CAP-5..CAP-10 re-derived as built; Q1..Q3 closed; the Non-goals and two Constraints re-worded; owner-dream points at the station Dream; contract.md a companion; the surface: paths unchanged.
 owner-dream: docs/dreams/pyforge-marshal.md
 surface:
   - src/shared/packages/pyforge-core/**            # the leaf itself
@@ -240,7 +240,7 @@ costs two stories of rework; deciding it now costs an epic ordering.
     add up to the whole collection; steward's
     trigger-map derivation finds no outside read and no root handoff in an unmarked core
     test module.
-- **CAP-15 — the loop-home root resolves in one leaf function.** (ready 2026-11-30) *(minted 2026-11-30)*
+- **CAP-15 — the loop-home root resolves in one leaf function.** (shipped 2026-12-02) *(minted 2026-11-30)*
   - **intent:** `pyforge.core.loop_home` answers where bmad-loop homes live.
     `loop_home_root_override(environ=None)` returns the `BMAD_LOOP_HOME_ROOT` value from
     `environ` (default the process environment), stripped, with `~` expanded and a relative

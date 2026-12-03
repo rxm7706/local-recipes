@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-02T18:33:14-06:00'
-      tree: 0b93ed580975f621ed690f68d7bc9a0c0c2a8ef9
+      derived_at: '2026-12-02T20:37:50-06:00'
+      tree: 935b3604e3ddb09abc407a235a4a5d73b5992d0b
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -234,6 +234,10 @@ pages:
     quadrant: reference
     owner: fleet
     kind: authored
+  - path: reference/agents-md-on-trigger.md
+    quadrant: reference
+    owner: scribe
+    kind: authored
   - path: reference/antigravity-developer-startup.md
     quadrant: reference
     owner: fleet
@@ -259,8 +263,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-12-02T18:33:14-06:00'
-      tree: 0b93ed580975f621ed690f68d7bc9a0c0c2a8ef9
+      derived_at: '2026-12-02T20:37:50-06:00'
+      tree: 935b3604e3ddb09abc407a235a4a5d73b5992d0b
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
@@ -283,8 +287,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-12-02T18:33:14-06:00'
-      tree: 0b93ed580975f621ed690f68d7bc9a0c0c2a8ef9
+      derived_at: '2026-12-02T20:37:50-06:00'
+      tree: 935b3604e3ddb09abc407a235a4a5d73b5992d0b
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -319,8 +323,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-12-02T18:33:14-06:00'
-      tree: 0b93ed580975f621ed690f68d7bc9a0c0c2a8ef9
+      derived_at: '2026-12-02T20:48:44-06:00'
+      tree: 2a243c4d4502f6851d8a15d7ef1fd54467fde590-dirty
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -340,8 +344,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-12-02T18:33:14-06:00'
-      tree: 0b93ed580975f621ed690f68d7bc9a0c0c2a8ef9
+      derived_at: '2026-12-02T20:37:50-06:00'
+      tree: 935b3604e3ddb09abc407a235a4a5d73b5992d0b
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet
