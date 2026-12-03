@@ -48,6 +48,7 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.agents/hooks.json'
       - '.agents/mcp_config.json'
       - '.agents/rules/invariants-card.md'
       - '.agents/skills/**'
@@ -109,6 +110,7 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.agents/hooks.json'
       - '.agents/mcp_config.json'
       - '.agents/rules/invariants-card.md'
       - '.agents/skills/**'
@@ -448,8 +450,10 @@ jobs:
             src/shared/packages/pyforge-scribe
           )
           scribe_live_paths=(
+            .agents/hooks.json
             .agents/rules/invariants-card.md
             .agents/skills
+            .claude/hooks/pre-shell.py
             .claude/memory
             .claude/settings.json
             '.claude/skills/*/SKILL.md'
@@ -458,6 +462,7 @@ jobs:
             .claude/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md
             .claude/skills/pyforge-scribe/0.1.3/pyforge-scribe/SKILL.md
             .claude/skills/pyforge-scribe/skill-brief.yaml
+            .cursor/hooks.json
             '.cursor/rules/*.mdc'
             .cursor/rules/scribe-recall.mdc
             .cursor/rules/specs.mdc

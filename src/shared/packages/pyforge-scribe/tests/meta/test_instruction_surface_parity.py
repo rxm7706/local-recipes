@@ -13,13 +13,15 @@ dangling team-memory path reds the scribe suite. Research (every harness's live 
 from __future__ import annotations
 
 import functools
+import importlib.util
 import json
 import os
 import re
 import stat
 import subprocess
 import sys
-from collections.abc import Callable
+import tomllib
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
 import pytest
@@ -1018,7 +1020,7 @@ def test_agents_md_root_fits_the_d6_cap() -> None:
     raw = _agents_md().read_bytes()
     assert d6_breaks(raw) == [], (
         f"AGENTS.md is {len(raw)} bytes and {raw.count(b'\n')} lines; "
-        f"ruling D6 caps the root at {D6_MAX_BYTES} bytes and {D6_MAX_LINES} lines"
+        "ruling D6 caps the root at 16384 bytes and 199 lines"
     )
 
 
@@ -1140,3 +1142,385 @@ _PAGE = (
 )
 def test_on_trigger_guard_names_each_break(agents: str, page: str | None, expected: list[str]) -> None:
     assert on_trigger_breaks(agents, ["a", "b"], page) == expected
+
+
+# ---------------------------------------------------------------- Story 43.4: each harness's window, skills and hooks
+# Story 43.4 (spec-pyforge-scribe CAP-27 as amended 2026-11-30 under rulings D42 and D46; rulings D6, D8, D9, D39): four
+# pure guards over a file map, each with fixture trees and one live assertion. The vendor numbers below were read on
+# 2026-11-29 from each vendor's live documentation, cited per row.
+
+#: Per-file and chain windows, in bytes.
+#: Devin reads up to 16 KiB (16,384 bytes) of each AGENTS.md: https://docs.devin.ai/onboard-devin/agents-md (read 2026-11-29).
+DEVIN_FILE_BYTES = 16384
+#: Antigravity truncates each rule file at 24,000 bytes: https://antigravity.google/docs/rules (read 2026-11-29).
+ANTIGRAVITY_FILE_BYTES = 24000
+#: Codex stops adding AGENTS.md files at project_doc_max_bytes, 32 KiB by default, for the root-to-cwd chain:
+#: https://learn.chatgpt.com/docs/agent-configuration/agents-md (read 2026-11-29).
+CODEX_CHAIN_BYTES = 32768
+_OUT_OF_SCOPE = ("archive/", "tests/fixtures/")
+
+
+def _in_scope(path: str) -> bool:
+    return not any(path.startswith(prefix) or f"/{prefix}" in path for prefix in _OUT_OF_SCOPE)
+
+
+def harness_window_breaks(files: Mapping[str, bytes]) -> list[str]:
+    """The window rows a file map breaks: ``d6``, ``devin``, ``antigravity``, ``codex``.
+
+    ``files`` maps each tracked repository-relative path the rows read to its bytes."""
+    broken: list[str] = []
+    root = files.get("AGENTS.md", b"")
+    if d6_breaks(root):
+        broken.append("d6")
+    agents = sorted(p for p in files if (p == "AGENTS.md" or p.endswith("/AGENTS.md")) and _in_scope(p))
+    if any(len(files[p]) > DEVIN_FILE_BYTES for p in agents):
+        broken.append("devin")
+    antigravity = ["AGENTS.md", "GEMINI.md"] + sorted(
+        p for p in files if p.startswith(".agents/rules/") and p.endswith(".md")
+    )
+    if any(len(files.get(p, b"")) > ANTIGRAVITY_FILE_BYTES for p in antigravity):
+        broken.append("antigravity")
+    for path in agents:
+        parts = path.split("/")[:-1]
+        chain = ["AGENTS.md"] + ["/".join(parts[: i + 1]) + "/AGENTS.md" for i in range(len(parts))]
+        if sum(len(files.get(p, b"")) for p in chain) > CODEX_CHAIN_BYTES:
+            broken.append("codex")
+            break
+    return broken
+
+
+#: The directories each first-class harness scans for project skills, at depth 1. Claude Code reads only
+#: `.claude/skills` (https://code.claude.com/docs/en/skills); Antigravity (https://antigravity.google/docs/skills) and
+#: Codex (https://learn.chatgpt.com/docs/build-skills) only `.agents/skills`; Cursor (https://cursor.com/docs/context/skills),
+#: Copilot (https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) and Devin
+#: (https://docs.devin.ai/product-guides/skills) both. All read 2026-11-29.
+SKILL_DIRS: Mapping[str, tuple[str, ...]] = {
+    "claude": (".claude/skills",),
+    "antigravity": (".agents/skills",),
+    "codex": (".agents/skills",),
+    "cursor": (".agents/skills", ".claude/skills"),
+    "copilot": (".agents/skills", ".claude/skills"),
+    "devin": (".agents/skills", ".claude/skills"),
+}
+#: Trees some harness scans that no curated skill may reach through (no third copy).
+FOREIGN_SKILL_DIRS = (".github/skills", ".cursor/skills", ".codex/skills", ".devin/skills")
+
+
+def skill_discovery_breaks(root: Path, curated: Iterable[str], tracked: Iterable[str]) -> list[str]:
+    """The harnesses that cannot reach a curated skill from one file, plus ``foreign`` for a tracked third tree."""
+    broken: list[str] = []
+    names = tuple(curated)
+    for harness, dirs in SKILL_DIRS.items():
+        for name in names:
+            hits = [h for h in (root / d / name / "SKILL.md" for d in dirs) if h.is_file()]
+            named = all(_skill_md_name(h) == name for h in hits)
+            if not hits or not named or len({os.path.realpath(h) for h in hits}) != 1:
+                broken.append(harness)
+                break
+    if any(p.startswith(f"{d}/") for p in tracked for d in FOREIGN_SKILL_DIRS):
+        broken.append("foreign")
+    return broken
+
+
+def _skill_md_name(path: Path) -> str | None:
+    match = re.search(r"^name:\s*['\"]?([^'\"\s]+)['\"]?\s*$", path.read_text(encoding="utf-8"), re.M)
+    return match.group(1) if match else None
+
+
+#: Each harness's own hook file and the pre-tool deny events that must register `.claude/hooks/pre-shell.py`.
+#: claude: https://code.claude.com/docs/en/hooks; cursor: https://cursor.com/docs/agent/hooks;
+#: antigravity: https://antigravity.google/docs/hooks; codex: https://learn.chatgpt.com/docs/agent-configuration/hooks;
+#: copilot: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/use-hooks;
+#: devin: https://docs.devin.ai/cli/extensibility/hooks; gemini: https://geminicli.com/docs/hooks/. All read 2026-11-29.
+HOOK_FILES: Mapping[str, tuple[str, tuple[str, ...]]] = {
+    "claude": (".claude/settings.json", ("PreToolUse",)),
+    "cursor": (".cursor/hooks.json", ("preToolUse", "beforeShellExecution")),
+    "antigravity": (".agents/hooks.json", ("PreToolUse",)),
+    "codex": (".codex/hooks.json", ("PreToolUse",)),
+    "copilot": (".github/hooks/*.json", ("preToolUse",)),
+    "devin": (".devin/hooks.v1.json", ("PreToolUse",)),
+    "gemini": (".gemini/settings.json", ("BeforeTool",)),
+}
+_SESSION_HOOK = ".claude/hooks/pre-shell.py"
+
+
+def _event_commands(data: object, event: str) -> list[str]:
+    """Every hook command registered on ``event`` anywhere in a parsed hook file."""
+    found: list[str] = []
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if key == event and isinstance(value, list):
+                found += [c for entry in value for c in _commands(entry)]
+            else:
+                found += _event_commands(value, event)
+    elif isinstance(data, list):
+        for item in data:
+            found += _event_commands(item, event)
+    return found
+
+
+def _commands(entry: object) -> list[str]:
+    if isinstance(entry, dict):
+        out = [entry["command"]] if isinstance(entry.get("command"), str) else []
+        for value in entry.values():
+            if isinstance(value, list):
+                out += [c for item in value for c in _commands(item)]
+        return out
+    return []
+
+
+def hook_registration_breaks(root: Path, verified: Iterable[str]) -> list[str]:
+    """The live-verified harnesses whose own file does not register the session hook on each deny event."""
+    broken: list[str] = []
+    for harness in verified:
+        row = HOOK_FILES.get(harness)
+        if row is None:
+            broken.append(harness)
+            continue
+        pattern, events = row
+        files = sorted(root.glob(pattern))
+        datas = []
+        for path in files:
+            try:
+                datas.append(json.loads(_strip_jsonc(path.read_text(encoding="utf-8"))))
+            except OSError, ValueError:
+                pass
+        if not datas or not all(
+            any(_SESSION_HOOK in c for d in datas for c in _event_commands(d, ev)) for ev in events
+        ):
+            broken.append(harness)
+    return broken
+
+
+#: Files that shadow AGENTS.md: Codex prefers AGENTS.override.md in a directory
+#: (https://learn.chatgpt.com/docs/agent-configuration/agents-md); Devin CLI reads AGENTS.local.md, AGENT.md and
+#: .windsurf/rules (https://docs.devin.ai/cli/extensibility/rules); Antigravity reads .agents/AGENTS.md and
+#: .agents/GEMINI.md (https://antigravity.google/docs/rules). All read 2026-11-29.
+_SHADOW_NAMES = ("AGENTS.override.md", "AGENT.md", "AGENTS.local.md")
+_SHADOW_PATHS = (".agents/AGENTS.md", ".agents/GEMINI.md")
+
+
+def shadow_file_breaks(tracked: Iterable[str]) -> list[str]:
+    """Each tracked file that shadows AGENTS.md, outside ``archive/`` and test fixtures."""
+    out: list[str] = []
+    for path in sorted(tracked):
+        if not _in_scope(path):
+            continue
+        name = path.rsplit("/", 1)[-1]
+        if name in _SHADOW_NAMES or path in _SHADOW_PATHS or path.startswith(".windsurf/") or "/.windsurf/" in path:
+            out.append(path)
+    return out
+
+
+def _tracked_paths() -> list[str]:
+    out = subprocess.run(
+        ["git", "-C", str(_repo_root()), "ls-files", "-z"], capture_output=True, text=True, check=True
+    ).stdout
+    return [p for p in out.split("\0") if p]
+
+
+def _window_files(root: Path, tracked: Iterable[str]) -> dict[str, bytes]:
+    wanted = [
+        p
+        for p in tracked
+        if p in ("AGENTS.md", "GEMINI.md")
+        or p.endswith("/AGENTS.md")
+        or (p.startswith(".agents/rules/") and p.endswith(".md"))
+    ]
+    return {p: (root / p).read_bytes() for p in wanted if (root / p).is_file()}
+
+
+@pytest.mark.parametrize(
+    ("files", "expected"),
+    [
+        ({"AGENTS.md": b"x" * 1000, "GEMINI.md": b"g"}, []),
+        ({"AGENTS.md": b"\n" * (D6_MAX_LINES + 1)}, ["d6"]),
+        ({"AGENTS.md": b"x", "src/pkg/AGENTS.md": b"x" * (DEVIN_FILE_BYTES + 1)}, ["devin"]),
+        ({"AGENTS.md": b"x", ".agents/rules/card.md": b"x" * (ANTIGRAVITY_FILE_BYTES + 1)}, ["antigravity"]),
+        ({"AGENTS.md": b"x" * 16000, "a/AGENTS.md": b"x" * 16000, "a/b/AGENTS.md": b"x" * 16000}, ["codex"]),
+        ({"AGENTS.md": b"x", "archive/old/AGENTS.md": b"x" * 40000}, []),
+    ],
+    ids=["clean", "d6", "devin", "antigravity", "codex", "archive-out-of-scope"],
+)
+def test_harness_window_guard_names_each_broken_row(files: dict[str, bytes], expected: list[str]) -> None:
+    assert harness_window_breaks(files) == expected
+
+
+def test_agents_md_fits_every_harness_window() -> None:
+    root = _repo_root()
+    files = _window_files(root, _tracked_paths())
+    assert "AGENTS.md" in files
+    assert harness_window_breaks(files) == [], f"windows broken: {harness_window_breaks(files)}"
+
+
+def _skill_tree(tmp_path: Path) -> Path:
+    """One station skill behind ``active`` (with its depth-1 link) and one plain skill, both under ``.agents/skills``."""
+    root = tmp_path / "repo"
+    station = root / ".claude" / "skills" / "pyforge-alpha"
+    (station / "0.1.0" / "pyforge-alpha").mkdir(parents=True)
+    (station / "0.1.0" / "pyforge-alpha" / "SKILL.md").write_text("---\nname: pyforge-alpha\n---\n", encoding="utf-8")
+    os.symlink("0.1.0", station / "active")
+    os.symlink("active/pyforge-alpha/SKILL.md", station / "SKILL.md")
+    (root / ".claude" / "skills" / "plain").mkdir(parents=True)
+    (root / ".claude" / "skills" / "plain" / "SKILL.md").write_text("---\nname: plain\n---\n", encoding="utf-8")
+    (root / ".agents" / "skills").mkdir(parents=True)
+    os.symlink("../../.claude/skills/pyforge-alpha/active/pyforge-alpha", root / ".agents" / "skills" / "pyforge-alpha")
+    os.symlink("../../.claude/skills/plain", root / ".agents" / "skills" / "plain")
+    return root
+
+
+def _drop_depth_one(root: Path) -> None:
+    (root / ".claude" / "skills" / "pyforge-alpha" / "SKILL.md").unlink()
+
+
+def _drop_agents_link(root: Path) -> None:
+    (root / ".agents" / "skills" / "plain").unlink()
+
+
+def _second_file(root: Path) -> None:
+    link = root / ".agents" / "skills" / "plain"
+    link.unlink()
+    (root / "copy" / "plain").mkdir(parents=True)
+    (root / "copy" / "plain" / "SKILL.md").write_text("---\nname: plain\n---\n", encoding="utf-8")
+    os.symlink("../../copy/plain", link)
+
+
+@pytest.mark.parametrize(
+    ("mutate", "tracked", "expected"),
+    [
+        (None, (), []),
+        (_drop_depth_one, (), ["claude"]),
+        (_drop_agents_link, (), ["antigravity", "codex"]),
+        (_second_file, (), ["cursor", "copilot", "devin"]),
+        (None, (".github/skills/plain/SKILL.md",), ["foreign"]),
+    ],
+    ids=["clean", "no-depth-one-link", "no-agents-link", "a-second-file", "a-foreign-tree"],
+)
+def test_skill_discovery_guard_names_each_broken_harness(
+    tmp_path: Path, mutate: Callable[[Path], None] | None, tracked: tuple[str, ...], expected: list[str]
+) -> None:
+    root = _skill_tree(tmp_path)
+    if mutate is not None:
+        mutate(root)
+    assert skill_discovery_breaks(root, ("pyforge-alpha", "plain"), tracked) == expected
+
+
+def _curated_skills(root: Path) -> tuple[str, ...]:
+    spec = importlib.util.spec_from_file_location("harness_projection_43_4", root / "scripts" / "harness_projection.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("harness_projection_43_4", module)
+    spec.loader.exec_module(module)
+    return tuple(module.CURATED_SKILLS)
+
+
+def test_every_curated_skill_reaches_every_harness_from_one_file() -> None:
+    root = _repo_root()
+    broken = skill_discovery_breaks(root, _curated_skills(root), _tracked_paths())
+    assert broken == [], f"a curated skill does not reach these harnesses from one file: {broken}"
+
+
+_GOOD_HOOK = {"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/pre-shell.py'}
+
+
+def _hook_tree(tmp_path: Path) -> Path:
+    root = tmp_path / "hooks"
+    (root / ".claude").mkdir(parents=True)
+    (root / ".cursor").mkdir()
+    (root / ".agents").mkdir()
+    (root / ".claude" / "settings.json").write_text(
+        json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [_GOOD_HOOK]}]}}), encoding="utf-8"
+    )
+    (root / ".cursor" / "hooks.json").write_text(
+        json.dumps({"version": 1, "hooks": {"preToolUse": [_GOOD_HOOK], "beforeShellExecution": [_GOOD_HOOK]}}),
+        encoding="utf-8",
+    )
+    (root / ".agents" / "hooks.json").write_text(
+        json.dumps({"guard": {"PreToolUse": [{"matcher": "run_command", "hooks": [_GOOD_HOOK]}]}}), encoding="utf-8"
+    )
+    return root
+
+
+def _cursor_drops_shell(root: Path) -> None:
+    path = root / ".cursor" / "hooks.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["hooks"]["beforeShellExecution"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def _antigravity_file_gone(root: Path) -> None:
+    (root / ".agents" / "hooks.json").unlink()
+
+
+def _claude_points_elsewhere(root: Path) -> None:
+    path = root / ".claude" / "settings.json"
+    path.write_text(path.read_text(encoding="utf-8").replace("pre-shell.py", "other.py"), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("mutate", "verified", "expected"),
+    [
+        (None, ("claude", "cursor", "antigravity"), []),
+        (_cursor_drops_shell, ("claude", "cursor", "antigravity"), ["cursor"]),
+        (_antigravity_file_gone, ("claude", "cursor", "antigravity"), ["antigravity"]),
+        (_claude_points_elsewhere, ("claude", "cursor", "antigravity"), ["claude"]),
+        (None, ("claude", "a-new-harness"), ["a-new-harness"]),
+        (None, ("codex",), ["codex"]),
+    ],
+    ids=[
+        "clean",
+        "cursor-no-shell-event",
+        "antigravity-no-file",
+        "claude-other-script",
+        "no-table-row",
+        "codex-no-file",
+    ],
+)
+def test_hook_registration_guard_names_each_broken_harness(
+    tmp_path: Path, mutate: Callable[[Path], None] | None, verified: tuple[str, ...], expected: list[str]
+) -> None:
+    root = _hook_tree(tmp_path)
+    if mutate is not None:
+        mutate(root)
+    assert hook_registration_breaks(root, verified) == expected
+
+
+def _live_verified_harnesses(root: Path) -> list[str]:
+    """Each packaged marshal profile with ``hook_live_verified`` set (only a live denial writes it, ruling D9)."""
+    profiles = root / "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles"
+    out = []
+    for path in sorted(profiles.glob("*.toml")):
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        if data.get("hook_live_verified"):
+            out.append(str(data.get("name", path.stem)))
+    return out
+
+
+def test_every_live_verified_harness_registers_the_hook() -> None:
+    root = _repo_root()
+    verified = _live_verified_harnesses(root)
+    assert "claude" in verified, "claude's profile is live-verified; the profile scan went blind"
+    broken = hook_registration_breaks(root, verified)
+    assert broken == [], f"live-verified harnesses that do not register {_SESSION_HOOK}: {broken}"
+
+
+@pytest.mark.parametrize(
+    ("tracked", "expected"),
+    [
+        (("AGENTS.md", "src/pkg/AGENTS.md", ".agents/hooks.json"), []),
+        (("src/pkg/AGENTS.override.md",), ["src/pkg/AGENTS.override.md"]),
+        (("AGENT.md",), ["AGENT.md"]),
+        (("docs/AGENTS.local.md",), ["docs/AGENTS.local.md"]),
+        ((".agents/AGENTS.md",), [".agents/AGENTS.md"]),
+        ((".agents/GEMINI.md",), [".agents/GEMINI.md"]),
+        ((".windsurf/rules/x.md",), [".windsurf/rules/x.md"]),
+        (("archive/old/AGENTS.override.md", "tests/fixtures/AGENT.md"), []),
+    ],
+    ids=["clean", "override", "agent-md", "local", "agents-agents", "agents-gemini", "windsurf", "out-of-scope"],
+)
+def test_shadow_file_guard_names_each_shadow(tracked: tuple[str, ...], expected: list[str]) -> None:
+    assert shadow_file_breaks(tracked) == expected
+
+
+def test_no_tracked_file_shadows_agents_md() -> None:
+    assert shadow_file_breaks(_tracked_paths()) == []
