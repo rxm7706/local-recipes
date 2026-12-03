@@ -376,11 +376,6 @@ pixi run -e pyforge-guild bmad-preflight
 # Full diagnostic on the dev environment (also: run_system_health_check MCP tool)
 pixi run -e cfe health-check
 
-# Kedro-migration prototype (docs/specs/cfe-atlas-datapipeline-kedro-migration.md):
-# interactive kedro-viz DAG of the TARGET-STATE atlas pipeline / <1 s stub smoke run
-pixi run -e pyforge-atlas kedro-viz-proto
-pixi run -e pyforge-atlas kedro-run-proto
-
 # List root packages of a pixi/conda env's resolved dep graph (works for any env)
 pixi run -e cfe env-inspect                              # active env
 pixi run -e cfe env-inspect -- --environment build       # another pixi env
