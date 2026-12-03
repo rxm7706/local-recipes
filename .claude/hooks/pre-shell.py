@@ -2875,18 +2875,24 @@ def _mason_submit_denied(tokens: list[str]) -> bool:
 
 
 def _cfe_submit_denied(tokens: list[str]) -> bool:
+    """An outward CFE submission: the `submit-pr` / `prepare-pr` task, or its script, without `--dry-run`.
+
+    Keyed on the task name and never on the environment's name (steward Story 159.1,
+    spec-pyforge-steward CAP-188): the factory's tasks move from `local-recipes` to `cfe`, and the
+    denial holds in whichever environment runs them, the default one included.
+    """
     command = _command_tokens(tokens)
     if len(command) >= 2 and command[0] == "pixi" and command[1] == "run":
-        env, rest = _pixi_run_env(command)
+        _env, rest = _pixi_run_env(command)
         task = next((tok for tok in rest if not tok.startswith("-")), None)
-        if env == "local-recipes" and task in ("submit-pr", "prepare-pr") and "--dry-run" not in tokens:
+        if task in ("submit-pr", "prepare-pr") and "--dry-run" not in tokens:
             return True
-        if env != "local-recipes" and len(command) == len(tokens):
-            return False  # as before Story 134.2, for the form with no assignment before it
     for tok in tokens:
-        if tok.endswith("submit_pr.sh"):
+        # The script itself, by its file name: a test module such as `test_submit_pr.py` is not it.
+        name = Path(tok).name
+        if name == "submit_pr.sh":
             return True
-        if tok.endswith("submit_pr.py") or tok.endswith("prepare_pr.py"):
+        if name in ("submit_pr.py", "prepare_pr.py"):
             if "--dry-run" not in tokens:
                 return True
     return False

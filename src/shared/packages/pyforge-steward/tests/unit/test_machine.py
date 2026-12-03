@@ -886,6 +886,60 @@ def test_a_file_probe_takes_a_relative_and_an_absolute_path(tmp_path: Path) -> N
     assert (_status(report, "rel").status, _status(report, "abs").status) == (OK, OK)
 
 
+def test_a_tool_entry_under_the_factory_prefix_is_marked_by_name_only(tmp_path: Path) -> None:
+    """Story 159.1 (spec-pyforge-steward CAP-187): `steward init` names an operator's MCP entry whose command sits under
+    `.pixi/envs/local-recipes`, top level or in a project, and never prints the command, an argument or an env value."""
+    doc = _doc(
+        _row("tool-entry", {"kind": "tool-entries", "file": "~/.claude.json", "prefix": ".pixi/envs/local-recipes"})
+    )
+    _checkout(tmp_path, doc)
+    absent = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (absent.status, absent.detail) == (
+        OK,
+        "~/.claude.json does not exist, so no entry of it runs a command under .pixi/envs/local-recipes",
+    )
+
+    config = {
+        "mcpServers": {
+            "gemini": {"command": "/repo/.pixi/envs/local-recipes/bin/python3", "env": {"TOKEN": SECRET}},
+            "fine": {"command": "/repo/.pixi/envs/cfe/bin/python3"},
+        },
+        "projects": {
+            "/repo": {
+                "mcpServers": {
+                    "conda_forge_server": {"command": "python3", "args": ["/repo/.pixi/envs/local-recipes/bin/x"]},
+                    "other": {"command": "pixi", "args": ["run", "-e", "cfe", "python", "server.py"]},
+                }
+            },
+            "/elsewhere": {"mcpServers": {}},
+        },
+    }
+    (tmp_path / "home").mkdir()
+    (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
+    report = _one(tmp_path, doc, _deps(tmp_path))
+    found = _status(report, "tool-entry")
+    assert found.status == FAIL
+    assert found.detail == (
+        "~/.claude.json: /repo > conda_forge_server, gemini run a command under .pixi/envs/local-recipes"
+    )
+    for rendered in (machine.format_report(report), json.dumps(machine.report_payload(report))):
+        assert SECRET not in rendered
+        assert "/bin/python3" not in rendered
+
+    config["mcpServers"].pop("gemini")
+    config["projects"]["/repo"]["mcpServers"].pop("conda_forge_server")
+    (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
+    clean = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (clean.status, clean.detail) == (OK, "no entry of ~/.claude.json runs a command under .pixi/envs/local-recipes")
+
+    (tmp_path / "home" / ".claude.json").write_text("{not json", encoding="utf-8")
+    broken = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (broken.status, broken.detail) == (
+        FAIL,
+        "~/.claude.json could not be read as JSON, so its entries could not be checked",
+    )
+
+
 def test_sysctl_is_not_applicable_off_linux(tmp_path: Path) -> None:
     doc = _doc(_row("inotify", {"kind": "sysctl", "key": "fs.inotify.max_user_instances", "min": 1024}))
     result = _status(_one(tmp_path, doc, _deps(tmp_path, platform="osx-arm64")), "inotify")

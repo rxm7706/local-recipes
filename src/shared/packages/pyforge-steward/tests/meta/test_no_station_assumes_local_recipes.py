@@ -25,6 +25,7 @@ from __future__ import annotations
 
 import ast
 import re
+import subprocess
 from pathlib import Path
 
 import pytest
@@ -124,3 +125,183 @@ def test_guard_sees_an_argv_and_a_path_but_not_a_docstring(tmp_path: Path) -> No
     )
     hits = sorted(line for line, _ in _runtime_offenders(sample))
     assert hits == [2, 3, 8], hits
+
+
+# --- steward Story 159.1 (spec-pyforge-steward CAP-187): the repository-scope guard -------------------------------
+#
+# The station guard above reads station `src/` only. Nothing the estate runs may invoke `local-recipes` (operator
+# ruling 1 of 2026-12-03; the environment stays defined as the operator's personal lab), so this guard reads the
+# whole tracked tree's executable and configuration text: Python string constants (docstrings exempt, comments never
+# reach the AST), shell, YAML, TOML and JSON lines with their comments stripped. Prose (`.md`), archives, Tier-2
+# planning artifacts, harness-owned operator records and generated locks are not read; Story 159.4's sweep keeps the
+# prose accurate.
+
+#: An active reference: an `-e`/`--environment` argument, a path under the environment's prefix, a workflow or task
+#: that names it as the environment to run in.
+_ACTIVE_REF = re.compile(
+    r"(\.pixi/envs/local-recipes\b"
+    r"|(?:^|[\s\"'\[,(=`])-e[\s\"',=]+local-recipes\b"
+    r"|--environment[\s\"',=]+local-recipes\b"
+    r"|\benvironments?\s*[:=]\s*\[?[^\n#]*\blocal-recipes\b"
+    r"|\benvironment\s*=\s*[\"']local-recipes[\"'])"
+)
+_SCANNED_SUFFIXES = frozenset({".py", ".sh", ".bash", ".yml", ".yaml", ".toml", ".json", ".cfg", ".ini"})
+#: Not executable or configuration text the estate runs: archives, Tier-2 planning artifacts, harness-owned operator
+#: records, frozen skill snapshots, decks, and generated locks.
+_NOT_SCANNED_PREFIXES = (
+    "archive/",
+    "_bmad-output/",
+    ".bmad-loop/",
+    "presentations/",
+    ".claude/skills/cf-atlas-legacy/",
+)
+_NOT_SCANNED_FILES = frozenset({"pixi.lock", "environment.yaml"})
+#: Files that name the environment on purpose, each with its reason. Nothing else may.
+_EXEMPT: dict[str, str] = {
+    "src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py": (
+        "this guard, its pattern and its planted fixtures"
+    ),
+}
+
+
+def _strip_comment(line: str) -> str:
+    """``line`` up to a `#` that is outside quotes (shell, YAML, TOML, INI)."""
+    quote = ""
+    for index, char in enumerate(line):
+        if quote:
+            if char == quote:
+                quote = ""
+        elif char in ("'", '"'):
+            quote = char
+        elif char == "#" and (index == 0 or line[index - 1].isspace()):
+            return line[:index]
+    return line
+
+
+def _active_refs(path: Path, rel: str) -> list[tuple[int, str]]:
+    """Every active reference to the environment in one tracked file, as ``(line, text)``."""
+    try:
+        text = path.read_text(encoding="utf-8")
+    except (OSError, UnicodeDecodeError):
+        return []
+    if "local-recipes" not in text:
+        return []
+    if rel.endswith(".py"):
+        try:
+            tree = ast.parse(text)
+        except SyntaxError:  # pragma: no cover - a broken file is another test's finding
+            return []
+        exempt = _docstring_nodes(tree)
+        found: list[tuple[int, str]] = []
+        for node in ast.walk(tree):
+            if isinstance(node, (ast.List, ast.Tuple)):
+                for a, b in zip(node.elts, node.elts[1:]):
+                    if (
+                        isinstance(a, ast.Constant)
+                        and a.value in ("-e", "--environment")
+                        and isinstance(b, ast.Constant)
+                        and b.value == "local-recipes"
+                        and b.lineno not in exempt
+                    ):
+                        found.append((b.lineno, f"{a.value} local-recipes (argv)"))
+            if isinstance(node, ast.Constant) and isinstance(node.value, str) and node.lineno not in exempt:
+                value = node.value
+                if "local-recipes" in value and _ACTIVE_REF.search(value) and not _NAME_NOT_ENV.search(value):
+                    found.append((node.lineno, value.strip()[:100]))
+        return sorted(set(found))
+    found = []
+    strip = not rel.endswith(".json")
+    for number, line in enumerate(text.splitlines(), 1):
+        code = _strip_comment(line) if strip else line
+        if "local-recipes" in code and _ACTIVE_REF.search(code) and not _NAME_NOT_ENV.search(code):
+            found.append((number, code.strip()[:100]))
+    return found
+
+
+def _scanned(rel: str, path: Path) -> bool:
+    if rel in _NOT_SCANNED_FILES or rel.startswith(_NOT_SCANNED_PREFIXES):
+        return False
+    if path.suffix in _SCANNED_SUFFIXES:
+        return True
+    if path.suffix == "" and path.is_file():
+        try:
+            with path.open("rb") as handle:
+                return handle.read(2) == b"#!"
+        except OSError:
+            return False
+    return False
+
+
+def _tracked_files() -> list[str]:
+    result = subprocess.run(
+        ["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True, timeout=120
+    )
+    return sorted(name for name in result.stdout.decode("utf-8").split("\0") if name)
+
+
+def test_no_tracked_file_invokes_the_local_recipes_env() -> None:
+    offenders: list[str] = []
+    for rel in _tracked_files():
+        if rel in _EXEMPT:
+            continue
+        path = ROOT / rel
+        if not _scanned(rel, path):
+            continue
+        for number, text in _active_refs(path, rel):
+            offenders.append(f"{rel}:{number}: {text!r}")
+    assert not offenders, (
+        f"{len(offenders)} active reference(s) to the `local-recipes` environment, which nothing the estate runs may "
+        "invoke (spec-pyforge-steward CAP-187; it stays defined as the operator's personal lab): run the recipe "
+        "factory's tasks in `-e cfe` and Guild tasks in `-e pyforge-guild`:\n  " + "\n  ".join(offenders)
+    )
+
+
+def test_every_exemption_names_a_tracked_file_that_still_names_the_env() -> None:
+    tracked = set(_tracked_files())
+    stale = [rel for rel in _EXEMPT if rel not in tracked]
+    assert not stale, f"exemptions for files that are gone: {stale}"
+
+
+def test_repo_guard_reads_code_and_config_but_not_prose(tmp_path: Path) -> None:
+    planted = {
+        "argv.py": (
+            '"""pixi run -e local-recipes test -- a docstring is prose."""\n'
+            'ARGV = ["pixi", "run", "-e", "local-recipes", "test-ci"]\n'
+            "# pixi run -e local-recipes test -- a comment never reaches the AST\n"
+            'REPO = "rxm7706/local-recipes"\n',
+            [2],
+        ),
+        "workflow.yml": (
+            "jobs:\n"
+            "  net:\n"
+            "    steps:\n"
+            "      # environments: local-recipes -- a comment\n"
+            "      - uses: prefix-dev/setup-pixi@v0\n"
+            "        with:\n"
+            "          environments: local-recipes\n"
+            "      - run: pixi run --frozen -e local-recipes test-ci  # trailing comment\n",
+            [7, 8],
+        ),
+        "mcp.json": (
+            '{"mcpServers": {"cf": {"command": "pixi", "args": ["run", "-e", "local-recipes", "python", "x.py"]}}}\n',
+            [1],
+        ),
+        "tasks.toml": (
+            "# depends-on = [{ task = \"t\", environment = \"local-recipes\" }]\n"
+            'pr = { depends-on = [{ task = "test-ci", environment = "local-recipes" }] }\n'
+            'python = ".pixi/envs/local-recipes/bin/python"\n',
+            [2, 3],
+        ),
+        "build.sh": (
+            "#!/usr/bin/env bash\n"
+            "# reads .pixi/envs/local-recipes/conda_build_config.yaml -- a comment\n"
+            'CBC=".pixi/envs/local-recipes/conda_build_config.yaml"\n',
+            [3],
+        ),
+    }
+    for name, (body, expected) in planted.items():
+        path = tmp_path / name
+        path.write_text(body, encoding="utf-8")
+        assert _scanned(name, path), name
+        hits = [number for number, _ in _active_refs(path, name)]
+        assert hits == expected, (name, hits)

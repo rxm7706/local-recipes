@@ -27,7 +27,7 @@
 #   declared_in the tracked file a floor or a list in the row is read from (a meta-test holds the two together)
 #
 # Probe kinds (closed): tool, command, environments, session-finding, register-probe, env-sync, git-config,
-# git-hooks, locale-utf8, env-or-file, file, sysctl, tmpdir-on-disk. `{found:<id>}` in a command's argv is the tool
+# git-hooks, locale-utf8, env-or-file, file, sysctl, tmpdir-on-disk, tool-entries. `{found:<id>}` in a command's argv is the tool
 # the row <id> found; `{platform}` in a command's argv, stdout_match or miss_note is this machine's pixi platform name.
 # A command's miss_note replaces its last output line in the detail when stdout_match finds nothing, and a command
 # killed by a signal is named by the signal, never by its output.
@@ -369,6 +369,20 @@ checks:
       who: agent
       note: "it installs the default tier into a detached worktree, runs its lanes and writes a journal under .steward/estate-refresh/; a red row in that journal names the environment or lane to fix (long-running)"
       doc: docs/how-to/refresh-the-estate.md
+
+  - id: tool-entry-in-factory-env
+    profile: desktop
+    class: configuration
+    severity: advisory
+    what: no MCP server entry in the operator's ~/.claude.json (top level or any project) runs a command under .pixi/envs/local-recipes; that environment stays defined as the operator's personal lab, and nothing the estate relies on runs in it (spec-pyforge-steward CAP-187). Only entry names are reported.
+    probe:
+      kind: tool-entries
+      file: ~/.claude.json
+      prefix: .pixi/envs/local-recipes
+    remedy:
+      command: claude mcp list
+      who: operator
+      note: re-point each named entry at the cfe environment, for example `pixi run --frozen -e cfe python .claude/tools/conda_forge_server.py`; no agent writes ~/.claude.json
 
   - id: claude-instruction-mode
     profile: desktop

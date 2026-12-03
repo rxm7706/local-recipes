@@ -580,7 +580,7 @@
     {
       "id": "outward-package-submission",
       "applies_to": "bash",
-      "trigger": "mason recipe submit or package ship with --yes; CFE submit-pr/prepare-pr without --dry-run; feedrattler; conda-smithy register-github/register-ci/register-feedstock-token/update-anaconda-token and aliases",
+      "trigger": "mason recipe submit or package ship with --yes; CFE submit-pr/prepare-pr without --dry-run, as a pixi task in any environment or as the script itself (steward Story 159.1); feedrattler; conda-smithy register-github/register-ci/register-feedstock-token/update-anaconda-token and aliases",
       "reason": "Package and feedstock submission is outward work -- hand the operator `pyforge mason recipe submit <recipe_dir> --yes` or `pyforge mason package ship --to <targets>` and wait for explicit confirmation; dry-run submit/prepare only until they approve a real run."
     },
     {
