@@ -92,6 +92,11 @@ SKIP_SITES: Mapping[tuple[str, str, str], str] = {
     ("meta/test_instruction_surface_parity.py", "test_compact_hook_check_reds_each_planted_break", "mark.skipif"): (
         _WIN32_SH
     ),
+    # Story 43.1, AC18: the kept rows are read at the merge-base with origin/main, which CI's pull-request checkout
+    # (the merge commit at depth 2) does not carry; the local full preflight runs it, as the testing kit's guards do.
+    ("meta/test_instruction_surface_parity.py", "_kept_when_cells", "skip"): (
+        "no refs/remotes/origin/main in the checkout: the AGENTS.md kept rows are read at its merge-base with HEAD"
+    ),
     (
         "unit/test_compile.py",
         "test_transcript_surface_unreadable_root_warns_and_contributes_zero_nodes",
