@@ -1608,14 +1608,17 @@ def _loop_home_roots(cwd: str) -> list[Path]:
 
 def _unexpanded_loop_home_words(words: list[str]) -> bool:
     """Operands the hook cannot expand (`${HOME:?}`, `$(echo ~)`, a backtick) that name a loop-home root's directory:
-    the default's (core's `LOOP_HOME_DIRNAME`) or, with the override set, the override's. The session's shell may expand
+    the default's (core's `LOOP_HOME_DIRNAME`), the override's variable (core's `ENV_LOOP_HOME_ROOT`) or, with the
+    override set, its basename. The session's shell may expand
     them to a loop home, so they are read as one (the Phase 3b final review, M1). The words are read together, since an
     unquoted `$(echo ~)/...` splits into two."""
     text = os.path.expandvars(" ".join(words))
     if "$" not in text and "`" not in text:
         return False
     module = _core_module(_LOOP_HOME_MODULE)
-    names = {module.LOOP_HOME_DIRNAME}
+    # The override's own variable (`${...:?}`, `$(printenv ...)`) names its root too; unset, the shell's `:?` aborts
+    # (the re-review of the Phase 3b final review's fix, M1).
+    names = {module.LOOP_HOME_DIRNAME, module.ENV_LOOP_HOME_ROOT}
     override = module.loop_home_root_override()
     if override is not None and override.name:
         names.add(override.name)
