@@ -4077,7 +4077,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "d5b1a1fdac845699662fc69c977e45e308013628"
+  "memlog": "d8acaf52679ea9ea9eafd477e2e79b6bbf00d105"
  },
  "pyforge-steward/spec-foundry-capability-ledger": {
   "files": {},
