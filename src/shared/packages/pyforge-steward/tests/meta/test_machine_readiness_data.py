@@ -17,8 +17,10 @@ from __future__ import annotations
 
 import argparse
 import copy
+import dataclasses
 import json
 import re
+import shutil
 import subprocess
 import tomllib
 from collections.abc import Sequence
@@ -42,6 +44,7 @@ DESKTOP_ROWS = (
     "env-guild", "env-preflight-lanes",
     "env-yaml-sync", "bmad-method", "station-clis", "station-clis-own-env", "warden-doctor", "mason-recipe",
     "token-kit", "scribe-pg", "platform-servers", "playwright-chromium", "manticore-studio", "estate-verified",
+    "claude-instruction-mode", "mcp-conda-forge-server", "cfe-data", "gh-token", "loop-homes", "tmux",
 )  # fmt: skip
 OTHER_ROWS = {
     "container": (
@@ -56,6 +59,17 @@ OTHER_ROWS = {
     "ocp": ("crc", "oc", "crc-pull-secret", "crc-running"),
     "nkp": ("nic", "nkp-docker"),
 }
+#: Story 158.6 (spec-pyforge-steward CAP-183, amended 2026-11-30): the six advisory desktop rows, each with its class
+#: and the remedy's ``who``.
+ROWS_158_6 = {
+    "claude-instruction-mode": ("configuration", "operator"),
+    "mcp-conda-forge-server": ("usable", "agent"),
+    "cfe-data": ("usable", "operator"),
+    "gh-token": ("configuration", "operator"),
+    "loop-homes": ("configuration", "operator"),
+    "tmux": ("software", "operator"),
+}
+CFE_DATA = ("cf_atlas.db", "cf_atlas_meta.json")
 #: Words that would make a probe a write: no row's command may carry one as its verb.
 WRITE_VERBS = frozenset(
     {
@@ -737,6 +751,10 @@ def _everything_present(
     pull = tmp_path / "home" / ".config" / "openshift" / "pull-secret.json"
     pull.parent.mkdir(parents=True)
     pull.write_text("{}", encoding="utf-8")
+    cfe = tmp_path / ".claude" / "data" / "conda-forge-expert"
+    cfe.mkdir(parents=True)
+    for name in CFE_DATA:
+        (cfe / name).write_text("{}", encoding="utf-8")
     register = {str(row["package"]): row for row in yaml.safe_load(_read(repo_root, REGISTER))["rows"]}
     recorder = _Recorder()
     deps = MachineDeps(
@@ -744,7 +762,7 @@ def _everything_present(
         runner=recorder,
         which=lambda name: f"/bin/{name}",
         platform=platform,
-        environ={"LANG": "en_US.UTF-8", "LANGFLOW_SUPERUSER_PASSWORD": "set"},
+        environ={"LANG": "en_US.UTF-8", "LANGFLOW_SUPERUSER_PASSWORD": "set", "GH_TOKEN": "set"},
         home=tmp_path / "home",
         session_findings=lambda _root, names: {name: (True, f"{name} ok") for name in names},
         register_row=lambda _root, package: register.get(package),
@@ -885,3 +903,130 @@ def test_gh_status_write_is_not_ok_for_an_account_without_push_permission(
     assert check["remedy"]["who"] == "operator", check
     (argv,) = [call for call in recorder.calls if call[:2] == ["gh", "api"]]
     assert argv == ["gh", "api", "repos/rxm7706/local-recipes", "--jq", ".permissions.push"]
+
+
+# ── Story 158.6: six advisory desktop rows ──────────────────────────────────────────────────────────────────────
+
+
+def test_desktop_rows_pin_the_six_advisory_rows(doc: dict[str, Any], repo_root: Path) -> None:
+    """Story 158.6 (spec-pyforge-steward CAP-183, amended 2026-11-30): six advisory desktop rows, each with a probe kind
+    from the closed list, reading by presence, with the remedy the Story names. A list a row derives from (the
+    instruction-mode script's exits, the MCP SDK module the server imports, the configs that launch it, the CFE data
+    files) is read from the file that holds it."""
+    assert DESKTOP_ROWS[-6:] == tuple(ROWS_158_6)
+    rows = {row["id"]: row for row in doc["checks"]}
+    for row_id, (row_class, who) in ROWS_158_6.items():
+        row = rows[row_id]
+        assert (row["profile"], row["class"], row["severity"], row["remedy"]["who"]) == (
+            "desktop",
+            row_class,
+            "advisory",
+            who,
+        ), row_id
+        assert {probe["kind"] for probe in _probes(row)} <= set(machine.PROBE_KINDS), row_id
+
+    mode = rows["claude-instruction-mode"]
+    assert (mode["probe"]["kind"], mode["probe"]["argv"]) == (
+        "command",
+        ["python3", "scripts/claude_instruction_mode_check.py"],
+    )
+    assert "stdout_match" not in mode["probe"], (
+        "the script quotes the setting: no line of its output reaches the detail"
+    )
+    exits = {int(code) for code in re.findall(r"^\s+return (\d+)$", _read(repo_root, mode["probe"]["argv"][1]), re.M)}
+    assert exits == {0, 1, 2}
+    assert set(mode["probe"]["exit_notes"]) == {str(code) for code in exits - {0}} | {"124", "127"}, (
+        "a note for every exit the script has besides 0, and for the runner's timeout (124) and launch error (127)"
+    )
+    assert mode["remedy"]["command"] == "pixi run -e pyforge-guild claude-instruction-mode-check"
+    assert mode["remedy"]["doc"] == "docs/how-to/configure-your-coding-agent.md"
+
+    mcp = rows["mcp-conda-forge-server"]
+    assert (mcp["probe"]["kind"], mcp["probe"]["env"], mcp["probe"]["argv"][:2]) == (
+        "command",
+        "local-recipes",
+        ["python", "-c"],
+    )
+    sdk = re.search(r"^from (mcp\.[\w.]+) import", _read(repo_root, ".claude/tools/conda_forge_server.py"), re.M)
+    assert sdk is not None
+    assert mcp["probe"]["argv"][2] == (
+        f"import ast, {sdk.group(1)}; ast.parse(open('.claude/tools/conda_forge_server.py', encoding='utf-8').read())"
+    )
+    for config in (".cursor/mcp.json", ".agents/mcp_config.json"):
+        server = json.loads(_read(repo_root, config))["mcpServers"]["conda_forge_server"]
+        assert server["args"][server["args"].index("-e") + 1] == mcp["probe"]["env"], config
+    assert mcp["needs"] == ["pixi"] and mcp["remedy"]["command"] == "pixi install --frozen -e {env}"
+
+    cfe = rows["cfe-data"]
+    assert cfe["probe"] == [{"kind": "file", "path": f".claude/data/conda-forge-expert/{name}"} for name in CFE_DATA]
+    atlas = _read(repo_root, ".claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py")
+    assert all(f'"{name}"' in atlas for name in CFE_DATA), "the atlas script writes both files"
+    assert cfe["remedy"]["command"] == "pixi run -e local-recipes bootstrap-data --profile maintainer"
+
+    assert rows["gh-token"]["probe"] == {"kind": "env-or-file", "var": "GH_TOKEN", "file": ".env.github"}
+    assert rows["gh-token"]["remedy"]["command"] == 'export GH_TOKEN="$(gh auth token)"'
+
+    homes = rows["loop-homes"]
+    assert (homes["probe"]["kind"], homes["probe"]["env"], homes["needs"]) == (
+        "command",
+        "pyforge-guild",
+        ["env-guild"],
+    )
+    code = homes["probe"]["argv"][2]
+    assert (
+        homes["probe"]["argv"][:2] == ["python", "-c"] and "from pyforge.core.loop_home import loop_home_root" in code
+    )
+    assert ".bmad-loops" not in code and "BMAD_LOOP_HOME_ROOT" not in code, "the root is the resolver's, never named"
+    assert homes["remedy"]["command"] == "pixi run -e pyforge-guild marshal init <station-slug>"
+
+    tmux = rows["tmux"]
+    assert tmux["platforms"] == ["linux-64", "osx-arm64"] and tmux["needs"] == ["pixi"], (
+        "a software row: needing env-guild would pull an environment row into `init --class software`"
+    )
+    assert tmux["probe"] == {"kind": "command", "env": "pyforge-guild", "argv": ["tmux", "-V"]}
+    assert tmux["remedy"]["command"] == "pixi global install tmux"
+
+
+def test_probe_kind_lists_name_all_thirteen_kinds(repo_root: Path) -> None:
+    """Story 158.6: the data file's header and machine.py's docstring name the closed set ``_PROBE_KEYS`` holds."""
+    assert len(machine.PROBE_KINDS) == 13
+    text = _read(repo_root, machine.DATA_REL.as_posix())
+    header = " ".join(line[2:] for line in text.splitlines() if line.startswith("# "))
+    listed = re.search(r"Probe kinds \(closed\): ([^.]*)\.", header)
+    assert listed is not None
+    assert tuple(re.split(r",\s*", listed.group(1))) == machine.PROBE_KINDS
+    paragraph = (machine.__doc__ or "").split("each written once:", 1)[1].split("\n\n", 2)[1]
+    assert tuple(re.findall(r"``([a-z0-9-]+)``", paragraph)) == machine.PROBE_KINDS
+
+
+def test_the_six_advisory_rows_fail_with_their_remedy_and_never_move_the_desktop_verdict(
+    tmp_path: Path, repo_root: Path, doc: dict[str, Any]
+) -> None:
+    """Story 158.6: with each thing absent, each tracked row reports itself (``mcp-conda-forge-server`` blocked on its
+    unmaterialized environment) with its remedy's ``who``, and the desktop verdict and the exit code do not move."""
+    deps, recorder = _everything_present(tmp_path, repo_root, doc, "linux-64")
+    ready = machine.run_init(_ns(profile=["desktop"]), deps=deps)
+
+    def absent(argv: Sequence[str], cwd: Path, timeout: float) -> subprocess.CompletedProcess[str]:
+        words = " ".join(argv)
+        if any(mark in words for mark in ("claude_instruction_mode_check.py", "loop_home_root", "tmux -V")):
+            return subprocess.CompletedProcess(list(argv), 1, stdout="", stderr="")
+        return recorder(argv, cwd, timeout)
+
+    shutil.rmtree(tmp_path / ".claude" / "data")
+    shutil.rmtree(tmp_path / ".pixi" / "envs" / "local-recipes")
+    without = dataclasses.replace(
+        deps, runner=absent, environ={key: value for key, value in deps.environ.items() if key != "GH_TOKEN"}
+    )
+    result = machine.run_init(_ns(profile=["desktop"]), deps=without)
+    checks = {check["id"]: check for check in json.loads(result.summary)["checks"]}
+    assert {row_id: checks[row_id]["status"] for row_id in ROWS_158_6} == {
+        row_id: ("blocked" if row_id == "mcp-conda-forge-server" else "fail") for row_id in ROWS_158_6
+    }
+    assert {row_id: checks[row_id]["remedy"]["who"] for row_id in ROWS_158_6} == {
+        row_id: who for row_id, (_class, who) in ROWS_158_6.items()
+    }
+    verdicts = [
+        (run.ok, [(p["id"], p["ready"]) for p in json.loads(run.summary)["profiles"]]) for run in (ready, result)
+    ]
+    assert verdicts[0] == verdicts[1] == (True, [("desktop", True)])

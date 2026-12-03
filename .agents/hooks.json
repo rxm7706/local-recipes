@@ -1,0 +1,16 @@
+{
+  "pyforge-session-guardrails": {
+    "PreToolUse": [
+      {
+        "matcher": "^(run_command|write_file|edit_file|call_mcp_tool)$",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 ../.claude/hooks/pre-shell.py",
+            "timeout": 30
+          }
+        ]
+      }
+    ]
+  }
+}

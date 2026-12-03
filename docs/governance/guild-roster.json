@@ -365,10 +365,12 @@
     "The CLOSED list of what `.claude/hooks/pre-shell.py` denies -- the Guild",
     "session guardrails, enforced rather than merely asserted in AGENTS.md/",
     "CLAUDE.md prose (steward Story 63.3, spec-pyforge-steward CAP-5). ONE",
-    "script serves both harnesses (Claude Code's `PreToolUse` on `Bash` and on",
+    "script serves every harness that registers it (Claude Code's `PreToolUse` on `Bash` and on",
     "`Edit`/`Write`/`NotebookEdit`; Cursor's `beforeShellExecution` deny and its `preToolUse`",
     "deny on edits, deletes and MCP calls, which also covers the hooks Cursor imports from",
-    "`.claude/settings.json` -- steward Story 156.5, ruling D8). Gemini CLI, GitHub Copilot CLI",
+    "`.claude/settings.json` -- steward Story 156.5, ruling D8; Antigravity's `PreToolUse` deny",
+    "on its shell, file-write and MCP tools, registered in `.agents/hooks.json` -- steward Story",
+    "158.2, live-verified with agy 1.5.22). Gemini CLI, GitHub Copilot CLI",
     "and Devin have no verified deny surface for this hook; every rule and steward denial on",
     "this list (the writer lock's `chain-write-off-the-writer` among them) stays",
     "instruction-only there, as written in AGENTS.md. This comment names no count: the list",
@@ -529,7 +531,7 @@
     {
       "id": "protected-ref-deletion",
       "applies_to": "bash",
-      "trigger": "any deletion form for a protected_refs entry (tag or branch): git tag -d; push delete or :refs/… refspec; gh api DELETE on refs/heads or refs/tags; git update-ref -d; git push --mirror; push/fetch --prune covering a listed prefix; rm -rf or git worktree remove under ~/.bmad-loops/; gh pr merge --delete-branch with an explicit loop/ head",
+      "trigger": "any deletion form for a protected_refs entry (tag or branch): git tag -d; push delete or :refs/… refspec; gh api DELETE on refs/heads or refs/tags; git update-ref -d; git push --mirror; push/fetch --prune covering a listed prefix; rm -rf or git worktree remove under ~/.bmad-loops/, and under BMAD_LOOP_HOME_ROOT when it is set (both roots pyforge-core's loop-home resolver names); gh pr merge --delete-branch with an explicit loop/ head",
       "reason": "Protected refs and loop homes are not deleted from an agent session -- hand the operator the branch or loop home to retire, and remove a loop home only after an explicit operator decision."
     },
     {
@@ -580,7 +582,7 @@
     {
       "id": "outward-mcp-submission",
       "applies_to": "mcp",
-      "trigger": "mcp__conda_forge_server__submit_pr or prepare_submission_branch with dry_run not true; mcp__conda_forge_server__migrate_to_v1",
+      "trigger": "a conda_forge_server submission tool: submit_pr or prepare_submission_branch with dry_run not true, and migrate_to_v1, in any harness spelling (mcp__<server>__<tool>, mcp_<server>_<tool>, <server>-<tool>, <server>/<tool>, <server>.<tool>, Cursor's MCP:<tool>, a bare <tool> beside mcp_server_name), the name read in lower case with hyphens as underscores, the server conda_forge_server or any name ending in _conda_forge_server (a prefix such as a Claude plugin's) (steward Story 158.1)",
       "reason": "conda_forge_server MCP submission without dry_run, and migrate_to_v1, are outward work -- hand the operator the tool call (dry_run true for submit/prepare only) and wait for explicit confirmation."
     },
     {

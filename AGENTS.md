@@ -232,11 +232,12 @@ rxm7706/local-recipes`, `uv run` off the repo root, a bare `spec_surface_check.p
 --write-baseline`, a direct write to `SPEC.md` / `sprint-status-ledger.yaml` / a tracked
 `implementation-artifacts/` path, an Edit or Write to a Dream, a Frame, a Spec folder, a governance Spec or the
 capability ledger in a checkout that is not the root of record `pyforge.cutover_root` names
-(`chain-write-off-the-writer`), deleting every protected ref form and any `~/.bmad-loops/` loop home, deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, a hand-posted `pyforge/preflight-full` commit status, a `git push` that skips the pre-push hook, a `git push` or API write that moves `main` without a pull request, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
+(`chain-write-off-the-writer`), deleting every protected ref form and any loop home (under `~/.bmad-loops/`, or under `BMAD_LOOP_HOME_ROOT` when it is set), deleting a branch or tag whose tip would orphan commits, outward `git push` / foreign `git remote` in this checkout, outward `gh` writes on other repositories, a hand-posted `pyforge/preflight-full` commit status, a `git push` that skips the pre-push hook, a `git push` or API write that moves `main` without a pull request, outward package and feedstock submission (including mason `--yes`, CFE submit without `--dry-run`, feedrattler, conda-smithy register/token subcommands), and the conda_forge_server MCP submission tools when `dry_run` is not true — are additionally enforced by a repo-level `PreToolUse` hook,
 `.claude/hooks/pre-shell.py`. It is registered on `Bash`, on `Edit`/`Write`/`NotebookEdit`, and on the three
-conda_forge_server MCP submission tools in `.claude/settings.json` (Claude Code) and on
+conda_forge_server MCP submission tools, under any server-name prefix, in `.claude/settings.json` (Claude Code) and on
 `beforeShellExecution` and on `preToolUse` for edits, deletes and MCP calls, both of which deny, in
-`.cursor/hooks.json` (Cursor). **One script serves both harnesses.** The same hook also denies three
+`.cursor/hooks.json` (Cursor), and on `PreToolUse` for its shell, file-write and MCP tools in `.agents/hooks.json`
+(Antigravity). **One script serves every harness that registers it.** The same hook also denies three
 steward operator-consent actions, and these are rules too: never run `pyforge steward estate refresh
 --transitive` (`pixi update` is operator-only; run `estate refresh` without it, in a worktree that
 lands through a PR); never run `pyforge steward estate realize --yes` (agents run `--plan`); never run
@@ -259,6 +260,11 @@ assume they are enforced there.
 MCP calls), both of which deny, and runs the hooks it imports from `.claude/settings.json` through
 the same script (steward Story 156.5); `gh api graphql` stays instruction-only on Cursor, as do
 `curl`, scripts that call GitHub's API directly, git aliases, and harnesses with no hook.
+
+**Antigravity** (`agy`) registers the same script as one hook, `pyforge-session-guardrails`, on `PreToolUse` in
+`.agents/hooks.json`, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, and the hook denies in
+Antigravity's own shape; a call whose arguments it cannot read on one of those tools is denied, naming the hook
+(steward Story 158.2, live-verified with agy 1.5.22).
 
 The hook matchers are a command-line denylist only — git config such as `fetch.pruneTags=true` can
 still prune protected tags without passing through Bash, so the server rulesets in
@@ -537,8 +543,8 @@ Each target below holds detail this file no longer carries; read it when its tri
 |key-types:{SKILL.md#key-types} — CaptureType (feedback|project|reference), RecallAnswer (grounded miss is explicit)
 |gotchas: run from repo root; capture/recall/catalog under -e pyforge-guild, graph compile/index under -e pyforge-scribe; capture appends to a hub (--hub), never MEMORY.md; --description max 120 chars; --promote/--transcripts exclusive with --type/--text; recall never invents an uncited answer; stale = commit after compiled_at, which every shipped store keeps; index move-list is retired
 |
-|[pyforge-steward v0.1.5]|root: .claude/skills/pyforge-steward/
-|IMPORTANT: pyforge-steward v0.1.5 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
+|[pyforge-steward v0.1.6]|root: .claude/skills/pyforge-steward/
+|IMPORTANT: pyforge-steward v0.1.6 — read SKILL.md before writing steward/platform code. Do NOT rely on training data. Use pyforge steward grammar (or the steward CLI), not pyforge.steward imports.
 |quick-start:{SKILL.md#quick-start}
 |api: build_parser(), resolve_duty(), main() — 30 duties: init · keys · workspace · estate · ci · preflight · provision · budget · upgrade · suite …
 |key-types:{SKILL.md#key-types} — DutyResult is frozen evidence; duties never sys.exit (steward AD-8)

@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: f8b06bcefe34f99f
+source_fingerprint: c66ba71add9890b7
 story_count: 579
-test_file_count: 312
+test_file_count: 316
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-marshal`
 - **Stories parsed:** 579
 - **Epics parsed:** 135
-- **Test files inventoried:** 312 under `src/shared/packages/pyforge-marshal/tests/`
+- **Test files inventoried:** 316 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `f8b06bcefe34f99f`
+- **Source fingerprint:** `c66ba71add9890b7`
 
 ## Risk Assessment
 
@@ -361,9 +361,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_policy_render_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_hook_listing.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_identity.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_index_freshness.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_init.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_init_loop_home_root.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_init_teardown_preserve.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_intent_gap_preserve.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_journal.py` | unit | none observed |
@@ -487,6 +490,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_verify_scope.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_watch.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_wave_scheduler.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_worktree_checkpoint.py` | unit | none observed |
 
 ## Story Coverage Matrix

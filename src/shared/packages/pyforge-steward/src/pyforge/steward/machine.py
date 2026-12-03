@@ -6,7 +6,7 @@ module loads that file, runs each chosen row's probe and reports one verdict per
 row; the only code here is the closed set of probe KINDS, each written once:
 
 ``tool``, ``command``, ``environments``, ``session-finding``, ``register-probe``, ``env-sync``, ``git-config``,
-``git-hooks``, ``locale-utf8``, ``env-or-file``, ``file`` and ``sysctl``.
+``git-hooks``, ``locale-utf8``, ``env-or-file``, ``file``, ``sysctl`` and ``tmpdir-on-disk``.
 
 Where another duty already measures something it is composed, never written again: ``session.py``'s findings,
 ``provision.check_environment_sync``, the realization register's probes (``estate_realize.run_probe``) and the
@@ -747,6 +747,10 @@ def _probe_command(run: _Run, probe: Mapping[str, Any]) -> Outcome:
             return Outcome(FAIL, f"{argv[0]} is not on PATH")
         full = [path, *argv[1:]]
     proc = deps.runner(full, deps.root, float(probe.get("timeout_s") or _DEFAULT_TIMEOUT_S))
+    if proc.returncode < 0:
+        # No exit note can name a negative code, and a killed command's partial output may quote what it read
+        # (steward Story 158.6, CAP-183): the signal is named and the output never read.
+        return Outcome(FAIL, f"`{shown}` killed by signal {-proc.returncode}", missing=missing)
     expect = int(probe.get("expect_exit", 0))
     if proc.returncode != expect:
         note = (probe.get("exit_notes") or {}).get(str(proc.returncode))

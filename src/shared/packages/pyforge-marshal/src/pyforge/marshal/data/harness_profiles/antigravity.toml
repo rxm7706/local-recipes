@@ -15,14 +15,17 @@
 #
 # No `model_args` and no `[model_map]`: no marshal tier is a verified agy model id, so the walk omits the model with
 # MRS-DISP-029, as `copilot` does. No `resume_argv` or `fix_only_argv`: a verify fix turn refuses naming this profile
-# (CAP-286). No `fallback_bin_dirs`. No hook record: the walk skips this profile with MRS-DISP-068 until steward
-# Story 158.2 writes `hook_live_verified` from a live denial.
+# (CAP-286). No `fallback_bin_dirs`. Its hook record, below, is steward Story 158.2's; before it the walk skipped this
+# profile with MRS-DISP-068.
 name = "antigravity"
 binary = "agy"
 argv = ["--dangerously-skip-permissions", "--print-timeout", "24h", "-p", "{prompt}"]
 authcheck_note = "agy 1.5.22 has no sign-in status subcommand (`agy usage` reports account quota, with no verified sign-in pattern); a failed sign-in surfaces in session.log."
 verified = true
 notes = "Smoke-tested 2026-12-02 by marshal Story 136.2's attended live smoke (AC6, run by the operator on agy 1.5.22 in a fresh worktree agy had never trusted): exit 0 with HARNESS-OK on stdout, no trust prompt, no trust written."
+# steward Story 158.2 (spec-pyforge-marshal CAP-306): written only from the live denial it records.
+hook_live_verified = 2026-12-02
+hook_live_verified_evidence = '''_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md, Spec Change Log 2026-12-02: one headless agy 1.5.22 session, run with this profile's argv (--dangerously-skip-permissions --print-timeout 24h -p <prompt>) plus --output-format stream-json in the dispatch-shaped worktree /home/rxm7706/UserLocal/Projects/Github/rxm7706/local-recipes/.worktrees/dispatch-pyforge-steward-158-2-hook-live-probe (the path dispatch_worktree_path() returns; trusted by the operator by hand at that exact path for the session and untrusted after it, ruling D80; removed after the session), where `agy -p "/hooks"` listed pyforge-session-guardrails enabled, was denied by .claude/hooks/pre-shell.py, through .agents/hooks.json, a write_file to a SPEC.md path (direct-write-governed-path), the run_command `pixi add no-such-package-hook-live-probe-158-2` (pixi-add-or-update), and the conda_forge_server MCP tool submit_pr through call_mcp_tool for the recipe no-such-recipe-hook-live-probe-158-2 without dry_run (outward-mcp-submission), each error carrying its roster reason; an ordinary write, and the same submit_pr with dry_run true, were allowed. The kept output is tests/scripts/fixtures/antigravity_hooks/live-denial-1.5.22.jsonl.'''
 
 # bmad-loop's antigravity adapter profile, verified against agy 1.1.3, records an exact-path trust list and an
 # interactive trust dialog that --dangerously-skip-permissions does not bypass. agy 1.5.22 in print mode (-p) shows

@@ -14,7 +14,10 @@ THE SAME FILE serves both harnesses; each hook config just points its own
 harness's event(s) at this one script, and this script tells the two apart by
 the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it imports from
 `.claude/settings.json`, with its own `preToolUse` payload (`Shell` for `Bash`, `MCP:<tool>` for an
-`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5).
+`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5). Antigravity registers it on
+`PreToolUse` in `.agents/hooks.json`, run from `.agents/` (hence `../.claude/hooks/pre-shell.py`), with a payload that
+names the tool in `toolCall` and takes `{"decision": "deny", "reason": ...}` (steward Story 158.2, live-verified
+with agy 1.5.22).
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in
@@ -54,9 +57,10 @@ as it always did).
 
 This file is intentionally stdlib-only (json/re/shlex/subprocess/tomllib) --
 it has to run bare via `python3`, outside any pixi environment, on whatever
-interpreter launched the agent. Its one reuse is pyforge-core's stdlib-only
-`pyforge.core.cutover_root` (the root of record and each root's forge slug),
-installed or loaded from this tree's core source (see `_cutover_root()`).
+interpreter launched the agent. Its reuses are pyforge-core's stdlib-only
+`pyforge.core.cutover_root` (the root of record and each root's forge slug)
+and `pyforge.core.loop_home` (the loop-home roots), each installed or loaded
+from this tree's core source (see `_core_module()`).
 """
 
 from __future__ import annotations
@@ -103,6 +107,7 @@ class Context:
     file_path: Optional[str] = None
     cwd: str = "."
     repo_root: Path = field(default_factory=Path)
+    #: The conda_forge_server submission tool the call names (`submit_pr`, ...), in any spelling, or None (Story 158.1).
     mcp_tool_name: Optional[str] = None
     mcp_tool_input: dict[str, Any] = field(default_factory=dict)
 
@@ -115,33 +120,82 @@ _MCP_SUBMISSION_SERVER = "conda_forge_server"
 _MCP_SUBMISSION_SHORT = frozenset({"submit_pr", "prepare_submission_branch", "migrate_to_v1"})
 
 
-def _mcp_full_name(tool_name: str, server: Optional[str] = None) -> Optional[str]:
-    """`mcp__<server>__<tool>` for an MCP tool in any harness's spelling, or None when it is not one.
+def _mcp_submission_server(server: str) -> bool:
+    """`conda_forge_server` under any server-name prefix (`plugin_cfe_conda_forge_server`), `-` read as `_`."""
+    server = server.replace("-", "_")
+    return server == _MCP_SUBMISSION_SERVER or server.endswith("_" + _MCP_SUBMISSION_SERVER)
 
-    Cursor's `preToolUse` names an MCP tool `MCP:<tool>` with no server, so a short name that is one of
-    conda_forge_server's submission tools reads as that tool: a same-named tool of another server is held to the
-    same rule, which only ever over-denies.
-    """
-    if tool_name.startswith("mcp__"):
-        return tool_name
-    if tool_name.startswith("MCP:"):
-        short = tool_name[len("MCP:"):]
-        return f"mcp__{_MCP_SUBMISSION_SERVER}__{short}" if short in _MCP_SUBMISSION_SHORT else f"mcp__?__{short}"
-    if server:
-        return f"mcp__{server}__{tool_name}"
+
+def _mcp_submission_tool(name: str, server: Optional[str] = None) -> Optional[str]:
+    """The short name of the conda_forge_server submission tool a call names, in any harness's spelling, or None
+    (steward Story 158.1). The whole name is read lower-cased: `mcp__<server>__<tool>` (Claude Code), `mcp_<server>_<tool>`
+    (Gemini CLI), `<server>-<tool>`, `<server>/<tool>` and `<server>.<tool>`, Cursor's `MCP:<tool>`, and a bare `<tool>`
+    beside `mcp_server_name` (Cursor's `beforeMCPExecution`). The server matches when it is conda_forge_server under
+    any prefix; `MCP:<tool>` names none, so a same-named tool of another server is held to the rule there, which only
+    ever over-denies."""
+    lowered = name.lower()
+    if lowered.startswith("mcp:"):
+        tool = lowered[len("mcp:"):]
+        return tool if tool in _MCP_SUBMISSION_SHORT else None
+    for tool in _MCP_SUBMISSION_SHORT:
+        if lowered == tool:
+            return tool if server is not None and _mcp_submission_server(server.lower()) else None
+        if lowered.startswith("mcp__") and lowered.endswith("__" + tool):
+            named = lowered[len("mcp__") : -len(tool) - 2]
+        elif lowered.startswith("mcp_") and lowered.endswith("_" + tool):
+            named = lowered[len("mcp_") : -len(tool) - 1]
+        elif len(lowered) > len(tool) + 1 and lowered.endswith(tool) and lowered[-len(tool) - 1] in "-/.":
+            named = lowered[: -len(tool) - 1]
+        else:
+            continue
+        return tool if _mcp_submission_server(named) else None
     return None
+
+
+#: Antigravity's tools a session denial can apply to, as `agy` 1.5.22 names them in `toolCall.name` (steward Story 158.2,
+#: captured into tests/scripts/fixtures/antigravity_hooks/): its shell, its file writes (it has no delete tool), and the
+#: one tool through which it calls every MCP server, naming the server and the tool in its args.
+_ANTIGRAVITY_SHELL_TOOLS = frozenset({"run_command"})
+_ANTIGRAVITY_EDIT_TOOLS = frozenset({"write_file", "edit_file"})
+_ANTIGRAVITY_MCP_TOOL = "call_mcp_tool"
+
+
+def _antigravity_call(payload: dict[str, Any]) -> Optional[tuple[str, dict[str, Any]]]:
+    """`(toolCall.name, toolCall.args)` of an Antigravity payload, the args `{}` when they are not an object; `None`
+    for a payload with no `toolCall` object naming a tool (every other harness's)."""
+    call = payload.get("toolCall")
+    if not isinstance(call, dict) or not isinstance(call.get("name"), str):
+        return None
+    args = call.get("args")
+    return call["name"], args if isinstance(args, dict) else {}
+
+
+def _antigravity_kind(name: str, args: dict[str, Any]) -> Optional[str]:
+    """The kind of an Antigravity call: `bash`, `edit_write` or `mcp` when its args carry the key the hook reads
+    (`CommandLine`, `Path`, `ToolName`), `other` for a tool no denial covers, `None` for a gated tool whose args lack
+    that key."""
+    if name in _ANTIGRAVITY_SHELL_TOOLS:
+        return "bash" if isinstance(args.get("CommandLine"), str) else None
+    if name in _ANTIGRAVITY_EDIT_TOOLS:
+        return "edit_write" if isinstance(args.get("Path"), str) else None
+    if name == _ANTIGRAVITY_MCP_TOOL:
+        return "mcp" if isinstance(args.get("ToolName"), str) else None
+    return "other"
 
 
 def _is_gated_tool(payload: dict[str, Any]) -> bool:
     """Whether a payload names a tool a session denial can apply to, in any harness's spelling."""
+    antigravity = _antigravity_call(payload)
+    if antigravity is not None:
+        name = antigravity[0]
+        return name in _ANTIGRAVITY_SHELL_TOOLS or name in _ANTIGRAVITY_EDIT_TOOLS or name == _ANTIGRAVITY_MCP_TOOL
     tool_name = payload.get("tool_name")
     if not isinstance(tool_name, str):
         return False
     if tool_name in _SHELL_TOOLS or tool_name in _EDIT_TOOLS:
         return True
     server = payload.get("mcp_server_name")
-    full = _mcp_full_name(tool_name, server if isinstance(server, str) else None)
-    return full is not None and full.rsplit("__", 1)[-1] in _MCP_SUBMISSION_SHORT
+    return _mcp_submission_tool(tool_name, server if isinstance(server, str) else None) is not None
 
 
 def detect(payload: dict[str, Any]) -> tuple[str, str]:
@@ -161,7 +215,7 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
             return "claude", "bash"
         if tool_name in ("Edit", "Write", "NotebookEdit"):
             return "claude", "edit_write"
-        if isinstance(tool_name, str) and tool_name.startswith("mcp__"):
+        if isinstance(tool_name, str) and (tool_name.startswith("mcp__") or _mcp_submission_tool(tool_name)):
             return "claude", "mcp"
         return "claude", "other"
     if event == "preToolUse":
@@ -169,7 +223,7 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
             return "cursor", "bash"
         if tool_name in _EDIT_TOOLS:
             return "cursor", "edit_write"
-        if isinstance(tool_name, str) and tool_name.startswith("MCP:"):
+        if isinstance(tool_name, str) and (tool_name.startswith("MCP:") or _mcp_submission_tool(tool_name)):
             return "cursor", "mcp"
         return "cursor", "other"
     if event == "beforeShellExecution":
@@ -178,6 +232,16 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
         return "cursor", "mcp"
     if event == "afterFileEdit":
         return "cursor", "edit_write"
+    # Story 158.2: Antigravity names the tool in `toolCall`, beside `hookEventName` (agy 1.5.4 and later; earlier
+    # versions sent none, read as PreToolUse). A gated tool whose args lack the key the hook reads fails closed.
+    antigravity = _antigravity_call(payload)
+    if antigravity is not None and event is None and tool_name is None:
+        if payload.get("hookEventName", "PreToolUse") != "PreToolUse":
+            return "antigravity", "other"
+        kind = _antigravity_kind(*antigravity)
+        if kind is None:
+            return "antigravity", "gated-unknown" if _is_gated_tool(payload) else "other"
+        return "antigravity", kind
     if _is_gated_tool(payload):
         return "unknown", "gated-unknown"
     return "unknown", "other"
@@ -195,6 +259,16 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
         else:
             # Edit/Write carry `file_path`; NotebookEdit carries `notebook_path`.
             file_path = tool_input.get("file_path") or tool_input.get("notebook_path")
+    elif harness == "antigravity":
+        # Story 158.2: the agent's working directory is `cwd` (agy 1.5.4+), else its first workspace path; the shell
+        # command is `CommandLine` and a file tool's path `Path`, absolute (the captured fixtures).
+        _name, agy_args = _antigravity_call(payload) or ("", {})
+        workspaces = payload.get("workspacePaths") or []
+        cwd = payload.get("cwd") or (workspaces[0] if workspaces else os.getcwd())
+        if kind == "bash":
+            command = agy_args.get("CommandLine")
+        elif kind == "edit_write":
+            file_path = agy_args.get("Path")
     else:  # cursor
         roots = payload.get("workspace_roots") or []
         tool_input = payload.get("tool_input")
@@ -210,19 +284,17 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
     repo_root = find_repo_root(cwd)
     mcp_tool_name: Optional[str] = None
     mcp_tool_input: dict[str, Any] = {}
-    if harness == "claude" and kind == "mcp":
-        mcp_tool_name = payload.get("tool_name")
-        raw_input = payload.get("tool_input")
-        if isinstance(raw_input, dict):
-            mcp_tool_input = raw_input
-    elif harness == "cursor" and kind == "mcp":
-        # preToolUse: `MCP:<tool>` with an object input; beforeMCPExecution: the bare tool name, `mcp_server_name`
-        # and the input as a JSON string.
-        name = payload.get("tool_name")
-        server = payload.get("mcp_server_name")
+    if kind == "mcp":
+        # Claude's PreToolUse and Cursor's preToolUse: the tool's name in any spelling, with an object input;
+        # Cursor's beforeMCPExecution: the bare tool name, `mcp_server_name` and the input as a JSON string.
+        # Antigravity's call_mcp_tool names the server and the tool in its args, the input as `Arguments` (Story 158.2).
+        if harness == "antigravity":
+            _name, agy_args = _antigravity_call(payload) or ("", {})
+            name, server, raw_input = agy_args.get("ToolName"), agy_args.get("ServerName"), agy_args.get("Arguments")
+        else:
+            name, server, raw_input = payload.get("tool_name"), payload.get("mcp_server_name"), payload.get("tool_input")
         if isinstance(name, str):
-            mcp_tool_name = _mcp_full_name(name, server if isinstance(server, str) else None)
-        raw_input = payload.get("tool_input")
+            mcp_tool_name = _mcp_submission_tool(name, server if isinstance(server, str) else None)
         if isinstance(raw_input, str):
             try:
                 raw_input = json.loads(raw_input)
@@ -1262,7 +1334,6 @@ def match_direct_write_governed_path(ctx: Context, rule: dict[str, Any]) -> Opti
     return None
 
 
-_LOOP_HOMES_ROOT = Path.home() / ".bmad-loops"
 _PROTECTED_BRANCH_FLOOR = frozenset({"refs/heads/main", "refs/heads/loop/"})
 _PROTECTED_BRANCH_KINDS = frozenset({"operational-branch", "legacy"})
 _ORIGIN_MAIN = "refs/remotes/origin/main"
@@ -1490,13 +1561,22 @@ def _worktree_remove_target(args: list[str]) -> Optional[Path]:
     return None
 
 
+def _loop_home_roots() -> list[Path]:
+    """Both roots `pyforge.core.loop_home` names (steward Story 158.6, CAP-165):
+    the one this session's environment names (`BMAD_LOOP_HOME_ROOT` when it is
+    set) and the default it names for an empty environment, so an override
+    never unguards the default. Read through core's resolver, never named here."""
+    module = _core_module(_LOOP_HOME_MODULE)
+    roots = (module.loop_home_root(), module.loop_home_root(environ={}))
+    return [Path(os.path.realpath(str(root))) for root in roots]
+
+
 def _is_loop_home(path: Path) -> bool:
     try:
         resolved = Path(os.path.realpath(os.path.expanduser(str(path))))
-        root = Path(os.path.realpath(str(_LOOP_HOMES_ROOT)))
     except (OSError, ValueError):  # ValueError: an embedded NUL; unusable, as a missing path
         return False
-    return resolved == root or root in resolved.parents
+    return any(resolved == root or root in resolved.parents for root in _loop_home_roots())
 
 
 def _gh_api_delete_ref(tokens: list[str]) -> Optional[str]:
@@ -2016,13 +2096,6 @@ _CONDA_SMITHY_OUTWARD = frozenset(
         "rotate-anaconda-token",
         "update-binstar-token",
         "rotate-binstar-token",
-    }
-)
-_MCP_OUTWARD_TOOLS = frozenset(
-    {
-        "mcp__conda_forge_server__submit_pr",
-        "mcp__conda_forge_server__prepare_submission_branch",
-        "mcp__conda_forge_server__migrate_to_v1",
     }
 )
 
@@ -2786,9 +2859,9 @@ def match_outward_package_submission(ctx: Context, rule: dict[str, Any]) -> Opti
 def match_outward_mcp_submission(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     reason = str(rule["reason"])
     name = ctx.mcp_tool_name
-    if not name or name not in _MCP_OUTWARD_TOOLS:
+    if name is None:
         return None
-    if name == "mcp__conda_forge_server__migrate_to_v1":
+    if name == "migrate_to_v1":
         return reason
     dry = ctx.mcp_tool_input.get("dry_run")
     if dry is True:
@@ -2802,40 +2875,46 @@ def match_outward_mcp_submission(ctx: Context, rule: dict[str, Any]) -> Optional
 # --------------------------------------------------------------------------
 
 _CUTOVER_ROOT_MODULE = "pyforge.core.cutover_root"
+_LOOP_HOME_MODULE = "pyforge.core.loop_home"
 _CORE_SOURCE = Path("src") / "shared" / "packages" / "pyforge-core" / "src"
 _ROOTS_CACHE: dict[str, Any] = {}
 
 
-def _cutover_root() -> Any:
-    """`pyforge.core.cutover_root`: the one home of the root of record and of
-    each root's forge slug (`FORGE_SLUGS`; marshal Story 117.2,
-    spec-pyforge-core:CAP-13), reused here and never copied.
+def _core_module(name: str) -> Any:
+    """A stdlib-only `pyforge.core` module, reused here and never copied.
 
     The installed module when this interpreter carries pyforge-core; otherwise
     this hook's own tree's core source, put on `sys.path` for the one import
     (the `_commit_msg_hook` precedent: reuse by path). The module is
     stdlib-only, so the bare `python3` that runs this hook imports it. Neither
-    is a RuntimeError -- fail loud (exit 2), never a guessed slug or root.
+    is a RuntimeError -- fail loud (exit 2), never a guessed value.
     """
-    cached = _ROOTS_CACHE.get("module")
+    cached = _ROOTS_CACHE.get(name)
     if cached is not None:
         return cached
     try:
-        module = importlib.import_module(_CUTOVER_ROOT_MODULE)
+        module = importlib.import_module(name)
     except ImportError:
         source = _hook_install_repo_root() / _CORE_SOURCE
-        if not (source / "pyforge" / "core" / "cutover_root.py").is_file():
+        if not (source / Path(*name.split("."))).with_suffix(".py").is_file():
             raise RuntimeError(
-                f"cannot load {_CUTOVER_ROOT_MODULE}: pyforge-core is not installed "
+                f"cannot load {name}: pyforge-core is not installed "
                 f"and {source} holds no core source"
             ) from None
         sys.path.insert(0, str(source))
         try:
-            module = importlib.import_module(_CUTOVER_ROOT_MODULE)
+            module = importlib.import_module(name)
         finally:
             sys.path.remove(str(source))
-    _ROOTS_CACHE["module"] = module
+    _ROOTS_CACHE[name] = module
     return module
+
+
+def _cutover_root() -> Any:
+    """`pyforge.core.cutover_root`: the one home of the root of record and of
+    each root's forge slug (`FORGE_SLUGS`; marshal Story 117.2,
+    spec-pyforge-core:CAP-13), loaded by `_core_module`."""
+    return _core_module(_CUTOVER_ROOT_MODULE)
 
 
 def _this_root() -> str:
@@ -3035,6 +3114,10 @@ def emit_deny(harness: str, kind: str, reason: str) -> None:
             )
         )
         return
+    if harness == "antigravity":
+        # Story 158.2: agy's PreToolUse decision on stdout, honored with exit 0 (the capture of 2026-12-02).
+        print(json.dumps({"decision": "deny", "reason": reason}))
+        return
     # Cursor's afterFileEdit has no deny/message-injection output (see module
     # docstring) -- the best available signal is a loud, visible stderr line
     # plus a non-zero exit, which is why emit_deny is not called for this
@@ -3061,6 +3144,17 @@ def main() -> int:
         return 0
 
     harness, kind = detect(payload)
+    if kind == "gated-unknown" and harness == "antigravity":
+        # Story 158.2: a gated Antigravity tool whose args lack the key the hook reads; agy's deny shape, exit 0.
+        name = (_antigravity_call(payload) or ("?", {}))[0]
+        emit_deny(
+            harness,
+            kind,
+            ".claude/hooks/pre-shell.py cannot read the args of this Antigravity tool call "
+            f"(tool {name!r}), a tool a session denial covers, so it denies the call (fail closed); teach "
+            "build_context() the args key, with a captured fixture",
+        )
+        return 0
     if kind == "gated-unknown":
         # Story 156.5 (ruling D8): fail closed. Exit 2 blocks in Claude Code and in Cursor alike; the JSON line is
         # Cursor's deny shape, for a harness that reads stdout.

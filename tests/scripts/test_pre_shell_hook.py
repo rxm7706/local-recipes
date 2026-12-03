@@ -203,6 +203,8 @@ def _hook_env(env_extra: Optional[dict[str, str]]) -> dict[str, str]:
     # The writer lock reads the flag tree these name (Story 121.4); each test says its own.
     env.pop("PYFORGE_FLAGS_PATH", None)
     env.pop("PYFORGE_ENVIRONMENT", None)
+    # The loop-home guard reads the override through pyforge-core's resolver (Story 158.6); each test says its own.
+    env.pop("BMAD_LOOP_HOME_ROOT", None)
     if env_extra:
         env.update(env_extra)
     return env
@@ -962,6 +964,44 @@ def test_rm_rf_loop_home_path_with_nul_does_not_crash(fake_repo: Path, tmp_path:
     assert "Traceback" not in nul.stderr
     clean = _run(_claude_bash(f"rm -rf {loop_home}/ab", fake_repo), fake_repo, env_extra=env)
     assert _claude_deny_reason(clean) is not None
+
+
+def _assert_loop_home_guarded(home: Path, cwd: Path, env: dict[str, str]) -> None:
+    """`rm -rf` and `git worktree remove` of ``home`` are each denied with protected-ref-deletion's roster reason."""
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    for command in (f"rm -rf {home}", f"git worktree remove --force {home}"):
+        result = _run(_claude_bash(command, cwd), cwd, env_extra=env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _claude_deny_reason(result) == reason, (command, result.stdout)
+
+
+def test_158_6_loop_home_under_the_override_root_denied_with_its_reason(fake_repo: Path, tmp_path: Path) -> None:
+    """Steward Story 158.6 (CAP-165): the guard reads pyforge-core's loop-home resolver, so a home under the root
+    `BMAD_LOOP_HOME_ROOT` names is guarded as one under the default is."""
+    root = tmp_path / "loop-homes-override"
+    home = root / "pyforge-x"
+    home.mkdir(parents=True)
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": str(root)})
+
+
+def test_158_6_default_loop_home_still_denied_while_the_override_names_another_root(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    """Review finding B6: the override never unguards the default root, `~/.bmad-loops`."""
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    elsewhere = tmp_path / "another-root"
+    elsewhere.mkdir()
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path), "BMAD_LOOP_HOME_ROOT": str(elsewhere)})
+
+
+def test_158_6_default_loop_home_denied_with_no_override(fake_repo: Path, tmp_path: Path) -> None:
+    """With `BMAD_LOOP_HOME_ROOT` unset the resolver names `~/.bmad-loops`, and a home there is guarded."""
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path)})
+    allowed = _run(_claude_bash(f"rm -rf {tmp_path / 'not-a-loop-home'}", fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (allowed.returncode, allowed.stdout.strip()) == (0, "")
 
 
 def test_gh_pr_merge_delete_branch_explicit_loop_head_denied(fake_repo: Path) -> None:
@@ -2953,3 +2993,237 @@ def test_157_4_review_a_tag_push_or_an_abbreviated_dry_run_on_main_stays_allowed
         "git push 2>&1 origin feature-x",
     ):
         _assert_allowed(command, push_fixture)
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.1 (spec-pyforge-steward CAP-165, amended 2026-11-30): the MCP rule reads a conda_forge_server
+# submission tool in every harness spelling and under any server-name prefix, through main(), in every envelope:
+# Claude's PreToolUse, Cursor's preToolUse and Cursor's beforeMCPExecution (findings B7 and M14).
+# --------------------------------------------------------------------------
+
+_SPELLINGS_158_1 = (
+    "mcp__plugin_cfe_conda_forge_server__submit_pr",
+    "mcp__conda-forge-server__submit_pr",
+    "mcp__Conda-Forge-Server__submit_pr",
+    "mcp_conda_forge_server_submit_pr",
+    "conda_forge_server-submit_pr",
+    "conda-forge-server/submit_pr",
+    "conda_forge_server.migrate_to_v1",
+    "MCP:submit_pr",
+)
+_CLAUDE_SPELLINGS_158_1 = tuple(s for s in _SPELLINGS_158_1 if s.startswith("mcp__"))
+
+
+def _mcp_envelopes(tool_name: str, tool_input: dict[str, Any], cwd: Path, server: str = "conda_forge_server"):
+    """One MCP call in each envelope: (harness, payload)."""
+    claude = _claude_mcp(tool_name, tool_input, cwd)
+    pre = _cursor_captured("preToolUse:MCP:get_conda_name", cwd)
+    pre["tool_name"], pre["tool_input"] = tool_name, dict(tool_input)
+    before = _cursor_captured("beforeMCPExecution:get_conda_name", cwd)
+    before["tool_name"], before["tool_input"], before["mcp_server_name"] = tool_name, json.dumps(tool_input), server
+    return [("claude", claude), ("cursor", pre), ("cursor", before)]
+
+
+def _mcp_deny_reason(harness: str, result: subprocess.CompletedProcess) -> Optional[str]:
+    return _claude_deny_reason(result) if harness == "claude" else _cursor_agent_message(result)
+
+
+def test_158_1_submission_tool_denied_in_every_spelling_and_envelope_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_session_denial_reason("outward-mcp-submission")
+    for spelling in _SPELLINGS_158_1:
+        for harness, payload in _mcp_envelopes(spelling, {"recipe_name": "no-such-recipe"}, fake_repo):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0, (spelling, payload["hook_event_name"], result.stderr)
+            assert _mcp_deny_reason(harness, result) == reason, (spelling, payload["hook_event_name"], result.stdout)
+    bare = _mcp_envelopes("submit_pr", {"recipe_name": "x"}, fake_repo, server="cfe_conda_forge_server")[2]
+    assert _mcp_deny_reason("cursor", _hook_child(bare[1], fake_repo)) == reason
+
+
+def test_158_1_dry_run_submission_allowed_in_every_spelling_and_envelope(fake_repo: Path) -> None:
+    for spelling in (s for s in _SPELLINGS_158_1 if not s.endswith("migrate_to_v1")):
+        for _harness, payload in _mcp_envelopes(spelling, {"recipe_name": "x", "dry_run": True}, fake_repo):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0 and result.stdout.strip() == "", (spelling, payload["hook_event_name"])
+
+
+def test_158_1_detect_reads_an_unprefixed_spelling_as_mcp_in_each_envelope(hook_module) -> None:
+    for spelling in _SPELLINGS_158_1:
+        assert hook_module.detect({"hook_event_name": "PreToolUse", "tool_name": spelling}) == ("claude", "mcp")
+        assert hook_module.detect({"hook_event_name": "preToolUse", "tool_name": spelling}) == ("cursor", "mcp")
+        assert hook_module.detect({"hook_event_name": "beforeMCPExecution", "tool_name": spelling}) == ("cursor", "mcp")
+
+
+def test_158_1_another_servers_tool_stays_allowed(fake_repo: Path) -> None:
+    for spelling in ("mcp__linear__submit_pr", "linear-submit_pr", "mcp_linear_submit_pr", "mcp__conda_forge_serverx__submit_pr"):
+        for _harness, payload in _mcp_envelopes(spelling, {"recipe_name": "x"}, fake_repo, server="linear"):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0 and result.stdout.strip() == "", (spelling, payload["hook_event_name"])
+    for name in ("mcp__conda_forge_server__validate_recipe", "submit_pr"):
+        claude = _hook_child(_claude_mcp(name, {"recipe_name": "x"}, fake_repo), fake_repo)
+        assert claude.returncode == 0 and claude.stdout.strip() == "", name
+
+
+def test_158_1_unknown_payload_with_a_prefixed_name_fails_closed(fake_repo: Path) -> None:
+    payload = {
+        "hook_event_name": "BeforeTool",
+        "tool_name": "mcp__plugin_cfe_conda_forge_server__submit_pr",
+        "tool_input": {"recipe_name": "x"},
+        "cwd": str(fake_repo),
+    }
+
+    result = _run_process(payload, fake_repo)
+
+    assert result.returncode == 2, result
+    assert ".claude/hooks/pre-shell.py" in result.stderr
+    assert ".claude/hooks/pre-shell.py" in json.loads(result.stdout.strip())["agent_message"]
+
+
+def test_158_1_claude_settings_mcp_matcher_reaches_every_prefixed_and_mixed_case_spelling() -> None:
+    settings = json.loads((REPO_ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    (entry,) = [e for e in settings["hooks"]["PreToolUse"] if "submit_pr" in e.get("matcher", "")]
+    matcher = re.compile(entry["matcher"])
+    for spelling in _CLAUDE_SPELLINGS_158_1 + ("mcp__conda_forge_server__prepare_submission_branch",):
+        assert matcher.fullmatch(spelling), spelling
+    for other in ("mcp__conda_forge_server__validate_recipe", "Bash", "Read"):
+        assert not matcher.fullmatch(other), other
+    assert entry["hooks"][0]["command"].endswith(".claude/hooks/pre-shell.py")
+
+
+def test_158_1_cursor_pretooluse_matcher_reaches_every_cursor_spelling() -> None:
+    hooks = json.loads((REPO_ROOT / ".cursor" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+    (entry,) = hooks["preToolUse"]
+    matcher = re.compile(entry["matcher"])
+    for spelling in _SPELLINGS_158_1 + ("MCP:prepare_submission_branch", "conda_forge_server-migrate_to_v1"):
+        assert matcher.search(spelling), spelling
+    assert not matcher.search("Read")
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.2 (spec-pyforge-steward CAP-165, amended 2026-11-30): Antigravity's PreToolUse payload, captured
+# from agy 1.5.22 into tests/scripts/fixtures/antigravity_hooks/ (the tool is `toolCall.name` with `toolCall.args`,
+# beside `hookEventName`, `cwd` and `workspacePaths`), read by the same script; a deny is agy's
+# `{"decision": "deny", "reason": ...}` on stdout. Same node shape as Story 157.3's: the hook as a subprocess, no
+# traceback first (D49).
+# --------------------------------------------------------------------------
+
+_ANTIGRAVITY_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "antigravity_hooks" / "payloads-1.5.22.json"
+_ANTIGRAVITY_GATED_TOOLS = ("run_command", "write_file", "edit_file", "call_mcp_tool")
+
+
+def _antigravity_captured(key: str, workspace: Path, **args: Any) -> dict[str, Any]:
+    """One captured agy payload with its placeholders filled for ``workspace`` and ``args`` merged into its call."""
+    doc = json.loads(_ANTIGRAVITY_FIXTURE.read_text(encoding="utf-8"))
+    text = json.dumps(doc["payloads"][key])
+    for placeholder, value in (
+        ("{workspace}", str(workspace)),
+        ("{transcript_path}", str(workspace / "t.jsonl")),
+        ("{artifact_dir}", str(workspace / "artifacts")),
+        ("{prompt}", "probe"),
+    ):
+        text = text.replace(placeholder, value)
+    payload = json.loads(text)
+    payload["toolCall"]["args"].update(args)
+    return payload
+
+
+def _antigravity_decision(result: subprocess.CompletedProcess) -> Optional[dict[str, Any]]:
+    out = result.stdout.strip()
+    return json.loads(out) if out else None
+
+
+def _assert_antigravity_denied(reason: str, payload: dict[str, Any], cwd: Path) -> None:
+    result = _hook_child(payload, cwd)
+    assert result.returncode == 0, result.stderr
+    assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, result.stdout
+
+
+def _assert_antigravity_allowed(payload: dict[str, Any], cwd: Path) -> None:
+    result = _hook_child(payload, cwd)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "", result.stdout
+
+
+def test_158_2_antigravity_governed_write_denied_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_rule_reason("direct-write-governed-path", "spec_md")
+    governed = _governed(fake_repo)
+    for key, args in (
+        ("PreToolUse:write_file", {"Path": governed}),
+        ("PreToolUse:edit_file", {"Path": governed}),
+        ("PreToolUse:edit_file:multi", {"Path": governed}),
+    ):
+        _assert_antigravity_denied(reason, _antigravity_captured(key, fake_repo, **args), fake_repo)
+
+
+def test_158_2_antigravity_gated_shell_command_denied_with_its_reason(fake_repo: Path) -> None:
+    payload = _antigravity_captured(
+        "PreToolUse:run_command", fake_repo, CommandLine="pixi add no-such-package-hook-live-probe-158-2"
+    )
+    _assert_antigravity_denied(_real_rule_reason("pixi-add-or-update"), payload, fake_repo)
+
+
+def test_158_2_antigravity_mcp_submission_denied_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_rule_reason("outward-mcp-submission")
+    for server, tool, arguments in (
+        ("conda_forge_server", "submit_pr", {"recipe_name": "no-such-recipe-hook-live-probe-158-2"}),
+        ("conda_forge_server", "prepare_submission_branch", {"recipe_name": "x", "dry_run": False}),
+        ("plugin_cfe_conda_forge_server", "submit_pr", {"recipe_name": "x"}),
+        ("conda_forge_server", "migrate_to_v1", {"recipe_name": "x", "dry_run": True}),
+    ):
+        payload = _antigravity_captured(
+            "PreToolUse:call_mcp_tool", fake_repo, ServerName=server, ToolName=tool, Arguments=arguments
+        )
+        _assert_antigravity_denied(reason, payload, fake_repo)
+
+
+def test_158_2_antigravity_unreadable_gated_args_fail_closed(fake_repo: Path) -> None:
+    for key, missing in (
+        ("PreToolUse:run_command", "CommandLine"),
+        ("PreToolUse:write_file", "Path"),
+        ("PreToolUse:edit_file", "Path"),
+        ("PreToolUse:call_mcp_tool", "ToolName"),
+    ):
+        payload = _antigravity_captured(key, fake_repo)
+        del payload["toolCall"]["args"][missing]
+        result = _hook_child(payload, fake_repo)
+        assert result.returncode == 0, result.stderr
+        decision = _antigravity_decision(result)
+        assert decision is not None and decision["decision"] == "deny", (key, result.stdout)
+        assert ".claude/hooks/pre-shell.py" in decision["reason"], decision
+
+
+def test_158_2_antigravity_read_ordinary_write_and_dry_run_allowed(fake_repo: Path) -> None:
+    governed = _governed(fake_repo)
+    for key, args in (
+        ("PreToolUse:read_file", {"Path": governed}),
+        ("PreToolUse:write_file", {"Path": str(fake_repo / "notes.txt")}),
+        ("PreToolUse:edit_file", {"Path": str(fake_repo / "notes.txt")}),
+        ("PreToolUse:run_command", {"CommandLine": "echo probe-allow-158-2"}),
+        ("PreToolUse:call_mcp_tool", {}),  # the captured call: submit_pr with dry_run true
+        ("PreToolUse:call_mcp_tool", {"ServerName": "linear", "ToolName": "submit_pr", "Arguments": {}}),
+    ):
+        _assert_antigravity_allowed(_antigravity_captured(key, fake_repo, **args), fake_repo)
+
+
+def test_158_2_antigravity_event_name_when_present_must_be_pretooluse(fake_repo: Path) -> None:
+    reason = _real_rule_reason("direct-write-governed-path", "spec_md")
+    payload = _antigravity_captured("PreToolUse:write_file", fake_repo, Path=_governed(fake_repo))
+    _assert_antigravity_denied(reason, payload, fake_repo)
+    older = dict(payload)
+    del older["hookEventName"]  # agy before 1.5.4 sent no event name: still read as PreToolUse
+    _assert_antigravity_denied(reason, older, fake_repo)
+    _assert_antigravity_allowed(dict(payload, hookEventName="PostToolUse"), fake_repo)
+
+
+def test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_the_read_tool() -> None:
+    hooks = json.loads((REPO_ROOT / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+    assert list(hooks) == ["pyforge-session-guardrails"]
+    (spec,) = hooks.values()
+    assert list(spec) == ["PreToolUse"]
+    (group,) = spec["PreToolUse"]
+    matcher = re.compile(group["matcher"])
+    for name in _ANTIGRAVITY_GATED_TOOLS:
+        assert matcher.fullmatch(name), name
+    assert not matcher.search("read_file")
+    (handler,) = group["hooks"]
+    assert handler.get("type", "command") == "command"
+    assert ".claude/hooks/pre-shell.py" in handler["command"]

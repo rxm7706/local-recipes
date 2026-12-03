@@ -8,9 +8,12 @@ sources:
   - scripts/claude_instruction_mode_check.py
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/claude.toml
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml
   - .cursor/hooks.json
+  - .agents/hooks.json
+  - .agents/mcp_config.json
   - src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
-verified: 2026-11-30
+verified: 2026-12-02
 ---
 
 # How to Configure Your Coding Agent for This Repo
@@ -76,6 +79,8 @@ There is nothing to set per machine, because the repo's `.gemini/settings.json` 
 
 `GEMINI.md` carries the Gemini-only additions and points back at `AGENTS.md` for everything else, so an agent asked for the pre-PR checklist should quote `AGENTS.md`'s numbered list.
 
+Antigravity (`agy`) also reads two tracked files under `.agents/`. `.agents/hooks.json` registers the session hook, `.claude/hooks/pre-shell.py`, on `PreToolUse` for `agy`'s shell, file-write and MCP tools, and the hook denies there in Antigravity's own shape. `.agents/mcp_config.json` gives it `conda_forge_server`, launched as `.cursor/mcp.json` launches it. Both are tracked because a live `agy` 1.5.22 session was denied a governed write, a `pixi add` and a `conda_forge_server` submission (steward Story 158.2). Gemini CLI has no verified deny surface, so the rules stay instruction-only there.
+
 ## VS Code with Copilot chat
 
 The repo's `.vscode/settings.json` sets `chat.useAgentsMdFile` to `true`, which makes Copilot chat load `AGENTS.md` for the workspace. `.github/copilot-instructions.md` carries the Copilot-only additions. Verify by opening the Copilot chat panel and asking which pixi environment is the session default; the answer should be `pyforge-guild`.
@@ -84,7 +89,7 @@ The repo's `.vscode/settings.json` sets `chat.useAgentsMdFile` to `true`, which 
 
 Cursor, the GitHub Copilot cloud agent and CLI, Devin, Codex, Jules, Zed, Warp, Aider, goose, Windsurf, Amp and Factory read `AGENTS.md` natively, root and nested, with the closest file winning, so none of them needs a per-machine setting. Cursor also loads the glob-scoped rules under `.cursor/rules/*.mdc`; Devin's Knowledge ingests `CLAUDE.md` and the `.mdc` rules too, which is why those files carry pointers rather than copies.
 
-Cursor also gets the repository's MCP server from the tracked `.cursor/mcp.json`: `conda_forge_server`, launched with `pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py` from the repository root, every path repo-relative. It lists the server's full tool set, the submission tools included, because Cursor's session hook was seen to deny a `conda_forge_server` submission call in a live session (steward Story 156.5, rulings D10 and D29): `.cursor/hooks.json` runs `.claude/hooks/pre-shell.py` before every shell command, edit, delete and MCP call. A harness whose MCP denial is not live-verified gets no tracked MCP config that lists those tools. The first launch materializes the `local-recipes` environment, which is large. The repository tracks no `.mcp.json` for Claude Code, which keeps its MCP servers in its own settings.
+Cursor also gets the repository's MCP server from the tracked `.cursor/mcp.json`: `conda_forge_server`, launched with `pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py` from the repository root, every path repo-relative. It lists the server's full tool set, the submission tools included, because Cursor's session hook was seen to deny a `conda_forge_server` submission call in a live session (steward Story 156.5, rulings D10 and D29): `.cursor/hooks.json` runs `.claude/hooks/pre-shell.py` before every shell command, edit, delete and MCP call. A harness whose MCP denial is not live-verified gets no tracked MCP config at all. The first launch materializes the `local-recipes` environment, which is large. The repository tracks no `.mcp.json` yet: the GitHub Copilot CLI reads a project's root `.mcp.json` too, and Copilot has no live record (ruling D40; steward Story 158.4 lands it). Claude Code's own record was re-verified with the server registered under a prefixed name (steward Story 158.1): the hook reads a `conda_forge_server` submission tool in every harness spelling and under any server-name prefix, and `src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py` holds every MCP config to that rule.
 
 ## Why the import stays
 
