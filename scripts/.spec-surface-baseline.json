@@ -3480,16 +3480,16 @@
    ".claude/scripts/conda-forge-expert/version_downloads.py": "9f43097f135c2e1d5e3de22c25caa7f9e71b2db0",
    ".claude/scripts/conda-forge-expert/vulnerability_scanner.py": "07fe4cbc13a3546b873e3a7358d8651728ff62fd",
    ".claude/scripts/conda-forge-expert/whodepends.py": "7a9bc588b5cb5f69bd3660f303721583f99a5e6d",
-   ".claude/skills/conda-forge-expert/CHANGELOG.md": "b2ef7f81161ed082117de9c9ce1a0b990cc1f74f",
+   ".claude/skills/conda-forge-expert/CHANGELOG.md": "3d9cc46c7caf938591edccb086040de733f96149",
    ".claude/skills/conda-forge-expert/INDEX.md": "2baa0c5c73faa65bb65ab89a9fcc262c1cd48db1",
-   ".claude/skills/conda-forge-expert/MANIFEST.yaml": "0dd30160f24ff02ac68823725c599266f7b91f6b",
-   ".claude/skills/conda-forge-expert/SKILL.md": "ff0e41e018822b37eabd872008cf500656551213",
+   ".claude/skills/conda-forge-expert/MANIFEST.yaml": "720a3767dd7bfd67394672b19ef7c4faffc6e68d",
+   ".claude/skills/conda-forge-expert/SKILL.md": "2211a687e92187b617b5b08a42f21e25f308e578",
    ".claude/skills/conda-forge-expert/automation/README.md": "f7e16917a03d32b6c675f0ea263caaeb756bd336",
    ".claude/skills/conda-forge-expert/automation/quarterly-audit.prompt.md": "04895c94e0cf55c8478e00a83bcc7ccfba0d25fc",
    ".claude/skills/conda-forge-expert/automation/run-audit-local.sh": "36f61c4161b975c02c1887bcfa195428661305f1",
    ".claude/skills/conda-forge-expert/config/enterprise-config.yaml.template": "225c86735a71fe113215e48e95fe567471d232a8",
    ".claude/skills/conda-forge-expert/config/failure-catalog.yaml": "80cd1b6ca0c1fdceac3994217bceb5386b6da9c9",
-   ".claude/skills/conda-forge-expert/config/skill-config.yaml": "cda263b3ea69ee246308fc3e944ecb3460c02989",
+   ".claude/skills/conda-forge-expert/config/skill-config.yaml": "51fe2ae27b49efe3608f8ff3fdd99ecd49357807",
    ".claude/skills/conda-forge-expert/data/cwe_categories_seed.json": "06fe1a29ebfffeb2b73c0a310984d2485bdda931",
    ".claude/skills/conda-forge-expert/data/lts-registry.yaml": "34596b425dc6b860f3b8ec80d7ba832137f1780b",
    ".claude/skills/conda-forge-expert/data/spdx.schema.json": "c6d952e956a9f81678ff4bf8001780560e6c5c00",
@@ -3795,7 +3795,7 @@
    ".claude/skills/conda-forge-expert/tests/unit/test_grayskull_post_processors.py": "ad63aee41a41097dbfb1b229094dcace19c52bc0",
    ".claude/skills/conda-forge-expert/tests/unit/test_health_check.py": "220aec85ad12f001a8fa197e78be8655df2bbba9",
    ".claude/skills/conda-forge-expert/tests/unit/test_http_jfrog_host_gate.py": "3bfb68267c718950b9c7d169edf3f1c4eeb10164",
-   ".claude/skills/conda-forge-expert/tests/unit/test_http_resolvers.py": "fffc9a4c7f5e74c000a496c58e501cd218d11793",
+   ".claude/skills/conda-forge-expert/tests/unit/test_http_resolvers.py": "c3d5a73d2fbef64652d9d7e7cbff87e184a611a2",
    ".claude/skills/conda-forge-expert/tests/unit/test_http_skip_auth.py": "cb851df3dacf71b7f8c5fd2c334cd40ccd02c6cf",
    ".claude/skills/conda-forge-expert/tests/unit/test_inventory_channel_auth_host_gate.py": "2ff7d2809a851942b7516b78614658f241438734",
    ".claude/skills/conda-forge-expert/tests/unit/test_inventory_match.py": "cf841786609e62bfc699db566cebe0655bf21bf7",
@@ -3964,7 +3964,7 @@
    "src/shared/packages/pyforge-mason/tests/unit/test_render.py": "67fc086a7a3683404572c85e683a50eca5b2a80c",
    "src/shared/packages/pyforge-mason/tests/unit/test_resolve.py": "484242b0511ae5445141220040d003f608623b98"
   },
-  "memlog": "1cd433eed22c6d26480a5cc3a6f3c768c88d3171"
+  "memlog": "79a3a06df4ea4b5bddee3a57fd042cb91ea4f1f4"
  },
  "pyforge-scribe/spec-pyforge-scribe": {
   "files": {
