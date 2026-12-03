@@ -2784,3 +2784,41 @@ bridging local dev, Podman "digital twins," and production OCP.
 
 - **2026-04-19** — architecture authored (gist); never landed.
 - **2026-07-23** — Dream seeded from the gist audit.
+
+## 2026-12-03 — The kedro-viz prototype mirror retires
+
+### The Dream
+
+Atlas's DAG is shown from the DAG itself. The kedro-viz prototype under
+`src/prototype/packages/pyforge-atlas-kedro-viz/` was a temporary stand-in: a
+dependency-free stub mirror of the atlas pipelines (moved there 2026-07-18), built so
+kedro-viz could render a DAG before atlas could. Since atlas Epic 12 (FR-62,
+`spec-pyforge-atlas:CAP-62`) the `kedro-viz-publish` workflow builds the export from the
+real atlas DAG, so the mirror proves nothing the real export does not, and it drifts.
+
+### What is real (verified 2026-12-03)
+
+- The mirror is stale: a regeneration on 2026-12-03 added five pipelines atlas has and the
+  mirror lacks (`artifactory_downloads`, `catalog_index`, `query_plane_cache`,
+  `semantic_packages`, `upstream_discovery`).
+- Nothing builds, tests or publishes from it. Its four pixi tasks (`kedro-viz-proto`,
+  `capture-kedro-viz-proto`, `kedro-run-proto`, `regenerate-kedro-viz-proto`) run only by
+  hand; `kedro-viz-publish.yml` builds the real DAG and never reads it. 39 tracked files,
+  about 4.7 MB, most of it checked-in images.
+
+### Operator ruling (2026-12-03)
+
+1. **Delete it** ("the stale kedro-viz prototype mirror can be deleted, its outdated and
+   was a temporary prototype -- no longer needed, its dead weight"). The directory, its four
+   tasks and the references that keep it alive go; history keeps it. No capability names
+   it, so no capability text moves; `spec-pyforge-atlas`'s surface stops listing its glob.
+
+### What done means
+
+`src/prototype/` holds nothing; no task, workflow or tracked configuration names it; the
+real DAG's export (`kedro-viz-publish`, CAP-62) is unchanged; atlas's two suites and a
+full-scope `pr-preflight` exit 0.
+
+### Realization log
+
+- **2026-12-03** — ruled and realized in one change (atlas Story 57.1).

@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-03T14:55:20-06:00'
-      tree: fdb3115fdacd135a493a54966131a07853994641
+      derived_at: '2026-12-03T16:32:45-06:00'
+      tree: 3a8fbe9b5a74315d58968c6a1896a1d5d57f00e5-dirty
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -263,8 +263,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-12-03T14:55:20-06:00'
-      tree: fdb3115fdacd135a493a54966131a07853994641
+      derived_at: '2026-12-03T16:32:45-06:00'
+      tree: 3a8fbe9b5a74315d58968c6a1896a1d5d57f00e5
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
@@ -277,8 +277,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-03T14:55:20-06:00'
-      tree: fdb3115fdacd135a493a54966131a07853994641
+      derived_at: '2026-12-03T16:32:45-06:00'
+      tree: 3a8fbe9b5a74315d58968c6a1896a1d5d57f00e5-dirty
   - path: reference/github-workflows.md
     quadrant: reference
     owner: fleet
@@ -287,8 +287,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-12-03T14:55:20-06:00'
-      tree: fdb3115fdacd135a493a54966131a07853994641
+      derived_at: '2026-12-03T16:32:45-06:00'
+      tree: 3a8fbe9b5a74315d58968c6a1896a1d5d57f00e5-dirty
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -333,8 +333,8 @@ pages:
     sources:
       - .claude/skills
     stamp:
-      derived_at: '2026-12-03T14:55:20-06:00'
-      tree: fdb3115fdacd135a493a54966131a07853994641
+      derived_at: '2026-12-03T16:32:45-06:00'
+      tree: 3a8fbe9b5a74315d58968c6a1896a1d5d57f00e5-dirty
   - path: reference/station-cheat-sheet.md
     quadrant: reference
     owner: fleet
@@ -344,8 +344,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-12-03T14:55:20-06:00'
-      tree: fdb3115fdacd135a493a54966131a07853994641
+      derived_at: '2026-12-03T16:32:45-06:00'
+      tree: 3a8fbe9b5a74315d58968c6a1896a1d5d57f00e5-dirty
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet
