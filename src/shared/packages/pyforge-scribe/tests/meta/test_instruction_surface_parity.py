@@ -13,12 +13,15 @@ dangling team-memory path reds the scribe suite. Research (every harness's live 
 from __future__ import annotations
 
 import functools
+import importlib.util
 import json
 import os
 import re
 import stat
 import subprocess
 import sys
+import tomllib
+from collections.abc import Callable, Iterable, Mapping
 from pathlib import Path
 
 import pytest
@@ -296,10 +299,11 @@ def test_heading_normalisation_folds_the_spelling_and_parenthetical_the_old_guar
 def test_agents_md_claude_code_row_states_the_mod_version_and_the_pinned_mode() -> None:
     """The mod's default mode stays out of a project that has a CLAUDE.md; the
     row must say which version, which pinned mode, and that the import is the
-    floor -- so nobody deletes CLAUDE.md to \"default to AGENTS.md\"."""
-    text = _agents_md().read_text(encoding="utf-8")
+    floor -- so nobody deletes CLAUDE.md to \"default to AGENTS.md\". Story 43.1 moved the
+    harness table to the on-trigger page, and this test with it."""
+    text = (_repo_root() / "docs" / "reference" / "agents-md-on-trigger.md").read_text(encoding="utf-8")
     row = next((line for line in text.splitlines() if line.startswith("| Claude Code |")), "")
-    assert row, "AGENTS.md's harness table has no Claude Code row"
+    assert row, "the on-trigger page's harness table has no Claude Code row"
     for needle in ("@AGENTS.md", "2.1.277", "agents-md", "claude-md-and-agents-md", "claude_instruction_mode_check.py"):
         assert needle in row, f"the Claude Code row must name {needle!r}"
 
@@ -675,9 +679,848 @@ def test_agents_md_first_16_kib_holds_policy_dream_first_and_the_merge_bar() -> 
 
 @pytest.mark.parametrize("clause", FIRST_READ_CLAUSES)
 def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> None:
-    """Mutation: move one clause to the end of the file; exactly that clause is reported."""
+    """Mutation: move one clause past the cut; exactly that clause is reported.
+
+    Story 43.1 (review B9): the root now fits inside the first 16 KiB, so the end of the file is no longer past the
+    cut. The clause is removed, ``FIRST_READ_BYTES`` bytes of filler are appended, then the clause, so it sits past
+    the cut whatever the file's size."""
     text = _agents_md().read_text(encoding="utf-8")
     assert text.count(clause) == 1, f"{clause!r} must appear once in AGENTS.md"
-    mutated = (text.replace(clause, "", 1) + "\n" + clause + "\n").encode("utf-8")
+    mutated = (text.replace(clause, "", 1) + "\n" + "x" * FIRST_READ_BYTES + "\n" + clause + "\n").encode("utf-8")
 
     assert first_read_gaps(mutated) == [clause]
+
+
+# ---------------------------------------------------------------- Story 43.2: the invariants card
+# Story 43.2 (spec-pyforge-scribe CAP-27 as amended 2026-11-30 under rulings D42 and D47; rulings D6, D31, D37):
+# one invariants card of at most 2,048 bytes, re-read after compaction. Claude Code prints it from a
+# `SessionStart` hook matched on `compact` (documented, and observed once before `done`); Cursor and Antigravity
+# carry it as always-on rules, unverified after compaction. The card is the one per-tool restatement scribe's
+# Constraint *Managed block and per-tool files* allows (the D42 memlog decision): it adds no rule of its own, and
+# CARD_ANCHORS maps each clause to the AGENTS.md section that states it.
+
+INVARIANTS_CARD = ".agents/rules/invariants-card.md"
+CURSOR_INVARIANTS_RULE = ".cursor/rules/invariants-card.mdc"
+CARD_MAX_BYTES = 2048
+CARD_HOOK_COMMAND = 'cat "$CLAUDE_PROJECT_DIR"/.agents/rules/invariants-card.md'
+_CARD_MISSING = f"the invariants card {INVARIANTS_CARD} is missing"
+_FRONTMATTER = re.compile(r"\A---\n(.*?)\n---\n", re.S)
+_CARD_ITEM = re.compile(r"^\d+\. (.+)$", re.M)
+
+#: One row per card clause (the text between `; ` separators of an item, its closing full stop dropped), keyed by
+#: the clause verbatim: a reworded clause has no row until it is re-anchored (re-review M2). Each row names the
+#: AGENTS.md H2 (matched by normalised prefix) and a phrase that section carries once whitespace collapses.
+CARD_ANCHORS: dict[str, tuple[tuple[str, str], ...]] = {
+    "No code without a Dream entry, its Spec and a numbered Story": (
+        ("Dream-first workflow", "No work without a Dream + Spec"),
+        ("Dream-first workflow", "Spec → Story before code"),
+    ),
+    "a standalone `recipes/` change is the one carve-out": (
+        ("Behavioural guidelines", "a standalone `recipes/` change is the one carve-out"),
+    ),
+    "Work in your own worktree and land through a PR": (
+        ("Trunk, worktrees, PRs", "works in its own worktree and lands through a PR"),
+    ),
+    "never commit on the shared checkout": (("Trunk, worktrees, PRs", "Never commit on the shared checkout"),),
+    "Write the test first and run it red before the fix": (("Behavioural guidelines", "shown red first"),),
+    "a test that passes with its fix reverted proves nothing": (
+        ("Behavioural guidelines", "fails with its fix reverted"),
+    ),
+    "Read every verdict from its exit code, never through a pipe": (
+        ("Pre-PR Pre-flight Checklist", "every verdict from the exit code"),
+        ("Pre-PR Pre-flight Checklist", "never through a pipe"),
+    ),
+    "Close a row only on file:line evidence read in this session": (
+        ("Behavioural guidelines", "file:line evidence read in this session"),
+    ),
+    "your own earlier claim is not evidence": (("Behavioural guidelines", "your own earlier claim is not evidence"),),
+    "Before any push, run the full local `pr-preflight` (`PYFORGE_PREFLIGHT_SCOPE=full`) to exit 0": (
+        ("Pre-PR Pre-flight Checklist", "before any push"),
+        ("Pre-PR Pre-flight Checklist", "PYFORGE_PREFLIGHT_SCOPE=full"),
+    ),
+    "Run a station's two suites in its own env (`-e pyforge-<station>`)": (
+        ("Pre-PR Pre-flight Checklist", "Run both halves of the station's suite"),
+        ("Pre-PR Pre-flight Checklist", "-e pyforge-<station>"),
+    ),
+    "put `TMPDIR` on disk (`~/.cache/pyforge-preflight-tmp`) before a full preflight": (
+        ("Pre-PR Pre-flight Checklist", "~/.cache/pyforge-preflight-tmp"),
+    ),
+    "Never hand-edit `SPEC.md`, `sprint-status-ledger.yaml` or the `bmad:context` block": (
+        ("Policy", "Never hand-edit a `SPEC.md`"),
+        ("Policy", "Never hand-edit `sprint-status-ledger.yaml`"),
+        ("Pre-PR Pre-flight Checklist", "refresh it with the skill, never by hand"),
+    ),
+    "append a memlog line and re-derive": (("Policy", "re-derive with `bmad-spec`"),),
+    "Review in a session other than the one that implemented": (
+        ("Behavioural guidelines", "never run as one persona in one session"),
+    ),
+    "a failed review sends the story back": (("Behavioural guidelines", "a failed review sends the story back"),),
+    "No `Co-Authored-By` line and no AI attribution in a commit": (
+        ("Policy", "no `Co-Authored-By` line and no AI attribution"),
+    ),
+    "No feedstock, staged-recipes or upstream PR without an explicit ask": (
+        ("Policy", "feedstock, staged-recipes or upstream PR without an explicit ask"),
+    ),
+    "no ledger `blocked` key flip without the operator": (("Policy", "Never flip a ledger `blocked` key"),),
+    "Before the session ends, `scribe capture` each decision made": (
+        ("Team memory", "The session-close ritual, in every harness, is `scribe capture`"),
+    ),
+    "decision-grade facts only, no secrets": (("Team memory", "no secrets, decision-grade facts only"),),
+}
+
+
+def _card_text() -> str:
+    path = _repo_root() / INVARIANTS_CARD
+    if not path.is_file():
+        raise AssertionError(_CARD_MISSING)
+    return path.read_text(encoding="utf-8")
+
+
+def _frontmatter(text: str) -> tuple[dict[str, str], str] | None:
+    """The `key: value` frontmatter of a rule file and the body after it; None when it opens with none."""
+    match = _FRONTMATTER.match(text)
+    if match is None:
+        return None
+    fields: dict[str, str] = {}
+    for line in match.group(1).splitlines():
+        key, sep, value = line.partition(":")
+        if not sep or not key.strip():
+            return None
+        fields[key.strip()] = value.strip()
+    return fields, text[match.end() :]
+
+
+def _card_breaks(card: str) -> list[str]:
+    """The card's size and frontmatter: Antigravity silently discards a rule whose frontmatter is missing."""
+    breaks: list[str] = []
+    size = len(card.encode("utf-8"))
+    if size > CARD_MAX_BYTES:
+        breaks.append(f"the invariants card is {size} bytes, past {CARD_MAX_BYTES}; cut a line")
+    parsed = _frontmatter(card)
+    if parsed is None:
+        return [*breaks, "the invariants card has no frontmatter; Antigravity discards such a rule silently"]
+    fields, _ = parsed
+    if fields.get("trigger") != "always_on":
+        breaks.append(f"the invariants card's trigger is {fields.get('trigger')!r}, not 'always_on'")
+    if not fields.get("description"):
+        breaks.append("the invariants card's frontmatter has no description")
+    return breaks
+
+
+def _cursor_rule_breaks(card: str, rule: str) -> list[str]:
+    """The Cursor rule is the card's body byte for byte under `alwaysApply: true`."""
+    parsed = _frontmatter(rule)
+    if parsed is None:
+        return [f"{CURSOR_INVARIANTS_RULE} has no frontmatter; run scripts/harness_projection.py --write"]
+    fields, body = parsed
+    breaks: list[str] = []
+    if fields.get("alwaysApply") != "true":
+        breaks.append(f"{CURSOR_INVARIANTS_RULE} does not set alwaysApply: true")
+    card_parsed = _frontmatter(card)
+    if card_parsed is None or body != card_parsed[1]:
+        breaks.append(
+            f"{CURSOR_INVARIANTS_RULE}'s body differs from the card; run scripts/harness_projection.py --write"
+        )
+    return breaks
+
+
+def _compact_hook_breaks(settings: dict[str, object], root: Path, card: str) -> list[str]:
+    """A `SessionStart` entry matched on `compact` whose command prints the card and exits 0."""
+    hooks = settings.get("hooks")
+    entries = hooks.get("SessionStart", []) if isinstance(hooks, dict) else []
+    commands = [
+        hook["command"]
+        for entry in entries
+        if isinstance(entry, dict) and entry.get("matcher") == "compact"
+        for hook in entry.get("hooks", [])
+        if isinstance(hook, dict) and hook.get("type") == "command" and isinstance(hook.get("command"), str)
+    ]
+    if not commands:
+        return [".claude/settings.json has no SessionStart hook with matcher 'compact'"]
+    env = {**os.environ, "CLAUDE_PROJECT_DIR": str(root)}
+    for command in commands:
+        run = subprocess.run(["sh", "-c", command], capture_output=True, text=True, env=env, check=False)
+        if run.returncode == 0 and run.stdout == card:
+            return []
+    return [f"no SessionStart 'compact' hook prints the invariants card and exits 0 (commands: {commands})"]
+
+
+def _card_clauses(card: str) -> list[str]:
+    return [clause.rstrip(".") for item in _CARD_ITEM.findall(card) for clause in item.split("; ")]
+
+
+def _agents_sections(agents_text: str) -> dict[str, str]:
+    """Each AGENTS.md H2 and its section's text, whitespace collapsed to one space."""
+    parts = re.split(r"^## +", agents_text, flags=re.M)
+    sections: dict[str, str] = {}
+    for part in parts[1:]:
+        heading, _, body = part.partition("\n")
+        sections[heading.strip()] = " ".join(body.split())
+    return sections
+
+
+def _anchor_breaks(card: str, agents_text: str, anchors: dict[str, tuple[tuple[str, str], ...]]) -> list[str]:
+    """A card clause with no row, a row whose H2 is not one AGENTS.md section, a phrase its section lacks."""
+    sections = _agents_sections(agents_text)
+    breaks: list[str] = []
+    for clause in _card_clauses(card):
+        if clause not in anchors:
+            breaks.append(f"card clause {clause!r} has no CARD_ANCHORS row; anchor it in AGENTS.md or cut it")
+            continue
+        for heading, phrase in anchors[clause]:
+            hits = [h for h in sections if _normalise_heading(h).startswith(_normalise_heading(heading))]
+            if len(hits) != 1:
+                breaks.append(f"card clause {clause!r}: AGENTS.md H2 {heading!r} matches {hits}, not one section")
+            elif " ".join(phrase.split()) not in sections[hits[0]]:
+                breaks.append(f"card clause {clause!r}: AGENTS.md § {hits[0]!r} no longer carries {phrase!r}")
+    return breaks
+
+
+def _agents_md_card_line_breaks(agents_text: str) -> list[str]:
+    outside = agents_text.replace(_managed_block(agents_text), "")
+    if INVARIANTS_CARD not in outside:
+        return [f"AGENTS.md no longer names the invariants card {INVARIANTS_CARD} outside the bmad:context block"]
+    return []
+
+
+def test_invariants_card_fits_with_always_on_frontmatter() -> None:
+    breaks = _card_breaks(_card_text())
+    assert not breaks, "; ".join(breaks)
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected"),
+    [
+        (lambda card: card + "x" * CARD_MAX_BYTES, "past 2048"),
+        (lambda card: card.split("---\n", 2)[2], "no frontmatter"),
+        (lambda card: card.replace("trigger: always_on", "trigger: manual"), "not 'always_on'"),
+        (lambda card: re.sub(r"^description:.*\n", "", card, flags=re.M), "no description"),
+    ],
+    ids=["oversized", "no-frontmatter", "wrong-trigger", "no-description"],
+)
+def test_card_check_reds_each_planted_break(mutation: Callable[[str], str], expected: str) -> None:
+    card = _card_text()
+    assert _card_breaks(card) == []
+    assert any(expected in b for b in _card_breaks(mutation(card))), _card_breaks(mutation(card))
+
+
+def test_cursor_invariants_rule_is_the_card_with_always_apply() -> None:
+    card = _card_text()
+    rule = _repo_root() / CURSOR_INVARIANTS_RULE
+    assert rule.is_file(), f"{CURSOR_INVARIANTS_RULE} is missing; run scripts/harness_projection.py --write"
+    breaks = _cursor_rule_breaks(card, rule.read_text(encoding="utf-8"))
+    assert not breaks, "; ".join(breaks)
+
+
+@pytest.mark.parametrize(
+    ("mutation", "expected"),
+    [
+        (lambda rule: rule.replace("alwaysApply: true", "alwaysApply: false"), "alwaysApply: true"),
+        (lambda rule: rule + "13. A rule the card lacks.\n", "body differs"),
+        (lambda rule: rule.split("---\n", 2)[2], "no frontmatter"),
+    ],
+    ids=["always-apply-off", "body-drift", "no-frontmatter"],
+)
+def test_cursor_rule_check_reds_each_planted_break(mutation: Callable[[str], str], expected: str) -> None:
+    card = _card_text()
+    rule = (_repo_root() / CURSOR_INVARIANTS_RULE).read_text(encoding="utf-8")
+    assert _cursor_rule_breaks(card, rule) == []
+    assert any(expected in b for b in _cursor_rule_breaks(card, mutation(rule)))
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the hook command runs under sh")
+def test_claude_compact_hook_prints_the_invariants_card() -> None:
+    card = _card_text()
+    settings = json.loads((_repo_root() / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    breaks = _compact_hook_breaks(settings, _repo_root(), card)
+    assert not breaks, "; ".join(breaks)
+
+
+@pytest.mark.skipif(sys.platform == "win32", reason="the hook command runs under sh")
+@pytest.mark.parametrize(
+    ("command", "matcher", "expected"),
+    [
+        (CARD_HOOK_COMMAND, "startup", "no SessionStart hook"),
+        ("echo not the card", "compact", "prints the invariants card"),
+        (f"{CARD_HOOK_COMMAND}; false", "compact", "exits 0"),
+    ],
+    ids=["no-compact-matcher", "wrong-output", "non-zero-exit"],
+)
+def test_compact_hook_check_reds_each_planted_break(tmp_path: Path, command: str, matcher: str, expected: str) -> None:
+    card = _card_text()
+    (tmp_path / ".agents" / "rules").mkdir(parents=True)
+    (tmp_path / INVARIANTS_CARD).write_text(card, encoding="utf-8")
+
+    def settings(matcher: str, command: str) -> dict[str, object]:
+        return {"hooks": {"SessionStart": [{"matcher": matcher, "hooks": [{"type": "command", "command": command}]}]}}
+
+    assert _compact_hook_breaks(settings("compact", CARD_HOOK_COMMAND), tmp_path, card) == []
+    bad = settings(matcher, command)
+    assert any(expected in b for b in _compact_hook_breaks(bad, tmp_path, card))
+
+
+def test_invariants_card_repeats_no_agents_md_heading() -> None:
+    dup = _duplicate_h2(_agents_md().read_text(encoding="utf-8"), _card_text())
+    assert not dup, f"{INVARIANTS_CARD} repeats AGENTS.md section(s) {dup}; the card restates rules, never sections"
+
+
+def test_card_heading_guard_reports_a_planted_agents_md_heading() -> None:
+    agents = _agents_md().read_text(encoding="utf-8")
+    assert _duplicate_h2(agents, _card_text() + "\n## Policy\n") == ["policy"]
+
+
+def test_every_invariants_card_clause_maps_to_an_agents_md_anchor() -> None:
+    breaks = _anchor_breaks(_card_text(), _agents_md().read_text(encoding="utf-8"), CARD_ANCHORS)
+    assert not breaks, "\n".join(breaks)
+
+
+def test_anchor_check_reds_an_unanchored_clause_and_a_dropped_phrase() -> None:
+    card, agents = _card_text(), _agents_md().read_text(encoding="utf-8")
+    assert _anchor_breaks(card, agents, CARD_ANCHORS) == []
+    planted = card.replace("never through a pipe.", "never through a pipe; trust a green CI tick.")
+    assert any(
+        "'trust a green CI tick' has no CARD_ANCHORS row" in b for b in _anchor_breaks(planted, agents, CARD_ANCHORS)
+    )
+    dropped = agents.replace("fails with its fix reverted", "fails without its fix")
+    assert any(
+        "no longer carries 'fails with its fix reverted'" in b for b in _anchor_breaks(card, dropped, CARD_ANCHORS)
+    )
+
+
+def test_agents_md_names_the_invariants_card() -> None:
+    breaks = _agents_md_card_line_breaks(_agents_md().read_text(encoding="utf-8"))
+    assert not breaks, "; ".join(breaks)
+
+
+def test_card_line_check_reds_when_agents_md_drops_the_line() -> None:
+    agents = _agents_md().read_text(encoding="utf-8")
+    assert _agents_md_card_line_breaks(agents) == []
+    dropped = "\n".join(line for line in agents.splitlines() if INVARIANTS_CARD not in line)
+    assert _agents_md_card_line_breaks(dropped) != []
+
+
+# ---------------------------------------------------------------- Story 43.1: the root fits every harness's window
+# Story 43.1 (spec-pyforge-scribe CAP-27 and CAP-29 as amended 2026-11-30; rulings D6, D32, D48 worded by D52): the
+# root AGENTS.md is at most 16,384 bytes and under 200 lines (D6; Devin reads 16 KiB, Antigravity 24,000 bytes, Codex
+# 32 KiB), and what left it is read on trigger from one page, behind one pointer row beside the nine kept rows.
+D6_MAX_BYTES = 16384
+D6_MAX_LINES = 199
+ON_TRIGGER_PAGE = "docs/reference/agents-md-on-trigger.md"
+_ON_TRIGGER_MISSING = f"{ON_TRIGGER_PAGE} is missing"
+
+
+def d6_breaks(raw: bytes) -> list[str]:
+    """The D6 limits an AGENTS.md text passes: ``bytes`` past 16,384, ``lines`` past 199."""
+    return [
+        name for name, over in (("bytes", len(raw) > D6_MAX_BYTES), ("lines", raw.count(b"\n") > D6_MAX_LINES)) if over
+    ]
+
+
+def test_agents_md_root_fits_the_d6_cap() -> None:
+    raw = _agents_md().read_bytes()
+    assert d6_breaks(raw) == [], (
+        f"AGENTS.md is {len(raw)} bytes and {raw.count(b'\n')} lines; "
+        "ruling D6 caps the root at 16384 bytes and 199 lines"
+    )
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (b"x" * D6_MAX_BYTES, []),
+        (b"x" * (D6_MAX_BYTES + 1), ["bytes"]),
+        (b"\n" * D6_MAX_LINES, []),
+        (b"\n" * (D6_MAX_LINES + 1), ["lines"]),
+        (b"x\n" * (D6_MAX_BYTES // 2 + 1), ["bytes", "lines"]),
+    ],
+)
+def test_d6_guard_names_each_broken_limit(raw: bytes, expected: list[str]) -> None:
+    assert d6_breaks(raw) == expected
+
+
+def _when(row: str) -> str:
+    return row.split("|")[1].strip()
+
+
+def _table_rows(section: str) -> list[str]:
+    """A section's table data rows: every ``|`` line after the header and its separator."""
+    return [line for line in section.splitlines() if line.startswith("|")][2:]
+
+
+def _section(text: str, heading: str) -> str | None:
+    marker = f"\n## {heading}\n"
+    if marker not in f"\n{text}":
+        return None
+    return f"\n{text}".split(marker, 1)[1].split("\n## ", 1)[0].split("<!-- SKF:BEGIN", 1)[0]
+
+
+def on_trigger_breaks(agents_text: str, kept_when: list[str], page_text: str | None) -> list[str]:
+    """Every way the root's Read-on-trigger table and the on-trigger page's index miss ruling D48's shape."""
+    if page_text is None:
+        return [_ON_TRIGGER_MISSING]
+    problems: list[str] = []
+    rows = _table_rows(_section(agents_text, "Read on trigger") or "")
+    pointers = [row for row in rows if ON_TRIGGER_PAGE in row]
+    if len(rows) != len(kept_when) + 1:
+        problems.append(f"the Read-on-trigger table has {len(rows)} rows, not {len(kept_when)} kept plus one pointer")
+    if len(pointers) != 1:
+        problems.append(f"{len(pointers)} Read-on-trigger rows name {ON_TRIGGER_PAGE}, not exactly one")
+    have = [_when(row) for row in rows if row not in pointers]
+    problems += [f"kept row dropped or reworded: {cell}" for cell in kept_when if cell not in have]
+    index = _section(page_text, "Index")
+    if index is None:
+        return [*problems, f"{ON_TRIGGER_PAGE} has no `## Index`"]
+    for heading in re.findall(r"^## (.+)$", page_text, re.M):
+        if heading != "Index" and heading.strip() not in index:
+            problems.append(f"index has no row for § {heading.strip()}")
+    pitfalls = _section(page_text, "Known pitfalls") or ""
+    for heading in re.findall(r"^### (.+)$", pitfalls, re.M):
+        if heading.strip() not in index:
+            problems.append(f"index has no row for the pitfall {heading.strip()}")
+    return problems
+
+
+def _kept_when_cells() -> list[str]:
+    """The nine ``When`` cells of the root's Read-on-trigger table at the branch's merge-base with ``origin/main``."""
+    root = _repo_root()
+    base = subprocess.run(
+        ["git", "-C", str(root), "merge-base", "origin/main", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    text = subprocess.run(
+        ["git", "-C", str(root), "show", f"{base}:AGENTS.md"], capture_output=True, text=True, check=True
+    ).stdout
+    return [_when(row) for row in _table_rows(_section(text, "Read on trigger") or "") if ON_TRIGGER_PAGE not in row]
+
+
+def test_agents_md_points_once_at_the_on_trigger_index() -> None:
+    page = _repo_root() / ON_TRIGGER_PAGE
+    page_text = page.read_text(encoding="utf-8") if page.is_file() else None
+    kept = _kept_when_cells()
+    assert len(kept) == 9, f"the merge-base's Read-on-trigger table holds {len(kept)} rows, not nine"
+    problems = on_trigger_breaks(_agents_md().read_text(encoding="utf-8"), kept, page_text)
+    assert problems == [], "\n".join(problems)
+
+
+_ROT = (
+    "## Read on trigger\n\nintro\n\n| When | Read |\n|---|---|\n| a | x |\n| b | y |\n"
+    f"| index | `{ON_TRIGGER_PAGE}` |\n\n## Next\n"
+)
+_PAGE = (
+    "## Index\n\n| When | Read |\n|---|---|\n| t | § S |\n| k | § Known pitfalls |\n| p | Pit one |\n\n"
+    "## S\n\nx\n\n## Known pitfalls\n\n### Pit one\n\nx\n"
+)
+
+
+@pytest.mark.parametrize(
+    ("agents", "page", "expected"),
+    [
+        (_ROT, _PAGE, []),
+        (_ROT, None, [_ON_TRIGGER_MISSING]),
+        (
+            _ROT.replace("| b | y |\n", ""),
+            _PAGE,
+            ["the Read-on-trigger table has 2 rows, not 2 kept plus one pointer", "kept row dropped or reworded: b"],
+        ),
+        (_ROT.replace("| b | y |", "| b, reworded | y |"), _PAGE, ["kept row dropped or reworded: b"]),
+        (
+            _ROT.replace("| a | x |", f"| a | `{ON_TRIGGER_PAGE}` too |"),
+            _PAGE,
+            [f"2 Read-on-trigger rows name {ON_TRIGGER_PAGE}, not exactly one", "kept row dropped or reworded: a"],
+        ),
+        (_ROT, _PAGE.replace("| t | § S |\n", ""), ["index has no row for § S"]),
+        (_ROT, _PAGE.replace("| p | Pit one |\n", ""), ["index has no row for the pitfall Pit one"]),
+    ],
+    ids=[
+        "clean",
+        "no-page",
+        "kept-row-dropped",
+        "kept-row-reworded",
+        "second-pointer",
+        "section-unindexed",
+        "pitfall-unindexed",
+    ],
+)
+def test_on_trigger_guard_names_each_break(agents: str, page: str | None, expected: list[str]) -> None:
+    assert on_trigger_breaks(agents, ["a", "b"], page) == expected
+
+
+# ---------------------------------------------------------------- Story 43.4: each harness's window, skills and hooks
+# Story 43.4 (spec-pyforge-scribe CAP-27 as amended 2026-11-30 under rulings D42 and D46; rulings D6, D8, D9, D39): four
+# pure guards over a file map, each with fixture trees and one live assertion. The vendor numbers below were read on
+# 2026-11-29 from each vendor's live documentation, cited per row.
+
+#: Per-file and chain windows, in bytes.
+#: Devin reads up to 16 KiB (16,384 bytes) of each AGENTS.md: https://docs.devin.ai/onboard-devin/agents-md (read 2026-11-29).
+DEVIN_FILE_BYTES = 16384
+#: Antigravity truncates each rule file at 24,000 bytes: https://antigravity.google/docs/rules (read 2026-11-29).
+ANTIGRAVITY_FILE_BYTES = 24000
+#: Codex stops adding AGENTS.md files at project_doc_max_bytes, 32 KiB by default, for the root-to-cwd chain:
+#: https://learn.chatgpt.com/docs/agent-configuration/agents-md (read 2026-11-29).
+CODEX_CHAIN_BYTES = 32768
+_OUT_OF_SCOPE = ("archive/", "tests/fixtures/")
+
+
+def _in_scope(path: str) -> bool:
+    return not any(path.startswith(prefix) or f"/{prefix}" in path for prefix in _OUT_OF_SCOPE)
+
+
+def harness_window_breaks(files: Mapping[str, bytes]) -> list[str]:
+    """The window rows a file map breaks: ``d6``, ``devin``, ``antigravity``, ``codex``.
+
+    ``files`` maps each tracked repository-relative path the rows read to its bytes."""
+    broken: list[str] = []
+    root = files.get("AGENTS.md", b"")
+    if d6_breaks(root):
+        broken.append("d6")
+    agents = sorted(p for p in files if (p == "AGENTS.md" or p.endswith("/AGENTS.md")) and _in_scope(p))
+    if any(len(files[p]) > DEVIN_FILE_BYTES for p in agents):
+        broken.append("devin")
+    antigravity = ["AGENTS.md", "GEMINI.md"] + sorted(
+        p for p in files if p.startswith(".agents/rules/") and p.endswith(".md")
+    )
+    if any(len(files.get(p, b"")) > ANTIGRAVITY_FILE_BYTES for p in antigravity):
+        broken.append("antigravity")
+    for path in agents:
+        parts = path.split("/")[:-1]
+        chain = ["AGENTS.md"] + ["/".join(parts[: i + 1]) + "/AGENTS.md" for i in range(len(parts))]
+        if sum(len(files.get(p, b"")) for p in chain) > CODEX_CHAIN_BYTES:
+            broken.append("codex")
+            break
+    return broken
+
+
+#: The directories each first-class harness scans for project skills, at depth 1. Claude Code reads only
+#: `.claude/skills` (https://code.claude.com/docs/en/skills); Antigravity (https://antigravity.google/docs/skills) and
+#: Codex (https://learn.chatgpt.com/docs/build-skills) only `.agents/skills`; Cursor (https://cursor.com/docs/context/skills),
+#: Copilot (https://docs.github.com/en/copilot/concepts/agents/about-agent-skills) and Devin
+#: (https://docs.devin.ai/product-guides/skills) both. All read 2026-11-29.
+SKILL_DIRS: Mapping[str, tuple[str, ...]] = {
+    "claude": (".claude/skills",),
+    "antigravity": (".agents/skills",),
+    "codex": (".agents/skills",),
+    "cursor": (".agents/skills", ".claude/skills"),
+    "copilot": (".agents/skills", ".claude/skills"),
+    "devin": (".agents/skills", ".claude/skills"),
+}
+#: Trees some harness scans that no curated skill may reach through (no third copy).
+FOREIGN_SKILL_DIRS = (".github/skills", ".cursor/skills", ".codex/skills", ".devin/skills")
+
+
+def skill_discovery_breaks(root: Path, curated: Iterable[str], tracked: Iterable[str]) -> list[str]:
+    """The harnesses that cannot reach a curated skill from one file, plus ``foreign`` for a tracked third tree."""
+    broken: list[str] = []
+    names = tuple(curated)
+    for harness, dirs in SKILL_DIRS.items():
+        for name in names:
+            hits = [h for h in (root / d / name / "SKILL.md" for d in dirs) if h.is_file()]
+            named = all(_skill_md_name(h) == name for h in hits)
+            if not hits or not named or len({os.path.realpath(h) for h in hits}) != 1:
+                broken.append(harness)
+                break
+    if any(p.startswith(f"{d}/") for p in tracked for d in FOREIGN_SKILL_DIRS):
+        broken.append("foreign")
+    return broken
+
+
+def _skill_md_name(path: Path) -> str | None:
+    match = re.search(r"^name:\s*['\"]?([^'\"\s]+)['\"]?\s*$", path.read_text(encoding="utf-8"), re.M)
+    return match.group(1) if match else None
+
+
+#: Each harness's own hook file and the pre-tool deny events that must register `.claude/hooks/pre-shell.py`.
+#: claude: https://code.claude.com/docs/en/hooks; cursor: https://cursor.com/docs/agent/hooks;
+#: antigravity: https://antigravity.google/docs/hooks; codex: https://learn.chatgpt.com/docs/agent-configuration/hooks;
+#: copilot: https://docs.github.com/en/copilot/how-tos/use-copilot-agents/coding-agent/use-hooks;
+#: devin: https://docs.devin.ai/cli/extensibility/hooks; gemini: https://geminicli.com/docs/hooks/. All read 2026-11-29.
+HOOK_FILES: Mapping[str, tuple[str, tuple[str, ...]]] = {
+    "claude": (".claude/settings.json", ("PreToolUse",)),
+    "cursor": (".cursor/hooks.json", ("preToolUse", "beforeShellExecution")),
+    "antigravity": (".agents/hooks.json", ("PreToolUse",)),
+    "codex": (".codex/hooks.json", ("PreToolUse",)),
+    "copilot": (".github/hooks/*.json", ("preToolUse",)),
+    "devin": (".devin/hooks.v1.json", ("PreToolUse",)),
+    "gemini": (".gemini/settings.json", ("BeforeTool",)),
+}
+_SESSION_HOOK = ".claude/hooks/pre-shell.py"
+
+
+def _event_commands(data: object, event: str) -> list[str]:
+    """Every hook command registered on ``event`` anywhere in a parsed hook file."""
+    found: list[str] = []
+    if isinstance(data, dict):
+        for key, value in data.items():
+            if key == event and isinstance(value, list):
+                found += [c for entry in value for c in _commands(entry)]
+            else:
+                found += _event_commands(value, event)
+    elif isinstance(data, list):
+        for item in data:
+            found += _event_commands(item, event)
+    return found
+
+
+def _commands(entry: object) -> list[str]:
+    if isinstance(entry, dict):
+        out = [entry["command"]] if isinstance(entry.get("command"), str) else []
+        for value in entry.values():
+            if isinstance(value, list):
+                out += [c for item in value for c in _commands(item)]
+        return out
+    return []
+
+
+def hook_registration_breaks(root: Path, verified: Iterable[str]) -> list[str]:
+    """The live-verified harnesses whose own file does not register the session hook on each deny event."""
+    broken: list[str] = []
+    for harness in verified:
+        row = HOOK_FILES.get(harness)
+        if row is None:
+            broken.append(harness)
+            continue
+        pattern, events = row
+        files = sorted(root.glob(pattern))
+        datas = []
+        for path in files:
+            try:
+                datas.append(json.loads(_strip_jsonc(path.read_text(encoding="utf-8"))))
+            except OSError, ValueError:
+                pass
+        if not datas or not all(
+            any(_SESSION_HOOK in c for d in datas for c in _event_commands(d, ev)) for ev in events
+        ):
+            broken.append(harness)
+    return broken
+
+
+#: Files that shadow AGENTS.md: Codex prefers AGENTS.override.md in a directory
+#: (https://learn.chatgpt.com/docs/agent-configuration/agents-md); Devin CLI reads AGENTS.local.md, AGENT.md and
+#: .windsurf/rules (https://docs.devin.ai/cli/extensibility/rules); Antigravity reads .agents/AGENTS.md and
+#: .agents/GEMINI.md (https://antigravity.google/docs/rules). All read 2026-11-29.
+_SHADOW_NAMES = ("AGENTS.override.md", "AGENT.md", "AGENTS.local.md")
+_SHADOW_PATHS = (".agents/AGENTS.md", ".agents/GEMINI.md")
+
+
+def shadow_file_breaks(tracked: Iterable[str]) -> list[str]:
+    """Each tracked file that shadows AGENTS.md, outside ``archive/`` and test fixtures."""
+    out: list[str] = []
+    for path in sorted(tracked):
+        if not _in_scope(path):
+            continue
+        name = path.rsplit("/", 1)[-1]
+        if name in _SHADOW_NAMES or path in _SHADOW_PATHS or path.startswith(".windsurf/") or "/.windsurf/" in path:
+            out.append(path)
+    return out
+
+
+def _tracked_paths() -> list[str]:
+    out = subprocess.run(
+        ["git", "-C", str(_repo_root()), "ls-files", "-z"], capture_output=True, text=True, check=True
+    ).stdout
+    return [p for p in out.split("\0") if p]
+
+
+def _window_files(root: Path, tracked: Iterable[str]) -> dict[str, bytes]:
+    wanted = [
+        p
+        for p in tracked
+        if p in ("AGENTS.md", "GEMINI.md")
+        or p.endswith("/AGENTS.md")
+        or (p.startswith(".agents/rules/") and p.endswith(".md"))
+    ]
+    return {p: (root / p).read_bytes() for p in wanted if (root / p).is_file()}
+
+
+@pytest.mark.parametrize(
+    ("files", "expected"),
+    [
+        ({"AGENTS.md": b"x" * 1000, "GEMINI.md": b"g"}, []),
+        ({"AGENTS.md": b"\n" * (D6_MAX_LINES + 1)}, ["d6"]),
+        ({"AGENTS.md": b"x", "src/pkg/AGENTS.md": b"x" * (DEVIN_FILE_BYTES + 1)}, ["devin"]),
+        ({"AGENTS.md": b"x", ".agents/rules/card.md": b"x" * (ANTIGRAVITY_FILE_BYTES + 1)}, ["antigravity"]),
+        ({"AGENTS.md": b"x" * 16000, "a/AGENTS.md": b"x" * 16000, "a/b/AGENTS.md": b"x" * 16000}, ["codex"]),
+        ({"AGENTS.md": b"x", "archive/old/AGENTS.md": b"x" * 40000}, []),
+    ],
+    ids=["clean", "d6", "devin", "antigravity", "codex", "archive-out-of-scope"],
+)
+def test_harness_window_guard_names_each_broken_row(files: dict[str, bytes], expected: list[str]) -> None:
+    assert harness_window_breaks(files) == expected
+
+
+def test_agents_md_fits_every_harness_window() -> None:
+    root = _repo_root()
+    files = _window_files(root, _tracked_paths())
+    assert "AGENTS.md" in files
+    assert harness_window_breaks(files) == [], f"windows broken: {harness_window_breaks(files)}"
+
+
+def _skill_tree(tmp_path: Path) -> Path:
+    """One station skill behind ``active`` (with its depth-1 link) and one plain skill, both under ``.agents/skills``."""
+    root = tmp_path / "repo"
+    station = root / ".claude" / "skills" / "pyforge-alpha"
+    (station / "0.1.0" / "pyforge-alpha").mkdir(parents=True)
+    (station / "0.1.0" / "pyforge-alpha" / "SKILL.md").write_text("---\nname: pyforge-alpha\n---\n", encoding="utf-8")
+    os.symlink("0.1.0", station / "active")
+    os.symlink("active/pyforge-alpha/SKILL.md", station / "SKILL.md")
+    (root / ".claude" / "skills" / "plain").mkdir(parents=True)
+    (root / ".claude" / "skills" / "plain" / "SKILL.md").write_text("---\nname: plain\n---\n", encoding="utf-8")
+    (root / ".agents" / "skills").mkdir(parents=True)
+    os.symlink("../../.claude/skills/pyforge-alpha/active/pyforge-alpha", root / ".agents" / "skills" / "pyforge-alpha")
+    os.symlink("../../.claude/skills/plain", root / ".agents" / "skills" / "plain")
+    return root
+
+
+def _drop_depth_one(root: Path) -> None:
+    (root / ".claude" / "skills" / "pyforge-alpha" / "SKILL.md").unlink()
+
+
+def _drop_agents_link(root: Path) -> None:
+    (root / ".agents" / "skills" / "plain").unlink()
+
+
+def _second_file(root: Path) -> None:
+    link = root / ".agents" / "skills" / "plain"
+    link.unlink()
+    (root / "copy" / "plain").mkdir(parents=True)
+    (root / "copy" / "plain" / "SKILL.md").write_text("---\nname: plain\n---\n", encoding="utf-8")
+    os.symlink("../../copy/plain", link)
+
+
+@pytest.mark.parametrize(
+    ("mutate", "tracked", "expected"),
+    [
+        (None, (), []),
+        (_drop_depth_one, (), ["claude"]),
+        (_drop_agents_link, (), ["antigravity", "codex"]),
+        (_second_file, (), ["cursor", "copilot", "devin"]),
+        (None, (".github/skills/plain/SKILL.md",), ["foreign"]),
+    ],
+    ids=["clean", "no-depth-one-link", "no-agents-link", "a-second-file", "a-foreign-tree"],
+)
+def test_skill_discovery_guard_names_each_broken_harness(
+    tmp_path: Path, mutate: Callable[[Path], None] | None, tracked: tuple[str, ...], expected: list[str]
+) -> None:
+    root = _skill_tree(tmp_path)
+    if mutate is not None:
+        mutate(root)
+    assert skill_discovery_breaks(root, ("pyforge-alpha", "plain"), tracked) == expected
+
+
+def _curated_skills(root: Path) -> tuple[str, ...]:
+    spec = importlib.util.spec_from_file_location("harness_projection_43_4", root / "scripts" / "harness_projection.py")
+    assert spec is not None and spec.loader is not None
+    module = importlib.util.module_from_spec(spec)
+    sys.modules.setdefault("harness_projection_43_4", module)
+    spec.loader.exec_module(module)
+    return tuple(module.CURATED_SKILLS)
+
+
+def test_every_curated_skill_reaches_every_harness_from_one_file() -> None:
+    root = _repo_root()
+    broken = skill_discovery_breaks(root, _curated_skills(root), _tracked_paths())
+    assert broken == [], f"a curated skill does not reach these harnesses from one file: {broken}"
+
+
+_GOOD_HOOK = {"type": "command", "command": 'python3 "$CLAUDE_PROJECT_DIR"/.claude/hooks/pre-shell.py'}
+
+
+def _hook_tree(tmp_path: Path) -> Path:
+    root = tmp_path / "hooks"
+    (root / ".claude").mkdir(parents=True)
+    (root / ".cursor").mkdir()
+    (root / ".agents").mkdir()
+    (root / ".claude" / "settings.json").write_text(
+        json.dumps({"hooks": {"PreToolUse": [{"matcher": "Bash", "hooks": [_GOOD_HOOK]}]}}), encoding="utf-8"
+    )
+    (root / ".cursor" / "hooks.json").write_text(
+        json.dumps({"version": 1, "hooks": {"preToolUse": [_GOOD_HOOK], "beforeShellExecution": [_GOOD_HOOK]}}),
+        encoding="utf-8",
+    )
+    (root / ".agents" / "hooks.json").write_text(
+        json.dumps({"guard": {"PreToolUse": [{"matcher": "run_command", "hooks": [_GOOD_HOOK]}]}}), encoding="utf-8"
+    )
+    return root
+
+
+def _cursor_drops_shell(root: Path) -> None:
+    path = root / ".cursor" / "hooks.json"
+    data = json.loads(path.read_text(encoding="utf-8"))
+    del data["hooks"]["beforeShellExecution"]
+    path.write_text(json.dumps(data), encoding="utf-8")
+
+
+def _antigravity_file_gone(root: Path) -> None:
+    (root / ".agents" / "hooks.json").unlink()
+
+
+def _claude_points_elsewhere(root: Path) -> None:
+    path = root / ".claude" / "settings.json"
+    path.write_text(path.read_text(encoding="utf-8").replace("pre-shell.py", "other.py"), encoding="utf-8")
+
+
+@pytest.mark.parametrize(
+    ("mutate", "verified", "expected"),
+    [
+        (None, ("claude", "cursor", "antigravity"), []),
+        (_cursor_drops_shell, ("claude", "cursor", "antigravity"), ["cursor"]),
+        (_antigravity_file_gone, ("claude", "cursor", "antigravity"), ["antigravity"]),
+        (_claude_points_elsewhere, ("claude", "cursor", "antigravity"), ["claude"]),
+        (None, ("claude", "a-new-harness"), ["a-new-harness"]),
+        (None, ("codex",), ["codex"]),
+    ],
+    ids=[
+        "clean",
+        "cursor-no-shell-event",
+        "antigravity-no-file",
+        "claude-other-script",
+        "no-table-row",
+        "codex-no-file",
+    ],
+)
+def test_hook_registration_guard_names_each_broken_harness(
+    tmp_path: Path, mutate: Callable[[Path], None] | None, verified: tuple[str, ...], expected: list[str]
+) -> None:
+    root = _hook_tree(tmp_path)
+    if mutate is not None:
+        mutate(root)
+    assert hook_registration_breaks(root, verified) == expected
+
+
+def _live_verified_harnesses(root: Path) -> list[str]:
+    """Each packaged marshal profile with ``hook_live_verified`` set (only a live denial writes it, ruling D9)."""
+    profiles = root / "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles"
+    out = []
+    for path in sorted(profiles.glob("*.toml")):
+        data = tomllib.loads(path.read_text(encoding="utf-8"))
+        if data.get("hook_live_verified"):
+            out.append(str(data.get("name", path.stem)))
+    return out
+
+
+def test_every_live_verified_harness_registers_the_hook() -> None:
+    root = _repo_root()
+    verified = _live_verified_harnesses(root)
+    assert "claude" in verified, "claude's profile is live-verified; the profile scan went blind"
+    broken = hook_registration_breaks(root, verified)
+    assert broken == [], f"live-verified harnesses that do not register {_SESSION_HOOK}: {broken}"
+
+
+@pytest.mark.parametrize(
+    ("tracked", "expected"),
+    [
+        (("AGENTS.md", "src/pkg/AGENTS.md", ".agents/hooks.json"), []),
+        (("src/pkg/AGENTS.override.md",), ["src/pkg/AGENTS.override.md"]),
+        (("AGENT.md",), ["AGENT.md"]),
+        (("docs/AGENTS.local.md",), ["docs/AGENTS.local.md"]),
+        ((".agents/AGENTS.md",), [".agents/AGENTS.md"]),
+        ((".agents/GEMINI.md",), [".agents/GEMINI.md"]),
+        ((".windsurf/rules/x.md",), [".windsurf/rules/x.md"]),
+        (("archive/old/AGENTS.override.md", "tests/fixtures/AGENT.md"), []),
+    ],
+    ids=["clean", "override", "agent-md", "local", "agents-agents", "agents-gemini", "windsurf", "out-of-scope"],
+)
+def test_shadow_file_guard_names_each_shadow(tracked: tuple[str, ...], expected: list[str]) -> None:
+    assert shadow_file_breaks(tracked) == expected
+
+
+def test_no_tracked_file_shadows_agents_md() -> None:
+    assert shadow_file_breaks(_tracked_paths()) == []

@@ -28,6 +28,12 @@ def test_governed_documents_include_pointer_files():
     assert any(d.startswith(".cursor/rules/") and d.endswith(".mdc") for d in docs)
 
 
+def test_governed_documents_include_the_agents_md_on_trigger_page():
+    """Scribe Story 43.1: the text that left the root AGENTS.md stays governed where it went."""
+    mod = _load_detector()
+    assert "docs/reference/agents-md-on-trigger.md" in mod.governed_documents(REPO_ROOT)
+
+
 def test_main_exits_zero_on_live_tree(capsys):
     mod = _load_detector()
     assert mod.main([]) == 0
@@ -44,6 +50,8 @@ def test_main_json_file_flags(tmp_path, monkeypatch, capsys):
     (empty_root / ".github").mkdir()
     (empty_root / ".github" / "copilot-instructions.md").write_text("# copilot\n", encoding="utf-8")
     (empty_root / ".cursor" / "rules").mkdir(parents=True)
+    (empty_root / "docs" / "reference").mkdir(parents=True)
+    (empty_root / "docs" / "reference" / "agents-md-on-trigger.md").write_text("# on trigger\n", encoding="utf-8")
     probe = empty_root / "probe.md"
     probe.write_text("# probe\n", encoding="utf-8")
     monkeypatch.setattr(mod, "ROOT", empty_root)

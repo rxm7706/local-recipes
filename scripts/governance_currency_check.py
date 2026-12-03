@@ -62,6 +62,8 @@ _DOCUMENTS_STATIC = (
     "GEMINI.md",
     ".github/copilot-instructions.md",
     "docs/reference/test-charter.md",
+    # Scribe Story 43.1: what left the root AGENTS.md is read on trigger from this page, and stays governed there.
+    "docs/reference/agents-md-on-trigger.md",
 )
 _CURSOR_RULES_GLOB = ".cursor/rules/*.mdc"
 
