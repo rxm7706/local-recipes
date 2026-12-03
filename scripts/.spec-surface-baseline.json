@@ -547,7 +547,7 @@
    "docs/how-to/ocp-cluster-bringup.md": "3c55d7fc48184382bfb225b6092d0188670a7fdf",
    "docs/how-to/one-chain-station-ops.md": "1eccae925324bcd08a481f6a64a7ec5925c455ce",
    "docs/how-to/pause-ci.md": "500c2d54cb24e3f581cddfab4512ec21ebd342f3",
-   "docs/how-to/pixi-tasks.md": "b85eaafdc365b8f27efa3900290c59839d339f27",
+   "docs/how-to/pixi-tasks.md": "cc414c95d1db5c4103257f2aa190aa6f47ea5eb5",
    "docs/how-to/presentation-deck.md": "497dfdae85986ca0fd8ed10567443d95016e4c9a",
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "6986aea7e46221aabe4fea73515abee1e911f6a6",
@@ -573,7 +573,7 @@
    "docs/how-to/upgrade-bmad-core.md": "5b1251f22dccb1d455059638b2170b233cadadbf",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "c484300cbdb5905168c05dc7ae79af3985c0363c",
-   "docs/map.yaml": "345cc987e9d5fec369f632de2daf4c6588cf4a37",
+   "docs/map.yaml": "69402140ab52afbf0e0f5b01198c2b95d61c3357",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "0e989d26dd2e7c90e8a7edeb76aa921c0ded2d70",
    "docs/tutorials/local-platform-development.md": "4d653cf4c41ef512570489104fefb2cacca79910",
@@ -842,7 +842,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "a195e38dbd48a223ab8ffc5cd0a30eea9fd8222e"
+  "memlog": "19fcc6f5f137701797f5d153a868a7a14b710226"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
