@@ -1956,3 +1956,15 @@ deployment.
   fix: Move the docstring back to the first line of the function.
   severity: low
   status: open
+
+### DW-herald-phase3b-2026-12-02-1: the docs link validator reads an absolute https link ending in .md as a docs page
+
+- source_spec: `_bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-pyforge-herald/SPEC.md` (CAP-52, ruling D5)
+  summary: `docs-site/scripts/validate-doc-links.js`'s `LINK_REGEX` admits any href matching `[\w][^)\s]*\.md`, so `[text](https://github.com/<owner>/<repo>/blob/main/<path>.md)` is resolved as a page under `docs/` and reported "File not found anywhere"; links ending in `.py` or `.json` pass only because they do not end in `.md`.
+  evidence: the second Phase 3b full preflight at `1fd46c7777` (2026-12-02): `docs-site-validate-links` exit 1 on `reference/agents-md-on-trigger.md` -> `https://github.com/rxm7706/local-recipes/blob/main/archive/docs/dreams/run-state-one-publisher.md`; the page now names the path as a code span instead.
+  location: docs-site/scripts/validate-doc-links.js
+  origin: the Phase 3b PR close-out (coordinator, 2026-12-02), found while fixing the final integration review's H1
+  fix: skip hrefs with a URL scheme (`^[a-z][a-z0-9+.-]*:`) before resolving, with a case in the validator's tests for an https `.md` link.
+  owner: herald
+  severity: low
+  status: open
