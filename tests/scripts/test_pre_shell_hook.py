@@ -3276,6 +3276,13 @@ def test_158_2_review_m1_unverified_agy_tools_read_a_path_or_command_they_carry(
     _assert_antigravity_allowed(
         _antigravity_uncaptured("send_command_input", fake_repo, {"CommandLine": "echo probe"}), fake_repo
     )
+    # The re-review of the final review's fix, L3: the code-running tool reads its CommandLine too.
+    _assert_antigravity_denied(
+        pixi_add, _antigravity_uncaptured("notebook_execution", fake_repo, {"CommandLine": "pixi add x"}), fake_repo
+    )
+    _assert_antigravity_allowed(
+        _antigravity_uncaptured("notebook_execution", fake_repo, {"CommandLine": "echo probe"}), fake_repo
+    )
 
 
 def test_158_2_review_m1_agents_hooks_json_sends_the_unverified_tools_to_the_hook() -> None:
@@ -3389,11 +3396,25 @@ def test_158_6_final_review_m1_unexpanded_loop_home_operand_denied(fake_repo: Pa
     assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
 
 
-def test_158_6_final_review_m1_unexpanded_operand_naming_the_override_root_denied(fake_repo: Path, tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "command",
+    [
+        "rm -rf ${ROOTS:?}/loop-homes-override/pyforge-x",
+        # The re-review of the final review's fix, M1: the override spelled through its own variable.
+        "rm -rf ${BMAD_LOOP_HOME_ROOT:?}/pyforge-x",
+        'rm -rf "${BMAD_LOOP_HOME_ROOT:?}/pyforge-x"',
+        'rm -rf "${BMAD_LOOP_HOME_ROOT:?}"/pyforge-x',
+        "rm -rf $(printenv BMAD_LOOP_HOME_ROOT)/pyforge-x",
+        "git worktree remove ${BMAD_LOOP_HOME_ROOT:?}/pyforge-x",
+    ],
+)
+def test_158_6_final_review_m1_unexpanded_operand_naming_the_override_root_denied(
+    fake_repo: Path, tmp_path: Path, command: str
+) -> None:
     root = tmp_path / "loop-homes-override"
     (root / "pyforge-x").mkdir(parents=True)
     env = {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": str(root)}
-    result = _hook_child(_claude_bash("rm -rf ${ROOTS:?}/loop-homes-override/pyforge-x", fake_repo), fake_repo, env)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, env)
     assert result.returncode == 0, result.stderr
     assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
 

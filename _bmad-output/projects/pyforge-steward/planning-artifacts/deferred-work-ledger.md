@@ -8492,7 +8492,7 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   status: open
 
-### DW-steward-158-2-review-2026-12-02-1: agy's other write and shell tools fail closed until a live capture shows their payloads
+### DW-steward-158-2-review-2026-12-02-1: agy's other write, shell and code-running tools have unverified hook-facing names until a live capture shows them
 
 - source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
   summary: agy 1.5.22's stream `init` lists `sed_file`, `notebook_edit` and `send_command_input` besides the four tools the capture showed; their hook-facing names and args are unknown (the captured tools' model-facing names differ from their hook names: `write_to_file` arrives as `write_file`, `replace_file_content` as `edit_file`, `view_file` as `read_file`), and whether a subagent's calls (`invoke_subagent`, `browser_subagent`, `run_workflow`) fire `PreToolUse` at all is unknown. Since the review's M1 fix, and the Phase 3b final review's M2, the matcher names the three and the code-running `notebook_execution` by their model-facing names; a call that reaches the hook under one of those names is read by the `Path` or `CommandLine` it carries or denied as not yet verified, and a hook-facing name other than the four still passes unexamined. `schedule` and `manage_task` are not examined either
@@ -8584,6 +8584,18 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   location: .claude/hooks/pre-shell.py
   origin: the Phase 3b final integration review (2026-12-02), finding L3, a gap older than Story 158.6 inside the guard it re-owned; report `final-review-3b.md` in the Phase 3 side-session notes; recorded under operator ruling D72
   fix: deny a recursive removal whose target is an ancestor of either root, follow a `cd` earlier on the same line, and resolve a `git -C <dir>` worktree target against `<dir>`; widen the roster trigger's "under" to name the ancestor case
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-6-review-2026-12-02-2: the unexpanded-operand match over-denies at the edges
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux.md`
+  summary: `_unexpanded_loop_home_words` joins a removal's operands and matches a root's name as a substring, so it denies some removals that cannot reach a loop home: `rm -rf ${HOME:?}/.bmad-loops-archive` (while `rm -rf $HOME/.bmad-loops-archive` is allowed), `rm -rf ./notes-on-.bmad-loops $(mktemp -d)` (the `$` in one operand, the name in the other), and, with a short override basename such as `tmp`, `rm -rf ${TMPDIR:-/tmp}/build` and `rm -rf "$(mktemp -d -p /tmp)"`. Each fails closed; none of the ordinary loop-home spellings is affected
+  evidence: `.claude/hooks/pre-shell.py` `_unexpanded_loop_home_words` (the joined text and the substring test); the re-review's probes
+  location: .claude/hooks/pre-shell.py
+  origin: the re-review of the Phase 3b final review's fix `50a6e69ebc` (2026-12-02), finding L1; report `rereview-final-3b.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: test each operand on its own, keeping an unquoted `$(` word together with the word after it, and match a name only as a whole path component (between `/`, a quote, whitespace or the string's ends)
   owner: steward
   severity: low
   status: open
