@@ -23,8 +23,8 @@ Defaults:
   --coverage      : run under coverage.py if installed.
 
 Pixi:
-  pixi run -e local-recipes test-skill                # all tests, summary view
-  pixi run -e local-recipes test-skill -- --unit -vv  # unit only, verbose
+  pixi run -e cfe test-skill                # all tests, summary view
+  pixi run -e cfe test-skill -- --unit -vv  # unit only, verbose
 """
 from __future__ import annotations
 

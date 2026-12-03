@@ -22,6 +22,8 @@ whenever you are already editing its file.
 """
 from __future__ import annotations
 
+import os
+import sys
 from pathlib import Path
 
 
@@ -68,3 +70,17 @@ def get_data_dir() -> Path | None:
     or ``None`` if `get_repo_root()` could not resolve."""
     root = get_repo_root()
     return None if root is None else root / ".claude" / "data" / "conda-forge-expert"
+
+
+def get_pinning_config() -> Path:
+    """The conda-forge pinning file (``conda_build_config.yaml``) of the environment this process runs in.
+
+    ``conda-forge-pinning`` materialises it at the environment's prefix. The recipe factory runs in ``cfe``
+    (steward Story 159.2, spec-pyforge-steward CAP-190), and ``pyforge-mason`` and ``pyforge-guild`` carry the
+    package too, so a build reads the pinning of the environment that runs it -- never another environment's
+    prefix, which on a fresh worktree is not installed. ``$CONDA_PREFIX`` (set by ``pixi run``) first, then the
+    interpreter's own prefix. The path may not exist (an environment without the package); every caller keeps
+    its documented fallback for that case.
+    """
+    prefix = os.environ.get("CONDA_PREFIX") or sys.prefix
+    return Path(prefix) / "conda_build_config.yaml"

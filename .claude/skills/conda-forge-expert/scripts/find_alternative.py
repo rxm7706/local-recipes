@@ -19,8 +19,8 @@ CLI:
   find-alternative <name> [--limit N] [--json]
 
 Pixi:
-  pixi run -e local-recipes find-alternative -- vllm-nccl-cu12
-  pixi run -e local-recipes find-alternative -- dbt
+  pixi run -e cfe find-alternative -- vllm-nccl-cu12
+  pixi run -e cfe find-alternative -- dbt
 """
 from __future__ import annotations
 

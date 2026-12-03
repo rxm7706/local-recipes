@@ -9,7 +9,7 @@
 #   you can test on the target machine before submission.
 #
 # Usage:
-#   pixi run -e local-recipes recipe-build-cross <recipe> <target-platform>
+#   pixi run -e cfe recipe-build-cross <recipe> <target-platform>
 #
 #   <recipe>           recipe.yaml file or its containing directory
 #   <target-platform>  osx-arm64 | osx-64 | linux-aarch64 | linux-64 | win-64
@@ -109,7 +109,8 @@ esac
 
 REPO_ROOT="${PIXI_PROJECT_ROOT:-$(git rev-parse --show-toplevel 2>/dev/null || pwd)}"
 VARIANT_PLATFORM="${REPO_ROOT}/.ci_support/${CONFIG}.yaml"
-VARIANT_PINNING="${REPO_ROOT}/.pixi/envs/local-recipes/conda_build_config.yaml"
+# The running environment's own pinning (steward Story 159.2, spec-pyforge-steward CAP-190).
+VARIANT_PINNING="${CONDA_PREFIX:+${CONDA_PREFIX}/conda_build_config.yaml}"
 RECIPE_CBC="${RECIPE_DIR}/conda_build_config.yaml"
 
 if [[ ! -f "${VARIANT_PLATFORM}" ]]; then
@@ -248,7 +249,7 @@ if [[ -f "${VARIANT_PINNING}" ]]; then
   CMD+=(--variant-config "${VARIANT_PINNING}")
 else
   echo "WARN: conda-forge-pinning overlay not found at ${VARIANT_PINNING}" >&2
-  echo "      Run 'pixi install -e local-recipes' to populate it." >&2
+  echo "      Run this through 'pixi run -e cfe recipe-build-cross', whose prefix carries it." >&2
 fi
 # Recipe's own conda_build_config.yaml (selectors trim what doesn't apply)
 [[ -f "${RECIPE_CBC}" ]] && CMD+=(--variant-config "${RECIPE_CBC}")

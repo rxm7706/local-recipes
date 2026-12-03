@@ -21,9 +21,9 @@ CLI:
   --json          Emit machine-readable JSON instead of the formatted table.
 
 Pixi:
-  pixi run -e local-recipes staleness-report
-  pixi run -e local-recipes staleness-report --maintainer rxm7706 --limit 15
-  pixi run -e local-recipes staleness-report --days 730 --json
+  pixi run -e cfe staleness-report
+  pixi run -e cfe staleness-report --maintainer rxm7706 --limit 15
+  pixi run -e cfe staleness-report --days 730 --json
 """
 from __future__ import annotations
 

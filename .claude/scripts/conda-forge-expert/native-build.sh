@@ -7,11 +7,12 @@
 #   defaults come from `conda-forge-pinning`. For local rattler-build to render
 #   recipes that reference ${{ python_min }} (the CFEP-25 default pattern),
 #   we need to pass conda-forge-pinning's conda_build_config.yaml as a second
-#   --variant-config. The local-recipes pixi env already installs that package
-#   at .pixi/envs/local-recipes/conda_build_config.yaml.
+#   --variant-config. The environment that runs this script installs that
+#   package at its own prefix, so it is read from $CONDA_PREFIX (steward Story
+#   159.2): `cfe` for the recipe factory, the island's `default` for an island.
 #
 # Usage:
-#   pixi run -e local-recipes recipe-build <path-to-recipe>
+#   pixi run -e cfe recipe-build <path-to-recipe>
 #
 # The recipe argument can be a recipe.yaml file or its containing directory.
 # Auto-detects the host platform from `uname -ms`.
@@ -54,11 +55,8 @@ case "$(uname -s)/$(uname -m)" in
 esac
 
 VARIANT_PLATFORM="${REPO_ROOT}/.ci_support/${CONFIG}.yaml"
-if [[ -n "${ISLAND_ROOT}" ]]; then
-  VARIANT_PINNING="${REPO_ROOT}/.pixi/envs/default/conda_build_config.yaml"
-else
-  VARIANT_PINNING="${REPO_ROOT}/.pixi/envs/local-recipes/conda_build_config.yaml"
-fi
+# The running environment's own pinning (steward Story 159.2, spec-pyforge-steward CAP-190).
+VARIANT_PINNING="${CONDA_PREFIX:+${CONDA_PREFIX}/conda_build_config.yaml}"
 
 if [[ ! -f "${VARIANT_PLATFORM}" ]]; then
   echo "Platform variant config not found: ${VARIANT_PLATFORM}" >&2
@@ -75,7 +73,7 @@ if [[ -f "${VARIANT_PINNING}" ]]; then
 else
   echo "WARN: conda-forge-pinning overlay not found at ${VARIANT_PINNING}" >&2
   echo "      Recipes referencing \${{ python_min }} may fail to render." >&2
-  echo "      Run 'pixi install -e local-recipes' to populate it." >&2
+  echo "      Run this through 'pixi run -e cfe recipe-build', whose prefix carries it." >&2
 fi
 
 CMD+=(--output-dir "${REPO_ROOT}/build_artifacts/${CONFIG}")

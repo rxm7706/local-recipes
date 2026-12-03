@@ -161,7 +161,7 @@ every step:
   CI-iteration fix — runs in that exact order:
   1. Apply the change to `recipes/<feedstock>/` (the local mirror) FIRST.
   2. Run `validate` + `lint-optimize` + `check-deps`.
-  3. Run `pixi run -e local-recipes recipe-build recipes/<feedstock>` —
+  3. Run `pixi run -e cfe recipe-build recipes/<feedstock>` —
      **native build on the host platform**. Confirms the change doesn't
      regress. A Windows-only env-var (e.g. `PYTHONUTF8`) is also set on
      Linux/macOS — the local linux/macOS build is the verification.
@@ -281,15 +281,15 @@ either applies them or builds on them.
 
 3. **Validate + optimize + check-deps**:
    ```
-   pixi run -e local-recipes validate recipes/<feedstock>
-   pixi run -e local-recipes lint-optimize recipes/<feedstock>
-   pixi run -e local-recipes check-deps recipes/<feedstock>
+   pixi run -e cfe validate recipes/<feedstock>
+   pixi run -e cfe lint-optimize recipes/<feedstock>
+   pixi run -e cfe check-deps recipes/<feedstock>
    ```
    Any warning is a Stop-the-Line moment per CFE Build Failure Protocol.
 
 4. **Native build on host** (the platform the operator's machine runs):
    ```
-   pixi run -e local-recipes recipe-build recipes/<feedstock>
+   pixi run -e cfe recipe-build recipes/<feedstock>
    ```
    Expect a `.conda` under `build_artifacts/<host-subdir>/<host-subdir>/`.
    Per **G85**: if `get_build_summary` returns `status: unknown`, check
@@ -341,9 +341,10 @@ either applies them or builds on them.
    `error_overlinking`, etc.). The PR should be the smallest diff that
    activates the new legs.
 
-3. **Rerender via conda-smithy**:
+3. **Rerender via conda-smithy** (from `pixi shell -e cfe`, where `CFE_CONDA_SMITHY_SPEC` names the one pin; the
+   `conda-smithy` environment is retired):
    ```
-   pixi run -e conda-smithy conda-smithy rerender
+   pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy rerender
    ```
    Expected new files for each compiled-recipe target:
    - `.ci_support/<target>_python<X>.<Y>.____cpython.yaml` per Python variant
@@ -359,7 +360,7 @@ either applies them or builds on them.
    For each new compiled target, attempt a cross-build using the
    variant-config that rerender just emitted:
    ```
-   pixi run -e local-recipes rattler-build build \
+   pixi run -e cfe rattler-build build \
      --recipe recipes/<feedstock> \
      --target-platform <target> \
      --variant-config /tmp/<feedstock>-work/.ci_support/<target>_pythonX.Y.____cpython.yaml \
@@ -392,7 +393,7 @@ either applies them or builds on them.
 
    b. **Run the local native build.**
       ```
-      pixi run -e local-recipes recipe-build recipes/<feedstock>
+      pixi run -e cfe recipe-build recipes/<feedstock>
       ```
       Even when the edit is "Windows-only" (e.g. adding `PYTHONUTF8`,
       a Windows-conditional dep, a build.bat fix), the env vars or

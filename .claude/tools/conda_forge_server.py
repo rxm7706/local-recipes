@@ -9,6 +9,7 @@ import platform
 import re
 import shutil
 import subprocess
+import os
 import sys
 import time
 from pathlib import Path
@@ -440,25 +441,29 @@ _PINNING_PYTHON_MIN_RE = re.compile(
     r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?",
     re.MULTILINE,
 )
-_PINNING_CONFIG_PATH = (
-    ".pixi/envs/local-recipes/conda_build_config.yaml"
-)
+
+def _pinning_config_path() -> Path:
+    """The conda-forge pinning file of the environment this server runs in (steward Story 159.2,
+    spec-pyforge-steward CAP-190): the tracked MCP configs launch it in ``cfe``, whose ``build``
+    feature installs ``conda-forge-pinning`` at the prefix. ``$CONDA_PREFIX`` first, then the
+    interpreter's own prefix."""
+    return Path(os.environ.get("CONDA_PREFIX") or sys.prefix) / "conda_build_config.yaml"
 
 
 def _read_conda_forge_python_floor() -> str:
     """Read the current conda-forge ``python_min`` floor dynamically.
 
     v8.13.0 — reads from the local pinning config that
-    ``conda-forge-pinning-feedstock`` materialises into the ``local-recipes``
-    pixi env. This matches what local rattler-build resolves at build time, so
+    ``conda-forge-pinning-feedstock`` materialises into the prefix of the
+    environment this server runs in (``cfe``; steward Story 159.2). This matches
+    what local rattler-build resolves at build time, so
     the post-processors stay consistent with the build matrix.
 
     Falls back to the literal default (``3.10`` as of 2026-06-11) if the file
     is missing or unparseable — never blocks the generator path. The floor
     moves over time; the fallback is a snapshot, not a contract.
     """
-    repo_root = Path(__file__).parent.parent.parent
-    pinning = repo_root / _PINNING_CONFIG_PATH
+    pinning = _pinning_config_path()
     try:
         text = pinning.read_text(encoding="utf-8")
     except OSError:
@@ -886,7 +891,7 @@ async def trigger_build(
 
     - **'native'** (default, recommended): runs `rattler-build build` on the host,
       passing both the platform variant config from .ci_support/ and the
-      conda-forge-pinning overlay from the local-recipes pixi env. Faster than
+      conda-forge-pinning overlay from the running pixi env's prefix (`cfe`). Faster than
       Docker, no Docker daemon required, and recipes that reference
       `${{ python_min }}` resolve correctly via the pinning overlay.
       Auto-detects the host platform from `uname -ms` if `config` is omitted.
@@ -965,14 +970,15 @@ async def trigger_build(
         if not variant.exists():
             return json.dumps({"error": f"Variant config not found: {variant}"})
 
-        # conda-forge-pinning ships its conda_build_config.yaml inside the
-        # local-recipes pixi env; pass it as an additional --variant-config so
+        # conda-forge-pinning ships its conda_build_config.yaml at the prefix of
+        # the cfe pixi env the build runs in (steward Story 159.2); pass it as an
+        # additional --variant-config so
         # ${{ python_min }} and the python matrix resolve like upstream CI.
         # See SKILL.md § Recipe Authoring Gotchas + v6.2.2 CHANGELOG entry.
-        pinning_overlay = repo_root / ".pixi" / "envs" / "local-recipes" / "conda_build_config.yaml"
+        pinning_overlay = _pinning_config_path()
 
         cmd: List[str] = [
-            "pixi", "run", "-e", "local-recipes",
+            "pixi", "run", "-e", "cfe",
             "rattler-build", "build",
             "--recipe", str(recipe_path),
             "--variant-config", str(variant),
@@ -1383,7 +1389,8 @@ def migrate_to_v1(recipe_path: str) -> str:
     meta.yaml is NOT deleted — review the generated recipe.yaml with validate_recipe and
     optimize_recipe, then remove meta.yaml manually once satisfied.
 
-    Requires feedrattler on PATH (installed in the local-recipes pixi environment).
+    Uses a feedrattler on PATH, else runs it with `pixi run --frozen -e grayskull feedrattler` (the crm feature
+    carries it, and only the grayskull environment composes that feature).
 
     Args:
         recipe_path: Path to a meta.yaml file or its parent directory.
@@ -1408,23 +1415,26 @@ def migrate_to_v1(recipe_path: str) -> str:
             ),
         })
 
+    # The server runs in `cfe`; feedrattler ships in the `crm` feature, which only the `grayskull` environment
+    # composes (steward Story 159.4). Without one on PATH, run it there, as generate_recipe_from_pypi runs grayskull.
     feedrattler_bin = shutil.which("feedrattler")
-    if not feedrattler_bin:
-        return json.dumps({
-            "success": False,
-            "error": "feedrattler not found on PATH. Ensure the local-recipes pixi environment is active.",
-        })
+    if feedrattler_bin:
+        argv, timeout_s = [feedrattler_bin, str(recipe_dir)], 60
+    else:
+        argv = ["pixi", "run", "--frozen", "-e", "grayskull", "feedrattler", str(recipe_dir)]
+        timeout_s = 600  # the first run on a machine may install the grayskull environment
 
     try:
         result = subprocess.run(
-            [feedrattler_bin, str(recipe_dir)],
+            argv,
+            cwd=str(Path(__file__).parent.parent.parent),
             capture_output=True,
             text=True,
             check=False,
-            timeout=60,
+            timeout=timeout_s,
         )
     except subprocess.TimeoutExpired:
-        return json.dumps({"success": False, "error": "feedrattler timed out after 60s."})
+        return json.dumps({"success": False, "error": f"feedrattler timed out after {timeout_s}s."})
     except Exception as e:
         return json.dumps({"success": False, "error": str(e)})
 

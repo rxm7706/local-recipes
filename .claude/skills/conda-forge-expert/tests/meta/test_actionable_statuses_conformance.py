@@ -29,7 +29,7 @@ THREE PROPERTIES THIS TEST MUST KEEP
    docstring names this failure class -- *"a gate reporting success because it
    is standing somewhere the failure cannot occur."*
 
-   This suite runs under ``pixi run -e local-recipes test``, and
+   This suite runs under ``pixi run -e cfe test``, and
    ``bmad-loop >=0.9.0`` is a declared dependency of that environment, so
    absence is a real defect worth failing on, not an environment quirk.
 
@@ -38,7 +38,7 @@ THREE PROPERTIES THIS TEST MUST KEEP
    Doctor would keep asserting a rule the engine no longer follows.
 
 3. **It reads Doctor's constant as an AST literal, never by importing
-   ``pyforge.doctor``** -- which is not installed in ``local-recipes`` anyway.
+   ``pyforge.doctor``** -- so the comparison never depends on which station packages the running env carries.
    That also means a future edit turning the constant into a computed value
    fails here loudly instead of silently defeating the comparison.
 

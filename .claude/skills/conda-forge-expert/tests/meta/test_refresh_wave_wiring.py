@@ -45,8 +45,8 @@ def test_wrapper_exists_and_delegates_to_the_skill_script():
 @pytest.mark.meta
 def test_pixi_declares_the_refresh_wave_task_naming_the_wrapper():
     text = PIXI_TOML.read_text()
-    m = re.search(r"^\[feature\.local-recipes\.tasks\.refresh-wave\]\n(.*?)(?=\n\[|\Z)", text, re.S | re.M)
-    assert m, "pixi.toml has no [feature.local-recipes.tasks.refresh-wave]"
+    m = re.search(r"^\[feature\.cfe-tasks\.tasks\.refresh-wave\]\n(.*?)(?=\n\[|\Z)", text, re.S | re.M)
+    assert m, "pixi.toml has no [feature.cfe-tasks.tasks.refresh-wave]"
     cmd = re.search(r'^cmd = "([^"]+)"', m.group(1), re.M)
     assert cmd and cmd.group(1) == "python .claude/scripts/conda-forge-expert/refresh_wave.py"
 

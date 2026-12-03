@@ -474,7 +474,7 @@ def main() -> int:
     if not DB_PATH.exists():
         sys.stderr.write(
             f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e local-recipes build-cf-atlas` first.\n"
+            "Run `pixi run -e cfe build-cf-atlas` first.\n"
         )
         return 1
 
@@ -503,7 +503,7 @@ def main() -> int:
         sys.stderr.write(
             f"atlas query failed: {exc}. If the schema predates v20/v29 "
             "(pypi_universe / v_pypi_intelligence_valid), re-run "
-            "`pixi run -e local-recipes build-cf-atlas`; otherwise inspect "
+            "`pixi run -e cfe build-cf-atlas`; otherwise inspect "
             "the error before rebuilding.\n"
         )
         return 1

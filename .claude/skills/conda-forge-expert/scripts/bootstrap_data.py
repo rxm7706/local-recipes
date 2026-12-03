@@ -659,7 +659,7 @@ def _run_cf_atlas_subprocess(
     list and forwards to `_run` so banner output + timing + ✓/✗
     rendering stay identical to the legacy single-step path.
     """
-    cmd = ["pixi", "run", "-e", "local-recipes", "build-cf-atlas"]
+    cmd = ["pixi", "run", "-e", "cfe", "build-cf-atlas"]
     if only_phases and skip_phases:
         raise ValueError("only_phases and skip_phases are mutually exclusive")
     if only_phases:
@@ -896,7 +896,7 @@ def main() -> int:
     # Step 1 — mapping cache (parselmouth)
     if not args.no_mapping:
         ok = _run("Refresh PyPI↔conda mapping cache",
-                  ["pixi", "run", "-e", "local-recipes",
+                  ["pixi", "run", "-e", "cfe",
                    "update-mapping-cache"],
                   dry_run=args.dry_run, timeout=_timeout_for("mapping_cache"))
         results.append(("mapping-cache", ok))
@@ -904,28 +904,28 @@ def main() -> int:
     # Step 2 — legacy OSV CVE DB
     if not args.no_cve_db:
         ok = _run("Refresh OSV.dev CVE DB (legacy, used by scan_for_vulnerabilities)",
-                  ["pixi", "run", "-e", "local-recipes", "update-cve-db"],
+                  ["pixi", "run", "-e", "cfe", "update-cve-db"],
                   dry_run=args.dry_run, timeout=_timeout_for("cve_db"))
         results.append(("cve-db", ok))
 
     # Step 2a — CISA KEV catalog (v8.5.3 DW13; v8.6.0 Wave D: profile auto-run)
     if os.environ.get("BOOTSTRAP_FETCH_CISA_KEV", "").strip():
         ok = _run("Refresh CISA Known Exploited Vulnerabilities (~2 MB JSON from cisa.gov)",
-                  ["pixi", "run", "-e", "local-recipes", "fetch-cisa-kev"],
+                  ["pixi", "run", "-e", "cfe", "fetch-cisa-kev"],
                   dry_run=args.dry_run, timeout=_timeout_for("mapping_cache"))
         results.append(("fetch-cisa-kev", ok))
 
     # Step 2b — FIRST.org EPSS scores (v8.6.0 Wave A; Wave D: profile auto-run)
     if os.environ.get("BOOTSTRAP_FETCH_EPSS", "").strip():
         ok = _run("Refresh FIRST.org EPSS scores (~3 MB gzipped CSV from epss.empiricalsecurity.com)",
-                  ["pixi", "run", "-e", "local-recipes", "fetch-epss"],
+                  ["pixi", "run", "-e", "cfe", "fetch-epss"],
                   dry_run=args.dry_run, timeout=_timeout_for("mapping_cache"))
         results.append(("fetch-epss", ok))
 
     # Step 2c — MITRE CWE catalog (v8.6.0 Wave B; Wave D: profile auto-run)
     if os.environ.get("BOOTSTRAP_FETCH_CWE_CATALOG", "").strip():
         ok = _run("Refresh MITRE CWE Research Concepts catalog (~640 KB zip from cwe.mitre.org)",
-                  ["pixi", "run", "-e", "local-recipes", "fetch-cwe-catalog"],
+                  ["pixi", "run", "-e", "cfe", "fetch-cwe-catalog"],
                   dry_run=args.dry_run, timeout=_timeout_for("mapping_cache"))
         results.append(("fetch-cwe-catalog", ok))
 
@@ -986,7 +986,7 @@ def main() -> int:
 
         if legacy_override:
             # Legacy escape hatch — one big subprocess, one ✓/✗ line.
-            cmd = ["pixi", "run", "-e", "local-recipes", "build-cf-atlas"]
+            cmd = ["pixi", "run", "-e", "cfe", "build-cf-atlas"]
             env = {"PHASE_E_ENABLED": "1", "PHASE_H_SOURCE": phase_h}
             ok = _run(f"Build cf_atlas (B/B.5/B.6/C/C.5/D/E/E.5/F/G/H[{phase_h}]/J/K/L/M) "
                       f"[legacy monolithic]",
@@ -1058,7 +1058,7 @@ def main() -> int:
               "(PHASE_N_ENABLED was in env via --profile, or v8.22.0 split). "
               "Skipping the redundant Phase N invocation.")
     elif args.gh:
-        cmd = ["pixi", "run", "-e", "local-recipes", "build-cf-atlas"]
+        cmd = ["pixi", "run", "-e", "cfe", "build-cf-atlas"]
         env = {"PHASE_N_ENABLED": "1"}
         if args.maintainer:
             env["PHASE_N_MAINTAINER"] = args.maintainer

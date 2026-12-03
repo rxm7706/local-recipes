@@ -21,6 +21,6 @@ def test_failure_catalog_check_passes_against_live_skill_md(script_runner):
     rc, out, err = script_runner("failure_catalog_generator.py", "--check", timeout=30)
     assert rc == 0, (
         "failure-catalog.yaml is out of sync with SKILL.md's gotcha corpus. "
-        "Regenerate with: pixi run -e local-recipes generate-failure-catalog\n"
+        "Regenerate with: pixi run -e cfe generate-failure-catalog\n"
         f"stdout:\n{out}\nstderr:\n{err}"
     )

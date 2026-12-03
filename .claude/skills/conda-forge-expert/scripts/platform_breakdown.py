@@ -17,10 +17,10 @@ All three modes accept --format markdown|json|csv (default markdown).
 Read-only — no urllib / requests imports; cf_atlas.db is the sole input.
 
 Pixi:
-  pixi run -e local-recipes platform-breakdown numpy
-  pixi run -e local-recipes platform-breakdown --top 50 --platform linux-aarch64
-  pixi run -e local-recipes platform-breakdown --feedstock-roundup --maintainer rxm7706
-  pixi run -e local-recipes platform-breakdown numpy --format json
+  pixi run -e cfe platform-breakdown numpy
+  pixi run -e cfe platform-breakdown --top 50 --platform linux-aarch64
+  pixi run -e cfe platform-breakdown --feedstock-roundup --maintainer rxm7706
+  pixi run -e cfe platform-breakdown numpy --format json
 """
 from __future__ import annotations
 

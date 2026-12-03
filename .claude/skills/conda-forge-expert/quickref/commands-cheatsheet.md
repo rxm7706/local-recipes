@@ -3,8 +3,8 @@
 Quick reference for common conda-forge packaging commands.
 
 > **Pixi installs:** `pixi install -e pyforge-foundry-full` is the laptop SBOM (Guild +
-> stations). Add `pixi install -e local-recipes` for the recipe factory (~10 GB). Commands
-> below that say `-e local-recipes` are factory-scoped; Guild/detector tasks use
+> stations). Add `pixi install -e cfe` for the recipe factory (~2 GB). Commands
+> below that say `-e cfe` are factory-scoped; Guild/detector tasks use
 > `-e pyforge-guild` (see `AGENTS.md`).
 
 ## Package Managers
@@ -143,24 +143,24 @@ python build-locally.py --filter "win*"
 
 ```bash
 # Native host platform — fast, no Docker
-pixi run -e local-recipes recipe-build recipes/<name>
+pixi run -e cfe recipe-build recipes/<name>
 
 # Cross-platform (downloadable artifact for staged-recipes platforms the
 # Azure matrix doesn't build at PR time, e.g. osx-arm64 / linux-aarch64).
 # Output: build_artifacts/<config>/<target-platform>/*.conda
-pixi run -e local-recipes recipe-build-cross recipes/<name> osx-arm64
-pixi run -e local-recipes recipe-build-cross recipes/<name> osx-64
-pixi run -e local-recipes recipe-build-cross recipes/<name> linux-aarch64
-pixi run -e local-recipes recipe-build-cross recipes/<name> win-64
+pixi run -e cfe recipe-build-cross recipes/<name> osx-arm64
+pixi run -e cfe recipe-build-cross recipes/<name> osx-64
+pixi run -e cfe recipe-build-cross recipes/<name> linux-aarch64
+pixi run -e cfe recipe-build-cross recipes/<name> win-64
 
 # CI-fidelity build inside Docker (alma9 sysroot)
-pixi run -e local-recipes recipe-build-docker linux64
+pixi run -e cfe recipe-build-docker linux64
 
 # Download CI-published .conda artifacts from a PR (v8.14.0; inverse of
 # recipe-build-cross — use when Azure DID build, to spot-check before merge).
 # Anonymous Azure auth; idempotent (manifest-cached); --force to re-fetch.
-pixi run -e local-recipes pr-artifacts 33693
-pixi run -e local-recipes pr-artifacts https://github.com/conda-forge/numpy-feedstock/pull/42
+pixi run -e cfe pr-artifacts 33693
+pixi run -e cfe pr-artifacts https://github.com/conda-forge/numpy-feedstock/pull/42
 ```
 
 `recipe-build-cross` injects `cctools_<arch>` + `ld64_<arch>` for osx
@@ -362,105 +362,105 @@ Tasks defined in this repo's `pixi.toml` for the local-recipes monorepo. Each is
 > `.claude/scripts/conda-forge-expert/`, which delegates to the canonical
 > implementation in `.claude/skills/conda-forge-expert/scripts/`. Run any task
 > with `--help` to see its options. Pass extra args after `--`:
-> `pixi run -e local-recipes validate -- recipes/<name>`.
+> `pixi run -e cfe validate -- recipes/<name>`.
 
 ### Environment & preflight
 
 ```bash
-# Confirm the shell is inside the local-recipes pixi environment
-pixi run -e local-recipes verify-env
+# Confirm the shell is inside the cfe pixi environment
+pixi run -e cfe verify-env
 
 # Combined env + BMAD-installation + active-project check before BMAD work
-pixi run -e local-recipes bmad-preflight
+pixi run -e pyforge-guild bmad-preflight
 
 # Full diagnostic on the dev environment (also: run_system_health_check MCP tool)
-pixi run -e local-recipes health-check
+pixi run -e cfe health-check
 
 # Kedro-migration prototype (docs/specs/cfe-atlas-datapipeline-kedro-migration.md):
 # interactive kedro-viz DAG of the TARGET-STATE atlas pipeline / <1 s stub smoke run
-pixi run -e local-recipes kedro-viz-proto
-pixi run -e local-recipes kedro-run-proto
+pixi run -e pyforge-atlas kedro-viz-proto
+pixi run -e pyforge-atlas kedro-run-proto
 
 # List root packages of a pixi/conda env's resolved dep graph (works for any env)
-pixi run -e local-recipes env-inspect                              # active env
-pixi run -e local-recipes env-inspect -- --environment build       # another pixi env
-pixi run -e local-recipes env-inspect -- --prefix /path/to/prefix  # arbitrary conda prefix
-pixi run -e local-recipes env-inspect -- --json                    # machine-readable
+pixi run -e cfe env-inspect                              # active env
+pixi run -e cfe env-inspect -- --environment build       # another pixi env
+pixi run -e cfe env-inspect -- --prefix /path/to/prefix  # arbitrary conda prefix
+pixi run -e cfe env-inspect -- --json                    # machine-readable
 
 # Manifest audit: classify pixi.toml explicits as pure-intent / transitively-
 # covered / drifted. Surfaces candidates to drop from pixi.toml without
 # changing the resolved env (verify your pin first).
-pixi run -e local-recipes env-inspect -- --audit                   # active env
-pixi run -e local-recipes env-inspect -- --audit -e build          # another env
-pixi run -q -e local-recipes env-inspect -- --audit --json         # for piping
+pixi run -e cfe env-inspect -- --audit                   # active env
+pixi run -e cfe env-inspect -- --audit -e build          # another env
+pixi run -q -e cfe env-inspect -- --audit --json         # for piping
 
 # Freshness audit: env-vs-conda-forge-vs-PyPI for each installed package,
 # bucketed by action (cf-behind-pypi-no-PR / env-behind-cf / in-sync / …).
 # Uses cf_atlas for name mapping + bot/PR state; live-fetches PyPI by default.
-pixi run -e local-recipes env-inspect -- --freshness                # roots (default scope)
-pixi run -e local-recipes env-inspect -- --freshness --scope explicits
-pixi run -e local-recipes env-inspect -- --freshness --scope all    # every installed pkg
-pixi run -e local-recipes env-inspect -- --freshness --no-live      # atlas-only, faster
-pixi run -e local-recipes env-inspect -- --freshness --include '^pixi-'  # name regex
-pixi run -q -e local-recipes env-inspect -- --freshness --json      # for piping
+pixi run -e cfe env-inspect -- --freshness                # roots (default scope)
+pixi run -e cfe env-inspect -- --freshness --scope explicits
+pixi run -e cfe env-inspect -- --freshness --scope all    # every installed pkg
+pixi run -e cfe env-inspect -- --freshness --no-live      # atlas-only, faster
+pixi run -e cfe env-inspect -- --freshness --include '^pixi-'  # name regex
+pixi run -q -e cfe env-inspect -- --freshness --json      # for piping
 
 # Security audit: CVE counts (KEV / Critical / High / total) per installed pkg
-pixi run -e local-recipes env-inspect -- --security                 # roots scope
-pixi run -e local-recipes env-inspect -- --security --scope all     # full env
+pixi run -e cfe env-inspect -- --security                 # roots scope
+pixi run -e cfe env-inspect -- --security --scope all     # full env
 
 # Bus-factor: maintainer count per pkg; flags bus_factor=1 (SPoF) and =0 (unmapped)
-pixi run -e local-recipes env-inspect -- --bus-factor
+pixi run -e cfe env-inspect -- --bus-factor
 
 # License inventory: SPDX rollup + non-permissive flag
-pixi run -e local-recipes env-inspect -- --licenses --scope all
+pixi run -e cfe env-inspect -- --licenses --scope all
 
 # SBOM emission (CycloneDX 1.6 or SPDX); JSON to stdout
-pixi run -q -e local-recipes env-inspect -- --sbom cyclonedx --scope all > env.cdx.json
-pixi run -q -e local-recipes env-inspect -- --sbom spdx --scope all > env.spdx.json
+pixi run -q -e cfe env-inspect -- --sbom cyclonedx --scope all > env.cdx.json
+pixi run -q -e cfe env-inspect -- --sbom spdx --scope all > env.spdx.json
 
 # Env diff (this env vs another pixi env)
-pixi run -e local-recipes env-inspect -- --diff build               # vs `build` env
+pixi run -e cfe env-inspect -- --diff build               # vs `build` env
 ```
 
 ### Maintainer workflow
 
 ```bash
 # Per-maintainer feedstock portfolio (sorted by total downloads)
-pixi run -e local-recipes my-feedstocks -- --maintainer rxm7706
+pixi run -e cfe my-feedstocks -- --maintainer rxm7706
 
 # Triage: today's punch list across ALL your feedstocks, ranked by urgency
 # (KEV / Critical CVE / CI red / stuck bot / behind upstream / open PRs+issues).
 # Severity bands: CRIT (≥1000) → WARN (≥50) → REV (≥10) → ok.
-pixi run -e local-recipes my-feedstocks -- --maintainer rxm7706 --triage
-pixi run -e local-recipes my-feedstocks -- --maintainer rxm7706 --triage --limit 50
-pixi run -q -e local-recipes my-feedstocks -- --maintainer rxm7706 --triage --json
+pixi run -e cfe my-feedstocks -- --maintainer rxm7706 --triage
+pixi run -e cfe my-feedstocks -- --maintainer rxm7706 --triage --limit 50
+pixi run -q -e cfe my-feedstocks -- --maintainer rxm7706 --triage --json
 ```
 
 ### Recipe authoring
 
 ```bash
 # Validate / lint a recipe
-pixi run -e local-recipes validate recipes/<name>/recipe.yaml
-pixi run -e local-recipes lint-optimize recipes/<name>/recipe.yaml
+pixi run -e cfe validate recipes/<name>/recipe.yaml
+pixi run -e cfe lint-optimize recipes/<name>/recipe.yaml
 pixi run -e conda-smithy lint recipes/<name>
 
 # Resolve a PyPI package name to its conda-forge equivalent
-pixi run -e local-recipes resolve-name <pypi-name>
+pixi run -e cfe resolve-name <pypi-name>
 
 # Check that all recipe deps resolve on conda-forge
-pixi run -e local-recipes check-deps recipes/<name>/recipe.yaml
+pixi run -e cfe check-deps recipes/<name>/recipe.yaml
 
 # Validate SPDX license + license_file presence
-pixi run -e local-recipes license-check recipes/<name>/recipe.yaml
+pixi run -e cfe license-check recipes/<name>/recipe.yaml
 
 # Scaffold a new recipe from PyPI / template / GitHub
-pixi run -e local-recipes generate-recipe <pypi-name>
+pixi run -e cfe generate-recipe <pypi-name>
 
 # Per-source recipe scaffolders
-pixi run -e local-recipes generate-cran <r-package>          # CRAN
-pixi run -e local-recipes generate-cpan <perl-module>        # CPAN
-pixi run -e local-recipes generate-luarocks <lua-rock>       # LuaRocks
-pixi run -e local-recipes generate-npm <npm-package>         # npm registry
+pixi run -e cfe generate-cran <r-package>          # CRAN
+pixi run -e cfe generate-cpan <perl-module>        # CPAN
+pixi run -e cfe generate-luarocks <lua-rock>       # LuaRocks
+pixi run -e cfe generate-npm <npm-package>         # npm registry
 
 # Grayskull-based scaffolding (alternative entrypoint, separate env)
 pixi run -e grayskull pypi <pypi-name>                       # v1 recipe.yaml
@@ -469,35 +469,35 @@ pixi run -e grayskull pypi-v0 <pypi-name>                    # legacy meta.yaml
 pixi run -e grayskull cran-v0 <r-package>                    # legacy meta.yaml
 
 # Migrate meta.yaml → recipe.yaml v1 (use --dry-run first)
-pixi run -e local-recipes migrate recipes/<name>/meta.yaml
+pixi run -e cfe migrate recipes/<name>/meta.yaml
 
 # Read-only latest-release lookup
-pixi run -e local-recipes version-check --repo <owner>/<repo>
+pixi run -e cfe version-check --repo <owner>/<repo>
 ```
 
 ### Autotick (recipe updates)
 
 ```bash
 # PyPI / GitHub / npm autotick — all support --dry-run
-pixi run -e local-recipes autotick recipes/<name>/recipe.yaml
-pixi run -e local-recipes autotick-github recipes/<name>/recipe.yaml
-pixi run -e local-recipes autotick-npm recipes/<name>/recipe.yaml
+pixi run -e cfe autotick recipes/<name>/recipe.yaml
+pixi run -e cfe autotick-github recipes/<name>/recipe.yaml
+pixi run -e cfe autotick-npm recipes/<name>/recipe.yaml
 ```
 
 ### Local builds (Docker-less rattler-build)
 
 ```bash
 # Diagnose available platforms / SDKs first
-pixi run -e local-recipes build-local-check
+pixi run -e cfe build-local-check
 
 # Native build (linux-64) with full tests
-pixi run -e local-recipes build-local recipes/<name>
+pixi run -e cfe build-local recipes/<name>
 
 # All supported platforms (skips tests on cross-targets)
-pixi run -e local-recipes build-local-all recipes/<name>
+pixi run -e cfe build-local-all recipes/<name>
 
 # Download MacOSX SDK to ./SDKs/ for osx-* cross-builds
-pixi run -e local-recipes build-local-setup-sdk
+pixi run -e cfe build-local-setup-sdk
 ```
 
 ### Per-platform build runners (Docker / native)
@@ -520,20 +520,20 @@ pixi run -e win build-win.env
 
 ```bash
 # Build / refresh the conda-forge atlas (~165 MB SQLite, ~10 min first time)
-pixi run -e local-recipes build-cf-atlas
+pixi run -e cfe build-cf-atlas
 
 # Query the atlas for a single package
-pixi run -e local-recipes query-cf-atlas <name>
+pixi run -e cfe query-cf-atlas <name>
 
 # Atlas summary stats
-pixi run -e local-recipes stats-cf-atlas
+pixi run -e cfe stats-cf-atlas
 
 # Detail card with cross-channel + build matrix.
 # Build matrix tries api.anaconda.org first; on failure (corporate egress
 # blocks) it falls back to current_repodata.json from a conda channel
 # mirror via _http.resolve_conda_forge_urls() — see "Air-gap fallback"
 # below. Add --vdb in the vuln-db env for multi-source CVE lookup.
-pixi run -e local-recipes detail-cf-atlas <name>
+pixi run -e cfe detail-cf-atlas <name>
 pixi run -e vuln-db detail-cf-atlas <name> --vdb
 
 # Scope the vuln scan to a specific version (defaults to latest_conda_version
@@ -551,7 +551,7 @@ pixi run -e vuln-db detail-cf-atlas-vdb <name> --version 5.2.12
 # Basic) are injected automatically when the relevant env vars are set.
 CONDA_FORGE_BASE_URL=https://artifactory.corp/artifactory/conda-forge \
 JFROG_API_KEY=$MY_KEY \
-  pixi run -e local-recipes detail-cf-atlas <name>
+  pixi run -e cfe detail-cf-atlas <name>
 ```
 
 ### Phase P — BigQuery PyPI downloads (opt-in, admin profile)
@@ -562,7 +562,7 @@ JFROG_API_KEY=$MY_KEY \
 echo 'PHASE_P_BQ_PROJECT=<your-gcp-project-id>' >> .env
 
 # 2. ADC auth — opens browser for OAuth (linux + macOS only; the
-#    `gcloud` env is separate from local-recipes because the SDK is ~91 MB)
+#    `gcloud` env is separate from cfe because the SDK is ~91 MB)
 pixi run -e gcloud gcloud auth application-default login \
     --project <your-gcp-project-id>
 
@@ -575,16 +575,16 @@ pixi run -e gcloud gcloud services enable bigquery.googleapis.com \
 
 # Run Phase P standalone — DEFAULT (ClickHouse free public mirror; $0).
 # v8.16.0+ uses ClickHouse by default; no auth, no billing, ~30 s refresh.
-PHASE_P_ENABLED=1 pixi run -e local-recipes \
+PHASE_P_ENABLED=1 pixi run -e cfe \
     python .claude/scripts/conda-forge-expert/atlas_phase.py P
 
 # Or as part of a channel-wide refresh:
-PHASE_P_ENABLED=1 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_ENABLED=1 pixi run -e cfe bootstrap-data --profile admin
 
 # Opt into BigQuery instead (when you need raw event data; costs money):
 PHASE_P_SOURCE=bigquery PHASE_P_BQ_PROJECT=<gcp-project-id> \
 PHASE_P_MAX_COST_USD=25 \
-    pixi run -e local-recipes bootstrap-data --profile admin
+    pixi run -e cfe bootstrap-data --profile admin
 ```
 
 **Cost (verified 2026-06-12 via live dry-run preflight):**
@@ -619,10 +619,10 @@ eval "$(pixi shell-hook -e vuln-db)" && \
 # phase entries (G/G' may still read "skipped" there; the DB is the truth).
 
 # Refresh the lighter OSV CVE DB used by scan-vulnerabilities
-pixi run -e local-recipes update-cve-db
+pixi run -e cfe update-cve-db
 
 # Scan a recipe's pinned deps using the local OSV DB
-pixi run -e local-recipes scan-vulnerabilities recipes/<name>/recipe.yaml
+pixi run -e cfe scan-vulnerabilities recipes/<name>/recipe.yaml
 
 # Scan a project tree (or --github URL) across pixi.lock, pixi.toml, Cargo.lock,
 # requirements.txt, pyproject.toml, environment.yml, Containerfile.
@@ -643,59 +643,59 @@ needs the `vuln-db` env (cached counts work everywhere).
 
 ```bash
 # Build / rebuild the atlas
-pixi run -e local-recipes build-cf-atlas
-PHASE_E_ENABLED=1 pixi run -e local-recipes build-cf-atlas    # incl. cf-graph
+pixi run -e cfe build-cf-atlas
+PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas    # incl. cf-graph
 PHASE_N_ENABLED=1 PHASE_N_MAINTAINER=rxm7706 \
-    pixi run -e local-recipes build-cf-atlas                    # + GitHub live data
+    pixi run -e cfe build-cf-atlas                    # + GitHub live data
 
 # Phase F download source: auto | anaconda-api | s3-parquet (default auto;
 # auto probes api.anaconda.org once and falls through to S3 on failure)
-PHASE_F_SOURCE=s3-parquet pixi run -e local-recipes build-cf-atlas
+PHASE_F_SOURCE=s3-parquet pixi run -e cfe build-cf-atlas
 PHASE_F_S3_MONTHS=24 PHASE_F_SOURCE=s3-parquet \
-    pixi run -e local-recipes build-cf-atlas                    # trailing-24-months cap
+    pixi run -e cfe build-cf-atlas                    # trailing-24-months cap
 
 # Per-package detail card (offline)
-pixi run -e local-recipes detail-cf-atlas <pkg>
+pixi run -e cfe detail-cf-atlas <pkg>
 pixi run -e vuln-db detail-cf-atlas-vdb <pkg>                   # with live vdb scan
 
 # Maintainer triage
-pixi run -e local-recipes staleness-report --maintainer <handle>
-pixi run -e local-recipes staleness-report --by-risk --has-vulns
-pixi run -e local-recipes staleness-report --bot-stuck
+pixi run -e cfe staleness-report --maintainer <handle>
+pixi run -e cfe staleness-report --by-risk --has-vulns
+pixi run -e cfe staleness-report --bot-stuck
 
 # Feedstock health (Phase M cf-graph + Phase N GitHub live)
-pixi run -e local-recipes feedstock-health --maintainer <handle> \
+pixi run -e cfe feedstock-health --maintainer <handle> \
     --filter stuck   # or: bad / open-pr / ci-red / open-issues / open-prs-human / all
 
 # Dependency graph queries (Phase J)
-pixi run -e local-recipes whodepends <pkg>                     # forward
-pixi run -e local-recipes whodepends <pkg> --reverse           # who depends on this
+pixi run -e cfe whodepends <pkg>                     # forward
+pixi run -e cfe whodepends <pkg> --reverse           # who depends on this
 
 # Multi-source upstream-of-record comparison (Phase H/K/L)
-pixi run -e local-recipes behind-upstream --maintainer <handle>
+pixi run -e cfe behind-upstream --maintainer <handle>
 
 # CVE delta vs prior snapshot (Phase G snapshot history)
-pixi run -e local-recipes cve-watcher --maintainer <handle> \
+pixi run -e cfe cve-watcher --maintainer <handle> \
     --severity C --only-increases
 
 # Per-version downloads + release cadence (Phase I)
-pixi run -e local-recipes version-downloads <pkg>
-pixi run -e local-recipes release-cadence --maintainer <handle>
+pixi run -e cfe version-downloads <pkg>
+pixi run -e cfe release-cadence --maintainer <handle>
 
 # Lifecycle & alternatives
-pixi run -e local-recipes adoption-stage --package <pkg>
-pixi run -e local-recipes find-alternative <archived-pkg>
+pixi run -e cfe adoption-stage --package <pkg>
+pixi run -e cfe find-alternative <archived-pkg>
 
 # Per-platform / per-Python / per-channel breakdowns (Phase F+ Wave 3, v8.19.0)
-pixi run -e local-recipes platform-breakdown <pkg>                       # single-pkg
-pixi run -e local-recipes platform-breakdown --top 50 --platform linux-aarch64
-pixi run -e local-recipes platform-breakdown --feedstock-roundup --maintainer <handle>
-pixi run -e local-recipes pyver-breakdown <pkg>                          # single-pkg
-pixi run -e local-recipes pyver-breakdown --policy-check --maintainer <handle> \
+pixi run -e cfe platform-breakdown <pkg>                       # single-pkg
+pixi run -e cfe platform-breakdown --top 50 --platform linux-aarch64
+pixi run -e cfe platform-breakdown --feedstock-roundup --maintainer <handle>
+pixi run -e cfe pyver-breakdown <pkg>                          # single-pkg
+pixi run -e cfe pyver-breakdown --policy-check --maintainer <handle> \
     --threshold-pct 2.0                                                   # bump-safe finder
-pixi run -e local-recipes channel-split <pkg>                            # single-pkg
-pixi run -e local-recipes channel-split --defaults-share-min 10.0 --top 50
-pixi run -e local-recipes channel-split --migration-checklist --maintainer <handle> \
+pixi run -e cfe channel-split <pkg>                            # single-pkg
+pixi run -e cfe channel-split --defaults-share-min 10.0 --top 50
+pixi run -e cfe channel-split --migration-checklist --maintainer <handle> \
     > migration-issue.md                                                  # paste into GitHub issue
 
 # Unified scanner (also has inventory-channel and scan-project below)
@@ -716,64 +716,62 @@ pixi run -e vuln-db scan-project <path> --sbom cyclonedx \
     --enrich-vulns-from-atlas                                    # SBOM with offline vuln annotations
 
 # cyclonedx-universe-inventory suite (Waves A–D, v8.71.0)
-pixi run -e local-recipes export-purls -- --json                 # six purl+mapping artifacts (regen after every atlas rebuild)
-pixi run -e local-recipes mapping-gap -- --json                  # conda↔pypi gap recovery (DRY-RUN; --write to apply)
-pixi run -e local-recipes universe-sbom -- --mapped-only         # full-universe BOM (slices: --actionable/--conda/--pypi-only)
-pixi run -e local-recipes inventory-match -- pixi.lock --json    # gap/version-lag buckets for MY inventory
-pixi run -e local-recipes inventory-match -- reqs.txt \
+pixi run -e cfe export-purls -- --json                 # six purl+mapping artifacts (regen after every atlas rebuild)
+pixi run -e cfe mapping-gap -- --json                  # conda↔pypi gap recovery (DRY-RUN; --write to apply)
+pixi run -e cfe universe-sbom -- --mapped-only         # full-universe BOM (slices: --actionable/--conda/--pypi-only)
+pixi run -e cfe inventory-match -- pixi.lock --json    # gap/version-lag buckets for MY inventory
+pixi run -e cfe inventory-match -- reqs.txt \
     --policy policy.toml --weights crit.csv                      # CI gate: rc 2 on violations
-pixi run -e local-recipes add-handoff -- --matches match.json    # ADD-bucket packaging worklist (bounded enrichment first)
-pixi run -e local-recipes library-futures -- --package numpy     # 2027–2030 survival score for one package
-pixi run -e local-recipes lts-registry-gap                       # propose lts-registry.yaml entries (read-only; git review decides)
-pixi run -e local-recipes lts-registry-gap -- --json --limit 20  # machine summary, capped per tier
-pixi run -e local-recipes recommend-2027 -- pixi.lock \
+pixi run -e cfe add-handoff -- --matches match.json    # ADD-bucket packaging worklist (bounded enrichment first)
+pixi run -e cfe library-futures -- --package numpy     # 2027–2030 survival score for one package
+pixi run -e cfe lts-registry-gap                       # propose lts-registry.yaml entries (read-only; git review decides)
+pixi run -e cfe lts-registry-gap -- --json --limit 20  # machine summary, capped per tier
+pixi run -e cfe recommend-2027 -- pixi.lock \
     --sbom-in bom.json --sbom-out scored.cdx.json                # THE window scorecard + annotated BOM
-pixi run -e local-recipes cwe-seed-gap                           # propose cwe_categories_seed.json entries (offline; git review decides)
-pixi run -e local-recipes spdx-schema-gap -- --json --drift      # propose spdx.schema.json enum adds + upstream staleness
-pixi run -e local-recipes license-map-gap                        # propose _LICENSE_TO_SPDX entries for unmapped PyPI licenses (git review decides)
+pixi run -e cfe cwe-seed-gap                           # propose cwe_categories_seed.json entries (offline; git review decides)
+pixi run -e cfe spdx-schema-gap -- --json --drift      # propose spdx.schema.json enum adds + upstream staleness
+pixi run -e cfe license-map-gap                        # propose _LICENSE_TO_SPDX entries for unmapped PyPI licenses (git review decides)
 ```
 
 ### Maintenance & sync
 
 ```bash
 # Refresh the PyPI ↔ conda name mapping cache (also: update_mapping_cache MCP tool)
-pixi run -e local-recipes update-mapping-cache
+pixi run -e cfe update-mapping-cache
 
 # Sync with upstream conda-forge/staged-recipes (rebases local commits)
-pixi run -e local-recipes sync-upstream-conda-forge
+pixi run -e pyforge-guild sync-upstream-conda-forge
 
-# Pull the latest from the public GitHub fork (rebase/merge local commits)
-pixi run -e local-recipes sync-upstream-public-fork
 
 # Submit a finished recipe to conda-forge (also: submit_pr MCP tool; use --dry-run first)
-pixi run -e local-recipes submit-pr <recipe-name>
+pixi run -e cfe submit-pr <recipe-name>
 
 # Match a build error log against known failure patterns
-pixi run -e local-recipes analyze-failure <path-to-error-log>
+pixi run -e cfe analyze-failure <path-to-error-log>
 
 # Regenerate config/failure-catalog.yaml from SKILL.md's gotcha corpus (G1-G110);
 # --check diffs the committed catalog against a fresh regen without writing
-pixi run -e local-recipes generate-failure-catalog
-pixi run -e local-recipes generate-failure-catalog -- --check
+pixi run -e cfe generate-failure-catalog
+pixi run -e cfe generate-failure-catalog -- --check
 ```
 
 ### Tests
 
 ```bash
 # Offline / fast subset
-pixi run -e local-recipes test
+pixi run -e cfe test
 
 # CI-parity regression suite (spec-surface + CFE meta/unit gates)
-pixi run -e local-recipes test-ci
+pixi run -e cfe test-ci
 
 # Full suite incl. live-network tests
-pixi run -e local-recipes test-all
+pixi run -e cfe test-all
 
 # Coverage report
-pixi run -e local-recipes test-coverage
+pixi run -e cfe test-coverage
 
 # Run test-recipes.py (random / targeted recipe smoke validation)
-pixi run -e local-recipes test-recipes
+pixi run -e cfe test-recipes
 ```
 
 ### Enterprise routing (JFrog Artifactory, internal mirrors)

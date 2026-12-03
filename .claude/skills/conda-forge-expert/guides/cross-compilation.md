@@ -29,7 +29,7 @@ post-merge CI publishes the official one.
 
 ```bash
 # Cross-build to osx-arm64 from a linux-64 dev box
-pixi run -e local-recipes recipe-build-cross recipes/<name> osx-arm64
+pixi run -e cfe recipe-build-cross recipes/<name> osx-arm64
 
 # Output:
 # build_artifacts/osxarm64/osx-arm64/<name>-<version>-<hash>.conda

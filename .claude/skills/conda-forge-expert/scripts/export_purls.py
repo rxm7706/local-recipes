@@ -34,7 +34,7 @@ CLI:
   export-purls [--out-dir DIR] [--json]
 
 Pixi:
-  pixi run -e local-recipes export-purls -- --json
+  pixi run -e cfe export-purls -- --json
 """
 from __future__ import annotations
 
@@ -420,7 +420,7 @@ def main() -> int:
     if not DB_PATH.exists():
         sys.stderr.write(
             f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e local-recipes build-cf-atlas` first.\n"
+            "Run `pixi run -e cfe build-cf-atlas` first.\n"
         )
         return 1
 
@@ -434,14 +434,14 @@ def main() -> int:
             sys.stderr.write(
                 "pypi_universe is empty — refusing to export (artifacts #3-#5 "
                 "would be wrong and would overwrite good previous ones). Run "
-                "`pixi run -e local-recipes atlas-phase D` first.\n"
+                "`pixi run -e cfe atlas-phase D` first.\n"
             )
             return 1
         result = export_all(conn, args.out_dir)
     except sqlite3.OperationalError as exc:
         sys.stderr.write(
             f"atlas schema too old or incomplete ({exc}). "
-            "Re-run `pixi run -e local-recipes build-cf-atlas` (schema v20+ "
+            "Re-run `pixi run -e cfe build-cf-atlas` (schema v20+ "
             "adds pypi_universe).\n"
         )
         return 1

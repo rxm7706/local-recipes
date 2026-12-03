@@ -65,7 +65,7 @@ if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
 
 from _path_guard import recipes_root, validate_recipe_name  # noqa: E402
-from _paths import get_data_dir, get_repo_root  # noqa: E402
+from _paths import get_data_dir, get_pinning_config, get_repo_root  # noqa: E402
 import recipe_editor  # noqa: E402
 from feedstock_enrich import _merge_maintainers  # noqa: E402
 from feedstock_lookup import feedstock_lookup  # noqa: E402
@@ -699,7 +699,7 @@ def _build_argv(recipe_yaml: Path, name: str) -> tuple[list[str], Path]:
     out_dir = root / "build_artifacts" / name
     argv = ["rattler-build", "build", "--recipe", str(recipe_yaml)]
     platform_cfg = root / ".ci_support" / f"{_ci_config_stem()}.yaml"
-    pinning = root / ".pixi" / "envs" / "local-recipes" / "conda_build_config.yaml"
+    pinning = get_pinning_config()  # the running environment's pinning (steward Story 159.2)
     for cfg in (platform_cfg, pinning):
         if cfg.is_file():
             argv += ["--variant-config", str(cfg)]

@@ -20,10 +20,10 @@ All modes accept --format markdown|json|csv (default markdown).
 into a GitHub issue. Read-only.
 
 Pixi:
-  pixi run -e local-recipes channel-split matplotlib
-  pixi run -e local-recipes channel-split --defaults-share-min 10.0 --top 50
-  pixi run -e local-recipes channel-split --migration-checklist --maintainer rxm7706
-  pixi run -e local-recipes channel-split matplotlib --format json
+  pixi run -e cfe channel-split matplotlib
+  pixi run -e cfe channel-split --defaults-share-min 10.0 --top 50
+  pixi run -e cfe channel-split --migration-checklist --maintainer rxm7706
+  pixi run -e cfe channel-split matplotlib --format json
 """
 from __future__ import annotations
 

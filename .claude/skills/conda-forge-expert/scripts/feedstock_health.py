@@ -16,9 +16,9 @@ CLI:
   --filter all        : any health concern (union of the three)
 
 Pixi:
-  pixi run -e local-recipes feedstock-health
-  pixi run -e local-recipes feedstock-health --maintainer rxm7706
-  pixi run -e local-recipes feedstock-health --filter open-pr --limit 30
+  pixi run -e cfe feedstock-health
+  pixi run -e cfe feedstock-health --maintainer rxm7706
+  pixi run -e cfe feedstock-health --filter open-pr --limit 30
 """
 from __future__ import annotations
 

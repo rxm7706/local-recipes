@@ -6,9 +6,9 @@ v8.13.0 — closes the operator-flagged drift surfaced 2026-06-11. Layer 3 of th
 for new recipes; the optimizer (Wave B SEL-004) flags hand-edits or migrations;
 this meta-test catches what survives into the committed corpus.
 
-The floor is read dynamically from
-`.pixi/envs/local-recipes/conda_build_config.yaml`'s `python_min:` list
-(materialised from conda-forge-pinning). When the floor moves, this test
+The floor is read dynamically from the running environment's
+`conda_build_config.yaml` (`$CONDA_PREFIX`, steward Story 159.2)'s `python_min:`
+list (materialised from conda-forge-pinning). When the floor moves, this test
 moves with it.
 
 The allowlist is **temporary**: it covers the 60 recipes that pre-dated this
@@ -18,7 +18,9 @@ NEVER allowed to be added — the test fails fast for any new drift.
 """
 from __future__ import annotations
 
+import os
 import re
+import sys
 from pathlib import Path
 
 import pytest
@@ -26,7 +28,7 @@ import pytest
 
 _REPO_ROOT = Path(__file__).resolve().parents[5]
 _RECIPES_DIR = _REPO_ROOT / "recipes"
-_PINNING_CONFIG = _REPO_ROOT / ".pixi/envs/local-recipes/conda_build_config.yaml"
+_PINNING_CONFIG = Path(os.environ.get("CONDA_PREFIX") or sys.prefix) / "conda_build_config.yaml"
 _PINNING_PYTHON_MIN_RE = re.compile(
     r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?",
     re.MULTILINE,
@@ -38,7 +40,7 @@ _CONTEXT_PYTHON_MIN_RE = re.compile(
 
 
 # The floor conda-forge-pinning set on 2026-09-02. Used only when the pinning file is
-# absent (a worktree without the local-recipes env); keep it at the current floor, or the
+# absent (an environment without conda-forge-pinning); keep it at the current floor, or the
 # test passes recipes that sit between the stale fallback and the real floor.
 _FALLBACK_FLOOR = "3.11"
 

@@ -17,9 +17,11 @@ from __future__ import annotations
 import argparse
 import json
 import re
+import os
 import shutil
 import subprocess
 import sys
+import tomllib
 from pathlib import Path
 from typing import NamedTuple
 
@@ -54,6 +56,35 @@ def normalize_path(path: Path) -> Path:
     raise FileNotFoundError(f"No recipe file found in {path}")
 
 
+#: The pixi.toml ``[activation.env]`` key that spells the conda-smithy the lint runs (steward Story 159.3).
+SMITHY_SPEC_ENV = "CFE_CONDA_SMITHY_SPEC"
+#: A machine's first ``pixi exec`` solve downloads the linter's own environment; a timeout is then a reported
+#: failure, never "not available".
+LINT_TIMEOUT_S = 600
+
+
+def conda_smithy_spec() -> str | None:
+    """The one pinned spelling of the conda-smithy the lint runs (``conda-smithy==<version>``).
+
+    ``pixi run`` exports it from pixi.toml's ``[activation.env]``; a process pixi did not start reads the
+    same key from the manifest. ``None`` when neither says.
+    """
+    spec = os.environ.get(SMITHY_SPEC_ENV)
+    if spec:
+        return spec
+    from _paths import get_repo_root
+
+    root = get_repo_root()
+    if root is None:
+        return None
+    try:
+        manifest = tomllib.loads((root / "pixi.toml").read_text(encoding="utf-8"))
+    except (OSError, tomllib.TOMLDecodeError):
+        return None
+    value = manifest.get("activation", {}).get("env", {}).get(SMITHY_SPEC_ENV)
+    return value if isinstance(value, str) and value else None
+
+
 def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     """
     Run an external schema linter on the recipe.
@@ -61,25 +92,34 @@ def run_external_lint(recipe_path: Path) -> tuple[list[str], list[str], bool]:
     Uses ``conda-smithy recipe-lint --conda-forge <dir>`` — the same linter
     conda-forge runs in CI. ``conda-smithy`` calls into
     ``rattler-build-conda-compat`` for v1 ``recipe.yaml`` recipes and uses
-    its native v0 linter for ``meta.yaml``.
+    its native v0 linter for ``meta.yaml``. It runs through
+    ``pixi exec --spec <pin>`` (steward Story 159.3): conda-smithy cannot
+    join an environment, so no environment carries it.
 
     Returns (errors, warnings, ran).
-    ``ran`` is False when conda-smithy is not on PATH.
+    ``ran`` is False only when ``pixi`` is not on PATH or no pin is spelled;
+    a timeout is a reported failure.
     """
-    smithy = shutil.which("conda-smithy")
-    if not smithy:
+    pixi = shutil.which("pixi")
+    spec = conda_smithy_spec()
+    if not pixi or not spec:
         return [], [], False
 
     recipe_dir = recipe_path.parent if recipe_path.is_file() else recipe_path
 
     try:
         proc = subprocess.run(
-            [smithy, "recipe-lint", "--conda-forge", str(recipe_dir)],
+            [pixi, "exec", "--spec", spec, "conda-smithy", "recipe-lint", "--conda-forge", str(recipe_dir)],
             capture_output=True,
             text=True,
-            timeout=60,
+            timeout=LINT_TIMEOUT_S,
         )
-    except (subprocess.TimeoutExpired, FileNotFoundError, OSError):
+    except subprocess.TimeoutExpired:
+        return [
+            f"conda-smithy: lint timed out after {LINT_TIMEOUT_S} s ({spec}; a machine's first `pixi exec` "
+            "solve downloads the linter's own environment)"
+        ], [], True
+    except (FileNotFoundError, OSError):
         return [], [], False
 
     combined = proc.stdout + proc.stderr
@@ -333,7 +373,7 @@ def validate_recipe_yaml(path: Path) -> ValidationResult:
         rb_status = "passed" if not rb_errors else f"{len(rb_errors)} error(s)"
         info.append(f"conda-smithy lint: {rb_status}")
     else:
-        info.append("conda-smithy lint: not available (install conda-smithy for schema validation)")
+        info.append("conda-smithy lint: not available (pixi is not on PATH, or pixi.toml spells no CFE_CONDA_SMITHY_SPEC)")
 
     return ValidationResult(
         passed=len(errors) == 0,

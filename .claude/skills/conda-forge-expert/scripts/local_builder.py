@@ -398,7 +398,7 @@ def build_one_platform(
         return {
             "platform": target_platform,
             "success": False,
-            "error": "rattler-build not on PATH; activate the local-recipes pixi env.",
+            "error": "rattler-build not on PATH; run it in the cfe pixi env (`pixi run -e cfe ...`).",
             "command": cmd,
         }
 

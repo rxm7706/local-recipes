@@ -13,7 +13,7 @@ full schema — that's a separate file.
 - **Exhaustive auto-generated reference** —
   [`conda-forge-yml-reference-full.md`](conda-forge-yml-reference-full.md)
   is auto-generated from the upstream conda-smithy JSON Schema by
-  `pixi run -e local-recipes gen-yml-reference`. Mirrors every key
+  `pixi run -e cfe gen-yml-reference`. Mirrors every key
   (top-level + `$defs`) with type, default, description, and enum
   values. Read this when you need completeness — every `azure.*`,
   every `bot.*`, every `github_actions.*` sub-key.
@@ -432,7 +432,7 @@ without leaving the file.
 
 # Publish the entire build_artifacts/ tree (including the built `.conda`)
 # as a downloadable CI pipeline artifact. Reviewers (and the maintainer)
-# can then `pixi run -e local-recipes pr-artifacts <pr#>` to drop the
+# can then `pixi run -e cfe pr-artifacts <pr#>` to drop the
 # package into a local file:// mamba channel and smoke-test imports /
 # entry points before approving. Replaces the deprecated
 # `azure.store_build_artifacts` per the conda-smithy schema.

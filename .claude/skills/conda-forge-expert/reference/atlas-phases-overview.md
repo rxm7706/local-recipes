@@ -88,7 +88,7 @@ migration progress, maintainer-load distribution, license auditing.
 
 | Goal | Action | Data source | Outcome | Status |
 |---|---|---|---|---|
-| How many feedstocks have critical CVEs affecting current? | `pixi run -e local-recipes python -c "..."` against `vuln_critical_affecting_current` column (no dedicated CLI yet) | Phase G | Aggregate count + worst-offender list | ✅ shipped (SQL); 📋 dashboard CLI open |
+| How many feedstocks have critical CVEs affecting current? | `pixi run -e cfe python -c "..."` against `vuln_critical_affecting_current` column (no dedicated CLI yet) | Phase G | Aggregate count + worst-offender list | ✅ shipped (SQL); 📋 dashboard CLI open |
 | What's the channel-wide CVE exposure delta? | `cve-watcher --severity C --only-increases --since-days 7` | Phase G snapshot history | Channel-wide changes; new critical CVEs landed | ✅ shipped |
 | How many feedstocks are bot-stuck? | `feedstock-health --filter stuck --limit 100` | Phase M | Channel-wide list (4,121 stuck channel-wide as of v6.9.0) | ✅ shipped |
 | How many feedstocks are flagged 'bad'? | `feedstock-health --filter bad` | Phase M | List of feedstocks cf-graph has marked unhealthy | ✅ shipped |
@@ -258,7 +258,7 @@ them).
 | **E** | cf-graph enrichment | the conda-forge bot's graph: `github.com/conda-forge/conda-forge-bot-data-{node_attrs,pr_info,version_pr_info,pr_json}` (four `main` tarballs, ~50 MB together, measured 2026-10-26) | `ATLAS_CFGRAPH_TTL_DAYS` (default 1 d) | enabled by every v8.0.0 profile; otherwise opt-in (`PHASE_E_ENABLED=1`) | Recipe-format, maintainer junction, repo/dev/homepage URLs, extra-registry name columns |
 | **E.5** | Archived feedstocks | `gh api graphql` (conda-forge org, `isArchived:true`) | per-run | always | Abandonment detection |
 | **F** | Download counts | `api.anaconda.org/package/conda-forge/<name>` OR `anaconda-package-data.s3.amazonaws.com/conda/monthly/<YYYY>/<YYYY-MM>.parquet` | `PHASE_F_TTL_DAYS=7` | always (`s3-parquet` pinned under `--profile admin` (v8.17.0+) and `--profile consumer`; `--profile maintainer` uses `auto` since maintainer-scoped row sets are small) | Usage signal — leaderboards, bus-factor, adoption-stage, "archived but used" |
-| **G** | vdb risk summary | local AppThreat vdb (per-row purls) | `PHASE_G_TTL_DAYS=7` | always when vdb available (auto-skip in `local-recipes` env) | `cve-watcher`, KEV queue, staleness `--by-risk` |
+| **G** | vdb risk summary | local AppThreat vdb (per-row purls) | `PHASE_G_TTL_DAYS=7` | always when vdb available (auto-skip in `cfe` env) | `cve-watcher`, KEV queue, staleness `--by-risk` |
 | **G'** | per-version vulns | same vdb, all versions in `package_version_downloads` | `PHASE_GP_TTL_DAYS=30` | opt-in (`PHASE_GP_ENABLED=1`) | "Most recent build set with 0 critical CVEs" lockdown |
 | **H** | PyPI current version | `pypi.org/pypi/<name>/json` (PEP 592 yanked) OR Phase E cf-graph cache | `PHASE_H_TTL_DAYS=7` | always (`PHASE_H_SOURCE=pypi-json` default; `cf-graph` on cold-start; pinned to `cf-graph` under `--profile consumer`) | `behind-upstream` (pypi); yanked-upstream alert |
 | **I** | Per-version downloads | side-effect of Phase F anaconda-api path | tied to F | with F | `version-downloads`, `release-cadence`, feeds G' |
@@ -485,7 +485,7 @@ For cron cadence, TTL reset, and recovery playbooks, see
 - **What gets written.** `pypi_intelligence.{downloads_30d, downloads_90d,
   downloads_fetched_at, downloads_source='bigquery-public'}`.
 - **Auth.** Lazy-imports `google.cloud.bigquery` (bundled in
-  `local-recipes` env since v8.5.2+; the lib reads
+  `cfe` env since v8.5.2+; the lib reads
   `GOOGLE_APPLICATION_CREDENTIALS` or `gcloud auth application-default`
   cached creds at `~/.config/gcloud/application_default_credentials.json`).
   Missing library or creds → printed install hint + clean skip with
@@ -512,7 +512,7 @@ runs are unattended.
 echo 'PHASE_P_BQ_PROJECT=<your-gcp-project-id>' >> .env
 
 # 2. One-time interactive auth — opens a browser for OAuth. The
-#    `gcloud` env (separate from `local-recipes` because the SDK is
+#    `gcloud` env (separate from `cfe` because the SDK is
 #    ~91 MB) carries the `gcloud` CLI; it's linux + macOS only.
 pixi run -e gcloud gcloud auth application-default login \
     --project <your-gcp-project-id>
@@ -526,7 +526,7 @@ pixi run -e gcloud gcloud services enable bigquery.googleapis.com \
     --project <your-gcp-project-id>
 
 # 4. Verify the client lib + creds resolve cleanly.
-pixi run -e local-recipes python -c "
+pixi run -e cfe python -c "
 from google.cloud import bigquery; import google.auth
 creds, proj = google.auth.default()
 print('lib version:', bigquery.__version__)
@@ -538,12 +538,12 @@ print('creds type:', type(creds).__name__)
 
 ```bash
 # Standalone (just Phase P — fastest when the rest of the atlas is fresh)
-PHASE_P_ENABLED=1 pixi run -e local-recipes \
+PHASE_P_ENABLED=1 pixi run -e cfe \
     python .claude/scripts/conda-forge-expert/atlas_phase.py P
 
 # As part of a channel-wide refresh (admin profile auto-sets
 # PHASE_P_ENABLED=1 when google-cloud-bigquery is importable):
-pixi run -e local-recipes bootstrap-data --profile admin
+pixi run -e cfe bootstrap-data --profile admin
 ```
 
 Expected: dry-run preflight prints estimated scan + cost (typical
@@ -1228,7 +1228,7 @@ exit code (operators told the bootstrap to continue past soft
 failures; the sub-step `✗` already surfaces what went wrong).
 
 **Routing.** Each sub-step shells out to
-`pixi run -e local-recipes build-cf-atlas -- --only PHASE_LIST` (or
+`pixi run -e cfe build-cf-atlas -- --only PHASE_LIST` (or
 `--skip F,K,N` for core). The `--skip` / `--only` flags landed on
 `conda_forge_atlas.py build` in v8.22.0 specifically to make the
 split atomic — they're mutually exclusive and case-insensitive.

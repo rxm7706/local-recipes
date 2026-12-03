@@ -1091,7 +1091,7 @@ If ClickHouse becomes unavailable (host change, scope reduction, etc.):
 PHASE_P_SOURCE=bigquery \
 PHASE_P_BQ_PROJECT=<your-gcp-project> \
 PHASE_P_MAX_COST_USD=25 \
-pixi run -e local-recipes bootstrap-data --profile admin
+pixi run -e cfe bootstrap-data --profile admin
 ```
 
 That falls back to the v8.15.2 BigQuery incremental path. Same data,
@@ -1331,31 +1331,31 @@ to complete the GROUP BY.
 **Tighter refresh discipline ($5 instead of $10):**
 
 ```bash
-PHASE_P_MAX_COST_USD=5 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_MAX_COST_USD=5 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 **One-off catch-up after a missed cycle (60 days of gap, want $30):**
 
 ```bash
-PHASE_P_MAX_COST_USD=30 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_MAX_COST_USD=30 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 **Force a clean re-bootstrap (suspect daily-table corruption):**
 
 ```bash
-PHASE_P_FORCE_FIRST_PULL=1 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_FORCE_FIRST_PULL=1 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 **Tighter timeout on a flat-rate slot account (5 min instead of 10):**
 
 ```bash
-PHASE_P_JOB_TIMEOUT_MS=300000 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_JOB_TIMEOUT_MS=300000 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 **Override for an EU multi-region project ($7.25/TB):**
 
 ```bash
-PHASE_P_USD_PER_TB=7.25 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_USD_PER_TB=7.25 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 ---
@@ -1404,7 +1404,7 @@ budget. Recommended config:
 export PHASE_P_MAX_COST_USD=25
 export PHASE_P_TTL_DAYS=30   # explicit; matches the default
 
-pixi run -e local-recipes bootstrap-data --profile admin
+pixi run -e cfe bootstrap-data --profile admin
 ```
 
 Admin profile sets `PHASE_P_ENABLED=1`. Phase P:
@@ -1425,7 +1425,7 @@ cadence — fits the cap with ~$5/run of headroom:
 
 ```bash
 export PHASE_P_TTL_DAYS=7
-pixi run -e local-recipes bootstrap-data --profile admin
+pixi run -e cfe bootstrap-data --profile admin
 ```
 
 Annual cost: ~$338 (52 × ~$5.37 + $59 first-pull). Roughly comparable
@@ -1441,7 +1441,7 @@ jobs/year:
 
 ```bash
 export PHASE_P_TTL_DAYS=1
-pixi run -e local-recipes bootstrap-data --profile admin
+pixi run -e cfe bootstrap-data --profile admin
 ```
 
 Annual cost: ~$380 (365 × ~$0.88 + $59 first-pull). Most expensive
@@ -1467,7 +1467,7 @@ If a Phase P run reports an unexpected cost:
 #### Recovery from suspected daily-table corruption
 
 ```bash
-PHASE_P_FORCE_FIRST_PULL=1 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_FORCE_FIRST_PULL=1 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 Costs one first-pull ($15–25 typical, capped at $100). Resets the
@@ -1478,7 +1478,7 @@ table to a clean trailing-90-day state.
 Disable Phase P entirely; the consumer profile already does this:
 
 ```bash
-pixi run -e local-recipes bootstrap-data --profile consumer
+pixi run -e cfe bootstrap-data --profile consumer
 ```
 
 Existing `pypi_intelligence.downloads_30d/90d` data (last populated
@@ -1570,7 +1570,7 @@ for ~$200/year saved on BQ queries.
 To shrink at the cost of losing the 90-day window's precision:
 
 ```bash
-PHASE_P_RETAIN_DAYS=30 pixi run -e local-recipes bootstrap-data --profile admin
+PHASE_P_RETAIN_DAYS=30 pixi run -e cfe bootstrap-data --profile admin
 ```
 
 The next aggregation cycle will produce `downloads_90d` values that

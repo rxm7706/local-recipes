@@ -16,13 +16,22 @@ fails — the trap execs that empty file and does not re-apply the stub.
 mason Story 26.2 (2026-10-22) extends the trap to raw.githubusercontent.com,
 where conda-smithy's lint reads ``hints.toml`` and the ``conda-forge.yml``
 ``bot`` schema. A local ``pr-preflight`` failed when that host did not
-resolve. Mutations: drop the hints stub (in the fixture or the sitecustomize),
-or drop the ``CONDA_SMITHY_BOT_SCHEMA_URI`` env var; each fails a test below.
+resolve. Mutations: drop the remote-file stub (in the fixture or the
+sitecustomize), or drop the ``CONDA_SMITHY_BOT_SCHEMA_URI`` env var; each fails
+a test below.
+
+steward Story 159.3: the recipe factory's environment (``cfe``) carries no
+``conda_smithy``; the lint runs it through ``pixi exec`` at the one pin
+(``CFE_CONDA_SMITHY_SPEC`` in pixi.toml). The tests that checked the stub in
+this process run the same checks in such a child, which loads the stub and
+the trap from ``PYTHONPATH`` exactly as the lint's child does.
 """
 from __future__ import annotations
 
 import json
 import os
+import shutil
+import subprocess
 
 import pytest
 import requests
@@ -32,9 +41,6 @@ from _smithy_maintainer_stub import (
     CFE_STUB_SMITHY_LOOKUPS_ENV,
     VENDORED_BOT_SCHEMA,
     bot_schema_uri,
-    stub_linter_hints,
-    stub_maintainer_exists,
-    stub_team_exists,
 )
 
 # conda-smithy's lint reaches github.com (maintainer lookups) and
@@ -131,14 +137,32 @@ def github_request_trap(monkeypatch, tmp_path):
     return hits
 
 
-def test_lookups_make_no_request(github_request_trap):
-    import conda_smithy.lint_recipe as lint_recipe
+def _smithy_child(load_module, code: str, **env: str) -> subprocess.CompletedProcess[str]:
+    """Run ``code`` in a ``pixi exec`` child that holds conda-smithy at the pin the lint uses."""
+    spec = load_module("validate_recipe.py").conda_smithy_spec()
+    pixi = shutil.which("pixi")
+    assert pixi and spec, "pixi and pixi.toml's CFE_CONDA_SMITHY_SPEC run conda-smithy (steward Story 159.3)"
+    child_env = {**os.environ, **env}
+    return subprocess.run(
+        [pixi, "exec", "--spec", spec, "python", "-c", code],
+        capture_output=True,
+        text=True,
+        timeout=600,
+        env=child_env,
+    )
 
-    assert lint_recipe._maintainer_exists("rxm7706") is True
-    assert lint_recipe._team_exists("conda-forge/core") is True
+
+def test_lookups_make_no_request(github_request_trap, load_module):
+    proc = _smithy_child(
+        load_module,
+        "import conda_smithy.lint_recipe as lint_recipe\n"
+        "assert lint_recipe._maintainer_exists('rxm7706') is True\n"
+        "assert lint_recipe._team_exists('conda-forge/core') is True\n"
+        "assert lint_recipe._maintainer_exists.__name__ == 'stub_maintainer_exists'\n"
+        "assert lint_recipe._team_exists.__name__ == 'stub_team_exists'\n",
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
     assert github_request_trap == []
-    assert lint_recipe._maintainer_exists is stub_maintainer_exists
-    assert lint_recipe._team_exists is stub_team_exists
 
 
 def test_validate_recipe_lint_of_a_named_maintainer_makes_no_request(
@@ -146,7 +170,7 @@ def test_validate_recipe_lint_of_a_named_maintainer_makes_no_request(
 ):
     assert os.environ.get(CFE_STUB_SMITHY_LOOKUPS_ENV) == "1"
     rc, out, err = script_runner(
-        "validate_recipe.py", str(recipes_dir / "v1-noarch"), timeout=120,
+        "validate_recipe.py", str(recipes_dir / "v1-noarch"), timeout=600,
     )
     combined = out + err
     assert "conda-smithy lint: not available" not in combined, (
@@ -161,42 +185,44 @@ def test_validate_recipe_lint_of_a_named_maintainer_makes_no_request(
     assert github_request_trap == []
 
 
-def test_linter_hints_make_no_request(github_request_trap):
-    import conda_smithy.linter.utils as linter_utils
-
-    assert linter_utils.load_linter_toml_metdata_internal is stub_linter_hints
-    assert linter_utils.load_linter_toml_metadata() == {"hints": {}}
+def test_linter_hints_make_no_request(github_request_trap, load_module):
+    proc = _smithy_child(
+        load_module,
+        "import conda_smithy.linter.utils as linter_utils\n"
+        "assert linter_utils._try_fetch_url_content_cached.__name__ == 'stub_remote_lint_file'\n"
+        "assert linter_utils.load_linter_toml_metadata() is None\n"
+        "assert linter_utils.get_global_pinning_python_min() is None\n",
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
     assert github_request_trap == []
+
+
+_BOT_SCHEMA_CHECK = (
+    "from conda_smithy.validate_schema import validate_json_schema\n"
+    "errors, _hints = validate_json_schema({'bot': {'automerge': True, 'inspection': 'hint-all'}})\n"
+    "assert errors == [], [e.message for e in errors]\n"
+    "errors, _hints = validate_json_schema({'bot': {'automerge': 'sometimes'}})\n"
+    "assert errors, 'a malformed bot block validated clean: the schema is not the real one'\n"
+)
 
 
 def test_bot_schema_uri_resolves_under_a_path_with_a_space(
-    github_request_trap, monkeypatch, tmp_path,
+    github_request_trap, load_module, tmp_path,
 ):
     """conda-smithy reads ``uri[7:]`` as a path without unquoting."""
-    from conda_smithy.validate_schema import validate_json_schema
-
     schema = tmp_path / "with space" / "cf_tick_schema.json"
     schema.parent.mkdir()
     schema.write_bytes(VENDORED_BOT_SCHEMA.read_bytes())
-    monkeypatch.setenv(BOT_SCHEMA_URI_ENV, bot_schema_uri(schema))
-    errors, _hints = validate_json_schema({"bot": {"automerge": True}})
-    assert errors == [], [e.message for e in errors]
-    errors, _hints = validate_json_schema({"bot": {"automerge": "sometimes"}})
-    assert errors
+    proc = _smithy_child(load_module, _BOT_SCHEMA_CHECK, **{BOT_SCHEMA_URI_ENV: bot_schema_uri(schema)})
+    assert proc.returncode == 0, proc.stdout + proc.stderr
     assert github_request_trap == []
 
 
-def test_bot_schema_resolves_from_the_vendored_copy(github_request_trap):
-    from conda_smithy.validate_schema import validate_json_schema
-
+def test_bot_schema_resolves_from_the_vendored_copy(github_request_trap, load_module):
     assert os.environ[BOT_SCHEMA_URI_ENV] == bot_schema_uri()
     assert VENDORED_BOT_SCHEMA.is_file()
-    good = {"bot": {"automerge": True, "inspection": "hint-all"}}
-    errors, _hints = validate_json_schema(good)
-    assert errors == [], [e.message for e in errors]
-    bad = {"bot": {"automerge": "sometimes"}}
-    errors, _hints = validate_json_schema(bad)
-    assert errors, "a malformed bot block validated clean: the schema is not the real one"
+    proc = _smithy_child(load_module, _BOT_SCHEMA_CHECK)
+    assert proc.returncode == 0, proc.stdout + proc.stderr
     assert github_request_trap == []
 
 
@@ -211,7 +237,7 @@ def test_validate_recipe_lint_of_a_bot_block_makes_no_request(
         "  inspection: hint-all\n",
         encoding="utf-8",
     )
-    rc, out, err = script_runner("validate_recipe.py", str(recipe_dir), timeout=120)
+    rc, out, err = script_runner("validate_recipe.py", str(recipe_dir), timeout=600)
     combined = out + err
     assert "conda-smithy lint: not available" not in combined, combined
     assert "conda-smithy lint:" in combined, combined
@@ -222,22 +248,19 @@ def test_validate_recipe_lint_of_a_bot_block_makes_no_request(
 
 
 @pytest.mark.network
-def test_network_marked_helper_sees_real_smithy_lookups():
+def test_network_marked_helper_sees_real_smithy_lookups(load_module):
     """Fixture must not replace the functions on a ``network``-marked test."""
-    import conda_smithy.lint_recipe as lint_recipe
-    import conda_smithy.linter.utils as linter_utils
-
-    assert lint_recipe._maintainer_exists is not stub_maintainer_exists
-    assert lint_recipe._team_exists is not stub_team_exists
-    assert lint_recipe._maintainer_exists.__module__ == "conda_smithy.lint_recipe"
-    assert lint_recipe._team_exists.__module__ == "conda_smithy.lint_recipe"
-    assert linter_utils.load_linter_toml_metdata_internal is not stub_linter_hints
-    assert (
-        linter_utils.load_linter_toml_metdata_internal.__module__
-        == "conda_smithy.linter.utils"
-    )
     assert CFE_STUB_SMITHY_LOOKUPS_ENV not in os.environ
     assert BOT_SCHEMA_URI_ENV not in os.environ
+    proc = _smithy_child(
+        load_module,
+        "import conda_smithy.lint_recipe as lint_recipe\n"
+        "import conda_smithy.linter.utils as linter_utils\n"
+        "assert lint_recipe._maintainer_exists.__module__ == 'conda_smithy.lint_recipe'\n"
+        "assert lint_recipe._team_exists.__module__ == 'conda_smithy.lint_recipe'\n"
+        "assert linter_utils._try_fetch_url_content_cached.__module__ == 'conda_smithy.linter.utils'\n",
+    )
+    assert proc.returncode == 0, proc.stdout + proc.stderr
 
 
 @pytest.mark.network

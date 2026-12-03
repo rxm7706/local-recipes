@@ -27,10 +27,10 @@ top-N well-known CWEs to 7 cf_atlas categories (RCE / DoS / Info-Disclosure
 the seed gets `cf_atlas_category = 'Other'` at upsert time.
 
 Usage:
-    pixi run -e local-recipes fetch-cwe-catalog                # standard refresh
-    pixi run -e local-recipes fetch-cwe-catalog --dry-run      # fetch + parse only
-    pixi run -e local-recipes fetch-cwe-catalog --json         # machine-readable
-    pixi run -e local-recipes fetch-cwe-catalog --db PATH      # write to alt DB
+    pixi run -e cfe fetch-cwe-catalog                # standard refresh
+    pixi run -e cfe fetch-cwe-catalog --dry-run      # fetch + parse only
+    pixi run -e cfe fetch-cwe-catalog --json         # machine-readable
+    pixi run -e cfe fetch-cwe-catalog --db PATH      # write to alt DB
 """
 from __future__ import annotations
 

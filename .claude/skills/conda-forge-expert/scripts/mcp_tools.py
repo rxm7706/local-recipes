@@ -1,7 +1,7 @@
 """FR-155 MCP tool inventory for ``conda_forge_server.py`` (Story 16.3).
 
 One entry per ``@mcp.tool`` on the CFE MCP server. ``cli`` is the pixi task
-name (``pixi run -e local-recipes <cli> …``); ``None`` marks a deliberate
+name (``pixi run -e cfe <cli> …``); ``None`` marks a deliberate
 tool-only surface with no CLI counterpart.
 """
 

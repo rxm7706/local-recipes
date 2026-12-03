@@ -30,9 +30,9 @@ CLI:
   python conda_forge_atlas.py stats
 
 Pixi tasks:
-  pixi run -e local-recipes build-cf-atlas
-  pixi run -e local-recipes query-cf-atlas -- <name>
-  pixi run -e local-recipes stats-cf-atlas
+  pixi run -e cfe build-cf-atlas
+  pixi run -e cfe query-cf-atlas -- <name>
+  pixi run -e cfe stats-cf-atlas
 """
 from __future__ import annotations
 
@@ -669,7 +669,7 @@ SELECT
 FROM packages p;
 
 -- v23 (DW13): CISA Known Exploited Vulnerabilities catalog. Populated by
--- `cisa_kev_fetcher.py` (run as `pixi run -e local-recipes fetch-cisa-kev`)
+-- `cisa_kev_fetcher.py` (run as `pixi run -e cfe fetch-cisa-kev`)
 -- which pulls https://www.cisa.gov/sites/default/files/feeds/known_exploited_vulnerabilities.json
 -- directly. Each row is one CISA-catalogued CVE.
 --
@@ -700,7 +700,7 @@ CREATE INDEX IF NOT EXISTS idx_cisa_kev_vendor  ON cisa_kev(vendor);
 CREATE INDEX IF NOT EXISTS idx_cisa_kev_product ON cisa_kev(product);
 
 -- v24 (v8.6.0 Wave A): FIRST.org Exploit Prediction Scoring System (EPSS)
--- scores. Populated by `epss_fetcher.py` (run as `pixi run -e local-recipes
+-- scores. Populated by `epss_fetcher.py` (run as `pixi run -e cfe
 -- fetch-epss`) which pulls the daily CSV at
 -- https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (Cyentia
 -- rebranded to Empirical Security). FIRST publishes both `epss` (0-1
@@ -3846,12 +3846,12 @@ def phase_g_vdb_summary(conn: sqlite3.Connection) -> dict:
 
     Mirrors the *counts* — not the full vuln rows. The full data still requires
     `--vdb` against the live vdb library (which only the `vuln-db` pixi env
-    has). The cache lets `local-recipes` env callers and offline tooling
+    has). The cache lets `cfe` env callers and offline tooling
     (staleness-report, dashboards, batch queries) rank by risk without
     spinning up the heavy env.
 
     Auto-skip when the vdb library isn't importable — graceful degradation in
-    `local-recipes` env. Opt-out via PHASE_G_DISABLED=1 even in vuln-db env.
+    `cfe` env. Opt-out via PHASE_G_DISABLED=1 even in vuln-db env.
 
     Tunables (env vars):
       - PHASE_G_DISABLED  : "1" to skip entirely (e.g., CI smoke builds)
@@ -3921,17 +3921,17 @@ def phase_g_vdb_summary(conn: sqlite3.Connection) -> dict:
     if kev_cves:
         print(f"  KEV overlay active: {len(kev_cves):,} CISA-catalogued CVE IDs loaded")
     else:
-        print("  KEV overlay: 0 CVE IDs loaded — run `pixi run -e local-recipes "
+        print("  KEV overlay: 0 CVE IDs loaded — run `pixi run -e cfe "
               "fetch-cisa-kev` to populate vuln_kev_affecting_current")
     if epss_map:
         print(f"  EPSS overlay active: {len(epss_map):,} CVE → (score, percentile) entries loaded")
     else:
-        print("  EPSS overlay: 0 entries loaded — run `pixi run -e local-recipes "
+        print("  EPSS overlay: 0 entries loaded — run `pixi run -e cfe "
               "fetch-epss` to populate vuln_max_epss_score / _percentile")
     if cwe_map:
         print(f"  CWE overlay active: {len(cwe_map):,} CWE → cf_atlas_category mappings loaded")
     else:
-        print("  CWE overlay: 0 mappings loaded — run `pixi run -e local-recipes "
+        print("  CWE overlay: 0 mappings loaded — run `pixi run -e cfe "
               "fetch-cwe-catalog` to populate vuln_cwe_top / _categories_json")
 
     scanned = 0
@@ -7047,17 +7047,17 @@ def phase_g_prime_per_version_vulns(conn: sqlite3.Connection) -> dict:
     if kev_cves:
         print(f"  KEV overlay active: {len(kev_cves):,} CISA-catalogued CVE IDs loaded")
     else:
-        print("  KEV overlay: 0 CVE IDs loaded — run `pixi run -e local-recipes "
+        print("  KEV overlay: 0 CVE IDs loaded — run `pixi run -e cfe "
               "fetch-cisa-kev` to populate vuln_kev_affecting_version")
     if epss_map:
         print(f"  EPSS overlay active: {len(epss_map):,} CVE → (score, percentile) entries loaded")
     else:
-        print("  EPSS overlay: 0 entries loaded — run `pixi run -e local-recipes "
+        print("  EPSS overlay: 0 entries loaded — run `pixi run -e cfe "
               "fetch-epss` to populate per-version vuln_max_epss_score")
     if cwe_map:
         print(f"  CWE overlay active: {len(cwe_map):,} CWE → cf_atlas_category mappings loaded")
     else:
-        print("  CWE overlay: 0 mappings loaded — run `pixi run -e local-recipes "
+        print("  CWE overlay: 0 mappings loaded — run `pixi run -e cfe "
               "fetch-cwe-catalog` to populate per-version vuln_cwe_top")
 
     scanned = 0

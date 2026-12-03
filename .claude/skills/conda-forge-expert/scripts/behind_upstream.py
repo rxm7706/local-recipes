@@ -10,9 +10,9 @@ CLI:
   behind-upstream [--maintainer HANDLE] [--limit N] [--json]
 
 Pixi:
-  pixi run -e local-recipes behind-upstream
-  pixi run -e local-recipes behind-upstream --maintainer rxm7706 --limit 20
-  pixi run -e local-recipes behind-upstream --json
+  pixi run -e cfe behind-upstream
+  pixi run -e cfe behind-upstream --maintainer rxm7706 --limit 20
+  pixi run -e cfe behind-upstream --json
 """
 from __future__ import annotations
 
