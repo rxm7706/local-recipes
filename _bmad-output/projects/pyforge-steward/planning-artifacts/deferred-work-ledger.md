@@ -8495,11 +8495,11 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
 ### DW-steward-158-2-review-2026-12-02-1: agy's other write and shell tools fail closed until a live capture shows their payloads
 
 - source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
-  summary: agy 1.5.22's stream `init` lists `sed_file`, `notebook_edit` and `send_command_input` besides the four tools the capture showed; their hook-facing names and args are unknown (the captured tools' model-facing names differ from their hook names: `write_to_file` arrives as `write_file`, `replace_file_content` as `edit_file`, `view_file` as `read_file`), and whether a subagent's calls (`invoke_subagent`, `browser_subagent`, `run_workflow`) fire `PreToolUse` at all is unknown. Since the review's M1 fix the matcher sends the three names to the hook, which reads a `Path` or `CommandLine` they carry and otherwise denies them as not yet verified; a hook-facing name other than the three still passes unexamined
+  summary: agy 1.5.22's stream `init` lists `sed_file`, `notebook_edit` and `send_command_input` besides the four tools the capture showed; their hook-facing names and args are unknown (the captured tools' model-facing names differ from their hook names: `write_to_file` arrives as `write_file`, `replace_file_content` as `edit_file`, `view_file` as `read_file`), and whether a subagent's calls (`invoke_subagent`, `browser_subagent`, `run_workflow`) fire `PreToolUse` at all is unknown. Since the review's M1 fix, and the Phase 3b final review's M2, the matcher names the three and the code-running `notebook_execution` by their model-facing names; a call that reaches the hook under one of those names is read by the `Path` or `CommandLine` it carries or denied as not yet verified, and a hook-facing name other than the four still passes unexamined. `schedule` and `manage_task` are not examined either
   evidence: `tests/scripts/fixtures/antigravity_hooks/live-denial-1.5.22.jsonl` (line 1, `init.tools`); `.agents/hooks.json`; `.claude/hooks/pre-shell.py` `_ANTIGRAVITY_UNVERIFIED_TOOLS`
   location: .claude/hooks/pre-shell.py; .agents/hooks.json; tests/scripts/fixtures/antigravity_hooks/payloads-1.5.22.json
-  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding M1 (the fail-closed half landed with its fix; this row carries the capture); report `review-158-x.md` in the Phase 3 side-session notes
-  fix: one operator capture (ruling D73) of a `sed_file`, a `notebook_edit`, a `send_command_input`, one model-facing write alias and one subagent call; add their hook names and args to the `_ANTIGRAVITY_*` sets and the matcher from the captured fixture, and drop the not-yet-verified deny for each tool the capture reads
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding M1 (the fail-closed half landed with its fix; this row carries the capture), widened by the Phase 3b final integration review's M2 (`final-review-3b.md`); reports in the Phase 3 side-session notes
+  fix: one operator capture (ruling D73) of a `sed_file`, a `notebook_edit`, a `send_command_input`, a `notebook_execution`, a `schedule`, a `manage_task`, one model-facing write alias and one subagent call; add their hook names and args to the `_ANTIGRAVITY_*` sets and the matcher from the captured fixture, and drop the not-yet-verified deny for each tool the capture reads
   owner: steward
   severity: medium
   status: open
@@ -8572,6 +8572,18 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md
   origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L8; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
   fix: write those paths relative to `<home>` or to the primary checkout, as the fixtures do
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-6-review-2026-12-02-1: the loop-home guard judges only targets under a root
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux.md`
+  summary: the guard denies a target at or under a loop-home root, so a target above one passes: `rm -rf ~` and `rm -rf $HOME` (ancestors of the default root) are allowed; `cd ~ && rm -rf .bmad-loops/pyforge-x` is allowed, since the hook does not follow a `cd` earlier on the line; and `git -C <dir> worktree remove <rel>` resolves `<rel>` against the session's cwd, not `<dir>`. The roster trigger says "under", so this matches its letter
+  evidence: `.claude/hooks/pre-shell.py` `_is_loop_home`, `_rm_removes_loop_home` and `match_protected_ref_deletion`'s worktree branch; the review's probes
+  location: .claude/hooks/pre-shell.py
+  origin: the Phase 3b final integration review (2026-12-02), finding L3, a gap older than Story 158.6 inside the guard it re-owned; report `final-review-3b.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: deny a recursive removal whose target is an ancestor of either root, follow a `cd` earlier on the same line, and resolve a `git -C <dir>` worktree target against `<dir>`; widen the roster trigger's "under" to name the ancestor case
   owner: steward
   severity: low
   status: open

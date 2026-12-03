@@ -3236,7 +3236,7 @@ def test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_
 # the payload's cwd, never the hook process's; M3, the guard reads `-R` like `-r`, and `~`, `$HOME` and `${HOME}`.
 # --------------------------------------------------------------------------
 
-_ANTIGRAVITY_UNVERIFIED_TOOLS = ("sed_file", "notebook_edit", "send_command_input")
+_ANTIGRAVITY_UNVERIFIED_TOOLS = ("sed_file", "notebook_edit", "send_command_input", "notebook_execution")
 
 
 def _antigravity_uncaptured(name: str, workspace: Path, args: dict[str, Any]) -> dict[str, Any]:
@@ -3252,6 +3252,7 @@ def test_158_2_review_m1_unverified_agy_tools_fail_closed_naming_the_tool(fake_r
         ("sed_file", {"TargetFile": _governed(fake_repo), "Expression": "s/a/b/"}),
         ("notebook_edit", {"NotebookPath": _governed(fake_repo), "CellIndex": 0}),
         ("send_command_input", {"CommandId": "c-1", "Input": "pixi add no-such-package\n"}),
+        ("notebook_execution", {"NotebookPath": str(fake_repo / "probe.ipynb"), "CellIndex": 0}),
     ):
         result = _hook_child(_antigravity_uncaptured(name, fake_repo, args), fake_repo)
         assert result.returncode == 0, result.stderr
@@ -3355,6 +3356,50 @@ def test_158_6_review_m3_loop_home_spellings_denied(fake_repo: Path, tmp_path: P
     ["rm -f ~/.bmad-loops/pyforge-x/notes.txt", "rm --force ~/.bmad-loops/pyforge-x/notes.txt"],
 )
 def test_158_6_review_m3_a_non_recursive_rm_in_a_loop_home_stays_allowed(
+    fake_repo: Path, tmp_path: Path, command: str
+) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (result.returncode, result.stdout.strip()) == (0, ""), result
+
+
+# --------------------------------------------------------------------------
+# The Phase 3b final integration review (final-review-3b, 2026-12-02), M1: a loop-home operand the hook cannot expand
+# (`${HOME:?}`, a command substitution, a backtick) that names a loop-home root's directory is read as a loop home,
+# since the session's shell may expand it to one; the words are read together, as an unquoted `$(echo ~)/...` splits.
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "rm -rf ${HOME:?}/.bmad-loops/pyforge-x",
+        'rm -rf "${HOME:?}/.bmad-loops/pyforge-x"',
+        "rm -rf $(echo ~)/.bmad-loops/pyforge-x",
+        'rm -rf "$(echo ~)/.bmad-loops/pyforge-x"',
+        "rm -rf `echo ~`/.bmad-loops/pyforge-x",
+        "git worktree remove --force ${HOME:?}/.bmad-loops/pyforge-x",
+        "git worktree remove --force $(echo ~)/.bmad-loops/pyforge-x",
+    ],
+)
+def test_158_6_final_review_m1_unexpanded_loop_home_operand_denied(fake_repo: Path, tmp_path: Path, command: str) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert result.returncode == 0, result.stderr
+    assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
+
+
+def test_158_6_final_review_m1_unexpanded_operand_naming_the_override_root_denied(fake_repo: Path, tmp_path: Path) -> None:
+    root = tmp_path / "loop-homes-override"
+    (root / "pyforge-x").mkdir(parents=True)
+    env = {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": str(root)}
+    result = _hook_child(_claude_bash("rm -rf ${ROOTS:?}/loop-homes-override/pyforge-x", fake_repo), fake_repo, env)
+    assert result.returncode == 0, result.stderr
+    assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
+
+
+@pytest.mark.parametrize("command", ["rm -rf ${TMPDIR:?}/scratch-158-6", "rm -rf $(mktemp -d)"])
+def test_158_6_final_review_m1_unexpanded_operand_naming_no_root_stays_allowed(
     fake_repo: Path, tmp_path: Path, command: str
 ) -> None:
     (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)

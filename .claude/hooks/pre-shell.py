@@ -17,10 +17,11 @@ the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it i
 `mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5). Antigravity registers it on
 `PreToolUse` in `.agents/hooks.json`, run from `.agents/` (hence `../.claude/hooks/pre-shell.py`), with a payload that
 names the tool in `toolCall` and takes `{"decision": "deny", "reason": ...}` (steward Story 158.2, live-verified
-with agy 1.5.22, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`; agy's `sed_file`, `notebook_edit`
-and `send_command_input`, which no capture has shown, are read by the `Path` or `CommandLine` they carry and are
-otherwise denied, fail closed). The path rules and the loop-home guard read a relative path against the payload's
-`cwd`, never the hook process's `.agents/`.
+with agy 1.5.22, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`). The matcher also names agy's
+model-facing `sed_file`, `notebook_edit`, `send_command_input` and `notebook_execution`; a call that reaches the hook
+under one of those names is read (its `Path` or `CommandLine`) or denied, but their hook-facing names are unverified:
+agy renames tools between its `init` list and the hook payload (DW-steward-158-2-review-2026-12-02-1). The path rules
+and the loop-home guard read a relative path against the payload's `cwd`, never the hook process's `.agents/`.
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in
@@ -161,11 +162,13 @@ def _mcp_submission_tool(name: str, server: Optional[str] = None) -> Optional[st
 _ANTIGRAVITY_SHELL_TOOLS = frozenset({"run_command"})
 _ANTIGRAVITY_EDIT_TOOLS = frozenset({"write_file", "edit_file"})
 _ANTIGRAVITY_MCP_TOOL = "call_mcp_tool"
-#: agy 1.5.22's other shell and file-write tools, as its stream's `init` lists them; no capture has shown their hook
-#: payload (the review of steward Story 158.2, M1). The hook reads the `CommandLine` of the shell one and the `Path` of
-#: the file ones when the call carries it, as `run_command`'s and `write_file`'s, and otherwise denies the call as not
-#: yet verified (fail closed) until a live capture shows their args (DW-steward-158-2-review-2026-12-02-1).
-_ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS = frozenset({"send_command_input"})
+#: agy 1.5.22's other shell, code-running and file-write tools, by the model-facing names its stream's `init` lists;
+#: no capture has shown their hook payload, and agy renames tools between that list and the hook (`write_to_file`
+#: arrives as `write_file`), so these names may never reach the hook (the review of steward Story 158.2, M1, and the
+#: Phase 3b final review, M2). A call that does arrive under one is read by its `CommandLine` (the shell and
+#: code-running ones) or its `Path` (the file ones), as `run_command`'s and `write_file`'s, and otherwise denied as not
+#: yet verified (fail closed) until a live capture shows their names and args (DW-steward-158-2-review-2026-12-02-1).
+_ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS = frozenset({"send_command_input", "notebook_execution"})
 _ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS = frozenset({"sed_file", "notebook_edit"})
 _ANTIGRAVITY_UNVERIFIED_TOOLS = _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS | _ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS
 
@@ -1603,6 +1606,22 @@ def _loop_home_roots(cwd: str) -> list[Path]:
     return [Path(os.path.realpath(str(root))) for root in roots]
 
 
+def _unexpanded_loop_home_words(words: list[str]) -> bool:
+    """Operands the hook cannot expand (`${HOME:?}`, `$(echo ~)`, a backtick) that name a loop-home root's directory:
+    the default's (core's `LOOP_HOME_DIRNAME`) or, with the override set, the override's. The session's shell may expand
+    them to a loop home, so they are read as one (the Phase 3b final review, M1). The words are read together, since an
+    unquoted `$(echo ~)/...` splits into two."""
+    text = os.path.expandvars(" ".join(words))
+    if "$" not in text and "`" not in text:
+        return False
+    module = _core_module(_LOOP_HOME_MODULE)
+    names = {module.LOOP_HOME_DIRNAME}
+    override = module.loop_home_root_override()
+    if override is not None and override.name:
+        names.add(override.name)
+    return any(name in text for name in names)
+
+
 def _is_loop_home(path: Path, cwd: str) -> bool:
     try:
         resolved = Path(os.path.realpath(str(path)))
@@ -1693,12 +1712,10 @@ def _rm_removes_loop_home(tokens: list[str], cwd: str) -> bool:
     )
     if not recursive:
         return False
-    for tok in tokens[idx + 1 :]:
-        if tok.startswith("-"):
-            continue
-        if _is_loop_home(_loop_home_target(tok, cwd), cwd):
-            return True
-    return False
+    operands = [tok for tok in tokens[idx + 1 :] if not tok.startswith("-")]
+    if _unexpanded_loop_home_words(operands):
+        return True
+    return any(_is_loop_home(_loop_home_target(tok, cwd), cwd) for tok in operands)
 
 
 def _gh_pr_merge_deletes_loop_head(tokens: list[str]) -> bool:
@@ -1774,6 +1791,8 @@ def match_protected_ref_deletion(ctx: Context, rule: dict[str, Any]) -> Optional
                     if _is_protected_ref(ref, prefixes):
                         return reason
             elif verb == "worktree" and len(rest) >= 2 and rest[0] == "remove":
+                if _unexpanded_loop_home_words([tok for tok in rest[1:] if not tok.startswith("-")]):
+                    return reason
                 target = _worktree_remove_target(rest[1:], ctx.cwd)
                 if target is not None and _is_loop_home(target, ctx.cwd):
                     return reason
