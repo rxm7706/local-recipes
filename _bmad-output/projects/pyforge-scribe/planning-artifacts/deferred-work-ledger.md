@@ -683,3 +683,18 @@ sibling ledgers and the detector both use.
   fix: Acceptable to close if the resolution says 'subsumed by -4' and -4's text gains the reconcile-as-bookkeeping blind spot; otherwise leave open.
   severity: low
   status: open
+
+### DW-scribe-43-3-1: Each loop home needs one `marshal adapters sync` after the tracked skill links land
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
+  summary: Story 43.3 tracks eighteen curated skill links under `.agents/skills/` (force-added under the unchanged `/.agents/` ignore rule). Every loop home is a git worktree of this repository, so its first `marshal refresh` past the merge replaces the home's `.agents/skills` directory symlink with the tracked links. Its preflight then reds `MRS-CONFORM-001` until `marshal adapters sync <slug>` runs once for that home, which completes the per-skill tree beside the tracked links (marshal Story 136.4, Approach B). Only the operator runs it.
+  evidence: `scripts/harness_projection.py` writes the links; `git ls-files -s .agents/skills` lists eighteen mode-120000 entries once 43.3 lands. Marshal Story 136.4 (`6eab68b882`) makes sync complete a tree of tracked per-skill links instead of refusing it (`MRS-ADP-007`), and conform checks each link; a home that has not run sync since the refresh still holds the old projection, which conform reads as a conflict.
+  location: .agents/skills
+  origin: scribe Story 43.3 step 11 (the re-review's M7, ruling D47; the coordinator's dedupe of 2026-11-30: this row is the one record of the act, marshal Story 136.4 cites it); minted by that Story
+  fix: after the first `marshal refresh` past the merge, run `marshal adapters sync <slug>` once for each loop home `marshal homes` lists; then run each home's preflight.
+  owner: scribe
+  severity: low
+  reason: named blocker: an operator act on each live loop home (the Story never runs `marshal adapters sync` against a live loop home)
+  recorded: 2026-12-02
+  status: open
+  close_when: each loop home `marshal homes` lists has run `marshal adapters sync <slug>` once since the merge, and each home's preflight exits without `MRS-CONFORM-001`

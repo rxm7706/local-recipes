@@ -49,6 +49,7 @@ on:
       - 'pixi.lock'
       - '.claude/**'
       - '.agents/mcp_config.json'
+      - '.agents/skills/**'
       - '.cursor/**'
       - '.cursorrules'
       - '.dockerignore'
@@ -108,6 +109,7 @@ on:
       - 'pixi.lock'
       - '.claude/**'
       - '.agents/mcp_config.json'
+      - '.agents/skills/**'
       - '.cursor/**'
       - '.cursorrules'
       - '.dockerignore'
@@ -444,8 +446,10 @@ jobs:
             src/shared/packages/pyforge-scribe
           )
           scribe_live_paths=(
+            .agents/skills
             .claude/memory
             .claude/settings.json
+            '.claude/skills/*/SKILL.md'
             .claude/skills/bmad-agent-scribe
             .claude/skills/conda-forge-expert/SKILL.md
             .claude/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md
@@ -480,6 +484,7 @@ jobs:
             scripts/bmad_estate_check.py
             scripts/claude_instruction_mode_check.py
             scripts/fleet_scan.py
+            scripts/harness_projection.py
             'scripts/scribe_*.py'
             src/platform
             src/shared/packages

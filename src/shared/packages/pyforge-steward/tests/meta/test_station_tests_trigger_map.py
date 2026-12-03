@@ -1831,6 +1831,12 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
     },
     "scribe_live": {
         "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": _H["GIT_PLATFORM_DIFF"],
+        "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": (
+            (".agents/skills/**", ".claude/skills/*/SKILL.md", "scripts/harness_projection.py"),
+            "scribe Story 43.3 (spec-pyforge-scribe:CAP-27): scripts/harness_projection.py --root <repo> checks the "
+            "tracked .agents/skills links and the depth-1 station SKILL.md links against each curated skill's "
+            "SKILL.md, and git ls-files at the root lists them",
+        ),
         "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": (
             (".cursorrules",),
             "scribe Story 42.4 (spec-pyforge-scribe:CAP-27): git ls-files at the root proves the retired legacy "
