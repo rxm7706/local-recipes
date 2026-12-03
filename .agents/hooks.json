@@ -2,7 +2,7 @@
   "pyforge-session-guardrails": {
     "PreToolUse": [
       {
-        "matcher": "^(run_command|write_file|edit_file|call_mcp_tool)$",
+        "matcher": "^(run_command|write_file|edit_file|call_mcp_tool|sed_file|notebook_edit|send_command_input)$",
         "hooks": [
           {
             "type": "command",

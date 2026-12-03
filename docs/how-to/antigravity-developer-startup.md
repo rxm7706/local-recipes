@@ -30,13 +30,13 @@ Use the Antigravity CLI (`agy`) to open an agent session on this repository that
 | `AGENTS.md` | The one cross-tool contract. Every rule an agent follows here is in it. |
 | `.gemini/settings.json` | Sets `context.fileName` to `["AGENTS.md", "GEMINI.md"]`, so Gemini CLI and Antigravity load `AGENTS.md` first. Without it they never read `AGENTS.md`. |
 | `GEMINI.md` | The Gemini-only addendum. It points back at `AGENTS.md` and must not repeat it. |
-| `.agents/hooks.json` | Registers the session hook, `.claude/hooks/pre-shell.py`, as `pyforge-session-guardrails` on `PreToolUse` for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`. `agy -p "/hooks"` lists it `enabled`. |
+| `.agents/hooks.json` | Registers the session hook, `.claude/hooks/pre-shell.py`, as `pyforge-session-guardrails` on `PreToolUse` for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, and for `sed_file`, `notebook_edit` and `send_command_input`, which no live capture has shown yet. `agy -p "/hooks"` lists it `enabled`. |
 | `.agents/mcp_config.json` | Gives `agy` the repository's MCP server, `conda_forge_server`, launched with `pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py` from the repository root. The first launch materializes the large `local-recipes` environment. |
 
 [How to configure your coding agent](configure-your-coding-agent.md) covers the other harnesses.
 
 :::note[The session hook denies here]
-The session hook denies the calls `AGENTS.md` § *Session guardrails* lists in Antigravity too, answering in Antigravity's own deny shape; a call on one of those four tools whose arguments it cannot read is denied, naming the hook. A live `agy` 1.5.22 session was denied a governed write, a `pixi add` and a `conda_forge_server` submission without `dry_run` (steward Story 158.2). Gemini CLI still has no verified deny surface: there the rules stay instruction-only.
+The session hook denies the calls `AGENTS.md` § *Session guardrails* lists in Antigravity too, answering in Antigravity's own deny shape; a call on one of those four tools whose arguments it cannot read is denied, naming the hook. A `sed_file`, `notebook_edit` or `send_command_input` call is read by the `Path` or `CommandLine` it carries and otherwise denied as not yet verified: use `write_file`, `edit_file` or `run_command` instead. A live `agy` 1.5.22 session was denied a governed write, a `pixi add` and a `conda_forge_server` submission without `dry_run` (steward Story 158.2). Gemini CLI still has no verified deny surface: there the rules stay instruction-only.
 :::
 
 ## Steps

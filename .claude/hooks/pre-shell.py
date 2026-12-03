@@ -17,7 +17,10 @@ the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it i
 `mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5). Antigravity registers it on
 `PreToolUse` in `.agents/hooks.json`, run from `.agents/` (hence `../.claude/hooks/pre-shell.py`), with a payload that
 names the tool in `toolCall` and takes `{"decision": "deny", "reason": ...}` (steward Story 158.2, live-verified
-with agy 1.5.22).
+with agy 1.5.22, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`; agy's `sed_file`, `notebook_edit`
+and `send_command_input`, which no capture has shown, are read by the `Path` or `CommandLine` they carry and are
+otherwise denied, fail closed). The path rules and the loop-home guard read a relative path against the payload's
+`cwd`, never the hook process's `.agents/`.
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in
@@ -158,6 +161,13 @@ def _mcp_submission_tool(name: str, server: Optional[str] = None) -> Optional[st
 _ANTIGRAVITY_SHELL_TOOLS = frozenset({"run_command"})
 _ANTIGRAVITY_EDIT_TOOLS = frozenset({"write_file", "edit_file"})
 _ANTIGRAVITY_MCP_TOOL = "call_mcp_tool"
+#: agy 1.5.22's other shell and file-write tools, as its stream's `init` lists them; no capture has shown their hook
+#: payload (the review of steward Story 158.2, M1). The hook reads the `CommandLine` of the shell one and the `Path` of
+#: the file ones when the call carries it, as `run_command`'s and `write_file`'s, and otherwise denies the call as not
+#: yet verified (fail closed) until a live capture shows their args (DW-steward-158-2-review-2026-12-02-1).
+_ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS = frozenset({"send_command_input"})
+_ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS = frozenset({"sed_file", "notebook_edit"})
+_ANTIGRAVITY_UNVERIFIED_TOOLS = _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS | _ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS
 
 
 def _antigravity_call(payload: dict[str, Any]) -> Optional[tuple[str, dict[str, Any]]]:
@@ -174,9 +184,9 @@ def _antigravity_kind(name: str, args: dict[str, Any]) -> Optional[str]:
     """The kind of an Antigravity call: `bash`, `edit_write` or `mcp` when its args carry the key the hook reads
     (`CommandLine`, `Path`, `ToolName`), `other` for a tool no denial covers, `None` for a gated tool whose args lack
     that key."""
-    if name in _ANTIGRAVITY_SHELL_TOOLS:
+    if name in _ANTIGRAVITY_SHELL_TOOLS or name in _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS:
         return "bash" if isinstance(args.get("CommandLine"), str) else None
-    if name in _ANTIGRAVITY_EDIT_TOOLS:
+    if name in _ANTIGRAVITY_EDIT_TOOLS or name in _ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS:
         return "edit_write" if isinstance(args.get("Path"), str) else None
     if name == _ANTIGRAVITY_MCP_TOOL:
         return "mcp" if isinstance(args.get("ToolName"), str) else None
@@ -188,7 +198,12 @@ def _is_gated_tool(payload: dict[str, Any]) -> bool:
     antigravity = _antigravity_call(payload)
     if antigravity is not None:
         name = antigravity[0]
-        return name in _ANTIGRAVITY_SHELL_TOOLS or name in _ANTIGRAVITY_EDIT_TOOLS or name == _ANTIGRAVITY_MCP_TOOL
+        return (
+            name in _ANTIGRAVITY_SHELL_TOOLS
+            or name in _ANTIGRAVITY_EDIT_TOOLS
+            or name == _ANTIGRAVITY_MCP_TOOL
+            or name in _ANTIGRAVITY_UNVERIFIED_TOOLS
+        )
     tool_name = payload.get("tool_name")
     if not isinstance(tool_name, str):
         return False
@@ -1553,30 +1568,47 @@ def _branch_deletions_in_push(args: list[str]) -> list[str]:
     ]
 
 
-def _worktree_remove_target(args: list[str]) -> Optional[Path]:
+def _loop_home_target(token: str, cwd: str) -> Path:
+    """A path word as the session's shell reads it: `$HOME`, `${HOME}` and the hook's other environment variables
+    expanded, then `~`, and a relative path joined to the payload's cwd, never the hook process's own (agy runs the
+    hook from `.agents/`; the review of steward Stories 158.2 and 158.6, M2 and M3)."""
+    return _resolve_against_cwd(cwd, os.path.expanduser(os.path.expandvars(token)))
+
+
+def _worktree_remove_target(args: list[str], cwd: str) -> Optional[Path]:
     for tok in args:
         if tok.startswith("-"):
             continue
-        return Path(os.path.expanduser(tok))
+        return _loop_home_target(tok, cwd)
     return None
 
 
-def _loop_home_roots() -> list[Path]:
+def _loop_home_roots(cwd: str) -> list[Path]:
     """Both roots `pyforge.core.loop_home` names (steward Story 158.6, CAP-165):
     the one this session's environment names (`BMAD_LOOP_HOME_ROOT` when it is
     set) and the default it names for an empty environment, so an override
-    never unguards the default. Read through core's resolver, never named here."""
+    never unguards the default. Read through core's resolver, never named here,
+    from the payload's cwd, where core anchors a relative override (review
+    158-x, M2); a cwd that does not exist leaves the hook's own."""
     module = _core_module(_LOOP_HOME_MODULE)
-    roots = (module.loop_home_root(), module.loop_home_root(environ={}))
+    before = os.getcwd()
+    try:
+        os.chdir(cwd)
+    except (OSError, ValueError):  # ValueError: an embedded NUL
+        pass
+    try:
+        roots = (module.loop_home_root(), module.loop_home_root(environ={}))
+    finally:
+        os.chdir(before)
     return [Path(os.path.realpath(str(root))) for root in roots]
 
 
-def _is_loop_home(path: Path) -> bool:
+def _is_loop_home(path: Path, cwd: str) -> bool:
     try:
-        resolved = Path(os.path.realpath(os.path.expanduser(str(path))))
+        resolved = Path(os.path.realpath(str(path)))
     except (OSError, ValueError):  # ValueError: an embedded NUL; unusable, as a missing path
         return False
-    return any(resolved == root or root in resolved.parents for root in _loop_home_roots())
+    return any(resolved == root or root in resolved.parents for root in _loop_home_roots(cwd))
 
 
 def _gh_api_delete_ref(tokens: list[str]) -> Optional[str]:
@@ -1648,13 +1680,15 @@ def _git_prune_covers_protected(verb: str, rest: list[str], prefixes: set[str]) 
     return False
 
 
-def _rm_removes_loop_home(tokens: list[str]) -> bool:
+def _rm_removes_loop_home(tokens: list[str], cwd: str) -> bool:
     low = [Path(t).name.lower() for t in tokens]
     if "rm" not in low:
         return False
     idx = low.index("rm")
+    # `--recursive`, or a short-option cluster holding `r` or `R` (`-r`, `-Rf`, `-fR`, `-vr`); `--force` is not one
+    # (review 158-x, M3).
     recursive = any(
-        t in ("-r", "-rf", "-fr", "-R") or (t.startswith("-") and "r" in t and "f" in t)
+        t == "--recursive" or (t.startswith("-") and not t.startswith("--") and ("r" in t or "R" in t))
         for t in tokens[idx + 1 :]
     )
     if not recursive:
@@ -1662,7 +1696,7 @@ def _rm_removes_loop_home(tokens: list[str]) -> bool:
     for tok in tokens[idx + 1 :]:
         if tok.startswith("-"):
             continue
-        if _is_loop_home(Path(os.path.expanduser(tok))):
+        if _is_loop_home(_loop_home_target(tok, cwd), cwd):
             return True
     return False
 
@@ -1740,13 +1774,13 @@ def match_protected_ref_deletion(ctx: Context, rule: dict[str, Any]) -> Optional
                     if _is_protected_ref(ref, prefixes):
                         return reason
             elif verb == "worktree" and len(rest) >= 2 and rest[0] == "remove":
-                target = _worktree_remove_target(rest[1:])
-                if target is not None and _is_loop_home(target):
+                target = _worktree_remove_target(rest[1:], ctx.cwd)
+                if target is not None and _is_loop_home(target, ctx.cwd):
                     return reason
         deleted = _gh_api_delete_ref(tokens)
         if deleted and _is_protected_ref(deleted, prefixes):
             return reason
-        if _rm_removes_loop_home(tokens):
+        if _rm_removes_loop_home(tokens, ctx.cwd):
             return reason
         if _gh_pr_merge_deletes_loop_head(tokens):
             return reason
@@ -3147,13 +3181,21 @@ def main() -> int:
     if kind == "gated-unknown" and harness == "antigravity":
         # Story 158.2: a gated Antigravity tool whose args lack the key the hook reads; agy's deny shape, exit 0.
         name = (_antigravity_call(payload) or ("?", {}))[0]
-        emit_deny(
-            harness,
-            kind,
-            ".claude/hooks/pre-shell.py cannot read the args of this Antigravity tool call "
-            f"(tool {name!r}), a tool a session denial covers, so it denies the call (fail closed); teach "
-            "build_context() the args key, with a captured fixture",
-        )
+        if name in _ANTIGRAVITY_UNVERIFIED_TOOLS:
+            # The review of Story 158.2, M1: a tool no capture has shown, without the key the hook reads.
+            key = "CommandLine" if name in _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS else "Path"
+            reason = (
+                f".claude/hooks/pre-shell.py has not yet verified Antigravity's {name!r} against a live capture and "
+                f"this call carries no `{key}` it reads, so it denies the call (fail closed); use run_command, "
+                "write_file or edit_file, or capture the tool's payload (DW-steward-158-2-review-2026-12-02-1)"
+            )
+        else:
+            reason = (
+                ".claude/hooks/pre-shell.py cannot read the args of this Antigravity tool call "
+                f"(tool {name!r}), a tool a session denial covers, so it denies the call (fail closed); teach "
+                "build_context() the args key, with a captured fixture"
+            )
+        emit_deny(harness, kind, reason)
         return 0
     if kind == "gated-unknown":
         # Story 156.5 (ruling D8): fail closed. Exit 2 blocks in Claude Code and in Cursor alike; the JSON line is

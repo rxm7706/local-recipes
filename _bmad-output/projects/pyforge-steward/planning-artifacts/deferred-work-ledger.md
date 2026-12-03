@@ -8467,3 +8467,111 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: low
   status: open
+
+### DW-steward-158-1-review-2026-12-02-1: the MCP parser misses a server-qualified name after `MCP:` and a `:` separator
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config.md`
+  summary: `_mcp_submission_tool`'s `mcp:` branch accepts only a bare short name, so `MCP:conda_forge_server-submit_pr` and `MCP:mcp__conda_forge_server__submit_pr` parse to no tool and are allowed; `conda_forge_server:submit_pr` and a bare `conda_forge_server__submit_pr` are not read either
+  evidence: `.claude/hooks/pre-shell.py` `_mcp_submission_tool` (the `mcp:` branch and the separator set `-/.`); the review's probes
+  location: .claude/hooks/pre-shell.py
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L1; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: after stripping `mcp:`, read the remainder through `_mcp_submission_tool` again, and add `:` to the separators; the `__` form is Codex's spelling, so it lands with Story 158.3
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-1-review-2026-12-02-2: the hook's own text is stale in four places
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config.md`
+  summary: the module docstring still says "THE SAME FILE serves both harnesses" and omits the MCP matcher; its fail-closed paragraph says "exit 2 and a `permission: deny` line", where Antigravity's fail-closed answer is `{"decision": "deny"}` with exit 0; `Context.harness` is commented `"claude" | "cursor"`; `detect()`'s docstring does not name Antigravity
+  evidence: `.claude/hooks/pre-shell.py` (module docstring, `Context`, `detect()`)
+  location: .claude/hooks/pre-shell.py
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L2; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: name every registering harness and its matcher in the docstring, state Antigravity's exit-0 deny beside the exit-2 one, and widen the `Context.harness` comment and `detect()`'s docstring to Antigravity
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-1: agy's other write and shell tools fail closed until a live capture shows their payloads
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: agy 1.5.22's stream `init` lists `sed_file`, `notebook_edit` and `send_command_input` besides the four tools the capture showed; their hook-facing names and args are unknown (the captured tools' model-facing names differ from their hook names: `write_to_file` arrives as `write_file`, `replace_file_content` as `edit_file`, `view_file` as `read_file`), and whether a subagent's calls (`invoke_subagent`, `browser_subagent`, `run_workflow`) fire `PreToolUse` at all is unknown. Since the review's M1 fix the matcher sends the three names to the hook, which reads a `Path` or `CommandLine` they carry and otherwise denies them as not yet verified; a hook-facing name other than the three still passes unexamined
+  evidence: `tests/scripts/fixtures/antigravity_hooks/live-denial-1.5.22.jsonl` (line 1, `init.tools`); `.agents/hooks.json`; `.claude/hooks/pre-shell.py` `_ANTIGRAVITY_UNVERIFIED_TOOLS`
+  location: .claude/hooks/pre-shell.py; .agents/hooks.json; tests/scripts/fixtures/antigravity_hooks/payloads-1.5.22.json
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding M1 (the fail-closed half landed with its fix; this row carries the capture); report `review-158-x.md` in the Phase 3 side-session notes
+  fix: one operator capture (ruling D73) of a `sed_file`, a `notebook_edit`, a `send_command_input`, one model-facing write alias and one subagent call; add their hook names and args to the `_ANTIGRAVITY_*` sets and the matcher from the captured fixture, and drop the not-yet-verified deny for each tool the capture reads
+  owner: steward
+  severity: medium
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-2: a `call_mcp_tool` that names no server is allowed
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: an Antigravity `call_mcp_tool` whose `ToolName` is a submission tool and whose `ServerName` is missing or not a string reads as no submission tool, so it is allowed
+  evidence: `.claude/hooks/pre-shell.py` `_antigravity_kind` and `build_context`'s Antigravity MCP branch; the review's probe `{"ToolName":"submit_pr","Arguments":{...}}`
+  location: .claude/hooks/pre-shell.py
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L3; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: read a missing `ServerName` as unreadable args (fail closed), or over-deny as Cursor's `MCP:<tool>` does
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-3: agy's `run_command` can name its own working directory, and the hook ignores it
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: agy 1.5.22's `run_command` schema carries a required `Cwd` ("The current working directory for the command"); `build_context` reads the session's `cwd` instead, so the cwd-sensitive rules (git-commit-guardrail's primary-checkout test, uv-run-outside-repo-root, bmad-switch-unsafe and the loop-home guard) can judge the wrong directory
+  evidence: `.claude/hooks/pre-shell.py` `build_context` (the Antigravity branch); the review's read of agy 1.5.22's tool schema
+  location: .claude/hooks/pre-shell.py; tests/scripts/fixtures/antigravity_hooks/payloads-1.5.22.json
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L4; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: capture a `run_command` that carries `Cwd`, and prefer `args["Cwd"]` when it is present
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-4: an earlier agy hook group that answers allow may skip the session hook
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: the capture found agy runs a file's hook groups in name order and stops at the first that denies or fails; whether one answering allow skips the later ones was not tested, so a user or plugin `PreToolUse` group named before `pyforge-session-guardrails` could skip it, and marshal's `[hook_listing]` checks only that this hook is enabled
+  evidence: the 158.2 spec's Change Log (2026-12-02, the capture); `.agents/hooks.json`
+  location: .agents/hooks.json; src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L5; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: test it in one operator capture; if an allow skips later groups, have the pre-launch `/hooks` check refuse an earlier enabled `PreToolUse` group, or rename the hook so it sorts first
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-5: nothing pins the agy version the record verified
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: agy auto-updated from 1.1.19 to 1.5.22 on 2026-12-02 and renamed its write tools on the way; `antigravity.toml` carries no version gate, so the next rename fails open in silence
+  evidence: `src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml` (the verified version, 1.5.22, appears only in a comment; no field gates on it)
+  location: src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L6; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: record the verified agy version in the profile, and have dispatch or a `steward init` row flag a different version until it is re-verified
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-6: the kept output's call ids are tokens, not agy's own call keys
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: AC3b's call id is a token each call's kept events carry (the governed path, the probe package, the probe recipe), and the dry-run control's events were left out of the kept output because they share the recipe token
+  evidence: `tests/scripts/fixtures/antigravity_hooks/live-denial-1.5.22.jsonl`; the 158.2 spec's Change Log (the record)
+  location: tests/scripts/fixtures/antigravity_hooks/live-denial-1.5.22.jsonl
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L7; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: at the next agy capture, key each line by `step_update.step_index`, the stream's own per-call key, and keep the control call
+  owner: steward
+  severity: low
+  status: open
+
+### DW-steward-158-2-review-2026-12-02-7: the tracked 158.2 spec spells out a home-directory path
+
+- source_spec: `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md`
+  summary: the spec's Problem and its Change Log line for the record write the probe worktree's absolute path under the operator's home directory in a public repository; the scrub rule covered only the fixtures
+  evidence: the 158.2 spec (its Problem and its 2026-12-02 record line)
+  location: _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config.md
+  origin: the independent review of steward Stories 158.1, 158.2 and 158.6 at `2d18f9b51c` (2026-12-02), finding L8; report `review-158-x.md` in the Phase 3 side-session notes; recorded under operator ruling D72
+  fix: write those paths relative to `<home>` or to the primary checkout, as the fixtures do
+  owner: steward
+  severity: low
+  status: open

@@ -3227,3 +3227,136 @@ def test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_
     (handler,) = group["hooks"]
     assert handler.get("type", "command") == "command"
     assert ".claude/hooks/pre-shell.py" in handler["command"]
+
+
+# --------------------------------------------------------------------------
+# The independent review of steward Stories 158.1, 158.2 and 158.6 (review-158-x, 2026-12-02), its three Mediums:
+# M1, agy's write and shell tools no capture has shown fail closed unless their args carry the key the hook reads;
+# M2, agy runs the hook from `.agents/`, so the loop-home guard reads a relative path, and a relative override, against
+# the payload's cwd, never the hook process's; M3, the guard reads `-R` like `-r`, and `~`, `$HOME` and `${HOME}`.
+# --------------------------------------------------------------------------
+
+_ANTIGRAVITY_UNVERIFIED_TOOLS = ("sed_file", "notebook_edit", "send_command_input")
+
+
+def _antigravity_uncaptured(name: str, workspace: Path, args: dict[str, Any]) -> dict[str, Any]:
+    """A captured agy envelope carrying a tool no capture has shown, with exactly ``args``."""
+    payload = _antigravity_captured("PreToolUse:write_file", workspace)
+    payload["toolCall"]["name"] = name
+    payload["toolCall"]["args"] = args
+    return payload
+
+
+def test_158_2_review_m1_unverified_agy_tools_fail_closed_naming_the_tool(fake_repo: Path) -> None:
+    for name, args in (
+        ("sed_file", {"TargetFile": _governed(fake_repo), "Expression": "s/a/b/"}),
+        ("notebook_edit", {"NotebookPath": _governed(fake_repo), "CellIndex": 0}),
+        ("send_command_input", {"CommandId": "c-1", "Input": "pixi add no-such-package\n"}),
+    ):
+        result = _hook_child(_antigravity_uncaptured(name, fake_repo, args), fake_repo)
+        assert result.returncode == 0, result.stderr
+        decision = _antigravity_decision(result)
+        assert decision is not None and decision["decision"] == "deny", (name, result.stdout)
+        assert repr(name) in decision["reason"] and "not yet verified" in decision["reason"], decision
+        assert ".claude/hooks/pre-shell.py" in decision["reason"], decision
+
+
+def test_158_2_review_m1_unverified_agy_tools_read_a_path_or_command_they_carry(fake_repo: Path) -> None:
+    spec_md = _real_rule_reason("direct-write-governed-path", "spec_md")
+    for name in ("sed_file", "notebook_edit"):
+        _assert_antigravity_denied(spec_md, _antigravity_uncaptured(name, fake_repo, {"Path": _governed(fake_repo)}), fake_repo)
+        _assert_antigravity_allowed(
+            _antigravity_uncaptured(name, fake_repo, {"Path": str(fake_repo / "notes.txt")}), fake_repo
+        )
+    pixi_add = _real_rule_reason("pixi-add-or-update")
+    _assert_antigravity_denied(
+        pixi_add, _antigravity_uncaptured("send_command_input", fake_repo, {"CommandLine": "pixi add x"}), fake_repo
+    )
+    _assert_antigravity_allowed(
+        _antigravity_uncaptured("send_command_input", fake_repo, {"CommandLine": "echo probe"}), fake_repo
+    )
+
+
+def test_158_2_review_m1_agents_hooks_json_sends_the_unverified_tools_to_the_hook() -> None:
+    hooks = json.loads((REPO_ROOT / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+    (group,) = hooks["pyforge-session-guardrails"]["PreToolUse"]
+    matcher = re.compile(group["matcher"])
+    for name in _ANTIGRAVITY_GATED_TOOLS + _ANTIGRAVITY_UNVERIFIED_TOOLS:
+        assert matcher.fullmatch(name), name
+    for name in ("read_file", "view_file", "list_dir", "grep_search"):
+        assert not matcher.search(name), name
+
+
+def _agy_hook_cwd(repo: Path) -> Path:
+    """Where agy runs the hook: the folder holding `.agents/hooks.json` (agy's bundled hooks.md)."""
+    agents = repo / ".agents"
+    agents.mkdir(exist_ok=True)
+    return agents
+
+
+def test_158_2_review_m2_agy_relative_loop_home_target_resolves_against_the_payload_cwd(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    relative = os.path.relpath(home, fake_repo)
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    env = {"HOME": str(tmp_path)}
+    for command in (f"rm -rf {relative}", f"git worktree remove --force {relative}"):
+        payload = _antigravity_captured("PreToolUse:run_command", fake_repo, CommandLine=command)
+        result = _hook_child(payload, _agy_hook_cwd(fake_repo), env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, (command, result.stdout)
+    elsewhere = tmp_path / "not-a-loop-home"
+    elsewhere.mkdir()
+    payload = _antigravity_captured(
+        "PreToolUse:run_command", fake_repo, CommandLine=f"rm -rf {os.path.relpath(elsewhere, fake_repo)}"
+    )
+    allowed = _hook_child(payload, _agy_hook_cwd(fake_repo), env)
+    assert (allowed.returncode, allowed.stdout.strip()) == (0, ""), allowed
+
+
+def test_158_2_review_m2_agy_relative_override_root_resolves_against_the_payload_cwd(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    home = fake_repo / "loops-rel" / "pyforge-x"
+    home.mkdir(parents=True)
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    env = {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": "loops-rel"}
+    for command in (f"rm -rf {home}", "rm -rf loops-rel/pyforge-x"):
+        payload = _antigravity_captured("PreToolUse:run_command", fake_repo, CommandLine=command)
+        result = _hook_child(payload, _agy_hook_cwd(fake_repo), env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, (command, result.stdout)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "rm -Rf ~/.bmad-loops/pyforge-x",
+        "rm -fR ~/.bmad-loops/pyforge-x",
+        "rm -R --force ~/.bmad-loops/pyforge-x",
+        "rm -rf $HOME/.bmad-loops/pyforge-x",
+        "rm -rf ${HOME}/.bmad-loops/pyforge-x",
+        'rm -Rf "$HOME/.bmad-loops/pyforge-x"',
+        "rm -vr ~/.bmad-loops/pyforge-x",
+        "git worktree remove --force $HOME/.bmad-loops/pyforge-x",
+    ],
+)
+def test_158_6_review_m3_loop_home_spellings_denied(fake_repo: Path, tmp_path: Path, command: str) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert result.returncode == 0, result.stderr
+    assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["rm -f ~/.bmad-loops/pyforge-x/notes.txt", "rm --force ~/.bmad-loops/pyforge-x/notes.txt"],
+)
+def test_158_6_review_m3_a_non_recursive_rm_in_a_loop_home_stays_allowed(
+    fake_repo: Path, tmp_path: Path, command: str
+) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (result.returncode, result.stdout.strip()) == (0, ""), result
