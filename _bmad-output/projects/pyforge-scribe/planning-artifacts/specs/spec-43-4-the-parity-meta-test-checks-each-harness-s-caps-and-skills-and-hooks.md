@@ -2,7 +2,7 @@
 title: '43.4: the parity meta-test checks each harness''s caps and skills and hooks'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks
 spec: spec-pyforge-scribe
 difficulty: 'medium'

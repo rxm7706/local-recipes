@@ -2,7 +2,7 @@
 title: '158.6: steward init says whether this machine has the instruction mode, MCP, CFE data, credentials, loop homes and tmux'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux
 spec: spec-pyforge-steward
 difficulty: 'medium'

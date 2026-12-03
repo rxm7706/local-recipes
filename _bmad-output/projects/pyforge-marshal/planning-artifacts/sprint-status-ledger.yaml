@@ -167,8 +167,8 @@ development_status:
   134-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   134-2-the-burn-down-s-quick-fixes: done
   135-1-an-unattended-dispatch-runs-only-on-a-harness-whose-deny-hook-is-live-verified: done
-  136-1-the-loop-home-root-resolves-in-one-leaf-function: backlog
-  136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified: backlog
+  136-1-the-loop-home-root-resolves-in-one-leaf-function: done
+  136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified: done
   136-3-a-codex-dispatch-profile-launches-codex-once-its-hook-is-live-verified: blocked
   136-4-marshal-completes-the-tracked-skill-links-and-the-tracked-mcp-json-in-a-loop-home: done
   136-5-marshal-merges-its-mcp-entry-into-the-tracked-mcp-json-in-a-loop-home: blocked

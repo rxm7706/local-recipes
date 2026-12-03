@@ -2,7 +2,7 @@
 title: '157.3: the receipt names its preflight run and a session can neither hand-post it nor skip the pre-push hook'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook
 spec: spec-pyforge-steward
 difficulty: 'medium'

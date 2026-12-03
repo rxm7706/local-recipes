@@ -2,7 +2,7 @@
 title: '43.2: a compact invariants card is re-injected after compaction'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 43-2-a-compact-invariants-card-is-re-injected-after-compaction
 spec: spec-pyforge-scribe
 difficulty: 'medium'

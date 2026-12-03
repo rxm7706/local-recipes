@@ -2,7 +2,7 @@
 title: '158.2: the session hook covers Antigravity, live-verified with agy, and Antigravity gets a tracked MCP config'
 type: 'feature'
 created: '2026-11-30'
-status: 'in-review'
+status: 'done'
 story: 158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config
 spec: spec-pyforge-steward
 difficulty: 'hard'
