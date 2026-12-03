@@ -11,6 +11,7 @@ from pyforge.steward.cli import EXIT_OK, build_parser, main
 from pyforge.steward.fresh_clone import (
     _IMPROVISED_INSTALLER,
     FRESH_CLONE_HEADING,
+    _pixi_task_table_present,
     native_fragments_in_section,
     prove,
 )
@@ -109,7 +110,7 @@ def test_deleted_guildhall_pixi_tasks_stay_gone():
         "dashboard-check",
         "dashboard-drift-check",
     ):
-        assert f"[feature.local-recipes.tasks.{task}]" not in pixi
+        assert not _pixi_task_table_present(pixi, task), task
     section = _section()
     assert "`dashboard-gen`" not in section
     assert "`pixi run dashboard-gen`" not in section
@@ -241,3 +242,19 @@ def test_cli_prove_class_path_on_live_checkout(capsys):
         "bmad-dashboard",
         "bmad-module-template",
     }
+
+
+@pytest.mark.parametrize(
+    ("pixi", "present"),
+    [
+        ('[feature.local-recipes.tasks.dashboard-gen]\ncmd = "true"\n', True),
+        # steward Story 159.4: the factory's tasks left `local-recipes`, so a deleted task can return in any feature
+        ('[feature.cfe-tasks.tasks.dashboard-gen]\ncmd = "true"\n', True),
+        ('[feature.guild-tasks.tasks.dashboard-gen]\ncmd = "true"\n', True),
+        ('[tasks.dashboard-gen]\ncmd = "true"\n', True),
+        ('[feature.guild-tasks.tasks.dashboard-gen-docs]\ncmd = "true"\n', False),
+        ("# [feature.cfe-tasks.tasks.dashboard-gen]\n", False),
+    ],
+)
+def test_a_deleted_task_table_is_seen_in_any_feature(pixi: str, present: bool) -> None:
+    assert _pixi_task_table_present(pixi, "dashboard-gen") is present

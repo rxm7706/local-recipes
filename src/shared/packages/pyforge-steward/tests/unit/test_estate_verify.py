@@ -40,12 +40,13 @@ pyforge-scribe = ["scribe"]
 pyforge-steward = ["steward"]
 pyforge-warden = ["warden"]
 platform-ci-test = ["platform"]
-pyforge-foundry-full = ["full"]
+pyforge-foundry-full = ["full", "cfe-tasks"]
 dbgpt-sidecar = { features = ["sidecar"], platforms = ["linux-64"] }
 osx = { features = ["osx"], platforms = ["osx-arm64-min"] }
+cfe = ["cfe", "cfe-tasks"]
 local-recipes = ["recipes"]
 
-[feature.recipes.tasks.verify-env]
+[feature.cfe-tasks.tasks.verify-env]
 cmd = "echo verify-env"
 
 [feature.guild-tasks.tasks.pr-preflight-lanes]
@@ -725,6 +726,21 @@ def test_kit_probe_runs_against_the_real_checkout(tmp_path: Path, monkeypatch: p
     monkeypatch.setattr(ev, "run_probe", _probe)
     _verify(root, RecordingRunner(root=root))
     assert seen == [root]
+
+
+def test_verify_env_runs_in_cfe_though_foundry_full_composes_it_first(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """Steward Story 159.4: verify-env checks that it runs in `cfe`, the recipe factory's environment. The
+    `cfe-tasks` feature is composed into pyforge-foundry-full too, which the manifest lists first, so the lane names
+    `cfe` instead of taking the first environment that holds the task."""
+    root = _fixture_root(tmp_path)
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    runner = RecordingRunner(root=root)
+    result = _verify(root, runner)
+    lane = next(row for row in result.details["verify"]["rows"] if row.get("name") == "verify-env")
+    assert lane["environment"] == "cfe"
+    assert lane["argv"] == ["pixi", "run", "--frozen", "-e", "cfe", "verify-env"]
 
 
 def test_a_task_in_several_envs_runs_in_the_preferred_one(tmp_path: Path) -> None:

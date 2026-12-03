@@ -460,6 +460,30 @@ def test_a_cli_never_sees_the_worker_secrets(
     assert f"PATH={root}/.pixi/envs/{GUILD}/bin:{Path.home()}/.local/bin:" in seen
 
 
+def test_a_cli_runs_with_the_prefix_of_its_own_environment(root: Path) -> None:
+    """steward Story 159.4: a recipe build reads the conda-forge pinning from
+    ``$CONDA_PREFIX`` (``native-build.sh``), so the CLI gets the prefix its
+    executable lives in."""
+    prefix = root / ".pixi" / "envs" / MASON
+    (prefix / "conda-meta").mkdir()
+
+    _runner("mason", "run_build")({"target": "demo"})
+
+    seen = (root / "environment").read_text(encoding="utf-8").splitlines()
+    assert f"CONDA_PREFIX={prefix}" in seen
+
+
+def test_a_directory_that_is_no_prefix_sets_no_conda_prefix(
+    root: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    monkeypatch.setenv("CONDA_PREFIX", "/the/worker/own")
+
+    _runner("doctor", "run_scan")({"target": "numpy"})
+
+    seen = (root / "environment").read_text(encoding="utf-8")
+    assert "CONDA_PREFIX=" not in seen
+
+
 def test_a_row_passes_only_its_own_variables(
     root: Path,
     monkeypatch: pytest.MonkeyPatch,

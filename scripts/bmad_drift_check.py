@@ -20,7 +20,7 @@ station keeps the operational guard; only Doctor holds the verdict), so
 the `--json` reporting mode, and nothing else in the repo has them either.
 All three are live and depended on today —
 `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` and the
-`pixi run -e local-recipes bmad-drift-check -- --fix`/`-- --write-baseline`
+`pixi run -e pyforge-guild bmad-drift-check -- --fix`/`-- --write-baseline`
 workflow instruct real, working commands. So they stay here:
 
   --json / --groundtruth   print live ground-truth facts (unchanged)
@@ -47,7 +47,7 @@ these flags):
   python scripts/bmad_drift_check.py --write-baseline
   python scripts/bmad_drift_check.py --json    # or --groundtruth, same output
 Verdict (the 18 finding kinds, unchanged behavior):
-  pixi run -e local-recipes bmad-drift-check
+  pixi run -e pyforge-guild bmad-drift-check
   python -m pyforge.doctor.sources bmad-drift
 See _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md for the full re-sync procedure.
 """

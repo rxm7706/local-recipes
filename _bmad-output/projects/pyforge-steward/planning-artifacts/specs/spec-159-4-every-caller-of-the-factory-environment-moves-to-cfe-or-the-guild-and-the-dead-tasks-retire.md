@@ -1,0 +1,96 @@
+---
+title: '159.4: every caller of the factory environment moves to cfe or the Guild, and the dead tasks retire'
+type: 'chore'
+created: '2026-12-03'
+status: 'in-review'
+story: 159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire
+spec: spec-pyforge-steward
+difficulty: 'hard'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - 'pixi.toml'
+  - '.github/workflows/cfe-regression-net.yml'
+  - '.github/workflows/pyforge-station-tests.yml'
+  - '.github/workflows/substrate-nightly.yml'
+  - '.cursor/mcp.json'
+  - '.agents/mcp_config.json'
+  - '.claude/tools/conda_forge_server.py'
+  - '.claude/hooks/pre-shell.py'
+  - 'docs/governance/guild-roster.json'
+  - 'docs/governance/machine-readiness.yaml'
+  - 'scripts/ensure-cfe-env.sh'
+  - 'scripts/load-env.sh'
+  - 'scripts/fleet_scan.py'
+  - 'scripts/spec_surface_allowlist.txt'
+  - 'evals/review-catches-planted-defect/driver.py'
+  - '_bmad/custom/bmad-review.toml'
+  - 'recipes/copilot-cli/update.py'
+  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py'
+  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/fresh_clone.py'
+  - 'src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/board.py'
+  - 'src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py'
+  - '.claude/skills/conda-forge-expert/** (scripts, tests, guides, reference, SKILL.md above its Version History, MANIFEST.yaml, install.py)'
+  - '.claude/skills/pyforge-steward/0.1.7/ (re-anchored skill)'
+  - 'archive/src/sentinel/, archive/conf/base/knowledge.yml (moved from src/sentinel/ and conf/base/)'
+  - 'docs/how-to, docs/tutorials, docs/reference, docs/explanation pages that named the environment; generated pages regenerated'
+  - '.claude/memory/ records that named the environment'
+  - 'station tests that pinned the old literals'
+  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire.md'
+context:
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
+  - docs/dreams/pyforge-steward.md
+  - AGENTS.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** On the branch's base, the guard of Story 159.1 found 118 active references to `local-recipes` in 57 tracked files: the CFE regression net's CI job installed it, two tracked MCP configs launched the recipe server in it, the evals driver, `fleet_scan.py`, a hard-coded `gh` path, `recipes/copilot-cli/update.py`, `_bmad/custom/bmad-review.toml` and `bootstrap_data.py` invoked it, `verify-env` hard-coded it and imported `conda_smithy`, and two readiness rows named it. Ten Guild-type tasks, the Kedro prototype's four tasks and `test-packaging` sat in its table; 11 of the 15 `wiki-*` tasks pointed at modules `src/sentinel` does not have. The capability texts said recipe work runs there.
+
+**Approach:** Every caller names `cfe` or the Guild. The tracked MCP configs launch the server with `pixi run --frozen -e cfe`; `cfe-regression-net` installs and runs `test-ci` in `cfe` with no disk-freeing step; `verify-env` (renamed `scripts/ensure-cfe-env.sh`) checks `cfe` without a `conda_smithy` probe, and `steward estate verify` prefers `cfe` for it; the readiness rows name `cfe`. Nine Guild-type tasks move to `guild-tasks`; the Kedro tasks and `test-packaging` (description corrected) move to the `pyforge-atlas` feature; the `wiki-*` tasks are removed and `src/sentinel` is archived with them (ruling 19). The hook's `guild-task-via-local-recipes` rule and its roster entry retire (ruling 17: `local-recipes` composes no task feature). Pre-existing breaks the move exposed are fixed in place: the recipe server's `migrate_to_v1` runs feedrattler through `pixi run -e grayskull` when none is on PATH; doctor's and steward's resurrected-task checks read any feature's task table, not only the old one; the platform worker gives a station CLI the prefix its executable lives in, so a recipe build finds the pinning; the substrate nightly takes codegraph from the Guild's lock. Prose that named the environment is swept for accuracy, generated pages are regenerated, the CFE portable installer targets `cfe-tasks`, and the steward skill follows its moved citations as 0.1.7. The amended capability texts are rendered on the operator's approval in session ("Approve all", 2026-12-03).
+
+Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire`. Type / Effort / Deps: chore / L / 159.2, 159.3. Flag: none (`type: chore`).
+
+### Living CAP citations
+
+- spec-pyforge-steward CAP-187 and CAP-188, and the amendments of CAP-5, CAP-41, CAP-43, CAP-151, CAP-161, CAP-165 and CAP-183 rendered by this Story (CAP-7 needs none); no AD moves.
+
+## Boundaries & Constraints
+
+**Always:** each caller names `cfe` or the Guild; the guard's exemptions name only files that cite the environment on purpose, each with its reason; every new test is shown red first.
+
+**Never:** write the operator's `~/.claude.json` (the operator re-points its two entries, `gemini` and `conda_forge_server`); hand-edit `SPEC.md` or `sprint-status-ledger.yaml`.
+
+## Acceptance Criteria
+
+**Given** 118 active references in 57 files, the tasks above in the factory's table, and capability texts that send recipe work to `-e local-recipes`
+**When** each caller names `cfe` or the Guild, the tasks move or retire, `src/sentinel` is archived, the prose is swept and the generated pages follow
+**Then** the guard exits 0 with seven named exemptions; no workflow installs `local-recipes`; `cfe-regression-net` runs the full net in `cfe` with no disk-freeing step; `pixi run -e pyforge-guild <task>` resolves each moved Guild-type task and `pixi run -e pyforge-atlas <task>` each moved atlas task; a test fails when a `wiki-*` task returns; `pixi run -e cfe verify-env` exits 0
+**And** the amended capability texts are rendered under the operator's approval; the CFE edits land as `retro(cfe):` commits
+</intent-contract>
+
+## Binding
+
+- Capabilities: spec-pyforge-steward CAP-187 and CAP-188, with the amendments above; no AD moves.
+- Dream: `docs/dreams/pyforge-steward.md`, the 2026-12-03 entry, rulings 7 to 9, 12, 17 to 19 and 21.
+- Epic: Epic 159 and its 2026-12-03 amendment.
+- Ledger key: `159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire`.
+- Landing: one PR for Stories 159.1 to 159.6 (ruling 17).
+
+## Verification
+
+**Commands:**
+- `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py -q` -- expected: exit 0.
+- `pixi run --frozen -e cfe verify-env` -- expected: exit 0.
+- `pixi run --frozen -e cfe python -m pytest .claude/skills/conda-forge-expert/tests/unit/test_migrate_to_v1_reaches_feedrattler.py -q` -- expected: exit 0.
+- `pixi run --frozen -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_board_dashboard_drift.py -q` -- expected: exit 0.
+
+## Spec Change Log
+
+- 2026-12-03: minted from Epic 159 and its amendment. New tests shown red first: the feedrattler fallback (1 red), the resurrected-task checks (3 red each in doctor and steward), the platform worker's prefix (1 red), `steward estate verify` preferring `cfe` (red with the fix reverted). The guard reads zero offenders with seven named exemptions.

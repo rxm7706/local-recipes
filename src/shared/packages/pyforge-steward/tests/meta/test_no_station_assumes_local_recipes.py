@@ -161,6 +161,27 @@ _EXEMPT: dict[str, str] = {
     "src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py": (
         "this guard, its pattern and its planted fixtures"
     ),
+    "docs/governance/machine-readiness.yaml": (
+        "the `tool-entry-in-factory-env` row names the environment's prefix to find an operator's tool entry under it"
+    ),
+    "src/shared/packages/pyforge-steward/tests/unit/test_machine.py": (
+        "the `tool-entries` probe's planted tool configs, whose commands sit under the prefix on purpose"
+    ),
+    "tests/scripts/test_pre_shell_hook.py": (
+        "the hook's planted commands: an outward submission run through any environment, `local-recipes` included"
+    ),
+    "src/shared/packages/pyforge-steward/tests/meta/test_marp_in_guild_env_story_63_8.py": (
+        "the pattern that keeps a Guild task's usage line from naming the lab environment"
+    ),
+    "src/shared/packages/pyforge-marshal/tests/unit/test_land_epic_rollups.py": (
+        "historical ledger bytes pinned by their blob sha"
+    ),
+    "src/shared/packages/pyforge-marshal/tests/meta/test_spec_names_live_paths.py": (
+        "a Spec citation (spec-pyforge-marshal CAP-263) quoted as the path it names"
+    ),
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py": (
+        "a recorded Story 27.3 verification replay's stderr"
+    ),
 }
 
 
@@ -182,7 +203,7 @@ def _active_refs(path: Path, rel: str) -> list[tuple[int, str]]:
     """Every active reference to the environment in one tracked file, as ``(line, text)``."""
     try:
         text = path.read_text(encoding="utf-8")
-    except (OSError, UnicodeDecodeError):
+    except OSError, UnicodeDecodeError:
         return []
     if "local-recipes" not in text:
         return []
@@ -233,9 +254,7 @@ def _scanned(rel: str, path: Path) -> bool:
 
 
 def _tracked_files() -> list[str]:
-    result = subprocess.run(
-        ["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True, timeout=120
-    )
+    result = subprocess.run(["git", "-C", str(ROOT), "ls-files", "-z"], capture_output=True, check=True, timeout=120)
     return sorted(name for name in result.stdout.decode("utf-8").split("\0") if name)
 
 
@@ -287,7 +306,7 @@ def test_repo_guard_reads_code_and_config_but_not_prose(tmp_path: Path) -> None:
             [1],
         ),
         "tasks.toml": (
-            "# depends-on = [{ task = \"t\", environment = \"local-recipes\" }]\n"
+            '# depends-on = [{ task = "t", environment = "local-recipes" }]\n'
             'pr = { depends-on = [{ task = "test-ci", environment = "local-recipes" }] }\n'
             'python = ".pixi/envs/local-recipes/bin/python"\n',
             [2, 3],

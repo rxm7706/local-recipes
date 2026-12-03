@@ -408,15 +408,15 @@ checks:
     class: usable
     severity: advisory
     needs: [pixi]
-    what: the local-recipes environment, where the tracked MCP configs (.cursor/mcp.json, .agents/mcp_config.json) launch conda_forge_server, is materialized, imports the MCP SDK the server uses and parses the server script.
+    what: the cfe environment, where the tracked MCP configs (.cursor/mcp.json, .agents/mcp_config.json) launch conda_forge_server, is materialized, imports the MCP SDK the server uses and parses the server script.
     probe:
       kind: command
-      env: local-recipes
+      env: cfe
       argv: [python, -c, "import ast, mcp.server.mcpserver; ast.parse(open('.claude/tools/conda_forge_server.py', encoding='utf-8').read())"]
     remedy:
       command: pixi install --frozen -e {env}
       who: agent
-      note: local-recipes is the recipe factory's environment, about 10 GB; only an MCP session that uses conda_forge_server needs it
+      note: cfe is the recipe factory's environment, about 2 GB; only an MCP session that uses conda_forge_server needs it
 
   - id: cfe-data
     profile: desktop
@@ -427,7 +427,7 @@ checks:
       - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas.db}
       - {kind: file, path: .claude/data/conda-forge-expert/cf_atlas_meta.json}
     remedy:
-      command: pixi run -e local-recipes bootstrap-data --profile maintainer
+      command: pixi run -e cfe bootstrap-data --profile maintainer
       who: operator
       note: it downloads and builds about 13 GB under .claude/data/conda-forge-expert/ and runs for a long time; recipe-factory and atlas work need it
 

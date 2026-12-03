@@ -354,7 +354,7 @@ def test_main_exit_1_findings_plain_text(tmp_path: Path, monkeypatch: pytest.Mon
                                           capsys: pytest.CaptureFixture[str]) -> None:
     """The non-`--json` findings-report branch -- the exact path
     scripts/detectors.py's run_one() invokes (no --json flag) and what
-    `pixi run -e local-recipes failure-catalog-check` shows by default.
+    `pixi run -e pyforge-guild failure-catalog-check` shows by default.
     Was previously exercised only via the --json variant above."""
     _install_generator(tmp_path)
     _write(tmp_path, SKILL_MD_REL_PARTS, FIXTURE_SKILL_MD)

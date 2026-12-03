@@ -134,7 +134,7 @@ def test_needs_lines_name_story_run_baselines_and_preserve_ref():
     assert DRIFTED_BASELINE in line
     assert PRESERVE_REF in line
     assert "recover from:" in line
-    assert "pixi run -e local-recipes baseline-drift-check" in line
+    assert "pixi run -e pyforge-guild baseline-drift-check" in line
     assert "archive/docs/dreams/bmad-loop-baseline-drift.md" in line
 
 

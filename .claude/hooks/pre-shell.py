@@ -725,27 +725,6 @@ def is_tracked(repo_root: Path, path: str) -> bool:
     return out.returncode == 0
 
 
-def get_guild_tasks(repo_root: Path) -> set[str]:
-    """The `guild-tasks` set, read live from pixi.toml -- never a copy.
-
-    Raises (fail loud) rather than degrading to an empty set: an empty set
-    would silently disable the guild-task-via-local-recipes rule for every
-    command instead of surfacing that pixi.toml could not be read.
-    """
-    pixi_toml = repo_root / "pixi.toml"
-    if not pixi_toml.is_file():
-        raise RuntimeError(
-            f"cannot evaluate the guild-task rule: {pixi_toml} not found"
-        )
-    data = tomllib.loads(pixi_toml.read_text(encoding="utf-8"))
-    tasks = data.get("feature", {}).get("guild-tasks", {}).get("tasks", {})
-    if not tasks:
-        raise RuntimeError(
-            f"cannot evaluate the guild-task rule: no [feature.guild-tasks.tasks] in {pixi_toml}"
-        )
-    return set(tasks.keys())
-
-
 _COMMIT_MSG_HOOK_CACHE: dict[Path, Any] = {}
 
 
@@ -1061,27 +1040,6 @@ def _pixi_run_env(tokens: list[str]) -> tuple[Optional[str], list[str]]:
         rest.append(tok)
         i += 1
     return env, rest
-
-
-def match_guild_task_via_local_recipes(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
-    for written in ctx.subcommands:
-        tokens = _command_tokens(written)
-        if len(tokens) < 2 or tokens[0] != "pixi" or tokens[1] != "run":
-            continue
-        env, rest = _pixi_run_env(tokens)
-        if env != "local-recipes":
-            continue
-        # Only the task-name position (the first non-flag positional token)
-        # is checked -- anything after it is an argument TO that task, which
-        # can coincidentally equal a Guild task's name (e.g. `resolve-name
-        # mypy`) without meaning "run mypy".
-        task = next((tok for tok in rest if not tok.startswith("-")), None)
-        if task is None:
-            continue
-        guild_tasks = get_guild_tasks(ctx.repo_root)
-        if task in guild_tasks:
-            return str(rule["reason"]).format(task=task)
-    return None
 
 
 _PY_INTERPRETER_RE = re.compile(r"python3?(\.\d+)?")
@@ -3082,7 +3040,6 @@ def match_chain_write_off_the_writer(ctx: Context, rule: dict[str, Any]) -> Opti
 
 
 MATCHERS: dict[str, Callable[[Context, dict[str, Any]], Optional[str]]] = {
-    "guild-task-via-local-recipes": match_guild_task_via_local_recipes,
     "adhoc-package-install": match_adhoc_package_install,
     "pixi-add-or-update": match_pixi_add_or_update,
     "steward-estate-transitive": match_steward_estate_transitive,

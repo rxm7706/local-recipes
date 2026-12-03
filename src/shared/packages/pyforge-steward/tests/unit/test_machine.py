@@ -930,7 +930,10 @@ def test_a_tool_entry_under_the_factory_prefix_is_marked_by_name_only(tmp_path: 
     config["projects"]["/repo"]["mcpServers"].pop("conda_forge_server")
     (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
     clean = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
-    assert (clean.status, clean.detail) == (OK, "no entry of ~/.claude.json runs a command under .pixi/envs/local-recipes")
+    assert (clean.status, clean.detail) == (
+        OK,
+        "no entry of ~/.claude.json runs a command under .pixi/envs/local-recipes",
+    )
 
     (tmp_path / "home" / ".claude.json").write_text("{not json", encoding="utf-8")
     broken = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
@@ -1003,7 +1006,7 @@ def _rows_158_6() -> list[dict[str, Any]]:
         ),
         _advisory(
             "mcp-conda-forge-server",
-            {"kind": "command", "env": "local-recipes", "argv": ["python", "-c", _MCP_CODE]},
+            {"kind": "command", "env": "cfe", "argv": ["python", "-c", _MCP_CODE]},
             "usable",
             "pixi install --frozen -e {env}",
             who="agent",
@@ -1015,7 +1018,7 @@ def _rows_158_6() -> list[dict[str, Any]]:
                 {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas_meta.json"},
             ],
             "usable",
-            "pixi run -e local-recipes bootstrap-data --profile maintainer",
+            "pixi run -e cfe bootstrap-data --profile maintainer",
         ),
         _advisory(
             "gh-token",
@@ -1110,18 +1113,18 @@ def test_a_command_probe_killed_by_a_signal_names_the_signal_not_its_output(tmp_
     assert SECRET not in machine.format_report(report)
 
 
-def test_mcp_conda_forge_server_row_blocked_when_local_recipes_is_not_materialized(tmp_path: Path) -> None:
+def test_mcp_conda_forge_server_row_blocked_when_cfe_is_not_materialized(tmp_path: Path) -> None:
     doc = _doc(_row_158_6("mcp-conda-forge-server"))
-    _checkout(tmp_path, doc, lock={"local-recipes": ["osx-arm64-min"]})
+    _checkout(tmp_path, doc, lock={"cfe": ["osx-arm64-min"]})
     runner = FakeRunner()
     report = _one(tmp_path, doc, _deps(tmp_path, runner=runner))
     result = _status(report, "mcp-conda-forge-server")
-    assert (result.status, result.missing, runner.calls) == (BLOCKED, ("local-recipes",), [])
-    assert "remedy (agent): pixi install --frozen -e local-recipes" in machine.format_report(report)
+    assert (result.status, result.missing, runner.calls) == (BLOCKED, ("cfe",), [])
+    assert "remedy (agent): pixi install --frozen -e cfe" in machine.format_report(report)
     assert report.ok, "an advisory row never changes the verdict"
 
-    _checkout(tmp_path, doc, lock={"local-recipes": ["osx-arm64-min"]}, materialized=["local-recipes"])
-    argv = ("pixi", "run", "--as-is", "-x", "-e", "local-recipes", "python", "-c", _MCP_CODE)
+    _checkout(tmp_path, doc, lock={"cfe": ["osx-arm64-min"]}, materialized=["cfe"])
+    argv = ("pixi", "run", "--as-is", "-x", "-e", "cfe", "python", "-c", _MCP_CODE)
     for answer, status in ((_done(), OK), (_done(1, err="No module named 'mcp'"), FAIL)):
         runner = FakeRunner({argv: answer})
         assert _status(_one(tmp_path, doc, _deps(tmp_path, runner=runner)), "mcp-conda-forge-server").status == status
@@ -1134,7 +1137,7 @@ def test_cfe_data_row_reads_presence_only(tmp_path: Path) -> None:
     absent = _payload_check(_one(tmp_path, doc, _deps(tmp_path)), "cfe-data")
     assert absent["status"] == "fail"
     assert ".claude/data/conda-forge-expert/cf_atlas.db does not exist" in absent["detail"]
-    assert absent["remedy"]["command"] == "pixi run -e local-recipes bootstrap-data --profile maintainer"
+    assert absent["remedy"]["command"] == "pixi run -e cfe bootstrap-data --profile maintainer"
     assert absent["remedy"]["who"] == "operator"
 
     data = tmp_path / ".claude" / "data" / "conda-forge-expert"
@@ -1223,9 +1226,7 @@ def test_new_advisory_rows_never_move_the_desktop_verdict(tmp_path: Path) -> Non
     verdicts = []
     for name, doc in (("without", without), ("with", with_rows)):
         root = tmp_path / name
-        _checkout(
-            root, doc, lock={"guild": ["osx-arm64-min"], "local-recipes": ["osx-arm64-min"]}, materialized=["guild"]
-        )
+        _checkout(root, doc, lock={"guild": ["osx-arm64-min"], "cfe": ["osx-arm64-min"]}, materialized=["guild"])
         deps = _deps(root, runner=runner, on_path=["pixi", "python3"])
         result = machine.run_init(_ns(json=True), deps=deps)
         payload = json.loads(result.summary)

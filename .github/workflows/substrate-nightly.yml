@@ -34,10 +34,10 @@ name: Substrate nightly
 # manifest beside an old archive) is refused and rebuilt locally, never
 # installed.
 #
-# codegraph is not in any locked environment this job installs (its only
-# lock entry is the 10 GB local-recipes env, linux-64 via the SelfExplainML
-# channel), so it is resolved ad hoc with `pixi exec` -- a named limit: that
-# one tool's version floats within the spec below between nights.
+# codegraph comes from `pyforge-guild`, which this job installs and which
+# locks it on linux-64 (marshal Story 77.1), so every night runs the locked
+# version. It was resolved ad hoc with `pixi exec` while its only lock entry
+# was the recipe factory's old environment (until steward Epic 159).
 #
 # Digests prove integrity against the manifest, not authenticity: manifest
 # and archive come from the same release (the story's named trust limit).
@@ -86,8 +86,7 @@ jobs:
 
       - name: Build the structure graph (codegraph)
         run: |
-          pixi exec --channel conda-forge --channel SelfExplainML \
-            --spec "codegraph>=1.6.0" -- codegraph init -y .
+          pixi run --frozen -e pyforge-guild codegraph init -y .
 
       - name: Build the derived-context distills (scribe index refresh)
         run: pixi run -e pyforge-scribe scribe index refresh

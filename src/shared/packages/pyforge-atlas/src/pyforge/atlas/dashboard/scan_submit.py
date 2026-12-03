@@ -40,7 +40,7 @@ from . import data as _data
 # Each page's CLI invocation(s). A tuple of argv tails because `env-inspect`'s
 # two declared column groups (licenses, security) are two of its modes.
 # `env-inspect` runs its script in `pyforge-guild`: only the guild env exists at runtime, never the
-# `local-recipes` recipe-factory env (spec-pyforge-steward CAP-152; steward's
+# recipe-factory env, `cfe` (`local-recipes` until steward Epic 159; spec-pyforge-steward CAP-152; steward's
 # test_no_station_assumes_local_recipes.py). The script needs nothing the guild env lacks.
 _ENV_INSPECT = ("pixi", "run", "-e", "pyforge-guild", "python", ".claude/scripts/conda-forge-expert/env_inspect.py")
 SCAN_INVOCATIONS: dict[str, tuple[tuple[str, ...], ...]] = {

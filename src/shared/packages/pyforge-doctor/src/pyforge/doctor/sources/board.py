@@ -1726,8 +1726,8 @@ def _gather_dashboard_drift(target: Path) -> tuple[Finding, ...]:
     if pixi.is_file():
         text = pixi.read_text(encoding="utf-8")
         for task in _RETIRED_CONSOLE_TASKS:
-            needle = f"[feature.local-recipes.tasks.{task}]"
-            if needle in text:
+            needle = rf"^\[(?:feature\.[\w-]+\.)?tasks\.{re.escape(task)}\]"  # in any feature (steward Story 159.4)
+            if re.search(needle, text, re.MULTILINE):
                 findings.append(
                     Finding(
                         source=Source.DASHBOARD_DRIFT,

@@ -1,7 +1,7 @@
 """Register the prototype pipelines (GENERATED — do not edit by hand).
 
 Emitted by tools/regenerate_from_atlas.py to mirror the real pyforge-atlas
-pipeline set. Re-run `pixi run -e local-recipes regenerate-kedro-viz-proto`.
+pipeline set. Re-run `pixi run -e pyforge-atlas regenerate-kedro-viz-proto`.
 """
 
 from kedro.pipeline import Pipeline

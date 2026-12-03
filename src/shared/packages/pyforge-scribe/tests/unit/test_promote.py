@@ -342,7 +342,7 @@ def test_rewrite_drops_parenthetical_git_short_hash() -> None:
 def test_rewrite_preserves_paths_commands_and_labels() -> None:
     text = (
         "**Why:** keeps CI green.\n\n"
-        "**How to apply:** run `pixi run -e local-recipes pyforge-scribe-test` "
+        "**How to apply:** run `pixi run -e pyforge-scribe pyforge-scribe-test` "
         "and check `src/pyforge/scribe/capture.py`."
     )
     result = rewrite_team_voice(text)

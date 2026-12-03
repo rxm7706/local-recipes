@@ -24,4 +24,6 @@ dependencies:
 - rattler-build-conda-compat >=1.2.0,<2.0.0a0
 - pip >=26.2.1
 - uv >=0.13.0
+variables:
+  CFE_CONDA_SMITHY_SPEC: conda-smithy==2026.12.2
 

@@ -1,7 +1,7 @@
 """Unit tests for driver.py's pure helpers -- no `claude -p` or `eval-quality` calls.
 
-Run: pixi run -e local-recipes python -m pytest evals/review-catches-planted-defect/test_driver.py
-(plain pytest, no new dependency -- pytest is already in the local-recipes env).
+Run: pixi run -e pyforge-guild python -m pytest evals/review-catches-planted-defect/test_driver.py
+(plain pytest, no new dependency -- pytest is already in the pyforge-guild env, which carries eval-quality).
 """
 import json
 import sys

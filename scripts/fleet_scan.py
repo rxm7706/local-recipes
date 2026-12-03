@@ -817,7 +817,7 @@ def build_fleet_progress(projects: dict) -> dict:
     **Deliberately carries no live fields.** No running state, no projection, no
     ATTENTION — those derive from `marshal status`, which reads tmux and
     `~/.bmad-loops`. CI has neither, so publishing them would publish a number
-    the deploy cannot measure. `pixi run -e local-recipes fleet-picture` is the
+    the deploy cannot measure. `pixi run -e pyforge-guild fleet-picture` is the
     local view that adds them; this is the half that is true everywhere.
 
     An epic counts as done only when EVERY story in it is done, matching the
@@ -855,7 +855,7 @@ def build_fleet_progress(projects: dict) -> dict:
             "note": ("counts from the tracked sprint ledgers; blocked stories are "
                      "counted separately because they will not run. Live run state "
                      "and projections are local-only "
-                     "(`pixi run -e local-recipes fleet-picture`).")}
+                     "(`pixi run -e pyforge-guild fleet-picture`).")}
 
 
 
@@ -899,7 +899,7 @@ def enrich_fleet_progress_live(fleet: dict, projects: dict, running: set[str],
 
     The operator asked the right question — the LOCAL board is generated on the
     machine that has tmux and `~/.bmad-loops`, so it can match
-    `pixi run -e local-recipes fleet-picture` completely. Only the PAGES deploy
+    `pixi run -e pyforge-guild fleet-picture` completely. Only the PAGES deploy
     is limited, because CI has neither. So the live fields are added here, in the
     local branch only, exactly like `apply_loop_inflight` — and their ABSENCE is
     what makes a Pages render honest rather than stale.
@@ -1369,16 +1369,17 @@ def _run_detector(task: str):
 
     Direct-first is deliberate. All three detectors are stdlib-only and shell out
     to `git` alone — nothing in them needs the pixi environment, so requiring one
-    bought nothing and cost everything: `pixi run -e local-recipes` is unavailable
+    bought nothing and cost everything: the recipe factory's environment was unavailable
     on the Pages runner, so the published board reported every detector as
     "could not run here" while they read green locally. Materialising that env in
     CI to satisfy the launcher would mean a ~9.8 GB download per deploy against a
     10 GB cache ceiling. The environment was never the requirement.
 
     pixi remains the fallback for any detector whose task is not a plain
-    `python script.py` invocation.
+    `python script.py` invocation; the detectors are Guild tasks, so it runs them in
+    `pyforge-guild` (steward Story 159.4).
     """
-    for cmd in (_task_cmd(task), ["pixi", "run", "--frozen", "-e", "local-recipes", task]):
+    for cmd in (_task_cmd(task), ["pixi", "run", "--frozen", "-e", "pyforge-guild", task]):
         if not cmd:
             continue
         try:

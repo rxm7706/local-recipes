@@ -116,7 +116,7 @@ unverified recipe, and (c) surface blocked PRs rather than force a risky fix.
 - **`gh` CLI** — `pr view --json statusCheckRollup`, `run view --log-failed`,
   the Azure timeline REST API, and maintainer-edit push.
 - **Local build** — `rattler-build` (v1) / `conda-build` (v0) in the
-  `local-recipes` pixi env, with `conda-forge-pinning` for `${{ python_min }}`.
+  `cfe` pixi env, with `conda-forge-pinning` for `${{ python_min }}`.
 - **Parallel subagents** — Wave A diagnosis fans out cleanly (read-only, one
   agent per PR) with an inline playbook distilled from the skill.
 
@@ -262,7 +262,7 @@ Pick the fix by class:
 
 ### S6. Build + test the fix locally
 - v1: `rattler-build build --recipe recipe/recipe.yaml --variant-config
-  .pixi/envs/local-recipes/conda_build_config.yaml --output-dir <out>` — **do
+  .pixi/envs/cfe/conda_build_config.yaml --output-dir <out>` — **do
   not** pass `.ci_support` (its strict `channel_sources` excludes the just-built
   package from its own test, G33).
 - v0: `conda-build recipe/ -m .ci_support/<local_test_subdir>.yaml -c

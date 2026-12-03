@@ -11172,6 +11172,13 @@ Minted 2026-12-03 from the station Dream's entry of the same date, "Nothing runs
 - The operator released all six Stories on 2026-12-03 ("Release all six"): each is `backlog`. The `**Deps:**` chain 159.1, 159.2, 159.3, 159.4, 159.5, 159.6 is strict. `backlog` makes the six drain-queueable, and none can launch until its story spec exists (`MRS-DISP-005`: no `spec-159-*` is tracked on 2026-12-03). Steward drains serially (`max_parallel = 1`); serial mode only orders by Deps and never gates on them. Until marshal Story 138.1 (2026-12-03) the queue's Deps parser read only `S-`-prefixed ids and so read none of this Epic's; it now reads the chain, so a serial drain orders 159.1 to 159.6 by it and still never holds one back. Author the story specs in Deps order and start each run only after its predecessor is `done`; only a parallel wave holds a Story whose declared Deps are not all done.
 - Ledger modes (operator ruling "Follow the rules", 2026-12-03, `modes.md` rules 6 and 7, first match wins): the rows of CAP-187 and CAP-189 are `B-only` while their Stories are live (`blocked` or `backlog`, `modes.md` rule 7), and those of CAP-188 and CAP-190 are `A-only` with expiry `"mason:39.2"` because they run through conda-forge-expert (doctor fails the row when that Story is done, which forces its re-decision). The check never revisits a `B-only` row, so the Story that ships its capability last re-modes it to `rebuild` (state `planned`, rule 10) in the same change: Story 159.6 for CAP-187, Story 159.5 for CAP-189.
 
+**Amendment 2026-12-03 (implementation; Dream rulings 17 to 22).** Where this block and a Story below disagree, this block wins.
+- **One landing (ruling 17).** All six Stories land in one PR, so "two landings" above no longer holds. The rollback window opens and closes on the branch: no window refusal is built in Story 159.2, the guard of Story 159.1 carries no window exemption (its exemption list names only files that cite the environment on purpose), and the hook's `guild-task-via-local-recipes` rule and its roster entry retire, because `local-recipes` composes no task feature. Story 159.6's hook and exemption deletions are therefore empty. Both ledger rows are re-moded in the one change.
+- **`local-recipes` is the operator's personal lab (ruling 18).** It composes `interpreter`, `node`, `python`, `spec-kit`, `build`, `conda-smithy`, `shellcheck` and `local-recipes` and sits outside every solve-group. Story 159.6's "the operator rules on its purpose first" is answered; its dependency table stays the operator's.
+- **`src/sentinel` is archived (ruling 19)** to `archive/src/sentinel/`, with `conf/base/knowledge.yml`; the named gap of its four uncollected tests closes.
+- **The `conda-smithy` environment retires (ruling 21)**; its features stay defined and the lab composes them. The `lint` task moves to `cfe-tasks` and runs the linter through `pixi exec` at the one pin.
+- **The edge list is five, not eleven (rulings 4 and 22).** `local-recipes`, `grayskull`, `dbgpt-sidecar`, and `platform-dev` with `python-agent-platform` in solve-group `platform`; 31 environments are in `estate`. The parity check reads both groups.
+
 ### Story 159.1: a guard names every active reference to the factory environment, and the hook denies an outward submission whatever environment runs it
 
 As an operator who wants nothing to run in `local-recipes`,
@@ -11185,7 +11192,7 @@ So that the decoupling holds after it lands and the new environment starts under
 **When** the guard reads executable and configuration text across the tracked tree, starting from a baseline of known offenders that only shrinks and exempting by name the window refusal's rule, its roster entry, its tests and the guard's fixtures (the exemption list lives in the guard and Story 159.6 deletes it), the denial keys on the task name and not on the environment's name, and `steward init` gains one readiness row for a tool entry whose command sits under `.pixi/envs/local-recipes`
 **Then** the guard exits 0 on `main` and exits 1, naming file and line, on a planted `-e local-recipes` argv, a planted `.pixi/envs/local-recipes` path and a planted workflow line `environments: local-recipes`, and exits 0 on the same text in a comment or a docstring; the hook's tests deny `pixi run -e <any environment> submit-pr <recipe>` and `prepare-pr <recipe>` and allow each with `--dry-run`, with the roster entry's reason; `steward init` marks a planted tool entry under the environment's prefix
 **And** every pytest AC reads skips from its JUnit report (`skipped == 0`), names its test functions and runs `--frozen`; a change to `session_denials` or its `trigger` text is a governance act landed with its matcher; the baseline reaches empty in Story 159.4, apart from the named window-rule exemptions that Story 159.6 removes
-**Status:** backlog
+**Status:** done
 
 ### Story 159.2: the recipe factory gets its own slim environment, cfe, and the pinning is read from the running prefix
 
@@ -11200,7 +11207,7 @@ So that a recipe task, the full CFE net and the recipe MCP server run without th
 **When** `cfe` is composed from the marshal and doctor features, `build`, `grayskull` and two features of its own (a tasks-only feature, and a dependency feature holding only what the composed features lack, today `pyarrow`; `rattler-build` and `conda-forge-metadata` are `pyforge-mason`'s own pins, which `cfe` names by composing that feature or one shared declaration and never copies, the solve re-trialled), the six files read the file from `$CONDA_PREFIX`, the tasks move by header rename with each name in one feature, `pyforge-foundry-full` composes the two new features, and the hook rule is generalised to every task a feature other than `local-recipes` owns, read live from `pixi.toml`; `conda-smithy`, `google-cloud-bigquery`, `appthreat-vulnerability-db`, `dagster`, `transformers`, `llama.cpp` and `wagtail` are not in `cfe`
 **Then** `pixi install -e cfe` from cold lands under 2.5 GiB on disk (about 1.9 GB in the trial); `pixi run -e cfe test-ci` runs; with `local-recipes` not installed, `mason recipe build` of a recipe using `${{ python_min }}` renders with the overlay in `pyforge-mason` and in `pyforge-guild`, and `pixi run -e cfe recipe-build` does in `cfe`; `conda_build_config.yaml` exists at each of the three prefixes; a test fails when a task name is defined in two features composed into one environment; `pixi run -e local-recipes <task>` is refused by the hook, with the roster's reason, for a task in `cfe-tasks` and for a moved atlas task (planted cases in `test_pre_shell_hook.py`); `sbom-gaps-check` stays green with the `pin:pyarrow` row gone
 **And** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; `pixi.toml`, `pixi.lock` and `environment.yaml` move in one change; `cfe` joins no solve-group in this Story
-**Status:** backlog
+**Status:** done
 
 ### Story 159.3: lint reaches conda-smithy through pixi exec at one pin, and its stub follows the pinned version
 
@@ -11215,7 +11222,7 @@ So that `validate` reports the linter's findings in `cfe` and the suite makes no
 **When** the lint child is `pixi exec --spec "conda-smithy==<pin>" conda-smithy recipe-lint --conda-forge <dir>`, the pin is spelled in one place and a test fails on a second spelling, the child's timeout is raised for the `pixi exec` path or the cold solve is warmed separately so a timeout is a reported failure and never "not available", the stub is ported to the pinned version, and the four in-process tests run in a lane that holds `conda_smithy`
 **Then** `pixi run -e cfe test-ci` exits 0 with the lint leg run (about 40 s more than without it in the trial, warm); a recipe's `validate` reports the linter's findings and never "not available", a cold machine included; no suite request reaches GitHub, held by the trap tests that fail on one
 **And** the CFE edits land as a `retro(cfe):` commit that moves the skill's `CHANGELOG.md`; a cold `pixi exec` solve is measured and named in the Story's evidence (it downloads the linter's own environment on the first lint of a machine)
-**Status:** backlog
+**Status:** done
 
 ### Story 159.4: every caller of the factory environment moves to cfe or the Guild, and the dead tasks retire
 
@@ -11230,7 +11237,7 @@ So that nothing the estate runs invokes `local-recipes` and the guard's baseline
 **When** each caller names `cfe` or the Guild, `verify-env` verifies `cfe` (its environment-name test changes and its `conda_smithy` probe goes, since `cfe` carries none), the nine of ten Guild-type tasks that need no factory libraries run from `guild-tasks`, the Kedro prototype's four tasks and `test-packaging` run from the `pyforge-atlas` feature with the description corrected, the `wiki-*` tasks are removed, `wiki-test` included (scribe rules on `src/sentinel` and on where its four tests run), `google-cloud-bigquery` stays a recorded fat-only pin, the pinned tests and the generated pages follow, each of those three configs names `cfe` when it lands (or joins this Story's Surface), the prose that names the environment is swept for accuracy, and the guard's baseline is emptied
 **Then** the guard of Story 159.1 exits 0 with an empty baseline, apart from the named window-rule exemptions Story 159.6 removes; no workflow installs the environment and `cfe-regression-net` runs the full net in `cfe` on push to `main` and on dispatch with no disk-freeing step; `pixi run -e pyforge-guild <task>` works for each moved Guild-type task and `pixi run -e pyforge-atlas <task>` for each moved atlas task; a test fails when a `wiki-*` task returns; `steward estate verify` passes with `verify-env` against `cfe`
 **And** the operator re-points the two entries of `~/.claude.json` once `cfe` exists, and an agent writes none (CAP-187); the amended capability texts are rendered under the operator's approval in session; the CFE edits land as `retro(cfe):` commits
-**Status:** backlog
+**Status:** done
 
 ### Story 159.5: the environments that can share a solve do, with pyarrow 25, and a parity check and an edge list hold it
 
@@ -11245,7 +11252,7 @@ So that what the type gate checks, what a station suite tests and what a dispatc
 **When** every environment whose dependencies solve with the union joins one group (the 26 environments of the trial, `cfe`, `pyforge-foundry-full-stack`, `vuln-db`, `gcloud` and `pyforge-scribe-pg` among them, and `platform-object-storage`, which already solves inside the group through the stack, trialled first), the `pyarrow` floors are 25, a parity check reads the lock, and the edge list is derived from `pixi.toml` and checked as `docs/foundry/sbom-gaps.md` is
 **Then** the parity check exits 0 on `main` for linux-64, osx-arm64-min and win-64 (the lock's platform names) and exits 1, naming the package and the environments, on a planted lock in which one member differs, and on a named platform absent from the lock; the edge check exits 1 for an environment outside the group with no row and for a row naming an environment inside; every outside environment carries a reason and an owner, and the list equals the set derived from `pixi.toml` (eleven environments on 2026-12-03); every station suite and the live-tree halves, `lint-types`, the Platform CI suite, the coverage gates and the docs-site and Pages build pass on the new lock, and a full-scope `pr-preflight` exits 0
 **And** the lock is rewritten once, so every environment's CI cache misses once; atlas's chain dates forward for its two manifests; no pin is lowered and no hold is added; the stale `pyarrow-core` note is corrected by an addendum, never edited in place; the ledger row of CAP-189 is re-moded from `B-only` to `rebuild` (state `planned`, rule 10) in this change, since the check never revisits a `B-only` row
-**Status:** backlog
+**Status:** done
 
 ### Story 159.6: the rollback window closes and the factory environment composes no task feature
 
@@ -11260,7 +11267,7 @@ So that the environment is a definition and not a place any task can run.
 **When** this Story merges, the window is over: the environment's feature list drops those four features (its own dependency table keeps their packages, since it repeats the `grayskull` and `conda-smithy` pins), the hook's refusal for a task that no longer resolves there is dropped as dead text, and the guard's window exemptions are deleted
 **Then** `pixi.toml` still defines `local-recipes` and `[feature.local-recipes.dependencies]`; `pixi run -e local-recipes <task>` reports the task does not exist for each task another environment provides; the guard and the parity and edge checks stay green; the four readers of the dependency table pass unchanged
 **And** shrinking the environment's dependencies is not in this Story: the operator rules on its purpose first (a rollback path, a personal lab or a reference list); the ledger row of CAP-187 is re-moded from `B-only` to `rebuild` (state `planned`, rule 10) in this change, the last Story that carries it
-**Status:** backlog
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

@@ -5,7 +5,7 @@ sources:
   - .agents/hooks.json
   - .agents/mcp_config.json
   - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Antigravity developer startup
@@ -31,7 +31,7 @@ Use the Antigravity CLI (`agy`) to open an agent session on this repository that
 | `.gemini/settings.json` | Sets `context.fileName` to `["AGENTS.md", "GEMINI.md"]`, so Gemini CLI and Antigravity load `AGENTS.md` first. Without it they never read `AGENTS.md`. |
 | `GEMINI.md` | The Gemini-only addendum. It points back at `AGENTS.md` and must not repeat it. |
 | `.agents/hooks.json` | Registers the session hook, `.claude/hooks/pre-shell.py`, as `pyforge-session-guardrails` on `PreToolUse` for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, and its matcher also names `agy`'s model-facing `sed_file`, `notebook_edit`, `send_command_input` and `notebook_execution`, whose hook-facing names are unverified. `agy -p "/hooks"` lists it `enabled`. |
-| `.agents/mcp_config.json` | Gives `agy` the repository's MCP server, `conda_forge_server`, launched with `pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py` from the repository root. The first launch materializes the large `local-recipes` environment. |
+| `.agents/mcp_config.json` | Gives `agy` the repository's MCP server, `conda_forge_server`, launched with `pixi run --frozen -e cfe python .claude/tools/conda_forge_server.py` from the repository root. The first launch materializes the `cfe` recipe-factory environment (about 1.9 GB). |
 
 [How to configure your coding agent](configure-your-coding-agent.md) covers the other harnesses.
 

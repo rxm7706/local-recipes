@@ -20,14 +20,14 @@ whenever pyforge-atlas changes so the viz never drifts.
 ## Regenerate + run
 
 ```bash
-pixi run -e local-recipes regenerate-kedro-viz-proto   # re-mirror + render docs/dag.svg + dag.drawio
-pixi run -e local-recipes kedro-run-proto              # <1 s smoke run (77 stub tasks)
-pixi run -e local-recipes kedro-viz-proto              # interactive DAG in the browser
-pixi run -e local-recipes capture-kedro-viz-proto      # snapshot the REAL kedro-viz UI (dark), full + per-pipeline → docs/kedro-viz-*.png + gallery.html
+pixi run -e pyforge-atlas regenerate-kedro-viz-proto   # re-mirror + render docs/dag.svg + dag.drawio
+pixi run -e pyforge-atlas kedro-run-proto              # <1 s smoke run (77 stub tasks)
+pixi run -e pyforge-atlas kedro-viz-proto              # interactive DAG in the browser
+pixi run -e pyforge-atlas capture-kedro-viz-proto      # snapshot the REAL kedro-viz UI (dark), full + per-pipeline → docs/kedro-viz-*.png + gallery.html
 # static SPA export: `cd` here, then `kedro viz build`  (build/ is gitignored)
 ```
 
-Both `kedro` and `kedro-viz` are already in the `local-recipes` pixi env.
+Both `kedro` and `kedro-viz` are already in the `pyforge-atlas` pixi env.
 
 ## The DAG (mirrors pyforge-atlas — 77 nodes across 7 pipelines)
 
@@ -66,8 +66,7 @@ feature-tour popup pre-seeded into kedro-viz's own localStorage:
   directly in a browser.
 
 **2. Static Graphviz renders** — `regenerate-kedro-viz-proto` also renders
-always-accurate vector images (via Graphviz `dot` + `graphviz2drawio` — both in
-the `local-recipes` env), a cleaner non-native layout that stays legible when
+always-accurate vector images (via Graphviz `dot` + `graphviz2drawio`), a cleaner non-native layout that stays legible when
 zoomed and never goes stale:
 
 - **`docs/dag.svg`** — the full DAG (zoomable; dataset ellipses colored by

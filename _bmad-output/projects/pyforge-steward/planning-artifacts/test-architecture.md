@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 943a160a702b4430
+source_fingerprint: 4b0703cf4bce8cbb
 story_count: 604
-test_file_count: 188
+test_file_count: 189
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -21,10 +21,10 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Station:** `pyforge-steward`
 - **Stories parsed:** 604
 - **Epics parsed:** 159
-- **Test files inventoried:** 188 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 189 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `943a160a702b4430`
+- **Source fingerprint:** `4b0703cf4bce8cbb`
 
 ## Risk Assessment
 
@@ -230,6 +230,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pages_workflow.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_pixi_task_names_one_per_environment.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_portability.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py` | meta | none observed |

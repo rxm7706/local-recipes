@@ -1000,7 +1000,7 @@ def _probe_tool_entries(run: _Run, probe: Mapping[str, Any]) -> Outcome:
         return Outcome(OK, f"{raw} does not exist, so no entry of it runs a command under {prefix}")
     try:
         doc = json.loads(path.read_text(encoding="utf-8"))
-    except (OSError, UnicodeDecodeError, ValueError):
+    except OSError, UnicodeDecodeError, ValueError:
         return Outcome(FAIL, f"{raw} could not be read as JSON, so its entries could not be checked")
     names = _tool_entries_under(doc, prefix)
     if names:

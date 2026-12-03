@@ -7,7 +7,7 @@ preview = ["pixi-build"]  # enable the pixi build backend for the ./src/shared/p
 # NOTE: Gemini PR#49 suggested a `[workspace] members = [...]` key, but pixi
 # (through 0.72.2) has no such key — workspace members are declared via path
 # dependencies (see [feature.pyforge-warden.dependencies]).
-requires-pixi = ">=0.85.0"  # single pixi floor for the workspace. The sites that carry a pixi version are listed in ONE place: SITES in scripts/pixi_version_registry.py. This comment states no total as a rule, because every total written here went stale; run `pixi run -e pyforge-guild pixi-version-check` for the live count (counted 2026-11-18: 18 registered sites carrying 24 pins, all at 0.80.0). pixi-version-check fails on any drift; `pixi run -e local-recipes bump-pixi-version -- <version>` rewrites every site and regenerates environment.yaml.
+requires-pixi = ">=0.85.0"  # single pixi floor for the workspace. The sites that carry a pixi version are listed in ONE place: SITES in scripts/pixi_version_registry.py. This comment states no total as a rule, because every total written here went stale; run `pixi run -e pyforge-guild pixi-version-check` for the live count (counted 2026-11-18: 18 registered sites carrying 24 pins, all at 0.80.0). pixi-version-check fails on any drift; `pixi run -e pyforge-guild bump-pixi-version -- <version>` rewrites every site and regenerates environment.yaml.
 
 # History, superseded by the registry (the two comment lines below describe earlier states, not the present):
 # Read that sentence as the CURRENT STATE, not as history: an earlier revision said "NINE places … ALL NINE ARE 0.76.1", the state DW-7-1-2 recorded and resolved on 2026-08-09, and everything except the root Containerfile has since moved to 0.76.2. The TOTAL has now been wrong three times: it omitted herald-live-demo.yml's three pins, then Story 10.3 added a site of its own, then a revision numbered the list correctly while leaving the headline at THIRTEEN — the numeral is the part that rots, which is why counting the enumeration beats reading the total. DW-7-1-2 itself is RESOLVED (see the pyforge-steward deferred-work ledger); what survives it is its residual, restated here: the four-plus EXACT sites are the sharp ones — any one below this floor installs a pixi that refuses to parse this manifest, which is exactly the failure `sync-pypi-mappings` shipped at 0.73.0. 0.71+ is a hard floor regardless: the named platform entry `osx-arm64-min` ({ name, platform, macos }) replaced the deprecated [system-requirements] table and older pixi cannot read it. The pin sites should follow the LOCK'S PRODUCER, the rule pages.yml states for itself ("pixi-version stays pinned to the lock's producer... Bump it in step with pixi.lock"). NOTHING ENFORCES ANY OF THIS — the equality is comment-maintained, which is how it drifted three ways before, how the herald pins and the root Containerfile went unnoticed, and how this very sentence's own total went stale three times; a detector is the durable fix -- and, as of the dbgpt-sidecar Containerfile's discovery (a FOURTH drift, an entire unregistered site rather than a stale numeral), finally exists: see the requires-pixi comment above.
@@ -64,6 +64,13 @@ truststore = ">=0.10.5"           # OS trust store for corporate CA / JFrog TLS
 # composes `spec-kit` right after it, except `pyforge-ci`.
 [feature.spec-kit.dependencies]
 spec-kit = ">=1.2.0"             # Spec-kit for spec-driven development
+
+[activation.env]
+# steward Story 159.3 (spec-pyforge-steward CAP-188): THE one spelling of the conda-smithy the recipe lint runs,
+# through `pixi exec` (conda-smithy cannot join an environment: `sbom-conda-smithy-co-solve`). Every environment
+# that composes the default feature exports it -- `cfe`, `conda-smithy` and the lab. A meta-test fails on a
+# second spelling of a conda-smithy version in code or configuration.
+CFE_CONDA_SMITHY_SPEC = "conda-smithy==2026.12.2"
 
 [feature.build.dependencies]
 conda = ">=26.5.0"                # conda package manager
@@ -140,9 +147,9 @@ cmd = "cd recipes && grayskull cran --strict-conda-forge"
 
 [feature.conda-smithy.dependencies]
 conda-smithy = ">=3.44.6,<4"      # feedstock generator + recipe linter (NOTE: CalVer 2026.x needs the `conda` pkg, not in this env — for CI-parity lint use `pixi exec conda-smithy recipe-lint`)
-[feature.conda-smithy.tasks.lint]
+[feature.cfe-tasks.tasks.lint]
 description = "Lint every recipe with the CI-parity conda-smithy (the CalVer 2026.x line the conda-forge webservice runs, solved ephemerally by `pixi exec` because it hard-depends on the `conda` package this env cannot carry -- G65). Passes only directories that hold a recipe.yaml or meta.yaml: `recipes/*` also matches holding dirs (broken-recipes, sample, ...) and the linter aborts the whole run on the first one. Until 2026-09-05 this task ran the env's pinned 3.62.0, which cannot lint a v1 cross-compile `if/then` build block at all (hint_suggest_noarch .startswith on a mapping; recipes/array-record). The --conda-forge mode calls GitHub per recipe through os.environ[GH_TOKEN] (anonymous = 60 req/h, and a corpus this size crawls); the task exports `gh auth token` when GH_TOKEN is unset. Budget an hour for the whole corpus -- pass a single `recipes/<name>` via `conda-smithy recipe-lint --conda-forge recipes/<name>` (G65) for one recipe."
-cmd = """bash -c 'export GH_TOKEN="${GH_TOKEN:-$(gh auth token 2>/dev/null)}"; exec pixi exec --spec "conda-smithy>=2026.6.14" conda-smithy recipe-lint --conda-forge $(for d in recipes/*/; do { [ -f "${d}recipe.yaml" ] || [ -f "${d}meta.yaml" ]; } && printf "%s " "${d%/}"; done)'"""
+cmd = """bash -c 'export GH_TOKEN="${GH_TOKEN:-$(gh auth token 2>/dev/null)}"; exec pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy recipe-lint --conda-forge $(for d in recipes/*/; do { [ -f "${d}recipe.yaml" ] || [ -f "${d}meta.yaml" ]; } && printf "%s " "${d%/}"; done)'"""
 
 [feature.shellcheck]
 # merge this with `conda-smithy` when available for `linux-ppc64le`
@@ -425,7 +432,7 @@ mcp-host-serve = { cmd = "uvicorn mcp_host.app:app --host 127.0.0.1 --port 8090"
 # Stays a separate solve from the image (psycopg3 here vs image psycopg2).
 # The former src/platform/requirements/{base,production,local}.txt chain is
 # retired — do not resurrect it. Guard:
-#   pixi run -e local-recipes platform-ci-test-requirements-check
+#   pixi run -e pyforge-guild platform-ci-test-requirements-check
 platforms = ["linux-64", "osx-arm64-min"]
 
 [feature.platform-ci-test.dependencies]
@@ -555,6 +562,7 @@ rcssmin = ">=1.2.2"
 # argparse dispatcher. FR-41 forbids a CLI framework, so there is deliberately no
 # click/typer here. Spec: _bmad-output/projects/pyforge-mason/planning-artifacts/.
 [feature.pyforge-mason.dependencies]
+conda-forge-pinning = "*"         # steward Story 159.2 (spec-pyforge-steward CAP-190, ruling 13): a recipe build reads the pinning from its own prefix
 pyforge-mason = { path = "src/shared/packages/pyforge-mason" }  # -> built conda pkg
 pyforge-core = { path = "src/shared/packages/pyforge-core" }  # Story 14.3, CAP-5: errors.py's MasonError re-parents to pyforge.core.errors.PyforgeError -- also a package run-dep (mirrors [feature.pyforge-warden.dependencies]'s identical edge)
 pyforge-testing-kit = { path = "src/shared/packages/pyforge-testing-kit" }  # retro-2026-09-04 action item 11: branch_diff_guard.py shared by tests/conftest.py + tests/meta/*.py (test-time only; not a package run-dep)
@@ -595,7 +603,7 @@ cmd = "pytest src/shared/packages/pyforge-mason/tests/unit src/shared/packages/p
 env = { PYTHONPATH = "src/shared/packages/pyforge-mason/src:scripts" }
 
 [feature.pyforge-mason.tasks.pyforge-mason-recipe-build-smoke]
-description = "Story 16.2: the first real estate caller of `mason recipe build` (FR-9's use-case, wired outside mason's own test tree) -- builds recipes/click-help-colors (a tiny, already-graduated noarch: python recipe with an explicit setuptools host dep and no ${{ python_min }} reference, chosen for a fast, dependency-light smoke build that needs neither the conda-forge-pinning overlay nor an isolated pip build-backend fetch) through `mason recipe build` against mason's own env, rather than `pixi run -e local-recipes recipe-build`. Wired into .github/workflows/pyforge-station-tests.yml's mason-live-test job (steward Story 124.2 moved it there from mason-test) so it runs on every execution of that lane, not only on demand. Does not replace the local-recipes route as the estate's primary recipe-build path."
+description = "Story 16.2: the first real estate caller of `mason recipe build` (FR-9's use-case, wired outside mason's own test tree) -- builds recipes/click-help-colors (a tiny, already-graduated noarch: python recipe with an explicit setuptools host dep and no ${{ python_min }} reference, chosen for a fast, dependency-light smoke build that needs neither the conda-forge-pinning overlay nor an isolated pip build-backend fetch) through `mason recipe build` against mason's own env, rather than `pixi run -e cfe recipe-build`. Wired into .github/workflows/pyforge-station-tests.yml's mason-live-test job (steward Story 124.2 moved it there from mason-test) so it runs on every execution of that lane, not only on demand. Does not replace the local-recipes route as the estate's primary recipe-build path."
 cmd = "mason recipe build recipes/click-help-colors"
 
 [feature.pyforge-mason.tasks.pyforge-mason-coverage-gate]
@@ -946,9 +954,8 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 # The DEFAULT environment for every agent and harness doing planning-chain work -- Claude,
 # Cursor (IDE + Cloud Agents), Copilot, Gemini, Marshal dispatch/spin. Carries the current
 # state of PyForge (core, doctor, marshal, steward, herald, scribe, mason, testing-kit) and NOTHING
-# of the recipe factory: local-recipes (222 deps, 171 tasks, 10 GB) is Mason's environment and
-# includes feature.guild-tasks (the moved tasks, no deps) so every `pixi run -e local-recipes
-# <guild task>` keeps working. Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
+# of the recipe factory, which runs in `cfe` (steward Story 159.2; `local-recipes` is the operator's
+# personal lab and runs no task). Tasks MOVE, never duplicate (Spec Constraint CAP-5): a task name
 # exists in one feature. Deps live HERE, not in guild-tasks -- see the banner at the task blocks.
 # The token-economy kit is on the floor by construction (CAP-5 corrected 2026-09-16 after
 # probing the lean pyforge-marshal env: no headroom; caveman is a per-harness skill, so the
@@ -957,6 +964,7 @@ cmd = "python -m pytest tests/scripts -q -n auto --dist loadgroup"
 # Scribe capture/recall run here too since 2026-09-19 (Story 19.2, the core package only); `scribe graph compile` with the graphify/cocoindex/postgres extras stays `-e pyforge-scribe` (those are heavy and already per-env).
 # Foundry mode: rebuild -- python-foundry re-derives the same split.
 [feature.pyforge-guild.dependencies]
+conda-forge-pinning = "*"         # steward Story 159.2 (spec-pyforge-steward CAP-190, ruling 13): a recipe build reads the pinning from its own prefix
 playwright = ">=1.64.0,<1.65"     # steward Story 131.1: one driver estate-wide (it arrives transitively here; the pin keeps it on the line the playwright-* browser packages carry)
 # steward Story 152.3 (herald Story 67.5, spec-pyforge-herald CAP-66): deck-trio and deck-export run here and measure in the
 # pinned headless shell (pyforge.herald.refresh.headless_shell reads this environment), never a system Chrome; without it
@@ -967,9 +975,9 @@ pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }      # run-deps
 # pyforge-warden is deliberately NOT here (found at the first solve, 2026-09-16): warden range-pins
 # its engine to the empirically-verified minor (`osv-scanner >=2.4.0,<2.5`, package.run-dependencies,
 # meta-test-enforced) while the factory pins `osv-scanner >=2.5.1`, so a warden-carrying feature
-# cannot be included by local-recipes. Doctor does not require warden at runtime (its run-deps are
+# could not be included by the old factory env. Doctor does not require warden at runtime (its run-deps are
 # jsonschema, pyyaml, mcp, pyforge-core) and degrades that seam to cannot-evaluate -- exactly how
-# detectors-ci has always run in local-recipes. The warden seam stays `-e pyforge-doctor` / `-e pyforge-warden`.
+# detectors-ci runs in the Guild. The warden seam stays `-e pyforge-doctor` / `-e pyforge-warden`.
 # pyforge-atlas is deliberately NOT here (operator decision 2026-09-28, spec-pyforge-steward/.memlog.md): it solves in
 # pyforge-foundry-full but its closure (kedro, dagster, duckdb, pandas, pyarrow, ibis, vizro, bokeh, …) adds ~257
 # packages / ~841 MB on linux-64 and moves the Guild's pins (libabseil, nodejs, protobuf, filelock via ibis); the atlas
@@ -1116,25 +1124,43 @@ git = ">=2.55.0"                  # the git every station suite and the prefligh
 bash = ">=5.2"                    # bash 4+ for the workflows' `declare -A` changes steps (stock macOS ships 3.2)
 findutils = ">=4.10.0"            # GNU find (`-printf`) for the workflow lines the steward suite executes
 
+[feature.cfe.dependencies]
+# steward Story 159.2 (spec-pyforge-steward CAP-188): only what the features `cfe` composes lack for the recipe
+# factory. `rattler-build`, `conda-forge-metadata` and `conda-forge-pinning` come from `pyforge-mason` and `build`,
+# composed by name and never copied (ruling 2); `pyarrow` is the estate group's floor (ruling 5).
+pyarrow = ">=25.0.0"
+
+[feature.cfe.activation]
+scripts = ["scripts/load-env.sh"]  # the factory reads .env as `local-recipes` did (CAP-188)
+
 [environments]
 # default-env: pyforge-guild
-# ^ Story 63.1 (CAP-5): the Guild's session environment is the default; `local-recipes` is Mason's.
+# ^ Story 63.1 (CAP-5): the Guild's session environment is the default; the recipe factory's is `cfe`
+#   (steward Story 159.2), and `local-recipes` is the operator's personal lab.
 # ^ The "default-env:" directive above tells scripts/load-env.sh which environment
 # to activate by default when entering this repository. Change the value to any
 # environment name defined below. If omitted, the first environment key is used.
 # linux only needs Python to run build-locally.py. Everything else happens in Docker.
-linux = ["interpreter", "node", "linux", "python", "spec-kit"]
+linux = { features = ["interpreter", "node", "linux", "python", "spec-kit"], solve-group = "estate" }
 # osx and win do run natively on the machine, so we need the build deps too
-osx = ["interpreter", "node", "osx", "python", "spec-kit", "build"]
-win = ["interpreter", "node", "win", "python", "spec-kit", "build"]
-build = ["interpreter", "node", "python", "spec-kit", "build"]
+osx = { features = ["interpreter", "node", "osx", "python", "spec-kit", "build"], solve-group = "estate" }
+win = { features = ["interpreter", "node", "win", "python", "spec-kit", "build"], solve-group = "estate" }
+build = { features = ["interpreter", "node", "python", "spec-kit", "build"], solve-group = "estate" }
 grayskull = ["interpreter", "node", "python", "spec-kit", "grayskull", "crm"]
-conda-smithy = ["interpreter", "node", "python", "spec-kit", "conda-smithy", "shellcheck"]
-local-recipes = ["interpreter", "node", "python", "spec-kit", "build", "grayskull", "conda-smithy", "local-recipes", "guild-tasks"]  # guild-tasks (tasks only, no deps) so every moved Guild task still resolves here (Story 63.1)
-pyforge-guild = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "openfeature-file-eval", "host-tools"], no-default-feature = true }
-default = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "host-tools"], no-default-feature = true }  # ALIAS of pyforge-guild (operator 2026-09-16, Story 63.1): pixi resolves a bare `pixi run <task>` that several envs provide to the env NAMED `default`, and bare `pixi shell` activates it -- so the Guild env is the default by the tool, not by a doc. Keep the two feature lists identical; `pyforge-guild` stays the name every surface uses.  # THE session default for agents/harnesses (steward Story 63.1, CAP-5); python feature = python, pixi, gh, gitpython, nodejs, pnpm, bmad-method, truststore; the spec-kit feature follows it (steward Story 103.3)
-vuln-db = ["interpreter", "node", "python", "spec-kit", "vuln-db"]
-gcloud = ["interpreter", "node", "python", "spec-kit", "gcloud-sdk"]
+# conda-smithy: the environment is retired (operator ruling of 2026-12-03, steward Epic 159). The lint runs
+# conda-smithy through `pixi exec` at the one pin `CFE_CONDA_SMITHY_SPEC`, from `cfe`; the `conda-smithy` and
+# `shellcheck` features stay as the data `docs/foundry/sbom-gaps.md` and `sbom-conda-smithy-co-solve` read.
+# local-recipes: the operator's personal lab (operator ruling of 2026-12-03). It stays defined and composes no
+# task feature, and nothing the estate runs invokes it (spec-pyforge-steward CAP-187, steward Epic 159): the
+# recipe factory runs in `cfe`. Its dependency table is the operator's; four readers parse it as data.
+# It also composes the `conda-smithy` and `shellcheck` features, whose environment was retired: they stay as
+# the data `docs/foundry/sbom-gaps.md` and `sbom-conda-smithy-co-solve` read, and an unused feature warns on
+# every pixi command.
+local-recipes = ["interpreter", "node", "python", "spec-kit", "build", "conda-smithy", "shellcheck", "local-recipes"]
+pyforge-guild = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "openfeature-file-eval", "host-tools"], no-default-feature = true, solve-group = "estate" }
+default = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "host-tools"], no-default-feature = true, solve-group = "estate" }  # ALIAS of pyforge-guild (operator 2026-09-16, Story 63.1): pixi resolves a bare `pixi run <task>` that several envs provide to the env NAMED `default`, and bare `pixi shell` activates it -- so the Guild env is the default by the tool, not by a doc. Keep the two feature lists identical; `pyforge-guild` stays the name every surface uses.  # THE session default for agents/harnesses (steward Story 63.1, CAP-5); python feature = python, pixi, gh, gitpython, nodejs, pnpm, bmad-method, truststore; the spec-kit feature follows it (steward Story 103.3)
+vuln-db = { features = ["interpreter", "node", "python", "spec-kit", "vuln-db"], solve-group = "estate" }
+gcloud = { features = ["interpreter", "node", "python", "spec-kit", "gcloud-sdk"], solve-group = "estate" }
 # pyforge-ci — the LEAN CI environment. feature.python gives pixi, bmad-method,
 # nodejs, gh, gitpython + truststore; feature.pyforge-ci adds everything
 # needed to BUILD and PUBLISH: wheel + sdist + .conda, to PyPI and conda-forge.
@@ -1175,63 +1201,63 @@ gcloud = ["interpreter", "node", "python", "spec-kit", "gcloud-sdk"]
 # build/publish surface without the 9.8 GB.
 #
 # Named to match the eight sibling pyforge-* envs so it sorts with the family.
-pyforge-ci = { features = ["interpreter", "node", "python", "pyforge-ci", "host-tools"], no-default-feature = true }
+pyforge-ci = { features = ["interpreter", "node", "python", "pyforge-ci", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean standalone-tool env (NFR1/NFR2): no-default-feature excludes the fat
 # default [dependencies] (python 3.14 + pixi + conda + pip + uv), so this env
 # carries only the built pyforge-warden package + its conda run-deps + pytest.
-pyforge-warden = { features = ["interpreter", "pyforge-warden", "host-tools"], no-default-feature = true }
+pyforge-warden = { features = ["interpreter", "pyforge-warden", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean atlas env (Story A1, AD-16/§ 2.5): no-default-feature excludes the fat
 # default [dependencies]; loop worktrees materialize THIS env, never the fat
 # local-recipes env — this is the worktree-affordability claim A3 measures.
-pyforge-atlas = { features = ["interpreter", "node", "pyforge-atlas", "host-tools"], no-default-feature = true }
+pyforge-atlas = { features = ["interpreter", "node", "pyforge-atlas", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean doctor env (Story 1.1): no-default-feature excludes the fat default
 # [dependencies]; carries only the built pyforge-doctor package + its conda
 # run-deps + pytest — mirrors pyforge-warden's/pyforge-atlas's lean shape.
-pyforge-doctor = { features = ["interpreter", "pyforge-doctor", "host-tools"], no-default-feature = true }
-detectors = { features = ["interpreter", "node", "detectors"], no-default-feature = true }  # the Detectors workflow's locked env (pixi first, pip fallback) -- PR #1043
+pyforge-doctor = { features = ["interpreter", "pyforge-doctor", "host-tools"], no-default-feature = true, solve-group = "estate" }
+detectors = { features = ["interpreter", "node", "detectors"], no-default-feature = true, solve-group = "estate" }  # the Detectors workflow's locked env (pixi first, pip fallback) -- PR #1043
 # Lean scribe env (Story 1.1, pyforge-warden mirror): no-default-feature
 # excludes the fat default [dependencies], so this env carries only the
 # built pyforge-scribe package + its runtime deps (typer, pydantic) + pytest.
-pyforge-scribe = { features = ["interpreter", "pyforge-scribe", "host-tools"], no-default-feature = true }
+pyforge-scribe = { features = ["interpreter", "pyforge-scribe", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # pyforge-scribe-pg: the scribe env PLUS the local PostgreSQL+pgvector server.
 # Separate because pgvector has no win-64 build; installing this env is how a
 # developer gets the database the durable GraphStore tests demand.
-pyforge-scribe-pg = { features = ["interpreter", "pyforge-scribe", "scribe-pg", "host-tools"], no-default-feature = true }
+pyforge-scribe-pg = { features = ["interpreter", "pyforge-scribe", "scribe-pg", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Standalone local object-storage server (Story 50.2) -- Silo (default) or
 # Garage, chosen at runtime via PYFORGE_OBJECT_STORAGE_BACKEND. Separate from
 # any station env: it carries no pyforge package, only the two server binaries.
-platform-object-storage = { features = ["interpreter", "platform-object-storage"], no-default-feature = true }
+platform-object-storage = { features = ["interpreter", "platform-object-storage"], no-default-feature = true, solve-group = "estate" }
 # Lean core env (Story 14.1, pyforge-scribe mirror): no-default-feature
 # excludes the fat default [dependencies], so this env carries only the
 # built pyforge-core package (stdlib only -- no third-party run-dep) + pytest.
-pyforge-core = { features = ["interpreter", "pyforge-core", "host-tools"], no-default-feature = true }
+pyforge-core = { features = ["interpreter", "pyforge-core", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean testing-kit env (Story 19.2 / FR-130, pyforge-core mirror): its own
 # package (Q-26, not pyforge.core.testing) that declares pyforge-core and
 # openfeature-sdk (Story 74.1); no-default-feature keeps it lean.
-pyforge-testing-kit = { features = ["interpreter", "pyforge-testing-kit", "host-tools"], no-default-feature = true }
+pyforge-testing-kit = { features = ["interpreter", "pyforge-testing-kit", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # BMad Method UI dashboards (docs/specs/bmad-loop-adoption.md W4): consumes the
 # LOCALLY-BUILT bmad-dashboard + mybmad-dashboard packages (consume-not-submit
 # mirrors of conda-forge/staged-recipes#33513) from ./build_artifacts/linux64.
-bmad-ui = { features = ["interpreter", "node", "bmad-ui"], no-default-feature = true }
+bmad-ui = { features = ["interpreter", "node", "bmad-ui"], no-default-feature = true, solve-group = "estate" }
 # Lean proof env for CAP-4's greenfield one-pin suite install
 # (spec-bmad-suite-metapackage): composes ONLY feature.bmad-suite-full --
 # solver smoke without pulling the fat local-recipes graph. Never composed
 # into local-recipes (see the [feature.bmad-suite-full] comment above).
-bmad-suite-full = { features = ["interpreter", "node", "bmad-suite-full"], no-default-feature = true }
+bmad-suite-full = { features = ["interpreter", "node", "bmad-suite-full"], no-default-feature = true, solve-group = "estate" }
 # Lean herald env (Story 1.1, warden/atlas mirror): no-default-feature
 # excludes the fat default [dependencies]; carries only the built
 # pyforge-herald package + pytest. Spec:
 # _bmad-output/projects/pyforge-herald/planning-artifacts/.
-pyforge-herald = { features = ["interpreter", "node", "pyforge-herald", "host-tools"], no-default-feature = true }
+pyforge-herald = { features = ["interpreter", "node", "pyforge-herald", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean mason env (Story 1.1): no-default-feature, so it carries only the built
 # pyforge-mason package + pytest + the two build frontends.
-pyforge-mason = { features = ["interpreter", "pyforge-mason", "host-tools"], no-default-feature = true }
+pyforge-mason = { features = ["interpreter", "pyforge-mason", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean steward env (Story 1.1, pyforge-warden mirror): same lean shape.
-pyforge-steward = { features = ["interpreter", "node", "pyforge-steward", "openfeature-file-eval", "host-tools"], no-default-feature = true }
+pyforge-steward = { features = ["interpreter", "node", "pyforge-steward", "openfeature-file-eval", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # Lean marshal env (Story 1.1, pyforge-warden mirror): no-default-feature,
 # so it carries only the built pyforge-marshal package + its conda
 # run-deps + pytest + import-linter.
-pyforge-marshal = { features = ["interpreter", "pyforge-marshal"], no-default-feature = true }
+pyforge-marshal = { features = ["interpreter", "pyforge-marshal"], no-default-feature = true, solve-group = "estate" }
 # pyforge-container (Story 7.1, "one build, whole Guild"): the whole-Guild
 # image env -- composes all eight lean per-station features into ONE
 # environment, same no-default-feature shape as pyforge-ci, so the
@@ -1239,7 +1265,7 @@ pyforge-marshal = { features = ["interpreter", "pyforge-marshal"], no-default-fe
 # `pixi install -e pyforge-container`. Features are referenced BY NAME (not
 # copied pins), so this tracks each station's deps automatically; it does
 # not curate or split any feature -- it only composes what already exists.
-pyforge-container = { features = ["interpreter", "node", "pyforge-marshal", "pyforge-steward", "pyforge-atlas", "pyforge-warden", "pyforge-doctor", "pyforge-mason", "pyforge-herald", "playwright-full-chromium", "pyforge-scribe", "host-tools"], no-default-feature = true }
+pyforge-container = { features = ["interpreter", "node", "pyforge-marshal", "pyforge-steward", "pyforge-atlas", "pyforge-warden", "pyforge-doctor", "pyforge-mason", "pyforge-herald", "playwright-full-chromium", "pyforge-scribe", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # pyforge-foundry-full (steward Story 63.5, 2026-09-20, operator ruling): the UNION of every PyForge
 # feature -- the eight stations, pyforge-core, pyforge-testing-kit, the Guild default and its tasks.
 # Not a runtime env (that is pyforge-guild, the bare minimum every harness gets) and not the recipe
@@ -1254,19 +1280,19 @@ pyforge-container = { features = ["interpreter", "node", "pyforge-marshal", "pyf
 # conda-smithy capping py-rattler <0.26 / conda <26.3. grayskull's own unversioned dependency still
 # brings conda-recipe-manager in, resolved to 0.5.0 (the last with no click cap); current crm and
 # feedrattler stay in the `grayskull` env.
-pyforge-foundry-full = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "pyforge-core", "pyforge-testing-kit", "pyforge-marshal", "pyforge-steward", "pyforge-atlas", "pyforge-warden", "pyforge-doctor", "pyforge-mason", "pyforge-herald", "playwright-full-chromium", "pyforge-scribe", "build", "grayskull", "host-tools"], no-default-feature = true }
+pyforge-foundry-full = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "pyforge-core", "pyforge-testing-kit", "pyforge-marshal", "pyforge-steward", "pyforge-atlas", "pyforge-warden", "pyforge-doctor", "pyforge-mason", "pyforge-herald", "playwright-full-chromium", "pyforge-scribe", "build", "grayskull", "cfe", "cfe-tasks", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # pyforge-foundry-full-stack (Story 67.1): the SBOM plus the platform's local stack -- the
 # platform-limited pieces (`platform-dev`'s PostgreSQL 17 / pgvector / redis-server,
 # `platform-object-storage`) layered on top, the way `pyforge-scribe-pg` layers `scribe-pg`. It
 # solves on linux-64 only, the one platform `platform-object-storage` declares (macOS laptops get
 # no layer env yet); the SBOM itself keeps osx-arm64 and win-64.
-pyforge-foundry-full-stack = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "pyforge-core", "pyforge-testing-kit", "pyforge-marshal", "pyforge-steward", "pyforge-atlas", "pyforge-warden", "pyforge-doctor", "pyforge-mason", "pyforge-herald", "playwright-full-chromium", "pyforge-scribe", "build", "grayskull", "platform-dev", "platform-object-storage", "host-tools"], no-default-feature = true }
+pyforge-foundry-full-stack = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-guild", "guild-tasks", "pyforge-core", "pyforge-testing-kit", "pyforge-marshal", "pyforge-steward", "pyforge-atlas", "pyforge-warden", "pyforge-doctor", "pyforge-mason", "pyforge-herald", "playwright-full-chromium", "pyforge-scribe", "build", "grayskull", "cfe", "cfe-tasks", "platform-dev", "platform-object-storage", "host-tools"], no-default-feature = true, solve-group = "estate" }
 # platform-dev (AD-16, Story 11.1): composes `platform-dev` (postgresql/
 # pgvector/redis-server/k8s CLIs) ONTO `python-agent-platform` (langflow/
 # dbgpt/django) so this ONE env is the full local Tier-1 dev baseline --
 # `pixi install -e platform-dev` alone provisions everything Epic 11's schema-
 # isolation work needs, no containers or managed services.
-platform-dev = { features = ["interpreter", "python-agent-platform", "platform-dev"], no-default-feature = true }
+platform-dev = { features = ["interpreter", "python-agent-platform", "platform-dev"], no-default-feature = true, solve-group = "platform" }  # with python-agent-platform: both cap pandas <3 (lfx) and mcp <2 (langflow), so neither joins `estate` (operator ruling of 2026-12-03, steward Epic 159)
 # dbgpt-sidecar (Story 10.5, AD-14 Pattern B): no-default-feature keeps the
 # fat default [dependencies] out, so this env carries ONLY `dbgpt-app` + its
 # pin_subpackage'd siblings -- deliberately NOT composed onto
@@ -1274,17 +1300,23 @@ platform-dev = { features = ["interpreter", "python-agent-platform", "platform-d
 # fastapi ranges). Materialized exclusively inside the sidecar Containerfile's
 # builder stage; not part of any developer's local dev baseline.
 dbgpt-sidecar = { features = ["interpreter", "dbgpt-sidecar"], no-default-feature = true }
-mcp-host = { features = ["interpreter", "node", "mcp-host"], no-default-feature = true }
+mcp-host = { features = ["interpreter", "node", "mcp-host"], no-default-feature = true, solve-group = "estate" }
 # platform-ci-test: slim conda env for Platform CI's `test` job only --
 # mirrors the retired requirements/{base,production,local}.txt pin set.
 # (Story 16.1: legacy pip backend removed — pixi platform-ci-test only.)
-platform-ci-test = { features = ["interpreter", "node", "platform-ci-test", "host-tools"], no-default-feature = true }  # host-tools (Story 128.1): git for the station-CLI tests on macOS, where /usr/bin/git is the Xcode stub
+platform-ci-test = { features = ["interpreter", "node", "platform-ci-test", "host-tools"], no-default-feature = true, solve-group = "estate" }  # host-tools (Story 128.1): git for the station-CLI tests on macOS, where /usr/bin/git is the Xcode stub
 # site — the doc-site build loop: python + jinja2 + pyyaml, nothing else.
-site = ["interpreter", "node", "site"]
+# cfe (steward Story 159.2, spec-pyforge-steward CAP-188): the recipe factory -- the conda-forge-expert scripts,
+# their regression net, the recipe builds and the recipe MCP server -- composed by feature name from marshal,
+# doctor and mason with `build` and `grayskull`. About 1.9 GB on disk, under the 2.5 GiB bound (ruling 15); no
+# dagster, transformers, llama.cpp or wagtail. conda-smithy is reached through `pixi exec`, not installed.
+cfe = { features = ["interpreter", "node", "python", "spec-kit", "pyforge-marshal", "pyforge-doctor", "pyforge-mason", "openfeature-file-eval", "build", "grayskull", "cfe", "cfe-tasks", "host-tools"], solve-group = "estate" }
+site = { features = ["interpreter", "node", "site"], solve-group = "estate" }
 
 [environments.python-agent-platform]
 features = ["interpreter", "python-agent-platform"]
 no-default-feature = true
+solve-group = "platform"  # with platform-dev (operator ruling of 2026-12-03, steward Epic 159)
 
 [feature.python-agent-platform.tasks.github-metrics-dlt]
 description = "Run the GitHub Projects V2 → github_metrics dlt pipeline (Story 12.8)."
@@ -1301,31 +1333,31 @@ env = { PYTHONPATH = "src/platform/ingest:src/shared/packages/pyforge-steward/sr
 scripts = ["scripts/load-env.sh"]
 env = { PYTHONWARNINGS = "ignore:Kedro is not yet fully compatible" }  # suppress kedro Python 3.14 compat warning
 
-[feature.local-recipes.tasks.sync-upstream-conda-forge]
+[feature.guild-tasks.tasks.sync-upstream-conda-forge]
 description = "Sync with upstream conda-forge/staged-recipes and rebase local commits"
 cmd = "bash scripts/sync-upstream-conda-forge.sh"
 
-[feature.local-recipes.tasks.verify-env]
-description = "Verify that the shell is running inside the local-recipes pixi environment"
-cmd = "bash scripts/ensure-local-recipes-env.sh"
+[feature.cfe-tasks.tasks.verify-env]
+description = "Steward Story 159.4: verify that the shell runs inside the recipe factory's `cfe` pixi environment and that rattler-build answers. Usage: pixi run -e cfe verify-env"
+cmd = "bash scripts/ensure-cfe-env.sh"
 
-[feature.local-recipes.tasks.env-inspect]
+[feature.cfe-tasks.tasks.env-inspect]
 description = "Inspect a pixi/conda env from multiple angles: default lists root packages; flags select mode (--audit / --freshness / --security / --bus-factor / --licenses / --sbom / --diff). Defaults to the active env; pass --environment NAME or --prefix PATH to inspect any env. Add --json for machine-readable output."
 cmd = "python .claude/scripts/conda-forge-expert/env_inspect.py"
 
-[feature.local-recipes.tasks.my-feedstocks]
+[feature.cfe-tasks.tasks.my-feedstocks]
 description = "Per-maintainer feedstock portfolio + --triage punch list (ranks by KEV/Critical CVEs, CI-red, stuck bots, upstream lag, open PRs/issues). Defaults to $GITHUB_USERNAME or $USER; override with --maintainer."
 cmd = "python .claude/scripts/conda-forge-expert/my_feedstocks.py"
 
 # --- Guild / planning tasks live in feature.guild-tasks (steward Story 63.1, CAP-5) -----------
 # Detectors, ledger sync, surface stamps, fleet-picture and the three preflight aggregates.
-# guild-tasks carries TASKS ONLY (no dependencies) and is included by both `-e pyforge-guild`
-# (the session default; deps come from feature.pyforge-guild) and `-e local-recipes`. It is a
-# separate feature from pyforge-guild because a deps-carrying feature cannot be included by
-# local-recipes: station packages range-pin their engines to the empirically-verified minor
+# guild-tasks carries TASKS ONLY (no dependencies) and is included by `-e pyforge-guild`
+# (the session default; deps come from feature.pyforge-guild) and the foundry union envs. It was
+# split from pyforge-guild because a deps-carrying feature could not be included by the old
+# factory env: station packages range-pin their engines to the empirically-verified minor
 # (pyforge-marshal `tomlkit >=0.13,<0.13.3`, pyforge-warden `osv-scanner >=2.4,<2.5`) while the
 # factory floats (`tomlkit >=0.15.1`, `osv-scanner >=2.5.1`) -- both found at the first solve,
-# 2026-09-16. One name, one feature: never re-add a copy under feature.local-recipes.
+# 2026-09-16. One name, one feature: never re-add a copy under another feature (steward Story 159.2 test).
 # Interleaved with the factory tasks on purpose -- the move is a header rename, so
 # `git blame` on every description survives.
 [feature.guild-tasks.tasks.bmad-preflight]
@@ -1336,8 +1368,8 @@ cmd = "pyforge steward session check"
 description = "Pluggable estate sprint ledger query CLI duty (Story 65.1, spec-pyforge-steward CAP-146..149). Reads each station's TRACKED planning-artifacts/sprint-status-ledger.yaml + epics.md; counts agree with fleet_scan.parse_sprint_status. --format: markdown (default), summary, json, table; flag-gated integrations read the one flagd tree (Story 76.3): sync-matrix/jira-csv/github-json (pyforge.steward.ledger_query_jira_github_matrix), herald-facts (pyforge.steward.ledger_query_herald_facts), atlas-dataset (pyforge.steward.ledger_query_vizro_dataset), static-dossier (pyforge.steward.ledger_query_dossier_export) -- open one with `-- --flag <short-or-tree-key>=true` or flag-overlays.json. stdout carries the payload only; `--output PATH` writes it to that file instead (stdout empty). Writes into no other station's tree by default."
 cmd = "steward ledger-query"
 
-[feature.local-recipes.tasks.tea-test-review]
-description = "Story 46.3 (spec-bmad-suite-lifecycle CAP-4 half): headless run of TEA's bmad-testarch-test-review skill (steward provision --module tea) against the PR's changed test files -- a Marshal review-lens / Warden-advisory precursor, never this task itself. Default: --base refs/remotes/origin/main --min-score 80 (the full refname: TEA diffs <base>...HEAD, and a short origin/main resolves to a local branch or tag of that name first -- steward Story 70.1). Override or add flags after `--`, e.g. `pixi run -e local-recipes tea-test-review -- --min-score 90`. Not a gate: never joins detectors/detectors-ci -- Warden's own PR-gate exit code is unaffected by this task's existence."
+[feature.guild-tasks.tasks.tea-test-review]
+description = "Story 46.3 (spec-bmad-suite-lifecycle CAP-4 half): headless run of TEA's bmad-testarch-test-review skill (steward provision --module tea) against the PR's changed test files -- a Marshal review-lens / Warden-advisory precursor, never this task itself. Default: --base refs/remotes/origin/main --min-score 80 (the full refname: TEA diffs <base>...HEAD, and a short origin/main resolves to a local branch or tag of that name first -- steward Story 70.1). Override or add flags after `--`, e.g. `pixi run -e pyforge-guild tea-test-review -- --min-score 90`. Not a gate: never joins detectors/detectors-ci -- Warden's own PR-gate exit code is unaffected by this task's existence."
 cmd = "tea-test-review --base refs/remotes/origin/main --min-score 80"
 
 [feature.guild-tasks.tasks.tea-playwright-all]
@@ -1381,8 +1413,8 @@ cmd = "python scripts/platform_ci_test_requirements_check.py"
 description = "Detector: every pixi-version pin site (CI workflows, the four Containerfiles, environment.yaml, pixi.toml's own feature floors) agrees with pixi.toml's requires-pixi floor. Registry lives in scripts/pixi_version_registry.py, not a hand-maintained comment — that comment drifted three times before this existed, most recently 2026-08-21 when a pixi upgrade left 10 external sites stale and one (src/platform/compose/dbgpt/Containerfile) unregistered entirely, breaking container-dbgpt CI. Reconciler: bump-pixi-version. Pass -- --json for machine output."
 cmd = "python scripts/pixi_version_check.py"
 
-[feature.local-recipes.tasks.bump-pixi-version]
-description = "Mutator: rewrite every site in scripts/pixi_version_registry.py to one target pixi version in a single pass, then regenerates environment.yaml with the real exporter and re-runs pixi-version-check to confirm convergence. Verifies the target ghcr.io/prefix-dev/pixi image tag exists first. Usage: pixi run -e local-recipes bump-pixi-version -- 0.78.0 (omit the version to re-converge sites to pixi.toml's current floor after fixing an unregistered one by hand)."
+[feature.guild-tasks.tasks.bump-pixi-version]
+description = "Mutator: rewrite every site in scripts/pixi_version_registry.py to one target pixi version in a single pass, then regenerates environment.yaml with the real exporter and re-runs pixi-version-check to confirm convergence. Verifies the target ghcr.io/prefix-dev/pixi image tag exists first. Usage: pixi run -e pyforge-guild bump-pixi-version -- 0.78.0 (omit the version to re-converge sites to pixi.toml's current floor after fixing an unregistered one by hand)."
 cmd = "python scripts/bump_pixi_version.py"
 
 [feature.guild-tasks.tasks.deferred-work-check]
@@ -1485,7 +1517,7 @@ cmd = "pytest tests/scripts/test_docs_gen_common.py tests/scripts/test_docs_pixi
 # test_pyforge_ci_is_stdlib_only.py checks. A new file guarded this way goes
 # on that list, or tests/scripts/test_pyforge_ci_is_stdlib_only.py reds.
 [feature.guild-tasks.tasks.test-ci-meta]
-description = "Story 117.8 (spec-pyforge-steward CAP-175, ruling D1): the pull-request lane of the CFE regression net -- the skill's tests/meta alone (7,792 tests, under pytest-xdist since mason Story 48.1; 80 s on one process before it; test_recipe_cbc_merges_with_pinning skips without conda_build), while `test-ci`, the full net in the 10 GB local-recipes env, runs on push-to-main and workflow_dispatch (cfe-regression-net.yml). Reads only; the skill tree and the test-ci task are untouched (conda-forge-expert and spec-pyforge-mason govern them)."
+description = "Story 117.8 (spec-pyforge-steward CAP-175, ruling D1): the pull-request lane of the CFE regression net -- the skill's tests/meta alone (7,792 tests, under pytest-xdist since mason Story 48.1; 80 s on one process before it; test_recipe_cbc_merges_with_pinning skips without conda_build), while `test-ci`, the full net in the `cfe` env, runs on push-to-main and workflow_dispatch (cfe-regression-net.yml). Reads only; the skill tree and the test-ci task are untouched (conda-forge-expert and spec-pyforge-mason govern them)."
 cmd = "pytest .claude/skills/conda-forge-expert/tests/meta -q -n auto --dist loadgroup"
 
 [feature.guild-tasks.tasks.scripts-lib-test]
@@ -1607,7 +1639,7 @@ cmd = "python scripts/ci_surface_gates.py --check"
 description = "Detector: a story's own documented **Deps:** names a story in a LATER epic, and bmad-loop cannot see it. `next_actionable` (bmad_loop.sprintstatus) is a strict file-order scan within the current epic with no depends_on concept at all — confirmed against the installed library. A plain `bmad-loop run` would dispatch the forward-dependent story the moment its own epic clears, burning a dev attempt on work that can't complete yet. Found live 2026-08-03 in marshal (2-3 deps S-3.2, 2-7 deps S-4.1, 8-5 deps S-10.2); the fix is the non-standard `blocked` status (the loader does not validate against STORY_STATUSES, same mechanism `optional` relies on), then `python scripts/promote_sprint_status.py`. COVERAGE is keyed on MACHINE-READABLE refs, four classes (reworked 2026-08-08): `measured` (every declaration resolved or explicitly none) · `partial` (a real dependency stated in a grammar DEP_RE cannot parse — the ratio is named, so a station can never read as fully verified; this is how mason reported clean with 0 of 30 declarations parseable) · `no-dispatch` (the ledger positively shows 0 actionable stories, so nothing can be dispatched early — a measured fact, NOT a parse-clean claim) · `unmeasured` (no declaration and work remains, or the ledger is unreadable). Grammar: `S-<epic>.<num>` story, `S-<epic>.*` whole epic, `<station>:S-<epic>.<num>` cross-station, `—` none; prose only as trailing context. Contract: archive/docs/dreams/bmad-loop-forward-dependency-blindness.md + its Spec under pyforge-marshal."
 cmd = "python -m pyforge.doctor.sources forward-dependency"
 
-[feature.local-recipes.tasks.seed-claude-consent]
+[feature.guild-tasks.tasks.seed-claude-consent]
 description = "Pre-approve the Claude CLI's per-workspace STARTUP dialogs (folder-trust, CLAUDE.md external-import) for every loop home, so an interactive prompt cannot stall an unattended run. These are NOT tool-permission prompts: loop sessions already run --permission-mode bypassPermissions, which is a different layer and did not suppress them — scribe 1.3 stalled 74 min anyway. OPERATOR DECISION 2026-07-31: this removes the one moment a human sees the list of files imported into the model's system context, and the imported file (.claude/memory/MEMORY.md) is AGENT-WRITTEN — scribe's own output. The residual control is that .claude/memory/** is git-tracked, so review the diff as instructions, not notes; and loop-stall-check catches any FUTURE prompt within 15 min. Scope is guarded to git worktrees under ~/.bmad-loops; atomic write with a .bak. Run `-- --check` for a read-only report. Contract: spec-bmad-loop-governance."
 cmd = "python scripts/seed_claude_consent.py"
 
@@ -1723,7 +1755,7 @@ cmd = "python scripts/memlog_fidelity_check.py"
 description = "Detector: the tracked sprint ledger versus git merge history, WITH DIRECTION (marshal FR-137/FR-138). `landed-but-unpromoted` — merge history names a story the ledger has not marked done — is the FAIL half and the incident this exists for. `done-but-unmerged` is advisory (WARN, never reds the run): a done flip absent from the ledger at the base ref AND unnamed by any merge subject. Both read git only, never the gitignored Tier-3 sprint-status.yaml — a statement of intent is not evidence of landing."
 cmd = "python -m pyforge.doctor.sources ledger-direction"
 
-[feature.local-recipes.tasks.dashboard-layout-check]
+[feature.guild-tasks.tasks.dashboard-layout-check]
 description = "Detector: the Guildhall console bar LOOKS right, not merely that its JavaScript runs (which is all check_render.js proves). Asserts chip edges, no overlap per row, one row above the 720px breakpoint, and no chip clipping its own label — across 6 viewport widths x 5 font-pressure steps via headless Chrome. Font pressure rather than live content, because both bugs it was written for are a function of text width and the live board is whatever it happens to be that minute. Reports UNKNOWN (exit 2) without a browser rather than claiming green. Contract: archive/docs/dreams/fidelity-enforcement.md."
 cmd = "python -m pyforge.doctor.sources check-layout"
 
@@ -1731,7 +1763,7 @@ cmd = "python -m pyforge.doctor.sources check-layout"
 description = "PyForge fleet progress REPORT: per-station done / in-progress / projected / blocked, plus an ATTENTION block naming anything that needs a human (escalation, dead run, idle-with-backlog, open PR). Read-only and NEVER gating -- always exits 0, unlike the six detectors. Counts come from each station's TRACKED planning-artifacts/sprint-status-ledger.yaml (the twin of the gitignored Tier-3 feed), never from an ad-hoc regex over commit subjects and never from docs/dashboard/data.js, which lags until a merge to main. Running stations are detected live from `marshal status --format json`, so a finished run flips to `complete` on its own rather than rotting in a hardcoded list."
 cmd = "python scripts/fleet_picture.py"
 
-[feature.local-recipes.tasks.fleet-poll-hourly]
+[feature.guild-tasks.tasks.fleet-poll-hourly]
 description = "Background hourly fleet poll at :30 past each hour — git pull/push on main and all pyforge loop homes, then emit AGENT_LOOP_TICK_fleet-poll to wake an agent for fleet-picture. Log: .cursor/fleet-poll.log"
 cmd = "bash scripts/fleet-poll-hourly.sh"
 
@@ -1798,7 +1830,7 @@ depends-on = [
 ]
 
 [feature.guild-tasks.tasks.sbom-laptop-gate]
-description = "Story 67.2 (fnd:CAP-13): prove the laptop needs nothing beyond pyforge-foundry-full — lint-types, every station suite, platform bring-up smoke (manifest policy subset + requirements retirement guard), then a pixi.lock channel audit and import probes. Never -e local-recipes. Exit 0 pass / 1 findings / 2 could-not-run (docs/reference/judgement-vocabulary.md)."
+description = "Story 67.2 (fnd:CAP-13): prove the laptop needs nothing beyond pyforge-foundry-full — lint-types, every station suite, platform bring-up smoke (manifest policy subset + requirements retirement guard), then a pixi.lock channel audit and import probes. Never the `local-recipes` lab environment. Exit 0 pass / 1 findings / 2 could-not-run (docs/reference/judgement-vocabulary.md)."
 cmd = "python scripts/sbom_laptop_gate.py"
 depends-on = [
   "lint-types",
@@ -1810,6 +1842,14 @@ depends-on = [
 [feature.guild-tasks.tasks.sbom-gaps-check]
 description = "Story 67.3 (fnd:CAP-13): read-only check that docs/foundry/sbom-gaps.md lists every feature outside pyforge-foundry-full and pyforge-foundry-full-stack and every fat-only local-recipes pin, each with promote / won't-do / upstream, a reason and an owner — derived from pixi.toml via scripts/sbom_gap_derive.py. Exit 0 pass / 1 findings (docs/reference/judgement-vocabulary.md)."
 cmd = "python scripts/sbom_gap_derive.py"
+
+[feature.guild-tasks.tasks.lock-parity-check]
+description = "steward Story 159.5 (spec-pyforge-steward CAP-189): read-only check that no package resolves to two versions inside a pixi solve-group (`estate`, `platform`) on linux-64, osx-arm64-min and win-64, read from pixi.lock. Exit 0 parity, 1 a finding naming the package, versions and environments (or an absent platform), 2 unreadable."
+cmd = "python scripts/lock_parity_check.py"
+
+[feature.guild-tasks.tasks.solve-group-edge-check]
+description = "steward Story 159.5 (spec-pyforge-steward CAP-189): read-only check that docs/foundry/solve-group-edge.yaml lists every environment outside the `estate` solve-group (derived from pixi.toml), each with a reason, an owner and its own group, and no environment inside. Exit 0 match, 1 a finding, 2 unreadable."
+cmd = "python scripts/solve_group_edge_check.py"
 
 [feature.guild-tasks.tasks.upstream-todos-check]
 description = "Story 67.4: read-only check that docs/foundry/upstream-todos.yaml covers every upstream sbom-gaps row, draft files match schema, and operator-only states are well-formed. Exit 0 pass / 1 findings / 2 could not run (docs/reference/judgement-vocabulary.md)."
@@ -1828,7 +1868,7 @@ Added 2026-09-14 after PR #1355 went red on two lanes that had NO local equivale
 `preflight-prove-rows` (steward Story 157.2, ruling D35) proves every fixed deferred-work row the branch resolves, hunk by hunk (`pyforge steward preflight prove-rows --per-hunk`), in the station environments the install phase materializes first; a row with an unpinned hunk reds it, and the receipt requires it green. It has no CI counterpart (it needs the station environments), so the full scope always runs it.
 NOT covered (needs Docker/podman or a live service): the container/guild-container jobs, atlas's Chromium/DuckDB/WASM setup, herald's browser check, and scribe's Postgres+pgvector service (`scribe-pg-up` first, or scribe's durable GraphStore tests error).
 
-Runs from `-e pyforge-guild` (the session default) as well as `-e local-recipes`: the `test-ci` leg is pinned to `local-recipes` because the CFE regression suite is a factory task that lives only there (found 2026-09-16, steward Story 63.1 -- the first `pr-preflight` from the Guild env failed with "could not find the task 'test-ci'"), the same per-leg pinning the two station aggregates already use. Fifth leg added the same day: `scripts-suite` (`tests/scripts`, the detectors.yml job `pyforge-doctor-scripts-test` in `-e pyforge-ci`) redded PR #1388 on a test that pinned a task to `feature.local-recipes` -- a CI lane this aggregate did not cover, the very gap it exists to close. Sixth leg added 2026-09-18 (herald Story 24.2, spec-pyforge-herald CAP-49, closes DW-FU-23-5): `site-check` (`-e site`) was the first docsite preflight leg (replaced 2026-10-10 by herald Story 27.5, spec-pyforge-herald CAP-52 / D8): `pages-check` (`-e site`) mirrors the `pages-check` step of `pages.yml` and is selected only when that workflow's own `paths` fire (steward Story 71.2); `site-check` retired 2026-10-15 with `docsite/` (herald Story 43.7), and `pages-check` is the one build check. Seventh leg added 2026-09-20 (doctor Story 30.2 review pass): `docs-map-render-test` -- a `tests/scripts/` file needing jsonschema (unavailable in `pyforge-ci`, stdlib-only as its env comment in pixi.toml defines; `pyforge-doctor-scripts-test` covers the stdlib-only subset) needs its OWN leg here rather than silently only ever skipping. Eighth leg added 2026-09-24 (doctor Story 30.3, spec-pyforge-doctor CAP-84): `docs-gen-test` -- the five reference-page generators import PyYAML via `_docs_gen_common.py`, which `pyforge-ci` does not carry (each test file skips cleanly there via `pytest.importorskip`), so this gets its own leg rather than relying on `pyforge-doctor-scripts-test`. Ninth leg added 2026-10-01 (doctor Story 39.1): `pyforge-doctor-aggregate-scripts-test` (`-e pyforge-doctor`) -- doctor Story 38.5 added a second Detectors `scripts-suite` step that runs `tests/scripts/test_detectors_doctor_sources.py` under `pyforge-doctor`, because its aggregate tests skip in `pyforge-ci`, and no leg here ran it, so those tests only ever skipped locally. A doctor meta-test (`tests/meta/test_preflight_mirrors_scripts_suite.py`) now reds any `scripts-suite` step that is not a leg here. Tenth leg added 2026-10-08 (herald Story 27.4, spec-pyforge-herald CAP-52): `docs-site-validate` (`-e site`) mirrors the link, sidebar-order and map checks `docsite-check.yml` runs on every PR touching `docs/**` or `docs-site/**`; without it a broken docs link or a sidebar out of `docs/map.yaml` order could pass every local gate. It needs node and docs-site's npm install (the map check reads YAML; herald Story 43.7), no build; steward Story 71.2 selects it from `docsite-check.yml`'s `paths` alongside `pages-check`. Eleventh leg added 2026-10-14 (atlas Story 31.1, spec-pyforge-atlas CAP-20 / spec-pyforge-steward CAP-153): `{ task = "mypy", environment = "pyforge-foundry-full" }` — the same `mypy` task CI's `lint-types.yml` runs after Guild `lint-types`, so atlas is checked against real Vizro/Dagster/Kedro/Bokeh types before push. Twelfth leg added 2026-10-16 (herald Story 45.1): `{ task = "docs-site-install", environment = "site" }`, declared before `pyforge-station-tests` so that, among the docs-site lanes that run one at a time (steward Story 105.1), the install takes the first turn and herald's built-site tests read this run's install. pr-preflight selects it when herald's job or pages.yml fires (herald's job runs `pyforge-herald-test-built`), and a touched run keeps it beside any kept docs-site lane. `pyforge-herald-test` itself stays npm-free, because `pyforge-station-tests` and the SBOM laptop gate run it (fnd:CAP-13). Thirteenth leg added 2026-10-17 (steward Story 103.3, spec-pyforge-steward CAP-5): `scripts-lib-test` -- `pyforge-ci` became stdlib-only (the `spec-kit` feature left it), so the `tests/scripts` files that need PyYAML, jsonschema or ruamel.yaml skip in `pyforge-doctor-scripts-test`, and the Detectors `scripts-suite` job's third step runs them in `pyforge-guild`; this leg runs the same task, so they are not left only ever skipping locally. Fourteenth leg added 2026-10-25 (steward Story 71.14, spec-pyforge-steward CAP-159): `{ task = "pyforge-deps-test", environment = "pyforge-ci" }` -- the dependency-completeness test (`tests/packaging/test_dependency_completeness.py`) ran on no PR and in no lane, so atlas Story 37.7's undeclared `numpy` reached `main` (`DW-atlas-retro-2026-10-15-4`); the Detectors `scripts-suite` job's fourth step runs the same task, and a touched run keeps it when a `pyforge-*` package's manifest or Python under its `src/` changed. Fifteenth leg added 2026-11-29 (steward Story 153.2, spec-pyforge-steward CAP-159): `platform-ci-local-test` -- herald's PR #2458 passed a full preflight of fifty lanes, then Platform CI's `checks` job went red, because Platform CI's steps call ruff, mypy and pytest directly and no lane matched them. docs/governance/ci-surfaces.yaml names this task the local twin of Platform CI's `checks` and `test` jobs, and the preflight runs a registered twin exactly when CI's own rules would run its job; a steward meta-test (`tests/meta/test_ci_twin_coverage.py`) reds a pull-request job the registry gives a twin no lane here runs."""
+Runs from `-e pyforge-guild` (the session default). The CFE regression suite is a factory task that lives only in `cfe` (steward Story 159.2); before that it lived in `local-recipes`, and the first `pr-preflight` from the Guild env failed on it (found 2026-09-16, steward Story 63.1 -- the first `pr-preflight` from the Guild env failed with "could not find the task 'test-ci'"), the same per-leg pinning the two station aggregates already use. Fifth leg added the same day: `scripts-suite` (`tests/scripts`, the detectors.yml job `pyforge-doctor-scripts-test` in `-e pyforge-ci`) redded PR #1388 on a test that pinned a task to `feature.local-recipes` -- a CI lane this aggregate did not cover, the very gap it exists to close. Sixth leg added 2026-09-18 (herald Story 24.2, spec-pyforge-herald CAP-49, closes DW-FU-23-5): `site-check` (`-e site`) was the first docsite preflight leg (replaced 2026-10-10 by herald Story 27.5, spec-pyforge-herald CAP-52 / D8): `pages-check` (`-e site`) mirrors the `pages-check` step of `pages.yml` and is selected only when that workflow's own `paths` fire (steward Story 71.2); `site-check` retired 2026-10-15 with `docsite/` (herald Story 43.7), and `pages-check` is the one build check. Seventh leg added 2026-09-20 (doctor Story 30.2 review pass): `docs-map-render-test` -- a `tests/scripts/` file needing jsonschema (unavailable in `pyforge-ci`, stdlib-only as its env comment in pixi.toml defines; `pyforge-doctor-scripts-test` covers the stdlib-only subset) needs its OWN leg here rather than silently only ever skipping. Eighth leg added 2026-09-24 (doctor Story 30.3, spec-pyforge-doctor CAP-84): `docs-gen-test` -- the five reference-page generators import PyYAML via `_docs_gen_common.py`, which `pyforge-ci` does not carry (each test file skips cleanly there via `pytest.importorskip`), so this gets its own leg rather than relying on `pyforge-doctor-scripts-test`. Ninth leg added 2026-10-01 (doctor Story 39.1): `pyforge-doctor-aggregate-scripts-test` (`-e pyforge-doctor`) -- doctor Story 38.5 added a second Detectors `scripts-suite` step that runs `tests/scripts/test_detectors_doctor_sources.py` under `pyforge-doctor`, because its aggregate tests skip in `pyforge-ci`, and no leg here ran it, so those tests only ever skipped locally. A doctor meta-test (`tests/meta/test_preflight_mirrors_scripts_suite.py`) now reds any `scripts-suite` step that is not a leg here. Tenth leg added 2026-10-08 (herald Story 27.4, spec-pyforge-herald CAP-52): `docs-site-validate` (`-e site`) mirrors the link, sidebar-order and map checks `docsite-check.yml` runs on every PR touching `docs/**` or `docs-site/**`; without it a broken docs link or a sidebar out of `docs/map.yaml` order could pass every local gate. It needs node and docs-site's npm install (the map check reads YAML; herald Story 43.7), no build; steward Story 71.2 selects it from `docsite-check.yml`'s `paths` alongside `pages-check`. Eleventh leg added 2026-10-14 (atlas Story 31.1, spec-pyforge-atlas CAP-20 / spec-pyforge-steward CAP-153): `{ task = "mypy", environment = "pyforge-foundry-full" }` — the same `mypy` task CI's `lint-types.yml` runs after Guild `lint-types`, so atlas is checked against real Vizro/Dagster/Kedro/Bokeh types before push. Twelfth leg added 2026-10-16 (herald Story 45.1): `{ task = "docs-site-install", environment = "site" }`, declared before `pyforge-station-tests` so that, among the docs-site lanes that run one at a time (steward Story 105.1), the install takes the first turn and herald's built-site tests read this run's install. pr-preflight selects it when herald's job or pages.yml fires (herald's job runs `pyforge-herald-test-built`), and a touched run keeps it beside any kept docs-site lane. `pyforge-herald-test` itself stays npm-free, because `pyforge-station-tests` and the SBOM laptop gate run it (fnd:CAP-13). Thirteenth leg added 2026-10-17 (steward Story 103.3, spec-pyforge-steward CAP-5): `scripts-lib-test` -- `pyforge-ci` became stdlib-only (the `spec-kit` feature left it), so the `tests/scripts` files that need PyYAML, jsonschema or ruamel.yaml skip in `pyforge-doctor-scripts-test`, and the Detectors `scripts-suite` job's third step runs them in `pyforge-guild`; this leg runs the same task, so they are not left only ever skipping locally. Fourteenth leg added 2026-10-25 (steward Story 71.14, spec-pyforge-steward CAP-159): `{ task = "pyforge-deps-test", environment = "pyforge-ci" }` -- the dependency-completeness test (`tests/packaging/test_dependency_completeness.py`) ran on no PR and in no lane, so atlas Story 37.7's undeclared `numpy` reached `main` (`DW-atlas-retro-2026-10-15-4`); the Detectors `scripts-suite` job's fourth step runs the same task, and a touched run keeps it when a `pyforge-*` package's manifest or Python under its `src/` changed. Fifteenth leg added 2026-11-29 (steward Story 153.2, spec-pyforge-steward CAP-159): `platform-ci-local-test` -- herald's PR #2458 passed a full preflight of fifty lanes, then Platform CI's `checks` job went red, because Platform CI's steps call ruff, mypy and pytest directly and no lane matched them. docs/governance/ci-surfaces.yaml names this task the local twin of Platform CI's `checks` and `test` jobs, and the preflight runs a registered twin exactly when CI's own rules would run its job; a steward meta-test (`tests/meta/test_ci_twin_coverage.py`) reds a pull-request job the registry gives a twin no lane here runs."""
 depends-on = ["lint-types", { task = "mypy", environment = "pyforge-foundry-full" }, { task = "steward-share-tree-test", environment = "pyforge-guild" }, { task = "scribe-plane-and-portal-test", environment = "pyforge-foundry-full" }, "detectors-ci", "test-ci-meta", { task = "pyforge-doctor-scripts-test", environment = "pyforge-ci" }, { task = "pyforge-doctor-aggregate-scripts-test", environment = "pyforge-doctor" }, "docs-map-render-test", "docs-gen-test", "scripts-lib-test", { task = "pyforge-deps-test", environment = "pyforge-ci" }, { task = "docs-site-install", environment = "site" }, "pyforge-station-tests", "pyforge-station-coverage-gates", { task = "pages-check", environment = "site" }, { task = "docs-site-validate", environment = "site" }, "platform-ci-local-test", "preflight-prove-rows"]
 
 [feature.guild-tasks.tasks.pr-preflight]
@@ -1844,16 +1884,16 @@ description = "Steward Story 136.6 (spec-pyforge-steward CAP-175; DW-steward-cut
 cmd = "python scripts/run_named_tests.py src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py::test_live_share_skill_names_are_disjoint_across_installer_modules src/shared/packages/pyforge-steward/tests/unit/test_provision_module_installers.py::test_live_utility_skills_share_tree_matches_the_ten_expected_names src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_long_line_reds_the_platform_ruff_leg_naming_the_file src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_format_slip_reds_the_platform_ruff_format_leg_naming_the_file src/shared/packages/pyforge-steward/tests/meta/test_lint_types_platform.py::test_a_clean_platform_tree_passes_both_ruff_legs"
 env = { PYTHONPATH = "src/shared/packages/pyforge-steward/src:scripts" }
 
-[feature.local-recipes.tasks.eval-quality-smoke]
+[feature.guild-tasks.tasks.eval-quality-smoke]
 description = "Story 45.2: compiles the shipped bmad-eval-quality dev corpus's own worked example (satisfied-declarations.json) plus this repo's own pilot contract (evals/review-catches-planted-defect/contract.json) — a cheap sanity check that the installed eval-quality CLI and this pilot's contract still agree with the published EvalContract schema. Not a gate: never joins detectors/detectors-ci. See evals/review-catches-planted-defect/driver.py."
 cmd = "python evals/review-catches-planted-defect/driver.py smoke"
 
-[feature.local-recipes.tasks.eval-quality-review-twin-run]
+[feature.guild-tasks.tasks.eval-quality-review-twin-run]
 description = "Story 45.2 (spec-45-2-the-reviewer-is-measured-against-a-planted-defect): drives the edge-case-hunter review layer headlessly via `claude -p` against a clean and a mutated arm of a planted boundary-condition defect (pkg/discount.py:17, >= flipped to >), then runs the real eval-quality preflight/score pipeline over both. One trial by default; pass `-- --trials N` for N trials per arm, aggregated into a catch-rate. Measurement harness, not a gate — never joins detectors/detectors-ci. Always exits 0: each arm/trial's `eval-quality score` exit is measurement data, printed per-trial and as a worst-case summary line, never propagated as this task's own exit code."
 cmd = "python evals/review-catches-planted-defect/driver.py twin-run"
 
-[feature.local-recipes.tasks.eval-quality-review-replay]
-description = "Story 45.2: re-scores a previously sealed run record from an eval-quality-review-twin-run invocation (same --out-dir) without re-invoking `claude -p`. Usage: pixi run -e local-recipes eval-quality-review-replay -- <path-to-a-*-record.json>. Missing record file exits non-zero with a clear message. Not a gate: never joins detectors/detectors-ci."
+[feature.guild-tasks.tasks.eval-quality-review-replay]
+description = "Story 45.2: re-scores a previously sealed run record from an eval-quality-review-twin-run invocation (same --out-dir) without re-invoking `claude -p`. Usage: pixi run -e pyforge-guild eval-quality-review-replay -- <path-to-a-*-record.json>. Missing record file exits non-zero with a clear message. Not a gate: never joins detectors/detectors-ci."
 cmd = "python evals/review-catches-planted-defect/driver.py replay"
 
 [feature.guild-tasks.tasks.sprint-ledger-sync]
@@ -1864,77 +1904,77 @@ cmd = "python scripts/promote_sprint_status.py"
 description = "FR-7 / Story 30.2: fail if the retired Guildhall generator, data.js, or the four dashboard-gen/watch/check/drift pixi tasks are reintroduced. Kedro-Viz is out of scope."
 cmd = "python -m pyforge.doctor.sources dashboard-drift"
 
-[feature.local-recipes.tasks.submit-pr]
+[feature.cfe-tasks.tasks.submit-pr]
 description = "Submit a recipe PR to conda-forge/staged-recipes (use --dry-run first). Runs prepare-pr internally then opens the PR."
 cmd = "python .claude/scripts/conda-forge-expert/submit_pr.py"
 
-[feature.local-recipes.tasks.prepare-pr]
-description = "Prepare submission: sync your fork, create the recipe branch, push to <user>/staged-recipes — but DO NOT open a PR. Use this to stage a branch on your fork for inspection (or to land per-recipe `azure.store_build_artifacts: true` PR builds) before authorizing submit-pr. Idempotent; force-push uses --force-with-lease. Usage: pixi run -e local-recipes prepare-pr <recipe> [--dry-run] [--branch <name>] [--no-force]"
+[feature.cfe-tasks.tasks.prepare-pr]
+description = "Prepare submission: sync your fork, create the recipe branch, push to <user>/staged-recipes — but DO NOT open a PR. Use this to stage a branch on your fork for inspection (or to land per-recipe `azure.store_build_artifacts: true` PR builds) before authorizing submit-pr. Idempotent; force-push uses --force-with-lease. Usage: pixi run -e cfe prepare-pr <recipe> [--dry-run] [--branch <name>] [--no-force]"
 cmd = "python .claude/scripts/conda-forge-expert/prepare_pr.py"
 
-[feature.local-recipes.tasks.recipe-build]
-description = "Native rattler-build for the host platform (recommended default; fast, no Docker). Auto-detects platform via uname; layers conda-forge-pinning over .ci_support/<platform>.yaml so ${{ python_min }} resolves like upstream CI. Usage: pixi run -e local-recipes recipe-build <path-to-recipe>"
+[feature.cfe-tasks.tasks.recipe-build]
+description = "Native rattler-build for the host platform (recommended default; fast, no Docker). Auto-detects platform via uname; layers conda-forge-pinning over .ci_support/<platform>.yaml so ${{ python_min }} resolves like upstream CI. Usage: pixi run -e cfe recipe-build <path-to-recipe>"
 cmd = "bash .claude/scripts/conda-forge-expert/native-build.sh"
 
-[feature.local-recipes.tasks.recipe-build-docker]
-description = "Docker build for full conda-forge CI fidelity (alma9 sysroot, isolated env). Opt-in only — use when the native build passes but you want CI-parity verification before submission. Usage: pixi run -e local-recipes recipe-build-docker <config> (e.g. linux64)"
+[feature.cfe-tasks.tasks.recipe-build-docker]
+description = "Docker build for full conda-forge CI fidelity (alma9 sysroot, isolated env). Opt-in only — use when the native build passes but you want CI-parity verification before submission. Usage: pixi run -e cfe recipe-build-docker <config> (e.g. linux64)"
 cmd = "python build-locally.py"
 
-[feature.local-recipes.tasks.recipe-build-cross]
-description = "Cross-platform rattler-build for producing a downloadable .conda artifact for a target the host can't reach natively (e.g. osx-arm64 from linux-64). Mutates a temp recipe copy to inject Mach-O cross-tools + install_name_tool shim (osx targets) or override the win build script. Tests are skipped (verify on the target machine). Tuned for binary-repackage recipes — compiled-source cross-builds need more wiring. Usage: pixi run -e local-recipes recipe-build-cross <recipe> <target-platform>"
+[feature.cfe-tasks.tasks.recipe-build-cross]
+description = "Cross-platform rattler-build for producing a downloadable .conda artifact for a target the host can't reach natively (e.g. osx-arm64 from linux-64). Mutates a temp recipe copy to inject Mach-O cross-tools + install_name_tool shim (osx targets) or override the win build script. Tests are skipped (verify on the target machine). Tuned for binary-repackage recipes — compiled-source cross-builds need more wiring. Usage: pixi run -e cfe recipe-build-cross <recipe> <target-platform>"
 cmd = "bash .claude/scripts/conda-forge-expert/cross-build.sh"
 
-[feature.local-recipes.tasks.pr-artifacts]
-description = "Download CI-published .conda artifacts from a conda-forge staged-recipes or feedstock PR via the Azure DevOps Build Artifacts REST API. Resolves the Azure buildId from `gh pr checks`, anonymously streams the conda_pkgs_(linux|osx|win|noarch) ZIPs -- noarch is where a `noarch:` recipe's package actually lands; omitting it returned 0 packages for every noarch recipe until CFE v8.88.1, and extracts them into build_artifacts/pr/<pr-number>/<buildId>/extracted/ — a valid file:// mamba channel. Idempotent (manifest-keyed cache); --force re-fetches. Read-only — no PR modification, no env mutation. Usage: pixi run -e local-recipes pr-artifacts <pr-number-or-url> [--repo <owner/repo>] [--build-id <id>] [--all-runs] [--platforms linux-64,osx-64] [--no-extract] [--keep-zips] [--force] [--json]"
+[feature.cfe-tasks.tasks.pr-artifacts]
+description = "Download CI-published .conda artifacts from a conda-forge staged-recipes or feedstock PR via the Azure DevOps Build Artifacts REST API. Resolves the Azure buildId from `gh pr checks`, anonymously streams the conda_pkgs_(linux|osx|win|noarch) ZIPs -- noarch is where a `noarch:` recipe's package actually lands; omitting it returned 0 packages for every noarch recipe until CFE v8.88.1, and extracts them into build_artifacts/pr/<pr-number>/<buildId>/extracted/ — a valid file:// mamba channel. Idempotent (manifest-keyed cache); --force re-fetches. Read-only — no PR modification, no env mutation. Usage: pixi run -e cfe pr-artifacts <pr-number-or-url> [--repo <owner/repo>] [--build-id <id>] [--all-runs] [--platforms linux-64,osx-64] [--no-extract] [--keep-zips] [--force] [--json]"
 cmd = "python .claude/scripts/conda-forge-expert/pr_artifacts.py"
 
-[feature.local-recipes.tasks.health-check]
+[feature.cfe-tasks.tasks.health-check]
 description = "Run a health check on the local development environment"
 cmd = "python .claude/scripts/conda-forge-expert/health_check.py"
 
-[feature.local-recipes.tasks.update-cve-db]
+[feature.cfe-tasks.tasks.update-cve-db]
 description = "Download and update the local CVE vulnerability database"
 cmd = "python .claude/scripts/conda-forge-expert/cve_manager.py"
 
-[feature.local-recipes.tasks.fetch-cisa-kev]
+[feature.cfe-tasks.tasks.fetch-cisa-kev]
 description = "Refresh the CISA Known Exploited Vulnerabilities table in cf_atlas.db (DW13 / Path C). Pulls ~2 MB JSON directly from cisa.gov and upserts into the `cisa_kev` table. Phase G / G' overlay this on vdb's per-CVE output so `vuln_kev_affecting_current` reflects the live CISA catalogue (vdb's aqua source ignores `kevc/` by default). Runs in seconds. Pass --dry-run to skip the DB write; --json for machine-readable output."
 cmd = "python .claude/scripts/conda-forge-expert/cisa_kev_fetcher.py"
 
-[feature.local-recipes.tasks.fetch-epss]
+[feature.cfe-tasks.tasks.fetch-epss]
 description = "Refresh the FIRST.org EPSS scores table in cf_atlas.db (v8.6.0 Wave A — AppThreat Deep Signals). Pulls ~3 MB gzipped CSV from https://epss.empiricalsecurity.com/epss_scores-current.csv.gz (Cyentia rebranded to Empirical Security; the older epss.cyentia.com host redirects). Columns: cve, epss, percentile (both 0.0-1.0 at source). Stored percentile is normalized to 0.0-100.0 to match CISA's published convention. Phase G / G' overlay this in Wave B alongside the CWE rollup. ~30 s end-to-end; ~334k CVEs. Pass --dry-run / --json / --db / --timeout."
 cmd = "python .claude/scripts/conda-forge-expert/epss_fetcher.py"
 
-[feature.local-recipes.tasks.lts-registry-gap]
+[feature.cfe-tasks.tasks.lts-registry-gap]
 description = "Propose lts-registry.yaml entries by diffing the endoflife.date product list (/api/all.json, ENDOFLIFE_BASE_URL-routable, TTL-7d cache) against v_actionable_packages — the mapping-gap sibling for the LTS registry. READ-ONLY: emits ready-to-paste YAML snippets with exact/likely confidence tiers; accept/reject stays with git review; the registry file is never written. Pass --json / --limit N / --out FILE / --products-file FILE (offline)."
 cmd = "python .claude/scripts/conda-forge-expert/lts_registry_gap.py"
 
-[feature.local-recipes.tasks.kedro-viz-proto]
+[feature.pyforge-atlas.tasks.kedro-viz-proto]
 description = "Serve the kedro-viz DAG of the TARGET-STATE cf_atlas pipeline (src/prototype/packages/pyforge-atlas-kedro-viz — dependency-free stub mirror of the shipped pyforge-atlas DAG, generated by regenerate-kedro-viz-proto; 77 stub nodes / 81 datasets across 7 modular pipelines and 5 storage layers). Opens the interactive browser UI."
 cmd = "kedro viz"
 cwd = "src/prototype/packages/pyforge-atlas-kedro-viz"
 
-[feature.local-recipes.tasks.capture-kedro-viz-proto]
+[feature.pyforge-atlas.tasks.capture-kedro-viz-proto]
 description = "Capture the ACTUAL kedro-viz UI of the prototype DAG (dark mode) — full + per-pipeline. Drives the live `kedro viz run` server (its API filters per pipeline; the static build can't) via headless Chrome (playwright), selecting each pipeline through the in-app dropdown. Emits docs/kedro-viz-dag.png + docs/kedro-viz-<pipeline>.png (8 total) + a self-contained docs/kedro-viz-gallery.html zoom/pan viewer. Pixel-faithful to `kedro viz`, unlike the Graphviz SVGs from regenerate-kedro-viz-proto."
 cmd = "python src/prototype/packages/pyforge-atlas-kedro-viz/tools/capture_kedro_viz.py"
 
-[feature.local-recipes.tasks.kedro-run-proto]
+[feature.pyforge-atlas.tasks.kedro-run-proto]
 description = "Smoke-run the pyforge/atlas/pipelines Kedro DAG prototype (all stub nodes, MemoryDatasets, <1 s). Proves the DAG resolves; companion to kedro-viz-proto."
 cmd = "kedro run"
 cwd = "src/prototype/packages/pyforge-atlas-kedro-viz"
 
-[feature.local-recipes.tasks.regenerate-kedro-viz-proto]
+[feature.pyforge-atlas.tasks.regenerate-kedro-viz-proto]
 description = "Regenerate the kedro-viz prototype's stub DAG from the REAL pyforge-atlas — static AST parse of each pipelines/<name>/pipeline.py into dependency-free stub pipelines + a MemoryDataset catalog (kedro-viz layers from the real catalog) + an explicit registry. Run after any pyforge-atlas pipeline change to keep the viz faithful; then kedro-run-proto to verify."
 cmd = "python src/prototype/packages/pyforge-atlas-kedro-viz/tools/regenerate_from_atlas.py"
 
-[feature.local-recipes.tasks.fetch-cwe-catalog]
+[feature.cfe-tasks.tasks.fetch-cwe-catalog]
 description = "Refresh the MITRE CWE Research Concepts table in cf_atlas.db (v8.6.0 Wave B — AppThreat Deep Signals). Pulls ~640 KB zip from https://cwe.mitre.org/data/csv/1000.csv.zip (Research Concepts view — note: parent v8.6.0 spec incorrectly cited 2000.csv.zip which is the Architectural Concepts view). 944 CWEs. Applies a committed seed-mapping JSON at .claude/skills/conda-forge-expert/data/cwe_categories_seed.json (top-N well-known CWEs → 7 cf_atlas categories: RCE / DoS / Info-Disclosure / Auth-Bypass / Memory-Safety / Traversal / Injection). Anything not in the seed → 'Other'. Runs in seconds. Pass --dry-run / --json / --db / --timeout."
 cmd = "python .claude/scripts/conda-forge-expert/cwe_catalog_fetcher.py"
 
-[feature.local-recipes.tasks.cwe-seed-gap]
+[feature.cfe-tasks.tasks.cwe-seed-gap]
 description = "Propose cwe_categories_seed.json entries by keyword-classifying MITRE CWEs currently bucketed 'Other' in the cwe_categories table — the mapping-gap sibling for the CWE seed. Fully offline (reads cwe_categories, populated by fetch-cwe-catalog). READ-ONLY: emits ready-to-paste seed lines with strong/weak confidence tiers + an 'Other-bucket affects N packages' headline; accept/reject stays with git review; the seed is never written. Pass --json / --limit N / --out FILE."
 cmd = "python .claude/scripts/conda-forge-expert/cwe_seed_gap.py"
 
-[feature.local-recipes.tasks.generate-failure-catalog]
+[feature.cfe-tasks.tasks.generate-failure-catalog]
 description = "Derive .claude/skills/conda-forge-expert/config/failure-catalog.yaml from SKILL.md's 'Recipe Authoring Gotchas' corpus (G1-G110) — Story 7.1. Deterministic: one row per gotcha with greppable symptom_signature tokens and an enforced_by pointer into recipe_optimizer.py's live check-code registry (or explicit null when no check enforces it yet — the null rows ARE the backlog). Pass --check to diff the committed catalog against a fresh regeneration without writing (exit non-zero on drift)."
 cmd = "python .claude/scripts/conda-forge-expert/failure_catalog_generator.py"
 
@@ -1942,39 +1982,39 @@ cmd = "python .claude/scripts/conda-forge-expert/failure_catalog_generator.py"
 description = "Detector (Story 7.2): independently re-resolves every committed failure-catalog.yaml enforced_by pointer against the live check registry — recipe_optimizer.py can drift (a check code renamed or removed) without SKILL.md or the catalog changing at all, which the generator's own --check alone would not distinguish from a genuine drift-free state. Delegates catalog<->SKILL.md drift detection to failure_catalog_generator.py --check (Story 7.1) and reports the null-rows backlog count as an informational stat — never a finding, never gates the exit code. scope=repo. Exit 0 clean, 1 findings (unresolved-pointer, catalog-drift), 2 could-not-run (the generator itself failed on an unrecoverable error). Pass -- --json for machine output."
 cmd = "python scripts/failure_catalog_check.py"
 
-[feature.local-recipes.tasks.spdx-schema-gap]
+[feature.cfe-tasks.tasks.spdx-schema-gap]
 description = "Propose spdx.schema.json enum additions by diffing the vendored SPDX enum against the upstream SPDX license list (spdx/license-list-data, GITHUB_RAW_BASE_URL-routable, TTL-7d cache), ranked by the licenses real packages carry (v_actionable_packages) — the mapping-gap sibling for the SPDX schema. READ-ONLY: add-to-schema (real upstream IDs on packages) vs non-standard (normalize) tiers; --drift for pure staleness; the schema is never written. Pass --json / --limit N / --out FILE / --source-file FILE (offline) / --drift."
 cmd = "python .claude/scripts/conda-forge-expert/spdx_schema_gap.py"
 
-[feature.local-recipes.tasks.license-map-gap]
+[feature.cfe-tasks.tasks.license-map-gap]
 description = "Propose _LICENSE_TO_SPDX entries by ranking the raw PyPI license strings that currently normalize to nothing (pypi_intelligence.license_raw where license_spdx IS NULL), by how many packages carry each — the mapping-gap sibling for the in-code free-text→SPDX map. Fully offline. READ-ONLY: 'likely' (single conservative SPDX-id candidate → paste-ready line) vs 'report' (zero/multiple candidates → human picks) tiers; conda_forge_atlas.py is never written; accept/reject stays with git review. Pass --json / --limit N / --out FILE."
 cmd = "python .claude/scripts/conda-forge-expert/license_map_gap.py"
 
-[feature.local-recipes.tasks.scan-vulnerabilities]
+[feature.cfe-tasks.tasks.scan-vulnerabilities]
 description = "Scan a recipe's dependencies for vulnerabilities using the local CVE database"
 cmd = "python .claude/scripts/conda-forge-expert/vulnerability_scanner.py"
 
-[feature.local-recipes.tasks.update-mapping-cache]
+[feature.cfe-tasks.tasks.update-mapping-cache]
 description = "Update the local PyPI-to-Conda name mapping cache from Grayskull"
 cmd = "python .claude/scripts/conda-forge-expert/mapping_manager.py"
 
-[feature.local-recipes.tasks.lint-optimize]
+[feature.cfe-tasks.tasks.lint-optimize]
 description = "Lint a recipe for optimizations and best practices"
 cmd = "python .claude/scripts/conda-forge-expert/recipe_optimizer.py"
 
-[feature.local-recipes.tasks.autotick]
+[feature.cfe-tasks.tasks.autotick]
 description = "Check for new upstream versions of a package and update the recipe"
 cmd = "python .claude/scripts/conda-forge-expert/recipe_updater.py"
 
-[feature.local-recipes.tasks.refresh-wave]
-description = "Bulk recipe-refresh driver for the refresh waves: reads a wave manifest and refreshes each recipes/<name>/ to its feedstock's published version through recipe_editor (dry-run by default; --apply writes, --gates/--build run the CFE gates and an isolated rattler-build), or undoes the Wave H damage with --repair (hashed PyPI URLs, FMT-001 list indent, hidden meta.yaml). Local only: never pushes, forks or opens a PR. Usage: pixi run -e local-recipes refresh-wave <manifest.yaml> [--repair] [--apply] [--gates] [--build] [--report-dir DIR] [--force] [--json]"
+[feature.cfe-tasks.tasks.refresh-wave]
+description = "Bulk recipe-refresh driver for the refresh waves: reads a wave manifest and refreshes each recipes/<name>/ to its feedstock's published version through recipe_editor (dry-run by default; --apply writes, --gates/--build run the CFE gates and an isolated rattler-build), or undoes the Wave H damage with --repair (hashed PyPI URLs, FMT-001 list indent, hidden meta.yaml). Local only: never pushes, forks or opens a PR. Usage: pixi run -e cfe refresh-wave <manifest.yaml> [--repair] [--apply] [--gates] [--build] [--report-dir DIR] [--force] [--json]"
 cmd = "python .claude/scripts/conda-forge-expert/refresh_wave.py"
 
-[feature.local-recipes.tasks.test]
+[feature.cfe-tasks.tasks.test]
 description = "Run the conda-forge-expert test suite (offline, fast subset)"
 cmd = "pytest .claude/skills/conda-forge-expert/tests -m 'not network and not slow'"
 
-[feature.local-recipes.tasks.test-all]
+[feature.cfe-tasks.tasks.test-all]
 description = "Run the full conda-forge-expert test suite incl. live network/slow tests"
 cmd = "pytest .claude/skills/conda-forge-expert/tests"
 
@@ -1984,58 +2024,58 @@ cmd = "pytest .claude/skills/conda-forge-expert/tests"
 # includes network (flaky on an offline runner). This is the exact
 # "slow but not network" combination neither existing task matches — used by
 # .github/workflows/cfe-regression-net.yml.
-[feature.local-recipes.tasks.test-ci]
+[feature.cfe-tasks.tasks.test-ci]
 description = "Run the conda-forge-expert test suite for CI: all non-network tests, including slow tests (e.g. test_cve_manager.py)"
 cmd = "pytest .claude/skills/conda-forge-expert/tests -m 'not network'"
 
-[feature.local-recipes.tasks.test-coverage]
+[feature.cfe-tasks.tasks.test-coverage]
 description = "Run the conda-forge-expert test suite with coverage report"
 cmd = "pytest .claude/skills/conda-forge-expert/tests -m 'not network and not slow' --cov=.claude/skills/conda-forge-expert/scripts --cov-report=term-missing"
 
-[feature.local-recipes.tasks.test-packaging]
-description = "Run tests/packaging under -e local-recipes, which HAS openpyxl -- the counterpart to pyforge-ci's pyforge-deps-test (same directory, deliberately dependency-lean env), which otherwise silently skips every openpyxl-gated test here (pytest.importorskip) and would never actually execute them anywhere"
+[feature.pyforge-atlas.tasks.test-packaging]
+description = "Run tests/packaging in pyforge-atlas (steward Story 159.4): the full run of the directory pyforge-ci's pyforge-deps-test also reads, in the station environment whose libraries its tests use"
 cmd = "pytest tests/packaging -q"
 
 # ── conda-forge-expert script wrappers ───────────────────────────────────────
 # Every conda-forge-expert/scripts/*.py that has a stable user-facing CLI gets
 # a pixi-task alias here. Pass extra args through with `--`:
-#     pixi run -e local-recipes validate -- recipes/numpy
+#     pixi run -e cfe validate -- recipes/numpy
 # Scripts deliberately without a task: recipe_editor.py (JSON args don't fit
 # task metaphor), test-skill.py (internal smoke).
 
-[feature.local-recipes.tasks.validate]
+[feature.cfe-tasks.tasks.validate]
 description = "Validate a recipe against conda-forge schema and best practices"
 cmd = "python .claude/scripts/conda-forge-expert/validate_recipe.py"
 
-[feature.local-recipes.tasks.gen-yml-reference]
+[feature.cfe-tasks.tasks.gen-yml-reference]
 description = "Regenerate exhaustive *-reference-full.md docs from upstream conda-smithy + rattler-build JSON schemas"
 cmd = "python .claude/scripts/conda-forge-expert/gen_yml_reference.py"
 
-[feature.local-recipes.tasks.check-deps]
+[feature.cfe-tasks.tasks.check-deps]
 description = "Check that all recipe dependencies resolve on conda-forge"
 cmd = "python .claude/scripts/conda-forge-expert/dependency-checker.py"
 
-[feature.local-recipes.tasks.resolve-name]
+[feature.cfe-tasks.tasks.resolve-name]
 description = "Resolve a PyPI package name to its conda-forge equivalent"
 cmd = "python .claude/scripts/conda-forge-expert/name_resolver.py"
 
-[feature.local-recipes.tasks.generate-recipe]
+[feature.cfe-tasks.tasks.generate-recipe]
 description = "Generate a new recipe from PyPI / template / GitHub"
 cmd = "python .claude/scripts/conda-forge-expert/recipe-generator.py"
 
-[feature.local-recipes.tasks.autotick-github]
+[feature.cfe-tasks.tasks.autotick-github]
 description = "Update a recipe to the latest GitHub release (use --dry-run first)"
 cmd = "python .claude/scripts/conda-forge-expert/github_updater.py"
 
-[feature.local-recipes.tasks.autotick-npm]
+[feature.cfe-tasks.tasks.autotick-npm]
 description = "Update a recipe to the latest npm registry version (use --dry-run first)"
 cmd = "python .claude/scripts/conda-forge-expert/npm_updater.py"
 
-[feature.local-recipes.tasks.generate-bmad-suite]
+[feature.cfe-tasks.tasks.generate-bmad-suite]
 description = "Regenerate recipes/bmad-suite/recipe.yaml run pins from suite-members.yaml + upstream registries (use --dry-run first)"
 cmd = "python .claude/scripts/conda-forge-expert/bmad_suite_metapackage.py"
 
-[feature.local-recipes.tasks.build-bmad-suite]
+[feature.cfe-tasks.tasks.build-bmad-suite]
 description = "Build every active suite member from suite-members.yaml into the local build_artifacts channel (light skills → core → heavy dashboards), then bmad-suite so metapackage tests can solve. Pass -- --dry-run, --skip-existing, --continue-on-error, or --members-only."
 cmd = "python .claude/scripts/conda-forge-expert/build_bmad_suite.py"
 
@@ -2043,169 +2083,169 @@ cmd = "python .claude/scripts/conda-forge-expert/build_bmad_suite.py"
 # Wraps `rattler-build build` with per-platform flags. Native linux-64 runs
 # full build+test; cross-builds use --no-test (and --allow-symlinks-on-windows
 # for win-64).
-[feature.local-recipes.tasks.build-local]
+[feature.cfe-tasks.tasks.build-local]
 description = "Build a recipe natively on this host (linux-64) — full build + test"
 cmd = "python .claude/scripts/conda-forge-expert/local_builder.py"
 
-[feature.local-recipes.tasks.build-local-all]
+[feature.cfe-tasks.tasks.build-local-all]
 description = "Build a recipe for every supported target platform (cross-builds skip tests)"
 cmd = "python .claude/scripts/conda-forge-expert/local_builder.py --all-platforms"
 
-[feature.local-recipes.tasks.build-local-check]
+[feature.cfe-tasks.tasks.build-local-check]
 description = "Diagnose what's available for local cross-platform builds"
 cmd = "python .claude/scripts/conda-forge-expert/local_builder.py --check"
 
-[feature.local-recipes.tasks.build-local-setup-sdk]
+[feature.cfe-tasks.tasks.build-local-setup-sdk]
 description = "Download MacOSX SDK to ./SDKs/ for osx-* cross-builds (Apple licence applies)"
 cmd = "python .claude/scripts/conda-forge-expert/local_builder.py --setup-osx-sdk"
 
-[feature.local-recipes.tasks.version-check]
+[feature.cfe-tasks.tasks.version-check]
 description = "Check the latest GitHub release version for a recipe (read-only)"
 cmd = "python .claude/scripts/conda-forge-expert/github_version_checker.py"
 
-[feature.local-recipes.tasks.migrate]
+[feature.cfe-tasks.tasks.migrate]
 description = "Migrate a meta.yaml recipe to v1 recipe.yaml (use --dry-run first)"
 cmd = "python .claude/scripts/conda-forge-expert/feedstock-migrator.py"
 
-[feature.local-recipes.tasks.analyze-failure]
+[feature.cfe-tasks.tasks.analyze-failure]
 description = "Analyze a build error log against known failure patterns"
 cmd = "python .claude/scripts/conda-forge-expert/failure_analyzer.py"
 
-[feature.local-recipes.tasks.license-check]
+[feature.cfe-tasks.tasks.license-check]
 description = "Validate SPDX license identifier and license_file presence"
 cmd = "python .claude/scripts/conda-forge-expert/license-checker.py"
 
-[feature.local-recipes.tasks.test-recipes]
+[feature.cfe-tasks.tasks.test-recipes]
 description = "Run test-recipes.py — random / targeted recipe smoke validation"
 cmd = "python test-recipes.py"
 
 # ── Ecosystem-aware scaffolders (rattler-build native back-end) ──────────────
 
-[feature.local-recipes.tasks.generate-cran]
+[feature.cfe-tasks.tasks.generate-cran]
 description = "Scaffold a v1 recipe for an R package from CRAN"
 cmd = "python .claude/scripts/conda-forge-expert/recipe-generator.py cran"
 
-[feature.local-recipes.tasks.generate-cpan]
+[feature.cfe-tasks.tasks.generate-cpan]
 description = "Scaffold a v1 recipe for a Perl package from CPAN"
 cmd = "python .claude/scripts/conda-forge-expert/recipe-generator.py cpan"
 
-[feature.local-recipes.tasks.generate-luarocks]
+[feature.cfe-tasks.tasks.generate-luarocks]
 description = "Scaffold a v1 recipe for a Lua package from LuaRocks"
 cmd = "python .claude/scripts/conda-forge-expert/recipe-generator.py luarocks"
 
-[feature.local-recipes.tasks.generate-npm]
+[feature.cfe-tasks.tasks.generate-npm]
 description = "Scaffold a v1 recipe for an npm package (registry.npmjs.org)"
 cmd = "python .claude/scripts/conda-forge-expert/recipe-generator.py npm"
 
-[feature.local-recipes.tasks.build-cf-atlas]
+[feature.cfe-tasks.tasks.build-cf-atlas]
 description = "Build the conda-forge atlas — cross-channel package map (conda-forge ↔ PyPI ↔ npm/CRAN/CPAN/LuaRocks, SQLite)"
 cmd = "python .claude/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
-[feature.local-recipes.tasks.query-cf-atlas]
+[feature.cfe-tasks.tasks.query-cf-atlas]
 description = "Look up a package in the conda-forge atlas by name"
 cmd = "python .claude/scripts/conda-forge-expert/conda_forge_atlas.py query"
 
-[feature.local-recipes.tasks.stats-cf-atlas]
+[feature.cfe-tasks.tasks.stats-cf-atlas]
 description = "Show summary statistics from the conda-forge atlas"
 cmd = "python .claude/scripts/conda-forge-expert/conda_forge_atlas.py stats"
 
-[feature.local-recipes.tasks.detail-cf-atlas]
+[feature.cfe-tasks.tasks.detail-cf-atlas]
 description = "Show detailed package card from atlas + anaconda.org (use --deep for per-build artifact metadata, --files to list paths, --version VER to override the version used for vuln scans)"
 cmd = "python .claude/scripts/conda-forge-expert/detail_cf_atlas.py"
 
-[feature.local-recipes.tasks.test-skill]
+[feature.cfe-tasks.tasks.test-skill]
 description = "Run the conda-forge-expert test suite (unit + integration + meta). Use --unit / --integration / --meta to scope; --keyword X to filter; --coverage for coverage report."
 cmd = "python .claude/skills/conda-forge-expert/tests/run_skill_suite.py"
 
-[feature.local-recipes.tasks.bootstrap-data]
+[feature.cfe-tasks.tasks.bootstrap-data]
 description = "Single-command full data refresh for conda-forge-expert: mapping cache + CVE DB + vdb + cf_atlas (B/B.5/B.6/C/D/E/E.5/F/G/H/J/K/L/M) + optional Phase N. Use --fresh for hard reset; --no-vdb / --no-cf-atlas to skip heavy steps; --gh + --maintainer for live GitHub data."
 cmd = "python .claude/scripts/conda-forge-expert/bootstrap_data.py"
 
-[feature.local-recipes.tasks.atlas-phase]
+[feature.cfe-tasks.tasks.atlas-phase]
 description = "Run a single cf_atlas phase against the existing DB (avoid the full ~30-45 min rebuild). Usage: atlas-phase <ID> (B/B.5/B.6/C/C.5/D/E/E.5/F/G/G'/H/J/K/L/M/N). Use --reset-ttl to force re-processing of every row for TTL-gated phases (F/G/H/K). --list to enumerate."
 cmd = "python .claude/scripts/conda-forge-expert/atlas_phase.py"
 
-[feature.local-recipes.tasks.staleness-report]
+[feature.cfe-tasks.tasks.staleness-report]
 description = "List conda-forge feedstocks ordered by oldest latest_conda_upload (use --maintainer X to scope, --days N for an age floor, --by-risk to rank by C/H/KEV, --json for machine output)"
 cmd = "python .claude/scripts/conda-forge-expert/staleness_report.py"
 
-[feature.local-recipes.tasks.whodepends]
+[feature.cfe-tasks.tasks.whodepends]
 description = "Dependency graph queries from cf_atlas Phase J. Default: forward (what does X depend on). --reverse: who depends on X. --type build|host|run|test, --limit N, --json"
 cmd = "python .claude/scripts/conda-forge-expert/whodepends.py"
 
-[feature.local-recipes.tasks.behind-upstream]
+[feature.cfe-tasks.tasks.behind-upstream]
 description = "Find conda-forge feedstocks behind their PyPI counterpart (uses Phase H pypi_current_version). --maintainer X to scope. --json for machine output."
 cmd = "python .claude/scripts/conda-forge-expert/behind_upstream.py"
 
-[feature.local-recipes.tasks.channel-split]
+[feature.cfe-tasks.tasks.channel-split]
 description = "Per-channel conda-forge download breakdown (Phase F+ Wave 3, schema v28). Surfaces packages with significant defaults-channel share for migration targeting. Single package: PKG. Top-N: --defaults-share-min 10.0 --top 50. Checklist: --migration-checklist --maintainer X. --format markdown|json|csv (default markdown). Read-only; offline."
 cmd = "python .claude/scripts/conda-forge-expert/channel_split.py"
 
-[feature.local-recipes.tasks.cve-watcher]
+[feature.cfe-tasks.tasks.cve-watcher]
 description = "Diff vuln_history snapshots — what CVE changes since N days ago. --maintainer X, --severity C|H|K|T, --only-increases, --since-days N, --json"
 cmd = "python .claude/scripts/conda-forge-expert/cve_watcher.py"
 
-[feature.local-recipes.tasks.platform-breakdown]
+[feature.cfe-tasks.tasks.platform-breakdown]
 description = "Per-platform conda-forge download breakdown (Phase F+ Wave 2). Single package: PKG. Ranking: --top 50 --platform linux-aarch64. Maintainer roundup: --feedstock-roundup --maintainer X. --format markdown|json|csv (default markdown). Read-only; offline."
 cmd = "python .claude/scripts/conda-forge-expert/platform_breakdown.py"
 
-[feature.local-recipes.tasks.pyver-breakdown]
+[feature.cfe-tasks.tasks.pyver-breakdown]
 description = "Per-Python conda-forge download breakdown + python_min policy check (Phase F+ Wave 3). Single package: PKG. Policy check: --policy-check PKG (or --maintainer X). --threshold-pct N (default 2.0). Sort order in --policy-check: bump-safe -> aligned -> aggressive. --format markdown|json|csv (default markdown). Read-only; offline."
 cmd = "python .claude/scripts/conda-forge-expert/pyver_breakdown.py"
 
-[feature.local-recipes.tasks.find-alternative]
+[feature.cfe-tasks.tasks.find-alternative]
 description = "Suggest healthier conda-forge packages for an archived/abandoned one. Combines keyword/summary/dependent/maintainer overlap with recency × downloads."
 cmd = "python .claude/scripts/conda-forge-expert/find_alternative.py"
 
-[feature.local-recipes.tasks.adoption-stage]
+[feature.cfe-tasks.tasks.adoption-stage]
 description = "Lifecycle classifier (bleeding-edge / stable / mature / declining / silent). Uses Phase F + Phase I data. --package NAME or --maintainer HANDLE."
 cmd = "python .claude/scripts/conda-forge-expert/adoption_stage.py"
 
-[feature.local-recipes.tasks.pypi-only-candidates]
+[feature.cfe-tasks.tasks.pypi-only-candidates]
 description = "List PyPI projects with no conda-forge equivalent. Reads the pypi_universe side table (Phase D, schema v20+). --limit N, --min-serial M, --json. Admin-persona candidate list."
 cmd = "python .claude/scripts/conda-forge-expert/pypi_only_candidates.py"
 
-[feature.local-recipes.tasks.export-purls]
+[feature.cfe-tasks.tasks.export-purls]
 description = "Export the six purl + mapping artifacts (conda purls, versioned, pypi universe, conda↔pypi TSV, recipe exceptions, non-pypi upstream TSV) from cf_atlas.db + recipes/. --out-dir DIR, --json. cyclonedx-universe-inventory Wave A/S1."
 cmd = "python .claude/scripts/conda-forge-expert/export_purls.py"
 
-[feature.local-recipes.tasks.mapping-gap]
+[feature.cfe-tasks.tasks.mapping-gap]
 description = "Classify + recover conda↔PyPI mapping gaps offline (inverse-G10 spellings vs pypi_universe + grayskull reverse index). DRY-RUN by default; --write applies the no-clobber g10_spelling writeback. --json, --limit N, --report PATH. cyclonedx-universe-inventory Wave A/S2."
 cmd = "python .claude/scripts/conda-forge-expert/mapping_gap.py"
 
-[feature.local-recipes.tasks.universe-sbom]
+[feature.cfe-tasks.tasks.universe-sbom]
 description = "Emit the full conda-forge + PyPI universe inventory as a CycloneDX 1.6 (or SPDX 2.3) SBOM from cf_atlas.db. Slices: --actionable-only, --mapped-only, --conda-only, --pypi-only; --with-vulns, --allow-stale, --format, --out, --json. Refuses on a >14d-stale atlas (decision 6). cyclonedx-universe-inventory Wave B/S3."
 cmd = "python .claude/scripts/conda-forge-expert/universe_sbom.py"
 
-[feature.local-recipes.tasks.inventory-match]
+[feature.cfe-tasks.tasks.inventory-match]
 description = "Match a user inventory (manifests / locks / SBOMs / pip+conda list text) against cf_atlas.db: ADD / ADD-NONPYPI / UPDATE-FEEDSTOCK / UPDATE-PIN / CURRENT / UNKNOWN buckets via three-way version comparison, freshness percentile, optional --policy CI gate (exit 2 on violations) + --weights sidecar; --sbom-in/--sbom-out annotates the BOM with cfe:gap_status. cyclonedx-universe-inventory Wave C/S5."
 cmd = "python .claude/scripts/conda-forge-expert/inventory_match.py"
 
-[feature.local-recipes.tasks.library-futures]
+[feature.cfe-tasks.tasks.library-futures]
 description = "Score conda-forge packages for 2027–2030 survival (keep/watch/plan-migration/replace) via a transparent weighted composite over atlas signals (upstream freshness, cadence, adoption, downloads, vuln posture, feedstock health, license, blast radius) + horizon signals (Python 3.14 readiness; LTS/EOL from endoflife.date→lts-registry→heuristic). --package NAME (repeatable) and/or inventory inputs; --json, --allow-stale. cyclonedx-universe-inventory Wave D/S7."
 cmd = "python .claude/scripts/conda-forge-expert/library_futures.py"
 
-[feature.local-recipes.tasks.recommend-2027]
+[feature.cfe-tasks.tasks.recommend-2027]
 description = "Single scorecard for the 2027–2030 window: runs inventory-match then library-futures over a user inventory → markdown + --json + optional annotated CycloneDX (cfe:futures_tier/score, cfe:py314_readiness, cfe:lts_status). --matches RESULT.json replays a saved match; --weights criticality sidecar; --overrides operator tier overrides (shown, never silent); Phase-P downloads refresh is OFFERED when stale, never run. cyclonedx-universe-inventory Wave D/S8."
 cmd = "python .claude/scripts/conda-forge-expert/recommend_2027.py"
 
-[feature.local-recipes.tasks.add-handoff]
+[feature.cfe-tasks.tasks.add-handoff]
 description = "Emit the ADD-bucket packaging worklist from inventory-match results (name, readiness, template, blockers e.g. non-OSI license, signals_absent; ADD-NONPYPI appended unscored). Runs a bounded Phase-R-style single-package PyPI enrichment BEFORE scoring (idempotent pypi_intelligence upsert; --no-enrich for offline, --limit N caps fetches with dropped names reported). --matches RESULT.json consumes a saved inventory-match --json run. cyclonedx-universe-inventory Wave C/S6."
 cmd = "python .claude/scripts/conda-forge-expert/add_handoff.py"
 
-[feature.local-recipes.tasks.pypi-intelligence]
+[feature.cfe-tasks.tasks.pypi-intelligence]
 description = "Surface PyPI candidates with rich enrichment filters (schema v22+ pypi_intelligence). --not-in-conda-forge, --activity hot|warm|cold|dormant, --license-ok, --noarch-python-candidate, --min-downloads N, --in-bioconda / --in-pytorch / etc., --score-min N, --sort-by score|downloads|serial|name, --limit N, --json. Admin/maintainer-persona ranked candidate list with conda_forge_readiness scores."
 cmd = "python .claude/scripts/conda-forge-expert/pypi_intelligence.py"
 
-[feature.local-recipes.tasks.feedstock-health]
+[feature.cfe-tasks.tasks.feedstock-health]
 description = "Surface feedstocks with stuck bot version-update PRs / open bot PRs / cf-graph 'bad' flag. --maintainer X, --filter stuck|bad|open-pr|all, --limit N, --json"
 cmd = "python .claude/scripts/conda-forge-expert/feedstock_health.py"
 
-[feature.local-recipes.tasks.version-downloads]
+[feature.cfe-tasks.tasks.version-downloads]
 description = "Per-version download breakdown for one package (Phase I). --by-downloads to rank by adoption, --limit N, --json"
 cmd = "python .claude/scripts/conda-forge-expert/version_downloads.py"
 
-[feature.local-recipes.tasks.release-cadence]
+[feature.cfe-tasks.tasks.release-cadence]
 description = "Release cadence trend (Phase I). --package NAME or --maintainer HANDLE. Classifies trend as accelerating/stable/decelerating/silent. --json"
 cmd = "python .claude/scripts/conda-forge-expert/release_cadence.py"
 
@@ -2263,7 +2303,7 @@ description = "Build the conda-forge atlas FROM THE VULN-DB ENV — runs Phase G
 cmd = "python .claude/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
 [feature.vuln-db.tasks.atlas-phase]
-description = "Run a single cf_atlas phase from the vuln-db env (use for Phase G / G' which need the vdb library). Same CLI as the local-recipes version."
+description = "Run a single cf_atlas phase from the vuln-db env (use for Phase G / G' which need the vdb library). Same CLI as the `cfe` version."
 cmd = "python .claude/scripts/conda-forge-expert/atlas_phase.py"
 
 [feature.local-recipes.dependencies]
@@ -2745,69 +2785,6 @@ uv = ">=0.13.0"                  # fast Rust-based Python package installer / re
 #[target.osx-arm64.pypi-dependencies]
 #daft = ">=0.6.8"
 #pyarrow = ">=22.0.0"
-
-[feature.local-recipes.tasks.wiki-compile]
-cmd = "python -m sentinel.knowledge.crews.compilation_crew"
-
-[feature.local-recipes.tasks.wiki-lint]
-cmd = "python -m sentinel.knowledge.crews.linting_crew"
-
-[feature.local-recipes.tasks.wiki-ask]
-cmd = "python -m sentinel.knowledge.crews.qa_crew"
-
-[feature.local-recipes.tasks.wiki-sync]
-cmd = "python -m sentinel.knowledge.lasuite.sync"
-
-# AUD-ATLAS-013 left this test runnable by nobody. The file was correctly moved
-# out of the atlas test tree (it covers `sentinel.*`, not `pyforge.atlas`, and
-# could not collect in any env from there) but no task was ever pointed at its
-# new home, and it needs PYTHONPATH=src because `sentinel` is a plain source
-# tree, not an installed package. So it collected nowhere and gated nothing:
-# `ModuleNotFoundError: No module named 'sentinel'` on a bare pytest run.
-[feature.local-recipes.tasks.wiki-test]
-description = "Test the sentinel knowledge base (config resolution + LaSuite client/sync timeout recovery)"
-cmd = "python -m pytest src/sentinel/tests -q"
-env = { PYTHONPATH = "src" }
-
-[feature.local-recipes.tasks.wiki-compile-all]
-description = "Compile all wiki pages into a single document"
-cmd = "python -m sentinel.knowledge.crews.compilation_crew --all"
-
-[feature.local-recipes.tasks.wiki-lint-all]
-description = "Lint all wiki pages"
-cmd = "python -m sentinel.knowledge.crews.linting_crew --all"
-
-[feature.local-recipes.tasks.wiki-ask-all]
-description = "Ask questions about all wiki pages"
-cmd = "python -m sentinel.knowledge.crews.qa_crew --all"
-
-[feature.local-recipes.tasks.wiki-ingest]
-description = "Ingest new or updated wiki pages"
-cmd = "python -m sentinel.knowledge.crews.ingestion_crew"
-
-[feature.local-recipes.tasks.wiki-ingest-all]
-description = "Ingest all wiki pages"
-cmd = "python -m sentinel.knowledge.crews.ingestion_crew --all"
-
-[feature.local-recipes.tasks.wiki-clean]
-description = "Clean up old or deleted wiki pages"
-cmd = "python -m sentinel.knowledge.crews.cleaning_crew"
-
-[feature.local-recipes.tasks.wiki-search]
-description = "Search wiki pages"
-cmd = "python -m sentinel.knowledge.crews.search_crew"
-
-[feature.local-recipes.tasks.wiki-chat]
-description = "Chat with the wiki"
-cmd = "python -m sentinel.knowledge.crews.chat_crew"
-
-[feature.local-recipes.tasks.wiki-summarize]
-description = "Summarize wiki pages"
-cmd = "python -m sentinel.knowledge.crews.summarization_crew"
-
-[feature.local-recipes.tasks.wiki-review]
-description = "Review wiki pages"
-cmd = "python -m sentinel.knowledge.crews.review_crew"
 
 # --- pyforge-warden (Warden): pixi build workspace member (Option B) -----------------
 # Source + package manifest live in ./src/shared/packages/pyforge-warden (its

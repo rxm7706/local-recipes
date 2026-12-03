@@ -135,7 +135,8 @@ def native_fragments_in_section(section: str) -> tuple[str, ...]:
 
 
 def _pixi_task_table_present(pixi: str, task: str) -> bool:
-    return f"[feature.local-recipes.tasks.{task}]" in pixi
+    """Whether any feature, or the top-level table, defines ``task`` (steward Story 159.4: tasks left local-recipes)."""
+    return re.search(rf"^\[(?:feature\.[\w-]+\.)?tasks\.{re.escape(task)}\]", pixi, re.MULTILINE) is not None
 
 
 def _scan_improvised(section: str) -> list[str]:

@@ -9313,3 +9313,43 @@ a solve pass; the lock moves by `pixi lock` alone; `conda-smithy` and `crm` stay
 their upstream rows close; nothing is opened upstream without the operator's ask; the operator's
 `~/.claude.json` is never written by an agent; the two checkout-local failures are herald's and doctor's
 through their own chain entries, with no precondition on this effort. Owner `spec-pyforge-steward`.
+
+### Operator rulings (implementation, 2026-12-03)
+
+Made in the implementing session, after the Epic was released. They continue the numbering above and
+supersede, where they say so, rulings 6, 7 and 10 and the edge list in *The edge of the group*.
+
+17. **One PR, and the rollback window closes in the same merge** ("One PR, window closes in the same
+    merge"). Supersedes ruling 10's two landings. All six Stories land on one branch; the window of rulings
+    6 and 14 opens and closes inside it, so `main` never holds an environment that composes task features
+    another one provides. No window refusal is built, the guard carries no window exemption, and the hook's
+    `guild-task-via-local-recipes` rule retires as dead text: `local-recipes` composes no task feature.
+18. **`local-recipes` is the operator's personal lab** ("local recipes stays as personal lab"). It answers
+    ruling 6's question about its purpose. It stays defined, outside every solve-group, and nothing tracked
+    calls it; its dependency table is the operator's, and no agent shrinks or edits it unasked.
+19. **`src/sentinel` is archived with the tasks** ("Archive it with the tasks"). Supersedes ruling 7's
+    wait for scribe. `src/sentinel/` moves to `archive/src/sentinel/` and `conf/base/knowledge.yml` to
+    `archive/conf/base/knowledge.yml`, structure-preserving; its four tests are archived with it, so the
+    named gap of an uncollected test closes.
+20. **The two upstream rows stay drafted** ("Keep drafted, decide later"). `sbom-conda-smithy-co-solve` and
+    `sbom-crm-click-cap` are not opened; nothing goes upstream without the operator's ask.
+21. **The `conda-smithy` environment retires and `grayskull` stays** ("Retire conda-smithy, keep
+    grayskull"), on the deep trial of 2026-12-03. The environment's last caller, the `lint` task, reaches the
+    linter through `pixi exec` at the one pin (Story 159.3). The `conda-smithy` and `shellcheck` features
+    stay defined, because `docs/foundry/sbom-gaps.md` derives rows from them, and the lab composes both, so
+    pixi reports no unused feature. `grayskull` keeps one live caller (`conda_forge_server.py` runs `pixi run
+    -e grayskull pypi`) and its `crm` cap.
+22. **`platform-dev` and `python-agent-platform` share a second solve-group, `platform`** ("Yes, group the
+    two"). They solve together and not with the union; `sbom-python-agent-platform-co-solve` stays their
+    upstream row.
+
+**Realization (2026-12-03).** The deep trial put `platform-object-storage`, `bmad-ui`, `bmad-suite-full`,
+`mcp-host` and `platform-ci-test` in the group under ruling 4: each solves with the union, so 31
+environments are in `estate`. Joining moved resolved versions and no declared pin: `platform-ci-test`
+resolves `docutils` 0.22.4, `ipython` 8.37.0 and older `virtualenv` and `filelock`, and the group resolves
+`filelock` 3.32.6, `tomlkit` 0.13.2, `zstd` 1.5.7 and `importlib-metadata` 8.7.1. Five environments stay
+outside, each with a row in `docs/foundry/solve-group-edge.yaml`: `local-recipes` (ruling 18), `grayskull`
+(the `crm` cap), `platform-dev` and `python-agent-platform` (group `platform`, ruling 22) and
+`dbgpt-sidecar`. The `conda-smithy` row of *The edge of the group* is stale on that trial: the solver's
+refusal came from this repository's own `<4` hold on the feature, not from `py-rattler`, and the operator
+kept the upstream row drafted rather than reopen it.

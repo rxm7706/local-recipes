@@ -10,7 +10,7 @@ sources:
   - scripts/platform-ci-local.sh
   - src/platform/compose/compose.yml
   - pixi.toml
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Onboard a machine
@@ -154,7 +154,7 @@ desktop - a clone, the environments, the station CLIs, the tests and the full pr
 steward init: desktop NOT READY (not ok: env-preflight-lanes)
 ```
 
-Since 2026-11-30 the desktop profile has two more configuration rows, printed after `locale-utf8`: `tmpdir-on-disk` (the temporary directory is not tmpfs) and `hook-python` (the `python3` on `PATH` can run the session hook). [How to bootstrap a machine with steward](../how-to/bootstrap-a-machine-with-steward.md) explains both. Since 2026-12-02 it also ends with six advisory rows, after `estate-verified`: `claude-instruction-mode`, `mcp-conda-forge-server`, `cfe-data`, `gh-token`, `loop-homes` and `tmux`. The same page explains each; like every `WARN`, none holds the profile back.
+Since 2026-11-30 the desktop profile has two more configuration rows, printed after `locale-utf8`: `tmpdir-on-disk` (the temporary directory is not tmpfs) and `hook-python` (the `python3` on `PATH` can run the session hook). [How to bootstrap a machine with steward](../how-to/bootstrap-a-machine-with-steward.md) explains both. Since 2026-12-02 it also ends with six advisory rows, after `estate-verified`: `claude-instruction-mode`, `mcp-conda-forge-server`, `cfe-data`, `gh-token`, `loop-homes` and `tmux`. Since 2026-12-03 a seventh, `tool-entry-in-factory-env`, comes before them: it names any MCP entry of your `~/.claude.json` whose command runs under `.pixi/envs/local-recipes`, the operator's lab environment, which nothing tracked runs in; `mcp-conda-forge-server` checks the `cfe` environment the tracked MCP configs launch the recipe server in. The same page explains each; like every `WARN`, none holds the profile back.
 
 Read it line by line:
 

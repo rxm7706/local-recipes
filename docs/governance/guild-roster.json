@@ -442,12 +442,6 @@
   ],
   "session_denials": [
     {
-      "id": "guild-task-via-local-recipes",
-      "applies_to": "bash",
-      "trigger": "pixi run -e local-recipes <task>, where <task> is in the guild-tasks set read live from pixi.toml's [feature.guild-tasks.tasks] -- never a copy",
-      "reason": "'{task}' is a Guild task -- rerun as `pixi run -e pyforge-guild {task}`; -e local-recipes only carries it for back-compat."
-    },
-    {
       "id": "adhoc-package-install",
       "applies_to": "bash",
       "trigger": "pip install / uv pip install / conda install / npx <x> other than npx skills add",

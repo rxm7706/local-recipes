@@ -4,6 +4,8 @@ from __future__ import annotations
 
 from pathlib import Path
 
+import pytest
+
 from pyforge.doctor.models import DoctorStatus, Source
 from pyforge.doctor.sources import board
 
@@ -31,10 +33,26 @@ def test_reintroduced_data_js_fails(tmp_path: Path) -> None:
     assert any(f.status is DoctorStatus.FAIL and "data.js" in f.message for f in findings)
 
 
-def test_reintroduced_pixi_task_fails(tmp_path: Path) -> None:
+@pytest.mark.parametrize(
+    "header",
+    [
+        "[feature.local-recipes.tasks.dashboard-gen]",
+        # steward Story 159.4: the factory's tasks left `local-recipes`, so a retired task can return in any feature
+        "[feature.cfe-tasks.tasks.dashboard-gen]",
+        "[feature.guild-tasks.tasks.dashboard-gen]",
+        "[tasks.dashboard-gen]",
+    ],
+)
+def test_reintroduced_pixi_task_fails(tmp_path: Path, header: str) -> None:
+    (tmp_path / "pixi.toml").write_text(f'{header}\ncmd = "true"\n', encoding="utf-8")
+    findings = board.gather_dashboard_drift(tmp_path)
+    assert any(f.status is DoctorStatus.FAIL and "dashboard-gen" in f.message for f in findings)
+
+
+def test_a_task_that_only_names_a_retired_one_is_not_a_reintroduction(tmp_path: Path) -> None:
     (tmp_path / "pixi.toml").write_text(
-        '[feature.local-recipes.tasks.dashboard-gen]\ncmd = "true"\n',
+        '[feature.guild-tasks.tasks.dashboard-gen-docs]\ncmd = "true"\n# [feature.cfe-tasks.tasks.dashboard-gen]\n',
         encoding="utf-8",
     )
     findings = board.gather_dashboard_drift(tmp_path)
-    assert any(f.status is DoctorStatus.FAIL and "dashboard-gen" in f.message for f in findings)
+    assert all(f.status is DoctorStatus.OK for f in findings)

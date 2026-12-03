@@ -1,0 +1,34 @@
+schema_version: 1
+# The environments outside the `estate` solve-group, each with the reason it stays out and an owner (steward Story
+# 159.5, spec-pyforge-steward CAP-189). `scripts/solve_group_edge_check.py` derives the outside set from pixi.toml and
+# fails when an environment outside has no row, when a row names an environment inside, when a row's `group` is not
+# the environment's own, or when a row lacks a reason or an owner. An environment joins `estate` when its reason is
+# gone. Reasons are the solver's own conflicts from the trial of 2026-12-03 (scratch evidence under
+# ~/.cache/epic159-outside-envs-trial/ on the machine that ran it); `upstream` names a row of upstream-todos.yaml.
+group: estate
+outside:
+  - env: local-recipes
+    group: null
+    reason: the operator's personal lab (operator rulings of 2026-12-03); nothing the estate runs invokes it, and its dependency table is the operator's
+    owner: steward
+    upstream: null
+  - env: grayskull
+    group: null
+    reason: conda-recipe-manager 0.10.6 (its `crm` feature) caps click <=8.4.1, while herald's httpx2 >=2.13.1 needs click >=8.4.2
+    owner: mason
+    upstream: sbom-crm-click-cap
+  - env: platform-dev
+    group: platform
+    reason: lfx 1.13.5 caps pandas <3 (atlas needs >=3.0.3) and langflow-base 1.13.5 caps mcp <2 (atlas, doctor and spec-kit need >=2.3.0); it solves with python-agent-platform in its own group
+    owner: steward
+    upstream: sbom-python-agent-platform-co-solve
+  - env: python-agent-platform
+    group: platform
+    reason: the same lfx pandas and langflow-base mcp caps as platform-dev, with which it shares the `platform` group
+    owner: steward
+    upstream: sbom-python-agent-platform-co-solve
+  - env: dbgpt-sidecar
+    group: null
+    reason: dbgpt-client 0.8.3 caps fastapi <0.113, while herald and python-agent-platform need fastapi >=0.143.0
+    owner: steward
+    upstream: null

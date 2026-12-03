@@ -18,7 +18,7 @@ Dark theme + the first-run feature-tour popup are pre-seeded into kedro-viz's ow
 ``KedroViz`` localStorage before its bundle runs (robust; clicking/removing the
 popup after render once blanked the app).
 
-    pixi run -e local-recipes capture-kedro-viz-proto
+    pixi run -e pyforge-atlas capture-kedro-viz-proto
 
 Soft dep: script skips (not fatal) if playwright is absent.
 """

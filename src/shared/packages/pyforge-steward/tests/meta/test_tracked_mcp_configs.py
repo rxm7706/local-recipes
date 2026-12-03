@@ -170,9 +170,7 @@ def _root() -> Path:
 # --- fixture indexes: one named test per rule (re-review M16) -------------------------------------------------------
 
 _RECORD = 'hook_live_verified = 2026-12-02\nhook_live_verified_evidence = "denied conda_forge_server submit_pr (outward-mcp-submission)"\n'
-_GOOD = json.dumps(
-    {"mcpServers": {SERVER: {"type": "stdio", "command": "pixi", "args": ["run", "-e", "local-recipes"]}}}
-)
+_GOOD = json.dumps({"mcpServers": {SERVER: {"type": "stdio", "command": "pixi", "args": ["run", "-e", "cfe"]}}})
 
 
 def _git(repo: Path, *args: str) -> None:
@@ -290,7 +288,7 @@ def test_live_tree_every_mcp_config_holds() -> None:
     assert _show(root, ".mcp.json") is None, ".mcp.json is tracked before Story 158.4 (D40)"
     cursor = json.loads(_show(root, ".cursor/mcp.json") or "{}")["mcpServers"][SERVER]
     assert cursor["command"] == "pixi"
-    assert cursor["args"] == ["run", "--frozen", "-e", "local-recipes", "python", ".claude/tools/conda_forge_server.py"]
+    assert cursor["args"] == ["run", "--frozen", "-e", "cfe", "python", ".claude/tools/conda_forge_server.py"]
     assert (root / cursor["args"][-1]).is_file(), "the config launches a script the checkout does not have"
     # Story 158.2: Antigravity's config launches the server as Cursor's does; agy ran it so in the live session.
     agents = json.loads(_show(root, ".agents/mcp_config.json") or "{}")["mcpServers"][SERVER]

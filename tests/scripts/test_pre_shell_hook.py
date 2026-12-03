@@ -347,40 +347,6 @@ def _cursor_deny_reason(result: subprocess.CompletedProcess) -> Optional[str]:
 
 
 # --------------------------------------------------------------------------
-# Rule 1: guild-task-via-local-recipes
-# --------------------------------------------------------------------------
-
-
-def test_guild_task_via_local_recipes_denied(fake_repo: Path) -> None:
-    result = _run(_claude_bash("pixi run -e local-recipes detectors-ci", fake_repo), fake_repo)
-    assert result.returncode == 0
-    reason = _claude_deny_reason(result)
-    assert reason is not None
-    assert "pyforge-guild detectors-ci" in reason
-
-
-def test_guild_task_via_pyforge_guild_allowed(fake_repo: Path) -> None:
-    result = _run(_claude_bash("pixi run -e pyforge-guild detectors-ci", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-def test_non_guild_task_via_local_recipes_allowed(fake_repo: Path) -> None:
-    result = _run(_claude_bash("pixi run -e local-recipes recipe-build", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-def test_guild_task_name_as_argument_not_task_position_allowed(fake_repo: Path) -> None:
-    """`resolve-name` is the real local-recipes-only task; `mypy` is just a
-    positional argument value that happens to equal a Guild task's name --
-    only the task-name position (the first non-flag token) is checked."""
-    result = _run(_claude_bash("pixi run -e local-recipes resolve-name mypy", fake_repo), fake_repo)
-    assert result.returncode == 0
-    assert result.stdout.strip() == ""
-
-
-# --------------------------------------------------------------------------
 # Rule 2: adhoc-package-install
 # --------------------------------------------------------------------------
 
@@ -1855,13 +1821,6 @@ def test_134_2_prefixed_gh_pr_merge_squash_denied(fake_repo: Path, prefix_id: st
     result = _run(_claude_bash(_prefixed(prefix_id, "gh pr merge 123 --squash"), fake_repo), fake_repo)
     assert result.returncode == 0
     assert _claude_deny_reason(result) == _real_rule_reason("gh-pr-merge-squash")
-
-
-@pytest.mark.parametrize("prefix_id", ["assignment", "env", "time", "subshell", "absolute-path"])
-def test_134_2_prefixed_guild_task_via_local_recipes_denied(fake_repo: Path, prefix_id: str) -> None:
-    command = _prefixed(prefix_id, "pixi run -e local-recipes detectors-ci")
-    reason = _claude_deny_reason(_run(_claude_bash(command, fake_repo), fake_repo))
-    assert reason is not None and "pyforge-guild detectors-ci" in reason
 
 
 @pytest.mark.parametrize("prefix_id", ["assignment", "env", "time", "subshell", "absolute-path"])

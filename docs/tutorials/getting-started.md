@@ -6,10 +6,10 @@ sources:
   - .scripts/run_win_build.bat
   - build-locally.py
   - test-recipes.py
-  - scripts/ensure-local-recipes-env.sh
+  - scripts/ensure-cfe-env.sh
   - .claude/skills/conda-forge-expert/scripts/health_check.py
   - .claude/scripts/conda-forge-expert/native-build.sh
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Getting started
@@ -36,18 +36,18 @@ Clone this repository, install its pixi environments, and build one recipe on yo
 ```bash
 git clone https://github.com/rxm7706/local-recipes.git
 cd local-recipes
-pixi install -e local-recipes
-pixi run -e local-recipes recipe-build recipes/<name>
+pixi install -e cfe
+pixi run -e cfe recipe-build recipes/<name>
 ```
 :::
 
 ## Understanding the build environments
 
-The recipe-factory tasks (`recipe-build` and the rest) live in the `local-recipes` env, not the minimal `build` env. The `build` env carries both `conda-build` and `rattler-build`, and none of those tasks; use it for legacy `meta.yaml`.
+The recipe-factory tasks (`recipe-build` and the rest) live in the `cfe` env, not the minimal `build` env. The `build` env carries both `conda-build` and `rattler-build`, and none of those tasks; use it for legacy `meta.yaml`.
 
 | Environment | What it carries | Use it for |
 | --- | --- | --- |
-| `local-recipes` | The recipe factory (about 10 GB): rattler-build tasks, atlas bootstrap, the full task surface | Everyday `recipe.yaml` builds |
+| `cfe` | The recipe factory (about 1.9 GB): rattler-build, the recipe tasks, atlas bootstrap, the recipe MCP server | Everyday `recipe.yaml` builds |
 | `build` | `conda-build` and `rattler-build`, none of the recipe-factory tasks | Legacy `meta.yaml` sweeps with `test-recipes.py` |
 | `pyforge-foundry-full` | Guild stations, detectors, and build/grayskull tooling (the laptop SBOM, fnd:CAP-12) | Station development on a laptop |
 | `pyforge-guild` | The station session default | Detectors and Guild tasks |
@@ -64,17 +64,17 @@ cd local-recipes
 # Laptop SBOM — Guild stations, detectors, and build/grayskull tooling (fnd:CAP-12)
 pixi install -e pyforge-foundry-full
 
-# Recipe factory at scale (~10 GB) — rattler-build tasks, atlas bootstrap, full task surface
-pixi install -e local-recipes
+# Recipe factory (~1.9 GB) — rattler-build, the recipe tasks, atlas bootstrap
+pixi install -e cfe
 
-# Legacy meta.yaml-only sweeps (minimal; prefer recipe-build in local-recipes for recipe.yaml)
+# Legacy meta.yaml-only sweeps (minimal; prefer recipe-build in cfe for recipe.yaml)
 pixi install -e build
 
 # Verify legacy build env tools (optional)
 pixi run -e build python test-recipes.py --check
 ```
 
-Install only the environments you need. A recipe author needs `local-recipes`; `build` is for `meta.yaml` recipes.
+Install only the environments you need. A recipe author needs `cfe`; `build` is for `meta.yaml` recipes.
 
 ## Step 1: Build your first recipe
 
@@ -82,9 +82,9 @@ For everyday recipe builds, use the purpose-built pixi tasks:
 
 ```bash
 git checkout -b <branch>                                       # recipe-build-docker runs build-locally.py, which refuses main
-pixi run -e local-recipes recipe-build recipes/<name>          # native rattler-build (fast, no Docker)
-pixi run -e local-recipes recipe-build-docker linux64          # full conda-forge CI fidelity (alma9)
-pixi run -e local-recipes recipe-build-cross recipes/<name> osx-arm64   # cross-platform .conda artifact
+pixi run -e cfe recipe-build recipes/<name>                    # native rattler-build (fast, no Docker)
+pixi run -e cfe recipe-build-docker linux64                    # full conda-forge CI fidelity (alma9)
+pixi run -e cfe recipe-build-cross recipes/<name> osx-arm64   # cross-platform .conda artifact
 ```
 
 The native build writes its packages under `build_artifacts/<config>/` at the repository root.
@@ -142,15 +142,15 @@ Artifacts land under `%CONDA_BLD_PATH%` (default `C:\bld`).
 
 ## Step 3: Set up Guild station development (optional)
 
-Skip this step if you only author recipes. To contribute to a PyForge Guild station (atlas, doctor, herald, marshal, mason, scribe, steward, warden), run this bootstrap sequence once after `pixi install -e pyforge-foundry-full`. The atlas-heavy steps need the `local-recipes` env installed too.
+Skip this step if you only author recipes. To contribute to a PyForge Guild station (atlas, doctor, herald, marshal, mason, scribe, steward, warden), run this bootstrap sequence once after `pixi install -e pyforge-foundry-full`. The atlas-heavy steps need the `cfe` env installed too.
 
 To check first that the machine has everything station work needs, follow [Onboard a machine](onboard-a-machine.md): `pixi run -e pyforge-guild pyforge steward init` names each missing piece and its fix.
 
 ```bash
 pixi run -e pyforge-guild detectors-ci        # the CI-safe detector subset; exit 0 is the merge bar
-pixi run -e local-recipes health-check        # checks the git upstream remote, gh auth, Docker, MCP scripts, API reachability
-pixi run -e local-recipes bootstrap-data      # one-time atlas refresh; 30-45 min cold, 5-10 min warm
-pixi run -e local-recipes verify-env          # confirms the shell is in the local-recipes env and rattler-build answers
+pixi run -e cfe health-check                  # checks the git upstream remote, gh auth, Docker, MCP scripts, API reachability
+pixi run -e cfe bootstrap-data                # one-time atlas refresh; 30-45 min cold, 5-10 min warm
+pixi run -e cfe verify-env                    # confirms the shell is in the cfe env and rattler-build answers
 pixi run -e pyforge-guild bmad-groundtruth    # live factory facts as JSON
 ```
 
@@ -170,9 +170,9 @@ local-recipes/
 
 | Command | Environment | Purpose |
 | --- | --- | --- |
-| `recipe-build recipes/<name>` | `local-recipes` | Native rattler-build for the host platform |
-| `recipe-build-docker <config>` | `local-recipes` | Docker build with conda-forge CI fidelity |
-| `recipe-build-cross recipes/<name> <target>` | `local-recipes` | Cross-platform `.conda` artifact |
+| `recipe-build recipes/<name>` | `cfe` | Native rattler-build for the host platform |
+| `recipe-build-docker <config>` | `cfe` | Docker build with conda-forge CI fidelity |
+| `recipe-build-cross recipes/<name> <target>` | `cfe` | Cross-platform `.conda` artifact |
 | `python test-recipes.py --check` | `build` | Check available build tools and platforms |
 | `python test-recipes.py --recipe <name>` | `build` | Build one recipe; add `--dry-run` or `--all` |
 | `python build-locally.py <config>` | none (plain Python) | Dispatch to the Windows, Docker or macOS build script |
@@ -184,7 +184,7 @@ local-recipes/
 
 ### Which env builds recipes?
 
-`local-recipes`. It carries the `recipe-build` tasks; the `build` env carries `conda-build` and `rattler-build` but none of those tasks, and serves legacy `meta.yaml`.
+`cfe`. It carries the `recipe-build` tasks; the `build` env carries `conda-build` and `rattler-build` but none of those tasks, and serves legacy `meta.yaml`.
 
 ### Do I need Docker?
 
@@ -201,7 +201,7 @@ In the [Developer guide](../reference/developer-guide.md), with recipe format ex
 - [The documentation map](../MAP.md) for every other page.
 
 :::tip[Key Takeaways]
-- Build `recipe.yaml` recipes with `recipe-build` in the `local-recipes` env.
+- Build `recipe.yaml` recipes with `recipe-build` in the `cfe` env.
 - Keep the `build` env for legacy `meta.yaml` and `test-recipes.py` sweeps.
 - Station work starts from `pyforge-foundry-full` and runs its tasks with `-e pyforge-guild`.
 :::
