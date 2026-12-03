@@ -323,8 +323,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-12-03T06:35:43-06:00'
-      tree: 87119a2c544f6f8e9b935fa22573d4b554246788
+      derived_at: '2026-12-03T06:35:58-06:00'
+      tree: 9cb0e19948837b5d227f06079d136a783782ab3b-dirty
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward

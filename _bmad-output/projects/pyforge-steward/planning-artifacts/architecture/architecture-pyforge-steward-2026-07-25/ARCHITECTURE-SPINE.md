@@ -2777,8 +2777,7 @@ note extended.
 
 No decision moves. The four capabilities change `pixi.toml`, the lock, the session hook's data and tests, and add
 checks over them: a repository-scope guard, a lock-parity check and a derived edge list. Whether each check is a
-meta-test or a detector is the Stories' to decide, and neither is a duty, so AD-7's one `Duty` protocol and the four
-duties stay as they are. `pixi`, `pixi exec`, `git` and the conda tools are called and never reimplemented (AD-1). Any
+meta-test or a detector is the Stories' to decide, and neither is a duty, so AD-7's one `Duty` protocol and the duty roster stay as they are. `pixi`, `pixi exec`, `git` and the conda tools are called and never reimplemented (AD-1). Any
 exit code the checks print stays inside the declared exit-code domain, with `main()` the one place that returns it
 (AD-8). `src/platform` still imports no `pyforge.*`, and the operator's `~/.claude.json` stays outside the spine.
 **Content changed:** this section added; the `updated:` note extended.

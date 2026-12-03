@@ -3635,25 +3635,26 @@ An operator or an agent can rely on `local-recipes` being a definition and not a
 with `[feature.local-recipes.dependencies]` under its own name, and no workflow, pixi task, script, tracked config,
 governance data file or code path invokes it. A repository-scope guard, the wider form of the station guard of
 CAP-152, fails on any such reference outside docstrings, dated records and the environment's own definition. For one
-rollback window, which ends when the solve-group of CAP-189 lands, the environment still composes the task features
-and the session hook refuses any task run through it that another environment provides. **Consequences (testable):**
-the guard exits 0 on `main` and exits 1, naming file and line, on a planted `-e local-recipes` argv, a planted
-`.pixi/envs/local-recipes` path and a planted workflow line `environments: local-recipes`; no workflow under
-`.github/workflows` installs the environment; `steward init` marks an MCP entry whose command sits under
-`.pixi/envs/local-recipes`. The operator's `~/.claude.json` is theirs to change and no agent writes it.
+rollback window, which runs from the move of the factory's tasks to the Story that stops the environment composing
+task features, the environment still composes them and the session hook refuses any task run through it that another
+environment provides; after the window it composes none. **Consequences (testable):** the guard exits 0 on `main` and
+exits 1, naming file and line, on a planted `-e local-recipes` argv, a planted `.pixi/envs/local-recipes` path and a
+planted workflow line `environments: local-recipes`; no workflow under `.github/workflows` installs the environment;
+during the window `pixi run -e local-recipes <task>`, for a task another environment provides, is refused by the hook
+with the sanctioned form, and after it the task does not resolve there; `steward init` marks an MCP entry whose
+command sits under `.pixi/envs/local-recipes`. The operator's `~/.claude.json` is theirs to change.
 
 #### FR-62: The recipe factory runs in one slim environment, `cfe` ← CAP-188
 
 A maintainer can run the conda-forge-expert scripts, their regression net, the recipe builds and the recipe MCP server
-in `cfe`, an environment composed by feature name from the marshal and doctor features, `build`, `grayskull` and two
-features of its own, and never from the whole Guild feature. Lint reaches `conda-smithy` through `pixi exec` at one
-exact pin kept in one place; `conda-smithy` and `google-cloud-bigquery` are not installed in it. The Guild-type tasks
-run from `guild-tasks`, the Kedro prototype's four tasks and `test-packaging` from the `pyforge-atlas` feature, and
-the 15 `wiki-*` tasks are gone. **Consequences (testable):** `pixi install -e cfe` from cold lands under 2.5 GiB on
-disk and its lock names none of `dagster`, `transformers`, `llama.cpp` or `wagtail`; `pixi run -e cfe test-ci` exits 0
-with the lint leg run and `cfe-regression-net` runs it with no disk-freeing step; a test fails when a task name is
-defined in two features or a `wiki-*` task returns; the session hook denies `pixi run -e cfe submit-pr <recipe>` and
-allows it with `--dry-run`.
+in `cfe`, a slim environment composed from the estate's existing features by name and never by copied pins, that
+carries none of `dagster`, `transformers`, `llama.cpp` and `wagtail` and reaches `conda-smithy` through `pixi exec` at
+one exact pin kept in one place. The factory's tasks run from `cfe`; every other task that sat in the factory's table
+runs from the environment whose libraries it uses, or is retired. **Consequences (testable):** `pixi install -e cfe`
+from cold lands under 2.5 GiB on disk and its lock names none of those four libraries; `pixi run -e cfe test-ci` exits
+0 with the lint leg run and `cfe-regression-net` runs it with no disk-freeing step; a test fails when a task name is
+defined in two features composed into one environment or a `wiki-*` task returns; the session hook denies `pixi run -e
+cfe submit-pr <recipe>` and allows it with `--dry-run`.
 
 #### FR-63: The environments that can share a solve do, and none of them drifts ← CAP-189
 
@@ -3661,20 +3662,19 @@ A reader of the lock can trust that a library two environments share is one vers
 for every environment in the solve-group, `cfe` and `pyforge-foundry-full` among them. Every environment outside the
 group is listed with its reason, its owner and its upstream row where one exists, in a list derived from `pixi.toml`
 and checked the way `docs/foundry/sbom-gaps.md` is; an environment joins when its reason is gone. **Consequences
-(testable):** a lock-parity check exits 0 on `main` for linux-64, osx-arm64 and win-64 and exits 1, naming the package
-and the environments, on a planted lock in which one member differs; an edge check exits 1 when an environment sits
-outside the group with no row and when a row names an environment that is inside; on the day the group lands the list
-holds eleven environments, each with its reason.
+(testable):** a lock-parity check exits 0 on `main` for linux-64, osx-arm64-min and win-64 (the lock's platform names)
+and exits 1, naming the package and the environments, on a planted lock in which one member differs and on a named
+platform absent from the lock; an edge check exits 1 when an environment sits outside the group with no row, when a
+row names an environment that is inside, and when a row carries no reason or no owner.
 
 #### FR-64: A recipe build finds the conda-forge pinning in the environment that runs it ← CAP-190
 
-A maintainer running a recipe build, the recipe generator, the recipe optimizer, the recipe MCP server or `mason
-recipe build` gets the conda-forge pinning overlay from the prefix of the environment they run in, so `${{ python_min
-}}` and the python matrix resolve like upstream CI, with no other environment installed. `conda-forge-pinning` is in
-`cfe`, the `pyforge-mason` feature and the `pyforge-guild` feature, and no source file names a path under another
-environment. **Consequences (testable):** with `local-recipes` not installed, `mason recipe build` of a recipe that
-uses `${{ python_min }}` renders with the overlay in `pyforge-mason` and in `pyforge-guild`, and `pixi run -e cfe
-recipe-build` does in `cfe`; `conda_build_config.yaml` exists at the prefix of each of the three environments; the
-guard of FR-61 finds no reference to `.pixi/envs/local-recipes/conda_build_config.yaml`.
+A maintainer running a recipe build, the recipe generator, the recipe optimizer, the refresh-wave script, the recipe
+MCP server or `mason recipe build` gets the conda-forge pinning overlay from the prefix of the environment they run
+in, with no other environment installed. `conda-forge-pinning` is in `cfe`, the `pyforge-mason` feature and the
+`pyforge-guild` feature. **Consequences (testable):** with `local-recipes` not installed, `mason recipe build` of a
+recipe that uses `${{ python_min }}` renders with the overlay in `pyforge-mason` and in `pyforge-guild`, and `pixi run
+-e cfe recipe-build` does in `cfe`; `conda_build_config.yaml` exists at the prefix of each of the three environments;
+no script, test or tool source names `.pixi/envs/local-recipes/conda_build_config.yaml`.
 
 **Content changed:** this section added; FR-61 to FR-64 registered, derived from their capabilities; no FR renumbered or removed and no arrow moves. `updated:` bumped; FR-65 is the next free id.

@@ -9163,10 +9163,7 @@ together do so once, so what the type gate checks is what a station suite tests 
   `conda-build`. In `pyforge-foundry-full` it passes 9,703; only `conda_smithy` is missing there.
 - **Who still calls the environment.** One CI job (`cfe-regression-net`, the full net, after freeing the
   runner's disk); the tracked MCP configs `.cursor/mcp.json` and `.agents/mcp_config.json`; the recipe MCP
-  server's build call; six sites that read the conda-forge pinning file at
-  `.pixi/envs/local-recipes/conda_build_config.yaml` and fall back silently when it is absent; the evals
-  driver; `scripts/fleet_scan.py`'s detector fallback; `steward estate verify` through `verify-env`;
-  `docs/governance/machine-readiness.yaml`; one script's hard-coded `gh` path; and, outside the repository,
+  server's build call; six files that read the conda-forge pinning file at `.pixi/envs/local-recipes/conda_build_config.yaml` (`conda_forge_server.py` twice; the two shell scripts warn and the Python sites fall back to a literal default when it is absent) and three tests that read or fake that path; the evals driver; `scripts/fleet_scan.py`'s detector fallback; `steward estate verify` through `verify-env`, whose script hard-codes the environment's name and imports `conda_smithy`; `bootstrap_data.py`, which spawns `pixi run -e local-recipes <task>` eight times; two rows of `docs/governance/machine-readiness.yaml` (`mcp-conda-forge-server` and the `cfe-data` remedy); `recipes/copilot-cli/update.py` and `_bmad/custom/bmad-review.toml`; one script's hard-coded `gh` path; three more tracked MCP configs queued behind the blocked Stories 158.3 to 158.5; and, outside the repository,
   the operator's `~/.claude.json`, whose `gemini` and `conda_forge_server` entries run the environment's
   `python3` directly.
 - **The task table.** Of the 107 tasks, 64 are CFE command lines, 5 are CFE test tasks, 8 build recipes,
@@ -9179,7 +9176,7 @@ together do so once, so what the type gate checks is what a station suite tests 
 - **Drift today.** `pixi.toml` has no solve-group. On linux-64, 161 of 1,440 package names resolve to more
   than one version across environments; among the 21 environments the trial grouped first, 54.
 - **The trial.** On a scratch copy of the manifest and lock, one solve-group over 25 existing environments
-  plus a new `cfe` environment solves on linux-64, osx-arm64 and win-64 with no package at two versions.
+  plus a new `cfe` environment solves on linux-64, osx-arm64-min and win-64 with no package at two versions.
   Adding `cfe` moves no other environment. Composed from the `pyforge-marshal` and `pyforge-doctor`
   features with `build` and `grayskull`, `cfe` is 462 packages, 533 MB to download and about 1.9 GB on
   disk, with no `transformers`; the full CFE net passes 9,703 tests in it, and its 7 failures are the two
@@ -9216,15 +9213,12 @@ together do so once, so what the type gate checks is what a station suite tests 
 
 ### The shape the Spec pass starts from
 
-One new environment, `cfe`, and two new features: a dependency feature that carries only what the union
-lacks for the factory (`rattler-build`, `conda-forge-metadata`, `pyarrow`) and sources `.env` the way
-`local-recipes` does, and a tasks-only feature that receives the 77 CFE, test and build tasks by header
+One new environment, `cfe`, and two new features: a dependency feature that holds only what the composed features lack for the factory (today `pyarrow`; `rattler-build` and `conda-forge-metadata` are `pyforge-mason`'s own pins, which `cfe` names by composing that feature or one shared declaration and never copies, the solve re-trialed) and a `.env` activation the way `local-recipes` has it, and a tasks-only feature that receives the 77 CFE, test and build tasks by header
 rename, as `guild-tasks` did in Story 63.1. The dependency feature is also composed into
 `pyforge-foundry-full`, so the union environment stays the proof that the group solves. The Guild-type
 tasks move to `guild-tasks`. The pinning file is read from the running environment's prefix. The lint leg
 calls `pixi exec` with one exact pin kept in one place; its stub is ported to the pinned version, and the
-four tests that import `conda_smithy` get a lane that has it. The hook's submission denial, the roster
-row and their tests move with the tasks in the same change. Every caller listed above is re-pointed, and
+four tests that import `conda_smithy` get a lane that has it. The hook's submission denial moves off the environment's name first; then its refusal of a task run through `local-recipes`, today limited to the Guild tasks, is generalised to every task another environment provides, with its roster row and tests, as the tasks move. Every caller listed above is re-pointed, and
 a repository-wide guard, the wider form of the station guard of `spec-pyforge-steward:CAP-152`, reds any
 active path that names the environment. The solve-group lands after that, as its own lock change. Raising
 `pyarrow` to 25 edits atlas's package manifest and `pyproject.toml`, which dates atlas's chain forward.
@@ -9243,10 +9237,9 @@ Eleven environments stay outside, each for a stated reason, and the list is deri
   refused it on 2026-12-03. Upstream row `sbom-crm-click-cap`.
 - `conda-smithy`: `py-rattler <0.23`. The solver refused it on 2026-12-03. Upstream row
   `sbom-conda-smithy-co-solve`.
-- `python-agent-platform`, `platform-dev`, `platform-ci-test`, `dbgpt-sidecar`, `mcp-host`: the platform
-  family, whose manifests document disjoint `fastapi` and `mcp` lines. Not trialed.
-- `platform-object-storage`, `bmad-ui`, `bmad-suite-full`: standalone linux-64 environments. Not trialed;
-  the object-storage feature already solves inside the group through `pyforge-foundry-full-stack`.
+- `python-agent-platform`: upstream row `sbom-python-agent-platform-co-solve`.
+- `platform-dev`, `platform-ci-test`, `dbgpt-sidecar`, `mcp-host`: the platform family, whose manifests document disjoint `fastapi` and `mcp` lines. Not trialed.
+- `platform-object-storage`, `bmad-ui`, `bmad-suite-full`: standalone linux-64 environments. Not trialed; the object-storage feature already solves inside the group through `pyforge-foundry-full-stack`, so `platform-object-storage` is trialed first.
 
 An environment joins when its reason is gone. `pyforge-foundry-full-stack` must be in the group: it
 composes the atlas feature, and left outside it drifted from the union by 45 packages in the trial.
@@ -9261,11 +9254,9 @@ the full CFE net is green in `cfe` with no disk-freeing step; the guard finds no
 environment; the hook denies an outward submission run from `cfe`; a lock-parity check finds no package
 at two versions inside the group; and `environment.yaml` is regenerated in the same change.
 
-### Two failures this effort does not own and fixes first
+### Two failures this effort does not own
 
-Both fail on today's lock, on this checkout only, and CI's clean checkout is green. Under fix-now they
-are fixed before the first story of this effort, so its first preflight is not red for a reason it did
-not cause.
+Both fail on today's lock, on this checkout only, and CI's clean checkout is green; no workflow's path rules select either test for this effort's diff. They are herald's and doctor's, each through its own chain entry. No tracked row names them yet, and whether to mint deferred-work rows or let clean checkouts stand is the operator's (a Spec Open Question); this effort names no precondition on them.
 
 - **Herald.** `test_herald_has_no_design_transport_left_to_construct` fails where an untracked
   `pyforge/herald/transport/` directory survives from before the 2026-11-28 retirement, holding only a
@@ -9311,9 +9302,9 @@ on the one question that had none (13). They continue the numbering of the rulin
     drift.
 
 **Constraints:** `local-recipes` is never deleted and `[feature.local-recipes.dependencies]` keeps its
-name, because three readers parse it as data; a task name lives in one feature; a dependency list is
-composed by feature name, never copied; no pin is lowered and no hold is added to make a solve pass; the
-lock moves by `pixi lock` alone; `conda-smithy` and `crm` stay out of the group until their upstream rows
-close; nothing is opened upstream without the operator's ask; the operator's `~/.claude.json` is never
-written by an agent; the two foreign failures are fixed by their own stations. Owner
-`spec-pyforge-steward`.
+name, because four readers parse it as data; a task name lives in one feature of an environment; a
+dependency list is composed by feature name, never copied; no pin is lowered and no hold is added to make
+a solve pass; the lock moves by `pixi lock` alone; `conda-smithy` and `crm` stay out of the group until
+their upstream rows close; nothing is opened upstream without the operator's ask; the operator's
+`~/.claude.json` is never written by an agent; the two checkout-local failures are herald's and doctor's
+through their own chain entries, with no precondition on this effort. Owner `spec-pyforge-steward`.
