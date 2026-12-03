@@ -1152,7 +1152,8 @@ Folded Dreams: [[bmad-drift-new-artifact-shape]], [[bmad-method-version-drift]],
   new capability — CAP-11 and CAP-12 (a new shape ships as one classification rule in the file's
   dated-comment convention, the fail-closed default unchanged), realized with no text change — and
   decomposes as Epic 82, one story (82.1). **Constraints:** one `TIER3_RUN_ARTIFACTS` row with its writer,
-  its row in the Tier-3 shape meta-test and its writer token; the date is part of the shape, so a look-alike
+  its row in the Tier-3 shape meta-test and its writer token, and the same row in the hand-synced
+  reference copy in `scripts/bmad_drift_check.py`; the date is part of the shape, so a look-alike
   without one still HARD-fails as `uncovered`; `check_coverage` itself does not change; the operator's file
   is classified, not deleted; advisory behavior and every other finding stay as they are; no flag (a fix);
   no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-doctor`.

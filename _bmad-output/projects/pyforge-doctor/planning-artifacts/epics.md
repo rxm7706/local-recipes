@@ -4819,10 +4819,10 @@ So that a gitignored note cannot turn the integrity test red on my machine while
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** CAP-11 and CAP-12 (realized with no text change); no AD moves
 **Flag:** none (`type: fix`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py`
+**Surface:** `src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/factory.py`, `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py`, `src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py`, `scripts/bmad_drift_check.py`
 **Spec:** `planning-artifacts/specs/spec-82-1-the-drift-check-classifies-an-attended-smoke-record.md`
 **Given** `implementation-artifacts/agy-smoke-136-2-2026-12-02.md` under `pyforge-marshal`, which no classification rule names
-**When** one row for the shape `agy-smoke-<story>-<date>.md` joins `TIER3_RUN_ARTIFACTS`, citing the story spec that names it as its writer, with its meta-test row and writer token
+**When** one row for the shape `agy-smoke-<story>-<date>.md` joins `TIER3_RUN_ARTIFACTS`, citing the story spec that names it as its writer, with its meta-test row and writer token and the same row in the hand-synced reference copy in `scripts/bmad_drift_check.py`
 **Then** `check_coverage` reports no `uncovered` finding for the file, `test_bmad_artifacts_integrity` exits 0 on a checkout that holds it, and a look-alike without a date still reports `uncovered`
 **Status:** done
 
