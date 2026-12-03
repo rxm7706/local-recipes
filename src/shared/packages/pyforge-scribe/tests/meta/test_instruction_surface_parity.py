@@ -297,10 +297,11 @@ def test_heading_normalisation_folds_the_spelling_and_parenthetical_the_old_guar
 def test_agents_md_claude_code_row_states_the_mod_version_and_the_pinned_mode() -> None:
     """The mod's default mode stays out of a project that has a CLAUDE.md; the
     row must say which version, which pinned mode, and that the import is the
-    floor -- so nobody deletes CLAUDE.md to \"default to AGENTS.md\"."""
-    text = _agents_md().read_text(encoding="utf-8")
+    floor -- so nobody deletes CLAUDE.md to \"default to AGENTS.md\". Story 43.1 moved the
+    harness table to the on-trigger page, and this test with it."""
+    text = (_repo_root() / "docs" / "reference" / "agents-md-on-trigger.md").read_text(encoding="utf-8")
     row = next((line for line in text.splitlines() if line.startswith("| Claude Code |")), "")
-    assert row, "AGENTS.md's harness table has no Claude Code row"
+    assert row, "the on-trigger page's harness table has no Claude Code row"
     for needle in ("@AGENTS.md", "2.1.277", "agents-md", "claude-md-and-agents-md", "claude_instruction_mode_check.py"):
         assert needle in row, f"the Claude Code row must name {needle!r}"
 
@@ -676,10 +677,14 @@ def test_agents_md_first_16_kib_holds_policy_dream_first_and_the_merge_bar() -> 
 
 @pytest.mark.parametrize("clause", FIRST_READ_CLAUSES)
 def test_first_read_guard_names_each_clause_pushed_past_the_cut(clause: str) -> None:
-    """Mutation: move one clause to the end of the file; exactly that clause is reported."""
+    """Mutation: move one clause past the cut; exactly that clause is reported.
+
+    Story 43.1 (review B9): the root now fits inside the first 16 KiB, so the end of the file is no longer past the
+    cut. The clause is removed, ``FIRST_READ_BYTES`` bytes of filler are appended, then the clause, so it sits past
+    the cut whatever the file's size."""
     text = _agents_md().read_text(encoding="utf-8")
     assert text.count(clause) == 1, f"{clause!r} must appear once in AGENTS.md"
-    mutated = (text.replace(clause, "", 1) + "\n" + clause + "\n").encode("utf-8")
+    mutated = (text.replace(clause, "", 1) + "\n" + "x" * FIRST_READ_BYTES + "\n" + clause + "\n").encode("utf-8")
 
     assert first_read_gaps(mutated) == [clause]
 
@@ -990,3 +995,148 @@ def test_card_line_check_reds_when_agents_md_drops_the_line() -> None:
     assert _agents_md_card_line_breaks(agents) == []
     dropped = "\n".join(line for line in agents.splitlines() if INVARIANTS_CARD not in line)
     assert _agents_md_card_line_breaks(dropped) != []
+
+
+# ---------------------------------------------------------------- Story 43.1: the root fits every harness's window
+# Story 43.1 (spec-pyforge-scribe CAP-27 and CAP-29 as amended 2026-11-30; rulings D6, D32, D48 worded by D52): the
+# root AGENTS.md is at most 16,384 bytes and under 200 lines (D6; Devin reads 16 KiB, Antigravity 24,000 bytes, Codex
+# 32 KiB), and what left it is read on trigger from one page, behind one pointer row beside the nine kept rows.
+D6_MAX_BYTES = 16384
+D6_MAX_LINES = 199
+ON_TRIGGER_PAGE = "docs/reference/agents-md-on-trigger.md"
+_ON_TRIGGER_MISSING = f"{ON_TRIGGER_PAGE} is missing"
+
+
+def d6_breaks(raw: bytes) -> list[str]:
+    """The D6 limits an AGENTS.md text passes: ``bytes`` past 16,384, ``lines`` past 199."""
+    return [
+        name for name, over in (("bytes", len(raw) > D6_MAX_BYTES), ("lines", raw.count(b"\n") > D6_MAX_LINES)) if over
+    ]
+
+
+def test_agents_md_root_fits_the_d6_cap() -> None:
+    raw = _agents_md().read_bytes()
+    assert d6_breaks(raw) == [], (
+        f"AGENTS.md is {len(raw)} bytes and {raw.count(b'\n')} lines; "
+        f"ruling D6 caps the root at {D6_MAX_BYTES} bytes and {D6_MAX_LINES} lines"
+    )
+
+
+@pytest.mark.parametrize(
+    ("raw", "expected"),
+    [
+        (b"x" * D6_MAX_BYTES, []),
+        (b"x" * (D6_MAX_BYTES + 1), ["bytes"]),
+        (b"\n" * D6_MAX_LINES, []),
+        (b"\n" * (D6_MAX_LINES + 1), ["lines"]),
+        (b"x\n" * (D6_MAX_BYTES // 2 + 1), ["bytes", "lines"]),
+    ],
+)
+def test_d6_guard_names_each_broken_limit(raw: bytes, expected: list[str]) -> None:
+    assert d6_breaks(raw) == expected
+
+
+def _when(row: str) -> str:
+    return row.split("|")[1].strip()
+
+
+def _table_rows(section: str) -> list[str]:
+    """A section's table data rows: every ``|`` line after the header and its separator."""
+    return [line for line in section.splitlines() if line.startswith("|")][2:]
+
+
+def _section(text: str, heading: str) -> str | None:
+    marker = f"\n## {heading}\n"
+    if marker not in f"\n{text}":
+        return None
+    return f"\n{text}".split(marker, 1)[1].split("\n## ", 1)[0].split("<!-- SKF:BEGIN", 1)[0]
+
+
+def on_trigger_breaks(agents_text: str, kept_when: list[str], page_text: str | None) -> list[str]:
+    """Every way the root's Read-on-trigger table and the on-trigger page's index miss ruling D48's shape."""
+    if page_text is None:
+        return [_ON_TRIGGER_MISSING]
+    problems: list[str] = []
+    rows = _table_rows(_section(agents_text, "Read on trigger") or "")
+    pointers = [row for row in rows if ON_TRIGGER_PAGE in row]
+    if len(rows) != len(kept_when) + 1:
+        problems.append(f"the Read-on-trigger table has {len(rows)} rows, not {len(kept_when)} kept plus one pointer")
+    if len(pointers) != 1:
+        problems.append(f"{len(pointers)} Read-on-trigger rows name {ON_TRIGGER_PAGE}, not exactly one")
+    have = [_when(row) for row in rows if row not in pointers]
+    problems += [f"kept row dropped or reworded: {cell}" for cell in kept_when if cell not in have]
+    index = _section(page_text, "Index")
+    if index is None:
+        return [*problems, f"{ON_TRIGGER_PAGE} has no `## Index`"]
+    for heading in re.findall(r"^## (.+)$", page_text, re.M):
+        if heading != "Index" and heading.strip() not in index:
+            problems.append(f"index has no row for § {heading.strip()}")
+    pitfalls = _section(page_text, "Known pitfalls") or ""
+    for heading in re.findall(r"^### (.+)$", pitfalls, re.M):
+        if heading.strip() not in index:
+            problems.append(f"index has no row for the pitfall {heading.strip()}")
+    return problems
+
+
+def _kept_when_cells() -> list[str]:
+    """The nine ``When`` cells of the root's Read-on-trigger table at the branch's merge-base with ``origin/main``."""
+    root = _repo_root()
+    base = subprocess.run(
+        ["git", "-C", str(root), "merge-base", "origin/main", "HEAD"], capture_output=True, text=True, check=True
+    ).stdout.strip()
+    text = subprocess.run(
+        ["git", "-C", str(root), "show", f"{base}:AGENTS.md"], capture_output=True, text=True, check=True
+    ).stdout
+    return [_when(row) for row in _table_rows(_section(text, "Read on trigger") or "") if ON_TRIGGER_PAGE not in row]
+
+
+def test_agents_md_points_once_at_the_on_trigger_index() -> None:
+    page = _repo_root() / ON_TRIGGER_PAGE
+    page_text = page.read_text(encoding="utf-8") if page.is_file() else None
+    kept = _kept_when_cells()
+    assert len(kept) == 9, f"the merge-base's Read-on-trigger table holds {len(kept)} rows, not nine"
+    problems = on_trigger_breaks(_agents_md().read_text(encoding="utf-8"), kept, page_text)
+    assert problems == [], "\n".join(problems)
+
+
+_ROT = (
+    "## Read on trigger\n\nintro\n\n| When | Read |\n|---|---|\n| a | x |\n| b | y |\n"
+    f"| index | `{ON_TRIGGER_PAGE}` |\n\n## Next\n"
+)
+_PAGE = (
+    "## Index\n\n| When | Read |\n|---|---|\n| t | § S |\n| k | § Known pitfalls |\n| p | Pit one |\n\n"
+    "## S\n\nx\n\n## Known pitfalls\n\n### Pit one\n\nx\n"
+)
+
+
+@pytest.mark.parametrize(
+    ("agents", "page", "expected"),
+    [
+        (_ROT, _PAGE, []),
+        (_ROT, None, [_ON_TRIGGER_MISSING]),
+        (
+            _ROT.replace("| b | y |\n", ""),
+            _PAGE,
+            ["the Read-on-trigger table has 2 rows, not 2 kept plus one pointer", "kept row dropped or reworded: b"],
+        ),
+        (_ROT.replace("| b | y |", "| b, reworded | y |"), _PAGE, ["kept row dropped or reworded: b"]),
+        (
+            _ROT.replace("| a | x |", f"| a | `{ON_TRIGGER_PAGE}` too |"),
+            _PAGE,
+            [f"2 Read-on-trigger rows name {ON_TRIGGER_PAGE}, not exactly one", "kept row dropped or reworded: a"],
+        ),
+        (_ROT, _PAGE.replace("| t | § S |\n", ""), ["index has no row for § S"]),
+        (_ROT, _PAGE.replace("| p | Pit one |\n", ""), ["index has no row for the pitfall Pit one"]),
+    ],
+    ids=[
+        "clean",
+        "no-page",
+        "kept-row-dropped",
+        "kept-row-reworded",
+        "second-pointer",
+        "section-unindexed",
+        "pitfall-unindexed",
+    ],
+)
+def test_on_trigger_guard_names_each_break(agents: str, page: str | None, expected: list[str]) -> None:
+    assert on_trigger_breaks(agents, ["a", "b"], page) == expected

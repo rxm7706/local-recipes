@@ -234,6 +234,10 @@ pages:
     quadrant: reference
     owner: fleet
     kind: authored
+  - path: reference/agents-md-on-trigger.md
+    quadrant: reference
+    owner: scribe
+    kind: authored
   - path: reference/antigravity-developer-startup.md
     quadrant: reference
     owner: fleet
