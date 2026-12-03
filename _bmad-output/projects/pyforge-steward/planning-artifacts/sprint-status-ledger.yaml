@@ -275,14 +275,14 @@ development_status:
   156-6-a-tracked-cursor-mcp-config-lists-no-submission-tool: done
   157-1-prove-row-judges-a-new-test-in-an-existing-test-file-and-proves-each-hunk-of-a-fix: done
   157-2-a-full-preflight-proves-every-fixed-row-the-branch-resolves-and-its-receipt-says-so: done
-  157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook: backlog
-  157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main: backlog
-  158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config: backlog
-  158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config: backlog
+  157-3-the-receipt-names-its-preflight-run-and-a-session-can-neither-hand-post-it-nor-skip-the-pre-push-hook: done
+  157-4-the-session-hook-denies-an-api-merge-and-a-direct-push-to-main: done
+  158-1-the-session-hook-knows-a-submission-tool-under-any-server-name-prefix-and-claude-gets-a-tracked-mcp-config: done
+  158-2-the-session-hook-covers-antigravity-live-verified-with-agy-and-antigravity-gets-a-tracked-mcp-config: done
   158-3-the-session-hook-covers-codex-and-codex-gets-a-tracked-mcp-config: blocked
   158-4-the-session-hook-covers-the-copilot-cloud-agent: blocked
   158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-config: blocked
-  158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux: backlog
+  158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux: done
   158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with: blocked
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
@@ -739,9 +739,9 @@ development_status:
   epic-155-retrospective: optional
   epic-156: done
   epic-156-retrospective: optional
-  epic-157: in-progress
+  epic-157: done
   epic-157-retrospective: optional
-  epic-158: backlog
+  epic-158: in-progress
   epic-158-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional

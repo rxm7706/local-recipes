@@ -11,7 +11,7 @@
       {
         "command": "python3 .claude/hooks/pre-shell.py",
         "type": "command",
-        "matcher": "Write|StrReplace|Delete|MCP:"
+        "matcher": "Write|StrReplace|Delete|MCP:|submit_pr|prepare_submission_branch|migrate_to_v1"
       }
     ]
   },

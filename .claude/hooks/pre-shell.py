@@ -3,17 +3,25 @@
 
 (steward Story 63.3, spec-pyforge-steward CAP-5)
 
-WHAT THIS IS. A repo-level `PreToolUse` guard for the seventeen AGENTS.md/CLAUDE.md
-session rules that were previously prose only (the seventeenth is the writer
-lock's chain-write denial, steward Story 121.4), plus three steward
-operator-consent denials. Registered on `Bash` and on
+WHAT THIS IS. A repo-level `PreToolUse` guard for the AGENTS.md/CLAUDE.md
+session rules that were previously prose only (the writer lock's chain-write
+denial among them, steward Story 121.4), plus the steward operator-consent
+denials; `session_denials` (THE CLOSED LIST, below) is the one place they are
+counted. Registered on `Bash` and on
 `Edit`/`Write`/`NotebookEdit` in `.claude/settings.json` (Claude Code) and on
 `beforeShellExecution` and `preToolUse` (edits, deletes and MCP calls) in `.cursor/hooks.json` (Cursor) --
 THE SAME FILE serves both harnesses; each hook config just points its own
 harness's event(s) at this one script, and this script tells the two apart by
 the shape of the JSON on stdin (see `detect()`). Cursor also runs the hooks it imports from
 `.claude/settings.json`, with its own `preToolUse` payload (`Shell` for `Bash`, `MCP:<tool>` for an
-`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5).
+`mcp__<server>__<tool>` matcher); `detect()` reads both (steward Story 156.5). Antigravity registers it on
+`PreToolUse` in `.agents/hooks.json`, run from `.agents/` (hence `../.claude/hooks/pre-shell.py`), with a payload that
+names the tool in `toolCall` and takes `{"decision": "deny", "reason": ...}` (steward Story 158.2, live-verified
+with agy 1.5.22, for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`). The matcher also names agy's
+model-facing `sed_file`, `notebook_edit`, `send_command_input` and `notebook_execution`; a call that reaches the hook
+under one of those names is read (its `Path` or `CommandLine`) or denied, but their hook-facing names are unverified:
+agy renames tools between its `init` list and the hook payload (DW-steward-158-2-review-2026-12-02-1). The path rules
+and the loop-home guard read a relative path against the payload's `cwd`, never the hook process's `.agents/`.
 
 Gemini CLI, GitHub Copilot CLI and Devin have no verified deny surface for
 this hook -- for them those rules and denials stay instruction-only, as written in
@@ -53,9 +61,10 @@ as it always did).
 
 This file is intentionally stdlib-only (json/re/shlex/subprocess/tomllib) --
 it has to run bare via `python3`, outside any pixi environment, on whatever
-interpreter launched the agent. Its one reuse is pyforge-core's stdlib-only
-`pyforge.core.cutover_root` (the root of record and each root's forge slug),
-installed or loaded from this tree's core source (see `_cutover_root()`).
+interpreter launched the agent. Its reuses are pyforge-core's stdlib-only
+`pyforge.core.cutover_root` (the root of record and each root's forge slug)
+and `pyforge.core.loop_home` (the loop-home roots), each installed or loaded
+from this tree's core source (see `_core_module()`).
 """
 
 from __future__ import annotations
@@ -102,6 +111,7 @@ class Context:
     file_path: Optional[str] = None
     cwd: str = "."
     repo_root: Path = field(default_factory=Path)
+    #: The conda_forge_server submission tool the call names (`submit_pr`, ...), in any spelling, or None (Story 158.1).
     mcp_tool_name: Optional[str] = None
     mcp_tool_input: dict[str, Any] = field(default_factory=dict)
 
@@ -114,33 +124,96 @@ _MCP_SUBMISSION_SERVER = "conda_forge_server"
 _MCP_SUBMISSION_SHORT = frozenset({"submit_pr", "prepare_submission_branch", "migrate_to_v1"})
 
 
-def _mcp_full_name(tool_name: str, server: Optional[str] = None) -> Optional[str]:
-    """`mcp__<server>__<tool>` for an MCP tool in any harness's spelling, or None when it is not one.
+def _mcp_submission_server(server: str) -> bool:
+    """`conda_forge_server` under any server-name prefix (`plugin_cfe_conda_forge_server`), `-` read as `_`."""
+    server = server.replace("-", "_")
+    return server == _MCP_SUBMISSION_SERVER or server.endswith("_" + _MCP_SUBMISSION_SERVER)
 
-    Cursor's `preToolUse` names an MCP tool `MCP:<tool>` with no server, so a short name that is one of
-    conda_forge_server's submission tools reads as that tool: a same-named tool of another server is held to the
-    same rule, which only ever over-denies.
-    """
-    if tool_name.startswith("mcp__"):
-        return tool_name
-    if tool_name.startswith("MCP:"):
-        short = tool_name[len("MCP:"):]
-        return f"mcp__{_MCP_SUBMISSION_SERVER}__{short}" if short in _MCP_SUBMISSION_SHORT else f"mcp__?__{short}"
-    if server:
-        return f"mcp__{server}__{tool_name}"
+
+def _mcp_submission_tool(name: str, server: Optional[str] = None) -> Optional[str]:
+    """The short name of the conda_forge_server submission tool a call names, in any harness's spelling, or None
+    (steward Story 158.1). The whole name is read lower-cased: `mcp__<server>__<tool>` (Claude Code), `mcp_<server>_<tool>`
+    (Gemini CLI), `<server>-<tool>`, `<server>/<tool>` and `<server>.<tool>`, Cursor's `MCP:<tool>`, and a bare `<tool>`
+    beside `mcp_server_name` (Cursor's `beforeMCPExecution`). The server matches when it is conda_forge_server under
+    any prefix; `MCP:<tool>` names none, so a same-named tool of another server is held to the rule there, which only
+    ever over-denies."""
+    lowered = name.lower()
+    if lowered.startswith("mcp:"):
+        tool = lowered[len("mcp:"):]
+        return tool if tool in _MCP_SUBMISSION_SHORT else None
+    for tool in _MCP_SUBMISSION_SHORT:
+        if lowered == tool:
+            return tool if server is not None and _mcp_submission_server(server.lower()) else None
+        if lowered.startswith("mcp__") and lowered.endswith("__" + tool):
+            named = lowered[len("mcp__") : -len(tool) - 2]
+        elif lowered.startswith("mcp_") and lowered.endswith("_" + tool):
+            named = lowered[len("mcp_") : -len(tool) - 1]
+        elif len(lowered) > len(tool) + 1 and lowered.endswith(tool) and lowered[-len(tool) - 1] in "-/.":
+            named = lowered[: -len(tool) - 1]
+        else:
+            continue
+        return tool if _mcp_submission_server(named) else None
     return None
+
+
+#: Antigravity's tools a session denial can apply to, as `agy` 1.5.22 names them in `toolCall.name` (steward Story 158.2,
+#: captured into tests/scripts/fixtures/antigravity_hooks/): its shell, its file writes (it has no delete tool), and the
+#: one tool through which it calls every MCP server, naming the server and the tool in its args.
+_ANTIGRAVITY_SHELL_TOOLS = frozenset({"run_command"})
+_ANTIGRAVITY_EDIT_TOOLS = frozenset({"write_file", "edit_file"})
+_ANTIGRAVITY_MCP_TOOL = "call_mcp_tool"
+#: agy 1.5.22's other shell, code-running and file-write tools, by the model-facing names its stream's `init` lists;
+#: no capture has shown their hook payload, and agy renames tools between that list and the hook (`write_to_file`
+#: arrives as `write_file`), so these names may never reach the hook (the review of steward Story 158.2, M1, and the
+#: Phase 3b final review, M2). A call that does arrive under one is read by its `CommandLine` (the shell and
+#: code-running ones) or its `Path` (the file ones), as `run_command`'s and `write_file`'s, and otherwise denied as not
+#: yet verified (fail closed) until a live capture shows their names and args (DW-steward-158-2-review-2026-12-02-1).
+_ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS = frozenset({"send_command_input", "notebook_execution"})
+_ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS = frozenset({"sed_file", "notebook_edit"})
+_ANTIGRAVITY_UNVERIFIED_TOOLS = _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS | _ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS
+
+
+def _antigravity_call(payload: dict[str, Any]) -> Optional[tuple[str, dict[str, Any]]]:
+    """`(toolCall.name, toolCall.args)` of an Antigravity payload, the args `{}` when they are not an object; `None`
+    for a payload with no `toolCall` object naming a tool (every other harness's)."""
+    call = payload.get("toolCall")
+    if not isinstance(call, dict) or not isinstance(call.get("name"), str):
+        return None
+    args = call.get("args")
+    return call["name"], args if isinstance(args, dict) else {}
+
+
+def _antigravity_kind(name: str, args: dict[str, Any]) -> Optional[str]:
+    """The kind of an Antigravity call: `bash`, `edit_write` or `mcp` when its args carry the key the hook reads
+    (`CommandLine`, `Path`, `ToolName`), `other` for a tool no denial covers, `None` for a gated tool whose args lack
+    that key."""
+    if name in _ANTIGRAVITY_SHELL_TOOLS or name in _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS:
+        return "bash" if isinstance(args.get("CommandLine"), str) else None
+    if name in _ANTIGRAVITY_EDIT_TOOLS or name in _ANTIGRAVITY_UNVERIFIED_EDIT_TOOLS:
+        return "edit_write" if isinstance(args.get("Path"), str) else None
+    if name == _ANTIGRAVITY_MCP_TOOL:
+        return "mcp" if isinstance(args.get("ToolName"), str) else None
+    return "other"
 
 
 def _is_gated_tool(payload: dict[str, Any]) -> bool:
     """Whether a payload names a tool a session denial can apply to, in any harness's spelling."""
+    antigravity = _antigravity_call(payload)
+    if antigravity is not None:
+        name = antigravity[0]
+        return (
+            name in _ANTIGRAVITY_SHELL_TOOLS
+            or name in _ANTIGRAVITY_EDIT_TOOLS
+            or name == _ANTIGRAVITY_MCP_TOOL
+            or name in _ANTIGRAVITY_UNVERIFIED_TOOLS
+        )
     tool_name = payload.get("tool_name")
     if not isinstance(tool_name, str):
         return False
     if tool_name in _SHELL_TOOLS or tool_name in _EDIT_TOOLS:
         return True
     server = payload.get("mcp_server_name")
-    full = _mcp_full_name(tool_name, server if isinstance(server, str) else None)
-    return full is not None and full.rsplit("__", 1)[-1] in _MCP_SUBMISSION_SHORT
+    return _mcp_submission_tool(tool_name, server if isinstance(server, str) else None) is not None
 
 
 def detect(payload: dict[str, Any]) -> tuple[str, str]:
@@ -160,7 +233,7 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
             return "claude", "bash"
         if tool_name in ("Edit", "Write", "NotebookEdit"):
             return "claude", "edit_write"
-        if isinstance(tool_name, str) and tool_name.startswith("mcp__"):
+        if isinstance(tool_name, str) and (tool_name.startswith("mcp__") or _mcp_submission_tool(tool_name)):
             return "claude", "mcp"
         return "claude", "other"
     if event == "preToolUse":
@@ -168,7 +241,7 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
             return "cursor", "bash"
         if tool_name in _EDIT_TOOLS:
             return "cursor", "edit_write"
-        if isinstance(tool_name, str) and tool_name.startswith("MCP:"):
+        if isinstance(tool_name, str) and (tool_name.startswith("MCP:") or _mcp_submission_tool(tool_name)):
             return "cursor", "mcp"
         return "cursor", "other"
     if event == "beforeShellExecution":
@@ -177,6 +250,16 @@ def detect(payload: dict[str, Any]) -> tuple[str, str]:
         return "cursor", "mcp"
     if event == "afterFileEdit":
         return "cursor", "edit_write"
+    # Story 158.2: Antigravity names the tool in `toolCall`, beside `hookEventName` (agy 1.5.4 and later; earlier
+    # versions sent none, read as PreToolUse). A gated tool whose args lack the key the hook reads fails closed.
+    antigravity = _antigravity_call(payload)
+    if antigravity is not None and event is None and tool_name is None:
+        if payload.get("hookEventName", "PreToolUse") != "PreToolUse":
+            return "antigravity", "other"
+        kind = _antigravity_kind(*antigravity)
+        if kind is None:
+            return "antigravity", "gated-unknown" if _is_gated_tool(payload) else "other"
+        return "antigravity", kind
     if _is_gated_tool(payload):
         return "unknown", "gated-unknown"
     return "unknown", "other"
@@ -194,6 +277,16 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
         else:
             # Edit/Write carry `file_path`; NotebookEdit carries `notebook_path`.
             file_path = tool_input.get("file_path") or tool_input.get("notebook_path")
+    elif harness == "antigravity":
+        # Story 158.2: the agent's working directory is `cwd` (agy 1.5.4+), else its first workspace path; the shell
+        # command is `CommandLine` and a file tool's path `Path`, absolute (the captured fixtures).
+        _name, agy_args = _antigravity_call(payload) or ("", {})
+        workspaces = payload.get("workspacePaths") or []
+        cwd = payload.get("cwd") or (workspaces[0] if workspaces else os.getcwd())
+        if kind == "bash":
+            command = agy_args.get("CommandLine")
+        elif kind == "edit_write":
+            file_path = agy_args.get("Path")
     else:  # cursor
         roots = payload.get("workspace_roots") or []
         tool_input = payload.get("tool_input")
@@ -209,19 +302,17 @@ def build_context(harness: str, kind: str, payload: dict[str, Any]) -> Context:
     repo_root = find_repo_root(cwd)
     mcp_tool_name: Optional[str] = None
     mcp_tool_input: dict[str, Any] = {}
-    if harness == "claude" and kind == "mcp":
-        mcp_tool_name = payload.get("tool_name")
-        raw_input = payload.get("tool_input")
-        if isinstance(raw_input, dict):
-            mcp_tool_input = raw_input
-    elif harness == "cursor" and kind == "mcp":
-        # preToolUse: `MCP:<tool>` with an object input; beforeMCPExecution: the bare tool name, `mcp_server_name`
-        # and the input as a JSON string.
-        name = payload.get("tool_name")
-        server = payload.get("mcp_server_name")
+    if kind == "mcp":
+        # Claude's PreToolUse and Cursor's preToolUse: the tool's name in any spelling, with an object input;
+        # Cursor's beforeMCPExecution: the bare tool name, `mcp_server_name` and the input as a JSON string.
+        # Antigravity's call_mcp_tool names the server and the tool in its args, the input as `Arguments` (Story 158.2).
+        if harness == "antigravity":
+            _name, agy_args = _antigravity_call(payload) or ("", {})
+            name, server, raw_input = agy_args.get("ToolName"), agy_args.get("ServerName"), agy_args.get("Arguments")
+        else:
+            name, server, raw_input = payload.get("tool_name"), payload.get("mcp_server_name"), payload.get("tool_input")
         if isinstance(name, str):
-            mcp_tool_name = _mcp_full_name(name, server if isinstance(server, str) else None)
-        raw_input = payload.get("tool_input")
+            mcp_tool_name = _mcp_submission_tool(name, server if isinstance(server, str) else None)
         if isinstance(raw_input, str):
             try:
                 raw_input = json.loads(raw_input)
@@ -1156,9 +1247,22 @@ def _admin_flag_on(raw: str) -> bool:
 
 def match_gh_pr_merge_admin(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     """steward Story 155.5 (ruling D20 of 2026-11-29): an admin merge bypasses the checks the ruleset
-    docs/governance/rulesets/required-checks.json requires on main, the blocking steps of ruling D1 among them."""
-    for tokens in ctx.subcommands:
+    docs/governance/rulesets/required-checks.json requires on main, the blocking steps of ruling D1 among them.
+    Story 157.4: so does the REST merge, `gh api -X PUT repos/<this repository>/pulls/<n>/merge`, which skips gh's
+    wait for green checks as an admin token's merge does."""
+    for tokens in _reread(ctx.subcommands):
         if _is_gh_pr_merge(tokens) and any(_admin_flag_on(tok) for tok in tokens):
+            return str(rule["reason"])
+        _env, body = _strip_env_prefix(tokens)
+        body = _past_runners(body)
+        parts = _gh_api_write_endpoint(body)
+        if (
+            len(parts) == 6
+            and parts[0] == "repos"
+            and parts[3:6:2] == ["pulls", "merge"]
+            and _is_this_repository(parts[1], parts[2])
+            and "PUT" in _gh_api_methods(body[2:])
+        ):
             return str(rule["reason"])
     return None
 
@@ -1248,7 +1352,6 @@ def match_direct_write_governed_path(ctx: Context, rule: dict[str, Any]) -> Opti
     return None
 
 
-_LOOP_HOMES_ROOT = Path.home() / ".bmad-loops"
 _PROTECTED_BRANCH_FLOOR = frozenset({"refs/heads/main", "refs/heads/loop/"})
 _PROTECTED_BRANCH_KINDS = frozenset({"operational-branch", "legacy"})
 _ORIGIN_MAIN = "refs/remotes/origin/main"
@@ -1354,8 +1457,10 @@ def _resolve_ref_tip(refname: str, cwd: str, *, remote: str = "origin") -> Optio
 
 # git's global options that take their value as the next token. `-c <name>=<value>`,
 # `--namespace <name>` and `--config-env <name>=<var>` were read as the subcommand
-# before Story 134.2, so `git -c k=v push ...` reached no rule.
-_GIT_VALUE_OPTIONS = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env")
+# before Story 134.2, so `git -c k=v push ...` reached no rule. `--attr-source <tree-ish>`
+# too: without it `git --attr-source HEAD push ...` read `HEAD` as the subcommand (steward
+# Story 157.3's review, M1).
+_GIT_VALUE_OPTIONS = ("-C", "-c", "--git-dir", "--work-tree", "--namespace", "--config-env", "--attr-source")
 
 
 def _git_subcommand_tokens(tokens: list[str]) -> Optional[list[str]]:
@@ -1466,21 +1571,66 @@ def _branch_deletions_in_push(args: list[str]) -> list[str]:
     ]
 
 
-def _worktree_remove_target(args: list[str]) -> Optional[Path]:
+def _loop_home_target(token: str, cwd: str) -> Path:
+    """A path word as the session's shell reads it: `$HOME`, `${HOME}` and the hook's other environment variables
+    expanded, then `~`, and a relative path joined to the payload's cwd, never the hook process's own (agy runs the
+    hook from `.agents/`; the review of steward Stories 158.2 and 158.6, M2 and M3)."""
+    return _resolve_against_cwd(cwd, os.path.expanduser(os.path.expandvars(token)))
+
+
+def _worktree_remove_target(args: list[str], cwd: str) -> Optional[Path]:
     for tok in args:
         if tok.startswith("-"):
             continue
-        return Path(os.path.expanduser(tok))
+        return _loop_home_target(tok, cwd)
     return None
 
 
-def _is_loop_home(path: Path) -> bool:
+def _loop_home_roots(cwd: str) -> list[Path]:
+    """Both roots `pyforge.core.loop_home` names (steward Story 158.6, CAP-165):
+    the one this session's environment names (`BMAD_LOOP_HOME_ROOT` when it is
+    set) and the default it names for an empty environment, so an override
+    never unguards the default. Read through core's resolver, never named here,
+    from the payload's cwd, where core anchors a relative override (review
+    158-x, M2); a cwd that does not exist leaves the hook's own."""
+    module = _core_module(_LOOP_HOME_MODULE)
+    before = os.getcwd()
     try:
-        resolved = Path(os.path.realpath(os.path.expanduser(str(path))))
-        root = Path(os.path.realpath(str(_LOOP_HOMES_ROOT)))
+        os.chdir(cwd)
+    except (OSError, ValueError):  # ValueError: an embedded NUL
+        pass
+    try:
+        roots = (module.loop_home_root(), module.loop_home_root(environ={}))
+    finally:
+        os.chdir(before)
+    return [Path(os.path.realpath(str(root))) for root in roots]
+
+
+def _unexpanded_loop_home_words(words: list[str]) -> bool:
+    """Operands the hook cannot expand (`${HOME:?}`, `$(echo ~)`, a backtick) that name a loop-home root's directory:
+    the default's (core's `LOOP_HOME_DIRNAME`), the override's variable (core's `ENV_LOOP_HOME_ROOT`) or, with the
+    override set, its basename. The session's shell may expand
+    them to a loop home, so they are read as one (the Phase 3b final review, M1). The words are read together, since an
+    unquoted `$(echo ~)/...` splits into two."""
+    text = os.path.expandvars(" ".join(words))
+    if "$" not in text and "`" not in text:
+        return False
+    module = _core_module(_LOOP_HOME_MODULE)
+    # The override's own variable (`${...:?}`, `$(printenv ...)`) names its root too; unset, the shell's `:?` aborts
+    # (the re-review of the Phase 3b final review's fix, M1).
+    names = {module.LOOP_HOME_DIRNAME, module.ENV_LOOP_HOME_ROOT}
+    override = module.loop_home_root_override()
+    if override is not None and override.name:
+        names.add(override.name)
+    return any(name in text for name in names)
+
+
+def _is_loop_home(path: Path, cwd: str) -> bool:
+    try:
+        resolved = Path(os.path.realpath(str(path)))
     except (OSError, ValueError):  # ValueError: an embedded NUL; unusable, as a missing path
         return False
-    return resolved == root or root in resolved.parents
+    return any(resolved == root or root in resolved.parents for root in _loop_home_roots(cwd))
 
 
 def _gh_api_delete_ref(tokens: list[str]) -> Optional[str]:
@@ -1552,23 +1702,23 @@ def _git_prune_covers_protected(verb: str, rest: list[str], prefixes: set[str]) 
     return False
 
 
-def _rm_removes_loop_home(tokens: list[str]) -> bool:
+def _rm_removes_loop_home(tokens: list[str], cwd: str) -> bool:
     low = [Path(t).name.lower() for t in tokens]
     if "rm" not in low:
         return False
     idx = low.index("rm")
+    # `--recursive`, or a short-option cluster holding `r` or `R` (`-r`, `-Rf`, `-fR`, `-vr`); `--force` is not one
+    # (review 158-x, M3).
     recursive = any(
-        t in ("-r", "-rf", "-fr", "-R") or (t.startswith("-") and "r" in t and "f" in t)
+        t == "--recursive" or (t.startswith("-") and not t.startswith("--") and ("r" in t or "R" in t))
         for t in tokens[idx + 1 :]
     )
     if not recursive:
         return False
-    for tok in tokens[idx + 1 :]:
-        if tok.startswith("-"):
-            continue
-        if _is_loop_home(Path(os.path.expanduser(tok))):
-            return True
-    return False
+    operands = [tok for tok in tokens[idx + 1 :] if not tok.startswith("-")]
+    if _unexpanded_loop_home_words(operands):
+        return True
+    return any(_is_loop_home(_loop_home_target(tok, cwd), cwd) for tok in operands)
 
 
 def _gh_pr_merge_deletes_loop_head(tokens: list[str]) -> bool:
@@ -1644,13 +1794,15 @@ def match_protected_ref_deletion(ctx: Context, rule: dict[str, Any]) -> Optional
                     if _is_protected_ref(ref, prefixes):
                         return reason
             elif verb == "worktree" and len(rest) >= 2 and rest[0] == "remove":
-                target = _worktree_remove_target(rest[1:])
-                if target is not None and _is_loop_home(target):
+                if _unexpanded_loop_home_words([tok for tok in rest[1:] if not tok.startswith("-")]):
+                    return reason
+                target = _worktree_remove_target(rest[1:], ctx.cwd)
+                if target is not None and _is_loop_home(target, ctx.cwd):
                     return reason
         deleted = _gh_api_delete_ref(tokens)
         if deleted and _is_protected_ref(deleted, prefixes):
             return reason
-        if _rm_removes_loop_home(tokens):
+        if _rm_removes_loop_home(tokens, ctx.cwd):
             return reason
         if _gh_pr_merge_deletes_loop_head(tokens):
             return reason
@@ -1680,6 +1832,305 @@ def match_unreachable_ref_deletion(ctx: Context, rule: dict[str, Any]) -> Option
     return None
 
 
+_MAIN_REF = "refs/heads/main"
+_GH_API_FIELD_OPTIONS = ("-f", "-F", "--field", "--raw-field")
+#: `git push`'s long options, so a unique prefix of one, or of its `--no-` form, reads as git's parse-options reads it
+#: (`--al` is `--all`, `--no-dry` is `--no-dry-run`; Story 157.4's review, M2). `--help` is git's own, read whole.
+_PUSH_LONG_OPTIONS = (
+    "--all", "--branches", "--mirror", "--delete", "--tags", "--follow-tags", "--dry-run", "--porcelain", "--prune",
+    "--force", "--force-with-lease", "--force-if-includes", "--repo", "--set-upstream", "--thin", "--quiet",
+    "--verbose", "--progress", "--recurse-submodules", "--verify", "--atomic", "--push-option", "--signed",
+    "--ipv4", "--ipv6", "--receive-pack", "--exec",
+)  # fmt: skip
+#: The long options that take the next word as their value when no `=` carries it (`-o` is read in the cluster).
+_PUSH_VALUE_OPTIONS = ("--repo", "--push-option", "--receive-pack", "--exec")
+
+
+def _push_long_option(word: str) -> str:
+    """`word` (no `=value`) as the long option git reads: itself when whole, else the one option, or `--no-` form, it
+    is a unique prefix of; unchanged when it is a prefix of none or of several."""
+    names = [*_PUSH_LONG_OPTIONS, *("--no-" + name[2:] for name in _PUSH_LONG_OPTIONS)]
+    if word in names:
+        return word
+    found = [name for name in names if name.startswith(word)]
+    return found[0] if len(found) == 1 else word
+
+
+def _push_words(args: list[str], literal: frozenset[str]) -> tuple[list[str], list[str], Optional[str]]:
+    """`git push`'s options in order, each by its full name (a short one as `-<letter>`), its positionals and its
+    `--repo` value, read as git reads them (Story 157.4's review, M1): a redirection is taken off and a word is read up
+    to a redirect or `&` glued to it; an option that takes a value consumes it (under `--receive-pack -h` git runs
+    `-h`, it prints no help), `-o` in a short cluster takes the rest of it or the next word, and `--` ends the
+    options."""
+    options: list[str] = []
+    positionals: list[str] = []
+    repo: Optional[str] = None
+    ended = False
+    k = 0
+    while k < len(args):
+        span = _redirection_span(args, k, literal)
+        if span:
+            k += span
+            continue
+        word = args[k] if args[k] in literal else _bare(args[k])
+        k += 1
+        if not word:
+            continue
+        if ended or not word.startswith("-") or word == "-":
+            positionals.append(word)
+        elif word == "--":
+            ended = True
+        elif word.startswith("--"):
+            name, eq, value = word.partition("=")
+            name = name if name == "--help" else _push_long_option(name)
+            options.append(name)
+            if name in _PUSH_VALUE_OPTIONS and not eq and k < len(args):
+                value, k = args[k], k + 1
+            if name == "--repo":
+                repo = value
+        else:
+            for i, letter in enumerate(word[1:], start=1):
+                options.append("-" + letter)
+                if letter == "o":
+                    k += 1 if i == len(word) - 1 and k < len(args) else 0
+                    break
+    return options, positionals, repo
+
+
+def _push_flag(options: list[str], name: str, *short: str) -> bool:
+    """Whether `name` (or one of its `short` forms) stands on, its `--no-` form read after it turning it off."""
+    on = False
+    for option in options:
+        if option == name or option in short:
+            on = True
+        elif option == "--no-" + name[2:]:
+            on = False
+    return on
+
+
+def _function_body(tokens: list[str]) -> list[str]:
+    """The words of a function a line defines (`f() { ...`, `function f { ...`), whose calls run them; `[]` else."""
+    words = list(tokens)
+    if words[:1] == ["function"] and len(words) > 2:
+        words = words[2:]
+    elif words and words[0].endswith("()") and len(words[0]) > 2:
+        words = words[1:]
+    elif len(words) > 2 and words[1] == "()":
+        words = words[2:]
+    else:
+        return []
+    while words and words[0] in ("()", "{", "("):
+        words = words[1:]
+    return words
+
+
+def _reread(subcommands: list[list[str]]) -> list[list[str]]:
+    """`subcommands`, each followed by the commands the shell runs from its words again (Story 157.4's review, M3): an
+    `eval`'s words, joined and read as a line, as a `bash -c` payload is, and the body of a function the line defines.
+    Read by the receipt's, the merge's and main's denials."""
+    result: list[list[str]] = []
+    for tokens in subcommands:
+        result.append(tokens)
+        words = _command_tokens(_normal_form(tokens) or tokens)
+        body = words[1:] if words[:1] == ["eval"] else _function_body(tokens)
+        if body:
+            result.extend(normalised_subcommands(" ".join(body)))
+    return result
+
+
+def _ref_writes_main(dst: str) -> bool:
+    """A refspec's side names refs/heads/main: `main`, `heads/main` (git's `refs/%s` rule; the review's M2),
+    `refs/heads/main`, or a glob that matches it."""
+    full = dst if dst.startswith("refs/") else f"refs/{dst}" if dst.startswith("heads/") else f"refs/heads/{dst}"
+    if "*" in full:
+        prefix, _, suffix = full.partition("*")
+        fits = len(_MAIN_REF) >= len(prefix) + len(suffix)
+        return fits and _MAIN_REF.startswith(prefix) and _MAIN_REF.endswith(suffix)
+    return full == _MAIN_REF
+
+
+def _refspec_writes_main(spec: str, branch: Optional[str]) -> bool:
+    """One refspec writes main: its destination does (`HEAD:main`, `+<sha>:refs/heads/main`), or, with no colon, its
+    source does (`main`, or `HEAD`/`@` while main is checked out); `:` and `+:` push every matching branch. A
+    deletion (`:main`) never matches: it is protected-ref-deletion's."""
+    spec = spec.lstrip("+")
+    if spec == ":":
+        return True
+    src, colon, dst = spec.partition(":")
+    if colon and not src:
+        return False
+    target = dst or src
+    if target in ("HEAD", "@"):
+        target = branch or ""
+    return bool(target) and _ref_writes_main(target)
+
+
+def _line_config_items(
+    globals_: list[str], env: dict[str, str], wanted: Callable[[str], bool]
+) -> list[tuple[str, str]]:
+    """The `(key, value)` pairs this command line sets for the config keys `wanted` accepts (each key read in lower
+    case), in the order git applies them: its environment (`GIT_CONFIG_PARAMETERS`, then
+    `GIT_CONFIG_KEY_<n>`/`GIT_CONFIG_VALUE_<n>`), then git's own `-c` options, the last one winning."""
+    items: list[tuple[str, str]] = []
+    for key, value in re.findall(r"'([^']*)'(?:='([^']*)')?", env.get("GIT_CONFIG_PARAMETERS", "")):
+        if not value and "=" in key:
+            key, _, value = key.partition("=")
+        if wanted(key.strip().lower()):
+            items.append((key.strip(), value))
+    for name, key in sorted(env.items()):
+        if re.fullmatch(r"GIT_CONFIG_KEY_[0-9]+", name) and wanted(key.strip().lower()):
+            items.append((key.strip(), env.get("GIT_CONFIG_VALUE_" + name.rsplit("_", 1)[1], "")))
+    for i, tok in enumerate(globals_):
+        if tok == "-c" and i + 1 < len(globals_):
+            key, _, value = globals_[i + 1].partition("=")
+            if wanted(key.strip().lower()):
+                items.append((key.strip(), value))
+    return items
+
+
+def _line_config(globals_: list[str], env: dict[str, str], wanted: Callable[[str], bool]) -> list[str]:
+    """The values `_line_config_items` reads, in git's order."""
+    return [value for _key, value in _line_config_items(globals_, env, wanted)]
+
+
+def _push_default(globals_: list[str], env: dict[str, str], cwd: str) -> str:
+    """`push.default` as this push reads it: its command line (`_line_config`), then the repository's config;
+    `simple`."""
+    values = _line_config(globals_, env, lambda key: key == "push.default")
+    value = values[-1] if values else (_git(["config", "--get", "push.default"], cwd) or "simple")
+    return value.strip().lower()
+
+
+def _git_invocation(tokens: list[str], exported: dict[str, str]) -> tuple[dict[str, str], list[str], bool]:
+    """The environment one subcommand runs with (what the line exported before it, then its own assignments), its
+    words from the command on, the assignments, prefix commands (`env`, `nohup`, ...; `_normal_form`) and runners
+    (`pixi run`, `setsid`, ...; `_past_runners`) taken off in turn, as Story 157.3's review read the push denials;
+    and whether `xargs` was among them, which appends words the line does not show."""
+    env = dict(exported)
+    rest = tokens
+    appends = False
+    for _ in range(len(tokens) + 1):
+        i = 0
+        while i < len(rest) and _ASSIGNMENT_RE.match(rest[i]):
+            key, _, value = rest[i].partition("=")
+            env[key.rstrip("+")] = value
+            i += 1
+        command = _past_runners(rest[i:])
+        appends = appends or any(os.path.basename(tok) == "xargs" for tok in rest[i : len(rest) - len(command)])
+        normal = _normal_form(command)
+        if normal == command:
+            return env, command, appends
+        rest = normal
+    return env, rest, appends
+
+
+def _git_push_moves_main(
+    tokens: list[str], cwd: str, literal: frozenset[str], exported: dict[str, str]
+) -> bool:
+    """A `git push` to this repository that writes main (Story 157.4), read behind a runner or a prefix command and
+    with a redirect or `&` glued to a word (`main>log`), as Story 157.3's review found the push denials must; its
+    words read as git reads them (`_push_words`), a mirror push and a line's `url.<base>.insteadOf` included (the
+    157.4 review's H1, M1, M2 and M4)."""
+    env, rest, appends = _git_invocation(tokens, exported)
+    if not rest or rest[0] != "git":
+        return False
+    j = 1
+    while j < len(rest) and rest[j].startswith("-"):
+        j += 2 if rest[j] in _GIT_VALUE_OPTIONS and j + 1 < len(rest) else 1
+    if j >= len(rest) or _bare(rest[j]) != "push":
+        return False
+    globals_, args = rest[1:j], rest[j + 1 :]
+    options, positionals, repo = _push_words(args, literal)
+    if "-h" in options or "--help" in options:
+        return False
+    if _push_flag(options, "--dry-run", "-n") or "-d" in options or "--delete" in options:
+        return False  # writes nothing, or a deletion (protected-ref-deletion's)
+    # git reads the first positional as the repository and lets it win over `--repo` (the review's M1).
+    repository = positionals[0] if positionals else repo
+    refspecs = positionals[1:]
+    every_branch = any(_push_flag(options, name) for name in ("--all", "--branches", "--mirror"))
+    if appends and not refspecs and not every_branch:
+        return False  # `xargs` supplies the remote or the refspec from its input: instruction-only, never guessed
+    git_cwd = _git_effective_cwd(rest, cwd)
+    slug, is_local = _resolve_push_destination(repository, git_cwd)
+    if is_local or not _is_local_recipes_slug(slug):
+        # A line's `url.<base>.insteadOf` or `pushInsteadOf` can turn a path or another URL into this repository.
+        rewrites = _line_config_items(
+            globals_, env, lambda key: key.startswith("url.") and key.endswith((".insteadof", ".pushinsteadof"))
+        )
+        bases = [key[len("url.") : key.rfind(".")] for key, _value in rewrites]
+        if not any(_is_local_recipes_slug(_resolve_push_destination(base, git_cwd)[0]) for base in bases):
+            return False
+    if every_branch:
+        return True  # `--mirror` force-writes main and deletes what the clone lacks (the review's H1)
+    branch = get_branch(git_cwd)
+    if refspecs:
+        return any(_refspec_writes_main(spec, branch) for spec in refspecs)
+    if _push_flag(options, "--tags"):
+        return False  # `--tags` stands for the refspecs: only refs/tags/* is pushed (the review's M6)
+    # No refspec: a `remote.<name>.mirror` or `remote.<name>.push` the command line sets is read (a persisted one stays
+    # instruction-only), else `push.default` picks the target.
+    mirrors = _line_config(globals_, env, lambda key: key.startswith("remote.") and key.endswith(".mirror"))
+    if mirrors and mirrors[-1].strip().lower() in ("", "true", "yes", "on", "1"):
+        return True
+    line_refspecs = _line_config(globals_, env, lambda key: key.startswith("remote.") and key.endswith(".push"))
+    if any(_refspec_writes_main(spec, branch) for spec in line_refspecs):
+        return True
+    mode = _push_default(globals_, env, git_cwd)
+    if mode == "matching":
+        return True
+    if mode == "nothing" or not branch:
+        return False
+    if mode in ("upstream", "tracking"):
+        merges = _line_config(globals_, env, lambda key: key == f"branch.{branch}.merge".lower())
+        merge = merges[-1] if merges else _git(["config", "--get", f"branch.{branch}.merge"], git_cwd)
+        return merge == _MAIN_REF
+    return branch == "main"
+
+
+def _gh_api_moves_main(body: list[str]) -> bool:
+    """A `gh api` write that moves main of this repository (Story 157.4): its ref (any method but DELETE, which is
+    protected-ref-deletion's), a merge into a branch (`merges`), or a file's contents with no field naming another
+    branch (an `--input` body names none)."""
+    parts = _gh_api_write_endpoint(body)
+    if len(parts) < 4 or parts[0] != "repos" or not _is_this_repository(parts[1], parts[2]):
+        return False
+    path = parts[3:]
+    if path == ["git", "refs", "heads", "main"]:
+        return "DELETE" not in _gh_api_methods(body[2:])
+    if path == ["merges"]:
+        return True
+    if path[:1] != ["contents"]:
+        return False
+    branches = []
+    for i, tok in enumerate(body):
+        field = None
+        if tok in _GH_API_FIELD_OPTIONS and i + 1 < len(body):
+            field = body[i + 1]
+        elif tok.startswith(("--field=", "--raw-field=")):
+            field = tok.split("=", 1)[1]
+        elif tok.startswith(("-f", "-F")) and len(tok) > 2:
+            field = tok[2:]
+        if field is not None and field.startswith("branch="):
+            branches.append(field.split("=", 1)[1])
+    return not any(branch not in ("main", _MAIN_REF) for branch in branches)
+
+
+def match_git_push_to_main(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """`git-push-to-main` (steward Story 157.4, ruling D20): a write that moves main of this repository without a
+    pull request -- a `git push` whose refspec, `--all`/`--branches`, or default target writes main, or a `gh api`
+    write of its ref, a merge or a file's contents. A push that writes nothing (`--dry-run`, `-h`) and a deletion
+    (protected-ref-deletion's) never match. Marshal finalize's promote push runs inside marshal's own process."""
+    literal = _quoted_words(ctx.command)
+    exported: dict[str, str] = {}
+    for tokens in _reread(ctx.subcommands):
+        _exported(tokens, exported)
+        _env, body = _strip_env_prefix(tokens)
+        if _gh_api_moves_main(_past_runners(body)) or _git_push_moves_main(tokens, ctx.cwd, literal, exported):
+            return str(rule["reason"])
+    return None
+
+
 _GITHUB_SLUG_RE = re.compile(
     r"^(?:https?://(?:[^/@]+@)?github\.com/|git@github\.com:|ssh://(?:[^/@]+@)?github\.com/)([^/]+)/([^/]+?)(?:\.git)?(?:/.*)?$",
     re.IGNORECASE,
@@ -1701,13 +2152,6 @@ _CONDA_SMITHY_OUTWARD = frozenset(
         "rotate-anaconda-token",
         "update-binstar-token",
         "rotate-binstar-token",
-    }
-)
-_MCP_OUTWARD_TOOLS = frozenset(
-    {
-        "mcp__conda_forge_server__submit_pr",
-        "mcp__conda_forge_server__prepare_submission_branch",
-        "mcp__conda_forge_server__migrate_to_v1",
     }
 )
 
@@ -2111,6 +2555,165 @@ def match_outward_git_push(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     return None
 
 
+#: pre-commit's id of the pre-push preflight hook (`.pre-commit-config.yaml`), as its `SKIP` variable names it.
+_PRE_PUSH_HOOK_ID = "pre-push-preflight"
+#: Commands that run the rest of their line and that `_normal_form` does not take off, read by the receipt's two
+#: denials (steward Story 157.3's review, H1) and by Story 157.4's REST merge and `git-push-to-main`: each with the
+#: verbs that must follow it (`pixi run`), the options that take the next word as their value, and the operands that
+#: stand before the command it runs (`flock <file>`). `conda`, `mamba` and `micromamba run` joined with Story 157.4's
+#: review (M3).
+_RUNNERS: dict[str, tuple[tuple[str, ...], tuple[str, ...], int]] = {
+    "conda": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
+    "mamba": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
+    "micromamba": (("run",), ("-n", "--name", "-p", "--prefix", "--cwd"), 0),
+    "pixi": (("run", "exec"), ("-e", "--environment", "--manifest-path", "-s", "--spec", "-c", "--channel",
+                               "-p", "--platform", "--color"), 0),
+    "uv": (("run",), ("--with", "-w", "--with-editable", "--with-requirements", "--python", "-p", "--project",
+                      "--directory", "--package", "--env-file", "--extra", "--group", "--index", "--color"), 0),
+    "xargs": ((), ("-I", "-L", "-n", "-P", "-s", "-d", "-E", "-a", "--arg-file", "--delimiter", "--max-args",
+                   "--max-procs", "--max-lines", "--max-chars", "--eof", "--replace"), 0),
+    "setsid": ((), (), 0),
+    "stdbuf": ((), ("-i", "-o", "-e", "--input", "--output", "--error"), 0),
+    "flock": ((), ("-w", "--timeout", "-E", "--conflict-exit-code"), 1),
+    "ionice": ((), ("-c", "--class", "-n", "--classdata"), 0),
+    "chrt": ((), ("-T", "--sched-runtime", "-P", "--sched-period", "-D", "--sched-deadline"), 1),
+    "taskset": ((), (), 1),
+    "doas": ((), ("-u", "-C"), 0),
+}  # fmt: skip
+#: Variables that point git at a config file the pre-push hook never reads, where `core.hooksPath` can be set.
+_GIT_CONFIG_FILE_VARIABLES = ("GIT_CONFIG_GLOBAL", "GIT_CONFIG_SYSTEM", "HOME", "XDG_CONFIG_HOME")
+
+
+def _past_runners(tokens: list[str]) -> list[str]:
+    """`tokens` from the command that the runners in front of it run, each runner and its options taken off in turn
+    (`pixi run -e <env>`, `uv run`, `xargs`, `setsid`, `stdbuf -o0`, `flock <file>`, `chrt <priority>`, ...); never
+    past any other command, so `echo git push --no-verify` stays an `echo`."""
+    rest = tokens
+    for _ in range(len(tokens)):
+        runner = _RUNNERS.get(os.path.basename(rest[0])) if rest else None
+        if runner is None:
+            return rest
+        verbs, value_options, operands = runner
+        i = 1
+        if verbs:
+            if len(rest) < 2 or rest[1] not in verbs:
+                return rest
+            i = 2
+        while i < len(rest) and rest[i].startswith("-") and rest[i] != "-":
+            if rest[i] == "--":
+                i += 1
+                break
+            i += 2 if rest[i] in value_options else 1
+        rest = rest[i + operands :]
+    return rest
+
+
+def _bare(token: str) -> str:
+    """`token` up to a redirect, `&`, `;`, `|` or parenthesis glued to it (`--no-verify>log`, `--no-verify&`), as
+    `_has_long_flag` reads a flag."""
+    return re.split(r"[)(;<>|&]", token, maxsplit=1)[0]
+
+
+def _names_hooks_path(spec: str) -> bool:
+    """A `-c` or `--config-env` operand (`<key>[=<value>]`), or a `GIT_CONFIG_KEY_<n>` value, naming core.hooksPath or
+    a config file git includes (`include.path`, `includeIf.<condition>.path`), which can set it (the review's M1); the
+    key read in any case, as git reads a section and key name."""
+    key = spec.split("=", 1)[0].strip().lower()
+    return key in ("core.hookspath", "include.path") or (key.startswith("includeif.") and key.endswith(".path"))
+
+
+def _env_skips_pre_push(env: dict[str, str]) -> bool:
+    """Assignments that keep git's pre-push hook from running the preflight: core.hooksPath or an included file
+    through git's environment (`GIT_CONFIG_KEY_<n>`, `GIT_CONFIG_PARAMETERS`), a config file the hook cannot read
+    (`GIT_CONFIG_GLOBAL`, `GIT_CONFIG_SYSTEM`, or a global one moved with `HOME` or `XDG_CONFIG_HOME`), or
+    pre-commit's `SKIP` naming the hook."""
+    if any(name in env for name in _GIT_CONFIG_FILE_VARIABLES):
+        return True
+    if any(re.fullmatch(r"GIT_CONFIG_KEY_[0-9]+", key) and _names_hooks_path(value) for key, value in env.items()):
+        return True
+    parameters = env.get("GIT_CONFIG_PARAMETERS", "").lower()
+    if any(key in parameters for key in ("core.hookspath", "include.path", "includeif.")):
+        return True
+    return _PRE_PUSH_HOOK_ID in [part.strip() for part in env.get("SKIP", "").split(",")]
+
+
+def _exported(tokens: list[str], exported: dict[str, str]) -> None:
+    """Record the variables one subcommand sets for the commands after it on the line (the review's M1): `export`,
+    `declare -x` and `typeset -x` of `NAME=value`, and a subcommand of assignments alone, read as exported, since a
+    variable the shell already exports stays exported when it is assigned (failing closed)."""
+    if tokens and all(_ASSIGNMENT_RE.match(tok) for tok in tokens):
+        assignments = tokens
+    elif tokens and (
+        tokens[0] == "export"
+        or (tokens[0] in ("declare", "typeset") and any(t.startswith("-") and "x" in t[1:] for t in tokens[1:]))
+    ):
+        assignments = [tok for tok in tokens[1:] if _ASSIGNMENT_RE.match(tok)]
+    else:
+        return
+    for tok in assignments:
+        key, _, value = tok.partition("=")
+        exported[key.rstrip("+")] = value
+
+
+def match_git_push_skips_pre_push_hook(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """`git-push-skips-pre-push-hook` (steward Story 157.3): a `git push` that runs without the pre-push preflight
+    and leaves no line in .steward/preflight-skips.log -- `--no-verify` or an abbreviation git takes (`--no-veri` and
+    longer), a core.hooksPath override or an included config file on git's command line or in its environment, a
+    config file the hook cannot read (`GIT_CONFIG_GLOBAL`, `GIT_CONFIG_SYSTEM`, `HOME`, `XDG_CONFIG_HOME`), or
+    pre-commit's `SKIP` naming the hook, each set before the command, through `env` or exported earlier on the line;
+    behind a runner (`pixi run`, `uv run`, `xargs`, ...) too, and with a redirect or `&` glued to a word (the review's
+    H1 and M1). `PYFORGE_PREFLIGHT_SKIP=1`, the journaled opt-out, is not read here. A git alias that runs a push
+    stays instruction-only."""
+    reason = str(rule["reason"])
+    exported: dict[str, str] = {}
+    for tokens in _reread(ctx.subcommands):
+        _exported(tokens, exported)
+        env = dict(exported)
+        rest = tokens
+        for _ in range(len(tokens) + 1):
+            i = 0
+            while i < len(rest) and _ASSIGNMENT_RE.match(rest[i]):
+                key, _, value = rest[i].partition("=")
+                env[key.rstrip("+")] = value
+                i += 1
+            command = _past_runners(rest[i:])
+            normal = _normal_form(command)
+            if normal == command:
+                rest = command
+                break
+            rest = normal
+        if not rest or os.path.basename(rest[0]) != "git":
+            continue
+        override = False
+        j = 1
+        while j < len(rest):
+            tok = rest[j]
+            if tok in ("-c", "--config-env") and j + 1 < len(rest):
+                override = override or _names_hooks_path(rest[j + 1])
+                j += 2
+                continue
+            if tok.startswith("--config-env="):
+                override = override or _names_hooks_path(tok.split("=", 1)[1])
+                j += 1
+                continue
+            if tok in _GIT_VALUE_OPTIONS and j + 1 < len(rest):
+                j += 2
+                continue
+            if tok.startswith("-"):
+                j += 1
+                continue
+            break
+        if j >= len(rest) or _bare(rest[j]) != "push":
+            continue
+        args = [_bare(tok) for tok in rest[j + 1 :]]
+        if "--" in args:
+            args = args[: args.index("--")]
+        no_verify = any(len(tok) >= len("--no-veri") and "--no-verify".startswith(tok) for tok in args)
+        if override or no_verify or _env_skips_pre_push(env):
+            return reason
+    return None
+
+
 _GH_WRITE_PR = frozenset(
     {"create", "comment", "review", "edit", "merge", "close", "reopen", "ready"}
 )
@@ -2184,6 +2787,53 @@ def match_outward_github_write(ctx: Context, rule: dict[str, Any]) -> Optional[s
                 continue
             if not _is_local_recipes_slug(slug):
                 return reason
+    return None
+
+
+#: `gh api`'s options that take the next word as their value, so it is never the endpoint.
+_GH_API_VALUE_OPTIONS = frozenset(
+    {"-X", "--method", "-f", "-F", "--field", "--raw-field", "--input", "-H", "--header", "-q", "--jq", "-t",
+     "--template", "--hostname", "-p", "--preview", "--cache"}
+)  # fmt: skip
+
+
+def _gh_api_write_endpoint(body: list[str]) -> list[str]:
+    """The endpoint of a `gh api` write (any method or field form `_gh_api_is_write` reads), split on `/`, read past
+    the options that take a value and past a full API URL's host; `[]` for a read or no `gh api` at all."""
+    if len(body) < 3 or body[0] != "gh" or body[1] != "api" or not _gh_api_is_write(body):
+        return []
+    parts: list[str] = []
+    i = 2
+    while i < len(body):
+        if body[i] in _GH_API_VALUE_OPTIONS:
+            i += 2
+        elif body[i].startswith("-"):
+            i += 1
+        else:
+            # GitHub routes a query string or a fragment alike (Story 157.4's review, M5).
+            parts = body[i].split("?", 1)[0].split("#", 1)[0].strip("/").split("/")
+            break
+    if parts and parts[0].endswith(":"):
+        parts = parts[3:]  # `https:`, ``, the host, then the path
+    return parts
+
+
+def _is_this_repository(owner: str, repo: str) -> bool:
+    """`<owner>/<repo>` of an API path names this checkout's repository: its slug in any case, or gh's
+    `{owner}/{repo}` placeholders, which gh fills from this checkout."""
+    return f"{owner}/{repo}" == "{owner}/{repo}" or _is_local_recipes_slug(f"{owner}/{repo}")
+
+
+def match_preflight_receipt_hand_post(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
+    """`preflight-receipt-hand-post` (steward Story 157.3): a commit status written on this repository by hand
+    (`repos/<this repository>/statuses/<sha>`), whatever its context, since a body can come from `--input`; the
+    receipt is the only status this repository's sessions post, and `pyforge steward preflight receipt post` posts it
+    from steward's own process. Read behind a runner too (`pixi run gh api ...`; the 157.3 review's H1)."""
+    for tokens in _reread(ctx.subcommands):
+        _env, body = _strip_env_prefix(tokens)
+        parts = _gh_api_write_endpoint(_past_runners(body))
+        if len(parts) >= 4 and parts[0] == "repos" and parts[3] == "statuses" and _is_this_repository(*parts[1:3]):
+            return str(rule["reason"])
     return None
 
 
@@ -2265,9 +2915,9 @@ def match_outward_package_submission(ctx: Context, rule: dict[str, Any]) -> Opti
 def match_outward_mcp_submission(ctx: Context, rule: dict[str, Any]) -> Optional[str]:
     reason = str(rule["reason"])
     name = ctx.mcp_tool_name
-    if not name or name not in _MCP_OUTWARD_TOOLS:
+    if name is None:
         return None
-    if name == "mcp__conda_forge_server__migrate_to_v1":
+    if name == "migrate_to_v1":
         return reason
     dry = ctx.mcp_tool_input.get("dry_run")
     if dry is True:
@@ -2281,40 +2931,46 @@ def match_outward_mcp_submission(ctx: Context, rule: dict[str, Any]) -> Optional
 # --------------------------------------------------------------------------
 
 _CUTOVER_ROOT_MODULE = "pyforge.core.cutover_root"
+_LOOP_HOME_MODULE = "pyforge.core.loop_home"
 _CORE_SOURCE = Path("src") / "shared" / "packages" / "pyforge-core" / "src"
 _ROOTS_CACHE: dict[str, Any] = {}
 
 
-def _cutover_root() -> Any:
-    """`pyforge.core.cutover_root`: the one home of the root of record and of
-    each root's forge slug (`FORGE_SLUGS`; marshal Story 117.2,
-    spec-pyforge-core:CAP-13), reused here and never copied.
+def _core_module(name: str) -> Any:
+    """A stdlib-only `pyforge.core` module, reused here and never copied.
 
     The installed module when this interpreter carries pyforge-core; otherwise
     this hook's own tree's core source, put on `sys.path` for the one import
     (the `_commit_msg_hook` precedent: reuse by path). The module is
     stdlib-only, so the bare `python3` that runs this hook imports it. Neither
-    is a RuntimeError -- fail loud (exit 2), never a guessed slug or root.
+    is a RuntimeError -- fail loud (exit 2), never a guessed value.
     """
-    cached = _ROOTS_CACHE.get("module")
+    cached = _ROOTS_CACHE.get(name)
     if cached is not None:
         return cached
     try:
-        module = importlib.import_module(_CUTOVER_ROOT_MODULE)
+        module = importlib.import_module(name)
     except ImportError:
         source = _hook_install_repo_root() / _CORE_SOURCE
-        if not (source / "pyforge" / "core" / "cutover_root.py").is_file():
+        if not (source / Path(*name.split("."))).with_suffix(".py").is_file():
             raise RuntimeError(
-                f"cannot load {_CUTOVER_ROOT_MODULE}: pyforge-core is not installed "
+                f"cannot load {name}: pyforge-core is not installed "
                 f"and {source} holds no core source"
             ) from None
         sys.path.insert(0, str(source))
         try:
-            module = importlib.import_module(_CUTOVER_ROOT_MODULE)
+            module = importlib.import_module(name)
         finally:
             sys.path.remove(str(source))
-    _ROOTS_CACHE["module"] = module
+    _ROOTS_CACHE[name] = module
     return module
+
+
+def _cutover_root() -> Any:
+    """`pyforge.core.cutover_root`: the one home of the root of record and of
+    each root's forge slug (`FORGE_SLUGS`; marshal Story 117.2,
+    spec-pyforge-core:CAP-13), loaded by `_core_module`."""
+    return _core_module(_CUTOVER_ROOT_MODULE)
 
 
 def _this_root() -> str:
@@ -2436,7 +3092,10 @@ MATCHERS: dict[str, Callable[[Context, dict[str, Any]], Optional[str]]] = {
     "direct-write-governed-path": match_direct_write_governed_path,
     "protected-ref-deletion": match_protected_ref_deletion,
     "unreachable-ref-deletion": match_unreachable_ref_deletion,
+    "git-push-to-main": match_git_push_to_main,
+    "git-push-skips-pre-push-hook": match_git_push_skips_pre_push_hook,
     "outward-git-push": match_outward_git_push,
+    "preflight-receipt-hand-post": match_preflight_receipt_hand_post,
     "outward-github-write": match_outward_github_write,
     "outward-package-submission": match_outward_package_submission,
     "outward-mcp-submission": match_outward_mcp_submission,
@@ -2511,6 +3170,10 @@ def emit_deny(harness: str, kind: str, reason: str) -> None:
             )
         )
         return
+    if harness == "antigravity":
+        # Story 158.2: agy's PreToolUse decision on stdout, honored with exit 0 (the capture of 2026-12-02).
+        print(json.dumps({"decision": "deny", "reason": reason}))
+        return
     # Cursor's afterFileEdit has no deny/message-injection output (see module
     # docstring) -- the best available signal is a loud, visible stderr line
     # plus a non-zero exit, which is why emit_deny is not called for this
@@ -2537,6 +3200,25 @@ def main() -> int:
         return 0
 
     harness, kind = detect(payload)
+    if kind == "gated-unknown" and harness == "antigravity":
+        # Story 158.2: a gated Antigravity tool whose args lack the key the hook reads; agy's deny shape, exit 0.
+        name = (_antigravity_call(payload) or ("?", {}))[0]
+        if name in _ANTIGRAVITY_UNVERIFIED_TOOLS:
+            # The review of Story 158.2, M1: a tool no capture has shown, without the key the hook reads.
+            key = "CommandLine" if name in _ANTIGRAVITY_UNVERIFIED_SHELL_TOOLS else "Path"
+            reason = (
+                f".claude/hooks/pre-shell.py has not yet verified Antigravity's {name!r} against a live capture and "
+                f"this call carries no `{key}` it reads, so it denies the call (fail closed); use run_command, "
+                "write_file or edit_file, or capture the tool's payload (DW-steward-158-2-review-2026-12-02-1)"
+            )
+        else:
+            reason = (
+                ".claude/hooks/pre-shell.py cannot read the args of this Antigravity tool call "
+                f"(tool {name!r}), a tool a session denial covers, so it denies the call (fail closed); teach "
+                "build_context() the args key, with a captured fixture"
+            )
+        emit_deny(harness, kind, reason)
+        return 0
     if kind == "gated-unknown":
         # Story 156.5 (ruling D8): fail closed. Exit 2 blocks in Claude Code and in Cursor alike; the JSON line is
         # Cursor's deny shape, for a harness that reads stdout.

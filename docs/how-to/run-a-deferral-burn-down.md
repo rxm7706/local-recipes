@@ -187,7 +187,45 @@ pixi run -e pyforge-guild pyforge steward preflight receipt post --sha "$(git re
 gh run rerun <run-id> --failed --repo rxm7706/local-recipes
 ```
 
-The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit.
+The post needs a `gh` account that can push to the repository: `steward init` checks it as the row `gh-status-write`. Exit `2` from `receipt post` means no green full run recorded that commit, and nothing was posted.
+
+The receipt names its run. Its description has one shape: `pr-preflight full run <run_id> head <sha> lanes <n> proved <k> unjudged <m>`. The run id is the journal run that earned it, and the two counts come from that run's `preflight-prove-rows` report. The recorded receipt names the run and the worktree whose journal holds it. `receipt post` posts only when that worktree's `.steward/preflight-runs.jsonl` shows the run green, full scope, on that commit, on a tree that was clean and did not move while it ran, with the prove-rows lane `ok`: a run the preflight would itself have posted for. Any other record, one of the old shape included, exits `2`. A record written by hand that names such a run is the same as the genuine one. Run the full preflight again on a clean tree at that commit. The Detectors step counts only a status of that shape whose `head` is the pull request's head, and quotes any other `success` status of the context in a warning.
+
+What the check proves, plainly: the shape is no secret, and CI cannot read your local journal. It stops a session's hand-made status, an old-shape receipt and a description copied from another commit. It does not stop a person who types a valid one with a token that can post statuses.
+
+The session hook denies the two session routes around the receipt:
+
+- `preflight-receipt-hand-post`: a `gh api` write of a commit status on this repository, whatever its context. Post a receipt only with `pyforge steward preflight receipt post --sha <sha>`.
+- `git-push-skips-pre-push-hook`: `git push --no-verify` (or `--no-veri` and longer), a `core.hooksPath` override or an included config file (`include.path`, `includeIf.<condition>.path`) on git's command line or through `GIT_CONFIG_*` variables, a config file the pre-push hook cannot read (`GIT_CONFIG_GLOBAL` or `GIT_CONFIG_SYSTEM` set, or `HOME` or `XDG_CONFIG_HOME` moved), or pre-commit's `SKIP` naming `pre-push-preflight`. Each is read whether it is set before the command, through `env`, or with `export` or `declare -x` earlier on the same line. The one opt-out is `PYFORGE_PREFLIGHT_SKIP=1` with a `PYFORGE_PREFLIGHT_SKIP_REASON`, which the pre-push hook journals to `.steward/preflight-skips.log`.
+
+Both are read behind a runner (`pixi run`, `uv run`, `conda run`, `xargs`, `setsid`, `stdbuf`, `flock` and a few more), inside an `eval` or a function the line defines, and with a redirect or `&` glued to a word.
+
+These routes stay instruction-only, since no command matcher sees them:
+
+- a `curl` or a script that posts a status with a token;
+- a green line appended to `.steward/preflight-runs.jsonl` with a matching record written by hand;
+- a `core.hooksPath` that an earlier command persisted in git config;
+- a git alias that runs a push, whether set in git config or given with `-c alias.<name>=...` on the command line;
+- a variable exported by an earlier command line;
+- `pre-commit uninstall -t pre-push`.
+
+`main` moves only through a pull request merged with `gh pr merge <n> --merge` once its checks are green. The ruleset lets an admin token bypass the required checks (ruling D20), so the session hook holds the two admin routes:
+
+- `gh-pr-merge-admin` denies the REST merge, `gh api -X PUT repos/<owner>/<repo>/pulls/<n>/merge`, as it denies `--admin`.
+- `git-push-to-main` denies a push or API write that moves `main` without a pull request. That covers a refspec that writes `main` (`HEAD:main`, `main`, `heads/main`, a glob, a matching push `+:`), `--all`, `--branches` or `--mirror`, a bare push while `main` is checked out or whose `push.default` targets it, and a `gh api` write of `git/refs/heads/main`, `merges` or a file's `contents` on `main`.
+
+Both are read behind a runner such as `pixi run` or `conda run`, inside an `eval` or a function the line defines, and with a redirect or `&` glued to a word, as the receipt's denials are. A push's words are read as git reads them: an option's value is never an option (`--receive-pack -h` runs `-h`, it prints no help), the repository given as a word wins over `--repo`, and a unique prefix of a long option is that option (`--al` is `--all`). With no refspec on the line, a `remote.<name>.push`, `remote.<name>.mirror` or `branch.<name>.merge` given with `-c` or through `GIT_CONFIG_*` variables is read, and so is a `push.default` exported earlier on the line. A `url.<base>.insteadOf` or `pushInsteadOf` given on the line that points at this repository makes a path or another URL count as this repository. A `gh api` endpoint is read without its query string.
+
+A push that writes nothing (`--dry-run`, `--dry` or `-n`, unless a later `--no-dry-run` turns it off; `-h`) stays allowed, and so does `git push --tags` with no refspec, which pushes only tags. A deletion of `main` keeps `protected-ref-deletion`'s reason. Marshal finalize's promote push runs inside marshal's own process, never in a session's shell, so the hook never sees it.
+
+These routes stay instruction-only:
+
+- GraphQL's `mergePullRequest`, `updateRef` and `createCommitOnBranch` (`gh api graphql` already is);
+- a `curl` or a script that calls the merge or refs API;
+- a git config such as `remote.<name>.push` persisted by an earlier command, which no command matcher sees;
+- a push run by `xargs` whose remote or refspec comes from its input, since the line does not show which branch it pushes.
+
+A mirror push is denied: `protected-ref-deletion` holds it to `origin` (or with no remote named), and `git-push-to-main` holds it to any other name or URL of this repository. For an admin token the server ruleset holds nothing here, since its bypass is `always`.
 
 ### 7. Review in a fresh session
 

@@ -82,6 +82,7 @@ from pathlib import Path
 from typing import Any, Protocol
 
 import yaml
+from pyforge.core.loop_home import loop_home_root
 
 from .interfaces import DutyResult
 from .root_layout import MARSHAL_PACKAGE_DIR
@@ -3034,7 +3035,7 @@ def _enumerate_loop_home_relays(
     """Report each loop-home hook relay (bmad-loop upgrades only)."""
     if package != "bmad-loop":
         return []
-    home = loops_home if loops_home is not None else Path.home() / ".bmad-loops"
+    home = loops_home if loops_home is not None else loop_home_root()
     if not home.is_dir():
         return [
             PinSiteStatus(
@@ -3758,7 +3759,7 @@ def build_prove_landed_report(
     Story 15.4: also runs advisory native-path spot-checks (install-matrix
     Class → gate candidates). Spot-check failures never flip *verdict*.
     """
-    home_root = loops_home if loops_home is not None else Path.home() / ".bmad-loops"
+    home_root = loops_home if loops_home is not None else loop_home_root()
     notes: list[str] = [
         "CAP-13 prove-landed: single verdict over drift integrity + CFE meta + loop homes",
         "foreign-tree mutation limited to documented bmad-loop init relay refresh",

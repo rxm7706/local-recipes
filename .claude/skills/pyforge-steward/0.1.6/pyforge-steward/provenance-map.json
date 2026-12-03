@@ -1,0 +1,1260 @@
+{
+  "provenance_version": "2.0",
+  "skill_name": "pyforge-steward",
+  "skill_type": "single",
+  "source_repo": "src/shared/packages/pyforge-steward",
+  "source_commit": "c25e842e91fcc58bfb14c5f67553b8d416e2071e",
+  "source_ref": "local",
+  "generated_at": "2026-11-28T00:00:00Z",
+  "grounding": {
+    "date": "2026-11-28",
+    "commit_short": "1064901bfe",
+    "station": "steward",
+    "spec": "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-150-1-steward-s-skill-test-checks-each-citation-s-line-and-its-description-welcomes-the-persona.md",
+    "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file"
+  },
+  "entries": [
+    {
+      "export_name": "CiDeps",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py",
+      "source_line": 57,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "CiDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py",
+      "source_line": 1367,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_pause",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: CiDeps",
+        "target: str",
+        "reason: str",
+        "review_by: str",
+        "yes: bool",
+        "remove_merge_gate: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py",
+      "source_line": 1164,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_resume",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: CiDeps",
+        "target: str",
+        "yes: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py",
+      "source_line": 1278,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_status",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: CiDeps",
+        "json_out: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py",
+      "source_line": 918,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_vars",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: CiDeps",
+        "refresh: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py",
+      "source_line": 991,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "build_parser",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [],
+      "return_type": "argparse.ArgumentParser",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
+      "source_line": 331,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "main",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "argv: Sequence[str] | None = None"
+      ],
+      "return_type": "int",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
+      "source_line": 2049,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "require_retrofit_flags",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "ns: argparse.Namespace"
+      ],
+      "return_type": "None",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
+      "source_line": 317,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "resolve_duty",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "name: str"
+      ],
+      "return_type": "Duty",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
+      "source_line": 1907,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "retrofit_help",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "path: tuple[str, ...]",
+        "text: str"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
+      "source_line": 295,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "retrofit_verb_path",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "ns: argparse.Namespace"
+      ],
+      "return_type": "tuple[str, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py",
+      "source_line": 308,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "CutoverDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py",
+      "source_line": 265,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "flip_root",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "flags_path: Path",
+        "target: str",
+        "realization: Path",
+        "loop_home: Path | None = None",
+        "repo_root: Path | None = None"
+      ],
+      "return_type": "None",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py",
+      "source_line": 205,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "loops_running",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "home: Path | None = None"
+      ],
+      "return_type": "bool",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py",
+      "source_line": 200,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "plan",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "ns: argparse.Namespace",
+        "root: Path"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py",
+      "source_line": 110,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "EstateDeps",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py",
+      "source_line": 46,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "EstateDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py",
+      "source_line": 748,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_plan",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: EstateDeps",
+        "json_out: bool",
+        "due_only: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py",
+      "source_line": 439,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_refresh",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: EstateDeps",
+        "transitive: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py",
+      "source_line": 603,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_status",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: EstateDeps",
+        "json_out: bool",
+        "show_all: bool"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/estate.py",
+      "source_line": 720,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Duty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py",
+      "source_line": 29,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DutyResult",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py",
+      "source_line": 20,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "NullDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/interfaces.py",
+      "source_line": 39,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PagesDeps",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 112,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PagesDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 526,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ci_registry_verdict",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path",
+        "runner: SubprocessRunner"
+      ],
+      "return_type": "tuple[str | None, str]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 160,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "head_commit_time",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "str | None",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 126,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_build",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: PagesDeps",
+        "json_out: bool = False",
+        "dry_run: bool = False",
+        "stamp: bool = False",
+        "site_url: str | None = None"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 248,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_deploy",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: PagesDeps",
+        "dry_run: bool = False",
+        "wait: bool = False"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 342,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_status",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: PagesDeps",
+        "json_out: bool = False",
+        "site_url: str | None = None"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 501,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "write_fleet_status",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "Path",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py",
+      "source_line": 144,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Owed",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 52,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PreflightDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 249,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "VerifyDeps",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 70,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "deferred_runs",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "path: Path",
+        "since: date | None"
+      ],
+      "return_type": "tuple[list[Owed], list[str]]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 91,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "full_preflight_env",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "base: Mapping[str, str]"
+      ],
+      "return_type": "dict[str, str]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 169,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "skipped_pushes",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "path: Path",
+        "since: date | None"
+      ],
+      "return_type": "tuple[list[Owed], list[str]]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 141,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "verify_deferred",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "deps: VerifyDeps",
+        "since: date | None"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py",
+      "source_line": 192,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "running_loop_states",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "home: Path | None = None",
+        "repo_root: Path | None = None"
+      ],
+      "return_type": "list[Path]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/cutover.py",
+      "source_line": 179,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "InitDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 291,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "InitRepoDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 665,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "PrereqResult",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 73,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "SetupDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 647,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "SetupStep",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 319,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ShellInitDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 302,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ValidateFastDuty",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 682,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ValidateFastStep",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 484,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "check_prereq",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "name: str",
+        "pixi_floor: str",
+        "remedies: dict[str, dict[str, str]] | None = None"
+      ],
+      "return_type": "PrereqResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 157,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "format_initrepo_report",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "steps: tuple[SetupStep | ValidateFastStep, ...]",
+        "as_json: bool"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 626,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "format_setup_report",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "steps: tuple[SetupStep, ...]",
+        "as_json: bool"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 457,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "format_shell_init",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "as_json: bool",
+        "root: Path | None = None"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 285,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "format_validate_fast_report",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "steps: tuple[ValidateFastStep, ...]",
+        "as_json: bool"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 572,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "gather_prereqs",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path | None = None"
+      ],
+      "return_type": "tuple[PrereqResult, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 237,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "initrepo_steps",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path",
+        "env: str"
+      ],
+      "return_type": "tuple[SetupStep | ValidateFastStep, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 586,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "pixi_floor_version",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path | None = None"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 105,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "prereq_names",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "tuple[str, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 210,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "prereq_remedies",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "dict[str, dict[str, str]]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 230,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "repo_root",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [],
+      "return_type": "Path",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 92,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "scaffold_pyforge_toml",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "bool",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 471,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "setup_steps",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "dest: Path",
+        "url: str | None",
+        "env: str"
+      ],
+      "return_type": "tuple[SetupStep, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 366,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "shell_init_payload",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path | None = None"
+      ],
+      "return_type": "dict[str, object]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 270,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "shell_init_script",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path | None = None"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 245,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "validate_fast_steps",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path",
+        "env: str"
+      ],
+      "return_type": "tuple[ValidateFastStep, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/bootstrap.py",
+      "source_line": 499,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "CheckResult",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 586,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "DataFileError",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 119,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "MachineDeps",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 260,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Outcome",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 573,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "ProfileVerdict",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1072,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "Report",
+      "export_type": "class",
+      "source_library": "pyforge-steward",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1090,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "class_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "desktop_software_rows",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "tuple[tuple[str, dict[str, Any]], ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 552,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "desktop_software_tools",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "tuple[str, ...]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 564,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "format_listing",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "data: Mapping[str, Any]",
+        "profiles: Sequence[str]"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1327,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "format_report",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "report: Report"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1261,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "host_platform",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "system: str | None = None",
+        "machine: str | None = None"
+      ],
+      "return_type": "str",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 141,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "legacy_prereqs",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "report: Report"
+      ],
+      "return_type": "list[dict[str, object]]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1213,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "listing_payload",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "data: Mapping[str, Any]",
+        "profiles: Sequence[str]"
+      ],
+      "return_type": "dict[str, object]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1295,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "load_data",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "dict[str, Any]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 509,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "production_deps",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "root: Path"
+      ],
+      "return_type": "MachineDeps",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 278,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "profile_closure",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "data: Mapping[str, Any]",
+        "chosen: Sequence[str]"
+      ],
+      "return_type": "list[str]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 528,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "remedy_commands",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "row: Mapping[str, Any]",
+        "missing: Sequence[str]",
+        "found: Mapping[str, str]"
+      ],
+      "return_type": "list[str]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1166,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "report_payload",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "report: Report"
+      ],
+      "return_type": "dict[str, object]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1236,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_checks",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "data: dict[str, Any]",
+        "deps: MachineDeps",
+        "chosen: Sequence[str]",
+        "classes: Sequence[str] | None = None",
+        "deep: bool = False"
+      ],
+      "return_type": "Report",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1112,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "run_init",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "ns: argparse.Namespace",
+        "deps: MachineDeps | None = None"
+      ],
+      "return_type": "DutyResult",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1348,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "select_rows",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "data: Mapping[str, Any]",
+        "profiles: Sequence[str]",
+        "classes: Sequence[str] | None"
+      ],
+      "return_type": "list[dict[str, Any]]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 1055,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    },
+    {
+      "export_name": "validate_data",
+      "export_type": "function",
+      "source_library": "pyforge-steward",
+      "params": [
+        "doc: object"
+      ],
+      "return_type": "list[str]",
+      "source_file": "src/shared/packages/pyforge-steward/src/pyforge/steward/machine.py",
+      "source_line": 399,
+      "confidence": "T1",
+      "extraction_method": "ast-grep",
+      "ast_node_type": "function_definition",
+      "signature_source": "T1"
+    }
+  ],
+  "file_entries": [],
+  "last_update": "2026-12-03T00:21:01Z",
+  "update_type": "incremental",
+  "test_report_run_id": null,
+  "files_changed": 1,
+  "exports_affected": 11,
+  "confidence_tier": "Forge",
+  "manual_sections_preserved": 3
+}

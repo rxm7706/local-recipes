@@ -61,6 +61,7 @@ from pyforge.core.landing_evidence import (
     parse_recovery_commit_subject,
     parse_templated_merge_subject,
 )
+from pyforge.core.loop_home import loop_home_root
 
 from ..bare_merge import DiffCache, attribute_bare_merge, known_story_keys
 from ..cli_bridge import CliBridgeError, run_git
@@ -698,8 +699,9 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     all (hand-implemented, pre-loop) stays silent, since absence of evidence
     is not evidence of absence.
 
-    ``loop_root`` defaults to ``Path.home() / ".bmad-loops"``, matching the
-    script's own hardcoded ``LOOP_ROOT``. ``Path.home()`` itself RAISES
+    ``loop_root`` defaults to ``pyforge.core.loop_home.loop_home_root()`` (marshal
+    Story 136.1), the root every loop-home reader resolves: ``BMAD_LOOP_HOME_ROOT``,
+    else the home directory's loop homes. ``Path.home()`` itself RAISES
     ``RuntimeError`` when ``HOME`` is unset and the uid has no passwd entry
     (the ordinary rootless-container shape), which would escape this gather
     before any Finding could be built, so it degrades to "no harness records
@@ -728,7 +730,7 @@ def gather_story_status(target: Path, *, loop_root: Path | None = None) -> tuple
     if loop_root is None:
         try:
             # CAP-4: loop-home FILE read -- default harness root when published plane unavailable
-            loop_root = Path.home() / ".bmad-loops"
+            loop_root = loop_home_root()
         except RuntimeError:
             loop_root = None  # no resolvable home -- no harness records to read
 

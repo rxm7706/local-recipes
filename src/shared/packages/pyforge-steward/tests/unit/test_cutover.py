@@ -12,13 +12,13 @@ from pathlib import Path
 import pytest
 import yaml
 from pyforge.core.cutover_root import CutoverRootError, read_cutover_root
+from pyforge.core.loop_home import ENV_LOOP_HOME_ROOT
 from pyforge.testing_kit import make_flag_provider_fixture
 from pyforge.testing_kit.flags import flag_states
 
 from pyforge.steward import cli
 from pyforge.steward.cutover import (
     LEDGER_WRITE_FLAG,
-    LOOP_HOME_ROOT_ENV,
     REALIZATION_LOG,
     CutoverDuty,
     flip_root,
@@ -313,9 +313,9 @@ def test_the_loop_home_override_is_read(tmp_path: Path, monkeypatch: pytest.Monk
     moved = tmp_path / "moved"
     _run_state(moved, "r-live")
     monkeypatch.setenv("HOME", str(tmp_path / "empty-home"))
-    monkeypatch.delenv(LOOP_HOME_ROOT_ENV, raising=False)
+    monkeypatch.delenv(ENV_LOOP_HOME_ROOT, raising=False)
     assert loops_running() is False
-    monkeypatch.setenv(LOOP_HOME_ROOT_ENV, str(moved))
+    monkeypatch.setenv(ENV_LOOP_HOME_ROOT, str(moved))
     assert loops_running() is True
 
 

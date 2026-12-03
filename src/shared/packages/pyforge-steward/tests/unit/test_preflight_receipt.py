@@ -17,6 +17,7 @@ from pyforge.steward import preflight, preflight_receipt
 from pyforge.steward.preflight_verify import PreflightDuty
 
 SHA = "0123456789abcdef0123456789abcdef01234567"
+RUN = "3f2b8c4e-9d1a-4c6b-8e7f-0a1b2c3d4e5f"
 
 
 class FakeGh:
@@ -67,13 +68,13 @@ def test_receipt_posts_once_on_the_exact_head_when_it_is_on_origin(tmp_path: Pat
     gh = FakeGh(pushed_after=0)
     deps = _deps(tmp_path, gh)
 
-    outcome = preflight_receipt.on_green_full_run(deps, SHA, lanes=42)
+    outcome = preflight_receipt.on_green_full_run(deps, SHA, run_id=RUN, repo_root=tmp_path, lanes=42)
 
     assert outcome == "posted"
     (post,) = gh.posts()
     assert f"repos/rxm7706/local-recipes/statuses/{SHA}" in post
     assert "state=success" in post and "context=pyforge/preflight-full" in post
-    assert any("42 lanes" in arg for arg in post)
+    assert any(arg.endswith(" lanes 42 proved 0 unjudged 0") for arg in post)
     recorded = json.loads((tmp_path / "receipts" / f"{SHA}.json").read_text(encoding="utf-8"))
     assert recorded["sha"] == SHA and recorded["lanes"] == 42 and recorded["posted"] is True
 
@@ -83,7 +84,7 @@ def test_receipt_hands_a_head_not_yet_on_origin_to_a_detached_waiter(tmp_path: P
     spawned: list[list[str]] = []
     deps = _deps(tmp_path, gh, spawned)
 
-    outcome = preflight_receipt.on_green_full_run(deps, SHA, lanes=7)
+    outcome = preflight_receipt.on_green_full_run(deps, SHA, run_id=RUN, repo_root=tmp_path, lanes=7)
 
     assert outcome == "waiting"
     assert gh.posts() == []
@@ -96,7 +97,7 @@ def test_receipt_hands_a_head_not_yet_on_origin_to_a_detached_waiter(tmp_path: P
 def test_receipt_waiter_posts_once_after_the_push_lands(tmp_path: Path) -> None:
     gh = FakeGh(pushed_after=3)
     deps = _deps(tmp_path, gh)
-    preflight_receipt.record(deps, SHA, lanes=7)
+    preflight_receipt.record(deps, SHA, run_id=RUN, repo_root=_run_worktree(tmp_path, SHA), lanes=7)
 
     code = preflight_receipt.post_recorded(deps, SHA, wait_s=600)
 
@@ -108,7 +109,7 @@ def test_receipt_waiter_posts_once_after_the_push_lands(tmp_path: Path) -> None:
 def test_receipt_waiter_writes_a_timeout_and_posts_nothing_past_its_bound(tmp_path: Path) -> None:
     gh = FakeGh(pushed_after=10_000)
     deps = _deps(tmp_path, gh)
-    preflight_receipt.record(deps, SHA, lanes=7)
+    preflight_receipt.record(deps, SHA, run_id=RUN, repo_root=_run_worktree(tmp_path, SHA), lanes=7)
 
     code = preflight_receipt.post_recorded(deps, SHA, wait_s=120)
 
@@ -129,7 +130,7 @@ def test_receipt_post_refuses_a_sha_no_green_full_run_recorded(tmp_path: Path) -
 def test_receipt_failed_post_is_a_warning_and_never_raises(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
     gh = FakeGh(pushed_after=0, post=1)
 
-    outcome = preflight_receipt.on_green_full_run(_deps(tmp_path, gh), SHA, lanes=3)
+    outcome = preflight_receipt.on_green_full_run(_deps(tmp_path, gh), SHA, run_id=RUN, repo_root=tmp_path, lanes=3)
 
     assert outcome == "post-failed"
     assert "warning" in capsys.readouterr().err
@@ -247,7 +248,7 @@ def test_receipt_after_run_posts_for_the_journal_s_green_full_run_on_head(
 
     assert outcome == "posted"
     (post,) = gh.posts()
-    assert f"repos/rxm7706/local-recipes/statuses/{head}" in post and any("2 lanes" in a for a in post)
+    assert f"repos/rxm7706/local-recipes/statuses/{head}" in post and any(" lanes 2 " in a for a in post)
 
 
 @pytest.mark.parametrize(
@@ -410,3 +411,170 @@ def test_receipt_after_run_says_a_crash_with_its_class(
 
     assert preflight_receipt.after_run(repo, preflight.SCOPE_FULL, 0, _deps(tmp_path, FakeGh())) is None
     assert "not handled: NameError: name 'missing' is not defined" in capsys.readouterr().err
+
+
+# --- Story 157.3 (CAP-159, DW-steward-cursor-pilot-2026-11-30-3): the receipt names its run, and only a real run posts
+# it. Each node reaches the module through steward's `main(["preflight", "receipt", ...])` and asserts first that
+# `main` did not return 70 (`crash: <the exception line>`, ruling D49). ------------------------------------------------
+
+
+def _run_worktree(tmp_path: Path, sha: str, *, name: str = "wt", run_id: str = RUN, **run: object) -> Path:
+    """A worktree directory whose journal holds one green full run on ``sha`` (``run`` overrides its fields) and whose
+    prove-rows report for it is green: what ``after_run`` leaves behind for a record to name."""
+    root = tmp_path / name
+    root.mkdir(parents=True, exist_ok=True)
+    _journal(root, _green(sha, run_id=run_id, **run))
+    _prove_rows_report(root, run_id, rows=2, not_judged=1)
+    return root
+
+
+def _write_record(tmp_path: Path, sha: str, **fields: object) -> None:
+    path = tmp_path / "receipts" / f"{sha}.json"
+    path.parent.mkdir(parents=True, exist_ok=True)
+    record = {"sha": sha, "lanes": 2, "proved": 2, "unjudged": 1, "recorded_at": "2026-12-02T00:00:00+00:00",
+              "posted": False, **fields}  # fmt: skip
+    path.write_text(json.dumps(record), encoding="utf-8")
+
+
+def _exception_line(stderr: str) -> str:
+    lines = stderr.splitlines()
+    starts = [i for i, line in enumerate(lines) if line.startswith("Traceback (most recent call last)")]
+    tail = [line for line in lines[starts[-1] :] if line.strip()] if starts else []
+    return tail[-1] if tail else "(no traceback)"
+
+
+def _receipt_main(
+    sha: str, deps: preflight_receipt.ReceiptDeps, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> tuple[int, str]:
+    """``steward preflight receipt post --sha <sha> --wait 0`` through ``main``, its deps the given fakes."""
+    from pyforge.steward.cli import main
+
+    with monkeypatch.context() as patch:
+        patch.setattr(preflight_receipt, "ReceiptDeps", lambda: deps)
+        code = main(["preflight", "receipt", "post", "--sha", sha, "--wait", "0"])
+    _out, err = capsys.readouterr()
+    assert code != 70, f"crash: {_exception_line(err)}"
+    return code, err
+
+
+def _description(post: list[str]) -> str:
+    (arg,) = [a for a in post if a.startswith("description=")]
+    return arg.removeprefix("description=")
+
+
+def test_157_3_the_waiter_posts_a_receipt_naming_the_journal_run_through_main(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _git_repo(tmp_path)
+    _journal(repo, _green(head, run_id=RUN))
+    _prove_rows_report(repo, RUN, rows=2, not_judged=1)
+    spawned: list[list[str]] = []
+    gh = FakeGh(pushed_after=1)
+    deps = _deps(tmp_path, gh, spawned)
+
+    assert _after_run_guarded(repo, deps, capsys) == "waiting"
+    assert spawned and spawned[0][-7:-2] == ["preflight", "receipt", "post", "--sha", head]
+    recorded = json.loads((tmp_path / "receipts" / f"{head}.json").read_text(encoding="utf-8"))
+    assert (recorded["run_id"], recorded["repo_root"]) == (RUN, str(repo.resolve()))
+
+    code, _err = _receipt_main(head, deps, monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_POSTED
+    (post,) = gh.posts()
+    assert _description(post) == f"pr-preflight full run {RUN} head {head} lanes 2 proved 2 unjudged 1"
+
+
+def test_157_3_the_longest_receipt_description_fits_githubs_140_characters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    lanes = [{"task": f"lane-{n}"} for n in range(998)] + [_PROVE_ROWS_LANE]
+    root = _run_worktree(tmp_path, SHA, lanes=lanes)
+    _prove_rows_report(root, RUN, rows=999, not_judged=999)
+    _write_record(tmp_path, SHA, run_id=RUN, repo_root=str(root))
+    gh = FakeGh(pushed_after=0)
+
+    code, _err = _receipt_main(SHA, _deps(tmp_path, gh), monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_POSTED
+    (post,) = gh.posts()
+    description = _description(post)
+    assert description == f"pr-preflight full run {RUN} head {SHA} lanes 999 proved 999 unjudged 999"
+    assert len(description) == 138 <= 140
+
+
+def test_157_3_receipt_post_refuses_an_old_shape_record_and_posts_nothing(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _run_worktree(tmp_path, SHA)
+    monkeypatch.chdir(tmp_path / "wt")  # even beside a green journal, a record that names no run is refused
+    _write_record(tmp_path, SHA)  # the 2026-11-29 shape: no run_id, no repo_root
+    gh = FakeGh(pushed_after=0)
+
+    code, err = _receipt_main(SHA, _deps(tmp_path, gh), monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_NO_RECEIPT
+    assert gh.calls == []
+    assert "names no preflight run" in err
+    assert "PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight" in err
+
+
+def test_157_3_receipt_post_refuses_a_forged_record_the_journal_does_not_show_green_full_on_that_sha(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    forged = {
+        "no-such-run": ({}, {"run_id": "0" * 8 + RUN[8:]}),
+        "red": ({"verdict": "red"}, {}),
+        "touched": ({"mode": preflight.SCOPE_TOUCHED}, {}),
+        "other-sha": ({"head_sha": "f" * 40}, {}),
+        "prove-rows-red": ({"lanes": [{"task": "a"}, {**_PROVE_ROWS_LANE, "status": "red"}]}, {}),
+        "prove-rows-absent": ({"lanes": [{"task": "a"}]}, {}),
+        "dirty-tree": ({"tree": None}, {}),  # a dirty tree, or one that moved while it ran (the 157.3 review's M2)
+    }
+    for case, (run, record) in forged.items():
+        base = tmp_path / case
+        root = _run_worktree(base, SHA, **run)
+        _write_record(base, SHA, **{"run_id": RUN, "repo_root": str(root), **record})
+        gh = FakeGh(pushed_after=0)
+
+        code, _err = _receipt_main(SHA, _deps(base, gh), monkeypatch, capsys)
+
+        assert code == preflight_receipt.EXIT_NO_RECEIPT, case
+        assert gh.calls == [], case
+
+    gone = tmp_path / "gone"
+    root = _run_worktree(gone, SHA)
+    (root / ".steward" / "preflight" / "prove-rows" / f"{RUN}.json").unlink()
+    _write_record(gone, SHA, run_id=RUN, repo_root=str(root))
+    gh = FakeGh(pushed_after=0)
+    assert _receipt_main(SHA, _deps(gone, gh), monkeypatch, capsys)[0] == preflight_receipt.EXIT_NO_RECEIPT
+    assert gh.calls == []
+
+
+def test_157_3_receipt_post_refuses_a_record_whose_worktree_is_gone(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    _write_record(tmp_path, SHA, run_id=RUN, repo_root=str(tmp_path / "removed-worktree"))
+    gh = FakeGh(pushed_after=0)
+
+    code, err = _receipt_main(SHA, _deps(tmp_path, gh), monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_NO_RECEIPT
+    assert gh.calls == []
+    assert "no preflight journal" in err
+
+
+def test_157_3_a_genuine_record_posted_from_another_worktree_is_judged_by_its_own_journal(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    recorder = _run_worktree(tmp_path, SHA, name="recorder")
+    caller = _run_worktree(tmp_path, SHA, name="caller", verdict="red")  # the caller's own journal shows it red
+    monkeypatch.chdir(caller)
+    _write_record(tmp_path, SHA, run_id=RUN, repo_root=str(recorder))
+    gh = FakeGh(pushed_after=0)
+
+    code, _err = _receipt_main(SHA, _deps(tmp_path, gh), monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_POSTED
+    (post,) = gh.posts()
+    assert _description(post) == f"pr-preflight full run {RUN} head {SHA} lanes 2 proved 2 unjudged 1"

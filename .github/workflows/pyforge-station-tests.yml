@@ -48,6 +48,10 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.agents/hooks.json'
+      - '.agents/mcp_config.json'
+      - '.agents/rules/invariants-card.md'
+      - '.agents/skills/**'
       - '.cursor/**'
       - '.cursorrules'
       - '.dockerignore'
@@ -106,6 +110,10 @@ on:
       - 'pixi.toml'
       - 'pixi.lock'
       - '.claude/**'
+      - '.agents/hooks.json'
+      - '.agents/mcp_config.json'
+      - '.agents/rules/invariants-card.md'
+      - '.agents/skills/**'
       - '.cursor/**'
       - '.cursorrules'
       - '.dockerignore'
@@ -442,13 +450,19 @@ jobs:
             src/shared/packages/pyforge-scribe
           )
           scribe_live_paths=(
+            .agents/hooks.json
+            .agents/rules/invariants-card.md
+            .agents/skills
+            .claude/hooks/pre-shell.py
             .claude/memory
             .claude/settings.json
+            '.claude/skills/*/SKILL.md'
             .claude/skills/bmad-agent-scribe
             .claude/skills/conda-forge-expert/SKILL.md
             .claude/skills/pyforge-marshal/0.1.3/pyforge-marshal/SKILL.md
             .claude/skills/pyforge-scribe/0.1.3/pyforge-scribe/SKILL.md
             .claude/skills/pyforge-scribe/skill-brief.yaml
+            .cursor/hooks.json
             '.cursor/rules/*.mdc'
             .cursor/rules/scribe-recall.mdc
             .cursor/rules/specs.mdc
@@ -470,6 +484,7 @@ jobs:
             docs/how-to/README.md
             docs/how-to/one-chain-station-ops.md
             docs/how-to/pixi-tasks.md
+            docs/reference/agents-md-on-trigger.md
             docs/reference/bmad-estate-llms-full.md
             docs/reference/library-llms-full.md
             docs/tutorials/getting-started.md
@@ -478,6 +493,7 @@ jobs:
             scripts/bmad_estate_check.py
             scripts/claude_instruction_mode_check.py
             scripts/fleet_scan.py
+            scripts/harness_projection.py
             'scripts/scribe_*.py'
             src/platform
             src/shared/packages
@@ -507,6 +523,7 @@ jobs:
             .claude/settings.json
             .claude/skills
             .claude/tools/conda_forge_server.py
+            .agents/mcp_config.json
             .cursor/environment.json
             .cursor/mcp.json
             .github/workflows
@@ -528,6 +545,7 @@ jobs:
             docs/governance
             docs/index.md
             docs/map.yaml
+            docs/how-to/configure-your-coding-agent.md
             docs/how-to/host-nebari.md
             docs/how-to/ocp-cluster-bringup.md
             docs/how-to/pixi-tasks.md
@@ -538,6 +556,7 @@ jobs:
             recipes/click-help-colors
             scripts/bmad-loop-worktree
             scripts/ci_canary.py
+            scripts/claude_instruction_mode_check.py
             scripts/coverage_gates_ci.py
             scripts/detectors.py
             scripts/lint_types.py

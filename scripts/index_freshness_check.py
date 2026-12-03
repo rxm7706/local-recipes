@@ -37,7 +37,13 @@ import sys
 from dataclasses import dataclass, asdict
 from pathlib import Path
 
-LOOP_ROOT = Path.home() / ".bmad-loops"
+_CORE_SRC = Path(__file__).resolve().parent.parent / "src" / "shared" / "packages" / "pyforge-core" / "src"
+if str(_CORE_SRC) not in sys.path:
+    sys.path.insert(0, str(_CORE_SRC))
+
+from pyforge.core.loop_home import loop_home_root  # noqa: E402
+
+LOOP_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 GIT_TIMEOUT_S = 5.0
 
 

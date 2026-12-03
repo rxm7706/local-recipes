@@ -683,3 +683,108 @@ sibling ledgers and the detector both use.
   fix: Acceptable to close if the resolution says 'subsumed by -4' and -4's text gains the reconcile-as-bookkeeping blind spot; otherwise leave open.
   severity: low
   status: open
+
+### DW-scribe-43-3-1: Each loop home needs one `marshal adapters sync` after the tracked skill links land
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
+  summary: Story 43.3 tracks eighteen curated skill links under `.agents/skills/` (force-added under the unchanged `/.agents/` ignore rule). Every loop home is a git worktree of this repository, so its first `marshal refresh` past the merge replaces the home's `.agents/skills` directory symlink with the tracked links. Its preflight then reds `MRS-CONFORM-001` until `marshal adapters sync <slug>` runs once for that home, which completes the per-skill tree beside the tracked links (marshal Story 136.4, Approach B). Only the operator runs it.
+  evidence: `scripts/harness_projection.py` writes the links; `git ls-files -s .agents/skills` lists eighteen mode-120000 entries once 43.3 lands. Marshal Story 136.4 (`6eab68b882`) makes sync complete a tree of tracked per-skill links instead of refusing it (`MRS-ADP-007`), and conform checks each link; a home that has not run sync since the refresh still holds the old projection, which conform reads as a conflict.
+  location: .agents/skills
+  origin: scribe Story 43.3 step 11 (the re-review's M7, ruling D47; the coordinator's dedupe of 2026-11-30: this row is the one record of the act, marshal Story 136.4 cites it); minted by that Story
+  fix: after the first `marshal refresh` past the merge, run `marshal adapters sync <slug>` once for each loop home `marshal homes` lists; then run each home's preflight.
+  owner: scribe
+  severity: low
+  reason: named blocker: an operator act on each live loop home (the Story never runs `marshal adapters sync` against a live loop home)
+  recorded: 2026-12-02
+  status: open
+  close_when: each loop home `marshal homes` lists has run `marshal adapters sync <slug>` once since the merge, and each home's preflight exits without `MRS-CONFORM-001`
+
+### DW-scribe-43-2-1: Copilot, Codex and Devin cloud have no documented way to re-read the invariants card after compaction
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
+  summary: Story 43.2 re-injects the invariants card (`.agents/rules/invariants-card.md`) after compaction only where a harness documents a mechanism. Copilot (cloud agent and CLI), Codex and Devin cloud document none: whether their custom instructions, `AGENTS.md` or hook output come back after compaction is not stated, so a session on them can lose the card's rules mid-run.
+  evidence: harness capability matrix of 2026-11-29 (Tier-3 `harness-parity-research/01-harness-capability-matrix.md` under pyforge-steward's `implementation-artifacts/deferral-triage-2026-11-29/`, provenance only): Copilot `preCompact` is observational and `sessionStart` takes `additionalContext` at session start only (`01:220`, `:266-270`); Codex `PostCompact` exists, re-injection "docs silent" (`01:491-494`); Devin cloud "Docs silent for cloud" (`01:425-426`). Stories 158.3, 158.4 and 158.5, which own those harnesses' hook files, are blocked (ruling D31).
+  location: .agents/rules/invariants-card.md
+  origin: scribe Story 43.2 step 6 (ruling D6; the Fable review's B12, 2026-11-30); minted by that Story
+  fix: when steward Stories 158.3 (Copilot), 158.4 (Codex) and 158.5 (Devin) unblock, re-read each vendor's current documentation; where a post-compaction hook or re-read is documented, wire the card through it in that Story and observe one compaction, as Story 43.2 did for Claude Code.
+  owner: scribe
+  severity: low
+  reason: named blocker: Stories 158.3, 158.4 and 158.5 are blocked (D31) and land later, each in its own PR (D37)
+  recorded: 2026-12-02
+  status: open
+  close_when: each of Copilot, Codex and Devin cloud either re-reads the card after an observed compaction, or its current documentation is re-read when its Story unblocks and still names no mechanism (then the row records that and stays open for the next re-check)
+
+### DW-scribe-43-2-2: Cursor, Antigravity and Devin CLI carry the invariants card as an always-on rule, unverified after compaction
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-2-a-compact-invariants-card-is-re-injected-after-compaction.md`
+  summary: Cursor (`.cursor/rules/invariants-card.mdc`, `alwaysApply: true`, rendered by `scripts/harness_projection.py`), Antigravity (`.agents/rules/invariants-card.md`, `trigger: always_on`) and Devin CLI (the same `.mdc` rule, honoured at session start) load the invariants card as an always-on rule, but no vendor document states that such a rule survives compaction; only Claude Code's `SessionStart` `compact` hook is documented and observed.
+  evidence: harness capability matrix of 2026-11-29 (Tier-3, provenance only, as in DW-scribe-43-2-1): Cursor's docs are silent on rule re-injection; a forum post says always-apply rules sit in a section summarization does not rewrite, and another says alwaysApply is sometimes not applied at conversation start (`01:43`, `:154-156`, `:163-165`); Antigravity says loaded rules "remain active" after `/compact` but does not describe re-injection (`01:296-297`, `:355-357`); Devin CLI applies the rule at session start, and its `PostCompaction` hook is unverified (`01:377-378`, `:392`, `:426`).
+  location: .cursor/rules/invariants-card.mdc
+  origin: scribe Story 43.2 step 6 (the Fable review's B12, 2026-11-30); minted by that Story
+  fix: run one live compaction in each harness (`agy` `/compact`; `cursor-agent`, if it has on-demand compaction; Devin CLI), then ask the agent to quote card item 3; record each result with the harness version in this row, and wire Devin CLI's `PostCompaction` hook if the rule does not survive.
+  owner: scribe
+  severity: low
+  reason: named blocker: a live session in each harness, attended (ruling D73: live checks go through the coordinator)
+  recorded: 2026-12-02
+  status: open
+  close_when: each of Cursor, Antigravity and Devin CLI has one recorded compaction after which the agent quoted a card item, or a recorded observation that it did not and the mechanism that now carries the card
+
+### DW-scribe-43-review-2026-12-02-1: the parity meta-test reads a hook registration as present from a substring of its command
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks.md`
+  summary: `hook_registration_breaks` accepts any command under the event key that contains the hook script's path, so a matcher of `^$`, an `echo` of the path, or a `NoSuchTool` matcher all leave `test_every_live_verified_harness_registers_the_hook` passing
+  evidence: review mutations (three scratch edits, each exit 0); `src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py` `hook_registration_breaks`
+  location: src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L1
+  fix: give each harness the tool names its registering matcher must cover (Antigravity run_command, write_file, edit_file, call_mcp_tool; Claude Bash, Edit, Write, NotebookEdit and the MCP tools), require an interpreter token before the script path, and add a mutation case each
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-2: the moved Session guardrails section types a rule count no detector reads
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+  summary: `docs/reference/agents-md-on-trigger.md`'s moved § Session guardrails says "Twenty-one of this file's own rules", true today (24 session_denials, 21 plus 3 steward), but the next roster id makes it stale and nothing checks it
+  evidence: `docs/reference/agents-md-on-trigger.md` § Session guardrails; `docs/governance/guild-roster.json` session_denials
+  location: docs/reference/agents-md-on-trigger.md
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L4
+  fix: reword the sentence to point at `session_denials` without a number at the next guardrails Story (steward 158.3 to 158.5), or add a governance-currency rule for typed counts there
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-3: the bmad:context provenance line carries words the approved block does not
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+  summary: `AGENTS.md`'s bmad:context provenance line adds ", the operator's approval under ruling D82" to the approved block.md's "(scribe Story 43.1 cut)"; everything else inside the markers matches the approved block line for line
+  evidence: `AGENTS.md` the provenance line inside the bmad:context markers; the approved `block.md` (Phase 3 side-session notes, scribe-43-1-drafts)
+  location: AGENTS.md
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L5
+  fix: restore the approved wording at the next bmad-project-context refresh, or record the deviation in 43.1's Change Log
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-4: some dropped SKF gotchas survive only in older skill versions
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-1-the-agents-md-root-is-cut-to-about-10-kib-under-a-16-kib-cap.md`
+  summary: the SKF house style (two gotchas a skill, D32) dropped about 36 of 58 prior gotcha items from the root; most still live in each active SKILL.md, but some (doctor "monitor requires --fleet", herald "deck exports needs --json", steward "MCP runs 3 read-only targets") survive only in older version directories' context-snippet.md
+  evidence: the review's per-item script (scratch); `.claude/skills/pyforge-*/active/pyforge-*/SKILL.md`
+  location: .claude/skills/pyforge-doctor/active/pyforge-doctor/SKILL.md; .claude/skills/pyforge-herald/active/pyforge-herald/SKILL.md; .claude/skills/pyforge-steward/active/pyforge-steward/SKILL.md
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L6
+  fix: check through skf-update-skill that each dropped gotcha is stated in its active SKILL.md, and add the ones that are not
+  owner: scribe
+  severity: low
+  status: open
+
+### DW-scribe-43-review-2026-12-02-5: harness_projection.py --write exits 1 after it removes a retired link
+
+- source_spec: `_bmad-output/projects/pyforge-scribe/planning-artifacts/specs/spec-43-3-the-curated-skills-reach-every-harness-through-one-generator.md`
+  summary: `check()` judges a retired link from git's index even when `require_tracked` is false, so `--write` prints drift and exits 1 after a successful removal, though its docstring says post-write reminders are not drift
+  evidence: review reproduction in scratch (write rc 1); `scripts/harness_projection.py` `check`
+  location: scripts/harness_projection.py
+  origin: Phase 3b independent review of marshal 136.1/136.2 and scribe 43.1-43.4 at `2d18f9b51c` (2026-12-02; `review-136-43.md` in the Phase 3 side-session notes), finding L8
+  fix: report a retired-but-still-indexed entry as a reminder after --write, or have --write run `git rm --cached` itself
+  owner: scribe
+  severity: low
+  status: open

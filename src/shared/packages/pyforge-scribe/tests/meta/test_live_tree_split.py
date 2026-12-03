@@ -59,6 +59,7 @@ _PLANE_REASON = (
     f"{_RUNS_IN} (DW-scribe-cutover-2026-11-10-2)"
 )
 _WIN32_STUB = "win32: the stub claude is a shebang script"
+_WIN32_SH = "win32: the compact hook command runs under sh"
 _NO_GIT = "no git binary on PATH: the git-listed skill glob cannot be staged"
 
 #: The closed list: (module under tests/, enclosing function, site) -> why the skip stays. Each entry is one site.
@@ -84,6 +85,18 @@ SKIP_SITES: Mapping[tuple[str, str, str], str] = {
         "test_runtime_mode_check_branches_with_a_stub_claude",
         "mark.skipif",
     ): _WIN32_STUB,
+    # Story 43.2: the compact hook's command, as Claude Code runs it, is a POSIX shell line.
+    ("meta/test_instruction_surface_parity.py", "test_claude_compact_hook_prints_the_invariants_card", "mark.skipif"): (
+        _WIN32_SH
+    ),
+    ("meta/test_instruction_surface_parity.py", "test_compact_hook_check_reds_each_planted_break", "mark.skipif"): (
+        _WIN32_SH
+    ),
+    # Story 43.1, AC18: the kept rows are read at the merge-base with origin/main, which CI's pull-request checkout
+    # (the merge commit at depth 2) does not carry; the local full preflight runs it, as the testing kit's guards do.
+    ("meta/test_instruction_surface_parity.py", "_kept_when_cells", "skip"): (
+        "no refs/remotes/origin/main in the checkout: the AGENTS.md kept rows are read at its merge-base with HEAD"
+    ),
     (
         "unit/test_compile.py",
         "test_transcript_surface_unreadable_root_warns_and_contributes_zero_nodes",

@@ -16,7 +16,7 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-11-25",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
@@ -85,7 +85,7 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-12-02",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
@@ -161,7 +161,7 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-11-29",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
@@ -202,7 +202,7 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-11-30",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
@@ -236,13 +236,13 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-11-28",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
     },
     "pyforge-steward": {
-      "active_version": "0.1.5",
+      "active_version": "0.1.6",
       "versions": {
         "0.1.0": {
           "ides": [
@@ -285,6 +285,13 @@
             "other"
           ],
           "last_exported": "2026-11-30",
+          "status": "archived"
+        },
+        "0.1.6": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
@@ -311,7 +318,7 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-11-26",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
@@ -337,11 +344,11 @@
           "ides": [
             "other"
           ],
-          "last_exported": "2026-11-26",
+          "last_exported": "2026-12-03",
           "status": "active"
         }
       }
     }
   },
-  "updated_at": "2026-12-02T18:33:35.380623+00:00"
+  "updated_at": "2026-12-03T02:34:17.324262+00:00"
 }

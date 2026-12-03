@@ -3759,3 +3759,15 @@ not. Severity: low. Status: open. Relayed 2026-08-21.
   owner: doctor
   severity: low
   status: open
+
+### DW-doctor-phase3b-review-2026-12-02-1: fleet_scan dates a memlog's contract lines by UTC blame but every other artifact by the author's local date
+
+- source_spec: `_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/SPEC.md` (CAP-20, the sweep detector)
+  summary: `scripts/fleet_scan.py`'s `_build_git_index` reads `%ad --date=short` (the author's local date), while `_git_blame_line_dates` reads committer time as UTC. Once a memlog's last entry is bookkeeping (a Surface reconcile), its spec stage is dated by the UTC clock, so an evening commit in a timezone behind UTC dates the spec a day later than its PRD's frontmatter, and appending one bookkeeping line switches which clock is used.
+  evidence: the Phase 3b full preflight at `e9fff83fc2` (2026-12-02 CST) red `chain_currency_sweep_check` for steward and scribe: spec `at 2026-12-03` (blame of `2c5da71573` and `a58a92e233`, committed 21:10 and 21:38 CST) against PRDs dated 2026-11-30; `scripts/fleet_scan.py:1620` and `:1730`.
+  location: scripts/fleet_scan.py
+  origin: the Phase 3b final integration review (`final-review-3b.md` in the Phase 3 side-session notes, 2026-12-02), finding L2; deferred under operator ruling D72
+  fix: read both clocks the same way (UTC for both, or `%cs`/the author's local date for both) and add a test with a commit time that crosses UTC midnight.
+  owner: doctor
+  severity: low
+  status: open

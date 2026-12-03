@@ -6,8 +6,9 @@ profile-driven).
 
 A Protocol definition only; implemented solely by
 ``adapters/harness_bmadbuild.py``. Every subprocess invocation of a
-session-harness CLI (launch AND authcheck probes) lives there -- never
-scattered through ``cli/`` or ``core/`` (AD-4 / FR-52)."""
+session-harness CLI (launch, authcheck probes AND the pre-launch hook
+listing) lives there -- never scattered through ``cli/`` or ``core/``
+(AD-4 / FR-52)."""
 
 from __future__ import annotations
 
@@ -89,6 +90,45 @@ class DispatchLaunchResult:
     wire: WireWrap | None = None
 
 
+#: ``HookListingResult.outcome`` values (Story 136.2, ruling D79).
+HOOK_LISTING_ENABLED = "enabled"
+HOOK_LISTING_REFUSED = "refused"
+
+
+@dataclass(frozen=True)
+class HookListingResult:
+    """``BuildHarnessPort.list_hooks``'s result (Story 136.2, operator ruling D79), journaled whole in the run's
+    journal: the listing ``argv`` run in ``worktree``, the guardrail ``hook`` it looked for, and either ``enabled``
+    with the hook's ``row``, or ``refused`` with the ``reason`` the caller names in ``MRS-DISP-003``. ``returncode``
+    is ``None`` when the listing could not run."""
+
+    argv: tuple[str, ...]
+    worktree: str
+    hook: str
+    outcome: str
+    returncode: int | None = None
+    row: str = ""
+    reason: str = ""
+
+    @property
+    def ok(self) -> bool:
+        return self.outcome == HOOK_LISTING_ENABLED
+
+    def journal_payload(self) -> dict[str, object]:
+        payload: dict[str, object] = {
+            "argv": list(self.argv),
+            "worktree_path": self.worktree,
+            "hook": self.hook,
+            "outcome": self.outcome,
+            "returncode": self.returncode,
+        }
+        if self.row:
+            payload["row"] = self.row
+        if self.reason:
+            payload["reason"] = self.reason
+        return payload
+
+
 class BuildHarnessPort(Protocol):
     def binary_present(self, preference: Sequence[str] = (), repo_root: Path | None = None) -> HarnessResolution:
         """Resolve the first ``preference`` profile whose binary exists (on
@@ -136,4 +176,11 @@ class BuildHarnessPort(Protocol):
         it does not, the layer disables with a reason on the returned
         ``wire`` and the session launches unwrapped. Never a blocked
         launch."""
+        ...
+
+    def list_hooks(self, worktree: Path, *, resolution: HarnessResolution) -> HookListingResult:
+        """Story 136.2 (operator ruling D79): run the resolved profile's ``[hook_listing]`` argv with the resolved
+        binary, in ``worktree``, and report whether its guardrail hook's row reads the declared state. Called only
+        for a profile that declares the table; never raises -- a listing that cannot run, exits non-zero, or does not
+        show the hook in that state is a ``refused`` result naming why."""
         ...

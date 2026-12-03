@@ -13,7 +13,6 @@ from __future__ import annotations
 
 import argparse
 import json
-import os
 from collections.abc import Callable
 from datetime import date
 from pathlib import Path
@@ -28,6 +27,7 @@ from pyforge.core.cutover_root import (
     read_cutover_root,
     resolve_flags_path,
 )
+from pyforge.core.loop_home import loop_home_root
 
 from .cutover_ledger import DEFAULT_LEDGER, CutoverLedgerError, LedgerReport
 from .cutover_ledger import append as append_ledger
@@ -171,15 +171,9 @@ def _state_reads_running(state: Path) -> bool:
     return run_state and not status
 
 
-# Marshal's override for where loop homes live (its ``cli/init.py``); steward reads the name, not marshal.
-LOOP_HOME_ROOT_ENV = "BMAD_LOOP_HOME_ROOT"
-
-
 def _loop_home_root(home: Path | None) -> Path:
-    if home is not None:
-        return home
-    override = os.environ.get(LOOP_HOME_ROOT_ENV, "").strip()
-    return Path(override).expanduser() if override else Path.home() / ".bmad-loops"
+    # Marshal Story 136.1 (spec-pyforge-core:CAP-15): the one resolver answers where loop homes live.
+    return home if home is not None else loop_home_root()
 
 
 def running_loop_states(home: Path | None = None, repo_root: Path | None = None) -> list[Path]:

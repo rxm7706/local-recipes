@@ -203,6 +203,8 @@ def _hook_env(env_extra: Optional[dict[str, str]]) -> dict[str, str]:
     # The writer lock reads the flag tree these name (Story 121.4); each test says its own.
     env.pop("PYFORGE_FLAGS_PATH", None)
     env.pop("PYFORGE_ENVIRONMENT", None)
+    # The loop-home guard reads the override through pyforge-core's resolver (Story 158.6); each test says its own.
+    env.pop("BMAD_LOOP_HOME_ROOT", None)
     if env_extra:
         env.update(env_extra)
     return env
@@ -962,6 +964,44 @@ def test_rm_rf_loop_home_path_with_nul_does_not_crash(fake_repo: Path, tmp_path:
     assert "Traceback" not in nul.stderr
     clean = _run(_claude_bash(f"rm -rf {loop_home}/ab", fake_repo), fake_repo, env_extra=env)
     assert _claude_deny_reason(clean) is not None
+
+
+def _assert_loop_home_guarded(home: Path, cwd: Path, env: dict[str, str]) -> None:
+    """`rm -rf` and `git worktree remove` of ``home`` are each denied with protected-ref-deletion's roster reason."""
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    for command in (f"rm -rf {home}", f"git worktree remove --force {home}"):
+        result = _run(_claude_bash(command, cwd), cwd, env_extra=env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _claude_deny_reason(result) == reason, (command, result.stdout)
+
+
+def test_158_6_loop_home_under_the_override_root_denied_with_its_reason(fake_repo: Path, tmp_path: Path) -> None:
+    """Steward Story 158.6 (CAP-165): the guard reads pyforge-core's loop-home resolver, so a home under the root
+    `BMAD_LOOP_HOME_ROOT` names is guarded as one under the default is."""
+    root = tmp_path / "loop-homes-override"
+    home = root / "pyforge-x"
+    home.mkdir(parents=True)
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": str(root)})
+
+
+def test_158_6_default_loop_home_still_denied_while_the_override_names_another_root(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    """Review finding B6: the override never unguards the default root, `~/.bmad-loops`."""
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    elsewhere = tmp_path / "another-root"
+    elsewhere.mkdir()
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path), "BMAD_LOOP_HOME_ROOT": str(elsewhere)})
+
+
+def test_158_6_default_loop_home_denied_with_no_override(fake_repo: Path, tmp_path: Path) -> None:
+    """With `BMAD_LOOP_HOME_ROOT` unset the resolver names `~/.bmad-loops`, and a home there is guarded."""
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    _assert_loop_home_guarded(home, fake_repo, {"HOME": str(tmp_path)})
+    allowed = _run(_claude_bash(f"rm -rf {tmp_path / 'not-a-loop-home'}", fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (allowed.returncode, allowed.stdout.strip()) == (0, "")
 
 
 def test_gh_pr_merge_delete_branch_explicit_loop_head_denied(fake_repo: Path) -> None:
@@ -2193,7 +2233,8 @@ def test_134_2_documented_pushes_stay_allowed(push_fixture: Path, command: str) 
         "git -c",
         "git -C",
         "git status -F",
-        "git push origin +:",
+        # Story 157.4: `git push origin +:` force-pushes every matching branch, main among them, so it moved to
+        # test_157_4_push_to_main_forms_denied_with_its_reason.
         "gh api",
         "gh api -X",
         "gh api --method=",
@@ -2341,7 +2382,9 @@ def test_139_1_substitution_bodies_are_read_and_here_documents_are_not(hook_modu
         "git push -h 2>&1",
         "git push --help 2>/dev/null",
         "git push --dry-run origin main > push.log 2>&1",
-        "git push 2>&1 origin main",
+        # Story 157.4: `git push 2>&1 origin main` pushes main, so it moved to
+        # test_157_4_push_to_main_forms_denied_with_its_reason; the three forms above still show a redirection is
+        # never read as the remote.
     ],
 )
 def test_dw_134_2_1_a_redirection_is_not_the_push_remote(fake_worktree: Path, command: str) -> None:
@@ -2552,3 +2595,834 @@ def test_cursor_hooks_json_registers_pre_tool_use_for_edits_and_mcp_and_no_after
         assert matcher.search(tool), tool
     assert not matcher.search("Read")
     assert hooks["beforeShellExecution"][0]["command"] == "python3 .claude/hooks/pre-shell.py"
+
+
+# --------------------------------------------------------------------------
+# steward Story 157.3 (spec-pyforge-steward CAP-159 and CAP-165, DW-steward-cursor-pilot-2026-11-30-3): a session can
+# neither post the pyforge/preflight-full receipt by hand nor push past the pre-push hook. Each node runs the hook as a
+# subprocess, its payload on stdin, and asserts first that the child left no traceback (`crash: <its last line>`,
+# ruling D49); each deny asserts the roster entry's reason in Claude's and in Cursor's shapes (finding C2).
+# --------------------------------------------------------------------------
+
+_SHA_157_3 = "0123456789abcdef0123456789abcdef01234567"
+
+
+def _hook_child(payload: dict[str, Any], cwd: Path, env_extra: Optional[dict[str, str]] = None) -> subprocess.CompletedProcess:
+    """The hook in a real interpreter; a traceback on its stderr is a crash, never a verdict (D49)."""
+    result = _run_process(payload, cwd, env_extra)
+    if "Traceback (most recent call last)" in result.stderr:
+        lines = [line for line in result.stderr.splitlines() if line.strip()]
+        raise AssertionError(f"crash: {lines[-1]}")
+    return result
+
+
+def _cursor_agent_message(result: subprocess.CompletedProcess) -> Optional[str]:
+    out = result.stdout.strip()
+    if not out:
+        return None
+    data = json.loads(out)
+    return data.get("agent_message") if data.get("permission") == "deny" else None
+
+
+def _shell_payloads(command: str, cwd: Path) -> list[tuple[str, dict[str, Any]]]:
+    """One shell call in Claude's `PreToolUse`, Cursor's `beforeShellExecution` and Cursor's captured `preToolUse`."""
+    return [
+        ("claude", _claude_bash(command, cwd)),
+        ("cursor", _cursor_bash(command, cwd)),
+        ("cursor", _cursor_captured("preToolUse:Shell", cwd, command=command)),
+    ]
+
+
+def _assert_denied_with(rule_id: str, command: str, cwd: Path) -> None:
+    reason = _real_session_denial_reason(rule_id)
+    for harness, payload in _shell_payloads(command, cwd):
+        result = _hook_child(payload, cwd)
+        assert result.returncode == 0, (command, result.stderr)
+        seen = _claude_deny_reason(result) if harness == "claude" else _cursor_agent_message(result)
+        assert seen == reason, (harness, command, result.stdout)
+
+
+def _assert_allowed(command: str, cwd: Path) -> None:
+    for _harness, payload in _shell_payloads(command, cwd):
+        result = _hook_child(payload, cwd)
+        assert result.returncode == 0, (command, result.stderr)
+        assert result.stdout.strip() == "", (command, result.stdout)
+
+
+def test_157_3_receipt_hand_post_denied_with_its_reason(fake_repo: Path) -> None:
+    for command in (
+        f"gh api -X POST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success -f context=pyforge/preflight-full",
+        f"gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success -f context=pyforge/preflight-full",
+        f"gh api --method POST repos/{{owner}}/{{repo}}/statuses/{_SHA_157_3} -F state=success",
+        f"gh api --method=POST /repos/RXM7706/Local-Recipes/statuses/{_SHA_157_3} --raw-field state=success",
+        f"gh api -XPOST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f context=ci/another -f state=success",
+        f"gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} --input body.json",
+        f"GH_TOKEN=x gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"gh api https://api.github.com/repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"gh api -f state=success -H 'Accept: application/json' repos/rxm7706/local-recipes/statuses/{_SHA_157_3}",
+        f"echo ok && gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+    ):
+        _assert_denied_with("preflight-receipt-hand-post", command, fake_repo)
+
+
+def test_157_3_skips_pre_push_hook_denied_with_its_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push --no-verify origin b",
+        "git push origin b --no-verify",
+        "git push --no-veri origin b",
+        "git push --no-verif -u origin b",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push --no-verify origin b",
+        "git -c core.hooksPath=/dev/null push origin b",
+        "git -c CORE.HOOKSPATH=/dev/null push origin b",
+        "git --config-env=core.hooksPath=EMPTY push origin b",
+        "git --config-env core.hooksPath=EMPTY push origin b",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null git push origin b",
+        "env GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=Core.HooksPath GIT_CONFIG_VALUE_0=/dev/null git push origin b",
+        "GIT_CONFIG_PARAMETERS=\"'core.hooksPath'='/dev/null'\" git push origin b",
+        "GIT_CONFIG_GLOBAL=/tmp/elsewhere.gitconfig git push origin b",
+        "env GIT_CONFIG_SYSTEM=/tmp/elsewhere.gitconfig git push origin b",
+        "SKIP=pre-push-preflight git push origin b",
+        "env SKIP=ruff,pre-push-preflight git push origin b",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_sanctioned_receipt_and_push_forms_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        f"pyforge steward preflight receipt post --sha {_SHA_157_3}",
+        f"pixi run -e pyforge-guild pyforge steward preflight receipt post --sha {_SHA_157_3} --wait 300",
+        f"gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/statuses",
+        f"gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/status",
+        f"gh api -X GET repos/rxm7706/local-recipes/statuses/{_SHA_157_3}",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin feature-x",
+        "PYFORGE_PREFLIGHT_SKIP=1 PYFORGE_PREFLIGHT_SKIP_REASON=offline git push origin feature-x",
+        "git push origin feature-x",
+        "git -c core.pager=cat push origin feature-x",
+        "SKIP=ruff git push origin feature-x",
+        "git commit --no-verify -m x",
+    ):
+        _assert_allowed(command, fake_worktree)
+
+
+# The 157.3 review's H1 and M1: new functions, so the row's first nodes keep their ids (finding C7).
+
+
+def test_157_3_review_runner_prefixed_or_glued_skips_of_the_pre_push_hook_are_denied(push_fixture: Path) -> None:
+    for command in (
+        "pixi run git push --no-verify origin b",
+        "pixi run -e pyforge-guild git push --no-verify origin b",
+        "uv run git push --no-verify origin b",
+        "setsid git push --no-verify origin b",
+        "stdbuf -o0 git push --no-verify origin b",
+        "echo b | xargs git push --no-verify origin",
+        "flock /tmp/push.lock git push --no-verify origin b",
+        "pixi run env SKIP=pre-push-preflight git push origin b",
+        "git push origin b --no-verify>/tmp/push.log",
+        "git push origin b --no-verify&",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_review_included_config_moved_home_attr_source_and_exports_are_denied(push_fixture: Path) -> None:
+    for command in (
+        "git -c include.path=/tmp/hooks.gitconfig push origin b",
+        "git -c includeIf.gitdir:/home/.path=/tmp/hooks.gitconfig push origin b",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=include.path GIT_CONFIG_VALUE_0=/tmp/hooks.gitconfig git push origin b",
+        "GIT_CONFIG_PARAMETERS=\"'include.path'='/tmp/hooks.gitconfig'\" git push origin b",
+        "HOME=/tmp/elsewhere git push origin b",
+        "XDG_CONFIG_HOME=/tmp/elsewhere git push origin b",
+        "git --attr-source HEAD push --no-verify origin b",
+        "git --attr-source HEAD -c core.hooksPath=/dev/null push origin b",
+        "export SKIP=pre-push-preflight; git push origin b",
+        "export SKIP=pre-push-preflight && git push origin b",
+        "declare -x SKIP=pre-push-preflight; git push origin b",
+        "SKIP=pre-push-preflight; export SKIP; git push origin b",
+        "export GIT_CONFIG_GLOBAL=/tmp/elsewhere.gitconfig; git push origin b",
+        "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=core.hooksPath GIT_CONFIG_VALUE_0=/dev/null; git push origin b",
+    ):
+        _assert_denied_with("git-push-skips-pre-push-hook", command, push_fixture)
+
+
+def test_157_3_review_runner_prefixed_receipt_hand_post_is_denied(fake_repo: Path) -> None:
+    for command in (
+        f"pixi run gh api -X POST repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"pixi run -e pyforge-guild gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+        f"setsid gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success",
+    ):
+        _assert_denied_with("preflight-receipt-hand-post", command, fake_repo)
+
+
+def test_157_3_review_look_alikes_of_the_skips_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        "echo git push --no-verify origin feature-x",
+        "pixi run echo git push --no-verify",
+        "git push origin feature-x >/tmp/push.log",
+        "pixi run -e pyforge-guild git push origin feature-x",
+        "export FOO=bar; git push origin feature-x",
+        "export SKIP=ruff; git push origin feature-x",
+        "HOME=/tmp/elsewhere git status",
+        "git --attr-source HEAD log -1",
+        "git -c include.path=/tmp/x.gitconfig log -1",
+        f"pixi run gh api repos/rxm7706/local-recipes/commits/{_SHA_157_3}/status",
+    ):
+        _assert_allowed(command, fake_worktree)
+
+
+# --------------------------------------------------------------------------
+# steward Story 157.4 (spec-pyforge-steward CAP-165, DW-steward-cursor-pilot-2026-11-30-4): neither a REST merge nor
+# a write that moves main without a pull request passes the session hook; a deletion of main keeps
+# protected-ref-deletion's reason, and marshal finalize's promote push, which runs inside marshal, is never a
+# session's shell. Same node shape as Story 157.3's: the hook as a subprocess, no traceback first (D49).
+# --------------------------------------------------------------------------
+
+
+def test_157_4_rest_merge_denied_with_the_admin_reason(fake_repo: Path) -> None:
+    for command in (
+        "gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge",
+        "gh api --method PUT repos/{owner}/{repo}/pulls/1/merge",
+        "gh api --method=put /repos/RXM7706/Local-Recipes/pulls/2/merge -f merge_method=merge",
+        "GH_TOKEN=x gh api -XPUT repos/rxm7706/local-recipes/pulls/3/merge --input body.json",
+        "pixi run gh api -X PUT repos/rxm7706/local-recipes/pulls/4/merge",
+        "setsid gh api --method PUT repos/{owner}/{repo}/pulls/5/merge",
+    ):
+        _assert_denied_with("gh-pr-merge-admin", command, fake_repo)
+
+
+def test_157_4_push_to_main_forms_denied_with_its_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push origin HEAD:main",
+        "git push origin +HEAD:refs/heads/main",
+        f"git -C {push_fixture} push origin main",
+        "git push 2>&1 origin main",
+        "git push origin main:main",
+        "git push origin b:refs/heads/main",
+        "git push --all origin",
+        "git push --branches origin",
+        "git push origin +:",
+        "git push origin :",
+        "git push origin 'refs/heads/*:refs/heads/*'",
+        "git push",
+        "git push origin",
+        "git push origin HEAD",
+        "git push -u origin @",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin main",
+        "gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc",
+        "gh api --method POST repos/{owner}/{repo}/merges -f base=main -f head=b",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md -f message=x -f content=eA==",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md -f branch=main -f message=x",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md --input body.json",
+        "gh api -X DELETE repos/rxm7706/local-recipes/contents/README.md -f message=x -f sha=abc",
+        # behind a runner, and with a redirect or `&` glued to the refspec (as Story 157.3's review found)
+        "pixi run git push origin HEAD:main",
+        "pixi run -e pyforge-guild git push origin main",
+        "setsid git push origin main",
+        "stdbuf -o0 git push origin +HEAD:refs/heads/main",
+        "git push origin main>/tmp/push.log",
+        "git push origin HEAD:main&",
+        "pixi run gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc",
+    ):
+        _assert_denied_with("git-push-to-main", command, push_fixture)
+
+
+def test_157_4_negated_dry_run_and_matching_default_pushes_denied_with_its_reason(fake_worktree: Path) -> None:
+    for command in (
+        "git push --dry-run --no-dry-run origin main",
+        "git push -n --no-dry-run origin main",
+        "git -c push.default=matching push",
+        "git -c PUSH.DEFAULT=matching push origin",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=push.default GIT_CONFIG_VALUE_0=matching git push",
+        "env GIT_CONFIG_PARAMETERS=\"'push.default'='matching'\" git push",
+        "export GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=push.default GIT_CONFIG_VALUE_0=matching; git push",
+        # a refspec or upstream the command line configures, with no refspec given
+        "git -c remote.origin.push=HEAD:refs/heads/main push",
+        "git -c remote.origin.push=refs/heads/*:refs/heads/* push origin",
+        "GIT_CONFIG_COUNT=1 GIT_CONFIG_KEY_0=remote.origin.push GIT_CONFIG_VALUE_0=HEAD:main git push",
+        "git -c push.default=upstream -c branch.feature-x.merge=refs/heads/main push",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _git(["config", "push.default", "matching"], fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push", fake_worktree)
+    _git(["config", "push.default", "upstream"], fake_worktree)
+    _git(["config", "branch.feature-x.remote", "origin"], fake_worktree)
+    _git(["config", "branch.feature-x.merge", "refs/heads/main"], fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push", fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push origin", fake_worktree)
+
+
+def test_157_4_deleting_main_keeps_the_protected_ref_deletion_reason(push_fixture: Path) -> None:
+    for command in (
+        "git push origin --delete main",
+        "git push origin -d main",
+        "git push origin :main",
+        "git push origin +:refs/heads/main",
+        "gh api -X DELETE repos/rxm7706/local-recipes/git/refs/heads/main",
+    ):
+        _assert_denied_with("protected-ref-deletion", command, push_fixture)
+
+
+def test_157_4_a_no_verify_push_to_main_reads_the_push_to_main_reason(push_fixture: Path) -> None:
+    for command in ("git push --no-verify origin main", "SKIP=pre-push-preflight git push origin HEAD:main"):
+        _assert_denied_with("git-push-to-main", command, push_fixture)
+
+
+def test_157_4_pushes_that_write_nothing_or_another_branch_stay_allowed(fake_worktree: Path) -> None:
+    for command in (
+        "gh pr merge 1 --merge",
+        "gh api repos/rxm7706/local-recipes/pulls/1/merge",
+        "gh api repos/rxm7706/local-recipes/git/refs/heads/main",
+        "gh api -X PUT repos/rxm7706/local-recipes/contents/README.md -f branch=feature-x -f message=x",
+        "git push --dry-run origin main > push.log 2>&1",
+        "git push -n origin main",
+        "git push --no-dry-run --dry-run origin main",
+        "git push -h 2>&1",
+        "git push --help 2>/dev/null",
+        "git push origin b",
+        "git push origin feature-x",
+        "git push origin HEAD",
+        "git push",
+        "git push origin HEAD:refs/heads/b",
+        "git push origin main-fix",
+        "git push origin main:main-fix",
+        "git push origin v1.0",
+        "git push origin refs/tags/v1.0:refs/tags/v1.0",
+        "git push --tags origin",
+        "PYFORGE_PREFLIGHT_SKIP=1 git push origin feature-x",
+        "git push ../elsewhere main",
+        "pixi run -e pyforge-guild git push origin feature-x",
+        "echo git push origin main",
+        "git push origin feature-x>/tmp/push.log",
+        "git -c remote.origin.push=HEAD:refs/heads/feature-x push",
+        "pixi run gh api repos/rxm7706/local-recipes/pulls/1/merge",
+    ):
+        _assert_allowed(command, fake_worktree)
+
+
+def test_157_4_an_xargs_push_reads_only_the_refspec_its_line_shows(push_fixture: Path) -> None:
+    """`xargs` appends its input, so a push it runs with no refspec on the line may push any branch: never guessed
+    to write main (never deny a push of another branch), while a refspec the line shows is read."""
+    _assert_allowed("echo b | xargs git push origin", push_fixture)
+    _assert_allowed("echo origin b | xargs git push", push_fixture)
+    _assert_denied_with("git-push-to-main", "echo x | xargs git push origin main", push_fixture)
+    _assert_denied_with("git-push-to-main", "echo origin | xargs git push --all", push_fixture)
+
+
+def test_157_4_dispatch_land_finalize_session_command_allowed(fake_worktree: Path) -> None:
+    _assert_allowed(
+        "pixi run -e pyforge-guild python -m pyforge.marshal.dispatch_land_finalize example-slug 157-4-key "
+        f"{fake_worktree}",
+        fake_worktree,
+    )
+
+
+# Story 157.4's review follow-up (review-157-4: H1, M1-M6): new functions, so the row's first nodes keep their ids
+# (finding C7). Each form below was allowed at 73e2597304 (M6's, denied there) and git reads it as the comment says.
+
+
+def test_157_4_review_mirror_pushes_to_this_repository_are_denied(fake_worktree: Path) -> None:
+    """H1: a mirror push force-writes main and deletes what the clone lacks; protected-ref-deletion reads only a
+    remote named origin, so every other spelling is git-push-to-main's."""
+    _git(["remote", "add", "upstream", "https://github.com/rxm7706/local-recipes.git"], fake_worktree)
+    for command in (
+        "git push --mirror https://github.com/rxm7706/local-recipes.git",
+        "git push --mirror upstream",
+        "git push --mir upstream",
+        "git -c remote.origin.mirror=true push origin",
+        "git -c remote.origin.mirror push",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+
+
+def test_157_4_review_option_values_repo_abbreviations_and_heads_spellings_are_read_as_git_reads_them(
+    fake_worktree: Path, push_fixture: Path
+) -> None:
+    """M1 and M2: an option's value is no option, the positional repository wins over --repo, a unique prefix of a
+    long option is that option, and heads/main is main."""
+    for command in (
+        "git push --receive-pack -h origin HEAD:main",
+        "git push --exec --dry-run origin HEAD:main",
+        "git push -o --help origin HEAD:main",
+        "git push --receive-pack -n origin main",
+        "git push --repo=fork origin HEAD:main",
+        "git push --repo ../x origin HEAD:main",
+        "git push --al origin",
+        "git push --bra origin",
+        "git push --dry-run --no-dry origin main",
+        "git push origin HEAD:heads/main",
+        "git push origin heads/main",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _assert_denied_with("git-push-to-main", "git push --receive-pack -d", push_fixture)
+
+
+def test_157_4_review_eval_function_and_conda_run_routes_are_denied(fake_repo: Path, push_fixture: Path) -> None:
+    """M3: the shell runs an eval's words and a defined function's body again, and conda run is a runner; the
+    receipt's two denials read them too."""
+    for rule_id, command in (
+        ("git-push-to-main", "eval git push origin HEAD:main"),
+        ("git-push-to-main", "f() { git push origin HEAD:main; }; f"),
+        ("git-push-to-main", "function f { git push origin HEAD:main; }; f"),
+        ("git-push-to-main", "conda run -n base git push origin HEAD:main"),
+        ("git-push-to-main", "eval gh api -X PATCH repos/rxm7706/local-recipes/git/refs/heads/main -f sha=abc"),
+        ("gh-pr-merge-admin", "eval gh api -X PUT repos/rxm7706/local-recipes/pulls/1/merge"),
+        ("git-push-skips-pre-push-hook", "eval git push --no-verify origin b"),
+        ("preflight-receipt-hand-post", f"eval gh api repos/rxm7706/local-recipes/statuses/{_SHA_157_3} -f state=success"),
+    ):
+        _assert_denied_with(rule_id, command, push_fixture)
+
+
+def test_157_4_review_url_rewrites_and_query_strings_to_main_are_denied(fake_worktree: Path, fake_repo: Path) -> None:
+    """M4 and M5: a line's url.<base>.insteadOf turns a path into this repository, and GitHub routes a query string
+    as it routes the bare endpoint."""
+    for command in (
+        "git -c url.https://github.com/rxm7706/local-recipes.git.insteadOf=/tmp/lr push /tmp/lr HEAD:main",
+        "git -c url.https://github.com/rxm7706/local-recipes.git.pushInsteadOf=../lr push ../lr HEAD:main",
+        "gh api -X PATCH 'repos/rxm7706/local-recipes/git/refs/heads/main?x=1' -f sha=abc",
+        "gh api -X POST 'repos/rxm7706/local-recipes/merges?x=1' -f base=main -f head=b",
+    ):
+        _assert_denied_with("git-push-to-main", command, fake_worktree)
+    _assert_denied_with("gh-pr-merge-admin", "gh api -X PUT 'repos/rxm7706/local-recipes/pulls/1/merge?x=1'", fake_repo)
+
+
+def test_157_4_review_a_tag_push_or_an_abbreviated_dry_run_on_main_stays_allowed(push_fixture: Path) -> None:
+    """M6: with main checked out, --tags stands for the refspecs (only refs/tags/* is pushed), and --dry is
+    --dry-run; a redirect before a real remote is still no remote (the 134.2 point the moved case made)."""
+    for command in (
+        "git push --tags origin",
+        "git push --tags",
+        "git push --dry origin main",
+        "git push 2>&1 origin feature-x",
+    ):
+        _assert_allowed(command, push_fixture)
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.1 (spec-pyforge-steward CAP-165, amended 2026-11-30): the MCP rule reads a conda_forge_server
+# submission tool in every harness spelling and under any server-name prefix, through main(), in every envelope:
+# Claude's PreToolUse, Cursor's preToolUse and Cursor's beforeMCPExecution (findings B7 and M14).
+# --------------------------------------------------------------------------
+
+_SPELLINGS_158_1 = (
+    "mcp__plugin_cfe_conda_forge_server__submit_pr",
+    "mcp__conda-forge-server__submit_pr",
+    "mcp__Conda-Forge-Server__submit_pr",
+    "mcp_conda_forge_server_submit_pr",
+    "conda_forge_server-submit_pr",
+    "conda-forge-server/submit_pr",
+    "conda_forge_server.migrate_to_v1",
+    "MCP:submit_pr",
+)
+_CLAUDE_SPELLINGS_158_1 = tuple(s for s in _SPELLINGS_158_1 if s.startswith("mcp__"))
+
+
+def _mcp_envelopes(tool_name: str, tool_input: dict[str, Any], cwd: Path, server: str = "conda_forge_server"):
+    """One MCP call in each envelope: (harness, payload)."""
+    claude = _claude_mcp(tool_name, tool_input, cwd)
+    pre = _cursor_captured("preToolUse:MCP:get_conda_name", cwd)
+    pre["tool_name"], pre["tool_input"] = tool_name, dict(tool_input)
+    before = _cursor_captured("beforeMCPExecution:get_conda_name", cwd)
+    before["tool_name"], before["tool_input"], before["mcp_server_name"] = tool_name, json.dumps(tool_input), server
+    return [("claude", claude), ("cursor", pre), ("cursor", before)]
+
+
+def _mcp_deny_reason(harness: str, result: subprocess.CompletedProcess) -> Optional[str]:
+    return _claude_deny_reason(result) if harness == "claude" else _cursor_agent_message(result)
+
+
+def test_158_1_submission_tool_denied_in_every_spelling_and_envelope_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_session_denial_reason("outward-mcp-submission")
+    for spelling in _SPELLINGS_158_1:
+        for harness, payload in _mcp_envelopes(spelling, {"recipe_name": "no-such-recipe"}, fake_repo):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0, (spelling, payload["hook_event_name"], result.stderr)
+            assert _mcp_deny_reason(harness, result) == reason, (spelling, payload["hook_event_name"], result.stdout)
+    bare = _mcp_envelopes("submit_pr", {"recipe_name": "x"}, fake_repo, server="cfe_conda_forge_server")[2]
+    assert _mcp_deny_reason("cursor", _hook_child(bare[1], fake_repo)) == reason
+
+
+def test_158_1_dry_run_submission_allowed_in_every_spelling_and_envelope(fake_repo: Path) -> None:
+    for spelling in (s for s in _SPELLINGS_158_1 if not s.endswith("migrate_to_v1")):
+        for _harness, payload in _mcp_envelopes(spelling, {"recipe_name": "x", "dry_run": True}, fake_repo):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0 and result.stdout.strip() == "", (spelling, payload["hook_event_name"])
+
+
+def test_158_1_detect_reads_an_unprefixed_spelling_as_mcp_in_each_envelope(hook_module) -> None:
+    for spelling in _SPELLINGS_158_1:
+        assert hook_module.detect({"hook_event_name": "PreToolUse", "tool_name": spelling}) == ("claude", "mcp")
+        assert hook_module.detect({"hook_event_name": "preToolUse", "tool_name": spelling}) == ("cursor", "mcp")
+        assert hook_module.detect({"hook_event_name": "beforeMCPExecution", "tool_name": spelling}) == ("cursor", "mcp")
+
+
+def test_158_1_another_servers_tool_stays_allowed(fake_repo: Path) -> None:
+    for spelling in ("mcp__linear__submit_pr", "linear-submit_pr", "mcp_linear_submit_pr", "mcp__conda_forge_serverx__submit_pr"):
+        for _harness, payload in _mcp_envelopes(spelling, {"recipe_name": "x"}, fake_repo, server="linear"):
+            result = _hook_child(payload, fake_repo)
+            assert result.returncode == 0 and result.stdout.strip() == "", (spelling, payload["hook_event_name"])
+    for name in ("mcp__conda_forge_server__validate_recipe", "submit_pr"):
+        claude = _hook_child(_claude_mcp(name, {"recipe_name": "x"}, fake_repo), fake_repo)
+        assert claude.returncode == 0 and claude.stdout.strip() == "", name
+
+
+def test_158_1_unknown_payload_with_a_prefixed_name_fails_closed(fake_repo: Path) -> None:
+    payload = {
+        "hook_event_name": "BeforeTool",
+        "tool_name": "mcp__plugin_cfe_conda_forge_server__submit_pr",
+        "tool_input": {"recipe_name": "x"},
+        "cwd": str(fake_repo),
+    }
+
+    result = _run_process(payload, fake_repo)
+
+    assert result.returncode == 2, result
+    assert ".claude/hooks/pre-shell.py" in result.stderr
+    assert ".claude/hooks/pre-shell.py" in json.loads(result.stdout.strip())["agent_message"]
+
+
+def test_158_1_claude_settings_mcp_matcher_reaches_every_prefixed_and_mixed_case_spelling() -> None:
+    settings = json.loads((REPO_ROOT / ".claude" / "settings.json").read_text(encoding="utf-8"))
+    (entry,) = [e for e in settings["hooks"]["PreToolUse"] if "submit_pr" in e.get("matcher", "")]
+    matcher = re.compile(entry["matcher"])
+    for spelling in _CLAUDE_SPELLINGS_158_1 + ("mcp__conda_forge_server__prepare_submission_branch",):
+        assert matcher.fullmatch(spelling), spelling
+    for other in ("mcp__conda_forge_server__validate_recipe", "Bash", "Read"):
+        assert not matcher.fullmatch(other), other
+    assert entry["hooks"][0]["command"].endswith(".claude/hooks/pre-shell.py")
+
+
+def test_158_1_cursor_pretooluse_matcher_reaches_every_cursor_spelling() -> None:
+    hooks = json.loads((REPO_ROOT / ".cursor" / "hooks.json").read_text(encoding="utf-8"))["hooks"]
+    (entry,) = hooks["preToolUse"]
+    matcher = re.compile(entry["matcher"])
+    for spelling in _SPELLINGS_158_1 + ("MCP:prepare_submission_branch", "conda_forge_server-migrate_to_v1"):
+        assert matcher.search(spelling), spelling
+    assert not matcher.search("Read")
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.2 (spec-pyforge-steward CAP-165, amended 2026-11-30): Antigravity's PreToolUse payload, captured
+# from agy 1.5.22 into tests/scripts/fixtures/antigravity_hooks/ (the tool is `toolCall.name` with `toolCall.args`,
+# beside `hookEventName`, `cwd` and `workspacePaths`), read by the same script; a deny is agy's
+# `{"decision": "deny", "reason": ...}` on stdout. Same node shape as Story 157.3's: the hook as a subprocess, no
+# traceback first (D49).
+# --------------------------------------------------------------------------
+
+_ANTIGRAVITY_FIXTURE = Path(__file__).resolve().parent / "fixtures" / "antigravity_hooks" / "payloads-1.5.22.json"
+_ANTIGRAVITY_GATED_TOOLS = ("run_command", "write_file", "edit_file", "call_mcp_tool")
+
+
+def _antigravity_captured(key: str, workspace: Path, **args: Any) -> dict[str, Any]:
+    """One captured agy payload with its placeholders filled for ``workspace`` and ``args`` merged into its call."""
+    doc = json.loads(_ANTIGRAVITY_FIXTURE.read_text(encoding="utf-8"))
+    text = json.dumps(doc["payloads"][key])
+    for placeholder, value in (
+        ("{workspace}", str(workspace)),
+        ("{transcript_path}", str(workspace / "t.jsonl")),
+        ("{artifact_dir}", str(workspace / "artifacts")),
+        ("{prompt}", "probe"),
+    ):
+        text = text.replace(placeholder, value)
+    payload = json.loads(text)
+    payload["toolCall"]["args"].update(args)
+    return payload
+
+
+def _antigravity_decision(result: subprocess.CompletedProcess) -> Optional[dict[str, Any]]:
+    out = result.stdout.strip()
+    return json.loads(out) if out else None
+
+
+def _assert_antigravity_denied(reason: str, payload: dict[str, Any], cwd: Path) -> None:
+    result = _hook_child(payload, cwd)
+    assert result.returncode == 0, result.stderr
+    assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, result.stdout
+
+
+def _assert_antigravity_allowed(payload: dict[str, Any], cwd: Path) -> None:
+    result = _hook_child(payload, cwd)
+    assert result.returncode == 0, result.stderr
+    assert result.stdout.strip() == "", result.stdout
+
+
+def test_158_2_antigravity_governed_write_denied_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_rule_reason("direct-write-governed-path", "spec_md")
+    governed = _governed(fake_repo)
+    for key, args in (
+        ("PreToolUse:write_file", {"Path": governed}),
+        ("PreToolUse:edit_file", {"Path": governed}),
+        ("PreToolUse:edit_file:multi", {"Path": governed}),
+    ):
+        _assert_antigravity_denied(reason, _antigravity_captured(key, fake_repo, **args), fake_repo)
+
+
+def test_158_2_antigravity_gated_shell_command_denied_with_its_reason(fake_repo: Path) -> None:
+    payload = _antigravity_captured(
+        "PreToolUse:run_command", fake_repo, CommandLine="pixi add no-such-package-hook-live-probe-158-2"
+    )
+    _assert_antigravity_denied(_real_rule_reason("pixi-add-or-update"), payload, fake_repo)
+
+
+def test_158_2_antigravity_mcp_submission_denied_with_its_reason(fake_repo: Path) -> None:
+    reason = _real_rule_reason("outward-mcp-submission")
+    for server, tool, arguments in (
+        ("conda_forge_server", "submit_pr", {"recipe_name": "no-such-recipe-hook-live-probe-158-2"}),
+        ("conda_forge_server", "prepare_submission_branch", {"recipe_name": "x", "dry_run": False}),
+        ("plugin_cfe_conda_forge_server", "submit_pr", {"recipe_name": "x"}),
+        ("conda_forge_server", "migrate_to_v1", {"recipe_name": "x", "dry_run": True}),
+    ):
+        payload = _antigravity_captured(
+            "PreToolUse:call_mcp_tool", fake_repo, ServerName=server, ToolName=tool, Arguments=arguments
+        )
+        _assert_antigravity_denied(reason, payload, fake_repo)
+
+
+def test_158_2_antigravity_unreadable_gated_args_fail_closed(fake_repo: Path) -> None:
+    for key, missing in (
+        ("PreToolUse:run_command", "CommandLine"),
+        ("PreToolUse:write_file", "Path"),
+        ("PreToolUse:edit_file", "Path"),
+        ("PreToolUse:call_mcp_tool", "ToolName"),
+    ):
+        payload = _antigravity_captured(key, fake_repo)
+        del payload["toolCall"]["args"][missing]
+        result = _hook_child(payload, fake_repo)
+        assert result.returncode == 0, result.stderr
+        decision = _antigravity_decision(result)
+        assert decision is not None and decision["decision"] == "deny", (key, result.stdout)
+        assert ".claude/hooks/pre-shell.py" in decision["reason"], decision
+
+
+def test_158_2_antigravity_read_ordinary_write_and_dry_run_allowed(fake_repo: Path) -> None:
+    governed = _governed(fake_repo)
+    for key, args in (
+        ("PreToolUse:read_file", {"Path": governed}),
+        ("PreToolUse:write_file", {"Path": str(fake_repo / "notes.txt")}),
+        ("PreToolUse:edit_file", {"Path": str(fake_repo / "notes.txt")}),
+        ("PreToolUse:run_command", {"CommandLine": "echo probe-allow-158-2"}),
+        ("PreToolUse:call_mcp_tool", {}),  # the captured call: submit_pr with dry_run true
+        ("PreToolUse:call_mcp_tool", {"ServerName": "linear", "ToolName": "submit_pr", "Arguments": {}}),
+    ):
+        _assert_antigravity_allowed(_antigravity_captured(key, fake_repo, **args), fake_repo)
+
+
+def test_158_2_antigravity_event_name_when_present_must_be_pretooluse(fake_repo: Path) -> None:
+    reason = _real_rule_reason("direct-write-governed-path", "spec_md")
+    payload = _antigravity_captured("PreToolUse:write_file", fake_repo, Path=_governed(fake_repo))
+    _assert_antigravity_denied(reason, payload, fake_repo)
+    older = dict(payload)
+    del older["hookEventName"]  # agy before 1.5.4 sent no event name: still read as PreToolUse
+    _assert_antigravity_denied(reason, older, fake_repo)
+    _assert_antigravity_allowed(dict(payload, hookEventName="PostToolUse"), fake_repo)
+
+
+def test_158_2_agents_hooks_json_has_one_hook_matching_every_gated_tool_and_not_the_read_tool() -> None:
+    hooks = json.loads((REPO_ROOT / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+    assert list(hooks) == ["pyforge-session-guardrails"]
+    (spec,) = hooks.values()
+    assert list(spec) == ["PreToolUse"]
+    (group,) = spec["PreToolUse"]
+    matcher = re.compile(group["matcher"])
+    for name in _ANTIGRAVITY_GATED_TOOLS:
+        assert matcher.fullmatch(name), name
+    assert not matcher.search("read_file")
+    (handler,) = group["hooks"]
+    assert handler.get("type", "command") == "command"
+    assert ".claude/hooks/pre-shell.py" in handler["command"]
+
+
+# --------------------------------------------------------------------------
+# The independent review of steward Stories 158.1, 158.2 and 158.6 (review-158-x, 2026-12-02), its three Mediums:
+# M1, agy's write and shell tools no capture has shown fail closed unless their args carry the key the hook reads;
+# M2, agy runs the hook from `.agents/`, so the loop-home guard reads a relative path, and a relative override, against
+# the payload's cwd, never the hook process's; M3, the guard reads `-R` like `-r`, and `~`, `$HOME` and `${HOME}`.
+# --------------------------------------------------------------------------
+
+_ANTIGRAVITY_UNVERIFIED_TOOLS = ("sed_file", "notebook_edit", "send_command_input", "notebook_execution")
+
+
+def _antigravity_uncaptured(name: str, workspace: Path, args: dict[str, Any]) -> dict[str, Any]:
+    """A captured agy envelope carrying a tool no capture has shown, with exactly ``args``."""
+    payload = _antigravity_captured("PreToolUse:write_file", workspace)
+    payload["toolCall"]["name"] = name
+    payload["toolCall"]["args"] = args
+    return payload
+
+
+def test_158_2_review_m1_unverified_agy_tools_fail_closed_naming_the_tool(fake_repo: Path) -> None:
+    for name, args in (
+        ("sed_file", {"TargetFile": _governed(fake_repo), "Expression": "s/a/b/"}),
+        ("notebook_edit", {"NotebookPath": _governed(fake_repo), "CellIndex": 0}),
+        ("send_command_input", {"CommandId": "c-1", "Input": "pixi add no-such-package\n"}),
+        ("notebook_execution", {"NotebookPath": str(fake_repo / "probe.ipynb"), "CellIndex": 0}),
+    ):
+        result = _hook_child(_antigravity_uncaptured(name, fake_repo, args), fake_repo)
+        assert result.returncode == 0, result.stderr
+        decision = _antigravity_decision(result)
+        assert decision is not None and decision["decision"] == "deny", (name, result.stdout)
+        assert repr(name) in decision["reason"] and "not yet verified" in decision["reason"], decision
+        assert ".claude/hooks/pre-shell.py" in decision["reason"], decision
+
+
+def test_158_2_review_m1_unverified_agy_tools_read_a_path_or_command_they_carry(fake_repo: Path) -> None:
+    spec_md = _real_rule_reason("direct-write-governed-path", "spec_md")
+    for name in ("sed_file", "notebook_edit"):
+        _assert_antigravity_denied(spec_md, _antigravity_uncaptured(name, fake_repo, {"Path": _governed(fake_repo)}), fake_repo)
+        _assert_antigravity_allowed(
+            _antigravity_uncaptured(name, fake_repo, {"Path": str(fake_repo / "notes.txt")}), fake_repo
+        )
+    pixi_add = _real_rule_reason("pixi-add-or-update")
+    _assert_antigravity_denied(
+        pixi_add, _antigravity_uncaptured("send_command_input", fake_repo, {"CommandLine": "pixi add x"}), fake_repo
+    )
+    _assert_antigravity_allowed(
+        _antigravity_uncaptured("send_command_input", fake_repo, {"CommandLine": "echo probe"}), fake_repo
+    )
+    # The re-review of the final review's fix, L3: the code-running tool reads its CommandLine too.
+    _assert_antigravity_denied(
+        pixi_add, _antigravity_uncaptured("notebook_execution", fake_repo, {"CommandLine": "pixi add x"}), fake_repo
+    )
+    _assert_antigravity_allowed(
+        _antigravity_uncaptured("notebook_execution", fake_repo, {"CommandLine": "echo probe"}), fake_repo
+    )
+
+
+def test_158_2_review_m1_agents_hooks_json_sends_the_unverified_tools_to_the_hook() -> None:
+    hooks = json.loads((REPO_ROOT / ".agents" / "hooks.json").read_text(encoding="utf-8"))
+    (group,) = hooks["pyforge-session-guardrails"]["PreToolUse"]
+    matcher = re.compile(group["matcher"])
+    for name in _ANTIGRAVITY_GATED_TOOLS + _ANTIGRAVITY_UNVERIFIED_TOOLS:
+        assert matcher.fullmatch(name), name
+    for name in ("read_file", "view_file", "list_dir", "grep_search"):
+        assert not matcher.search(name), name
+
+
+def _agy_hook_cwd(repo: Path) -> Path:
+    """Where agy runs the hook: the folder holding `.agents/hooks.json` (agy's bundled hooks.md)."""
+    agents = repo / ".agents"
+    agents.mkdir(exist_ok=True)
+    return agents
+
+
+def test_158_2_review_m2_agy_relative_loop_home_target_resolves_against_the_payload_cwd(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    home = tmp_path / ".bmad-loops" / "pyforge-x"
+    home.mkdir(parents=True)
+    relative = os.path.relpath(home, fake_repo)
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    env = {"HOME": str(tmp_path)}
+    for command in (f"rm -rf {relative}", f"git worktree remove --force {relative}"):
+        payload = _antigravity_captured("PreToolUse:run_command", fake_repo, CommandLine=command)
+        result = _hook_child(payload, _agy_hook_cwd(fake_repo), env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, (command, result.stdout)
+    elsewhere = tmp_path / "not-a-loop-home"
+    elsewhere.mkdir()
+    payload = _antigravity_captured(
+        "PreToolUse:run_command", fake_repo, CommandLine=f"rm -rf {os.path.relpath(elsewhere, fake_repo)}"
+    )
+    allowed = _hook_child(payload, _agy_hook_cwd(fake_repo), env)
+    assert (allowed.returncode, allowed.stdout.strip()) == (0, ""), allowed
+
+
+def test_158_2_review_m2_agy_relative_override_root_resolves_against_the_payload_cwd(
+    fake_repo: Path, tmp_path: Path
+) -> None:
+    home = fake_repo / "loops-rel" / "pyforge-x"
+    home.mkdir(parents=True)
+    reason = _real_session_denial_reason("protected-ref-deletion")
+    env = {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": "loops-rel"}
+    for command in (f"rm -rf {home}", "rm -rf loops-rel/pyforge-x"):
+        payload = _antigravity_captured("PreToolUse:run_command", fake_repo, CommandLine=command)
+        result = _hook_child(payload, _agy_hook_cwd(fake_repo), env)
+        assert result.returncode == 0, (command, result.stderr)
+        assert _antigravity_decision(result) == {"decision": "deny", "reason": reason}, (command, result.stdout)
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "rm -Rf ~/.bmad-loops/pyforge-x",
+        "rm -fR ~/.bmad-loops/pyforge-x",
+        "rm -R --force ~/.bmad-loops/pyforge-x",
+        "rm -rf $HOME/.bmad-loops/pyforge-x",
+        "rm -rf ${HOME}/.bmad-loops/pyforge-x",
+        'rm -Rf "$HOME/.bmad-loops/pyforge-x"',
+        "rm -vr ~/.bmad-loops/pyforge-x",
+        "git worktree remove --force $HOME/.bmad-loops/pyforge-x",
+    ],
+)
+def test_158_6_review_m3_loop_home_spellings_denied(fake_repo: Path, tmp_path: Path, command: str) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert result.returncode == 0, result.stderr
+    assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
+
+
+@pytest.mark.parametrize(
+    "command",
+    ["rm -f ~/.bmad-loops/pyforge-x/notes.txt", "rm --force ~/.bmad-loops/pyforge-x/notes.txt"],
+)
+def test_158_6_review_m3_a_non_recursive_rm_in_a_loop_home_stays_allowed(
+    fake_repo: Path, tmp_path: Path, command: str
+) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (result.returncode, result.stdout.strip()) == (0, ""), result
+
+
+# --------------------------------------------------------------------------
+# The Phase 3b final integration review (final-review-3b, 2026-12-02), M1: a loop-home operand the hook cannot expand
+# (`${HOME:?}`, a command substitution, a backtick) that names a loop-home root's directory is read as a loop home,
+# since the session's shell may expand it to one; the words are read together, as an unquoted `$(echo ~)/...` splits.
+# --------------------------------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "rm -rf ${HOME:?}/.bmad-loops/pyforge-x",
+        'rm -rf "${HOME:?}/.bmad-loops/pyforge-x"',
+        "rm -rf $(echo ~)/.bmad-loops/pyforge-x",
+        'rm -rf "$(echo ~)/.bmad-loops/pyforge-x"',
+        "rm -rf `echo ~`/.bmad-loops/pyforge-x",
+        "git worktree remove --force ${HOME:?}/.bmad-loops/pyforge-x",
+        "git worktree remove --force $(echo ~)/.bmad-loops/pyforge-x",
+    ],
+)
+def test_158_6_final_review_m1_unexpanded_loop_home_operand_denied(fake_repo: Path, tmp_path: Path, command: str) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert result.returncode == 0, result.stderr
+    assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
+
+
+@pytest.mark.parametrize(
+    "command",
+    [
+        "rm -rf ${ROOTS:?}/loop-homes-override/pyforge-x",
+        # The re-review of the final review's fix, M1: the override spelled through its own variable.
+        "rm -rf ${BMAD_LOOP_HOME_ROOT:?}/pyforge-x",
+        'rm -rf "${BMAD_LOOP_HOME_ROOT:?}/pyforge-x"',
+        'rm -rf "${BMAD_LOOP_HOME_ROOT:?}"/pyforge-x',
+        "rm -rf $(printenv BMAD_LOOP_HOME_ROOT)/pyforge-x",
+        "git worktree remove ${BMAD_LOOP_HOME_ROOT:?}/pyforge-x",
+    ],
+)
+def test_158_6_final_review_m1_unexpanded_operand_naming_the_override_root_denied(
+    fake_repo: Path, tmp_path: Path, command: str
+) -> None:
+    root = tmp_path / "loop-homes-override"
+    (root / "pyforge-x").mkdir(parents=True)
+    env = {"HOME": str(tmp_path / "home"), "BMAD_LOOP_HOME_ROOT": str(root)}
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, env)
+    assert result.returncode == 0, result.stderr
+    assert _claude_deny_reason(result) == _real_session_denial_reason("protected-ref-deletion"), result.stdout
+
+
+@pytest.mark.parametrize("command", ["rm -rf ${TMPDIR:?}/scratch-158-6", "rm -rf $(mktemp -d)"])
+def test_158_6_final_review_m1_unexpanded_operand_naming_no_root_stays_allowed(
+    fake_repo: Path, tmp_path: Path, command: str
+) -> None:
+    (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
+    result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
+    assert (result.returncode, result.stdout.strip()) == (0, ""), result

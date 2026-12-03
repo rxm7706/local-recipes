@@ -126,7 +126,8 @@ def test_init_json_shape(repo_root: Path, monkeypatch: pytest.MonkeyPatch, capsy
     assert [row["name"] for row in payload["prereqs"]] == ["pixi", "git", "gh"]
     assert set(payload["prereqs"][0]) == {"name", "ok", "found", "required", "remedy"}
     assert [(p["id"], p["ready"], p["supported"]) for p in payload["profiles"]] == [("desktop", True, True)]
-    assert [check["id"] for check in payload["checks"]] == ["pixi", "git", "gh"]
+    # Story 158.6: tmux is an advisory software row, so a software run lists it; prereqs stay the three tools.
+    assert [check["id"] for check in payload["checks"]] == ["pixi", "git", "gh", "tmux"]
 
 
 def test_init_idempotent_text_report(

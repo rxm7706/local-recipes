@@ -230,6 +230,8 @@ from collections.abc import Mapping
 from datetime import datetime, timezone
 from pathlib import Path
 
+from pyforge.core.loop_home import loop_home_root
+
 from ..adapters.fs_local import DirectoryAlreadyExistsError, FsError, LocalFs
 from ..adapters.harness_bmadloop import (
     HARNESS_VERSION_RANGE_TEXT,
@@ -273,7 +275,6 @@ from .config import (
     conventional_project_policy_path,
 )
 
-ENV_LOOP_HOME_ROOT = "BMAD_LOOP_HOME_ROOT"
 ENV_MARSHAL_STATE_HOME = "MARSHAL_STATE_HOME"
 
 _STEP_NAMES: tuple[str, ...] = ("worktree", "tier3_backlink", "symlink", "marker")
@@ -360,17 +361,10 @@ def published_story_tasks(project_slug: str) -> dict[str, dict] | None:
 
 
 def _loop_home_root() -> Path:
-    override = os.environ.get(ENV_LOOP_HOME_ROOT)
-    # CAP-4: loop-home FILE read -- loop-home worktree root, not run-state truth
-    root = Path(override).expanduser() if override else Path.home() / ".bmad-loops"
-    if not root.is_absolute():
-        # Anchor once, here: `git -C <repo_root> worktree add` resolves a
-        # relative home against repo_root while LocalFs resolves against
-        # the CWD -- left relative, the two writers land in DIFFERENT
-        # directories and the command exits 0 over a split-brain home
-        # (review finding).
-        root = Path.cwd() / root
-    return root
+    # CAP-4: loop-home FILE read -- loop-home worktree root, not run-state truth. Story 136.1
+    # (spec-pyforge-core:CAP-15): the one resolver answers it, the override anchored at the working directory as
+    # this function did (a relative home left relative would split between git's and LocalFs's resolutions).
+    return loop_home_root()
 
 
 def _home_path(slug: str) -> Path:
@@ -1187,7 +1181,7 @@ def _emit_homes(args: argparse.Namespace, data: dict[str, object], findings: lis
 # =====================================================================
 
 # The default machine-scoped state path (AD-37's fourth write target),
-# overridable via MARSHAL_STATE_HOME -- mirrors ENV_LOOP_HOME_ROOT's own
+# overridable via MARSHAL_STATE_HOME -- mirrors BMAD_LOOP_HOME_ROOT's own
 # override convention. This fact ("has the operator answered this adapter's
 # trust dialog on THIS MACHINE") belongs to the operator's machine and the
 # adapter, not to any one project's loop home -- see the spec's Design Notes.

@@ -2,7 +2,7 @@
 title: '136.2: an Antigravity dispatch profile launches agy once its hook is live-verified'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'done'
 story: 136-2-an-antigravity-dispatch-profile-launches-agy-once-its-hook-is-live-verified
 spec: spec-pyforge-marshal
 difficulty: 'medium'
@@ -16,7 +16,10 @@ surface:
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/workspace_trust.py'
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py'
   - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/core/dispatch.py'
+  - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/harness_bmadbuild.py'
+  - 'src/shared/packages/pyforge-marshal/src/pyforge/marshal/ports/build_harness.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py'
+  - 'src/shared/packages/pyforge-marshal/tests/unit/test_hook_listing.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_workspace_trust.py'
   - 'src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py'
@@ -48,13 +51,15 @@ CLI, `agy`. Facts read on 2026-11-30:
   (`core/harness_profile.py:264-270`). On this machine the `gemini` binary sits only in
   `.pixi/envs/local-recipes/bin`, as an npm global. The Gemini CLI was retired for unpaid and Google One users on
   2026-06-18, and `agy` replaces it (research note 01, lines 14-15). Its hook is `.gemini/settings.json` `BeforeTool`.
-- **`agy` 1.1.19 is on the operator's `PATH`** (`~/.local/bin/agy`). `agy --help` lists:
+- **`agy` 1.5.22 is on the operator's `PATH`** (`~/.local/bin/agy`). It replaced 1.1.19, the version this Story was
+  minted against, on 2026-12-02, most likely by agy's own auto-update (ruling D79's premise correction). `agy --help`
+  (read 2026-12-02) lists:
   - `-p`/`--print`: run a single prompt non-interactively;
-  - `--print-timeout` (default `5m0s`);
+  - `--print-timeout` (default `0s`: wait until the turn completes);
   - `--dangerously-skip-permissions`;
-  - `--model`, `--output-format`, `--add-dir` and `--sandbox`;
-  - the subcommands `agent(s)`, `changelog`, `help`, `install`, `mcp`, `models`, `plugin(s)` and `update`. None checks
-    auth.
+  - `--model`, `--output-format`, `--add-dir`, `--sandbox` and `--settings` (settings for one session, never saved);
+  - the subcommands `acp`, `agent(s)`, `changelog`, `conversations`, `help`, `install`, `mcp`, `mic-serve`, `models`,
+    `plugin(s)`, `remote-control`, `update` and `usage` (account quota). None reports sign-in status.
 
   Its usage header is Go's `flag` package ("Usage of agy:"), so every flag must come before the first positional.
   Its hook surface is `.agents/hooks.json` `PreToolUse` (research note 01, lines 310-315), steward Story 158.2's.
@@ -64,11 +69,21 @@ CLI, `agy`. Facts read on 2026-11-30:
   - it blocks on an interactive trust dialog;
   - `--dangerously-skip-permissions` does not bypass it.
 
-  The changelog (`agy changelog`, read 2026-11-30) says hooks in `<workspace>/.agents/hooks.json` load once the
-  folder is trusted. agy 1.1.19 keeps that list in `~/.gemini/antigravity-cli/settings.json`, key
-  `trustedWorkspaces` (read 2026-11-30). A dispatch runs in a fresh worktree, `<repo>/.worktrees/dispatch-<slug>-<key>`
-  (`core/dispatch.py:77-78`, `:600-607`). That path is untrusted the first time, so without a trust entry the hook
-  that steward Story 158.2 verifies would never load there.
+  agy 1.5.22 keeps that list in `~/.gemini/antigravity-cli/settings.json`, key `trustedWorkspaces`, beside `model`
+  and `permissions` (read 2026-12-02). A dispatch runs in a fresh worktree, `<repo>/.worktrees/dispatch-<slug>-<key>`
+  (`core/dispatch.py:77-78`, `:600-607`), untrusted the first time. This Story was minted on the 1.1.19 premise that
+  agy loads `.agents/hooks.json` only once the folder is trusted, so that without a trust entry the hook steward Story
+  158.2 verifies would never load there. That premise does not hold for agy 1.5.22 in print mode (next bullet).
+- **agy 1.5.22 in print mode loads hooks in an untrusted folder (ruling D79, 2026-12-02).** The operator's attended
+  smoke and hook probe of that day (`pyforge-marshal` `implementation-artifacts/agy-smoke-136-2-2026-12-02.md`) saw
+  `agy -p` run in a folder it had never trusted with no trust prompt, no refusal and no trust write, and saw it load
+  and fire that folder's `.agents/hooks.json` there. `agy -p "/hooks"` in that folder took no agent turn, exited 0
+  and listed the probe's hook as `probe  enabled  Stop  -  command  <log.sh …>`: its name, then its state. So the
+  trust write is not what makes the guardrail hook load, and agy does not refuse an untrusted worktree either. Asked
+  whether to replace the trust write with a pre-launch `/hooks` check, the operator answered "Keep trust write too"
+  (D79): the trust write stays, and a pre-launch listing in the dispatch worktree must show the guardrail hook
+  enabled. Not covered by the probe: interactive `-i`, a `PreToolUse` deny in an untrusted folder (steward Story
+  158.2's live denial), and any agy version but 1.5.22.
 - **Ruling D34 (operator, 2026-11-30, "Yes, dispatch worktrees only"), restated by ruling D38.** D34 said marshal
   writes agy trust only for worktrees under loop homes it creates, journaled, as `seed-claude-consent` does for Claude
   (`scripts/seed_claude_consent.py`, the operator decision of 2026-07-31: exact paths only; never `~`, never the main
@@ -89,8 +104,9 @@ CLI, `agy`. Facts read on 2026-11-30:
 - **Two writers share agy's settings file** (the re-review of `ee376d331d`, finding R4). Parallel dispatches
   (`max_parallel`, CAP-166's drains) and agy itself rewrite `~/.gemini/antigravity-cli/settings.json` by
   read-modify-rename. If dispatch A writes and reads back its entry, and dispatch B, which read the file before A's
-  write, then renames over it, A's entry is gone. A's read-back passed before B's rename, so A launches, and `agy -p`
-  blocks on the trust dialog until `--print-timeout` (24 h).
+  write, then renames over it, A's entry is gone. A's read-back passed before B's rename, so A would launch with its
+  worktree missing from the list ruling D38 requires (on agy 1.1.19, the version minted against, `agy -p` then blocked
+  on the trust dialog until `--print-timeout`).
 - **The lock this Story takes can be held twice** (the third look at `61b3b08a40`, finding T3). Story 4.9's
   primitive (`LocalFs.release_advisory_lock` in `adapters/fs_local.py`) unlocks and closes before it unlinks its
   sidecar, so a waiter on the old file and a caller that opens a fresh one can both hold it when three contend
@@ -115,20 +131,26 @@ The profile:
 name = "antigravity"
 binary = "agy"
 argv = ["--dangerously-skip-permissions", "--print-timeout", "24h", "-p", "{prompt}"]
-authcheck_note = "agy 1.1.19 has no auth-status subcommand; a failed sign-in surfaces in session.log."
-verified = false   # true only after this Story's live smoke, with its date in notes
+authcheck_note = "agy 1.5.22 has no sign-in status subcommand (...); a failed sign-in surfaces in session.log."
+verified = true    # set from AC6's smoke of 2026-12-02, its date in notes
 notes = "..."
 
-[workspace_trust]   # D34; the key names are the implementer's, the two values are agy 1.1.19's
+[workspace_trust]   # D34, D38; the key names are the implementer's, the two values are agy 1.5.22's
 settings_file = "~/.gemini/antigravity-cli/settings.json"
 list_key = "trustedWorkspaces"
+
+[hook_listing]      # D79; the key names are the implementer's, the values agy 1.5.22's and steward Story 158.2's
+argv = ["-p", "/hooks"]
+hook = "pyforge-session-guardrails"
+state = "enabled"
 ```
 
 - **Flag order.** Every flag precedes `-p {prompt}`. That holds whether `-p` takes the prompt as its value or as the
   first positional.
 - **`--print-timeout 24h`.** It matches marshal's default per-story ceiling, `max_wall_clock_minutes_per_story` 1,440
-  (`core/policy.py:596`). agy's 5-minute default would end every story session early. The supervisor, not the CLI,
-  owns the stop condition (the Spec's Constraint "The supervisor observes from outside").
+  (`core/policy.py:596`). agy 1.5.22's default, `0s`, sets no bound (1.1.19's was 5 minutes, which would have ended
+  every story session early). The supervisor, not the CLI, owns the stop condition (the Spec's Constraint "The
+  supervisor observes from outside").
 - **What the profile leaves out:**
   - no `model_args` and no `model_map`: no marshal tier is a verified agy model id, so the walk omits the model with
     `MRS-DISP-029`, as `copilot` does;
@@ -142,7 +164,7 @@ list_key = "trustedWorkspaces"
   (`core/harness_profile.py:788-800`), and the wheel force-includes it (`pyforge-marshal/pyproject.toml:68-69`).
 - **Workspace trust (D34, D38; the re-review of `ee376d331d`, findings R4 and M5).** The profile declares where its
   harness keeps workspace trust, in a `[workspace_trust]` table: the settings file and its list key
-  (`~/.gemini/antigravity-cli/settings.json` and `trustedWorkspaces` for agy 1.1.19). `core/harness_profile.py` parses
+  (`~/.gemini/antigravity-cli/settings.json` and `trustedWorkspaces` for agy 1.5.22). `core/harness_profile.py` parses
   it, so no code branches on a harness name (AD-19). A repo overlay may clear the table, never set or change it
   (AD-27). That rule covers `[workspace_trust]` only. Marshal Story 137.1 (on `main`, in its own PR, ruling D60) and
   steward Story 158.7 handle the tracked Cursor overlay `_bmad-output/harness-profiles/cursor.toml` and its hook
@@ -195,17 +217,39 @@ list_key = "trustedWorkspaces"
     writer that takes no lock can still drop the entry: agy, which rewrites its own settings file by
     read-modify-rename, another tool, or a hand edit. The re-check turns a loss before it into a refusal. A loss after
     it remains: such a writer can rename a copy without the entry between the re-check and the new session's own read,
-    and that session then blocks on the trust dialog until `--print-timeout` or the supervisor's ceiling. AD-11's
-    target (e) names this risk.
+    and that session then runs in a worktree missing from the list (agy 1.5.22 `-p` neither prompts nor refuses; on
+    1.1.19 the session blocked on the trust dialog). AD-11's target (e) names this risk; its trust-dialog wording is
+    the 1.1.19 premise ruling D79 corrects at the lead's render.
+
+- **The hook listing (ruling D79, 2026-12-02).** The profile declares how its harness lists its hooks, in a
+  `[hook_listing]` table: `argv` (the arguments after the binary), `hook` (the guardrail hook's name) and `state` (the
+  word that means it is on). `core/harness_profile.py` parses it, and `listed_hook_state` reads the second
+  whitespace-separated column of the first row whose first column is exactly the hook's name, so a name inside a
+  command path or a longer hook name never matches. No code branches on a harness name (AD-19). A repo overlay may
+  never set, change or clear the table (AD-27): clearing it would drop the check.
+  - **Where it runs.** `BuildHarnessPort.list_hooks`, implemented in `adapters/harness_bmadbuild.py`, the one module
+    that invokes a session-harness CLI (its own docstring; FR-52's single seam). It runs the binary the walk resolved
+    (`resolution.binary_path`) with the declared argv, in the run's dispatch worktree, through an injected
+    `ProcessPort`, bounded by a 60-second timeout. `cli/dispatch.py` calls it after the trust step and before the trust
+    re-check and the launch, so the re-check stays the last step before the launch and also catches an entry the
+    listing's own run of the harness drops.
+  - **What it journals.** A new journal kind in `core/dispatch.py`, an observation after the trust entry: the argv,
+    the worktree path, the hook, the exit code, and the hook's row, or why the step refused.
+  - **It fails closed.** The dispatch refuses with `MRS-DISP-003`, the reason named, and launches nothing, when the
+    listing cannot run or times out, exits non-zero, does not list the hook, or lists it in any other state. It
+    journals a launch outcome `{"ok": false, "error": <reason>}`, as the trust step does.
+  - **What it does not prove.** A row reading `enabled` shows agy loaded the hook file; it does not show agy honours a
+    `PreToolUse` deny. That is steward Story 158.2's live denial and its record, without which the walk still refuses
+    this profile (`MRS-DISP-068`).
 
   This is AD-11's write target (e), as amended 2026-11-30, restated for D38, given its lock for R4, and with its
   no-loss sentence conditional on Story 136.7 for D50. Today's walk
   refuses this profile with `MRS-DISP-068` before the worktree is provisioned (`cli/dispatch.py:3332` precedes
   `:3492`), so the first live trust write follows steward Story 158.2's record.
 - **Tests first, shown red.** The packaged-set tests (`tests/unit/test_harness_profile.py:115-117`, `:312-315`) name
-  six profiles, and the trust tests name `workspace_trust`.
+  six profiles, the trust tests name `workspace_trust`, and the hook-listing tests (ruling D79) name `hook_listing`.
 - **Then one attended live smoke** of the launch shape, in a fresh worktree agy has never trusted, recorded only as
-  observed. The proof of the trust write in a real dispatch worktree is AC3's real-git test. Dispatch refuses this
+  observed (run by the operator on 2026-12-02, agy 1.5.22). The proof of the trust write in a real dispatch worktree is AC3's real-git test. Dispatch refuses this
   profile until steward Story 158.2's record exists, so marshal's first live trust write follows that record, and
   158.2's denial is observed in a worktree the operator trusts by hand.
 
@@ -257,10 +301,13 @@ independent review and its follow-ups (ruling D66), 136.1, 136.7 with its indepe
 - Expand a leading `~` in `settings_file` against `HOME`, and check the settings file exists before taking the lock,
   so no directory is ever created.
 - Read the loop-home root only through `pyforge.core.loop_home.loop_home_root()` (Story 136.1's guard reds a literal).
+- Run the profile's `[hook_listing]` (ruling D79) through `BuildHarnessPort.list_hooks` only, with the binary the walk
+  resolved, in the run's dispatch worktree, after the trust step and before the trust re-check and the launch; journal
+  it; refuse with `MRS-DISP-003`, the reason named, unless the guardrail hook's row reads the declared state.
 - At landing, append one memlog `decision` to `spec-pyforge-marshal` that drops the `(unbuilt; Story 136.2)` tags from
   CAP-306 and CAP-165, with each CAP's full new text, for the lead's render (ruling D46).
-- Re-point the marshal skill's citations of `cli/dispatch.py`, `core/dispatch.py` and `core/harness_profile.py` that
-  the inserted lines move (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`, which git tracks under
+- Re-point the marshal skill's citations of `cli/dispatch.py`, `core/dispatch.py`, `core/harness_profile.py`,
+  `adapters/harness_bmadbuild.py` and `ports/build_harness.py` that the inserted lines move (`.claude/skills/pyforge-marshal/active/pyforge-marshal/SKILL.md`, which git tracks under
   the version directory `active` names, so the surface lists `.claude/skills/pyforge-marshal/*/pyforge-marshal/SKILL.md`
   and marshal's surface gate, `MRS-GATE-007`, matches git's path; its `test_ast_anchors_land_on_a_def_or_class` reds
   a stale anchor).
@@ -276,6 +323,9 @@ independent review and its follow-ups (ruling D66), 136.1, 136.7 with its indepe
   `trustedWorkspaces`, and never write any other user setting of the harness.
 - Never launch a session for a profile that declares `[workspace_trust]` when the run's worktree is not in the list
   after the write, or no longer in it at the re-check right before the launch.
+- Never launch a session for a profile that declares `[hook_listing]` unless its listing, run in the run's dispatch
+  worktree before the launch, shows the guardrail hook in the declared state (D79); never run the listing outside
+  `adapters/harness_bmadbuild.py`, and never let a repo overlay set, change or clear the table.
 - Never write agy's settings file without the advisory lock, and never compare paths as strings.
 - Never let a repo overlay set or change `[workspace_trust]` (AD-27).
 - Never guess a model map or an authcheck pattern.
@@ -285,41 +335,50 @@ independent review and its follow-ups (ruling D66), 136.1, 136.7 with its indepe
 
 ## Acceptance Criteria
 
-**Given** marshal's `gemini` profile launches the Gemini CLI, `agy` 1.1.19 is on the operator's `PATH`, and CAP-306
-refuses an unattended dispatch to any profile without a live-verified hook record
+**Given** marshal's `gemini` profile launches the Gemini CLI, `agy` 1.5.22 is on the operator's `PATH` and in print mode
+loads a workspace's hooks whether or not it trusts the folder (D79), and CAP-306 refuses an unattended dispatch to any
+profile without a live-verified hook record
 **When** a packaged `antigravity` profile launches `agy` with `--dangerously-skip-permissions`,
-`--print-timeout 24h` and `-p {prompt}`, with no model flags, no wrapper, no fix templates and no hook record, and
+`--print-timeout 24h` and `-p {prompt}`, with no model flags, no wrapper, no fix templates and no hook record of its
+own (steward Story 158.2 writes it), and
 declares agy's workspace-trust file and key, which marshal writes only for exactly the path
 `dispatch_worktree_path()` returns for the run (D34 restated by D38), after the run's intent is journaled and before
 the launch, under the settings file's advisory lock as Story 136.7 corrects it (D50), with a re-read right before the
-launch (R4, M5)
-**Then** `--harness antigravity` refuses with `MRS-DISP-003` and its skip reads `MRS-DISP-068`. A preference
-`[antigravity, cursor]` resolves `cursor`. With a fixture record, the walk reaches `agy`'s binary check. The rendered
+launch (R4, M5), and declares how agy lists its hooks, which marshal runs in the run's dispatch worktree after the
+trust step and before the re-check and the launch (D79)
+**Then** without a hook record `--harness antigravity` refuses with `MRS-DISP-003` and its skip reads `MRS-DISP-068`,
+and a preference `[antigravity, cursor]` resolves `cursor`; once steward Story 158.2's record is in the packaged
+profile, that preference resolves `antigravity` with no skip. With a fixture record, the walk reaches `agy`'s binary
+check. The rendered
 launch ends with `-p` and the prompt, and every flag comes before them. The run's dispatch worktree gets its exact
 path trusted once, journaled; `~`, the primary checkout, the loop-home root and a path-component ancestor are refused
 with no write, and `…-136-2` is not taken for a prefix of `…-136-20`; the profile's `~` is expanded and a missing
 settings file creates no directory; two and three writers that meet at a barrier before the lock keep every entry,
 each later writer's read holding the earlier ones', and with the lock stubbed out one entry is lost; and a run whose
 worktree is elsewhere, not in the list after the write, or gone at the re-check refuses with `MRS-DISP-003` and
-launches nothing, on a real git fixture too
+launches nothing, on a real git fixture too; and a run whose hook listing cannot run, exits non-zero, or does not show
+`pyforge-session-guardrails` as `enabled` refuses with `MRS-DISP-003` and launches nothing, the listing journaled
+between the trust entry and the launch outcome
 **And** `gemini.toml` and the bmad-loop adapter map are unchanged, the packaged set is six, the attended live smoke is
 recorded as observed, and marshal's suites pass
 
-- **AC1 — The profile parses, renders and is refused unattended.** Ten new tests in the new
+- **AC1 — The profile parses, renders and is refused unattended without a record.** Eleven tests in the new
   `tests/unit/test_harness_profile_antigravity.py`, run by file, never selected with `-k` (the third look, a low
   finding: a keyword can deselect a test whose name drifts):
   - `test_antigravity_profile_parses_with_binary_agy_and_no_fallback_dir`;
   - `test_antigravity_render_dispatch_argv_ends_with_p_and_the_prompt`;
   - `test_antigravity_tier_yields_the_mrs_disp_029_omission`;
-  - `test_antigravity_has_no_hook_record_and_no_hook_record_error`;
-  - `test_antigravity_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068`;
-  - `test_antigravity_then_cursor_resolves_cursor`;
+  - `test_antigravity_carries_steward_158_2_hook_record_and_no_hook_record_error`;
+  - `test_antigravity_without_a_hook_record_alone_refuses_mrs_disp_003_with_skip_mrs_disp_068`;
+  - `test_antigravity_with_its_hook_record_then_cursor_resolves_antigravity_with_no_skip`;
+  - `test_antigravity_without_a_hook_record_then_cursor_resolves_cursor`;
   - `test_antigravity_fixture_record_reaches_the_binary_check`;
   - `test_antigravity_fix_turn_raises_naming_antigravity`;
   - `test_antigravity_is_not_in_bmadloop_adapter_by_profile`;
   - `test_antigravity_leaves_the_gemini_binary_and_argv_pinned`.
 
-  Expected: exit 0, 10 passed. Red first (exit 1, recorded).
+  The no-record cases read the packaged profile with its record cleared (`dataclasses.replace`), since steward
+  Story 158.2's record ships in `antigravity.toml`. Expected: exit 0, 11 passed. Red first (exit 1, recorded).
 
   ```bash
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/unit/test_harness_profile_antigravity.py -q
@@ -409,7 +468,8 @@ recorded as observed, and marshal's suites pass
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_ad11_write_boundary.py -q
   ```
 
-- **AC4 — No profile but Claude and Cursor carries a record yet** (`tests/meta/test_harness_profiles_live_verified.py`,
+- **AC4 — No profile but Claude, Cursor and, from steward Story 158.2, Antigravity carries a record**
+  (`tests/meta/test_harness_profiles_live_verified.py`,
   its test `test_harness_profiles_live_verified_no_other_profile_carries_a_record`, unchanged by this Story). Steward
   Story 158.1 edits the same file: Claude's evidence assertion moves to `spec-158-1` (the fourth look's F1), while
   Cursor's record in `cursor.toml`, and its assertion, stay on `spec-156-5` until steward Story 158.7 writes a new
@@ -419,7 +479,7 @@ recorded as observed, and marshal's suites pass
   pixi run --frozen -e pyforge-marshal python -m pytest src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py -q
   ```
 
-- **AC5 — The binary is there.** Expected: exit 0 and a version line, recorded.
+- **AC5 — The binary is there.** Expected: exit 0 and a version line, recorded (`1.5.22` on 2026-12-02).
 
   ```bash
   agy --version
@@ -441,9 +501,10 @@ recorded as observed, and marshal's suites pass
   3. Clean the worktree with `pyforge steward workspace clean`.
 
   This worktree is not a dispatch worktree (`dispatch_worktree_path()` names no run for it), so marshal writes no
-  trust for it (D38). A trust prompt is the expected
-  first observation: record it as seen. The operator may answer it in that terminal, which is the operator's own act,
-  and the command is then run once more. Record the trust entry that answer leaves in the Spec Change Log.
+  trust for it (D38). On agy 1.1.19 a trust prompt was the expected first observation; agy 1.5.22 shows none in print
+  mode (D79). Record whether one is seen. If one appears, the operator may answer it in that terminal, which is the
+  operator's own act, and the command is then run once more; record the trust entry that answer leaves in the Spec
+  Change Log.
 
   Expected: exit 0 with `HARNESS-OK` on stdout. Otherwise record the exit code and what was seen, and stop for the
   operator.
@@ -466,6 +527,46 @@ recorded as observed, and marshal's suites pass
   pixi run --frozen -e pyforge-guild lint-types
   ```
 
+- **AC10 — The guardrail hook is listed enabled before the launch, or nothing launches (ruling D79).** New tests in
+  `tests/unit/test_hook_listing.py`, run by file, with a fake process standing in for `agy` (no live `agy` runs):
+  - `test_hook_listing_antigravity_declares_p_slash_hooks_for_the_guardrail_hook`: the packaged `antigravity`
+    profile declares argv `-p /hooks`, hook `pyforge-session-guardrails` and state `enabled`, and no other packaged
+    profile declares a listing;
+  - `test_hook_listing_table_refuses_a_malformed_table` (six cases): not a table, an unknown key, an empty argv, an
+    empty hook, a missing state, a hook of two words;
+  - `test_hook_listing_reads_the_state_only_from_the_row_whose_first_column_is_the_hook`: a header row, a row naming
+    the hook inside a command path and a row with a longer hook name are not read as the hook's row;
+  - `test_hook_listing_runs_the_resolved_binary_in_the_worktree_and_reads_enabled`: the fake sees
+    `[<resolved binary>, "-p", "/hooks"]` with the worktree as its working directory and a timeout, and the result
+    journals the hook's row;
+  - `test_hook_listing_refuses_unless_the_hook_is_listed_enabled` (four cases): not listed, listed `disabled`, a
+    non-zero exit and a listing that cannot run each refuse, the reason naming the command;
+  - `test_hook_listing_overlay_may_never_set_change_or_clear`: a verbatim repeat loads; clearing or changing the table
+    on `antigravity`, or setting one on `cursor`, is a recorded load error and the packaged profile stands.
+
+  And three tests in `tests/unit/test_dispatch.py`:
+  - `test_hook_listing_runs_in_the_dispatch_worktree_after_the_trust_step_and_before_the_launch`: the listing runs in
+    the worktree the trust entry names, and the journal reads the trust entry, the listing, then the launch outcome;
+  - `test_hook_listing_not_enabled_refuses_mrs_disp_003_and_launches_nothing`: the launch spy's `calls` stays empty,
+    the finding names the reason, and the launch outcome is `{"ok": false, "error": <reason>}`;
+  - `test_hook_listing_a_trust_entry_dropped_during_the_listing_is_refused_by_the_recheck`: a listing whose run drops
+    the trust entry, as the harness rewriting its own settings file would, is caught by the re-check, which stays the
+    last step before the launch.
+
+  AC3's ordering test, `test_workspace_trust_runs_after_the_intent_journal_and_a_refusal_launches_nothing`, reads the
+  listing between the trust entry and the launch outcome when trust is added, and no listing when the trust step
+  refuses; AC3's overlay test repeats the packaged `[hook_listing]` in its `antigravity` overlays.
+
+  Expected: exit 0, 17 passed. Red first, against the code before D79 (exit 1, recorded).
+
+  ```bash
+  pixi run --frozen -e pyforge-marshal python -m pytest -q \
+    src/shared/packages/pyforge-marshal/tests/unit/test_hook_listing.py \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_hook_listing_runs_in_the_dispatch_worktree_after_the_trust_step_and_before_the_launch" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_hook_listing_not_enabled_refuses_mrs_disp_003_and_launches_nothing" \
+    "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py::test_hook_listing_a_trust_entry_dropped_during_the_listing_is_refused_by_the_recheck"
+  ```
+
 </intent-contract>
 
 ## Binding
@@ -475,11 +576,14 @@ recorded as observed, and marshal's suites pass
   `antigravity`, tagged the same way) and CAP-246 (realized); spec-pyforge-core:CAP-15 (realized: the trust step reads
   the loop-home root through it); AD-11 amended 2026-11-30 (write target (e), D34 restated by D38, with its lock and
   residual risk for R4, and its no-loss sentence conditional on Story 136.7 for D50); AD-42 as Story 136.7 amends it
-  (D50); AD-19 and AD-27 as written.
+  (D50); AD-19 and AD-27 as written. Ruling D79 (2026-12-02) amends CAP-306 again: its premises are corrected for agy
+  1.5.22 and it gains the pre-launch hook listing, recorded as a marshal memlog event for the lead's render; AD-11
+  target (e)'s trust-dialog wording takes the same correction at that render.
 - Dream: `docs/dreams/pyforge-marshal.md`, the 2026-11-30 entry on Phase 3 of the harness parity effort.
 - Rulings: D8, D9, D16, D21, D30 (as amended by D37), D31, D33, D34, D38, D46, D47, D50, D57, D60 (a note only: the
-  tracked Cursor overlay is marshal Story 137.1's and steward Story 158.7's) and D66 (the hand order only: a
-  row-fixing Story's review and follow-ups land before a dependent Story's first commit), recorded in section 1 of the
+  tracked Cursor overlay is marshal Story 137.1's and steward Story 158.7's), D66 (the hand order only: a row-fixing
+  Story's review and follow-ups land before a dependent Story's first commit) and D79 (agy 1.5.22's premises; keep the
+  trust write and add the pre-launch hook listing), recorded in section 1 of the
   Tier-3 gap analysis
   `_bmad-output/projects/pyforge-steward/implementation-artifacts/deferral-triage-2026-11-29/HARNESS-PARITY-GAP-ANALYSIS.md`
   (section 6, Phase 3 item 13c).
@@ -585,3 +689,104 @@ recorded as observed, and marshal's suites pass
   independent review, and its follow-ups, land before any dependent Story's first commit. The hand order now reads
   doctor 78.3 with its review and follow-ups, 136.1, 136.7 with its review and follow-ups, 136.4, 136.2, then steward
   158.2. No AC, surface or CAP text moves. Nothing is implemented.
+- 2026-12-02, built in the marshal lane (ruling D70) and committed on the lane branch after Story 136.1; it lands in the
+  Phase 3b PR (ruling D75), so status `in-progress` until its merge turn and AC6's attended smoke. Nothing of its
+  generated output is committed (the lane protocol's merge-train rule 2).
+  - Red first, against the code before this Story, each exit 1:
+    - AC1: 9 failed, 1 passed (`test_antigravity_is_not_in_bmadloop_adapter_by_profile` pins a table that does not
+      move): `KeyError: 'antigravity'` (no packaged profile), `KeyError: 'MRS-DISP-068'`, the preference walk
+      skipping `antigravity` as `MRS-DISP-027` (unknown name) not `MRS-DISP-068`, and
+      `AttributeError: 'HarnessProfile' object has no attribute 'workspace_trust'`.
+    - AC3: `test_workspace_trust.py` 21 failed (`ModuleNotFoundError: No module named
+      'pyforge.marshal.adapters.workspace_trust'`, `KeyError: 'antigravity'`); the three `test_dispatch.py` tests
+      (four nodes, the ordering test run with the settings file absent and present) failed the same way.
+  - Green: AC1 10 passed; AC2's packaged set reads six; AC3 21 passed in `test_workspace_trust.py` (stable over five
+    runs at three workers, the writer tests real processes meeting at a file barrier) and 4 in `test_dispatch.py`;
+    AD-11's write-boundary meta-test adds `test_workspace_trust_writes_only_target_e_and_its_sidecar_lock`.
+  - AC5: `agy --version` printed `1.1.19` (2026-12-02).
+  - AC6, the attended live smoke, is the operator's (ruling D73), requested through the coordinator; the profile ships
+    `verified = false` until it exits 0 with the word.
+  - Built as specified, with these choices: the trust step is `adapters/workspace_trust.py`
+    (`trust_dispatch_worktree`, `recheck_trust`, a `TrustResult` journaled whole); the journal kind is
+    `dispatch-workspace-trust`, an observation; the launch outcome's counter follows the trust entry's, since a
+    writer's counter is monotonic (AD-28); the previous settings file is kept as `<file>.bak`; a missing list key
+    reads as an empty list. `test_packaged_profiles_ship_the_five_declared_clis` is renamed `_six_`, and its
+    durations key moves. The `CAP-306` ALLOW entry for `antigravity.toml` in
+    `tests/meta/test_spec_names_live_paths.py` is dropped. The wire cell, from `headroom wrap --help` on headroom-ai
+    0.37.0: probed, none.
+- 2026-12-02, the operator's attended smoke and operator ruling D79 ("Keep trust write too", recorded in section 1 of
+  the gap analysis): built in the marshal lane ahead of its Phase 3b merge turn, so status stays `in-progress` until
+  that turn. Nothing of its generated output is committed (the lane protocol's merge-train rule 2).
+  - **AC5 and AC6, as the operator observed them on 2026-12-02** (copied from `pyforge-marshal`
+    `implementation-artifacts/agy-smoke-136-2-2026-12-02.md`):
+    - AC5: `agy --version` printed `1.5.22`, exit 0. The binary at `~/.local/bin/agy` was replaced that day at 13:59
+      local, most likely by an auto-update; this Story was minted against 1.1.19. Under 1.5.22 the settings file is
+      still `~/.gemini/antigravity-cli/settings.json`, its top-level keys `model`, `permissions` and
+      `trustedWorkspaces`, and `agy --help` still lists `--dangerously-skip-permissions`, `--print-timeout` and `-p`.
+      Re-run in the lane the same day: `1.5.22`, exit 0; `agy --help` re-read for this entry's Problem bullet.
+    - AC6: the worktree came from `pyforge steward workspace start agy-smoke-136-2` (rc 0; branch `agy-smoke-136-2`
+      from `origin/main` at 2026-12-02T20:27:24Z), with no `.agents/` directory, since scribe Story 43.3 had not
+      landed. Before the runs `trustedWorkspaces` held only the primary checkout. From the worktree root, the
+      operator ran `agy --dangerously-skip-permissions --print-timeout 10m -p "Reply with the single word HARNESS-OK and
+      do nothing else."` twice: on the terminal (started 20:27:50Z) exit 0 in 6 s with `HARNESS-OK` on stdout; with
+      stdout and stderr to files, exit 0 in 4 s, `HARNESS-OK` on stdout and stderr empty. Neither showed a trust
+      prompt. `settings.json` was unchanged after both (its mtime precedes the runs), and `git status` in the
+      worktree was clean. With no prompt there was no operator answer, so no trust entry is recorded.
+    - The hook probe, in a fresh `git init` folder outside the repository that agy had never trusted, whose
+      `.agents/hooks.json` held one `Stop` hook group, `probe`: `agy -p "/hooks"` exited 0 with no agent turn and
+      listed `probe  enabled  Stop  -  command  <log.sh …>`; one `agy --print-timeout 4m -p` turn exited 0 with
+      `HARNESS-OK` and no trust prompt, and the `Stop` hook fired with the 1.5.4+ payload (`hookEventName`, `cwd`,
+      `workspacePaths` among its keys). `trustedWorkspaces` was unchanged. Not covered: interactive `-i`, a
+      `PreToolUse` deny in an untrusted folder, and any agy version but 1.5.22.
+  - AC6's expected result holds (exit 0 with `HARNESS-OK`), so `antigravity.toml` ships `verified = true`, the date in
+    `notes`, and `test_antigravity_profile_parses_with_binary_agy_and_no_fallback_dir` asserts it.
+  - **D79's amendment.** agy 1.5.22 `-p` loads hooks in an untrusted folder, so the 1.1.19 premises are corrected:
+    the Problem's agy, workspace-trust and two-writer bullets, a new bullet for the 1.5.22 finding, the profile
+    snippet, the `--print-timeout` rationale and the residual risk. The trust write stays as built. The pre-launch
+    hook listing is added (Approach, Boundaries, the Given/When/Then, AC10), and AC3's ordering and overlay tests
+    move with it. The surface gains `adapters/harness_bmadbuild.py`, `ports/build_harness.py` and
+    `tests/unit/test_hook_listing.py`. CAP-306's text moves by a marshal memlog event of 2026-12-02 for the lead's
+    render (no `SPEC.md` render in the lane, D71); AD-11 target (e)'s trust-dialog wording carries the same 1.1.19
+    premise and is named in that event for the render.
+  - Red first, against the code before D79 (the lane HEAD `1395071acc`'s `src/` exported ahead on `PYTHONPATH`),
+    exit 1, 20 failed and 1 passed: `test_hook_listing.py`'s 14 nodes on `AttributeError: module
+    'pyforge.marshal.core.harness_profile' has no attribute 'parse_hook_listing'` (and `listed_hook_state`,
+    `HookListing`), `TypeError: BmadBuildHarness() takes no arguments` and, for the overlay test, a load error naming
+    `hook_listing` as an unknown key; the three new dispatch tests and AC3's ordering test's `trusted` case on a
+    journal with no `dispatch-hook-listing` entry (`ValueError: list.index(x): x not in list`, and a launch where the
+    dropped-entry test expected a refusal); the profile test on `verified` reading `False`; AC3's overlay test on the
+    unknown key. The pass is the ordering test's `refused` case, which this change leaves as it was.
+  - Green, each exit 0: AC10 17 passed; AC1's and AC2's files 115 passed; AC3's command 25 passed; AD-11's
+    write-boundary and AC4's live-verified meta-tests 12 passed; AC7 `pyforge-marshal-test` and AC8
+    `pyforge-marshal-live-test` pass; `ruff check`, `ruff format --check` and `mypy -p pyforge.marshal` (220 files)
+    clean. The marshal skill's `cli/dispatch.py` citations are re-pointed; no other cited line moved.
+  - Built with these choices: the listing runs only in `adapters/harness_bmadbuild.py`, behind
+    `BuildHarnessPort.list_hooks`, through a `ProcessPort` the adapter takes at construction
+    (`BmadBuildHarness(process=...)`, `PosixProcess` by default), bounded at 60 s; the journal kind is
+    `dispatch-hook-listing`, an observation whose payload holds `argv`, `worktree_path`, `hook`, `outcome`,
+    `returncode` and the hook's `row` or the `reason`; the refusal's finding reads "cannot launch without its
+    guardrail hook listed enabled"; the listing runs before the trust re-check, so the re-check stays the last step
+    before the launch; an overlay may never set, change or clear the table; `workspace_trust.py`'s docstring drops
+    the 1.1.19 premise.
+  - Open for the operator, not acted on: agy 1.5.22's `--settings` takes settings for one session, never saved, so a
+    trust entry could ride the launch argv instead of a write to the user's settings file.
+- 2026-12-02, the Phase 3b merge turn: the lane took `harness-parity-phase3b` at `7ae3a8bcb9` in once (merge
+  `e515e670e4`; memlogs resolved main-first, no `.py` conflict, no cited line of this Story's files moved by the base)
+  and re-ran its suites, so status `in-review`. AC6 is closed by the operator's attended smoke of 2026-12-02 (the
+  coordinator, that day). The AD-11 (e) wording and agy `--settings` as a trust carrier go to the Phase 3b render and
+  the operator at close.
+  - Fix-now at that re-run: `pyforge-core-test`'s `test_no_unreparented_exception_root` red on
+    `adapters/workspace_trust.py`'s internal `_Malformed(Exception)`, a bare exception root this Story added; it
+    now subclasses `PyforgeError` beside `Exception` (memlog events on `spec-pyforge-marshal` and
+    `spec-pyforge-core`).
+- 2026-12-02, after steward Story 158.2's record: its merge into `harness-parity-phase3b` (`2b2baf26a0`) set
+  `antigravity.toml`'s `hook_live_verified = 2026-12-02`, and `pyforge-marshal-test` went red at `06ca3efe7b`. The lane
+  took `harness-parity-phase3b` at `06ca3efe7b` in once (merge `bfc7949ded`, no conflict).
+  - Red, exit 1, 4 failed: AC1's no-record test, its `--harness antigravity` refusal (the walk now resolves the profile,
+    and the trust step calls `resolve_path`, which `test_dispatch.FakeFs` lacks), its `[antigravity, cursor]`
+    preference (now `antigravity`), and `tests/meta/test_no_hardcoded_forge_repo.py` (the record's evidence named the
+    dispatch-shaped worktree by its absolute path, which spells a repository slug).
+  - Fix: AC1's no-record cases read the packaged profile with its record cleared; one test now pins 158.2's record,
+    and one resolves `antigravity` with no skip from `[antigravity, cursor]`, so AC1 names eleven tests. The evidence
+    names the worktree as `.worktrees/dispatch-pyforge-steward-158-2-hook-live-probe` under the primary checkout, the
+    same path with no slug. Green: AC1 11 passed.

@@ -75,6 +75,11 @@ scope:
     156.4): the preflight duty gains prove-row and receipt post, steward init
     gains tmpdir-on-disk, hook-python and gh-status-write, and the citations
     into cli.py, machine.py and preflight_verify.py follow the moved source.
+    Updated 2026-12-02 as 0.1.6 (steward Story 158.6): steward init gains six
+    advisory desktop rows (claude-instruction-mode, mcp-conda-forge-server,
+    cfe-data, gh-token, loop-homes, tmux) and names a command check killed by
+    a signal by its signal, and the citations into machine.py follow the moved
+    source.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

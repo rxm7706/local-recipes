@@ -2,7 +2,7 @@
 title: '43.4: the parity meta-test checks each harness''s caps and skills and hooks'
 type: 'feature'
 created: '2026-11-30'
-status: 'draft'
+status: 'done'
 story: 43-4-the-parity-meta-test-checks-each-harness-s-caps-and-skills-and-hooks
 spec: spec-pyforge-scribe
 difficulty: 'medium'
@@ -178,3 +178,4 @@ The guard tests are named: `test_harness_window_guard_names_each_broken_row`, `t
 - 2026-11-30: the re-review of the fix commit (`ee376d331d`), under the operator's rulings D46 and D47 of that day. No 43.4 finding was open. D46: CAP-27 stays `shipped`, and the clauses this Story builds (the window, skill-discovery, hook-registration and shadow-file clauses) read `(unbuilt; Story 43.4)` until it lands. Story 43.1's step 2b (re-review M3) names where the blocked steward Stories edit § Session guardrails after the cut. This Story's window row holds those later edits to the cap.
 - 2026-11-30: the third look at `61b3b08a40`, under the operator's ruling D53 of that day. Medium: step 1 said 43.1's cap test was folded into the D6 row, but did not say whether `test_agents_md_root_fits_the_d6_cap` is deleted, and the row's failure text differed from what 43.1 AC1 greps. The test is kept, with its message; the D6 row adds the fixture and live checks beside it. Story 43.1 now stops and asks above 16,128 bytes, keeping 256 bytes for the blocked steward Stories' status lines; this row still holds the cap at 16,384. Rulings D49 to D52 change nothing in this Story, and no CAP text moves.
 - 2026-11-30: the fourth look at `af667ccc03`, under the operator's ruling D59 of that day. Low: no AC named 43.1's kept `test_agents_md_root_fits_the_d6_cap`. AC1's after-line now runs it by name and greps its message in the module. F5: step 1 says the blocked steward Stories may spend 43.1's 256-byte reserve up to this row's 16,384 bytes. Rulings D57 and D58 change nothing in this Story, and no CAP text or AD moves.
+- 2026-12-02: built on the scribe lane after 43.1's cut (`7812aa2ad9`). AC1 and AC2 red first: with each guard a stub that returns `[]`, the guard tests exit 1 with `assert [] == ['codex']` and `assert [] == ['claude']`; the hook-registration and shadow-file guard tests failed the same way. Then the four guards: AC1 to AC5 and AC8 exit 0, the module 126 passed, scribe's package suite passes. AC1 also needed 43.1's D6 message as a literal in the module, so `test_agents_md_root_fits_the_d6_cap` states "ruling D6 caps the root at 16384 bytes and 199 lines" verbatim. The live-verified harnesses read from marshal's profiles today are claude, cursor and antigravity. AC7: scribe's live suite passes except `test_spec_not_behind_memlog`, on marshal and steward memlog entries held for the end-of-PR render (the base's).

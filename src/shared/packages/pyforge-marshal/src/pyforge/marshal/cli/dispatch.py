@@ -58,6 +58,7 @@ from ..adapters.harness_bmadloop import (
     resolve_loop_runner,
 )
 from ..adapters.vcs_git import GitVcs, VcsCommandError
+from ..adapters.workspace_trust import recheck_trust, trust_dispatch_worktree
 from ..core import (
     deferred_work,
     dispatch_flag_gate,
@@ -3900,11 +3901,94 @@ def dispatch_once(
         )
         return _done()
 
+    # Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e), D38): a profile that declares `[workspace_trust]`
+    # gets exactly this run's dispatch worktree trusted, journaled after the intent; any refusal fails closed with
+    # MRS-DISP-003 and a launch outcome `{"ok": false}`, and nothing launches. Ruling D79 adds the profile's
+    # `[hook_listing]`, run in the worktree after the trust step, refused the same way unless the guardrail hook is
+    # listed enabled. The launch outcome's counter follows the last of those entries (a per-writer monotonic counter,
+    # AD-28).
+    launch_counter = 1
+    trust_spec = resolution.spec.workspace_trust if resolution.spec is not None else None
+    listing_spec = resolution.spec.hook_listing if resolution.spec is not None else None
+    trust_dispatch_path = dispatch_core.dispatch_worktree_path(repo_root, slug, render_feed_key(story_key))
+
+    def _refuse_before_launch(reason: str, *, why: str = "in an untrusted workspace") -> DispatchAttempt:
+        findings.append(
+            Finding(
+                code="MRS-DISP-003",
+                severity=Severity.ERROR,
+                message=f"harness profile {resolution.profile!r} cannot launch {why}: {reason}",
+            )
+        )
+        refused_outcome = build_entry(
+            id=JournalEntryId(writer_id, launch_counter),
+            ts=_format_entry_ts(_now_utc()),
+            run_id=run_id,
+            kind=dispatch_core.KIND_DISPATCH_LAUNCH,
+            phase=Phase.OUTCOME,
+            intent_id=intent_entry.id,
+            payload={"ok": False, "error": reason},
+        )
+        try:
+            _append_entry(fs, run_dir, refused_outcome, fsync=False)
+        except FsError:
+            pass
+        return _done()
+
+    if trust_spec is not None:
+        trust = trust_dispatch_worktree(
+            fs, trust_spec, worktree=worktree, dispatch_path=trust_dispatch_path, repo_root=repo_root
+        )
+        data["workspace_trust"] = trust.journal_payload()
+        trust_entry = build_entry(
+            id=JournalEntryId(writer_id, launch_counter),
+            ts=_format_entry_ts(_now_utc()),
+            run_id=run_id,
+            kind=dispatch_core.KIND_DISPATCH_WORKSPACE_TRUST,
+            phase=Phase.OBSERVATION,
+            payload=trust.journal_payload(),
+        )
+        launch_counter += 1
+        try:
+            _append_entry(fs, run_dir, trust_entry, fsync=True)
+        except FsError as exc:
+            return _refuse_before_launch(f"cannot journal the workspace-trust step: {exc}")
+        if not trust.ok:
+            return _refuse_before_launch(trust.reason)
+
+    if listing_spec is not None:
+        # Ruling D79 (2026-12-02): agy 1.5.22 in print mode loads `.agents/hooks.json` in a folder it does not trust,
+        # so the trust write alone does not show the guardrail hook will run; its own listing, in this worktree, does.
+        without_hook = "without its guardrail hook listed enabled"
+        listing = build_harness.list_hooks(worktree, resolution=resolution)
+        data["hook_listing"] = listing.journal_payload()
+        listing_entry = build_entry(
+            id=JournalEntryId(writer_id, launch_counter),
+            ts=_format_entry_ts(_now_utc()),
+            run_id=run_id,
+            kind=dispatch_core.KIND_DISPATCH_HOOK_LISTING,
+            phase=Phase.OBSERVATION,
+            payload=listing.journal_payload(),
+        )
+        launch_counter += 1
+        try:
+            _append_entry(fs, run_dir, listing_entry, fsync=True)
+        except FsError as exc:
+            return _refuse_before_launch(f"cannot journal the hook listing: {exc}", why=without_hook)
+        if not listing.ok:
+            return _refuse_before_launch(listing.reason, why=without_hook)
+
     log_path = run_dir / _LOG_FILENAME
     data["log"] = str(log_path)
     # Story 85.3: a harness-native session id the profile's launch argv may pin (`{session_id}`, Claude's
     # `--session-id`); it is journaled -- and a fix turn may resume it -- only when the launch really carried it.
     harness_session_id = str(uuid.uuid4())
+    if trust_spec is not None:
+        # Story 136.2 (R4, M5): the last step before the launch, with no write in between -- an unlocked writer
+        # (agy itself, a hand edit) that dropped the entry since the read-back turns into a refusal here.
+        recheck = recheck_trust(fs, trust_spec, dispatch_path=trust_dispatch_path)
+        if recheck is not None:
+            return _refuse_before_launch(recheck)
     try:
         launch = build_harness.dispatch(
             worktree,
@@ -3931,7 +4015,7 @@ def dispatch_once(
             )
         )
         outcome_entry = build_entry(
-            id=JournalEntryId(writer_id, 1),
+            id=JournalEntryId(writer_id, launch_counter),
             ts=_format_entry_ts(_now_utc()),
             run_id=run_id,
             kind=dispatch_core.KIND_DISPATCH_LAUNCH,
@@ -3983,7 +4067,7 @@ def dispatch_once(
         else {}
     )
     outcome_entry = build_entry(
-        id=JournalEntryId(writer_id, 1),
+        id=JournalEntryId(writer_id, launch_counter),
         ts=_format_entry_ts(_now_utc()),
         run_id=run_id,
         kind=dispatch_core.KIND_DISPATCH_LAUNCH,
@@ -4065,7 +4149,7 @@ def dispatch_once(
     else:
         data["supervisor_pid"] = supervisor_pid
         supervisor_outcome = build_entry(
-            id=JournalEntryId(writer_id, 2),
+            id=JournalEntryId(writer_id, launch_counter + 1),
             ts=_format_entry_ts(_now_utc()),
             run_id=run_id,
             kind=dispatch_core.KIND_DISPATCH_LAUNCH,

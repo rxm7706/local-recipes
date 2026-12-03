@@ -1,0 +1,15 @@
+{
+  "mcpServers": {
+    "conda_forge_server": {
+      "command": "pixi",
+      "args": [
+        "run",
+        "--frozen",
+        "-e",
+        "local-recipes",
+        "python",
+        ".claude/tools/conda_forge_server.py"
+      ]
+    }
+  }
+}

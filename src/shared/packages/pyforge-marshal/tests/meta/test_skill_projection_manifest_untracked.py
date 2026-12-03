@@ -75,15 +75,35 @@ def test_gitignore_covers_projected_agents_tree():
     assert "/.agents/" in gitignore_lines, ".gitignore must contain a literal '/.agents/' line"
 
 
+#: An untracked path under the projected tree: a name scribe Story 43.3's curated tuple
+#: (``scripts/harness_projection.py``) does not hold, so nothing tracks it.
+UNTRACKED_PROJECTED_ENTRY = ".agents/skills/not-a-curated-skill"
+
+
 def test_git_check_ignore_covers_projected_agents_tree():
+    """A projected, untracked entry under ``.agents/`` never rides a loop home's push.
+
+    Scribe Story 43.3 force-adds its curated links under ``.agents/skills``, after which git no
+    longer reports the directory itself as ignored; the guarantee this test was written for is
+    about the untracked entries a projection adds below it, so it checks one of those."""
     repo_root = _repo_root()
+    tracked = subprocess.run(
+        ["git", "ls-files", "--", UNTRACKED_PROJECTED_ENTRY],
+        cwd=repo_root,
+        capture_output=True,
+        text=True,
+        timeout=30,
+    )
+    assert tracked.returncode == 0, tracked.stderr
+    assert tracked.stdout.strip() == "", f"{UNTRACKED_PROJECTED_ENTRY} must stay untracked: {tracked.stdout!r}"
     result = subprocess.run(
-        ["git", "check-ignore", "-q", ".agents/skills"],
+        ["git", "check-ignore", "-q", UNTRACKED_PROJECTED_ENTRY],
         cwd=repo_root,
         capture_output=True,
         text=True,
         timeout=30,
     )
     assert result.returncode == 0, (
-        f"git check-ignore says .agents/skills is NOT effectively ignored (rc={result.returncode}): {result.stderr!r}"
+        f"git check-ignore says {UNTRACKED_PROJECTED_ENTRY} is NOT effectively ignored "
+        f"(rc={result.returncode}): {result.stderr!r}"
     )

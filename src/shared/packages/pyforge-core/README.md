@@ -40,6 +40,7 @@ Import from the module; the package itself (`pyforge.core`) exports only
 | `pyforge.core.preserve_refs` | The one grammar for preserved-work refs | spec-pyforge-marshal:CAP-287, spec-pyforge-steward:CAP-165 |
 | `pyforge.core.published_loop` | The read side of the run-state publisher | spec-pyforge-unifying-strategy:CAP-17, spec-pyforge-marshal:CAP-227 |
 | `pyforge.core.league_measure` | The published-measure cite gate | spec-pyforge-steward:CAP-46 |
+| `pyforge.core.loop_home` | The one loop-home root resolver | spec-pyforge-core:CAP-15 |
 
 ## Unified CLI (`pyforge <station> <noun> <verb>`)
 

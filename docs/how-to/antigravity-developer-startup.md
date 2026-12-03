@@ -2,12 +2,15 @@
 sources:
   - .gemini/settings.json
   - GEMINI.md
-verified: 2026-11-18
+  - .agents/hooks.json
+  - .agents/mcp_config.json
+  - src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/antigravity.toml
+verified: 2026-12-02
 ---
 
 # Antigravity developer startup
 
-Use the Antigravity CLI (`agy`) to open an agent session on this repository that starts from the same contract as every other coding agent here. Antigravity is a supported harness: the repository wires it through two checked-in files, and you set nothing per machine.
+Use the Antigravity CLI (`agy`) to open an agent session on this repository that starts from the same contract as every other coding agent here. Antigravity is a supported harness: the repository wires it through checked-in files, and you set nothing per machine.
 
 ## When to Use This
 
@@ -27,11 +30,13 @@ Use the Antigravity CLI (`agy`) to open an agent session on this repository that
 | `AGENTS.md` | The one cross-tool contract. Every rule an agent follows here is in it. |
 | `.gemini/settings.json` | Sets `context.fileName` to `["AGENTS.md", "GEMINI.md"]`, so Gemini CLI and Antigravity load `AGENTS.md` first. Without it they never read `AGENTS.md`. |
 | `GEMINI.md` | The Gemini-only addendum. It points back at `AGENTS.md` and must not repeat it. |
+| `.agents/hooks.json` | Registers the session hook, `.claude/hooks/pre-shell.py`, as `pyforge-session-guardrails` on `PreToolUse` for `run_command`, `write_file`, `edit_file` and `call_mcp_tool`, and its matcher also names `agy`'s model-facing `sed_file`, `notebook_edit`, `send_command_input` and `notebook_execution`, whose hook-facing names are unverified. `agy -p "/hooks"` lists it `enabled`. |
+| `.agents/mcp_config.json` | Gives `agy` the repository's MCP server, `conda_forge_server`, launched with `pixi run --frozen -e local-recipes python .claude/tools/conda_forge_server.py` from the repository root. The first launch materializes the large `local-recipes` environment. |
 
 [How to configure your coding agent](configure-your-coding-agent.md) covers the other harnesses.
 
-:::caution[Instruction-only rules]
-The session hook that denies certain commands for Claude Code and Cursor has no verified deny surface for Gemini CLI or Antigravity. The rules in `AGENTS.md` § *Session guardrails* still apply to you, but nothing enforces them in this harness.
+:::note[The session hook denies here]
+The session hook denies the calls `AGENTS.md` § *Session guardrails* lists in Antigravity too, answering in Antigravity's own deny shape; a call on one of those four tools whose arguments it cannot read is denied, naming the hook. A call that reaches the hook as `sed_file`, `notebook_edit`, `send_command_input` or `notebook_execution` is read (its `Path` or `CommandLine`) or denied as not yet verified; `agy` may send those tools under other names, which pass unexamined until a live capture verifies them (`DW-steward-158-2-review-2026-12-02-1`). Use `write_file`, `edit_file` or `run_command` instead. A live `agy` 1.5.22 session was denied a governed write, a `pixi add` and a `conda_forge_server` submission without `dry_run` (steward Story 158.2). Gemini CLI still has no verified deny surface: there the rules stay instruction-only.
 :::
 
 ## Steps
@@ -84,7 +89,7 @@ From `agy --help` in `1.5.10`, checked 2026-11-18. The table lists the ones this
 | `agy update` | Updates the CLI. |
 
 :::caution
-`--dangerously-skip-permissions` approves every tool request without asking. With no deny hook in this harness, do not use it on this repository.
+`--dangerously-skip-permissions` approves every tool request without asking. With it, the session hook is all that stands between a call and its effect, and the hook denies only the calls `AGENTS.md` § *Session guardrails* lists. Marshal's Antigravity dispatch passes it, in a worktree of its own; in your own session, leave it off.
 :::
 
 ## What You Get

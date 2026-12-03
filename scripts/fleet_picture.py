@@ -53,8 +53,9 @@ if str(_CORE_SRC) not in sys.path:
     sys.path.insert(0, str(_CORE_SRC))
 
 from pyforge.core import preserve_refs as _preserve_refs  # noqa: E402
+from pyforge.core.loop_home import loop_home_root  # noqa: E402
 
-LOOP_ROOT = pathlib.Path.home() / ".bmad-loops"
+LOOP_ROOT = loop_home_root()  # marshal Story 136.1: the one resolver
 # 20 is not derived from the 2026-08-15 incident's 55-60 (the magnitude at
 # which it was noticed by accident, not a chosen threshold) -- it's picked to
 # catch drift well before reaching that magnitude while tolerating the small,

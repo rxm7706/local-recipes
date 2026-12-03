@@ -72,6 +72,12 @@ KIND_DISPATCH_FINALIZE = "dispatch-finalize"
 KIND_DISPATCH_BLOCKED = "dispatch-blocked"
 #: Story 85.1 (CAP-286): one bounded harness turn after verification refuses.
 KIND_DISPATCH_VERIFY_FIX = "dispatch-verify-fix"
+#: Story 136.2 (CAP-306 amended 2026-11-30, AD-11 target (e)): the run's dispatch worktree added to, or found in, the
+#: workspace-trust list its profile declares -- or why the step refused -- after the intent and before the launch.
+KIND_DISPATCH_WORKSPACE_TRUST = "dispatch-workspace-trust"
+#: Story 136.2 (operator ruling D79): the profile's hook listing, run in the run's dispatch worktree after the trust
+#: step and before the launch -- the guardrail hook's row as listed, or why the step refused.
+KIND_DISPATCH_HOOK_LISTING = "dispatch-hook-listing"
 
 _DISPATCH_RUNS_DIRNAME = "dispatch-runs"
 _WORKTREES_DIRNAME = ".worktrees"

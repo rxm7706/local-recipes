@@ -956,9 +956,11 @@ claude_hash.txt
 **/.codegraph/
 
 # Derived artifact (Story 6.2, AD-12/AD-36): the projected skill tree(s)
-# cli/adapters.py::run_adapters_sync creates -- a directory symlink to the
-# canonical .claude/skills, never real content, never tracked. Root-anchored
-# (mirrors /.herald/ above): .agents/ does not otherwise exist in this repo.
+# cli/adapters.py::run_adapters_sync creates in a loop home, derived from the
+# canonical .claude/skills. Root-anchored (mirrors /.herald/ above). The rule
+# stays: every tracked entry under .agents/ is force-added (`git add -f`;
+# `git ls-files .agents` lists them), and anything untracked there stays
+# ignored, which marshal's loop-home projection relies on.
 /.agents/
 _bmad/_memory/
 

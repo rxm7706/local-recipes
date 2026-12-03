@@ -1831,6 +1831,19 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
     },
     "scribe_live": {
         "src/shared/packages/pyforge-scribe/tests/meta/test_first_portal_slice.py": _H["GIT_PLATFORM_DIFF"],
+        "src/shared/packages/pyforge-scribe/tests/meta/test_harness_projection.py": (
+            (
+                ".agents/rules/invariants-card.md",
+                ".agents/skills/**",
+                ".claude/skills/*/SKILL.md",
+                ".cursor/rules/invariants-card.mdc",
+                "scripts/harness_projection.py",
+            ),
+            "scribe Stories 43.3 and 43.2 (spec-pyforge-scribe:CAP-27): scripts/harness_projection.py --root <repo> "
+            "checks the tracked .agents/skills links and the depth-1 station SKILL.md links against each curated "
+            "skill's SKILL.md, and the Cursor rule it renders from the invariants card; git ls-files at the root "
+            "lists them",
+        ),
         "src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py": (
             (".cursorrules",),
             "scribe Story 42.4 (spec-pyforge-scribe:CAP-27): git ls-files at the root proves the retired legacy "
@@ -1855,16 +1868,20 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
         # Story 122.3 (spec-pyforge-steward:CAP-179): steward's SPEC.md, oracle-map.md and contract.md,
         # CHAIN-STANDARD.md and every live Spec, globbed at the root.
         "src/shared/packages/pyforge-steward/tests/meta/test_cap_citations.py": _H["LIVE_SPECS"],
-        # Story 156.6 (spec-pyforge-steward CAP-165): the tracked Cursor MCP config is read from the root, and git ls-files
-        # runs there to prove it is tracked; the Cursor dispatch profile's live-verified record gates it.
-        "src/shared/packages/pyforge-steward/tests/meta/test_cursor_mcp_config.py": (
+        # Story 158.1 (spec-pyforge-steward CAP-165; Story 156.6's checks folded in): every MCP config is read from the
+        # root's index, with the packaged harness profiles that gate it and Story 158.5's recorded Devin answer.
+        "src/shared/packages/pyforge-steward/tests/meta/test_tracked_mcp_configs.py": (
             (
                 ".claude/tools/conda_forge_server.py",
                 ".cursor/mcp.json",
-                "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/cursor.toml",
+                ".agents/mcp_config.json",
+                # `.mcp.json` joins this list when Story 158.4 tracks it: a declared input must match a tracked path.
+                "src/shared/packages/pyforge-marshal/src/pyforge/marshal/data/harness_profiles/*.toml",
+                "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/"
+                "spec-158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-config.md",
             ),
-            "Story 156.6: git ls-files runs at the repo root to prove .cursor/mcp.json is tracked, and the script it "
-            "launches is read there",
+            "Story 158.1: git show :<path> runs at the repo root to read each MCP config, the harness profiles that "
+            "gate it and Story 158.5's Devin answer from the index, and the script the Cursor config launches",
         ),
         # Story 153.2 (spec-pyforge-steward CAP-159): the twin-coverage guard reads the CI registry, the lane list,
         # the pull-request workflows and the twin script's own environment lines from the root.
