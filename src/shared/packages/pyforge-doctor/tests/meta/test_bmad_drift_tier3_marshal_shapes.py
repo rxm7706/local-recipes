@@ -721,7 +721,7 @@ def _symbol_source(path: Path, symbol: str) -> str:
 
 def test_every_tier3_rule_names_a_real_writer() -> None:
     """Each ``TIER3_RUN_ARTIFACTS`` writer is a repo-relative ``file::symbol`` (or a skill
-    file) whose cited source still carries the row's own token."""
+    file, or a story spec) whose cited source still carries the row's own token."""
     rules = {rule.pattern.pattern: rule for rule in factory.TIER3_RUN_ARTIFACTS}
     assert set(_WRITER_TOKENS) == set(rules), (
         "rows without a writer token",

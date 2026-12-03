@@ -57,6 +57,7 @@ Ledger key: `82-1-the-drift-check-classifies-an-attended-smoke-record`. Type / E
 
 **Commands:**
 - `pixi run -e pyforge-doctor python -m pytest src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py src/shared/packages/pyforge-doctor/tests/meta/test_bmad_drift_tier3_marshal_shapes.py` -- expected: exit 0.
+- `pixi run -e pyforge-guild python -m pytest tests/scripts/test_bmad_drift_check_tier3_classify.py` -- expected: exit 0 (the `scripts-lib-test` lane runs it).
 - `pixi run -e pyforge-doctor pyforge-doctor-test` -- expected: exit 0.
 - `pixi run -e pyforge-doctor pyforge-doctor-live-test` -- expected: exit 0.
 - `pixi run -e pyforge-guild lint-types` -- expected: exit 0.
@@ -64,5 +65,6 @@ Ledger key: `82-1-the-drift-check-classifies-an-attended-smoke-record`. Type / E
 ## Spec Change Log
 
 - 2026-12-03: minted from the station Dream's entry "the drift check classifies an attended-smoke record" and the operator ruling of the same date ("Yes, fix both"). Found by the steward effort of that date (the `local-recipes` decoupling plan, PR #2472), which named it as a failure on a checkout that holds the file only.
-- 2026-12-03: status done. AC1 was shown red before the row existed (`test_agy_smoke_record_is_classified_and_not_flagged_uncovered`: `uncovered` against `bmad-drift`); after the row, the unit and meta tests pass (109 in the two files), and `gather` on the primary checkout, which holds the file, reports no `FAIL` finding and classifies it `local:smoke-record`. The file was left in place.
+- 2026-12-03: status done. AC1 was shown red before the row existed (`test_agy_smoke_record_is_classified_and_not_flagged_uncovered`: `uncovered` against `bmad-drift`); after the row, the unit and meta tests pass (113 in the two files after the review's extra look-alikes), and `gather` on the primary checkout, which holds the file, reports no `FAIL` finding and classifies it `local:smoke-record`. The file was left in place.
 - 2026-12-03: the full preflight's `scripts-lib-test` lane found a second copy the first pass missed: `scripts/bmad_drift_check.py` keeps a hand-synced list of the same rows, and `tests/scripts/test_bmad_drift_check_tier3_classify.py` holds it equal to the factory's. The row was added there (53 tests pass), and the Surface, the Epic and the Dream entry now name that file.
+- 2026-12-03: independent review in two fresh sessions (code and tests; chain artifacts and claims) before merge. No blocker. Fixed: the guard test now covers five look-alikes (a suffix after the date, another case, another harness, `.md.query-ran`, no date), the row's comment says the shape is agy-only on purpose, the writer wording says "skill file, or story spec", Epic 82's boundaries and this spec's Verification name `scripts/bmad_drift_check.py` and its test. The PRD and spine restamps first made for the chain-currency edge were reverted: the Spec's memlog line is a bookkeeping event, so only the Epic mint needs the epics stamp.

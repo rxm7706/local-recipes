@@ -303,7 +303,7 @@ _MARSHAL_SRC_REL = "src/shared/packages/pyforge-marshal/src/pyforge/marshal"
 
 #: Declared Tier-3 run-artifact shapes marshal (or its dispatched session) writes, one row
 #: per shape: ``(pattern, classification, writer)``. ``writer`` is the repo-relative
-#: ``file::symbol`` (or skill file) that writes -- or, for a session-written file, names --
+#: ``file::symbol`` (or skill file, or story spec) that writes -- or, for a session-written file, names --
 #: the shape. ``classify()`` consults this list, first match wins; the meta-test in
 #: ``tests/meta/`` keeps it aligned with marshal's own path builders (read as text/ast,
 #: never imported). Six rows moved here from ``classify()`` unchanged, comments included
@@ -473,8 +473,9 @@ TIER3_RUN_ARTIFACTS: tuple[Tier3RunArtifactRule, ...] = (
     # into that story's spec; the file fell through to UNKNOWN and tripped `uncovered` on
     # any machine that holds it, while CI's fresh clone (no Tier-3 files) stayed green.
     # Tier-3, gitignored, written by hand, never pin-gated. The date is required, so a
-    # look-alike without one still HARD-fails. The cited writer is the story spec that
-    # names the shape.
+    # look-alike without one still HARD-fails, and the shape is agy-only on purpose: another
+    # harness's smoke record is its own shape and earns its own row. The cited writer is the
+    # story spec that names the shape.
     _tier3_run_rule(
         r"^implementation-artifacts/agy-smoke-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md$",
         "local:smoke-record",

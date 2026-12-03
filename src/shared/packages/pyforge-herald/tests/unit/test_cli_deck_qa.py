@@ -49,8 +49,11 @@ def test_deck_qa_defaults_repo_root_to_cwd(monkeypatch, tmp_path: Path, capsys):
     assert seen["repo_root"] == tmp_path
 
 
+_IMPORTABLE_SUFFIXES = frozenset({".py", ".pyc", ".so", ".pyd"})
+
+
 def _transport_sources(search_path: list[str]) -> list[Path]:
-    """The importable source of a ``transport`` module or package on ``search_path``.
+    """The importable files of a ``transport`` module or package on ``search_path``.
 
     ``importlib.util.find_spec`` is not that question: a directory holding nothing but a
     stale ``__pycache__`` -- what an untracked ``transport/`` leaves behind once git has
@@ -65,7 +68,12 @@ def _transport_sources(search_path: list[str]) -> list[Path]:
     roots = list(spec.submodule_search_locations or [])
     if not roots:
         return [Path(spec.origin)] if spec.origin else []
-    return sorted(source for root in roots for source in Path(root).rglob("*.py"))
+    return sorted(
+        found
+        for root in roots
+        for found in Path(root).rglob("*")
+        if found.suffix in _IMPORTABLE_SUFFIXES and "__pycache__" not in found.parts
+    )
 
 
 def test_herald_has_no_design_transport_left_to_construct():
@@ -86,14 +94,18 @@ def test_a_stale_bytecode_directory_is_not_a_transport(tmp_path: Path):
     assert _transport_sources([str(tmp_path)]) == []
 
 
-def test_a_transport_package_or_module_with_source_is_found(tmp_path: Path):
-    """The same check still fails when a transport is really there."""
+def test_a_transport_package_or_module_that_can_import_is_found(tmp_path: Path):
+    """The same check still fails when a transport is really there, with source or without."""
     package = tmp_path / "package" / "transport"
     package.mkdir(parents=True)
     (package / "__init__.py").write_text("")
     module = tmp_path / "module"
     module.mkdir()
     (module / "transport.py").write_text("")
+    sourceless = tmp_path / "sourceless" / "transport"
+    sourceless.mkdir(parents=True)
+    (sourceless / "__init__.pyc").write_bytes(b"\0")
 
     assert _transport_sources([str(tmp_path / "package")]) == [package / "__init__.py"]
     assert _transport_sources([str(module)]) == [module / "transport.py"]
+    assert _transport_sources([str(tmp_path / "sourceless")]) == [sourceless / "__init__.pyc"]
