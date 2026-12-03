@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -263,8 +263,8 @@ pages:
       - scripts/detectors.py
       - src/shared/packages/pyforge-doctor/src/pyforge/doctor/sources/__init__.py
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: reference/developer-guide.md
     quadrant: reference
     owner: fleet
@@ -277,8 +277,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: reference/github-workflows.md
     quadrant: reference
     owner: fleet
@@ -287,8 +287,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor
@@ -323,8 +323,8 @@ pages:
       - _bmad-output/projects
       - docs/governance
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800-dirty
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: reference/skills-catalog.md
     quadrant: reference
     owner: steward
@@ -333,8 +333,8 @@ pages:
     sources:
       - .claude/skills
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: reference/station-cheat-sheet.md
     quadrant: reference
     owner: fleet
@@ -344,8 +344,8 @@ pages:
       - pixi.toml
       - src/shared/packages
     stamp:
-      derived_at: '2026-12-02T22:33:59-06:00'
-      tree: 4b8890cab0a6ae318eddfb445451588304114800
+      derived_at: '2026-12-02T22:34:21-06:00'
+      tree: 4e8a37d260b77fd5eb3fbcd99d7b6949aa282559
   - path: reference/station-verify-commands.md
     quadrant: reference
     owner: fleet
