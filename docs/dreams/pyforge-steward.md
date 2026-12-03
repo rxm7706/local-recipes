@@ -9272,7 +9272,7 @@ Both fail on today's lock, on this checkout only, and CI's clean checkout is gre
 ### Operator rulings (accepted 2026-12-03)
 
 The operator accepted the seven recommendations this section was drafted on, the same day, and then ruled
-on the one question that had none (13). They continue the numbering of the rulings above.
+on the one question that had none (13); rulings 14 and 15 confirm the two assumptions the Spec pass made. They continue the numbering of the rulings above.
 
 6. **`local-recipes` after the move.** It is frozen as it is. It keeps composing the task features for one
    rollback window, during which the hook refuses any task a slim environment provides, and then loses
@@ -9302,7 +9302,7 @@ on the one question that had none (13). They continue the numbering of the rulin
     takes mason as a package and not through that feature; with the same line in the Guild feature,
     `pyforge-guild` and `default` gain the package, no other environment moves and the group stays without
     drift.
-14. **The rollback window ends with Story 159.6.** Ruling 6 left its length to the Spec pass, which read it as the merge of the Epic's last Story, the one that stops the environment composing task features, after the solve-group landing. The operator confirmed that reading on 2026-12-03 ("Confirm both"), so the window covers the solve-group landing, the riskiest change, and not only the move of the tasks.
+14. **The rollback window ends with Story 159.6.** Ruling 6 left its length to the Spec pass, which read it as the merge of the Epic's last Story, the one that stops the environment composing task features, after the solve-group landing. The operator confirmed that reading on 2026-12-03 ("Confirm both"), so the window covers the solve-group landing as well as the move of the tasks.
 15. **`cfe`'s size bound is 2.5 GiB on disk.** The bound CAP-5 holds the Guild to, against about 1.9 GB measured in the trial (462 packages, 533 MB download). The operator confirmed it on 2026-12-03 ("Confirm both").
 
 **Constraints:** `local-recipes` is never deleted and `[feature.local-recipes.dependencies]` keeps its
