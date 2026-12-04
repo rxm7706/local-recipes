@@ -2704,7 +2704,7 @@
    ".claude/skills/conda-forge-expert/tests/meta/test_refresh_wave_wiring.py": "13d9d25d4e5d76734370cf34479ad73eb6e96afa",
    ".claude/skills/conda-forge-expert/tests/meta/test_skill_files_tracked.py": "492e8be23f0ac59ff92d836b4238f649587ded1f",
    ".claude/skills/conda-forge-expert/tests/meta/test_skill_md_consistency.py": "fc7ca0e12575df2f9b9d2939830c74719824e1ba",
-   ".claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py": "f34491e4a71f1e9192c8cf05079e35b5d8cf3e65",
+   ".claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py": "37af74b6c14b30f702e642b6c24266c83cd7e061",
    ".claude/skills/conda-forge-expert/tests/meta/test_spec_surface_check.py": "15fd399438a92a67e7f568520d87a73936ce68e0",
    ".claude/skills/conda-forge-expert/tests/meta/test_split_distribution_run_deps.py": "dc7fa6fcacffde3abc0ed2e4f70c8a09c2bd9ba1",
    ".claude/skills/conda-forge-expert/tests/meta/test_unpushed_work_check.py": "70166e3a6b3940541932babe27736b3bf0182e0e",
@@ -3348,7 +3348,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "9e1c7929cc6809bee36ebf1fd831971a6963426c"
+  "memlog": "22c5183465ce01541d9e230425f4fbc9454915de"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -3445,7 +3445,7 @@
    ".claude/scripts/conda-forge-expert/version_downloads.py": "9f43097f135c2e1d5e3de22c25caa7f9e71b2db0",
    ".claude/scripts/conda-forge-expert/vulnerability_scanner.py": "07fe4cbc13a3546b873e3a7358d8651728ff62fd",
    ".claude/scripts/conda-forge-expert/whodepends.py": "7a9bc588b5cb5f69bd3660f303721583f99a5e6d",
-   ".claude/skills/conda-forge-expert/CHANGELOG.md": "810b8e6e053b053c5b35db6587bf0c95c4d46e1a",
+   ".claude/skills/conda-forge-expert/CHANGELOG.md": "b1c7b8dec9d01160f4f3268c1fdc3455225b9161",
    ".claude/skills/conda-forge-expert/INDEX.md": "0acfa9353ae1f1393f68e3328fcb1592c51682bf",
    ".claude/skills/conda-forge-expert/MANIFEST.yaml": "d52b1297bab534182080296d4d69417c855f4da0",
    ".claude/skills/conda-forge-expert/SKILL.md": "847d89eab1ff1eea5ff8b18259fc80a19758eac4",
@@ -3615,9 +3615,9 @@
    ".claude/skills/conda-forge-expert/templates/rust/cli-recipe.yaml": "0e450c3bf2b46f7687306d88047486387380dd9f",
    ".claude/skills/conda-forge-expert/templates/rust/library-recipe.yaml": "71924a89da2345d6dfcc53350e029ca41610a550",
    ".claude/skills/conda-forge-expert/tests/_recipe_trees.py": "e38f277227cc277fc29e1f55be7f990c9cdc9826",
-   ".claude/skills/conda-forge-expert/tests/_skip_guard.py": "c0e2b7f54b989f5384f6e3a210fb602a278dd25d",
+   ".claude/skills/conda-forge-expert/tests/_skip_guard.py": "51150ca204d4123f232ca4af6aca7dc4f25d840c",
    ".claude/skills/conda-forge-expert/tests/_smithy_maintainer_stub.py": "eec498067c59a11530e5cc0787a42a9b985c217f",
-   ".claude/skills/conda-forge-expert/tests/conftest.py": "6223b0b2d34af34b5dd2c10a2e3f4d90b0db3301",
+   ".claude/skills/conda-forge-expert/tests/conftest.py": "fdc5d741fcb27700614d15579a24ae0ae2d9cffc",
    ".claude/skills/conda-forge-expert/tests/data/bom-1.6.schema.json": "515e93df1b9be461b72ccd878e660a576c38ef9c",
    ".claude/skills/conda-forge-expert/tests/data/jsf-0.82.schema.json": "09bdb7c43640da683161882a779cd6d91528b570",
    ".claude/skills/conda-forge-expert/tests/fixtures/conda_smithy/cf_tick_schema.LICENSE": "e52daa678c8f0d4846536919a88cfdf85f6ca0c2",
@@ -3721,7 +3721,7 @@
    ".claude/skills/conda-forge-expert/tests/meta/test_refresh_wave_wiring.py": "13d9d25d4e5d76734370cf34479ad73eb6e96afa",
    ".claude/skills/conda-forge-expert/tests/meta/test_skill_files_tracked.py": "492e8be23f0ac59ff92d836b4238f649587ded1f",
    ".claude/skills/conda-forge-expert/tests/meta/test_skill_md_consistency.py": "fc7ca0e12575df2f9b9d2939830c74719824e1ba",
-   ".claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py": "f34491e4a71f1e9192c8cf05079e35b5d8cf3e65",
+   ".claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py": "37af74b6c14b30f702e642b6c24266c83cd7e061",
    ".claude/skills/conda-forge-expert/tests/meta/test_spec_surface_check.py": "15fd399438a92a67e7f568520d87a73936ce68e0",
    ".claude/skills/conda-forge-expert/tests/meta/test_split_distribution_run_deps.py": "dc7fa6fcacffde3abc0ed2e4f70c8a09c2bd9ba1",
    ".claude/skills/conda-forge-expert/tests/meta/test_unpushed_work_check.py": "70166e3a6b3940541932babe27736b3bf0182e0e",
@@ -3742,7 +3742,7 @@
    ".claude/skills/conda-forge-expert/tests/unit/test_channel_split.py": "7147cbcf372ea4cb9c2689e483f3fe5d1dd83c6c",
    ".claude/skills/conda-forge-expert/tests/unit/test_cisa_kev_fetcher.py": "864ae6df1795438eab144693070a6d64e10cfd47",
    ".claude/skills/conda-forge-expert/tests/unit/test_clean_mirror_env.py": "d8c6d737be0f2a4287ec42c244aac01f85a0e555",
-   ".claude/skills/conda-forge-expert/tests/unit/test_conda_forge_atlas_build.py": "18b29b607b536ca04972b98c8a46d97a9d3e347f",
+   ".claude/skills/conda-forge-expert/tests/unit/test_conda_forge_atlas_build.py": "5f43be2374bc559844269a6fd225480ec6f681e6",
    ".claude/skills/conda-forge-expert/tests/unit/test_conda_forge_server_postprocessors.py": "8389fd213203a075b166ad7861825bb793fb1fa2",
    ".claude/skills/conda-forge-expert/tests/unit/test_cve_manager.py": "185d9832ff7704fe056a55732849885241f32782",
    ".claude/skills/conda-forge-expert/tests/unit/test_cwe_catalog_fetcher.py": "82e47ac81854976f16bfae9bed298140d69b58f4",
@@ -3933,7 +3933,7 @@
    "src/shared/packages/pyforge-mason/tests/unit/test_render.py": "67fc086a7a3683404572c85e683a50eca5b2a80c",
    "src/shared/packages/pyforge-mason/tests/unit/test_resolve.py": "484242b0511ae5445141220040d003f608623b98"
   },
-  "memlog": "96e16437f4f3ba642562206ab272b522b1580abf"
+  "memlog": "e6425ba5ab715fbad5b9bc6cc5b3701fe5082cbb"
  },
  "pyforge-scribe/spec-pyforge-scribe": {
   "files": {

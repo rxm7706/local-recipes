@@ -19,8 +19,13 @@ from types import ModuleType
 import pytest
 
 # The full net's skip guard (mason Story 51.1): a no-op unless CFE_NET_SKIP_GUARD=1,
-# which the `test-ci` task sets. Importing the hook registers it for this suite.
-from _skip_guard import pytest_sessionfinish  # noqa: F401
+# which the `test-ci` task sets. Importing the hooks registers them for this suite.
+from _skip_guard import (  # noqa: F401
+    pytest_collectreport,
+    pytest_runtest_logreport,
+    pytest_sessionfinish,
+    pytest_sessionstart,
+)
 
 SKILL_DIR = Path(__file__).resolve().parent.parent
 SCRIPTS_DIR = SKILL_DIR / "scripts"

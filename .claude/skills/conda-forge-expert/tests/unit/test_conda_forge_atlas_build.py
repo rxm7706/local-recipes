@@ -100,7 +100,12 @@ class TestBuildPhaseSelection:
         back to the real `.claude/data/conda-forge-expert/cf_atlas.db` races every
         other worker that reads or writes it.
         """
-        real_db = atlas_mod.DB_PATH
+        real_db, real_meta = atlas_mod.DB_PATH, atlas_mod.META_PATH
+
+        def _state(path):
+            return path.stat().st_mtime_ns if path.exists() else None
+
+        before = (_state(real_db), _state(real_meta))
         self._stub_db(monkeypatch, tmp_path, atlas_mod)
         self._stub_phases(monkeypatch, atlas_mod)
         conn = atlas_mod.open_db()
@@ -112,7 +117,7 @@ class TestBuildPhaseSelection:
         assert atlas_mod.cmd_build(args) == 0
         assert (tmp_path / "cf_atlas.db").exists()
         assert (tmp_path / "cf_atlas_meta.json").exists()
-        assert real_db != tmp_path / "cf_atlas.db"
+        assert (_state(real_db), _state(real_meta)) == before
 
     def test_build_skip_arg_excludes_phases(
         self, monkeypatch, tmp_path, atlas_mod,

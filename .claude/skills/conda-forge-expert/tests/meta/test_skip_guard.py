@@ -56,14 +56,58 @@ def test_passes():
 '''
 
 
-def _run(tmp_path: Path, body: str, *, guard: bool, workers: int = 0) -> subprocess.CompletedProcess:
+_UNEXPECTED_IN_SETUP = '''
+import pytest
+
+
+@pytest.fixture
+def smithy():
+    pytest.skip("conda-smithy is not installed")
+
+
+def test_lint(smithy):
+    pass
+'''
+
+_QUIET = '''
+import pytest
+
+
+@pytest.mark.xfail(reason="tool missing")
+def test_xfailed():
+    assert False
+
+
+@pytest.mark.xfail(reason="tool missing")
+def test_xpassed():
+    pass
+
+
+@pytest.mark.skipif(True, reason="cf_atlas.db missing or empty")
+def test_expected_skipif():
+    pass
+
+
+def test_deselected_tool_missing():
+    pytest.skip("conda-smithy is not installed")
+
+
+def test_passes():
+    pass
+'''
+
+
+def _run(
+    tmp_path: Path, body: str, *, guard: bool, workers: int = 0, extra: tuple[str, ...] = ()
+) -> subprocess.CompletedProcess:
     (tmp_path / "pytest.ini").write_text("[pytest]\n")
     (tmp_path / "test_case.py").write_text(body)
     env = {k: v for k, v in os.environ.items() if k != _skip_guard.ENV}
     env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(TESTS_DIR), env.get("PYTHONPATH")]))
     if guard:
         env[_skip_guard.ENV] = "1"
-    cmd = [sys.executable, "-m", "pytest", "-p", "_skip_guard", "-p", "no:cacheprovider", "-q", str(tmp_path)]
+    quiet = () if "no:terminal" in extra else ("-q",)  # -q belongs to the terminal plugin
+    cmd = [sys.executable, "-m", "pytest", "-p", "_skip_guard", "-p", "no:cacheprovider", *quiet, *extra, str(tmp_path)]
     if workers:
         cmd += ["-n", str(workers)]
     return subprocess.run(cmd, cwd=tmp_path, env=env, capture_output=True, text=True, timeout=120)
@@ -87,8 +131,25 @@ def test_an_unexpected_module_skip_fails_a_run_under_xdist(tmp_path):
     assert "cfe_skip_guard_no_such_module" in result.stdout
 
 
+def test_an_unexpected_skip_in_fixture_setup_fails_a_run(tmp_path):
+    result = _run(tmp_path, _UNEXPECTED_IN_SETUP, guard=True)
+    assert result.returncode == pytest.ExitCode.TESTS_FAILED, result.stdout + result.stderr
+    assert "conda-smithy is not installed" in result.stdout
+
+
+def test_the_guard_holds_without_the_terminal_reporter(tmp_path):
+    result = _run(tmp_path, _UNEXPECTED_IN_TEST, guard=True, extra=("-p", "no:terminal"))
+    assert result.returncode == pytest.ExitCode.TESTS_FAILED, result.stdout + result.stderr
+    assert "conda-smithy is not installed" in result.stderr
+
+
 def test_an_expected_skip_passes(tmp_path):
     result = _run(tmp_path, _EXPECTED, guard=True)
+    assert result.returncode == pytest.ExitCode.OK, result.stdout + result.stderr
+
+
+def test_xfail_xpass_an_expected_skipif_and_a_deselected_skip_pass_under_xdist(tmp_path):
+    result = _run(tmp_path, _QUIET, guard=True, workers=2, extra=("-k", "not deselected"))
     assert result.returncode == pytest.ExitCode.OK, result.stdout + result.stderr
 
 
@@ -98,8 +159,13 @@ def test_without_the_variable_an_unexpected_skip_passes(tmp_path):
 
 
 def test_the_suite_conftest_registers_the_guard(request):
-    impls = request.config.hook.pytest_sessionfinish.get_hookimpls()
-    assert _skip_guard.pytest_sessionfinish in {impl.function for impl in impls}
+    for hook, impl in (
+        (request.config.hook.pytest_sessionfinish, _skip_guard.pytest_sessionfinish),
+        (request.config.hook.pytest_sessionstart, _skip_guard.pytest_sessionstart),
+        (request.config.hook.pytest_collectreport, _skip_guard.pytest_collectreport),
+        (request.config.hook.pytest_runtest_logreport, _skip_guard.pytest_runtest_logreport),
+    ):
+        assert impl in {hookimpl.function for hookimpl in hook.get_hookimpls()}, hook.name
 
 
 def test_the_full_net_task_runs_under_xdist_with_the_guard_on():
