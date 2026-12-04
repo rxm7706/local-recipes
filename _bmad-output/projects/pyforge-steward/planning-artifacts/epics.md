@@ -8427,6 +8427,22 @@ So that its 283 to 359 s of serial builds take about as long as the longest one.
 **And** a failed build still reds the step, with its log
 **Status:** done
 
+### Story 117.48: A green full preflight answers for every job that runs only on main
+
+As the operator who merges on a green local preflight,
+I want each CI job that runs only on the push to main to have a local twin the preflight runs, or a written reason it cannot,
+So that a merge never meets a failure on main that no local run could have shown.
+
+**Type:** chore • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-159 (amended 2026-12-04: the twin rule reaches the jobs that run only on main) and CAP-175 / FR-49 (ruling D1, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py` (`main_only_jobs`, `job_can_run`, a `trigger: main` twin judged as the push to main, the touched rule), `preflight.py` (the touched cut reads it), `pixi.toml` (`pr-preflight-lanes` gains `{ task = "test-ci", environment = "cfe" }`), `environment.yaml` (regenerated), `docs/governance/ci-surfaces.yaml` (the full net's `local_twin: test-ci`; `trigger: main` on `pages.deploy` and the three `kedro-viz-publish` jobs; `local_twin_waived` on nine rows), `docs/governance/ci-surfaces.schema.json` (`local_twin_waived`), steward's `tests/meta/test_ci_twin_coverage.py`, `tests/meta/test_pull_request_exempt_surfaces.py`, `tests/meta/test_station_tests_trigger_map.py`, `tests/unit/test_preflight_selection.py`, `tests/unit/test_preflight_main_only.py` (new), the docs pages that describe the twin rule
+**Spec:** `planning-artifacts/specs/spec-117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main.md`
+**Given** the full CFE net's `TestReadPixiConfig` failure sat on `main` through five pushes (fixed in PR #2471) while every local preflight was green, because the net's job runs on the push to main and never on a pull request (ruling D1), its registry row named no local twin, and the twin guard skipped every `trigger: main` row; and ten jobs run only on main, four of them with no `trigger: main` mark (`pages.deploy`, `kedro-viz-publish.changes`, `.publish`, `.vizro`)
+**When** `test-ci` in `cfe` becomes the full net's local twin and a lane of `pr-preflight-lanes`, a `trigger: main` twin is judged as the push to main (its workflow's `on.push` paths and its job's `if:` read for that push) in a full run and a touched run alike, the registry's `trigger: main` marks are held to the jobs the workflows run only on main, and each such row names a twin some lane runs or a `local_twin_waived` reason
+**Then** a diff the push to main would run the full net for (a CFE script, `pixi.toml`, `pixi.lock`) runs `test-ci` locally, a diff it would not leaves it out, and a meta-test reds a main-only job with neither a twin some lane runs nor a waiver, an unmarked main-only job, and a mark the workflow does not bear out
+**And** pull requests still run only `test-ci-meta` from the CFE net (D1 holds), no workflow, trigger, path filter or `if:` moves, no container build joins the preflight, and the `test-ci` task and the CFE suite do not change
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,

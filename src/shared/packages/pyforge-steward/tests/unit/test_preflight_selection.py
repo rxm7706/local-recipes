@@ -538,6 +538,14 @@ def _oracle_fires(repo: Path, workflow: str, changed: list[str]) -> bool:
     return any(_oracle_match(p.split("/"), c.split("/")) for p in paths["paths"] for c in changed)
 
 
+def _oracle_main_push_fires(repo: Path, workflow: str, changed: list[str]) -> bool:
+    """Story 117.48: whether the push to main that merges ``changed`` starts the workflow (its ``on.push`` paths)."""
+    data = yaml.safe_load((repo / ".github" / "workflows" / workflow).read_text(encoding="utf-8"))
+    push = data[True]["push"]
+    assert "main" in push["branches"]
+    return any(_oracle_match(p.split("/"), c.split("/")) for p in push["paths"] for c in changed)
+
+
 def _oracle_push_fires(repo: Path, workflow: str, changed: list[str]) -> bool:
     data = yaml.safe_load((repo / ".github" / "workflows" / workflow).read_text(encoding="utf-8"))
     triggers = data.get("on", data.get(True))
@@ -614,6 +622,8 @@ def oracle_selection(repo: Path, tmp_path: Path) -> set[str]:
     }  # no paths filter
     if _oracle_fires(repo, "cfe-regression-net.yml", changed):
         chosen.add("test-ci-meta")  # Story 117.8 (ruling D1): the PR runs the CFE meta lane; the full net runs on main
+    if _oracle_main_push_fires(repo, "cfe-regression-net.yml", changed):
+        chosen.add("test-ci")  # Story 117.48: the full net's twin runs when the push to main that merges the diff would
     if _oracle_fires(repo, "platform-ci.yml", changed):
         # Story 153.2: the registry names this lane the twin of the `checks` and `test` jobs, which run on every pull
         # request the workflow fires for while no pause is set.
@@ -1231,11 +1241,24 @@ def test_twin_jobs_reads_each_ci_job_row_s_first_twin_word() -> None:
     assert preflight_ci.twin_jobs({}, "lane") == {}
 
 
+def _registry_without_trigger(*row_ids: str) -> str:
+    """The real registry with the ``trigger`` key removed from the rows ``row_ids`` name."""
+    data = yaml.safe_load((REPO_ROOT / REGISTRY_REL).read_text(encoding="utf-8"))
+    for row in data["surfaces"]:
+        if isinstance(row, dict) and row.get("id") in row_ids:
+            row.pop("trigger", None)
+    return yaml.safe_dump(data, sort_keys=False)
+
+
 def test_a_twin_runs_only_when_its_job_s_own_if_holds(tmp_path: Path) -> None:
-    """CI's own rules decide, the job's ``if:`` among them: Platform CI's ``container`` job runs on a push to main,
-    never on a pull request, so its twin (``platform-ci-local``, as the registry names it) is not selected for a
-    platform diff even though the workflow fires."""
-    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"})
+    """CI's own rules decide, the job's ``if:`` among them: Platform CI's ``container`` job never runs on a pull request.
+    Read as a pull request's job -- its row without ``trigger: main`` -- its twin (``platform-ci-local``, as the
+    registry names it) is not selected for a platform diff even though the workflow fires."""
+    repo = make_repo(
+        tmp_path,
+        {PLATFORM_TEST_FILE: "x = 1\n"},
+        registry=_registry_without_trigger("platform-ci.container", "platform-ci.container-dbgpt"),
+    )
     _, pixi = lanes_and_pixi(repo)
     lane = _L("platform-ci-local")
     selection = preflight_ci.select_lanes(repo, [lane], pixi)
@@ -1243,6 +1266,83 @@ def test_a_twin_runs_only_when_its_job_s_own_if_holds(tmp_path: Path) -> None:
     assert not only.selected
     assert only.workflow == "platform-ci.yml"
     assert "'container'" in only.rule and "evaluates to False" in only.rule
+
+
+# ---------------------------------------------------------------------------
+# Steward Story 117.48 (CAP-159 amended 2026-12-04): a twin of a job that runs only on main is judged as the push
+# ---------------------------------------------------------------------------
+
+CFE_NET_TWIN = "test-ci"
+CFE_NET_ROW = "cfe-regression-net.cfe-regression-net"
+CFE_SCRIPT = ".claude/skills/conda-forge-expert/scripts/x.py"
+
+
+def _cfe_lanes(repo: Path) -> tuple[list[preflight.Lane], dict]:
+    lanes, pixi = lanes_and_pixi(repo)
+    return [lane for lane in lanes if lane.task in (CFE_NET_TWIN, "test-ci-meta")], pixi
+
+
+def test_the_full_cfe_net_is_a_lane_of_pr_preflight_in_cfe() -> None:
+    """AC1: ``pr-preflight-lanes`` runs ``test-ci`` in the ``cfe`` environment, beside ``test-ci-meta`` in the Guild."""
+    lanes, _ = lanes_and_pixi(REPO_ROOT)
+    keys = {(lane.task, lane.environment) for lane in lanes}
+    assert {(CFE_NET_TWIN, "cfe"), ("test-ci-meta", INVOKING_ENV)} <= keys
+
+
+@pytest.mark.parametrize("path", [CFE_SCRIPT, "pixi.lock"], ids=["cfe-script", "pixi-lock"])
+def test_a_diff_the_push_to_main_runs_the_net_for_selects_its_twin(tmp_path: Path, path: str) -> None:
+    """AC2: the full net's job never runs on a pull request, so its twin is judged as the push to main: a path its
+    ``on.push`` names selects it, and a touched run keeps it. Mutation: judge the twin through ``on.pull_request``
+    (drop the main-only branch of ``sites_for``) -- the job's ``if:`` is false there and the lane is never selected."""
+    repo = make_repo(tmp_path, {path: "x = 1\n"})
+    lanes, pixi = _cfe_lanes(repo)
+    selection = preflight_ci.select_lanes(repo, lanes, pixi)
+    net = verdict(selection, CFE_NET_TWIN)
+    assert net.selected
+    assert "on the push to main" in net.reason and CFE_NET_ROW in net.reason
+    cut = preflight.touched_cut(repo, [lane for lane in lanes if selection.is_selected(lane)], pixi, selection)
+    kept = {key[0]: why for key, why in cut.reasons}
+    assert CFE_NET_TWIN in kept
+    assert "runs only on main" in kept[CFE_NET_TWIN]
+
+
+def test_a_diff_the_push_to_main_does_not_run_the_net_for_leaves_its_twin_out(tmp_path: Path) -> None:
+    """AC2: a path the workflow's ``on.push`` does not name selects no full net, as main would run none."""
+    repo = make_repo(tmp_path, {"docs/how-to/x.md": "x\n"})
+    lanes, pixi = _cfe_lanes(repo)
+    net = verdict(preflight_ci.select_lanes(repo, lanes, pixi), CFE_NET_TWIN)
+    assert not net.selected
+    assert net.workflow == "cfe-regression-net.yml"
+    assert "on.push.paths" in net.rule
+
+
+def test_a_twin_row_without_trigger_main_is_judged_as_a_pull_request(tmp_path: Path) -> None:
+    """AC2, the trap: read as a pull request's job, the full net's ``if:`` (``github.event_name != 'pull_request'``)
+    is false, so without the row's ``trigger: main`` the twin is never selected, whatever the diff."""
+    repo = make_repo(tmp_path, {CFE_SCRIPT: "x = 1\n"}, registry=_registry_without_trigger(CFE_NET_ROW))
+    lanes, pixi = _cfe_lanes(repo)
+    net = verdict(preflight_ci.select_lanes(repo, lanes, pixi), CFE_NET_TWIN)
+    assert not net.selected
+    assert "evaluates to False" in net.rule
+
+
+def test_main_only_twin_jobs_reads_the_rows_that_say_trigger_main() -> None:
+    registry = {
+        "surfaces": [
+            {"id": "w.a", "workflow": ".github/workflows/w.yml", "job": "a", "kind": "ci-job", "local_twin": "lane"},
+            {
+                "id": "w.b",
+                "workflow": ".github/workflows/w.yml",
+                "job": "b",
+                "kind": "ci-job",
+                "local_twin": "lane --x",
+                "trigger": "main",
+            },
+            {"id": "w.c", "workflow": ".github/workflows/w.yml", "job": "c", "kind": "ci-job", "trigger": "main"},
+        ]
+    }
+    assert preflight_ci.main_only_twin_jobs(registry, "lane") == frozenset({("w.yml", "b")})
+    assert preflight_ci.main_only_twin_jobs(registry, "other") == frozenset()
 
 
 def test_a_twin_lane_holds_no_service_mutex(tmp_path: Path) -> None:

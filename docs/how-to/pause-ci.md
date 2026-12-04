@@ -118,6 +118,10 @@ that a pause alone deselects is a paused lane like any other: the banner names i
 skipped, and `--ignore-ci-pauses` runs it. Its switch is read from its job row, or, when that row has none, from
 its workflow's row: `PAUSE_PLATFORM_CI` on the `platform-ci` row pauses the Platform CI twin.
 
+A row that says `trigger: main` is a job that runs on the push to `main` and never on a pull request. Its twin is
+judged as that push, and its pause switch is read the same way. `test-ci` is the full CFE net's twin. A main-only row
+with no twin a preflight lane runs gives its reason in `local_twin_waived`.
+
 When `pyforge.steward.ci_pause_control` is on, it also prints one advisory line per red `main` run in
 `.steward/ci-status.json`, naming every surface row that shares the run, for example
 `preflight: main is red on <surface>, <surface>: failure, run 123 (…)`, so a landing knows `main` is broken before it

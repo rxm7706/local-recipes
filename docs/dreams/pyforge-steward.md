@@ -9370,3 +9370,23 @@ kept the upstream row drafted rather than reopen it.
   the caller sizes `-n auto`. **Constraints:** no task, `run:` line, trigger, path filter or shard count moves; Platform
   CI keeps its own `-n 4`; a job that gets slower or fails with four workers keeps two and is named in the story spec.
   No flag (a chore). Owner `spec-pyforge-steward`.
+
+## 2026-12-04 — A green full preflight answers for what main runs
+
+- **2026-12-04 (a green full preflight answers for what main runs) — Found and ruled:** the full CFE net's
+  `TestReadPixiConfig` failure sat on `main` through five pushes (fixed in PR #2471) while every local preflight was
+  green. Under ruling D1 the net's job (`cfe-regression-net.cfe-regression-net`) runs on the push to `main` and never on
+  a pull request, its registry row names no local twin, and `pr-preflight-lanes` runs `test-ci-meta`, never `test-ci`;
+  the twin guard (Story 153.2) skips every `trigger: main` row. Read from the workflows on 2026-12-04, ten jobs run on
+  that push and never on a pull request: the three image builds, the two golden-path jobs, the full CFE net,
+  `pages.deploy` and the three `kedro-viz-publish` jobs. The last four carried no `trigger: main` mark, because the mark
+  is typed by hand. **Ruled** (operator, 2026-12-04, "Run it here", on the recommendation to keep D1 and close the gap
+  locally): pull requests keep only the meta subset; `test-ci` in `cfe` becomes the full net's local twin, judged as
+  the push to main (its workflow's `on.push` paths and its job's `if:` read for that push) in a full run and a touched
+  run alike; the registry's `trigger: main` marks are held to the workflows; and each such job names a twin some lane
+  runs or a written reason none can (`local_twin_waived`: a container engine it needs, or something it publishes).
+  `test-ci-meta` stays, since it runs the meta tests in the Guild environment with its own skips. **For steward:** this
+  entry binds `CAP-159` (amended: the twin rule reaches the jobs that run only on main) and works with `CAP-175`
+  (ruling D1, no text change); it decomposes as one Story under Epic 117 (117.48). **Constraints:** no workflow,
+  trigger, path filter or `if:` moves; no container build joins the preflight; the CFE suite and its `test-ci` task do
+  not change. No flag (a chore). Owner `spec-pyforge-steward`.

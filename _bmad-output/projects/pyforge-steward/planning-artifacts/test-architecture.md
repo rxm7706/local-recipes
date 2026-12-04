@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: e4c68504c977c105
-story_count: 605
-test_file_count: 189
+source_fingerprint: 1ea17cfcd78fb4b3
+story_count: 606
+test_file_count: 190
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 605
+- **Stories parsed:** 606
 - **Epics parsed:** 160
-- **Test files inventoried:** 189 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 190 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e4c68504c977c105`
+- **Source fingerprint:** `1ea17cfcd78fb4b3`
 
 ## Risk Assessment
 
@@ -335,6 +335,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_docs_site_mutex.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_inherited_pytest_addopts.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_identity.py` | unit | none observed |
+| `src/shared/packages/pyforge-steward/tests/unit/test_preflight_main_only.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py` | unit | none observed |
 | `src/shared/packages/pyforge-steward/tests/unit/test_preflight_scope.py` | unit | none observed |
@@ -864,6 +865,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.45 | Scribe's live half runs on every team-memory edit | none observed |
 | 117.46 | The golden-path promotion runs beside the container smokes, and a gate publis... | none observed |
 | 117.47 | The golden-path promotion builds its three images at once | none observed |
+| 117.48 | A green full preflight answers for every job that runs only on main | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |

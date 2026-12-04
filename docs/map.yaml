@@ -100,8 +100,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-03T16:43:27-06:00'
-      tree: 5b919ffd68b6b66c530b1e9a86160c5ed4fb8a4b
+      derived_at: '2026-12-04T14:27:14-06:00'
+      tree: f455f6ebbe5b87cc63e9cd538f09a801b22d77f6-dirty
   - path: how-to/pause-ci.md
     quadrant: how-to
     owner: pyforge-steward
@@ -277,8 +277,8 @@ pages:
     sources:
       - pixi.toml
     stamp:
-      derived_at: '2026-12-03T16:43:27-06:00'
-      tree: 5b919ffd68b6b66c530b1e9a86160c5ed4fb8a4b
+      derived_at: '2026-12-04T14:27:14-06:00'
+      tree: f455f6ebbe5b87cc63e9cd538f09a801b22d77f6-dirty
   - path: reference/github-workflows.md
     quadrant: reference
     owner: fleet
