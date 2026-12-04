@@ -4666,3 +4666,26 @@ So that the row can close without a new capability.
 **Then** the row is `resolved` with a resolution line dated 2026-11-29, and `mason`'s package suite, live-tree suite and `lint-types` exit 0
 **And** a fix bigger than about 30 lines, or one that needs a ruling, a governance file, a Spec text change or an outward act, stays `open` and is named in the story spec's Spec Change Log
 **Status:** done
+
+## Epic 51: The full CFE net runs under xdist, and a skip it does not expect fails it (spec-pyforge-steward:CAP-175)
+
+Minted 2026-12-04 from the station Dream's entry of the same date on the operator rulings of 2026-12-03 ("do all the steps", on the four-step plan to cut the `cfe-regression-net` job by 80%) and 2026-12-04 ("env audit landed, start the CFE speed-up"). Steward Epic 159 moved the net into `cfe` and dropped its disk step; the suite is still one pytest process.
+**HARD boundaries:**
+- The same tests run, pass and skip; no test is deleted, skipped or re-marked to gain time.
+- No flag, and no capability text of `spec-pyforge-mason` moves. The `conda-forge-expert` retro and CHANGELOG entry close the story.
+
+### Story 51.1: The full CFE net runs under xdist, and a skip it does not expect fails it
+
+As the operator waiting on the `cfe-regression-net` job,
+I want `test-ci` to run under xdist and to fail on a skip the net does not expect,
+So that the job answers in under two minutes, and a tool a slimmer environment drops cannot hide as a skip.
+
+**Type:** chore • **Effort:** S • **Deps:** steward 159.4, mason 48.1 • **FR/AD:** spec-pyforge-steward:CAP-175 (realized here; no text change in this station's Spec); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `pixi.toml` (the `test-ci` task), `.github/workflows/cfe-regression-net.yml` (comments), `.claude/skills/conda-forge-expert/tests/_skip_guard.py` (new), `.claude/skills/conda-forge-expert/tests/conftest.py`, `.claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py` (new), `.claude/skills/conda-forge-expert/CHANGELOG.md`, `.claude/skills/conda-forge-expert/SKILL.md`, `.claude/skills/conda-forge-expert/MANIFEST.yaml`, `.claude/skills/conda-forge-expert/config/skill-config.yaml`, `docs/how-to/pixi-tasks.md` (regenerated)
+**Spec:** `planning-artifacts/specs/spec-51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it.md`
+**Given** main `e82256c05f`, where `pixi run -e cfe test-ci` is one process: 154 s on a 16-thread machine for `9689 passed, 30 skipped`, and 125 s of the 165 s job in run 47227835580
+**When** the task passes `-n auto --dist loadgroup` and sets `CFE_NET_SKIP_GUARD=1`, and the suite's conftest fails the session on a skip whose reason is not on the net's expected list
+**Then** the suite passes with the same passed and skipped counts, under 60 s with `-n 4`, and the `cfe-regression-net` job dispatched on the branch takes under 119 s (80% under the 594 s of run 47082094341)
+**And** a test holds that an unexpected skip fails a run, serial and under xdist, and that an expected one does not
+**Status:** backlog

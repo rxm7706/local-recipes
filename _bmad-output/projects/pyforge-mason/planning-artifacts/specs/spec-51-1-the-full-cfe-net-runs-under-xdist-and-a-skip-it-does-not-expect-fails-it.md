@@ -1,0 +1,85 @@
+---
+title: '51.1: The full CFE net runs under xdist, and a skip it does not expect fails it'
+type: 'chore'
+created: '2026-12-04'
+status: 'ready-for-dev'
+story: 51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it
+spec: spec-pyforge-mason
+difficulty: 'easy'
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - 'pixi.toml'
+  - '.github/workflows/cfe-regression-net.yml'
+  - '.claude/skills/conda-forge-expert/tests/_skip_guard.py'
+  - '.claude/skills/conda-forge-expert/tests/conftest.py'
+  - '.claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py'
+  - '.claude/skills/conda-forge-expert/CHANGELOG.md'
+  - '.claude/skills/conda-forge-expert/SKILL.md'
+  - '.claude/skills/conda-forge-expert/MANIFEST.yaml'
+  - '.claude/skills/conda-forge-expert/config/skill-config.yaml'
+  - 'docs/how-to/pixi-tasks.md'
+context:
+  - _bmad-output/projects/pyforge-mason/planning-artifacts/specs/spec-pyforge-mason/SPEC.md
+  - _bmad-output/projects/pyforge-mason/planning-artifacts/epics.md
+  - docs/dreams/pyforge-mason.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Problem:** the full CFE net, `test-ci`, is one pytest process. Steward Epic 159 moved it into `cfe` and removed the disk step, so the `cfe-regression-net` job fell from 594 s (run 47082094341) to 140 to 165 s, but 97 to 129 s of that is the serial suite. The move also showed a gap: when an environment loses a tool, the tests that need it skip, and a skip does not fail the job.
+
+**Approach:** pass `-n auto --dist loadgroup` in the `test-ci` task (the `cfe` environment already has `pytest-xdist`), and set `CFE_NET_SKIP_GUARD=1` in the task's environment. A small pytest plugin, `tests/_skip_guard.py`, loaded from the suite's conftest, reads every skip report on the controlling process (xdist forwards test and collection skips there) and, under that variable, fails the session when a skip's reason matches none of the net's expected reasons: the absent `cf_atlas.db`, a script without `--help`, the absent dashboard page, and a worktree with no `.git/info/exclude`.
+
+Ledger key: `51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it`.
+
+### Living CAP citations
+
+- spec-pyforge-steward:CAP-175 (every pytest lane goes under xdist where its tests allow; realized here, no text change in this station's Spec).
+- No AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- Read every verdict from its exit code, never through a pipe.
+- Measure before and after with the same command on the same machine.
+- Write the guard's test first and run it red before the guard exists.
+- Invoke the `conda-forge-expert` skill before the edit and close with its retro and a CHANGELOG entry.
+
+**Never:**
+- Never delete, skip or re-mark a test to gain time.
+- Never widen the expected-skip list to hide a tool the net needs.
+- Never move the PR lane (`test-ci-meta`) or the net's triggers.
+
+## Acceptance Criteria
+
+**Given** the net as one process
+**When** the task runs it under xdist with the skip guard on
+**Then** it passes with the same passed and skipped counts
+**And** an unexpected skip fails the run, serial and under xdist
+
+- **AC1 — The net passes with the counts it had, under xdist.** Expected: exit 0, `9689 passed, 30 skipped` in a worktree (29 skipped in CI, which has `.git/info/exclude`) plus the tests this story adds.
+
+  ```bash
+  pixi run --frozen -e cfe test-ci
+  ```
+
+- **AC2 — The guard's test passes.** Expected: exit 0.
+
+  ```bash
+  pixi run --frozen -e cfe pytest .claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py -q
+  ```
+
+- **AC3 — The job meets the budget.** Expected: the `cfe-regression-net` job, dispatched on the branch, concludes `success` in under 119 s.
+
+</intent-contract>
+
+## Evidence (2026-12-04)
+
+Main `e82256c05f`, a 16-thread machine, the `cfe` environment: serial 153.7 s, `-n 4 --dist loadgroup` 54.7 s, `-n auto --dist loadgroup` 35.8 s, each `9689 passed, 30 skipped, 1 xpassed`. The slowest tests serially: `test_all_recipe_yaml_parse` 15.0 s, `test_30_requests_at_3rps_takes_at_least_10s` 6.7 s, `test_hard_timeout_raises_when_runner_blocks` 5.5 s; none sets the wall under xdist. CI's 29 skips (run 47227835580): 13 and 11 for the absent `cf_atlas.db`, 4 scripts without `--help`, 1 absent dashboard page.
