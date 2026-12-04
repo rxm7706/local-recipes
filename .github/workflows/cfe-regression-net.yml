@@ -139,6 +139,10 @@ jobs:
     # (7,792 tests, ~80 s) in the slim pyforge-guild env, with no `cfe` restore. The same pixi task runs
     # locally. BLOCKING like the full net: its exit code stands.
     runs-on: ubuntu-latest
+    # steward Story 160.1: two workers, not the workflow's four. The meta suite is many cheap tests, and four ran slower
+    # than its two-worker median in both samples (PR #2488 and run 47409776619).
+    env:
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

@@ -846,6 +846,8 @@ jobs:
       # value already set -- a job-level value would send Playwright and test_wasm_smoke.py's
       # _chromium_executable() to an empty directory.
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-atlas.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 four ran slower than this job's two-worker median in both samples.
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -930,6 +932,8 @@ jobs:
         group: ${{ fromJSON(needs.changes.outputs.atlas_live_groups) }}
     env:
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path=tests/durations/pyforge-atlas-live.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 four ran slower than this job's two-worker median in both samples.
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1329,6 +1333,8 @@ jobs:
         group: ${{ fromJSON(needs.changes.outputs.marshal_groups) }}
     env:
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-marshal.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 four ran slower than this job's two-worker median in both samples.
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1377,6 +1383,8 @@ jobs:
         group: ${{ fromJSON(needs.changes.outputs.marshal_live_groups) }}
     env:
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-marshal-live.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 four ran slower than this job's two-worker median in both samples.
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:

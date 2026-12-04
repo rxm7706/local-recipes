@@ -98,6 +98,10 @@ jobs:
     # render: python scripts/ci_surface_gates.py --render
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
     runs-on: ubuntu-latest
+    # steward Story 160.1: the stdlib part keeps two workers; on PR #2488 four ran slower than its two-worker median in
+    # both samples, while the library part ran faster on four.
+    env:
+      PYTEST_XDIST_AUTO_NUM_WORKERS: ${{ matrix.part == 'stdlib' && '2' || '4' }}
     # 25, not 15 (doctor Story 47.1): GitHub cancelled this job at 15 minutes on main 8d04520770
     # (run 38523258032: tests/scripts 8m00s, then the aggregate step cancelled 6m41s in) and on PRs #2204 and #2205.
     timeout-minutes: 25
