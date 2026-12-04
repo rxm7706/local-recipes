@@ -6,7 +6,7 @@ status: 'done'
 story: 87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main
 spec: spec-pyforge-marshal
 difficulty: 'easy'
-review_loop_iteration: 1
+review_loop_iteration: 2
 followup_review_recommended: false
 declared_low_risk: false
 surface:
@@ -42,22 +42,24 @@ warnings: []
 5. **Smaller gaps, also from that review:**
    - a kept remote row still read `DELETE` (N1);
    - a raise mid-loop skipped the manifest rewrite (N2);
-   - an unreadable preserve tag (no trailers) raised out of engine-scratch classification (N3).
+   - an unreadable preserve tag (no trailers) raised out of engine-scratch classification (N3). The round-2 review found that the first fix for 4 reused a local twin that merely contains the tip, so a twin at a never-pushed descendant published its commits to `origin` (R2-B1); and that `origin`'s own twin at a descendant was not read as a hold (R2-N1).
 
-**Approach:** Test first, against real git with a bare `origin`. All 13 new cases were red on the `origin/main` script. The seven added after the review were also red on the first PR head, `b86231e2f7`.
+**Approach:** Test first, against real git with a bare `origin`. All 16 new cases were red on the `origin/main` script. The seven added after the first review were also red on the first PR head, `b86231e2f7`, and the three added after the second were red on `2d756d4bcf`.
 
 The Spec's choice, recorded in the station Dream's 2026-12-04 entry: a twin that cannot reach origin is a finding, not a new name.
 
 - **`ensure_local_archive_twin`** returns `(None, reason)` in these cases, and every caller keeps the branch:
   - a `PreserveRefError` from the renderer (the reason names the manual route of the team rule PR #2480 captured, including sending the tag to origin);
   - a local twin name that holds a commit not containing the tip;
-  - for an origin delete, a twin name origin serves for another commit.
+  - a local twin at any commit but the tip, a descendant included (its extra commits are never published for the operator);
+  - for an origin delete, a twin name origin serves for a commit that does not contain the tip, with a fetch hint when this clone lacks that commit.
 - **Origin deletes need an origin hold.** `write_and_push_archive_twin`, the one twin path for origin deletes, first reads origin's `preserve/` and `archive/` tags with one `git ls-remote`. It skips the twin only when one of these holds on origin itself:
   - the tip is an ancestor of `origin/main`;
   - origin serves a tag at the tip;
-  - a local tag that contains the tip is the same object origin serves.
+  - a local tag that contains the tip is the same object origin serves;
+  - origin's own `archive/heads/<branch>` holds a commit that contains the tip.
 
-  Otherwise it writes or reuses the local twin and pushes it through the gate. It catches `PreserveRefError` around the push, the purge-list read included.
+  Otherwise it writes the twin at the tip, or reuses a local twin at exactly the tip, and pushes it through the gate. Origin's tags are read with `ls-remote --tags`, so origin lists its tags and not every pull ref (R2-N2). It catches `PreserveRefError` around the push, the purge-list read included.
 - **`main` is refused.** `run_retire_branches` refuses `main`, bare or as `refs/heads/main`, with `main-refused` before any other check.
 - **Reporting.** A kept remote row reads `REFUSE`. Both origin paths rewrite the manifest in a `finally`. `main()` reports the local path's kept branches.
 - **Engine scratch.** `verdict_for_engine_scratch` keeps the scratch when the preserve tags cannot be read.
@@ -101,14 +103,16 @@ Ledger key: `87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-
 - A twin the content gate kept local keeps its branch on run 1 and on run 2, on the remote path and on the retire path, and its row reads `REFUSE` (`test_a_twin_the_gate_kept_local_still_keeps_its_branch_on_the_next_run`, `test_a_retire_whose_twin_the_gate_kept_local_keeps_its_branch_on_the_next_run`).
 - A twin name origin serves for an older commit this clone never fetched keeps the branch on every run, with a finding naming that commit and no local tag left behind (`test_a_twin_name_origin_holds_for_another_commit_keeps_the_branch_on_every_run`).
 - A twin origin already serves at the tip lets the delete go with no push (`test_a_twin_origin_already_serves_at_the_tip_lets_the_delete_go_without_a_push`).
+- A local twin at a never-pushed descendant keeps the branch: origin serves no tag and its object store lacks the descendant (`test_a_local_twin_at_a_never_pushed_descendant_keeps_the_branch_and_publishes_nothing`).
+- Origin's own twin at a descendant this clone holds lets the delete go with no push; at a commit this clone lacks, the finding says to fetch that tag (`test_origins_own_twin_at_a_descendant_this_clone_holds_lets_the_delete_go`, `test_origins_own_twin_at_a_commit_this_clone_lacks_says_to_fetch_it`).
 - A row that raises still leaves the earlier rows' outcomes in the manifest (`test_the_manifest_keeps_each_rows_outcome_when_a_later_row_raises`).
 - A preserve tag with no trailers keeps engine scratch instead of raising (`test_an_unreadable_preserve_tag_keeps_engine_scratch_instead_of_raising`).
 
-**And** the whole `tests/scripts/test_worktree_sweep.py` file passes (71 passed, 2 skipped), `lint-types` exits 0, and the how-to says each of these things true of the code:
+**And** the whole `tests/scripts/test_worktree_sweep.py` file passes (74 passed, 2 skipped), `lint-types` exits 0, and the how-to says each of these things true of the code:
 - the `--retire` example names `recover/name`;
 - the local-twin sentence says the flag gates it;
 - the ruleset list names `gitops/**`;
-- an origin delete needs an origin hold read by `ls-remote`;
+- an origin delete needs an origin hold read by `ls-remote`, and a local twin is pushed only at exactly the tip;
 - a refused twin keeps the branch, its row reads `REFUSE`, and the manual route sends the tag to `origin`;
 - a dry run does not preview a refusal;
 - `--retire` refuses `main`.
@@ -146,4 +150,5 @@ Ledger key: `87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-
   - N4 and N5: the how-to says a dry run does not preview a refusal, and lists the refusal reasons, the digit-run rule included.
 
   Six new tests were red on `b86231e2f7`, and the dated-name test gained an assertion that was also red there. All 13 new cases were red on the `origin/main` script.
+- 2026-12-04: the round-2 review at `2d756d4bcf` (verdict FAIL: R2-B1, R2-N1, R2-N2; every round-1 finding resolved or accepted) was taken in full. R2-B1: a local twin is reused for an origin delete only at exactly the tip; one past it is refused with its extra commits counted. R2-N1: origin's own twin at a descendant counts as a hold, and the finding says to fetch that tag when this clone lacks the commit. R2-N2: `ls-remote --tags`. Three new tests, each red on `2d756d4bcf`.
 - 2026-12-04: left as it was, and named: a dry run still lists a row that `--execute` would refuse as `DELETE` (review N4), since previewing would need the content gate's full read on every dry run. The how-to says so.

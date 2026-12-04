@@ -9640,13 +9640,13 @@ So that no sweep deletes a branch whose tip origin does not hold, and no sweep e
 
 **When** the twin paths are reworked:
 - A name the grammar refuses, a local twin name that holds a commit not containing the tip, and a twin name origin serves for another commit each return `(None, reason)`.
-- `write_and_push_archive_twin` skips the twin only when `git ls-remote origin` shows the tip held on `origin`. Otherwise it writes or reuses the local twin and pushes it through the gate, catching `PreserveRefError`.
+- `write_and_push_archive_twin` skips the twin only when `git ls-remote --tags origin` shows the tip held on `origin` (origin's own twin at a descendant included). Otherwise it writes the twin at the tip, or reuses a local twin at exactly the tip, and pushes it through the gate, catching `PreserveRefError`. A local twin past the tip is refused, never pushed, since it would publish commits that never left the machine (round-2 review, R2-B1).
 - `run_retire_branches` refuses `main` (bare or `refs/heads/main`) with `main-refused` before any other check.
 - A kept remote row reads `REFUSE`, both origin paths rewrite the manifest in a `finally`, and `main()` reports the local path's kept branches.
 
 **Then** each such row is skipped with an `archive-twin-refused` finding. The dated-name message names the manual route of the team rule PR #2480 captured, including sending the tag to `origin`. The branch stays on `origin` or locally on this run and every later one, the rows after it still run, and the manifest records the refusal. `--retire main` never calls the delete.
 **And:**
-- 13 new test cases in `tests/scripts/test_worktree_sweep.py`, in 12 test functions, fail on the `origin/main` script and pass on the new one. The file passes whole (71 passed, 2 skipped).
+- 16 new test cases in `tests/scripts/test_worktree_sweep.py`, in 15 test functions, fail on the `origin/main` script and pass on the new one. The file passes whole (74 passed, 2 skipped).
 - An unreadable preserve tag keeps engine scratch instead of raising.
 - The how-to's `--retire` example names `recover/`. Its local-twin sentence names the flag, its ruleset list names `gitops/`, and it states the origin-hold rule, the refusal reasons and that a dry run does not preview a refusal.
 

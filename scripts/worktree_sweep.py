@@ -1094,13 +1094,16 @@ def ensure_local_archive_twin(
     """Create a local ``archive/heads`` twin when deletion would orphan commits.
 
     ``(None, reason)`` keeps the branch (Story 87.20): a name the grammar refuses (AD-81 bars a
-    date from it), a local twin name that holds a commit not containing the tip, and (for an
-    origin delete) a twin name origin serves for another commit are each a finding, never an
-    exception and never a delete.
+    date from it), a local twin name that holds any commit but the tip, and (for an origin delete)
+    a twin name origin serves for a commit that does not contain the tip are each a finding, never
+    an exception and never a delete. A local twin is reused only at the tip itself: one at a
+    descendant would push commits that never left this machine (review round 2, R2-B1), and CAP-287
+    lets only-local content reach origin only after the operator reviews it.
 
     ``origin_tags`` (the origin delete's read of ``ls-remote``, refname -> (object, commit)) means
     the twin is for an origin delete: a local tag that holds the tip is then no reason to skip the
     twin, since origin may not have it (the caller has already checked what origin holds).
+    ``("", "")`` there means origin's own twin holds a commit that contains the tip (R2-N1).
     """
     if origin_tags is None and not deletion_would_orphan_commits(tip_sha):
         return "", ""
@@ -1109,15 +1112,31 @@ def ensure_local_archive_twin(
     except preserve_refs.PreserveRefError as exc:
         return None, f"{exc}; {_HAND_ROUTE}"
     if origin_tags is not None and refname in origin_tags:
-        # The caller found no origin tag holding the tip, so origin's twin holds another commit.
-        return None, f"origin's {refname} holds {origin_tags[refname][1][:8]}, not this tip {tip_sha[:8]}"
+        served = origin_tags[refname][1]
+        _, anc_rc = _git("merge-base", "--is-ancestor", tip_sha, served)
+        if anc_rc == 0:
+            return "", ""  # origin's own twin holds a descendant, so origin holds the tip (R2-N1)
+        _, have_rc = _git("cat-file", "-e", f"{served}^{{commit}}")
+        if have_rc != 0:
+            return None, (
+                f"origin's {refname} holds {served[:8]}, which this clone does not have, so it cannot tell "
+                f"whether that commit contains this tip {tip_sha[:8]}; fetch that tag from origin and re-run"
+            )
+        return None, f"origin's {refname} holds {served[:8]}, not this tip {tip_sha[:8]}"
     short_ref = refname.removeprefix("refs/tags/")
     held, rc = _git("rev-parse", "--verify", "--quiet", f"{refname}^{{commit}}")
     if rc == 0:
+        if held == tip_sha:
+            return refname, ""
         _, contains_rc = _git("merge-base", "--is-ancestor", tip_sha, held)
-        if contains_rc != 0:
-            return None, f"{refname} already holds {held[:8]}, not this tip {tip_sha[:8]}"
-        return refname, ""
+        if contains_rc == 0:
+            extra, _ = _git("rev-list", "--count", f"{tip_sha}..{held}")
+            return None, (
+                f"the local {refname} holds {held[:8]}, {extra or 'some'} commit(s) past this tip {tip_sha[:8]} that "
+                "this sweep will not publish; review that tag and push it by hand, or delete the stale local tag, "
+                "then re-run"
+            )
+        return None, f"{refname} already holds {held[:8]}, not this tip {tip_sha[:8]}"
     msg = _archive_tag_message(branch, tip_sha)
     with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as tf:
         tf.write(msg)
@@ -1136,8 +1155,13 @@ def ensure_local_archive_twin(
 
 def origin_preserve_and_archive_tags() -> dict[str, tuple[str, str]] | None:
     """Every preserve and archive tag ``git ls-remote origin`` lists, refname -> (object, commit); None if unreadable."""
+    # --tags sends ref-prefix refs/tags/, so origin lists its tags, not every pull ref (review round 2, R2-N2).
     out, rc = _git(
-        "ls-remote", "origin", f"{preserve_refs.PRESERVE_REF_PREFIX}*", f"{preserve_refs.ARCHIVE_REF_PREFIX}*"
+        "ls-remote",
+        "--tags",
+        "origin",
+        f"{preserve_refs.PRESERVE_REF_PREFIX}*",
+        f"{preserve_refs.ARCHIVE_REF_PREFIX}*",
     )
     if rc != 0:
         return None
@@ -1196,8 +1220,10 @@ def write_and_push_archive_twin(branch: str, tip_sha: str) -> tuple[str | None, 
     if tip_held_on_origin(tip_sha, origin_tags):
         return "", ""
     refname, err = ensure_local_archive_twin(branch, tip_sha, origin_tags=origin_tags)
-    if err or not refname:
+    if err or refname is None:
         return None, err or "no archive twin was written"
+    if not refname:
+        return "", ""  # origin's own twin already holds the tip
     try:
         purge_path = preserve_refs.default_purge_list_path(REPO_ROOT)
         push_result = preserve_refs.push_preserve_ref(REPO_ROOT, refname, purge_list_path=purge_path)

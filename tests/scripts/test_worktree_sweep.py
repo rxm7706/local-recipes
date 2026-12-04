@@ -1061,3 +1061,89 @@ def test_an_unreadable_preserve_tag_keeps_engine_scratch_instead_of_raising(
     scratch = [r for r in rows if r.refname == "refs/heads/attempt-preserve/scratch"]
     assert [r.verdict for r in scratch] == ["KEEP"]
     assert "cannot read the preserve tags" in scratch[0].reason
+
+
+# --- Story 87.20, review round 2: never publish a local twin's commits; read origin's own twin by ancestry ---
+
+
+def test_a_local_twin_at_a_never_pushed_descendant_keeps_the_branch_and_publishes_nothing(
+    clone: Path, bare_origin: Path, tmp_path: Path
+):
+    """R2-B1: reusing a local twin that only contains the tip pushed commits that never left this machine."""
+    tip = _push_branch(clone, "feat")
+    _git(clone, "checkout", "-q", "feat")
+    (clone / "local-only.txt").write_text("never pushed\n", encoding="utf-8")
+    _git(clone, "add", "local-only.txt")
+    _git(clone, "commit", "-qm", "never pushed")
+    child = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "tag", "-a", "archive/heads/feat", "-m", "local twin", child)
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "branch", "-f", "feat", tip)
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "feat" else None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert "refs/heads/feat" in _git(clone, "ls-remote", "--heads", "origin")
+    refused = [f for f in findings if f.branch == "feat"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert child[:8] in refused[0].message
+    assert {r.branch: r.verdict for r in rows}["feat"] == "REFUSE"
+    assert _git(clone, "ls-remote", "--tags", "origin") == ""
+    probe = subprocess.run(["git", "-C", str(bare_origin), "cat-file", "-e", f"{child}^{{commit}}"], capture_output=True)
+    assert probe.returncode != 0, "the never-pushed commit reached origin"
+
+
+def test_origins_own_twin_at_a_descendant_this_clone_holds_lets_the_delete_go(clone: Path, tmp_path: Path):
+    """R2-N1: origin's archive/heads/<branch> at a commit that contains the tip already holds it on origin."""
+    tip = _push_branch(clone, "later")
+    _git(clone, "checkout", "-q", "-b", "later-next", tip)
+    (clone / "next.txt").write_text("next\n", encoding="utf-8")
+    _git(clone, "add", "next.txt")
+    _git(clone, "commit", "-qm", "next")
+    descendant = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "tag", "-a", "archive/heads/later", "-m", "twin", descendant)
+    _git(clone, "push", "-q", "origin", "refs/tags/archive/heads/later")
+    _git(clone, "tag", "-d", "archive/heads/later")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "branch", "-D", "later-next")
+    before = _git(clone, "ls-remote", "--tags", "origin")
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "later" else None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert not findings
+    assert "refs/heads/later" not in _git(clone, "ls-remote", "--heads", "origin")
+    assert _git(clone, "ls-remote", "--tags", "origin") == before
+
+
+def test_origins_own_twin_at_a_commit_this_clone_lacks_says_to_fetch_it(
+    clone: Path, bare_origin: Path, tmp_path: Path
+):
+    """R2-N1: when the clone cannot tell whether origin's twin holds the tip, the finding says how to let it tell."""
+    tip = _push_branch(clone, "elsewhere")
+    other = tmp_path / "other"
+    subprocess.run(["git", "clone", "-q", str(bare_origin), str(other)], check=True, capture_output=True)
+    _git(other, "config", "user.email", "t@example.com")
+    _git(other, "config", "user.name", "T")
+    _git(other, "checkout", "-q", "-b", "elsewhere-next", tip)
+    (other / "next.txt").write_text("next\n", encoding="utf-8")
+    _git(other, "add", "next.txt")
+    _git(other, "commit", "-qm", "next elsewhere")
+    descendant = _git(other, "rev-parse", "HEAD")
+    _git(other, "tag", "-a", "archive/heads/elsewhere", "-m", "twin", descendant)
+    _git(other, "push", "-q", "origin", "refs/tags/archive/heads/elsewhere")
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "elsewhere" else None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert "refs/heads/elsewhere" in _git(clone, "ls-remote", "--heads", "origin")
+    refused = [f for f in findings if f.branch == "elsewhere"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert descendant[:8] in refused[0].message
+    assert "fetch" in refused[0].message

@@ -14316,7 +14316,9 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   realized with no text change, and the entry decomposes as Story 87.20, a fix-forward story under the done Epic 87.
   **Constraints:** an origin delete is judged by what `git ls-remote origin` lists, never by a local tag alone; a twin
   name the grammar refuses, a twin name that holds another commit (locally or on `origin`) and a twin that cannot reach
-  `origin` each keep the branch with a finding, on every run, and never raise; `--retire` refuses `main` before any other check and never
+  `origin` each keep the branch with a finding, on every run, and never raise; a local twin is pushed only at exactly the
+  tip, never one that sits past it (the round-2 review, R2-B1: that would publish commits that never left the machine,
+  which CAP-287 lets reach `origin` only after the operator reviews them); `--retire` refuses `main` before any other check and never
   calls the delete; no change to `pyforge.core.preserve_refs`; no flag (a fix); `docs/how-to/manage-worktrees-with-bmad.md`
   follows (its `--retire` example names a branch the ruleset refuses, its local-twin sentence omits the flag, and its
   ruleset list omits `gitops/`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
