@@ -513,3 +513,17 @@ holds:
   authority: spec-100-1
   owner: pyforge-steward
   until: unknown
+- package: bmad-method
+  hold: never-move
+  features: '*'
+  reason: BMAD core 7 is a major release; the core moves through docs/how-to/upgrade-bmad-core.md and the operator's realize --yes, not a library refresh
+  authority: operator ruling 2026-12-04 (estate plan held 6.12.2 -> 7.2.0)
+  owner: pyforge-steward
+  until: the BMAD core 7 upgrade lands through docs/how-to/upgrade-bmad-core.md
+- package: bmad-module-skill-forge
+  hold: never-move
+  features: '*'
+  reason: The refresh would move skill-forge 3.0.0 -> 12.0.0, the same unreviewed major jump held back in PR #2415 (team memory diff-the-lock-per-environment-after-every-solve)
+  authority: operator ruling 2026-12-04 (estate plan held 3.0.0 -> 12.0.0)
+  owner: pyforge-steward
+  until: the operator reviews skill-forge 12 against the installed skf module
