@@ -472,3 +472,14 @@ holds:
   authority: operator ruling 2026-12-04 (estate plan held 3.0.0 -> 12.0.0)
   owner: pyforge-steward
   until: the operator reviews skill-forge 12 against the installed skf module
+- package: hatchling
+  hold: never-move
+  features:
+  - pyforge-doctor
+  reason: Doctor's one hatchling floor (DW-1-1-3) spans pyproject.toml [build-system], the package pixi.toml host
+    dependency and this feature; a refresh that raises the feature alone reds test_hatchling_floor_agrees, and
+    raising the package sites dates doctor's code stage past its retro. The rendered --exclude is package-wide,
+    so refreshes leave every feature's hatchling floor where it is; the lock still takes the newest hatchling.
+  authority: operator ruling 2026-12-04 (estate refresh, doctor chain currency)
+  owner: pyforge-doctor
+  until: doctor moves all three hatchling sites together in a story of its own
