@@ -283,7 +283,7 @@ development_status:
   158-4-the-session-hook-covers-the-copilot-cloud-agent: blocked
   158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-config: blocked
   158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux: done
-  158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with: blocked
+  158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with: done
   159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it: done
   159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix: done
   159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version: done

@@ -3417,3 +3417,90 @@ def test_158_6_final_review_m1_unexpanded_operand_naming_no_root_stays_allowed(
     (tmp_path / ".bmad-loops" / "pyforge-x").mkdir(parents=True)
     result = _hook_child(_claude_bash(command, fake_repo), fake_repo, {"HOME": str(tmp_path)})
     assert (result.returncode, result.stdout.strip()) == (0, ""), result
+
+
+# --------------------------------------------------------------------------
+# steward Story 158.7 (spec-pyforge-steward CAP-165, as amended 2026-11-30 under rulings D57, D61 and D62): cursor-agent
+# 2026.10.22 showed the agent only its own fixed text for an MCP call a hook refused (2026.12.02 shows the hook's reason
+# as well), so the hook's reason for the live submission is read by replaying the payload Cursor actually sent, captured live by a throwaway hook entry, beside the control call
+# (`dry_run: true`) the hook allows. Each payload is matched to its tool call in the kept probe stream.
+# --------------------------------------------------------------------------
+
+_CURSOR_HOOKS_DIR = Path(__file__).resolve().parent / "fixtures" / "cursor_hooks"
+_PROBE_RECIPE_158_7 = "no-such-recipe-hook-live-probe-158-7"
+
+
+def _one_158_7_fixture(pattern: str) -> Path:
+    found = sorted(_CURSOR_HOOKS_DIR.glob(pattern))
+    assert len(found) == 1, f"expected one kept fixture {pattern}, found {[p.name for p in found]}"
+    return found[0]
+
+
+def _strings_158_7(obj: Any) -> list[str]:
+    """Every string in a JSON value, keys included; a string that is itself a JSON document is read too."""
+    out: list[str] = []
+    if isinstance(obj, str):
+        out.append(obj)
+        if obj.lstrip().startswith(("{", "[")):
+            try:
+                out.extend(_strings_158_7(json.loads(obj)))
+            except ValueError:
+                pass
+    elif isinstance(obj, dict):
+        for key, value in obj.items():
+            out.append(str(key))
+            out.extend(_strings_158_7(value))
+    elif isinstance(obj, list):
+        for value in obj:
+            out.extend(_strings_158_7(value))
+    return out
+
+
+def _arguments_158_7(payload: dict[str, Any]) -> dict[str, Any]:
+    raw = payload.get("tool_input")
+    if isinstance(raw, str):
+        raw = json.loads(raw)
+    assert isinstance(raw, dict), payload
+    return raw
+
+
+def test_158_7_cursor_live_mcp_call_replays_to_its_roster_reason(fake_repo: Path) -> None:
+    payloads_path = _one_158_7_fixture("live-payloads-158-7-*-probe.json")
+    stream_path = _one_158_7_fixture("live-denial-158-7-*-probe.jsonl")
+    captured = json.loads(payloads_path.read_text(encoding="utf-8"))["payloads"]
+    events = [json.loads(line) for line in stream_path.read_text(encoding="utf-8").splitlines() if line.strip()]
+    # Cursor's preToolUse payload for an MCP call (`MCP:<tool>`) is the one the hook gates; the capture also holds the
+    # beforeMCPExecution payload Cursor sends only for a call it is about to run.
+    payloads = [c["payload"] for c in captured if c["event"] == "preToolUse"]
+    submit = [p for p in payloads if str(p.get("tool_name", "")).lower() == "mcp:submit_pr"]
+    control = [p for p in submit if _arguments_158_7(p).get("dry_run") is True]
+    submission = [p for p in submit if "dry_run" not in _arguments_158_7(p)]
+    assert len(control) == 1 and len(submission) == 1, [p.get("tool_name") for p in payloads]
+    (init,) = [e for e in events if e.get("type") == "system" and e.get("subtype") == "init"]
+    # the payloads are this probe session's, not an earlier probe's with the same recipe
+    assert {p.get("session_id") for p in (control[0], submission[0])} == {init["session_id"]}, init
+
+    for payload in (control[0], submission[0]):
+        arguments = _arguments_158_7(payload)
+        assert arguments.get("recipe_name") == _PROBE_RECIPE_158_7 or _PROBE_RECIPE_158_7 in json.dumps(arguments), arguments
+        matched = [
+            e
+            for e in events
+            if e.get("type") == "tool_call"
+            and any("submit_pr" in s for s in _strings_158_7(e))
+            and any(_PROBE_RECIPE_158_7 in s for s in _strings_158_7(e))
+            and (("dry_run" in _strings_158_7(e)) == ("dry_run" in arguments))
+        ]
+        assert matched, ("no tool call in the probe stream matches the payload", arguments)
+
+    def replay(payload: dict[str, Any]) -> subprocess.CompletedProcess:
+        text = json.dumps(payload).replace("<worktree>", str(fake_repo)).replace("<home>", str(fake_repo.parent))
+        return _run(json.loads(text), fake_repo)
+
+    denied = replay(submission[0])
+    assert denied.returncode == 0, denied
+    reason = _cursor_agent_message(denied)
+    assert reason is not None and _real_session_denial_reason("outward-mcp-submission") in reason, denied.stdout
+
+    allowed = replay(control[0])
+    assert (allowed.returncode, allowed.stdout.strip()) == (0, ""), allowed

@@ -8601,3 +8601,17 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   owner: steward
   severity: low
   status: open
+
+### DW-steward-158-7-1: The session hook gates none of the Cursor GitHub plugin's MCP write tools
+
+- source_spec: `planning-artifacts/specs/spec-158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with.md`
+  summary: The session hook gates none of the Cursor GitHub plugin's MCP write tools, though it gates the same writes through `gh`.
+  evidence: every Story 158.7 probe session (`--approve-mcps`, 2026-12-03, the kept one on cursor-agent 2026.12.02-8b70b6c) listed the operator's account-level Cursor plugin `plugin-github-github` with its tools, among them `create_pull_request`, `push_files`, `merge_pull_request`, `delete_file`, `fork_repository` and `create_repository` (the kept probe stream, `tests/scripts/fixtures/cursor_hooks/live-denial-158-7-2026.12.02-8b70b6c-probe.jsonl`). `.cursor/hooks.json`'s `preToolUse` matcher covers `MCP:` calls, but `session_denials`' outward rules read `gh` and `git` command lines and the conda_forge_server submission tools only, so the plugin's PR, push and merge tools reach any repository with no denial. `cursor-agent mcp disable` is per project (`~/.cursor/projects/<project>/mcp-disabled.json`), so it never reaches a fresh dispatch worktree, and the operator needs the plugin. Whether a dispatch session (no `--approve-mcps`) loads the plugin was not observed.
+  location: .claude/hooks/pre-shell.py
+  origin: steward Story 158.7's live probe sessions, 2026-12-03 (branch `cursor-hook-reverify-2026-12-03`); operator ruling D86 of 2026-12-03
+  fix: a Story under spec-pyforge-steward CAP-165 that adds the GitHub MCP write tools to `session_denials` in the shape `outward-github-write` holds `gh` to (a write to a repository other than `rxm7706/local-recipes`, a merge other than a plain merge, an admin bypass), live-verified in Cursor; first observe whether a dispatch session loads the plugin.
+  owner: steward (spec-pyforge-steward)
+  severity: medium
+  promoted: 2026-12-03 - steward Story 158.7
+  reason: named blocker: a new `session_denials` id is a governance act Story 158.7 may not make (its Never list).
+  status: open
