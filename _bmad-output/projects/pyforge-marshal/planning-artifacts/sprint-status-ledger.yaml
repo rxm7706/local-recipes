@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: marshal
-# stories: 854
+# stories: 855
 development_status:
   1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them: done
   1-10-render-the-harness-policy-from-the-canonical-effectivepolicy: done
@@ -569,6 +569,7 @@ development_status:
   87-2-the-unpushed-work-detector-fails-closed-and-never-prints-a-tag-minting-remedy: done
   87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main: done
   87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip: done
+  87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch: done
   87-3-preserved-work-has-one-grammar-and-one-verb: done
   87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it: done
   87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin: done

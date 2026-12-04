@@ -14338,6 +14338,20 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `--remote --execute` with that tag in its row; nothing else about what holds a tip on `origin` changes; no flag (a
   fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
+- **2026-12-04, last (every sweep refusal names its next step, and the local path says why it kept a branch) — Found
+  and ruled:** the independent review of PR #2482 (Story 87.21) passed it with three nits, and the operator asked them
+  fixed ("Yes, fix them", 2026-12-04). N1: the entry above and Story 87.21 promised that each refusal names its way
+  out and each deleted row its holding tag, but a content-gate refusal, an unreadable `origin`, a failed `git tag`, a
+  push error and a delete `origin` refuses (`github-delete-refused`) still named no next step, and a tip already on
+  `origin/main` leaves `archive_tag` empty by design. N2 (since Story 87.20): `delete_merged_local_branches` threw a
+  refusal's reason away, so the local path printed only the kept branch's name. N3: the how-to named only
+  `--remote --execute` as the run that deletes a dated branch archived by hand, though `--retire` reads the same hold.
+  **For marshal:** no new capability; CAP-287 is realized with no text change, and the entry decomposes as Story 87.22
+  under the done Epic 87, whose Story 87.21 gains a dated note scoping its Then. **Constraints:** every
+  `archive-twin-refused` and `github-delete-refused` finding ends with its next step; the local path reports each kept
+  branch with its reason; a tip on `origin/main` keeps an empty `archive_tag`, and the texts say so; no hold rule
+  changes; no flag (a fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
