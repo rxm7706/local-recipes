@@ -102,7 +102,9 @@ def _run(
 ) -> subprocess.CompletedProcess:
     (tmp_path / "pytest.ini").write_text("[pytest]\n")
     (tmp_path / "test_case.py").write_text(body)
-    env = {k: v for k, v in os.environ.items() if k != _skip_guard.ENV}
+    # The child is its own pytest session: drop the outer run's PYTEST_* settings. The full
+    # preflight exports PYTEST_ADDOPTS=--basetemp=<dir>, and this child's cwd sits under it.
+    env = {k: v for k, v in os.environ.items() if k != _skip_guard.ENV and not k.startswith("PYTEST_")}
     env["PYTHONPATH"] = os.pathsep.join(filter(None, [str(TESTS_DIR), env.get("PYTHONPATH")]))
     if guard:
         env[_skip_guard.ENV] = "1"
