@@ -11289,8 +11289,8 @@ So that the station jobs stop running on half their runner.
 **Spec:** `planning-artifacts/specs/spec-160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci.md`
 **Given** `pyforge-station-tests.yml` (twelve xdist jobs across atlas, doctor, herald, marshal, steward and warden, both halves), `detectors.yml` (`scripts-suite`) and the `cfe-meta` job pass `-n auto`, which starts two workers on the 4-vCPU runner
 **When** each workflow sets `PYTEST_XDIST_AUTO_NUM_WORKERS: "4"` in its top-level `env`
-**Then** each job that is no slower on four workers logs `created: 4/4 workers` on the pull request's CI and passes
-**And** each job that ran slower on four in both samples keeps two workers through a job-level override and is named in the story spec, with its two-worker median and both four-worker samples
+**Then** each job that is not slower on four workers runs its test step with `PYTEST_XDIST_AUTO_NUM_WORKERS: 4` in its `env` on the pull request's CI, and passes
+**And** each job where no four-worker sample beat its two-worker median keeps two through a job-level override and is named in the story spec, with its median and both samples
 **Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)

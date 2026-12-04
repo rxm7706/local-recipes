@@ -95,8 +95,9 @@ concurrency:
   # which is advisory-only and has no blocking guarantee to lose).
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
-# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every pytest task
-# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane.
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
 env:
   PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
 

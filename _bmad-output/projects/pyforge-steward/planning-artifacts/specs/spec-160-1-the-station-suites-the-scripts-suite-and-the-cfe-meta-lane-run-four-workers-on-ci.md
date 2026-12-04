@@ -41,7 +41,7 @@ Ledger key: `160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-ru
 ## Boundaries & Constraints
 
 **Always:**
-- Judge each job from its own CI log (`created: N/N workers`) and its step time, never from the workflow text.
+- Judge each job from its own CI log and its step time, never from the workflow text. The log's evidence for the worker count is the step's `env` block, which shows `PYTEST_XDIST_AUTO_NUM_WORKERS`. The tasks pass `-q`, and xdist prints its `created: N/N workers` line only below that quiet level.
 - Compare against the job's most recent green run before the change.
 
 **Never:**
@@ -52,11 +52,11 @@ Ledger key: `160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-ru
 
 **Given** the xdist jobs start two workers
 **When** each workflow sets `PYTEST_XDIST_AUTO_NUM_WORKERS: "4"`
-**Then** each job that is no slower on four workers logs `created: 4/4 workers` on the pull request's CI and passes
-**And** each job that ran slower on four in both samples keeps two workers through a job-level override, and is named below
+**Then** each job that is not slower on four workers runs its step with that value on the pull request's CI and passes
+**And** each job where no four-worker sample beat its two-worker median keeps two through a job-level override, and is named below
 
-- **AC1: the four-worker jobs.** Expected: each logs `created: 4/4 workers`, concludes `success`, and is no slower than its two-worker median.
-- **AC2: the two-worker jobs.** Expected: each job named in § Result logs `created: 2/2 workers` and concludes `success`.
+- **AC1: the four-worker jobs.** Expected: the test step's `env` in the job log shows `PYTEST_XDIST_AUTO_NUM_WORKERS: 4`, and the job concludes `success`.
+- **AC2: the two-worker jobs.** Expected: for each job named in § Result, the test step's `env` shows `PYTEST_XDIST_AUTO_NUM_WORKERS: 2`, and the job concludes `success`.
 
 </intent-contract>
 
@@ -106,8 +106,31 @@ Single-run baselines vary widely between runs, so each job is judged against its
 
 The full CFE net is CPU-bound in its tests and gains from the hyperthreads. The six jobs that keep two workers run suites whose cost is per-worker setup, or whose tests contend for memory and I/O (the atlas suites drive DuckDB, Chromium and a WASM build). An extra worker on the hyperthread sibling slows them.
 
-The workflow-level `"4"` stays; each two-worker job sets `PYTEST_XDIST_AUTO_NUM_WORKERS: "2"` in its own `env`. The `scripts-suite` matrix sets it from `matrix.part`, since adding a matrix key would rename its required check.
+**The rule.** A job keeps two workers when neither four-worker sample beat its two-worker median; otherwise it takes four. Two samples cannot tell a within-range difference from runner noise. atlas-test (174 s), marshal-test (217 and 230 s) and cfe-meta (43 and 44 s) sit inside their two-worker ranges. For those jobs, keeping two is the conservative choice, because two workers is what they ran before. marshal-live-test has only two single-shard two-worker samples (41 and 45 s, median 43 s). Its four-worker samples were 43 and 50 s, so neither beat the median. doctor-test (38 and 43 s against a median of 43 s) beat it once and takes four. The sums also mix shard counts: herald-live and steward-live ran four shards in some two-worker runs and three in both four-worker samples. Summing over shards favours fewer shards, which biases those two jobs toward four.
+
+The workflow-level `"4"` stays, and each two-worker job sets `PYTEST_XDIST_AUTO_NUM_WORKERS: "2"` in its own `env`. The `scripts-suite` matrix sets it from `matrix.part`, because adding a matrix key would rename its check.
+
+**Evidence on the final head.** Run 47415152929 (head ed1c6ff726) shows `PYTEST_XDIST_AUTO_NUM_WORKERS: 2` in the test step `env` of atlas-test, atlas-live-test, marshal-test and marshal-live-test, and `4` in every other station job. Run 47415152666 shows `2` for `scripts-suite (stdlib)` and `4` for `scripts-suite (library)`; run 47415152722 shows `2` for cfe-meta. All three concluded `success`. The full-net job is skipped on pull requests, so a branch dispatch checks its workflow-level `4`.
 
 ## Spec Change Log (2026-12-04)
 
-- AC1 and AC2 now name two outcomes: four workers where they are no slower, two where they were slower in both samples. The story's own HARD boundary already said a slower job keeps two. The story title still reads "run four workers on CI"; renaming it would rename its ledger key, so the table above records which jobs do.
+- AC1 and AC2 now name two outcomes: four workers where they are not slower, two where no four-worker sample beat the two-worker median. The story's own HARD boundary already said a slower job keeps two. After the independent review, the evidence is the step's `env` value, not a `created:` line the quiet tasks never print, and the rule is stated once, in § Result. The story title still reads "run four workers on CI"; renaming it would rename its ledger key, so the table above records which jobs do.
+
+## Review round (2026-12-04)
+
+An independent review at ed1c6ff726 found no blocking defect. It confirmed:
+- the variable reaches every `-n auto` call in a workflow;
+- a job-level `env` overrides the workflow's;
+- the matrix expression is valid;
+- no check name moves;
+- nothing that reads these workflows breaks.
+
+Two should-fix findings, both fixed:
+- The acceptance criteria named a `created: N/N workers` line that the quiet tasks never print. They now name the step `env` value.
+- The marshal-live note claimed "slower in both samples" when its first sample equalled the median. The workflow notes and § Result now state one rule: neither sample beat the median.
+
+Four nits, also fixed:
+- the shard-count bias is noted;
+- "required check" is now "check";
+- the workflow comment says every xdist task;
+- the full net's workflow-level value gets a branch dispatch.
