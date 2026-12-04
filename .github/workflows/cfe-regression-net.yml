@@ -122,6 +122,11 @@ jobs:
       # `|| true`, no trailing `exit 0`). The marker selection lives in the
       # pixi task, not here, so local runs and CI run the identical command.
       - name: CFE regression suite
+        # mason Story 51.1: `-n auto` counts physical cores (psutil), 2 on this 4-vCPU runner, and the suite took 93 s
+        # there (run 47406463950). The suite is CPU-bound and gains about a fifth from the hyperthreads (97 s to 75 s
+        # on two cores and their siblings), so the net takes one worker per vCPU.
+        env:
+          PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
         run: pixi run --frozen -e cfe test-ci
 
   cfe-meta:
