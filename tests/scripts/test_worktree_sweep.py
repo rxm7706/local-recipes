@@ -1147,3 +1147,110 @@ def test_origins_own_twin_at_a_commit_this_clone_lacks_says_to_fetch_it(
     assert [f.code for f in refused] == ["archive-twin-refused"]
     assert descendant[:8] in refused[0].message
     assert "fetch" in refused[0].message
+
+
+# --- Story 87.21, review round 3 nits: a way out, a true message, and the holding tag in the manifest ---
+
+
+def test_a_twin_name_origin_holds_for_an_older_tip_names_the_hand_route(clone: Path, tmp_path: Path):
+    """R3-N1: origin's archive/heads/<branch> holds the branch's older tip and the ruleset forbids moving it."""
+    older = _push_branch(clone, "again")
+    _git(clone, "tag", "-a", "archive/heads/again", "-m", "older twin", older)
+    _git(clone, "push", "-q", "origin", "refs/tags/archive/heads/again")
+    _git(clone, "tag", "-d", "archive/heads/again")
+    _git(clone, "checkout", "-q", "-b", "again-next", "main")
+    (clone / "again-next.txt").write_text("next\n", encoding="utf-8")
+    _git(clone, "add", "again-next.txt")
+    _git(clone, "commit", "-qm", "again, unrelated to the older tip")
+    _git(clone, "push", "-q", "-f", "origin", "again-next:refs/heads/again")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "fetch", "-q", "origin")
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "again" else None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert "refs/heads/again" in _git(clone, "ls-remote", "--heads", "origin")
+    refused = [f for f in findings if f.branch == "again"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert older[:8] in refused[0].message
+    assert "send that tag to origin" in refused[0].message
+
+
+def test_a_local_twin_name_held_by_another_commit_names_the_hand_route(clone: Path, tmp_path: Path):
+    _git(clone, "checkout", "-q", "-b", "older-use")
+    (clone / "older.txt").write_text("older\n", encoding="utf-8")
+    _git(clone, "add", "older.txt")
+    _git(clone, "commit", "-qm", "older use of the name")
+    _git(clone, "tag", "-a", "archive/heads/reused", "-m", "older twin", "HEAD")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "branch", "-D", "older-use")
+    _push_branch(clone, "reused")
+    rows = ws.classify_remote_branches(pr_reader=lambda b: {"state": "merged", "head": b} if b == "reused" else None)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    refused = [f for f in findings if f.branch == "reused"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert "send that tag to origin" in refused[0].message
+
+
+def test_a_tip_this_clone_never_fetched_says_to_fetch_the_branch(clone: Path, bare_origin: Path, tmp_path: Path):
+    """R3-N2: the tip exists only on origin, so no local tag can be written; the finding says why."""
+    other = tmp_path / "other"
+    subprocess.run(["git", "clone", "-q", str(bare_origin), str(other)], check=True, capture_output=True)
+    _git(other, "config", "user.email", "t@example.com")
+    _git(other, "config", "user.name", "T")
+    _git(other, "checkout", "-q", "-b", "unfetched")
+    (other / "u.txt").write_text("u\n", encoding="utf-8")
+    _git(other, "add", "u.txt")
+    _git(other, "commit", "-qm", "unfetched")
+    tip = _git(other, "rev-parse", "HEAD")
+    _git(other, "push", "-q", "origin", "unfetched")
+    rows = ws.classify_remote_branches(
+        pr_reader=lambda b: {"state": "merged", "head": b} if b == "unfetched" else None
+    )
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert "refs/heads/unfetched" in _git(clone, "ls-remote", "--heads", "origin")
+    refused = [f for f in findings if f.branch == "unfetched"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert tip[:8] in refused[0].message
+    assert "does not have" in refused[0].message
+    assert "fetch" in refused[0].message
+
+
+def test_the_manifest_names_origins_own_twin_that_holds_the_tip(clone: Path, tmp_path: Path):
+    """R3-N3: origin's archive/heads/<branch> at a descendant holds the deleted tip; the manifest says which tag."""
+    tip = _push_branch(clone, "later")
+    _git(clone, "checkout", "-q", "-b", "later-next", tip)
+    (clone / "next.txt").write_text("next\n", encoding="utf-8")
+    _git(clone, "add", "next.txt")
+    _git(clone, "commit", "-qm", "next")
+    _git(clone, "tag", "-a", "archive/heads/later", "-m", "twin", "HEAD")
+    _git(clone, "push", "-q", "origin", "refs/tags/archive/heads/later")
+    _git(clone, "tag", "-d", "archive/heads/later")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "branch", "-D", "later-next")
+    rows = ws.classify_remote_branches(pr_reader=lambda b: {"state": "merged", "head": b} if b == "later" else None)
+    preserve = tmp_path / "m"
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=preserve)
+    assert not findings
+    assert _manifest_rows(preserve)["later"]["archive_tag"] == "refs/tags/archive/heads/later"
+
+
+def test_the_hand_route_for_a_dated_branch_lets_the_next_sweep_delete_it(clone: Path, tmp_path: Path):
+    """The route the finding names: a date-free archive tag at the tip, sent to origin, holds it; the sweep deletes it."""
+    tip = _push_branch(clone, "durations-probe-2026-11-27")
+    pr_reader = lambda b: {"state": "merged", "head": b} if b == "durations-probe-2026-11-27" else None  # noqa: E731
+    findings, _ = ws.execute_remote_deletes(
+        ws.classify_remote_branches(pr_reader=pr_reader), apply=True, preserve_dir=tmp_path / "m1"
+    )
+    assert [f.code for f in findings] == ["archive-twin-refused"]
+    _git(clone, "tag", "-a", "archive/heads/durations-probe", "-m", f"durations-probe-2026-11-27 at {tip}", tip)
+    _git(clone, "push", "-q", "origin", "refs/tags/archive/heads/durations-probe")
+    preserve = tmp_path / "m2"
+    findings, _ = ws.execute_remote_deletes(
+        ws.classify_remote_branches(pr_reader=pr_reader), apply=True, preserve_dir=preserve
+    )
+    assert not findings
+    assert "refs/heads/durations-probe-2026-11-27" not in _git(clone, "ls-remote", "--heads", "origin")
+    assert _manifest_rows(preserve)["durations-probe-2026-11-27"]["archive_tag"] == "refs/tags/archive/heads/durations-probe"
