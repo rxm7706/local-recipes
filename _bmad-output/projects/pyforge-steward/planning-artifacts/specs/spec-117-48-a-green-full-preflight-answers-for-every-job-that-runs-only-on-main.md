@@ -13,7 +13,6 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py'
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py'
   - 'pixi.toml'
-  - 'environment.yaml'
   - 'docs/governance/ci-surfaces.yaml'
   - 'docs/governance/ci-surfaces.schema.json'
   - 'src/shared/packages/pyforge-steward/tests/meta/test_ci_twin_coverage.py'
@@ -137,3 +136,34 @@ the install is not part of the lane's time.
 
 This worktree, made by `steward workspace start`, carries no `.claude/data/conda-forge-expert/`. A checkout that has
 the atlas runs the 24 atlas tests instead of skipping them, as `test-ci` always has there.
+
+The `pixi.toml` edit adds a lane to a task's `depends-on` and no dependency, so `steward estate reconcile` left
+`environment.yaml` unchanged; it regenerated the pages that list `pixi.toml` and the unifying-strategy Dream's
+environment matrix, stale against `pixi.lock` since Epic 159.
+
+## Review round (2026-12-04)
+
+An independent review of `4b058d9f01` found nothing blocking. It ran the touched modules (157 passed), ten nearby
+preflight modules (259 passed), probed `main_only_jobs` over the live workflows (the ten marked rows exactly), and
+checked every prose fact and waiver reason against its source. Its findings, and what was done:
+
+- **Should-fix, fixed.** Main-only twins matched on the twin's first word and ignored the waiver, so a bare
+  `platform-ci-local` lane would have been judged as the image builds' push. `main_only_twin_jobs` now leaves out a
+  waived row, and the twin guard accepts a lane only for a bare-task twin: a twin with arguments
+  (`platform-ci-local --images --container`) is one no lane passes. The Platform CI `if:` test runs on the real registry
+  again, and a new test pins that only `test-ci` is a main-only twin.
+- **Should-fix, fixed.** CAP-159's intent and the Constraints entry said the not-covered list "does not grow"; both
+  now name the `local_twin_waived` rows. Six of the nine waived jobs were never covered by any lane before.
+- **Should-fix, fixed.** CAP-175, this story's first memlog decision and two registry comments said the nightly canary
+  runs the full net and the golden-path promotion. It builds the `cost: high` rows alone. CAP-175 is corrected and a
+  second memlog decision supersedes the first one's parenthesis. Both SPEC.md renders are script-rendered with the
+  operator's approval.
+- **Nits, fixed.** `job_can_run` now models `pull_request.branches` and `branches-ignore`, `pull_request_target`, a push
+  that ignores `main` or filters tags alone, and `failure()` (which needs a job that ran); fixture tests pin each. A
+  job judged as the push whose `if:` reads `needs` outputs or that has a matrix is now unknown, so its lane runs,
+  since those outputs are computed as a pull request's. Two stale comments are corrected. The trigger meta-test reads
+  the workflows with its own oracle again, not with `job_can_run`.
+- **Nit, noted.** `steward estate verify --full` asks which lanes a `pixi.toml` diff selects, so it now runs `test-ci`
+  in `cfe` too, as `main` would. In a full preflight `test-ci` and `test-ci-meta` both run the skill's `tests/meta`
+  at once in one tree; the review found no write to a fixed repository path there, and the full run below is the
+  first with both lanes.

@@ -8,9 +8,11 @@ pull request, read from the workflow alone.
 
 from __future__ import annotations
 
+from pathlib import Path
 from typing import Any
 
 import pytest
+from pyforge.core.process import PosixProcess
 
 from pyforge.steward import preflight_ci
 
@@ -118,3 +120,68 @@ def test_a_job_the_workflow_does_not_hold_cannot_run() -> None:
 def test_a_bare_push_trigger_takes_main() -> None:
     workflow = _workflow({"push": None}, {"job": {}})
     assert _runs(workflow, "job") == (False, True)
+
+
+# ---- Story 117.48's review: trigger filters the first reading ignored ------------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("on", "expected"),
+    [
+        # a pull request only into release branches: a pull request into main never starts it
+        ({"pull_request": {"branches": ["release/**"]}, "push": {"branches": ["main"]}}, (False, True)),
+        ({"pull_request": {"branches-ignore": ["main"]}, "push": {"branches": ["main"]}}, (False, True)),
+        # pull_request_target runs on a pull request as surely as pull_request does
+        ({"pull_request_target": None, "push": {"branches": ["main"]}}, (True, True)),
+        # a push filter that ignores main, or filters tags alone, never runs on the push to main
+        ({"push": {"branches-ignore": ["main"]}}, (False, False)),
+        ({"push": {"tags": ["v*"]}}, (False, False)),
+        # paths and activity types narrow which runs start, never whether one can
+        ({"pull_request": {"types": ["opened"], "paths": ["a/**"]}, "push": {"paths": ["a/**"]}}, (True, True)),
+    ],
+    ids=["pr-release-only", "pr-ignores-main", "pr-target", "push-ignores-main", "push-tags-only", "paths-types"],
+)
+def test_a_trigger_s_branch_filters_decide_which_event_can_start_it(on: Any, expected: tuple[bool, bool]) -> None:
+    assert _runs(_workflow(on, {"job": {}}), "job") == expected
+
+
+def test_failure_needs_a_job_that_ran_but_not_cancelled_does_not() -> None:
+    """``failure()`` runs only after a needed job ran and failed; ``!cancelled()`` runs whatever its needs did."""
+    workflow = _workflow(
+        BOTH,
+        {
+            "container": {"if": "${{ github.event_name == 'push' }}"},
+            "on-failure": {"needs": "container", "if": "${{ failure() }}"},
+            "not-cancelled": {"needs": "container", "if": "${{ !cancelled() }}"},
+        },
+    )
+    assert _runs(workflow, "on-failure") == (False, True)
+    assert _runs(workflow, "not-cancelled") == (True, True)
+
+
+class _Lane:
+    task = "lane"
+    environment = "pyforge-guild"
+
+
+def test_a_push_judged_job_that_reads_needs_outputs_cannot_be_decided(tmp_path: Path) -> None:
+    """A ``changes`` job's outputs are computed as a pull request's, so a twin judged as the push to main whose ``if:``
+    reads them is unknown -- and an unknown site runs the lane -- never a verdict read from the wrong event."""
+    job = {"needs": "changes", "if": "${{ github.event_name != 'pull_request' && needs.changes.outputs.x == 'true' }}"}
+    workflow = _workflow({"push": {"branches": ["main"]}}, {"changes": {}, "twin": job})
+    push = workflow.push
+    assert push is not None
+    state = preflight_ci._State(tmp_path, PosixProcess(), [workflow], {}, ("a.py",), {}, tmp_path)
+    site = state._site(
+        _Lane(),
+        workflow,
+        "twin",
+        job,
+        None,
+        push,
+        preflight_ci._push_fires,
+        twin="w.twin",
+        event=preflight_ci.PUSH_EVENT,
+    )
+    assert site.outcome == "unknown"
+    assert "judged as the push to main" in site.rule

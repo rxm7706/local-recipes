@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import importlib.util
 import json
+import re
 from pathlib import Path
 
 import pytest
@@ -36,9 +37,28 @@ def _rows() -> list[dict]:
     return [r for r in data["surfaces"] if isinstance(r, dict)]
 
 
-def _workflow(row: dict) -> preflight_ci.Workflow:
-    name = Path(row["workflow"]).name
-    return next(w for w in preflight_ci.load_workflows(REPO_ROOT) if w.file == name)
+#: The test's own reading, independent of ``preflight_ci``: an ``if:`` atom that keeps a job off a pull request.
+_OFF_PR = re.compile(r"github\.event_name\s*!=\s*'pull_request'|github\.event_name\s*==\s*'push'")
+
+
+def _oracle_off_pr(doc: dict, job_id: str) -> bool:
+    """The job never runs on a pull request: its workflow has no pull_request trigger, its ``if:`` carries an
+    off-PR atom, or it needs a job that never does."""
+    triggers = doc.get("on", doc.get(True))
+    if "pull_request" not in (triggers if isinstance(triggers, (dict, list)) else [triggers]):
+        return True
+    job = doc["jobs"][job_id]
+    if _OFF_PR.search(" ".join(str(job.get("if", "")).split())):
+        return True
+    needs = job.get("needs") or []
+    return any(_oracle_off_pr(doc, dep) for dep in ([needs] if isinstance(needs, str) else needs))
+
+
+def _oracle_on_main_push(doc: dict) -> bool:
+    """The workflow starts on a push to main (its ``on.push.branches`` names main)."""
+    triggers = doc.get("on", doc.get(True))
+    push = triggers.get("push") if isinstance(triggers, dict) else None
+    return isinstance(push, dict) and "main" in (push.get("branches") or [])
 
 
 def _job_if(row: dict) -> str:
@@ -66,13 +86,10 @@ def test_the_d1_surfaces_carry_trigger_main() -> None:
 
 @pytest.mark.parametrize("row", _main_rows(), ids=lambda r: r["id"])
 def test_a_trigger_main_job_never_runs_on_a_pull_request(row: dict) -> None:
-    workflow = _workflow(row)
-    assert not preflight_ci.job_can_run(workflow, row["job"], preflight_ci.PULL_REQUEST_EVENT), (
-        f"{row['id']}: {_job_if(row)!r} does not keep the job off a pull_request"
-    )
-    assert preflight_ci.job_can_run(workflow, row["job"], preflight_ci.PUSH_EVENT), (
-        f"{row['id']}: the job never runs on the push to main"
-    )
+    """Read by the test's own oracle, not by ``preflight_ci`` (Story 117.48's review)."""
+    doc = yaml.safe_load((REPO_ROOT / row["workflow"]).read_text(encoding="utf-8"))
+    assert _oracle_off_pr(doc, row["job"]), f"{row['id']}: {_job_if(row)!r} does not keep the job off a pull_request"
+    assert _oracle_on_main_push(doc), f"{row['id']}: its workflow never runs on the push to main"
 
 
 def marks_out_of_step(registry: dict, workflows: list[preflight_ci.Workflow]) -> list[str]:

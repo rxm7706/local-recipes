@@ -1251,14 +1251,11 @@ def _registry_without_trigger(*row_ids: str) -> str:
 
 
 def test_a_twin_runs_only_when_its_job_s_own_if_holds(tmp_path: Path) -> None:
-    """CI's own rules decide, the job's ``if:`` among them: Platform CI's ``container`` job never runs on a pull request.
-    Read as a pull request's job -- its row without ``trigger: main`` -- its twin (``platform-ci-local``, as the
-    registry names it) is not selected for a platform diff even though the workflow fires."""
-    repo = make_repo(
-        tmp_path,
-        {PLATFORM_TEST_FILE: "x = 1\n"},
-        registry=_registry_without_trigger("platform-ci.container", "platform-ci.container-dbgpt"),
-    )
+    """CI's own rules decide, the job's ``if:`` among them: Platform CI's ``container`` job runs on a push to main,
+    never on a pull request, so its twin (``platform-ci-local``, as the registry names it) is not selected for a
+    platform diff even though the workflow fires. Its row waives a lane (Story 117.48), so the bare task is never
+    judged as that push."""
+    repo = make_repo(tmp_path, {PLATFORM_TEST_FILE: "x = 1\n"})
     _, pixi = lanes_and_pixi(repo)
     lane = _L("platform-ci-local")
     selection = preflight_ci.select_lanes(repo, [lane], pixi)
@@ -1343,6 +1340,19 @@ def test_main_only_twin_jobs_reads_the_rows_that_say_trigger_main() -> None:
     }
     assert preflight_ci.main_only_twin_jobs(registry, "lane") == frozenset({("w.yml", "b")})
     assert preflight_ci.main_only_twin_jobs(registry, "other") == frozenset()
+    registry["surfaces"][1]["local_twin_waived"] = "needs a container engine"
+    assert preflight_ci.main_only_twin_jobs(registry, "lane") == frozenset()  # a waived row stands for no lane
+
+
+def test_a_waived_image_build_makes_no_lane_a_main_only_twin() -> None:
+    """Story 117.48's review: the image rows' twins share the first word ``platform-ci-local``, and their rows waive a
+    lane, so the bare task is judged as no push; only the full net's ``test-ci`` is a main-only twin."""
+    registry = yaml.safe_load((REPO_ROOT / REGISTRY_REL).read_text(encoding="utf-8"))
+    assert preflight_ci.main_only_twin_jobs(registry, "platform-ci-local") == frozenset()
+    assert preflight_ci.main_only_twin_jobs(registry, "pyforge-steward-guild-image-build") == frozenset()
+    assert preflight_ci.main_only_twin_jobs(registry, CFE_NET_TWIN) == frozenset(
+        {("cfe-regression-net.yml", "cfe-regression-net")}
+    )
 
 
 def test_a_twin_lane_holds_no_service_mutex(tmp_path: Path) -> None:

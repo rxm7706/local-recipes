@@ -768,12 +768,14 @@ def main_only_twin_jobs(registry: Mapping[str, Any], lane_task: str) -> frozense
     """The ``(workflow file name, job id)`` of each of ``lane_task``'s twin rows that says ``trigger: main``.
 
     Steward Story 117.48: such a job runs on the push to ``main`` a merge makes, never on the pull request, so the lane
-    is judged through the workflow's ``on.push`` and the job's ``if:`` read for that push.
+    is judged through the workflow's ``on.push`` and the job's ``if:`` read for that push. A row that says
+    ``local_twin_waived`` is left out: its job is one no lane answers for (a container build, a publisher), so a lane
+    sharing its twin's first word -- ``platform-ci-local`` without the image flags -- never stands for it.
     """
     return frozenset(
         (Path(str(row.get("workflow") or "")).name, str(row.get("job") or ""))
         for row in _twin_rows(registry, lane_task)
-        if str(row.get("trigger") or "") == MAIN_ONLY_TRIGGER
+        if str(row.get("trigger") or "") == MAIN_ONLY_TRIGGER and not str(row.get("local_twin_waived") or "").strip()
     )
 
 
@@ -1085,7 +1087,8 @@ def emit_twin_banner(repo_root: Path, twin_key: str) -> None:
 
 
 #: The evaluator's context key naming the trigger a site is judged through (``pull_request``, or
-#: ``push`` for a push-only workflow); ``github.ref`` is evaluable only on a pull request site.
+#: ``push`` for a push-only workflow); ``github.ref`` is evaluable on a pull request site, and on the push to main a
+#: main-only twin is judged as (Story 117.48), whose context names the ref.
 _TRIGGER_KEY = "preflight.trigger"
 
 
@@ -1227,21 +1230,47 @@ def _eval_ci_term(
 # Which jobs run on main and never on a pull request (steward Story 117.48)
 # ---------------------------------------------------------------------------
 
-#: A condition calling one of these runs the job whatever its needs ended as, so its needs do not decide it.
-_STATUS_FUNCTIONS = ("always()", "failure()", "cancelled()")
+#: A condition calling one of these can run the job when its needs never ran (``always()``, ``cancelled()`` and
+#: ``!cancelled()``), so its needs do not decide it. ``failure()`` is not one: it needs a job that ran and failed.
+_STATUS_FUNCTIONS = ("always()", "cancelled()")
 _EVENT_ATOM = re.compile(r"^github\.event_name\s*(==|!=)\s*'([^']*)'$")
 _REF_ATOM = re.compile(r"^github\.ref\s*(==|!=)\s*'([^']*)'$")
 
 
-def _trigger_admits(workflow: Workflow, event: str) -> bool:
-    """Whether the workflow's ``on:`` starts a run for ``event``: any pull request, or a push to main."""
-    if event == PULL_REQUEST_EVENT:
-        return workflow.pull_request is not None
-    push = workflow.push
-    if push is None:
+def _trigger_block(workflow: Workflow, name: str) -> dict[str, Any] | None:
+    """The ``on.<name>`` block (``{}`` for a bare trigger), or ``None`` when the workflow has no such trigger."""
+    trigger = workflow.data.get("on", workflow.data.get(True))
+    if trigger == name:
+        return {}
+    if isinstance(trigger, list):
+        return {} if name in trigger else None
+    if isinstance(trigger, dict) and name in trigger:
+        block = trigger[name]
+        return dict(block) if isinstance(block, dict) else {}
+    return None
+
+
+def _branch_filter_admits(block: dict[str, Any], *, tag_only_blocks: bool) -> bool:
+    """Whether a trigger block's branch filters take ``main``. With ``tag_only_blocks`` (a push), a block that filters
+    tags and names no branch filter runs for tag pushes alone, never for a push to a branch."""
+    if "branches" in block:
+        return filter_matches(_as_list(block["branches"]), BASE_BRANCH)
+    if "branches-ignore" in block:
+        return not filter_matches(_as_list(block["branches-ignore"]), BASE_BRANCH)
+    if tag_only_blocks and ("tags" in block or "tags-ignore" in block):
         return False
-    branches = push.get("branches")
-    return branches is None or filter_matches(_as_list(branches), BASE_BRANCH)
+    return True
+
+
+def _trigger_admits(workflow: Workflow, event: str) -> bool:
+    """Whether the workflow's ``on:`` starts a run for ``event``: a pull request into main (``pull_request`` or
+    ``pull_request_target``), or a push to main. Paths and activity types narrow which runs start, never whether one
+    can; branch filters and a tag-only push filter decide it."""
+    if event == PULL_REQUEST_EVENT:
+        blocks = [_trigger_block(workflow, name) for name in ("pull_request", "pull_request_target")]
+        return any(block is not None and _branch_filter_admits(block, tag_only_blocks=False) for block in blocks)
+    push = _trigger_block(workflow, "push")
+    return push is not None and _branch_filter_admits(push, tag_only_blocks=True)
 
 
 def _maybe_atom(text: str, event: str) -> bool | None:
@@ -1429,6 +1458,13 @@ class _State:
             fires, rule = fires_fn(trigger_config or {}, self.paths)
             if not fires:
                 return _Site(workflow.file, job_id, "skip", rule, twin)
+            if event == PUSH_EVENT and ("needs." in str(job.get("if", "")) or job.get("strategy") is not None):
+                # Story 117.48's review: a `changes` job's outputs and a fromJSON matrix are computed as a pull
+                # request's, never as the push's, so a push-judged job that reads them cannot be decided here.
+                raise _Unevaluable(
+                    f"job {job_id!r} is judged as the push to main, but its needs' outputs and matrix are read as a "
+                    "pull request's"
+                )
             holds, rule = self._job_holds(workflow, job_id, job, event=event)
             if not holds:
                 return _Site(workflow.file, job_id, "skip", rule, twin)

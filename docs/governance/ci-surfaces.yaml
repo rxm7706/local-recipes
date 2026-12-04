@@ -392,7 +392,7 @@ surfaces:
   state: live
   owner: pyforge-steward
   local_twin_waived: builds and scans the three golden-path images, which needs a container engine, and uploads the promotion's candidate record
-  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
+  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main, never a pull_request (cost medium: the nightly canary builds cost: high rows only)
 - id: platform-ci.golden-path-gate
   workflow: .github/workflows/platform-ci.yml
   job: golden-path-gate
@@ -416,7 +416,7 @@ surfaces:
   state: live
   owner: pyforge-steward
   local_twin: test-ci  # Story 117.48 (CAP-159): the full net in `cfe`; pr-preflight runs it whenever the push to main would
-  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
+  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and workflow_dispatch, never a pull_request (cost low: no nightly canary)
 - id: cfe-regression-net.cfe-meta
   workflow: .github/workflows/cfe-regression-net.yml
   job: cfe-meta

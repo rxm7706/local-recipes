@@ -9,9 +9,9 @@ answer for: herald's PR #2458 passed a full preflight and then went red on Platf
 The guard: every ``kind: ci-job`` row whose workflow fires on ``pull_request`` and that names a ``local_twin`` must have
 that twin's task in the ``depends-on`` closure of ``pr-preflight-lanes``. The not-covered list (the container and
 guild-container jobs, which need Docker or podman; atlas's Chromium/DuckDB/WASM; herald's browser check; scribe's
-Postgres) is declared where the registry already declares it: its only rows with a twin are the image builds, and each
-says ``trigger: main`` -- the job runs on a push to main and the nightly canary, never on a pull request (steward
-Stories 117.6 / 117.8, ruling D1; ``scripts/ci_canary.py`` reads the same key). No second list is kept here.
+Postgres) is declared where the registry already declares it: the rows this guard skips say ``trigger: main`` -- the
+job runs on the push to main, never on a pull request (steward Stories 117.6 / 117.8, ruling D1; the nightly canary
+builds the high-cost ones, ``scripts/ci_canary.py`` reading the same key) -- and the guard below answers for those.
 
 Steward Story 117.48 (CAP-159, amended 2026-12-04): a ``trigger: main`` job is not exempt from being answered for. It
 runs on the push to main after the merge, so a green preflight that never ran it says nothing about what main will run
@@ -90,12 +90,19 @@ def unanswered_main_only_jobs(registry: Mapping[str, Any], pixi: Mapping[str, An
             continue
         if str(row.get("trigger") or "") != MAIN_ONLY:
             continue
-        twin = str(row.get("local_twin") or "").split()[:1]
-        if twin and twin[0] in lanes:
+        words = str(row.get("local_twin") or "").split()
+        # A lane is a pixi task run with no arguments, so only a bare-task twin can be a lane: `platform-ci-local`
+        # never answers for `platform-ci-local --images --container` (Story 117.48's review).
+        if len(words) == 1 and words[0] in lanes:
             continue
         if str(row.get("local_twin_waived") or "").strip():
             continue
-        named = f"its local twin `{twin[0]}` is in no lane of {LANES_ROOT}" if twin else "it names no local twin"
+        if len(words) > 1:
+            named = f"its local twin `{' '.join(words)}` takes arguments no lane of {LANES_ROOT} passes"
+        elif words:
+            named = f"its local twin `{words[0]}` is in no lane of {LANES_ROOT}"
+        else:
+            named = "it names no local twin"
         problems.append(
             f"{row.get('id')}: runs only on main, {named}, and its row gives no local_twin_waived reason "
             f"({row.get('workflow')} job {row.get('job')!r})"
@@ -203,8 +210,8 @@ def test_the_full_cfe_net_is_answered_by_the_test_ci_lane() -> None:
 
 @pytest.mark.parametrize(
     "extra",
-    [{"local_twin": "no-lane-runs-this"}, {}],
-    ids=["unrun-twin", "no-twin"],
+    [{"local_twin": "no-lane-runs-this"}, {}, {"local_twin": "test-ci --with-flags"}],
+    ids=["unrun-twin", "no-twin", "twin-with-arguments"],
 )
 def test_a_planted_main_only_row_with_no_lane_and_no_waiver_fails_by_name(extra: dict[str, str]) -> None:
     problems = unanswered_main_only_jobs(_planted({**MAIN_ONLY_PLANTED, **extra}), _pixi())
