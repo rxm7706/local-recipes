@@ -1,6 +1,6 @@
 ---
 name: "the-session-hook-refuses-git-push-origin-delete-branch-for-a"
-description: "When the hook refuses a branch delete, hand the operator the one-line delete; never route around it"
+description: "When the hook refuses deleting a merged branch, hand the operator the one-line delete; never route around it"
 metadata:
   type: feedback
 ---
