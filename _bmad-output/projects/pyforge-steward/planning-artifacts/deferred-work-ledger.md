@@ -1108,6 +1108,8 @@ status: resolved
 
   verified: 2026-09-02 — still-open — mechanical re-verification at HEAD 933039db67 (operator-directed fleet-wide refresh 2026-09-02): source_spec path absent at HEAD; no repo paths cited; ledger status mapped to still-open; agent judgment not applied — a re-read against live code is still owed where the claim is semantic
 
+  verified: 2026-12-03 — still-open — the evidence branch `backup/steward-11-2-blocked-adf57ec5` is deleted from origin on the operator's ask; its tip `aa48c5d191` stays served on origin as the tag `archive/heads/backup/steward-11-2-blocked-adf57ec5` (`git ls-remote origin refs/tags/archive/heads/backup/steward-11-2-blocked-adf57ec5` exit 0, peeled to aa48c5d191), which is where the next 11-2 implementer reads it
+
 ### DW-11-2-2: DB-GPT's own metadata store cannot be wired to real PostgreSQL — verified upstream limitation, AD-9-blocked
 - source_spec: `_bmad-output/projects/pyforge-steward/implementation-artifacts/spec-11-2-db-gpt-joins-via-its-configured-integration-pattern.md`
   summary: a second attempt at Story 11-2 (this one pap:AD-17/Pattern-B-correct, not the reverted
