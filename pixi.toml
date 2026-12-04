@@ -983,6 +983,9 @@ zstandard = ">=0.25.0"
 onnxruntime = ">=1.32.0"
 transformers = ">=5.17.0,<6.0"
 watchdog = ">=6.0.0"
+sqlite-vec-python = ">=0.1.9"     # the extra's sqlite-vec >=0.1.6 (headroom's memory index imports sqlite_vec and calls
+#   sqlite_vec.load): conda-forge's Python binding over libsqlite-vec since 2026-12-04 (operator ruling); it was
+#   the PyPI wheel in [feature.pyforge-guild.pypi-dependencies], which this change empties and removes
 # Story 66.1 / 66.2 (spec-pyforge-steward CAP-153 / CAP-154, 2026-09-20): the lint / type gate and the
 # pre-commit set run from the session default, so `pixi run -e pyforge-guild ruff|ruff-format|mypy` is the
 # same invocation CI runs and `steward setup`'s hooks step can `pre-commit install` from here.
@@ -1012,9 +1015,6 @@ pytest-cov = ">=7.1.0"
 pytest-xdist = ">=3.8.0"          # steward Story 117.16 / mason Story 48.1 (spec-pyforge-steward CAP-175): scripts-lib-test and test-ci-meta run -n auto in the Guild environment; execnet is its one new package there
 pptxgenjs-plus = ">=4.3.10"       # Story 32.1 (CAP-57): from conda-forge since 2026-12-04 (operator ruling), which builds every 4.3.x for node 24 (nodejs >=24.22.3,<25) on linux-64, osx-arm64 and win-64; the SelfExplainML 4.2.1 channel pin it replaces existed because 4.3.4 then came only for node 26
 marp-cli = ">=4.2.3"              # Story 63.8 (spec-pyforge-steward CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either -- nodejs 26 forces libabseil >=20260526.0, which a2a-sdk's protobuf cannot take. Bump both sites together once that ecosystem gap closes.
-
-[feature.pyforge-guild.pypi-dependencies]
-sqlite-vec = ">=0.1.9"            # headroom-ai's [proxy] extra; not on conda-forge
 
 [feature.pyforge-guild.target.linux-64.dependencies]
 bmad-module-skill-forge = ">=3.0.0"  # Story 63.6 (spec-pyforge-steward CAP-152): `steward upgrade` re-applies local skill edits from the packaged skf source (release catalog `packaged_source`), and only the Guild env exists at runtime -- mirrors [feature.local-recipes.target.linux-64.dependencies]'s pin (conda-forge now ships every platform, nodejs 24 and 26 variants from build 1 on)
