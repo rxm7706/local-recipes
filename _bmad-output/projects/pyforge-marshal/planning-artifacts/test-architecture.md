@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: 8790ba43ea2e023d
-story_count: 584
+source_fingerprint: 06556b796f6d89ff
+story_count: 585
 test_file_count: 318
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 584
+- **Stories parsed:** 585
 - **Epics parsed:** 136
 - **Test files inventoried:** 318 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `8790ba43ea2e023d`
+- **Source fingerprint:** `06556b796f6d89ff`
 
 ## Risk Assessment
 
@@ -947,6 +947,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 87.21 | The sweeper names a way out of each refusal, and the tag that holds a deleted... | none observed |
 | 87.22 | Every sweep refusal names its next step, and the local path says why it kept ... | none observed |
 | 87.23 | The sweep's delete is tested against a real origin | none observed |
+| 87.24 | The delete-refusing test hook ignores the machine's own git config | none observed |
 | 88.1 | Marshal commits a tracked file under an ignored directory | none observed |
 | 89.1 | A re-dispatch never lands a story whose review failed | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_only_spec_gate_89_1.py` |
 | 90.1 | The dispatch supervisor records completion only after the harness session has... | none observed |
