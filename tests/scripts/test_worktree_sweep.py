@@ -1381,8 +1381,14 @@ def test_the_local_path_reports_why_it_kept_each_branch(
 
 
 def _refuse_deletes_on(bare: Path) -> None:
-    """A pre-receive hook on the bare origin that refuses every branch delete, as a ruleset would."""
+    """A pre-receive hook on the bare origin that refuses every ref delete (branch or tag), as a ruleset would.
+
+    The repo-local core.hooksPath outranks a global one, and the hooks directory is made when a template left it out
+    (review N1 of PR #2484), so the machine's own git config cannot disarm the hook.
+    """
     hook = bare / "hooks" / "pre-receive"
+    hook.parent.mkdir(exist_ok=True)
+    _git(bare, "config", "core.hooksPath", str(hook.parent))
     hook.write_text(
         "#!/bin/sh\n"
         "while read old new ref; do\n"
@@ -1431,3 +1437,28 @@ def test_a_real_refused_delete_reaches_both_paths_as_a_confirmed_refusal(
     assert "still lists the branch" in retired[0].message and "re-run --retire" in retired[0].message
     heads = _git(clone, "ls-remote", "--heads", "origin")
     assert "refs/heads/stuck" in heads and "refs/heads/recover/stuck" in heads
+
+
+# --- Story 87.24: the delete-refusing test hook ignores the machine's own git config ---
+
+
+@pytest.mark.parametrize("hostile", ["core.hooksPath", "init.templateDir"])
+def test_the_refusing_hook_holds_under_a_hostile_global_git_config(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, hostile: str
+):
+    """Review N1 of PR #2484: a global core.hooksPath, or a template with no hooks/, must not disarm the hook."""
+    config = tmp_path / "hostile.gitconfig"
+    if hostile == "core.hooksPath":
+        config.write_text(f"[core]\n\thooksPath = {tmp_path / 'elsewhere'}\n", encoding="utf-8")
+    else:
+        (tmp_path / "empty-template").mkdir()
+        config.write_text(f"[init]\n\ttemplateDir = {tmp_path / 'empty-template'}\n", encoding="utf-8")
+    monkeypatch.setenv("GIT_CONFIG_GLOBAL", str(config))
+    bare = tmp_path / "hostile-origin.git"
+    subprocess.run(["git", "init", "-q", "--bare", "-b", "main", str(bare)], check=True)
+    _git(clone, "remote", "set-url", "origin", str(bare))
+    _git(clone, "push", "-q", "origin", "main")
+    _push_branch(clone, "kept-anyway", merged=True)
+    _refuse_deletes_on(bare)
+    assert ws.delete_remote_branch("kept-anyway") == (False, ws.DELETE_REFUSED)
+    assert "refs/heads/kept-anyway" in _git(bare, "for-each-ref", "refs/heads/")

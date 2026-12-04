@@ -14366,6 +14366,18 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   the review recommended; no flag (tests); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
   `spec-pyforge-marshal`.
 
+- **2026-12-04, after closing (the delete-refusing test hook ignores the machine's own git config) — Found and
+  ruled:** the independent review of PR #2484 (Story 87.23) passed it with nit N1: `_refuse_deletes_on` writes
+  `hooks/pre-receive` into the bare `origin` and trusts git to run it from there, so a global `core.hooksPath` sends
+  `receive-pack` elsewhere and the delete goes through, and an `init.templateDir` with no `hooks/` leaves no directory
+  to write into. Either one turns two of Story 87.23's tests red on a healthy script; never green on a broken one. The
+  operator asked for the fix ("Yes, fix it", 2026-12-04). **For marshal:** no new capability; CAP-287 is realized with
+  no text change, and the entry decomposes as Story 87.24 under the done Epic 87. **Constraints:** tests only; the
+  helper makes the hooks directory and sets a repo-local `core.hooksPath` on the bare `origin`, which outranks a
+  global one; a new test runs the hook under each hostile global config and fails on the Story 87.23 helper;
+  `scripts/worktree_sweep.py` does not change; no flag (tests); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
