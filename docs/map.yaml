@@ -287,8 +287,8 @@ pages:
     sources:
       - .github/workflows
     stamp:
-      derived_at: '2026-12-03T16:43:27-06:00'
-      tree: 5b919ffd68b6b66c530b1e9a86160c5ed4fb8a4b
+      derived_at: '2026-12-04T07:22:57-06:00'
+      tree: 82117382203375fbe898a80e3a4f45fbccb753b8-dirty
   - path: reference/judgement-vocabulary.md
     quadrant: reference
     owner: doctor

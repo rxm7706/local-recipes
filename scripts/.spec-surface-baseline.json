@@ -513,7 +513,7 @@
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "836ffa6a92dd0099ea2dc638b03c4f2e2bb21e34",
    "docs/how-to/read-steward-registers.md": "3e9946fb6c62d479fa13e5a5c963b94699e1cc49",
-   "docs/how-to/recipe-testing-and-builds.md": "e8336c91e1b9ab5bb640821cf3fc62e36d3aee0a",
+   "docs/how-to/recipe-testing-and-builds.md": "5364fc884e34e534947fa0db773b0457488ab953",
    "docs/how-to/reconcile-spec-surface.md": "3269faf5a35ee084486765f52ac8419490b28470",
    "docs/how-to/record-progress-claims-and-notices-with-herald.md": "7395a17d9ad15a7b1ecd79ce8fc3fbeea62187d4",
    "docs/how-to/refresh-the-estate.md": "79f2cb60c6291f858779e3e52dc3b79d1c9f45b4",
@@ -534,7 +534,7 @@
    "docs/how-to/upgrade-bmad-core.md": "5b1251f22dccb1d455059638b2170b233cadadbf",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "77b9443a25ad337b5bcd50a5373667cb3382277f",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "1841a72db23e7b843158b18e9a6408180ca17f41",
-   "docs/map.yaml": "900adbb611205871ada6c67fdd5eb0616d557ba1",
+   "docs/map.yaml": "331ff1d5666008c7f9390dfe312c7545c28c4270",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "41f560ed55bafa825000cb79d933718bf3107ca5",
    "docs/tutorials/local-platform-development.md": "6e84f81c96cc77519b6ad4c25591e9bebabd231d",
@@ -803,7 +803,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "56f5741a0605616a05ef1c35ab927077bcb7674e"
+  "memlog": "b3e6b8a320ec7cf10dba2b7c3a8572ca00017aaa"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
