@@ -68,10 +68,11 @@ STALE = "stale"
 UNRESOLVED = "unresolved"
 NOT_APPLICABLE = "not-applicable"
 
-#: git-pkgs's tested version range, ``>=0.21.0,<0.22`` (mason Story 21.1 built 0.21.0).
-#: Mirrored by the root ``pixi.toml`` ``[feature.pyforge-atlas.target.linux-64.dependencies]`` pin.
-GIT_PKGS_MIN_VERSION: tuple[int, int, int] = (0, 21, 0)
-GIT_PKGS_MAX_VERSION: tuple[int, int, int] = (0, 22, 0)  # exclusive
+#: git-pkgs's tested version range, ``>=0.22.0,<0.23`` (conda-forge's 0.22.0 since 2026-12-04;
+#: mason Story 21.1 first built 0.21.0). Mirrored by the root ``pixi.toml``
+#: ``[feature.pyforge-atlas.target.linux-64.dependencies]`` pin and its pin-policy cap row.
+GIT_PKGS_MIN_VERSION: tuple[int, int, int] = (0, 22, 0)
+GIT_PKGS_MAX_VERSION: tuple[int, int, int] = (0, 23, 0)  # exclusive
 
 HISTORY_COLUMNS: tuple[str, ...] = (
     "repo_full_name",
@@ -353,7 +354,9 @@ def _git_pkgs_problem(process: GitProcessPort, cwd: Path) -> str:
         return f"git-pkgs version unreadable: {_tail(res.stdout)!r}"
     if not GIT_PKGS_MIN_VERSION <= version < GIT_PKGS_MAX_VERSION:
         found = ".".join(str(part) for part in version)
-        return f"git-pkgs {found} is outside its tested range >=0.21.0,<0.22"
+        low = ".".join(str(part) for part in GIT_PKGS_MIN_VERSION)
+        high = ".".join(str(part) for part in GIT_PKGS_MAX_VERSION[:2])
+        return f"git-pkgs {found} is outside its tested range >={low},<{high}"
     return ""
 
 

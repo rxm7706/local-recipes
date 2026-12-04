@@ -95,11 +95,11 @@ pyforge-core = { path = "../pyforge-core" }
 # package is `brotli-python` (the `brotli` conda package is the C library alone). Kept byte-for-byte
 # in step with the pyproject.toml [project].dependencies entry (PyPI `Brotli`).
 brotli-python = ">=1.2"
-# Story 25.1 (CAP-61): git-pkgs's tested range is >=0.21.0,<0.22 (recipes/git-pkgs;
-# SelfExplainML, linux-64 only). It is declared where it can resolve -- the root
-# [feature.pyforge-atlas.target.linux-64.dependencies] env table -- and enforced at
-# run time by RepoDependencyHistoryDataset (`git pkgs --version` outside the range ->
-# the repo reads `unresolved`). Deliberately NOT a package run-dep: this package
-# builds for osx-arm64 and win-64 too, where no git-pkgs build exists, and git-pkgs is
+# Story 25.1 (CAP-61): git-pkgs's tested range is >=0.22.0,<0.23 (conda-forge since
+# 2026-12-04; it was recipes/git-pkgs' SelfExplainML 0.21.0 build). It is declared where it
+# can resolve -- the root [feature.pyforge-atlas.target.linux-64.dependencies] env table --
+# and enforced at run time by RepoDependencyHistoryDataset (`git pkgs --version` outside
+# the range -> the repo reads `unresolved`). Deliberately NOT a package run-dep: this
+# package builds for osx-arm64 too, where conda-forge has no git-pkgs build, and git-pkgs is
 # an optional CLI the dataset degrades without, never a module-level import
 # (AUD-ATLAS-010's rule). Recorded as a deviation in the 25.1 story spec.

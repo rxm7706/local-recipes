@@ -436,7 +436,7 @@ def _fake_version(version_line: str | None) -> Intercept:
 
 @pytest.mark.parametrize(
     ("version_line", "why"),
-    [(None, "not installed"), ("git-pkgs version 0.22.1\n", "outside its tested range")],
+    [(None, "not installed"), ("git-pkgs version 0.23.1\n", "outside its tested range")],
 )
 def test_git_pkgs_absent_or_out_of_range_is_unresolved_and_keeps_pixi_rows(
     tmp_path: Path, fixture_repo: Path, version_line: str | None, why: str
@@ -457,7 +457,7 @@ def test_git_pkgs_absent_or_out_of_range_is_unresolved_and_keeps_pixi_rows(
 
 @needs_git_pkgs
 def test_git_pkgs_in_range_version_is_accepted(tmp_path: Path, fixture_repo: Path, private_tmp: Path):
-    proc = _Proc(_fake_version("git-pkgs version 0.21.7\n"))
+    proc = _Proc(_fake_version("git-pkgs version 0.22.7\n"))
     ds = _dataset(tmp_path, proc)
     ds.save(DependencyHistoryBuildRequest(repos=(RepoSource("org/fixture", local_path=str(fixture_repo)),)))
     assert _state(tmp_path)["org/fixture"]["degradation"] == ""

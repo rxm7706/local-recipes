@@ -184,29 +184,17 @@ dependencies.google-cloud-sdk = ">=594.0.1"
 # reach either backing service. Import-name gotcha: the conda-forge package
 # is named `redis-py`; it imports as `redis`.
 #
-# `redis-py >=6.0.0` also forces the solver off conda-forge's `slowapi`
-# (transitive via langflow -> langflow-base -> slowapi, which carries a
-# stale `run_constrained: redis-py >=3.4.1,<4.0.0`) and onto a relaxed
-# `slowapi 0.1.10` build already published on the `SelfExplainML` channel
-# (already in the workspace `channels` list above -- no channel change
-# needed). Expect `slowapi` from SelfExplainML in `pixi.lock`; that is
-# correct, not an error (see this story's Spec Change Log).
-#
-# `channel-priority = "flexible"` (feature-scoped, NOT touching [workspace]'s
-# implicit default of "strict" for every other feature/env): "strict" hard-
-# excludes an entire lower-priority channel the moment the higher-priority
-# channel has ANY build of a package name, so it would exclude SelfExplainML's
-# slowapi 0.1.10 outright even though conda-forge's own only build (0.1.9)
-# is infeasible against redis-py >=6.0.0 -- confirmed live (pixi 0.76.2):
-# `slowapi 0.1.10 is excluded because due to strict channel priority not
-# using this option from 'SelfExplainML'`. "flexible" is the mode that
-# actually implements the fallthrough this story's Change Log describes:
-# exhaust conda-forge's candidates first, only fall back to SelfExplainML
-# once conda-forge is exhausted.
+# `slowapi` (transitive via langflow -> langflow-base -> slowapi) comes from
+# conda-forge, whose 0.1.10 solves with `redis-py >=6.0.0` (checked
+# 2026-12-04 against redis-py 8.2.0). Until then conda-forge carried only
+# 0.1.9, whose stale `run_constrained: redis-py >=3.4.1,<4.0.0` forced a
+# relaxed SelfExplainML 0.1.10 build and a feature-scoped
+# `channel-priority = "flexible"` to reach it (this story's Spec Change
+# Log); both left on 2026-12-04 (operator ruling), so this feature solves
+# under the workspace's strict priority like every other.
 # win-64 is omitted: langflow, dbgpt and dbgpt-serve are not published for
 # win-64 on conda-forge at these pins, so this feature cannot solve there.
 platforms = ["linux-64", "osx-arm64-min"]
-channel-priority = "flexible"
 
 [feature.python-agent-platform.dependencies]
 langflow = ">=1.13.5"             # agentic engine 1/3 (langflow-suite feedstock, python_min 3.11 -- compatible with our 3.14 floor)
@@ -2936,8 +2924,11 @@ boring-semantic-layer = ">=0.2.0" # A boring semantic layer built with ibis
 # Import name is "pkg", NOT "duckdb_server" (recipes/duckdb-server G7 note).
 # Floor confirmed against the solve 2026-08-27: conda-forge carries 0.27.0–0.31.0.
 duckdb-server = ">=0.31.0"
-# Story 25.1 (CAP-61): git-pkgs CLI (SelfExplainML linux-64 only; mason 21.1 at 0.21.0).
-git-pkgs = ">=0.21.0,<0.22"
+# Story 25.1 (CAP-61): git-pkgs CLI, from conda-forge since 2026-12-04 (operator ruling; it was the
+# SelfExplainML 0.21.0 build of mason 21.1). The range mirrors pyforge.atlas.datasets.dependency_history's
+# GIT_PKGS_MIN_VERSION/GIT_PKGS_MAX_VERSION; 0.22.0's `history --format json` matched 0.21.0's on every
+# field atlas reads (fixture probe, 2026-12-04).
+git-pkgs = ">=0.22.0,<0.23"
 
 [feature.pyforge-atlas.tasks.pyforge-atlas-test]
 description = "The package half of the pyforge-atlas test suite. Story 32.2 (spec-fleet-consistency-standard CAP-5): the canonical fleet grammar is `pixi run -e pyforge-<station> pyforge-<station>-test`, documented in CLAUDE.md, and atlas was the one station where that command did not exist -- its suite only answered to `kedro-test`, so anyone following the documented contract got 'task not found'. Steward Story 124.1 (spec-pyforge-steward:CAP-175, ruling D2; marking story atlas 48.1): this task excludes every module marked pytest.mark.live_tree, and pyforge-atlas-live-test runs them. The first segment is the coverage gate's own run -- unit + meta, not slow, under --cov -- and writes .steward/coverage/atlas-unit.json for pyforge-atlas-coverage-gate to judge, so no suite runs twice (Story 117.2); the second runs the integration and tools tests. The inventory quartet's run (Story 27.1) reads outside the package, so it is the live half's last segment."

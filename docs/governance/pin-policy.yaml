@@ -329,13 +329,13 @@ holds:
   until: unknown
 - package: git-pkgs
   hold: cap
-  cap: <0.22
+  cap: <0.23
   features:
   - pyforge-atlas.target.linux-64
-  reason: Cap preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
+  reason: Atlas refuses a git-pkgs outside its tested range (dependency_history GIT_PKGS_MIN_VERSION/GIT_PKGS_MAX_VERSION, >=0.22.0,<0.23); the pin mirrors it
+  authority: Story 25.1 (CAP-61); operator ruling 2026-12-04 (git-pkgs from conda-forge)
+  owner: pyforge-atlas
+  until: atlas re-tests the next git-pkgs minor and widens its tested range
 - package: libpq
   hold: cap
   cap: <18
