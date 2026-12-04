@@ -174,6 +174,12 @@ concurrency:
   group: pyforge-station-tests-${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
 jobs:
   changes:
     # ci-surfaces: pyforge-station-tests.changes
@@ -841,6 +847,9 @@ jobs:
       # value already set -- a job-level value would send Playwright and test_wasm_smoke.py's
       # _chromium_executable() to an empty directory.
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-atlas.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -925,6 +934,9 @@ jobs:
         group: ${{ fromJSON(needs.changes.outputs.atlas_live_groups) }}
     env:
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path=tests/durations/pyforge-atlas-live.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1324,6 +1336,9 @@ jobs:
         group: ${{ fromJSON(needs.changes.outputs.marshal_groups) }}
     env:
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-marshal.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:
@@ -1372,6 +1387,9 @@ jobs:
         group: ${{ fromJSON(needs.changes.outputs.marshal_live_groups) }}
     env:
       PYTEST_ADDOPTS: ${{ strategy.job-total > 1 && format('--splits {0} --group {1} --durations-path tests/durations/pyforge-marshal-live.json', strategy.job-total, matrix.group) || '' }}
+      # steward Story 160.1: two workers, not the workflow's four. On PR #2488 neither four-worker sample
+      # beat this job's two-worker median (the story spec's Result table).
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     steps:
       - uses: actions/checkout@v7
         with:

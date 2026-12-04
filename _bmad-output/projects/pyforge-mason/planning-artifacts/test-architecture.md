@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: mason
-source_fingerprint: a5c58c4ae35dcabd
-story_count: 152
+source_fingerprint: 8f8f0e20f2b5ee11
+story_count: 153
 test_file_count: 49
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-mason`
-- **Stories parsed:** 152
-- **Epics parsed:** 50
+- **Stories parsed:** 153
+- **Epics parsed:** 51
 - **Test files inventoried:** 49 under `src/shared/packages/pyforge-mason/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `a5c58c4ae35dcabd`
+- **Source fingerprint:** `8f8f0e20f2b5ee11`
 
 ## Risk Assessment
 
@@ -81,6 +81,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 47: Mason's types are checked whole (spec-pyforge-mason CAP-5)
 - Epic 48: The recipe audits read each recipe once, and the meta suite runs under xdist (spec-pyforge-steward:CAP-175)
 - Epic 50: The deferral burn-down closes what is done and fixes what is small
+- Epic 51: The full CFE net runs under xdist, and a skip it does not expect fails it (spec-pyforge-steward:CAP-175)
 
 ### Low-risk epics
 
@@ -297,6 +298,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 49.1 | Mason's skill shows the environment and the credentials its commands need, an... | none observed |
 | 50.1 | the ledger closes the rows the burn-down found done | none observed |
 | 50.2 | the burn-down's quick fixes | none observed |
+| 51.1 | The full CFE net runs under xdist, and a skip it does not expect fails it | none observed |
 
 ## Quality Gates
 

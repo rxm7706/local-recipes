@@ -95,12 +95,19 @@ concurrency:
   # which is advisory-only and has no blocking guarantee to lose).
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
 jobs:
   cfe-regression-net:
     # ci-surfaces: cfe-regression-net.cfe-regression-net
     # render: python scripts/ci_surface_gates.py --render
-    # Story 117.8 (spec-pyforge-steward CAP-175, ruling D1): the full net (a serial 579 s suite) runs on push-to-main
-    # and workflow_dispatch in `cfe` (steward Story 159.4); a pull_request runs the `cfe-meta` job below instead
+    # Story 117.8 (spec-pyforge-steward CAP-175, ruling D1): the full net runs on push-to-main and workflow_dispatch
+    # in `cfe` (steward Story 159.4), under pytest-xdist with its skip guard on (mason Story 51.1; the task sets both,
+    # so this step's command does not move); a pull_request runs the `cfe-meta` job below instead
     # (registry row cfe-regression-net.cfe-regression-net, trigger: main).
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name != 'pull_request')) }}
     runs-on: ubuntu-latest
@@ -121,6 +128,8 @@ jobs:
       # `|| true`, no trailing `exit 0`). The marker selection lives in the
       # pixi task, not here, so local runs and CI run the identical command.
       - name: CFE regression suite
+        # mason Story 51.1: on two workers this suite took 93 s (run 47406463950), on four 52 s (run 47409776619); the
+        # workflow-level PYTEST_XDIST_AUTO_NUM_WORKERS above gives it four.
         run: pixi run --frozen -e cfe test-ci
 
   cfe-meta:
@@ -131,6 +140,10 @@ jobs:
     # (7,792 tests, ~80 s) in the slim pyforge-guild env, with no `cfe` restore. The same pixi task runs
     # locally. BLOCKING like the full net: its exit code stands.
     runs-on: ubuntu-latest
+    # steward Story 160.1: two workers, not the workflow's four. The meta suite is many cheap tests, and four ran slower
+    # than its two-worker median in both samples (PR #2488 and run 47409776619).
+    env:
+      PYTEST_XDIST_AUTO_NUM_WORKERS: "2"
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7

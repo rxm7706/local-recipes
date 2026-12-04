@@ -2006,9 +2006,15 @@ cmd = "pytest .claude/skills/conda-forge-expert/tests"
 # includes network (flaky on an offline runner). This is the exact
 # "slow but not network" combination neither existing task matches — used by
 # .github/workflows/cfe-regression-net.yml.
+#
+# mason Story 51.1 (spec-pyforge-steward CAP-175): the net runs under pytest-xdist
+# (154 s serial to 55 s on four workers, same counts), and CFE_NET_SKIP_GUARD=1 fails
+# the run on a skip outside the expected list in tests/_skip_guard.py, so a tool a
+# slimmer environment drops cannot turn its tests into silent skips.
 [feature.cfe-tasks.tasks.test-ci]
 description = "Run the conda-forge-expert test suite for CI: all non-network tests, including slow tests (e.g. test_cve_manager.py)"
-cmd = "pytest .claude/skills/conda-forge-expert/tests -m 'not network'"
+cmd = "pytest .claude/skills/conda-forge-expert/tests -m 'not network' -n auto --dist loadgroup"
+env = { CFE_NET_SKIP_GUARD = "1" }
 
 [feature.cfe-tasks.tasks.test-coverage]
 description = "Run the conda-forge-expert test suite with coverage report"

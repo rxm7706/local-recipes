@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 4b0703cf4bce8cbb
-story_count: 604
+source_fingerprint: e4c68504c977c105
+story_count: 605
 test_file_count: 189
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 604
-- **Epics parsed:** 159
+- **Stories parsed:** 605
+- **Epics parsed:** 160
 - **Test files inventoried:** 189 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `4b0703cf4bce8cbb`
+- **Source fingerprint:** `e4c68504c977c105`
 
 ## Risk Assessment
 
@@ -180,6 +180,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 156: The Cursor pilot runs under the same gates (spec-pyforge-steward CAP-186; CAP-159, CAP-165 and CAP-183 amended)
 - Epic 157: The pilot's four steward gate gaps close (spec-pyforge-steward CAP-159, CAP-165 and CAP-186, amended)
 - Epic 159: Nothing the estate runs needs the recipe factory's environment, and the estate's environments solve as one (spec-pyforge-steward CAP-187, CAP-188, CAP-189 and CAP-190)
+- Epic 160: Every station CI job takes one pytest worker per vCPU (spec-pyforge-steward CAP-175)
 
 ### Low-risk epics
 
@@ -998,6 +999,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 159.4 | every caller of the factory environment moves to cfe or the Guild, and the de... | none observed |
 | 159.5 | the environments that can share a solve do, with pyarrow 25, and a parity che... | none observed |
 | 159.6 | the rollback window closes and the factory environment composes no task feature | none observed |
+| 160.1 | the station suites, the scripts suite and the CFE meta lane run four workers ... | none observed |
 
 ## Quality Gates
 

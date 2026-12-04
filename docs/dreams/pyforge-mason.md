@@ -943,6 +943,23 @@ has no counterpart story for either; noted 2026-09-09, decision-batch D11).
   the file, line or commit its evidence names before the row moves; a quick fix that grows past about
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
   open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-mason`.
+- **2026-12-04 (the full CFE net runs under xdist, and a skip it does not expect fails it) — Found and ruled:**
+  the full net (`test-ci`, the `cfe-regression-net` job on a push to main) took 9 min 54 s on main run
+  47082094341: 161 s freeing disk, 58 s installing the 9.8 GB `local-recipes` environment and a serial 350 s
+  suite. Steward Epic 159 moved the net into `cfe` and dropped the disk step, and the job then took 140 to 165 s
+  (runs 47208364324 and 47227835580), 97 to 129 s of it the suite, still one pytest process. On a 16-thread
+  machine the suite takes 154 s serial, 55 s under `-n 4` and 36 s under `-n auto`, with the same passed and
+  skipped counts. **Ruled** (operator, 2026-12-03: "do all the steps", on the four-step plan to cut the job by
+  80%; 2026-12-04: "env audit landed, start the CFE speed-up"). **For mason:** this entry binds
+  `spec-pyforge-steward:CAP-175` (every pytest lane goes under xdist where its tests allow; realized here, no text
+  change in this station's Spec) and decomposes as Epic 51, one story: `test-ci` passes `-n auto --dist loadgroup`,
+  and it sets `CFE_NET_SKIP_GUARD=1`, under which a test skipped for a reason outside the net's expected list fails
+  the run, so a tool a slimmer environment drops cannot turn its tests into silent skips. The plan's third step,
+  rewriting the slowest tests, is measured and left out: under xdist no one test sets the wall (the longest,
+  `test_all_recipe_yaml_parse` at 15 s, is under a third of the `-n 4` wall), and the two sleep-bound phase-K
+  tests check real pacing on purpose. **Constraints:** the same tests run, pass and skip; no test is deleted,
+  skipped or re-marked to gain time; the `conda-forge-expert` skill's retro and CHANGELOG entry close the story.
+  No flag (a chore). Owner `spec-pyforge-mason`.
 
 ## One-chain fold — 2026-09-17
 

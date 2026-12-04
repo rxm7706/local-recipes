@@ -9353,3 +9353,20 @@ outside, each with a row in `docs/foundry/solve-group-edge.yaml`: `local-recipes
 `dbgpt-sidecar`. The `conda-smithy` row of *The edge of the group* is stale on that trial: the solver's
 refusal came from this repository's own `<4` hold on the feature, not from `py-rattler`, and the operator
 kept the upstream row drafted rather than reopen it.
+
+## 2026-12-04 — Every station CI job takes one pytest worker per vCPU
+
+- **2026-12-04 (every station CI job takes one pytest worker per vCPU) — Found and ruled:** the station suites, the
+  `scripts-suite` job and the CFE meta lane pass `-n auto` to pytest-xdist. With psutil installed, `-n auto` counts
+  physical cores. On a 4-vCPU `ubuntu-latest` runner that is two workers, so every one of these jobs used half its
+  vCPUs. mason Story 51.1 found it: its first branch dispatch of the full CFE net (run 47406463950) logged
+  `created: 2/2 workers`. Pinned to two cores and their hyperthread siblings, that suite took 97 s on two workers and
+  75 s on four. On CI, four workers cut it from 93 s to 52 s (run 47409776619). `tests/durations/README.md` already
+  assumes "four workers, as the CI runner runs the task". The local preflight is unaffected: it sizes each lane through
+  `PYTEST_XDIST_AUTO_NUM_WORKERS`. **Ruled** (operator, 2026-12-04: "fix the other station CI jobs to use all vCPUs
+  too"). **For steward:** this entry binds `CAP-175` (the preflight and a PR's CI answer within a measured budget;
+  realized, no text change) and decomposes as Epic 160, one story. `pyforge-station-tests.yml`, `detectors.yml` and
+  `cfe-regression-net.yml` set `PYTEST_XDIST_AUTO_NUM_WORKERS: "4"` at workflow level, the estate convention in which
+  the caller sizes `-n auto`. **Constraints:** no task, `run:` line, trigger, path filter or shard count moves; Platform
+  CI keeps its own `-n 4`; a job that gets slower or fails with four workers keeps two and is named in the story spec.
+  No flag (a chore). Owner `spec-pyforge-steward`.

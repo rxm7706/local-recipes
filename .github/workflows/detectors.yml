@@ -77,6 +77,12 @@ concurrency:
   group: detectors-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every xdist task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane; a job
+# that runs slower on four overrides it in its own env, and serial tasks ignore it.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
 jobs:
   # tests/scripts is the detectors' own test suite (scripts/detectors.py's
   # Doctor-registry integration, the spec-surface / deferred-work / mirror /
@@ -93,6 +99,10 @@ jobs:
     # render: python scripts/ci_surface_gates.py --render
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_DETECTORS != 'true') }}
     runs-on: ubuntu-latest
+    # steward Story 160.1: the stdlib part keeps two workers; on PR #2488 four ran slower than its two-worker median in
+    # both samples, while the library part ran faster on four.
+    env:
+      PYTEST_XDIST_AUTO_NUM_WORKERS: ${{ matrix.part == 'stdlib' && '2' || '4' }}
     # 25, not 15 (doctor Story 47.1): GitHub cancelled this job at 15 minutes on main 8d04520770
     # (run 38523258032: tests/scripts 8m00s, then the aggregate step cancelled 6m41s in) and on PRs #2204 and #2205.
     timeout-minutes: 25
