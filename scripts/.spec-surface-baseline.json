@@ -490,7 +490,7 @@
    "docs/how-to/air-gapped-mirror-setup.md": "f4bdd5d57872da11b203757276cb8207b0a15515",
    "docs/how-to/antigravity-developer-startup.md": "d529685bb96511b597ee7120d869a0ec6bc2b8b8",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "8edd73ebeacf49d283b35dafe58e2b79ff889265",
-   "docs/how-to/configure-your-coding-agent.md": "990c7074b34d73355d5c222b4d99053597cd2167",
+   "docs/how-to/configure-your-coding-agent.md": "1b8321fa8b0906a595e947373aa9a352298bf832",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "a34100a2d2459039f083afd9806c94ea0957c481",
    "docs/how-to/detect-concurrent-agent-activity.md": "e7bd51dd7c44269d8bd13236b6081b5b5ede7dac",
    "docs/how-to/diagnose-with-doctor.md": "3a21fbdb7b7b21caa19667159f0d627d1de08a17",
@@ -803,7 +803,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "f2c930f2fd9065b4b870362511ea658dd1f62ed6"
+  "memlog": "56f5741a0605616a05ef1c35ab927077bcb7674e"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -4544,7 +4544,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "d53365d5afaad0815ce587281d7fee996364cd28",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "12fc6aec5394b47e5174f56b8db035e31bb30d44"
+  "memlog": "e44181a17c2e10adb5d5a33463f374abdd40a36f"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
