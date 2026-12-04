@@ -38,7 +38,6 @@ derivation and this file diverge.
 | `pin:bokeh` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:bokeh-django` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:claude-agent-acp` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:coderedcms` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:conda-lock` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:conda-pack` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:conda-pypi` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
