@@ -9626,16 +9626,30 @@ So that a clean preserve reaches `origin`, and a secret that an earlier unpushed
 ### Story 87.20: The sweeper keeps a branch whose archive twin is refused, and never retires main
 
 As the operator whose 2026-12-03 cleanup showed the sweeper crashing on a dated branch name after it had already deleted earlier rows,
-I want a refused archive twin to keep its branch with a finding, and `--retire main` to be refused,
-So that no sweep deletes a branch whose tip no tag holds, and no sweep ever asks origin to delete `main`.
+I want a twin that cannot reach origin to keep its branch with a finding, run after run, and `--retire main` to be refused,
+So that no sweep deletes a branch whose tip origin does not hold, and no sweep ever asks origin to delete `main`.
 
 **Type:** fix • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-marshal CAP-287 (FR-234; realized, no text change); AD-81 and AD-47 unchanged • Dream 2026-12-04 (a refused archive twin keeps its branch, and `--retire` never takes `main`) • **Flag:** none (a fix; `pyforge.marshal.preserve_refs` gates only the local-branch path it already gated) • **Operator-gated:** none (tests run against a bare `origin`; no real ref moves)
-**Surface:** `scripts/worktree_sweep.py` (`ensure_local_archive_twin`, `write_and_push_archive_twin`, `run_retire_branches`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
+**Surface:** `scripts/worktree_sweep.py` (`ensure_local_archive_twin`, `origin_preserve_and_archive_tags`, `tip_held_on_origin`, `write_and_push_archive_twin`, `execute_remote_deletes`, `run_retire_branches`, `verdict_for_engine_scratch`, `main`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
 **Spec:** `planning-artifacts/specs/spec-87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main.md`
-**Given** `ensure_local_archive_twin` calls `preserve_refs.render_archive_heads_ref(branch)` outside any `try`, the grammar raises `PreserveRefNameError` for a name holding a `YYYY-MM-DD` date, and `write_and_push_archive_twin` catches only `PreserveGitError`, so a dated branch whose tip is not on `origin/main` crashes `--remote --execute`, `--retire` and (flag on) `--delete-merged-local-branches` after earlier rows are deleted and before the manifest is rewritten; an existing `archive/heads/<branch>` tag that holds another commit is taken as the twin and the branch is deleted; and `--retire main` passes the ruleset and protected-name checks, so `--execute` runs `git push origin :refs/heads/main`
-**When** a name the grammar refuses and a twin name that holds another commit each return `(None, reason)` from `ensure_local_archive_twin`, `write_and_push_archive_twin` catches `PreserveRefError` (which `PreserveGitError` subclasses), and `run_retire_branches` refuses `main` (bare or `refs/heads/main`) with a `main-refused` finding before any other check
-**Then** each such row is skipped with an `archive-twin-refused` finding (the dated-name message names the hand route of the team rule PR #2480 captured), the branch stays on `origin` or locally, the rows after it still run, the manifest is rewritten with the refusal, and no tag is written; `--retire main` never calls the delete and leaves `main` on `origin`
-**And** five new tests, six cases, in `tests/scripts/test_worktree_sweep.py` (the remote, retire and local paths for a dated name, the reused twin name, and `--retire` with `main` and `refs/heads/main`) fail on the old script and pass on the new one; the how-to's `--retire` example names `recover/`, its local-twin sentence names the flag, and its ruleset list names `gitops/`
+**Given** these defects in `scripts/worktree_sweep.py`:
+- `ensure_local_archive_twin` calls `preserve_refs.render_archive_heads_ref(branch)` outside any `try`. The grammar raises `PreserveRefNameError` for a name holding a `YYYY-MM-DD` digit run, and `write_and_push_archive_twin` catches only `PreserveGitError`. A dated branch whose tip is not on `origin/main` therefore crashes `--remote --execute`, `--retire` and (flag on) `--delete-merged-local-branches` after earlier rows are deleted and before the manifest is rewritten.
+- An existing `archive/heads/<branch>` tag that holds another commit is taken as the twin.
+- `--retire main` passes the ruleset and protected-name checks.
+- Before an origin delete, a local tag that contains the tip counts as a hold. A twin the content gate kept local, or one origin rejected because origin serves the name for another commit, therefore lets the next run delete the branch with the content on no remote (independent review of PR #2481, B1).
+
+**When** the twin paths are reworked:
+- A name the grammar refuses, a local twin name that holds a commit not containing the tip, and a twin name origin serves for another commit each return `(None, reason)`.
+- `write_and_push_archive_twin` skips the twin only when `git ls-remote origin` shows the tip held on `origin`. Otherwise it writes or reuses the local twin and pushes it through the gate, catching `PreserveRefError`.
+- `run_retire_branches` refuses `main` (bare or `refs/heads/main`) with `main-refused` before any other check.
+- A kept remote row reads `REFUSE`, both origin paths rewrite the manifest in a `finally`, and `main()` reports the local path's kept branches.
+
+**Then** each such row is skipped with an `archive-twin-refused` finding. The dated-name message names the manual route of the team rule PR #2480 captured, including sending the tag to `origin`. The branch stays on `origin` or locally on this run and every later one, the rows after it still run, and the manifest records the refusal. `--retire main` never calls the delete.
+**And:**
+- 13 new test cases in `tests/scripts/test_worktree_sweep.py`, in 12 test functions, fail on the `origin/main` script and pass on the new one. The file passes whole (71 passed, 2 skipped).
+- An unreadable preserve tag keeps engine scratch instead of raising.
+- The how-to's `--retire` example names `recover/`. Its local-twin sentence names the flag, its ruleset list names `gitops/`, and it states the origin-hold rule, the refusal reasons and that a dry run does not preview a refusal.
+
 **Status:** done
 
 ## Epic 88: Marshal's commits stage every tracked path they name

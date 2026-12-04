@@ -823,6 +823,7 @@ def test_remote_execute_keeps_a_dated_branch_whose_twin_name_the_grammar_refuses
     refused = [f for f in findings if f.branch == "durations-probe-2026-11-27"]
     assert [f.code for f in refused] == ["archive-twin-refused"]
     assert "date" in refused[0].message
+    assert "send that tag to origin" in refused[0].message
     assert _git(clone, "tag", "--list", "archive/*") == ""
     row = _manifest_rows(preserve)["durations-probe-2026-11-27"]
     assert "archive twin refused" in row["reason"]
@@ -924,3 +925,139 @@ def test_execute_reports_a_local_branch_its_refused_twin_kept(
     assert results["branches_kept"] == ["probe-2026-11-27"]
     assert ws.main(["--execute", "--delete-merged-local-branches"]) == 0
     assert "local branches kept, not deleted: probe-2026-11-27" in capsys.readouterr().out
+
+
+# --- Story 87.20, review B1: an origin delete needs the tip held on origin, not by a local tag only ---
+
+
+def _refuse_every_push(monkeypatch: pytest.MonkeyPatch) -> None:
+    def refuse_push(_repo, refname, **_k):
+        return ws.preserve_refs.PushPreserveResult(
+            refname,
+            False,
+            (ws.preserve_refs.ContentGateFinding(ws.preserve_refs.ContentGateReason.PURGE_SHA, "purge-listed"),),
+        )
+
+    monkeypatch.setattr(ws.preserve_refs, "push_preserve_ref", refuse_push)
+
+
+def test_a_twin_the_gate_kept_local_still_keeps_its_branch_on_the_next_run(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Run 1 leaves a local twin the gate refused to push; run 2 must not read that local tag as a hold on origin."""
+    tip = _push_branch(clone, "gated")
+    _refuse_every_push(monkeypatch)
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "gated" else None
+
+    for run in (1, 2):
+        rows = ws.classify_remote_branches(pr_reader=pr_reader)
+        findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / f"m{run}")
+        assert "refs/heads/gated" in _git(clone, "ls-remote", "--heads", "origin"), f"deleted on run {run}"
+        assert [f.code for f in findings if f.branch == "gated"] == ["archive-twin-refused"], f"run {run}"
+        assert {r.branch: r.verdict for r in rows}["gated"] == "REFUSE"
+    assert _git(clone, "rev-parse", "archive/heads/gated^{commit}") == tip
+    assert _git(clone, "ls-remote", "--tags", "origin") == ""
+
+
+def test_a_retire_whose_twin_the_gate_kept_local_keeps_its_branch_on_the_next_run(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    _push_branch(clone, "recover/gated")
+    _refuse_every_push(monkeypatch)
+    for run in (1, 2):
+        rows, findings = ws.run_retire_branches(["recover/gated"], apply=True, preserve_dir=tmp_path / f"m{run}")
+        assert [r.verdict for r in rows] == ["REFUSE"], f"run {run}"
+        assert [f.code for f in findings] == ["archive-twin-refused"], f"run {run}"
+        assert "refs/heads/recover/gated" in _git(clone, "ls-remote", "--heads", "origin"), f"deleted on run {run}"
+
+
+def test_a_twin_name_origin_holds_for_another_commit_keeps_the_branch_on_every_run(clone: Path, tmp_path: Path):
+    """Origin serves archive/heads/clash at an older tip this clone never fetched: the new clash stays, run after run."""
+    _git(clone, "checkout", "-q", "-b", "clash-older")
+    (clone / "older.txt").write_text("older\n", encoding="utf-8")
+    _git(clone, "add", "older.txt")
+    _git(clone, "commit", "-qm", "older clash")
+    older = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "tag", "-a", "archive/heads/clash", "-m", "older twin", older)
+    _git(clone, "push", "-q", "origin", "refs/tags/archive/heads/clash")
+    _git(clone, "tag", "-d", "archive/heads/clash")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "branch", "-D", "clash-older")
+    _push_branch(clone, "clash")
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "clash" else None
+
+    for run in (1, 2):
+        rows = ws.classify_remote_branches(pr_reader=pr_reader)
+        findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / f"m{run}")
+        assert "refs/heads/clash" in _git(clone, "ls-remote", "--heads", "origin"), f"deleted on run {run}"
+        refused = [f for f in findings if f.branch == "clash"]
+        assert [f.code for f in refused] == ["archive-twin-refused"], f"run {run}"
+        assert older[:8] in refused[0].message
+    assert _git(clone, "tag", "--list", "archive/*") == ""
+
+
+def test_a_twin_origin_already_serves_at_the_tip_lets_the_delete_go_without_a_push(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Another machine already pushed archive/heads/done-elsewhere at this tip: origin holds it, so no push is needed."""
+    tip = _push_branch(clone, "done-elsewhere")
+    _git(clone, "tag", "-a", "archive/heads/done-elsewhere", "-m", "twin", tip)
+    _git(clone, "push", "-q", "origin", "refs/tags/archive/heads/done-elsewhere")
+    _git(clone, "tag", "-d", "archive/heads/done-elsewhere")
+    _refuse_every_push(monkeypatch)
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "done-elsewhere" else None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert not findings
+    assert "refs/heads/done-elsewhere" not in _git(clone, "ls-remote", "--heads", "origin")
+
+
+def test_the_manifest_keeps_each_rows_outcome_when_a_later_row_raises(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Review N2: the rewrite runs in a finally, so a row that raises cannot leave earlier deletes unrecorded."""
+    _push_branch(clone, "a-orphan")
+    _push_branch(clone, "b-orphan")
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch}
+
+    real_delete = ws.delete_remote_branch
+
+    def delete_then_crash(branch: str) -> tuple[bool, str]:
+        if branch == "b-orphan":
+            raise RuntimeError("simulated crash on the second row")
+        return real_delete(branch)
+
+    monkeypatch.setattr(ws, "delete_remote_branch", delete_then_crash)
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    preserve = tmp_path / "m"
+    with pytest.raises(RuntimeError):
+        ws.execute_remote_deletes(rows, apply=True, preserve_dir=preserve)
+    assert _manifest_rows(preserve)["a-orphan"]["archive_tag"] == "refs/tags/archive/heads/a-orphan"
+
+
+def test_an_unreadable_preserve_tag_keeps_engine_scratch_instead_of_raising(
+    clone: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Review N3: a preserve tag with no trailers (a lightweight tag) made list_preserves raise out of main()."""
+    monkeypatch.setattr(ws, "preserve_refs_flag_on", lambda: True)
+    _git(clone, "checkout", "-q", "-b", "attempt-preserve/scratch")
+    (clone / "scratch.txt").write_text("scratch\n", encoding="utf-8")
+    _git(clone, "add", "scratch.txt")
+    _git(clone, "commit", "-qm", "scratch")
+    commit = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "checkout", "-q", "main")
+    lightweight = render_preserve_ref(commit_sha=commit, producer="hand")
+    _git(clone, "update-ref", lightweight, commit)
+    rows = ws.classify_engine_scratch_refs()
+    scratch = [r for r in rows if r.refname == "refs/heads/attempt-preserve/scratch"]
+    assert [r.verdict for r in scratch] == ["KEEP"]
+    assert "cannot read the preserve tags" in scratch[0].reason

@@ -606,7 +606,12 @@ def _engine_scratch_promoted(refname: str, commit: str) -> bool:
 def verdict_for_engine_scratch(refname: str, commit: str) -> tuple[str, str]:
     if not preserve_refs_flag_on():
         return "KEEP", "engine scratch (flag off)"
-    if _engine_scratch_promoted(refname, commit):
+    try:
+        promoted = _engine_scratch_promoted(refname, commit)
+    except preserve_refs.PreserveRefError as exc:
+        # Story 87.20 (review N3): an unreadable preserve tag proves nothing, so the scratch stays.
+        return "KEEP", f"cannot read the preserve tags: {exc}"
+    if promoted:
         return "DELETE", "promoted engine scratch"
     return "KEEP", "unpromoted scratch"
 
@@ -1073,53 +1078,128 @@ def _archive_tag_message(branch: str, commit: str) -> str:
     return trailers.format_message()
 
 
-def ensure_local_archive_twin(branch: str, tip_sha: str) -> tuple[str | None, str]:
+_HAND_ROUTE = (
+    "archive the tip by hand as an annotated archive/heads tag with no date in its name (the full branch "
+    "name and tip in the annotation), send that tag to origin as well for an origin branch, then delete "
+    "the branch"
+)
+
+
+def ensure_local_archive_twin(
+    branch: str,
+    tip_sha: str,
+    *,
+    origin_tags: dict[str, tuple[str, str]] | None = None,
+) -> tuple[str | None, str]:
     """Create a local ``archive/heads`` twin when deletion would orphan commits.
 
     ``(None, reason)`` keeps the branch (Story 87.20): a name the grammar refuses (AD-81 bars a
-    date from it) and a twin name that already holds another commit are each a finding, never an
+    date from it), a local twin name that holds a commit not containing the tip, and (for an
+    origin delete) a twin name origin serves for another commit are each a finding, never an
     exception and never a delete.
+
+    ``origin_tags`` (the origin delete's read of ``ls-remote``, refname -> (object, commit)) means
+    the twin is for an origin delete: a local tag that holds the tip is then no reason to skip the
+    twin, since origin may not have it (the caller has already checked what origin holds).
     """
-    if not deletion_would_orphan_commits(tip_sha):
+    if origin_tags is None and not deletion_would_orphan_commits(tip_sha):
         return "", ""
     try:
         refname = preserve_refs.render_archive_heads_ref(branch)
     except preserve_refs.PreserveRefError as exc:
-        return None, (
-            f"{exc}; archive the tip by hand under a date-free archive/heads name "
-            "(the full branch name and tip in the annotation), then delete the branch"
-        )
+        return None, f"{exc}; {_HAND_ROUTE}"
+    if origin_tags is not None and refname in origin_tags:
+        # The caller found no origin tag holding the tip, so origin's twin holds another commit.
+        return None, f"origin's {refname} holds {origin_tags[refname][1][:8]}, not this tip {tip_sha[:8]}"
     short_ref = refname.removeprefix("refs/tags/")
     held, rc = _git("rev-parse", "--verify", "--quiet", f"{refname}^{{commit}}")
-    if rc == 0 and held != tip_sha:
-        # The tip is in no preserve or archive tag (checked above), so the existing twin holds another commit.
-        return None, f"{refname} already holds {held[:8]}, not this tip {tip_sha[:8]}"
-    if rc != 0:
-        msg = _archive_tag_message(branch, tip_sha)
-        with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as tf:
-            tf.write(msg)
-            msg_path = tf.name
+    if rc == 0:
+        _, contains_rc = _git("merge-base", "--is-ancestor", tip_sha, held)
+        if contains_rc != 0:
+            return None, f"{refname} already holds {held[:8]}, not this tip {tip_sha[:8]}"
+        return refname, ""
+    msg = _archive_tag_message(branch, tip_sha)
+    with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as tf:
+        tf.write(msg)
+        msg_path = tf.name
+    try:
+        _, tag_rc = _git("tag", "-a", "-F", msg_path, short_ref, tip_sha)
+    finally:
         try:
-            _, tag_rc = _git("tag", "-a", "-F", msg_path, short_ref, tip_sha)
-        finally:
-            try:
-                os.unlink(msg_path)
-            except OSError:
-                pass
-        if tag_rc != 0:
-            return None, "failed to create local archive tag"
+            os.unlink(msg_path)
+        except OSError:
+            pass
+    if tag_rc != 0:
+        return None, "failed to create local archive tag"
     return refname, ""
 
 
+def origin_preserve_and_archive_tags() -> dict[str, tuple[str, str]] | None:
+    """Every preserve and archive tag ``git ls-remote origin`` lists, refname -> (object, commit); None if unreadable."""
+    out, rc = _git(
+        "ls-remote", "origin", f"{preserve_refs.PRESERVE_REF_PREFIX}*", f"{preserve_refs.ARCHIVE_REF_PREFIX}*"
+    )
+    if rc != 0:
+        return None
+    objects: dict[str, str] = {}
+    peeled: dict[str, str] = {}
+    for line in out.splitlines():
+        sha, _, name = line.partition("\t")
+        name = name.strip()
+        if not name:
+            continue
+        if name.endswith("^{}"):
+            peeled[name[: -len("^{}")]] = sha
+        else:
+            objects[name] = sha
+    return {name: (sha, peeled.get(name, sha)) for name, sha in objects.items()}
+
+
+def tip_held_on_origin(tip_sha: str, origin_tags: dict[str, tuple[str, str]]) -> bool:
+    """CAP-287: deleting a ref on origin needs the content on origin, confirmed by ``git ls-remote``.
+
+    Held when the tip is an ancestor of ``origin/main``, when origin serves a preserve or archive
+    tag at the tip itself, or when a local preserve or archive tag that contains the tip is one
+    origin serves as the same object. A local tag origin does not serve is no hold (Story 87.20,
+    review B1: a twin the content gate kept local used to let the next run delete the branch).
+    """
+    if tip_is_ancestor_of_origin_main(tip_sha):
+        return True
+    if any(commit == tip_sha for _obj, commit in origin_tags.values()):
+        return True
+    out, rc = _git(
+        "for-each-ref",
+        "--contains",
+        tip_sha,
+        "--format=%(refname) %(objectname)",
+        preserve_refs.PRESERVE_REF_PREFIX,
+        preserve_refs.ARCHIVE_REF_PREFIX,
+    )
+    if rc != 0:
+        return False
+    for line in out.splitlines():
+        name, _, obj = line.partition(" ")
+        if name in origin_tags and origin_tags[name][0] == obj.strip():
+            return True
+    return False
+
+
 def write_and_push_archive_twin(branch: str, tip_sha: str) -> tuple[str | None, str]:
-    """Create and push archive/heads twin; return (refname, error_reason)."""
-    refname, err = ensure_local_archive_twin(branch, tip_sha)
-    if err or not refname:
-        return refname, err
-    if refname == "":
+    """Hold the tip on origin before an origin delete; return (refname, error_reason).
+
+    ``("", "")``: origin already holds the tip (no twin needed); ``(refname, "")``: the twin is on
+    origin; ``(None, reason)``: keep the branch.
+    """
+    origin_tags = origin_preserve_and_archive_tags()
+    if origin_tags is None:
+        return None, "cannot read origin's preserve and archive tags (git ls-remote failed)"
+    if tip_held_on_origin(tip_sha, origin_tags):
         return "", ""
-    purge_path = preserve_refs.default_purge_list_path(REPO_ROOT)
+    refname, err = ensure_local_archive_twin(branch, tip_sha, origin_tags=origin_tags)
+    if err or not refname:
+        return None, err or "no archive twin was written"
     try:
+        purge_path = preserve_refs.default_purge_list_path(REPO_ROOT)
         push_result = preserve_refs.push_preserve_ref(REPO_ROOT, refname, purge_list_path=purge_path)
     except preserve_refs.PreserveRefError as exc:  # PreserveGitError and the name refusals alike
         return None, str(exc)
@@ -1154,26 +1234,37 @@ def execute_remote_deletes(
     manifest_path: Path | None = None
     if apply and delete_rows:
         manifest_path = write_sweep_manifest(rows, preserve_dir)  # full table before the first delete
-    for row in delete_rows:
-        if not apply:
-            continue
-        archive_ref, err = write_and_push_archive_twin(row.branch, row.sha)
-        if err:
-            row.reason = f"{row.reason}; archive twin refused: {err}"
-            findings.append(
-                SweepFinding(row.branch, "archive-twin-refused", err),
-            )
-            continue
-        if archive_ref:
-            row.archive_tag = archive_ref
-        ok, del_err = delete_remote_branch(row.branch)
-        if not ok:
-            findings.append(SweepFinding(row.branch, "github-delete-refused", del_err or "delete refused"))
-    if manifest_path is not None:
-        payload = json.loads(manifest_path.read_text(encoding="utf-8"))
-        payload["rows"] = [asdict(r) for r in rows]
-        manifest_path.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
+    try:
+        for row in delete_rows:
+            if not apply:
+                continue
+            archive_ref, err = write_and_push_archive_twin(row.branch, row.sha)
+            if err:
+                # Story 87.20 (review N1): a kept row reads REFUSE, as the retire path's does, not DELETE.
+                row.verdict = "REFUSE"
+                row.reason = f"{row.reason}; archive twin refused: {err}"
+                findings.append(
+                    SweepFinding(row.branch, "archive-twin-refused", err),
+                )
+                continue
+            if archive_ref:
+                row.archive_tag = archive_ref
+            ok, del_err = delete_remote_branch(row.branch)
+            if not ok:
+                row.verdict = "REFUSE"
+                row.reason = f"{row.reason}; {del_err or 'delete refused'}"
+                findings.append(SweepFinding(row.branch, "github-delete-refused", del_err or "delete refused"))
+    finally:
+        if manifest_path is not None:
+            _rewrite_sweep_manifest(manifest_path, rows)
     return findings, rows
+
+
+def _rewrite_sweep_manifest(manifest_path: Path, rows: list[RemoteBranchRow]) -> None:
+    """Rewrite the manifest's rows with each row's outcome; runs even when a row raised (Story 87.20, review N2)."""
+    payload = json.loads(manifest_path.read_text(encoding="utf-8"))
+    payload["rows"] = [asdict(r) for r in rows]
+    manifest_path.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
 
 
 def run_retire_branches(
@@ -1230,26 +1321,26 @@ def run_retire_branches(
     manifest_path: Path | None = None
     if apply and rows:
         manifest_path = write_sweep_manifest(rows, preserve_dir)
-    for row in rows:
-        if row.verdict != "RETIRE" or not apply:
-            continue
-        archive_ref, err = write_and_push_archive_twin(row.branch, row.sha)
-        if err:
-            row.verdict = "REFUSE"
-            row.reason = f"archive twin refused: {err}"
-            findings.append(SweepFinding(row.branch, "archive-twin-refused", err))
-            continue
-        if archive_ref:
-            row.archive_tag = archive_ref
-        ok, del_err = delete_remote_branch(row.branch)
-        if not ok:
-            row.verdict = "REFUSE"
-            row.reason = del_err or "delete refused"
-            findings.append(SweepFinding(row.branch, "github-delete-refused", row.reason))
-    if manifest_path is not None:
-        payload = json.loads(manifest_path.read_text(encoding="utf-8"))
-        payload["rows"] = [asdict(r) for r in rows]
-        manifest_path.write_text(json.dumps(payload, indent=1) + "\n", encoding="utf-8")
+    try:
+        for row in rows:
+            if row.verdict != "RETIRE" or not apply:
+                continue
+            archive_ref, err = write_and_push_archive_twin(row.branch, row.sha)
+            if err:
+                row.verdict = "REFUSE"
+                row.reason = f"archive twin refused: {err}"
+                findings.append(SweepFinding(row.branch, "archive-twin-refused", err))
+                continue
+            if archive_ref:
+                row.archive_tag = archive_ref
+            ok, del_err = delete_remote_branch(row.branch)
+            if not ok:
+                row.verdict = "REFUSE"
+                row.reason = del_err or "delete refused"
+                findings.append(SweepFinding(row.branch, "github-delete-refused", row.reason))
+    finally:
+        if manifest_path is not None:
+            _rewrite_sweep_manifest(manifest_path, rows)
     return rows, findings
 
 
