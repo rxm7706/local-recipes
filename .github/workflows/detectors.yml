@@ -77,6 +77,11 @@ concurrency:
   group: detectors-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
+# steward Story 160.1 (CAP-175): `-n auto` counts physical cores (psutil), two on a 4-vCPU runner. Every pytest task
+# here keeps `-n auto` and this caller sizes it to the runner's vCPUs, as the local preflight sizes each lane.
+env:
+  PYTEST_XDIST_AUTO_NUM_WORKERS: "4"
+
 jobs:
   # tests/scripts is the detectors' own test suite (scripts/detectors.py's
   # Doctor-registry integration, the spec-surface / deferred-work / mirror /

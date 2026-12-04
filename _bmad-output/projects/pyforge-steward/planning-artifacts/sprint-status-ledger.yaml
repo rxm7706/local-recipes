@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 921
+# stories: 924
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -295,6 +295,7 @@ development_status:
   16-3-every-process-speaks-structlog-otel: done
   16-4-policy-is-a-test-suite: done
   16-5-identity-is-oidc-delegated-no-local-passwords: done
+  160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci: in-progress
   17-1-steward-init-shell-init-detect-and-prepare-the-machine: done
   17-2-steward-setup-initrepo-take-the-machine-to-green: done
   18-1-django-pyforge-is-the-only-chrome: done
@@ -753,6 +754,8 @@ development_status:
   epic-159-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional
+  epic-160: in-progress
+  epic-160-retrospective: optional
   epic-17: done
   epic-17-retrospective: optional
   epic-18: done

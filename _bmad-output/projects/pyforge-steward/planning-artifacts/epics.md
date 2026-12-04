@@ -11269,6 +11269,30 @@ So that the environment is a definition and not a place any task can run.
 **And** shrinking the environment's dependencies is not in this Story: the operator rules on its purpose first (a rollback path, a personal lab or a reference list); the ledger row of CAP-187 is re-moded from `B-only` to `rebuild` (state `planned`, rule 10) in this change, the last Story that carries it
 **Status:** done
 
+## Epic 160: Every station CI job takes one pytest worker per vCPU (spec-pyforge-steward CAP-175)
+
+Minted 2026-12-04 from the station Dream's entry of the same date on the operator ruling of that day ("fix the other station CI jobs to use all vCPUs too"). With psutil installed, `-n auto` counts physical cores, two on a 4-vCPU runner, so every CI job that runs a station suite under xdist used half its vCPUs. mason Story 51.1 measured the effect: the full CFE net took 93 s on two workers and 52 s on four (runs 47406463950 and 47409776619).
+**HARD boundaries:**
+- No task, `run:` line, trigger, path filter or shard count moves. The local preflight keeps sizing each lane through `PYTEST_XDIST_AUTO_NUM_WORKERS`.
+- A job that gets slower or fails with four workers keeps two, and the story spec names it.
+- No flag (a chore), and no capability text of `spec-pyforge-steward` moves.
+
+### Story 160.1: the station suites, the scripts suite and the CFE meta lane run four workers on CI
+
+As the operator waiting on a pull request's CI,
+I want every CI job that runs a suite under `-n auto` to start one worker per vCPU,
+So that the station jobs stop running on half their runner.
+
+**Type:** chore • **Effort:** S • **Deps:** mason 51.1 • **FR/AD:** spec-pyforge-steward CAP-175 (realized; no text change); no AD moves
+**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
+**Surface:** `.github/workflows/pyforge-station-tests.yml`, `.github/workflows/detectors.yml`, `.github/workflows/cfe-regression-net.yml`, `docs/reference/github-workflows.md` (if its render moves)
+**Spec:** `planning-artifacts/specs/spec-160-1-the-station-suites-the-scripts-suite-and-the-cfe-meta-lane-run-four-workers-on-ci.md`
+**Given** `pyforge-station-tests.yml` (twelve xdist jobs across atlas, doctor, herald, marshal, steward and warden, both halves), `detectors.yml` (`scripts-suite`) and the `cfe-meta` job pass `-n auto`, which starts two workers on the 4-vCPU runner
+**When** each workflow sets `PYTEST_XDIST_AUTO_NUM_WORKERS: "4"` in its top-level `env`
+**Then** each of those jobs logs `created: 4/4 workers` on the pull request's CI and passes
+**And** no job's test step takes longer than its most recent green run before the change (the story spec records both times)
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
 *Chain-currency cascade (arch -> epics), CAP-18 of `spec-pyforge-unifying-strategy` amended.* 2026-11-26: Epic 146 and Story 146.1 are minted (canopy:FR-43); marshal Epic 125 and mason Epic 45 carry the other renames. No AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 146 and this section.
