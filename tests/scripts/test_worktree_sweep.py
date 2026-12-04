@@ -930,12 +930,12 @@ def test_execute_reports_a_local_branch_its_refused_twin_kept(
 # --- Story 87.20, review B1: an origin delete needs the tip held on origin, not by a local tag only ---
 
 
-def _refuse_every_push(monkeypatch: pytest.MonkeyPatch) -> None:
+def _refuse_every_push(monkeypatch: pytest.MonkeyPatch, detail: str = "purge-listed") -> None:
     def refuse_push(_repo, refname, **_k):
         return ws.preserve_refs.PushPreserveResult(
             refname,
             False,
-            (ws.preserve_refs.ContentGateFinding(ws.preserve_refs.ContentGateReason.PURGE_SHA, "purge-listed"),),
+            (ws.preserve_refs.ContentGateFinding(ws.preserve_refs.ContentGateReason.PURGE_SHA, detail),),
         )
 
     monkeypatch.setattr(ws.preserve_refs, "push_preserve_ref", refuse_push)
@@ -1254,3 +1254,124 @@ def test_the_hand_route_for_a_dated_branch_lets_the_next_sweep_delete_it(clone: 
     assert not findings
     assert "refs/heads/durations-probe-2026-11-27" not in _git(clone, "ls-remote", "--heads", "origin")
     assert _manifest_rows(preserve)["durations-probe-2026-11-27"]["archive_tag"] == "refs/tags/archive/heads/durations-probe"
+
+
+# --- Story 87.22: every refusal names its next step, and the local path says why it kept a branch ---
+
+
+def _sweep_one_merged_branch(clone: Path, tmp_path: Path, name: str) -> list:
+    _push_branch(clone, name)
+    rows = ws.classify_remote_branches(pr_reader=lambda b: {"state": "merged", "head": b} if b == name else None)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert f"refs/heads/{name}" in _git(clone, "ls-remote", "--heads", "origin")
+    return [f for f in findings if f.branch == name]
+
+
+def test_a_content_gate_refusal_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    _refuse_every_push(monkeypatch, detail="probe-gate-detail")
+    refused = _sweep_one_merged_branch(clone, tmp_path, "gated")
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert "probe-gate-detail" in refused[0].message
+    assert "content gate" in refused[0].message and "re-run" in refused[0].message
+
+
+def test_a_push_error_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    def push_error(*_a, **_k):
+        raise ws.preserve_refs.PreserveGitError("remote hung up")
+
+    monkeypatch.setattr(ws.preserve_refs, "push_preserve_ref", push_error)
+    refused = _sweep_one_merged_branch(clone, tmp_path, "push-error")
+    assert "remote hung up" in refused[0].message
+    assert "re-run" in refused[0].message
+
+
+def test_an_unreadable_origin_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(ws, "origin_preserve_and_archive_tags", lambda: None)
+    refused = _sweep_one_merged_branch(clone, tmp_path, "blind")
+    assert "cannot read origin" in refused[0].message
+    assert "re-run" in refused[0].message
+
+
+def test_a_failed_local_tag_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    real_git = ws._git
+
+    def tag_fails(*args: str, cwd=None):
+        if args and args[0] == "tag":
+            return "", 1
+        return real_git(*args, cwd=cwd)
+
+    monkeypatch.setattr(ws, "_git", tag_fails)
+    refused = _sweep_one_merged_branch(clone, tmp_path, "no-tag")
+    assert "failed to create local archive tag" in refused[0].message
+    assert "re-run" in refused[0].message
+
+
+def test_a_refused_remote_delete_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, ws.DELETE_REFUSED))
+    _push_branch(clone, "stuck", merged=True)
+    rows = ws.classify_remote_branches(pr_reader=lambda _b: None)
+    findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    stuck = [f for f in findings if f.branch == "stuck"]
+    assert [f.code for f in stuck] == ["github-delete-refused"]
+    assert "hand the operator" in stuck[0].message
+    assert stuck[0].message.count("still on origin") + stuck[0].message.count("stays on origin") <= 1
+    assert {r.branch: r.verdict for r in rows}["stuck"] == "REFUSE"
+
+
+def test_a_delete_that_merely_failed_says_to_re_run_and_blames_no_ruleset(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Review F1 of PR #2483: an unconfirmed failure (network, origin down) is not a ruleset refusal."""
+    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, ws.DELETE_FAILED))
+    _push_branch(clone, "flaky", merged=True)
+    _push_branch(clone, "recover/flaky")
+    rows = ws.classify_remote_branches(pr_reader=lambda _b: None)
+    findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    _, retire_findings = ws.run_retire_branches(["recover/flaky"], apply=True, preserve_dir=tmp_path / "r")
+    for found in ([f for f in findings if f.branch == "flaky"], retire_findings):
+        assert [f.code for f in found] == ["github-delete-refused"]
+        message = found[0].message
+        assert "could not confirm" in message and "re-run" in message
+        assert "ruleset" not in message and "hand the operator" not in message
+
+
+def test_a_refused_retire_delete_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, ws.DELETE_REFUSED))
+    _push_branch(clone, "recover/stuck", merged=True)
+    rows, findings = ws.run_retire_branches(["recover/stuck"], apply=True, preserve_dir=tmp_path / "r")
+    assert [r.verdict for r in rows] == ["REFUSE"]
+    assert [f.code for f in findings] == ["github-delete-refused"]
+    # Review N3 of PR #2483: --retire is already the operator's act, so the way out is on GitHub, not back to them.
+    assert "hand the operator" not in findings[0].message
+    assert "ruleset" in findings[0].message and "--retire" in findings[0].message
+
+
+def test_the_local_path_reports_why_it_kept_each_branch(
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    """Review N2 of PR #2482: delete_merged_local_branches threw the refusal reason away."""
+    monkeypatch.setattr(ws, "preserve_refs_flag_on", lambda: True)
+    monkeypatch.setattr(ws, "list_worktrees", lambda: [])
+    monkeypatch.setattr(ws, "list_orphan_dirs", lambda _registered: [])
+    monkeypatch.setattr(ws, "live_cwds", lambda: [])
+    monkeypatch.setattr(ws, "load_ledgers", lambda: {})
+    monkeypatch.setattr(ws, "origin_heads", lambda: set())
+    _git(clone, "checkout", "-q", "-b", "probe-2026-11-27")
+    (clone / "probe.txt").write_text("probe\n", encoding="utf-8")
+    _git(clone, "add", "probe.txt")
+    _git(clone, "commit", "-qm", "probe")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "merge", "-q", "--no-ff", "probe-2026-11-27", "-m", "merge probe")
+    reasons: dict[str, str] = {}
+    _, kept, _ = ws.delete_merged_local_branches(apply=True, reasons=reasons)
+    assert kept == ["probe-2026-11-27"]
+    assert "date" in reasons["probe-2026-11-27"] and "send that tag to origin" in reasons["probe-2026-11-27"]
+    assert ws.main(["--execute", "--delete-merged-local-branches", "--format", "json"]) == 0
+    results = json.loads(capsys.readouterr().out)["results"]
+    assert results["branches_kept"] == ["probe-2026-11-27"]
+    assert "date" in results["branches_kept_reasons"]["probe-2026-11-27"]
+    assert ws.main(["--execute", "--delete-merged-local-branches"]) == 0
+    out = capsys.readouterr().out
+    assert "local branches kept, not deleted: probe-2026-11-27" in out
+    kept_lines = [ln for ln in out.splitlines() if ln.startswith("  kept probe-2026-11-27: ")]
+    assert len(kept_lines) == 1 and "date" in kept_lines[0]
