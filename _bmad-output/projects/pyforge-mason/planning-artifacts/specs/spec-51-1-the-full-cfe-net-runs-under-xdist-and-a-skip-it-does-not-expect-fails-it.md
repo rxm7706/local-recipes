@@ -2,7 +2,7 @@
 title: '51.1: The full CFE net runs under xdist, and a skip it does not expect fails it'
 type: 'chore'
 created: '2026-12-04'
-status: 'ready-for-dev'
+status: 'in-review'
 story: 51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it
 spec: spec-pyforge-mason
 difficulty: 'easy'
@@ -15,6 +15,8 @@ surface:
   - '.claude/skills/conda-forge-expert/tests/_skip_guard.py'
   - '.claude/skills/conda-forge-expert/tests/conftest.py'
   - '.claude/skills/conda-forge-expert/tests/meta/test_skip_guard.py'
+  - '.claude/skills/conda-forge-expert/scripts/conda_forge_atlas.py'
+  - '.claude/skills/conda-forge-expert/tests/unit/test_conda_forge_atlas_build.py'
   - '.claude/skills/conda-forge-expert/CHANGELOG.md'
   - '.claude/skills/conda-forge-expert/SKILL.md'
   - '.claude/skills/conda-forge-expert/MANIFEST.yaml'
@@ -79,6 +81,10 @@ Ledger key: `51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expec
 - **AC3 — The job meets the budget.** Expected: the `cfe-regression-net` job, dispatched on the branch, concludes `success` in under 119 s.
 
 </intent-contract>
+
+## Spec Change Log (2026-12-04)
+
+Added to the surface during implementation: `scripts/conda_forge_atlas.py` and `tests/unit/test_conda_forge_atlas_build.py`. Two test files wrote the real `.claude/data/conda-forge-expert/cf_atlas.db` and `cf_atlas_meta.json`, because `open_db(path=DB_PATH)` bound its default at import and the build tests left `META_PATH` alone. Under xdist that is one database file shared by workers. `open_db()` now reads `DB_PATH` when called; `test_build_writes_only_the_patched_paths` fails without the fix.
 
 ## Evidence (2026-12-04)
 

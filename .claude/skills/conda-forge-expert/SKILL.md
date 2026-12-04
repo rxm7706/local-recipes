@@ -4732,7 +4732,7 @@ To run an off-cycle audit locally: `.claude/skills/conda-forge-expert/automation
 
 ## Version History
 
-- **v8.107.2** (Dec 4, 2026) — **mason Story 51.1 retro: the full net runs under xdist (`-n auto --dist loadgroup`), and `CFE_NET_SKIP_GUARD=1` fails it on a skip outside the expected list in `tests/_skip_guard.py` (PATCH; tests and the `test-ci` task only, no new gotcha).** See `CHANGELOG.md`.
+- **v8.107.2** (Dec 4, 2026) — **mason Story 51.1 retro: the full net runs under xdist (`-n auto --dist loadgroup`), and `CFE_NET_SKIP_GUARD=1` fails it on a skip outside the expected list in `tests/_skip_guard.py`; `open_db()` reads `DB_PATH` at call time, so the atlas tests stop writing the real database (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.107.1** (Dec 3, 2026) — **atlas Story 57.1 retro: the cheatsheet drops the two kedro-viz prototype tasks the change deletes (PATCH; docs only, no new gotcha).** See `CHANGELOG.md`.
 - **v8.107.0** (Dec 3, 2026) — **steward Epic 159 retro: the factory runs in `cfe`, the pinning is read from the running prefix, and the lint reaches conda-smithy through `pixi exec` at one pin (MINOR; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.12** (Dec 3, 2026) — **the `read_pixi_config` tests pin the repository root, so the checkout's own `.pixi/config.toml` no longer leaks into them (PATCH; a test fixture only, no new gotcha).** See `CHANGELOG.md`.

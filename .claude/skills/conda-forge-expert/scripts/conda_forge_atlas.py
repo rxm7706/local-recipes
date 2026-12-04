@@ -774,8 +774,13 @@ LEFT JOIN package_version_vulns pvv
 """
 
 
-def open_db(path: Path = DB_PATH) -> sqlite3.Connection:
-    """Open the SQLite DB with performance pragmas."""
+def open_db(path: Path | None = None) -> sqlite3.Connection:
+    """Open the SQLite DB with performance pragmas.
+
+    `path` defaults to the module's `DB_PATH` read at call time, not at definition
+    time, so a caller (or a test) that repoints `DB_PATH` gets the new path.
+    """
+    path = DB_PATH if path is None else path
     path.parent.mkdir(parents=True, exist_ok=True)
     conn = sqlite3.connect(path)
     conn.execute("PRAGMA journal_mode = WAL")

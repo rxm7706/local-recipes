@@ -86,9 +86,33 @@ class TestBuildPhaseSelection:
         return invoked
 
     def _stub_db(self, monkeypatch, tmp_path, atlas_mod):
-        """Use a tmpdir DB so the test doesn't touch the real atlas."""
+        """Use a tmpdir DB and meta file so the test doesn't touch the real atlas."""
         db_path = tmp_path / "cf_atlas.db"
         monkeypatch.setattr(atlas_mod, "DB_PATH", db_path)
+        monkeypatch.setattr(atlas_mod, "META_PATH", tmp_path / "cf_atlas_meta.json")
+
+    def test_build_writes_only_the_patched_paths(
+        self, monkeypatch, tmp_path, atlas_mod,
+    ):
+        """mason Story 51.1: `open_db()` reads DB_PATH when called, not when defined.
+
+        Under xdist the suite's workers share the checkout, so a build that falls
+        back to the real `.claude/data/conda-forge-expert/cf_atlas.db` races every
+        other worker that reads or writes it.
+        """
+        real_db = atlas_mod.DB_PATH
+        self._stub_db(monkeypatch, tmp_path, atlas_mod)
+        self._stub_phases(monkeypatch, atlas_mod)
+        conn = atlas_mod.open_db()
+        try:
+            assert Path(conn.execute("PRAGMA database_list").fetchone()[2]) == tmp_path / "cf_atlas.db"
+        finally:
+            conn.close()
+        args = argparse.Namespace(dry_run=False, export_json=False, skip=None, only=None)
+        assert atlas_mod.cmd_build(args) == 0
+        assert (tmp_path / "cf_atlas.db").exists()
+        assert (tmp_path / "cf_atlas_meta.json").exists()
+        assert real_db != tmp_path / "cf_atlas.db"
 
     def test_build_skip_arg_excludes_phases(
         self, monkeypatch, tmp_path, atlas_mod,
