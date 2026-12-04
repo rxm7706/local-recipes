@@ -7,7 +7,7 @@ story: 87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-
 spec: spec-pyforge-marshal
 difficulty: 'easy'
 review_loop_iteration: 1
-followup_review_recommended: true
+followup_review_recommended: false
 declared_low_risk: false
 surface:
   - 'scripts/worktree_sweep.py'
