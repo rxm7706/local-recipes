@@ -4367,7 +4367,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_machine_readiness_data.py": "4dfb9b0880a61107d587a22d122fdf27dd70dab6",
    "src/shared/packages/pyforge-steward/tests/meta/test_marp_in_guild_env_story_63_8.py": "366ea4af32d1cabb28128e38d991298e34b08398",
    "src/shared/packages/pyforge-steward/tests/meta/test_mcp_placement.py": "a63dae80188ab0101ff96660187bebde1d243f86",
-   "src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py": "6b3dd040123ddb29359ac09c416c6c261fdfa4eb",
+   "src/shared/packages/pyforge-steward/tests/meta/test_no_station_assumes_local_recipes.py": "e4803bc7e7934a601a5cbb3cf73c44721db7ed1a",
    "src/shared/packages/pyforge-steward/tests/meta/test_object_store_seam_boundaries.py": "e882b2115e9bfdc6fa91848b50734cb04d454fbf",
    "src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py": "737c0b3d55d05769d0e5de3abc50adde6a98ba56",
    "src/shared/packages/pyforge-steward/tests/meta/test_pages_workflow.py": "053efac8fc87b23b088afdc2fb2abef337cf8b41",
@@ -4544,7 +4544,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "d53365d5afaad0815ce587281d7fee996364cd28",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "fadafd4c78f61044bab3190692890c5fb98d22fd"
+  "memlog": "12fc6aec5394b47e5174f56b8db035e31bb30d44"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

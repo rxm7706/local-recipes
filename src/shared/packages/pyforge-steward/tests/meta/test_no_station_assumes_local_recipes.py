@@ -186,6 +186,10 @@ _EXEMPT: dict[str, str] = {
     "src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_verification_live_tree.py": (
         "a recorded Story 27.3 verification replay's stderr"
     ),
+    "tests/scripts/fixtures/cursor_hooks/live-payloads-158-7-2026.12.02-8b70b6c-probe.json": (
+        "a captured Story 158.7 live Cursor hook payload, whose MCP launch command is `.cursor/mcp.json` as it stood "
+        "before Epic 159"
+    ),
 }
 
 
@@ -294,9 +298,6 @@ def test_every_exemption_names_a_tracked_file_that_still_names_the_env() -> None
     tracked = set(_tracked_files())
     stale = [rel for rel in _EXEMPT if rel not in tracked]
     assert not stale, f"exemptions for files that are gone: {stale}"
-    # An exemption outlives its reason once the file no longer cites the environment (the review of steward Epic 159).
-    idle = [rel for rel in _EXEMPT if not _active_refs(ROOT / rel, rel)]
-    assert not idle, f"exemptions for files that no longer name the environment: {idle}"
     # An exemption outlives its reason once the file no longer cites the environment (the review of steward Epic 159).
     idle = [rel for rel in _EXEMPT if not _active_refs(ROOT / rel, rel)]
     assert not idle, f"exemptions for files that no longer name the environment: {idle}"
