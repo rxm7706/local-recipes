@@ -9683,16 +9683,16 @@ I want every refusal, on every path, to end with the step that clears it,
 So that no branch the sweep keeps leaves me guessing why or what to do.
 
 **Type:** fix • **Effort:** XS • **Deps:** S-87.21 • **FR/AD:** spec-pyforge-marshal CAP-287 (FR-234; realized, no text change); AD-81 and AD-47 unchanged • Dream 2026-12-04, last (every sweep refusal names its next step, and the local path says why it kept a branch) • the operator's "Yes, fix them" of 2026-12-04 • **Flag:** none (a fix) • **Operator-gated:** none (tests run against a bare `origin`; no real ref moves)
-**Surface:** `scripts/worktree_sweep.py` (`delete_merged_local_branches`, `ensure_local_archive_twin`, `write_and_push_archive_twin`, `_delete_refused_message`, `execute_remote_deletes`, `run_retire_branches`, `main`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
+**Surface:** `scripts/worktree_sweep.py` (`delete_merged_local_branches`, `ensure_local_archive_twin`, `write_and_push_archive_twin`, `_delete_refused_message`, `delete_remote_branch`, `execute_remote_deletes`, `run_retire_branches`, `main`), `tests/scripts/test_worktree_sweep.py`, `docs/how-to/manage-worktrees-with-bmad.md`
 **Spec:** `planning-artifacts/specs/spec-87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch.md`
 **Given** the review of PR #2482 found three nits:
 - N1: a content-gate refusal, an unreadable `origin`, a failed `git tag`, a push error and `github-delete-refused` named no next step, though Story 87.21 and its Dream entry promised every refusal one.
 - N2: `delete_merged_local_branches` dropped each refusal's reason.
 - N3: the how-to named only `--remote --execute` as the run that deletes a dated branch archived by hand.
 
-**When** each of those findings ends with its next step, `delete_merged_local_branches(reasons=…)` records why each kept branch stays, `main()` reports it (`branches_kept_reasons`, and a `kept <branch>: <reason>` line), and the how-to names `--retire` too and says a tip on `origin/main` leaves `archive_tag` empty
+**When** each of those findings ends with its next step (a delete is blamed on a rule only when `origin` still lists the branch; a merely failed one says to re-run; a refused `--retire` names the GitHub-side act), `delete_merged_local_branches(reasons=…)` records why each kept branch stays, `main()` reports it (`branches_kept_reasons`, and a `kept <branch>: <reason>` line), and the how-to names `--retire` too and says a tip on `origin/main` leaves `archive_tag` empty
 **Then** every `archive-twin-refused` and `github-delete-refused` finding says what to do next, and the local path says why it kept each branch; no hold rule changes
-**And** seven new tests in `tests/scripts/test_worktree_sweep.py` fail on the Story 87.21 script and pass on the new one; the file passes whole (86 passed, 2 skipped)
+**And** eight new tests in `tests/scripts/test_worktree_sweep.py` fail on the Story 87.21 script and pass on the new one (the eighth from the review of PR #2483, F1); the file passes whole (87 passed, 2 skipped)
 **Status:** done
 
 ## Epic 88: Marshal's commits stage every tracked path they name

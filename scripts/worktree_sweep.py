@@ -1278,12 +1278,35 @@ def write_and_push_archive_twin(branch: str, tip_sha: str) -> tuple[str | None, 
     return refname, ""
 
 
-def _delete_refused_message(del_err: str) -> str:
-    """A refused origin delete names its next step (Story 87.22): the sweep never forces it."""
+def _delete_refused_message(del_err: str, *, retire: bool) -> str:
+    """A delete that did not go names its next step (Story 87.22); the sweep never forces it.
+
+    Only a confirmed refusal (origin still lists the branch) is blamed on a ruleset, branch protection
+    or permission; a push that merely failed is a re-run (review F1 of PR #2483). On ``--retire`` the
+    retirement already is the operator's act, so the way out is on GitHub, not back to them (N3).
+    """
+    if del_err == DELETE_REFUSED:
+        if retire:
+            return (
+                "origin refused the delete and still lists the branch (a ruleset, branch protection or a "
+                "permission); any archive twin stays pushed: lift that rule or use credentials that may delete "
+                "the branch, then re-run --retire"
+            )
+        return (
+            "origin refused the delete and still lists the branch (a ruleset, branch protection or a "
+            "permission); any archive twin stays pushed: hand the operator the branch to retire"
+        )
     return (
-        f"{del_err or 'delete refused'}; the branch stays on origin and any archive twin stays pushed: "
-        "hand the operator the branch to retire (a ruleset or a permission refused the delete)"
+        "the delete did not complete and the sweep could not confirm whether origin still lists the branch; "
+        "any archive twin is already pushed, so check that origin can be reached, then re-run (the next run "
+        "reads that twin as the hold)"
     )
+
+
+# What delete_remote_branch reports when the delete does not go: origin refused it and still lists the
+# branch, or the push failed and the sweep could not confirm the branch's state (Story 87.22, review F1).
+DELETE_REFUSED = "git push delete refused (branch still on origin)"
+DELETE_FAILED = "git push delete failed"
 
 
 def delete_remote_branch(branch: str) -> tuple[bool, str]:
@@ -1295,8 +1318,8 @@ def delete_remote_branch(branch: str) -> tuple[bool, str]:
     if verify_rc == 0:
         out, _ = _git("ls-remote", "--heads", "origin", ref)
         if out.strip():
-            return False, "git push delete refused (branch still on origin)"
-    return False, "git push delete failed"
+            return False, DELETE_REFUSED
+    return False, DELETE_FAILED
 
 
 def execute_remote_deletes(
@@ -1329,7 +1352,7 @@ def execute_remote_deletes(
             ok, del_err = delete_remote_branch(row.branch)
             if not ok:
                 row.verdict = "REFUSE"
-                message = _delete_refused_message(del_err)
+                message = _delete_refused_message(del_err, retire=False)
                 row.reason = f"{row.reason}; {message}"
                 findings.append(SweepFinding(row.branch, "github-delete-refused", message))
     finally:
@@ -1414,7 +1437,7 @@ def run_retire_branches(
             ok, del_err = delete_remote_branch(row.branch)
             if not ok:
                 row.verdict = "REFUSE"
-                row.reason = _delete_refused_message(del_err)
+                row.reason = _delete_refused_message(del_err, retire=True)
                 findings.append(SweepFinding(row.branch, "github-delete-refused", row.reason))
     finally:
         if manifest_path is not None:

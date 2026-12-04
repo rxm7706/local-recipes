@@ -930,12 +930,12 @@ def test_execute_reports_a_local_branch_its_refused_twin_kept(
 # --- Story 87.20, review B1: an origin delete needs the tip held on origin, not by a local tag only ---
 
 
-def _refuse_every_push(monkeypatch: pytest.MonkeyPatch) -> None:
+def _refuse_every_push(monkeypatch: pytest.MonkeyPatch, detail: str = "purge-listed") -> None:
     def refuse_push(_repo, refname, **_k):
         return ws.preserve_refs.PushPreserveResult(
             refname,
             False,
-            (ws.preserve_refs.ContentGateFinding(ws.preserve_refs.ContentGateReason.PURGE_SHA, "purge-listed"),),
+            (ws.preserve_refs.ContentGateFinding(ws.preserve_refs.ContentGateReason.PURGE_SHA, detail),),
         )
 
     monkeypatch.setattr(ws.preserve_refs, "push_preserve_ref", refuse_push)
@@ -1268,10 +1268,10 @@ def _sweep_one_merged_branch(clone: Path, tmp_path: Path, name: str) -> list:
 
 
 def test_a_content_gate_refusal_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    _refuse_every_push(monkeypatch)
+    _refuse_every_push(monkeypatch, detail="probe-gate-detail")
     refused = _sweep_one_merged_branch(clone, tmp_path, "gated")
     assert [f.code for f in refused] == ["archive-twin-refused"]
-    assert "purge-listed" in refused[0].message
+    assert "probe-gate-detail" in refused[0].message
     assert "content gate" in refused[0].message and "re-run" in refused[0].message
 
 
@@ -1307,23 +1307,43 @@ def test_a_failed_local_tag_names_its_next_step(clone: Path, tmp_path: Path, mon
 
 
 def test_a_refused_remote_delete_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, "git push delete refused (branch still on origin)"))
+    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, ws.DELETE_REFUSED))
     _push_branch(clone, "stuck", merged=True)
     rows = ws.classify_remote_branches(pr_reader=lambda _b: None)
     findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
     stuck = [f for f in findings if f.branch == "stuck"]
     assert [f.code for f in stuck] == ["github-delete-refused"]
     assert "hand the operator" in stuck[0].message
+    assert stuck[0].message.count("still on origin") + stuck[0].message.count("stays on origin") <= 1
     assert {r.branch: r.verdict for r in rows}["stuck"] == "REFUSE"
 
 
+def test_a_delete_that_merely_failed_says_to_re_run_and_blames_no_ruleset(
+    clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Review F1 of PR #2483: an unconfirmed failure (network, origin down) is not a ruleset refusal."""
+    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, ws.DELETE_FAILED))
+    _push_branch(clone, "flaky", merged=True)
+    _push_branch(clone, "recover/flaky")
+    rows = ws.classify_remote_branches(pr_reader=lambda _b: None)
+    findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    _, retire_findings = ws.run_retire_branches(["recover/flaky"], apply=True, preserve_dir=tmp_path / "r")
+    for found in ([f for f in findings if f.branch == "flaky"], retire_findings):
+        assert [f.code for f in found] == ["github-delete-refused"]
+        message = found[0].message
+        assert "could not confirm" in message and "re-run" in message
+        assert "ruleset" not in message and "hand the operator" not in message
+
+
 def test_a_refused_retire_delete_names_its_next_step(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
-    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, "git push delete refused (branch still on origin)"))
+    monkeypatch.setattr(ws, "delete_remote_branch", lambda _b: (False, ws.DELETE_REFUSED))
     _push_branch(clone, "recover/stuck", merged=True)
     rows, findings = ws.run_retire_branches(["recover/stuck"], apply=True, preserve_dir=tmp_path / "r")
     assert [r.verdict for r in rows] == ["REFUSE"]
     assert [f.code for f in findings] == ["github-delete-refused"]
-    assert "hand the operator" in findings[0].message
+    # Review N3 of PR #2483: --retire is already the operator's act, so the way out is on GitHub, not back to them.
+    assert "hand the operator" not in findings[0].message
+    assert "ruleset" in findings[0].message and "--retire" in findings[0].message
 
 
 def test_the_local_path_reports_why_it_kept_each_branch(
@@ -1353,4 +1373,5 @@ def test_the_local_path_reports_why_it_kept_each_branch(
     assert ws.main(["--execute", "--delete-merged-local-branches"]) == 0
     out = capsys.readouterr().out
     assert "local branches kept, not deleted: probe-2026-11-27" in out
-    assert "  kept probe-2026-11-27: " in out
+    kept_lines = [ln for ln in out.splitlines() if ln.startswith("  kept probe-2026-11-27: ")]
+    assert len(kept_lines) == 1 and "date" in kept_lines[0]

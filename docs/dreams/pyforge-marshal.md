@@ -14348,7 +14348,8 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   `--remote --execute` as the run that deletes a dated branch archived by hand, though `--retire` reads the same hold.
   **For marshal:** no new capability; CAP-287 is realized with no text change, and the entry decomposes as Story 87.22
   under the done Epic 87, whose Story 87.21 gains a dated note scoping its Then. **Constraints:** every
-  `archive-twin-refused` and `github-delete-refused` finding ends with its next step; the local path reports each kept
+  `archive-twin-refused` and `github-delete-refused` finding ends with its next step, and only a delete `origin` is seen to
+  refuse is blamed on a rule (the review of PR #2483, F1); the local path reports each kept
   branch with its reason; a tip on `origin/main` keeps an empty `archive_tag`, and the texts say so; no hold rule
   changes; no flag (a fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
