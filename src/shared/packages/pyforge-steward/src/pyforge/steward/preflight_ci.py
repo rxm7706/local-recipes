@@ -15,6 +15,11 @@ lane-to-workflow table in this module:
   counterpart, whatever its steps run (steward Story 153.2): it runs when the workflow's
   own rules would run that job -- its trigger, its ``changes`` outputs, its ``if:`` and its
   matrix -- and is skipped when they would not;
+* a twin whose row says ``trigger: main`` stands for a job that runs on the push to ``main``
+  a merge makes and never on the pull request (steward Story 117.48): it is judged through
+  the workflow's ``on.push`` and the job's ``if:`` read for that push, so a green preflight
+  answers for what ``main`` will run (:func:`main_only_jobs` derives the same set from the
+  workflows alone, and a steward meta-test holds the registry's marks to it);
 * ``on.pull_request.paths`` is matched by GitHub's filter-pattern rules (``*`` stops at
   ``/``, ``**`` crosses it -- never ``fnmatch``);
 * ``needs.<job>.outputs.<x>`` comes from running the workflow's own ``changes`` job shell
@@ -57,6 +62,11 @@ from .root_layout import STATION_PACKAGES
 
 BASE_BRANCH = "main"
 BASE_REF = f"refs/remotes/origin/{BASE_BRANCH}"
+#: Steward Story 117.48: the two events a job is judged on -- a pull request, and the push to main a merge makes --
+#: and the ref that push carries.
+PULL_REQUEST_EVENT = "pull_request"
+PUSH_EVENT = "push"
+MAIN_REF = f"refs/heads/{BASE_BRANCH}"
 WORKFLOWS_RELATIVE = Path(".github") / "workflows"
 
 _SCRIPT_TIMEOUT_S = 300.0
@@ -749,6 +759,50 @@ def _twin_rows(registry: Mapping[str, Any], lane_task: str) -> list[dict[str, An
     return rows
 
 
+#: The registry's mark for a CI job that runs on the push to main and never on a pull request (steward Stories 117.6 /
+#: 117.8, ruling D1; ``scripts/ci_canary.py`` reads the same key).
+MAIN_ONLY_TRIGGER = "main"
+
+
+def main_only_twin_jobs(registry: Mapping[str, Any], lane_task: str) -> frozenset[tuple[str, str]]:
+    """The ``(workflow file name, job id)`` of each of ``lane_task``'s twin rows that says ``trigger: main``.
+
+    Steward Story 117.48: such a job runs on the push to ``main`` a merge makes, never on the pull request, so the lane
+    is judged through the workflow's ``on.push`` and the job's ``if:`` read for that push. A row that says
+    ``local_twin_waived`` is left out: its job is one no lane answers for (a container build, a publisher), so a lane
+    sharing its twin's first word -- ``platform-ci-local`` without the image flags -- never stands for it.
+    """
+    return frozenset(
+        (Path(str(row.get("workflow") or "")).name, str(row.get("job") or ""))
+        for row in _twin_rows(registry, lane_task)
+        if str(row.get("trigger") or "") == MAIN_ONLY_TRIGGER and not str(row.get("local_twin_waived") or "").strip()
+    )
+
+
+def main_only_twin_pushes(
+    registry: Mapping[str, Any], workflows: Sequence[Workflow], lane_task: str
+) -> tuple[tuple[str, dict[str, Any]], ...]:
+    """The ``on.push`` block of each workflow holding one of :func:`main_only_twin_jobs`, with its file name.
+
+    A touched run keeps such a twin when the diff fires that block (steward Story 117.48): the pull request never runs
+    its job, so deferring the lane to CI would leave it to ``main``.
+    """
+    files = {name for name, _ in main_only_twin_jobs(registry, lane_task)}
+    return tuple((w.file, w.push) for w in workflows if w.file in files and w.push is not None)
+
+
+def main_only_twin_pushes_by_task(
+    repo_root: Path, tasks: Sequence[str]
+) -> dict[str, tuple[tuple[str, dict[str, Any]], ...]]:
+    """:func:`main_only_twin_pushes` for each of ``tasks``, reading the registry and the workflows once."""
+    registry = _load_ci_surfaces_registry(repo_root)
+    try:
+        workflows = load_workflows(repo_root)
+    except _SelectAll:
+        workflows = []
+    return {task: main_only_twin_pushes(registry, workflows, task) for task in tasks}
+
+
 def twin_environments(repo_root: Path, tasks: Sequence[str]) -> list[str]:
     """The pixi environments the twins among ``tasks`` install for themselves (steward Story 153.2's review).
 
@@ -1033,7 +1087,8 @@ def emit_twin_banner(repo_root: Path, twin_key: str) -> None:
 
 
 #: The evaluator's context key naming the trigger a site is judged through (``pull_request``, or
-#: ``push`` for a push-only workflow); ``github.ref`` is evaluable only on a pull request site.
+#: ``push`` for a push-only workflow); ``github.ref`` is evaluable on a pull request site, and on the push to main a
+#: main-only twin is judged as (Story 117.48), whose context names the ref.
 _TRIGGER_KEY = "preflight.trigger"
 
 
@@ -1077,6 +1132,8 @@ def _eval_ci_atom(
     ref = re.match(r"^github\.ref\s*(==|!=)\s*'([^']*)'$", text)
     if ref:  # the pause-only gate's `github.ref == 'refs/heads/main'` (steward 102.3's re-review)
         op, literal = ref.groups()
+        if "github.ref" in context:  # Story 117.48: a main-only twin's site is the push to main, whose ref is known
+            return (context["github.ref"] == literal) if op == "==" else (context["github.ref"] != literal)
         # A pull request site's ref is refs/pull/<number>/merge: never a branch or tag ref. The number is
         # unknown here, so a literal naming a pull request's ref is unevaluable, and so is any ref on a
         # site judged through `on.push` (a push-only workflow), whose ref after the merge is the branch's
@@ -1170,6 +1227,128 @@ def _eval_ci_term(
 
 
 # ---------------------------------------------------------------------------
+# Which jobs run on main and never on a pull request (steward Story 117.48)
+# ---------------------------------------------------------------------------
+
+#: A condition calling one of these can run the job when its needs never ran (``always()``, ``cancelled()`` and
+#: ``!cancelled()``), so its needs do not decide it. ``failure()`` is not one: it needs a job that ran and failed.
+_STATUS_FUNCTIONS = ("always()", "cancelled()")
+_EVENT_ATOM = re.compile(r"^github\.event_name\s*(==|!=)\s*'([^']*)'$")
+_REF_ATOM = re.compile(r"^github\.ref\s*(==|!=)\s*'([^']*)'$")
+
+
+def _trigger_block(workflow: Workflow, name: str) -> dict[str, Any] | None:
+    """The ``on.<name>`` block (``{}`` for a bare trigger), or ``None`` when the workflow has no such trigger."""
+    trigger = workflow.data.get("on", workflow.data.get(True))
+    if trigger == name:
+        return {}
+    if isinstance(trigger, list):
+        return {} if name in trigger else None
+    if isinstance(trigger, dict) and name in trigger:
+        block = trigger[name]
+        return dict(block) if isinstance(block, dict) else {}
+    return None
+
+
+def _branch_filter_admits(block: dict[str, Any], *, tag_only_blocks: bool) -> bool:
+    """Whether a trigger block's branch filters take ``main``. With ``tag_only_blocks`` (a push), a block that filters
+    tags and names no branch filter runs for tag pushes alone, never for a push to a branch."""
+    if "branches" in block:
+        return filter_matches(_as_list(block["branches"]), BASE_BRANCH)
+    if "branches-ignore" in block:
+        return not filter_matches(_as_list(block["branches-ignore"]), BASE_BRANCH)
+    if tag_only_blocks and ("tags" in block or "tags-ignore" in block):
+        return False
+    return True
+
+
+def _trigger_admits(workflow: Workflow, event: str) -> bool:
+    """Whether the workflow's ``on:`` starts a run for ``event``: a pull request into main (``pull_request`` or
+    ``pull_request_target``), or a push to main. Paths and activity types narrow which runs start, never whether one
+    can; branch filters and a tag-only push filter decide it."""
+    if event == PULL_REQUEST_EVENT:
+        blocks = [_trigger_block(workflow, name) for name in ("pull_request", "pull_request_target")]
+        return any(block is not None and _branch_filter_admits(block, tag_only_blocks=False) for block in blocks)
+    push = _trigger_block(workflow, "push")
+    return push is not None and _branch_filter_admits(push, tag_only_blocks=True)
+
+
+def _maybe_atom(text: str, event: str) -> bool | None:
+    """One atom of a job's ``if:`` on ``event``: ``github.event_name`` and ``github.ref`` are known (a push to main
+    has ref ``refs/heads/main``; a pull request's is ``refs/pull/<n>/merge``, never a branch ref); anything else --
+    ``vars.*``, ``inputs.*``, ``needs.*``, a status function -- can be either, so it is ``None``."""
+    event_match = _EVENT_ATOM.match(text)
+    if event_match:
+        op, literal = event_match.groups()
+        return (event == literal) if op == "==" else (event != literal)
+    ref_match = _REF_ATOM.match(text)
+    if ref_match:
+        op, literal = ref_match.groups()
+        if event == PUSH_EVENT:
+            holds = literal == MAIN_REF
+        elif literal.startswith("refs/pull/"):
+            return None  # the pull request's number is not known here
+        else:
+            holds = False
+        return holds if op == "==" else not holds
+    return None
+
+
+def _maybe(text: str, event: str) -> bool | None:
+    """A job's ``if:`` on ``event`` in three values (``None``: it depends on what this reader does not know).
+
+    ``||`` is true when one side is, false when every side is; ``&&`` is false when one side is, true when every
+    side is; anything else is ``None``.
+    """
+    text = _unwrap_parens(text)
+    alternatives = _split_top_level(text, "||")
+    if len(alternatives) > 1:
+        values = [_maybe(part, event) for part in alternatives]
+        return True if True in values else (False if all(v is False for v in values) else None)
+    terms = _split_top_level(text, "&&")
+    if len(terms) > 1:
+        values = [_maybe(part, event) for part in terms]
+        return False if False in values else (True if all(v is True for v in values) else None)
+    return _maybe_atom(text.strip(), event)
+
+
+def job_can_run(workflow: Workflow, job_id: str, event: str, _seen: frozenset[str] = frozenset()) -> bool:
+    """Whether ``job_id`` can run on ``event`` -- ``pull_request``, or the ``push`` to main a merge makes -- read from
+    the workflow alone (steward Story 117.48).
+
+    The trigger must start a run for the event (a push only when its branch filter takes ``main``); the job's ``if:``
+    must not be false for it, read with every ``vars.*``, ``inputs.*`` and ``needs.*`` value unknown (a pause or an
+    opt-in is a switch, not what the job is); and each job it needs must be able to run too, unless its ``if:`` calls
+    a status function. A job the workflow does not hold cannot run.
+    """
+    job = workflow.jobs.get(job_id)
+    if not isinstance(job, dict) or job_id in _seen or not _trigger_admits(workflow, event):
+        return False
+    condition = _normalize_condition(job["if"]) if "if" in job else ""
+    if condition and _maybe(condition, event) is False:
+        return False
+    if any(function in condition for function in _STATUS_FUNCTIONS):
+        return True
+    needs = job.get("needs")
+    needed = [needs] if isinstance(needs, str) else list(needs or [])
+    return all(job_can_run(workflow, str(dep), event, _seen | {job_id}) for dep in needed)
+
+
+def main_only_jobs(workflows: Sequence[Workflow]) -> frozenset[tuple[str, str]]:
+    """Each ``(workflow file name, job id)`` that can run on the push to main and never on a pull request.
+
+    Steward Story 117.48: the registry marks these ``trigger: main`` by hand; a steward meta-test holds the marks to
+    this set, so a job that leaves the pull-request path is seen whatever its row says.
+    """
+    return frozenset(
+        (workflow.file, str(job_id))
+        for workflow in workflows
+        for job_id in workflow.jobs
+        if job_can_run(workflow, str(job_id), PUSH_EVENT) and not job_can_run(workflow, str(job_id), PULL_REQUEST_EVENT)
+    )
+
+
+# ---------------------------------------------------------------------------
 # Evaluating one state of the tree
 # ---------------------------------------------------------------------------
 
@@ -1205,6 +1384,7 @@ class _State:
     def sites_for(self, lane: LaneLike) -> list[_Site]:
         sites: list[_Site] = []
         twins = twin_jobs(self.ci_registry, lane.task)  # Story 153.2: the jobs the registry names it the twin of
+        main_only = main_only_twin_jobs(self.ci_registry, lane.task)  # Story 117.48: those that run only on main
         for workflow in self.workflows:
             trigger_blocks: list[tuple[dict[str, Any], Any]] = []
             if workflow.pull_request is not None:
@@ -1212,9 +1392,31 @@ class _State:
             elif workflow.push is not None:
                 # Pre-push simulates pull_request; push-only workflows (pages.yml) use on.push.
                 trigger_blocks.append((workflow.push, _push_fires))
-            if not trigger_blocks:
-                continue
             for job_id, job in workflow.jobs.items():
+                if (workflow.file, job_id) in main_only and isinstance(job, dict):
+                    # Story 117.48: the pull request never runs this job, the push to main after the merge does. The
+                    # lane is judged as that push -- its on.push paths and the job's if: read with event_name push and
+                    # ref refs/heads/main -- so the preflight answers for what main will run.
+                    row_id = twins[(workflow.file, job_id)]
+                    if workflow.push is None:
+                        sites.append(_Site(workflow.file, job_id, "skip", "the workflow has no on.push", row_id))
+                    else:
+                        sites.append(
+                            self._site(
+                                lane,
+                                workflow,
+                                job_id,
+                                job,
+                                None,
+                                workflow.push,
+                                _push_fires,
+                                twin=row_id,
+                                event=PUSH_EVENT,
+                            )
+                        )
+                    continue
+                if not trigger_blocks:
+                    continue
                 if (workflow.file, job_id) in twins and isinstance(job, dict):
                     # The whole job is the twin's counterpart, whatever its steps run: judged by the same rules.
                     row_id = twins[(workflow.file, job_id)]
@@ -1247,14 +1449,23 @@ class _State:
         fires_fn: Any,
         *,
         twin: str = "",
+        event: str | None = None,
     ) -> _Site:
         """One job's verdict for the lane: its ``matched`` steps, or -- ``None``, for a registered local twin -- the
-        job itself, which runs when any matrix leg does."""
+        job itself, which runs when any matrix leg does. ``event`` ``push`` judges the job as the push to main a merge
+        makes (a main-only twin, Story 117.48); ``None`` keeps the workflow's own trigger."""
         try:
             fires, rule = fires_fn(trigger_config or {}, self.paths)
             if not fires:
                 return _Site(workflow.file, job_id, "skip", rule, twin)
-            holds, rule = self._job_holds(workflow, job_id, job)
+            if event == PUSH_EVENT and ("needs." in str(job.get("if", "")) or job.get("strategy") is not None):
+                # Story 117.48's review: a `changes` job's outputs and a fromJSON matrix are computed as a pull
+                # request's, never as the push's, so a push-judged job that reads them cannot be decided here.
+                raise _Unevaluable(
+                    f"job {job_id!r} is judged as the push to main, but its needs' outputs and matrix are read as a "
+                    "pull request's"
+                )
+            holds, rule = self._job_holds(workflow, job_id, job, event=event)
             if not holds:
                 return _Site(workflow.file, job_id, "skip", rule, twin)
             legs = self._legs(workflow, job)
@@ -1262,7 +1473,10 @@ class _State:
                 return _Site(workflow.file, job_id, "skip", "strategy.matrix expands to no legs", twin)
             if matched is None:
                 registered = f"its local twin in docs/governance/ci-surfaces.yaml (row {twin or '?'})"
-                return _Site(workflow.file, job_id, "run", f"{workflow.file} job {job_id!r} fires; {registered}", twin)
+                when = " on the push to main after the merge" if event == PUSH_EVENT else ""
+                return _Site(
+                    workflow.file, job_id, "run", f"{workflow.file} job {job_id!r} fires{when}; {registered}", twin
+                )
             reasons: list[str] = []
             for leg in legs:
                 for index in matched:
@@ -1281,16 +1495,21 @@ class _State:
 
     # -- job conditions, matrix --------------------------------------------
 
-    def _job_holds(self, workflow: Workflow, job_id: str, job: dict[str, Any]) -> tuple[bool, str]:
+    def _job_holds(
+        self, workflow: Workflow, job_id: str, job: dict[str, Any], *, event: str | None = None
+    ) -> tuple[bool, str]:
         if "if" not in job:
             return True, ""
         text = _normalize_condition(job["if"])
         if "vars." in text or "github.event_name" in text or "github.ref" in text:
             trigger = "pull_request" if workflow.pull_request is not None else "push"  # as `sites_for` picks it
+            context: dict[str, str] = {**self._context(), _TRIGGER_KEY: trigger}
+            if event == PUSH_EVENT:  # Story 117.48: the push to main a merge makes
+                context.update({"github.event_name": PUSH_EVENT, _TRIGGER_KEY: PUSH_EVENT, "github.ref": MAIN_REF})
             holds = _eval_ci_if_expression(
                 text,
                 registry=self.ci_registry,
-                context={**self._context(), _TRIGGER_KEY: trigger},
+                context=context,
                 state=self,
                 workflow=workflow,
                 job_id=job_id,
@@ -1991,14 +2210,17 @@ def touch_verdict(
     lint_tasks: frozenset[str] | None = None,
     lint_roots: tuple[str, ...] | None = None,
     twin_dirs: tuple[str, ...] | None = None,
+    main_only_pushes: tuple[tuple[str, dict[str, Any]], ...] | None = None,
 ) -> TouchVerdict:
     """Whether ``changed`` touches ``lane`` (Story 103.6): its station package, a path its command names, for the
     packaging-tests lane a path ``tests/packaging`` reads (Story 71.14), for a lane of the ``lint-types``
     closure a Python file under ``src/`` or any path under the platform tree its runner checks
-    (:func:`lint_types_platform_roots`), or -- for a registered local twin -- a path under the working directory of
-    the CI job it stands for (:func:`twin_working_directories`; steward Story 153.2's review). The lane is its task and
-    its environment: a station's lanes are told apart by environment alone (each coverage gate runs one command).
-    ``lint_roots`` and ``twin_dirs`` are read from the tree when not given."""
+    (:func:`lint_types_platform_roots`), for a registered local twin a path under the working directory of
+    the CI job it stands for (:func:`twin_working_directories`; steward Story 153.2's review), or -- for the twin of a
+    job that runs only on main -- a path that fires the push to main its job runs on (:func:`main_only_twin_pushes`;
+    steward Story 117.48: the pull request never runs that job, so CI cannot arbitrate it before the merge). The lane
+    is its task and its environment: a station's lanes are told apart by environment alone (each coverage gate runs
+    one command). ``lint_roots``, ``twin_dirs`` and ``main_only_pushes`` are read from the tree when not given."""
     for package in station_package_dirs(repo_root, lane.environment):
         hit = next((path for path in changed if _under(path, package)), None)
         if hit is not None:
@@ -2029,4 +2251,13 @@ def touch_verdict(
             return TouchVerdict(
                 True, f"its CI job runs in {directory}/ (defaults.run.working-directory), which changed ({hit})"
             )
+    if main_only_pushes is None:
+        main_only_pushes = main_only_twin_pushes_by_task(repo_root, [lane.task])[lane.task]
+    for file_name, push in main_only_pushes:
+        try:
+            fires, rule = _push_fires(push, changed)
+        except _Unevaluable as exc:
+            return TouchVerdict(True, f"its CI job in {file_name} runs only on main, and {exc}, so it runs")
+        if fires:
+            return TouchVerdict(True, f"its CI job in {file_name} runs only on main, on this push: {rule}")
     return TouchVerdict(False)

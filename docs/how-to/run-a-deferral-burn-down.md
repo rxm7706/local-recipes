@@ -9,7 +9,7 @@ sources:
   - scripts/preflight_receipt_check.py
   - docs/governance/machine-readiness.yaml
   - AGENTS.md
-verified: 2026-12-03
+verified: 2026-12-04
 ---
 
 # How to run a deferral burn-down

@@ -784,6 +784,8 @@ def touched_cut(
     # working directory, read once for the whole cut.
     lint_roots = preflight_ci.lint_types_platform_roots(repo_root, pixi_data)
     twin_dirs = preflight_ci.twin_working_directories_by_task(repo_root, [lane.task for lane in lanes])
+    # Steward Story 117.48: a twin of a job that runs only on main is kept when the diff fires that push.
+    main_only_pushes = preflight_ci.main_only_twin_pushes_by_task(repo_root, [lane.task for lane in lanes])
     by_key = {_lane_key(lane): lane for lane in lanes}
     reasons: dict[LaneKey, str] = {}
     for lane in lanes:
@@ -795,6 +797,7 @@ def touched_cut(
             lint_tasks=lint_tasks,
             lint_roots=lint_roots,
             twin_dirs=twin_dirs.get(lane.task, ()),
+            main_only_pushes=main_only_pushes.get(lane.task, ()),
         )
         if verdict.touched:
             reasons[_lane_key(lane)] = verdict.reason

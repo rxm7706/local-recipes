@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 924
+# stories: 925
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -120,6 +120,7 @@ development_status:
   117-45-scribe-s-live-half-runs-on-every-team-memory-edit: done
   117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass: done
   117-47-the-golden-path-promotion-builds-its-three-images-at-once: done
+  117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main: done
   117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget: done
   117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary: done
   117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors: done

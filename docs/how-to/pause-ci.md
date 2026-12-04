@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/ci.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
   - .github/workflows/ci-canary.yml
-verified: 2026-12-03
+verified: 2026-12-04
 ---
 
 # How to pause and resume CI surfaces
@@ -117,6 +117,10 @@ pause switches included. `platform-ci-local-test` is the twin of Platform CI's `
 that a pause alone deselects is a paused lane like any other: the banner names it, the journal records it as
 skipped, and `--ignore-ci-pauses` runs it. Its switch is read from its job row, or, when that row has none, from
 its workflow's row: `PAUSE_PLATFORM_CI` on the `platform-ci` row pauses the Platform CI twin.
+
+A row that says `trigger: main` is a job that runs on the push to `main` and never on a pull request. Its twin is
+judged as that push, and its pause switch is read the same way. `test-ci` is the full CFE net's twin. A main-only row
+with no twin a preflight lane runs gives its reason in `local_twin_waived`.
 
 When `pyforge.steward.ci_pause_control` is on, it also prints one advisory line per red `main` run in
 `.steward/ci-status.json`, naming every surface row that shares the run, for example

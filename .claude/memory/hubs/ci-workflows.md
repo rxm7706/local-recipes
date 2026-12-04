@@ -21,3 +21,4 @@ Read when: editing a workflow under .github/workflows/ or reading a CI run's tim
 - [build-run-only-ci-images-uncompressed](../feedback/build-run-only-ci-images-uncompressed.md) — Build a CI image that is only run on the runner with compression=uncompressed; never one that is pushed
 - [consolidating-ci-lanes-diff-the-trigger-union](../feedback/consolidating-ci-lanes-diff-the-trigger-union.md) — When merging CI workflows into one, compute the union of their path triggers per event by script and diff the new file
 - [gh-run-list-limit-caps-counts](../feedback/gh-run-list-limit-caps-counts.md) — Never count workflow runs or success ratios with gh run list --limit; it returns only the newest N. Read total_count
+- [a-quiet-pytest-run-q-under-pytest-xdist-prints-no-created-n](../feedback/a-quiet-pytest-run-q-under-pytest-xdist-prints-no-created-n.md) — Read an xdist job's worker count from the step env in the CI log; a -q run prints no created: line

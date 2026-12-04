@@ -253,6 +253,7 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  local_twin_waived: builds the Guild container image, which needs Docker or podman; the nightly canary builds it and the twin runs it by hand
   trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
   local_twin: pyforge-steward-guild-image-build
   canary: ci-canary.station-tests.guild-container
@@ -266,6 +267,7 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  local_twin_waived: builds and smokes the platform images, which needs a container engine; the nightly canary builds it and the twin runs it by hand
   trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
   local_twin: platform-ci-local --images --container
   canary: ci-canary.platform-ci.container
@@ -281,6 +283,7 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  local_twin_waived: builds the DB-GPT sidecar image, which needs a container engine; the nightly canary builds it and the twin runs it by hand
   trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
   local_twin: platform-ci-local --images
   canary: ci-canary.platform-ci.container-dbgpt
@@ -388,7 +391,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
-  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
+  local_twin_waived: builds and scans the three golden-path images, which needs a container engine, and uploads the promotion's candidate record
+  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main, never a pull_request (cost medium: the nightly canary builds cost: high rows only)
 - id: platform-ci.golden-path-gate
   workflow: .github/workflows/platform-ci.yml
   job: golden-path-gate
@@ -399,6 +403,7 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  local_twin_waived: publishes the promotion's record once the container smokes and the promotion pass; it builds and tests nothing of its own
   trigger: main  # Story 117.46 (CAP-175): publishes the promotion's record once both container legs pass
 - id: cfe-regression-net.cfe-regression-net
   workflow: .github/workflows/cfe-regression-net.yml
@@ -410,7 +415,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
-  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and the nightly canary, never a pull_request
+  local_twin: test-ci  # Story 117.48 (CAP-159): the full net in `cfe`; pr-preflight runs it whenever the push to main would
+  trigger: main  # Story 117.6 / 117.8 (CAP-175, ruling D1): push-to-main and workflow_dispatch, never a pull_request (cost low: no nightly canary)
 - id: cfe-regression-net.cfe-meta
   workflow: .github/workflows/cfe-regression-net.yml
   job: cfe-meta
@@ -476,6 +482,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  trigger: main  # Story 117.48 (CAP-159): derived from the workflow -- it runs on the push to main and never on a pull_request
+  local_twin_waived: publishes the built site to GitHub Pages; the pages-check lane builds the same site from the same tree
   dispatch: pause-only
 - id: kedro-viz-publish.changes
   workflow: .github/workflows/kedro-viz-publish.yml
@@ -487,6 +495,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  trigger: main  # Story 117.48 (CAP-159): derived from the workflow -- it runs on the push to main and never on a pull_request
+  local_twin_waived: routes the two publishers by the push's own before commit (github.event.before), which a local run does not have
 - id: kedro-viz-publish.publish
   workflow: .github/workflows/kedro-viz-publish.yml
   job: publish
@@ -497,6 +507,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  trigger: main  # Story 117.48 (CAP-159): derived from the workflow -- it runs on the push to main and never on a pull_request
+  local_twin_waived: uploads the kedro-viz export as a workflow artifact for Pages; atlas's suite tests the export build (tests/unit/test_viz_publish_build.py)
 - id: kedro-viz-publish.vizro
   workflow: .github/workflows/kedro-viz-publish.yml
   job: vizro
@@ -507,6 +519,8 @@ surfaces:
   switch_class: pause
   state: live
   owner: pyforge-steward
+  trigger: main  # Story 117.48 (CAP-159): derived from the workflow -- it runs on the push to main and never on a pull_request
+  local_twin_waived: builds the public atlas data from live sources, over an hour, and uploads the Vizro export as a workflow artifact for Pages
 - id: detectors.scripts-suite
   workflow: .github/workflows/detectors.yml
   job: scripts-suite

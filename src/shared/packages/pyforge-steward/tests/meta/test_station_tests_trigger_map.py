@@ -1895,6 +1895,13 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "Story 153.2: the twin-coverage meta-test reads the registry's local twins, pr-preflight-lanes, the "
             "workflows that fire on pull requests and the twin script's install lines from the root",
         ),
+        # Story 117.48 (spec-pyforge-steward CAP-159): the trigger guard hands the root to preflight_ci.load_workflows,
+        # which reads every workflow, and holds the registry's trigger: main marks to them.
+        "src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py": (
+            ("docs/governance/ci-surfaces.yaml", ".github/workflows/*.yml"),
+            "Story 117.48: the trigger meta-test reads every workflow through preflight_ci.load_workflows from the "
+            "root and compares the jobs that run only on main with the registry's trigger: main rows",
+        ),
         # Story 153.2: the leak-order guard runs three steward tests from the root; the last reads the shipped flag
         # tree as each environment renders it.
         "src/shared/packages/pyforge-steward/tests/meta/test_flag_provider_leak_order.py": (

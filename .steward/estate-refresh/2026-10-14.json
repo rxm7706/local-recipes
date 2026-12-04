@@ -2211,17 +2211,17 @@
           "build"
         ],
         "exit": 0,
-        "seconds": 0.471
+        "seconds": 0.457
       },
       {
         "label": "library-catalog-floors",
         "argv": [
-          ".pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-guild/bin/python3.14",
           "scripts/llms_full_check.py",
           "--fix-floors"
         ],
         "exit": 0,
-        "seconds": 0.304
+        "seconds": 0.359
       },
       {
         "label": "bmad-estate-catalog",
@@ -2240,49 +2240,49 @@
           "--write"
         ],
         "exit": 0,
-        "seconds": 0.881
+        "seconds": 1.05
       },
       {
         "label": "env-matrix",
         "argv": [
-          ".pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-guild/bin/python3.14",
           "scripts/pixi_env_matrix.py",
           "--update",
           "--dream",
           "docs/dreams/pyforge-unifying-strategy.md"
         ],
         "exit": 0,
-        "seconds": 5.623
+        "seconds": 5.585
       },
       {
         "label": "docs-environments",
         "argv": [
-          ".pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-guild/bin/python3.14",
           "scripts/docs_environments.py"
         ],
         "exit": 0,
-        "seconds": 0.131
+        "seconds": 0.219
       },
       {
         "label": "docs-pixi-tasks",
         "argv": [
-          ".pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-guild/bin/python3.14",
           "scripts/docs_pixi_tasks.py"
         ],
         "exit": 0,
-        "seconds": 0.145
+        "seconds": 0.225
       },
       {
         "label": "generate-bmad-suite",
         "argv": [
-          ".pixi/envs/pyforge-steward/bin/python3.14",
+          ".pixi/envs/pyforge-guild/bin/python3.14",
           ".claude/scripts/conda-forge-expert/bmad_suite_metapackage.py",
           "--journal",
           ".steward/estate-refresh/2026-10-14.json",
           "--json"
         ],
         "exit": 0,
-        "seconds": 0.19,
+        "seconds": 0.468,
         "bmad_suite": {
           "version_before": "2026.10.13",
           "version": "2026.10.13",
@@ -2436,7 +2436,7 @@
           "scripts/llms_full_check.py"
         ],
         "exit": 0,
-        "seconds": 0.504,
+        "seconds": 0.608,
         "warn_only": false
       },
       {
@@ -2452,7 +2452,7 @@
           "scripts/bmad_estate_check.py"
         ],
         "exit": 0,
-        "seconds": 0.903,
+        "seconds": 1.09,
         "warn_only": false
       },
       {
@@ -2471,7 +2471,7 @@
           "docs/dreams/pyforge-unifying-strategy.md"
         ],
         "exit": 0,
-        "seconds": 2.973,
+        "seconds": 3.123,
         "warn_only": false
       },
       {
@@ -2487,7 +2487,7 @@
           "scripts/pixi_version_check.py"
         ],
         "exit": 0,
-        "seconds": 0.282,
+        "seconds": 0.354,
         "warn_only": false
       },
       {
@@ -2503,7 +2503,7 @@
           "scripts/target_version_check.py"
         ],
         "exit": 0,
-        "seconds": 0.352,
+        "seconds": 0.405,
         "warn_only": false
       },
       {
@@ -2519,7 +2519,7 @@
           "scripts/sbom_gap_derive.py"
         ],
         "exit": 0,
-        "seconds": 0.28,
+        "seconds": 0.367,
         "warn_only": false
       },
       {
@@ -2537,7 +2537,7 @@
           "platform-policy-suite"
         ],
         "exit": 0,
-        "seconds": 8.031,
+        "seconds": 0.681,
         "warn_only": false
       },
       {
@@ -2554,7 +2554,7 @@
           "--check"
         ],
         "exit": 0,
-        "seconds": 0.457,
+        "seconds": 0.579,
         "warn_only": false
       },
       {
@@ -2565,7 +2565,7 @@
           "--check"
         ],
         "exit": 0,
-        "seconds": 0.468,
+        "seconds": 0.653,
         "warn_only": false
       },
       {
@@ -2583,11 +2583,16 @@
           "pixi-currency-ledger"
         ],
         "exit": 0,
-        "seconds": 0.859,
+        "seconds": 0.944,
         "warn_only": true
       }
     ],
-    "moved_paths": [],
+    "moved_paths": [
+      "docs/dreams/pyforge-unifying-strategy.md",
+      "docs/how-to/pixi-tasks.md",
+      "docs/map.yaml",
+      "docs/reference/environments.md"
+    ],
     "bmad_suite": {
       "version_before": "2026.10.13",
       "version": "2026.10.13",
@@ -2725,10 +2730,52 @@
         }
       ]
     },
+    "git_add": {
+      "paths": [
+        "docs/how-to/pixi-tasks.md",
+        "docs/map.yaml"
+      ],
+      "exit": 0
+    },
     "spec_surface": {
-      "specs": [],
-      "memlogs": [],
-      "stamps": []
+      "specs": [
+        "pyforge-doctor/spec-pyforge-doctor"
+      ],
+      "memlogs": [
+        {
+          "spec": "pyforge-doctor/spec-pyforge-doctor",
+          "path": "_bmad-output/projects/pyforge-doctor/planning-artifacts/specs/spec-pyforge-doctor/.memlog.md",
+          "exit": 0
+        }
+      ],
+      "stamps": [
+        {
+          "spec": "pyforge-doctor/spec-pyforge-doctor",
+          "argv": [
+            "spec_surface_check.py",
+            "--write-baseline",
+            "--spec",
+            "pyforge-doctor/spec-pyforge-doctor"
+          ],
+          "exit": 0
+        }
+      ],
+      "spec_surface_check": {
+        "argv": [
+          "pixi",
+          "run",
+          "--as-is",
+          "-x",
+          "-e",
+          "pyforge-guild",
+          "python",
+          "-m",
+          "pyforge.doctor.sources",
+          "spec-surface"
+        ],
+        "exit": 0,
+        "seconds": 2.179
+      }
     },
     "recommended_commit": "estate reconcile: regenerate derived surfaces and reconcile spec-surface\n\nJournal: .steward/estate-refresh/2026-10-14.json"
   },

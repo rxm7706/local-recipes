@@ -156,6 +156,11 @@
             "minLength": 1
           }
         },
+        "local_twin_waived": {
+          "description": "Steward Story 117.48: why no full pr-preflight lane runs a `trigger: main` job's local twin (a container engine it needs, or something it publishes). A main-only job names a twin some lane runs, or this.",
+          "type": "string",
+          "minLength": 1
+        },
         "canary": {
           "type": "string"
         },

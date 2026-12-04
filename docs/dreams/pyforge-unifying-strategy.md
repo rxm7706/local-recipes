@@ -465,7 +465,7 @@ Station APIs live at ``/stations/<name>/api/v<N>/`` (not bare ``/api/v1``). Exam
 
 ## Pixi environment matrix (measured)
 
-<!-- pixi-env-matrix:begin lock-sha256=8dbb423363cc72fb -->
+<!-- pixi-env-matrix:begin lock-sha256=09c935e790aed68c -->
 
 Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate with ``python scripts/pixi_env_matrix.py --update --dream docs/dreams/pyforge-unifying-strategy.md`` after lock changes.
 
@@ -474,35 +474,35 @@ Measured from ``pixi.lock`` (not a cross-minor solver benchmark). Regenerate wit
 | ``bmad-suite-full`` | ``3.14.*`` | 91 | ``linux-64`` |
 | ``bmad-ui`` | ``3.14.*`` | 46 | ``linux-64`` |
 | ``build`` | ``3.14.*`` | 248 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``conda-smithy`` | ``3.14.*`` | 238 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``cfe`` | ``3.14.*`` | 479 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``dbgpt-sidecar`` | ``3.14.*`` | 405 | ``linux-64`` |
-| ``default`` | ``3.14.*`` | 295 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``detectors`` | ``3.14.*`` | 82 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``default`` | ``3.14.*`` | 307 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``detectors`` | ``3.14.*`` | 81 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``gcloud`` | ``3.14.*`` | 163 | ``linux-64``, ``osx-arm64-min`` |
 | ``grayskull`` | ``3.14.*`` | 252 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``linux`` | ``3.14.*`` | 162 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``local-recipes`` | ``3.14.*`` | 1,157 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``mcp-host`` | ``3.14.*`` | 167 | ``linux-64`` |
 | ``osx`` | ``3.14.*`` | 248 | ``osx-arm64-min`` |
-| ``platform-ci-test`` | ``3.14.*`` | 380 | ``linux-64``, ``osx-arm64-min`` |
+| ``platform-ci-test`` | ``3.14.*`` | 379 | ``linux-64``, ``osx-arm64-min`` |
 | ``platform-dev`` | ``3.14.*`` | 608 | ``linux-64``, ``osx-arm64-min`` |
-| ``platform-object-storage`` | ``3.14.*`` | 26 | ``linux-64`` |
-| ``pyforge-atlas`` | ``3.14.*`` | 470 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``platform-object-storage`` | ``3.14.*`` | 27 | ``linux-64`` |
+| ``pyforge-atlas`` | ``3.14.*`` | 476 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-ci`` | ``3.14.*`` | 111 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-container`` | ``3.14.*`` | 656 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-core`` | ``3.14.*`` | 56 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-doctor`` | ``3.14.*`` | 116 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-foundry-full`` | ``3.14.*`` | 731 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-foundry-full-stack`` | ``3.14.*`` | 739 | ``linux-64`` |
-| ``pyforge-guild`` | ``3.14.*`` | 306 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-guild`` | ``3.14.*`` | 318 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-herald`` | ``3.14.*`` | 197 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-marshal`` | ``3.14.*`` | 155 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-mason`` | ``3.14.*`` | 152 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-marshal`` | ``3.14.*`` | 175 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-mason`` | ``3.14.*`` | 153 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-scribe`` | ``3.14.*`` | 128 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-scribe-pg`` | ``3.14.*`` | 135 | ``linux-64``, ``osx-arm64-min`` |
-| ``pyforge-steward`` | ``3.14.*`` | 129 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-steward`` | ``3.14.*`` | 126 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``pyforge-testing-kit`` | ``3.14.*`` | 67 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
-| ``pyforge-warden`` | ``3.14.*`` | 175 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
+| ``pyforge-warden`` | ``3.14.*`` | 171 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``python-agent-platform`` | ``3.14.*`` | 583 | ``linux-64``, ``osx-arm64-min`` |
 | ``site`` | ``3.14.*`` | 123 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
 | ``vuln-db`` | ``3.14.*`` | 258 | ``linux-64``, ``osx-arm64-min``, ``win-64`` |
