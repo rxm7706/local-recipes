@@ -14323,6 +14323,21 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   follows (its `--retire` example names a branch the ruleset refuses, its local-twin sentence omits the flag, and its
   ruleset list omits `gitops/`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
+- **2026-12-04, later (the sweeper names a way out of each refusal, and the tag that holds a deleted tip) — Found and
+  ruled:** the third independent review of PR #2481 (Story 87.20) passed it with three nits, and the operator asked
+  them fixed in a follow-up PR ("Yes, fix nits", 2026-12-04). R3-N1: when a twin name holds an unrelated commit, on
+  `origin` or locally, every later run refuses the branch the same way (no sweep moves a preserve or archive tag, and
+  the ruleset forbids updating `refs/tags/archive/` on `origin`), but the finding gave no way out. R3-N2: a tip this
+  clone never fetched was reported as "failed to create local archive tag". R3-N3: when `origin`'s own twin at a
+  descendant held the deleted tip, the manifest's `archive_tag` stayed empty; so did it when any tag `origin` already
+  served held the tip, the case the dated-name hand route produces. **For marshal:** no new capability; CAP-287 is
+  realized with no text change, and the entry decomposes as Story 87.21 under the done Epic 87. **Constraints:** each
+  refusal's finding names the one way out (archive the tip by hand under another date-free `archive/heads/` name and
+  send it to `origin`; fetch the branch; fetch `origin`'s twin); the manifest names the tag that holds each deleted
+  tip; a dated branch the operator archived by hand under a date-free name, sent to `origin`, is deleted by the next
+  `--remote --execute` with that tag in its row; nothing else about what holds a tip on `origin` changes; no flag (a
+  fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
