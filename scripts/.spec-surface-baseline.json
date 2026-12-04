@@ -509,7 +509,7 @@
  },
  "pyforge-doctor/spec-pyforge-doctor": {
   "files": {
-   "docs/MAP.md": "bf5101aa43aacf81984dc9d12b88f0ec29f8bea9",
+   "docs/MAP.md": "c21c00a884d10fba95edd8ed9fd4401acef7981b",
    "docs/_STYLE_GUIDE.md": "8bcecb7c529f875c4b7bb323c187e0d425c7801f",
    "docs/explanation/README.md": "20100245856a54b74eb867eaf8716275976e3c63",
    "docs/explanation/airgap-distribution-contract.md": "5f6744e7a1a0321fd9563e0ba6a40921098ba879",
@@ -527,9 +527,9 @@
    "docs/how-to/adopt-the-operating-model-with-marshal-seed.md": "989c3223fa8c35dfe723199ce2129f91753f87ac",
    "docs/how-to/ai-engine-operations.md": "cf03dbae0ab52f7147c8f885a88eae7307524365",
    "docs/how-to/air-gapped-mirror-setup.md": "492fe162025712578784d91d999b72adf1a15486",
-   "docs/how-to/antigravity-developer-startup.md": "7b09e0ec6511495301816b5f2aa16047be8f0a34",
+   "docs/how-to/antigravity-developer-startup.md": "fd5560e766cda50ef0235f306199e6c9669f23f5",
    "docs/how-to/bootstrap-a-machine-with-steward.md": "0d5575a3f4b11dfd09a1f29b1facbb7391ca8eba",
-   "docs/how-to/configure-your-coding-agent.md": "1ebbc6932a95a890ba2bc9f07a27d8bfe8287c1c",
+   "docs/how-to/configure-your-coding-agent.md": "b7eea3402c7553bb7983a34e296532617d22df74",
    "docs/how-to/deploy-the-docs-site-to-github-enterprise-pages.md": "524100aa6a7f3a71c1943f7c80f0f01f9116c213",
    "docs/how-to/detect-concurrent-agent-activity.md": "a4f97319f0244856904079719c623f492abd8e0a",
    "docs/how-to/diagnose-with-doctor.md": "3a21fbdb7b7b21caa19667159f0d627d1de08a17",
@@ -547,7 +547,7 @@
    "docs/how-to/ocp-cluster-bringup.md": "3c55d7fc48184382bfb225b6092d0188670a7fdf",
    "docs/how-to/one-chain-station-ops.md": "1eccae925324bcd08a481f6a64a7ec5925c455ce",
    "docs/how-to/pause-ci.md": "500c2d54cb24e3f581cddfab4512ec21ebd342f3",
-   "docs/how-to/pixi-tasks.md": "cc414c95d1db5c4103257f2aa190aa6f47ea5eb5",
+   "docs/how-to/pixi-tasks.md": "b9f4c50d17b83c9be9040a7845250c14c1605149",
    "docs/how-to/presentation-deck.md": "497dfdae85986ca0fd8ed10567443d95016e4c9a",
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
    "docs/how-to/reach-a-station-mcp-endpoint.md": "6986aea7e46221aabe4fea73515abee1e911f6a6",
@@ -568,12 +568,12 @@
    "docs/how-to/station-cli-operations.md": "b25969c3c931188b7dccca3021846a168657bf1b",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "38e64521b002ba94ee38da1f53829bc5570f1ebc",
-   "docs/how-to/troubleshoot-herald-moments.md": "de1f30f8d58d9fd1dd2f1f4c413e69c85d5dc1be",
+   "docs/how-to/troubleshoot-herald-moments.md": "ca877b10b7d83b71e8f29c83030ed66b5a9dfee8",
    "docs/how-to/troubleshooting-recipe-builds.md": "f59d0a193f32186bd92a9a8444dfc00d855eb163",
    "docs/how-to/upgrade-bmad-core.md": "5b1251f22dccb1d455059638b2170b233cadadbf",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "9b087b2cda50fc5f51dca37eab7582f9eec03ce8",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "c484300cbdb5905168c05dc7ae79af3985c0363c",
-   "docs/map.yaml": "8fb412d9c639e81448e04b61ed31fd3a3506d640",
+   "docs/map.yaml": "3f45c197ba0d1e23712f7e9f791e026e1d5f5a2f",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "0e989d26dd2e7c90e8a7edeb76aa921c0ded2d70",
    "docs/tutorials/local-platform-development.md": "4d653cf4c41ef512570489104fefb2cacca79910",
@@ -842,7 +842,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "94c24368a588f9d8231cb15d456174543242ea32"
+  "memlog": "13bac0bb0a5012414b6ed957eb8d43b32a0fafdf"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -4572,7 +4572,7 @@
    "tests/scripts/test_sbom_laptop_gate.py": "17d297323c89d535797124bd9ca4527f1d15bd2e",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "111b38f05e8e1c169ed27ec99319c14fe7080580"
+  "memlog": "e9fbd7ae24a9a676987b00c4be5f3e9675e80bc9"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

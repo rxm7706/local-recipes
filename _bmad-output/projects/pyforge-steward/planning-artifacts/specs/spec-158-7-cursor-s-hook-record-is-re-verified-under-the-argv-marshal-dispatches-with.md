@@ -16,6 +16,7 @@ surface:
   - 'src/shared/packages/pyforge-marshal/tests/meta/test_harness_profiles_live_verified.py'
   - 'tests/scripts/test_pre_shell_hook.py'
   - 'tests/scripts/fixtures/cursor_hooks/'
+  - 'docs/how-to/configure-your-coding-agent.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with.md'
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
