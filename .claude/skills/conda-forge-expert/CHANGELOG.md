@@ -2,7 +2,15 @@
 
 ## TL;DR — what's new in the latest release
 
-**v8.107.1** (Dec 3, 2026, current) — **atlas Story 57.1 retro: the cheatsheet drops the two kedro-viz prototype tasks (PATCH; docs only, no new gotcha).** The operator retired the stale kedro-viz prototype mirror (`src/prototype/packages/pyforge-atlas-kedro-viz/`) and its four pixi tasks; the real atlas DAG's export (`kedro-viz-publish`) is unchanged.
+**v8.107.2** (Dec 4, 2026, current) — **mason Story 51.1 retro: the full net runs under xdist, and a skip it does not expect fails it (PATCH; tests and the `test-ci` task only, no new gotcha).** Steward Epic 159 moved the `cfe-regression-net` job into `cfe` and dropped its disk step, so the job fell from 594 s (run 47082094341) to 140–165 s; the suite was still one pytest process, 125 s of the 165 s.
+- **Changed.** `pixi run -e cfe test-ci` passes `-n auto --dist loadgroup` and sets `CFE_NET_SKIP_GUARD=1`. On a 16-thread machine the suite takes 154 s serial, 55 s on four workers and 36 s on sixteen, each `9689 passed, 30 skipped`.
+- **Added: the skip guard.** `tests/_skip_guard.py`, loaded by the suite's conftest, reads every skip report on the controlling process (xdist forwards test and collection skips there). Under `CFE_NET_SKIP_GUARD=1` a skip whose reason is not in `EXPECTED_SKIP_REASONS` fails the session: the absent `cf_atlas.db`, a script without `--help`, the absent dashboard page, a worktree with no `.git/info/exclude`. A tool a slimmer environment drops can no longer turn its tests into silent skips. Without the variable the guard does nothing.
+- **Tests.** `tests/meta/test_skip_guard.py`: an unexpected module skip fails a serial run and an xdist run, an unexpected test skip fails an xdist run, an expected skip passes, the guard is off without the variable, the conftest registers it, and the task carries both flags. Against a no-op stub, five of the seven fail.
+- **Not taken: rewriting the slowest tests.** Under xdist no one test sets the wall: the longest, `test_all_recipe_yaml_parse`, is 15 s of a 55 s four-worker run, and the two sleep-bound phase-K tests check real pacing on purpose.
+- **Held.** No script and no gotcha changed, so `config/failure-catalog.yaml` is not regenerated.
+- **Files:** `tests/_skip_guard.py` (new), `tests/conftest.py`, `tests/meta/test_skip_guard.py` (new), `SKILL.md` (version, history), `config/skill-config.yaml` (8.107.1 → 8.107.2), `MANIFEST.yaml`, `CHANGELOG.md`; `pixi.toml` (the `test-ci` task) in the same change.
+
+**v8.107.1** (Dec 3, 2026) — **atlas Story 57.1 retro: the cheatsheet drops the two kedro-viz prototype tasks (PATCH; docs only, no new gotcha).** The operator retired the stale kedro-viz prototype mirror (`src/prototype/packages/pyforge-atlas-kedro-viz/`) and its four pixi tasks; the real atlas DAG's export (`kedro-viz-publish`) is unchanged.
 - **Changed.** `quickref/commands-cheatsheet.md` no longer lists `pixi run -e pyforge-atlas kedro-viz-proto` or `kedro-run-proto`, tasks that no longer exist.
 - **Held.** No script, test or gotcha changed, so `config/failure-catalog.yaml` is not regenerated.
 - **Files:** `quickref/commands-cheatsheet.md`, `SKILL.md` (version, history), `config/skill-config.yaml` (8.107.0 → 8.107.1), `MANIFEST.yaml`, `CHANGELOG.md`.

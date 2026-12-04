@@ -99,8 +99,9 @@ jobs:
   cfe-regression-net:
     # ci-surfaces: cfe-regression-net.cfe-regression-net
     # render: python scripts/ci_surface_gates.py --render
-    # Story 117.8 (spec-pyforge-steward CAP-175, ruling D1): the full net (a serial 579 s suite) runs on push-to-main
-    # and workflow_dispatch in `cfe` (steward Story 159.4); a pull_request runs the `cfe-meta` job below instead
+    # Story 117.8 (spec-pyforge-steward CAP-175, ruling D1): the full net runs on push-to-main and workflow_dispatch
+    # in `cfe` (steward Story 159.4), under pytest-xdist with its skip guard on (mason Story 51.1; the task sets both,
+    # so this step's command does not move); a pull_request runs the `cfe-meta` job below instead
     # (registry row cfe-regression-net.cfe-regression-net, trigger: main).
     if: ${{ github.event_name == 'workflow_dispatch' || (vars.PAUSE_ALL_CI != 'true' && vars.PAUSE_CFE_REGRESSION_NET != 'true' && (github.event_name != 'pull_request')) }}
     runs-on: ubuntu-latest
