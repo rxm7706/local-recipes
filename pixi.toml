@@ -250,7 +250,7 @@ pyforge-steward = { path = "src/shared/packages/pyforge-steward" }  # Story 12.8
 pyforge-warden = { path = "src/shared/packages/pyforge-warden" }  # Story 48.11 (warden-B7 / fleet readiness C7): django_warden_fabric/tasks.py lazy-imports pyforge.warden.cli — platform image must ship the engine it calls
 pytest = ">=9.2.0"                # Story 12.8: github_metrics dlt ingest tests
 duckdb = ">=1.5.6"                # Story 12.8: dry-run destination for github-metrics-dlt --dry-run
-wagtail = ">=7.4.3,<8.0"          # steward 20.1 / canopy AD-13: Lane 1 CMS on the Django host
+wagtail = ">=8.1"                 # steward 20.1 / canopy AD-13: Lane 1 CMS on the Django host; the newest wagtail that the django <6 cap allows (operator 2026-12-04)
 # Story 26.3 (FR-33, canopy AD-16): flag libraries on the env the platform
 # image consumes (`pixi install --frozen -e python-agent-platform`). Do not
 # author recipes here — openfeature-flagd-core and -provider-flagd are on
@@ -517,7 +517,7 @@ opentelemetry-instrumentation-psycopg = ">=0.66b2"  #
 opentelemetry-instrumentation-redis = ">=0.66b2"  #
 prometheus_client = ">=0.26.0"    #
 # steward 20.1 / canopy AD-13: Lane 1 CMS (pytest must import wagtail)
-wagtail = ">=7.4.3,<8.0"          # steward 20.1 / canopy AD-13: Lane 1 CMS on the Django host # Pin to LTS version for Django
+wagtail = ">=8.1"                 # steward 20.1 / canopy AD-13: Lane 1 CMS on the Django host; the newest wagtail that the django <6 cap allows (operator 2026-12-04)
 # steward 21.2 / canopy AD-5: official MCP SDK 2.x (dual-era). This env has no
 # fastmcp, so unlike [feature.local-recipes] it can take mcp 2.0.0.
 mcp = ">=2.3.0"                   #
@@ -644,7 +644,7 @@ pytest-split = ">=0.11.0"         # Story 117.10 (spec-pyforge-steward CAP-175):
 jsonschema = ">=4.26.0"           # Story 100.2: estate journal/plan schema validation in tests/unit/test_estate.py (same floor as pin-policy scripts / pyforge-doctor)
 django = ">=5.2.17,<6"            # Story 9.1: the `[dashboard]` extra default-installed IN-REPO at feature level (mirrors [feature.pyforge-atlas.dependencies]'s identical pyforge-warden edge) -- NOT a pyforge-steward package run-dep, so external conda installs stay dashboard-optional. MUST stay byte-identical to pyforge-steward's own pyproject.toml `dashboard` extra; that pair is enforced by tests/meta/test_invariants.py's pin-sync test. [feature.local-recipes.dependencies] separately pins django ">=5.2.17,<6.0" (line ~1692) -- a NARROWER pin in the same 5.2 LTS line, deliberately not identical and not synced here
 channels = ">=4.3.2,<5.0"         # Story 9.5 (CAP-6/AD-5): the [dashboard] extra's Channels/ASGI-consumer layer. Floor matches recipes/channels/meta.yaml's shipped 4.2.0. MUST stay byte-identical to pyproject.toml's `dashboard` extra pin (same pin-sync test as django, above)
-daphne = ">=4.2.3,<5.0"           # Story 9.5: terminates both HTTP and WebSocket (architecture Stack table). Same package [feature.local-recipes.dependencies] already pins for an unrelated reason (wagtail/coderedcms, line ~1243) -- this pin is independently sourced/verified, not copied, and MUST stay byte-identical to pyproject.toml's `dashboard` extra pin
+daphne = ">=4.2.3,<5.0"           # Story 9.5: terminates both HTTP and WebSocket (architecture Stack table). Same package [feature.local-recipes.dependencies] already pins for an unrelated reason (the wagtail CMS stack) -- this pin is independently sourced/verified, not copied, and MUST stay byte-identical to pyproject.toml's `dashboard` extra pin
 asgiref = ">=3.12.1,<4.0"         # Story 9.5: load-bearing, not transitive (AD-8's WSGI->ASGI adapter + database_sync_to_async) -- floor is the architecture Stack table's own quote of daphne's transitive requirement. MUST stay byte-identical to pyproject.toml's `dashboard` extra pin
 channels_redis = ">=4.3.0,<5.0"   # Story 9.5 (AD-5): the sanctioned cross-worker channel-layer backend, required only once workers>1 -- optional at runtime, but always installed with the extra (single `[dashboard]` extra, no nested `[dashboard-*]` split per this story's spec). Floor matches recipes/channels_redis/meta.yaml's shipped 4.2.0. MUST stay byte-identical to pyproject.toml's `dashboard` extra pin
 pyjwt = ">=2.15.0"                # Story 48.6: EventsStreamConsumer verifies RS256 assertions via django-pyforge (test-time + dashboard websocket face)
@@ -1022,7 +1022,7 @@ jsonschema = ">=4.26.0"
 pytest = ">=9.2.0"                # pyforge-station-coverage-gates' scripts/coverage_gates_ci.py
 pytest-cov = ">=7.1.0"
 pytest-xdist = ">=3.8.0"          # steward Story 117.16 / mason Story 48.1 (spec-pyforge-steward CAP-175): scripts-lib-test and test-ci-meta run -n auto in the Guild environment; execnet is its one new package there
-pptxgenjs-plus = { version = "4.2.1.*", channel = "SelfExplainML" }  # Story 32.1 (CAP-57): SelfExplainML build (node 24); >=4.2.1 would pull 4.3.4/node 26 and break codegraph's node 24 pin. Channel-pinned, not channel-priority = "flexible": flexible re-solves every env that carries the feature
+pptxgenjs-plus = ">=4.3.10"       # Story 32.1 (CAP-57): from conda-forge since 2026-12-04 (operator ruling), which builds every 4.3.x for node 24 (nodejs >=24.22.3,<25) on linux-64, osx-arm64 and win-64; the SelfExplainML 4.2.1 channel pin it replaces existed because 4.3.4 then came only for node 26
 marp-cli = ">=4.2.3"              # Story 63.8 (spec-pyforge-steward CAP-5, a fix under Story 63.1): `deck-export` -- which herald `deck sync-all` shells as `pixi run -e pyforge-guild deck-export <slug>` -- needs the `marp` binary, and only [feature.local-recipes.dependencies] declared it, so under the Guild env scripts/deck_export.py exited 1 ('marp' not on PATH) and the session hook refuses the `-e local-recipes` form. Same floor as the local-recipes line: conda-forge's marp-cli-feedstock tops out at 4.2.3 (nodejs 22/24 builds, which fit this env's nodejs 24 pin via codegraph / pptxgenjs-plus); 4.5.0 (SelfExplainML, nodejs 26) is NOT adopted here either -- nodejs 26 forces libabseil >=20260526.0, which a2a-sdk's protobuf cannot take. Bump both sites together once that ecosystem gap closes.
 
 [feature.pyforge-guild.pypi-dependencies]
@@ -2422,7 +2422,7 @@ cocoindex = ">=1.3.1"            # Incremental engine for long horizon agents
 graphifyy = ">=0.9.126"            # AI coding assistant skill that turns any folder of code, docs, papers, images, or videos into a queryable knowledge graph.
 ppt-master = ">=5.1.0"            # Claude skill for creating professional PowerPoint presentations using SVG-based templates
 pptxgenjs = ">=4.0.1"             # JavaScript library for creating PowerPoint presentations (used by ppt-master)
-pptxgenjs-plus = ">=4.2.1"        # Fork of pptxgenjs (SelfExplainML; engines.node >=24). NODE_PATH=$CONDA_PREFIX/lib/node_modules
+pptxgenjs-plus = ">=4.3.10"       # Fork of pptxgenjs (conda-forge node 24 build; engines.node >=24). NODE_PATH=$CONDA_PREFIX/lib/node_modules
 # Category 4: Data Processing & Transformation + Category 5: Workflow Orchestration
 # See: docs/reference/package-taxonomy.md#4-data-processing--transformation
 # See: docs/reference/package-taxonomy.md#5-workflow-orchestration--pipelines
@@ -2617,8 +2617,7 @@ msgraph-sdk = ">=1.48.0"          # Microsoft Graph REST API SDK for Python
 django = ">=5.2.17,<6.0"          # Web framework for Python # Pin to LTS version for Django
 channels = ">=4.3.2,<5.0"         # Pin to LTS version for Django
 daphne = ">=4.2.3,<5.0"           # Pin to LTS version for Django
-wagtail = ">=7.4.3,<8.0"          # Content Management System (CMS) framework for Django # Pin to LTS version for Django
-coderedcms = ">=6.0.0,<7.0"       # Pin to LTS version for Django
+wagtail = ">=8.1"                 # Content Management System (CMS) framework for Django; the newest wagtail that the django <6 cap allows (operator 2026-12-04: coderedcms, which capped wagtail <8, left the estate)
 django-lasuite = ">=1.2.1"       # Common Django library for La Suite numerique projects
 openlineage-python = ">=1.55.0"   # OpenLineage client
 opentelemetry-sdk = ">=1.45.3"    # OTel SDK
@@ -3247,7 +3246,7 @@ pytest = ">=9.2.0"                # test runner
 pytest-split = ">=0.11.0"         # Story 117.10 (spec-pyforge-steward CAP-175; herald's xdist is its own Story H.1): --splits N --group K shards the CI matrix; the local preflight runs the suite unsharded
 pytest-xdist = ">=3.8.0"          # herald Story 58.1 (spec-pyforge-steward CAP-175): both halves of herald's suite run -n auto --dist loadgroup; since herald Story 59.1 each worker builds the site in its own copy of docs-site/
 pytest-cov = ">=7.1.0"            # Story 32.7 (spec-pyforge-testing-charter CAP-4, amended by spec-fleet-consistency-standard): coverage JSON for the named-module gate. Declared in only pyforge-marshal and local-recipes until 2026-09-07, so seven station envs could not run a coverage gate at all -- verified live against scribe, which exited 1 with "unrecognized arguments: --cov".
-daphne = ">=4.2.3"                # Story 13.6: the ASGI host `webhook_host.py` mounts behind (`webhook-host` extra) -- MUST stay byte-identical to pyproject.toml's `webhook-host` extra pin, itself byte-identical to [feature.pyforge-steward.dependencies]'s own daphne pin (line ~174) and to this file's pre-existing wagtail/coderedcms pin (line ~1253)
+daphne = ">=4.2.3"                # Story 13.6: the ASGI host `webhook_host.py` mounts behind (`webhook-host` extra) -- MUST stay byte-identical to pyproject.toml's `webhook-host` extra pin, itself byte-identical to [feature.pyforge-steward.dependencies]'s own daphne pin (line ~174) and to this file's pre-existing wagtail-stack pin in [feature.local-recipes.dependencies]
 # Story 14.2: deck_qa.py's headless-render gate drives Chromium via playwright
 # and composes a Pillow contact sheet from the captured PNGs. BOTH playwright
 # entries are required and are different things: conda-forge `playwright`
@@ -3259,7 +3258,7 @@ playwright = ">=1.64.0,<1.65"     # CLI + browser driver; steward Story 131.1: o
 playwright-python = ">=1.65.3"    # the `import playwright` bindings
 pillow = ">=13.0.0"               # Pillow -- render_gate's contact-sheet compositing
 python-pptx = ">=1.0.2"           # Story 15.1: pptx_pipeline.py's template-parse-then-fill CAP-1 (never hand-written OOXML)
-pptxgenjs-plus = { version = "4.2.1.*", channel = "SelfExplainML" }  # Story 32.1 (CAP-57): SelfExplainML build matched to pyforge-guild (node 24)
+pptxgenjs-plus = ">=4.3.10"       # Story 32.1 (CAP-57): conda-forge's node 24 build, matched to pyforge-guild (operator 2026-12-04)
 boto3 = ">=1.44.18"               # Story 29.1 (CAP-54): deck_store's S3 adapter (env-only; same floor as platform object_storage)
 fastapi = ">=0.165.1"             # Story 29.2 (CAP-54): deck_exports route registration on herald v1 sub-app (package run-dep)
 # --- pyforge-core (Core): pixi build workspace member (pyforge-scribe mirror, Story 14.1) --

@@ -2914,7 +2914,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-grep-0.45.3-he17df78_0.conda
@@ -3009,6 +3008,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.26.0-h04c6bae_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py314hfa59ddd_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
@@ -3243,7 +3243,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -3516,6 +3515,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.26.0-he1c3c57_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py314h0d8887f_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hef190fd_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pthread-stubs-0.4-hb001647_1004.conda
@@ -3569,7 +3569,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -3820,6 +3819,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.26.0-he9c2539_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py314h88ed4fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.46.5-py314h9f07db2_2.conda
@@ -5697,7 +5697,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/ppt-master-5.1.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/vizro-e2e-flow-0.1.7-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-8_kmp_llvm.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_1.conda
@@ -6018,6 +6017,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/polars-runtime-32-2.2.0-py311hb519a9e_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/poppler-26.11.0-h7813f90_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/portalocker-3.2.0-py314hdafbbf9_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/proj-9.9.0-h3767062_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/prometheus-cpp-1.3.0-h26ae035_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-6.33.5-py314h61e7c5f_2.conda
@@ -6265,7 +6265,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/click-default-group-1.2.4-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.2-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cobble-0.1.4-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/coderedcms-6.0.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorcet-3.2.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/coloredlogs-14.0-pyhd8ed1ab_3.tar.bz2
@@ -6336,12 +6335,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/distributed-2026.11.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/distro-1.9.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-5.2.17-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/django-bootstrap5-25.2-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/django-eventtools-1.0.3-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-filter-26.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-lasuite-1.2.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-mcp-server-0.5.7-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-stubs-ext-6.1.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-taggit-6.1.0-pyhd8ed1ab_0.conda
@@ -6351,7 +6349,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-2.0.1-he730653_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ebooklib-0.17-py_0.tar.bz2
@@ -6391,7 +6389,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/future-1.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/genai-prices-0.1.9-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/geocoder-1.38.1-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-1.1.4-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-base-1.1.4-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gitdb-4.0.12-pyhd8ed1ab_0.conda
@@ -6448,7 +6445,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-polars-12.0.0-pyhdc1d323_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-postgres-12.0.0-pyhdc1d323_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-sqlite-12.0.0-pyhdc1d323_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/icalendar-6.3.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/id-1.6.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/idna-3.20-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/img2pdf-0.6.3-pyh5ded981_0.conda
@@ -6705,7 +6701,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pywin32-on-windows-0.1.0-pyh1179c8e_3.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/questionary-2.1.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rank-bm25-0.2.2-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/ratelim-0.1.6-pyhd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rattler-build-conda-compat-1.4.19-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/readchar-4.2.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/readme_renderer-46.0-pyhcf101f3_0.conda
@@ -6761,6 +6756,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/stevedore-5.9.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/svg.path-6.3-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sympy-1.14.0-pyh2585a3b_106.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tablib-3.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda
@@ -6816,10 +6812,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-mcp-0.1.5-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vsts-python-api-0.1.25-pyhd8ed1ab_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-cache-3.0.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-flexible-forms-2.1.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-seo-3.1.1-pyhe01879c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webencodings-0.5.1-pyhd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
@@ -6852,7 +6845,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/ppt-master-5.1.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/vizro-e2e-flow-0.1.7-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/a2a-sdk-1.4.0-pyh5ded981_0.conda
@@ -6942,7 +6934,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/click-default-group-1.2.4-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.2-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cobble-0.1.4-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/coderedcms-6.0.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorcet-3.2.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/coloredlogs-14.0-pyhd8ed1ab_3.tar.bz2
@@ -7012,12 +7003,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/distributed-2026.11.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/distro-1.9.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-5.2.17-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/django-bootstrap5-25.2-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/django-eventtools-1.0.3-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-filter-26.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-lasuite-1.2.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-mcp-server-0.5.7-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-stubs-ext-6.1.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-taggit-6.1.0-pyhd8ed1ab_0.conda
@@ -7027,7 +7017,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-2.0.1-he730653_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ebooklib-0.17-py_0.tar.bz2
@@ -7066,7 +7056,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/future-1.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/genai-prices-0.1.9-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/geocoder-1.38.1-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-1.1.4-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-base-1.1.4-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gitdb-4.0.12-pyhd8ed1ab_0.conda
@@ -7123,7 +7112,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-polars-12.0.0-pyhdc1d323_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-postgres-12.0.0-pyhdc1d323_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-sqlite-12.0.0-pyhdc1d323_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/icalendar-6.3.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/id-1.6.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/idna-3.20-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-8.7.1-pyhcf101f3_0.conda
@@ -7376,7 +7364,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pywin32-on-windows-0.1.0-pyh1179c8e_3.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/questionary-2.1.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rank-bm25-0.2.2-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/ratelim-0.1.6-pyhd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rattler-build-conda-compat-1.4.19-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/readchar-4.2.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/readme_renderer-46.0-pyhcf101f3_0.conda
@@ -7431,6 +7418,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/stevedore-5.9.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/svg.path-6.3-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sympy-1.14.0-pyh2585a3b_106.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tablib-3.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda
@@ -7486,10 +7474,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-mcp-0.1.5-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vsts-python-api-0.1.25-pyhd8ed1ab_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-cache-3.0.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-flexible-forms-2.1.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-seo-3.1.1-pyhe01879c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webencodings-0.5.1-pyhd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
@@ -7784,6 +7769,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/polars-runtime-32-2.2.0-py311hd264aba_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/poppler-26.11.0-h2c705c3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/portalocker-3.2.0-py314he55896b_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/proj-9.8.1-h51dee2d_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/prometheus-cpp-1.3.0-hfe14bbf_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-6.33.5-py314he407d35_2.conda
@@ -7931,7 +7917,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/ppt-master-5.1.0-hc364b38_0.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/vizro-e2e-flow-0.1.7-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/a2a-sdk-1.4.0-pyh5ded981_0.conda
@@ -8018,7 +8003,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/click-default-group-1.2.4-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cloudpickle-3.1.2-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/cobble-0.1.4-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/coderedcms-6.0.0-pyhcf101f3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/colorcet-3.2.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/coloredlogs-14.0-pyhd8ed1ab_3.tar.bz2
@@ -8088,12 +8072,11 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/distributed-2026.11.0-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/distro-1.9.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-5.2.17-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/django-bootstrap5-25.2-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/django-eventtools-1.0.3-pyhcf101f3_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-filter-26.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-lasuite-1.2.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-mcp-server-0.5.7-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-stubs-ext-6.1.1-pyhc364b38_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-taggit-6.1.0-pyhd8ed1ab_0.conda
@@ -8103,7 +8086,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.23-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-2.0.1-he730653_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ebooklib-0.17-py_0.tar.bz2
@@ -8142,7 +8125,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/fsspec-2026.9.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/future-1.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/genai-prices-0.1.9-pyh5ded981_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/geocoder-1.38.1-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-1.1.4-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-base-1.1.4-pyha770c72_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/gitdb-4.0.12-pyhd8ed1ab_0.conda
@@ -8199,7 +8181,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-polars-12.0.0-pyhdc1d323_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-postgres-12.0.0-pyhdc1d323_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/ibis-sqlite-12.0.0-pyhdc1d323_2.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/icalendar-6.3.2-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/id-1.6.1-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/idna-3.20-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/importlib-metadata-8.7.1-pyhcf101f3_0.conda
@@ -8533,7 +8514,6 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/pywin32-on-windows-0.1.0-pyh07e9846_2.tar.bz2
       - conda: https://conda.anaconda.org/conda-forge/noarch/questionary-2.1.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rank-bm25-0.2.2-pyhe01879c_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/ratelim-0.1.6-pyhd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/rattler-build-conda-compat-1.4.19-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/readchar-4.2.2-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/readme_renderer-46.0-pyhcf101f3_0.conda
@@ -8588,6 +8568,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/stevedore-5.9.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-26.1.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/svg.path-6.3-pyhd8ed1ab_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/sympy-1.14.0-pyh04b8f61_6.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tablib-3.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tabulate-0.10.0-pyhcf101f3_0.conda
@@ -8643,10 +8624,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-dash-components-0.3.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vizro-mcp-0.1.5-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vsts-python-api-0.1.25-pyhd8ed1ab_3.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-cache-3.0.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-flexible-forms-2.1.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-seo-3.1.1-pyhe01879c_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webcolors-25.10.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/webencodings-0.5.1-pyhd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
@@ -8902,6 +8880,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/polars-runtime-32-2.2.0-py311h32cbeac_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/poppler-26.11.0-h466caf0_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/portalocker-3.2.0-py314h86ab7b2_2.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/proj-9.9.0-hd30e2cd_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/prometheus-cpp-1.3.0-hd44ad28_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-6.33.5-py314h6a447be_2.conda
@@ -9666,6 +9645,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-ipware-8.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-model-utils-5.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-redis-7.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-structlog-11.0.0-pyh5ded981_0.conda
@@ -9680,7 +9660,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/djlint-1.54.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.22.4-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/editorconfig-0.17.1-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.3.0-hd8ed1ab_0.conda
@@ -9831,6 +9811,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.10.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-26.1.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/telepath-0.3.1-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/termcolor-3.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/text-unidecode-1.3-pyhd8ed1ab_2.conda
@@ -9854,7 +9835,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-worker-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vine-5.1.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/whitenoise-6.12.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/willow-1.12.0-pyhd8ed1ab_0.conda
@@ -9929,6 +9910,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-ipware-8.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-model-utils-5.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-redis-7.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-structlog-11.0.0-pyh5ded981_0.conda
@@ -9943,7 +9925,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/djlint-1.54.5-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.9.2-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docutils-0.22.4-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/editorconfig-0.17.1-pyhe01879c_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email-validator-2.4.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/email_validator-2.4.0-hc364b38_0.conda
@@ -10095,6 +10077,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/stack_data-0.6.3-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.10.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-26.1.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/telepath-0.3.1-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/termcolor-3.3.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/text-unidecode-1.3-pyhd8ed1ab_2.conda
@@ -10118,7 +10101,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-worker-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vine-5.1.0-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/virtualenv-20.39.0-pyhcf101f3_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.9-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/whitenoise-6.12.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/willow-1.12.0-pyhd8ed1ab_0.conda
@@ -10568,6 +10551,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-ipware-8.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-model-utils-5.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-redis-7.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-structlog-11.0.0-pyh5ded981_0.conda
@@ -10580,7 +10564,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dlt-1.30.0-pyhd7f29a5_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-1.5.6-hff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/durationpy-0.11-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
@@ -10812,6 +10796,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-25.5.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/telepath-0.3.1-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tenacity-9.1.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/text-unidecode-1.3-pyhd8ed1ab_2.conda
@@ -10844,7 +10829,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-worker-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.35.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vine-5.1.0-pyhd8ed1ab_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/weaviate-client-4.16.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.8-pyhcf101f3_0.conda
@@ -10949,6 +10934,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-ipware-8.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-model-utils-5.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-redis-7.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-structlog-11.0.0-pyh5ded981_0.conda
@@ -10961,7 +10947,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dlt-1.30.0-pyhd7f29a5_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-1.5.6-hff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/durationpy-0.11-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
@@ -11194,6 +11180,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-25.5.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/telepath-0.3.1-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tenacity-9.1.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/text-unidecode-1.3-pyhd8ed1ab_2.conda
@@ -11226,7 +11213,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-worker-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.35.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vine-5.1.0-pyhd8ed1ab_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/weaviate-client-4.16.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.8-pyhcf101f3_0.conda
@@ -13165,7 +13152,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-ffmpeg-1013-hf4d9c80_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-eval-quality-4.3.0-h98f672e_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/at-spi2-atk-2.38.0-h0630a04_3.tar.bz2
@@ -13358,6 +13344,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixman-0.46.4-h54a6638_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/prometheus-cpp-1.3.0-h26ae035_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py314hfa59ddd_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
@@ -13833,7 +13820,6 @@ environments:
       osx-arm64-min:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-eval-quality-4.3.0-h98f672e_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-ffmpeg-1013-he54f113_0.conda
@@ -14376,6 +14362,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixman-0.46.4-h784d473_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/prometheus-cpp-1.3.0-hfe14bbf_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py314h0d8887f_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hef190fd_4.conda
@@ -14472,7 +14459,6 @@ environments:
       win-64:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-eval-quality-4.3.0-h2fd06db_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-ffmpeg-1013-h5c0b47d_0.conda
@@ -14984,6 +14970,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixman-0.46.4-h5112557_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/prometheus-cpp-1.3.0-hd44ad28_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py314h88ed4fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_4.conda
@@ -15613,7 +15600,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-grep-0.45.3-he17df78_0.conda
@@ -15832,6 +15818,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixman-0.46.4-h54a6638_3.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.26.0-h04c6bae_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/prometheus-cpp-1.3.0-h26ae035_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py314hfa59ddd_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
@@ -16360,7 +16347,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-ffmpeg-1013-he54f113_0.conda
@@ -16963,6 +16949,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixman-0.46.4-h784d473_3.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.26.0-he1c3c57_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/prometheus-cpp-1.3.0-hfe14bbf_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py314h0d8887f_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hef190fd_4.conda
@@ -17076,7 +17063,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-ffmpeg-1013-h5c0b47d_0.conda
@@ -17727,6 +17713,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixman-0.46.4-h5112557_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.26.0-he9c2539_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/prometheus-cpp-1.3.0-hd44ad28_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py314h88ed4fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_4.conda
@@ -17863,7 +17850,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-grep-0.45.3-he17df78_0.conda
@@ -18085,6 +18071,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.26.0-h04c6bae_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/postgresql-17.11-h46ac414_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/prometheus-cpp-1.3.0-h26ae035_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py314hfa59ddd_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
@@ -18626,7 +18613,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/age-1.3.2-hfc2019e_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/ast-grep-0.45.3-he17df78_0.conda
@@ -18729,6 +18715,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pixi-0.85.0-hb5a6893_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pnpm-12.26.0-h04c6bae_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py314hfa59ddd_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/psutil-7.2.2-py314hfe1a184_4.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
@@ -18967,7 +18954,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -19249,6 +19235,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pixi-0.85.0-h0ae71b1_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pnpm-12.26.0-he1c3c57_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py314h0d8887f_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/psutil-7.2.2-py314hef190fd_4.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pthread-stubs-0.4-hb001647_1004.conda
@@ -19302,7 +19289,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-module-template-0.1.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/bmad-utility-skills-2.0.0-ha7a566d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/aiohappyeyeballs-2.7.1-pyhd8ed1ab_0.conda
@@ -19563,6 +19549,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/pixi-0.85.0-he55b1ad_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pnpm-12.26.0-he9c2539_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py314h88ed4fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/psutil-7.2.2-py314hc5dbbe4_4.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.46.5-py314h9f07db2_2.conda
@@ -19614,7 +19601,6 @@ environments:
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-chromium-headless-shell-156.0.8078.4-h1060546_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/linux-64/playwright-ffmpeg-1013-hf4d9c80_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/_openmp_mutex-4.5-20_gnu.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/autobahn-26.7.1-py314hfe1a184_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/bcrypt-5.0.0-py314h7e8cd81_2.conda
@@ -19679,6 +19665,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/linux-64/perl-5.44.0-0_h7cc23a3_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pillow-13.0.0-py314h50bfbbb_1.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/playwright-1.64.0-h5585027_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/protobuf-7.35.1-py314hfa59ddd_7.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/pthread-stubs-0.4-h7cc23a3_1004.conda
       - conda: https://conda.anaconda.org/conda-forge/linux-64/py-ubjson-0.16.1-py314h5bd0f2a_6.conda
@@ -19812,7 +19799,6 @@ environments:
       - conda_source: pyforge-testing-kit[addbdc79] @ src/shared/packages/pyforge-testing-kit
       osx-arm64-min:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-chromium-headless-shell-156.0.8078.4-he54f113_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/osx-arm64/playwright-ffmpeg-1013-he54f113_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -19981,6 +19967,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/perl-5.44.0-1_hb001647_perl5.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pillow-13.0.0-py314h4efa0c3_1.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/playwright-1.64.0-h63323fe_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/protobuf-7.35.1-py314h0d8887f_7.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pthread-stubs-0.4-hb001647_1004.conda
       - conda: https://conda.anaconda.org/conda-forge/osx-arm64/pydantic-core-2.50.5-py314h50bbb68_0.conda
@@ -20004,7 +19991,6 @@ environments:
       - conda_source: pyforge-testing-kit[099c84d8] @ src/shared/packages/pyforge-testing-kit
       win-64:
       - conda: https://conda.anaconda.org/SelfExplainML/noarch/playwright-browsers-base-1.0.0-h4616a5c_1.conda
-      - conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-chromium-headless-shell-156.0.8078.4-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/SelfExplainML/win-64/playwright-ffmpeg-1013-h5c0b47d_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/_python_abi3_support-1.0-hd8ed1ab_3.conda
@@ -20158,6 +20144,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/win-64/openssl-3.6.4-hf411b9b_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pillow-13.0.0-py314h6acc0e1_1.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/playwright-1.64.0-hff8d339_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/protobuf-7.35.1-py314h88ed4fb_3.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/py-ubjson-0.16.1-py314h5a2d7ad_6.conda
       - conda: https://conda.anaconda.org/conda-forge/win-64/pydantic-core-2.46.5-py314h9f07db2_2.conda
@@ -23221,6 +23208,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-ipware-8.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-model-utils-5.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-redis-7.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-structlog-11.0.0-pyh5ded981_0.conda
@@ -23233,7 +23221,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dlt-1.30.0-pyhd7f29a5_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-1.5.6-hff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/durationpy-0.11-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
@@ -23460,6 +23448,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-25.5.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/telepath-0.3.1-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tenacity-9.1.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/text-unidecode-1.3-pyhd8ed1ab_2.conda
@@ -23490,7 +23479,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-worker-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.35.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vine-5.1.0-pyhd8ed1ab_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/weaviate-client-4.16.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.8-pyhcf101f3_0.conda
@@ -23587,6 +23576,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-ipware-8.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-model-utils-5.0.0-pyhd8ed1ab_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-modelcluster-6.5-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-redis-7.0.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/django-structlog-11.0.0-pyh5ded981_0.conda
@@ -23599,7 +23589,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/dlt-1.30.0-pyhd7f29a5_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dnspython-2.8.0-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/docstring_parser-0.18.0-pyhd8ed1ab_0.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-1.5.6-hff2d567_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/durationpy-0.11-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/dynaconf-3.3.5-pyhcf101f3_0.conda
@@ -23827,6 +23817,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/sse-starlette-3.4.11-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/starlette-1.7.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/structlog-25.5.0-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/telepath-0.3.1-pyhd8ed1ab_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/tenacity-9.1.4-pyhcf101f3_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/text-unidecode-1.3-pyhd8ed1ab_2.conda
@@ -23857,7 +23848,7 @@ environments:
       - conda: https://conda.anaconda.org/conda-forge/noarch/uvicorn-worker-0.4.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/validators-0.35.0-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/vine-5.1.0-pyhd8ed1ab_1.conda
-      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
+      - conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/weaviate-client-4.16.1-pyhd8ed1ab_0.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/websocket-client-1.9.2-pyh5ded981_1.conda
       - conda: https://conda.anaconda.org/conda-forge/noarch/werkzeug-3.1.8-pyhcf101f3_0.conda
@@ -25723,14 +25714,6 @@ packages:
   license: MIT
   size: 35728585
   timestamp: 1788055002482
-- conda: https://conda.anaconda.org/SelfExplainML/noarch/pptxgenjs-plus-4.2.1-h59285b8_0.conda
-  sha256: b5e35bbc6ee89a841d0d6b35a788fda02e8b08cc7fd1d8e5a3879fb0d51ab6b1
-  md5: 1767de120cf9cfbbe65e7898119abe47
-  depends:
-  - nodejs >=24
-  license: MIT
-  size: 1098704
-  timestamp: 1787703247326
 - conda: https://conda.anaconda.org/SelfExplainML/noarch/slowapi-0.1.10-pyhcba1bba_1.conda
   sha256: e854c466222ce7535f816a018c16385e7f0e5882ad56d251a95dd3dab754ced6
   md5: 1a9ec05fc45a3959575149d95e1b4345
@@ -34347,6 +34330,17 @@ packages:
     - libpq >=17.11,<18.0a0
   size: 5647505
   timestamp: 1788541489450
+- conda: https://conda.anaconda.org/conda-forge/linux-64/pptxgenjs-plus-4.3.10-h5585027_0.conda
+  sha256: bab22526633955a34c02ec86204c2b5db2f38d530cafa47007c578e386ea99cc
+  md5: 24a2cae9c867ceebe4af3002e75b5f53
+  depends:
+  - nodejs
+  - nodejs >=24.22.3,<25.0a0
+  license: MIT
+  purls: []
+  run_exports: {}
+  size: 1112270
+  timestamp: 1796418064969
 - conda: https://conda.anaconda.org/conda-forge/linux-64/preshed-3.0.13-py314ha160325_0.conda
   sha256: 0111d423f7b8a7c4ad4a7639ba65810a242687ff0458e61831ccbae35c5667cc
   md5: a072e991acea11e496d8affc6030a100
@@ -39976,27 +39970,6 @@ packages:
   run_exports: {}
   size: 10913
   timestamp: 1734341034901
-- conda: https://conda.anaconda.org/conda-forge/noarch/coderedcms-6.0.0-pyhcf101f3_1.conda
-  sha256: 9897e2cfbf65b8bfffa064a314f69f3402e8afb9ea74c3e68c24193edd7f96f5
-  md5: 843670638d0354ad17ba45fae62ab069
-  depends:
-  - python >=3.10,<4.0
-  - beautifulsoup4 >=4.8,<5
-  - django-eventtools >=1.0,<2.0
-  - django-bootstrap5 >=25.2,<25.3
-  - django >=4.2,<6.0
-  - geocoder >=1.38,<=1.39
-  - icalendar >=6.3,<6.4
-  - python-tzdata
-  - wagtail >=7.0,<8.0
-  - wagtail-cache >=3.0,<4.0
-  - wagtail-flexible-forms >=2.1,<3.0
-  - wagtail-seo >=3.1,<4.0
-  - python
-  license: BSD-3-Clause AND MIT
-  run_exports: {}
-  size: 656929
-  timestamp: 1757717330639
 - conda: https://conda.anaconda.org/conda-forge/noarch/colorama-0.4.6-pyhd8ed1ab_1.conda
   sha256: ab29d57dc70786c1269633ba3dff20288b81664d3ff8d21af995742e2bb03287
   md5: 962b9857ee8e7018c22f2776ffa0b2d7
@@ -42357,18 +42330,6 @@ packages:
   run_exports: {}
   size: 13284
   timestamp: 1762622647458
-- conda: https://conda.anaconda.org/conda-forge/noarch/django-bootstrap5-25.2-pyhe01879c_1.conda
-  sha256: f35ef363382bf8f3d197a829f2795173915eac45f3c883dfbb995939cd16a97b
-  md5: 6ae7fcf11c7a2e4c8c46cd3c1be8f834
-  depends:
-  - python >=3.10,<4
-  - django >=4.2
-  - python
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 27484
-  timestamp: 1754132064803
 - conda: https://conda.anaconda.org/conda-forge/noarch/django-celery-beat-2.8.1-pyhcf101f3_1.conda
   sha256: b2dbb4261e4fc39ccecd1992255355703458f57618fc4e0479d5b54878cccb02
   md5: e5e507fad537ee8be4e9133e3df948df
@@ -42467,20 +42428,6 @@ packages:
   run_exports: {}
   size: 26258
   timestamp: 1781829116726
-- conda: https://conda.anaconda.org/conda-forge/noarch/django-eventtools-1.0.3-pyhcf101f3_2.conda
-  sha256: d06755ec95c716ca099c397e8d4fbee18ba9166e1c8931480071f4c81255f0e5
-  md5: e5cc0c3ecc8d9ef2b875be427e3a32e5
-  depends:
-  - python >=3.10,<4.0
-  - django >=1.8
-  - python-dateutil >=2.1
-  - six >=1.14.0
-  - python
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 15944
-  timestamp: 1759684078032
 - conda: https://conda.anaconda.org/conda-forge/noarch/django-extensions-4.1-pyhd8ed1ab_0.conda
   sha256: ab0ae923d54e4538736acdbff31fe9c90c39b96d6c1688d0347c45530c4794a8
   md5: 16f313cf282c42962b254cf2f212d5f4
@@ -42606,6 +42553,21 @@ packages:
   run_exports: {}
   size: 32694
   timestamp: 1778780115879
+- conda: https://conda.anaconda.org/conda-forge/noarch/django-ninja-1.8.0-pyh5ded981_0.conda
+  sha256: 1a1491164d67e8ab70505276e04a2f0974744e2248cd5e90983d2bb738334852
+  md5: 74160d536c2818e3284717c000090b43
+  depends:
+  - django >=3.1
+  - pydantic >=2.0,<3.0.0
+  - python >=3.11
+  - python
+  license: MIT
+  license_family: MIT
+  purls:
+  - pkg:pypi/django-ninja?source=hash-mapping
+  run_exports: {}
+  size: 2086522
+  timestamp: 1794252391468
 - conda: https://conda.anaconda.org/conda-forge/noarch/django-permissionedforms-0.1-pyhe01879c_2.conda
   sha256: e5de6b6aafefe0795e453a060d39f90f8b9f5f640ed18bcd97c6984983c6f581
   md5: 235732e2729be259dab5089801e63df2
@@ -42973,19 +42935,19 @@ packages:
   run_exports: {}
   size: 459540
   timestamp: 1779967837277
-- conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-5.2.0-pyhcf101f3_1.conda
-  sha256: 7e9524ce11708ec6c1e8cc8c02da51eaf03e67f9265bbdb29d1108e2aba26fab
-  md5: 33d021f69cf6d222392b3e80394ee647
+- conda: https://conda.anaconda.org/conda-forge/noarch/draftjs_exporter-7.3.1-pyh5ded981_0.conda
+  sha256: 00dbce3fdf1d3ce0e7ebe5b716c1f0e40eaa1766af73ed830e226b4d13f45596
+  md5: 3fc994d0d1ab79c24eca921548a30990
   depends:
-  - python >=3.10
+  - python >=3.11
   - python
   license: MIT
   license_family: MIT
   purls:
   - pkg:pypi/draftjs-exporter?source=hash-mapping
   run_exports: {}
-  size: 27540
-  timestamp: 1767401091309
+  size: 59652
+  timestamp: 1792482268178
 - conda: https://conda.anaconda.org/conda-forge/noarch/duckdb-1.5.5-hff2d567_1.conda
   sha256: 895564c52163003488bac34e6bcba965912bfc380c060fbdfd7547eb7ff6ca8e
   md5: 1ed60a1b3682dc764bacb3a50c18764e
@@ -44061,21 +44023,6 @@ packages:
   run_exports: {}
   size: 110251
   timestamp: 1790364866530
-- conda: https://conda.anaconda.org/conda-forge/noarch/geocoder-1.38.1-pyhd8ed1ab_2.conda
-  sha256: 511a9b497e8223bd82f6d32dbe8ec927fd52ade733cb5dd7f3ff0da90a6f788f
-  md5: 3917f836b57dae32f167ae2c4c63158a
-  depends:
-  - click
-  - future
-  - python >=3.9
-  - ratelim
-  - requests
-  - six
-  license: Apache-2.0
-  license_family: APACHE
-  run_exports: {}
-  size: 59618
-  timestamp: 1734684651453
 - conda: https://conda.anaconda.org/conda-forge/noarch/geopandas-1.1.4-pyhd8ed1ab_0.conda
   sha256: cd478c0835106afce2478d6dcc525854219c4e710c7b446e2dd5042bfc9da082
   md5: 99d77e0f92f7b0b977f77cfb49c7eaf6
@@ -45346,18 +45293,6 @@ packages:
   run_exports: {}
   size: 11752
   timestamp: 1780320310264
-- conda: https://conda.anaconda.org/conda-forge/noarch/icalendar-6.3.2-pyhd8ed1ab_0.conda
-  sha256: 847f8d1453fb219b5a781bd467cd5a5aac61e87622ed994914fc8d3d874c7ff8
-  md5: f71a06fb3574ec59f1e2ffffdc0b8fbd
-  depends:
-  - python >=3.10
-  - python-dateutil
-  - python-tzdata
-  license: BSD-2-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 162357
-  timestamp: 1762368661082
 - conda: https://conda.anaconda.org/conda-forge/noarch/id-1.6.1-pyhcf101f3_0.conda
   sha256: 54c80a4ca6e6a19b4bb89c829f757d0de00362a3bfa4647517d2ebd519717f0f
   md5: 563a022fc58cf7a200c35cb3fee07a6b
@@ -53148,17 +53083,6 @@ packages:
   run_exports: {}
   size: 19732
   timestamp: 1770903119070
-- conda: https://conda.anaconda.org/conda-forge/noarch/ratelim-0.1.6-pyhd8ed1ab_3.conda
-  sha256: 69c310d12af203b11ff71b7adbb7eb0d5e3f9307118ef54c0be09c0c7d03c02f
-  md5: 0a51790ea6072d86b354cca8e79cf7c7
-  depends:
-  - decorator
-  - python >=3.9
-  license: MIT
-  license_family: MIT
-  run_exports: {}
-  size: 9665
-  timestamp: 1734637915578
 - conda: https://conda.anaconda.org/conda-forge/noarch/rattler-build-conda-compat-1.4.19-pyhd8ed1ab_0.conda
   sha256: 0459956bf8afc41f24dd690bd0e63b9b95995f56a5a628f6650fa6a36ef245f8
   md5: 9c659638aaa22ce70f9a52479b6e8197
@@ -54539,6 +54463,20 @@ packages:
   run_exports: {}
   size: 56899
   timestamp: 1734966091338
+- conda: https://conda.anaconda.org/conda-forge/noarch/swapper-1.5.0-pyh5ded981_0.conda
+  sha256: 55d7227baa41d1bbded8db47ea1e9cd1f8618a83b7abb16fdce0eb61e6b5b45c
+  md5: 72d14b5e7e3f234bd74f0766f8c565ce
+  depends:
+  - python >=3.11
+  - django >=4.2
+  - python
+  license: MIT
+  license_family: MIT
+  purls:
+  - pkg:pypi/swapper?source=hash-mapping
+  run_exports: {}
+  size: 17200
+  timestamp: 1788543537562
 - conda: https://conda.anaconda.org/conda-forge/noarch/sympy-1.14.0-pyh04b8f61_6.conda
   sha256: 772a39271b96ce77fbaf169f43c1097b8e2c8d34c2685e5048cd72459a38ea24
   md5: 1e739b165ad827042e48978718e6532b
@@ -55924,19 +55862,19 @@ packages:
   run_exports: {}
   size: 603078
   timestamp: 1771359127019
-- conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-7.4.3-pyhcf101f3_0.conda
-  sha256: efd0e0800222bcf07ddbf70b614195f42abe7af9da570801ce629a9e64b65eb4
-  md5: 60e3394850fd21c5934865039c76f255
+- conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-8.1-pyh5ded981_0.conda
+  sha256: 1400cb8ed54009db390e9313274f8aa14ad2641ab12e804a435edcbb5d8f079b
+  md5: fb96cfb04e5eaef08825bbe354fe1623
   depends:
-  - python >=3.10,<4.0
+  - python >=3.11,<4.0
   - django >=5.2
   - django-modelcluster >=6.5,<7.0
   - django-permissionedforms >=0.1,<1.0
   - django-taggit >=5.0,<7
   - django-treebeard >=4.8,<6.0
-  - djangorestframework >=3.15.1,<4.0
+  - djangorestframework >=3.18.0,<4.0
   - django-filter >=23.3
-  - draftjs_exporter >=2.1.5,<6.0
+  - draftjs_exporter >=7.3.0,<8.0
   - pillow >=9.1.0
   - beautifulsoup4 >=4.13.3,<5
   - willow >=1.11.0,<2
@@ -55946,49 +55884,18 @@ packages:
   - telepath >=0.3.1,<1
   - laces >=0.1,<0.2
   - django-tasks >=0.9,<0.13
-  - modelsearch >=1.3,<1.4
+  - modelsearch >=1.3.2,<1.4
+  - pydantic >=2,<3
+  - django-ninja >=1.6.3,<2.0
+  - swapper >=1.4,<2
   - python
   license: BSD-3-Clause
   license_family: BSD
   purls:
   - pkg:pypi/wagtail?source=hash-mapping
   run_exports: {}
-  size: 5221369
-  timestamp: 1787254369504
-- conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-cache-3.0.0-pyhd8ed1ab_0.conda
-  sha256: 6a68a8c9f9dd0463ee96b6f0ffd0006983b104ef56a5333db2aa0327dde8c8e2
-  md5: 2502ae0ef6e275d19e12e2086f01b8bc
-  depends:
-  - python >=3.9
-  - wagtail >=3.0,<8.0
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 18618
-  timestamp: 1752135549263
-- conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-flexible-forms-2.1.0-pyhd8ed1ab_0.conda
-  sha256: 5b46ae2302125aa2e0178c6bb73efd6e6dab9c4883fa0ffef4033fac5e4d4219
-  md5: f02c50c86173acc258c13b5c03dccead
-  depends:
-  - python >=3.9
-  - wagtail >=6.0,<8.0
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 19584
-  timestamp: 1752140874664
-- conda: https://conda.anaconda.org/conda-forge/noarch/wagtail-seo-3.1.1-pyhe01879c_0.conda
-  sha256: 05f42810eaf7e59ee38521bf8d3a3efff2f5f5dda9aec91b81290254b6628378
-  md5: d4bdd38df0f2adcc59b743fe52f92f1e
-  depends:
-  - python >=3.9,<4.0
-  - wagtail >=4.0,<8.0
-  - python
-  license: BSD-3-Clause
-  license_family: BSD
-  run_exports: {}
-  size: 27791
-  timestamp: 1752280375110
+  size: 5455725
+  timestamp: 1793646951907
 - conda: https://conda.anaconda.org/conda-forge/noarch/wasabi-1.1.3-pyhd8ed1ab_1.conda
   sha256: fd0635cbd4f76916e2ec39d0c359e930fc377ff6be1ac13cc375cf7fa8a3eebc
   md5: fa76741f59d973f2e07d810ee124cb25
@@ -63428,6 +63335,17 @@ packages:
     - libpq >=17.11,<18.0a0
   size: 4663608
   timestamp: 1788542814930
+- conda: https://conda.anaconda.org/conda-forge/osx-arm64/pptxgenjs-plus-4.3.10-h64c0594_0.conda
+  sha256: e8da62f906dd76fbbaff366aaee4d5478688cb0e4d02be8dd97499d5bfe94676
+  md5: 0cdc5bb74b1431abfec257aaf74f954d
+  depends:
+  - nodejs
+  - nodejs >=24.22.3,<25.0a0
+  license: MIT
+  purls: []
+  run_exports: {}
+  size: 1111786
+  timestamp: 1796418143250
 - conda: https://conda.anaconda.org/conda-forge/osx-arm64/proj-9.8.1-h51dee2d_1.conda
   sha256: 3e4f4d51d9efcf97f7bed432e8fa0009a96c13b320fafb1b0113a19e7aec05a9
   md5: 816e590c5cd37b19c1e5932d8052acc9
@@ -71869,6 +71787,17 @@ packages:
   run_exports: {}
   size: 60603
   timestamp: 1789737413447
+- conda: https://conda.anaconda.org/conda-forge/win-64/pptxgenjs-plus-4.3.10-hff8d339_0.conda
+  sha256: e818bb837c13380cea61acf47905a83f40fa9a6bb06a27baea876e1997c54704
+  md5: f0fcba4a1925928f76ca0778245e4818
+  depends:
+  - nodejs
+  - nodejs >=24.22.3,<25.0a0
+  license: MIT
+  purls: []
+  run_exports: {}
+  size: 1111078
+  timestamp: 1796418051707
 - conda: https://conda.anaconda.org/conda-forge/win-64/proj-9.9.0-hd30e2cd_0.conda
   sha256: ab3153cdabdf146c41eeeb8b65283c6ee40db60baa00e6e25eb6a1103f6ac248
   md5: 0b883556cc76611b4231a33577a26335

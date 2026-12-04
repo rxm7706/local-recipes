@@ -145,13 +145,6 @@ holds:
   authority: platform-dev
   owner: pyforge-steward
   until: estate refresh policy
-- package: coderedcms
-  hold: never-move
-  features: '*'
-  reason: CodeRed CMS extension
-  authority: platform-dev
-  owner: pyforge-steward
-  until: estate refresh policy
 - package: postgresql
   hold: never-move
   features: '*'
@@ -276,15 +269,6 @@ holds:
   - platform-ci-test
   - platform-dev
   - pyforge-steward
-  reason: Cap preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
-- package: coderedcms
-  hold: cap
-  cap: <7.0
-  features:
-  - local-recipes
   reason: Cap preserved across pixi upgrade
   authority: spec-100-1
   owner: pyforge-steward
@@ -445,17 +429,6 @@ holds:
   authority: spec-100-1
   owner: pyforge-steward
   until: unknown
-- package: wagtail
-  hold: cap
-  cap: <8.0
-  features:
-  - local-recipes
-  - platform-ci-test
-  - python-agent-platform
-  reason: Cap preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
 - package: liquibase-postgresql
   hold: channel
   channel: conda-forge
@@ -476,16 +449,6 @@ holds:
   owner: pyforge-steward
   until: unknown
   cap: "<1.31"
-- package: pptxgenjs-plus
-  hold: channel
-  channel: SelfExplainML
-  features:
-  - pyforge-guild
-  - pyforge-herald
-  reason: Inline channel table preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
 - package: python
   hold: exact
   exact: 3.14.10.*
@@ -495,24 +458,6 @@ holds:
   authority: spec-148-1
   owner: pyforge-steward
   until: estate refresh policy
-- package: pptxgenjs-plus
-  hold: exact
-  exact: 4.2.1.*
-  features:
-  - pyforge-guild
-  reason: Exact pin (pyforge-guild)
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
-- package: pptxgenjs-plus
-  hold: exact
-  exact: 4.2.1.*
-  features:
-  - pyforge-herald
-  reason: Exact pin (pyforge-herald)
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
 - package: bmad-method
   hold: never-move
   features: '*'
