@@ -1375,3 +1375,59 @@ def test_the_local_path_reports_why_it_kept_each_branch(
     assert "local branches kept, not deleted: probe-2026-11-27" in out
     kept_lines = [ln for ln in out.splitlines() if ln.startswith("  kept probe-2026-11-27: ")]
     assert len(kept_lines) == 1 and "date" in kept_lines[0]
+
+
+# --- Story 87.23: delete_remote_branch tells a refused delete from a failed one, against real git ---
+
+
+def _refuse_deletes_on(bare: Path) -> None:
+    """A pre-receive hook on the bare origin that refuses every branch delete, as a ruleset would."""
+    hook = bare / "hooks" / "pre-receive"
+    hook.write_text(
+        "#!/bin/sh\n"
+        "while read old new ref; do\n"
+        '  case "$new" in *[!0]*) ;; *) echo "deletion of $ref refused" >&2; exit 1 ;; esac\n'
+        "done\n"
+        "exit 0\n",
+        encoding="utf-8",
+    )
+    hook.chmod(0o755)
+
+
+def test_delete_remote_branch_reports_a_refusal_when_origin_keeps_the_branch(clone: Path, bare_origin: Path):
+    """Review R2-N1 of PR #2483: origin refuses the delete and still lists the branch."""
+    _push_branch(clone, "kept-by-origin", merged=True)
+    _refuse_deletes_on(bare_origin)
+    assert ws.delete_remote_branch("kept-by-origin") == (False, ws.DELETE_REFUSED)
+    assert "refs/heads/kept-by-origin" in _git(clone, "ls-remote", "--heads", "origin")
+
+
+def test_delete_remote_branch_reports_a_failure_when_origin_cannot_be_reached(
+    clone: Path, bare_origin: Path, tmp_path: Path
+):
+    """Review R2-N1 of PR #2483: the push fails and the sweep cannot read origin to confirm the branch's state."""
+    _push_branch(clone, "unconfirmed", merged=True)
+    _git(clone, "remote", "set-url", "origin", str(tmp_path / "gone.git"))
+    assert ws.delete_remote_branch("unconfirmed") == (False, ws.DELETE_FAILED)
+    assert "refs/heads/unconfirmed" in _git(bare_origin, "for-each-ref", "refs/heads/")
+
+
+def test_a_real_refused_delete_reaches_both_paths_as_a_confirmed_refusal(
+    clone: Path, bare_origin: Path, tmp_path: Path
+):
+    """No stand-in for delete_remote_branch: the hook's refusal is blamed on a rule on --remote and on --retire."""
+    _push_branch(clone, "stuck", merged=True)
+    _push_branch(clone, "recover/stuck", merged=True)
+    _refuse_deletes_on(bare_origin)
+    rows = ws.classify_remote_branches(pr_reader=lambda _b: None)
+    findings, rows = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    remote = [f for f in findings if f.branch == "stuck"]
+    assert [f.code for f in remote] == ["github-delete-refused"]
+    assert "still lists the branch" in remote[0].message and "hand the operator" in remote[0].message
+    assert {r.branch: r.verdict for r in rows}["stuck"] == "REFUSE"
+    retire_rows, retired = ws.run_retire_branches(["recover/stuck"], apply=True, preserve_dir=tmp_path / "r")
+    assert [r.verdict for r in retire_rows] == ["REFUSE"]
+    assert [f.code for f in retired] == ["github-delete-refused"]
+    assert "still lists the branch" in retired[0].message and "re-run --retire" in retired[0].message
+    heads = _git(clone, "ls-remote", "--heads", "origin")
+    assert "refs/heads/stuck" in heads and "refs/heads/recover/stuck" in heads

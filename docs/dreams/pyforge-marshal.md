@@ -14353,6 +14353,19 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   branch with its reason; a tip on `origin/main` keeps an empty `archive_tag`, and the texts say so; no hold rule
   changes; no flag (a fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
+- **2026-12-04, closing (the sweep's delete is tested against a real `origin`) — Found and ruled:** the round-2
+  review of PR #2483 (Story 87.22) passed it with nit R2-N1: every test that reaches `github-delete-refused` stands in
+  for `delete_remote_branch`, so swapping its two outcomes (`DELETE_REFUSED`, `origin` still lists the branch;
+  `DELETE_FAILED`, the state is unconfirmed) still passed the whole suite, and the split that decides whether a rule is
+  blamed had no test. The operator asked for the tests ("Yes, add them", 2026-12-04). **For marshal:** no new
+  capability; CAP-287 is realized with no text change, and the entry decomposes as Story 87.23 under the done Epic 87.
+  **Constraints:** tests only, against real git: a bare `origin` whose pre-receive hook refuses deletes, and an
+  `origin` the clone cannot reach; each test fails on a mutant of `delete_remote_branch` (the two outcomes swapped, or
+  either one returned always) that the suite before this story passes; `scripts/worktree_sweep.py` does not change;
+  R2-N2 (a delete that failed although `origin` no longer lists the branch still reads "could not confirm") stays as
+  the review recommended; no flag (tests); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
+  `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
