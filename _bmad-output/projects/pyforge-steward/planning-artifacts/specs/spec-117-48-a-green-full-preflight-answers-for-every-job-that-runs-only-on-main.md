@@ -2,7 +2,7 @@
 title: '117.48: A green full preflight answers for every job that runs only on main'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 story: 117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main
 spec: spec-pyforge-steward
 difficulty: 'medium'

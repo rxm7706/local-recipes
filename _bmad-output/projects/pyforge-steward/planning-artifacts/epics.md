@@ -8441,7 +8441,7 @@ So that a merge never meets a failure on main that no local run could have shown
 **When** `test-ci` in `cfe` becomes the full net's local twin and a lane of `pr-preflight-lanes`, a `trigger: main` twin is judged as the push to main (its workflow's `on.push` paths and its job's `if:` read for that push) in a full run and a touched run alike, the registry's `trigger: main` marks are held to the jobs the workflows run only on main, and each such row names a twin some lane runs or a `local_twin_waived` reason
 **Then** a diff the push to main would run the full net for (a CFE script, `pixi.toml`, `pixi.lock`) runs `test-ci` locally, a diff it would not leaves it out, and a meta-test reds a main-only job with neither a twin some lane runs nor a waiver, an unmarked main-only job, and a mark the workflow does not bear out
 **And** pull requests still run only `test-ci-meta` from the CFE net (D1 holds), no workflow, trigger, path filter or `if:` moves, no container build joins the preflight, and the `test-ci` task and the CFE suite do not change
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
