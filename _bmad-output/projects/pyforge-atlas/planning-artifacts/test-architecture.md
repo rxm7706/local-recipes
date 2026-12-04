@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: atlas
-source_fingerprint: beb64f0b6abb36d1
-story_count: 179
+source_fingerprint: 0a3e2dcb0f706c79
+story_count: 180
 test_file_count: 192
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-atlas`
-- **Stories parsed:** 179
-- **Epics parsed:** 55
+- **Stories parsed:** 180
+- **Epics parsed:** 56
 - **Test files inventoried:** 192 under `src/shared/packages/pyforge-atlas/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `beb64f0b6abb36d1`
+- **Source fingerprint:** `0a3e2dcb0f706c79`
 
 ## Risk Assessment
 
@@ -87,6 +87,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 54: Atlas's exit codes are held to their declared domain, and its status page reads the tracked ledger (spec-pyforge-steward:CAP-184; spec-pyforge-atlas CAP-69)
 - Epic 55: The sample's skill-description finding reaches atlas (no capability text moves)
 - Epic 56: The deferral burn-down closes what is done and fixes what is small
+- Epic 57: The kedro-viz prototype mirror retires
 
 ### Low-risk epics
 
@@ -472,6 +473,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 55.1 | Atlas's skill description says the persona consults it | none observed |
 | 56.1 | the ledger closes the rows the burn-down found done | none observed |
 | 56.2 | the burn-down's quick fixes | none observed |
+| 57.1 | the kedro-viz prototype mirror is deleted with every reference that keeps it ... | none observed |
 
 ## Quality Gates
 

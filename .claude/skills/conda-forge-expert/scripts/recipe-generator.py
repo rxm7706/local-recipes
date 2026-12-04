@@ -307,22 +307,20 @@ _PINNING_PYTHON_MIN_RE = re.compile(
 def _read_conda_forge_python_floor() -> str:
     """conda-forge's CURRENT python_min floor, read from the installed pinning.
 
-    Mirrors ``recipe_optimizer._read_conda_forge_python_floor``. Falls back to
-    the literal default when the pixi env's pinning file is absent (fresh
-    checkout / air-gapped) -- never blocks generation.
+    Mirrors ``recipe_optimizer._read_conda_forge_python_floor``: reads the
+    pinning of the environment this process runs in (``_paths.get_pinning_config``,
+    steward Story 159.2). Falls back to the literal default when that file is
+    absent (an environment without conda-forge-pinning, or air-gapped) -- never
+    blocks generation.
     """
-    here = Path(__file__).resolve()
-    for parent in here.parents:
-        pinning = parent / ".pixi/envs/local-recipes/conda_build_config.yaml"
-        if pinning.is_file():
-            try:
-                m = _PINNING_PYTHON_MIN_RE.search(pinning.read_text(encoding="utf-8"))
-            except OSError:
-                break
-            if m:
-                return m.group("value")
-            break
-    return _DEFAULT_CONDA_FORGE_PYTHON_FLOOR
+    from _paths import get_pinning_config
+
+    pinning = get_pinning_config()
+    try:
+        m = _PINNING_PYTHON_MIN_RE.search(pinning.read_text(encoding="utf-8"))
+    except OSError:
+        return _DEFAULT_CONDA_FORGE_PYTHON_FLOOR
+    return m.group("value") if m else _DEFAULT_CONDA_FORGE_PYTHON_FLOOR
 
 
 _CONDA_FORGE_PYTHON_FLOOR = _read_conda_forge_python_floor()
@@ -2682,7 +2680,7 @@ def _run_rattler_generate(ecosystem: str, args: list[str], output_dir: Path) -> 
     rattler = shutil.which("rattler-build")
     if not rattler:
         raise RuntimeError(
-            "rattler-build is not on PATH. Run via the local-recipes pixi env."
+            "rattler-build is not on PATH. Run via the cfe pixi env (pixi run -e cfe ...)."
         )
 
     output_dir.mkdir(parents=True, exist_ok=True)

@@ -15,7 +15,7 @@ sources:
   - src/shared/packages/django-pyforge/src/django_pyforge/roles.py
   - src/shared/packages/django-pyforge/src/django_pyforge/station_cli.py
   - src/shared/packages/django-pyforge/src/django_pyforge/rate_limit.py
-verified: 2026-11-29
+verified: 2026-12-03
 ---
 
 # Reach a station's MCP endpoint
@@ -185,8 +185,8 @@ sidecar only marshal's face is real, so reach the other six with the faces in-pr
 | `start_loop` | `<project>/<story key>`, for example `pyforge-steward/119-1-a-worker-runs-a-station-verb-from-one-closed-table` | `marshal factory dispatch <project> <story key> --format json` |
 
 These run from a checkout that holds the pixi environments, so install `pyforge-guild`,
-`pyforge-mason`, `pyforge-warden` and `local-recipes` there (`mason recipe build` reads its pinning
-from `local-recipes`), and set this before you start the host:
+`pyforge-mason` and `pyforge-warden` there (`mason recipe build` reads its pinning from
+`$CONDA_PREFIX`, no longer from `local-recipes`), and set this before you start the host:
 
 ```bash
 export STATION_CLI_ROOT="$PWD"

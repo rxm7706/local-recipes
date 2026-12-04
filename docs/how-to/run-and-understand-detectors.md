@@ -6,7 +6,7 @@ sources:
   - src/shared/packages/pyforge-doctor/src/pyforge/doctor/verdict.py
   - docs/reference/judgement-vocabulary.md
   - docs/governance/guild-roster.json
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # How to run and understand Detectors

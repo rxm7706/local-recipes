@@ -608,7 +608,7 @@ The v1 `package.name:` MUST match the **package name conda-forge already ships**
 
 ```bash
 # Confirm what conda-forge currently ships
-pixi run -e local-recipes lookup_feedstock <expected-conda-name>
+pixi run -e cfe python .claude/skills/conda-forge-expert/scripts/feedstock_lookup.py <expected-conda-name>
 ```
 
 `exists=True` with the right feedstock URL confirms the canonical name. The hand-written `recipe.yaml` carrying a different `package.name:` is a recipe-audit failure, even if `validate_recipe` and `optimize_recipe` are both clean — neither tool knows the canonical conda-forge name; only the maintainer does.
@@ -638,9 +638,9 @@ The practical pattern:
 mv recipes/<name>/meta.yaml recipes/<name>/meta.yaml.bak
 
 # Now optimize_recipe stops emitting STD-002, build sees only recipe.yaml.
-pixi run -e local-recipes validate recipes/<name>
-pixi run -e local-recipes optimize recipes/<name>
-pixi run -e local-recipes recipe-build recipes/<name>
+pixi run -e cfe validate recipes/<name>
+pixi run -e cfe lint-optimize recipes/<name>
+pixi run -e cfe recipe-build recipes/<name>
 
 # After the green build, restore meta.yaml in the local mirror as the
 # pre-migration reference; only the feedstock fork drops it.

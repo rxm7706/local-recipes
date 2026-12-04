@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 913
+# stories: 921
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -284,6 +284,12 @@ development_status:
   158-5-the-session-hook-covers-devin-and-devin-gets-a-tracked-mcp-config: blocked
   158-6-steward-init-says-whether-this-machine-has-the-instruction-mode-mcp-cfe-data-credentials-loop-homes-and-tmux: done
   158-7-cursor-s-hook-record-is-re-verified-under-the-argv-marshal-dispatches-with: done
+  159-1-a-guard-names-every-active-reference-to-the-factory-environment-and-the-hook-denies-an-outward-submission-whatever-environment-runs-it: done
+  159-2-the-recipe-factory-gets-its-own-slim-environment-cfe-and-the-pinning-is-read-from-the-running-prefix: done
+  159-3-lint-reaches-conda-smithy-through-pixi-exec-at-one-pin-and-its-stub-follows-the-pinned-version: done
+  159-4-every-caller-of-the-factory-environment-moves-to-cfe-or-the-guild-and-the-dead-tasks-retire: done
+  159-5-the-environments-that-can-share-a-solve-do-with-pyarrow-25-and-a-parity-check-and-an-edge-list-hold-it: done
+  159-6-the-rollback-window-closes-and-the-factory-environment-composes-no-task-feature: done
   16-1-dependencies-are-pixi-sourced-single-authority: done
   16-2-startup-refuses-misconfiguration-two-stage-and-named: done
   16-3-every-process-speaks-structlog-otel: done
@@ -743,6 +749,8 @@ development_status:
   epic-157-retrospective: optional
   epic-158: in-progress
   epic-158-retrospective: optional
+  epic-159: done
+  epic-159-retrospective: optional
   epic-16: done
   epic-16-retrospective: optional
   epic-17: done

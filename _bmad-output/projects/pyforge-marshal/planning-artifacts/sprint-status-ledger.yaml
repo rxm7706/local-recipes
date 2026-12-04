@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: marshal
-# stories: 849
+# stories: 857
 development_status:
   1-1-package-spine-verdict-lattice-findings-registry-and-the-meta-tests-that-enforce-them: done
   1-10-render-the-harness-policy-from-the-canonical-effectivepolicy: done
@@ -175,6 +175,7 @@ development_status:
   136-6-the-devin-dispatch-profile-launches-the-installed-devin-cli: blocked
   136-7-the-advisory-lock-holds-against-every-contender: done
   137-1-dispatch-reads-the-cursor-hook-record-through-the-repo-overlay: done
+  138-1-marshal-reads-a-deps-field-through-one-grammar: done
   14-1-the-leaf-exists-and-is-provably-a-leaf: done
   14-2-atomic-write-has-one-implementation: done
   14-3-one-lattice-one-envelope-one-exception-root: done
@@ -566,6 +567,11 @@ development_status:
   87-18-the-legacy-promoter-lists-every-legacy-ref: done
   87-19-the-content-gate-judges-only-what-a-push-sends: done
   87-2-the-unpushed-work-detector-fails-closed-and-never-prints-a-tag-minting-remedy: done
+  87-20-the-sweeper-keeps-a-branch-whose-archive-twin-is-refused-and-never-retires-main: done
+  87-21-the-sweeper-names-a-way-out-of-each-refusal-and-the-tag-that-holds-a-deleted-tip: done
+  87-22-every-sweep-refusal-names-its-next-step-and-the-local-path-says-why-it-kept-a-branch: done
+  87-23-the-sweep-s-delete-is-tested-against-a-real-origin: done
+  87-24-the-delete-refusing-test-hook-ignores-the-machine-s-own-git-config: done
   87-3-preserved-work-has-one-grammar-and-one-verb: done
   87-4-spin-parks-every-attempt-as-a-preserve-tag-before-bmad-loop-can-prune-it: done
   87-5-dispatch-and-drain-preserve-a-stopped-storys-work-as-a-tag-on-origin: done
@@ -679,6 +685,8 @@ development_status:
   epic-136-retrospective: optional
   epic-137: done
   epic-137-retrospective: optional
+  epic-138: done
+  epic-138-retrospective: optional
   epic-14: done
   epic-14-retrospective: optional
   epic-15: done

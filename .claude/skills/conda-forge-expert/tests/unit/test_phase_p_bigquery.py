@@ -1,7 +1,7 @@
 """Phase P — PyPI downloads via BigQuery.
 
 Phase P is opt-in (`PHASE_P_ENABLED=1`) AND requires `google-cloud-bigquery`
-(not in the local-recipes env by default — operators add via
+(not in the cfe env by default — operators add via
 `pixi add google-cloud-bigquery`). These tests exercise the skip paths
 without requiring the actual library or BQ credentials.
 """
@@ -73,11 +73,11 @@ class TestPhaseP_MissingLibrary:
 
     def test_missing_library_skips(self, db, atlas_mod, monkeypatch, bq_source):
         monkeypatch.setenv("PHASE_P_ENABLED", "1")
-        # google-cloud-bigquery is not in the local-recipes env by default;
+        # google-cloud-bigquery is not in the cfe env by default;
         # the lazy `from google.cloud import bigquery` will raise ImportError.
         result = atlas_mod.phase_p_pypi_downloads(db)
         # Either the library is installed OR not — test the not-installed case
-        # which matches the default local-recipes env. If a future env
+        # which matches the default cfe env. If a future env
         # update adds it, this test will need to mock the import instead.
         try:
             from google.cloud import bigquery  # type: ignore[import-untyped]  # noqa: F401

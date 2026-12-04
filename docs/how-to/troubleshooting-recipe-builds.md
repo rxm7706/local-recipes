@@ -5,7 +5,7 @@ sources:
   - .github/workflows/test-all.yml
   - pixi.toml
   - pixi.lock
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # Troubleshooting recipe builds
@@ -14,23 +14,23 @@ Task-oriented fixes for common local build failures.
 
 :::note
 Install `pixi install -e pyforge-foundry-full` for everyday PyForge work, and
-`pixi install -e local-recipes` when you need rattler-build and the recipe factory tasks.
-This page assumes the `local-recipes` env is installed. Task names are listed in
+`pixi install -e cfe` when you need rattler-build and the recipe factory tasks.
+This page assumes the `cfe` env is installed. Task names are listed in
 [pixi-tasks.md](pixi-tasks.md).
 :::
 
 ## "rattler-build not found"
 
 ```bash
-# Run rattler-build from the local-recipes env. The minimal `build` env carries
+# Run rattler-build from the cfe env. The minimal `build` env carries
 # conda-build and rattler-build, but none of the recipe-factory tasks.
-pixi run -e local-recipes rattler-build --version
+pixi run -e cfe rattler-build --version
 
 # The everyday build task wraps it for the host platform
-pixi run -e local-recipes recipe-build recipes/<name>
+pixi run -e cfe recipe-build recipes/<name>
 
 # Or activate manually
-pixi shell -e local-recipes
+pixi shell -e cfe
 rattler-build --version
 ```
 

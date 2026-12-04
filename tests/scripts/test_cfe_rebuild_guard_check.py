@@ -1347,7 +1347,7 @@ def test_campaign_state_loads_int_brief_mirrored_through(tmp_path: Path) -> None
 
 
 def test_cli_against_live_repo_exits_zero() -> None:
-    """`pixi run -e local-recipes cfe-rebuild-guard-check` -- exact command
+    """`pixi run -e pyforge-guild cfe-rebuild-guard-check` -- exact command
     from the spec's Verification section, invoked directly here."""
     proc = subprocess.run(
         [sys.executable, str(REPO_ROOT / "scripts" / "cfe_rebuild_guard_check.py")],

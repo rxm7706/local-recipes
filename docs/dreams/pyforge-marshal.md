@@ -14268,6 +14268,116 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   land later in their own PRs (D30 as amended by D37); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`.
   Owners `spec-pyforge-core` (136.1) and `spec-pyforge-marshal` (136.2 to 136.7).
 
+- **2026-12-03 (marshal reads a story's Deps field through one grammar) — Ruled:** the independent review of the
+  steward Epic 159 release (PR #2475) found marshal's two Deps parsers disagreeing. `spec_deps`, the gate
+  (`ready_backlog`), reads a bare id (`159.1`) and a prefixed one (`S-159.1`) alike. `dispatch_fleet.parse_epics_dependencies`,
+  which orders a serial queue, required the `S-` prefix, so on the 207 Deps fields that write bare ids and no `S-` id
+  (steward 90, mason 29, atlas 27, marshal 25, herald 17, doctor 12, scribe 5, warden 2) a serial drain ordered by
+  nothing, and 190 Stories gain edges in the queue's order; and the gate counted a `station:`-qualified id
+  (`marshal:136.3`) as an id of its own station. Operator instruction of 2026-12-03 ("Do this task here"): fix it now,
+  not as a deferred-work row. **For marshal:** this entry binds no new capability — CAP-187 (the drain's order never
+  violates a declared Deps edge) and CAP-152 (fan-out reuses the shared dependency-graph helper, never a second
+  topo-sort), realized with no text change — and decomposes as Epic 138, one story (138.1). **Constraints:** one
+  grammar, in `spec_deps`, read by both parsers; the `S-` prefix is optional; a `station:` qualifier is another
+  station's id, and so is another station's name in front of an id when the owning station is known (both call sites
+  pass it), while a station's own name in front of its own id is an own dependency; `S-12.*` stays a whole-epic
+  dependency; the two parsers read every Story of every station's epics alike, held by a live-tree test, and the two
+  call sites are pinned by tests that fail without the station; no flag (a fix); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
+- **2026-12-04 (a refused archive twin keeps its branch, and `--retire` never takes `main`) — Found and ruled:** the
+  operator's branch cleanup of 2026-12-03 deleted three unmerged branches by hand, and archiving one dated tip showed that
+  `scripts/worktree_sweep.py` lets `PreserveRefNameError` escape. `ensure_local_archive_twin` renders
+  `refs/tags/archive/heads/<branch>` outside any `try`; the one grammar (`pyforge.core.preserve_refs`, AD-81) refuses a
+  name holding a `YYYY-MM-DD` date; and `write_and_push_archive_twin` catches only `PreserveGitError`. For a dated branch
+  whose tip is not on `origin/main`, `--remote --execute` (a merged PR, or a closed PR whose story is ledger-`done`),
+  `--retire`, and, with `pyforge.marshal.preserve_refs` on, `--delete-merged-local-branches` (a branch merged into an
+  unpushed local `main`) crash after the manifest is written and after earlier rows are deleted, and the manifest is
+  never rewritten. Two independent reviews of the team-memory PR #2480 confirmed those paths and found a second defect:
+  `--retire main` passes both checks (no roster entry covers `refs/heads/main`, and the code floor marks it protected),
+  so `--execute` runs `git push origin :refs/heads/main` and only GitHub's default-branch refusal stops it. Writing the
+  tests found a third: when `refs/tags/archive/heads/<branch>` already holds an earlier, unrelated tip (a reused branch
+  name), the sweeper took it as the twin and deleted the branch, whose tip no tag held. The independent review of this
+  story's PR (#2481, finding B1) found a fourth, also on `origin/main`: before an origin delete the sweeper counted any
+  local tag that contains the tip as a hold, so a twin the content gate kept local (or one `origin` rejected because it
+  serves that name for another commit) let the next run delete the branch with the content on no remote, against
+  CAP-287's "deleting a ref on `origin` needs the content on `origin`, confirmed by `git ls-remote`". **Ruled (the brief
+  left the choice to the Spec):** a twin the grammar refuses is a finding, not a new name. The row is skipped and the branch kept
+  with an `archive-twin-refused` finding that names the hand route of the team rule PR #2480 captured (archive the tip
+  under a date-free `archive/heads/` name with the full branch name and tip in the annotation, send it to `origin` for
+  an origin branch, then delete the branch).
+  Rejected: deriving a date-free name in the sweeper, because CAP-287, FR-234's amendment and AD-47 name the twin
+  `refs/tags/archive/heads/<branch>`, AD-81 keeps every preserve and archive name in one grammar module, and two dated
+  branches of one stem (`probe-2026-11-27`, `probe-2026-12-05`) would collide on the derived name; and the
+  `preserve/unbound/hand-*` fallback the legacy promoter takes (Story 87.18), because a deleted branch's tip is an
+  archive, not open work, and a preserve tag lists as `open` in `list_preserves`. **For marshal:** this entry binds no
+  new capability. CAP-287 (no marshal command removes a working copy whose unique content no preserve or archive tag
+  holds; the protected list is steward's roster unioned with marshal's code floor, `refs/heads/main` among it) is
+  realized with no text change, and the entry decomposes as Story 87.20, a fix-forward story under the done Epic 87.
+  **Constraints:** an origin delete is judged by what `git ls-remote origin` lists, never by a local tag alone; a twin
+  name the grammar refuses, a twin name that holds another commit (locally or on `origin`) and a twin that cannot reach
+  `origin` each keep the branch with a finding, on every run, and never raise; a local twin is pushed only at exactly the
+  tip, never one that sits past it (the round-2 review, R2-B1: that would publish commits that never left the machine,
+  which CAP-287 lets reach `origin` only after the operator reviews them); `--retire` refuses `main` before any other check and never
+  calls the delete; no change to `pyforge.core.preserve_refs`; no flag (a fix); `docs/how-to/manage-worktrees-with-bmad.md`
+  follows (its `--retire` example names a branch the ruleset refuses, its local-twin sentence omits the flag, and its
+  ruleset list omits `gitops/`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
+- **2026-12-04, later (the sweeper names a way out of each refusal, and the tag that holds a deleted tip) — Found and
+  ruled:** the third independent review of PR #2481 (Story 87.20) passed it with three nits, and the operator asked
+  them fixed in a follow-up PR ("Yes, fix nits", 2026-12-04). R3-N1: when a twin name holds an unrelated commit, on
+  `origin` or locally, every later run refuses the branch the same way (no sweep moves a preserve or archive tag, and
+  the ruleset forbids updating `refs/tags/archive/` on `origin`), but the finding gave no way out. R3-N2: a tip this
+  clone never fetched was reported as "failed to create local archive tag". R3-N3: when `origin`'s own twin at a
+  descendant held the deleted tip, the manifest's `archive_tag` stayed empty; so did it when any tag `origin` already
+  served held the tip, the case the dated-name hand route produces. **For marshal:** no new capability; CAP-287 is
+  realized with no text change, and the entry decomposes as Story 87.21 under the done Epic 87. **Constraints:** each
+  refusal's finding names the one way out (archive the tip by hand under another date-free `archive/heads/` name and
+  send it to `origin`; fetch the branch; fetch `origin`'s twin); the manifest names the tag that holds each deleted
+  tip; a dated branch the operator archived by hand under a date-free name, sent to `origin`, is deleted by the next
+  `--remote --execute` with that tag in its row; nothing else about what holds a tip on `origin` changes; no flag (a
+  fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
+- **2026-12-04, last (every sweep refusal names its next step, and the local path says why it kept a branch) — Found
+  and ruled:** the independent review of PR #2482 (Story 87.21) passed it with three nits, and the operator asked them
+  fixed ("Yes, fix them", 2026-12-04). N1: the entry above and Story 87.21 promised that each refusal names its way
+  out and each deleted row its holding tag, but a content-gate refusal, an unreadable `origin`, a failed `git tag`, a
+  push error and a delete `origin` refuses (`github-delete-refused`) still named no next step, and a tip already on
+  `origin/main` leaves `archive_tag` empty by design. N2 (since Story 87.20): `delete_merged_local_branches` threw a
+  refusal's reason away, so the local path printed only the kept branch's name. N3: the how-to named only
+  `--remote --execute` as the run that deletes a dated branch archived by hand, though `--retire` reads the same hold.
+  **For marshal:** no new capability; CAP-287 is realized with no text change, and the entry decomposes as Story 87.22
+  under the done Epic 87, whose Story 87.21 gains a dated note scoping its Then. **Constraints:** every
+  `archive-twin-refused` and `github-delete-refused` finding ends with its next step, and only a delete `origin` is seen to
+  refuse is blamed on a rule (the review of PR #2483, F1); the local path reports each kept
+  branch with its reason; a tip on `origin/main` keeps an empty `archive_tag`, and the texts say so; no hold rule
+  changes; no flag (a fix); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
+- **2026-12-04, closing (the sweep's delete is tested against a real `origin`) — Found and ruled:** the round-2
+  review of PR #2483 (Story 87.22) passed it with nit R2-N1: every test that reaches `github-delete-refused` stands in
+  for `delete_remote_branch`, so swapping its two outcomes (`DELETE_REFUSED`, `origin` still lists the branch;
+  `DELETE_FAILED`, the state is unconfirmed) still passed the whole suite, and the split that decides whether a rule is
+  blamed had no test. The operator asked for the tests ("Yes, add them", 2026-12-04). **For marshal:** no new
+  capability; CAP-287 is realized with no text change, and the entry decomposes as Story 87.23 under the done Epic 87.
+  **Constraints:** tests only, against real git: a bare `origin` whose pre-receive hook refuses deletes, and an
+  `origin` the clone cannot reach; each test fails on a mutant of `delete_remote_branch` (the two outcomes swapped, or
+  either one returned always) that the suite before this story passes; `scripts/worktree_sweep.py` does not change;
+  R2-N2 (a delete that failed although `origin` no longer lists the branch still reads "could not confirm") stays as
+  the review recommended; no flag (tests); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner
+  `spec-pyforge-marshal`.
+
+- **2026-12-04, after closing (the delete-refusing test hook ignores the machine's own git config) — Found and
+  ruled:** the independent review of PR #2484 (Story 87.23) passed it with nit N1: `_refuse_deletes_on` writes
+  `hooks/pre-receive` into the bare `origin` and trusts git to run it from there, so a global `core.hooksPath` sends
+  `receive-pack` elsewhere and the delete goes through, and an `init.templateDir` with no `hooks/` leaves no directory
+  to write into. Either one turns two of Story 87.23's tests red on a healthy script; never green on a broken one. The
+  operator asked for the fix ("Yes, fix it", 2026-12-04). **For marshal:** no new capability; CAP-287 is realized with
+  no text change, and the entry decomposes as Story 87.24 under the done Epic 87. **Constraints:** tests only; the
+  helper makes the hooks directory and sets a repo-local `core.hooksPath` on the bare `origin`, which outranks a
+  global one; a new test runs the hook under each hostile global config and fails on the Story 87.23 helper;
+  `scripts/worktree_sweep.py` does not change; no flag (tests); no hand edit of `SPEC.md` or
+  `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream

@@ -17,10 +17,10 @@ Usage:
   --list      list known phases and exit.
 
 Examples:
-  pixi run -e local-recipes atlas-phase H
-  pixi run -e local-recipes atlas-phase H --reset-ttl
-  PHASE_H_SOURCE=cf-graph pixi run -e local-recipes atlas-phase H
-  pixi run -e local-recipes atlas-phase F
+  pixi run -e cfe atlas-phase H
+  pixi run -e cfe atlas-phase H --reset-ttl
+  PHASE_H_SOURCE=cf-graph pixi run -e cfe atlas-phase H
+  pixi run -e cfe atlas-phase F
 """
 from __future__ import annotations
 

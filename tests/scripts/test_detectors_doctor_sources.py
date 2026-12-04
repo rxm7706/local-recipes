@@ -319,9 +319,9 @@ def test_every_doctor_source_task_name_is_a_dispatch_entry():
 
 
 #: `_DOCTOR_SOURCE_TASKS` rows whose pixi task is declared in a feature other than `guild-tasks`, each with the
-#: feature it lives in. Pinned so the list can only shrink: `dashboard-layout-check` is the headless-Chrome check
-#: and stays in `local-recipes`; moving it regenerates the generated pixi-tasks reference.
-_TASK_OUTSIDE_GUILD_TASKS = {"dashboard-layout-check": "local-recipes"}
+#: feature it lives in. Pinned so the list can only shrink: it is empty since steward Story 159.4 moved
+#: `dashboard-layout-check`, the headless-Chrome check, out of `local-recipes` into `guild-tasks`.
+_TASK_OUTSIDE_GUILD_TASKS: dict[str, str] = {}
 
 
 def test_every_doctor_source_task_is_a_pixi_task_running_its_own_source():

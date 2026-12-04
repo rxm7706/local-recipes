@@ -15,8 +15,8 @@ CLI:
   adoption-stage [--package NAME | --maintainer HANDLE] [--limit N] [--json]
 
 Pixi:
-  pixi run -e local-recipes adoption-stage -- --package wagtail
-  pixi run -e local-recipes adoption-stage -- --maintainer rxm7706
+  pixi run -e cfe adoption-stage -- --package wagtail
+  pixi run -e cfe adoption-stage -- --maintainer rxm7706
 """
 from __future__ import annotations
 

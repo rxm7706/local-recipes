@@ -4,7 +4,7 @@ Read when: committing, merging, deleting a branch or running shell in a worktree
 
 ## Entries
 
-- [the-session-hook-refuses-git-push-origin-delete-branch-for-a](../feedback/the-session-hook-refuses-git-push-origin-delete-branch-for-a.md) — When the hook refuses a branch delete, hand the operator the one-line delete; never route around it
+- [the-session-hook-refuses-git-push-origin-delete-branch-for-a](../feedback/the-session-hook-refuses-git-push-origin-delete-branch-for-a.md) — When the hook refuses deleting a merged branch, hand the operator the one-line delete; never route around it
 - [commit-in-a-worktree-with-git-dash-c](../feedback/commit-in-a-worktree-with-git-dash-c.md) — From a primary-cwd session commit with git -C <worktree> commit; push with cd <worktree> && git push origin <branch>
 - [never-rm-a-path-built-from-shell-variables](../feedback/never-rm-a-path-built-from-shell-variables.md) — Never rm a path built from unquoted shell variables; write literal absolute paths or "${VAR:?}"
 - [pass-outward-push-text-by-file-not-heredoc](../feedback/pass-outward-push-text-by-file-not-heredoc.md) — Write commit or capture text that mentions an outward push to a file and pass it by path; the hook reads heredocs
@@ -30,3 +30,5 @@ Read when: committing, merging, deleting a branch or running shell in a worktree
 - [restore-a-file-from-the-merge-base-not-from-main](../feedback/restore-a-file-from-the-merge-base-not-from-main.md) — Revert a file on a branch from git merge-base origin/main HEAD, never with git checkout main -- <path>
 - [stage-a-tracked-file-under-an-ignored-dir-with-add-u](../feedback/stage-a-tracked-file-under-an-ignored-dir-with-add-u.md) — Stage a tracked file inside an ignored directory with git add -u --; plain git add -- refuses it
 - [sweep-landed-dispatch-worktrees-before-they-fill-the-disk](../feedback/sweep-landed-dispatch-worktrees-before-they-fill-the-disk.md) — Remove landed dispatch worktrees every few landings; each grows its own .pixi/envs of 2-3 GB
+- [delete-an-unmerged-branch-only-after-an-archive-tag-holds-it](../feedback/delete-an-unmerged-branch-only-after-an-archive-tag-holds-it.md) — Delete an unmerged branch only after an archive tag holds its tip, with plain git, never an ad-hoc script
+- [worktree-sweep-execute-acts-on-worktrees-whatever-branch-fla](../feedback/worktree-sweep-execute-acts-on-worktrees-whatever-branch-fla.md) — worktree_sweep --execute removes every worktree row it acts on; read the whole dry run before adding a branch flag

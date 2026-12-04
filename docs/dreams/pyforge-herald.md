@@ -1115,6 +1115,19 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   30 lines, or that needs a ruling, a governance file, a Spec text change or an outward act, stays
   open; no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`; no flag. Owner `spec-pyforge-herald`.
 
+- **2026-12-03 (a stale bytecode directory does not fail the retired-transport test) — Ruled:** the
+  steward effort of the same day found `test_herald_has_no_design_transport_left_to_construct` red on a
+  checkout that still holds an untracked `pyforge/herald/transport/` directory from before the 2026-11-28
+  retirement, with only a stale `__pycache__` inside: `importlib.util.find_spec` reads that as a namespace
+  package and returns a spec, though the directory ships no module. CI's clean checkout is green, so the
+  failure shows on long-lived checkouts only. Operator ruling of 2026-12-03 ("Yes, fix both"): fix it now,
+  through herald's own chain, and do not mint a deferred-work row. **For herald:** this entry binds no new
+  capability — the test is the proof that `transport/` left the tree (CAP-4 and CAP-25, retired 2026-11-28),
+  realized with no text change — and decomposes as Epic 71, one story (71.1). **Constraints:** the test
+  judges importable source (a `.py` module or package), never leftover bytecode, and still fails when a
+  transport module or package is present; only the test changes; no flag (a fix); no hand edit of
+  `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-herald`.
+
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/deck-family-currency.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/deck-family-currency.md`.*

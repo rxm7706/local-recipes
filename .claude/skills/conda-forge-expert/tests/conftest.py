@@ -190,7 +190,7 @@ def stub_smithy_maintainer_lookups(
     The lint also fetches conda-forge-pinning's ``hints.toml`` and resolves
     the ``conda-forge.yml`` ``bot`` schema from raw.githubusercontent.com; a
     DNS failure there failed a local ``pr-preflight`` (2026-10-22, mason
-    Story 26.2). The hints lookup answers an empty table and
+    Story 26.2). The remote lint files answer "fetch failed" and
     ``CONDA_SMITHY_BOT_SCHEMA_URI`` points at the vendored schema.
 
     Autouse for every test that is not marked ``network`` — the opposite of
@@ -206,7 +206,7 @@ def stub_smithy_maintainer_lookups(
         BOT_SCHEMA_URI_ENV,
         CFE_STUB_SMITHY_LOOKUPS_ENV,
         bot_schema_uri,
-        stub_linter_hints,
+        stub_remote_lint_file,
         stub_maintainer_exists,
         stub_team_exists,
     )
@@ -220,7 +220,7 @@ def stub_smithy_maintainer_lookups(
         monkeypatch.setattr(lint_recipe, "_maintainer_exists", stub_maintainer_exists)
         monkeypatch.setattr(lint_recipe, "_team_exists", stub_team_exists)
         monkeypatch.setattr(
-            linter_utils, "load_linter_toml_metdata_internal", stub_linter_hints
+            linter_utils, "_try_fetch_url_content_cached", stub_remote_lint_file
         )
     monkeypatch.setenv(CFE_STUB_SMITHY_LOOKUPS_ENV, "1")
     monkeypatch.setenv(BOT_SCHEMA_URI_ENV, bot_schema_uri())

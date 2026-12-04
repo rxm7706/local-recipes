@@ -29,10 +29,10 @@ This module normalizes `percentile` 0.0-1.0 → 0.0-100.0 at store time to
 match CISA's published convention (cheaper than normalizing at every read).
 
 Usage:
-    pixi run -e local-recipes fetch-epss                # standard refresh
-    pixi run -e local-recipes fetch-epss --dry-run      # fetch + parse only
-    pixi run -e local-recipes fetch-epss --json         # machine-readable
-    pixi run -e local-recipes fetch-epss --db PATH      # write to alt DB
+    pixi run -e cfe fetch-epss                # standard refresh
+    pixi run -e cfe fetch-epss --dry-run      # fetch + parse only
+    pixi run -e cfe fetch-epss --json         # machine-readable
+    pixi run -e cfe fetch-epss --db PATH      # write to alt DB
 """
 from __future__ import annotations
 

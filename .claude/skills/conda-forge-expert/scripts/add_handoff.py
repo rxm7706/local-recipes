@@ -369,7 +369,7 @@ def main() -> int:
     if not DB_PATH.exists():
         sys.stderr.write(
             f"cf_atlas.db not found at {DB_PATH}. "
-            "Run `pixi run -e local-recipes build-cf-atlas` first.\n")
+            "Run `pixi run -e cfe build-cf-atlas` first.\n")
         return 1
 
     # RW connection: enrichment writes ride the S2 discipline (idempotent

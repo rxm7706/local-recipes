@@ -2,7 +2,7 @@
 # Load environment variables from .env file if it exists
 # Additionally: when inside this repository set PIXI_PROJECT_MANIFEST to the
 # local pixi.toml and pick a default PIXI env from the [environments]
-# section (fall back to "local-recipes" when present). If PIXI_ENV is not
+# section (fall back to "pyforge-guild" when present). If PIXI_ENV is not
 # already set, set it to that default so tools that call `pixi` will use the
 # local manifest and a sensible default environment.
 
@@ -32,7 +32,7 @@ if [ -f "$MANIFEST_FILE" ]; then
 
     # Try to detect a default environment from the [environments] table.
     # We'll pick the first key defined under [environments]. If that fails,
-    # prefer "local-recipes" if present. If still not found, leave unset.
+    # prefer "pyforge-guild" if present. If still not found, leave unset.
     if [ -r "$MANIFEST_FILE" ]; then
         # 1) Check for an explicit "# default-env: <name>" directive in the
         #    [environments] section of pixi.toml. This lets the repo author
@@ -63,10 +63,11 @@ if [ -f "$MANIFEST_FILE" ]; then
             ' "$MANIFEST_FILE") || default_env=""
         fi
 
-        # 3) Last resort: look for "local-recipes" anywhere
+        # 3) Last resort: look for "pyforge-guild", the session default, anywhere
+        #    (never "local-recipes", the operator's personal lab: spec-pyforge-steward CAP-187)
         if [ -z "$default_env" ]; then
-            if grep -qE '^[[:space:]]*local-recipes\s*=' "$MANIFEST_FILE"; then
-                default_env="local-recipes"
+            if grep -qE '^[[:space:]]*pyforge-guild\s*=' "$MANIFEST_FILE"; then
+                default_env="pyforge-guild"
             fi
         fi
 

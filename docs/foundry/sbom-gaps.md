@@ -144,7 +144,6 @@ derivation and this file diverge.
 | `pin:ppt-master` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:pptxgenjs` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:psycopg2` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
-| `pin:pyarrow` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:pyarrow-all` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:pydantic-ai` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |
 | `pin:pydub` | pin | won't-do | Declared only in [feature.local-recipes.dependencies]; not in any SBOM feature | steward |

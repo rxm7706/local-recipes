@@ -886,9 +886,15 @@ class TestReadPixiConfig:
     winning, the way `pixi config list` reports its own merged view (probed
     on pixi 0.84.2 in a scratch workspace with a scratch HOME).
 
-    Every test pins all three layer paths: HOME and the working directory are
-    temp dirs, and the system path is redirected, so the developer's own
-    `~/.pixi/config.toml` and `/etc/pixi/config.toml` can never leak in.
+    Every test pins all three layer paths: HOME is a temp dir, the system path
+    is redirected, and the repository root that the project layer reads is a
+    temp dir too (a stub `_paths` module, with the working directory set to the
+    same place for the no-`_paths` fallback). So the developer's own
+    `~/.pixi/config.toml`, `/etc/pixi/config.toml` and this checkout's tracked
+    `.pixi/config.toml` can never leak in. Stubbing `_paths` is load-bearing:
+    once any earlier test puts `scripts/` on `sys.path`, the real
+    `get_repo_root()` resolves and the checkout's `run-post-link-scripts` key
+    appears in every result (the full `test-ci` run, not this file alone).
     """
 
     @pytest.fixture
@@ -902,6 +908,9 @@ class TestReadPixiConfig:
         monkeypatch.setenv("HOME", str(home))
         monkeypatch.chdir(project)
         monkeypatch.setattr(_http, "_PIXI_SYSTEM_CONFIG", system)
+        fake_paths = type(sys)("_paths")
+        fake_paths.get_repo_root = lambda: project
+        monkeypatch.setitem(sys.modules, "_paths", fake_paths)
         return {
             "system": system,
             "user": home / ".pixi" / "config.toml",

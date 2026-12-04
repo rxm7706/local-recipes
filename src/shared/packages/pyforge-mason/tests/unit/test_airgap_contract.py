@@ -111,7 +111,7 @@ def test_register_then_reject_duplicate(monkeypatch):
         name="vendor-a",
         mirrored_channel_set=("file:///mirrors/conda-forge",),
         pixi_bootstrap_path="./bootstrap/pixi",
-        verification_hooks=("pixi install -e local-recipes",),
+        verification_hooks=("pixi install -e cfe",),
     )
     register_distributable(backend)
     assert "vendor-a" in mod.SUPPORTED_DISTRIBUTABLES

@@ -23,10 +23,10 @@ are background info.
 All modes accept --format markdown|json|csv (default markdown). Read-only.
 
 Pixi:
-  pixi run -e local-recipes pyver-breakdown numpy
-  pixi run -e local-recipes pyver-breakdown --policy-check numpy
-  pixi run -e local-recipes pyver-breakdown --policy-check --maintainer rxm7706
-  pixi run -e local-recipes pyver-breakdown --policy-check --threshold-pct 5.0 --maintainer rxm7706
+  pixi run -e cfe pyver-breakdown numpy
+  pixi run -e cfe pyver-breakdown --policy-check numpy
+  pixi run -e cfe pyver-breakdown --policy-check --maintainer rxm7706
+  pixi run -e cfe pyver-breakdown --policy-check --threshold-pct 5.0 --maintainer rxm7706
 """
 from __future__ import annotations
 

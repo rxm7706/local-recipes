@@ -387,7 +387,7 @@ class TestSubprocessHelper:
             env_overrides={"PHASE_E_ENABLED": "1"},
         )
         assert captured == [[
-            "pixi", "run", "-e", "local-recipes", "build-cf-atlas",
+            "pixi", "run", "-e", "cfe", "build-cf-atlas",
             "--", "--only", "F",
         ]]
 
@@ -408,7 +408,7 @@ class TestSubprocessHelper:
             env_overrides={"PHASE_E_ENABLED": "1"},
         )
         assert captured == [[
-            "pixi", "run", "-e", "local-recipes", "build-cf-atlas",
+            "pixi", "run", "-e", "cfe", "build-cf-atlas",
             "--", "--skip", "F,K,N",
         ]]
 

@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: marshal
-source_fingerprint: c66ba71add9890b7
-story_count: 579
-test_file_count: 316
+source_fingerprint: 06556b796f6d89ff
+story_count: 585
+test_file_count: 318
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-marshal`
-- **Stories parsed:** 579
-- **Epics parsed:** 135
-- **Test files inventoried:** 316 under `src/shared/packages/pyforge-marshal/tests/`
+- **Stories parsed:** 585
+- **Epics parsed:** 136
+- **Test files inventoried:** 318 under `src/shared/packages/pyforge-marshal/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `c66ba71add9890b7`
+- **Source fingerprint:** `06556b796f6d89ff`
 
 ## Risk Assessment
 
@@ -154,6 +154,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 133: The policy rule names the four layers the code folds (the Spec's policy-composition Constraint amended)
 - Epic 134: The deferral burn-down closes what is done and fixes what is small
 - Epic 135: An unattended dispatch waits for a live-verified hook (spec-pyforge-marshal CAP-306)
+- Epic 138: Marshal reads a Deps field through one grammar (spec-pyforge-marshal CAP-187 and CAP-152; no capability text moves)
 - Epic 137: Dispatch reads the Cursor hook record through the repo overlay (spec-pyforge-marshal CAP-306)
 - Epic 136: Loop homes resolve in one place, Antigravity and Codex get dispatch profiles, and a loop home lives with the tracked skill links and .mcp.json (spec-pyforge-core:CAP-15; spec-pyforge-marshal:CAP-306, CAP-6 and CAP-133 amended)
 
@@ -204,6 +205,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/meta/test_cap8_compression_ladder_seam.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_cli_tool_parity.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_commit_text_is_redacted_at_every_call_site.py` | meta | none observed |
+| `src/shared/packages/pyforge-marshal/tests/meta/test_deps_parsers_agree_on_the_fleets_epics.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_derived_context_skill_contract.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_dispatch_supervisor_main_coverage_floor.py` | meta | none observed |
 | `src/shared/packages/pyforge-marshal/tests/meta/test_engine_version_range_sync.py` | meta | none observed |
@@ -281,6 +283,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_live_tree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_deploy_renderers.py` | unit | none observed |
+| `src/shared/packages/pyforge-marshal/tests/unit/test_deps_parsers_agree.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_derived_context.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch.py` | unit | none observed |
 | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_cap4_verification_reporting.py` | unit | none observed |
@@ -940,6 +943,11 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 87.17 | The legacy promoter reads every commit's bytes | none observed |
 | 87.18 | The legacy promoter lists every legacy ref | none observed |
 | 87.19 | The content gate judges only what a push sends | none observed |
+| 87.20 | The sweeper keeps a branch whose archive twin is refused, and never retires main | none observed |
+| 87.21 | The sweeper names a way out of each refusal, and the tag that holds a deleted... | none observed |
+| 87.22 | Every sweep refusal names its next step, and the local path says why it kept ... | none observed |
+| 87.23 | The sweep's delete is tested against a real origin | none observed |
+| 87.24 | The delete-refusing test hook ignores the machine's own git config | none observed |
 | 88.1 | Marshal commits a tracked file under an ignored directory | none observed |
 | 89.1 | A re-dispatch never lands a story whose review failed | `src/shared/packages/pyforge-marshal/tests/unit/test_dispatch_land_only_spec_gate_89_1.py` |
 | 90.1 | The dispatch supervisor records completion only after the harness session has... | none observed |
@@ -1076,6 +1084,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 136.6 | the Devin dispatch profile launches the installed Devin CLI | none observed |
 | 136.7 | the advisory lock holds against every contender | none observed |
 | 137.1 | dispatch reads the Cursor hook record through the repo overlay | none observed |
+| 138.1 | marshal reads a Deps field through one grammar | none observed |
 
 ## Quality Gates
 

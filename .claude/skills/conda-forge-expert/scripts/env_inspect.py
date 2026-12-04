@@ -449,7 +449,7 @@ def render_freshness_text(
     else:
         age = atlas_meta.get("age_days") or 0
         if age > _ATLAS_STALE_DAYS:
-            print(f"⚠  atlas DB is {age:.1f} days old (threshold: {_ATLAS_STALE_DAYS} d) — `pixi run -e local-recipes build-cf-atlas` to refresh.\n")
+            print(f"⚠  atlas DB is {age:.1f} days old (threshold: {_ATLAS_STALE_DAYS} d) — `pixi run -e cfe build-cf-atlas` to refresh.\n")
     if not live:
         print("⚠  --no-live: PyPI versions are from atlas (subject to atlas staleness).\n")
 

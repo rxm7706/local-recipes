@@ -165,13 +165,14 @@ def _live_floor() -> str:
         r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(\d+\.\d+)['\"]?",
         re.MULTILINE,
     )
-    for parent in here.parents:
-        pinning = parent / ".pixi/envs/local-recipes/conda_build_config.yaml"
-        if pinning.is_file():
-            m = pat.search(pinning.read_text(encoding="utf-8"))
-            if m:
-                return m.group(1)
-            break
+    import sys
+
+    del here  # the pinning is the running environment's (steward Story 159.2)
+    pinning = Path(sys.prefix) / "conda_build_config.yaml"
+    if pinning.is_file():
+        m = pat.search(pinning.read_text(encoding="utf-8"))
+        if m:
+            return m.group(1)
     return "3.11"
 
 

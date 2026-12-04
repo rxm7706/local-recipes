@@ -131,47 +131,47 @@ def maybe_inject_pixi_tasks(repo_root: Path, dry_run: bool = False) -> bool:
     block = f"""
 
 {marker}
-[feature.local-recipes.tasks.build-cf-atlas]
+[feature.cfe-tasks.tasks.build-cf-atlas]
 description = "Build cf_atlas — cross-channel package map (offline-safe)"
 cmd = "python .claude/scripts/conda-forge-expert/conda_forge_atlas.py build"
 
-[feature.local-recipes.tasks.detail-cf-atlas]
+[feature.cfe-tasks.tasks.detail-cf-atlas]
 description = "Per-package detail card with full v7.0 enrichment"
 cmd = "python .claude/scripts/conda-forge-expert/detail_cf_atlas.py"
 
-[feature.local-recipes.tasks.staleness-report]
+[feature.cfe-tasks.tasks.staleness-report]
 description = "Stalest active feedstocks with --by-risk / --has-vulns / --bot-stuck filters"
 cmd = "python .claude/scripts/conda-forge-expert/staleness_report.py"
 
-[feature.local-recipes.tasks.feedstock-health]
+[feature.cfe-tasks.tasks.feedstock-health]
 description = "Feedstocks with stuck bots / failing CI / open issues / open PRs"
 cmd = "python .claude/scripts/conda-forge-expert/feedstock_health.py"
 
-[feature.local-recipes.tasks.whodepends]
+[feature.cfe-tasks.tasks.whodepends]
 description = "Phase J dependency graph queries (forward + reverse)"
 cmd = "python .claude/scripts/conda-forge-expert/whodepends.py"
 
-[feature.local-recipes.tasks.behind-upstream]
+[feature.cfe-tasks.tasks.behind-upstream]
 description = "Multi-source upstream-of-record comparison (PyPI/GitHub/GitLab/npm/CRAN/CPAN/Maven/...)"
 cmd = "python .claude/scripts/conda-forge-expert/behind_upstream.py"
 
-[feature.local-recipes.tasks.cve-watcher]
+[feature.cfe-tasks.tasks.cve-watcher]
 description = "Diff Phase G snapshots — what CVE counts changed since N days ago"
 cmd = "python .claude/scripts/conda-forge-expert/cve_watcher.py"
 
-[feature.local-recipes.tasks.version-downloads]
+[feature.cfe-tasks.tasks.version-downloads]
 description = "Per-version download breakdown (Phase I)"
 cmd = "python .claude/scripts/conda-forge-expert/version_downloads.py"
 
-[feature.local-recipes.tasks.release-cadence]
+[feature.cfe-tasks.tasks.release-cadence]
 description = "Release cadence trend classifier (accelerating/stable/decelerating/silent)"
 cmd = "python .claude/scripts/conda-forge-expert/release_cadence.py"
 
-[feature.local-recipes.tasks.find-alternative]
+[feature.cfe-tasks.tasks.find-alternative]
 description = "Suggest healthier alternatives for archived/abandoned packages"
 cmd = "python .claude/scripts/conda-forge-expert/find_alternative.py"
 
-[feature.local-recipes.tasks.adoption-stage]
+[feature.cfe-tasks.tasks.adoption-stage]
 description = "Lifecycle stage classifier (bleeding-edge/stable/mature/declining/silent)"
 cmd = "python .claude/scripts/conda-forge-expert/adoption_stage.py"
 """

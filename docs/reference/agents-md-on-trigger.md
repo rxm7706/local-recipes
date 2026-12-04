@@ -1,7 +1,7 @@
 ---
 sources:
   - AGENTS.md
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # AGENTS.md, read on trigger
@@ -148,9 +148,9 @@ This is A (`rxm7706/local-recipes`), the PyForge control plane and BMAD Agentic-
 - Lint and types: `pixi run -e pyforge-guild lint-types` (ruff and `ruff format --check` over the ten `pyforge-*` packages and the nine `django-*` portal packages — each from its own `[tool.ruff]` — over the repository's own scripts in `_bmad/scripts/`, the ones the BMAD installer's manifest does not list, and over `src/platform` from inside it, read with its own `[tool.ruff]` as Platform CI runs it; the `NOT_YET_CLEAN` list in `scripts/lint_types.py` is empty today and stays empty — plus mypy over the ten `pyforge-*` packages from each package's `[tool.mypy]` on py314, mypy strict for `pyforge-core`; `target-version-check` reds a target or `requires-python` floor drifting from the interpreter across the ten `pyforge-*` packages, nine django-* portal packages, and `src/platform`) — the same task `.github/workflows/lint-types.yml` and `pr-preflight`'s first leg run. The 2026-09-20 mypy baseline is disabled per module, per error code (`[[tool.mypy.overrides]]`), never `ignore_errors`; tighten the entry when you touch its module. `src/platform`'s mypy, system checks and suite stay with its own `platform-ci` lane, whose registered local twin `platform-ci-local-test` is a `pr-preflight` lane: a full run runs it whenever Platform CI's own rules would run its `checks` and `test` jobs (a `src/platform`, `pixi.toml`, steward, core or django-* diff); a touched run keeps it, and the `lint-types` legs, only when the diff touches `src/platform` (the jobs' working directory) and leaves a steward, core or django-* diff's twin to CI. (ruff and mypy read `py314` / `3.14` from its `pyproject.toml`.)
 - BMAD skill renders need `PYTHONPATH="$PWD/_bmad/scripts:$PYTHONPATH"` in this shell.
 - Pushes run `pr-preflight` through the `pre-push` hook (`.pre-commit-config.yaml`); `pyforge-station-tests` + `detectors-ci` alone miss the touched-module coverage floors (PR #1551 went red that way on 2026-09-20). `PYFORGE_PREFLIGHT_SKIP=1` is the one opt-out, journaled to `.steward/preflight-skips.log`, and it comes first; `dispatch/*` branches are supervisor-gated and skip it, journaled. `PYFORGE_PREFLIGHT_SCOPE=touched` (`full` is every lane CI selects for the diff; unset follows the flag `pyforge.steward.preflight_ci_arbitrates`, on in dev) runs only the lanes the diff touches and five planning detectors, and journals the rest as deferred: CI arbitrates them. `pyforge steward preflight verify-deferred [--since YYYY-MM-DD]` lists what was deferred or skipped and runs the full preflight on HEAD. A full run that exits 0 on a clean tree posts the commit status `pyforge/preflight-full` on HEAD, and the Detectors job's last step requires it on every pull request that touches a path outside `recipes/` (ruling D3; `pyforge steward preflight receipt post --sha <sha>` posts a recorded receipt a push outran).
-- `pyforge-guild` is the session default: station code, the tasks it shells to, and docs name `-e pyforge-guild`, never `-e local-recipes` (the 10 GB recipe factory) — steward's `test_no_station_assumes_local_recipes.py` reds a station `src/` that does. It carries core, doctor, marshal, steward, herald, scribe and mason; atlas and warden run only in `-e pyforge-atlas` and `-e pyforge-warden`, and each station's suite runs in its own `-e pyforge-<station>`. On a laptop install `pyforge-foundry-full`, the SBOM and default laptop install (fnd:CAP-12): every station feature plus `build`/`grayskull`, on linux-64, osx-arm64 and win-64; add `pyforge-foundry-full-stack` for the platform's local stack (PostgreSQL 17, redis-server, object storage; linux-64). Its conda-recipe-manager resolves only to 0.5.0 and it has no feedrattler: run current crm/feedrattler with `-e grayskull`.
-- Recipe-factory work is the one exception to the line above and runs in `-e local-recipes`; `-e pyforge-scribe` is only for `scribe graph compile` with its graphify / cocoindex / postgres extras. `pixi run -e pyforge-guild llms-full-check` exits non-zero when the library catalog drifts from `pixi.toml`.
-- `bmad-estate-check` (repo scope, in `detectors-ci`) reds when `docs/reference/bmad-estate-llms-full.md` no longer matches its sources — reconcile with `pixi run -e pyforge-guild scribe catalog bmad-estate --write`, never by hand; `bmad-method-version-drift-check` (installed core vs the `pixi.toml` floor and upstream, warn-only) runs alone by name; `tea-test-review` (advisory, never a gate) is a `local-recipes` task.
+- `pyforge-guild` is the session default: station code, the tasks it shells to, and docs name `-e pyforge-guild`, never `-e local-recipes` (the operator's personal lab, which runs no task) — steward's `test_no_station_assumes_local_recipes.py` reds a station `src/` that does. It carries core, doctor, marshal, steward, herald, scribe and mason; atlas and warden run only in `-e pyforge-atlas` and `-e pyforge-warden`, and each station's suite runs in its own `-e pyforge-<station>`. On a laptop install `pyforge-foundry-full`, the SBOM and default laptop install (fnd:CAP-12): every station feature plus `build`/`grayskull`, on linux-64, osx-arm64 and win-64; add `pyforge-foundry-full-stack` for the platform's local stack (PostgreSQL 17, redis-server, object storage; linux-64). Its conda-recipe-manager resolves only to 0.5.0 and it has no feedrattler: run current crm/feedrattler with `-e grayskull`.
+- Recipe-factory work is the one exception to the line above and runs in `-e cfe` (steward Epic 159; `-e local-recipes` until 2026-12-03); `-e pyforge-scribe` is only for `scribe graph compile` with its graphify / cocoindex / postgres extras. `pixi run -e pyforge-guild llms-full-check` exits non-zero when the library catalog drifts from `pixi.toml`.
+- `bmad-estate-check` (repo scope, in `detectors-ci`) reds when `docs/reference/bmad-estate-llms-full.md` no longer matches its sources — reconcile with `pixi run -e pyforge-guild scribe catalog bmad-estate --write`, never by hand; `bmad-method-version-drift-check` (installed core vs the `pixi.toml` floor and upstream, warn-only) runs alone by name; `tea-test-review` (advisory, never a gate) is a `pyforge-guild` task.
 - Estate pin refresh (policy, six verbs, landing a batch): `docs/how-to/refresh-the-estate.md`; cadence gate: `pixi run -e pyforge-steward pyforge steward estate plan --due`.
 - CI pause registry and switches: `docs/how-to/pause-ci.md`; live inventory: `pixi run -e pyforge-steward pyforge steward ci status`.
 
@@ -300,7 +300,7 @@ always-on rule, unverified after compaction.
 
 ## Session guardrails
 
-Twenty-one of this file's own rules — the guild-task/local-recipes mix-up, an ad hoc `pip`/`conda`/`npx`
+Twenty of this file's own rules — an ad hoc `pip`/`conda`/`npx`
 install, a live `pixi add`/`pixi update`, `scripts/bmad-switch` from a worktree or with
 `BMAD_ACTIVE_PROJECT` set, a `git commit` on `main`/the primary checkout or carrying
 `Co-Authored-By`/AI attribution, `gh pr merge --squash`, `--admin` or a REST merge, a `gh pr create` missing `--repo
@@ -329,7 +329,7 @@ which adds no id: it fails closed on a hook payload it does not recognise on a g
 it cannot import what it needs, denying the call with a message naming the hook.
 
 **Gemini CLI, GitHub Copilot CLI, and Devin have no verified deny surface for this hook.** For
-them these twenty-one rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
+them these twenty rules and the three steward denials remain instruction-only, exactly as written elsewhere in this file — do not
 assume they are enforced there.
 
 **Cursor** registers the same script on `beforeShellExecution` and `preToolUse` (edits, deletes and

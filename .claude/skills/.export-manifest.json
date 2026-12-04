@@ -242,7 +242,7 @@
       }
     },
     "pyforge-steward": {
-      "active_version": "0.1.6",
+      "active_version": "0.1.7",
       "versions": {
         "0.1.0": {
           "ides": [
@@ -288,6 +288,13 @@
           "status": "archived"
         },
         "0.1.6": {
+          "ides": [
+            "other"
+          ],
+          "last_exported": "2026-12-03",
+          "status": "archived"
+        },
+        "0.1.7": {
           "ides": [
             "other"
           ],
@@ -350,5 +357,5 @@
       }
     }
   },
-  "updated_at": "2026-12-03T02:34:17.324262+00:00"
+  "updated_at": "2026-12-03T18:58:21Z"
 }

@@ -9131,3 +9131,225 @@ with its ledger key and tracked story spec; Story 29.5 amended in place (Surface
   finalize's push and the ruleset's bypass do not move (D20); only the operator installs a CLI, trusts a project,
   starts a cloud session or flips a `blocked` key; no `pixi add` or `pixi update`; no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-steward`.
+
+## 2026-12-03 — Nothing runs in `local-recipes`, and the estate's environments solve as one
+
+*Appended 2026-12-03 as a dated section (CHAIN-STANDARD § 3, step 1). It finishes what Stories 63.1, 63.6,
+67.1 and 117.8 began (the Guild default, no station on the factory environment, the laptop SBOM, the
+pull-request CFE lane) by moving the recipe factory itself off `local-recipes`, and by making one solve
+answer for every environment that can share it. Status: specced and minted the same day
+(spec-pyforge-steward CAP-187 to CAP-190, FR-61 to FR-64, Epic 159 with six `blocked` Stories). Nothing
+here changes the Foundry's shape; the Unifying Strategy owns it.*
+
+### The Dream
+
+Nothing the estate runs needs the 9.3 GB environment. The recipe factory (the conda-forge-expert scripts,
+their regression net, the recipe builds and the recipe MCP server) runs in one slim environment composed
+from features the estate already has, and every other task that still sat in the factory's table runs
+where its libraries already are. `local-recipes` stays in `pixi.toml` as a definition nothing calls. And
+no two environments disagree about the version of a library they share: the environments that can solve
+together do so once, so what the type gate checks is what a station suite tests and what a dispatch runs.
+
+### What is real (verified 2026-12-03)
+
+- **The environment.** `local-recipes` declares 221 dependencies (11 more on linux-64) and 107 tasks; its
+  lock is 1,157 packages on linux-64, 2,295 MB to download and 9.3 GB on disk.
+- **What the factory imports.** The 76 CFE scripts import 13 third-party modules, all light (`requests`,
+  `yaml`, `ruamel`, `packaging`, `truststore`, `conda_forge_metadata`, `pyarrow`, `rattler`, `zstandard`,
+  `jinja2`, `tomli`, `google`, `vdb`), and none of `dagster`, `transformers`, `llama.cpp` or `wagtail`.
+  `mcp_parity.py` imports `pyforge.marshal`, and the meta tests read the installed `bmad_loop` package.
+- **What the net needs.** The full `test-ci` selection run in `pyforge-guild` passes 9,644 tests and fails
+  33, every one for a missing package: `pyarrow`, `conda-forge-metadata`, `conda-smithy`, and one skip for
+  `conda-build`. In `pyforge-foundry-full` it passes 9,703; only `conda_smithy` is missing there.
+- **Who still calls the environment.** One CI job (`cfe-regression-net`, the full net, after freeing the
+  runner's disk); the tracked MCP configs `.cursor/mcp.json` and `.agents/mcp_config.json`; the recipe MCP
+  server's build call; six files that read the conda-forge pinning file at `.pixi/envs/local-recipes/conda_build_config.yaml` (`conda_forge_server.py` twice; the two shell scripts warn and the Python sites fall back to a literal default when it is absent) and three tests that read or fake that path; the evals driver; `scripts/fleet_scan.py`'s detector fallback; `steward estate verify` through `verify-env`, whose script hard-codes the environment's name and imports `conda_smithy`; `bootstrap_data.py`, which spawns `pixi run -e local-recipes <task>` eight times; two rows of `docs/governance/machine-readiness.yaml` (`mcp-conda-forge-server` and the `cfe-data` remedy); `recipes/copilot-cli/update.py` and `_bmad/custom/bmad-review.toml`; one script's hard-coded `gh` path; three more tracked MCP configs queued behind the blocked Stories 158.3 to 158.5; and, outside the repository,
+  the operator's `~/.claude.json`, whose `gemini` and `conda_forge_server` entries run the environment's
+  `python3` directly.
+- **The task table.** Of the 107 tasks, 64 are CFE command lines, 5 are CFE test tasks, 8 build recipes,
+  10 are Guild-type (their libraries are already in `pyforge-guild`), 4 drive the Kedro prototype, 15 are
+  `wiki-*` (11 of them name modules `src/sentinel` does not have) and one is `test-packaging`, whose
+  description cites `openpyxl` although no file under `tests/packaging` mentions it.
+- **The session hook keys on the name.** The denial of an outward `submit-pr` or `prepare-pr` run through
+  a pixi task holds only when the environment is `local-recipes`; the same task under another environment
+  name is not denied.
+- **Drift today.** `pixi.toml` has no solve-group. On linux-64, 161 of 1,440 package names resolve to more
+  than one version across environments; among the 21 environments the trial grouped first, 54.
+- **The trial.** On a scratch copy of the manifest and lock, one solve-group over 25 existing environments
+  plus a new `cfe` environment solves on linux-64, osx-arm64-min and win-64 with no package at two versions.
+  Adding `cfe` moves no other environment. Composed from the `pyforge-marshal` and `pyforge-doctor`
+  features with `build` and `grayskull`, `cfe` is 462 packages, 533 MB to download and about 1.9 GB on
+  disk, with no `transformers`; the full CFE net passes 9,703 tests in it, and its 7 failures are the two
+  kinds named below under *Lint* and *Two failures*. The pinning file sits at the new environment's
+  prefix. In the grouped lock `pyarrow` is 25.0.1, `dagster` 1.13.28 and `protobuf` 7.35.1, and
+  `pyforge-ci` keeps the same package names. 24 station and Guild test tasks were run on that lock
+  against the real tree: 22 exit 0, and the two that do not fail the same way on today's lock.
+- **Lint.** `conda-smithy` cannot enter the group: its 3.x line needs `py-rattler <0.23` (the group holds
+  0.27), which is the open upstream row `sbom-conda-smithy-co-solve`. Reached through `pixi exec` the lint
+  leg works, at a cost of about 40 s over the suite, and the floating spec resolved 2026.11.6, newer than
+  any version the lock names. Six stub tests fail: two because the stub written for 3.62.0 no longer
+  stops the linter's hints fetch, and four because they import `conda_smithy` in the test process, which
+  the new environment does not carry.
+- **A scratch environment needs the real sources.** Path packages install as editable. A trial that
+  copies the packages makes marshal's tree-read guard and steward's repository walk fail for a reason
+  the lock did not cause; pointing the trial at the real package sources removes it.
+- **Trial results carry the day's index.** The re-solve read conda-forge on 2026-12-03, so some version
+  moves are that day's releases and not the group's effect.
+
+### Operator rulings (2026-12-03)
+
+1. **`local-recipes` stays defined and nothing calls it.** It is not deleted from `pixi.toml`; no workflow,
+   task or code path invokes it.
+2. **No version drift, by construction.** Slim environments never resolve a shared library to different
+   versions; solve-groups and shared features guarantee it in the lock. Dependency lists are composed from
+   features, never copied, and the estate keeps as few environments as the work needs.
+3. **Lint through `pixi exec`.** `conda-smithy` is not installed in the new environment.
+4. **One strict group.** Every environment that can solve with the union does, in one solve-group. The
+   alternative, a second group split at atlas, was declined.
+5. **The group moves to `pyarrow` 25.** This replaces the same day's first answer (hold 24): a floor does
+   not hold a version, a ceiling would need a new pin-policy hold, and the one recorded reason for 24, an
+   osx-arm64 gap in `pyarrow-core` 25, no longer holds (the lock resolves its builds on all three
+   platforms). `vuln-db`, which already asked for 25, joins the group.
+
+### The shape the Spec pass starts from
+
+One new environment, `cfe`, and two new features: a dependency feature that holds only what the composed features lack for the factory (today `pyarrow`; `rattler-build` and `conda-forge-metadata` are `pyforge-mason`'s own pins, which `cfe` names by composing that feature or one shared declaration and never copies, the solve re-trialed) and a `.env` activation the way `local-recipes` has it, and a tasks-only feature that receives the 77 CFE, test and build tasks by header
+rename, as `guild-tasks` did in Story 63.1. The dependency feature is also composed into
+`pyforge-foundry-full`, so the union environment stays the proof that the group solves. The Guild-type
+tasks move to `guild-tasks`. The pinning file is read from the running environment's prefix. The lint leg
+calls `pixi exec` with one exact pin kept in one place; its stub is ported to the pinned version, and the
+four tests that import `conda_smithy` get a lane that has it. The hook's submission denial moves off the environment's name first; then its refusal of a task run through `local-recipes`, today limited to the Guild tasks, is generalised to every task another environment provides, with its roster row and tests, as the tasks move. Every caller listed above is re-pointed, and
+a repository-wide guard, the wider form of the station guard of `spec-pyforge-steward:CAP-152`, reds any
+active path that names the environment. The solve-group lands after that, as its own lock change. Raising
+`pyarrow` to 25 edits atlas's package manifest and `pyproject.toml`, which dates atlas's chain forward.
+
+It works with `spec-pyforge-steward:CAP-5`, `spec-pyforge-steward:CAP-152`, `spec-pyforge-steward:CAP-167`
+and `spec-pyforge-steward:CAP-175`, and with `fnd:CAP-12` and `fnd:CAP-13`. The CFE surface stays under
+conda-forge-expert and `spec-pyforge-mason`; a change to it lands as a CFE retro.
+
+### The edge of the group
+
+Eleven environments stay outside, each for a stated reason, and the list is derived and checked the way
+`docs/foundry/sbom-gaps.md` is, never kept by hand.
+
+- `local-recipes`: by ruling 1.
+- `grayskull`: its `crm` feature caps `click <=8.4.1` while `httpx2` needs `click >=8.4.2`. The solver
+  refused it on 2026-12-03. Upstream row `sbom-crm-click-cap`.
+- `conda-smithy`: `py-rattler <0.23`. The solver refused it on 2026-12-03. Upstream row
+  `sbom-conda-smithy-co-solve`.
+- `python-agent-platform`: upstream row `sbom-python-agent-platform-co-solve`.
+- `platform-dev`, `platform-ci-test`, `dbgpt-sidecar`, `mcp-host`: the platform family, whose manifests document disjoint `fastapi` and `mcp` lines. Not trialed.
+- `platform-object-storage`, `bmad-ui`, `bmad-suite-full`: standalone linux-64 environments. Not trialed; the object-storage feature already solves inside the group through `pyforge-foundry-full-stack`, so `platform-object-storage` is trialed first.
+
+An environment joins when its reason is gone. `pyforge-foundry-full-stack` must be in the group: it
+composes the atlas feature, and left outside it drifted from the union by 45 packages in the trial.
+
+### What done means
+
+Done is the repository's own bar on the real change: a full-scope `pr-preflight` that exits 0 and
+`detectors-ci` at exit 0. The scratch results above are evidence for the design, not that bar. Four lanes
+were not run in scratch and each must pass on the real change: `lint-types` (ruff and mypy on the shifted
+versions), the Platform CI suite, the coverage gates, and the docs-site and Pages build. Beyond the bar:
+the full CFE net is green in `cfe` with no disk-freeing step; the guard finds no active reference to the
+environment; the hook denies an outward submission run from `cfe`; a lock-parity check finds no package
+at two versions inside the group; and `environment.yaml` is regenerated in the same change.
+
+### Two failures this effort does not own
+
+Both fail on today's lock, on this checkout only, and CI's clean checkout is green; no workflow's path rules select either test for this effort's diff. They are herald's and doctor's, each through its own chain entry. No tracked row names them yet, and whether to mint deferred-work rows or let clean checkouts stand is the operator's (a Spec Open Question); this effort names no precondition on them.
+
+- **Herald.** `test_herald_has_no_design_transport_left_to_construct` fails where an untracked
+  `pyforge/herald/transport/` directory survives from before the 2026-11-28 retirement, holding only a
+  stale `__pycache__`: `find_spec` reads it as a namespace package. A test of what the package ships
+  should not turn on leftover bytecode. Herald's to fix.
+- **Doctor.** `test_bmad_artifacts_integrity` reports the untracked Tier-3 file
+  `pyforge-marshal/implementation-artifacts/agy-smoke-136-2-2026-12-02.md` as `uncovered`: the drift check
+  has no classification rule for it. That reds `test-ci-meta`, the pull-request lane's local twin, on any
+  machine that holds the file. Doctor's to fix.
+
+**Closed 2026-12-03.** The operator ruled "Yes, fix both" and both were fixed through their own stations' chains, not as deferred-work rows: herald Epic 71 / Story 71.1 and doctor Epic 82 / Story 82.1 (PR #2473, merged). This section stays as the record of why this effort left them out.
+
+### Operator rulings (accepted 2026-12-03)
+
+The operator accepted the seven recommendations this section was drafted on, the same day, and then ruled
+on the one question that had none (13); rulings 14 and 15 confirm the two assumptions the Spec pass made, and ruling 16 releases the Epic. They continue the numbering of the rulings above.
+
+6. **`local-recipes` after the move.** It is frozen as it is. It keeps composing the task features for one
+   rollback window, during which the hook refuses any task a slim environment provides, and then loses
+   them; the Spec pass names the window. Its dependencies shrink only on a later ruling about its purpose
+   (a rollback path, a personal lab, or a reference list).
+7. **The 15 `wiki-*` tasks retire.** `src/sentinel` stays untouched until scribe, whose Dream claims
+   sentinel, rules on archive or fold.
+8. **The Kedro prototype's four tasks move to the `pyforge-atlas` feature.** `graphviz2drawio` exists in
+   no slim environment, so the prototype's draw.io export is skipped there.
+9. **`~/.claude.json` is the operator's to re-point.** No repository code writes it and no agent does.
+   The operator moves its two entries to the tracked launch form once `cfe` exists, and `steward init`
+   flags any MCP entry that resolves into the factory environment.
+10. **Delivery is one Epic landed twice:** the decoupling first and the solve-group second, because the
+    second rewrites the lock for every environment.
+11. **The environment is `cfe`,** composed from the marshal and doctor features and never from the whole
+    Guild feature, which would bring `transformers` back.
+12. **The optional heavies.** `google-cloud-bigquery` is not carried (Phase P has never run against this
+    checkout's atlas) and is recorded as a named gap. `test-packaging` moves to the `pyforge-atlas`
+    feature with its description corrected.
+
+13. **`conda-forge-pinning` joins the `pyforge-mason` feature.** Mason's environment has no pinning
+    package today, so `mason recipe build` runs without the overlay unless the factory environment happens
+    to be installed; with the package, the verb reads the file from its own prefix. It is 67 KB with no
+    dependencies. The other course, the verb dispatching into `cfe`, was declined: it makes station code
+    depend on a second environment at run time, which `spec-pyforge-steward:CAP-152` exists to prevent. In
+    the trial the line reached `pyforge-mason` and `pyforge-container` and not `pyforge-guild`, which
+    takes mason as a package and not through that feature; with the same line in the Guild feature,
+    `pyforge-guild` and `default` gain the package, no other environment moves and the group stays without
+    drift.
+14. **The rollback window ends with Story 159.6.** Ruling 6 left its length to the Spec pass, which read it as the merge of the Epic's last Story, the one that stops the environment composing task features, after the solve-group landing. The operator confirmed that reading on 2026-12-03 ("Confirm both"), so the window covers the solve-group landing as well as the move of the tasks.
+15. **`cfe`'s size bound is 2.5 GiB on disk.** The bound CAP-5 holds the Guild to, against about 1.9 GB measured in the trial (462 packages, 533 MB download). The operator confirmed it on 2026-12-03 ("Confirm both").
+16. **Epic 159 is released: all six Stories leave `blocked` for `backlog`.** The operator ruled it on 2026-12-03 ("Release all six"), after being told that a `backlog` key is something an unattended drain can pick up. `backlog` makes the six drain-queueable, and none can launch until its story spec exists (`MRS-DISP-005`: no `spec-159-*` is tracked on 2026-12-03). Steward drains serially (`max_parallel = 1`); serial mode only orders by Deps and never gates on them, and the Deps parser reads only `S-`-prefixed ids, so it reads none of this Epic's. Author the story specs in Deps order and start each run only after its predecessor is `done`; only a parallel wave holds a Story whose declared Deps are not all done. The release went through an isolated feed and `sprint-ledger-sync --allow-regression`, which names each key.
+
+**Constraints:** `local-recipes` is never deleted and `[feature.local-recipes.dependencies]` keeps its
+name, because four readers parse it as data; a task name lives in one feature of an environment; a
+dependency list is composed by feature name, never copied; no pin is lowered and no hold is added to make
+a solve pass; the lock moves by `pixi lock` alone; `conda-smithy` and `crm` stay out of the group until
+their upstream rows close; nothing is opened upstream without the operator's ask; the operator's
+`~/.claude.json` is never written by an agent; the two checkout-local failures are herald's and doctor's
+through their own chain entries, with no precondition on this effort. Owner `spec-pyforge-steward`.
+
+### Operator rulings (implementation, 2026-12-03)
+
+Made in the implementing session, after the Epic was released. They continue the numbering above and
+supersede, where they say so, rulings 6, 7 and 10 and the edge list in *The edge of the group*.
+
+17. **One PR, and the rollback window closes in the same merge** ("One PR, window closes in the same
+    merge"). Supersedes ruling 10's two landings. All six Stories land on one branch; the window of rulings
+    6 and 14 opens and closes inside it, so `main` never holds an environment that composes task features
+    another one provides. No window refusal is built, the guard carries no window exemption, and the hook's
+    `guild-task-via-local-recipes` rule retires as dead text: `local-recipes` composes no task feature.
+18. **`local-recipes` is the operator's personal lab** ("local recipes stays as personal lab"). It answers
+    ruling 6's question about its purpose. It stays defined, outside every solve-group, and nothing tracked
+    calls it; its dependency table is the operator's, and no agent shrinks or edits it unasked.
+19. **`src/sentinel` is archived with the tasks** ("Archive it with the tasks"). Supersedes ruling 7's
+    wait for scribe. `src/sentinel/` moves to `archive/src/sentinel/` and `conf/base/knowledge.yml` to
+    `archive/conf/base/knowledge.yml`, structure-preserving; its four tests are archived with it, so the
+    named gap of an uncollected test closes.
+20. **The two upstream rows stay drafted** ("Keep drafted, decide later"). `sbom-conda-smithy-co-solve` and
+    `sbom-crm-click-cap` are not opened; nothing goes upstream without the operator's ask.
+21. **The `conda-smithy` environment retires and `grayskull` stays** ("Retire conda-smithy, keep
+    grayskull"), on the deep trial of 2026-12-03. The environment's last caller, the `lint` task, reaches the
+    linter through `pixi exec` at the one pin (Story 159.3). The `conda-smithy` and `shellcheck` features
+    stay defined, because `docs/foundry/sbom-gaps.md` derives rows from them, and the lab composes both, so
+    pixi reports no unused feature. `grayskull` keeps one live caller (`conda_forge_server.py` runs `pixi run
+    -e grayskull pypi`) and its `crm` cap.
+22. **`platform-dev` and `python-agent-platform` share a second solve-group, `platform`** ("Yes, group the
+    two"). They solve together and not with the union; `sbom-python-agent-platform-co-solve` stays their
+    upstream row.
+
+**Realization (2026-12-03).** The deep trial put `platform-object-storage`, `bmad-ui`, `bmad-suite-full`,
+`mcp-host` and `platform-ci-test` in the group under ruling 4: each solves with the union, so 31
+environments are in `estate`. Joining moved resolved versions and no declared pin: `platform-ci-test`
+resolves `docutils` 0.22.4, `ipython` 8.37.0 and older `virtualenv` and `filelock`, and the group resolves
+`filelock` 3.32.6, `tomlkit` 0.13.2, `zstd` 1.5.7 and `importlib-metadata` 8.7.1. Five environments stay
+outside, each with a row in `docs/foundry/solve-group-edge.yaml`: `local-recipes` (ruling 18), `grayskull`
+(the `crm` cap), `platform-dev` and `python-agent-platform` (group `platform`, ruling 22) and
+`dbgpt-sidecar`. The `conda-smithy` row of *The edge of the group* is stale on that trial: the solver's
+refusal came from this repository's own `<4` hold on the feature, not from `py-rattler`, and the operator
+kept the upstream row drafted rather than reopen it.

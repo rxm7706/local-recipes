@@ -41,8 +41,9 @@ runs under every environment whose feature list includes `<name>` --
 purpose-built environment carrying only its own declared features.
 
 **Laptop install:** `pixi install -e pyforge-foundry-full` — the locked SBOM for
-everyday PyForge work. Use `local-recipes` only when you need the full recipe
-factory (~10 GB); see `AGENTS.md` and `docs/tutorials/getting-started.md`.
+everyday PyForge work. The recipe factory runs in `cfe` (about 2 GB); `local-recipes`
+is the operator's personal lab, and nothing the estate runs invokes it; see `AGENTS.md`
+and `docs/tutorials/getting-started.md`.
 """
 
 

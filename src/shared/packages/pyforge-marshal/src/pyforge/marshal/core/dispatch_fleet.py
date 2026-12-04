@@ -29,7 +29,14 @@ from .dispatch import canonical_repo_root, find_declared_surface_overlaps
 from .dispatch_harness_done import is_followup_review_spec, parse_spec_status
 from .identity import MalformedStoryKeyError, StoryKey, normalize, render_feed_key
 from .promotion import SPEC_STATUS_DONE, SpecStatusReader, corroborated_merged_story_keys
-from .spec_deps import ready_backlog, story_transitively_depends_on
+from .spec_deps import (
+    DEPS_FIELD_RE,
+    STORY_HEADING_RE,
+    ParsedDeps,
+    parse_deps_field,
+    ready_backlog,
+    story_transitively_depends_on,
+)
 
 #: Journal kind for one fleet-drain cycle (intent/outcome pair).
 KIND_FLEET_CYCLE = "dispatch-fleet-cycle"
@@ -468,28 +475,11 @@ def normalize_station_slug(raw: str) -> str:
     return text if text.startswith(STATION_SLUG_PREFIX) else f"{STATION_SLUG_PREFIX}{text}"
 
 
-# Story 28.12 (CAP-14): dependency-derived dispatch ordering. Regex shapes
-# mirror ``pyforge.doctor.sources.deps`` -- marshal restates them (AD-13) so
-# core stays doctor-free; the conformance test pins parity separately.
-_STORY_HEADING_RE = re.compile(
-    r"^### Story (?P<pe>\d+)\.(?P<pn>\d+[a-z]?): ?"
-    r"(?P<title>.*?)(?:\s*\*\(.*?\)\*)?\s*$",
-    re.M,
-)
-_DEPS_FIELD_RE = re.compile(r"\*\*(?:Deps|Depends on):\*\* ?(.*?)(?:\s*•|\n|$)")
-_DEP_RE = re.compile(
-    r"(?:(?P<station>[a-z][a-z0-9-]*):)?S-(?P<epic>\d+)\.(?P<num>\d+[a-z]?|\*)",
-    re.I,
-)
-_NO_DEP_RE = re.compile(r"^\s*(?:—|–|-|none|nothing|n/?a)(?![\w-])", re.I)
-
-
-@dataclass(frozen=True)
-class ParsedStoryDeps:
-    """One story's machine-readable dependency declaration."""
-
-    story_keys: tuple[StoryKey, ...] = ()
-    whole_epics: tuple[int, ...] = ()
+# Story 28.12 (CAP-14): dependency-derived dispatch ordering. The grammar of a ``**Deps:**``
+# field lives in ``spec_deps`` and nowhere else (spec-pyforge-marshal CAP-152: one shared
+# dependency helper): the gate and this queue order read a field through the same function, so a
+# bare ``159.1`` and a prefixed ``S-159.1`` are one dependency in both.
+ParsedStoryDeps = ParsedDeps
 
 
 def station_epics_paths(repo_root: Path, slug: str) -> tuple[Path, ...]:
@@ -514,9 +504,13 @@ def _story_key_from_dep_num(epic: int, num: str) -> StoryKey | None:
     return StoryKey(epic=epic, seq=int(match.group(1)), suffix=suffix)
 
 
-def parse_epics_dependencies(epics_text: str) -> dict[StoryKey, ParsedStoryDeps]:
-    """``{declaring_story: parsed_deps}`` from one epics-family document."""
-    headings = list(_STORY_HEADING_RE.finditer(epics_text))
+def parse_epics_dependencies(epics_text: str, *, station: str | None = None) -> dict[StoryKey, ParsedStoryDeps]:
+    """``{declaring_story: parsed_deps}`` from one epics-family document.
+
+    ``station`` is the station that owns the document (``steward`` or ``pyforge-steward``): an id a
+    ``**Deps:**`` field attributes to another station is that station's, not an edge of this queue.
+    """
+    headings = list(STORY_HEADING_RE.finditer(epics_text))
     out: dict[StoryKey, ParsedStoryDeps] = {}
     for index, match in enumerate(headings):
         block_end = headings[index + 1].start() if index + 1 < len(headings) else len(epics_text)
@@ -524,28 +518,9 @@ def parse_epics_dependencies(epics_text: str) -> dict[StoryKey, ParsedStoryDeps]
         declaring = _story_key_from_dep_num(int(match.group("pe")), match.group("pn"))
         if declaring is None:
             continue
-        deps_match = _DEPS_FIELD_RE.search(block)
+        deps_match = DEPS_FIELD_RE.search(block)
         deps_text = deps_match.group(1).strip() if deps_match else ""
-        if not deps_text or _NO_DEP_RE.match(deps_text):
-            out[declaring] = ParsedStoryDeps()
-            continue
-        story_keys: list[StoryKey] = []
-        whole_epics: list[int] = []
-        for dep_match in _DEP_RE.finditer(deps_text):
-            if dep_match.group("station"):
-                continue
-            epic = int(dep_match.group("epic"))
-            num = dep_match.group("num")
-            if num == "*":
-                whole_epics.append(epic)
-                continue
-            parsed = _story_key_from_dep_num(epic, num)
-            if parsed is not None:
-                story_keys.append(parsed)
-        out[declaring] = ParsedStoryDeps(
-            story_keys=tuple(story_keys),
-            whole_epics=tuple(sorted(set(whole_epics))),
-        )
+        out[declaring] = parse_deps_field(deps_text, station=station)
     return out
 
 

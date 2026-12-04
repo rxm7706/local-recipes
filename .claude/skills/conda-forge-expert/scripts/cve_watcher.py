@@ -10,9 +10,9 @@ CLI:
               [--only-increases] [--limit N] [--json]
 
 Pixi:
-  pixi run -e local-recipes cve-watcher
-  pixi run -e local-recipes cve-watcher --maintainer rxm7706 --since-days 7
-  pixi run -e local-recipes cve-watcher --only-increases --severity C
+  pixi run -e cfe cve-watcher
+  pixi run -e cfe cve-watcher --maintainer rxm7706 --since-days 7
+  pixi run -e cfe cve-watcher --only-increases --severity C
 """
 from __future__ import annotations
 

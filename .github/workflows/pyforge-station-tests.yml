@@ -87,8 +87,6 @@ on:
       - 'scripts/tests/**'
       - 'src/platform/**'
       - 'src/platform/config/flags.json'
-      - 'src/prototype/**'
-      - 'src/sentinel/**'
       - 'src/shared/packages/django-*/**'
       - 'src/shared/packages/django-pyforge/**'
       - 'src/shared/packages/pyforge-*/tests/**'
@@ -103,6 +101,7 @@ on:
       - 'src/shared/packages/pyforge-testing-kit/**'
       - 'src/shared/packages/pyforge-warden/**'
       - 'tests/packaging/test_openteams_handoffs.py'
+      - 'tests/scripts/test_pre_shell_hook.py'
   push:
     branches: [main]
     paths:
@@ -149,8 +148,6 @@ on:
       - 'scripts/tests/**'
       - 'src/platform/**'
       - 'src/platform/config/flags.json'
-      - 'src/prototype/**'
-      - 'src/sentinel/**'
       - 'src/shared/packages/django-*/**'
       - 'src/shared/packages/django-pyforge/**'
       - 'src/shared/packages/pyforge-*/tests/**'
@@ -165,6 +162,7 @@ on:
       - 'src/shared/packages/pyforge-testing-kit/**'
       - 'src/shared/packages/pyforge-warden/**'
       - 'tests/packaging/test_openteams_handoffs.py'
+      - 'tests/scripts/test_pre_shell_hook.py'
   workflow_dispatch:
 
 permissions:
@@ -576,6 +574,7 @@ jobs:
             src/shared/packages/pyforge-marshal/src/pyforge/marshal/cli/dispatch.py
             src/shared/packages/pyforge-mason
             tests/packaging/test_openteams_handoffs.py
+            tests/scripts/test_pre_shell_hook.py
           )
           warden_paths=(
             src/shared/packages/pyforge-warden

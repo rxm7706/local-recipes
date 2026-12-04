@@ -10,7 +10,7 @@ sources:
   - src/shared/packages/pyforge-atlas/src/pyforge/atlas/mcp/server.py
   - src/shared/packages/django-atlas/src/django_atlas_portal/mcp_asgi.py
   - src/shared/packages/django-pyforge/src/django_pyforge/mcp_http.py
-verified: 2026-12-02
+verified: 2026-12-03
 ---
 
 # MCP Server Architecture for Conda-Forge Recipes
@@ -135,7 +135,7 @@ were removed after a run of failures and stay off until one manual run comes bac
 the local cache by hand:
 
 ```bash
-pixi run -e local-recipes update-mapping-cache
+pixi run -e cfe update-mapping-cache
 ```
 
 `get_conda_name(pypi_name="<pkg>")` resolves cache-first through this subsystem during generation.

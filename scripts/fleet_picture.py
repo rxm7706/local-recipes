@@ -127,8 +127,8 @@ def _station_project_slug(bare_slug: str) -> str:
 def _safe_dispatch_ref_segment(raw: str, fallback: str) -> str:
     """Same sanitizer as marshal ``_safe_ref_segment`` (Story 22.9).
 
-    Inlined so ``pixi run -e local-recipes fleet-picture`` never imports
-    ``pyforge.marshal`` (that package is not in the local-recipes env).
+    Inlined so ``pixi run -e pyforge-guild fleet-picture`` never imports
+    ``pyforge.marshal`` (it was written when the reporter ran in an environment without that package).
     """
     cleaned = re.sub(r"[^A-Za-z0-9._-]+", "-", raw)
     cleaned = re.sub(r"\.{2,}", ".", cleaned).strip("-.")
@@ -139,7 +139,7 @@ def _dispatch_branch_candidates(bare_slug: str, story_key: str) -> tuple[str, ..
     """Expected dispatch branch names for ATTENTION matching (Story 28.23).
 
     Mirrors marshal ``dispatch_worktree_branch`` / ``legacy_dispatch_worktree_branch``
-    without importing that package — fleet-picture is a local-recipes reporter.
+    without importing that package — fleet-picture is a standalone reporter.
     """
     station = _station_project_slug(bare_slug)
     return (
@@ -800,7 +800,7 @@ def _dream_chain_watch_lines(findings: list[dict]) -> list[str]:
         ]
         lines.append(
             f"{len(gaps)} Dream(s) with no Spec (e.g. {', '.join(slugs)}) -- "
-            f"run `pixi run -e local-recipes dream-chain-check` for the full list"
+            f"run `pixi run -e pyforge-guild dream-chain-check` for the full list"
         )
     if unevaluable:
         lines.append(
@@ -902,7 +902,7 @@ def _baseline_drift_needs_lines(findings: list[dict]) -> list[str]:
         f"{len(findings)} unrecovered baseline-drift defer(s) -- real reviewed "
         f"work stranded by bmad-loop's stuck-orchestrator bug "
         f"(e.g. {slug}/{story} run {run}: real {real} != drifted {drifted}; "
-        f"{recover}) -- run `pixi run -e local-recipes baseline-drift-check` "
+        f"{recover}) -- run `pixi run -e pyforge-guild baseline-drift-check` "
         f"for the full list, then recover per "
         f"archive/docs/dreams/bmad-loop-baseline-drift.md"
     ]

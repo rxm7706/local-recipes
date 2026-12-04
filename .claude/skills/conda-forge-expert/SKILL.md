@@ -7,7 +7,7 @@ description: |
 
   USE THIS SKILL WHEN: creating or updating conda recipes, fixing conda-forge
   build failures, or performing any task related to conda packaging.
-version: 8.106.11
+version: 8.107.1
 allowed-tools: [conda_forge_server]
 ---
 
@@ -90,9 +90,9 @@ These are non-negotiable rules that override all other guidance.
 
 - **Laptop SBOM:** `pixi install -e pyforge-foundry-full` (fnd:CAP-12) — everyday PyForge /
   Guild work; run planning-chain tasks with `-e pyforge-guild`.
-- **Recipe factory at scale:** `pixi install -e local-recipes` (~10 GB) — required before
-  any `pixi run -e local-recipes …` command in this skill. Do not teach
-  `pixi install -e local-recipes` as the only install on onboarding docs.
+- **Recipe factory at scale:** `pixi install -e cfe` (~2 GB) — required before
+  any `pixi run -e cfe …` command in this skill. Do not teach
+  `pixi install -e cfe` as the only install on onboarding docs.
 
 ### Never Mix Formats in a Build Run
 `meta.yaml` and `recipe.yaml` **cannot coexist** in the same build run. The tooling will reject it. If both files exist (e.g., after `migrate_to_v1`), remove `meta.yaml` only after validating and successfully building the new `recipe.yaml`.
@@ -134,10 +134,10 @@ Python 3.10 was dropped from the conda-forge build matrix on **2026-09-02** (`co
 
 **Never hardcode the floor — read it.** It has now moved twice. The authority is
 conda-forge-pinning's own `conda_build_config.yaml`, and the local copy of it is
-`.pixi/envs/local-recipes/conda_build_config.yaml`:
+`.pixi/envs/cfe/conda_build_config.yaml`:
 
 ```bash
-grep -A 4 '^python_min:' .pixi/envs/local-recipes/conda_build_config.yaml
+grep -A 4 '^python_min:' .pixi/envs/cfe/conda_build_config.yaml
 ```
 
 Upstream source of record:
@@ -241,7 +241,7 @@ compiler-without-stdlib, plus a by-reference sentinel-key path). `tests/unit/tes
 asserts each defect is still rejected by its named check (`TEST-002`, `SEL-005`, `STD-001`,
 licence semantics, and so on). **Never edit a fixture to green a test.** Run the corpus with
 `pytest .claude/skills/conda-forge-expert/tests/unit/test_negative_corpus.py -q` or as part of
-`pixi run -e local-recipes test-ci`.
+`pixi run -e cfe test-ci`.
 
 ### New Scripts Resolve the Data Dir / Repo Root Through `_paths`, Never a Hand-Rolled Walk
 
@@ -263,7 +263,7 @@ divergence hit `REPO_ROOT` the same way — `bootstrap_data.py` walked one level
 far (`parents[5]`, landing above the real repo root) and `recipe_optimizer.py`'s
 `_read_conda_forge_python_floor()` walked one level too shallow (`parents[3]`,
 landing on `.claude/` itself), which meant it could never find the real
-`.pixi/envs/local-recipes/conda_build_config.yaml` pinning file and silently
+`.pixi/envs/cfe/conda_build_config.yaml` pinning file and silently
 fell back to its hardcoded default on every call since SEL-004 shipped.
 
 All four confirmed-wrong call sites now import `_paths`; the other ~26 duplicated copies
@@ -843,7 +843,7 @@ When asked to create or update a recipe, execute these steps in order. Each step
     - Run this before triggering a build to catch missing packages early (shift-left)
     - > *Skills: [`ci-cd-and-automation`] — shift-left: catch failures before the expensive build step.*
 
-7a. **Native build** (mandatory) — `trigger_build(mode="native", recipe="recipes/<name>")` <br>or `pixi run -e local-recipes recipe-build recipes/<name>`
+7a. **Native build** (mandatory) — `trigger_build(mode="native", recipe="recipes/<name>")` <br>or `pixi run -e cfe recipe-build recipes/<name>`
     - Runs `rattler-build build` directly on the host. Auto-detects the platform from `uname -ms`. Layers `conda-forge-pinning`'s `conda_build_config.yaml` over `.ci_support/<platform>.yaml` so `${{ python_min }}` resolves without context declaration (matches upstream CI behavior — see § Recipe Authoring Gotchas G2/G3).
     - Success: build starts (async); `get_build_summary()` shows `status: running` then `status: success`. Artifact lands under `build_artifacts/<config>/`.
     - All gates (steps 2–6) must pass before reaching this step — no exceptions
@@ -851,7 +851,7 @@ When asked to create or update a recipe, execute these steps in order. Each step
     - **Compiled recipes:** the host build verifies recipe correctness on one platform. Non-host platforms are **deferred to step 7b**, which is opt-in.
     - > *Skills: [`ci-cd-and-automation`] — no gate can be skipped; [`planning-and-task-breakdown`] — checkpoint here.*
 
-7b. **Docker build** (opt-in, user-authorized) — `trigger_build(mode="docker", config="linux64")` <br>or `pixi run -e local-recipes recipe-build-docker linux64`
+7b. **Docker build** (opt-in, user-authorized) — `trigger_build(mode="docker", config="linux64")` <br>or `pixi run -e cfe recipe-build-docker linux64`
     - Runs `python build-locally.py <config>` for full conda-forge CI parity (alma9 sysroot, isolated env, full bot toolchain). Requires Docker daemon access.
     - **Always opt-in.** Never invoke automatically — only when the user explicitly asks for "Docker build", "CI-parity check", "full platform coverage", or after a non-host platform failure on the staged-recipes PR.
     - Use 7b after 7a passes when:
@@ -882,7 +882,7 @@ When asked to create or update a recipe, execute these steps in order. Each step
     - If PR creation fails after a successful push, the result includes `branch` + `fork_branch_url` + a `hint` to retry just the PR step — no need to re-push
     - See [Pre-PR Quality Gate Checklist](#pre-pr-quality-gate-checklist) before calling
     - **Feedstock updates branch off here.** `submit_pr` targets `conda-forge/staged-recipes` — correct for **new** package submissions. For updates to an **existing** feedstock (version bumps, dep fixes, CI fixes), the PR target is `conda-forge/<name>-feedstock` directly, not staged-recipes. `lookup_feedstock(pkg_name=<name>)` returning `exists=True` is the signal — when it does, skip steps 8b + 9 and instead: (a) clone the feedstock, (b) copy `recipes/<name>/recipe.yaml` over `recipe/recipe.yaml`, (c) bump `build.number` (or reset to 0 on version bump), (d) open a PR against the feedstock. Steps 1–8 (gates + native build) apply identically to both paths.
-    - **Post-merge artifact fetch (v8.14.0)**: while monitoring the PR's Azure CI, use `download_pr_artifacts(pr_ref="...")` / `pixi run -e local-recipes pr-artifacts <pr>` to pull the `.conda` files CI just published into a local `file://` mamba channel — useful for reviewer smoke-tests ("install the artifact, not just read the diff"). Read-only, anonymous; manifest-cached so re-runs are no-ops. See [`guides/testing-recipes.md`](guides/testing-recipes.md) § "Downloading artifacts from a PR".
+    - **Post-merge artifact fetch (v8.14.0)**: while monitoring the PR's Azure CI, use `download_pr_artifacts(pr_ref="...")` / `pixi run -e cfe pr-artifacts <pr>` to pull the `.conda` files CI just published into a local `file://` mamba channel — useful for reviewer smoke-tests ("install the artifact, not just read the diff"). Read-only, anonymous; manifest-cached so re-runs are no-ops. See [`guides/testing-recipes.md`](guides/testing-recipes.md) § "Downloading artifacts from a PR".
     - > *Skills: [`shipping-and-launch`] — complete pre-submit checklist; [`git-workflow-and-versioning`] — atomic commit (`feat: add <name> recipe`); [`documentation-and-adrs`] — PR description must explain WHY.*
 
 **Retro→spec feed-forward (v8.13.0)**: when this skill area has a recent retro entry in `_bmad-output/projects/<project>/implementation-artifacts/retro-*.md`, pre-apply its known-gaps workarounds as Execution checklist items in the new recipe-authoring spec — do not assume the skill has been patched. The S1+S3 retros' C1 / C2 / R1 workarounds were pre-applied into S3's spec on 2026-06-11; result was zero step-04 PATCH iterations even before v8.13.0 landed the actual generator fixes. Verified pattern; treat retro entries as "expected workarounds until shipped" rather than "shipped fixes available."
@@ -905,7 +905,7 @@ Use the **move-aside + fresh-generate + diff + selective-apply** pattern:
 7. On approval: `rm -rf recipes/<name> && mv recipes/<name>.current recipes/<name>` to restore the live recipe as the base, then apply only the approved corrections via `edit_recipe` or `Edit`. Restoring the base avoids accidentally inheriting any grayskull-emitted bug (e.g., the line-folded source URL caveat below) that wasn't on the categorization list.
 8. Re-run steps 2–7 of the main loop (`validate_recipe` / `optimize_recipe` / `check_dependencies` / `scan_for_vulnerabilities` / build) on the merged result.
 
-**Bulk refresh waves (v8.99.0) — `refresh-wave`.** When the same refresh runs over many existing local recipes (a wave of the feedstock-refresh campaign), do not hand-roll a batch script: `pixi run -e local-recipes refresh-wave <manifest> [--apply] [--gates] [--build]` (`scripts/refresh_wave.py`) bumps each `recipes/<name>/` to its feedstock's published version through `recipe_editor` only. The manifest (YAML or JSON) names a `track` (`A` sole-maintainer, `B` co-maintained), a `wave` id and the `recipes` (optional per-recipe `feedstock` and `version`). It is dry-run by default and writes only its report (`.claude/data/conda-forge-expert/refresh-waves/<track>-<wave>/report.{json,md}`; `report.json` is the resume state). It is the autotick path's structural sibling, not a replacement for the diff-before-apply pattern above: it refreshes version, `build.number` (reset to 0), sha256 and maintainers (union with the deployed list, G53), and everything else lands in the report as `needs-review`:
+**Bulk refresh waves (v8.99.0) — `refresh-wave`.** When the same refresh runs over many existing local recipes (a wave of the feedstock-refresh campaign), do not hand-roll a batch script: `pixi run -e cfe refresh-wave <manifest> [--apply] [--gates] [--build]` (`scripts/refresh_wave.py`) bumps each `recipes/<name>/` to its feedstock's published version through `recipe_editor` only. The manifest (YAML or JSON) names a `track` (`A` sole-maintainer, `B` co-maintained), a `wave` id and the `recipes` (optional per-recipe `feedstock` and `version`). It is dry-run by default and writes only its report (`.claude/data/conda-forge-expert/refresh-waves/<track>-<wave>/report.{json,md}`; `report.json` is the resume state). It is the autotick path's structural sibling, not a replacement for the diff-before-apply pattern above: it refreshes version, `build.number` (reset to 0), sha256 and maintainers (union with the deployed list, G53), and everything else lands in the report as `needs-review`:
 - a hashed or version-baked `source.url`, a recomputed sha256 that differs from the feedstock's, a feedstock tag that differs from the published version (landmine 1), or a `host`/`run` difference from the feedstock (G96, `dependency-fix`; a maintainer-commented pin is never changed, landmine 12). It never rewrites a `source.url`.
 - A feedstock still on v0 keeps its local `meta.yaml`, rewritten byte-for-byte from the feedstock (C1; never renamed, moved or deleted; `--build` targets `recipe.yaml` explicitly); a v1 feedstock drops the local `meta.yaml` (C2, G94). A missing local directory or `recipe.yaml` is `blocked` (v0-to-v1 authoring and create-missing stay manual steps).
 - Every write is re-checked (parses; one `#### CFE metadata`, one `cfe-conda-name` (G92); no new FMT-001) and restored on failure; the run is local only (no `git`, PR, fork, submit or ship step), so landing the result is still your explicit step.
@@ -918,7 +918,7 @@ Use the **move-aside + fresh-generate + diff + selective-apply** pattern:
 - **A recipe with no CFE metadata block stops the driver in both modes (v8.99.1).** Refresh reports `no-cfe-block`. `--repair` reports the same cause two other ways: `failed` with `write-check: cfe-metadata-block-count=0; cfe-conda-name-count=0`, or `needs-review` with `indent-repair-refused: #### CFE metadata count changed`. Both mean the block is absent, not that it changed. When the only repair is a URL, a `--repair` dry-run still lists such a recipe as `would-repair`, because the write check runs only under `--apply`. When a recipe also has no `extra.cfe-upstream-name`, the URL repair reads the dist name from the feedstock's PyPI URL, and it can read only a literal path segment, so the conda-forge v0 default `{{ name[0] }}/{{ name }}` gives `no-dist-name`. Add the canonical CFE block by hand, with `cfe-upstream-name` (§ *Never Add AI Comments Inline*, canonical layout), then rerun the wave; that clears both reasons.
 - **`url-unrenderable: … uses a variable outside context`** fires only when a URL expression cannot be rendered from `context`: an undefined name, or a rattler-build function such as `env.get`. Since v8.105.0 (mason Story 25.21) `${{ name[0] }}`, `${{ name | replace('-', '_') }}` and a context value that names another all render, through `recipe_editor.render_source_url`, which `calculate_hash` shares. The recipe keeps its own form: the driver renders the URL and never rewrites it. The literal form stays canonical for a new recipe (§ *PyPI `source.url` Must Use the `pypi.org/packages/...` Pattern*). `calculate_hash` refuses a URL that does not render, before any download.
 - Before you write a batch manifest, scan its recipes for a missing CFE block, and put only the clean ones in the driver batch. The rest need the hand step first. Run a dry wave with `--render-check` first to list what cannot render.
-- **`--render-check` (v8.105.0, mason Story 25.21).** It runs `rattler-build build --render-only` with the build's own variant configs on each recipe, with or without `--apply`, and writes no recipe. `--build` implies it for each recipe it would build, before the first write. A recipe that fails ends `needs-review` with `render-failed: <error>`, unedited, with no gate and no build, and its output in `logs/<name>.render.log`. A `render-failed` row is terminal and resumes until the recipe changes, so a failure that was not the recipe's needs `--force` on the rerun. A worktree with no `.pixi/envs/local-recipes` has no pinning config, so the check fails on every recipe that needs `python_min`: run the driver with that file in place. A check that timed out or found no `rattler-build` ends `failed` with `render-check-unavailable`, which a rerun retries.
+- **`--render-check` (v8.105.0, mason Story 25.21).** It runs `rattler-build build --render-only` with the build's own variant configs on each recipe, with or without `--apply`, and writes no recipe. `--build` implies it for each recipe it would build, before the first write. A recipe that fails ends `needs-review` with `render-failed: <error>`, unedited, with no gate and no build, and its output in `logs/<name>.render.log`. A `render-failed` row is terminal and resumes until the recipe changes, so a failure that was not the recipe's needs `--force` on the rerun. An environment whose prefix has no `conda_build_config.yaml` has no pinning config, so the check fails on every recipe that needs `python_min`: run the driver in `-e cfe`, whose `conda-forge-pinning` puts that file in place. A check that timed out or found no `rattler-build` ends `failed` with `render-check-unavailable`, which a rerun retries.
 - **Build logs (v8.105.0, mason Story 25.21).** Every build's output, ANSI-stripped, stays in `logs/<name>.log` in the report directory, and the report row names it in `build.log`. A rerun overwrites it. Read the cause there; a wave needs no `rattler-build` shim.
 - **`--rebuild` re-builds what is already current (v8.103.0, mason Story 25.17).** Without it, `--build` runs only on a recipe the wave refreshed, so a recipe whose version already matches its feedstock never gets a build-written record. With `--apply --build --rebuild` an `already-current` recipe is gated and built too; a dry-run `already-current` record without a build is not resumed. The report's `build` row now carries `datetime` (the one stamp written into the recipe) and `stamped`; the driver stamps all four `cfe-local-build-*` keys or none, and `stamped: false` with a note means the recipe kept its older record (a key missing or not there exactly once). A run table reads back mechanically: each row's status and datetime must equal the recipe's record (G124).
 - **What `--rebuild` does not do (known driver gaps, mason Story 25.17).** On an `already-current` recipe it runs no C1/C2 `meta.yaml` mirror or removal, no G53 maintainer union and no G96 dependency diff; across all recipes it never compares `build.number`, entry points, tests, `about.license_file`, `source.patches` (a patch the feedstock dropped, as pgjdbc's shade patch at 42.7.14, survives a bump), `conda-forge.yml` or a recipe-folder CBC with the feedstock, reads only top-level `requirements` (a multi-output recipe gets no G96 diff, and a G72 suite's bundle versions go stale), files a clean build whose test `pip check` failed as `failed`, never cleans `build_artifacts/<name>` between passes (G68), and dates its CFE comment lines in UTC. Story 25.17 found five stale `meta.yaml` mirrors, a `meta.yaml` beside a v1 feedstock, three dropped deployed maintainers and two G96 drifts this way. After a `--rebuild` pass, check each recipe against its feedstock by hand for those items.
@@ -980,13 +980,13 @@ narrative.
 ```bash
 # Recommended (v8.0.0+) — persona-aware preset bundle. `maintainer` is
 # the documented default for the most common operator.
-pixi run -e local-recipes bootstrap-data --profile maintainer
-pixi run -e local-recipes bootstrap-data --profile admin      # channel-wide
-pixi run -e local-recipes bootstrap-data --profile consumer   # air-gapped
+pixi run -e cfe bootstrap-data --profile maintainer
+pixi run -e cfe bootstrap-data --profile admin      # channel-wide
+pixi run -e cfe bootstrap-data --profile consumer   # air-gapped
 
 # Legacy invocations still work (explicit env wins over profile):
-pixi run -e local-recipes build-cf-atlas             # default phases
-PHASE_E_ENABLED=1 pixi run -e local-recipes build-cf-atlas  # incl. cf-graph
+pixi run -e cfe build-cf-atlas             # default phases
+PHASE_E_ENABLED=1 pixi run -e cfe build-cf-atlas  # incl. cf-graph
 PHASE_N_ENABLED=1 PHASE_N_MAINTAINER=rxm7706 ...     # add live GitHub data
 ```
 
@@ -1295,13 +1295,13 @@ test:
    **Local rattler-build implication.** When invoking rattler-build directly (outside conda-forge CI), pass conda-forge-pinning as an additional variant config so `${{ python_min }}` resolves to its default:
 
    ```bash
-   pixi run -e local-recipes rattler-build build \
+   pixi run -e cfe rattler-build build \
      --recipe recipes/<name>/recipe.yaml \
      --variant-config .ci_support/linux64.yaml \
-     --variant-config .pixi/envs/local-recipes/conda_build_config.yaml
+     --variant-config .pixi/envs/cfe/conda_build_config.yaml
    ```
 
-   The `local-recipes` pixi env already installs `conda-forge-pinning`; its `conda_build_config.yaml` lands at `.pixi/envs/local-recipes/conda_build_config.yaml`. Without the second `--variant-config`, recipes referencing `${{ python_min }}` will fail to render with `Template rendering failed: undefined value`.
+   The `cfe` pixi env already installs `conda-forge-pinning`; its `conda_build_config.yaml` lands at `.pixi/envs/cfe/conda_build_config.yaml`. Without the second `--variant-config`, recipes referencing `${{ python_min }}` will fail to render with `Template rendering failed: undefined value`.
 
 ---
 
@@ -1391,7 +1391,7 @@ extra:
 | Tool | Description | Example |
 |---|---|---|
 | `generate_recipe_from_pypi` | Creates a new recipe from a PyPI package via grayskull, with conda-forge post-processing (rewrites `tests[].python.python_version` to the `[python_min, "*"]` list form per [staged-recipes#32857 r3039190932](https://github.com/conda-forge/staged-recipes/pull/32857#discussion_r3039190932)) | `generate_recipe_from_pypi(package_name="numpy")` |
-| `generate_recipe_from_npm` | **Canonical npm pattern** (npm pack + npm install --global + pnpm-licenses). Handles scoped packages (`@openai/codex` → conda name `codex`). Flags: `--source-mode {npm,github,auto}`, `--prepare-fix`, `--test-mode`, `--inline-build`, `--with-build-bat`, `--no-bin-links`, `--no-third-party-licenses`, `--validate`. Pixi: `pixi run -e local-recipes generate-npm -- husky` | `recipe-generator.py npm husky` |
+| `generate_recipe_from_npm` | **Canonical npm pattern** (npm pack + npm install --global + pnpm-licenses). Handles scoped packages (`@openai/codex` → conda name `codex`). Flags: `--source-mode {npm,github,auto}`, `--prepare-fix`, `--test-mode`, `--inline-build`, `--with-build-bat`, `--no-bin-links`, `--no-third-party-licenses`, `--validate`. Pixi: `pixi run -e cfe generate-npm -- husky` | `recipe-generator.py npm husky` |
 | `generate_recipe_from_cran` | R package from CRAN via rattler-build | `recipe-generator.py cran ggplot2` |
 | `generate_recipe_from_cpan` | Perl package from CPAN via rattler-build | `recipe-generator.py cpan Moose` |
 | `generate_recipe_from_luarocks` | Lua package via rattler-build | `recipe-generator.py luarocks lua-cjson` |
@@ -1419,7 +1419,7 @@ extra:
 | `update_cve_database` | Updates local CVE database from osv.dev | `update_cve_database(force=True)` |
 | `update_recipe` | **Autotick Bot (PyPI).** Checks for new upstream versions and updates recipe | `update_recipe(recipe_path="recipes/numpy/recipe.yaml")` |
 | `update_recipe_from_github` | **Autotick Bot (GitHub).** Fetches latest release + updates version + SHA256. Always `dry_run=True` first | `update_recipe_from_github(recipe_path="recipes/apple-fm-sdk", dry_run=True)` |
-| `update_recipe_from_npm` | **Autotick Bot (npm).** Auto-detects the npm name from `source.url`; handles scoped packages; skips pre-releases by default. Pixi: `pixi run -e local-recipes autotick-npm -- recipes/husky --dry-run` | `npm_updater.py recipes/husky --dry-run` |
+| `update_recipe_from_npm` | **Autotick Bot (npm).** Auto-detects the npm name from `source.url`; handles scoped packages; skips pre-releases by default. Pixi: `pixi run -e cfe autotick-npm -- recipes/husky --dry-run` | `npm_updater.py recipes/husky --dry-run` |
 | `check_github_version` | Read-only GitHub version check — returns latest tag without modifying | `check_github_version(recipe_path="recipes/apple-fm-sdk")` |
 | `update_mapping_cache` | Updates PyPI-to-Conda name mapping cache from Grayskull. Run when `get_conda_name` misses | `update_mapping_cache(force=True)` |
 | `migrate_to_v1` | **meta.yaml → recipe.yaml.** Converts v0 to v1 via feedrattler. Preserves original. | `migrate_to_v1(recipe_path="recipes/numpy")` |
@@ -2052,16 +2052,16 @@ The downstream recipe references the dep correctly; the artifact exists on disk 
 2. A second `rattler-build build` invocation on the same recipe overwrites the artifact with sha256 B but the `repodata.json` update path doesn't fire (rattler-build's internal index cache thinks A is current; or the index step is skipped because nothing's "changed").
 3. A downstream build resolves the dep via repodata → expects A → reads the file → gets B → hash mismatch error.
 
-The most common trigger in this skill's workflow is verifying a green build by re-running `pixi run -e local-recipes rattler-build build --recipe recipes/X/recipe.yaml ...` twice — once to capture the build summary, a second time to grep for `✔ all tests passed!`. The second run silently invalidates the channel for any other recipe depending on X.
+The most common trigger in this skill's workflow is verifying a green build by re-running `pixi run -e cfe rattler-build build --recipe recipes/X/recipe.yaml ...` twice — once to capture the build summary, a second time to grep for `✔ all tests passed!`. The second run silently invalidates the channel for any other recipe depending on X.
 
 **Fix**: delete the on-disk artifact, then rebuild — rattler-build writes the new artifact AND updates `repodata.json` atomically on a fresh build (vs. an idempotent re-run):
 
 ```bash
 # Delete the stale artifact + force a fresh build that re-indexes
 rm build_artifacts/<config>/noarch/<pkg>-<ver>-<build>.conda
-pixi run -e local-recipes rattler-build build --recipe recipes/<pkg>/recipe.yaml \
+pixi run -e cfe rattler-build build --recipe recipes/<pkg>/recipe.yaml \
   --variant-config .ci_support/<config>.yaml \
-  --variant-config .pixi/envs/local-recipes/conda_build_config.yaml \
+  --variant-config .pixi/envs/cfe/conda_build_config.yaml \
   --output-dir build_artifacts/<config>
 ```
 
@@ -2168,7 +2168,7 @@ workflow_settings:
       value: true
 ```
 
-After rerender, the win Azure variants stamp `store_build_artifacts: false`, the `condition:` on the prepare task evaluates false, the entire failing task is skipped, and the leg goes green. Linux + osx still publish their `.conda` files as downloadable Azure artifacts — the v8.14.0 `pixi run -e local-recipes pr-artifacts <pr>` smoke-test workflow keeps working there.
+After rerender, the win Azure variants stamp `store_build_artifacts: false`, the `condition:` on the prepare task evaluates false, the entire failing task is skipped, and the leg goes green. Linux + osx still publish their `.conda` files as downloadable Azure artifacts — the v8.14.0 `pixi run -e cfe pr-artifacts <pr>` smoke-test workflow keeps working there.
 
 **Refinement (lyric-py-feedstock #2, Jun 28 2026) — the conditional-list form is necessary but NOT sufficient; `win_64` must be ABSENT from the list, not merely "scoped".** The common near-miss: the author switches to the `ConditionalValue` list form (correct shape) but leaves `win_64` **in** the `platform:` list — which still stamps `store_build_artifacts: true` on the win variants and crashes `Prepare conda build artifacts` identically. The real lever is win_64's **absence** from the list, not the list form itself. Verify by reading the rendered `.azure-pipelines/azure-pipelines-win.yml` (it must stamp `store_build_artifacts: false`), or simply confirm `win_64` is not in the `platform:` list. Live: lyric-py-feedstock #2 (a Rust+PyO3 osx-arm64/linux-aarch64 platform-expansion) shipped the list form with all five platforms **including `win_64`** → all 4 win py-variants red at `Prepare conda build artifacts` (the INetCache ACL error) while `Run Windows build` succeeded; dropping the `- win_64` line + rerender → win green → PR merged.
 
@@ -2240,7 +2240,7 @@ This is **the canonical Rust+PyO3 conda-forge env block**. Any new Rust+PyO3 rec
 
 **When you'd opt INTO `CARGO_PROFILE_RELEASE_LTO: fat`**: only when (a) the recipe is a small-graph Rust binary (~100 crates or fewer), (b) Azure CI history shows <90 min Windows build time at the current STRIP-only shape, and (c) the binary-size win from LTO is meaningfully worth the extra build time. For 95% of Rust+PyO3 recipes, leave it commented.
 
-**Edge case — the env block changes the `script:` shape from list to env+content**: if the recipe's current `build.script:` is a YAML list of strings, switching to `env:` + `content:` is a structural change (not just an env-var addition). Validate locally with `pixi run -e local-recipes validate recipes/<feedstock>` after the edit — schema parser is strict about this.
+**Edge case — the env block changes the `script:` shape from list to env+content**: if the recipe's current `build.script:` is a YAML list of strings, switching to `env:` + `content:` is a structural change (not just an env-var addition). Validate locally with `pixi run -e cfe validate recipes/<feedstock>` after the edit — schema parser is strict about this.
 
 **Case study**: cocoindex 1.0.10 + xorq-datafusion 0.2.9 (both `rxm7706`-maintained). xorq-datafusion's recipe carries the canonical env block — `CARGO_PROFILE_RELEASE_STRIP: symbols` + `#CARGO_PROFILE_RELEASE_LTO: fat # note time out issues` + `PYTHONUTF8: "1"` — and ships clean on every platform. cocoindex 1.0.10's upstream recipe had been bot-automerged at v1.0.10 without the env block; Windows CI passed at the time but broke later when a rattler-build / pip / cargo update tightened UTF-8 decoding. PR #9 (Jun 14, 2026) added the full canonical env block — `STRIP` + commented `LTO` + `PYTHONUTF8` — bumping `build.number: 0 → 1`. Subsequent CI run: all Windows variants green.
 
@@ -2699,7 +2699,7 @@ If `protoc`-on-PATH still isn't found (rare), additionally `export PROTOC="$BUIL
 ```bash
 mv .pixi/envs/<env>/bin/protoc /tmp/protoc.bak     # the symlink; target binary remains
 command -v protoc            # must print nothing
-pixi run -e local-recipes recipe-build recipes/<name>   # must now build via the libprotobuf build dep
+pixi run -e cfe recipe-build recipes/<name>   # must now build via the libprotobuf build dep
 ln -sf protoc-NN.N.N .pixi/envs/<env>/bin/protoc   # restore (recreate the relative symlink)
 ```
 
@@ -2757,8 +2757,8 @@ git push https://github.com/regro-cf-autotick-bot/<feedstock>.git HEAD:<pr-head-
 
 **Fix**: build with the conda-forge-pinning CBC (for `${{ python_min }}` resolution) and let rattler-build use its default channel + auto-added output-dir — do **not** pass `.ci_support` for a local test:
 ```bash
-pixi run -e local-recipes rattler-build build --recipe recipe/recipe.yaml \
-  --variant-config .pixi/envs/local-recipes/conda_build_config.yaml \
+pixi run -e cfe rattler-build build --recipe recipe/recipe.yaml \
+  --variant-config .pixi/envs/cfe/conda_build_config.yaml \
   --output-dir <out>
 ```
 Distinguish this (a channel artifact of *your* invocation) from a genuine `no candidates` caused by a dependency feedstock being behind: re-check the dep's max version with `conda search -c conda-forge "<dep>==<X>"`. **Beware the misread**: conda search prints `  - <dep>==<X>` for a *not-found* spec (a `PackagesNotFoundError` listing) — easy to mistake for a match; a real hit prints a full `<name> <version> <build> <channel>` row.
@@ -3026,13 +3026,13 @@ If the sdist carries `.c`/`.pyx`/`.cpp`/`.rs` sources or `setup.py` builds an `E
 
 ```bash
 mv recipes/<name>/conda_build_config.yaml recipes/<name>/conda_build_config.yaml.bak
-pixi run -e local-recipes recipe-build recipes/<name>     # builds clean against the real pinning
+pixi run -e cfe recipe-build recipes/<name>     # builds clean against the real pinning
 mv recipes/<name>/conda_build_config.yaml.bak recipes/<name>/conda_build_config.yaml   # restore for review
 ```
 
 Then **flag the tracked CBC for deletion** in the refresh diff — it should not be committed (the deployed feedstock has none). Keep a recipe-local CBC **only** when it carries genuine recipe-specific keys (e.g. an upward `python_min` override per [G21](#g21-conda-smithy-mis-aligns-the-zip-keyed-is_python_min-flag-when-python_min-is-overridden-upward) / [G31](#g31-overriding-python_min-upward-on-an-existing-feedstock--v1-needs-a-recipe-local-conda_build_configyaml--rerender-v0-needs--set-python_min--contextpython_min-is-silently-ignored-in-v1)); a zero-override copy of the global CBC is always cruft.
 
-**Detection**: a recipe-dir `conda_build_config.yaml` whose key set is a superset of (or identical to) the global pinning CBC, with no recipe-unique keys, is the signature. `diff <(sort recipes/<name>/conda_build_config.yaml) <(sort .pixi/envs/local-recipes/conda_build_config.yaml)` near-empty → cruft.
+**Detection**: a recipe-dir `conda_build_config.yaml` whose key set is a superset of (or identical to) the global pinning CBC, with no recipe-unique keys, is the signature. `diff <(sort recipes/<name>/conda_build_config.yaml) <(sort .pixi/envs/cfe/conda_build_config.yaml)` near-empty → cruft.
 
 **Case study**: bulk sole-maintainer feedstock refresh (Jun 20, 2026) — **hll** and **jh2** both carried git-tracked recipe-dir `conda_build_config.yaml` files that were stale copies of the global pinning CBC. They triggered conda-smithy lint baseline errors (MACOSX_DEPLOYMENT_TARGET / c_stdlib_version) and a hard `duplicate entry "libitk_devel"` collision at build time. `mv …bak` for the build (clean), restored for review, flagged the tracked files for deletion (the deployed feedstocks have no such CBC).
 
@@ -3806,7 +3806,7 @@ points and the test commands as sets, and expect equal counts (G90's count-check
 
 **Why**: only the `mode="docker"` path writes `build_summary.json`; the native path runs `rattler-build build` directly and writes no summary. The missing file + leftover pid read as "crashed."
 
-**Fix**: ground-truth a native build from its **artifacts**, not `get_build_summary` — check `build_artifacts/<config>/<subdir>/<name>-<version>-<build>.conda` exists. rattler-build writes the `.conda` **before** the test phase, so artifact-presence alone ≠ tests passed — re-run the test phase authoritatively: `pixi run -e local-recipes rattler-build test --package-file <pkg>.conda` and look for `✔ all tests passed!`. (This also re-evaluates baked-in conditional tests — e.g. a `python_impl == "cpython"` guard.)
+**Fix**: ground-truth a native build from its **artifacts**, not `get_build_summary` — check `build_artifacts/<config>/<subdir>/<name>-<version>-<build>.conda` exists. rattler-build writes the `.conda` **before** the test phase, so artifact-presence alone ≠ tests passed — re-run the test phase authoritatively: `pixi run -e cfe rattler-build test --package-file <pkg>.conda` and look for `✔ all tests passed!`. (This also re-evaluates baked-in conditional tests — e.g. a `python_impl == "cpython"` guard.)
 
 ### G86. Omit `bot.run_deps_from_wheel` when the recipe PATCHES the wheel's dependency metadata — the bot would regenerate run deps from the wheel and DROP your hand-managed dep
 
@@ -4344,7 +4344,7 @@ cannot tell which build belongs on which platform: Windows can get the build wit
 
 ### G114. "Builds green locally" for a noarch recipe with `if: win`/`if: unix` selectors only ever proves the NATIVE leg — `local_builder.py::build_all_platforms()` short-circuits noarch to one platform
 
-**Symptom**: `recipes/bmad-eval-quality` scaffolds `if: win`/`if: unix` run selectors and a `call`-safe `build.bat` (G111/G112), and `pixi run -e local-recipes recipe-build` reports success — but nothing on this host ever executed `build.bat` under real `cmd.exe`, so treating that green run as proof the Windows leg works would be unearned.
+**Symptom**: `recipes/bmad-eval-quality` scaffolds `if: win`/`if: unix` run selectors and a `call`-safe `build.bat` (G111/G112), and `pixi run -e cfe recipe-build` reports success — but nothing on this host ever executed `build.bat` under real `cmd.exe`, so treating that green run as proof the Windows leg works would be unearned.
 
 **Why**: `local_builder.py::build_all_platforms()` short-circuits every `noarch` recipe to a single native-platform build ("the produced package works everywhere by design") — true for a pure-Python noarch package with no OS branching, false the moment `run:`/`tests:` carry `if: win`/`if: unix` divergent code paths (here, a real, never-executed `build.bat`). On a Linux host that native run can only exercise the `if: unix` branch; the short-circuit has no way to know the `if: win` branch exists, let alone that it was tested. Live case: `recipes/bmad-eval-quality` Story 14.1 (2026-09-06) — the recipe was already fully Windows-ready from authoring (Story 45.1), but the `__win` artifact had never actually been built on Windows, only assumed correct from code review.
 
@@ -4595,7 +4595,7 @@ sqlite3 .claude/data/conda-forge-expert/cf_atlas.db "select count(*) from depend
 tar tzf .claude/data/conda-forge-expert/cf-graph-node_attrs.tar.gz | head -1             # must be the repo you asked for
 ```
 
-Refresh an affected checkout with `PHASE_E_ENABLED=1 pixi run -e local-recipes atlas-phase E`, then `atlas-phase J` and
+Refresh an affected checkout with `PHASE_E_ENABLED=1 pixi run -e cfe atlas-phase E`, then `atlas-phase J` and
 `atlas-phase M` (about a minute together).
 
 **General rule**: judge a cached download by what it contains, not by its HTTP status or its age. GitHub renames and
@@ -4715,23 +4715,26 @@ To run an off-cycle audit locally: `.claude/skills/conda-forge-expert/automation
 
 | Command | Description |
 |---|---|
-| `pixi run -e local-recipes health-check` | Full diagnostic on the environment |
-| `pixi run -e local-recipes sync-upstream-conda-forge` | Sync fork with `conda-forge/staged-recipes` |
-| `pixi run -e local-recipes submit-pr <name>` | Submit a finished recipe to conda-forge |
-| `pixi run -e local-recipes autotick <path>` | Manually run the autotick bot on a recipe |
-| `pixi run -e local-recipes refresh-wave <manifest> [--apply] [--gates] [--build] [--rebuild] [--render-check]` | Bulk-refresh the recipes in a wave manifest to their feedstock's published version (dry-run by default; local only; resume state in `report.json`); `--rebuild` also gates and builds recipes already current, so every record is build-written (G124) |
-| `pixi run -e local-recipes refresh-wave <manifest> --repair [--apply]` | Undo the Wave H damage: hashed PyPI URLs, FMT-001 list indentation, a hidden `meta.yaml` (changes nothing else) |
-| `pixi run -e local-recipes update-cve-db` | Refresh the local CVE database |
-| `pixi run -e local-recipes update-mapping-cache` | Refresh the PyPI name mapping cache |
+| `pixi run -e cfe health-check` | Full diagnostic on the environment |
+| `pixi run -e pyforge-guild sync-upstream-conda-forge` | Sync fork with `conda-forge/staged-recipes` |
+| `pixi run -e cfe submit-pr <name>` | Submit a finished recipe to conda-forge |
+| `pixi run -e cfe autotick <path>` | Manually run the autotick bot on a recipe |
+| `pixi run -e cfe refresh-wave <manifest> [--apply] [--gates] [--build] [--rebuild] [--render-check]` | Bulk-refresh the recipes in a wave manifest to their feedstock's published version (dry-run by default; local only; resume state in `report.json`); `--rebuild` also gates and builds recipes already current, so every record is build-written (G124) |
+| `pixi run -e cfe refresh-wave <manifest> --repair [--apply]` | Undo the Wave H damage: hashed PyPI URLs, FMT-001 list indentation, a hidden `meta.yaml` (changes nothing else) |
+| `pixi run -e cfe update-cve-db` | Refresh the local CVE database |
+| `pixi run -e cfe update-mapping-cache` | Refresh the PyPI name mapping cache |
 | `python build-locally.py linux-64` | Build for a specific platform (Docker on Linux) |
 | `python build-locally.py --filter 'linux*'` | Build all matching platform configs |
-| `pixi run -e conda-smithy lint recipes/<name>` | Lint a recipe with conda-smithy |
+| `pixi run -e cfe validate recipes/<name>/recipe.yaml` | Validate one recipe: schema, then the pinned conda-smithy `recipe-lint` through `pixi exec` (`pixi run -e cfe lint` lints every recipe) |
 | `feedrattler <name>-feedstock <github-user>` | Migrate a REMOTE feedstock v0→v1 (clones conda-forge/`<name>`-feedstock + opens a fork PR — NOT a local-dir converter, G84) |
 
 ---
 
 ## Version History
 
+- **v8.107.1** (Dec 3, 2026) — **atlas Story 57.1 retro: the cheatsheet drops the two kedro-viz prototype tasks the change deletes (PATCH; docs only, no new gotcha).** See `CHANGELOG.md`.
+- **v8.107.0** (Dec 3, 2026) — **steward Epic 159 retro: the factory runs in `cfe`, the pinning is read from the running prefix, and the lint reaches conda-smithy through `pixi exec` at one pin (MINOR; no new gotcha).** See `CHANGELOG.md`.
+- **v8.106.12** (Dec 3, 2026) — **the `read_pixi_config` tests pin the repository root, so the checkout's own `.pixi/config.toml` no longer leaks into them (PATCH; a test fixture only, no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.11** (Nov 29, 2026) — **mason deferral burn-down retro: the selector-gated `python_min` skip gets its test, the dead regex goes, and the pinning key is read at column 0 only (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.10** (Nov 29, 2026) — **mason deferral burn-down retro: a source URL is judged on a render with a probe version, and the platform-expansion guide cites G85 (PATCH; no new gotcha).** See `CHANGELOG.md`.
 - **v8.106.9** (Nov 29, 2026) — **mason deferral burn-down: the hand-rolled data-directory list is frozen (PATCH; no new gotcha).** See `CHANGELOG.md`.

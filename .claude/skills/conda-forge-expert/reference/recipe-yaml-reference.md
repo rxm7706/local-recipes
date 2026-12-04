@@ -7,7 +7,7 @@ opinionated subset with rationale and worked examples.
 > see [`recipe-yaml-reference-full.md`](recipe-yaml-reference-full.md).
 > That file is auto-generated from
 > <https://raw.githubusercontent.com/prefix-dev/recipe-format/main/schema.json>
-> by `pixi run -e local-recipes gen-yml-reference`; re-run after the
+> by `pixi run -e cfe gen-yml-reference`; re-run after the
 > upstream schema changes.
 
 ## Overview

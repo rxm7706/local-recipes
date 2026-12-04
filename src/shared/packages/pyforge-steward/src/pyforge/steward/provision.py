@@ -546,7 +546,7 @@ _BMAD_CUSTOM_CONFIG_TOML_RELATIVE_PATH = Path("_bmad/custom/config.toml")
 _CLAUDE_SKILLS_RELATIVE_PATH = Path(".claude/skills")
 # Story 63.6 (spec-pyforge-steward CAP-152): only pyforge-guild exists at runtime; the suite
 # share trees (bmad-builder, bmad-labs-skills, TEA) are Guild-feature deps, so the Guild env
-# is where the provisioner reads them. `local-recipes` is the recipe factory, never a runtime.
+# is where the provisioner reads them. `cfe` is the recipe factory, never a runtime.
 _GUILD_ENV_RELATIVE_PATH = Path(".pixi/envs/pyforge-guild")
 _LOCAL_RECIPES_ENV_RELATIVE_PATH = _GUILD_ENV_RELATIVE_PATH  # legacy name kept for callers; same path
 

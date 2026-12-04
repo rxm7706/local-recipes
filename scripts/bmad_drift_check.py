@@ -20,7 +20,7 @@ station keeps the operational guard; only Doctor holds the verdict), so
 the `--json` reporting mode, and nothing else in the repo has them either.
 All three are live and depended on today —
 `_bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md` and the
-`pixi run -e local-recipes bmad-drift-check -- --fix`/`-- --write-baseline`
+`pixi run -e pyforge-guild bmad-drift-check -- --fix`/`-- --write-baseline`
 workflow instruct real, working commands. So they stay here:
 
   --json / --groundtruth   print live ground-truth facts (unchanged)
@@ -47,7 +47,7 @@ these flags):
   python scripts/bmad_drift_check.py --write-baseline
   python scripts/bmad_drift_check.py --json    # or --groundtruth, same output
 Verdict (the 18 finding kinds, unchanged behavior):
-  pixi run -e local-recipes bmad-drift-check
+  pixi run -e pyforge-guild bmad-drift-check
   python -m pyforge.doctor.sources bmad-drift
 See _bmad-output/projects/pyforge-marshal/SYNC-RUNBOOK.md for the full re-sync procedure.
 """
@@ -168,6 +168,8 @@ _TIER3_RUN_ARTIFACT_PATTERNS: tuple[tuple[str, str], ...] = (
     (r"^implementation-artifacts/bmad-build-auto-result-[A-Za-z0-9._-]+\.md", "local:run-result"),
     # A blocked session's Tier-3-root attempted-change patch: the only copy, kept by --fix.
     (r"^implementation-artifacts/[^/]*attempted-change[^/]*\.patch$", "local:attempted-change"),
+    # The operator's attended-smoke record, `agy-smoke-<story>-<date>.md` (2026-12-03, doctor Story 82.1).
+    (r"^implementation-artifacts/agy-smoke-[a-z0-9-]+-\d{4}-\d{2}-\d{2}\.md$", "local:smoke-record"),
 )
 _TIER3_RUN_ARTIFACT_RULES = tuple((re.compile(p), c) for p, c in _TIER3_RUN_ARTIFACT_PATTERNS)
 

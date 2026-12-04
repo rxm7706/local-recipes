@@ -168,7 +168,7 @@ def update_text(
 
 def run_build_and_verify(version: str) -> int:
     rc = subprocess.call(
-        ["pixi", "run", "-e", "local-recipes",
+        ["pixi", "run", "-e", "cfe",
          "recipe-build", "recipes/copilot-cli"],
         cwd=REPO_ROOT,
     )

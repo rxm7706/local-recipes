@@ -34,7 +34,7 @@ Per CLAUDE.md Rule 1, invoke [conda-forge-expert](../conda-forge-expert/SKILL.md
 > [`.claude/skills/conda-forge-expert/guides/feedstock-platform-expansion.md`](https://github.com/rxm7706/local-recipes/tree/main/.claude/skills/conda-forge-expert/guides).**
 >
 > **Install:** `pixi install -e pyforge-foundry-full` for the laptop SBOM; add
-> `pixi install -e local-recipes` for the recipe-build / validate tasks this workflow runs.
+> `pixi install -e cfe` for the recipe-build / validate tasks this workflow runs.
 > This spec parameterizes the workflow for a specific feedstock and
 > records the per-case empirical state, open questions, and
 > ruled-out alternatives. New cases append to "Worked Examples" — they
@@ -131,7 +131,7 @@ Enumerate per case. Standard exclusions:
   scaffolding** — if present, provider activation alone is sufficient.
   If absent, this is a Stop-the-Line moment (scope expands to recipe
   authoring).
-- **`pixi run -e local-recipes recipe-build recipes/<feedstock>`** — native-platform build via rattler-build with conda-forge-pinning's `conda_build_config.yaml` overlaid.
+- **`pixi run -e cfe recipe-build recipes/<feedstock>`** — native-platform build via rattler-build with conda-forge-pinning's `conda_build_config.yaml` overlaid.
 - **`gh repo sync`** — fast-forward the fork against
   `conda-forge/<feedstock>-feedstock` main before branching.
 - **`conda smithy rerender`** — regenerates `.ci_support/*.yaml` from
@@ -259,9 +259,9 @@ is empty, AND the same check passes for `conda-forge.yml`
 ### S3. Validate + optimize + check-deps the refreshed local recipe
 
 ```
-pixi run -e local-recipes validate recipes/<feedstock>
-pixi run -e local-recipes lint-optimize recipes/<feedstock>
-pixi run -e local-recipes check-deps recipes/<feedstock>
+pixi run -e cfe validate recipes/<feedstock>
+pixi run -e cfe lint-optimize recipes/<feedstock>
+pixi run -e cfe check-deps recipes/<feedstock>
 ```
 
 Additionally run `check_dependencies(recipe_path=..., target_subdir=T)`
@@ -274,7 +274,7 @@ Stop-the-Line.
 ### S4. Native build on `<local_test_subdir>` — full lifecycle
 
 ```
-pixi run -e local-recipes recipe-build recipes/<feedstock>
+pixi run -e cfe recipe-build recipes/<feedstock>
 ```
 
 `get_build_summary()` returns `status: success`. Test phase ran.
@@ -340,8 +340,12 @@ intended additive blocks.
 ### S7. `conda smithy rerender` to regenerate `.ci_support/` + `.azure-pipelines/`
 
 ```
-pixi run -e conda-smithy conda-smithy rerender
+pixi exec --spec "$CFE_CONDA_SMITHY_SPEC" conda-smithy rerender
 ```
+
+The `conda-smithy` environment is retired; `CFE_CONDA_SMITHY_SPEC` is the one
+conda-smithy pin, set in `pixi.toml` `[feature.cfe-tasks.activation.env]`, so run this from a
+`pixi shell -e cfe`.
 
 Confirms generation of new variant configs per target × Python variant
 and Azure pipeline updates. No deletions of existing platform configs.
@@ -377,7 +381,7 @@ a. **Confirm local mirror is complete.** All Wave A + Wave B edits
 
 b. **Run the local native build:**
    ```
-   pixi run -e local-recipes recipe-build recipes/<feedstock>
+   pixi run -e cfe recipe-build recipes/<feedstock>
    ```
    Even when the change is "Windows-only" (a `PYTHONUTF8` env var, a
    `if: win` selector, a `build.bat` fix), env vars are set on every

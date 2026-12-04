@@ -886,6 +886,63 @@ def test_a_file_probe_takes_a_relative_and_an_absolute_path(tmp_path: Path) -> N
     assert (_status(report, "rel").status, _status(report, "abs").status) == (OK, OK)
 
 
+def test_a_tool_entry_under_the_factory_prefix_is_marked_by_name_only(tmp_path: Path) -> None:
+    """Story 159.1 (spec-pyforge-steward CAP-187): `steward init` names an operator's MCP entry whose command sits under
+    `.pixi/envs/local-recipes`, top level or in a project, and never prints the command, an argument or an env value."""
+    doc = _doc(
+        _row("tool-entry", {"kind": "tool-entries", "file": "~/.claude.json", "prefix": ".pixi/envs/local-recipes"})
+    )
+    _checkout(tmp_path, doc)
+    absent = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (absent.status, absent.detail) == (
+        OK,
+        "~/.claude.json does not exist, so no entry of it runs a command under .pixi/envs/local-recipes",
+    )
+
+    config = {
+        "mcpServers": {
+            "gemini": {"command": "/repo/.pixi/envs/local-recipes/bin/python3", "env": {"TOKEN": SECRET}},
+            "fine": {"command": "/repo/.pixi/envs/cfe/bin/python3"},
+        },
+        "projects": {
+            "/repo": {
+                "mcpServers": {
+                    "conda_forge_server": {"command": "python3", "args": ["/repo/.pixi/envs/local-recipes/bin/x"]},
+                    "other": {"command": "pixi", "args": ["run", "-e", "cfe", "python", "server.py"]},
+                }
+            },
+            "/elsewhere": {"mcpServers": {}},
+        },
+    }
+    (tmp_path / "home").mkdir()
+    (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
+    report = _one(tmp_path, doc, _deps(tmp_path))
+    found = _status(report, "tool-entry")
+    assert found.status == FAIL
+    assert found.detail == (
+        "~/.claude.json: /repo > conda_forge_server, gemini run a command under .pixi/envs/local-recipes"
+    )
+    for rendered in (machine.format_report(report), json.dumps(machine.report_payload(report))):
+        assert SECRET not in rendered
+        assert "/bin/python3" not in rendered
+
+    config["mcpServers"].pop("gemini")
+    config["projects"]["/repo"]["mcpServers"].pop("conda_forge_server")
+    (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
+    clean = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (clean.status, clean.detail) == (
+        OK,
+        "no entry of ~/.claude.json runs a command under .pixi/envs/local-recipes",
+    )
+
+    (tmp_path / "home" / ".claude.json").write_text("{not json", encoding="utf-8")
+    broken = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (broken.status, broken.detail) == (
+        FAIL,
+        "~/.claude.json could not be read as JSON, so its entries could not be checked",
+    )
+
+
 def test_sysctl_is_not_applicable_off_linux(tmp_path: Path) -> None:
     doc = _doc(_row("inotify", {"kind": "sysctl", "key": "fs.inotify.max_user_instances", "min": 1024}))
     result = _status(_one(tmp_path, doc, _deps(tmp_path, platform="osx-arm64")), "inotify")
@@ -949,7 +1006,7 @@ def _rows_158_6() -> list[dict[str, Any]]:
         ),
         _advisory(
             "mcp-conda-forge-server",
-            {"kind": "command", "env": "local-recipes", "argv": ["python", "-c", _MCP_CODE]},
+            {"kind": "command", "env": "cfe", "argv": ["python", "-c", _MCP_CODE]},
             "usable",
             "pixi install --frozen -e {env}",
             who="agent",
@@ -961,7 +1018,7 @@ def _rows_158_6() -> list[dict[str, Any]]:
                 {"kind": "file", "path": ".claude/data/conda-forge-expert/cf_atlas_meta.json"},
             ],
             "usable",
-            "pixi run -e local-recipes bootstrap-data --profile maintainer",
+            "pixi run -e cfe bootstrap-data --profile maintainer",
         ),
         _advisory(
             "gh-token",
@@ -1056,18 +1113,18 @@ def test_a_command_probe_killed_by_a_signal_names_the_signal_not_its_output(tmp_
     assert SECRET not in machine.format_report(report)
 
 
-def test_mcp_conda_forge_server_row_blocked_when_local_recipes_is_not_materialized(tmp_path: Path) -> None:
+def test_mcp_conda_forge_server_row_blocked_when_cfe_is_not_materialized(tmp_path: Path) -> None:
     doc = _doc(_row_158_6("mcp-conda-forge-server"))
-    _checkout(tmp_path, doc, lock={"local-recipes": ["osx-arm64-min"]})
+    _checkout(tmp_path, doc, lock={"cfe": ["osx-arm64-min"]})
     runner = FakeRunner()
     report = _one(tmp_path, doc, _deps(tmp_path, runner=runner))
     result = _status(report, "mcp-conda-forge-server")
-    assert (result.status, result.missing, runner.calls) == (BLOCKED, ("local-recipes",), [])
-    assert "remedy (agent): pixi install --frozen -e local-recipes" in machine.format_report(report)
+    assert (result.status, result.missing, runner.calls) == (BLOCKED, ("cfe",), [])
+    assert "remedy (agent): pixi install --frozen -e cfe" in machine.format_report(report)
     assert report.ok, "an advisory row never changes the verdict"
 
-    _checkout(tmp_path, doc, lock={"local-recipes": ["osx-arm64-min"]}, materialized=["local-recipes"])
-    argv = ("pixi", "run", "--as-is", "-x", "-e", "local-recipes", "python", "-c", _MCP_CODE)
+    _checkout(tmp_path, doc, lock={"cfe": ["osx-arm64-min"]}, materialized=["cfe"])
+    argv = ("pixi", "run", "--as-is", "-x", "-e", "cfe", "python", "-c", _MCP_CODE)
     for answer, status in ((_done(), OK), (_done(1, err="No module named 'mcp'"), FAIL)):
         runner = FakeRunner({argv: answer})
         assert _status(_one(tmp_path, doc, _deps(tmp_path, runner=runner)), "mcp-conda-forge-server").status == status
@@ -1080,7 +1137,7 @@ def test_cfe_data_row_reads_presence_only(tmp_path: Path) -> None:
     absent = _payload_check(_one(tmp_path, doc, _deps(tmp_path)), "cfe-data")
     assert absent["status"] == "fail"
     assert ".claude/data/conda-forge-expert/cf_atlas.db does not exist" in absent["detail"]
-    assert absent["remedy"]["command"] == "pixi run -e local-recipes bootstrap-data --profile maintainer"
+    assert absent["remedy"]["command"] == "pixi run -e cfe bootstrap-data --profile maintainer"
     assert absent["remedy"]["who"] == "operator"
 
     data = tmp_path / ".claude" / "data" / "conda-forge-expert"
@@ -1169,9 +1226,7 @@ def test_new_advisory_rows_never_move_the_desktop_verdict(tmp_path: Path) -> Non
     verdicts = []
     for name, doc in (("without", without), ("with", with_rows)):
         root = tmp_path / name
-        _checkout(
-            root, doc, lock={"guild": ["osx-arm64-min"], "local-recipes": ["osx-arm64-min"]}, materialized=["guild"]
-        )
+        _checkout(root, doc, lock={"guild": ["osx-arm64-min"], "cfe": ["osx-arm64-min"]}, materialized=["guild"])
         deps = _deps(root, runner=runner, on_path=["pixi", "python3"])
         result = machine.run_init(_ns(json=True), deps=deps)
         payload = json.loads(result.summary)
@@ -1847,3 +1902,30 @@ def test_a_prerequisite_the_remedy_table_lacks_points_at_init(monkeypatch: pytes
     monkeypatch.setattr(bootstrap.shutil, "which", lambda _name: None)
     result = bootstrap.check_prereq("jq", pixi_floor="0.80.0")
     assert (result.ok, result.remedy) == (False, "install-jq: run `steward init` for the remedy of the jq check")
+
+
+@pytest.mark.parametrize(
+    ("args", "marked"),
+    [
+        (["run", "--frozen", "-e", "local-recipes", "python", "server.py"], True),
+        (["run", "--environment", "local-recipes", "python", "server.py"], True),
+        (["run", "--environment=local-recipes", "python", "server.py"], True),
+        (["run", "-elocal-recipes", "python", "server.py"], True),
+        (["run", "--frozen", "-e", "cfe", "python", "server.py"], False),
+        (["run", "-e", "cfe", "python", "local-recipes.py"], False),
+    ],
+)
+def test_a_tool_entry_that_runs_in_the_factory_env_by_name_is_marked(
+    tmp_path: Path, args: list[str], marked: bool
+) -> None:
+    """The review of steward Epic 159: an entry that runs `pixi run -e local-recipes ...`, the form the tracked MCP
+    configs used until Story 159.4, runs in the environment as surely as one whose command sits under its prefix."""
+    doc = _doc(
+        _row("tool-entry", {"kind": "tool-entries", "file": "~/.claude.json", "prefix": ".pixi/envs/local-recipes"})
+    )
+    _checkout(tmp_path, doc)
+    (tmp_path / "home").mkdir()
+    config = {"mcpServers": {"conda_forge_server": {"command": "pixi", "args": args}}}
+    (tmp_path / "home" / ".claude.json").write_text(json.dumps(config), encoding="utf-8")
+    found = _status(_one(tmp_path, doc, _deps(tmp_path)), "tool-entry")
+    assert (found.status == FAIL) is marked, found.detail

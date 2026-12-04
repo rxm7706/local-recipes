@@ -80,5 +80,6 @@ def test_no_guild_task_usage_line_sends_a_guild_task_to_local_recipes() -> None:
     offenders = {name: hits for name, hits in offenders.items() if hits}
     assert not offenders, (
         "a Guild task's usage line must read `pixi run -e pyforge-guild <task>` "
-        f"(the session hook refuses the -e local-recipes form): {offenders}"
+        f"(the -e local-recipes form runs nothing: that environment is the operator's lab and composes no task, "
+        f"steward Story 159.6): {offenders}"
     )

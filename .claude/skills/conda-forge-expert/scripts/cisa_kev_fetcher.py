@@ -17,10 +17,10 @@ Schema is stable since 2021; documented at
 https://www.cisa.gov/known-exploited-vulnerabilities .
 
 Usage:
-    pixi run -e local-recipes fetch-cisa-kev                # standard refresh
-    pixi run -e local-recipes fetch-cisa-kev --dry-run      # fetch + parse only, no DB write
-    pixi run -e local-recipes fetch-cisa-kev --json         # machine-readable result
-    pixi run -e local-recipes fetch-cisa-kev --db PATH      # write to a different atlas DB
+    pixi run -e cfe fetch-cisa-kev                # standard refresh
+    pixi run -e cfe fetch-cisa-kev --dry-run      # fetch + parse only, no DB write
+    pixi run -e cfe fetch-cisa-kev --json         # machine-readable result
+    pixi run -e cfe fetch-cisa-kev --db PATH      # write to a different atlas DB
 """
 from __future__ import annotations
 

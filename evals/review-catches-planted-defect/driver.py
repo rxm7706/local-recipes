@@ -83,7 +83,7 @@ def resolve_model(cli_override):
 
 
 def eq(*args, out=None):
-    cmd = ["pixi", "run", "-e", "local-recipes", "eval-quality", *args]
+    cmd = ["pixi", "run", "-e", "pyforge-guild", "eval-quality", *args]
     if out is not None:
         cmd += ["--out", str(out)]
     try:
@@ -95,9 +95,9 @@ def eq(*args, out=None):
 
 def eval_quality_prefix():
     """The conda prefix `eval-quality` is installed under, resolved through the
-    local-recipes pixi env rather than a hardcoded `.pixi/envs/...` path (portable
+    pyforge-guild pixi env rather than a hardcoded `.pixi/envs/...` path (portable
     across a differently-configured pixi envs dir)."""
-    r = run(["pixi", "run", "-e", "local-recipes", "bash", "-lc", "command -v eval-quality"], cwd=REPO_ROOT)
+    r = run(["pixi", "run", "-e", "pyforge-guild", "bash", "-lc", "command -v eval-quality"], cwd=REPO_ROOT)
     if r.returncode != 0 or not r.stdout.strip():
         return None
     bin_path = Path(r.stdout.strip().splitlines()[-1])
@@ -377,7 +377,7 @@ def cmd_smoke():
     prefix = eval_quality_prefix()
     if prefix is None:
         sys.exit("driver: smoke: could not resolve the eval-quality install prefix "
-                 "(pixi run -e local-recipes bash -lc 'command -v eval-quality' failed)")
+                 "(pixi run -e pyforge-guild bash -lc 'command -v eval-quality' failed)")
     shipped = prefix / "lib/node_modules/eval-quality/corpus/dev/contracts/satisfied-declarations.json"
     ours = HERE / "contract.json"
     for label, path in (("shipped dev corpus (satisfied-declarations.json)", shipped),

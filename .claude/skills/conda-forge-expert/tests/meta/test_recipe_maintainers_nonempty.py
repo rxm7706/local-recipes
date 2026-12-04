@@ -3,7 +3,7 @@
 v8.86.1 — closes the repo-wide lint outage recorded in the v8.86.0 retro: an EMPTY
 ``extra.recipe-maintainers:`` (the key present, no list under it) crashes conda-smithy's
 ``lint_recipe_maintainers`` with ``TypeError: 'NoneType' object is not iterable``, and
-because ``pixi run -e conda-smithy lint`` walks every recipe in one process, the crash
+because ``pixi run -e cfe lint`` walks every recipe in one process, the crash
 at the first offender (alphabetically ``recipes/Flake8-pyproject``) left every later
 recipe unlinted. 16 recipes / 17 files carried the empty key (the 2026-08-20 inventory
 commit ``d204da00fd`` stamped them without a maintainer).

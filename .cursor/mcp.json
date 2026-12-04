@@ -3,7 +3,7 @@
     "conda_forge_server": {
       "type": "stdio",
       "command": "pixi",
-      "args": ["run", "--frozen", "-e", "local-recipes", "python", ".claude/tools/conda_forge_server.py"]
+      "args": ["run", "--frozen", "-e", "cfe", "python", ".claude/tools/conda_forge_server.py"]
     }
   }
 }

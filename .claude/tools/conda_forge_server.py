@@ -7,7 +7,6 @@ without needing to parse bash output.
 import json
 import platform
 import re
-import shutil
 import subprocess
 import sys
 import time
@@ -440,25 +439,29 @@ _PINNING_PYTHON_MIN_RE = re.compile(
     r"^python_min:\s*\n(?:[ \t]*#[^\n]*\n)*[ \t]*-\s*['\"]?(?P<value>\d+\.\d+)['\"]?",
     re.MULTILINE,
 )
-_PINNING_CONFIG_PATH = (
-    ".pixi/envs/local-recipes/conda_build_config.yaml"
-)
+
+def _pinning_config_path() -> Path:
+    """The conda-forge pinning file of the environment this server runs in (steward Story 159.2,
+    spec-pyforge-steward CAP-190): the tracked MCP configs launch it in ``cfe``, whose ``build``
+    feature installs ``conda-forge-pinning`` at the prefix. The interpreter's own prefix, never
+    ``$CONDA_PREFIX``, which names the calling shell's environment (the review of Epic 159)."""
+    return Path(sys.prefix) / "conda_build_config.yaml"
 
 
 def _read_conda_forge_python_floor() -> str:
     """Read the current conda-forge ``python_min`` floor dynamically.
 
     v8.13.0 — reads from the local pinning config that
-    ``conda-forge-pinning-feedstock`` materialises into the ``local-recipes``
-    pixi env. This matches what local rattler-build resolves at build time, so
+    ``conda-forge-pinning-feedstock`` materialises into the prefix of the
+    environment this server runs in (``cfe``; steward Story 159.2). This matches
+    what local rattler-build resolves at build time, so
     the post-processors stay consistent with the build matrix.
 
     Falls back to the literal default (``3.10`` as of 2026-06-11) if the file
     is missing or unparseable — never blocks the generator path. The floor
     moves over time; the fallback is a snapshot, not a contract.
     """
-    repo_root = Path(__file__).parent.parent.parent
-    pinning = repo_root / _PINNING_CONFIG_PATH
+    pinning = _pinning_config_path()
     try:
         text = pinning.read_text(encoding="utf-8")
     except OSError:
@@ -886,7 +889,7 @@ async def trigger_build(
 
     - **'native'** (default, recommended): runs `rattler-build build` on the host,
       passing both the platform variant config from .ci_support/ and the
-      conda-forge-pinning overlay from the local-recipes pixi env. Faster than
+      conda-forge-pinning overlay from the running pixi env's prefix (`cfe`). Faster than
       Docker, no Docker daemon required, and recipes that reference
       `${{ python_min }}` resolve correctly via the pinning overlay.
       Auto-detects the host platform from `uname -ms` if `config` is omitted.
@@ -965,14 +968,15 @@ async def trigger_build(
         if not variant.exists():
             return json.dumps({"error": f"Variant config not found: {variant}"})
 
-        # conda-forge-pinning ships its conda_build_config.yaml inside the
-        # local-recipes pixi env; pass it as an additional --variant-config so
+        # conda-forge-pinning ships its conda_build_config.yaml at the prefix of
+        # the cfe pixi env the build runs in (steward Story 159.2); pass it as an
+        # additional --variant-config so
         # ${{ python_min }} and the python matrix resolve like upstream CI.
         # See SKILL.md § Recipe Authoring Gotchas + v6.2.2 CHANGELOG entry.
-        pinning_overlay = repo_root / ".pixi" / "envs" / "local-recipes" / "conda_build_config.yaml"
+        pinning_overlay = _pinning_config_path()
 
         cmd: List[str] = [
-            "pixi", "run", "-e", "local-recipes",
+            "pixi", "run", "-e", "cfe",
             "rattler-build", "build",
             "--recipe", str(recipe_path),
             "--variant-config", str(variant),
@@ -1377,13 +1381,14 @@ def check_github_version(recipe_path: str | None = None, github_repo: str | None
 
 @mcp.tool()
 def migrate_to_v1(recipe_path: str) -> str:
-    """Convert a meta.yaml (v0) recipe to the modern recipe.yaml (v1) format using feedrattler.
+    """Answer a request to convert a local meta.yaml (v0) recipe to recipe.yaml (v1) with gotcha G84's guidance.
 
-    feedrattler produces a recipe.yaml alongside the existing meta.yaml. The original
-    meta.yaml is NOT deleted — review the generated recipe.yaml with validate_recipe and
-    optimize_recipe, then remove meta.yaml manually once satisfied.
-
-    Requires feedrattler on PATH (installed in the local-recipes pixi environment).
+    feedrattler, the converter this tool once wrapped, takes a conda-forge feedstock NAME: it clones that feedstock,
+    forks it and opens a pull request. It has no local-directory mode, so a recipe path either fails with a GitHub 404
+    or, for a path named like a real feedstock, acts on that feedstock outward. The tool therefore runs no process
+    (steward Story 159.4 review): hand-author recipe.yaml from meta.yaml (G84), then run validate_recipe and
+    optimize_recipe. A deployed feedstock's migration is `feedrattler <name>-feedstock <github-user>`, run by the
+    operator, never by this server.
 
     Args:
         recipe_path: Path to a meta.yaml file or its parent directory.
@@ -1408,46 +1413,14 @@ def migrate_to_v1(recipe_path: str) -> str:
             ),
         })
 
-    feedrattler_bin = shutil.which("feedrattler")
-    if not feedrattler_bin:
-        return json.dumps({
-            "success": False,
-            "error": "feedrattler not found on PATH. Ensure the local-recipes pixi environment is active.",
-        })
-
-    try:
-        result = subprocess.run(
-            [feedrattler_bin, str(recipe_dir)],
-            capture_output=True,
-            text=True,
-            check=False,
-            timeout=60,
-        )
-    except subprocess.TimeoutExpired:
-        return json.dumps({"success": False, "error": "feedrattler timed out after 60s."})
-    except Exception as e:
-        return json.dumps({"success": False, "error": str(e)})
-
-    if recipe_yaml.exists():
-        return json.dumps({
-            "success": True,
-            "message": (
-                f"Converted {meta_yaml} → {recipe_yaml}. "
-                "Run validate_recipe and optimize_recipe to verify quality. "
-                "Remove meta.yaml only after review."
-            ),
-            "recipe_yaml": str(recipe_yaml),
-            "meta_yaml_preserved": str(meta_yaml),
-            "stdout": result.stdout,
-            "stderr": result.stderr,
-        }, indent=2)
-
     return json.dumps({
         "success": False,
-        "error": "feedrattler ran but recipe.yaml was not created. Check stdout/stderr.",
-        "stdout": result.stdout,
-        "stderr": result.stderr,
-        "exit_code": result.returncode,
+        "gotcha": "G84",
+        "error": (
+            "feedrattler converts a remote conda-forge feedstock by name and opens a fork pull request; it cannot "
+            f"convert a local recipe directory ({recipe_dir}). Hand-author recipe.yaml from {meta_yaml}, modeled on the "
+            "nearest same-class recipe, then run validate_recipe and optimize_recipe (SKILL.md gotcha G84)."
+        ),
     }, indent=2)
 
 

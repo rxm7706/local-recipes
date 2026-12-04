@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import json
 import re
+import tomllib
 from dataclasses import dataclass
 from pathlib import Path
 
@@ -134,8 +135,27 @@ def native_fragments_in_section(section: str) -> tuple[str, ...]:
     return tuple(_NATIVE_CMD.findall(section))
 
 
+def _manifest_task_names(text: str) -> set[str]:
+    """Every task name a pixi manifest defines: the top-level table, each feature's, and each target's of either, as a
+    table header or an inline key (steward Story 159.4 and its review: the factory's tasks left `local-recipes`, so a
+    retired task can return in any of them). A manifest that does not parse falls back to table headers."""
+    try:
+        manifest = tomllib.loads(text)
+    except tomllib.TOMLDecodeError:
+        return set(re.findall(r"^\[(?:feature\.[\w-]+\.)?(?:target\.[\w-]+\.)?tasks\.([\w-]+)\]", text, re.MULTILINE))
+    tables = [manifest, *(f for f in (manifest.get("feature") or {}).values() if isinstance(f, dict))]
+    names: set[str] = set()
+    for table in tables:
+        names.update(table.get("tasks") or {})
+        for target in (table.get("target") or {}).values():
+            if isinstance(target, dict):
+                names.update(target.get("tasks") or {})
+    return names
+
+
 def _pixi_task_table_present(pixi: str, task: str) -> bool:
-    return f"[feature.local-recipes.tasks.{task}]" in pixi
+    """Whether the manifest defines ``task`` anywhere (``_manifest_task_names``)."""
+    return task in _manifest_task_names(pixi)
 
 
 def _scan_improvised(section: str) -> list[str]:

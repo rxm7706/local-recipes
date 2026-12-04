@@ -359,6 +359,10 @@ def _cli_environment(verb: StationVerb, env_bin: Path) -> dict[str, str]:
     environment = {name: os.environ[name] for name in names if name in os.environ}
     user_bin = Path.home() / ".local" / "bin"  # where a harness a dispatch launches lives
     environment["PATH"] = os.pathsep.join((str(env_bin), str(user_bin), SYSTEM_PATH))
+    # A recipe build reads the conda-forge pinning from $CONDA_PREFIX (steward Story 159.4), so the CLI runs
+    # with the prefix its executable lives in, and never the worker's own.
+    if (env_bin.parent / "conda-meta").is_dir():
+        environment["CONDA_PREFIX"] = str(env_bin.parent)
     return environment
 
 

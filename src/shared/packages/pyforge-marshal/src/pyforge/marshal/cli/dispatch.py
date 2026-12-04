@@ -2200,7 +2200,7 @@ def _load_station_deps_graph(repo_root: Path, slug: str) -> dict[str, tuple]:
         text = path.read_text(encoding="utf-8")
     except OSError:
         return {}
-    return story_deps_from_epics(text)
+    return story_deps_from_epics(text, station=slug)
 
 
 def _effective_surface_for_spec(
@@ -4986,7 +4986,7 @@ def _load_station_story_deps(
         if text is None:
             continue
         read_any = True
-        combined.update(dispatch_fleet.parse_epics_dependencies(text))
+        combined.update(dispatch_fleet.parse_epics_dependencies(text, station=slug))
     if not read_any:
         return None
     return combined

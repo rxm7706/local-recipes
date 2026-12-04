@@ -80,6 +80,11 @@ scope:
     cfe-data, gh-token, loop-homes, tmux) and names a command check killed by
     a signal by its signal, and the citations into machine.py follow the moved
     source.
+    Updated 2026-12-03 as 0.1.7 (steward Stories 159.1 and 159.4): the recipe
+    factory runs in the cfe environment, steward init gains the fourteenth
+    probe kind, tool-entries, behind the advisory desktop row
+    tool-entry-in-factory-env, and the citations into machine.py follow the
+    moved source.
   rationale:
     recommended: specific-modules
     chosen: specific-modules

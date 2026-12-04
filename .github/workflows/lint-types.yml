@@ -24,7 +24,7 @@
 # src/platform-shaped tree; the steward environment carries no ruff.
 #
 # The setup-pixi pin below is a registered site of scripts/pixi_version_registry.py
-# (`lint-types.yml setup-pixi`); bump it with `pixi run -e local-recipes bump-pixi-version`.
+# (`lint-types.yml setup-pixi`); bump it with `pixi run -e pyforge-guild bump-pixi-version`.
 name: Lint and types
 
 on:

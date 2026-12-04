@@ -753,6 +753,52 @@ def test_worktree_sweep_verdicts_are_classified_and_not_flagged_uncovered(
     assert findings[0].status is DoctorStatus.OK
 
 
+def test_agy_smoke_record_is_classified_and_not_flagged_uncovered(tmp_path: Path) -> None:
+    """The real 2026-12-02 shape: the operator's attended `agy` smoke record, saved at
+    marshal's implementation-artifacts root (`agy-smoke-<story>-<date>.md`) and copied
+    into its story spec -- classified rather than falling through to `UNKNOWN`."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    impl = factory._impl(repo)
+    impl.mkdir(parents=True, exist_ok=True)
+    (impl / "agy-smoke-136-2-2026-12-02.md").write_text("# agy live smoke\n", encoding="utf-8")
+
+    findings = factory.gather(repo)
+
+    assert len(findings) == 1
+    assert findings[0].check == "bmad-drift"
+    assert findings[0].status is DoctorStatus.OK
+
+
+@pytest.mark.parametrize(
+    "name",
+    [
+        "agy-smoke-136-2-notes.md",
+        "agy-smoke-136-2-2026-12-02-2.md",
+        "agy-smoke-136-2-2026-12-02.md.query-ran",
+        "AGY-smoke-136-2-2026-12-02.md",
+        "cursor-smoke-136-2-2026-12-02.md",
+    ],
+)
+def test_agy_smoke_look_alike_still_hard_fails(tmp_path: Path, name: str) -> None:
+    """The fail-closed default must survive: a look-alike outside the agreed shape (no date, a
+    suffix after the date, another case, another harness) is still a hole, not a pass. A control
+    for the row's pattern, not a red-first test: it passes before the row exists too."""
+    repo = tmp_path / "repo"
+    _bootstrap(repo)
+    impl = factory._impl(repo)
+    impl.mkdir(parents=True, exist_ok=True)
+    (impl / name).write_text("# not the shape\n", encoding="utf-8")
+
+    findings = factory.gather(repo)
+
+    assert len(findings) == 1
+    finding = findings[0]
+    assert finding.check == "uncovered"
+    assert finding.status is DoctorStatus.FAIL
+    assert finding.evidence["subject"] == f"implementation-artifacts/{name}"
+
+
 def test_flat_spec_with_underscore_in_slug_is_classified_and_not_flagged_uncovered(
     tmp_path: Path,
 ) -> None:

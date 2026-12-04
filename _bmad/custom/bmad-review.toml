@@ -40,7 +40,7 @@ guessed value to `--min-score`.
 Run, from the repository root, with a hard wall-clock budget of 30 minutes
 (matching `tea-test-review`'s own `--timeout-ms` default) and using a
 uniquely-named temp file for `--json` that you delete after reading it
-(success or failure): `pixi run -e local-recipes tea-test-review --
+(success or failure): `pixi run -e pyforge-guild tea-test-review --
 --base <the content's base ref, or refs/remotes/origin/main if none is
 stated> --min-score <the resolved value> --json <that temp file>` (the pixi
 task already supplies `--base refs/remotes/origin/main` as its own default,

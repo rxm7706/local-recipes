@@ -54,7 +54,7 @@ from typing import Dict, List, NamedTuple
 _SCRIPTS_DIR = str(Path(__file__).resolve().parent)
 if _SCRIPTS_DIR not in sys.path:
     sys.path.insert(0, _SCRIPTS_DIR)
-from _paths import get_repo_root  # noqa: E402
+from _paths import get_pinning_config  # noqa: E402
 
 try:
     from ruamel.yaml import YAML
@@ -254,16 +254,14 @@ def _read_conda_forge_python_floor() -> str:
     """Read conda-forge's current python_min floor dynamically.
 
     v8.13.0 — supports SEL-004. Reads from
-    `.pixi/envs/local-recipes/conda_build_config.yaml`'s `python_min:` list
-    (the materialised conda-forge-pinning value). Falls back to the literal
+    the running environment's `conda_build_config.yaml` (`_paths.get_pinning_config`,
+    steward Story 159.2)'s `python_min:` list (the materialised conda-forge-pinning
+    value). Falls back to the literal
     default (`3.10`) when the file is missing or unparseable — never blocks
     the optimizer path. The floor moves over time; the fallback is a
     snapshot, not a contract.
     """
-    repo_root = get_repo_root()
-    if repo_root is None:
-        return _DEFAULT_CONDA_FORGE_PYTHON_FLOOR
-    pinning = repo_root / ".pixi/envs/local-recipes/conda_build_config.yaml"
+    pinning = get_pinning_config()
     try:
         text = pinning.read_text(encoding="utf-8")
     except OSError:
