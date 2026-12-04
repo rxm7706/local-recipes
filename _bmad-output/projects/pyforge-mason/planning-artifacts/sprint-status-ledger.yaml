@@ -157,7 +157,7 @@ development_status:
   5-5-rule-2-conda-forge-expert-retrospective: done
   50-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   50-2-the-burn-down-s-quick-fixes: done
-  51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it: backlog
+  51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it: done
   6-1-slice-map-and-campaign-state: done
   6-2-the-divergence-and-endgame-guard-proven-red-first: done
   6-3-pilot-slice-recipe-generation-built-and-parallel-validated: done
@@ -259,7 +259,7 @@ development_status:
   epic-5-retrospective: optional
   epic-50: done
   epic-50-retrospective: optional
-  epic-51: backlog
+  epic-51: done
   epic-51-retrospective: optional
   epic-6: done
   epic-6-retrospective: optional

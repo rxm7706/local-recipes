@@ -2,7 +2,7 @@
 title: '51.1: The full CFE net runs under xdist, and a skip it does not expect fails it'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-review'
+status: 'done'
 story: 51-1-the-full-cfe-net-runs-under-xdist-and-a-skip-it-does-not-expect-fails-it
 spec: spec-pyforge-mason
 difficulty: 'easy'
@@ -93,6 +93,12 @@ Main `e82256c05f`, a 16-thread machine, the `cfe` environment: serial 153.7 s, `
 ## CI run and worker count (2026-12-04)
 
 The first branch dispatch (run 47406463950, head 27d3298921) passed with `9701 passed, 29 skipped` but took 136 s against AC3's 119 s, with a 93 s suite. The runner has 4 vCPU, but `-n auto` started two workers, because with psutil installed it counts physical cores; the local `-n auto` evidence above is likewise eight workers, not sixteen. On two cores and their hyperthread siblings (CPUs 0-3, taskset), the suite took 97 s on two workers and 75 s on four. On one physical core, three or four workers gained nothing. The workflow step therefore sets `PYTEST_XDIST_AUTO_NUM_WORKERS=4` (the estate convention: tasks keep `-n auto` and the caller sizes it, as the preflight does per lane). The `run:` line and the task are unchanged. `.github/workflows/cfe-regression-net.yml` joins the surface for this one env key.
+
+## AC3 result (2026-12-04)
+
+Met. Run 47409776619 (head 894d7ba91c, `workflow_dispatch` on the branch) logged `created: 4/4 workers`. Its suite gave `9701 passed, 29 skipped, 1 xpassed` in 52.07 s, and the `cfe-regression-net` job took 100 s: checkout 17 s, setup-pixi 22 s, suite 54 s. That is 83% under the 594 s of run 47082094341. Steward Story 160.1 then moved `PYTEST_XDIST_AUTO_NUM_WORKERS` from this job's step to the workflow level, with the same value; the next push to `main` runs the net with that placement.
+
+AC1 (`pixi run --frozen -e cfe test-ci`) exits 0 in the worktree, and AC2 (the guard's test file) exits 0.
 
 ## Review round (2026-12-04)
 

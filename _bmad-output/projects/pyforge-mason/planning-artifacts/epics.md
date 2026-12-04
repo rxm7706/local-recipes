@@ -4688,4 +4688,4 @@ So that the job answers in under two minutes, and a tool a slimmer environment d
 **When** the task passes `-n auto --dist loadgroup` and sets `CFE_NET_SKIP_GUARD=1`, the workflow sizes `-n auto` to the runner's vCPUs, and the suite's conftest fails the session on a skip whose reason is not on the net's expected list
 **Then** the suite passes with the same passed and skipped counts, under 60 s with `-n 4`, and the `cfe-regression-net` job dispatched on the branch takes under 119 s (80% under the 594 s of run 47082094341)
 **And** a test holds that an unexpected skip fails a run, serial and under xdist, and that an expected one does not
-**Status:** backlog
+**Status:** done
