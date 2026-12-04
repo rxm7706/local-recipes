@@ -1074,12 +1074,26 @@ def _archive_tag_message(branch: str, commit: str) -> str:
 
 
 def ensure_local_archive_twin(branch: str, tip_sha: str) -> tuple[str | None, str]:
-    """Create a local ``archive/heads`` twin when deletion would orphan commits."""
+    """Create a local ``archive/heads`` twin when deletion would orphan commits.
+
+    ``(None, reason)`` keeps the branch (Story 87.20): a name the grammar refuses (AD-81 bars a
+    date from it) and a twin name that already holds another commit are each a finding, never an
+    exception and never a delete.
+    """
     if not deletion_would_orphan_commits(tip_sha):
         return "", ""
-    refname = preserve_refs.render_archive_heads_ref(branch)
+    try:
+        refname = preserve_refs.render_archive_heads_ref(branch)
+    except preserve_refs.PreserveRefError as exc:
+        return None, (
+            f"{exc}; archive the tip by hand under a date-free archive/heads name "
+            "(the full branch name and tip in the annotation), then delete the branch"
+        )
     short_ref = refname.removeprefix("refs/tags/")
-    _, rc = _git("rev-parse", "--verify", f"{refname}^{{commit}}")
+    held, rc = _git("rev-parse", "--verify", "--quiet", f"{refname}^{{commit}}")
+    if rc == 0 and held != tip_sha:
+        # The tip is in no preserve or archive tag (checked above), so the existing twin holds another commit.
+        return None, f"{refname} already holds {held[:8]}, not this tip {tip_sha[:8]}"
     if rc != 0:
         msg = _archive_tag_message(branch, tip_sha)
         with tempfile.NamedTemporaryFile("w", encoding="utf-8", suffix=".txt", delete=False) as tf:
@@ -1107,7 +1121,7 @@ def write_and_push_archive_twin(branch: str, tip_sha: str) -> tuple[str | None, 
     purge_path = preserve_refs.default_purge_list_path(REPO_ROOT)
     try:
         push_result = preserve_refs.push_preserve_ref(REPO_ROOT, refname, purge_list_path=purge_path)
-    except preserve_refs.PreserveGitError as exc:
+    except preserve_refs.PreserveRefError as exc:  # PreserveGitError and the name refusals alike
         return None, str(exc)
     if not push_result.pushed:
         detail = "; ".join(f.message for f in push_result.findings) or "content gate refused push"
@@ -1181,6 +1195,12 @@ def run_retire_branches(
             or any(c in branch for c in "*?[]\\")
         ):
             findings.append(SweepFinding(branch or raw, "invalid-name", "retire requires an explicit branch name, never a pattern"))
+            continue
+        if branch_head_refname(branch) == MAIN_REF:
+            # Story 87.20: no roster entry covers refs/heads/main and the code floor marks it protected,
+            # so it passed both checks below and only GitHub's default-branch refusal stopped the push.
+            findings.append(SweepFinding(branch, "main-refused", "main is never retired"))
+            rows.append(RemoteBranchRow(branch, remote.get("main", ""), "REFUSE", "main is never retired"))
             continue
         if branch not in remote:
             findings.append(SweepFinding(branch, "missing-branch", "branch not found on origin"))
@@ -1329,6 +1349,7 @@ def main(argv: list[str] | None = None) -> int:
         "orphans_removed": [],
         "orphans_failed": [],
         "branches_deleted": 0,
+        "branches_kept": [],
         "patch_equivalent_branches": [],
         "engine_scratch": [asdict(r) for r in scratch_rows],
         "engine_scratch_retired": [],
@@ -1363,8 +1384,9 @@ def main(argv: list[str] | None = None) -> int:
             (results["orphans_removed"] if remove_orphan_dir(od) else results["orphans_failed"]).append(od.path)  # type: ignore[union-attr]
         _git("worktree", "prune")
         if args.delete_merged_local_branches:
-            deleted, _, patch_eq = delete_merged_local_branches()
+            deleted, kept, patch_eq = delete_merged_local_branches()
             results["branches_deleted"] = deleted
+            results["branches_kept"] = kept  # Story 87.20: a refused archive twin keeps its branch
             results["patch_equivalent_branches"] = patch_eq
         if args.prune_home_remotes:
             remotes, _ = _git("remote")
@@ -1411,6 +1433,9 @@ def main(argv: list[str] | None = None) -> int:
         patch_eq = results.get("patch_equivalent_branches") or []
         if patch_eq:
             print(f"patch-equivalent (reported, not deleted): {', '.join(patch_eq)}")
+        kept_local = results.get("branches_kept") or []
+        if kept_local:
+            print(f"local branches kept, not deleted: {', '.join(kept_local)}")
         if scratch_rows:
             for row in scratch_rows:
                 print(

@@ -788,3 +788,139 @@ def test_a_merged_stale_lock_is_unlocked_and_removed(clone, monkeypatch):
     assert ws.effective_execute_verdict(item) == "DELETE"
     assert ws.remove_worktree(item, unlock_first=True) is True
     assert not wt.exists()
+
+
+# --- Story 87.20: a twin name the grammar refuses, a twin name another commit holds, and `main` ---
+
+
+def _manifest_rows(preserve_dir: Path) -> dict[str, dict]:
+    manifests = sorted(preserve_dir.glob("remote-sweep-manifest-*.json"))
+    assert len(manifests) == 1
+    data = json.loads(manifests[0].read_text(encoding="utf-8"))
+    return {row["branch"]: row for row in data["rows"]}
+
+
+def test_remote_execute_keeps_a_dated_branch_whose_twin_name_the_grammar_refuses(clone: Path, tmp_path: Path):
+    """A dated name is a finding: the branch stays, the rows after it still run, the manifest is rewritten."""
+    _push_branch(clone, "a-merged", merged=True)
+    _push_branch(clone, "durations-probe-2026-11-27")
+    _push_branch(clone, "z-merged", merged=True)
+
+    def pr_reader(branch: str):
+        if branch == "durations-probe-2026-11-27":
+            return {"state": "merged", "head": branch}
+        return None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    assert {r.branch: r.verdict for r in rows}["durations-probe-2026-11-27"] == "DELETE"
+    preserve = tmp_path / "manifests"
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=preserve)
+
+    heads = _git(clone, "ls-remote", "--heads", "origin")
+    assert "refs/heads/durations-probe-2026-11-27" in heads
+    assert "refs/heads/a-merged" not in heads
+    assert "refs/heads/z-merged" not in heads
+    refused = [f for f in findings if f.branch == "durations-probe-2026-11-27"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert "date" in refused[0].message
+    assert _git(clone, "tag", "--list", "archive/*") == ""
+    row = _manifest_rows(preserve)["durations-probe-2026-11-27"]
+    assert "archive twin refused" in row["reason"]
+    assert row["archive_tag"] == ""
+
+
+def test_retire_keeps_a_dated_branch_whose_twin_name_the_grammar_refuses(clone: Path, tmp_path: Path):
+    _push_branch(clone, "recover/probe-2026-11-27")
+    preserve = tmp_path / "m"
+    rows, findings = ws.run_retire_branches(["recover/probe-2026-11-27"], apply=True, preserve_dir=preserve)
+    assert [r.verdict for r in rows] == ["REFUSE"]
+    assert [f.code for f in findings] == ["archive-twin-refused"]
+    assert "refs/heads/recover/probe-2026-11-27" in _git(clone, "ls-remote", "--heads", "origin")
+    assert _manifest_rows(preserve)["recover/probe-2026-11-27"]["verdict"] == "REFUSE"
+
+
+def test_local_branch_delete_keeps_a_dated_branch_whose_twin_name_the_grammar_refuses(
+    clone: Path, monkeypatch: pytest.MonkeyPatch
+):
+    """Merged into an unpushed local main, so its tip would orphan: the twin is refused and the branch kept."""
+    monkeypatch.setattr(ws, "preserve_refs_flag_on", lambda: True)
+    _git(clone, "checkout", "-q", "-b", "probe-2026-11-27")
+    (clone / "probe.txt").write_text("probe\n", encoding="utf-8")
+    _git(clone, "add", "probe.txt")
+    _git(clone, "commit", "-qm", "probe")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "merge", "-q", "--no-ff", "probe-2026-11-27", "-m", "merge probe")
+    deleted, kept, _ = ws.delete_merged_local_branches(apply=True)
+    assert deleted == 0
+    assert kept == ["probe-2026-11-27"]
+    assert _git(clone, "branch", "--list", "probe-2026-11-27")
+    assert _git(clone, "tag", "--list", "archive/*") == ""
+
+
+def test_an_archive_twin_name_another_commit_holds_keeps_the_branch(clone: Path, tmp_path: Path):
+    """A reused name: archive/heads/<name> already holds an older, unrelated tip, so it does not hold this one."""
+    _git(clone, "checkout", "-q", "-b", "older-use")
+    (clone / "older.txt").write_text("older\n", encoding="utf-8")
+    _git(clone, "add", "older.txt")
+    _git(clone, "commit", "-qm", "older use of the name")
+    older = _git(clone, "rev-parse", "HEAD")
+    _git(clone, "tag", "-a", "archive/heads/reused-name", "-m", "older twin", older)
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "branch", "-D", "older-use")
+    tip = _push_branch(clone, "reused-name")
+
+    def pr_reader(branch: str):
+        return {"state": "merged", "head": branch} if branch == "reused-name" else None
+
+    rows = ws.classify_remote_branches(pr_reader=pr_reader)
+    findings, _ = ws.execute_remote_deletes(rows, apply=True, preserve_dir=tmp_path / "m")
+    assert "refs/heads/reused-name" in _git(clone, "ls-remote", "--heads", "origin")
+    refused = [f for f in findings if f.branch == "reused-name"]
+    assert [f.code for f in refused] == ["archive-twin-refused"]
+    assert older[:8] in refused[0].message
+    assert _git(clone, "rev-parse", "archive/heads/reused-name^{commit}") == older
+    assert "refs/tags/archive/heads/reused-name" not in _git(clone, "ls-remote", "--tags", "origin")
+    assert tip != older
+
+
+@pytest.mark.parametrize("name", ["main", "refs/heads/main"])
+def test_retire_refuses_main(clone: Path, tmp_path: Path, monkeypatch: pytest.MonkeyPatch, name: str):
+    """No roster entry covers refs/heads/main and the code floor marks it protected, so only GitHub stood in the way."""
+    main_sha = _git(clone, "rev-parse", "refs/remotes/origin/main")
+    attempted: list[str] = []
+    real_delete = ws.delete_remote_branch
+
+    def spy_delete(branch: str) -> tuple[bool, str]:
+        attempted.append(branch)
+        return real_delete(branch)
+
+    monkeypatch.setattr(ws, "delete_remote_branch", spy_delete)
+    rows, findings = ws.run_retire_branches([name], apply=True, preserve_dir=tmp_path / "m")
+    assert attempted == []
+    assert [r.verdict for r in rows] == ["REFUSE"]
+    assert [f.code for f in findings] == ["main-refused"]
+    assert f"{main_sha}\trefs/heads/main" in _git(clone, "ls-remote", "--heads", "origin")
+
+
+def test_execute_reports_a_local_branch_its_refused_twin_kept(
+    clone: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+):
+    """`main()` used to discard the local path's `kept` list, so a refused twin kept its branch in silence."""
+    monkeypatch.setattr(ws, "preserve_refs_flag_on", lambda: True)
+    monkeypatch.setattr(ws, "list_worktrees", lambda: [])
+    monkeypatch.setattr(ws, "list_orphan_dirs", lambda _registered: [])
+    monkeypatch.setattr(ws, "live_cwds", lambda: [])
+    monkeypatch.setattr(ws, "load_ledgers", lambda: {})
+    monkeypatch.setattr(ws, "origin_heads", lambda: set())
+    _git(clone, "checkout", "-q", "-b", "probe-2026-11-27")
+    (clone / "probe.txt").write_text("probe\n", encoding="utf-8")
+    _git(clone, "add", "probe.txt")
+    _git(clone, "commit", "-qm", "probe")
+    _git(clone, "checkout", "-q", "main")
+    _git(clone, "merge", "-q", "--no-ff", "probe-2026-11-27", "-m", "merge probe")
+    assert ws.main(["--execute", "--delete-merged-local-branches", "--format", "json"]) == 0
+    results = json.loads(capsys.readouterr().out)["results"]
+    assert results["branches_deleted"] == 0
+    assert results["branches_kept"] == ["probe-2026-11-27"]
+    assert ws.main(["--execute", "--delete-merged-local-branches"]) == 0
+    assert "local branches kept, not deleted: probe-2026-11-27" in capsys.readouterr().out

@@ -14285,6 +14285,36 @@ row; the `steward setup` read rules) · [[pyforge-scribe]] (the
   call sites are pinned by tests that fail without the station; no flag (a fix); no hand edit of `SPEC.md` or
   `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
 
+- **2026-12-04 (a refused archive twin keeps its branch, and `--retire` never takes `main`) — Found and ruled:** the
+  operator's branch cleanup of 2026-12-03 deleted three unmerged branches by hand, and archiving one dated tip showed that
+  `scripts/worktree_sweep.py` lets `PreserveRefNameError` escape. `ensure_local_archive_twin` renders
+  `refs/tags/archive/heads/<branch>` outside any `try`; the one grammar (`pyforge.core.preserve_refs`, AD-81) refuses a
+  name holding a `YYYY-MM-DD` date; and `write_and_push_archive_twin` catches only `PreserveGitError`. For a dated branch
+  whose tip is not on `origin/main`, `--remote --execute` (a merged PR, or a closed PR whose story is ledger-`done`),
+  `--retire`, and, with `pyforge.marshal.preserve_refs` on, `--delete-merged-local-branches` (a branch merged into an
+  unpushed local `main`) crash after the manifest is written and after earlier rows are deleted, and the manifest is
+  never rewritten. Two independent reviews of the team-memory PR #2480 confirmed those paths and found a second defect:
+  `--retire main` passes both checks (no roster entry covers `refs/heads/main`, and the code floor marks it protected),
+  so `--execute` runs `git push origin :refs/heads/main` and only GitHub's default-branch refusal stops it. Writing the
+  tests found a third: when `refs/tags/archive/heads/<branch>` already holds an earlier, unrelated tip (a reused branch
+  name), the sweeper took it as the twin and deleted the branch, whose tip no tag held. **Ruled (the brief left the
+  choice to the Spec):** a twin the grammar refuses is a finding, not a new name. The row is skipped and the branch kept
+  with an `archive-twin-refused` finding that names the hand route of the team rule PR #2480 captured (archive the tip
+  under a date-free `archive/heads/` name with the full branch name and tip in the annotation, then delete the branch).
+  Rejected: deriving a date-free name in the sweeper, because CAP-287, FR-234's amendment and AD-47 name the twin
+  `refs/tags/archive/heads/<branch>`, AD-81 keeps every preserve and archive name in one grammar module, and two dated
+  branches of one stem (`probe-2026-11-27`, `probe-2026-12-05`) would collide on the derived name; and the
+  `preserve/unbound/hand-*` fallback the legacy promoter takes (Story 87.18), because a deleted branch's tip is an
+  archive, not open work, and a preserve tag lists as `open` in `list_preserves`. **For marshal:** this entry binds no
+  new capability. CAP-287 (no marshal command removes a working copy whose unique content no preserve or archive tag
+  holds; the protected list is steward's roster unioned with marshal's code floor, `refs/heads/main` among it) is
+  realized with no text change, and the entry decomposes as Story 87.20, a fix-forward story under the done Epic 87.
+  **Constraints:** a twin name the grammar refuses, a twin name that holds another commit and a content-gate refusal
+  each keep the branch with a finding and never raise; `--retire` refuses `main` before any other check and never
+  calls the delete; no change to `pyforge.core.preserve_refs`; no flag (a fix); `docs/how-to/manage-worktrees-with-bmad.md`
+  follows (its `--retire` example names a branch the ruleset refuses, its local-twin sentence omits the flag, and its
+  ruleset list omits `gitops/`); no hand edit of `SPEC.md` or `sprint-status-ledger.yaml`. Owner `spec-pyforge-marshal`.
+
 ## 2026-11-10 — The Spec says what marshal is, and its roots come from one place
 
 ### The Dream
