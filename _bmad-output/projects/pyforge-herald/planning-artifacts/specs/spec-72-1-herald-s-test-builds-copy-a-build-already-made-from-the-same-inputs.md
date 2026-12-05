@@ -9,7 +9,6 @@ story: 72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs
 spec: spec-pyforge-herald
 difficulty: 'medium'
 review_loop_iteration: 0
-followup_review_recommended: false
 declared_low_risk: false
 surface: ["src/shared/packages/pyforge-herald/tests/meta/pages_astro.py", "src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py", "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py", "src/shared/packages/pyforge-herald/tests/conftest.py", "src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py"]
 context:
