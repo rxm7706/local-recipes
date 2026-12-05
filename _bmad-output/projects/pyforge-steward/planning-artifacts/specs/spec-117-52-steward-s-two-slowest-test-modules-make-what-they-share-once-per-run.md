@@ -9,7 +9,6 @@ story: 117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-r
 spec: spec-pyforge-steward
 difficulty: 'medium'
 review_loop_iteration: 0
-followup_review_recommended: false
 declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py", "src/shared/packages/pyforge-steward/tests/prove_row_repo_cache.py"]
 context:
