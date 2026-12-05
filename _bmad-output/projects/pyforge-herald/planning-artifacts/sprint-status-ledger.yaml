@@ -207,7 +207,7 @@ development_status:
   70-1-the-ledger-closes-the-rows-the-burn-down-found-done: done
   70-2-the-burn-down-s-quick-fixes: done
   71-1-the-retired-transport-test-judges-importable-source-not-leftover-bytecode: done
-  72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs: backlog
+  72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs: done
   8-1-implement-progress-data-model-database-schema: done
   8-2-implement-on-ship-webhook-weekly-cron-automation: done
   8-3-implement-progress-cli-herald-progress-subcommand: done
@@ -355,7 +355,7 @@ development_status:
   epic-70-retrospective: optional
   epic-71: done
   epic-71-retrospective: optional
-  epic-72: backlog
+  epic-72: done
   epic-72-retrospective: optional
   epic-8: done
   epic-8-retrospective: optional
