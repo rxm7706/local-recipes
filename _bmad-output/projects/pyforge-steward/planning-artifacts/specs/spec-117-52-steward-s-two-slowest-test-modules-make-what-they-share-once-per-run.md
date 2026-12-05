@@ -49,7 +49,11 @@ head). Profiles alone on `52e5953e03` (2026-12-05, eight workers):
   dominates: a history built once per run and copied per test as a directory (`git clone --local` drops the config,
   the identity, `gpgsign`, `hooksPath`, and `refs/remotes/origin/main`, which the fixture's teardown compares), or
   fewer node subprocesses where a test does not judge the subprocess itself, through the runner seam `prove_row`
-  already takes.
+  already takes. The tests that judge the real runner keep it: the JUnit and exception-line tests
+  (`test_the_exception_line_of_each_junit_shape`,
+  `test_an_exception_group_crash_reads_the_groups_own_line_and_is_proved`), the main-proof tests
+  (`test_prove_row_main_*`, `test_prove_rows_main_*`) and the tests that run a node on `origin/main`
+  (`test_prove_row_runs_*`, `test_prove_row_reads_a_class_node_absent_*`).
 
 Ledger key: `117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run`.
 
@@ -72,20 +76,23 @@ Ledger key: `117-52-steward-s-two-slowest-test-modules-make-what-they-share-once
 
 **Given** steward's two halves on eight workers
 **When** the trigger-map module and the prove-row module run
-**Then** the derivation is computed once in the run and each scenario's history is built once
+**Then** the derivation is computed once in the run and the prove-row module's larger cost is cut
 **And** every test passes with the same assertions
 
 - **AC1: one derivation per run.** A run of the live half on eight workers computes `real_derivation()` once,
-  counted by a probe, and the module's summed test time falls by at least half from the profile's 184 s.
+  counted by a probe, and the half's CPU falls; summed test time is not the measure here, since workers waiting on
+  the lock count their wait.
 - **AC2: the prove-row cost is split, then cut.** This spec records the module's time in history building and in
   node subprocesses, and its count of distinct histories, before any change; the change then cuts the larger part,
   and the module's summed test time falls by at least a quarter from the profile's 214 s, or the spec records why it
   cannot and the story stops at the measurement.
-- **AC3: a writing test is isolated.** A test that commits into its history leaves the template and every other
-  test's copy unchanged.
-- **AC4: the saving is measured, and no wall grows.** Both halves, run alone on eight workers as in the profile, take
-  less CPU than 386 and 676 CPU-seconds and no more wall than 40 s and 64 s, and this spec records the CPU and wall
-  each takes.
+- **AC3: what the cut shares stays isolated.** If the cut shares histories, a test that commits into its history
+  leaves the template and every other test's copy unchanged; if it runs fewer node subprocesses, every test that
+  judges the real runner (listed above) still runs it; if the story stops at the measurement, this AC does not
+  apply.
+- **AC4: the saving is measured, and no wall grows.** Both halves, run alone on eight workers as in the profile,
+  three times each on a quiet machine, take a median CPU below 386 and 676 CPU-seconds and a median wall within 10%
+  of 40 s and 64 s, and this spec records every run.
 
 ## Verification
 

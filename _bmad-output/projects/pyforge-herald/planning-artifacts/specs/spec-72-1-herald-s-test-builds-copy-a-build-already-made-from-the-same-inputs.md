@@ -39,17 +39,28 @@ inputs. The herald Dream's entry of 2026-11-27 found four such repeats among abo
 sharing an output would join tests that each read their own.
 
 **Approach:** cache a build by its inputs, and give each test its own copy.
-- A build's key is a digest of the child's whole environment, less a named ignore list the story writes and a test
-  holds (at least `PYTEST_CURRENT_TEST`, `PYTEST_XDIST_WORKER` and pytest-cov's `COV_CORE_*` values), with every
-  value that names an existing file or directory replaced by a digest of its contents. That reaches the variables a
-  narrower list would miss: `GITHUB_SHA` and `GITHUB_RUN_ID` (`pages_astro.BUILT_FROM_ENV`), `NODE_OPTIONS` with its
-  `--import` clock file (`test_one_generator.py`'s two-builds test), and the marketplace rewrite's
-  `GITHUB_SERVER_URL` and `GITHUB_REPOSITORY`. The key also takes the build's argv less its output path, and a digest
-  of the build tree it reads: the process's copy of `docs-site/` without `node_modules/`, `dist/`, `.astro/` and the
-  two directories builds write into the copy, `public/` and `build/` (left out of copies at `make_build_tree`), so a
-  key never depends on what ran before. A value the key cannot read makes the build uncacheable.
+- A build's key is a digest of four parts:
+  - the child's whole environment by literal value, less a named ignore list the story writes and a test holds (at
+    least `PYTEST_CURRENT_TEST`, `PYTEST_XDIST_WORKER` and pytest-cov's `COV_CORE_*` values), so it reaches
+    `GITHUB_SHA` and `GITHUB_RUN_ID` (`pages_astro.BUILT_FROM_ENV`), `NODE_OPTIONS` and the marketplace rewrite's
+    `GITHUB_SERVER_URL` and `GITHUB_REPOSITORY`;
+  - a digest of the contents of each named path input, and of no other path: `HERALD_PAGES_REPO_ROOT`,
+    `PAGES_BUILD_INPUTS_DIR`, and the file a `NODE_OPTIONS` `--import=file://...` names (`test_one_generator.py`'s
+    clock file). Digesting every value that names a path would also walk `HOME`, `PWD`, `CONDA_PREFIX`, `TMPDIR`
+    (which holds the cache and every worker's build tree as they write) and sockets such as `SSH_AUTH_SOCK`. The
+    story lists every path-valued variable the build helpers set, and a test fails when a helper sets one the list
+    lacks;
+  - the build's argv less its output path;
+  - a digest of the build tree it reads: the process's copy of `docs-site/` without `node_modules/`, `dist/`,
+    `.astro/` and the two directories builds write into the copy, `public/` and `build/` (left out of copies at
+    `make_build_tree`), so a key never depends on what ran before.
+
+  In every literal value and in the argv, the root of the worker's own copy (`build_site_dir()`'s parent, which
+  `build_astro_bin()` names) is replaced by a placeholder, so two workers making the same build share a key. A value
+  the key cannot read makes the build uncacheable.
 - A build's side effects in the worker's copy are part of its output: the cache stores the copy's `public/` and
-  `build/` beside the output and restores them on a hit, so a test that reads `build_site_dir() / "public"` after its
+  `build/` beside the output and, on a hit, replaces the copy's two directories with them (cleared, then copied, as
+  `populatePublic` clears `public/` before every build), so a test that reads `build_site_dir() / "public"` after its
   build (`test_one_generator.py`'s `test_43_3_ac3`) reads what its own build would have written. A hit also returns
   the cached exit code, stdout and stderr.
 - The cache lives for one run: under xdist in the controller's base temporary directory (the workers' base
@@ -91,8 +102,9 @@ Ledger key: `72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-i
   counted from the cache's log, and this spec records the count beside the profile's 49.
 - **AC2: each test has its own copy.** A test that writes into its build's output leaves the cached output and every
   other test's copy unchanged.
-- **AC3: a changed input builds again.** Changing any key input (any environment variable outside the ignore list, a
-  file a variable names, a file under the inputs directory, a file in the build tree) gives a new key and a new build;
+- **AC3: a changed input builds again.** Changing any key input (any environment variable outside the ignore list,
+  a file under a named path input, the `--import` file, a file in the build tree) gives a new key and a new build;
+  the same build asked for by two workers gives one key (the copy's root is a placeholder);
   a build after another in the same copy keeps its key (the directories builds write are not in it); a value the key
   cannot read builds without the cache.
 - **AC3a: a build's side effects come with it.** On a hit, the worker copy's `public/` and `build/` hold what the
