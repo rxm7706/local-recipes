@@ -35,8 +35,9 @@ Dream's entry of 2026-12-05). The lanes this story would change are the pytest l
 story's first scope, seven lanes, was widened by the operator's ruling of 2026-12-05.
 
 **Approach:** rerun only the tests a change can reach, from what each test recorded reading.
-- A green full run records, for each test of the lanes 117.50 measured, the source files it executed, the files it opened and
-  whether it started a subprocess (the recorder 117.50 measured, in `pyforge-testing-kit`).
+- A green full run records, for each test of the lanes 117.50 measured, the source files it executed, the files it
+  opened and whether it started a subprocess (the recorder 117.50 measured from its run's scratch; this story moves it
+  into `pyforge-testing-kit`).
 - A later full run, on a commit that descends from that run, the same local day, against the same `origin/main`
   commit, with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the
   tests that started a subprocess, and the new and changed tests. It reuses the rest, and the journal names the run

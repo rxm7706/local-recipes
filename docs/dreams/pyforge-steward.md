@@ -9669,23 +9669,27 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   and environment variables; `wait_until_ready` stays; no assertion is removed or weakened; no test is skipped or
   re-marked. No flag (a chore). Owner `spec-pyforge-steward`; the code is governed by `spec-pyforge-unifying-strategy`.
 
-## 2026-12-05 — Test-level reuse is measured across every lane a follow-up commit runs
+## 2026-12-05 — Every pytest preflight lane is measured for test-level reuse
 
-- **2026-12-05 (test-level reuse is measured across every lane a follow-up commit runs) — Found and ruled:** Story
-  117.49 (lane reuse) stopped at its measurement (PR #2505, merge `727fabc34a`). Its replay reused 2.6% of the
-  budgeted lane work, and on main's code the 34 lanes it always runs hold 92.5% of that work across a full run's 53
-  lanes. Their tests read `origin/main`, the branch's diff or the home directory, so no lane-level rule can skip them.
-  A follow-up commit therefore still runs every lane CI's rules select. Story 117.50 was scoped while lane reuse was
-  expected to land: it measures test-level reuse inside seven lanes chosen because they held 81% of what lane reuse
-  would leave. Without lane reuse, those seven hold 1,994 of the 4,993 budgeted across the 53 lanes (40%), and the two
-  heaviest lanes, `test-ci@cfe` (986) and `pyforge-marshal-test` (566), are not among them. Even perfect reuse inside
-  the seven could save at most about 40% of a full run's budgeted lane work, under the 50% bar. The entry of
-  2026-12-04 names its twenty replay pairs by worktree, not by commit, and those worktrees' journals are gone, so the
-  pairs cannot be replayed. **Ruled** (operator, 2026-12-05: "Amend, then dispatch"): Story 117.50 measures
-  test-level reuse in every pytest lane a follow-up commit's full run selects, not only the seven. It replays a set
-  of pairs named by commit, and judges the saving against the follow-up commit's whole lane work with no lane reuse
-  under it. The 50% bar of 2026-12-04 stands. **For steward:** this entry works with `CAP-175` (the spike measures
-  under it; no text change until its verdict) and amends Stories 117.50 (scope, pairs, baseline; its ledger key keeps
-  its minted slug) and 117.51 (its premise and lane set follow 117.50's verdict). **Constraints:** no workflow,
-  trigger, path filter or lane moves; nothing but the story spec is committed by the spike; a test that starts a
-  subprocess, or reads past the tree, counts as rerun every time. Owner `spec-pyforge-steward`.
+- **2026-12-05 (every pytest preflight lane is measured for test-level reuse) — Found and ruled:** Story 117.49
+  (lane reuse) stopped at its measurement (PR #2505, merge `727fabc34a`). Its replay reused 2.6% of the budgeted lane
+  work. A full run has 53 lanes, and 117.49's dispatched run (commit `b551dbaf3b`, not landed) would always run 34 of
+  them: 33 whose tests read `origin/main`, the branch's diff or the home directory, and `preflight-prove-rows`, which
+  has no CI counterpart. Of the 51 lanes with a row in `docs/governance/preflight-budgets.toml`, those 34 hold 4,620 of
+  4,993 (92.5%). A follow-up commit therefore still runs every lane CI's rules select. Story 117.50 was scoped to seven
+  lanes on the 2026-12-04 estimate that they held 81% of what lane reuse would leave. 117.49's measurement superseded
+  that estimate: the seven hold 1,994 of the 4,993 (40%). The heaviest lane, `test-ci@cfe` (986), and the third,
+  `pyforge-marshal-test` (566), are not among them. Even perfect reuse inside the seven could save at most about 40%,
+  under the 50% bar. The entry of 2026-12-04 names its twenty replay pairs by worktree, not by commit, and those
+  worktrees' journals are gone, so the pairs cannot be replayed. **Ruled** (operator, 2026-12-05: "Amend, then
+  dispatch"): Story 117.50 measures test-level reuse in every pytest lane `list_preflight_lanes` lists, and in
+  `detectors-ci` per detector. It weighs each lane by the CPU seconds it uses in an unrecorded run, replays twenty
+  pairs named by commit from main's merge history, and judges the saving against the follow-up commit's whole lane
+  work with no lane reuse under it. The 50% bar of 2026-12-04 stands. **For steward:** this entry works with
+  `CAP-175` (the spike measures under it; no text change until its verdict) and amends Stories 117.50 (scope,
+  weights, pairs, baseline; its ledger key keeps its minted slug) and 117.51 (its premise and lane set follow
+  117.50's verdict). An independent review of the first amendment found that the recorder could not see modules
+  imported at collection, so a diff to one would never rerun the tests that use it. The amended spec counts reads
+  outside a test's window for every test of the lane, and counts process starts, reads past the tree and unmeasured
+  lanes as rerun. **Constraints:** no workflow, trigger, path filter, lane or budget moves; nothing but the story
+  spec is committed by the spike. Owner `spec-pyforge-steward`.
