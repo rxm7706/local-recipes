@@ -534,7 +534,7 @@
    "docs/how-to/upgrade-bmad-core.md": "5b1251f22dccb1d455059638b2170b233cadadbf",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "77b9443a25ad337b5bcd50a5373667cb3382277f",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "1841a72db23e7b843158b18e9a6408180ca17f41",
-   "docs/map.yaml": "74aa529ba2b80fb38cbb55f527e52ddbcad2731b",
+   "docs/map.yaml": "a204e54fb1e5805ae48cd1d0e9a23eba909cb927",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "f8f4225640953b9ba3c35c7c1326580fb039353d",
    "docs/tutorials/local-platform-development.md": "0add09f91f6d234326d70951b68aea8bf45d25a2",
@@ -803,7 +803,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "4263f99138c469daaea16c9a73a6e2ca45b1c768"
+  "memlog": "6ba9a753f839c3a287f516b578760a4a890132e7"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
@@ -1940,7 +1940,7 @@
  },
  "pyforge-marshal/spec-pyforge-core": {
   "files": {
-   "pixi.toml": "a48f742cdc7768a85e96eb38804832f031d1155c",
+   "pixi.toml": "f375857346bef3f7fa8aa1573aa3b288cf9e2805",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/__init__.py": "f634eebb7d280de9667527361cb160b786242fd0",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/__main__.py": "66be577717f43a35185857ca7a964300c68f431e",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/a2a/__init__.py": "dd387bcc5aaee5fffc97b0aae8c59fae9a18b0da",
@@ -2656,7 +2656,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "63824c835d7157e5d8d325ba22a5c79f403dda1d"
+  "memlog": "b11c3e5a60b1b3a6f17592a7c61ef4992df7b0ca"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
@@ -2717,9 +2717,9 @@
    "archive/docs/dreams/bmad-loop-baseline-drift.md": "303adc91dbacc2289f01ea0bc3b79e5d0f3b4f50",
    "archive/docs/dreams/bmad-loop-liveness-footgun.md": "b977b55b0bb125326b671f387cd68e0e43dc2e87",
    "docs/dashboard/README.md": "cb70e19c69f4e5ae6b82a1f72a12672a5d8b49d4",
-   "docs/reference/library-llms-full.md": "7b62b30905e3ecaef6550fb91364eafb10e5a9b8",
+   "docs/reference/library-llms-full.md": "663c7756042303a6f236bc4a47dd47d7641b48a4",
    "environment.yaml": "2fb333ae37b74b8ce7348e09d3ff7170fc71d7fb",
-   "pixi.toml": "a48f742cdc7768a85e96eb38804832f031d1155c",
+   "pixi.toml": "f375857346bef3f7fa8aa1573aa3b288cf9e2805",
    "scripts/.ad-citation-baseline.json": "685db30063a76e6a36e8ed25a938bd92c3dfa4cf",
    "scripts/ad_citation_check.py": "8a8e6d3025677232d36aac0d3dde6597756e27f4",
    "scripts/bmad-loop-worktree": "87bce267cac861accebffa6e29e7bc1ecaa398ab",
@@ -2799,8 +2799,8 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_sources_chain_spec_surface.py": "dbeaa5554878614c78f2ff8ef93bfa38c576ada5",
    "src/shared/packages/pyforge-marshal/.gitignore": "63c59419f6a5a17602e6cecfe6d44e3d491c3c63",
    "src/shared/packages/pyforge-marshal/README.md": "3c1aff1a1277ce248663863681ec1ff665ecf589",
-   "src/shared/packages/pyforge-marshal/pixi.toml": "525c2b04c04bf3d9172aa46c07a5525f2080e85b",
-   "src/shared/packages/pyforge-marshal/pyproject.toml": "49424d7b8f9f1ec3edcbf7a46c1b1f5fae1328ce",
+   "src/shared/packages/pyforge-marshal/pixi.toml": "e23d134814438fc154d40499c0bb569caf4a76f0",
+   "src/shared/packages/pyforge-marshal/pyproject.toml": "6bfb6c30f9e339588e09dedd72003c17d4642ecf",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/__init__.py": "da39a3ee5e6b4b0d3255bfef95601890afd80709",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/__init__.py": "b9e09847a6e53c11db7d1afdbeefd6fc00ff6c2e",
    "src/shared/packages/pyforge-marshal/src/pyforge/marshal/adapters/challenge_harness.py": "99b35afce5c81cf63986544fb4dd988b8cc3523d",
@@ -3348,7 +3348,7 @@
    "tests/scripts/test_bmad_cursor_mdc_check.py": "72ab0c82752f3bd02ecc2c7f804518a218486b6e",
    "tests/scripts/test_tea_playwright_check.py": "be266df25acac99bc9a8a317e4e3f4f68374844b"
   },
-  "memlog": "4e97dba2208c955566ad444b6cb7060a0637f7de"
+  "memlog": "a27a132dca77d85b72c34e188e013055a3495721"
  },
  "pyforge-marshal/spec-pyforge-testing-charter": {
   "files": {
@@ -4112,7 +4112,7 @@
    "docs/governance/realization-register.schema.json": "24d9758de8984c2ce6bc39da1d71f3d449f25be1",
    "docs/governance/realization-register.yaml": "0935b946fb84f0c76abecc919830420398e88930",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
-   "docs/reference/library-llms-full.md": "7b62b30905e3ecaef6550fb91364eafb10e5a9b8",
+   "docs/reference/library-llms-full.md": "663c7756042303a6f236bc4a47dd47d7641b48a4",
    "docs/reference/pixi-config-jfrog.example.toml": "34bb94c6e9fee8e788189d58507bf1b1e2f6fd94",
    "evals/review-catches-planted-defect/README.md": "a06ac8f35b80beb3ca5758bab201c84643d39aca",
    "evals/review-catches-planted-defect/arms/clean.diff": "8a5abed77a0fc68cb9da84cd6476848cf46cf774",
@@ -4129,8 +4129,8 @@
    "evals/review-catches-planted-defect/probes/mutated-probe.json": "9c3cce3d62357f08ef5fd76a625312997778f7ad",
    "evals/review-catches-planted-defect/scoring-policy.json": "18b8ff32419ccef507e68c659ed789fca0461102",
    "evals/review-catches-planted-defect/test_driver.py": "743669ea439dda0220f88a80f73edfc6b28bbac4",
-   "pixi.lock": "9163b6bab2e8ef6090030db386229c3472e81012",
-   "pixi.toml": "a48f742cdc7768a85e96eb38804832f031d1155c",
+   "pixi.lock": "853a072a3f7b9e672f8e9a5e6dc61dd667363956",
+   "pixi.toml": "f375857346bef3f7fa8aa1573aa3b288cf9e2805",
    "recipes/bmad-eval-quality/LICENSE": "55625f964b7ddb4580e8e3612d553a6cada606f7",
    "recipes/bmad-eval-quality/build.bat": "79dcc2ecf4d78df61c2799cc5fb9be9fb988eae8",
    "recipes/bmad-eval-quality/build.sh": "aa8925aaf5b98492d41cf6a5389f9ee150dce298",
@@ -4548,7 +4548,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "d53365d5afaad0815ce587281d7fee996364cd28",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "a404ef1203d2838217ad9cf5709ab6dcab051bf0"
+  "memlog": "8b0161e6a8ecca0dc053ae892c9584ef6325164d"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {
@@ -4770,7 +4770,7 @@
    ".claude/skills/pyforge-warden/SKILL.md": "7f78ddeac29737c07194ceaf148c7662d164ab9a",
    ".claude/skills/pyforge-warden/skill-brief.yaml": "2b6b17b73643908da9764f78786049bd48110172",
    "environment.yaml": "2fb333ae37b74b8ce7348e09d3ff7170fc71d7fb",
-   "pixi.toml": "a48f742cdc7768a85e96eb38804832f031d1155c",
+   "pixi.toml": "f375857346bef3f7fa8aa1573aa3b288cf9e2805",
    "recipes/liquibase/build.sh": "30c0bd688cabffd2b362cb67afaeeb9095e706be",
    "recipes/liquibase/conda-forge.yml": "7f3b86d5026062d0aa432ea9bd0a87747015c57d",
    "recipes/liquibase/liquibase": "525ed696037f8cd6cfdaf9df3bd465c9746ba916",
@@ -5968,7 +5968,7 @@
    "src/shared/packages/pyforge-scribe/tests/unit/test_supersession.py": "c9e8a57dd2f2b75a62c9eb8547ea6cc4b0d51c17",
    "src/shared/packages/pyforge-scribe/tests/unit/test_transcripts.py": "504b45a81e919d4f1f2e4f75fdafd4fef638584c"
   },
-  "memlog": "07710e468638580ca0c35055b6cc6f46799f1454"
+  "memlog": "c958d3733325294317f1231b6dd8a53d8f32a6e5"
  },
  "pyforge-steward/spec-python-foundry-cutover": {
   "files": {},

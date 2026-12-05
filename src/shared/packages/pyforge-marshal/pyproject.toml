@@ -27,10 +27,11 @@ authors = [{ name = "rxm7706" }]
 # passes against 0.12.0 (DW-marshal-bmad-loop-0-12-cap-2026-09-26).
 dependencies = [
     "PyYAML>=6.0",
-    # <0.13.3 matches this repo's own environment cap (root pixi.toml pins
-    # tomlkit "<0.13.3" for an unrelated dependency, dagster-dg-core) --
-    # architecture Stack table: "do not assume >=0.13.3 features" here either.
-    "tomlkit>=0.13,<0.13.3",
+    # The <0.13.3 cap mirrored dagster-dg-core's; dagster-dg-core 1.13.28 asks
+    # "<0.16,!=0.13.3", so the cap now held the estate's tomlkit back alone
+    # (steward Story 162.1). Pre-1.0, so the upper bound stays below 1.0; 0.13.3
+    # stays excluded, as dagster-dg-core excludes it.
+    "tomlkit>=0.13,!=0.13.3,<1",
     "psutil>=7.2.2",
     "jsonschema>=4.25",
     "bmad-loop>=0.11.0,<0.13",

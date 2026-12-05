@@ -114,8 +114,8 @@ Everything runs through pixi environments. Nothing here is installed globally.
   Story 148.1); `python-agent-platform`, `platform-ci-test` and `dbgpt-sidecar`, once env-scoped to 3.12
   (CAP-5, Story 10.2), moved to 3.14 with the platform image (steward Story 43.6).
 - `pandas >=1.5.3,<3` and `pyarrow >=13,<22` + `pyarrow-all >=21` → pandas 2.x, pyarrow 21.x.
-- `tomlkit <0.13.3` (dagster-dg-core pin), `structlog >24.2.0,<26` (xorq/BSL pin),
-  `sqlglot >26.32.0,<28.7.0`.
+- `structlog >24.2.0,<26` (xorq/BSL pin), `sqlglot >26.32.0,<28.7.0`. tomlkit is no longer capped below
+  1.0 (steward Story 162.1: dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`), so the estate resolves 0.15.x.
 - Line pins: `django 5.2.x` (LTS), `wagtail 8.x` (the newest the django <6 cap allows;
   coderedcms, which capped it below 8, left the estate 2026-12-04), `channels 4.x`,
   `daphne 4.x`, `nodejs 24.22.3` (one version, the `node` feature).
