@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: 1d78acff0219a03e
-story_count: 202
+source_fingerprint: 64e508ad0a73ac62
+story_count: 203
 test_file_count: 102
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 202
-- **Epics parsed:** 71
+- **Stories parsed:** 203
+- **Epics parsed:** 72
 - **Test files inventoried:** 102 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1d78acff0219a03e`
+- **Source fingerprint:** `64e508ad0a73ac62`
 
 ## Risk Assessment
 
@@ -91,6 +91,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 69: Every version of a deck's outputs stays reachable (spec-pyforge-herald CAP-67)
 - Epic 70: The deferral burn-down closes what is done and fixes what is small
 - Epic 71: A stale bytecode directory does not fail the retired-transport test (spec-pyforge-herald CAP-4 and CAP-25, retired 2026-11-28; no capability text moves)
+- Epic 72: Herald's test builds stop repeating a build they already made (spec-pyforge-steward:CAP-175)
 
 ### Low-risk epics
 
@@ -421,6 +422,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 70.1 | the ledger closes the rows the burn-down found done | none observed |
 | 70.2 | the burn-down's quick fixes | none observed |
 | 71.1 | the retired-transport test judges importable source, not leftover bytecode | none observed |
+| 72.1 | Herald's test builds copy a build already made from the same inputs | none observed |
 
 ## Quality Gates
 

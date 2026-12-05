@@ -8491,6 +8491,22 @@ So that a follow-up commit's full preflight saves at least half of its lane work
 **And** a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, and `PYFORGE_PREFLIGHT_REUSE=0` rerun every test, as does a test whose reads reach past the tree; CI still runs every test; and no lane, workflow, trigger or path filter moves
 **Status:** blocked (on Story 117.50's verdict; operator ruling of 2026-12-04, "50%")
 
+### Story 117.52: Steward's two slowest test modules make what they share once per run
+
+As the operator whose PR waits on steward's two suite halves,
+I want the trigger-map derivation computed once per run, and each prove-row scenario's git history built once per run,
+So that the two modules that hold most of steward's test time stop repeating the same work in every worker and every test.
+
+**Type:** chore • **Effort:** M • **Deps:** 98.1, 157.1, 157.2 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py` (the derivation read once per run), `src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py` (each scenario's history built once and copied), `src/shared/packages/pyforge-steward/tests/conftest.py`, `_bmad-output/projects/pyforge-steward/planning-artifacts/test-architecture.md` (regenerated)
+**Spec:** `planning-artifacts/specs/spec-117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run.md`
+**Given** profiles alone on `52e5953e03`: `pyforge-steward-test` 40 s and 386 CPU-seconds, 62% of its summed test time in `test_preflight_prove_row.py` (120 tests, each building a git history and running pytest in a subprocess); `pyforge-steward-live-test` 64 s and 676 CPU-seconds, 28% in `test_station_tests_trigger_map.py`, whose `real_derivation()` takes about 10 s and is computed again in each xdist worker that runs one of the module's tests
+**When** the derivation is computed once per run and read by every worker, and each prove-row scenario's history is built once per run and copied for each test that uses it
+**Then** each module's summed test time and each half's CPU fall, measured the same way, and the trigger-map module computes the derivation once in a run on eight workers
+**And** no assertion is removed or weakened, no test is skipped or re-marked, a test that writes into its history works on its own copy, and the coverage reports and floors are the same
+**Status:** backlog
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
