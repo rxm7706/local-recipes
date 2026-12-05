@@ -529,7 +529,7 @@
    "docs/how-to/station-cli-operations.md": "b25969c3c931188b7dccca3021846a168657bf1b",
    "docs/how-to/track-upstream-todos.md": "3afeac8ca50ad5af666745dad89cd6f66597a6fa",
    "docs/how-to/troubleshoot-bmad-agent-loops.md": "7beab5782a15a62f61f339cf8aa27fa318ab028a",
-   "docs/how-to/troubleshoot-herald-moments.md": "ca877b10b7d83b71e8f29c83030ed66b5a9dfee8",
+   "docs/how-to/troubleshoot-herald-moments.md": "9be85e6dd9991934d6ba5fcd48344e9f9f05bdd5",
    "docs/how-to/troubleshooting-recipe-builds.md": "c5355a89393488c5b06ac4e17b4c6bdd2e30e06e",
    "docs/how-to/upgrade-bmad-core.md": "5b1251f22dccb1d455059638b2170b233cadadbf",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "77b9443a25ad337b5bcd50a5373667cb3382277f",
@@ -803,7 +803,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "8ef88e39e1c2dafca16c738706964257aefca3ca"
+  "memlog": "04e1a2bd3f17ef71358ea5b6c28c0ff2aef434d8"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
