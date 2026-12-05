@@ -9746,20 +9746,20 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   reuse lever reaches the 50% bar. 117.50's record (PR #2509, merge `7ab324e56a`) shows where a follow-up commit's
   lane CPU goes instead.
   - 68.9% of the measured lanes' recorded test time is in tests that start a process, connect, or read past the
-    tree. In most heavy lanes, process starts are the larger part: 64% to 93% of test time.
+    tree.
   - 23.6% of the follow-up lane work is outside any test: collection, worker start and environment activation.
   - The six lanes with the most follow-up work over 117.50's twenty pairs hold 29,527.0 of its 46,259.2
     CPU-seconds (63.8%). They are `pyforge-herald-live-test`, `pyforge-steward-live-test`,
     `pyforge-doctor-scripts-test`, `pyforge-doctor-live-test`, `pyforge-atlas-live-test` and `scripts-lib-test`.
-  - No record says which subprocesses those tests start, or what each costs. Story 117.52 saw one case: in the
-    prove-row module, node `pytest` subprocesses used at least 43.5 of 116 CPU-seconds.
-  - A rough ceiling, not measured: making subprocess-starting tests half as costly would save about 15 to 25% of the
-    follow-up lane work.
+  - No record says which subprocesses those tests start, or what each costs. Story 117.52 saw one case: the
+    `pixi run ... python -m pytest` processes that `prove_row.run_node` starts used at least 43.5 of the prove-row
+    module's 116 CPU-seconds.
 
   **Ruled** (operator, 2026-12-05: "mint the profiling spike"): measure the subprocesses the six lanes' tests start,
   by command and test, before any cut is minted. **For steward:** this entry works with `CAP-175` (the spike measures
   under it; no text change) and decomposes as one Story under Epic 117 (117.55, a spike). For each subprocess it
-  records the command, its CPU with its descendants, and the test that started it, then ranks the spawner kinds by
-  their share of the six lanes' CPU and of 117.50's follow-up lane work. **Constraints:** no tracked file but the story
+  records the command, its CPU with its reaped descendants, and the test that started it. It then ranks the spawner
+  kinds by their share of the six lanes' CPU and of 117.50's follow-up lane work, keeping nested test runs out of
+  every ceiling. **Constraints:** no tracked file but the story
   spec changes; no workflow, trigger, path filter, lane or budget moves; the report states each category's ceiling
   before any cut story is proposed. Owner `spec-pyforge-steward`.
