@@ -138,3 +138,30 @@ def test_the_initdb_line_names_its_encoding() -> None:
     assert calls, "expected an initdb call"
     for line in calls:
         assert re.search(r" -E UTF8 ", line), line
+
+
+@pytest.mark.parametrize(("port", "expected"), [(15432, 0), (1543, 1)], ids=["bound", "a-prefix-of-a-bound-port"])
+def test_port_is_bound_reads_all_of_ss_before_it_judges(tmp_path: Path, port: int, expected: int) -> None:
+    """Steward Story 66.3 (spec-pyforge-steward CAP-154): the script runs under ``set -o pipefail``, and
+    ``ss -ltn | grep -q ":<port> "`` exits 141 when grep stops at the port's line while ``ss`` is still writing, so
+    a bound port read as free. A listing of about 174 KB, more than twice a pipe's 64 KiB buffer and written one line
+    at a time, leaves ``ss`` writing on every run. A port whose number begins a bound one's reads free."""
+    text = SCRIPT.read_text(encoding="utf-8")
+    match = re.search(r"^_port_is_bound\(\) \{\n.*?^\}\n", text, re.MULTILINE | re.DOTALL)
+    assert match, "expected _port_is_bound in platform-ci-local.sh"
+    bin_dir = tmp_path / "bin"
+    _write_executable(
+        bin_dir / "ss",
+        "#!/usr/bin/env bash\n"
+        "echo 'LISTEN 0 4096 127.0.0.1:15432 0.0.0.0:* story-66-3'\n"
+        "for i in $(seq 1 3000); do echo \"LISTEN 0 4096 127.0.0.1:$((20000 + i)) 0.0.0.0:* story-66-3-filler\"; done\n",
+    )
+    proc = subprocess.run(
+        ["bash", "-c", f"set -uo pipefail\n{match.group(0)}\n_port_is_bound {port}"],
+        env={"PATH": f"{bin_dir}:/usr/bin:/bin", "LC_ALL": "C"},
+        capture_output=True,
+        text=True,
+        timeout=60,
+        check=False,
+    )
+    assert proc.returncode == expected, (proc.returncode, proc.stderr)

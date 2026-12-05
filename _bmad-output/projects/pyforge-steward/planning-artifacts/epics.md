@@ -4575,6 +4575,22 @@ So that the two rules are enforced where the mistake happens and the block's `TO
 **And** `pixi run --frozen -e pyforge-steward pyforge-steward-test` green
 **Outcome (2026-09-20):** done, hand-driven in PR #1553 — see the tracked spec's Auto Run Result.
 
+### Story 66.3: A pipeline into grep -q never decides a check under pipefail
+
+As the operator whose pushes the pre-push gate preflights,
+I want the gate's skip checks, and every other check of a `pipefail` script, to read all of their input before they judge it,
+So that `grep -q` stopping early never skips a push's preflight or reads a bound port as free.
+
+**Type:** chore • **Effort:** S • **Deps:** 66.2, 68.2 • **FR/AD:** spec-pyforge-steward CAP-154 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `scripts/pre_push_preflight.sh` (the branch-delete and `dispatch/*` checks judge every word in a bash loop), `scripts/platform-ci-local.sh` (`_port_is_bound` reads `ss`'s listing whole and matches it in bash), `tests/scripts/test_lint_types_gate.py`, `tests/scripts/test_platform_ci_local_host.py`
+**Spec:** `planning-artifacts/specs/spec-66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail.md`
+**Given** `scripts/pre_push_preflight.sh` under `set -euo pipefail` checks `! printf '%s\n' $refs | grep -qvE ...`, which exits 141 when `grep -q` stops at its first match while `printf` is still writing, and `!` reads that as every ref matching; and `_port_is_bound` pipes `ss -ltn` into `grep -q` under `set -uo pipefail`
+**When** the two hook checks judge each word with no pipeline and `_port_is_bound` matches `ss`'s whole listing in bash
+**Then** tests whose input is longer than twice a pipe's 64 KiB buffer (5,000 pushed branches on stdin; a 3,000-line `ss` listing with the port first) fail on the old scripts on every run and pass on the new, and the word check alone is true only when there is a word and every word, on every line, matches
+**And** every existing hook and platform-ci-local test passes unchanged, and no skip rule, message or journal line moves
+**Status:** done
+
 ## Epic 67: The estate consolidates — one laptop SBOM, one control plane, one instruction surface (spec-python-foundry-cutover fnd:CAP-12..15)
 
 Minted 2026-09-25 from `docs/dreams/pyforge-unifying-strategy.md` § *Where next* →
@@ -8521,6 +8537,22 @@ So that the flag tests stop sleeping 50 ms for every provider they set.
 **When** `configure_file_provider` registers its provider with `api.set_provider_and_wait`
 **Then** it returns with the provider READY without sleeping; the module alone takes under 20 s; and the lane's full-suite step, median of three runs alone the same day at `-n 4`, is shorter than on main's files, with no step's median longer by more than 10% and 2 s
 **And** a file the provider cannot load still raises `RuntimeError`; callers see the same values and environment variables; no assertion is removed or weakened, and no test is skipped or re-marked
+**Status:** done
+
+### Story 117.54: The preflight budget rows match the lanes a full run runs
+
+As the operator whose fresh worktree orders and sizes its first full preflight from the tracked budgets,
+I want every row of `docs/governance/preflight-budgets.toml` to name a lane a full run runs, and every such lane to have a row,
+So that the CFE net and the other lanes the file missed are ordered, sized and judged by their measured time, not the defaults.
+
+**Type:** chore • **Effort:** S • **Deps:** 117.15, 117.48, 153.2, 157.2 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `docs/governance/preflight-budgets.toml` (two dead rows dropped, three lanes given rows in both tables), `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` (new), `planning-artifacts/specs/spec-pyforge-steward/oracle-map.md` (CAP-175's row names it)
+**Spec:** `planning-artifacts/specs/spec-117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs.md`
+**Given** a full run's 53 lanes (`list_preflight_lanes` over `pixi.toml`, invoked from `pyforge-guild`), where the budgets carry rows for `test-ci@local-recipes` and `lint-types@pyforge-guild`, which name no lane, and none for `test-ci@cfe`, `platform-ci-local-test@pyforge-guild` and `preflight-prove-rows@pyforge-guild`
+**When** the two dead rows go and the three lanes get `[lanes]` and `[work]` rows from a measured full run
+**Then** a live-tree meta-test passes that fails, naming each key, when a `[lanes]` or `[work]` row names no lane of a full run (a fast-core lane excepted) or a lane of a full run is missing from either table; it fails on main's file, naming the five keys
+**And** no other row's value moves, and the budgets still never move a verdict
 **Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
