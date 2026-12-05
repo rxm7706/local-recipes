@@ -66,7 +66,7 @@ def test_a_hit_copies_out_public_and_build(tmp_path: Path) -> None:
     first_index = (out / "index.html").read_bytes()
     public_dir = build_site_dir() / "public"
     assert public_dir.is_dir() and any(public_dir.iterdir()), "build wrote public/ beside the site copy"
-    first_public_sample = next(public_dir.rglob("*"))
+    first_public_sample = next(p for p in public_dir.rglob("*") if p.is_file())
     first_public_bytes = first_public_sample.read_bytes()
 
     out2 = tmp_path / "site2"
