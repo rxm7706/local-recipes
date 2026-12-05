@@ -8555,6 +8555,22 @@ So that the CFE net and the other lanes the file missed are ordered, sized and j
 **And** no other row's value moves, and the budgets still never move a verdict
 **Status:** done
 
+### Story 117.55: The subprocesses the heaviest preflight lanes' tests start are profiled
+
+As the operator choosing the next preflight cut,
+I want every subprocess the six heaviest lanes' tests start recorded with its command, its CPU and the test that started it,
+So that a cut is minted only for a kind of subprocess whose cost is known.
+
+**Type:** spike • **Effort:** M • **Deps:** 117.50 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (measured, no text change); no AD moves
+**Flag:** none (`type: spike`; no product code ships)
+**Surface:** the story spec's own report; the recorder and the scripts live in the run's scratch, never in a tracked file
+**Spec:** `planning-artifacts/specs/spec-117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled.md`
+**Given** lane reuse (117.49) and test-level reuse (117.50) both stopped at their measurement; 68.9% of the measured lanes' recorded test time is in tests that start a process, connect or read past the tree; and six lanes (`pyforge-herald-live-test`, `pyforge-steward-live-test`, `pyforge-doctor-scripts-test`, `pyforge-doctor-live-test`, `pyforge-atlas-live-test`, `scripts-lib-test`) hold 63.8% of 117.50's follow-up lane work (the station Dream's entry of 2026-12-05; operator ruling "mint the profiling spike")
+**When** each of the six runs once without and once with a recorder from the run's scratch, loaded through a `.pth` file and `PYTEST_ADDOPTS`, that notes for every subprocess a test process starts its argv, its test or phase, its wall time and its CPU with every descendant it reaped
+**Then** the story spec reports, per lane and per spawner category (`pixi`, `python` by module or script, `git`, `node`, `docker`, shell, other), the subprocesses' CPU, counts and shares, the fifteen tests and commands that use the most, and how much of each lane's recorded CPU the record accounts for
+**And** it states each category's ceiling as a share of 117.50's follow-up lane work (46,259.2 CPU-seconds) and names every category at 5% or more as a candidate for a cut story, which the operator mints; no tracked file outside the story spec changes
+**Status:** backlog
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
