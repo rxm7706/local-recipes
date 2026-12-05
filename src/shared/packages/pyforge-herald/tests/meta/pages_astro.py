@@ -448,7 +448,9 @@ def astro_build(
     if inputs is not None:
         env["PAGES_BUILD_INPUTS_DIR"] = str(inputs)
         path_set.add("PAGES_BUILD_INPUTS_DIR")
-    assert path_set <= PATH_VALUED_BUILD_ENV, f"path-valued env not in registry: {sorted(path_set - PATH_VALUED_BUILD_ENV)}"
+    assert path_set <= PATH_VALUED_BUILD_ENV, (
+        f"path-valued env not in registry: {sorted(path_set - PATH_VALUED_BUILD_ENV)}"
+    )
     argv = [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)]
 
     def _run() -> subprocess.CompletedProcess[str]:

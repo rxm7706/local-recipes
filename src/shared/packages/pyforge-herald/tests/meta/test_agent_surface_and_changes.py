@@ -28,7 +28,7 @@ from pathlib import Path
 
 import pytest
 import yaml
-from pages_astro import REUSE_RENDERED_ENV, build_astro_bin, build_site_dir, needs_astro, require_astro
+from pages_astro import needs_astro
 
 # Story 52.1 (spec-pyforge-steward:CAP-175): this module reads the live tree outside its package, so it runs in the
 # station's live-tree half (pyforge-<station>-live-test) and fires on what it reads, not on every edit of the package.

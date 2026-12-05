@@ -123,9 +123,7 @@ def test_failed_build_is_not_cached(tmp_path: Path) -> None:
     """AC4: a failed build caches nothing and the next asker builds."""
     root = _cache_root()
     before = _cached_keys(root)
-    failed = astro_build(
-        tmp_path / "bad-out", status=True, inputs=_bad_status_inputs(tmp_path / "bad"), extra_env=_CI
-    )
+    failed = astro_build(tmp_path / "bad-out", status=True, inputs=_bad_status_inputs(tmp_path / "bad"), extra_env=_CI)
     assert failed.returncode != 0
     assert _cached_keys(root) == before
     good = _inputs(tmp_path / "good", token="after-fail")
