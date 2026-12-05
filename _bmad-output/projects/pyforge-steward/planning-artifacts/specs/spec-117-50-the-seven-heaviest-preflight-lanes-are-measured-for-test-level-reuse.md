@@ -2,7 +2,8 @@
 title: '117.50: Every pytest preflight lane is measured for test-level reuse'
 type: 'spike'
 created: '2026-12-04'
-status: 'backlog'
+status: 'blocked'
+baseline_revision: 'f7f6f9a55b9b60c4b400270c448f56f9605802d5'
 story: 117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse
 spec: spec-pyforge-steward
 difficulty: 'medium'
@@ -159,3 +160,21 @@ Ledger key: `117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-lev
   own bookkeeping writes under those two; the spike itself changes only this spec)
 
 </intent-contract>
+
+## Auto Run Result
+
+Status: blocked  
+Blocking condition: measurement in progress — recorded lane runs at R must finish before replay and verdict.
+
+### Progress at halt (2026-12-05)
+
+- **R:** `f7f6f9a55b9b60c4b400270c448f56f9605802d5` (full `origin/main` SHA when the spike started).
+- **Pairs:** twenty merge pairs in `implementation-artifacts/117-50-spike/state/pairs.json`.
+- **Lane classes:** 29 measured (pytest or `detectors-ci`), 24 unmeasured — `state/lane_classes.json`.
+- **Weights:** all 53 lanes ran once without the recorder via `systemd-run --user --wait -p CPUAccounting=yes`; see `state/weights.json`. Nineteen parallel runs returned no CPU accounting line; those weights use wall seconds as a proxy (`cpu_proxy` on the row). Scaling recorded durations by those weights remains an approximation (per intent).
+- **Scratch harness:** `implementation-artifacts/117-50-spike/spike_measure.py` (`discover`, `weights`, `weight-one`, `record`, `replay`, `report`, `all`), `recorder/plugin.py`, `run_detectors_recorded.py`. No tracked code beyond this spec.
+- **Recorded runs:** started then stopped after fixing recorder `_norm` recursion (patched `os.path.abspath` instead of `Path.resolve` under hooked `lstat`). **Resume** from the worktree with `TMPDIR=~/.cache/pyforge-preflight-tmp` and the worktree `pyforge-steward` interpreter: run `record`, then `replay`, then `report`; merge `state/report.json` into this spec (Evidence + AC4 verdict) and set `status: done`.
+
+### Verification at halt
+
+- `test -z "$(git diff --name-only origin/main...HEAD | grep -v -e '^_bmad-output/' -e '^\.claude/memory/')"` — passed (only this spec under `_bmad-output/`).
