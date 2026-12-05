@@ -19,12 +19,18 @@ runs every lane it guards; a test that proves what the steps select needs a ``ba
 from __future__ import annotations
 
 import os
+import shutil
 import shlex
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
+
+import prove_row_repo_cache as _prove_row_repo_cache
+
+_TRIGGER_MAP_ENV = "STEWARD_TRIGGER_MAP_SHARED_ROOT"
+_DERIVATION_BUILD_PROBE = "derivation-build.count"
 
 _SPLIT_FLAGS_WITH_VALUE = ("--splits", "--group", "--durations-path")
 _SPLIT_SWITCHES = ("--store-durations", "--clean-durations")
@@ -103,3 +109,41 @@ def workflow_changes_bash() -> None:
     """Skip a test that runs a workflow's ``changes`` step where the bash on PATH cannot run it."""
     if subprocess.run(["bash", "-c", "declare -A probe"], capture_output=True).returncode != 0:
         pytest.skip("the bash on PATH cannot run the workflows' changes steps: declare -A needs bash 4 or later")
+
+
+def run_shared_root(tmp_path_factory: pytest.TempPathFactory) -> Path:
+    """Story 117.52: directory one run's xdist workers share (controller base temp), never ``pytest-of-<user>/``."""
+    basetemp = tmp_path_factory.getbasetemp()
+    worker = os.environ.get("PYTEST_XDIST_WORKER")
+    return (basetemp.parent if worker else basetemp) / "steward-test-run-shared"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def _steward_run_shared_roots(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """Story 117.52: trigger-map derivation and prove-row repo templates share one directory per run."""
+    root = run_shared_root(tmp_path_factory)
+    root.mkdir(parents=True, exist_ok=True)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv(_TRIGGER_MAP_ENV, str(root / "trigger-map"))
+        patch.setenv(_prove_row_repo_cache.CACHE_ROOT_ENV, str(root / "prove-row-repos"))
+        yield root
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    """Story 117.52: shared run directories go with the run; probe the trigger-map built its derivation once."""
+    if hasattr(session.config, "workerinput"):
+        return
+    factory = getattr(session.config, "_tmp_path_factory", None)
+    if factory is None:
+        return
+    root = run_shared_root(factory)
+    trigger_root = root / "trigger-map"
+    probe = trigger_root / _DERIVATION_BUILD_PROBE
+    if probe.is_file():
+        count = int(probe.read_text(encoding="utf-8").strip())
+        if count != 1:
+            session.exitstatus = 1
+            session.config._derivation_probe_failure = (  # type: ignore[attr-defined]
+                f"trigger-map derivation was built {count} times in the run; expected once"
+            )
+    shutil.rmtree(root, ignore_errors=True)
