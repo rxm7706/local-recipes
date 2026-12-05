@@ -586,9 +586,7 @@ def _snapshot_env(
     return {**clean, "GIT_DIR": str(bare), "GIT_WORK_TREE": str(root)}
 
 
-def _since_env(
-    process: PosixProcess, root: Path, scratch: Path, env: dict[str, str], since_sha: str
-) -> dict[str, str]:
+def _since_env(process: PosixProcess, root: Path, scratch: Path, env: dict[str, str], since_sha: str) -> dict[str, str]:
     """A git dir whose ``refs/remotes/origin/main`` names ``since_sha`` and whose ``HEAD`` is the real ``HEAD`` -- so a
     workflow's ``git diff "$BASE"...HEAD`` reads the change since that commit (Story 117.49), as ``_snapshot_env``
     reads a dirty tree. The real repository's refs, index and working tree are never touched."""
@@ -1777,7 +1775,15 @@ def _select_lanes(
     try:
         with tempfile.TemporaryDirectory(prefix="preflight-select-") as scratch_name:
             return _select(
-                repo_root, lanes, pixi_data, proc, Path(scratch_name), changed, dirty, var_lookup=var_lookup, since=since
+                repo_root,
+                lanes,
+                pixi_data,
+                proc,
+                Path(scratch_name),
+                changed,
+                dirty,
+                var_lookup=var_lookup,
+                since=since,
             )
     except _SelectAll as exc:
         return _select_all(lanes, str(exc), changed, dirty)

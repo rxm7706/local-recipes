@@ -30,7 +30,7 @@ from typing import Any
 
 import pytest
 
-from pyforge.steward import preflight, preflight_ci
+from pyforge.steward import preflight
 
 # Story 117.4 (spec-pyforge-steward:CAP-175): this module reads every lane's tests, the live tree outside its package,
 # so it runs in the station's live-tree half and fires on what it reads (Story 98.1's rule).
@@ -327,7 +327,9 @@ def test_a_script_test_tree_is_still_what_the_script_runs() -> None:
         for tree in trees:
             assert (REPO_ROOT / tree).is_dir(), f"{script} names {tree}, which is gone"
     derived = derive(_pixi())
-    assert "platform-ci-local-test" in derived, "the platform tests read origin/main; the lane that runs them always runs"
+    assert "platform-ci-local-test" in derived, (
+        "the platform tests read origin/main; the lane that runs them always runs"
+    )
 
 
 def test_every_lane_in_the_set_is_a_lane_of_the_graph() -> None:

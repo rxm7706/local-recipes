@@ -121,7 +121,9 @@ class Runs:
         return sorted(self.started[mark:])
 
 
-def _run(repo: Path, runs: Runs, *, reuse: bool = True, scope: str = preflight.SCOPE_FULL, keep_going: bool = False) -> int:
+def _run(
+    repo: Path, runs: Runs, *, reuse: bool = True, scope: str = preflight.SCOPE_FULL, keep_going: bool = False
+) -> int:
     return preflight.run_preflight(
         repo,
         invoking_env=INV,
@@ -480,12 +482,9 @@ def test_a_dependency_of_a_lane_that_runs_runs_too(repo: Path) -> None:
     _follow_up(repo, "docs/dreams/seed.txt")
     lanes = preflight.list_preflight_lanes(preflight_toml(repo), invoking_env=INV)
     source = _runs_with_lanes(repo)[-1]
-    selection = preflight_ci.select_lanes_since(
-        repo, lanes, preflight_toml(repo), source["head_sha"]
-    )
+    selection = preflight_ci.select_lanes_since(repo, lanes, preflight_toml(repo), source["head_sha"])
     dependent = [
-        preflight.Lane(lane.task, lane.environment, (("alpha", INV),) if lane.task == "dream" else ())
-        for lane in lanes
+        preflight.Lane(lane.task, lane.environment, (("alpha", INV),) if lane.task == "dream" else ()) for lane in lanes
     ]
 
     plan = preflight.plan_lane_reuse(dependent, source, selection, withdrawn=frozenset())

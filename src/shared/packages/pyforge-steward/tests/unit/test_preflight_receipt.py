@@ -615,8 +615,16 @@ def _reusing_worktree(
     later = {
         **_green(head, run_id=RUN),
         "lanes": [
-            *({"task": task, "environment": "pyforge-guild", "status": "reused", "reused_from": SOURCE_RUN,
-               **(lane_extra or {})} for task in names),  # fmt: skip
+            *(
+                {
+                    "task": task,
+                    "environment": "pyforge-guild",
+                    "status": "reused",
+                    "reused_from": SOURCE_RUN,
+                    **(lane_extra or {}),
+                }
+                for task in names
+            ),  # fmt: skip
             _PROVE_ROWS_LANE,
         ],
     }
@@ -717,8 +725,16 @@ def test_117_49_a_reuse_record_counts_only_the_reused_lanes_it_covers(
     path.write_text(
         path.read_text(encoding="utf-8")
         + json.dumps(
-            {"phase": "reuse", "run_id": "run-3", "reused_run_id": RUN, "head_sha": head, "verdict": "ok",
-             "mode": preflight.SCOPE_FULL, "tree": {"head": head}, "lanes_covered": covered}  # fmt: skip
+            {
+                "phase": "reuse",
+                "run_id": "run-3",
+                "reused_run_id": RUN,
+                "head_sha": head,
+                "verdict": "ok",
+                "mode": preflight.SCOPE_FULL,
+                "tree": {"head": head},
+                "lanes_covered": covered,
+            }  # fmt: skip
         )
         + "\n",
         encoding="utf-8",

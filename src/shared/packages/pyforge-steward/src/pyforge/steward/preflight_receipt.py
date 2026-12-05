@@ -217,7 +217,7 @@ def _reused_lanes(
     not chain). A reuse record (Story 117.17) has no lanes of its own: it counts those of the run it reused that it
     covers, and none when the journal holds no such run.
     """
-    from .preflight import STATUS_REUSED, SCOPE_FULL, is_ancestor  # noqa: PLC0415 -- preflight imports this module
+    from .preflight import SCOPE_FULL, STATUS_REUSED, is_ancestor  # noqa: PLC0415 -- preflight imports this module
 
     def full_run(run_id: object) -> Mapping[str, object] | None:
         found = None
@@ -391,9 +391,7 @@ def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | N
             print(f"preflight: {CONTEXT} receipt for {head[:12]}: not posted, {counts}", file=sys.stderr)
             return None
         proved, unjudged = counts
-        reused = _reused_lanes(
-            repo_root, _journal_entries(repo_root), last, head
-        )
+        reused = _reused_lanes(repo_root, _journal_entries(repo_root), last, head)
         if isinstance(reused, str):
             print(f"preflight: {CONTEXT} receipt for {head[:12]}: not posted, {reused}", file=sys.stderr)
             return None
