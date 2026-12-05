@@ -45,9 +45,12 @@ so most of its time is sleep:
 `api.set_provider` followed by `wait_until_ready`.
 - The SDK runs the provider's `initialize` in the calling thread and returns once it has finished, so the call
   returns with the provider READY and never sleeps.
-- When initialisation fails (a missing or unreadable file), the SDK raises. `configure_file_provider` raises
-  `RuntimeError` as it does today, naming the source and keeping the SDK's error as its cause.
-- It still sets `FLAGD_OFFLINE_FLAG_SOURCE_PATH`, and `PYFORGE_FLAGS_PATH` when unset, on every call, as today.
+- When initialisation fails, the SDK raises an `OpenFeatureError` (`ProviderNotReadyError`, caused by the
+  `FileNotFoundError`, `JSONDecodeError` or parse error). `configure_file_provider` catches `OpenFeatureError` and
+  raises `RuntimeError`, as it does today, naming the source and chaining the SDK's error. The message keeps today's
+  prefix, "FILE provider not ready": `test_openfeature_file_flags.py:285` matches it.
+- It still sets `FLAGD_OFFLINE_FLAG_SOURCE_PATH`, and `PYFORGE_FLAGS_PATH` when unset, on every call and before it
+  registers the provider, as today, so a call that fails still sets them.
 - `wait_until_ready` stays as it is: `tests/test_retrofit_station_client_flag.py` and `tests/test_stations_index.py`
   import it.
 - `configure_file_provider`'s docstring ("Polls every 5s (unconfigurable in 0.5.0)") is stale: the installed flagd
@@ -85,10 +88,13 @@ Ledger key: `117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polli
 **Then** the provider it registered reads READY and the call never slept
 **And** every test passes with the same assertions
 
-- **AC1: no polling wait.** A test patches `time.sleep` to fail and calls `configure_file_provider` for a loadable
-  file. The call returns, and `api.get_client().get_provider_status()` reads `ProviderStatus.READY`.
-- **AC2: a file that cannot load still raises.** For a missing file and for a file that is not a flag tree,
-  `configure_file_provider` raises `RuntimeError`, as today. A test pins both cases.
+- **AC1: no polling wait.** A test calls `configure_file_provider` for a loadable file with `time.sleep` patched by a
+  wrapper that fails only when the test's own thread calls it; every other thread's call passes through to the real
+  `time.sleep`, because the provider's file-watcher thread sleeps between polls. The call returns, and
+  `api.get_client().get_provider_status()` reads `ProviderStatus.READY`.
+- **AC2: a file that cannot load still raises.** For a missing file and for a file that is not JSON (`{not json`),
+  `configure_file_provider` raises `RuntimeError` whose message starts "FILE provider not ready", as today. A test pins
+  both cases. A file that parses but holds no flags (`{}`) loads READY today and still does; no validation is added.
 - **AC3: callers see the same values.** `configure_from_env`, `evaluate_from_source` and `evaluate_boolean` after
   `configure_file_provider` return the same values as before, and both environment variables are set as before. The
   module's existing tests pin this. `django_warden_fabric/views.py` calls `evaluate_from_source` on each request and
