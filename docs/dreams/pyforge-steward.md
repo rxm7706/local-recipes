@@ -9668,3 +9668,25 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   a cache would have had to prove that the file had not changed under it. **Constraints:** callers see the same values
   and environment variables; `wait_until_ready` stays; no assertion is removed or weakened; no test is skipped or
   re-marked. No flag (a chore). Owner `spec-pyforge-steward`; the code is governed by `spec-pyforge-unifying-strategy`.
+
+## 2026-12-05 — The preflight budget rows match the lanes a full run runs
+
+- **2026-12-05 (the preflight budget rows match the lanes a full run runs) — Found:** steward Story 117.49's ceiling
+  check weighed each of a full run's 53 lanes (`preflight.list_preflight_lanes` over `pixi.toml`, invoked from
+  `pyforge-guild`) by its row in `docs/governance/preflight-budgets.toml`, and five keys did not match. Two rows name
+  no lane: `test-ci@local-recipes` (986 s), the CFE net's lane until Story 117.8 took it off the pull-request path
+  (2026-10-27), kept since with its old value, and `lint-types@pyforge-guild` (87 s), an aggregate whose tasks run as
+  lanes of their own. Three lanes have no row in either table: `test-ci@cfe`, which Story 117.48 brought back on
+  2026-12-04 in the environment Story 159.2 made; `platform-ci-local-test@pyforge-guild`; and
+  `preflight-prove-rows@pyforge-guild`. Nothing reports a mismatch: `preflight.budget_seed_seconds` and
+  `budget_seed_work` key a row by its text, so a dead row is never read, and a lane with no row is ordered at the 30 s
+  `UNKNOWN_LANE_SECONDS`, sized at the minimum xdist share in a fresh worktree, and judged by `preflight-budget`
+  against the 240 s full-run default. A measured full run on `bd879d4d63` (every workflow fired, 48 lanes, 435 s) gave
+  the three lanes 103 s and 171 CPU-seconds (`test-ci@cfe`, on the two workers a lane with no row gets), 124 s and
+  270 CPU-seconds (`platform-ci-local-test`), and 1 s (`preflight-prove-rows`, with no fixed row to prove). **Asked**
+  (the 2026-12-05 preflight-speed session, after Story 117.49's ceiling check: fix the lane keys that no longer match
+  the lanes a full `pr-preflight` runs, with a test that fails by name). **For steward:** this entry binds `CAP-175`
+  (realized, no text change) and decomposes as one Story under Epic 117 (117.54): the two dead rows go, the three lanes
+  get rows in both tables from that run, and a live-tree meta-test fails, naming each key, when a row names no lane of
+  a full run (a fast-core lane excepted) or a lane of a full run has no row. **Constraints:** no other row's value
+  moves; the budgets stay advisory and never move a verdict. No flag (a chore). Owner `spec-pyforge-steward`.

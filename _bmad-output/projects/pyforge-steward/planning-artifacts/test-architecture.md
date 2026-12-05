@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 12dd0a0cbf187d62
-story_count: 614
-test_file_count: 190
+source_fingerprint: e4af3c56da21d7bc
+story_count: 615
+test_file_count: 191
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 614
+- **Stories parsed:** 615
 - **Epics parsed:** 163
-- **Test files inventoried:** 190 under `src/shared/packages/pyforge-steward/tests/`
+- **Test files inventoried:** 191 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `12dd0a0cbf187d62`
+- **Source fingerprint:** `e4af3c56da21d7bc`
 
 ## Risk Assessment
 
@@ -238,6 +238,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | `src/shared/packages/pyforge-steward/tests/meta/test_portability.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py` | meta | none observed |
+| `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_preflight_docs_site_lanes.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py` | meta | none observed |
 | `src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py` | meta | none observed |
@@ -874,6 +875,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.51 | The heaviest preflight lanes rerun only the tests a change can reach | none observed |
 | 117.52 | Steward's two slowest test modules make what they share once per run | none observed |
 | 117.53 | The FILE flag provider is ready when it is set, with no polling wait | none observed |
+| 117.54 | The preflight budget rows match the lanes a full run runs | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |

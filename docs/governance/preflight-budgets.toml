@@ -16,8 +16,19 @@
 # doctor's live halves, and every lane an agent session starts (bytecode).
 # The values before it were medians of 2026-10-27 and 2026-11-12, taken before
 # Stories 117.14 to 117.16, mason 48.1, doctor 66.1 and herald 58.1 moved the lanes
-# they name. `test-ci@local-recipes` and `lint-types@pyforge-guild` are not preflight
-# lanes of a full run and keep their earlier values.
+# they name.
+#
+# Steward Story 117.54 (2026-12-05) dropped two rows that named no lane of a full run,
+# `test-ci@local-recipes` (taken out of the full run by Story 117.8) and
+# `lint-types@pyforge-guild` (an aggregate whose tasks are lanes of their own), and added
+# rows for the three lanes that had none: `test-ci@cfe` (Story 117.48),
+# `platform-ci-local-test@pyforge-guild` (Story 153.2) and `preflight-prove-rows@pyforge-guild`
+# (Story 157.2). Their values are one measured full-scope run's, run 2aba248a on bd879d4d63
+# (48 lanes, every workflow fired; 16 threads; TMPDIR off tmpfs), each lane's seconds and
+# cpu_seconds rounded, at least 1. That run gave `test-ci@cfe` two xdist workers, the share of
+# a lane with no row; `preflight-prove-rows` resolved no fixed row there.
+# steward's tests/meta/test_preflight_budget_keys.py fails when a row names no lane of a full
+# run, or a lane of a full run has no row in either table.
 #
 # CHANGING THIS FILE IS A GOVERNANCE ACT — same convention as
 # coverage-thresholds.toml beside it.
@@ -27,13 +38,11 @@ single_station = 90
 full = 240
 
 [lanes]
-"test-ci@local-recipes" = 986
 "pyforge-steward-test@pyforge-steward" = 126
 "pyforge-steward-live-test@pyforge-steward" = 174
 "pyforge-doctor-test@pyforge-doctor" = 53
 "pyforge-doctor-live-test@pyforge-doctor" = 102
 "detectors-ci@pyforge-guild" = 130
-"lint-types@pyforge-guild" = 87
 "ruff@pyforge-guild" = 1
 "ruff-format@pyforge-guild" = 1
 "mypy@pyforge-guild" = 34
@@ -79,6 +88,9 @@ full = 240
 "pyforge-deps-test@pyforge-ci" = 13
 "steward-share-tree-test@pyforge-guild" = 1
 "scribe-plane-and-portal-test@pyforge-foundry-full" = 4
+"test-ci@cfe" = 103
+"platform-ci-local-test@pyforge-guild" = 124
+"preflight-prove-rows@pyforge-guild" = 1
 
 [work]
 "detectors-ci@pyforge-guild" = 166
@@ -131,3 +143,6 @@ full = 240
 "docs-site-validate-links@site" = 1
 "docs-site-validate-sidebar-order@site" = 1
 "docs-site-validate-sidebar@site" = 1
+"test-ci@cfe" = 171
+"platform-ci-local-test@pyforge-guild" = 270
+"preflight-prove-rows@pyforge-guild" = 1

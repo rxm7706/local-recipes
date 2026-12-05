@@ -8523,6 +8523,22 @@ So that the flag tests stop sleeping 50 ms for every provider they set.
 **And** a file the provider cannot load still raises `RuntimeError`; callers see the same values and environment variables; no assertion is removed or weakened, and no test is skipped or re-marked
 **Status:** done
 
+### Story 117.54: The preflight budget rows match the lanes a full run runs
+
+As the operator whose fresh worktree orders and sizes its first full preflight from the tracked budgets,
+I want every row of `docs/governance/preflight-budgets.toml` to name a lane a full run runs, and every such lane to have a row,
+So that the CFE net and the other lanes the file missed are ordered, sized and judged by their measured time, not the defaults.
+
+**Type:** chore • **Effort:** S • **Deps:** 117.15, 117.48, 153.2, 157.2 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `docs/governance/preflight-budgets.toml` (two dead rows dropped, three lanes given rows in both tables), `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` (new)
+**Spec:** `planning-artifacts/specs/spec-117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs.md`
+**Given** a full run's 53 lanes (`list_preflight_lanes` over `pixi.toml`, invoked from `pyforge-guild`), where the budgets carry rows for `test-ci@local-recipes` and `lint-types@pyforge-guild`, which name no lane, and none for `test-ci@cfe`, `platform-ci-local-test@pyforge-guild` and `preflight-prove-rows@pyforge-guild`
+**When** the two dead rows go and the three lanes get `[lanes]` and `[work]` rows from a measured full run
+**Then** a live-tree meta-test passes that fails, naming each key, when a `[lanes]` or `[work]` row names no lane of a full run (a fast-core lane excepted) or a lane of a full run has no row in either table; it fails on main's file, naming the five keys
+**And** no other row's value moves, and the budgets still never move a verdict
+**Status:** done
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
