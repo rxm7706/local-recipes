@@ -4575,6 +4575,22 @@ So that the two rules are enforced where the mistake happens and the block's `TO
 **And** `pixi run --frozen -e pyforge-steward pyforge-steward-test` green
 **Outcome (2026-09-20):** done, hand-driven in PR #1553 — see the tracked spec's Auto Run Result.
 
+### Story 66.3: A pipeline into grep -q never decides a check under pipefail
+
+As the operator whose pushes the pre-push gate preflights,
+I want the gate's skip checks, and every other check of a `pipefail` script, to read all of their input before they judge it,
+So that `grep -q` stopping early never skips a push's preflight or reads a bound port as free.
+
+**Type:** chore • **Effort:** S • **Deps:** 66.2, 68.2 • **FR/AD:** spec-pyforge-steward CAP-154 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `scripts/pre_push_preflight.sh` (the branch-delete and `dispatch/*` checks judge every word in a bash loop), `scripts/platform-ci-local.sh` (`_port_is_bound` reads `ss`'s listing whole and matches it in bash), `tests/scripts/test_lint_types_gate.py`, `tests/scripts/test_platform_ci_local_host.py`
+**Spec:** `planning-artifacts/specs/spec-66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail.md`
+**Given** `scripts/pre_push_preflight.sh` under `set -euo pipefail` checks `! printf '%s\n' $refs | grep -qvE ...`, which exits 141 when `grep -q` stops at its first match while `printf` is still writing, and `!` reads that as every ref matching; and `_port_is_bound` pipes `ss -ltn` into `grep -q` under `set -uo pipefail`
+**When** the two hook checks judge each word with no pipeline and `_port_is_bound` matches `ss`'s whole listing in bash
+**Then** tests whose input is longer than twice a pipe's 64 KiB buffer (5,000 pushed branches on stdin; a 3,000-line `ss` listing with the port first) fail on the old scripts on every run and pass on the new, and the word check alone is true only when there is a word and every word, on every line, matches
+**And** every existing hook and platform-ci-local test passes unchanged, and no skip rule, message or journal line moves
+**Status:** done
+
 ## Epic 67: The estate consolidates — one laptop SBOM, one control plane, one instruction surface (spec-python-foundry-cutover fnd:CAP-12..15)
 
 Minted 2026-09-25 from `docs/dreams/pyforge-unifying-strategy.md` § *Where next* →

@@ -254,11 +254,14 @@ _listener_on_port() {
 
 # Whether TCP port $1 has a listener. ss where the host has it: the check the container stage has always
 # made, which needs no pid and so also sees another user's listener. _listener_on_port's lsof where the
-# host has no ss (Story 126.3).
+# host has no ss (Story 126.3). The listing is read whole and matched in bash, with no pipeline: under pipefail
+# `ss | grep -q` exited 141 when grep stopped at the port's line while ss was still writing, and read a bound port
+# as free (steward Story 66.3). A failed ss still reads as free, as the pipeline did.
 _port_is_bound() {
-  local port="$1"
+  local port="$1" listing
   if command -v ss >/dev/null 2>&1; then
-    ss -ltn 2>/dev/null | grep -q ":${port} "
+    listing="$(ss -ltn 2>/dev/null)" || return 1
+    [[ $listing == *":${port} "* ]]
     return
   fi
   _listener_on_port "$port" >/dev/null

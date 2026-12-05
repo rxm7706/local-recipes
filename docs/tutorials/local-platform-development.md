@@ -13,7 +13,7 @@ sources:
   - scripts/platform-ci-local.sh
   - pixi.toml
   - pixi.lock
-verified: 2026-12-04
+verified: 2026-12-05
 ---
 
 # Local Platform Development

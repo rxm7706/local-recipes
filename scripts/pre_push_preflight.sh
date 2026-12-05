@@ -47,8 +47,24 @@ journal_skip() {
   printf '%s\t%s\t%s\t%s\n' "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$refs" "${shas:-$head_sha}" "$1" >> .steward/preflight-skips.log
 }
 
+# True when $1 holds at least one word and every word matches the extended regex $2. A bash loop, never
+# `! printf '%s\n' $words | grep -qvE ...`: under pipefail that pipeline exits 141 when grep stops at its first
+# match while printf is still writing, and `!` read the 141 as "every word matched" -- a push of branches was
+# skipped as a delete or a `dispatch/*` push (steward Story 66.3, CAP-154; a full preflight under load, 2026-12-05).
+_every_word_matches() {
+  local -a words
+  local word
+  # -d '': read every line of $1, not only the first; read then reports end of input, which is not a failure here.
+  read -ra words -d '' <<< "$1" || true
+  [ "${#words[@]}" -gt 0 ] || return 1
+  for word in "${words[@]}"; do
+    [[ $word =~ $2 ]] || return 1
+  done
+  return 0
+}
+
 # A branch delete (`git push --delete`, local sha all zeros) pushes no commits: nothing to preflight.
-if [ -n "$local_sha" ] && ! printf '%s\n' $local_sha | grep -qvE '^0+$'; then
+if [ -n "$local_sha" ] && _every_word_matches "$local_sha" '^0+$'; then
   journal_skip "branch delete: nothing to preflight"
   echo "[pre-push] branch delete -- nothing to preflight (journaled)" >&2
   exit 0
@@ -57,7 +73,7 @@ fi
 # A `dispatch/*` branch is the marshal supervisor's: it pushes `wip:` auto-checkpoints every few
 # minutes and its landing is gated by the station's verify_commands, the S-13.7 guard and CI --
 # a full preflight per checkpoint would stall every drain. Skipped, journaled, never silent.
-if [ -n "$remote_ref" ] && ! printf '%s\n' $remote_ref | grep -qvE '^refs/heads/dispatch/'; then
+if [ -n "$remote_ref" ] && _every_word_matches "$remote_ref" '^refs/heads/dispatch/'; then
   journal_skip "dispatch/* branch: supervisor-gated"
   echo "[pre-push] dispatch/* branch -- pr-preflight left to the supervisor gate and CI (journaled)" >&2
   exit 0
