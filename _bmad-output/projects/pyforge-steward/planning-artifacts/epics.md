@@ -11309,6 +11309,30 @@ So that the station jobs stop running on half their runner.
 **And** each job where no four-worker sample beat its two-worker median keeps two through a job-level override and is named in the story spec, with its median and both samples
 **Status:** done
 
+## Epic 162: marshal's tomlkit cap stops holding the estate back (spec-pyforge-steward CAP-167)
+
+Minted 2026-12-04 from the station Dream's entry of the same date, on the operator's ruling of that day ("marshal's tomlkit cap — lift it"). pyforge-marshal's `tomlkit >=0.13,<0.13.3` was written to match dagster-dg-core's cap. dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`, so marshal's cap alone held every `estate` environment at tomlkit 0.13.2, and with it headroom-ai below 0.45.0.
+**HARD boundaries:**
+- The lock moves tomlkit and nothing else; headroom-ai's floor does not move in this epic.
+- No capability text of `spec-pyforge-steward` moves.
+- No flag (a chore).
+
+### Story 162.1: marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2
+
+As the operator refreshing the estate,
+I want no package of ours to cap a library tighter than the code needs,
+So that a refresh can move a library such as headroom-ai as far as its upstream allows.
+
+**Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward CAP-167 (realized; no text change); no AD moves
+**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
+**Surface:** `src/shared/packages/pyforge-marshal/pyproject.toml`, `src/shared/packages/pyforge-marshal/pixi.toml`, `pixi.lock`, `pixi.toml` (comments), `docs/reference/library-llms-full.md`, marshal's architecture spine Stack table, a marshal retro
+**Spec:** `planning-artifacts/specs/spec-162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2.md`
+**Given** pyforge-marshal asks `tomlkit >=0.13,<0.13.3` and every `estate` environment resolves tomlkit 0.13.2
+**When** marshal asks `tomlkit >=0.13,!=0.13.3,<1` in its `pyproject.toml` and package `pixi.toml`, and `pixi update tomlkit` re-solves the lock
+**Then** every environment that held tomlkit 0.13.2 resolves 0.15.2, no other package version moves, and `pixi lock --check` passes
+**And** both halves of marshal's suite pass in `pyforge-marshal` on tomlkit 0.15.2
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
 *Chain-currency cascade (arch -> epics), CAP-18 of `spec-pyforge-unifying-strategy` amended.* 2026-11-26: Epic 146 and Story 146.1 are minted (canopy:FR-43); marshal Epic 125 and mason Epic 45 carry the other renames. No AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 146 and this section.

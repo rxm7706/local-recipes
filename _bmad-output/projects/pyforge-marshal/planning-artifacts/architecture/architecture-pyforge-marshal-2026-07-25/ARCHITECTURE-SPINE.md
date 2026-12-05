@@ -553,7 +553,7 @@ Seed — verified against this repository's own environment and package metadata
 | hatchling | `>=1.30` | build backend, matching the harness's own build-system floor. The sibling packages declare `hatchling` unversioned; the repo's pixi envs use `>=1.31.0` (current release) |
 | bmad-loop | `>=0.11.0,<0.13` | **run dependency, never vendored** (AD-2, AD-3). *(Range widened 2026-09-26 — see § Currency reconciliation — 2026-09-26.)* Verified: MIT, `noarch: python`, entry point `bmad-loop`, packaged in this repo at `recipes/bmad-loop/`. *(Row re-verified 2026-08-26 — the seed read `>=0.9.0,<0.10` against 0.9.0 (2026-07-21) and predicted the one-minor window would need bumping; it did, twice. The shipped `pyproject.toml` pins `>=0.11.0,<0.12` and `marshal --version` resolves 0.11.1. Epic 25 / `spec-bmad-611-era-alignment` carried the 0.10/0.11 era into policy render, status parsing, and installed-package vocabulary pin tests — see AD-78.)* |
 | PyYAML | `>=6.0` | sprint feeds and BMAD artifacts. The **only** unconditional upstream harness dependency |
-| tomlkit | `>=0.13,<0.13.3` | comment-preserving policy writes. Upstream carries it in the optional `[tui]` extra, not core; it is present in-environment only because this repo's recipe flattens extras for `noarch`. The `local-recipes` env caps it at `<0.13.3` — do not assume ≥0.13.3 features |
+| tomlkit | `>=0.13,!=0.13.3,<1` | comment-preserving policy writes. Upstream carries it in the optional `[tui]` extra, not core; it is present in-environment only because this repo's recipe flattens extras for `noarch`. The `<0.13.3` cap that once matched dagster-dg-core's was lifted on 2026-12-04 (steward Story 162.1); the estate resolves 0.15.x |
 | psutil | `>=7.2.2` | supervisor process liveness. **Not** an upstream harness core dep on linux/osx (upstream marks it `sys_platform == 'win32'` plus a `non-linux` extra); unconditional here only via the same recipe flattening. Treat as new resolution surface on the stated install targets |
 | jsonschema | `>=4.25` | envelope and journal schema validation. Genuinely new resolution surface: not a harness dep, absent from the root `pixi.toml`. The sibling `pyforge-warden` declares it unversioned, so there is no sibling floor to match; floor chosen against the current release |
 | tmux | `>=3.7b` | required by the harness's default multiplexer backend; not a direct Marshal dependency. Matches this repo's own pin. The harness declares no floor — it only reports the detected version |
@@ -2644,4 +2644,12 @@ says a lost entry blocks the agy session on a trust dialog. The pre-launch hook 
 declared by the profile (AD-19, no harness branch). It runs through the adapter that launches the session
 (`adapters/harness_bmadbuild.py`, behind `BuildHarnessPort`), with only its row parse in `core/` (AD-4). It writes
 nothing, so it adds no write target. No AD is added or removed, and no AD id moves. **Content changed:** AD-11 and
+this section.
+
+## Currency reconciliation — 2026-12-04 (marshal's tomlkit cap is lifted)
+
+*Steward Story 162.1, on the operator's ruling of 2026-12-04 ("marshal's tomlkit cap — lift it").* The Stack table's
+tomlkit row reads `>=0.13,!=0.13.3,<1`, as pyforge-marshal's `pyproject.toml` and package `pixi.toml` now ask. The
+`<0.13.3` cap had matched dagster-dg-core's, and dagster-dg-core 1.13.28 asks `<0.16,!=0.13.3`. marshal's suites pass on
+tomlkit 0.15.2. No AD is added or removed, and no AD id moves. **Content changed:** the Stack table's tomlkit row and
 this section.

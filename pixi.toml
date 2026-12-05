@@ -2293,10 +2293,9 @@ libpq = ">=17.11,<18"             # Story 67.1: PostgreSQL 17 client library eve
 # only the package set grows (see the story spec's Design Notes).
 pyforge-doctor = { path = "src/shared/packages/pyforge-doctor" }  # -> built conda pkg
 # kedro-dagster depenency pins
-# The tomlkit <0.13.3 ceiling is enforced UPSTREAM, so we no longer restate it here:
-# dagster-dg-core 1.13.15 declares `tomlkit <0.13.3` and our own pyforge-marshal
-# declares `tomlkit >=0.13,<0.13.3`. The solver holds it at 0.13.2 on its own.
-tomlkit = ">=0.15.2"              # TOML parser and writer library (dagster-dg-core / pyforge-marshal cap it below 0.13.3)
+# No tomlkit ceiling below 1.0 remains: dagster-dg-core 1.13.28 asks `tomlkit <0.16,!=0.13.3`,
+# and pyforge-marshal asks `tomlkit >=0.13,!=0.13.3,<1` (steward Story 162.1 lifted its <0.13.3).
+tomlkit = ">=0.15.2"              # TOML parser and writer library
 # boring-semantic-layer dependency pins (package itself is conda SelfExplainML >=0.3.18)
 # BSL v0.3.16 moved xorq to an OPTIONAL extra (`boring-semantic-layer[xorq]`); we install
 # it bare, so xorq's structlog<26 / sqlglot<28.7.0 ceilings no longer bind. Floors kept.

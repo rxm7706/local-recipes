@@ -9488,3 +9488,29 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
 
 - **2026-12-04** — Captured as a seed at the operator's ask, after the estate refresh's full preflight found the
   doctor and scribe pairs red. Not yet specced; no CAP minted.
+
+## 2026-12-04 — marshal's tomlkit cap stops holding the estate back
+
+- **2026-12-04 (marshal's tomlkit cap stops holding the estate back) — Found and ruled:** the estate refresh of
+  2026-12-04 moved headroom-ai to 0.42.0, though 0.45.0 had been on conda-forge since 2026-12-01. headroom-ai 0.45.0
+  requires `tomlkit >=0.15.2`, and every environment in the `estate` solve-group resolved tomlkit 0.13.2.
+  - **What held it there.** pyforge-marshal's own `tomlkit >=0.13,<0.13.3`, in both its `pyproject.toml` and its
+    package `pixi.toml`. That cap was written to match dagster-dg-core's `tomlkit <0.13.3` (1.13.15), and
+    dagster-dg-core 1.13.28, the version in the lock, asks `tomlkit <0.16,!=0.13.3`. Read from the lock on
+    2026-12-04, no other estate package caps tomlkit below 1.0. The `local-recipes` environment, which solves apart,
+    already resolves dagster-dg-core 1.13.28 with tomlkit 0.15.2.
+  - **Why it matters beyond headroom.** headroom-ai 0.45.0 also moves its `[mcp]` and `[proxy]` extras from
+    `mcp >=1.30,<2` to `mcp >=2.2,<3`. Its MCP server then runs on the estate's mcp 2.3.0, which 0.42.0's cannot.
+  - **Ruled** (operator, 2026-12-04: "marshal's tomlkit cap — lift it").
+
+  **For steward:** a library move in the estate is Steward's (team memory
+  `estate-env-capabilities-belong-to-steward`). This entry binds `CAP-167` (realized; no text change) and decomposes as
+  Epic 162, Story 162.1. The changes:
+  - pyforge-marshal's `pyproject.toml` and package `pixi.toml` ask `tomlkit >=0.13,!=0.13.3,<1`.
+  - The lock moves tomlkit to 0.15.2 with `pixi update tomlkit` and moves nothing else.
+  - marshal's architecture spine Stack row and the stale comments say so.
+  - marshal gets a retro for its `pyproject.toml` change.
+
+  **Constraints:** headroom-ai's floor does not move in this story; that is a separate pin move for the operator to
+  rule. No other package version moves in the lock. No flag (a chore). Owner `spec-pyforge-steward`; marshal owns its
+  package metadata and its retro.
