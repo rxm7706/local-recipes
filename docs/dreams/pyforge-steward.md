@@ -9620,7 +9620,10 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   decomposes as three Stories under Epic 117: 117.49 (lane reuse), 117.50 (the spike: record what each test of the
   seven lanes reads, replay the twenty pairs) and 117.51 (test-level reuse, blocked on 117.50's verdict).
   **Constraints:** no workflow, trigger, path filter or lane moves; reuse never chains (a reused lane is never the
-  proof of another reuse); `preflight-prove-rows`, a lane CI's rules cannot evaluate and a lane with no CI counterpart
-  always run; `PYFORGE_PREFLIGHT_REUSE=0` runs every lane; the CI step accepts the receipt's earlier shape and the new
-  one. 117.49 is flag-exempt as 117.17 is (`detector-or-gate`); 117.50 is a spike and 117.51 a feature, decided at its
-  unblock. Owner `spec-pyforge-steward`.
+  proof of another reuse) and a later red withdraws a green; a lane reuses only against the same `origin/main` commit;
+  `preflight-prove-rows`, a lane with no CI counterpart and a lane whose reads reach past the tree (git refs or
+  history, the home directory, GitHub: the reason for Story 117.17's half-hour bound, which stands for a whole tree)
+  always run; a selection CI's rules cannot evaluate reuses nothing; `PYFORGE_PREFLIGHT_REUSE=0` runs every lane; the
+  receipt's new shape stays within GitHub's 140 characters, and the CI step accepts the earlier shape and the new one.
+  117.49 and 117.51 are flag-exempt as 117.17 is (`detector-or-gate`); 117.50 is a spike. Owner
+  `spec-pyforge-steward`.

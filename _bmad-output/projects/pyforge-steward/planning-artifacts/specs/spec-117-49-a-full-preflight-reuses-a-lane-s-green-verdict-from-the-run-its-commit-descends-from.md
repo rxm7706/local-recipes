@@ -42,17 +42,29 @@ budgeted lane work (51,380 to 40,463) sat in lanes those rules leave out. The sh
 commit (53 lanes to 8) down to none for a story's follow-up commits inside one station.
 
 **Approach:** judge each lane once per change it can see, by the same rules that choose it.
-- At full scope, on a clean tree, `pr-preflight` finds the newest journaled green full run on a clean tree whose
-  commit `HEAD` descends from, recorded the same local day with the same gate variables and the same `pixi.lock`.
-- It asks `preflight_ci.select_lanes`, with that run's commit as the base instead of `origin/main`, which lanes the
-  diff since selects. A lane the full run selects, that the diff since does not select, and that ran green in that run
-  is reused and not run. The journal names the run each reused lane came from.
-- `preflight-prove-rows`, a lane with no CI counterpart and a lane the source run itself reused always run, so reuse
-  never chains. A selection CI's rules cannot evaluate reuses nothing.
-- The receipt gains the count: `pr-preflight full run <run uuid> head <40-hex sha> lanes <n> reused <r> proved <k>
-  unjudged <m>`. `scripts/preflight_receipt_check.py` accepts it beside the 2026-11-30 shape. `receipt post` refuses,
-  exit 2, a record whose run reused a lane that no green full run of the same journal, on a commit `HEAD` descends
-  from, ran green.
+- At full scope, on a clean tree, `pr-preflight` takes the newest journaled full run whose commit `HEAD` descends
+  from. It reuses from that run only when the run was green on a clean tree, the same local day, against the same
+  `origin/main` commit (`base_sha`), with the same gate variables and the same `pixi.lock`.
+- It asks which lanes the diff since that run's commit selects. `select_lanes` hard-codes `BASE_REF`
+  (`refs/remotes/origin/main`), and the `changes` job's shell reads `refs/remotes/origin/${GITHUB_BASE_REF}`, so the
+  question is read over a scratch git dir whose base ref names the source commit, as `_snapshot_env` reads a dirty
+  tree; the real repository's refs are never touched. A lane the full run selects, that the diff since does not
+  select, and that ran green in the source run is reused and not run.
+- The journal records a reused lane with status `reused` and `reused_from` (the source run's id). Story 117.17's
+  whole-tree reuse counts `reused` as passed, so the pre-push run after a lane-reusing full run still reuses the tree.
+  A `reused` lane is never the source of another lane reuse.
+- Some lanes read more than the tree: git refs or history (tests that read the branch's diff through
+  `changed_paths_since`, `git` subprocesses), the home directory (loop homes), GitHub. Story 117.17 bounds its reuse to
+  half an hour for that reason. Those lanes always run here, from a set derived from their tests and held by a
+  meta-test; the operator's "Same local day" bounds the rest. Story 117.17's half-hour bound for a whole tree stands.
+- `preflight-prove-rows`, a lane with no CI counterpart, a lane the source run itself reused, and a lane a later
+  journaled run (full or touched) ran red or left unfinished always run, so reuse never chains and a red withdraws a
+  green. A selection CI's rules cannot evaluate reuses nothing.
+- The receipt counts the reused lanes in a shorter shape, `full run <run uuid> head <40-hex sha> lanes <n> reused <r>
+  proved <k> unjudged <m>`: at most 136 characters with three-digit counts, inside GitHub's 140 (the 2026-11-30 shape
+  is 138; adding `reused <r>` to it would reach 149). `scripts/preflight_receipt_check.py` accepts it beside the
+  2026-11-30 shape. `receipt post` refuses, exit 2, a record whose run reused a lane that no green full run of the same
+  journal, on a commit the receipt's SHA descends from, ran green.
 
 Ledger key: `117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from`.
 
@@ -63,10 +75,13 @@ Ledger key: `117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-
 - spec-pyforge-steward CAP-175 / FR-49 (realized, no text change).
 - No AD moves.
 
-### Operator rulings (2026-12-04)
+### Operator rulings and review (2026-12-04)
 
 - "Yes, show reused count": a receipt may count lanes reused from an earlier green full run the commit descends from.
 - "Same local day": a reused verdict holds for the local day its run recorded.
+- The mint's independent review (2026-12-04) found the first receipt shape at 143 characters, past GitHub's 140, and
+  the first reuse conditions short of Story 117.17's (no same-`origin/main` condition, no red withdrawing a green,
+  nothing for lanes that read past the tree); CAP-159's amendment and this spec are worded after it.
 
 ## Boundaries & Constraints
 
@@ -74,12 +89,14 @@ Ledger key: `117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-
 - Read which lanes the diff since selects from the workflows, through `preflight_ci.select_lanes`, never from a list
   kept here.
 - Reuse only a lane that ran green in its source run; a reused lane is never the proof of another reuse.
-- Keep Story 117.17's whole-tree reuse as it is: it still answers a run on the same tree first.
+- Keep Story 117.17's whole-tree reuse and its half-hour bound: it still answers a run on the same tree first.
+- Run every lane whose reads reach past the tree, whatever the diff since.
 
 **Never:**
 - Never change a workflow, trigger, path filter or lane.
 - Never reuse `preflight-prove-rows`.
 - Never post a receipt whose reused lanes the journal does not back.
+- Never post a description longer than 140 characters.
 
 ## Acceptance Criteria
 
@@ -93,15 +110,22 @@ Ledger key: `117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-
   reused lane.
 - **AC2: a lane the change since reaches runs.** A follow-up commit inside one station's package runs that station's
   lanes.
-- **AC3: any doubt runs every lane.** A dirty tree, another local day, another `pixi.lock` or gate variable, a red or
-  interrupted R, an R whose commit `HEAD` does not descend from, a selection that cannot be evaluated and
-  `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing.
-- **AC4: reuse never chains.** `preflight-prove-rows` and a lane R itself reused always run.
-- **AC5: the receipt counts what it reused.** A green full run that reused lanes posts `... lanes <n> reused <r>
-  proved <k> unjudged <m>`; the CI step's script exits 0 on that shape and on the 2026-11-30 shape, and non-zero on a
-  malformed count; `receipt post` exits 2 on a record whose reused lane names no green full run of that journal, on a
-  commit `HEAD` descends from, that ran it green.
-- **AC6: the receipt tests own their environment.** `test_receipt_after_run_never_raises` clears
+- **AC3: any doubt runs every lane.** A dirty tree, another local day, another `origin/main` commit, `pixi.lock` or
+  gate variable, a red or interrupted newest run, an R whose commit `HEAD` does not descend from, a selection that
+  cannot be evaluated and `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing.
+- **AC4: reuse never chains, and a red withdraws a green.** `preflight-prove-rows`, a lane R itself reused, and a lane
+  a later journaled run ran red or left unfinished always run.
+- **AC5: a lane that reads past the tree always runs.** A meta-test derives, from the lanes' tests, the lanes whose
+  reads reach git refs or history, the home directory or GitHub, and fails by name when a lane in that set is
+  reusable; a fixture follow-up commit outside such a lane's path filter still runs it.
+- **AC6: the journal says what was reused.** A reused lane is journaled with status `reused` and `reused_from`; a
+  whole-tree reuse counts it as passed; a lane reuse never takes a `reused` lane as its source.
+- **AC7: the receipt counts what it reused, within GitHub's limit.** A green full run that reused lanes posts
+  `full run <run uuid> head <sha> lanes <n> reused <r> proved <k> unjudged <m>`, at most 140 characters with every
+  count at three digits; the CI step's script exits 0 on that shape and on the 2026-11-30 shape, and non-zero on a
+  reused count above the lane count or a count that is not a number; `receipt post` exits 2 on a record whose reused
+  lane names no green full run of that journal, on a commit the receipt's SHA descends from, that ran it green.
+- **AC8: the receipt tests own their environment.** `test_receipt_after_run_never_raises` clears
   `PYFORGE_PREFLIGHT_SKIP`, as its siblings do. Found 2026-12-04: a measurement run whose lanes inherited
   `PYFORGE_PREFLIGHT_SKIP=1` turned that test red, because `after_run` returned before the failing `gh`.
 

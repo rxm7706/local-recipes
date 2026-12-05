@@ -5,7 +5,7 @@ created: '2026-12-04'
 status: 'backlog'
 story: 117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse
 spec: spec-pyforge-steward
-difficulty: 'medium'
+difficulty: 'easy'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: true
@@ -77,7 +77,6 @@ Ledger key: `117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-lev
 
 ## Verification
 
-- `git diff --name-only origin/main...HEAD` lists this story spec and the planning files that record its status, and
-  no file under `src/`, `scripts/` or `tests/`.
+- `test -z "$(git diff --name-only origin/main...HEAD -- src scripts tests)"`
 
 </intent-contract>

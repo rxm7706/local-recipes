@@ -39,9 +39,10 @@ CI's rules select them for almost any diff: `pyforge-herald-live-test`, `pyforge
 **Approach:** rerun only the tests a change can reach, from what each test recorded reading.
 - A green full run records, for each test of those lanes, the source files it executed, the files it opened and
   whether it started a subprocess (the recorder 117.50 measured, in `pyforge-testing-kit`).
-- A later full run, on a commit that descends from that run, the same local day, with the same gate variables and
-  `pixi.lock`, reruns only the tests whose reads the diff since meets, the tests that started a subprocess, and the
-  new and changed tests. It reuses the rest, and the journal names the run each reused test came from.
+- A later full run, on a commit that descends from that run, the same local day, against the same `origin/main`
+  commit, with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the
+  tests that started a subprocess, and the new and changed tests. It reuses the rest, and the journal names the run
+  each reused test came from.
 
 Ledger key: `117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach`.
 
@@ -53,8 +54,10 @@ Ledger key: `117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-c
 ## Boundaries & Constraints
 
 **Always:**
-- Rerun every test on any doubt: a red test, a dirty tree, another local day, `pixi.lock` or gate variable, and
-  `PYFORGE_PREFLIGHT_REUSE=0`.
+- Rerun every test on any doubt: a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or
+  gate variable, and `PYFORGE_PREFLIGHT_REUSE=0`.
+- Rerun every test whose reads reach past the tree (git refs or history, the home directory, GitHub), as Story
+  117.49 runs such lanes.
 - CI still runs every test.
 
 **Never:**
