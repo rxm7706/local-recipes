@@ -56,26 +56,33 @@ report names it.
   - two without the recorder, for the lane's CPU and its spread;
   - one with it, for the subprocesses.
 
-  Before each run, no `pr-preflight` or other measuring unit is running. The report gives each run's 1-minute load
-  average at its start and end.
+  Before each run, list the running user units (`systemctl --user list-units --type=service --state=running`) and
+  read the 1-minute load average. Wait while a `pr-preflight` unit or another lane run is active, or the load is above
+  6. A run during which such a unit was active, as listed again at its end, is discarded and repeated. The report
+  gives each kept run's load at its start and end.
 - **Loading the recorder:** a pytest plugin in the run's scratch.
   - A `.pth` file in each of the six environments' site-packages adds the scratch directory to `sys.path` and does
     nothing else.
   - The plugin loads only through `PYTEST_ADDOPTS="-p <module>"`, set for the recorded run alone. Lane tasks set their
     own `PYTHONPATH`, so that route is not used.
   - The `.pth` files are deleted when the runs end, and the report says so.
-- **Where it records:** every pytest controller and xdist worker writes its own record file. The first controller
-  sets an environment marker, and a pytest started by a test (not an xdist worker of that controller) finds the
-  marker and records nothing.
+- **Where it records:** every pytest controller and xdist worker writes its own record file.
+  - The first controller to load sets an environment marker holding its pid.
+  - A recorder records when no marker is set, or when it runs in an xdist worker (`config.workerinput` is set) whose
+    parent pid is the marked controller. Otherwise, as in a pytest a test itself starts, it records nothing.
+  - The processes a controller starts to run its xdist workers are harness, not subprocesses. They are listed with
+    their count and left out of every subprocess figure, as 117.50 did, since each worker's own CPU is counted as a
+    test process.
 - **Seeing a process start:** the `subprocess.Popen`, `os.system`, `os.posix_spawn`, `os.exec`, `os.fork` and
-  `os.spawn` audit events. A `multiprocessing` child that does not go through those events is a known gap: the report
-  says whether any appeared.
+  `os.spawn` audit events. The recorder also notes each child's pid when its start returns: `Popen.pid`,
+  `os.posix_spawn`'s return value, or `os.fork`'s. A `multiprocessing` child does not raise those events. Any pid the
+  `os.waitpid` wrapper reaps that no recorded start returned is listed as an unrecorded child, with its CPU.
 - **Measuring a subprocess's CPU:** with every descendant it reaped. Linux `wait4` resource usage includes them.
   - The recorder wraps `os.waitpid` globally with a call to `os.wait4` that stores the resource usage by pid and
     returns `os.waitpid`'s 2-tuple. `subprocess.Popen` and asyncio reap through `os.waitpid`.
   - It wraps `subprocess._del_safe.waitpid` the same way, since that is bound at import.
   - For `os.system`, whose child is reaped inside C, the recorder takes the change in `RUSAGE_CHILDREN` around the
-    call.
+    call. It does so only when the wrapper saw no other reap during the call; otherwise that child's CPU is unknown.
   - A child with no resource usage (never reaped, or reaped some other way) is listed with its wall time as CPU
     unknown and left out of every share.
 - **For each subprocess, the record notes:**
@@ -92,8 +99,10 @@ report names it.
   - a shell (`bash`, `sh`), named with the command it ran;
   - `other`.
 
-  A child whose argv runs pytest (`pytest`, or `-m pytest` at any depth of its argv) is also flagged as a nested test
-  run. Its CPU is reported on its own and kept out of every ceiling: it is test work, not spawning overhead.
+  A child is also flagged as a nested test run when its argv holds the word `pytest` or `py.test` (as the program, or
+  after `-m`), or when it is `pixi run` of a task whose command at `R` runs pytest. Its CPU stays in the subprocess
+  total and is reported on its own line, and it is kept out of every ceiling: it is test work, not spawning
+  overhead.
 - **Per lane, the report states:**
   - the unit CPU of each run;
   - the subprocesses' CPU, in total, inside tests and outside them, as a share of the recorded run's unit CPU;
@@ -110,8 +119,11 @@ report names it.
     CPU-seconds (36%) of follow-up work are in lanes this spike does not profile, so it says nothing about them.
   - A category whose ceiling reaches 5% is named as a candidate for a cut story; minting one is the operator's call.
 - **Scratch only.** The recorder, the scripts and every file they write live in the run's scratch. The `.pth` files,
-  the one exception, are deleted at the end. No tracked file changes except this story spec. A scratch git clone, if
-  one is made, lives outside the worktree, where the detectors do not scan it.
+  the one exception, are deleted at the end. A scratch git clone, if one is made, lives outside the worktree, where
+  the detectors do not scan it.
+- **Tracked files:** only this story spec changes, plus the bookkeeping marshal writes for a dispatched run: team
+  memory under `.claude/memory/`, the steward Spec's memlog, the steward deferred-work ledger and the spec-surface
+  baseline.
 
 Ledger key: `117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-are-profiled`.
 
@@ -135,8 +147,8 @@ Ledger key: `117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-ar
 - Leave nested test runs and unknown-CPU children out of every share and ceiling, and say how much each holds.
 
 **Never:**
-- Never commit the recorder, a plugin, a `conftest.py`, a script, a task or a budget change; never leave a `.pth`
-  file behind.
+- Never commit the recorder, a plugin, a `conftest.py`, a script, a task or a budget change, or change a tracked file
+  outside the list in the Approach; never leave a `.pth` file behind.
 - Never propose a cut whose category ceiling the report does not state.
 
 ## Acceptance Criteria
@@ -156,15 +168,16 @@ Ledger key: `117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-ar
   - the subprocesses' CPU, in total, inside and outside tests and per category, with counts and shares;
   - nested test runs, unknown-CPU children and unattributed CPU;
   - the fifteen tests and the fifteen commands with the most subprocess CPU.
-- **AC3: the accounting.** Per lane, the recorded run's unit CPU split into the test processes' own CPU, the
-  subprocesses' CPU and the unattributed rest, and the recorder's overhead over the mean of the two unrecorded runs.
+- **AC3: the accounting.** Per lane, the recorded run's unit CPU is split into three parts: the test processes' own
+  CPU (controllers and workers); the subprocesses' CPU, nested test runs included and shown on their own; and the
+  unattributed rest. The xdist worker starts are listed as harness and kept out of the subprocess part. The recorder's
+  overhead over the mean of the two unrecorded runs is also stated.
 - **AC4: the ceilings.** Each top-level category's ceiling over the six lanes, as a share of 46,259.2 CPU-seconds,
   with every category at 5% or more named as a candidate.
 
 ## Verification
 
-- `test -z "$(git diff --name-only origin/main...HEAD | grep -v -e '^_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-55-' -e '^\.claude/memory/' -e '\.memlog\.md$' -e 'deferred-work-ledger\.md$' -e '^scripts/\.spec-surface-baseline\.json$')"`
-  (the story spec, plus marshal's own bookkeeping: team memory, memlogs, the deferred-work ledger and the spec-surface
-  baseline)
+- `test -z "$(git diff --name-only origin/main...HEAD | grep -v -e '^_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-55-' -e '^\.claude/memory/' -e '^_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/\.memlog\.md$' -e '^_bmad-output/projects/pyforge-steward/planning-artifacts/deferred-work-ledger\.md$' -e '^scripts/\.spec-surface-baseline\.json$')"`
+  (the list in the Approach's "Tracked files")
 
 </intent-contract>

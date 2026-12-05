@@ -9761,5 +9761,5 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   records the command, its CPU with its reaped descendants, and the test that started it. It then ranks the spawner
   kinds by their share of the six lanes' CPU and of 117.50's follow-up lane work, keeping nested test runs out of
   every ceiling. **Constraints:** no tracked file but the story
-  spec changes; no workflow, trigger, path filter, lane or budget moves; the report states each category's ceiling
+  spec and marshal's own bookkeeping changes; no workflow, trigger, path filter, lane or budget moves; the report states each category's ceiling
   before any cut story is proposed. Owner `spec-pyforge-steward`.
