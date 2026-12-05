@@ -8521,7 +8521,7 @@ So that the flag tests stop sleeping 50 ms for every provider they set.
 **When** `configure_file_provider` registers its provider with `api.set_provider_and_wait`
 **Then** it returns with the provider READY without sleeping; the module alone takes under 20 s; and the lane's full-suite step, median of three runs alone the same day at `-n 4`, is shorter than on main's files, with no step's median longer by more than 10% and 2 s
 **And** a file the provider cannot load still raises `RuntimeError`; callers see the same values and environment variables; no assertion is removed or weakened, and no test is skipped or re-marked
-**Status:** backlog
+**Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
