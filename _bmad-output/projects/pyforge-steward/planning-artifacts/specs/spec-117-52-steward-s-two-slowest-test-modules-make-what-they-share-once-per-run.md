@@ -9,10 +9,7 @@ difficulty: 'medium'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface:
-  - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
-  - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py'
-  - 'src/shared/packages/pyforge-steward/tests/conftest.py'
+surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py"]
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md

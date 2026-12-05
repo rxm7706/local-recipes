@@ -10,10 +10,7 @@ flag-exempt: detector-or-gate   # the preflight is a check that judges; a gated 
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface:
-  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py'
-  - 'src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/'
-  - 'pixi.toml'
+surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py", "src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/", "pixi.toml"]
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
