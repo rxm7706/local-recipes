@@ -43,3 +43,4 @@ Read when: merging a story PR, landing a dispatch, resolving a merge, or moving 
 - [resolve-a-deferred-work-ledger-conflict-then-check-statuses](../feedback/resolve-a-deferred-work-ledger-conflict-then-check-statuses.md) — Resolve a deferred-work-ledger.md conflict as a three-way union, then run deferred-work-check for unstatused entries
 - [run-marshal-through-pixi-run](../feedback/run-marshal-through-pixi-run.md) — Launch marshal dispatch, drain and seed kit through pixi run -e pyforge-guild, never the env's bare bin/marshal path
 - [single-pr-per-effort-parallel-inside](../feedback/single-pr-per-effort-parallel-inside.md) — Plan an effort as one integration branch and one PR; run parallel lanes inside it, never a string of small PRs
+- [after-marshal-factory-dispatch-a-verified-run-and-a-story-sp](../feedback/after-marshal-factory-dispatch-a-verified-run-and-a-story-sp.md) — Review a dispatched branch and run its measurement ACs before the land-only re-dispatch
