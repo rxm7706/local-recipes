@@ -194,15 +194,16 @@ Ledger key: `117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-ar
 | `shell` | 6.7% | One test; 3.0% without it, below the 5% line |
 
 Together the four project a 36.7% saving of 117.50's follow-up lane work, if all their cost in these six lanes went.
+The Approach calls the ceiling a bound; it is a projection, for the reason under "The ceilings".
 A fix that runs a script in-process, shares a build or narrows a test saves less. Minting a cut story is the
 operator's call.
 
 - **`node`** (`pyforge-herald-live-test`, 268.1 CPU-seconds):
   - 116.9 run outside any test, in the module fixtures that build copies of the docs site (Astro) under `TMPDIR`.
-  - The rest spreads over 389 tests. 485 short `node --experimental-strip-types` script calls use about 106
-    CPU-seconds.
+  - The rest spreads over 394 test ids (146 tests once parameters are set aside, in 20 files). 485 short
+    `node --experimental-strip-types` script calls use about 106 CPU-seconds.
 - **`python`:**
-  - In `pyforge-doctor-scripts-test`, 719 launches of `.claude/hooks/pre-shell.py` across 61 tests use 53.2
+  - In `pyforge-doctor-scripts-test`, 717 launches of `.claude/hooks/pre-shell.py` across 61 tests use 53.1
     CPU-seconds.
   - In `scripts-lib-test`, two `flag_inventory.py` runs use 20.8, and eight real `hunk-survival` detector runs use
     18.1.
@@ -251,10 +252,11 @@ dispatched run halted without a usable measurement.
     - `pyforge-steward-live-test` has two starts whose children could not launch. They were reaped as unrecorded
       children with no CPU, from `tests/unit/test_keys_ghe_credentials.py::test_exec_reports_a_child_that_cannot_launch`
       and `tests/unit/test_upgrade_apply.py::test_apply_custom_module_own_installer_oserror_is_reported`.
-    - `pyforge-doctor-scripts-test` has two audited starts with no child. They are most likely `Popen` calls that
+    - `pyforge-doctor-scripts-test` has two audited starts with no record, both in worker `gw1`. The recorder counts
+      audit events but not the test they fire in, so they cannot be traced. They are most likely `Popen` calls that
       raised before a child existed, so no CPU is lost, but this was not confirmed.
-  - Because the audit count closes everywhere else, no start was silently dropped elsewhere. No child was left with
-    unknown CPU.
+  - The recorder would drop a start silently on a repeated pid or an error after `Popen.__init__`. The audit count
+    bounds any such drop to the four starts above. No child was left with unknown CPU.
 - **Unattributed CPU:** each recorded run's unit CPU splits into test processes, subprocesses and an unattributed rest.
   That rest runs from 2.2 CPU-seconds (`scripts-lib-test`) to 20.2 (`pyforge-atlas-live-test`) and is not
   decomposed. It may be work after each process's `RUSAGE_SELF` snapshot (teardown), the outer `bash` and `pixi`
@@ -276,9 +278,9 @@ run's unit CPU.
 
 | Lane | Unrecorded 1 | Unrecorded 2 | Spread | Recorded | Overhead | Test processes | Subprocesses | Inside tests | Outside tests | Nested test runs | Unattributed |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `pyforge-herald-live-test@pyforge-herald` | 325.6 | 321.0 | 1.4% | 328.1 | +1.5% | 36.2 | 277.8 (84.5%) | 160.9 | 116.9 | 0.4 (1) | 14.0 |
+| `pyforge-herald-live-test@pyforge-herald` | 325.6 | 321.0 | 1.4% | 328.1 | +1.5% | 36.2 | 277.8 (84.6%) | 160.9 | 116.9 | 0.4 (1) | 14.0 |
 | `pyforge-steward-live-test@pyforge-steward` | 300.2 | 276.9 | 8.1% | 287.0 | -0.5% | 145.8 | 132.5 (44.5%) | 131.1 | 1.5 | 4.9 (11) | 8.7 |
-| `pyforge-doctor-scripts-test@pyforge-ci` | 133.8 | 136.0 | 1.7% | 140.1 | +3.9% | 24.4 | 113.4 (81.0%) | 113.3 | 0.1 | 0.0 (0) | 2.3 |
+| `pyforge-doctor-scripts-test@pyforge-ci` | 133.8 | 136.0 | 1.7% | 140.1 | +3.9% | 24.4 | 113.4 (80.9%) | 113.3 | 0.1 | 0.0 (0) | 2.3 |
 | `pyforge-doctor-live-test@pyforge-doctor` | 124.6 | 121.7 | 2.3% | 125.6 | +2.0% | 75.8 | 46.1 (36.7%) | 46.1 | 0.0 | 0.0 (0) | 3.7 |
 | `pyforge-atlas-live-test@pyforge-atlas` | 157.2 | 144.9 | 8.2% | 147.6 | -2.3% | 106.8 | 20.5 (13.9%) | 18.4 | 2.1 | 0.0 (0) | 20.2 |
 | `scripts-lib-test@pyforge-guild` | 107.5 | 110.3 | 2.6% | 113.0 | +3.7% | 37.7 | 73.1 (62.8%) | 52.3 | 20.8 | 2.2 (3) | 2.2 |
@@ -584,11 +586,12 @@ pairs, summed over the six lanes, as a share of 46,259.2 CPU-seconds. Nested tes
 
 ### Acceptance criteria
 
-- AC1: met for the record. Every controller and worker of each lane's recorded run has a record file in the run's
-  scratch. Each of the 21,663 subprocesses in it has its argv, its test or phase, its start and reap times, and its CPU
-  with its reaped descendants. None is CPU unknown. The unrecorded children are named above.
+- AC1: partly met. The record is complete: every controller and worker of each lane's recorded run has a record file
+  in the run's scratch. Each of the 21,663 subprocesses in it has its argv, its test or phase, its start and reap
+  times, and its CPU with its reaped descendants. None is CPU unknown. The unrecorded children are named above.
   - This spec reports those subprocesses aggregated by category, test and command, with CPU and summed wall time. It
-    does not list each one; the per-subprocess record stays in scratch, as the Approach requires.
+    does not list each one, as the Then clause's "every subprocess" could be read to ask; the per-subprocess record
+    stays in scratch, as the Approach requires.
 - AC2: met (the tables above).
 - AC3: met. Each recorded run's unit CPU is split into the test processes, the subprocesses (nested test runs shown on
   their own) and the unattributed rest, with the recorder's overhead over the mean of the two unrecorded runs. The
