@@ -4319,5 +4319,1758 @@
     },
     "recommended_commit": "estate reconcile: regenerate derived surfaces and reconcile spec-surface\n\nJournal: .steward/estate-refresh/2026-12-04.json"
   },
-  "verify": {}
+  "verify": {
+    "platforms": {
+      "linux-64": {
+        "lock_sha": "d7c3c5fdab417acf",
+        "verdict": "confirmed"
+      },
+      "osx-arm64": {
+        "lock_sha": "d7c3c5fdab417acf",
+        "verdict": "lock-solved"
+      },
+      "win-64": {
+        "lock_sha": "d7c3c5fdab417acf",
+        "verdict": "lock-solved"
+      }
+    },
+    "rows": [
+      {
+        "kind": "worktree",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.0,
+        "argv": [
+          "git",
+          "worktree",
+          "add",
+          "--detach",
+          ".steward/estate-verify/worktree",
+          "604cc53ab737de0bb2c19a6a2b351ce2d5f1946c"
+        ]
+      },
+      {
+        "kind": "lock-check",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.0,
+        "argv": [
+          "pixi",
+          "lock",
+          "--check"
+        ]
+      },
+      {
+        "kind": "platform",
+        "name": "osx-arm64",
+        "platform": "osx-arm64",
+        "verdict": "lock-solved",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "platform",
+        "name": "win-64",
+        "platform": "win-64",
+        "verdict": "lock-solved",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "guild-bound",
+        "platform": "linux-64",
+        "verdict": "red",
+        "exit": 1,
+        "seconds": 0.0,
+        "size_mb": 2749,
+        "bound_mb": 2560
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 5.223,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-guild"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-core",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.89,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-core"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-testing-kit",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.793,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-testing-kit"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-atlas",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 2.274,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-atlas"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-doctor",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.722,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-doctor"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-herald",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.685,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-herald"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-marshal",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.873,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-marshal"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-mason",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.763,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-mason"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-scribe",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.757,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-scribe"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-steward",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 2.867,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-steward"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-warden",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.007,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-warden"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "platform-ci-test",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.089,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "platform-ci-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "environment",
+        "name": "pyforge-foundry-full",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.648,
+        "size_delta_mb": null,
+        "argv": [
+          "pixi",
+          "install",
+          "--frozen",
+          "-e",
+          "pyforge-foundry-full"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "ruff",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.432,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "ruff"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "ruff-format",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.371,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "ruff-format"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "mypy",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 27.751,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "mypy"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "target-version-check",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.633,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "target-version-check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "precommit-config-check",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.742,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "precommit-config-check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "mypy",
+        "environment": "pyforge-foundry-full",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 46.317,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-foundry-full",
+          "mypy"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "steward-share-tree-test",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 2.965,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "steward-share-tree-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "scribe-plane-and-portal-test",
+        "environment": "pyforge-foundry-full",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 3.787,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-foundry-full",
+          "scribe-plane-and-portal-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "detectors-ci",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 16.406,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "detectors-ci"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "test-ci-meta",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 20.874,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "test-ci-meta"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "test-ci",
+        "environment": "cfe",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 28.691,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "cfe",
+          "test-ci"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-doctor-scripts-test",
+        "environment": "pyforge-ci",
+        "platform": "linux-64",
+        "verdict": "red",
+        "exit": 1,
+        "seconds": 25.832,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-ci",
+          "pyforge-doctor-scripts-test"
+        ],
+        "output_tail": "        \"\"\"\n        if \"b\" not in mode:\n            encoding = io.text_encoding(encoding)\n>       return io.open(self, mode, buffering, encoding, errors, newline)\n               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\nE       FileNotFoundError: [Errno 2] No such file or directory: '.steward/estate-verify/worktree/tests/scripts/fake_fastmcp3_stdio_child.journal'\n\n.pixi/envs/pyforge-ci/lib/python3.14/pathlib/__init__.py:771: FileNotFoundError\n=========================== short test summary info ============================\nFAILED tests/scripts/test_mcp_factory_stdio_translator.py::test_modern_client_fabricates_handshake_and_strips_meta\nFAILED tests/scripts/test_mcp_factory_stdio_translator.py::test_handshake_era_passthrough_no_double_init\n2 failed, 1640 passed, 101 skipped in 22.21s\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_WORKSPACE_MANIFEST`\n\u2728 Pixi task (pyforge-doctor-scripts-test in pyforge-ci): python -m pytest tests/scripts -q -n auto --dist loadgroup: (tests/scripts in pyforge-ci, which is stdlib-only (its env comment in pixi.toml defines it): what runs here imports only the stdlib, pytest and the in-repo pyforge-core / pyforge-testing-kit sources, and a file that needs a library skips and runs in scripts-lib-test or pyforge-doctor-aggregate-scripts-test (steward Story 103.3). Began as scripts/detectors.py's Doctor-registry integration (Story 6.2).)"
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-doctor-aggregate-scripts-test",
+        "environment": "pyforge-doctor",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 12.423,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-doctor",
+          "pyforge-doctor-aggregate-scripts-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "docs-map-render-test",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 5.054,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "docs-map-render-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "docs-gen-test",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 4.646,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "docs-gen-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "scripts-lib-test",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 24.297,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "scripts-lib-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-deps-test",
+        "environment": "pyforge-ci",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 4.478,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-ci",
+          "pyforge-deps-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "docs-site-install",
+        "environment": "site",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 5.897,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "site",
+          "docs-site-install"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-core-package-test",
+        "environment": "pyforge-core",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 12.802,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-core",
+          "pyforge-core-package-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-core-live-test",
+        "environment": "pyforge-core",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 20.005,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-core",
+          "pyforge-core-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-testing-kit-package-test",
+        "environment": "pyforge-testing-kit",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 3.037,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-testing-kit",
+          "pyforge-testing-kit-package-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-testing-kit-live-test",
+        "environment": "pyforge-testing-kit",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.616,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-testing-kit",
+          "pyforge-testing-kit-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-atlas-test",
+        "environment": "pyforge-atlas",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 49.185,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-atlas",
+          "pyforge-atlas-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-atlas-live-test",
+        "environment": "pyforge-atlas",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 40.467,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-atlas",
+          "pyforge-atlas-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-doctor-test",
+        "environment": "pyforge-doctor",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 19.491,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-doctor",
+          "pyforge-doctor-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-doctor-live-test",
+        "environment": "pyforge-doctor",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 32.531,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-doctor",
+          "pyforge-doctor-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-herald-test",
+        "environment": "pyforge-herald",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 13.267,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-herald",
+          "pyforge-herald-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-herald-live-test",
+        "environment": "pyforge-herald",
+        "platform": "linux-64",
+        "verdict": "red",
+        "exit": 1,
+        "seconds": 73.772,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-herald",
+          "pyforge-herald-live-test"
+        ],
+        "output_tail": "ERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_1_every_served_page_holds_the_one_header_a_main_and_a_skip_link\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_1_every_door_says_what_is_behind_it\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_2_the_status_tables_reflow_on_a_phone\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_2_a_printed_time_is_a_date_a_person_reads\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_1_every_page_carries_the_same_menu_grouped_by_section\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_2_every_page_has_one_h1_and_herald_s_pages_a_description\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_3_no_framed_page_without_the_export\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_2_no_status_badge_prints_a_story_id\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_3_a_mounted_kedro_viz_is_framed_under_the_site_header\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_3_pages_check_names_a_mounted_kedro_viz_with_no_framed_page\nERROR src/shared/packages/pyforge-herald/tests/meta/test_site_shell.py::test_53_3_the_menu_the_door_the_sidebar_and_the_tile_open_the_framed_page\n5 failed, 780 passed, 49 errors in 72.74s (0:01:12)\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_WORKSPACE_MANIFEST`\n\u2728 Pixi task (pyforge-herald-live-test in pyforge-herald): pytest src/shared/packages/pyforge-herald/tests/unit src/shared/packages/pyforge-herald/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --cov=pyforge.herald --cov-branch --cov-report=json:.steward/coverage/herald-live.json && pytest src/shared/packages/pyforge-herald/tests --ignore=src/shared/packages/pyforge-herald/tests/unit --ignore=src/shared/packages/pyforge-herald/tests/meta -q --splits 1 --group 1: (The live-tree half of the pyforge.herald suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story herald 52.1): every unit or meta module marked pytest.mark.live_tree (it reads docs, docs-site, the decks, the workflows, pixi.toml or steward's source), not slow, under --cov writing .steward/coverage/herald-live.json for pyforge-herald-coverage-gate to merge with the package half's report; then tests/integration. Under pytest-xdist since herald Story 58.1; since herald Story 59.1 each worker builds the site in its own copy of docs-site/ (pages_astro.build_site_dir), so builds run side by side, and the tests that share a module fixture of a module that builds share an xdist group (tests/conftest.py). The tests/integration step passes --splits 1 --group 1 (steward Story 117.21): a CI shard's --splits 3 would otherwise split its five tests too, and a shard left none exits 5. npm-free like the package half: the built-site tests (pages_astro.needs_astro) are live-tree modules and skip, naming the install, without docs-site's install unless HERALD_DOCS_SITE_REQUIRED is set.)"
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-marshal-test",
+        "environment": "pyforge-marshal",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 62.376,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-marshal",
+          "pyforge-marshal-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-marshal-live-test",
+        "environment": "pyforge-marshal",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 21.305,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-marshal",
+          "pyforge-marshal-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-mason-test",
+        "environment": "pyforge-mason",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 13.598,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-mason",
+          "pyforge-mason-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-mason-live-test",
+        "environment": "pyforge-mason",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 4.938,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-mason",
+          "pyforge-mason-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-scribe-test",
+        "environment": "pyforge-scribe",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 5.646,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-scribe",
+          "pyforge-scribe-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-scribe-live-test",
+        "environment": "pyforge-scribe",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 5.616,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-scribe",
+          "pyforge-scribe-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-steward-test",
+        "environment": "pyforge-steward",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 43.836,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-steward",
+          "pyforge-steward-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-steward-live-test",
+        "environment": "pyforge-steward",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 56.171,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-steward",
+          "pyforge-steward-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-warden-test",
+        "environment": "pyforge-warden",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 27.552,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-warden",
+          "pyforge-warden-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-warden-live-test",
+        "environment": "pyforge-warden",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 10.736,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-warden",
+          "pyforge-warden-live-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-atlas-coverage-gate",
+        "environment": "pyforge-atlas",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.685,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-atlas",
+          "pyforge-atlas-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-doctor-coverage-gate",
+        "environment": "pyforge-doctor",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.727,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-doctor",
+          "pyforge-doctor-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-herald-coverage-gate",
+        "environment": "pyforge-herald",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.847,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-herald",
+          "pyforge-herald-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-marshal-coverage-gate",
+        "environment": "pyforge-marshal",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.675,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-marshal",
+          "pyforge-marshal-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-mason-coverage-gate",
+        "environment": "pyforge-mason",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.126,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-mason",
+          "pyforge-mason-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-scribe-coverage-gate",
+        "environment": "pyforge-scribe",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.94,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-scribe",
+          "pyforge-scribe-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-steward-coverage-gate",
+        "environment": "pyforge-steward",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.705,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-steward",
+          "pyforge-steward-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pyforge-warden-coverage-gate",
+        "environment": "pyforge-warden",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.309,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-warden",
+          "pyforge-warden-coverage-gate"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "platform-ci-local-test",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 101.212,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "platform-ci-local-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "preflight-prove-rows",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.023,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "--skip-deps",
+          "-e",
+          "pyforge-guild",
+          "preflight-prove-rows"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "sbom-laptop-gate",
+        "environment": "pyforge-foundry-full",
+        "platform": "linux-64",
+        "verdict": "red",
+        "exit": 1,
+        "seconds": 243.406,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-foundry-full",
+          "sbom-laptop-gate"
+        ],
+        "output_tail": "\u2728 Pixi task (pyforge-testing-kit-package-test in pyforge-testing-kit): pytest src/shared/packages/pyforge-testing-kit/tests -q -m \"not live_tree\": (The package half of the pyforge.testing_kit suite (steward Story 124.1, spec-pyforge-steward:CAP-175; spec-pyforge-testing-charter:CAP-7, marking story marshal 118.1): every module under tests/ not marked pytest.mark.live_tree, with no host package on the path -- django-pyforge is off PYTHONPATH, pyforge-core (the kit's run-dependency) stays.)\n\n\u2728 Pixi task (pyforge-testing-kit-live-test in pyforge-testing-kit): pytest src/shared/packages/pyforge-testing-kit/tests -q -m live_tree: (The live-tree half of the pyforge.testing_kit suite (steward Story 124.1, spec-pyforge-steward:CAP-175; spec-pyforge-testing-charter:CAP-7, marking story marshal 118.1): every module under tests/ marked pytest.mark.live_tree -- it reads the repository outside the kit (the platform flag tree, pixi.toml, the workflow, the Spec folder's contract companion) or configures the django-pyforge portal (Story 43.2's station API contract test), which stays on PYTHONPATH here.)\n\n\u2728 Pixi task (pyforge-atlas-test in pyforge-atlas): pytest src/shared/packages/pyforge-atlas/tests/unit src/shared/packages/pyforge-atlas/tests/meta -q -m \"not slow and not live_tree\" -n auto --dist loadgroup --cov=pyforge.atlas --cov-branch --cov-report=json:.steward/coverage/atlas-unit.json && pytest src/shared/packages/pyforge-atlas/tests --ignore=src/shared/packages/pyforge-atlas/tests/unit --ignore=src/shared/packages/pyforge-atlas/tests/meta -q -m \"not live_tree\" -n auto --dist loadgroup: (The package half of the pyforge-atlas test suite. Story 32.2 (spec-fleet-consistency-standard CAP-5): the canonical fleet grammar is `pixi run -e pyforge-<station> pyforge-<station>-test`, documented in CLAUDE.md, and atlas was the one station where that command did not exist -- its suite only answered to `kedro-test`, so anyone following the documented contract got 'task not found'. Steward Story 124.1 (spec-pyforge-steward:CAP-175, ruling D2; marking story atlas 48.1): this task excludes every module marked pytest.mark.live_tree, and pyforge-atlas-live-test runs them. The first segment is the coverage gate's own run -- unit + meta, not slow, under --cov -- and writes .steward/coverage/atlas-unit.json for pyforge-atlas-coverage-gate to judge, so no suite runs twice (Story 117.2); the second runs the integration and tools tests. The inventory quartet's run (Story 27.1) reads outside the package, so it is the live half's last segment.)\n\n\u2728 Pixi task (pyforge-atlas-live-test in pyforge-atlas): pytest src/shared/packages/pyforge-atlas/tests/unit src/shared/packages/pyforge-atlas/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --cov=pyforge.atlas --cov-branch --cov-report=json:.steward/coverage/atlas-live.json && pytest src/shared/packages/pyforge-atlas/tests --ignore=src/shared/packages/pyforge-atlas/tests/unit --ignore=src/shared/packages/pyforge-atlas/tests/meta -q -m live_tree -n auto --dist loadgroup && pytest tests/packaging/test_openteams_handoffs.py scripts/tests -q -n auto --dist loadgroup: (The live-tree half of the pyforge-atlas test suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story atlas 48.1): every unit or meta module marked pytest.mark.live_tree (it reads the catalog, pixi.toml, the workflows, scripts/, planning artifacts or other stations), not slow, under --cov writing .steward/coverage/atlas-live.json for pyforge-atlas-coverage-gate to merge with the package half's report; then the marked integration tests; then Story 27.1's inventory quartet run (tests/packaging/test_openteams_handoffs.py and scripts/tests/) -- they hold the kill tests for the quartet scripts and no other lane runs them. A separate run keeps the station suite's own rootdir.)\n\n\u2728 Pixi task (pyforge-doctor-test in pyforge-doctor): pytest src/shared/packages/pyforge-doctor/tests/unit src/shared/packages/pyforge-doctor/tests/meta -q -m \"not slow and not live_tree\" -n auto --dist loadgroup --cov=pyforge.doctor --cov-branch --cov-report=json:.steward/coverage/doctor-unit.json: (Run the pyforge.doctor test suite (pytest-xdist; -n auto takes PYTEST_XDIST_AUTO_NUM_WORKERS from the caller -- the preflight's per-lane share, CI's four cores, a laptop's all -- never a pin in this cmd (doctor Story 55.3); the 5 s speed-budget test is a live-tree reader and runs alone in pyforge-doctor-live-test) Story 117.2 (spec-pyforge-steward CAP-175, ruling D2): the first segment is the coverage gate's own run -- unit + meta, not slow, under --cov -- and writes .steward/coverage/doctor-unit.json for pyforge-doctor-coverage-gate to judge, so no suite runs twice; the later segments run everything else the task ran before.)\n\n\u2728 Pixi task (pyforge-doctor-live-test in pyforge-doctor): pytest src/shared/packages/pyforge-doctor/tests/unit src/shared/packages/pyforge-doctor/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --ignore=src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py --cov=pyforge.doctor --cov-branch --cov-report=json:.steward/coverage/doctor-live.json && pytest src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py -q --splitting-algorithm least_duration: (Doctor Story 55.4 (relay of spec-pyforge-steward:CAP-175, ruling D4): the live-tree half of the doctor suite -- every module marked pytest.mark.live_tree (the gatherers over planning artifacts, dreams, governance, archive, recipes, skills and src/), under --cov writing .steward/coverage/doctor-live.json for the gate to merge; the 5 s speed-budget test runs alone afterwards so worker contention cannot time it. Fires in CI on what these tests read (doctor-live-test). Steward Story 136.7: that second run splits its four tests by least_duration, because CI's shards hand both runs one durations file and duration_based_chunks put all four in group 1, leaving group 2 to exit 5.)\n\n\u2728 Pixi task (pyforge-herald-test in pyforge-herald): pytest src/shared/packages/pyforge-herald/tests/unit src/shared/packages/pyforge-herald/tests/meta -q -m \"not slow and not live_tree\" -n auto --dist loadgroup --cov=pyforge.herald --cov-branch --cov-report=json:.steward/coverage/herald-unit.json: (The package half of the pyforge.herald suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story herald 52.1): unit + meta, not slow and not live_tree, under --cov -- the coverage gate's own run (Story 117.2) -- writing .steward/coverage/herald-unit.json for pyforge-herald-coverage-gate to judge, so no suite runs twice. Under pytest-xdist since herald Story 58.1 (-n auto takes PYTEST_XDIST_AUTO_NUM_WORKERS from the caller). herald's tests/integration holds only live-tree modules, so it runs in pyforge-herald-live-test, as do the built-site tests. npm-free on purpose (herald Story 45.1): pyforge-station-tests and the SBOM laptop gate run it from the SBOM alone (fnd:CAP-13).)\n\n\u2728 Pixi task (pyforge-herald-live-test in pyforge-herald): pytest src/shared/packages/pyforge-herald/tests/unit src/shared/packages/pyforge-herald/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --cov=pyforge.herald --cov-branch --cov-report=json:.steward/coverage/herald-live.json && pytest src/shared/packages/pyforge-herald/tests --ignore=src/shared/packages/pyforge-herald/tests/unit --ignore=src/shared/packages/pyforge-herald/tests/meta -q --splits 1 --group 1: (The live-tree half of the pyforge.herald suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story herald 52.1): every unit or meta module marked pytest.mark.live_tree (it reads docs, docs-site, the decks, the workflows, pixi.toml or steward's source), not slow, under --cov writing .steward/coverage/herald-live.json for pyforge-herald-coverage-gate to merge with the package half's report; then tests/integration. Under pytest-xdist since herald Story 58.1; since herald Story 59.1 each worker builds the site in its own copy of docs-site/ (pages_astro.build_site_dir), so builds run side by side, and the tests that share a module fixture of a module that builds share an xdist group (tests/conftest.py). The tests/integration step passes --splits 1 --group 1 (steward Story 117.21): a CI shard's --splits 3 would otherwise split its five tests too, and a shard left none exits 5. npm-free like the package half: the built-site tests (pages_astro.needs_astro) are live-tree modules and skip, naming the install, without docs-site's install unless HERALD_DOCS_SITE_REQUIRED is set.)"
+      },
+      {
+        "kind": "lane",
+        "name": "verify-env",
+        "environment": "cfe",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.375,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "cfe",
+          "verify-env"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "pin-fan-out",
+        "environment": "pyforge-guild",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 2.687,
+        "argv": [
+          ".pixi/envs/pyforge-steward/bin/python3.14",
+          "scripts/pin_policy_check.py",
+          "--fan-out",
+          "--json"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "lane",
+        "name": "atlas-browser-gate",
+        "platform": "pyforge-atlas",
+        "verdict": "manual",
+        "command": "CI=1 pixi run --frozen -e pyforge-atlas pyforge-atlas-test",
+        "exit": null,
+        "seconds": 0.0
+      },
+      {
+        "kind": "lane",
+        "name": "herald-browser-check",
+        "platform": "pyforge-herald",
+        "verdict": "manual",
+        "command": "pixi run --frozen -e pyforge-herald pyforge-herald-browser-check",
+        "exit": null,
+        "seconds": 0.0
+      },
+      {
+        "kind": "lane",
+        "name": "scribe-postgres",
+        "platform": "pyforge-scribe",
+        "verdict": "manual",
+        "command": "pixi run -e pyforge-guild scribe-pg-up && pixi run --frozen -e pyforge-scribe pyforge-scribe-test",
+        "exit": null,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "age",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "pyforge-steward-test",
+        "package": "age",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 41.894,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-steward",
+          "pyforge-steward-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-builder",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-creative-intelligence-suite",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-dashboard",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-eval-quality",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-labs-skills",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-loop",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "pyforge-marshal-test",
+        "package": "bmad-loop",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 45.555,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-marshal",
+          "pyforge-marshal-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-manticore",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-method",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "bmad-drift-check",
+        "package": "bmad-method",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.329,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-guild",
+          "bmad-drift-check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "register-test",
+        "name": "bmad-estate-check",
+        "package": "bmad-method",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 1.005,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-guild",
+          "bmad-estate-check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-method-test-architecture-enterprise",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-module-skill-forge",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-module-template",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-suite",
+        "platform": "linux-64",
+        "verdict": "skipped: bmad-suite-full not installed (verify --all installs every env)",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "bmad-utility-skills",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "caveman-installer",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "marshal seed check",
+        "package": "caveman-installer",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 4.481,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-guild",
+          "marshal",
+          "seed",
+          "check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "codegraph",
+        "platform": "linux-64",
+        "verdict": "stale",
+        "exit": 1,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "deptry",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "pyforge-warden-test",
+        "package": "deptry",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 24.317,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-warden",
+          "pyforge-warden-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "gh",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "headroom-ai",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "httpx",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "sbom-laptop-gate",
+        "package": "httpx",
+        "platform": "linux-64",
+        "verdict": "red",
+        "exit": 1,
+        "seconds": 238.008,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-foundry-full",
+          "sbom-laptop-gate"
+        ],
+        "output_tail": "\u2728 Pixi task (pyforge-testing-kit-package-test in pyforge-testing-kit): pytest src/shared/packages/pyforge-testing-kit/tests -q -m \"not live_tree\": (The package half of the pyforge.testing_kit suite (steward Story 124.1, spec-pyforge-steward:CAP-175; spec-pyforge-testing-charter:CAP-7, marking story marshal 118.1): every module under tests/ not marked pytest.mark.live_tree, with no host package on the path -- django-pyforge is off PYTHONPATH, pyforge-core (the kit's run-dependency) stays.)\n\n\u2728 Pixi task (pyforge-testing-kit-live-test in pyforge-testing-kit): pytest src/shared/packages/pyforge-testing-kit/tests -q -m live_tree: (The live-tree half of the pyforge.testing_kit suite (steward Story 124.1, spec-pyforge-steward:CAP-175; spec-pyforge-testing-charter:CAP-7, marking story marshal 118.1): every module under tests/ marked pytest.mark.live_tree -- it reads the repository outside the kit (the platform flag tree, pixi.toml, the workflow, the Spec folder's contract companion) or configures the django-pyforge portal (Story 43.2's station API contract test), which stays on PYTHONPATH here.)\n\n\u2728 Pixi task (pyforge-atlas-test in pyforge-atlas): pytest src/shared/packages/pyforge-atlas/tests/unit src/shared/packages/pyforge-atlas/tests/meta -q -m \"not slow and not live_tree\" -n auto --dist loadgroup --cov=pyforge.atlas --cov-branch --cov-report=json:.steward/coverage/atlas-unit.json && pytest src/shared/packages/pyforge-atlas/tests --ignore=src/shared/packages/pyforge-atlas/tests/unit --ignore=src/shared/packages/pyforge-atlas/tests/meta -q -m \"not live_tree\" -n auto --dist loadgroup: (The package half of the pyforge-atlas test suite. Story 32.2 (spec-fleet-consistency-standard CAP-5): the canonical fleet grammar is `pixi run -e pyforge-<station> pyforge-<station>-test`, documented in CLAUDE.md, and atlas was the one station where that command did not exist -- its suite only answered to `kedro-test`, so anyone following the documented contract got 'task not found'. Steward Story 124.1 (spec-pyforge-steward:CAP-175, ruling D2; marking story atlas 48.1): this task excludes every module marked pytest.mark.live_tree, and pyforge-atlas-live-test runs them. The first segment is the coverage gate's own run -- unit + meta, not slow, under --cov -- and writes .steward/coverage/atlas-unit.json for pyforge-atlas-coverage-gate to judge, so no suite runs twice (Story 117.2); the second runs the integration and tools tests. The inventory quartet's run (Story 27.1) reads outside the package, so it is the live half's last segment.)\n\n\u2728 Pixi task (pyforge-atlas-live-test in pyforge-atlas): pytest src/shared/packages/pyforge-atlas/tests/unit src/shared/packages/pyforge-atlas/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --cov=pyforge.atlas --cov-branch --cov-report=json:.steward/coverage/atlas-live.json && pytest src/shared/packages/pyforge-atlas/tests --ignore=src/shared/packages/pyforge-atlas/tests/unit --ignore=src/shared/packages/pyforge-atlas/tests/meta -q -m live_tree -n auto --dist loadgroup && pytest tests/packaging/test_openteams_handoffs.py scripts/tests -q -n auto --dist loadgroup: (The live-tree half of the pyforge-atlas test suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story atlas 48.1): every unit or meta module marked pytest.mark.live_tree (it reads the catalog, pixi.toml, the workflows, scripts/, planning artifacts or other stations), not slow, under --cov writing .steward/coverage/atlas-live.json for pyforge-atlas-coverage-gate to merge with the package half's report; then the marked integration tests; then Story 27.1's inventory quartet run (tests/packaging/test_openteams_handoffs.py and scripts/tests/) -- they hold the kill tests for the quartet scripts and no other lane runs them. A separate run keeps the station suite's own rootdir.)\n\n\u2728 Pixi task (pyforge-doctor-test in pyforge-doctor): pytest src/shared/packages/pyforge-doctor/tests/unit src/shared/packages/pyforge-doctor/tests/meta -q -m \"not slow and not live_tree\" -n auto --dist loadgroup --cov=pyforge.doctor --cov-branch --cov-report=json:.steward/coverage/doctor-unit.json: (Run the pyforge.doctor test suite (pytest-xdist; -n auto takes PYTEST_XDIST_AUTO_NUM_WORKERS from the caller -- the preflight's per-lane share, CI's four cores, a laptop's all -- never a pin in this cmd (doctor Story 55.3); the 5 s speed-budget test is a live-tree reader and runs alone in pyforge-doctor-live-test) Story 117.2 (spec-pyforge-steward CAP-175, ruling D2): the first segment is the coverage gate's own run -- unit + meta, not slow, under --cov -- and writes .steward/coverage/doctor-unit.json for pyforge-doctor-coverage-gate to judge, so no suite runs twice; the later segments run everything else the task ran before.)\n\n\u2728 Pixi task (pyforge-doctor-live-test in pyforge-doctor): pytest src/shared/packages/pyforge-doctor/tests/unit src/shared/packages/pyforge-doctor/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --ignore=src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py --cov=pyforge.doctor --cov-branch --cov-report=json:.steward/coverage/doctor-live.json && pytest src/shared/packages/pyforge-doctor/tests/unit/test_check_speed_budget.py -q --splitting-algorithm least_duration: (Doctor Story 55.4 (relay of spec-pyforge-steward:CAP-175, ruling D4): the live-tree half of the doctor suite -- every module marked pytest.mark.live_tree (the gatherers over planning artifacts, dreams, governance, archive, recipes, skills and src/), under --cov writing .steward/coverage/doctor-live.json for the gate to merge; the 5 s speed-budget test runs alone afterwards so worker contention cannot time it. Fires in CI on what these tests read (doctor-live-test). Steward Story 136.7: that second run splits its four tests by least_duration, because CI's shards hand both runs one durations file and duration_based_chunks put all four in group 1, leaving group 2 to exit 5.)\n\n\u2728 Pixi task (pyforge-herald-test in pyforge-herald): pytest src/shared/packages/pyforge-herald/tests/unit src/shared/packages/pyforge-herald/tests/meta -q -m \"not slow and not live_tree\" -n auto --dist loadgroup --cov=pyforge.herald --cov-branch --cov-report=json:.steward/coverage/herald-unit.json: (The package half of the pyforge.herald suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story herald 52.1): unit + meta, not slow and not live_tree, under --cov -- the coverage gate's own run (Story 117.2) -- writing .steward/coverage/herald-unit.json for pyforge-herald-coverage-gate to judge, so no suite runs twice. Under pytest-xdist since herald Story 58.1 (-n auto takes PYTEST_XDIST_AUTO_NUM_WORKERS from the caller). herald's tests/integration holds only live-tree modules, so it runs in pyforge-herald-live-test, as do the built-site tests. npm-free on purpose (herald Story 45.1): pyforge-station-tests and the SBOM laptop gate run it from the SBOM alone (fnd:CAP-13).)\n\n\u2728 Pixi task (pyforge-herald-live-test in pyforge-herald): pytest src/shared/packages/pyforge-herald/tests/unit src/shared/packages/pyforge-herald/tests/meta -q -m \"live_tree and not slow\" -n auto --dist loadgroup --cov=pyforge.herald --cov-branch --cov-report=json:.steward/coverage/herald-live.json && pytest src/shared/packages/pyforge-herald/tests --ignore=src/shared/packages/pyforge-herald/tests/unit --ignore=src/shared/packages/pyforge-herald/tests/meta -q --splits 1 --group 1: (The live-tree half of the pyforge.herald suite (steward Story 124.1, spec-pyforge-steward:CAP-175, ruling D2; marking story herald 52.1): every unit or meta module marked pytest.mark.live_tree (it reads docs, docs-site, the decks, the workflows, pixi.toml or steward's source), not slow, under --cov writing .steward/coverage/herald-live.json for pyforge-herald-coverage-gate to merge with the package half's report; then tests/integration. Under pytest-xdist since herald Story 58.1; since herald Story 59.1 each worker builds the site in its own copy of docs-site/ (pages_astro.build_site_dir), so builds run side by side, and the tests that share a module fixture of a module that builds share an xdist group (tests/conftest.py). The tests/integration step passes --splits 1 --group 1 (steward Story 117.21): a CI shard's --splits 3 would otherwise split its five tests too, and a shard left none exits 5. npm-free like the package half: the built-site tests (pages_astro.needs_astro) are live-tree modules and skip, naming the install, without docs-site's install unless HERALD_DOCS_SITE_REQUIRED is set.)"
+      },
+      {
+        "kind": "probe",
+        "name": "jsonschema",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "kubernetes-helm",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "platform-ci-local",
+        "package": "kubernetes-helm",
+        "platform": "linux-64",
+        "verdict": "red",
+        "exit": 1,
+        "seconds": 93.856,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-guild",
+          "platform-ci-local"
+        ],
+        "output_tail": "PASS  test       Ruff\nPASS  test       Ruff format\nPASS  test       Mypy\nPASS  test       Policy suite\nPASS  test       sqlmigrate extraction\nPASS  test       Full test suite (platformapp app tests, the ASGI seam, and the import boundary)\nFAIL  images     Build image (docker) platform\nFAIL  container  Migrate the database (the image's CMD deliberately doesn't)\nFAIL  promotion  Record image IDs + Warden verdict (golden-path promotion; nothing is pushed here)\nRESULT: FAIL (logs under /tmp/platform-ci-local)\n\n WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml from environment variable `PIXI_WORKSPACE_MANIFEST`\n\u2728 Pixi task (platform-ci-local in pyforge-guild): bash scripts/platform-ci-local.sh: (Replay Platform CI (.github/workflows/platform-ci.yml) locally \u2014 the test job step for step, the three image builds, the container job's runtime smokes, and golden-path-promotion + the deploy verifier \u2014 against an ephemeral PostgreSQL 17/Redis 7 from platform-dev. Zero Actions minutes. Stages: --test --images --container --promotion (default all); --engine podman. Docker or podman on the host for the images, container and promotion stages; --test needs none.)\nplatform-ci-local: stopping redis (pid 1451819)\nplatform-ci-local: stopping postgres (pid 1451804)"
+      },
+      {
+        "kind": "probe",
+        "name": "mybmad-dashboard",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "opengrep",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "osv-scanner",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "pixi",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "pixi-version-check",
+        "package": "pixi",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.56,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-guild",
+          "pixi-version-check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "playwright",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "pyforge-atlas-test",
+        "package": "playwright",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 43.334,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-atlas",
+          "pyforge-atlas-test"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "postgresql",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "pre-commit",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "register-test",
+        "name": "precommit-config-check",
+        "package": "pre-commit",
+        "platform": "linux-64",
+        "verdict": "ok",
+        "exit": 0,
+        "seconds": 0.498,
+        "argv": [
+          "pixi",
+          "run",
+          "--frozen",
+          "-e",
+          "pyforge-guild",
+          "precommit-config-check"
+        ],
+        "output_tail": null
+      },
+      {
+        "kind": "probe",
+        "name": "pydantic",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "pyyaml",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "redis-server",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "silo",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      },
+      {
+        "kind": "probe",
+        "name": "spec-kit",
+        "platform": "linux-64",
+        "verdict": "live",
+        "exit": 0,
+        "seconds": 0.0
+      }
+    ]
+  }
 }
