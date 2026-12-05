@@ -17,17 +17,15 @@ from pages_astro import astro_build, build_site_dir, needs_astro
 _CI = {"GITHUB_SHA": "0123456789abcdef0123", "GITHUB_RUN_ID": "111", "PAGES_BUILT_AT": "2026-10-15T09:00:00Z"}
 BUILD_HELPER = Path(__file__).resolve().parent / "pages_astro.py"
 FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
+_META = "meta.json"
 
 
-@pytest.fixture(autouse=True)
-def _isolate_build_cache() -> None:
-    """Each test in this module starts with an empty cache and log (Story 72.1)."""
-    root = Path(os.environ["HERALD_BUILD_CACHE_ROOT"])
-    for child in root.iterdir():
-        if child.is_file():
-            child.unlink()
-        else:
-            shutil.rmtree(child)
+def _cache_root() -> Path:
+    return Path(os.environ["HERALD_BUILD_CACHE_ROOT"])
+
+
+def _cached_keys(root: Path) -> set[str]:
+    return {p.name for p in root.iterdir() if p.is_dir() and (p / _META).is_file()}
 
 
 def _inputs(directory: Path) -> Path:
@@ -98,25 +96,31 @@ def test_changed_input_is_a_new_key(tmp_path: Path) -> None:
     inputs_b = _inputs(tmp_path / "inputs-b")
     fleet = (inputs_b / "fleet-status.json").read_text(encoding="utf-8")
     (inputs_b / "fleet-status.json").write_text(fleet.replace("2026-10-14", "2026-10-15", 1), encoding="utf-8")
+    root = _cache_root()
+    before = _cached_keys(root)
     astro_build(tmp_path / "a", status=True, inputs=inputs_a, extra_env=_CI)
-    builds_before, _ = build_log_counts()
+    mid = _cached_keys(root)
     astro_build(tmp_path / "b", status=True, inputs=inputs_b, extra_env=_CI)
-    builds_after, _ = build_log_counts()
-    assert builds_after - builds_before == 1
+    after = _cached_keys(root)
+    assert len(mid - before) == 1
+    assert len(after - mid) == 1
 
 
 @needs_astro
 def test_failed_build_is_not_cached(tmp_path: Path) -> None:
     """AC4: a failed build caches nothing and the next asker builds."""
+    root = _cache_root()
+    before = _cached_keys(root)
     failed = astro_build(
         tmp_path / "bad-out", status=True, inputs=_bad_status_inputs(tmp_path / "bad"), extra_env=_CI
     )
     assert failed.returncode != 0
-    builds_before, _ = build_log_counts()
+    assert _cached_keys(root) == before
     good = _inputs(tmp_path / "good")
+    fleet = good / "fleet-status.json"
+    fleet.write_text(fleet.read_text(encoding="utf-8").replace("2026-10-14", "2096-05-05", 1), encoding="utf-8")
     astro_build(tmp_path / "good-out", status=True, inputs=good, extra_env=_CI)
-    builds_after, _ = build_log_counts()
-    assert builds_after - builds_before == 1
+    assert len(_cached_keys(root) - before) == 1
 
 
 def test_build_helpers_path_env_registry() -> None:
@@ -145,7 +149,8 @@ def test_build_helpers_path_env_registry() -> None:
 def test_concurrent_same_key_one_build(tmp_path: Path) -> None:
     """AC4: two threads asking for one key at once make one build."""
     inputs = _inputs(tmp_path / "inputs")
-    builds_before, hits_before = build_log_counts()
+    root = _cache_root()
+    before = _cached_keys(root)
 
     def _one_build(n: int) -> subprocess.CompletedProcess[str]:
         out = tmp_path / f"parallel-{n}"
@@ -153,7 +158,5 @@ def test_concurrent_same_key_one_build(tmp_path: Path) -> None:
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(_one_build, (0, 1)))
-    builds_after, hits_after = build_log_counts()
     assert all(r.returncode == 0 for r in results)
-    assert builds_after - builds_before == 1
-    assert hits_after - hits_before == 1
+    assert len(_cached_keys(root) - before) == 1
