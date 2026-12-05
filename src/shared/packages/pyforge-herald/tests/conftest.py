@@ -107,7 +107,8 @@ def deny_network(
 def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> None:
     """Story 72.1: the build cache lives one run under the session temporary directory (the parent of each worker's
     base temporary directory under xdist)."""
-    root = tmp_path_factory.getbasetemp().parent / "herald-build-cache"
+    # Co-locate with this process's pytest basetemp: ``parent`` landed in ``pytest-of-<user>/``, which outlives the run.
+    root = tmp_path_factory.getbasetemp() / "herald-build-cache"
     root.mkdir(parents=True, exist_ok=True)
     os.environ["HERALD_BUILD_CACHE_ROOT"] = str(root)
 

@@ -128,16 +128,49 @@ def make_build_tree(dest: Path, repo: Path) -> Path:
     return dest
 
 
+def _herald_site_mkdtemp() -> Path:
+    """A ``herald-site-*`` directory on the repository filesystem (Story 117.13).
+
+    ``make_build_tree`` links ``docs-site/node_modules`` to the real install. When ``TMPDIR`` sits on another device
+    (for example Linux's tmpfs ``/tmp``), Rolldown resolves those links to mangled paths and the build fails.
+    """
+    repo_dev = os.stat(REPO_ROOT).st_dev
+    for raw in (os.environ.get("TMPDIR"), os.environ.get("TEMP"), os.environ.get("TMP")):
+        if not raw:
+            continue
+        candidate = Path(raw)
+        if candidate.is_dir() and os.stat(candidate).st_dev == repo_dev:
+            return Path(tempfile.mkdtemp(prefix="herald-site-", dir=candidate))
+    parent = REPO_ROOT / ".cache" / "herald-build-trees"
+    parent.mkdir(parents=True, exist_ok=True)
+    return Path(tempfile.mkdtemp(prefix="herald-site-", dir=parent))
+
+
+def _astro_out_dir(requested: Path) -> tuple[Path, Path | None]:
+    """Where Astro writes, on the build tree's device; copy back to ``requested`` when it sat elsewhere."""
+    requested.parent.mkdir(parents=True, exist_ok=True)
+    site = build_site_dir()
+    try:
+        if os.stat(requested.parent).st_dev == os.stat(site).st_dev:
+            return requested, None
+    except OSError:
+        pass
+    staged = site.parent / "build-outs" / hashlib.sha256(str(requested.resolve()).encode()).hexdigest()
+    staged.parent.mkdir(parents=True, exist_ok=True)
+    return staged, requested
+
+
 def build_site_dir() -> Path:
     """The ``docs-site/`` this process builds in: its own copy, made on first use and removed when the process exits.
 
     Under pytest-xdist each worker is a process, so each has its own copy and their builds run side by side; within a
-    process the builds run in turn, as a test's ``subprocess.run`` does. The copy sits under ``TMPDIR``, beside the
-    tests' temporary directories, so Astro's renames between the two never cross a filesystem (Story 117.13).
+    process the builds run in turn, as a test's ``subprocess.run`` does. The copy sits on the same filesystem as the
+    repository (or under ``TMPDIR`` when that already matches), beside the tests' temporary directories, so Astro's
+    renames between the two never cross a filesystem and ``node_modules`` symlinks resolve (Story 117.13).
     """
     global _BUILD_TREE
     if _BUILD_TREE is None:
-        tree = make_build_tree(Path(tempfile.mkdtemp(prefix="herald-site-")) / "repo", repo=REPO_ROOT)
+        tree = make_build_tree(_herald_site_mkdtemp() / "repo", repo=REPO_ROOT)
         atexit.register(shutil.rmtree, tree.parent, True)
         _BUILD_TREE = tree
     return _BUILD_TREE / "docs-site"
@@ -451,9 +484,12 @@ def astro_build(
     assert path_set <= PATH_VALUED_BUILD_ENV, (
         f"path-valued env not in registry: {sorted(path_set - PATH_VALUED_BUILD_ENV)}"
     )
-    argv = [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)]
+    build_out, copy_back = _astro_out_dir(out)
+    argv = [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(build_out)]
 
     def _run() -> subprocess.CompletedProcess[str]:
+        if build_out.exists():
+            shutil.rmtree(build_out)
         done = subprocess.run(
             argv,
             cwd=build_site_dir(),
@@ -463,7 +499,11 @@ def astro_build(
             check=False,
         )
         if done.returncode == 0:
-            write(out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
+            write(build_out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
+            if copy_back is not None:
+                if copy_back.exists():
+                    shutil.rmtree(copy_back)
+                shutil.copytree(build_out, copy_back)
         return done
 
     return run_cached_build(_run, env=env, argv=argv, out=out)
