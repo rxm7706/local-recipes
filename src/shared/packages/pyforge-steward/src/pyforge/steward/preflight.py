@@ -685,11 +685,11 @@ def lane_reuse_source(
         head = record.get("head_sha")
         if "lanes" not in record or record.get("mode") != SCOPE_FULL or not isinstance(head, str) or not head:
             continue
+        if not is_below(head):
+            continue
         if probes >= _ANCESTRY_PROBES:
             return None
         probes += 1
-        if not is_below(head):
-            continue
         tree = record.get("tree")
         if (
             record.get("verdict") != "ok"

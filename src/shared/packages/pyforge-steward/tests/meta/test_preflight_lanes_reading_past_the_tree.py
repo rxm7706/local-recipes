@@ -1,7 +1,7 @@
 """Story 117.49 (spec-pyforge-steward CAP-159): a lane whose reads reach past the tree always runs.
 
 A full preflight reuses a lane's green verdict from the run its commit descends from when CI's own rules do not select
-the lane for the change since (``preflight.reusable_lanes``). That is sound only for a lane whose verdict is a function
+the lane for the change since (``preflight.plan_lane_reuse``). That is sound only for a lane whose verdict is a function
 of the tree. Some lanes read more: a test that reads the checkout's own git refs or history (``origin/main``, the
 branch's diff through ``changed_paths_since``, the checkout's log), a path under the home directory outside the
 checkout (loop homes), or the network (GitHub). No path filter can name those reads, so such a lane always runs here.
