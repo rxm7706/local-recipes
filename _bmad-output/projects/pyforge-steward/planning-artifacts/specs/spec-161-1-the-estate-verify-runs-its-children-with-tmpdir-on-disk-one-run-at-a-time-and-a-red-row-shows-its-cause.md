@@ -156,6 +156,34 @@ extraction and the full suite. The test stage is what exercises these four packa
 - PostgreSQL and Redis: the ephemeral services the stage boots;
 - silo: the object-store tests.
 
+## The full verify (2026-12-04, at 8b0f4072c5)
+
+`pixi run -e pyforge-steward pyforge steward estate verify` was run from this branch's worktree. It ran as its own
+`systemd-run --user` unit, with `TMPDIR` unset, as the operator's shell had it. It took about 47 minutes and exited 1.
+It journalled 99 rows: 59 `ok`, 31 `live`, 3 `manual`, 2 `lock-solved` and 1 skipped, plus the three reds below. The
+journal change was not kept: the tracked journal keeps the operator's verify of the refresh.
+
+**Live checks of the acceptance criteria:**
+- **AC1.** While the unit ran, a second `estate verify --lane ruff` exited 3 with `estate verify: refused — another
+  estate verify holds .steward/estate-verify/lock (pid 2192179)`. The first run's worktree was still listed by `git
+  worktree list` afterwards.
+- **AC2.** The children's `/proc/<pid>/environ` read `TMPDIR=~/.cache/pyforge-preflight-tmp/estate-verify-…`.
+  `pyforge-herald-live-test` is `ok` (133 s).
+- **sbom-laptop-gate** is `ok` (672 s), both as a lane and as httpx's register test.
+- **AC4.** kubernetes-helm's register test ran `platform-ci-local-test` and is `ok` (109 s), with no container daemon
+  running.
+- **AC5.** `pyforge-doctor-scripts-test` is `ok` (35 s).
+
+The register-test reuse and keep-scratch fixes came after this run (8a804f9b38). Their unit tests cover them.
+
+**The reds that remain:**
+- **`guild-bound`: 2,750 MiB against 2,560 MiB.** This is the operator's decision 1 below.
+- **The `caveman-installer` and `codegraph` probes read `missing`.** A kit item is state of the checkout, so it is probed
+  in the checkout that runs the verify. This branch's worktree came from `steward workspace start`; it has no
+  `.codegraph/` and no caveman skill, because `marshal seed kit --apply` never ran there. In the operator's checkout,
+  caveman read `live` and codegraph read `stale` (2026-12-04). caveman's register test, `marshal seed check`, is `ok`.
+  This is expected in a fresh workspace. Run `pyforge marshal seed kit --apply` first in the checkout that verifies.
+
 ## Independent review (2026-12-04)
 
 A separate reviewer read the diff at 8b0f4072c5 and found no blocker. These findings were taken:
