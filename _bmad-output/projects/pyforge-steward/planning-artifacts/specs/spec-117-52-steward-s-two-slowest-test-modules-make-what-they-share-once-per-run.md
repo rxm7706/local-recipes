@@ -2,12 +2,13 @@
 title: "117.52: Steward's two slowest test modules make what they share once per run"
 type: 'chore'
 created: '2026-12-05'
-status: 'backlog'
+status: 'done'
+followup_review_recommended: false
+baseline_revision: 'a61e6148b699f55630b9571b14e704d13025f55c'
 story: 117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run
 spec: spec-pyforge-steward
 difficulty: 'medium'
 review_loop_iteration: 0
-followup_review_recommended: false
 declared_low_risk: false
 surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py"]
 context:
@@ -16,7 +17,20 @@ context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-98-1-station-tests-run-when-what-they-read-changes.md
 warnings: []
-deferred: []
+deferred:
+  - summary: >-
+      Deriving test_station_tests_trigger_map.py's job reads once per run behind one lock cut the CPU of
+      steward-live-test's xdist segment from 451 to 388 CPU-seconds, but the other workers waited while one derived,
+      so the segment's wall grew from 73 to 85 s.
+    evidence: |-
+      2026-12-05, Story 117.52's dispatched branch against main's files, steward-live-test's first segment alone on
+      eight workers, median of three runs each. Story 117.26 already derives each job once per run, workers taking
+      different jobs at once. Where the 63 CPU-seconds went is not measured; the likely source (inferred, not shown)
+      is what each deriving worker builds for itself, such as the module's per-process functools.cache helpers, or
+      less contention. A cut that keeps the workers deriving side by side and builds that once would keep the saving
+      without the wait.
+    location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1467
+    severity: low
 ---
 
 <intent-contract>
@@ -97,3 +111,67 @@ stops at the measurement
 - `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -n 8 --dist loadgroup`
 
 </intent-contract>
+
+## Auto Run Result
+
+**Status:** done. The story stops at the measurement (operator decision, 2026-12-05): no code change lands.
+
+Every figure below is one of the two xdist segments the steward tasks run first (`tests/unit` and `tests/meta`, under
+`-m "not slow and not live_tree"` or `-m "live_tree and not slow"`), alone on eight workers
+(`PYTEST_XDIST_AUTO_NUM_WORKERS=8`), `TMPDIR` on disk, as the profile behind this spec measured them: its 40 s and 386
+CPU-seconds (package half, 2,697 tests) and 64 s and 676 CPU-seconds (live half, 2,091 tests) are those segments. CPU
+is user plus system time of the whole process tree.
+
+### What the dispatched run changed, and why none of it lands
+
+The dispatched run (`pyforge-steward-20261205T131716246Z-6880250d`) was refused at landing: `steward-test (1)` failed
+in CI with `git commit ... returned non-zero exit status 128`. Its two cuts, against main's files on the same machine
+the same day:
+- **Prove-row: a history cache.** Each distinct fixture history was built once per run, and each test got a
+  `git clone --local` copy. A clone drops the repository's `user.*`, `commit.gpgsign` and `core.hooksPath` and has no
+  local `main`, so a test that commits in it needs a global git identity; CI has none. Measured alone, the module took
+  the same time with the cache as without it (below).
+- **Trigger-map: one derivation per run behind one lock.** Story 117.26 already derives each job once per run, with
+  the workers deriving different jobs side by side. In the variant one worker derived every job while the others
+  waited. Against main's files the same day, the live segment's median CPU fell from 451 to 388 CPU-seconds (−14%)
+  and its median wall grew from 73.1 to 84.6 s (+16%), past AC4's 10%; against the profile's 64 s it is +32%. The
+  deferred entry above records the lever; where the saved CPU came from is not measured.
+- A team-memory record that described the story, not a rule, is removed.
+
+| Segment | Files | Runs: wall, CPU | Median |
+|---|---|---|---|
+| package | main's | 39.6 s, 259.7; 44.4 s, 301.2; 43.0 s, 289.0 | 43.0 s, 289.0 CPU-s |
+| package | dispatched | 36.4 s, 231.9; 38.4 s, 250.1; 40.6 s, 255.5 | 38.4 s, 250.1 CPU-s |
+| live | main's | 68.3 s, 429.9; 73.1 s, 451.4; 76.4 s, 492.9 | 73.1 s, 451.4 CPU-s |
+| live | dispatched | 81.0 s, 361.0; 84.6 s, 388.3; 87.6 s, 403.0 | 84.6 s, 388.3 CPU-s |
+
+The package segment's lower figures with the dispatched files are not the prove-row cache's doing: the module alone
+(below) took the same time either way, and main's three runs spread over 42 CPU-seconds.
+
+### AC2: the prove-row module's cost, split
+
+`tests/unit/test_preflight_prove_row.py` alone, with `GIT_TRACE2_EVENT` logging every `git` process and a `/proc`
+sampler for the rest, 2026-12-05:
+
+| Files | Wall | CPU | Summed test time | `git` processes (their summed wall time) | `git init` (histories built) | Node pytest subprocesses (CPU, a lower bound: the sampler misses short processes) |
+|---|---|---|---|---|---|---|
+| main's | 17.0 s | 116.0 s | 110.7 s | 6,863 (10.6 s) | 80 | 306 (at least 43.5 s) |
+| the dispatched cache | 16.7 s | 114.0 s | 109.7 s | 6,713 (11.0 s) | 66, and 74 clones | 300 (at least 40.8 s) |
+
+- History building is the smaller part. All `git` processes together run for 10.6 s, and most of them are the code
+  under test (`show` 1,789, `worktree` 418, `reset` 307), not the fixtures (`init` 80, `commit` 252, `add` 335). 66
+  of the 80 histories are distinct; the cache's module CPU, wall and summed test time differ from main's by under 2%.
+- The node subprocesses `prove_row.run_node` starts (`pixi run ... python -m pytest`) are the larger part: at least
+  43.5 of the module's 116 CPU-seconds. Cutting them where a test does not judge the real runner was not tried, so
+  this record does not show that a quarter cut is impossible. The story stops by operator decision: the whole module
+  is 116 CPU-seconds, 2.4% of a full preflight's 4,759, so no cut of it moves the preflight much.
+- The summed test time here, 110.7 s, is the module alone; the profile's 214 s came from the whole package segment,
+  where the module's tests share the machine with every other module's.
+
+### AC1, AC3 and AC4
+
+- AC1 is not met: Story 117.26 already derives each job once per run, and the one-derivation variant, which met the
+  probe, failed AC4.
+- AC3 does not apply; the story stops at the measurement.
+- AC4 is not met by the dispatched variant (the live segment's wall grew 16%), and with no code landing there is
+  nothing left to judge against it. Every run is in the table above.
