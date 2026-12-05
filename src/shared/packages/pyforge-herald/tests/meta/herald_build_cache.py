@@ -163,7 +163,18 @@ def build_key(env: dict[str, str], argv: list[str], *, out: Path) -> str | None:
     env_slice = _env_part(env, out=out)
     if env_slice is None:
         return None
-    argv_key = [_neutralize_text(part, tree, out) for part in argv]
+    argv_key: list[str] = []
+    skip_next = False
+    for part in argv:
+        if skip_next:
+            argv_key.append(_OUT_PLACEHOLDER)
+            skip_next = False
+            continue
+        if part == "--outDir":
+            argv_key.append(part)
+            skip_next = True
+            continue
+        argv_key.append(_neutralize_text(part, tree, out))
     tree_digest = _digest_tree(build_site_dir())
     if tree_digest is None:
         return None

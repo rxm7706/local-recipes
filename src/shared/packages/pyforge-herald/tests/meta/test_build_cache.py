@@ -11,7 +11,7 @@ from pathlib import Path
 import pages_astro
 import pytest
 from herald_build_cache import PATH_VALUED_BUILD_ENV, build_key, build_log_counts
-from pages_astro import astro_build, build_site_dir, needs_astro, write
+from pages_astro import astro_build, build_site_dir, needs_astro
 
 _CI = {"GITHUB_SHA": "0123456789abcdef0123", "GITHUB_RUN_ID": "111", "PAGES_BUILT_AT": "2026-10-15T09:00:00Z"}
 BUILD_HELPER = Path(__file__).resolve().parent / "pages_astro.py"
@@ -42,9 +42,7 @@ def _bad_status_inputs(directory: Path) -> Path:
 def test_same_inputs_same_key(tmp_path: Path) -> None:
     """AC3: two tests whose inputs directories hold the same files share one key."""
     one = _inputs(tmp_path / "a-inputs")
-    two_root = tmp_path / "b-inputs"
-    two_root.mkdir()
-    shutil.copyfile(one / "fleet-status.json", two_root / "fleet-status.json")
+    two_root = _inputs(tmp_path / "b-inputs")
     out = tmp_path / "out"
     env = dict(pages_astro.node_env())
     env.update({**_CI, "PYFORGE_STATUS_PAGES": "0", "PYFORGE_CI_SURFACES_TILE": "0", "PYFORGE_DECK_HISTORY": "0"})
@@ -65,14 +63,18 @@ def test_a_hit_copies_out_public_and_build(tmp_path: Path) -> None:
     out = tmp_path / "site"
     done = astro_build(out, status=True, inputs=inputs, extra_env=_CI)
     assert done.returncode == 0
-    public_marker = build_site_dir() / "public" / ".herald-cache-test"
-    write(public_marker, "from-first-build\n")
-    first_public = public_marker.read_bytes()
+    first_index = (out / "index.html").read_bytes()
+    public_dir = build_site_dir() / "public"
+    assert public_dir.is_dir() and any(public_dir.iterdir()), "build wrote public/ beside the site copy"
+    first_public_sample = next(public_dir.rglob("*"))
+    first_public_bytes = first_public_sample.read_bytes()
 
     out2 = tmp_path / "site2"
     second = astro_build(out2, status=True, inputs=inputs, extra_env=_CI)
     assert second.returncode == 0
-    assert public_marker.read_bytes() == first_public
+    assert (out2 / "index.html").read_bytes() == first_index
+    out2_sample = public_dir / first_public_sample.relative_to(public_dir)
+    assert out2_sample.read_bytes() == first_public_bytes
     builds, hits = build_log_counts()
     assert builds >= 1 and hits >= 1
 
