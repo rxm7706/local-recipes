@@ -37,11 +37,19 @@ head). Profiles alone on `52e5953e03` (2026-12-05, eight workers):
   its tests computes it again (eleven tests near 10 s in the profile).
 
 **Approach:** make what the tests share once per run.
-- The trigger-map derivation is computed once per run. Either the module's tests share one xdist group, so one worker
-  computes it, or the first worker writes the result, keyed by a digest of the files it reads, to a directory the
-  run's workers share, and the others read it. The story chooses by measuring both.
-- Each prove-row scenario's git history is built once per run, as a template, and copied (`git clone --local` or a
-  directory copy) for each test that uses it; a test that writes into its history works on its own copy.
+- The trigger-map derivation is computed once per run: the first worker writes the result, keyed by a digest of the
+  files it reads, under a file lock, and the others read it. The shared directory lives one run: under xdist the
+  controller's base temporary directory (the workers' base temporary directories' parent), without xdist the
+  process's own, never `pytest-of-<user>/`, which outlives the run and concurrent runs share. One xdist group for the
+  module is not the answer: it would put about 84 s or more on one worker, past the half's 64 s wall.
+- The prove-row half starts with a measurement, because the profile did not split its cost. 59 of the module's
+  builders are `_Fix(...)` with rows of their own, so few histories may repeat, and much of a test's time may be the
+  pytest subprocesses `prove_row.run_node` starts. The story first records, for the module, the time in history
+  building against the time in node subprocesses, and the number of distinct histories. It then cuts whichever
+  dominates: a history built once per run and copied per test as a directory (`git clone --local` drops the config,
+  the identity, `gpgsign`, `hooksPath`, and `refs/remotes/origin/main`, which the fixture's teardown compares), or
+  fewer node subprocesses where a test does not judge the subprocess itself, through the runner seam `prove_row`
+  already takes.
 
 Ledger key: `117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run`.
 
@@ -68,16 +76,19 @@ Ledger key: `117-52-steward-s-two-slowest-test-modules-make-what-they-share-once
 **And** every test passes with the same assertions
 
 - **AC1: one derivation per run.** A run of the live half on eight workers computes `real_derivation()` once,
-  counted by a probe, and the module's summed test time falls below the profile's 184 s.
-- **AC2: one history per scenario.** Each prove-row scenario's history is built once per run; the module's summed
-  test time falls below the profile's 214 s.
+  counted by a probe, and the module's summed test time falls by at least half from the profile's 184 s.
+- **AC2: the prove-row cost is split, then cut.** This spec records the module's time in history building and in
+  node subprocesses, and its count of distinct histories, before any change; the change then cuts the larger part,
+  and the module's summed test time falls by at least a quarter from the profile's 214 s, or the spec records why it
+  cannot and the story stops at the measurement.
 - **AC3: a writing test is isolated.** A test that commits into its history leaves the template and every other
   test's copy unchanged.
-- **AC4: the saving is measured.** Both halves, run alone on eight workers as in the profile, take less CPU than 386
-  and 676 CPU-seconds, and this spec records the CPU and wall each takes.
+- **AC4: the saving is measured, and no wall grows.** Both halves, run alone on eight workers as in the profile, take
+  less CPU than 386 and 676 CPU-seconds and no more wall than 40 s and 64 s, and this spec records the CPU and wall
+  each takes.
 
 ## Verification
 
-- `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q`
+- `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -n 8 --dist loadgroup`
 
 </intent-contract>

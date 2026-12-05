@@ -9642,7 +9642,9 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   full preflight the two halves are 25% of the run's CPU (1,182 of 4,759 CPU-seconds on PR #2495's head). Herald's live
   half, 30%, is herald's entry of the same date. **Ruled** (operator, 2026-12-05: "Yes, mint them", on the profile's
   recommendation). **For steward:** this entry binds `CAP-175` (realized, no text change) and decomposes as one Story
-  under Epic 117 (117.52): the trigger-map derivation is computed once per run and read by every worker, and each
-  prove-row scenario's git history is built once per run and copied for each test that uses it. **Constraints:** no
-  assertion is removed or weakened; no test is skipped or re-marked; a test that writes into its history still gets its
-  own copy; the coverage reports and floors are the same. No flag (a chore). Owner `spec-pyforge-steward`.
+  under Epic 117 (117.52): the trigger-map derivation is computed once per run, under a lock in a directory that lives
+  one run, and read by every worker; the prove-row module's cost is first split between building git histories and the
+  node subprocesses `prove_row.run_node` starts (59 of its builders are per-test `_Fix(...)` histories, so few may
+  repeat), and the larger part is cut. **Constraints:** no assertion is removed or weakened; no test is skipped or
+  re-marked; a test that writes into its history still gets its own copy; the coverage reports and floors are the same.
+  No flag (a chore). Owner `spec-pyforge-steward`.

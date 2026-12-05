@@ -12,6 +12,7 @@ declared_low_risk: false
 surface:
   - 'src/shared/packages/pyforge-herald/tests/meta/pages_astro.py'
   - 'src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py'
+  - 'src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py'
   - 'src/shared/packages/pyforge-herald/tests/conftest.py'
   - 'src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py'
 context:
@@ -38,15 +39,27 @@ inputs. The herald Dream's entry of 2026-11-27 found four such repeats among abo
 sharing an output would join tests that each read their own.
 
 **Approach:** cache a build by its inputs, and give each test its own copy.
-- A build's key is a digest of: the build variables `astro_build` and `_astro` set (the `PYFORGE_*`, `PAGES_*`,
-  `HERALD_*` and `SITE_URL` values, with a directory value replaced by a digest of its contents), and a digest of the
-  build tree the build reads (the process's copy of `docs-site/` without `node_modules/`, `dist/` and `.astro/`, and
-  the repository paths the build reads). A value the key cannot read makes the build uncacheable.
-- The cache lives in a directory every xdist worker of the run shares (the run's base temporary directory's parent),
-  so it lasts one run. The first build under a key takes a file lock, builds into the cache, and releases; another
-  build under the key waits on the lock, then copies the cached output into its own output directory.
+- A build's key is a digest of the child's whole environment, less a named ignore list the story writes and a test
+  holds (at least `PYTEST_CURRENT_TEST`, `PYTEST_XDIST_WORKER` and pytest-cov's `COV_CORE_*` values), with every
+  value that names an existing file or directory replaced by a digest of its contents. That reaches the variables a
+  narrower list would miss: `GITHUB_SHA` and `GITHUB_RUN_ID` (`pages_astro.BUILT_FROM_ENV`), `NODE_OPTIONS` with its
+  `--import` clock file (`test_one_generator.py`'s two-builds test), and the marketplace rewrite's
+  `GITHUB_SERVER_URL` and `GITHUB_REPOSITORY`. The key also takes the build's argv less its output path, and a digest
+  of the build tree it reads: the process's copy of `docs-site/` without `node_modules/`, `dist/`, `.astro/` and the
+  two directories builds write into the copy, `public/` and `build/` (left out of copies at `make_build_tree`), so a
+  key never depends on what ran before. A value the key cannot read makes the build uncacheable.
+- A build's side effects in the worker's copy are part of its output: the cache stores the copy's `public/` and
+  `build/` beside the output and restores them on a hit, so a test that reads `build_site_dir() / "public"` after its
+  build (`test_one_generator.py`'s `test_43_3_ac3`) reads what its own build would have written. A hit also returns
+  the cached exit code, stdout and stderr.
+- The cache lives for one run: under xdist in the controller's base temporary directory (the workers' base
+  temporary directories' parent), and without xdist in the process's own base temporary directory, never in
+  `pytest-of-<user>/`, which outlives the run and concurrent runs share. The first build under a key takes a file
+  lock, builds into the cache, and releases; another build under the key waits on the lock, then copies the cached
+  output into its own output directory. A failed build releases the lock and caches nothing.
 - Each test reads its own copy, so no test reads another's output, which answers the 2026-11-27 entry.
-- `astro_build` and `test_agent_surface_and_changes.py`'s own `_astro` both go through the cache.
+- `astro_build` and `test_agent_surface_and_changes.py`'s own `_astro` both go through the cache, and the cache logs
+  one line per build and per hit, which AC1 counts.
 
 Ledger key: `72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs`.
 
@@ -73,21 +86,27 @@ Ledger key: `72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-i
 **Then** Astro runs once for that key and each test reads its own copy
 **And** every test passes with the same assertions
 
-- **AC1: one build per key.** A run of the live half on eight workers makes no more Astro builds than it has distinct
-  keys, counted by `tests/meta/test_build_cache.py`'s probe (or a `/proc` sampler as in the profile), and this spec
-  records the count beside the profile's 49.
+- **AC1: one build per key.** A run of the live half on eight workers, with the docs-site install present
+  (`HERALD_DOCS_SITE_REQUIRED=1`, so no built-site test skips), makes no more Astro builds than it has distinct keys,
+  counted from the cache's log, and this spec records the count beside the profile's 49.
 - **AC2: each test has its own copy.** A test that writes into its build's output leaves the cached output and every
   other test's copy unchanged.
-- **AC3: a changed input builds again.** Changing any key input (a build variable, a file under the inputs directory,
-  a file in the build tree) gives a new key and a new build; a value the key cannot read builds without the cache.
-- **AC4: the lock holds.** Two workers asking for one key at once make one build; a build that fails releases the
-  lock, and the next asker builds.
+- **AC3: a changed input builds again.** Changing any key input (any environment variable outside the ignore list, a
+  file a variable names, a file under the inputs directory, a file in the build tree) gives a new key and a new build;
+  a build after another in the same copy keeps its key (the directories builds write are not in it); a value the key
+  cannot read builds without the cache.
+- **AC3a: a build's side effects come with it.** On a hit, the worker copy's `public/` and `build/` hold what the
+  cached build wrote, and `test_43_3_ac3` passes on a hit as on a miss; the hit returns the cached exit code, stdout
+  and stderr.
+- **AC4: the lock holds, and the cache lives one run.** Two workers asking for one key at once make one build; a
+  build that fails releases the lock, caches nothing, and the next asker builds; a run without xdist keeps its cache
+  in its own base temporary directory.
 - **AC5: the saving is measured.** Herald's live half, run alone on eight workers as in the profile, takes less CPU
   than the profile's 1,510 CPU-seconds, and this spec records the CPU and wall it takes.
 
 ## Verification
 
-- `pixi run --frozen -e pyforge-herald pytest src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py -q`
-- `pixi run --frozen -e pyforge-herald pyforge-herald-live-test`
+- `HERALD_DOCS_SITE_REQUIRED=1 pixi run --frozen -e pyforge-herald pytest src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py -q -n 8 --dist loadgroup`
+- `pixi run --frozen -e pyforge-herald pyforge-herald-test-built`
 
 </intent-contract>

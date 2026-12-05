@@ -1135,17 +1135,18 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   one 7 times. The conftest's groups (Story 59.1) keep each module's builds on one worker, but nothing lets two modules,
   or two workers, share a build made from the same inputs. The entry of 2026-11-27 found four such repeats among about
   20 builds and left them, because sharing an output would join tests that each read their own; a cached output that
-  each test copies before it reads answers that. Removing the 31 repeats saves about 695 CPU-seconds, 48% of the live
+  each test copies before it reads answers that. Removing the 31 repeats saves about 695 CPU-seconds, 46% of the live
   half's. Inside a full preflight herald's live half is 30% of the run's CPU (1,441 of 4,759 CPU-seconds on PR #2495's
   head), the largest of any lane. **Ruled** (operator, 2026-12-05: "Yes, mint them", on the profile's recommendation to
   cache identical builds). **For herald:** this entry binds `spec-pyforge-steward:CAP-175` (realized here, no text
-  change in this station's Spec) and decomposes as Epic 72, one story: a test build whose key (its build variables, a
-  digest of its inputs directory and a digest of the build tree it reads) matches a build already made in the run is
-  copied from that build, not made again; the first build under a key holds a lock the others wait on, and each test
-  reads its own copy. **Constraints:** a build whose key cannot be computed builds as before; no assertion is removed or
-  weakened; no test is skipped or re-marked; the coverage reports and floors are the same; the Pages build does not
-  change. No flag (a chore). Owner `spec-pyforge-herald`.
-
+  change in this station's Spec) and decomposes as Epic 72, one story: a test build whose key (the child's whole
+  environment less a named ignore list, with every file or directory a value names digested, its argv less the output
+  path, and the build tree it reads less the `public/` and `build/` directories builds write) matches a build already
+  made in the run is copied from that build, not made again, and the side effects it left in the worker's copy
+  (`public/`, `build/`) and its exit code and output come back with it; the first build under a key holds a lock the
+  others wait on, the cache lives one run, and each test reads its own copy. **Constraints:** a build whose key cannot
+  be computed builds as before; no assertion is removed or weakened; no test is skipped or re-marked; the coverage
+  reports and floors are the same; the Pages build does not change. No flag (a chore). Owner `spec-pyforge-herald`.
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
 *Folded 2026-10-26 under spec-one-chain-per-station CAP-11 (Story 48.1). The body below is `docs/dreams/deck-family-currency.md`, verbatim, with its headings demoted one level and its 2026-09-17 fold banner left out; the file moved to `archive/docs/dreams/deck-family-currency.md`.*
