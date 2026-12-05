@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: e4a909f5a17c553e
-story_count: 203
-test_file_count: 102
+source_fingerprint: df18d61c129a51f8
+story_count: 204
+test_file_count: 103
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 203
-- **Epics parsed:** 72
-- **Test files inventoried:** 102 under `src/shared/packages/pyforge-herald/tests/`
+- **Stories parsed:** 204
+- **Epics parsed:** 73
+- **Test files inventoried:** 103 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e4a909f5a17c553e`
+- **Source fingerprint:** `df18d61c129a51f8`
 
 ## Risk Assessment
 
@@ -108,6 +108,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 59: Herald's site builds run side by side, each worker in its own copy of docs-site (spec-pyforge-steward:CAP-175)
 - Epic 61: Herald's test builds keep the docs pages they already rendered (spec-pyforge-steward:CAP-175)
 - Epic 67: Herald's outputs state the present and stay current (spec-pyforge-herald CAP-65, CAP-66; CAP-1, CAP-8, CAP-9, CAP-14, CAP-15, CAP-20..CAP-23, CAP-30, CAP-32, CAP-33, CAP-35, CAP-36, CAP-51, CAP-55 amended; CAP-4, CAP-17, CAP-24, CAP-25, CAP-29, CAP-31, CAP-34, CAP-48, CAP-50 retired)
+- Epic 73: Herald's tests evaluate a docs-site module's cases in one node process (spec-pyforge-steward:CAP-175)
 
 ## Test Inventory
 
@@ -115,6 +116,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 |---------------|-------|----------------|
 | `src/shared/packages/pyforge-herald/tests/integration/test_pptx_native_render.py` | integration | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py` | meta | none observed |
+| `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_built_site_tests_install_first.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_lockfiles_current.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_qa_pixi_task.py` | meta | none observed |
@@ -423,6 +425,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 70.2 | the burn-down's quick fixes | none observed |
 | 71.1 | the retired-transport test judges importable source, not leftover bytecode | none observed |
 | 72.1 | Herald's test builds copy a build already made from the same inputs | none observed |
+| 73.1 | Herald's tests evaluate a docs-site module's cases in one node process | none observed |
 
 ## Quality Gates
 

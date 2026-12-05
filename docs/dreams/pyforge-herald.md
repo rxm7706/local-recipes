@@ -1149,6 +1149,25 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   key cannot be computed builds as before; no assertion is removed or weakened; no test is skipped or re-marked; the
   coverage reports and floors are the same; the Pages build does not change. No flag (a chore). Owner
   `spec-pyforge-herald`.
+- **2026-12-05 (herald's tests evaluate a docs-site module's cases in one node process) — Found and ruled:** steward
+  Story 117.55 profiled the subprocesses the tests of the six heaviest preflight lanes start, at `b5d5fb5a76`
+  (2026-12-05).
+  - In `pyforge-herald-live-test`, `node` subprocesses used 268.1 of the recorded run's 328.1 CPU-seconds.
+  - 516 of them were short `node --experimental-strip-types` calls that each import one docs-site module and evaluate
+    one expression, using 109.9 CPU-seconds. 484 of them (105.8 CPU-seconds) go through one helper, `ts()` in
+    `tests/meta/pages_astro.py`, a fresh node process per case. The modules with the most calls are `docs-site/scripts/pages.mts` (167 calls, 57.1
+    CPU-seconds), `src/lib/marketplace.ts` (88, 12.3) and `src/lib/artifact.ts` (46, 8.8).
+  - The other node work, Astro builds in module fixtures (158 CPU-seconds), is left to Story 72.1's build cache.
+  - Removing that startup cost entirely projects at most 6.1% of the follow-up lane work steward Story 117.50
+    measured over twenty pairs.
+
+  **Ruled** (operator, 2026-12-05: "Yes, mint both", on 117.55's recommendation to cut the `node` and `python`
+  candidates). **For herald:** this entry binds `spec-pyforge-steward:CAP-175` (realized here, no text change in this
+  station's Spec) and decomposes as Epic 73, one story (73.1). `ts()` sends each case to one node evaluator process
+  per test module. The evaluator imports the module under a URL unique to the case, so each case gets a fresh instance
+  of it, and answers with the value or the error `ts()` returns today. **Constraints:** every assertion stays as it
+  is; no test is skipped or re-marked; a case that cannot be answered by the evaluator runs in a fresh process as
+  today; the Pages build and the Astro builds do not change. No flag (a chore). Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
