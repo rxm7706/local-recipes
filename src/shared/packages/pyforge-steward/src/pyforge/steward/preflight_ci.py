@@ -586,27 +586,6 @@ def _snapshot_env(
     return {**clean, "GIT_DIR": str(bare), "GIT_WORK_TREE": str(root)}
 
 
-def _since_env(
-    process: PosixProcess, root: Path, scratch: Path, env: dict[str, str], since_sha: str
-) -> dict[str, str]:
-    """A git dir whose ``refs/remotes/origin/main`` names ``since_sha`` and whose ``HEAD`` is the real ``HEAD`` -- so a
-    workflow's ``git diff "$BASE"...HEAD`` reads the change since that commit (Story 117.49), as ``_snapshot_env``
-    reads a dirty tree. The real repository's refs, index and working tree are never touched."""
-    objects = _git_ok(process, root, ["rev-parse", "--path-format=absolute", "--git-path", "objects"], env, "since")
-    head = _git_ok(process, root, ["rev-parse", "HEAD"], env, "since").strip()
-    _git_ok(process, root, ["cat-file", "-e", f"{since_sha}^{{commit}}"], env, "since")
-    bare = scratch / "since.git"
-    clean = {k: v for k, v in env.items() if k not in ("GIT_DIR", "GIT_WORK_TREE", "GIT_INDEX_FILE")}
-    _git_ok(process, scratch, ["init", "--bare", "-q", str(bare)], clean, "since")
-    (bare / "objects" / "info").mkdir(parents=True, exist_ok=True)
-    (bare / "objects" / "info" / "alternates").write_text(objects.strip() + "\n", encoding="utf-8")
-    bare_args = ["--git-dir", str(bare)]
-    _git_ok(process, scratch, [*bare_args, "update-ref", BASE_REF, since_sha], clean, "since")
-    _git_ok(process, scratch, [*bare_args, "update-ref", "refs/heads/since-head", head], clean, "since")
-    _git_ok(process, scratch, [*bare_args, "symbolic-ref", "HEAD", "refs/heads/since-head"], clean, "since")
-    return {**clean, "GIT_DIR": str(bare), "GIT_WORK_TREE": str(root)}
-
-
 # ---------------------------------------------------------------------------
 # CI pause fragment grammar (Story 99.2 / CAP-166)
 # ---------------------------------------------------------------------------
@@ -1738,47 +1717,13 @@ def select_lanes(
 
     Never raises: a diff or workflow the reader cannot read selects every lane and says why.
     """
-    return _select_lanes(repo_root, lanes, pixi_data, process=process, var_lookup=var_lookup, since=None)
-
-
-def select_lanes_since(
-    repo_root: Path,
-    lanes: Sequence[LaneLike],
-    pixi_data: Mapping[str, Any],
-    since_sha: str,
-    *,
-    process: PosixProcess | None = None,
-    var_lookup: Callable[[str], str] | None = None,
-) -> Selection:
-    """The lanes CI's rules select for the change since commit ``since_sha`` (Story 117.49): the diff between that
-    commit and ``HEAD``, read as ``select_lanes`` reads the diff from ``origin/main``.
-
-    ``select_lanes`` hard-codes :data:`BASE_REF`, and the ``changes`` job's shell reads
-    ``refs/remotes/origin/${GITHUB_BASE_REF}``, so the question is put over a scratch git dir whose base ref names
-    ``since_sha`` (``_since_env``); the real repository's refs are never touched. Never raises: a commit or workflow
-    the reader cannot read selects every lane and says why (``all_reason``), which a caller reads as "nothing known".
-    """
-    return _select_lanes(repo_root, lanes, pixi_data, process=process, var_lookup=var_lookup, since=since_sha)
-
-
-def _select_lanes(
-    repo_root: Path,
-    lanes: Sequence[LaneLike],
-    pixi_data: Mapping[str, Any],
-    *,
-    process: PosixProcess | None,
-    var_lookup: Callable[[str], str] | None,
-    since: str | None,
-) -> Selection:
     repo_root = repo_root.resolve()
     proc = process or PosixProcess()
     changed: list[str] = []
     dirty: list[str] = []
     try:
         with tempfile.TemporaryDirectory(prefix="preflight-select-") as scratch_name:
-            return _select(
-                repo_root, lanes, pixi_data, proc, Path(scratch_name), changed, dirty, var_lookup=var_lookup, since=since
-            )
+            return _select(repo_root, lanes, pixi_data, proc, Path(scratch_name), changed, dirty, var_lookup=var_lookup)
     except _SelectAll as exc:
         return _select_all(lanes, str(exc), changed, dirty)
     except Exception as exc:  # noqa: BLE001 -- a lane that cannot decide runs
@@ -1795,20 +1740,12 @@ def _select(
     dirty: list[str],
     *,
     var_lookup: Callable[[str], str] | None = None,
-    since: str | None = None,
 ) -> Selection:
     env = _git_env()
-    # Story 117.49: ``since`` reads the change since a commit, over a scratch git dir whose base ref names it; the
-    # working tree's own state (``dirty``) is read from the real repository either way.
-    diff_env = env
-    if since is None:
-        probe = _git(process, root, ["rev-parse", "--verify", "--quiet", BASE_REF], env)
-        if probe.returncode != 0:
-            raise _SelectAll(f"{BASE_REF} does not exist")
-        base_sha = probe.stdout.strip()
-    else:
-        base_sha = since
-        diff_env = _since_env(process, root, scratch, env, since)
+    probe = _git(process, root, ["rev-parse", "--verify", "--quiet", BASE_REF], env)
+    if probe.returncode != 0:
+        raise _SelectAll(f"{BASE_REF} does not exist")
+    base_sha = probe.stdout.strip()
     workflows = load_workflows(root)
 
     changed.extend(
@@ -1817,7 +1754,7 @@ def _select(
                 process,
                 root,
                 ["diff", "--name-only", "-z", "--no-renames", f"{BASE_REF}...HEAD"],
-                diff_env,
+                env,
                 "reading the diff",
             )
         )
@@ -1839,7 +1776,7 @@ def _select(
             workflows,
             pixi_data,
             tuple(changed),
-            diff_env,
+            env,
             scratch,
             ci_registry,
             ci_var_lookup=var_lookup,

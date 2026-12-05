@@ -162,7 +162,7 @@ def _lane_timings(run: dict[str, Any], install_seconds: Sequence[float]) -> list
             if not isinstance(entry, dict):
                 continue
             status = entry.get("status", "")
-            if status in ("cancelled", "not-run", "reused"):  # a reused lane (Story 117.49) took no time this run
+            if status in ("cancelled", "not-run"):
                 continue
             timings.append((_timing_label(entry), float(entry.get("seconds", 0.0))))
     return timings
