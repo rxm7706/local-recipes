@@ -2586,10 +2586,10 @@
    "src/shared/packages/pyforge-steward/src/pyforge/steward/pages.py": "ed0aa191a3089c710b4de22710493ebf016f8fd7",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/pages_duty.py": "782142b699528425c3d093175cf220f942e8449f",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/passport.py": "c2075d1666e102c94bd9a58560756bfcf6bbc195",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py": "8e8ef0b23a8d331ac66ecb8f88f1ed3fefe4fa4f",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py": "d431fe91d49c1ceb0cf2c2b1c1c567f3122c8dbd",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "a07ad95fecccfce5adec77d58cf4911687f60c71",
-   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "39dc76bc370cc77a060ff4df1e573b56929b7e89",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py": "7b873624556b50401f91d399edce7bb1b9347617",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_budget.py": "1354f150caaccf3704fed6b853d35de02b6b1cab",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py": "335580f19c9f86731109bd1939f91d7def9b7448",
+   "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py": "5e8cd18bb28debf34a8e1774d06ff57a1a2e5815",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_suite_reduction.py": "cfb83a522cdfdb7fbfd652e6ea66f3f6532b49d2",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_verify.py": "d441cbe613d518599223493ec221314d3dcf6835",
    "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_xdist.py": "fccb34ce51a715696ecbe8e462cf0e3a2ed18502",
@@ -2658,7 +2658,7 @@
    "src/shared/packages/pyforge-warden/src/pyforge/warden/vuln.py": "893fd0a7bc339ddb5960fb2e3faed0660ba9a074",
    "src/shared/packages/pyforge-warden/src/pyforge/warden/waiver.py": "d5e364d8d5dc66c2607fe6be6ddca93364ba26c0"
   },
-  "memlog": "7ad199fafbf79f085a681f9967f94c34c1d82b16"
+  "memlog": "a46c3d08cbfec868d391d86c7f61a5c136117af1"
  },
  "pyforge-marshal/spec-pyforge-marshal": {
   "files": {
