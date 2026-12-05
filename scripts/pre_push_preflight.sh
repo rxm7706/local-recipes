@@ -54,7 +54,8 @@ journal_skip() {
 _every_word_matches() {
   local -a words
   local word
-  read -ra words <<< "$1"
+  # -d '': read every line of $1, not only the first; read then reports end of input, which is not a failure here.
+  read -ra words -d '' <<< "$1" || true
   [ "${#words[@]}" -gt 0 ] || return 1
   for word in "${words[@]}"; do
     [[ $word =~ $2 ]] || return 1

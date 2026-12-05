@@ -4587,7 +4587,7 @@ So that `grep -q` stopping early never skips a push's preflight or reads a bound
 **Spec:** `planning-artifacts/specs/spec-66-3-a-pipeline-into-grep-q-never-decides-a-check-under-pipefail.md`
 **Given** `scripts/pre_push_preflight.sh` under `set -euo pipefail` checks `! printf '%s\n' $refs | grep -qvE ...`, which exits 141 when `grep -q` stops at its first match while `printf` is still writing, and `!` reads that as every ref matching; and `_port_is_bound` pipes `ss -ltn` into `grep -q` under `set -uo pipefail`
 **When** the two hook checks judge each word with no pipeline and `_port_is_bound` matches `ss`'s whole listing in bash
-**Then** three tests whose input is longer than a pipe's 64 KiB buffer (3,000 pushed branches on stdin; 3,000 remote refs in the pre-commit form; a 3,000-line `ss` listing with the port first) fail on the old scripts on every run and pass on the new
+**Then** tests whose input is longer than twice a pipe's 64 KiB buffer (5,000 pushed branches on stdin; a 3,000-line `ss` listing with the port first) fail on the old scripts on every run and pass on the new, and the word check alone is true only when there is a word and every word, on every line, matches
 **And** every existing hook and platform-ci-local test passes unchanged, and no skip rule, message or journal line moves
 **Status:** done
 

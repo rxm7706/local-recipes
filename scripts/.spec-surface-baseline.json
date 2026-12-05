@@ -4167,7 +4167,7 @@
    "scripts/platform_ci_test_requirements_check.py": "88270b0950cdbf35f3c7706d95826423f6c5e70b",
    "scripts/platform_image_pip_layer.py": "10b16d060483c3f6ca4ef20e321a2ca832d0c0a7",
    "scripts/platform_object_storage.py": "4b44d5fb99b6a5672c98586fd2df701d2ddfe7a1",
-   "scripts/pre_push_preflight.sh": "be9373255b8920430fc5c9abee70933640d5a652",
+   "scripts/pre_push_preflight.sh": "d9c484fb8076ecaa5193f636ce1855e0d1052349",
    "scripts/precommit_config_check.py": "5ccaa5009bfa9120ee883ebaa63c85f11e1f1ee1",
    "scripts/preflight_receipt_check.py": "5ff0af7ba9ba16e2be20f1040b4e31ff625b6c9e",
    "scripts/protected_refs_ruleset_check.py": "252941bea461b52ae2d7cbc6defde1f0c0690a03",
@@ -4551,7 +4551,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "d53365d5afaad0815ce587281d7fee996364cd28",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "4ae246f61c6253013562665df0dd5068ee71ff6c"
+  "memlog": "f0c2c1d957fc49aad5b4f7aba643d6d1ec748b67"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

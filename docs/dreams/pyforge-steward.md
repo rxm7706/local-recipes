@@ -9728,13 +9728,13 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   refs. `grep -q` exits at its first match; when `printf` is still writing, it takes SIGPIPE, the pipeline exits 141,
   and `!` reads that as "every ref matched". So a push of branches can be skipped as a delete or as a `dispatch/*` push:
   journaled, but with no preflight. With the test's two tag refs, 16 loops of 1,500 runs each under load fired the
-  `dispatch/*` condition 10 times in 24,000 (0 of 3,000 idle); with 3,000 refs, more than a pipe's 64 KiB buffer, it
-  fired on all 200 of 200 runs. The same shape is in `scripts/platform-ci-local.sh`'s `_port_is_bound`, `ss -ltn | grep
-  -q ":<port> "` under `set -uo pipefail`, where it reads a bound port as free. **Asked** (the operator, 2026-12-05, "Do
-  this task here" on the follow-up card that names the race). **For steward:** this entry binds `CAP-154` (realized, no
-  text change: a push whose preflight did not run is refused unless it is a journaled skip it qualifies for) and
-  decomposes as one Story under Epic 66 (66.3): the two hook checks judge every word in a bash loop with no pipeline,
-  `_port_is_bound` matches `ss`'s whole listing in bash, and three tests with inputs longer than a pipe's buffer fail on
-  the old scripts every run. **Constraints:** no skip rule, message or journal line moves; the single-line `printf
-  '%s\n' "$1" | grep -q` helpers stay, since one write cannot outlast its reader. No flag (a chore). Owner
-  `spec-pyforge-steward`.
+  `dispatch/*` condition 10 times in 24,000 (0 of 3,000 idle); with 5,000 refs, more than twice a pipe's 64 KiB buffer,
+  it fires on every run (20 of 20 through the new test). The same shape is in `scripts/platform-ci-local.sh`'s
+  `_port_is_bound`, `ss -ltn | grep -q ":<port> "` under `set -uo pipefail`, where it reads a bound port as free.
+  **Asked** (the operator, 2026-12-05, "Do this task here" on the follow-up card that names the race). **For steward:**
+  this entry binds `CAP-154` (realized, no text change: a push whose preflight did not run is refused unless it is a
+  journaled skip it qualifies for) and decomposes as one Story under Epic 66 (66.3): the two hook checks judge every
+  word in a bash loop with no pipeline, `_port_is_bound` matches `ss`'s whole listing in bash, and tests with inputs
+  longer than twice a pipe's buffer fail on the old scripts every run. **Constraints:** no skip rule, message or journal
+  line moves; the single-line `printf '%s\n' "$1" | grep -q` helpers stay, since one write cannot outlast its reader. No
+  flag (a chore). Owner `spec-pyforge-steward`.

@@ -6,6 +6,7 @@ themselves (ruff / mypy) are exercised by the `lint-types` task in CI and
 from __future__ import annotations
 
 import importlib.util
+import re
 import sys
 from pathlib import Path
 
@@ -319,9 +320,11 @@ def test_pre_push_hook_stdin_mixed_branch_runs_preflight(tmp_path: Path) -> None
 # Story 66.3 (spec-pyforge-steward CAP-154): the hook runs under `set -o pipefail`. A skip check written as
 # `! printf '%s\n' $refs | grep -qvE ...` exits 141 when grep stops at its first match while printf is still
 # writing, and `!` reads that as "every ref matched", so a push of branches was skipped as a delete or as a
-# `dispatch/*` push. Under load it happened with two refs (a full preflight, 2026-12-05); a list longer than a pipe's
-# 64 KiB buffer leaves printf writing when grep exits on every run, so these tests need no load.
-_MANY_REFS = 3000
+# `dispatch/*` push. Under load it happened with two refs (a full preflight, 2026-12-05). grep can read at most one
+# pipe's 64 KiB before it exits, and printf can then fill one more, so a list longer than twice that leaves printf
+# writing when grep exits on every run: this test needs no load. 5,000 refs is about 205 KB of shas and of refs, on
+# stdin: the pre-commit form's one environment variable cannot hold more than 128 KiB.
+_MANY_REFS = 5000
 
 
 def test_pre_push_hook_judges_every_pushed_ref_before_a_delete_or_dispatch_skip(tmp_path: Path) -> None:
@@ -337,14 +340,31 @@ def test_pre_push_hook_judges_every_pushed_ref_before_a_delete_or_dispatch_skip(
     assert _journal(repo) == []
 
 
-def test_pre_push_hook_judges_every_remote_ref_before_a_dispatch_skip(tmp_path: Path) -> None:
-    repo, env, sha = _hook_repo(tmp_path)
-    refs = " ".join(f"refs/heads/feature/story-66-3-ref-{i:06d}" for i in range(_MANY_REFS))
-    proc = _run_hook(repo, env, extra={"PRE_COMMIT_REMOTE_BRANCH": refs, "PRE_COMMIT_TO_REF": sha})
-    assert "dispatch/* branch" not in proc.stderr
-    assert proc.returncode == 1
-    assert "PREFLIGHT-RAN" in proc.stderr
-    assert _journal(repo) == []
+@pytest.mark.parametrize(
+    ("words", "pattern", "expected"),
+    [
+        ("0000 0000", "^0+$", 0),
+        ("0000 abcd", "^0+$", 1),
+        ("0000\nabcd", "^0+$", 1),  # a second line is judged too
+        ("", "^0+$", 1),
+        ("   ", "^0+$", 1),
+        ("refs/heads/dispatch/a refs/heads/dispatch/b", "^refs/heads/dispatch/", 0),
+        ("refs/heads/dispatch/a refs/heads/feature", "^refs/heads/dispatch/", 1),
+        ("refs/heads/* refs/heads/?", "^refs/heads/dispatch/", 1),  # no word is expanded as a glob
+    ],
+    ids=["zeros", "one-nonzero", "two-lines", "empty", "blank", "all-dispatch", "one-branch", "glob-chars"],
+)
+def test_every_word_matches_judges_each_word(words: str, pattern: str, expected: int) -> None:
+    """Story 66.3: the hook's word check, alone. It is true only when there is a word and every word matches."""
+    import subprocess
+
+    match = re.search(r"^_every_word_matches\(\) \{\n.*?^\}\n", (SCRIPTS / "pre_push_preflight.sh").read_text(), re.M | re.S)
+    assert match, "expected _every_word_matches in pre_push_preflight.sh"
+    script = f"set -euo pipefail\n{match.group(0)}\nif _every_word_matches \"$1\" \"$2\"; then exit 0; else exit 1; fi\n"
+    proc = subprocess.run(
+        ["bash", "-c", script, "bash", words, pattern], capture_output=True, text=True, check=False
+    )
+    assert (proc.returncode, proc.stderr) == (expected, "")
 
 
 def test_pre_push_hook_stdin_other_tag_prefix_runs_preflight(tmp_path: Path) -> None:
