@@ -8457,7 +8457,7 @@ So that a follow-up commit pays only for the lanes its change can reach, and the
 **When** `pr-preflight` at full scope starts on a clean tree whose commit descends from the newest journaled full run, that run was green on a clean tree the same local day against the same `origin/main` commit with the same gate variables and `pixi.lock`, and `preflight_ci.select_lanes`, read over a scratch git dir whose base ref names that run's commit, says which lanes the diff since selects
 **Then** each lane this run selects that the diff since does not select, and that ran green in that run, is reused and not run; the journal records it as `reused` with its source run, which a whole-tree reuse (117.17) counts as passed; and the receipt reads `full run <run uuid> head <sha> lanes <n> reused <r> proved <k> unjudged <m>`, at most 136 characters with three-digit counts
 **And** `preflight-prove-rows`, a lane whose reads reach past the tree (git refs or history, the home directory, GitHub; a derived set a meta-test holds), a lane with no CI counterpart, a lane the source run reused and a lane a later run ran red always run; a selection CI's rules cannot evaluate, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, a red or interrupted newest run and `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing; the CI step accepts the 2026-11-30 shape and the new one; and `receipt post` exits 2 on a record whose reused lane names no green full run of that journal, on a commit the receipt's SHA descends from, that ran it green
-**Status:** backlog
+**Status:** done
 
 ### Story 117.50: The seven heaviest preflight lanes are measured for test-level reuse
 
