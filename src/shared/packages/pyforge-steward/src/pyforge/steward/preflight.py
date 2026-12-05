@@ -489,7 +489,8 @@ def reusable_run(
     """The newest journaled green run that already judged every lane of this run on this state (Story 117.17).
 
     A run qualifies when its verdict is ``ok``, it recorded the same clean :class:`TreeState`, it ended no more than
-    :data:`REUSE_MAX_AGE_SECONDS` ago, and every lane this run selects ran there with status ``ok``. That makes a
+    :data:`REUSE_MAX_AGE_SECONDS` ago, and every lane this run selects ran there with status ``ok`` (or ``reused``, Story 117.49: a lane an earlier green
+    run judged). That makes a
     wider scope cover a narrower one and never the reverse, and a lane that was paused, deferred or cut then is not
     covered now. ``stands_for`` names the lanes another lane judges in full: a touched run's fast-core detectors are
     each run inside ``detectors-ci``, so a green ``detectors-ci`` covers them. A later run of the same state that was
@@ -517,7 +518,7 @@ def reusable_run(
         green = {
             (str(lane.get("task")), str(lane.get("environment")))
             for lane in record.get("lanes") or []
-            if isinstance(lane, dict) and lane.get("status") == "ok"
+            if isinstance(lane, dict) and lane.get("status") in ("ok", STATUS_REUSED)  # Story 117.49: reused is passed
         }
         if all(key in green or stand_ins.get(key) in green for key in wanted):
             found = record
@@ -525,6 +526,228 @@ def reusable_run(
         return None
     age = _finished_seconds_ago(found, now or datetime.now(tz=UTC))
     return found if age is not None and -60.0 <= age <= REUSE_MAX_AGE_SECONDS else None
+
+
+#: The status a lane journals when a full run did not run it: an earlier green full run of a commit this one descends
+#: from judged it, and CI's own rules do not select it for the change since (Story 117.49). Story 117.17's whole-tree
+#: reuse counts it as passed; no lane reuse ever takes it as its source.
+STATUS_REUSED = "reused"
+#: Story 117.49: the lane that proves the branch's fixed rows has no CI counterpart (:data:`NO_CI_COUNTERPART`), and its
+#: report is the receipt's evidence; it always runs.
+PROVE_ROWS_TASK = "preflight-prove-rows"
+#: Story 117.49 (spec-pyforge-steward CAP-159): the tasks whose lanes read past the tree. A lane's verdict is reusable
+#: across commits only when it is a function of the tree, which the workflows' path filters name. These lanes run a
+#: test that reads the checkout's own git refs or history (``origin/main``, the branch's diff through
+#: ``changed_paths_since``, the checkout's log), a path under the home directory outside the checkout (loop homes), or
+#: the network (GitHub), or take ``origin/main`` as an argument: no path filter can name those reads, so they always
+#: run. Declared once, here; ``tests/meta/test_preflight_lanes_reading_past_the_tree.py`` derives the same set from
+#: the lanes' tests and fails by name when the two differ.
+READS_PAST_THE_TREE_TASKS: frozenset[str] = frozenset(
+    {
+        "platform-ci-local-test",
+        "pyforge-atlas-coverage-gate",
+        "pyforge-atlas-live-test",
+        "pyforge-atlas-test",
+        "pyforge-deps-test",
+        "pyforge-doctor-coverage-gate",
+        "pyforge-doctor-live-test",
+        "pyforge-doctor-scripts-test",
+        "pyforge-doctor-test",
+        "pyforge-herald-coverage-gate",
+        "pyforge-herald-live-test",
+        "pyforge-herald-test",
+        "pyforge-marshal-coverage-gate",
+        "pyforge-marshal-live-test",
+        "pyforge-marshal-test",
+        "pyforge-mason-coverage-gate",
+        "pyforge-mason-live-test",
+        "pyforge-mason-test",
+        "pyforge-scribe-coverage-gate",
+        "pyforge-scribe-live-test",
+        "pyforge-scribe-test",
+        "pyforge-steward-coverage-gate",
+        "pyforge-steward-live-test",
+        "pyforge-steward-test",
+        "pyforge-testing-kit-live-test",
+        "pyforge-testing-kit-package-test",
+        "pyforge-warden-coverage-gate",
+        "pyforge-warden-live-test",
+        "pyforge-warden-test",
+        "scribe-plane-and-portal-test",
+        "scripts-lib-test",
+        "test-ci",
+        "test-ci-meta",
+    }
+)
+
+
+def always_run_tasks() -> frozenset[str]:
+    """Every task a full run always runs, whatever the change since (Story 117.49)."""
+    return READS_PAST_THE_TREE_TASKS | {PROVE_ROWS_TASK}
+
+
+#: How many journaled full runs :func:`lane_reuse_source` weighs the ancestry of before it gives up.
+_ANCESTRY_PROBES = 100
+
+
+def _journal_records(journal_path: Path) -> list[dict[str, Any]]:
+    """Every readable record of the journal, in the order written; a malformed line is skipped."""
+    try:
+        text = journal_path.read_text(encoding="utf-8")
+    except OSError:
+        return []
+    records: list[dict[str, Any]] = []
+    for line in text.splitlines():
+        stripped = line.strip()
+        if not stripped:
+            continue
+        try:
+            record = json.loads(stripped)
+        except json.JSONDecodeError:
+            continue
+        if isinstance(record, dict):
+            records.append(record)
+    return records
+
+
+def _git_text(repo_root: Path, *args: str) -> str | None:
+    try:
+        done = subprocess.run(["git", *args], cwd=repo_root, check=False, capture_output=True, text=True)  # noqa: S603, S607
+    except OSError:
+        return None
+    return done.stdout.strip() if done.returncode == 0 else None
+
+
+def is_ancestor(repo_root: Path, ancestor: str, descendant: str = "HEAD") -> bool:
+    """Whether commit ``ancestor`` is ``descendant`` or one of its ancestors; false when git cannot say."""
+    try:
+        done = subprocess.run(  # noqa: S603
+            ["git", "merge-base", "--is-ancestor", ancestor, descendant],  # noqa: S607
+            cwd=repo_root,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+    except OSError:
+        return False
+    return done.returncode == 0
+
+
+def lock_unchanged_since(repo_root: Path, commit: str) -> bool:
+    """Whether ``pixi.lock`` at ``commit`` is the one at ``HEAD``: the environments a lane ran in. Fails closed: a
+    lock git cannot read at either commit is not the same lock."""
+    then = _git_text(repo_root, "rev-parse", "--verify", "--quiet", f"{commit}:pixi.lock")
+    now = _git_text(repo_root, "rev-parse", "--verify", "--quiet", "HEAD:pixi.lock")
+    return bool(then) and then == now
+
+
+def _lane_statuses(record: Mapping[str, Any]) -> dict[LaneKey, str]:
+    statuses: dict[LaneKey, str] = {}
+    for lane in record.get("lanes") or []:
+        if isinstance(lane, dict):
+            statuses[(str(lane.get("task")), str(lane.get("environment")))] = str(lane.get("status"))
+    return statuses
+
+
+@dataclass(frozen=True)
+class LaneReuseSource:
+    """The full run a lane's verdict may be taken from, and the lanes a later journaled run withdrew from it."""
+
+    record: dict[str, Any]
+    withdrawn: frozenset[LaneKey]
+
+
+def lane_reuse_source(
+    journal_path: Path,
+    state: TreeState | None,
+    repo_root: Path,
+    *,
+    ancestor: Callable[[str], bool] | None = None,
+    lock_same: Callable[[str], bool] | None = None,
+) -> LaneReuseSource | None:
+    """The newest journaled full run whose commit ``HEAD`` descends from, when it can stand for a lane (Story 117.49).
+
+    It qualifies only when it was green on a clean tree that did not move while it ran, the same local day, against the
+    same ``origin/main`` commit, with the same gate variables, and ``pixi.lock`` is the one at ``HEAD``: Story
+    117.17's conditions less the tree and the commit, which the change since replaces. The newest such run decides:
+    when it was red or interrupted, nothing is reused (a red withdraws a green). Every lane a later journaled run, full
+    or touched, left red or unfinished is withdrawn from it. ``state`` is this run's, read before any lane; a dirty tree
+    has none to compare, so it reuses nothing. ``ancestor`` and ``lock_same`` are the git questions, injectable.
+    """
+    if state is None or not state.clean:
+        return None
+    is_below = ancestor or (lambda commit: is_ancestor(repo_root, commit))
+    lock_ok = lock_same or (lambda commit: lock_unchanged_since(repo_root, commit))
+    records = _journal_records(journal_path)
+    probes = 0
+    for index in range(len(records) - 1, -1, -1):
+        record = records[index]
+        head = record.get("head_sha")
+        if "lanes" not in record or record.get("mode") != SCOPE_FULL or not isinstance(head, str) or not head:
+            continue
+        if probes >= _ANCESTRY_PROBES:
+            return None
+        probes += 1
+        if not is_below(head):
+            continue
+        tree = record.get("tree")
+        if (
+            record.get("verdict") != "ok"
+            or not isinstance(tree, dict)
+            or tree.get("clean") is not True
+            or tree.get("head_sha") != head
+            or tree.get("day") != state.day
+            or tree.get("base_sha") != state.base_sha
+            or tree.get("env_digest") != state.env_digest
+            or not lock_ok(head)
+        ):
+            return None
+        withdrawn = {
+            key
+            for later in records[index + 1 :]
+            for key, status in _lane_statuses(later).items()
+            if status not in ("ok", STATUS_REUSED)
+        }
+        return LaneReuseSource(record, frozenset(withdrawn))
+    return None
+
+
+def plan_lane_reuse(
+    lanes: Sequence[Lane],
+    source: Mapping[str, Any],
+    since: Any,
+    *,
+    withdrawn: frozenset[LaneKey],
+) -> dict[LaneKey, str]:
+    """The lanes of ``lanes`` that need not run, each with the id of the run that judged it (Story 117.49).
+
+    A lane is reused when it ran green (``ok``, never ``reused``: reuse does not chain) in ``source``, CI's own rules do
+    not select it for the change since (``since``, a selection with ``is_selected`` and ``all_reason``), no later run
+    withdrew it, and it is not in :func:`always_run_tasks`. A selection that could not be evaluated (``all_reason``)
+    reuses nothing. A lane that a lane still to run waits on is not reused either: it would never be started to
+    satisfy it, so every dependency of a running lane runs, to a fixpoint. Pure: it reads no clock and no git.
+    """
+    run_id = source.get("run_id")
+    if getattr(since, "all_reason", None) or not isinstance(run_id, str) or not run_id:
+        return {}
+    statuses = _lane_statuses(source)
+    always_run = always_run_tasks()
+    reusable: dict[LaneKey, str] = {}
+    for lane in lanes:
+        key = _lane_key(lane)
+        if lane.task in always_run or key in withdrawn or statuses.get(key) != "ok" or since.is_selected(lane):
+            continue
+        reusable[key] = run_id
+    settled = False
+    while not settled:
+        settled = True
+        for lane in lanes:
+            if _lane_key(lane) in reusable:
+                continue
+            for dep in lane.depends_on:
+                if reusable.pop(dep, None) is not None:
+                    settled = False
+    return reusable
 
 
 def _critical_path_flag_on() -> bool:
@@ -1628,6 +1851,47 @@ def _run_lane_in_pool(
             lock.release()
 
 
+def _reuse_lanes_from_earlier_run(
+    repo_root: Path,
+    state: TreeState,
+    lanes: Sequence[Lane],
+    pixi_data: dict[str, Any],
+    var_lookup: Callable[[str], str] | None,
+) -> list[LaneResult]:
+    """The lanes of this full run that an earlier green full run already judged (Story 117.49), as journal results.
+
+    Reads the newest journaled full run whose commit ``HEAD`` descends from (:func:`lane_reuse_source`), asks
+    ``preflight_ci.select_lanes_since`` which of ``lanes`` CI's rules select for the change since its commit, and
+    reuses the rest that ran green there (:func:`plan_lane_reuse`). Any doubt, a selection that cannot be evaluated
+    among them, reuses nothing: the empty list.
+    """
+    source = lane_reuse_source(repo_root / JOURNAL_RELATIVE, state, repo_root)
+    if source is None:
+        return []
+    since_sha = str(source.record["head_sha"])
+    since = preflight_ci.select_lanes_since(repo_root, lanes, pixi_data, since_sha, var_lookup=var_lookup)
+    if since.all_reason:
+        print(
+            f"preflight: lane reuse from run {source.record.get('run_id')} ({since_sha[:12]}) skipped: "
+            f"the change since cannot be read ({since.all_reason})",
+            file=sys.stderr,
+        )
+        return []
+    plan = plan_lane_reuse(lanes, source.record, since, withdrawn=source.withdrawn)
+    if not plan:
+        return []
+    print(
+        f"preflight: reusing {len(plan)} of {len(lanes)} lane(s) from run {source.record.get('run_id')} "
+        f"(commit {since_sha[:12]}, {len(since.changed_paths)} path(s) changed since): CI's rules do not select them "
+        f"for that change. {REUSE_ENV}=0 runs them again.",
+        file=sys.stderr,
+    )
+    return [
+        LaneResult(task, environment, 0.0, 0, STATUS_REUSED, 0.0, {"reused_from": run_id})
+        for (task, environment), run_id in plan.items()
+    ]
+
+
 def run_preflight(
     repo_root: Path,
     *,
@@ -1659,7 +1923,9 @@ def run_preflight(
 
     ``reuse`` (Story 117.17): when true, a run whose every selected lane already passed on this same clean tree,
     base and environment (:func:`reusable_run`) starts no lane: it names the run it reuses, journals a ``reuse``
-    record and returns 0. ``main`` passes :func:`reuse_enabled`; a caller that injects its own lane runner leaves it
+    record and returns 0. Story 117.49: a full run that cannot do that still skips each lane an earlier green full run
+    of a commit it descends from judged, when CI's rules do not select the lane for the change since
+    (:func:`lane_reuse_source`, :func:`plan_lane_reuse`); the journal gives such a lane status ``reused``. ``main`` passes :func:`reuse_enabled`; a caller that injects its own lane runner leaves it
     off, since an injected runner's verdict proves nothing about the tree.
 
     ``critical_path`` (Story 117.3): ``None`` reads the flag :data:`CRITICAL_PATH_FLAG_KEY`; ``True`` admits ready
@@ -1834,6 +2100,15 @@ def run_preflight(
                 },
             )
             return EXIT_OK
+
+    # Story 117.49: a lane CI's rules do not select for the change since an earlier green full run of a commit this one
+    # descends from is not run again; the journal says which run judged it.
+    reused_results: list[LaneResult] = []
+    if reuse and scope == SCOPE_FULL and lanes and state_at_start is not None:
+        reused_results = _reuse_lanes_from_earlier_run(repo_root, state_at_start, lanes, pixi_data, var_lookup)
+        if reused_results:
+            gone = {(result.task, result.environment) for result in reused_results}
+            lanes = [lane for lane in lanes if _lane_key(lane) not in gone]
 
     cores = logical_cores if logical_cores is not None else _logical_core_count()
     worker_count = jobs if jobs is not None else cores
@@ -2229,7 +2504,7 @@ def run_preflight(
                 "mode": scope,
                 "deferred": _deferred_journal(deferred),
                 "selection": selection.to_journal(),
-                "lanes": [_lane_result_dict(r) for r in ordered],
+                "lanes": [_lane_result_dict(r) for r in ordered] + [_lane_result_dict(r) for r in reused_results],
             },
         )
         _announce_scratch_kept(scratch_root)
@@ -2295,7 +2570,9 @@ def run_preflight(
                     else {}
                 ),
             },
-            "lanes": [_lane_result_dict(r) for r in ordered_results] + [_lane_result_dict(r) for r in paused_results],
+            "lanes": [_lane_result_dict(r) for r in ordered_results]
+            + [_lane_result_dict(r) for r in paused_results]
+            + [_lane_result_dict(r) for r in reused_results],
         },
     )
     if exit_code == EXIT_OK:
