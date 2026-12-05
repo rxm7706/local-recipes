@@ -8459,33 +8459,33 @@ So that a follow-up commit pays only for the lanes its change can reach, and the
 **And** `preflight-prove-rows`, a lane whose reads reach past the tree (git refs or history, the home directory, GitHub; a derived set a meta-test holds), a lane with no CI counterpart, a lane the source run reused and a lane a later run ran red always run; a selection CI's rules cannot evaluate, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, a red or interrupted newest run and `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing; the CI step accepts the 2026-11-30 shape and the new one; and `receipt post` exits 2 on a record whose reused lane names no green full run of that journal, on a commit the receipt's SHA descends from, that ran it green
 **Status:** done
 
-### Story 117.50: The seven heaviest preflight lanes are measured for test-level reuse
+### Story 117.50: Every pytest preflight lane is measured for test-level reuse
 
 As the operator deciding whether to build test-level reuse,
-I want each test of the seven lanes lane reuse cannot skip to record what it reads in one green run, and twenty past pairs of full runs replayed against those records,
+I want each test of every pytest preflight lane to record what it reads in one run, and twenty past pairs of commits replayed against those records,
 So that test-level reuse is built only if it would save at least half of the follow-up lane work.
 
-**Type:** spike • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (measured, no text change); no AD moves
+**Type:** spike • **Effort:** M • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (measured, no text change); no AD moves
 **Flag:** none (`type: spike`; no product code ships)
 **Surface:** the story spec's own report; the recorder and the replay script live in the run's scratch, never in a tracked file
-**Spec:** `planning-artifacts/specs/spec-117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse.md`
-**Given** seven lanes hold 81% of the lane work CI's rules still select on a follow-up commit (the station Dream's entry of 2026-12-04): `pyforge-herald-live-test`, `pyforge-steward-live-test`, `scripts-lib-test`, `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`, `pyforge-doctor-live-test` and `detectors-ci`
-**When** one green full run on `origin/main` records, for each test of the six pytest lanes and each detector of `detectors-ci`, the source files it executed, the files it opened (a `sys.addaudithook` recorder of `open` and `socket.connect` events) and whether it started a subprocess, and the Dream entry's twenty pairs are replayed: a test reruns when what it read meets the diff, when it started a subprocess, when it read past the tree (the checkout's git refs, a path under the home directory outside the checkout, the network), or when it or its file is new or changed
-**Then** the story spec reports, per lane and in total, the follow-up lane work a test-level reuse would save, the share of work in tests that started a subprocess, and the recording run's overhead
-**And** the verdict reads go (Story 117.51 unblocks) at a projected saving of 50% or more of the follow-up lane work, and stop below it (operator ruling of 2026-12-04, "50%"); no tracked file outside the story spec changes
+**Spec:** `planning-artifacts/specs/spec-117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse.md` (the ledger key keeps the slug of the title it was minted with)
+**Given** lane reuse (Story 117.49) stopped at its measurement: the 32 of the 34 lanes it would always run that have a budget row hold 92.5% of the budgeted work of the 51 lanes with a row, and by the same rows the seven lanes this story first named hold 40% of it, without the heaviest lane (`test-ci@cfe`) or the third (`pyforge-marshal-test`) (the station Dream's entry of 2026-12-05; operator ruling "Amend, then dispatch")
+**When** every lane `list_preflight_lanes` lists runs once at a named `origin/main` commit `R` without a recorder, each in its own cgroup, for its CPU weight; every pytest lane, and each detector of `detectors-ci` alone, runs again at `R` with a recorder from the run's scratch that notes, per test and from every xdist worker, its opened files, checked paths, listed directories, `socket.connect` events, process starts and duration, and each lane's reads and time outside its tests; and twenty pairs from main's first-parent merge history are replayed by commit: a test reruns when a file it read or a directory it listed changed, when it started a process, when it read past the tree (any network connection among it), when its file is new or changed, or when the pair changes `pixi.lock` or `pixi.toml`, and reads outside a test's window count for every test of its lane
+**Then** the story spec reports, per lane, per pair and in total, the follow-up lane work and what test-level reuse would leave (each measured lane leaving its weight times its rerun and outside-test time over its total time, each unmeasured lane its whole weight), the recording overhead, and the counts the recorder cannot see
+**And** the verdict reads go at a total saving of 50% or more over the twenty pairs, and stop below it (operator ruling of 2026-12-04, "50%"); a go leaves Story 117.51 blocked until the operator unblocks it; no tracked file outside the story spec changes
 **Status:** backlog
 
 ### Story 117.51: The heaviest preflight lanes rerun only the tests a change can reach
 
 As the operator who pushes a story's follow-up commits,
-I want the lanes lane reuse cannot skip to rerun only the tests whose recorded reads the change since meets,
+I want the lanes a follow-up commit runs to rerun only the tests whose recorded reads the change since meets,
 So that a follow-up commit's full preflight saves at least half of its lane work.
 
 **Type:** feature • **Effort:** L • **Deps:** 117.49, 117.50 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (amended at this Story's unblock, and only on 117.50's go); no AD moves
 **Flag:** exempt, `detector-or-gate` (as Story 117.49). Opt-out: `PYFORGE_PREFLIGHT_REUSE=0` reruns every test
-**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/` (the recorder's home), `pixi.toml` (the seven lanes' tasks); the rest is named at unblock from 117.50's report
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/` (the recorder's home), `pixi.toml` (the measured lanes' tasks); the rest is named at unblock from 117.50's report
 **Spec:** `planning-artifacts/specs/spec-117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach.md`
-**Given** Story 117.50's verdict is go: test-level reuse in the seven heaviest lanes is projected to save at least half of the follow-up lane work
+**Given** Story 117.50's verdict is go: test-level reuse in the lanes it measures is projected to save at least half of the follow-up lane work
 **When** a green full run records what each test of those lanes read, and a later full run on a commit that descends from it, on the same local day against the same `origin/main` commit with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the tests that started a subprocess, and the new and changed tests
 **Then** the follow-up run's lane work falls by at least the share 117.50 projected, less a tolerance its story spec states, measured on the same pairs
 **And** a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, and `PYFORGE_PREFLIGHT_REUSE=0` rerun every test, as does a test whose reads reach past the tree; CI still runs every test; and no lane, workflow, trigger or path filter moves

@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: e4af3c56da21d7bc
+source_fingerprint: 783c52f7e960d420
 story_count: 615
 test_file_count: 191
 coverage_target_unit: ">=80%"
@@ -24,7 +24,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Test files inventoried:** 191 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e4af3c56da21d7bc`
+- **Source fingerprint:** `783c52f7e960d420`
 
 ## Risk Assessment
 
@@ -871,7 +871,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.47 | The golden-path promotion builds its three images at once | none observed |
 | 117.48 | A green full preflight answers for every job that runs only on main | none observed |
 | 117.49 | A full preflight reuses a lane's green verdict from the run its commit descen... | none observed |
-| 117.50 | The seven heaviest preflight lanes are measured for test-level reuse | none observed |
+| 117.50 | Every pytest preflight lane is measured for test-level reuse | none observed |
 | 117.51 | The heaviest preflight lanes rerun only the tests a change can reach | none observed |
 | 117.52 | Steward's two slowest test modules make what they share once per run | none observed |
 | 117.53 | The FILE flag provider is ready when it is set, with no polling wait | none observed |
