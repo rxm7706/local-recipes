@@ -189,8 +189,8 @@ errors corrected below.
   - For about a minute of the recorded run, another session's full preflight ran beside it.
 - **Weights:** each lane's CPU time from its unit's own summary, in the unrecorded run. All 53 lanes ran; the total
   is 3,737.2 CPU-seconds.
-- **Lane classes:** 31 measured lanes, every lane whose command ran pytest at `R`, and `detectors-ci` judged per
-  detector. The other 22 lanes are unmeasured and count in full:
+- **Lane classes:** 31 measured lanes: the 30 lanes whose command ran pytest at `R` and passed, plus `detectors-ci`
+  judged per detector. The other 22 lanes are unmeasured and count in full:
   - ruff, ruff format, the two mypy lanes, `target-version-check` and `precommit-config-check`;
   - `docs-site-install` and the five other docs-site lanes;
   - `preflight-prove-rows`, which proves the branch's rows at two revisions and has no CI counterpart;
@@ -230,8 +230,12 @@ errors corrected below.
   xdist workers (`python -u -c import sys…`), and `uname -p`, which `platform.processor()` runs at collection. All
   other process starts outside a test window count.
 - **Corrections from the review:**
-  - The worktree's own `.git` file is not under a `.git` directory, and a path under `TMPDIR` is not past the
-    tree; reads of either are no longer counted as past the tree.
+  - The worktree's own `.git` file is not under a `.git` directory, so a read of it no longer counts as past the
+    tree.
+  - **A deviation from this spec:** a path under `TMPDIR` (`~/.cache/pyforge-preflight-tmp` here) is not counted as
+    past the tree, although it lies under the home directory. It holds each run's own temporary files, such as
+    pytest's `tmp_path`. Counting it, as the spec's words would, leaves the strict saving at 1.0% and moves the
+    ceiling from 23.3% to 23.2%.
   - The recorder keeps at most eight sample paths per flag; a flag whose samples are full stays set.
   - A wide fixture set up in several workers unions its reads.
 - **The pairs:** `git log --first-parent --merges R`, skipping merges whose branch has fewer than two non-merge
@@ -995,7 +999,7 @@ that touches its station carries its touched weight.
 - **Test time that cannot be reused:** 68.9% of the measured lanes' recorded test time is in tests that started a
   process, connected, or read past the tree.
 - **Follow-up work that cannot be reused:** over the twenty pairs the follow-up lane work is 46,259.2 CPU-seconds.
-  - 1,590.6 (3.4%) are in unmeasured lanes.
+  - 1,590.9 (3.4%) are in unmeasured lanes.
   - 10,937.1 (23.6%) are outside tests in measured lanes.
 
 ### Known limits
@@ -1003,7 +1007,7 @@ that touches its station carries its touched weight.
 - **Wall time stands in for CPU.** Test durations are wall time, and a lane's CPU weight is scaled by them. This is
   an approximation, since a test's wall share and its CPU share differ where it waits.
 - **Reads at `R` stand for reads at `E`.** The files changed between `E` and `R` that a measured test read at `R`
-  grow from 1 (pair 1) to 173 (pair 20), and the tests that read them from 49 to 21,072. The older the pair, the
+  grow from 1 (pair 1) to 173 (pair 20), and the tests that read them from 49 to 21,003. The older the pair, the
   weaker this assumption. It does not move the verdict: the ceiling ignores every read.
 - **Added or deleted files the record does not cover:** files added or deleted in `E..L` that no recorded open,
   check or listing covers: none in any pair.
