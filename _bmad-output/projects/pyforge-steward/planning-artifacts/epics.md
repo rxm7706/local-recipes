@@ -11355,6 +11355,30 @@ So that a refresh can move a library such as headroom-ai as far as its upstream 
 **And** both halves of marshal's suite pass in `pyforge-marshal` on tomlkit 0.15.2
 **Status:** done
 
+## Epic 163: The Guild's size bound is 3 GiB (spec-pyforge-steward CAP-5 amended)
+
+Minted 2026-12-04 from the station Dream's entry of the same date ("The Guild's bound is 3 GiB, pytest stays current, and headroom-ai waits for filelock"), on the operator's ruling of that day ("increase limit to 3 gb"). The 2026-12-04 refresh left the Guild at 2,750 MiB against CAP-5's 2,560 MiB; 240 MiB of that is litellm, which headroom-ai pulls in from 0.40.0 on.
+**HARD boundaries:**
+- Only the Guild's bound moves; `cfe`'s 2.5 GiB bound (CAP-188) stays.
+- No pin moves: pytest stays at its latest (ruling 2), and headroom-ai's floor waits for ibis-framework-core to accept filelock 4 (ruling 3).
+- No flag (a chore).
+
+### Story 163.1: estate verify holds the Guild to 3 GiB
+
+As the operator verifying a refreshed estate,
+I want the Guild bound to be the one I ruled,
+So that a verify reds on the Guild's growth past 3 GiB and not on the litellm the refresh brought.
+
+**Type:** chore • **Effort:** S • **Deps:** steward 161.1 • **FR/AD:** spec-pyforge-steward CAP-5 (amended: the bound reads 3 GiB, 3,072 MiB); no AD moves; FR-34 cites CAP-5's bound by reference and does not move
+**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, `spec-pyforge-steward/SPEC.md` (rendered from the memlog)
+**Spec:** `planning-artifacts/specs/spec-163-1-estate-verify-holds-the-guild-to-3-gib.md`
+**Given** CAP-5 bounds the Guild at 2.5 GiB (2,560 MiB) and the Guild measures 2,750 MiB after the 2026-12-04 refresh
+**When** CAP-5's success reads 3 GiB (3,072 MiB) and `GUILD_SIZE_BOUND_MIB` is 3072
+**Then** a verify's `guild-bound` row reads `ok` at 2,750 MiB and at 3,072 MiB, and `red` above 3,072 MiB
+**And** `cfe`'s 2.5 GiB bound (CAP-188) is unchanged
+**Status:** done
+
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
 *Chain-currency cascade (arch -> epics), CAP-18 of `spec-pyforge-unifying-strategy` amended.* 2026-11-26: Epic 146 and Story 146.1 are minted (canopy:FR-43); marshal Epic 125 and mason Epic 45 carry the other renames. No AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 146 and this section.

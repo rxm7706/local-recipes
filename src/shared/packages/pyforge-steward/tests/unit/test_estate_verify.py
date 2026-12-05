@@ -456,13 +456,16 @@ def test_guild_bound_row(tmp_path: Path) -> None:
     assert du[-1].endswith(".pixi/envs/pyforge-guild")
 
 
-def test_the_guild_bound_is_cap_5s_2_5_gib_in_mib() -> None:
-    """spec-pyforge-steward CAP-5 (operator ruling 2026-11-28, Story 152.3): 2.5 GiB, which ``du -sm`` reports as
-    2,560 MiB; the 2 GiB bound (2,048) it replaced was already passed before the pinned headless shell joined."""
-    assert GUILD_SIZE_BOUND_MIB == 2560  # noqa: PLR2004
+def test_the_guild_bound_is_cap_5s_3_gib_in_mib() -> None:
+    """spec-pyforge-steward CAP-5 (operator ruling 2026-12-04, Story 163.1): 3 GiB, which ``du -sm`` reports as
+    3,072 MiB. The 2.5 GiB bound (2,560) it replaced was passed by the 2026-12-04 refresh: 2,750 MiB, and 240 MiB of the
+    337 MiB it grew by is litellm, which headroom-ai pulls in from 0.40.0 on."""
+    assert GUILD_SIZE_BOUND_MIB == 3072  # noqa: PLR2004
 
 
-@pytest.mark.parametrize("du_mib", [2414, GUILD_SIZE_BOUND_MIB], ids=["measured-2026-11-28", "at-the-bound"])
+@pytest.mark.parametrize(
+    "du_mib", [2414, 2750, GUILD_SIZE_BOUND_MIB], ids=["measured-2026-11-28", "measured-2026-12-04", "at-the-bound"]
+)
 def test_a_guild_at_or_under_the_bound_is_ok(tmp_path: Path, du_mib: int) -> None:
     root = _fixture_root(tmp_path)
     runner = RecordingRunner(root=root, du_mb=du_mib)
@@ -477,7 +480,7 @@ def test_a_guild_at_or_under_the_bound_is_ok(tmp_path: Path, du_mib: int) -> Non
         budget_minutes=None,
     )
     bound = next(r for r in result.details["verify"]["rows"] if r.get("kind") == "guild-bound")
-    assert (bound["verdict"], bound["exit"], bound["size_mb"], bound["bound_mb"]) == ("ok", 0, du_mib, 2560)
+    assert (bound["verdict"], bound["exit"], bound["size_mb"], bound["bound_mb"]) == ("ok", 0, du_mib, 3072)
 
 
 def test_scoped_env_and_lane_skips_probes(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:

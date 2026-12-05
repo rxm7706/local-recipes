@@ -9568,3 +9568,31 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   **Constraints:** headroom-ai's floor does not move in this story; that is a separate pin move for the operator to
   rule. No other package version moves in the lock. No flag (a chore). Owner `spec-pyforge-steward`; marshal owns its
   package metadata and its retro.
+
+## 2026-12-04 — The Guild's bound is 3 GiB, pytest stays current, and headroom-ai waits for filelock
+
+- **2026-12-04 (the operator's three rulings on the estate verify's open questions) — Ruled:** the operator answered
+  the three questions that the entries "The estate verify after a refresh reads true" and "marshal's tomlkit cap stops
+  holding the estate back" left open.
+  - **(1) The Guild's bound is 3 GiB** ("increase limit to 3 gb"). The Guild measured 2,750 MiB after the refresh,
+    against CAP-5's 2,560 MiB; 240 MiB of that is litellm, which headroom-ai pulls in from 0.40.0 on. The bound becomes
+    3,072 MiB in `du -sm` units. `cfe`'s own 2.5 GiB bound (CAP-188, ruling 15 of 2026-12-03) does not move.
+  - **(2) pytest stays at its latest** ("no, use latest"). pytest 9.2.0 reads a node's id from `_id`, while
+    pytest-xdist 3.8.0 still writes a test's group into `_nodeid`. So `--dist loadgroup` acts as `--dist load` until
+    pytest-xdist follows. Story 161.1 made the translator tests independent of grouping. The groups left
+    (herald's site builders, the flag-inventory live reports, the container-volume round trip) cost time, not
+    correctness. No hold row is added.
+  - **(3) headroom-ai goes to 0.45.0** ("yes make 45"), **blocked upstream.**
+    - headroom-ai 0.45.0 requires `filelock >=4.2.1`.
+    - The `estate` solve-group holds filelock at 3.32.6, because ibis-framework-core 12.0.0 asks `filelock >=3.7.0,<4`.
+      That is the newest ibis-framework-core on conda-forge, read 2026-12-04, and it comes in through atlas.
+    - `pixi lock` with the floor at `>=0.45.0` fails on exactly that conflict.
+    - The operator's own MCP client already runs headroom-ai 0.45.0 in a `pixi exec` environment outside the
+      estate, on mcp 2.3.0.
+
+  **For steward:** ruling (1) amends `CAP-5` (its success's bound reads 3 GiB, 3,072 MiB) and decomposes as Epic 163,
+  Story 163.1. Ruling (2) moves nothing. Ruling (3) decomposes as a Story once ibis-framework-core accepts
+  filelock 4: then the three `headroom-ai` floors in `pixi.toml` (the pyforge-guild feature, the local-recipes feature
+  and its linux-64 target) read `>=0.45.0`, and the lock re-solves. **Constraints:** `cfe`'s bound does not move; no
+  pin moves for pytest; headroom-ai's floor does not move while the solve fails. No flag (a chore). Owner
+  `spec-pyforge-steward`.

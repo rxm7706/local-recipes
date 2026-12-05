@@ -44,9 +44,10 @@ from .preflight_ci import select_lanes_for_paths
 from .provision import load_pixi_environments
 
 #: spec-pyforge-steward CAP-5's bound on the installed Guild environment, in MiB (``du -sm`` counts 1,048,576-byte
-#: units): 2.5 GiB, raised from 2 GiB on the operator's ruling of 2026-11-28 (Story 152.3: about 2,414 MiB with the
-#: pinned Playwright headless shell). The row keys ``size_mb`` and ``bound_mb`` carry the same MiB.
-GUILD_SIZE_BOUND_MIB = 2560
+#: units): 3 GiB, raised from 2.5 GiB on the operator's ruling of 2026-12-04 (Story 163.1: 2,750 MiB after that day's
+#: refresh, 240 MiB of it litellm, which headroom-ai pulls in from 0.40.0 on). 2.5 GiB had been raised from 2 GiB on
+#: 2026-11-28 (Story 152.3). The row keys ``size_mb`` and ``bound_mb`` carry the same MiB.
+GUILD_SIZE_BOUND_MIB = 3072
 OTHER_PLATFORMS = ("osx-arm64", "win-64")
 WORKTREE_REL = Path(".steward/estate-verify/worktree")
 #: Story 161.1: one verify at a time. Every run uses ``WORKTREE_REL``, so a second run's ``git worktree remove --force``
