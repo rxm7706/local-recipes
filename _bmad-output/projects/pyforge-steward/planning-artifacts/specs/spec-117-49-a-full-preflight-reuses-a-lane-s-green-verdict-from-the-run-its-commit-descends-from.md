@@ -2,7 +2,7 @@
 title: "117.49: A full preflight reuses a lane's green verdict from the run its commit descends from"
 type: 'feature'
 created: '2026-12-04'
-status: 'backlog'
+status: 'ready-for-dev'
 story: 117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from
 spec: spec-pyforge-steward
 difficulty: 'medium'
