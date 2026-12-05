@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 937
+# stories: 938
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -125,6 +125,7 @@ development_status:
   117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget: done
   117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse: backlog
   117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach: blocked
+  117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run: backlog
   117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary: done
   117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors: done
   117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite: done

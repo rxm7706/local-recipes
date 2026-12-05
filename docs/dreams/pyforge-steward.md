@@ -9629,3 +9629,22 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   `PYFORGE_PREFLIGHT_REUSE=0` runs every lane; the receipt's new shape stays within GitHub's 140 characters, and the CI
   step accepts the earlier shape and the new one. 117.49 and 117.51 are flag-exempt as 117.17 is (`detector-or-gate`);
   117.50 is a spike. Owner `spec-pyforge-steward`.
+
+## 2026-12-05 — Steward's two slowest test modules make what they share once
+
+- **2026-12-05 (steward's two slowest test modules make what they share once) — Found and ruled:** the profile this
+  station's entry of 2026-12-04 recommended, run alone on `52e5953e03` (2026-12-05, eight workers).
+  `pyforge-steward-test` took 40 s of wall and 386 CPU-seconds; 62% of its summed test time is
+  `tests/unit/test_preflight_prove_row.py`, whose 120 tests each build a git history and run pytest in a subprocess (the
+  slowest 9.9 s). `pyforge-steward-live-test` took 64 s and 676 CPU-seconds; 28% of its summed test time is
+  `tests/meta/test_station_tests_trigger_map.py`, where `real_derivation()`, cached per process, takes about 10 s and is
+  computed again in each xdist worker that runs one of the module's tests, since the module has no xdist group. Inside a
+  full preflight the two halves are 25% of the run's CPU (1,182 of 4,759 CPU-seconds on PR #2495's head). Herald's live
+  half, 30%, is herald's entry of the same date. **Ruled** (operator, 2026-12-05: "Yes, mint them", on the profile's
+  recommendation). **For steward:** this entry binds `CAP-175` (realized, no text change) and decomposes as one Story
+  under Epic 117 (117.52): the trigger-map derivation is computed once per run, under a lock in a directory that lives
+  one run, and read by every worker; the prove-row module's cost is first split between building git histories and the
+  node subprocesses `prove_row.run_node` starts (59 of its builders are per-test `_Fix(...)` histories, so few may
+  repeat), and the larger part is cut. **Constraints:** no assertion is removed or weakened; no test is skipped or
+  re-marked; a test that writes into its history still gets its own copy; the coverage reports and floors are the same.
+  No flag (a chore). Owner `spec-pyforge-steward`.

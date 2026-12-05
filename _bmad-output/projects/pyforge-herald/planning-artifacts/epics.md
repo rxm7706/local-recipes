@@ -3621,3 +3621,28 @@ So that a leftover directory cannot turn a retired capability's proof red.
 **Then** the test passes there and in a clean checkout, and fails when a `transport` module or package with source is present
 **And** two new tests, one with a bytecode-only directory and one with a real module and a real package, pin both directions
 **Status:** done
+
+## Epic 72: Herald's test builds stop repeating a build they already made (spec-pyforge-steward:CAP-175)
+
+Minted 2026-12-05 from the station Dream's entry of the same date, "herald's test builds stop repeating a build they already made", on the operator ruling of that day ("Yes, mint them"). A profile of `pyforge-herald-live-test` alone made 49 Astro builds of the docs site, 18 of them distinct, and the builds with the steps they run took about 1,050 of the run's 1,510 CPU-seconds.
+
+**HARD boundaries:**
+- A cached build is copied, never shared: each test reads its own copy, so no test reads another test's output.
+- A build whose key cannot be computed builds as before; the Pages build does not change.
+- No assertion is removed or weakened; no test is skipped or re-marked. No flag, and no capability text of `spec-pyforge-herald` moves.
+
+### Story 72.1: Herald's test builds copy a build already made from the same inputs
+
+As the operator whose PR waits on herald's live half,
+I want a test build whose inputs match a build already made in the run to copy that build instead of making it again,
+So that herald's live half stops spending most of its CPU on repeated Astro builds.
+
+**Type:** chore • **Effort:** M • **Deps:** herald 59.1, herald 61.1 • **FR/AD:** spec-pyforge-steward:CAP-175 (realized here; no text change in this station's Spec); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py` (the build cache beside `astro_build` and `build_site_dir`), `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py` (its own `_astro` call goes through the cache), `src/shared/packages/pyforge-herald/tests/conftest.py`, `src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py` (its `public/` reader holds on a hit), `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` (new), `planning-artifacts/test-architecture.md` (regenerated)
+**Spec:** `planning-artifacts/specs/spec-72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs.md`
+**Given** a profile of `pyforge-herald-live-test` alone on `52e5953e03`: 49 Astro builds, 18 distinct by their build variables and a digest of their inputs directory (one made 12 times, one 9 times, one 7 times), the builds taking 797 to 825 CPU-seconds and the steps they run 250 more, of the run's 1,510
+**When** a test build's key — the child's environment less a named ignore list, each value keyed literally except the named path inputs (`HERALD_PAGES_REPO_ROOT`, `PAGES_BUILD_INPUTS_DIR`, the `NODE_OPTIONS` `--import` file), which are keyed by a digest of their contents and never by their per-test paths, its argv less the output path, and a digest of the build tree it reads less the `public/` and `build/` directories builds write, with the worker copy's root a placeholder throughout — matches a build already made in the run, in any module and any xdist worker
+**Then** the build is copied from the cached output into the test's own output directory, the worker copy's `public/` and `build/` are restored as the build left them, the cached exit code and output are returned, and Astro does not run; the first build under a key holds a lock the others wait on; and a run with the docs-site install present makes no more builds than it has distinct keys, counted from the cache's log
+**And** a build whose key cannot be computed builds as before, the cache lives one run (the controller's base temporary directory under xdist, the process's own otherwise), every test passes with the same assertions, and herald's live half takes less CPU than before, measured the same way
+**Status:** backlog
