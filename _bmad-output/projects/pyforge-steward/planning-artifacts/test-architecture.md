@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: db463be829e3e138
-story_count: 616
+source_fingerprint: 407fa4f4e9bcc775
+story_count: 617
 test_file_count: 191
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 616
+- **Stories parsed:** 617
 - **Epics parsed:** 163
 - **Test files inventoried:** 191 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `db463be829e3e138`
+- **Source fingerprint:** `407fa4f4e9bcc775`
 
 ## Risk Assessment
 
@@ -877,6 +877,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.52 | Steward's two slowest test modules make what they share once per run | none observed |
 | 117.53 | The FILE flag provider is ready when it is set, with no polling wait | none observed |
 | 117.54 | The preflight budget rows match the lanes a full run runs | none observed |
+| 117.55 | The subprocesses the heaviest preflight lanes' tests start are profiled | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |
