@@ -54,8 +54,6 @@ import_or_fail_under_ci(
     "openfeature.contrib.provider.flagd",
     reason="openfeature flagd provider is not installed",
 )
-from openfeature import api
-from openfeature.provider import ProviderStatus
 
 _FIXTURE_KEY = "pyforge.test.fixture"
 _ARGPARSE_USAGE_EXIT = 2
@@ -289,6 +287,9 @@ def test_configure_file_provider_never_sleeps_in_caller_thread(
     tmp_path: Path,
     monkeypatch: pytest.MonkeyPatch,
 ) -> None:
+    from openfeature import api  # noqa: PLC0415 -- after the importorskip above
+    from openfeature.provider import ProviderStatus  # noqa: PLC0415
+
     real_sleep = time.sleep
     caller = threading.current_thread()
 
