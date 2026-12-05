@@ -458,8 +458,8 @@ def test_guild_bound_row(tmp_path: Path) -> None:
 
 def test_the_guild_bound_is_cap_5s_3_gib_in_mib() -> None:
     """spec-pyforge-steward CAP-5 (operator ruling 2026-12-04, Story 163.1): 3 GiB, which ``du -sm`` reports as
-    3,072 MiB. The 2.5 GiB bound (2,560) it replaced was passed by the 2026-12-04 refresh: 2,750 MiB, mostly litellm,
-    which headroom-ai pulls in from 0.40.0 on."""
+    3,072 MiB. The 2.5 GiB bound (2,560) it replaced was passed by the 2026-12-04 refresh: 2,750 MiB, and 240 MiB of the
+    337 MiB it grew by is litellm, which headroom-ai pulls in from 0.40.0 on."""
     assert GUILD_SIZE_BOUND_MIB == 3072  # noqa: PLR2004
 
 

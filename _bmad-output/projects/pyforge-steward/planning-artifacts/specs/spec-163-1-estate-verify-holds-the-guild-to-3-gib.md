@@ -2,7 +2,7 @@
 title: '163.1: estate verify holds the Guild to 3 GiB'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 story: 163-1-estate-verify-holds-the-guild-to-3-gib
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -25,9 +25,11 @@ context:
 
 ## Intent
 
-**Problem:** after the 2026-12-04 estate refresh, CAP-5's bound of 2.5 GiB (2,560 MiB) no longer fit the Guild, which
-measured 2,750 MiB. Of the 337 MiB it grew by, 240 MiB is litellm, which headroom-ai pulls in from 0.40.0 on. The
-operator ruled on 2026-12-04: "increase limit to 3 gb".
+**Problem:** after the 2026-12-04 estate refresh, CAP-5's bound of 2.5 GiB (2,560 MiB) no longer fit the Guild. It
+measured 2,749 MiB in the refresh's own verify and 2,750 MiB in Story 161.1's. Against the 2,412 MiB it measured before
+the refresh, it grew by 337 MiB, and 240 MiB of that is litellm. headroom-ai pulls litellm in from 0.40.0 on: conda-forge
+has no 0.38 or 0.39, and 0.40.0, 0.41.0 and 0.42.0 all depend on `litellm >=1.96.2,<2.0`. The operator ruled on
+2026-12-04: "increase limit to 3 gb".
 
 **Approach:**
 - `GUILD_SIZE_BOUND_MIB` becomes 3072, which is 3 GiB in `du -sm` units.
@@ -78,3 +80,23 @@ With the constant at 3072, `test_a_guild_at_or_under_the_bound_is_ok` still held
 - 2,749 MiB in the refresh's own verify;
 - 2,750 MiB in Story 161.1's full verify;
 - 2,412 MiB on `origin/main` before the refresh (893ded44f3).
+
+The per-package sizes (file blocks summed from each package's `conda-meta` record, hardlinks counted once) are in Story
+161.1's spec and in the steward Dream entry "The estate verify after a refresh reads true".
+
+## Independent review (2026-12-04)
+
+A separate reviewer read the diff at 2d06832f86. Findings taken:
+- The bound test's docstring no longer calls the Guild "mostly litellm". It now says litellm is 240 MiB of the 337 MiB
+  the Guild grew by.
+- This spec states which measurement each figure comes from (2,749 MiB or 2,750 MiB), and why the cut-off is 0.40.0.
+
+Findings not taken:
+- **The SPEC.md route.** It was rendered by an anchor-asserting script with the operator's approval in session. That is
+  the sanctioned form under the session hook, which blocks a direct SPEC.md write (team memory
+  `spec-md-renders-need-operator-approval-in-session`).
+- **The red-first count.** The reviewer derived four failures by reading the tests. The run showed two: the test that
+  compared `bound_mb` still held 2560 then, so its other cases passed.
+- **Stale CAP-5 wording.** The CAP-5 heading's "size bound restated 2026-09-28" marker, and its "lands under" wording,
+  are older text. Changing them needs another render, so they wait for the next render of CAP-5.
+

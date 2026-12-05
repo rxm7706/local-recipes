@@ -11377,7 +11377,7 @@ So that a verify reds on the Guild's growth past 3 GiB and not on the litellm th
 **When** CAP-5's success reads 3 GiB (3,072 MiB) and `GUILD_SIZE_BOUND_MIB` is 3072
 **Then** a verify's `guild-bound` row reads `ok` at 2,750 MiB and at 3,072 MiB, and `red` above 3,072 MiB
 **And** `cfe`'s 2.5 GiB bound (CAP-188) is unchanged
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
