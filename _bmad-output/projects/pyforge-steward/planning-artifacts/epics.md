@@ -8569,7 +8569,7 @@ So that a cut is minted only for a kind of subprocess whose cost is known.
 **When** each of the six runs twice without and once with a recorder from the run's scratch, loaded through a `.pth` file (deleted afterwards) and `PYTEST_ADDOPTS`, that notes for every subprocess a test process starts its argv, its test or phase, its wall time and its CPU with every descendant it reaped (a global `os.waitpid` wrapper calling `os.wait4`, and `RUSAGE_CHILDREN` around `os.system`), plus each test process's own CPU
 **Then** the story spec reports, per lane and per spawner category (`pixi`, `python` by module or script, `git`, `node`, `docker`, shell, other), the subprocesses' CPU, counts and shares, nested test runs and unknown-CPU children on their own lines, the fifteen tests and commands that use the most, and how each lane's recorded CPU splits into test processes, subprocesses and the unattributed rest
 **And** it states each top-level category's ceiling over the six lanes as a share of 117.50's follow-up lane work (46,259.2 CPU-seconds), nested test runs excluded, and names every category at 5% or more as a candidate for a cut story, which the operator mints; no tracked file changes but the story spec and marshal's own bookkeeping (team memory, the steward memlog, the deferred-work ledger, the spec-surface baseline)
-**Status:** backlog
+**Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
