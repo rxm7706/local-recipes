@@ -65,7 +65,7 @@
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/credentials.py": "292793ecd503b9816d963c3216682815ad4e5ebf",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degraded_json.py": "1e02aaa3cc00d14c0d98b9a495420a64243555cb",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/degrading_parquet.py": "b29e11eb6daf153b930f41dfc35c5d5d4501ac59",
-   "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/dependency_history.py": "cf1893efd7dcfd2eaeb3ce6aebc2aea5d4bf2bf0",
+   "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/dependency_history.py": "23625eaebae1e6d179f03961b3d29fb5647209a5",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/identity_sources.py": "9e8b324db3c364c4e23e32adb4c0edbe0ea1fadc",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/incremental_parquet.py": "d1de3002e5748251a7b3d1db2db8e5ddb24fd062",
    "src/shared/packages/pyforge-atlas/src/pyforge/atlas/datasets/json_sources.py": "1e67fa739f85451481962098bfe29e1f74161f15",
@@ -244,7 +244,7 @@
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_core_sources.py": "39230a37d6cea72543ead06c776f8c8d4c6e6aff",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_core_sources_last_good.py": "cbf999b1e9b23ed48b52c48f75e13365e2295e4c",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_credentialed_switch.py": "87249443652b167e600e9534ffb370377733e1c9",
-   "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_dependency_history.py": "f49fc379fe473d7dcafb68a9a4397b2fee2f6a35",
+   "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_dependency_history.py": "dda2cd29841c1c49679f2914389818c3ee242603",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_failure_budget.py": "840a8de3995bf4401c22623bb19578e553f47462",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_github_versions_health.py": "83d484430a8d92c20e694b623d48fd3b1b52ab4b",
    "src/shared/packages/pyforge-atlas/tests/unit/datasets/test_hosts_and_registries.py": "82c44671c12a3a16350248ddce59ae717d05e1a0",
@@ -466,7 +466,7 @@
    "src/shared/packages/pyforge-atlas/wasm/index.html": "d9d52e8471e2e10c8e77e73d95ceb1445bf629fd",
    "src/shared/packages/pyforge-atlas/wasm/package.json": "e8ec7eef8dff664e2910f4fee67ada79e4105d93"
   },
-  "memlog": "ce3d095c2c155f8bd290237663b878a981615007"
+  "memlog": "da90ea3600779f5efa8db73ccd42e205c04481b0"
  },
  "pyforge-doctor/spec-pyforge-doctor": {
   "files": {
