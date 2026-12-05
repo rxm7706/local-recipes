@@ -157,8 +157,50 @@ Status: done
 - `TMPDIR=$HOME/.cache/pyforge-preflight-tmp` for platform-ci-local.
 
 ### Residual risks
-- AC5 triplicate median comparison against `main` on the same machine is not recorded here; expect shorter full-suite vs historical ~92 s polling baseline when merged.
 - Error text for load failures is immediate SDK init failure, not the former `wait_until_ready` timeout wording (prefix contract preserved).
 
 ### Follow-up review
 `followup_review_recommended: false` (two low patches only).
+
+## Measurements (interactive review of the dispatched run, 2026-12-05)
+
+The dispatched run recorded one lane run and deferred AC5. An interactive session measured both ACs on the same
+machine the same day. CPU is user plus system time of the whole process tree. The lane runs with `TMPDIR` on disk.
+
+**AC4 (met).** `pixi run --frozen -e platform-ci-test pytest src/platform/tests/test_openfeature_file_flags.py -q`,
+without xdist, three runs each:
+
+| Files | Runs: wall, CPU | Tests |
+|---|---|---|
+| main's (primary checkout, `b4f4a85e57`) | 68.5 s, 15.3; 66.9 s, 14.8; 68.3 s, 15.0 | 52 passed |
+| the branch (dispatch worktree) | 12.6 s, 12.0; 12.9 s, 11.7; 12.6 s, 11.8 | 54 passed |
+
+**AC5 (met).** `pixi run --frozen -e pyforge-guild platform-ci-local-test` alone, rounds alternating main's files and
+the branch. Each step's time is its log file's first-to-last write.
+
+| Files, checkout | Runs: lane wall, CPU, full-suite step | Medians: full suite, policy suite, mypy | Full suite's tests |
+|---|---|---|---|
+| main's, primary | 111.2 s, 255.3, 88 s; 111.2 s, 254.8, 87 s; 113.7 s, 255.8, 90 s | 88 s, 10 s, 2 s | 1635 passed, 16 skipped |
+| branch, dispatch worktree | 111.0 s, 296.9, 82 s; 112.3 s, 296.0, 82 s; 111.4 s, 296.6, 84 s | 82 s, 12 s, 3 s | 1630 passed, 23 skipped |
+| main's, dispatch worktree | 131.7 s, 298.9, 99 s; 126.4 s, 298.4, 97 s | 98 s, 13 s, 2.5 s | 1628 passed, 23 skipped |
+| branch, dispatch worktree (`-rs`) | 110.4 s, 296.2, 81 s | 81 s, 11 s, 3 s | 1630 passed, 23 skipped |
+
+- In one checkout, the branch's full-suite step takes 81 s against main's files' 97 to 99 s, and the lane 110 s against
+  126 to 132 s; CPU is the same (296 against 298 to 299 CPU-seconds).
+- Across checkouts the full-suite median falls from 88 to 82 s. The policy suite's median grows by 2 s (10 to 12 s),
+  within the "more than 10% and more than 2 s" bound; in one checkout it falls (13 to 11 s). No other step grows by
+  more than a second.
+- The dispatch worktree skips 7 more tests than the primary checkout with either set of files. The skip reasons are the
+  same for both: `platform-object-storage` is not installed there, `STATION_CLI_LIVE_ROOT` names no checkout, and the
+  warden fleet target config is absent. Its 1,630 passed are main's files' 1,628 plus this story's two new tests. The
+  higher CPU of the worktree runs is also the checkout's: main's files there take as much.
+
+## Interactive review (2026-12-05)
+
+Reviewed in a session separate from the implementer's:
+- `configure_file_provider` and the two new tests match the spec.
+- The pre-existing `test_unreadable_tree_raises_after_timeout` covers AC2's non-JSON case.
+- Spec-surface reports no drift.
+- The one change: a team-memory record the run added (`.claude/memory/project/story-117-53-...`) described the story,
+  not a reusable rule, so it is removed with its hub line.
+
