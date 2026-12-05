@@ -18,9 +18,9 @@ import sys
 from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 
+import prove_row_repo_cache
 import pytest
 
-import prove_row_repo_cache
 from pyforge.steward import prove_row
 from pyforge.steward.preflight_verify import PreflightDuty
 

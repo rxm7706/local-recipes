@@ -19,15 +19,14 @@ runs every lane it guards; a test that proves what the steps select needs a ``ba
 from __future__ import annotations
 
 import os
-import shutil
 import shlex
+import shutil
 import subprocess
 from collections.abc import Iterator
 from pathlib import Path
 
-import pytest
-
 import prove_row_repo_cache as _prove_row_repo_cache
+import pytest
 
 _TRIGGER_MAP_ENV = "STEWARD_TRIGGER_MAP_SHARED_ROOT"
 _DERIVATION_BUILD_PROBE = "derivation-build.count"

@@ -1516,7 +1516,9 @@ def derive_all(jobs: Sequence[Job], pixi: Mapping) -> dict[str, JobReads]:
             staging.write_text(json.dumps(_serialize_derivation(by_output)), encoding="utf-8")
             staging.replace(target)
             probe = shared / DERIVATION_BUILD_PROBE
-            probe.write_text(str(int(probe.read_text(encoding="utf-8")) + 1 if probe.is_file() else 1), encoding="utf-8")
+            probe.write_text(
+                str(int(probe.read_text(encoding="utf-8")) + 1 if probe.is_file() else 1), encoding="utf-8"
+            )
             return by_output
     # Story 117.26: per-job locks when the run shares ``$TMPDIR`` only (unit tests of ``derive_shared``).
     order = _worker_order(jobs)
