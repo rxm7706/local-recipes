@@ -13,17 +13,13 @@ post --sha <sha> --wait <seconds>``, which polls ``repos/<repo>/commits/<sha>`` 
 writes ``<sha>.timeout`` beside the receipt at its bound. The same verb run by hand after a push posts a recorded
 receipt, and refuses (exit 2) a SHA no green full run recorded.
 
-**The run it names (Story 157.3, 117.49).** The description has one fixed shape, ``full run <run_id> head <sha>
-lanes <n> reused <r> proved <k> unjudged <m>``: the journal run that earned it, the commit, its lanes, those of them a
-full run of an earlier commit it descends from judged (Story 117.49; ``reused 0`` when it ran every lane), the rows its
-``preflight-prove-rows`` lane proved and the hunks that lane did not judge. At most 136 characters with three-digit
-counts, inside GitHub's 140 (the ``pr-preflight `` prefix of the 2026-11-30 shape went; with ``reused <r>`` added it
-would have reached 149). The record stores the run's id and the
+**The run it names (Story 157.3).** The description has one fixed shape, ``pr-preflight full run <run_id> head <sha>
+lanes <n> proved <k> unjudged <m>``: the journal run that earned it, the commit, its lanes, the rows its
+``preflight-prove-rows`` lane proved and the hunks that lane did not judge. The record stores the run's id and the
 worktree whose journal holds it (``repo_root``; records live machine-wide, journals per worktree), and ``receipt
 post`` posts only a record whose run ``after_run`` would itself have recorded: that worktree's journal shows it green,
-full, on that SHA, on a tree that was clean and did not move while it ran, with the prove-rows lane ok or covered, and
-each lane it reused backed by a green full run of the same journal, on a commit the receipt's SHA descends from, that
-ran the lane green. Any other record, one of the 2026-11-29 shape included, is refused (exit 2) and nothing is posted; a record written by hand
+full, on that SHA, on a tree that was clean and did not move while it ran, with the prove-rows lane ok or covered. Any
+other record, one of the 2026-11-29 shape included, is refused (exit 2) and nothing is posted; a record written by hand
 that names such a run is the genuine one's twin. A green journal line written by hand beside such a record is not
 caught: those are local files, and that route stays instruction-only, as a ``curl`` that posts a status does; the
 session hook denies a ``gh api`` status write.
@@ -39,7 +35,7 @@ import json
 import os
 import sys
 import time
-from collections.abc import Callable, Mapping, Sequence
+from collections.abc import Callable, Mapping
 from dataclasses import dataclass, field
 from datetime import UTC, datetime
 from pathlib import Path
@@ -114,15 +110,7 @@ def _receipt_path(deps: ReceiptDeps, sha: str) -> Path:
 
 
 def record(
-    deps: ReceiptDeps,
-    sha: str,
-    *,
-    run_id: str,
-    repo_root: Path,
-    lanes: int,
-    reused: int = 0,
-    proved: int = 0,
-    unjudged: int = 0,
+    deps: ReceiptDeps, sha: str, *, run_id: str, repo_root: Path, lanes: int, proved: int = 0, unjudged: int = 0
 ) -> Path:
     path = _receipt_path(deps, sha)
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -133,7 +121,6 @@ def record(
         "run_id": run_id,
         "repo_root": str(repo_root.resolve()),
         "lanes": lanes,
-        "reused": reused,
         "proved": proved,
         "unjudged": unjudged,
         "recorded_at": datetime.now(tz=UTC).isoformat(),
@@ -148,10 +135,10 @@ def _on_origin(deps: ReceiptDeps, sha: str) -> bool:
     return code == 0
 
 
-def _post(deps: ReceiptDeps, sha: str, *, run_id: str, lanes: int, reused: int, proved: int, unjudged: int) -> bool:
-    # The receipt's one shape (Stories 157.3, 117.49), which the Detectors step validates against the pull request's
-    # head: at most 136 characters with three-digit counts, inside GitHub's 140.
-    description = f"full run {run_id} head {sha} lanes {lanes} reused {reused} proved {proved} unjudged {unjudged}"
+def _post(deps: ReceiptDeps, sha: str, *, run_id: str, lanes: int, proved: int, unjudged: int) -> bool:
+    # The receipt's one shape (Story 157.3), which the Detectors step validates against the pull request's head: at
+    # most 138 characters with three-digit counts, inside GitHub's 140.
+    description = f"pr-preflight full run {run_id} head {sha} lanes {lanes} proved {proved} unjudged {unjudged}"
     code, output = deps.gh(
         [
             "api", "-X", "POST", f"repos/{REPOSITORY}/statuses/{sha}",
@@ -174,21 +161,13 @@ def _post(deps: ReceiptDeps, sha: str, *, run_id: str, lanes: int, reused: int, 
 
 
 def on_green_full_run(
-    deps: ReceiptDeps,
-    sha: str,
-    *,
-    run_id: str,
-    repo_root: Path,
-    lanes: int,
-    reused: int = 0,
-    proved: int = 0,
-    unjudged: int = 0,
+    deps: ReceiptDeps, sha: str, *, run_id: str, repo_root: Path, lanes: int, proved: int = 0, unjudged: int = 0
 ) -> str:
     """Record the receipt, then post it now (``posted``), or hand it to a detached waiter (``waiting``), which reads
     the worktree to judge it by from the record (``repo_root``), never its own working directory."""
-    record(deps, sha, run_id=run_id, repo_root=repo_root, lanes=lanes, reused=reused, proved=proved, unjudged=unjudged)
+    record(deps, sha, run_id=run_id, repo_root=repo_root, lanes=lanes, proved=proved, unjudged=unjudged)
     if _on_origin(deps, sha):
-        posted = _post(deps, sha, run_id=run_id, lanes=lanes, reused=reused, proved=proved, unjudged=unjudged)
+        posted = _post(deps, sha, run_id=run_id, lanes=lanes, proved=proved, unjudged=unjudged)
         return "posted" if posted else "post-failed"
     deps.spawn(
         [
@@ -207,65 +186,8 @@ def on_green_full_run(
     return "waiting"
 
 
-def _reused_lanes(
-    root: Path, entries: Sequence[Mapping[str, object]], run: Mapping[str, object], sha: str
-) -> int | str:
-    """How many lanes of ``run`` it reused, when the journal backs each one (Story 117.49), else why it does not.
-
-    A lane with status ``reused`` names the run that judged it (``reused_from``); that run must be in the journal,
-    green, full, on a commit ``sha`` descends from, and must itself have run the lane green (status ``ok``: reuse does
-    not chain). A reuse record (Story 117.17) has no lanes of its own: it counts those of the run it reused that it
-    covers, and none when the journal holds no such run.
-    """
-    from .preflight import SCOPE_FULL, STATUS_REUSED, is_ancestor  # noqa: PLC0415 -- preflight imports this module
-
-    def full_run(run_id: object) -> Mapping[str, object] | None:
-        found = None
-        for entry in entries:
-            if entry.get("run_id") == run_id and isinstance(entry.get("lanes"), list):
-                found = entry
-        return found
-
-    underlying = run
-    covered: set[str] | None = None
-    if not isinstance(run.get("lanes"), list):
-        found = full_run(run.get("reused_run_id"))
-        lanes_covered = run.get("lanes_covered")
-        if found is None or not isinstance(lanes_covered, list):
-            return 0  # the journal shows no run behind the reuse, so it shows no reused lane to count
-        underlying, covered = found, {str(label) for label in lanes_covered}
-    count = 0
-    for lane in underlying.get("lanes") or []:  # type: ignore[attr-defined]
-        if not isinstance(lane, Mapping) or lane.get("status") != STATUS_REUSED:
-            continue
-        task, environment = str(lane.get("task")), str(lane.get("environment"))
-        if covered is not None and f"{task}@{environment}" not in covered:
-            continue
-        source = full_run(lane.get("reused_from"))
-        source_lanes = {
-            (str(entry.get("task")), str(entry.get("environment"))): entry.get("status")
-            for entry in (source.get("lanes") or [] if source else [])  # type: ignore[attr-defined]
-            if isinstance(entry, Mapping)
-        }
-        head = source.get("head_sha") if source else None
-        if (
-            source is None
-            or source.get("verdict") != "ok"
-            or source.get("mode") != SCOPE_FULL
-            or source_lanes.get((task, environment)) != "ok"
-            or not isinstance(head, str)
-            or not is_ancestor(root, head, sha)
-        ):
-            return (
-                f"the lane {task}@{environment} was reused from run {lane.get('reused_from')}, which no green full run "
-                f"of this journal on a commit {sha[:12]} descends from ran green"
-            )
-        count += 1
-    return count
-
-
-def _recorded_run(path: Path, sha: str) -> tuple[str, int, int, int, int] | str:
-    """``(run_id, lanes, reused, proved, unjudged)`` of the journal run a recorded receipt names, or why ``receipt post``
+def _recorded_run(path: Path, sha: str) -> tuple[str, int, int, int] | str:
+    """``(run_id, lanes, proved, unjudged)`` of the journal run a recorded receipt names, or why ``receipt post``
     refuses it (Story 157.3): the record names a run (``run_id``) and the worktree that recorded it (``repo_root``),
     and that worktree's journal shows the run green, full and on ``sha``, on a clean tree that did not move while it
     ran (``tree`` set, as ``after_run`` requires), with the ``preflight-prove-rows`` lane ok (a run's ``lanes``) or
@@ -302,19 +224,8 @@ def _recorded_run(path: Path, sha: str) -> tuple[str, int, int, int, int] | str:
     counts = _prove_rows_counts(Path(root), run)
     if isinstance(counts, str):
         return counts
-    entries = [entry for entry in map(_loads, lines) if isinstance(entry, dict)]
-    reused = _reused_lanes(Path(root), entries, run, sha)
-    if isinstance(reused, str):
-        return reused
     lanes_run = run.get("lanes") or run.get("lanes_covered") or []
-    return run_id, len(lanes_run) if isinstance(lanes_run, list) else 0, reused, counts[0], counts[1]
-
-
-def _loads(line: str) -> object:
-    try:
-        return json.loads(line)
-    except json.JSONDecodeError:
-        return None
+    return run_id, len(lanes_run) if isinstance(lanes_run, list) else 0, counts[0], counts[1]
 
 
 def post_recorded(deps: ReceiptDeps, sha: str, *, wait_s: int) -> int:
@@ -327,7 +238,7 @@ def post_recorded(deps: ReceiptDeps, sha: str, *, wait_s: int) -> int:
     if isinstance(run, str):
         print(f"preflight receipt: {sha[:12]}: {run}", file=sys.stderr)
         return EXIT_NO_RECEIPT
-    run_id, lanes, reused, proved, unjudged = run
+    run_id, lanes, proved, unjudged = run
     deadline = deps.clock() + max(wait_s, 0)
     while not _on_origin(deps, sha):
         if deps.clock() >= deadline:
@@ -337,7 +248,7 @@ def post_recorded(deps: ReceiptDeps, sha: str, *, wait_s: int) -> int:
             )
             return EXIT_NOT_POSTED
         deps.sleep(_POLL_S)
-    posted = _post(deps, sha, run_id=run_id, lanes=lanes, reused=reused, proved=proved, unjudged=unjudged)
+    posted = _post(deps, sha, run_id=run_id, lanes=lanes, proved=proved, unjudged=unjudged)
     return EXIT_POSTED if posted else EXIT_NOT_POSTED
 
 
@@ -357,16 +268,6 @@ def _last_journal_record(repo_root: Path) -> Mapping[str, object] | None:
         if isinstance(record_, dict) and "head_sha" in record_:  # a run's or a reuse's record, never an install phase
             return record_
     return None
-
-
-def _journal_entries(repo_root: Path) -> list[Mapping[str, object]]:
-    from .preflight import JOURNAL_RELATIVE  # noqa: PLC0415
-
-    try:
-        lines = (repo_root / JOURNAL_RELATIVE).read_text(encoding="utf-8").splitlines()
-    except OSError:
-        return []
-    return [entry for entry in map(_loads, lines) if isinstance(entry, dict)]
 
 
 def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | None = None) -> str | None:
@@ -391,17 +292,12 @@ def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | N
             print(f"preflight: {CONTEXT} receipt for {head[:12]}: not posted, {counts}", file=sys.stderr)
             return None
         proved, unjudged = counts
-        reused = _reused_lanes(repo_root, _journal_entries(repo_root), last, head)
-        if isinstance(reused, str):
-            print(f"preflight: {CONTEXT} receipt for {head[:12]}: not posted, {reused}", file=sys.stderr)
-            return None
         outcome = on_green_full_run(
             deps or ReceiptDeps(),
             head,
             run_id=str(last.get("run_id") or ""),
             repo_root=repo_root,
             lanes=len(lanes_run) if isinstance(lanes_run, list) else 0,
-            reused=reused,
             proved=proved,
             unjudged=unjudged,
         )

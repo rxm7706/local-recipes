@@ -8626,36 +8626,3 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   severity: low
   promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
-
-### DW-steward-117-49: A corrupt journal line skipped by JSON parse is never withdrawn as red.
-
-- source_spec: `planning-artifacts/specs/spec-117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from.md`
-  summary: A corrupt journal line skipped by JSON parse is never withdrawn as red.
-  evidence: `_journal_records` skips malformed lines; a later red run on that line would not enter `withdrawn`. Unverified without a fixture corrupt journal.
-  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:593
-  origin: spec-deferred 8cbc3c73dd64 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium (unverified)
-  promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
-### DW-steward-117-49-2: Duplicate `run_id` rows make receipt validation use the last journal match.
-
-- source_spec: `planning-artifacts/specs/spec-117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from.md`
-  summary: Duplicate `run_id` rows make receipt validation use the last journal match.
-  evidence: `_reused_lanes` scans for the last matching run_id; duplicate ids are not tested. Unverified whether the journal can contain duplicates in practice.
-  location: src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:222
-  origin: spec-deferred a85f3decd500 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium (unverified)
-  promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open
-
-### DW-steward-117-49-3: Past-the-tree derivation may miss reads via non-literal subprocess argv.
-
-- source_spec: `planning-artifacts/specs/spec-117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from.md`
-  summary: Past-the-tree derivation may miss reads via non-literal subprocess argv.
-  evidence: Meta derivation is static; lanes whose reads hide in generated commands may be absent until the meta test fails. Unverified gap list beyond fail-by-name.
-  location: src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py:1
-  origin: spec-deferred 2c5f301d882c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
-  severity: medium (unverified)
-  promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
-  status: open

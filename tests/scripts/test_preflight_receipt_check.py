@@ -164,10 +164,7 @@ def test_preflight_receipt_check_reads_its_bound_from_the_environment() -> None:
 # name raises in the test (Story 157.1, rule 4).
 
 RUN = "3f2b8c4e-9d1a-4c6b-8e7f-0a1b2c3d4e5f"
-# steward Story 117.49: the shape a run posts from then on counts the lanes it reused from an earlier green full run;
-# the 2026-11-30 shape, which has no such count, is still accepted.
-NEW_SHAPE = f"full run {RUN} head {HEAD} lanes 42 reused 5 proved 3 unjudged 0"
-LEGACY_SHAPE = f"pr-preflight full run {RUN} head {HEAD} lanes 42 proved 3 unjudged 0"
+NEW_SHAPE = f"pr-preflight full run {RUN} head {HEAD} lanes 42 proved 3 unjudged 0"
 OLD_SHAPE = "a full pr-preflight passed on this commit (42 lanes)"
 
 
@@ -221,51 +218,8 @@ def test_157_3_check_fails_a_malformed_run_id_or_another_commits_sha(capsys) -> 
         NEW_SHAPE.replace(HEAD, "a" * 40),
         NEW_SHAPE.replace("lanes 42", "lanes 0"),
         NEW_SHAPE + " and more",
-        f"full run {RUN} head {HEAD.upper()} lanes 42 reused 5 proved 3 unjudged 0",
         f"pr-preflight full run {RUN} head {HEAD.upper()} lanes 42 proved 3 unjudged 0",
     ):
         code, out, _now = _check(description, capsys)
         assert code == 1, description
         assert repr(description) in out, description
-
-
-# --- steward Story 117.49 (CAP-159): the receipt counts the lanes it reused -----------------------------------------
-
-
-def test_117_49_check_passes_the_2026_11_30_shape_beside_the_new_one(capsys) -> None:
-    for description in (LEGACY_SHAPE, NEW_SHAPE):
-        code, out, now = _check(description, capsys)
-
-        assert code == 0, (description, out)
-        assert now == 0 and "::warning::" not in out, description
-
-
-def test_117_49_check_passes_a_run_that_reused_nothing_or_every_lane(capsys) -> None:
-    for reused in (0, 42):
-        code, out, _now = _check(NEW_SHAPE.replace("reused 5", f"reused {reused}"), capsys)
-
-        assert code == 0, (reused, out)
-
-
-def test_117_49_check_fails_a_reused_count_above_the_lane_count_or_not_a_number(capsys) -> None:
-    for description in (
-        NEW_SHAPE.replace("reused 5", "reused 43"),
-        NEW_SHAPE.replace("reused 5", "reused five"),
-        NEW_SHAPE.replace("reused 5", "reused -1"),
-        NEW_SHAPE.replace("reused 5", "reused "),
-        NEW_SHAPE.replace(" reused 5", ""),  # the new shape without its count is neither shape
-        NEW_SHAPE.replace("lanes 42 reused 5", "reused 5 lanes 42"),
-    ):
-        code, out, now = _check(description, capsys)
-
-        assert code == 1, description
-        assert now >= 600, "the step waits on to its bound"
-        assert repr(description) in out, description
-
-
-def test_117_49_the_longest_new_shape_fits_githubs_140_characters(capsys) -> None:
-    description = f"full run {RUN} head {HEAD} lanes 999 reused 999 proved 999 unjudged 999"
-
-    assert len(description) <= 136 < 140
-    code, out, _now = _check(description, capsys)
-    assert code == 0, out

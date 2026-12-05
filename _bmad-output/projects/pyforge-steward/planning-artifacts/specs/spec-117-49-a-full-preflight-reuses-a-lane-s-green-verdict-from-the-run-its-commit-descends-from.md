@@ -18,28 +18,7 @@ context:
   - docs/dreams/pyforge-steward.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-17-a-push-reuses-the-green-verdict-its-tree-already-has.md
 warnings: []
-deferred:
-  - summary: >-
-      A corrupt journal line skipped by JSON parse is never withdrawn as red.
-    evidence: |-
-      `_journal_records` skips malformed lines; a later red run on that line would not enter `withdrawn`. Unverified without a fixture corrupt journal.
-    location: >-
-      src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py:593
-    severity: medium (unverified)
-  - summary: >-
-      Duplicate `run_id` rows make receipt validation use the last journal match.
-    evidence: |-
-      `_reused_lanes` scans for the last matching run_id; duplicate ids are not tested. Unverified whether the journal can contain duplicates in practice.
-    location: >-
-      src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py:222
-    severity: medium (unverified)
-  - summary: >-
-      Past-the-tree derivation may miss reads via non-literal subprocess argv.
-    evidence: |-
-      Meta derivation is static; lanes whose reads hide in generated commands may be absent until the meta test fails. Unverified gap list beyond fail-by-name.
-    location: >-
-      src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py:1
-    severity: medium (unverified)
+deferred: []
 ---
 
 <intent-contract>
@@ -205,54 +184,48 @@ Reuse does not chain, so a second follow-up commit after a lane-reusing run runs
 derivation (a lane's reads past the tree taken per test file rather than per lane) is the open way to a larger share;
 Story 117.50 measures test-level reuse.
 
-## Review Triage Log
-
-### 2026-12-05 — Review pass
-- verdicts: 18 findings — high 0, medium 2, low 1, false 12, maybe-false 3
-- findings:
-  - `[false]` `[reject]` Touched-scope lane reuse gap — `run_preflight` gates `_reuse_lanes_from_earlier_run` on `scope == SCOPE_FULL` at `preflight.py:2107`.
-  - `[false]` `[reject]` Verification-gap touched journal `reused` — same guard; touched runs never enter lane reuse.
-  - `[medium]` `[patch]` `_ANCESTRY_PROBES` counted every full journal row, not ancestor probes only — moved the increment to after `is_below(head)`.
-  - `[low]` `[patch]` How-to cited `tests/meta/…` instead of the steward package path — corrected in `docs/how-to/run-and-read-pr-preflight.md`.
-  - `[low]` `[patch]` Meta module docstring named `reusable_lanes` — updated to `plan_lane_reuse`.
-  - `[false]` `[reject]` Missing receipt shape in how-to — deferral how-to and receipt tests document the Detectors shape; run-and-read covers journal reuse.
-  - `[false]` `[reject]` oracle-map CAP-175 vs CAP-159 split — CAP-175 owns the meta derivation test row; CAP-159 owns implementation.
-  - `[false]` `[reject]` No `test_preflight_budget.py` for reused timings — budget skip is indirect coverage in lane-reuse tests; not introduced regression.
-  - `[false]` `[reject]` Memlog missing at review time — added steward and doctor surface-reconcile entries before finalize.
-  - `[false]` `[reject]` AC9 missing in spec — AC9 is in `<intent-contract>` Verification section.
-  - `[false]` `[reject]` CI only shape-checks `reused` — spec AC7 explicitly keeps journal proof on `receipt post` only.
-  - `[false]` `[reject]` AC8 needs committed replay script — AC8 deliverable is the recorded replay in this spec; not a CI gate.
-  - `[false]` `[reject]` Fail-closed on first non-qualifying descendant undocumented — matches Approach and AC3; tested via wrong-day/red-newest fixtures.
-  - `[maybe-false]` `[defer]` Malformed journal line skipped then red withdrawal missed — would need corrupt journal; severity medium (unverified).
-  - `[maybe-false]` `[defer]` Duplicate `run_id` rows pick last journal entry — no test; severity medium (unverified).
-  - `[maybe-false]` `[defer]` Static derivation misses non-literal subprocess reads — meta test fails on drift; severity medium (unverified).
-  - `[low]` `[reject]` Meta derivation gap list undocumented — follow-up is Story 117.50; fix cost exceeds direct correction.
-
 ## Auto Run Result
 
-Status: done
+**Status:** done. The story stops at the measurement (operator decision, 2026-12-05): no lane reuse lands. Only AC9's
+test fix lands.
 
-### Summary
-Full-scope `pr-preflight` reuses green lane verdicts from the newest qualifying ancestral full run when CI rules leave a lane out of the diff since, journals `reused`/`reused_from`, always runs past-the-tree and prove-rows lanes, and posts receipts with `reused <r>` within GitHub's 140-character limit.
+### What the dispatched run built, and why it does not land
 
-### Files changed
-- `preflight.py` / `preflight_ci.py` / `preflight_budget.py` / `preflight_receipt.py` — lane reuse planning, scratch `select_lanes_since`, budget medians, receipt validation.
-- `scripts/preflight_receipt_check.py` — accepts the 2026-12-05 receipt shape.
-- Unit and meta tests plus oracle-map and how-to updates; AC8 replay recorded in this spec.
+The dispatched run (`pyforge-steward-20261205T172005769Z-da6a31b1`, PR #2505) built the lane reuse this spec
+describes: about 1,900 lines over 20 files, about 900 of them code and tests. Landing was refused for the missing
+`pyforge/preflight-full` receipt, as every dispatch's first landing is, and the run was reviewed before a second try.
 
-### Review
-- Patches applied: 3 (`_ANCESTRY_PROBES` counting, how-to path, meta docstring).
-- Deferred: 3 maybe-false journal/derivation edges.
-- Rejected: 12 findings (out of scope, by design, or not worth fix).
+Its AC8 replay (above) found the story would reuse 2.6% of budgeted lane work, against a 32.7% upper bound. The two
+replay figures are the dispatched run's; its replay script was not committed and was not re-run here. Checked here the
+same day against `docs/governance/preflight-budgets.toml`, each lane weighted by its `[work]` row where it has one,
+else its `[lanes]` seconds. The file budgets 52 lanes, 5,080 in all. The story always runs 34 lanes:
+`preflight-prove-rows` and the 33 it found reading past the tree. The 32 of them with a budget row hold 4,620, or
+90.9%. The other two, `platform-ci-local-test` and `preflight-prove-rows`, have no row, so the true share is higher.
+No follow-up commit, however small, could save more than about 9% of a full run's budgeted work.
 
-### Follow-up review recommendation
-`followup_review_recommended: false` — one medium patch only; no unverified high-risk surface left unnamed.
+The cost against that saving:
+- Lane reuse puts new judging code into the gate that decides whether a commit is green, with a new receipt shape
+  and a new way to post a green the lanes did not run.
+- The dispatched review deferred three unverified medium findings in that code's journal handling.
 
-### Verification
-- Steward spec suite: 173 passed (`test_preflight_lane_reuse`, receipt, verdict reuse, past-tree meta, trigger map).
-- `tests/scripts/test_preflight_receipt_check.py`: 13 passed.
-- `python scripts/spec_surface_reconcile.py`: exit 0 after memlog entries on `spec-pyforge-steward` and `spec-pyforge-doctor`.
+So no reuse code, test, how-to or oracle-map change lands. The three deferred entries are dropped with the code they
+named. The dispatched run's team-memory record described the story, not a rule, and is removed.
 
-### Residual risks
-- Large local journals with more than 100 ancestral full runs stop reuse (cap by design).
-- Measured saving is ~2.6% of budgeted lane work; most station lanes always run because tests read git state.
+### What lands: AC9
+
+`test_receipt_after_run_never_raises` clears `PYFORGE_PREFLIGHT_SKIP`, as its siblings in
+`tests/unit/test_preflight_receipt.py` do. Under `PYFORGE_PREFLIGHT_SKIP=1` on main's files the test fails: `after_run`
+returns before the failing `gh`, so the asserted warning never prints (1 failed, 12 passed, `-k after_run`). With the
+fix, all 34 tests of the module pass under the same variable.
+
+### Acceptance criteria
+
+- AC1 to AC7: not met. The code that met them in the dispatched run's own tests does not land.
+- AC8: met. The replay above records the 2.6% saving beside the 32.7% upper bound, and the 90.9% ceiling check is
+  recorded here.
+- AC9: met (above).
+
+### Where the larger share is
+
+The always-run lanes hold nine tenths of the work, so a larger cut has to come from inside them, test by test. That
+is the question Story 117.50 measures. A per-test-file derivation of reads past the tree is the path the replay names.

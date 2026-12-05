@@ -10,13 +10,9 @@ commit -- ``pull_request.head.sha``, never the merge ref ``GITHUB_SHA`` -- for a
 receipt's shape on that head, and exits 1 at the bound. A pull request whose diff touches only ``recipes/`` needs no
 receipt and passes at once; so does any run that is not on a pull request.
 
-**The shape (steward Stories 157.3 and 117.49, CAP-159).** The description must read ``full run <uuid4> head <the pull
-request's head SHA> lanes <1 or more> reused <0 to the lane count> proved <0 or more> unjudged <0 or more>`` (at most
-136 characters with three-digit counts; Story 117.49 counts the lanes a run reused from an earlier green full run of a
-commit it descends from), or the 2026-11-30 shape, ``pr-preflight full run <uuid4> head <the head SHA> lanes <1 or
-more> proved <0 or more> unjudged <0 or more>``, which a receipt already posted keeps. A success status of the context
-that does not -- a reused count above the lane count and a count that is not a number included -- is quoted in a
-``::warning::`` and does not count; the step waits on to its bound. What that proves, plainly:
+**The shape (steward Story 157.3, CAP-159).** The description must read ``pr-preflight full run <uuid4> head <the pull
+request's head SHA> lanes <1 or more> proved <0 or more> unjudged <0 or more>``. A success status of the context that
+does not is quoted in a ``::warning::`` and does not count; the step waits on to its bound. What that proves, plainly:
 the shape is no secret, and CI cannot read the local journal the run id names. It stops an agent's hand-made status, a
 receipt of the old shape and a description copied from another commit. A person holding a token that can post statuses
 can still type a valid one, and so can a ``curl`` or a script that calls the statuses API with a token: those routes
@@ -68,30 +64,12 @@ def bound_from(environ: Mapping[str, str]) -> int:
     return value if value > 0 else DEFAULT_BOUND_S
 
 
-#: The receipt's shape (Stories 157.3, 117.49): the journal run, the commit it ran, its lanes, those of them reused from
-#: an earlier green full run, the rows its prove-rows lane proved and the hunks that lane did not judge.
+#: The receipt's one shape (Story 157.3): the journal run, the commit it ran, its lanes, the rows its prove-rows lane
+#: proved and the hunks that lane did not judge.
 RECEIPT_RE = re.compile(
-    r"full run [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} "
-    r"head (?P<head>[0-9a-f]{40}) lanes (?P<lanes>[1-9][0-9]*) reused (?P<reused>[0-9]+) "
-    r"proved [0-9]+ unjudged [0-9]+"
-)
-#: The 2026-11-30 shape, which carries no reused count: accepted beside the new one.
-LEGACY_RECEIPT_RE = re.compile(
     r"pr-preflight full run [0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12} "
     r"head (?P<head>[0-9a-f]{40}) lanes [1-9][0-9]* proved [0-9]+ unjudged [0-9]+"
 )
-
-
-def receipt_head(description: str) -> str | None:
-    """The head SHA a description names when it has a receipt's shape, else ``None``: either shape, and in the new one
-    a reused count no larger than the lane count."""
-    legacy = LEGACY_RECEIPT_RE.fullmatch(description)
-    if legacy is not None:
-        return legacy.group("head")
-    match = RECEIPT_RE.fullmatch(description)
-    if match is not None and int(match.group("reused")) <= int(match.group("lanes")):
-        return match.group("head")
-    return None
 
 
 def _has_receipt(statuses: Iterable[Mapping[str, Any]], head: str, warned: set[str]) -> bool:
@@ -102,14 +80,14 @@ def _has_receipt(statuses: Iterable[Mapping[str, Any]], head: str, warned: set[s
         if status.get("context") != CONTEXT or status.get("state") != "success":
             continue
         description = str(status.get("description") or "")
-        if receipt_head(description) == head:
+        match = RECEIPT_RE.fullmatch(description)
+        if match is not None and match.group("head") == head:
             found = True
         elif description not in warned:
             warned.add(description)
             print(
                 f"::warning::a {CONTEXT} success status on {head[:12]} does not have the receipt's shape "
-                f"(full run <run id> head <this head> lanes <n> reused <r> proved <k> unjudged <m>, r no more than n) "
-                f"and does not "
+                f"(pr-preflight full run <run id> head <this head> lanes <n> proved <k> unjudged <m>) and does not "
                 f"count: {description!r}"
             )
     return found
