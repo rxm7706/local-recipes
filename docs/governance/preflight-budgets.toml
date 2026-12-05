@@ -24,11 +24,11 @@
 # rows for the three lanes that had none: `test-ci@cfe` (Story 117.48),
 # `platform-ci-local-test@pyforge-guild` (Story 153.2) and `preflight-prove-rows@pyforge-guild`
 # (Story 157.2). Their values are one measured full-scope run's, run 2aba248a on bd879d4d63
-# (48 lanes, every workflow fired; 16 threads; TMPDIR off tmpfs), each lane's seconds and
-# cpu_seconds rounded, at least 1. That run gave `test-ci@cfe` two xdist workers, the share of
-# a lane with no row; `preflight-prove-rows` resolved no fixed row there.
+# (48 of 53 lanes, every workflow that watches pixi.toml fired; 16 threads; TMPDIR off tmpfs),
+# each lane's seconds and cpu_seconds rounded, at least 1. That run gave `test-ci@cfe` two
+# xdist workers; `preflight-prove-rows` resolved no fixed row there.
 # steward's tests/meta/test_preflight_budget_keys.py fails when a row names no lane of a full
-# run, or a lane of a full run has no row in either table.
+# run, or a lane of a full run is missing from [lanes] or from [work].
 #
 # CHANGING THIS FILE IS A GOVERNANCE ACT — same convention as
 # coverage-thresholds.toml beside it.

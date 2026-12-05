@@ -9,4 +9,4 @@ A full pr-preflight measures only the lanes CI's rules select for the diff, so a
 
 **Why:** steward Story 117.54 (2026-12-05) needed measured rows for three lanes; no journal held a green run of them, and the branch's own diff selected none of the heavy ones.
 
-**How to apply:** run it as its own systemd-run --user unit with TMPDIR off tmpfs, keep the tree untouched until it ends, and say in the record that a lane with no budget row ran on the minimum xdist share.
+**How to apply:** run it as its own systemd-run --user unit with TMPDIR off tmpfs, keep the tree untouched until it ends, and record how many xdist workers each measured lane ran on, since that changes its seconds.

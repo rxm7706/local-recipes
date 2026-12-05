@@ -36,8 +36,8 @@ the keys with a full run's 53 lanes, `preflight.list_preflight_lanes(pixi.toml, 
 - Three lanes have no row in either table: `test-ci@cfe`, which Story 117.48 added on 2026-12-04 in the environment
   Story 159.2 made; `platform-ci-local-test@pyforge-guild` (Story 153.2); and `preflight-prove-rows@pyforge-guild`
   (Story 157.2).
-- So a fresh worktree orders those three at `UNKNOWN_LANE_SECONDS` (30 s), sizes their xdist share from 30 s of
-  seconds, and `preflight-budget` judges them against the 240 s full-run default.
+- So a fresh worktree orders those three at `UNKNOWN_LANE_SECONDS` (30 s), sizes the xdist one (`test-ci@cfe`) from
+  those 30 s, and `preflight-budget` judges them against the 240 s full-run default.
 
 **Approach:**
 - Drop the two dead rows, and the header sentence that explains them.
@@ -75,7 +75,7 @@ Ledger key: `117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs`.
 **And** on main's file the test fails, naming the five keys
 
 - **AC1: the rows match the lanes.** `test_preflight_budget_keys.py` passes on the branch: no row in either table
-  names no lane, and no lane of a full run lacks a row in either table.
+  names no lane, and no lane of a full run is missing from either table.
 - **AC2: red first, by name.** On main's budgets file the module fails three tests. The `[lanes]` "names a lane" test
   names `lint-types@pyforge-guild` and `test-ci@local-recipes` (`[work]` has neither, so its test passes). Both "has a
   row" tests name `platform-ci-local-test@pyforge-guild`, `preflight-prove-rows@pyforge-guild` and `test-ci@cfe`.
@@ -98,8 +98,8 @@ No journal held a green run of the three lanes: the primary checkout's `.steward
 (2026-10-16, red; 2026-12-04, 10 s) and no other worktree keeps a journal. A full-scope run selects a lane only when
 the diff fires its workflow, and a branch that changes the budgets file and a steward test fires neither
 `cfe-regression-net.yml` nor, through it, `test-ci@cfe`. So the values come from one measured run on `bd879d4d63`
-with one uncommitted comment line appended to `pixi.toml`, which every workflow watches; the line was removed after
-the run and is in no commit.
+with one uncommitted comment line appended to `pixi.toml`, which every workflow but the site ones watches; the line
+was removed after the run and is in no commit.
 
 - Run `2aba248a-d562-4dde-9452-411a169686fa`, started 2026-12-05T19:01:13Z, `PYFORGE_PREFLIGHT_SCOPE=full`,
   `--keep-going`, default jobs on sixteen threads, `TMPDIR` on disk, as its own `systemd-run --user` unit. The CFE data
@@ -113,8 +113,8 @@ the run and is in no commit.
 | `platform-ci-local-test@pyforge-guild` | 124.2 | 269.7 | — | 124 | 270 |
 | `preflight-prove-rows@pyforge-guild` | 1.4 | 1.2 | — | 1 | 1 |
 
-- `test-ci@cfe` ran on two workers, the share a lane with no `[work]` row gets in a fresh worktree. With its row the
-  next fresh run sizes it from 171 CPU-seconds.
+- `test-ci@cfe` ran on two xdist workers, as several lanes with rows did in the same run. With its row the next fresh
+  run sizes it from 171 CPU-seconds.
 - `preflight-prove-rows` proved no fixed deferred-work row, since the run's diff resolves none. A branch that resolves
   rows takes longer: the value is the common case, not a bound.
 
@@ -127,6 +127,23 @@ On main's budgets file (`bd879d4d63`) the new module ran 3 failed, 2 passed:
   'preflight-prove-rows@pyforge-guild', 'test-ci@cfe']`.
 
 With the fix, the module and `tests/unit/test_preflight_budget.py` pass (18 passed).
+
+## Review round (2026-12-05)
+
+An independent review of the branch found nothing blocking. It ran the module with the trigger map (69 passed),
+pointed the module at `origin/main`'s budgets file (three failures naming the five keys), checked the six values
+against run `2aba248a` and each Story's commit, and found no page that cites the removed keys. Its findings, and what
+was done:
+
+- **Should-fix, fixed.** The budgets header and the Dream entry said every workflow fired in the measured run;
+  `pages.yml`'s five site lanes were not selected. Both now say every workflow that watches `pixi.toml` fired, 48 of
+  53 lanes.
+- **Should-fix, fixed.** `tests/unit/test_preflight.py::test_the_tracked_budgets_seed_real_lanes` said "a renamed lane
+  cannot keep a dead row", but checks only that a row's task and environment exist, which both dead rows passed. Its
+  comment now says so and names this story's meta-test.
+- **Nits, fixed.** "Has no row in either table" now reads "is missing from either table" where it describes what the
+  test fails on; the failure hint no longer says "median"; the xdist claims name only the xdist lane, and the record
+  no longer says two workers is the share of a lane with no row (lanes with rows ran on two that day too).
 
 ## Auto Run Result
 

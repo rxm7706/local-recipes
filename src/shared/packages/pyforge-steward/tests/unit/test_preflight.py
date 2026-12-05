@@ -506,7 +506,9 @@ def test_the_tracked_budgets_seed_real_lanes() -> None:
     seeds = preflight.budget_seed_seconds(REPO_ROOT)
     raw = tomllib.loads((REPO_ROOT / preflight.BUDGETS_RELATIVE).read_text(encoding="utf-8"))["lanes"]
     assert len(seeds) == len(raw)
-    # Every row names a task pixi.toml defines, in an environment it declares: a renamed lane cannot keep a dead row.
+    # Every row names a task pixi.toml defines, in an environment it declares. That alone lets a dead row stand (a
+    # task and an environment that both exist, but no lane of a full run); Story 117.54's
+    # tests/meta/test_preflight_budget_keys.py holds every row to a lane and every lane to a row.
     pixi = tomllib.loads((REPO_ROOT / "pixi.toml").read_text(encoding="utf-8"))
     tasks = {name for feature in pixi["feature"].values() for name in feature.get("tasks", {})}
     assert sorted(key for key in seeds if key[0] not in tasks or key[1] not in pixi["environments"]) == []

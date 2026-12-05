@@ -4380,7 +4380,7 @@
    "src/shared/packages/pyforge-steward/tests/meta/test_portability.py": "6522a2d7c7146add32bd353b52839396dd2e9005",
    "src/shared/packages/pyforge-steward/tests/meta/test_pr_preflight_lanes_resolve_under_pixi.py": "da6969a83e532fad72285fc3fd31ebbe4ed6cdf9",
    "src/shared/packages/pyforge-steward/tests/meta/test_preflight_alone_tail_tasks.py": "94f94515958258d2a21899320fed38fb51ec9b2f",
-   "src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py": "d5ff14951a7e3a03a045e746e72f5adfbc5594db",
+   "src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py": "758a8af39864c0e87e0f1b502b8140cb0d560e4b",
    "src/shared/packages/pyforge-steward/tests/meta/test_preflight_docs_site_lanes.py": "4fc2c8316cf6a3c6ec4545a469e62ec9c8850709",
    "src/shared/packages/pyforge-steward/tests/meta/test_public_contract.py": "e5b84961ccd20972586a7362f7690e542ef4d524",
    "src/shared/packages/pyforge-steward/tests/meta/test_pull_request_exempt_surfaces.py": "e0c429781814c50cba55bf81b2d0de9224c8b548",
@@ -4473,7 +4473,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_concurrency.py": "8e3bede97db35df6a7e0ae090a6fa5ec7a3a8537",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_env_sync.py": "da23eec4c817ced948f755a0727c024fbb6721a8",
    "src/shared/packages/pyforge-steward/tests/unit/test_platform_ci_local_killed_holder.py": "f722e3e73af167a1f28b6a3925a66e9ae7ee0aec",
-   "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py": "5a86db6dff8f5a8308eeb4b0ada1d5320369eb18",
+   "src/shared/packages/pyforge-steward/tests/unit/test_preflight.py": "7423198b79884ee09a614afaaf4f370933f7fafd",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_alone_tail.py": "9f361e21785050222201621fb9b490a52d3cb92a",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_budget.py": "2b383b6bb8c3ec6a942b531b74dfce3d671f8486",
    "src/shared/packages/pyforge-steward/tests/unit/test_preflight_ci.py": "3d6454b996c51bdffd965a3d8291e3f67877ec54",
@@ -4551,7 +4551,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "d53365d5afaad0815ce587281d7fee996364cd28",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "bd4b97693a3275747c85251e75e3ef30d83cbe62"
+  "memlog": "cb65def3a54791e049ff8a5d3dcea15b88f23a6e"
  },
  "pyforge-steward/spec-pyforge-unifying-strategy": {
   "files": {

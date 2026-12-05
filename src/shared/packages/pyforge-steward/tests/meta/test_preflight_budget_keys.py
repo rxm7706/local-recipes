@@ -5,7 +5,7 @@ seconds) tables ``task@environment``, as the journal keys a lane. A run reads bo
 its journal has no green run of (``preflight.budget_seed_seconds`` and ``preflight.budget_seed_work``), and
 ``preflight-budget`` judges each lane against its ``[lanes]`` row. Nothing reports a key that matches no lane: a row
 whose key names no lane is never read, and a lane with no row is ordered at ``preflight.UNKNOWN_LANE_SECONDS``, sized
-at the minimum xdist share and judged against the ``[defaults]`` budget. So on 2026-12-05 the file still keyed the CFE
+from those seconds if it runs under xdist, and judged against the ``[defaults]`` budget. So on 2026-12-05 the file still keyed the CFE
 net ``test-ci@local-recipes``, the lane Story 117.8 took out of a full run, while the lane Story 117.48 brought back is
 ``test-ci@cfe``; it kept a row for ``lint-types@pyforge-guild``, an aggregate whose tasks are lanes of their own; and
 ``platform-ci-local-test`` and ``preflight-prove-rows`` had no row.
@@ -71,5 +71,5 @@ def test_every_full_run_lane_has_a_budget_row(table: str) -> None:
     missing = sorted(_full_run_lanes() - _rows(table))
     assert not missing, (
         f"lanes of a full pr-preflight with no [{table}] row in docs/governance/preflight-budgets.toml: {missing}; "
-        "add each one from a measured full run (its median seconds for [lanes], its cpu_seconds for [work])"
+        "add each one from a measured full run (its seconds for [lanes], its cpu_seconds for [work])"
     )

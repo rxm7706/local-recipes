@@ -8535,7 +8535,7 @@ So that the CFE net and the other lanes the file missed are ordered, sized and j
 **Spec:** `planning-artifacts/specs/spec-117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs.md`
 **Given** a full run's 53 lanes (`list_preflight_lanes` over `pixi.toml`, invoked from `pyforge-guild`), where the budgets carry rows for `test-ci@local-recipes` and `lint-types@pyforge-guild`, which name no lane, and none for `test-ci@cfe`, `platform-ci-local-test@pyforge-guild` and `preflight-prove-rows@pyforge-guild`
 **When** the two dead rows go and the three lanes get `[lanes]` and `[work]` rows from a measured full run
-**Then** a live-tree meta-test passes that fails, naming each key, when a `[lanes]` or `[work]` row names no lane of a full run (a fast-core lane excepted) or a lane of a full run has no row in either table; it fails on main's file, naming the five keys
+**Then** a live-tree meta-test passes that fails, naming each key, when a `[lanes]` or `[work]` row names no lane of a full run (a fast-core lane excepted) or a lane of a full run is missing from either table; it fails on main's file, naming the five keys
 **And** no other row's value moves, and the budgets still never move a verdict
 **Status:** done
 
