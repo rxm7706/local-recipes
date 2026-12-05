@@ -86,11 +86,13 @@ def test_changed_input_is_a_new_key(tmp_path: Path) -> None:
     inputs_b = _inputs(tmp_path / "inputs-b")
     fleet = (inputs_b / "fleet-status.json").read_text(encoding="utf-8")
     (inputs_b / "fleet-status.json").write_text(fleet.replace("2026-10-14", "2026-10-15", 1), encoding="utf-8")
+    fleet_a = inputs_a / "fleet-status.json"
+    fleet_a.write_text(fleet_a.read_text(encoding="utf-8").replace("2026-10-14", "2097-03-01", 1), encoding="utf-8")
     astro_build(tmp_path / "a", status=True, inputs=inputs_a, extra_env=_CI)
-    before_builds, _ = build_log_counts()
+    builds_before, _ = build_log_counts()
     astro_build(tmp_path / "b", status=True, inputs=inputs_b, extra_env=_CI)
-    after_builds, _ = build_log_counts()
-    assert after_builds == before_builds + 1
+    builds_after, _ = build_log_counts()
+    assert builds_after - builds_before == 1
 
 
 @needs_astro
@@ -100,11 +102,13 @@ def test_failed_build_is_not_cached(tmp_path: Path) -> None:
         tmp_path / "bad-out", status=True, inputs=_bad_status_inputs(tmp_path / "bad"), extra_env=_CI
     )
     assert failed.returncode != 0
-    before_builds, _ = build_log_counts()
+    builds_before, _ = build_log_counts()
     good = _inputs(tmp_path / "good")
+    fleet = good / "fleet-status.json"
+    fleet.write_text(fleet.read_text(encoding="utf-8").replace("2026-10-14", "2098-06-15", 1), encoding="utf-8")
     astro_build(tmp_path / "good-out", status=True, inputs=good, extra_env=_CI)
-    after_builds, _ = build_log_counts()
-    assert after_builds == before_builds + 1
+    builds_after, _ = build_log_counts()
+    assert builds_after - builds_before == 1
 
 
 def test_build_helpers_path_env_registry() -> None:
