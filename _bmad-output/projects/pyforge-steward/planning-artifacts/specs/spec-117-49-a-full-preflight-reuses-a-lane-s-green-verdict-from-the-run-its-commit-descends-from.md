@@ -10,18 +10,7 @@ flag-exempt: detector-or-gate   # the preflight is a check that judges; a gated 
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface:
-  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py'
-  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py'
-  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py'
-  - 'scripts/preflight_receipt_check.py'
-  - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py'
-  - 'src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py'
-  - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
-  - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py'
-  - 'tests/scripts/test_preflight_receipt_check.py'
-  - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md'
-  - 'docs/how-to/run-and-read-pr-preflight.md'
+surface: ["src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py", "src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py", "scripts/preflight_receipt_check.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py", "src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py", "tests/scripts/test_preflight_receipt_check.py", "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md", "docs/how-to/run-and-read-pr-preflight.md"]
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md

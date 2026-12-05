@@ -9,12 +9,7 @@ difficulty: 'medium'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface:
-  - 'src/shared/packages/pyforge-herald/tests/meta/pages_astro.py'
-  - 'src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py'
-  - 'src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py'
-  - 'src/shared/packages/pyforge-herald/tests/conftest.py'
-  - 'src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py'
+surface: ["src/shared/packages/pyforge-herald/tests/meta/pages_astro.py", "src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py", "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py", "src/shared/packages/pyforge-herald/tests/conftest.py", "src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py"]
 context:
   - _bmad-output/projects/pyforge-herald/planning-artifacts/epics.md
   - docs/dreams/pyforge-herald.md
