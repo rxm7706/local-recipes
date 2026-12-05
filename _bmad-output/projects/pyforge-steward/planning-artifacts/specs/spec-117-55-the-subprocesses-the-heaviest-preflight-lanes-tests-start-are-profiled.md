@@ -184,32 +184,40 @@ Ledger key: `117-55-the-subprocesses-the-heaviest-preflight-lanes-tests-start-ar
 
 ## Auto Run Result
 
-**Status:** done. **Result:** four kinds of subprocess reach the 5% candidate line:
+**Status:** done. **Result:** four kinds of subprocess reach the 5% candidate line, and three stand on many tests:
 
-| Category | Ceiling (share of 117.50's follow-up work) |
-|---|---|
-| `node` | 14.8% |
-| `python` | 8.2% |
-| `git` | 7.0% |
-| `shell` | 6.7% |
+| Category | Projected ceiling (share of 117.50's follow-up work) | Spread across tests |
+|---|---|---|
+| `node` | 14.8% | Spread |
+| `python` | 8.2% | Spread |
+| `git` | 7.0% | Spread |
+| `shell` | 6.7% | One test; 3.0% without it, below the 5% line |
 
-Together the four bound a 36.7% saving of 117.50's follow-up lane work, if all their cost in these six lanes went.
-Each comes mostly from a few tests:
-- **`node`:** in `pyforge-herald-live-test`, node runs on copies of the docs site under `TMPDIR` (the Astro builds its
-  tests run) use about 157 CPU-seconds. Another 485 short `node --experimental-strip-types` script calls use about
-  106 CPU-seconds.
-- **`python`:** in `pyforge-doctor-scripts-test`, 717 launches of `.claude/hooks/pre-shell.py` from the hook's tests
-  use 53.1 CPU-seconds. In `scripts-lib-test`, two `flag_inventory.py` runs use 20.8, and eight real `hunk-survival`
-  detector runs use 18.1.
-- **`git`:** in `pyforge-doctor-live-test`, 134 `git --no-pager -c …` calls from its live hygiene tests use 43.0
-  CPU-seconds. In `pyforge-doctor-scripts-test`, 10,267 `git` calls (mostly `-C`, `commit`, `init` and `config`) use
-  37.4.
-- **`shell`:** in `pyforge-steward-live-test`, 632 `bash -e -c` calls use 69.0 CPU-seconds. One test,
-  `test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_…`, accounts for 63.5 CPU-seconds of
-  the lane's subprocess CPU. Another 19.9 go to 39 runs of `platform-ci-local.sh --test`.
+Together the four project a 36.7% saving of 117.50's follow-up lane work, if all their cost in these six lanes went.
+A fix that runs a script in-process, shares a build or narrows a test saves less. Minting a cut story is the
+operator's call.
 
-A ceiling bounds what removing a category's cost entirely could save. A fix that runs a script in-process, shares a
-build or narrows a test saves less. Minting a cut story is the operator's call.
+- **`node`** (`pyforge-herald-live-test`, 268.1 CPU-seconds):
+  - 116.9 run outside any test, in the module fixtures that build copies of the docs site (Astro) under `TMPDIR`.
+  - The rest spreads over 389 tests. 485 short `node --experimental-strip-types` script calls use about 106
+    CPU-seconds.
+- **`python`:**
+  - In `pyforge-doctor-scripts-test`, 719 launches of `.claude/hooks/pre-shell.py` across 61 tests use 53.2
+    CPU-seconds.
+  - In `scripts-lib-test`, two `flag_inventory.py` runs use 20.8, and eight real `hunk-survival` detector runs use
+    18.1.
+- **`git`:**
+  - In `pyforge-doctor-scripts-test`, 10,267 calls (mostly `-C`, `commit`, `init` and `config`, `init` alone in 900
+    tests) use 37.4 CPU-seconds.
+  - In `pyforge-doctor-live-test`, 134 `git --no-pager -c …` calls use 43.0, from nine test files: chiefly
+    `tests/unit/test_check_speed_budget.py` (60 calls), `test_live_sources_capability_effect_caller_reach.py` (41) and
+    `test_live_sources_hygiene.py` (16).
+- **`shell`:** `pyforge-steward-live-test`'s 632 `bash -e -c` calls use 69.0 CPU-seconds.
+  - One test, `test_station_tests_trigger_map.py::test_every_read_and_declared_glob_fires_its_job`, runs 562 of them,
+    plus 567 `git` calls (61.9 CPU-seconds of `bash`/`sh`). Each body is the workflow's own shell step (`set -euo
+    pipefail` and a `pull_request` check), so this is the test's own logic, not spawning overhead.
+  - Without that test, shell's ceiling is 3.0%.
+  - Another 19.9 CPU-seconds go to 39 runs of `platform-ci-local.sh --test`.
 
 ### How it was run
 
@@ -219,7 +227,7 @@ dispatched run halted without a usable measurement.
 - **`R`:** `b5d5fb5a7617cad60d3b1404e2e1258b643e2760`, in a steward workspace whose six environments and the
   docs-site's npm packages were installed before any run.
 - **Runs:** each lane ran three times, one lane at a time: two passes without the recorder, then one with it. All
-  18 runs exited 0.
+  18 runs exited 0 at their first attempt.
   - Each ran as `pixi run --frozen --skip-deps -e <environment> <task>` in its own
     `systemd-run --user --wait -p CPUAccounting=yes` unit, with `PYTEST_XDIST_AUTO_NUM_WORKERS=4` and `TMPDIR` on disk.
   - Before each run, the runner waited for no `pr-preflight` or other measuring unit and a 1-minute load at most 6.
@@ -231,16 +239,30 @@ dispatched run halted without a usable measurement.
   - It wraps `os.waitpid` and `subprocess._del_safe.waitpid` with `os.wait4` to read each child's CPU with its reaped
     descendants. `os.system`'s CPU comes from the `RUSAGE_CHILDREN` change around the call, taken only with no other
     reap in the window.
-  - It writes each process's own `RUSAGE_SELF`. A pid marker kept pytest runs that a test starts from recording.
+  - It writes each process's own `RUSAGE_SELF` at session finish. A pid marker kept pytest runs that a test starts
+    from recording.
+- **Classification:** nested test runs are found from argv words. A `bash -lc "pytest …"` string is a shell by this
+  rule. Its 12 starts use 3.5 CPU-seconds, about 0.2 points of shell's ceiling.
 - **Checks on the record:**
   - Every controller and worker has a record. `pyforge-atlas-live-test` runs three pytest sessions, hence 15 files
     and 12 workers.
-  - Each lane's subprocess starts plus its xdist worker starts match the `subprocess.Popen` audit count, except for two
-    starts in each of `pyforge-steward-live-test` and `pyforge-doctor-scripts-test`. The steward lane's two show up as
-    reaped unrecorded children with no CPU.
-  - No child was left with unknown CPU.
-  - Each recorded run's unit CPU splits into test processes, subprocesses and an unattributed rest. That rest runs
-    from 2.2 CPU-seconds (`scripts-lib-test`) to 20.2 (`pyforge-atlas-live-test`).
+  - Each lane's subprocess starts plus its xdist worker starts match the `subprocess.Popen` audit count, with two
+    exceptions:
+    - `pyforge-steward-live-test` has two starts whose children could not launch. They were reaped as unrecorded
+      children with no CPU, from `tests/unit/test_keys_ghe_credentials.py::test_exec_reports_a_child_that_cannot_launch`
+      and `tests/unit/test_upgrade_apply.py::test_apply_custom_module_own_installer_oserror_is_reported`.
+    - `pyforge-doctor-scripts-test` has two audited starts with no child. They are most likely `Popen` calls that
+      raised before a child existed, so no CPU is lost, but this was not confirmed.
+  - Because the audit count closes everywhere else, no start was silently dropped elsewhere. No child was left with
+    unknown CPU.
+- **Unattributed CPU:** each recorded run's unit CPU splits into test processes, subprocesses and an unattributed rest.
+  That rest runs from 2.2 CPU-seconds (`scripts-lib-test`) to 20.2 (`pyforge-atlas-live-test`) and is not
+  decomposed. It may be work after each process's `RUSAGE_SELF` snapshot (teardown), the outer `bash` and `pixi`
+  processes, or descendants reparented away from their parent. If all of it were the last, the `git` ceiling could
+  rise by up to about 1.0 point (from `pyforge-atlas-live-test`) and `node`'s by about 0.8 (from herald).
+- **Phase attribution:** finalizers of module- and session-scoped fixtures run inside the next test's window and are
+  credited to it. This moves the inside/outside split and the per-test rankings, not the category totals or the
+  ceilings.
 - **Overhead and spread:** the recorder's overhead over the mean of the two unrecorded runs is −2.3% to +3.9%. The two
   unrecorded runs differ by 1.4% to 8.2%.
 
@@ -248,17 +270,18 @@ dispatched run halted without a usable measurement.
 
 ### Per lane
 
-CPU-seconds. Shares are of the recorded run's unit CPU. The test processes are the pytest controllers and xdist
-workers, each from its own `RUSAGE_SELF`.
+CPU-seconds. The test processes are the pytest controllers and xdist workers, each from its own `RUSAGE_SELF`.
+Subprocesses include nested test runs; the share beside them leaves nested test runs out and is of the recorded
+run's unit CPU.
 
 | Lane | Unrecorded 1 | Unrecorded 2 | Spread | Recorded | Overhead | Test processes | Subprocesses | Inside tests | Outside tests | Nested test runs | Unattributed |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| `pyforge-herald-live-test@pyforge-herald` | 325.6 | 321.0 | 1.4% | 328.1 | +1.5% | 36.2 | 277.8 (84.7%) | 160.9 | 116.9 | 0.4 (1) | 14.0 |
-| `pyforge-steward-live-test@pyforge-steward` | 300.2 | 276.9 | 8.1% | 287.0 | -0.5% | 145.8 | 132.5 (46.2%) | 131.1 | 1.5 | 4.9 (11) | 8.7 |
-| `pyforge-doctor-scripts-test@pyforge-ci` | 133.8 | 136.0 | 1.7% | 140.1 | +3.9% | 24.4 | 113.4 (80.9%) | 113.3 | 0.1 | 0.0 (0) | 2.3 |
+| `pyforge-herald-live-test@pyforge-herald` | 325.6 | 321.0 | 1.4% | 328.1 | +1.5% | 36.2 | 277.8 (84.5%) | 160.9 | 116.9 | 0.4 (1) | 14.0 |
+| `pyforge-steward-live-test@pyforge-steward` | 300.2 | 276.9 | 8.1% | 287.0 | -0.5% | 145.8 | 132.5 (44.5%) | 131.1 | 1.5 | 4.9 (11) | 8.7 |
+| `pyforge-doctor-scripts-test@pyforge-ci` | 133.8 | 136.0 | 1.7% | 140.1 | +3.9% | 24.4 | 113.4 (81.0%) | 113.3 | 0.1 | 0.0 (0) | 2.3 |
 | `pyforge-doctor-live-test@pyforge-doctor` | 124.6 | 121.7 | 2.3% | 125.6 | +2.0% | 75.8 | 46.1 (36.7%) | 46.1 | 0.0 | 0.0 (0) | 3.7 |
 | `pyforge-atlas-live-test@pyforge-atlas` | 157.2 | 144.9 | 8.2% | 147.6 | -2.3% | 106.8 | 20.5 (13.9%) | 18.4 | 2.1 | 0.0 (0) | 20.2 |
-| `scripts-lib-test@pyforge-guild` | 107.5 | 110.3 | 2.6% | 113.0 | +3.7% | 37.7 | 73.1 (64.7%) | 52.3 | 20.8 | 2.2 (3) | 2.2 |
+| `scripts-lib-test@pyforge-guild` | 107.5 | 110.3 | 2.6% | 113.0 | +3.7% | 37.7 | 73.1 (62.8%) | 52.3 | 20.8 | 2.2 (3) | 2.2 |
 
 | Lane | Loads, unrecorded 1 | Loads, unrecorded 2 | Loads, recorded | Exits | Record files (workers) | xdist worker starts (harness) | Subprocesses | Audit `subprocess.Popen` | Unrecorded children | CPU unknown |
 |---|---|---|---|---|---|---|---|---|---|---|
@@ -274,43 +297,48 @@ workers, each from its own `RUSAGE_SELF`.
 Nested test runs are left out of these rows. A subcategory is the command after the program (for `python`, the
 module, script or `-c`).
 
-| Lane | Category | CPU-s | Count | Share of lane | Largest subcategories (CPU-s) |
-|---|---|---|---|---|---|
-| `pyforge-herald-live-test` | node | 268.1 | 541 | 81.7% | `.pixi/envs/pyforge-herald/bin/node ~/.cache/pyfo` 157.1; `.pixi/envs/pyforge-herald/bin/node --experimental-strip-type` 106.3; `node --experimental-strip-types` 3.7; `.pixi/envs/pyforge-herald/bin/node src/shared/packages/pyfor` 1.0 |
-| `pyforge-herald-live-test` | python | 3.6 | 34 | 1.1% | `docs-site/scripts/verify_claims.py` 2.2; `scripts/deck_currency.py` 0.8; `scripts/docs_roadmap.py` 0.5; `docs-site/scripts/origin_check.py` 0.1 |
-| `pyforge-herald-live-test` | shell | 3.2 | 48 | 1.0% | `bash --noprofile --norc` 3.2 |
-| `pyforge-herald-live-test` | git | 2.4 | 385 | 0.7% | `-c` 1.3; `--no-optional-locks` 0.3; `diff` 0.2; `rev-parse` 0.2 |
-| `pyforge-herald-live-test` | other | 0.1 | 5 | 0.0% | `uv` 0.1; `uname` 0.0 |
-| `pyforge-steward-live-test` | shell | 106.5 | 959 | 37.1% | `bash -e -c` 69.0; `bash scripts/platform-ci-local.sh --test` 19.9; `bash --noprofile --norc` 12.7; `bash -lc pytest --collect-only -q src/shared/packages/pyforg` 2.0 |
-| `pyforge-steward-live-test` | git | 14.1 | 3,426 | 4.9% | `-c` 6.8; `status` 1.4; `rev-parse` 1.0; `diff` 0.8 |
-| `pyforge-steward-live-test` | python | 3.3 | 81 | 1.2% | `scripts/pages_changes.py` 1.3; `scripts/pages_build_stamp.py` 0.5; `-c` 0.5; `~/.cache/pyforge-preflight-tmp/pytest-of-rxm7706/pytest-19` 0.5 |
-| `pyforge-steward-live-test` | other | 2.3 | 334 | 0.8% | `fake-bmad-method` 0.9; `age` 0.5; `fake-skill-forge` 0.4; `age-keygen` 0.3 |
-| `pyforge-steward-live-test` | pixi | 1.3 | 4 | 0.4% | `run --frozen -e` 1.3; `--version` 0.0 |
-| `pyforge-steward-live-test` | unrecorded | 0.0 | 2 | 0.0% |  |
-| `pyforge-doctor-scripts-test` | python | 74.1 | 815 | 52.8% | `.claude/hooks/pre-shell.py` 53.1; `scripts/detectors.py` 13.8; `scripts/mason_cfe_surface_check.py` 1.7; `~/.cache/pyforge-preflight-tmp/pytest-of-rxm7706/pytest-19` 1.7 |
-| `pyforge-doctor-scripts-test` | git | 37.4 | 10,267 | 26.7% | `-C` 8.9; `commit` 6.3; `init` 3.9; `config` 3.3 |
-| `pyforge-doctor-scripts-test` | shell | 1.9 | 27 | 1.3% | `bash scripts/platform-ci-local.sh --test` 0.7; `/bin/bash scripts/platform-golden-path-promotion.sh` 0.6; `bash -c source "~/UserLocal/Projects/Github/rxm7` 0.2; `bash ~/.cache/pyforge-preflight-tmp/pytest-of-rx` 0.2 |
-| `pyforge-doctor-scripts-test` | docker | 0.1 | 4 | 0.1% | `image inspect` 0.1 |
-| `pyforge-doctor-scripts-test` | other | 0.0 | 6 | 0.0% | `uname` 0.0; `sleepy2.sh` 0.0; `sleepy.sh` 0.0 |
-| `pyforge-doctor-live-test` | git | 44.7 | 304 | 35.6% | `--no-pager` 43.0; `log` 1.5; `commit` 0.0; `ls-files` 0.0 |
-| `pyforge-doctor-live-test` | other | 0.7 | 16 | 0.6% | `deptry` 0.4; `osv-scanner` 0.2; `uname` 0.0 |
-| `pyforge-doctor-live-test` | python | 0.7 | 6 | 0.5% | `-c` 0.6; `.claude/skills/shared/scripts/skf-validate-frontmatter.py` 0.0; `.claude/skills/shared/scripts/skf-rebuild-managed-sections.py` 0.0; `.claude/skills/shared/scripts/skf-validate-output.py` 0.0 |
-| `pyforge-atlas-live-test` | git | 12.7 | 1,556 | 8.6% | `-C` 5.1; `status` 2.3; `commit` 1.7; `clone` 1.1 |
-| `pyforge-atlas-live-test` | python | 7.7 | 12 | 5.2% | `scripts/conda-forge-packaging-inventory-operations_openteams_identity.` 6.2; `-c` 1.2; `scripts/conda-forge-packaging-inventory-operations_metrics.py` 0.1; `src/shared/packages/pyforge-atlas/tools/viz_build_check.py` 0.1 |
-| `pyforge-atlas-live-test` | other | 0.1 | 16 | 0.1% | `uname` 0.0; `file` 0.0 |
-| `scripts-lib-test` | python | 56.9 | 128 | 50.4% | `-m pyforge.doctor.sources` 27.0; `scripts/flag_inventory.py` 20.8; `~/.cache/pyforge-preflight-tmp/pytest-of-rxm7706/pytest-19` 3.6; `-c` 1.8 |
-| `scripts-lib-test` | git | 13.1 | 2,635 | 11.6% | `-C` 6.1; `init` 0.8; `clone` 0.8; `--no-optional-locks` 0.8 |
-| `scripts-lib-test` | shell | 0.9 | 34 | 0.8% | `bash hook.sh` 0.6; `bash --noprofile --norc` 0.2; `bash ~/.cache/pyforge-preflight-tmp/pytest-of-rx` 0.1; `bash -c set -euo pipefail
+| Lane | Category | CPU-s | Wall-s (summed) | Count | Share of lane | Largest subcategories (CPU-s) |
+|---|---|---|---|---|---|---|
+| `pyforge-herald-live-test` | node | 268.1 | 191.9 | 541 | 81.7% | `.pixi/envs/pyforge-herald/bin/node ~/.cache/pyfo` 157.1; `.pixi/envs/pyforge-herald/bin/node --experimental-strip-type` 106.3; `node --experimental-strip-types` 3.7; `.pixi/envs/pyforge-herald/bin/node src/shared/packages/pyfor` 1.0 |
+| `pyforge-herald-live-test` | python | 3.6 | 3.6 | 34 | 1.1% | `docs-site/scripts/verify_claims.py` 2.2; `scripts/deck_currency.py` 0.8; `scripts/docs_roadmap.py` 0.5; `docs-site/scripts/origin_check.py` 0.1 |
+| `pyforge-herald-live-test` | shell | 3.2 | 3.2 | 48 | 1.0% | `bash --noprofile --norc` 3.2 |
+| `pyforge-herald-live-test` | git | 2.4 | 2.2 | 385 | 0.7% | `-c` 1.3; `--no-optional-locks` 0.3; `diff` 0.2; `rev-parse` 0.2 |
+| `pyforge-herald-live-test` | other | 0.1 | 0.1 | 5 | 0.0% | `uv` 0.1; `uname` 0.0 |
+| `pyforge-steward-live-test` | shell | 106.5 | 187.1 | 959 | 37.1% | `bash -e -c` 69.0; `bash scripts/platform-ci-local.sh --test` 19.9; `bash --noprofile --norc` 12.7; `bash -lc pytest --collect-only -q src/shared/packages/pyforg` 2.0 |
+| `pyforge-steward-live-test` | git | 14.1 | 13.4 | 3,426 | 4.9% | `-c` 6.8; `status` 1.4; `rev-parse` 1.0; `diff` 0.8 |
+| `pyforge-steward-live-test` | python | 3.3 | 3.3 | 81 | 1.2% | `scripts/pages_changes.py` 1.3; `scripts/pages_build_stamp.py` 0.5; `-c` 0.5; `~/.cache/pyforge-preflight-tmp/pytest-of-rxm7706/pytest-19` 0.5 |
+| `pyforge-steward-live-test` | other | 2.3 | 41.2 | 334 | 0.8% | `fake-bmad-method` 0.9; `age` 0.5; `fake-skill-forge` 0.4; `age-keygen` 0.3 |
+| `pyforge-steward-live-test` | pixi | 1.3 | 8.5 | 4 | 0.4% | `run --frozen -e` 1.3; `--version` 0.0 |
+| `pyforge-steward-live-test` | unrecorded | 0.0 | 0.0 | 2 | 0.0% |  |
+| `pyforge-doctor-scripts-test` | python | 74.1 | 69.6 | 815 | 52.8% | `.claude/hooks/pre-shell.py` 53.1; `scripts/detectors.py` 13.8; `scripts/mason_cfe_surface_check.py` 1.7; `~/.cache/pyforge-preflight-tmp/pytest-of-rxm7706/pytest-19` 1.7 |
+| `pyforge-doctor-scripts-test` | git | 37.4 | 35.6 | 10,267 | 26.7% | `-C` 8.9; `commit` 6.3; `init` 3.9; `config` 3.3 |
+| `pyforge-doctor-scripts-test` | shell | 1.9 | 1.8 | 27 | 1.3% | `bash scripts/platform-ci-local.sh --test` 0.7; `/bin/bash scripts/platform-golden-path-promotion.sh` 0.6; `bash -c source "~/UserLocal/Projects/Github/rxm7` 0.2; `bash ~/.cache/pyforge-preflight-tmp/pytest-of-rx` 0.2 |
+| `pyforge-doctor-scripts-test` | docker | 0.1 | 0.5 | 4 | 0.1% | `image inspect` 0.1 |
+| `pyforge-doctor-scripts-test` | other | 0.0 | 0.4 | 6 | 0.0% | `uname` 0.0; `sleepy2.sh` 0.0; `sleepy.sh` 0.0 |
+| `pyforge-doctor-live-test` | git | 44.7 | 19.4 | 304 | 35.6% | `--no-pager` 43.0; `log` 1.5; `commit` 0.0; `ls-files` 0.0 |
+| `pyforge-doctor-live-test` | other | 0.7 | 0.6 | 16 | 0.6% | `deptry` 0.4; `osv-scanner` 0.2; `uname` 0.0 |
+| `pyforge-doctor-live-test` | python | 0.7 | 0.7 | 6 | 0.5% | `-c` 0.6; `.claude/skills/shared/scripts/skf-validate-frontmatter.py` 0.0; `.claude/skills/shared/scripts/skf-rebuild-managed-sections.py` 0.0; `.claude/skills/shared/scripts/skf-validate-output.py` 0.0 |
+| `pyforge-atlas-live-test` | git | 12.7 | 11.1 | 1,556 | 8.6% | `-C` 5.1; `status` 2.3; `commit` 1.7; `clone` 1.1 |
+| `pyforge-atlas-live-test` | python | 7.7 | 4.3 | 12 | 5.2% | `scripts/conda-forge-packaging-inventory-operations_openteams_identity.` 6.2; `-c` 1.2; `scripts/conda-forge-packaging-inventory-operations_metrics.py` 0.1; `src/shared/packages/pyforge-atlas/tools/viz_build_check.py` 0.1 |
+| `pyforge-atlas-live-test` | other | 0.1 | 0.1 | 16 | 0.1% | `uname` 0.0; `file` 0.0 |
+| `scripts-lib-test` | python | 56.9 | 56.9 | 128 | 50.4% | `-m pyforge.doctor.sources` 27.0; `scripts/flag_inventory.py` 20.8; `~/.cache/pyforge-preflight-tmp/pytest-of-rxm7706/pytest-19` 3.6; `-c` 1.8 |
+| `scripts-lib-test` | git | 13.1 | 12.6 | 2,635 | 11.6% | `-C` 6.1; `init` 0.8; `clone` 0.8; `--no-optional-locks` 0.8 |
+| `scripts-lib-test` | shell | 0.9 | 0.8 | 34 | 0.8% | `bash hook.sh` 0.6; `bash --noprofile --norc` 0.2; `bash ~/.cache/pyforge-preflight-tmp/pytest-of-rx` 0.1; `bash -c set -euo pipefail
 _every_word_matches() {
   local -a` 0.0 |
-| `scripts-lib-test` | other | 0.0 | 5 | 0.0% | `uname` 0.0; `broken-cli` 0.0 |
+| `scripts-lib-test` | other | 0.0 | 0.0 | 5 | 0.0% | `uname` 0.0; `broken-cli` 0.0 |
 
 ### The ceilings
 
 A category's ceiling is its share of each lane's recorded CPU, times the lane's follow-up work over 117.50's twenty
-pairs, summed over the six lanes, as a share of 46,259.2 CPU-seconds. It bounds what removing that category's
-subprocess cost in these six lanes could save, and says nothing about the other 16,732.2 CPU-seconds (36%) of
-follow-up work. Nested test runs are left out.
+pairs, summed over the six lanes, as a share of 46,259.2 CPU-seconds. Nested test runs are left out.
+
+- It is a projection from one recorded run per lane, assuming 117.50's follow-up runs of a lane spent their CPU in
+  the same mix; two unrecorded runs of the same lane differed by 1.4% to 8.2%.
+- A category carries its children's CPU: `git` or `node` run by a shell, a `pixi run` or a Python script is billed to
+  that parent's category.
+- It projects what removing a category's subprocess cost in these six lanes entirely could save, and says nothing
+  about the other 16,732.2 CPU-seconds (36%) of follow-up work.
 
 | Category | Ceiling (CPU-s of follow-up work) | Share of 46,259.2 | Candidate (5% or more) |
 |---|---|---|---|
@@ -322,7 +350,7 @@ follow-up work. Nested test runs are left out.
 | pixi | 34.8 | 0.1% | no |
 | docker | 2.9 | 0.0% | no |
 | unrecorded | 0.0 | 0.0% | no |
-| **All** | **17,090.6** | **37.0%** | |
+| **All** | **17,090.6** | **36.9%** | |
 
 ### The fifteen tests and commands with the most subprocess CPU, per lane
 
@@ -556,11 +584,14 @@ follow-up work. Nested test runs are left out.
 
 ### Acceptance criteria
 
-- AC1: met. Every controller and worker of each lane's recorded run has a record file. Each subprocess has its argv,
-  its test or phase, its wall time, and its CPU with its reaped descendants. None is CPU unknown, and the two
-  unrecorded children are listed.
+- AC1: met for the record. Every controller and worker of each lane's recorded run has a record file in the run's
+  scratch. Each of the 21,663 subprocesses in it has its argv, its test or phase, its start and reap times, and its CPU
+  with its reaped descendants. None is CPU unknown. The unrecorded children are named above.
+  - This spec reports those subprocesses aggregated by category, test and command, with CPU and summed wall time. It
+    does not list each one; the per-subprocess record stays in scratch, as the Approach requires.
 - AC2: met (the tables above).
 - AC3: met. Each recorded run's unit CPU is split into the test processes, the subprocesses (nested test runs shown on
   their own) and the unattributed rest, with the recorder's overhead over the mean of the two unrecorded runs. The
   xdist worker starts are listed as harness.
-- AC4: met. `node` (14.8%), `python` (8.2%), `git` (7.0%) and `shell` (6.7%) are named as candidates.
+- AC4: met. `node` (14.8%), `python` (8.2%), `git` (7.0%) and `shell` (6.7%) are named as candidates. `shell` rests on
+  one test, as stated above.
