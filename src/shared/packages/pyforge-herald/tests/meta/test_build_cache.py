@@ -4,7 +4,6 @@ from __future__ import annotations
 
 import ast
 import concurrent.futures
-import os
 import shutil
 import subprocess
 from pathlib import Path
@@ -16,15 +15,30 @@ from pages_astro import astro_build, build_site_dir, needs_astro, write
 
 _CI = {"GITHUB_SHA": "0123456789abcdef0123", "GITHUB_RUN_ID": "111", "PAGES_BUILT_AT": "2026-10-15T09:00:00Z"}
 BUILD_HELPER = Path(__file__).resolve().parent / "pages_astro.py"
+FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 
 
 def _inputs(directory: Path) -> Path:
+    sources = {
+        "fleet-status.json": FIXTURES / "fleet-status-2026-10-14.json",
+        "changes.json": FIXTURES / "changes-five-merges.json",
+        "marshal-status.json": FIXTURES / "marshal-status-two-homes.json",
+        "herald-progress.json": FIXTURES / "herald-progress-records.json",
+    }
     directory.mkdir(parents=True, exist_ok=True)
-    (directory / "fleet-status.json").write_text('{"date": "2026-10-14"}\n', encoding="utf-8")
+    for name, source in sources.items():
+        shutil.copyfile(source, directory / name)
     return directory
 
 
-@needs_astro
+def _bad_status_inputs(directory: Path) -> Path:
+    directory.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(FIXTURES / "changes-five-merges.json", directory / "changes.json")
+    for name in ("marshal-status.json", "herald-progress.json", "fleet-status.json"):
+        (directory / name).write_text("{not json", encoding="utf-8")
+    return directory
+
+
 def test_same_inputs_same_key(tmp_path: Path) -> None:
     """AC3: two tests whose inputs directories hold the same files share one key."""
     one = _inputs(tmp_path / "a-inputs")
@@ -68,7 +82,8 @@ def test_changed_input_is_a_new_key(tmp_path: Path) -> None:
     """AC3: changing an inputs file gives a new key and a new build."""
     inputs_a = _inputs(tmp_path / "inputs-a")
     inputs_b = _inputs(tmp_path / "inputs-b")
-    (inputs_b / "fleet-status.json").write_text('{"date": "changed"}\n', encoding="utf-8")
+    fleet = (inputs_b / "fleet-status.json").read_text(encoding="utf-8")
+    (inputs_b / "fleet-status.json").write_text(fleet.replace("2026-10-14", "2026-10-15", 1), encoding="utf-8")
     astro_build(tmp_path / "a", status=True, inputs=inputs_a, extra_env=_CI)
     before_builds, _ = build_log_counts()
     astro_build(tmp_path / "b", status=True, inputs=inputs_b, extra_env=_CI)
@@ -79,10 +94,9 @@ def test_changed_input_is_a_new_key(tmp_path: Path) -> None:
 @needs_astro
 def test_failed_build_is_not_cached(tmp_path: Path) -> None:
     """AC4: a failed build caches nothing and the next asker builds."""
-    bad_inputs = tmp_path / "bad"
-    bad_inputs.mkdir()
-    (bad_inputs / "changes.json").write_text("{not json", encoding="utf-8")
-    failed = astro_build(tmp_path / "bad-out", status=True, inputs=bad_inputs, extra_env=_CI)
+    failed = astro_build(
+        tmp_path / "bad-out", status=True, inputs=_bad_status_inputs(tmp_path / "bad"), extra_env=_CI
+    )
     assert failed.returncode != 0
     before_builds, _ = build_log_counts()
     good = _inputs(tmp_path / "good")
