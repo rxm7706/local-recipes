@@ -168,8 +168,9 @@ those exact pairs. It ran the same question over the twenty most recent merged p
 carry two or more commits: the pair is the branch's last two commits, the full run's base is the branch's fork point,
 the diff since is the earlier commit, the lanes are those `list_preflight_lanes` and `select_lanes` give at the later
 commit, and the weights are `docs/governance/preflight-budgets.toml` (`[work]` where a lane has a row, else `[lanes]`,
-else the full-run default). The plan is the shipped `preflight.plan_lane_reuse` itself, so the always-run set
-(`preflight-prove-rows`, the 33 lanes in `READS_PAST_THE_TREE_TASKS`) and the dependency fixpoint are in it.
+else the full-run default). The plan is the dispatched run's `preflight.plan_lane_reuse` (reverted; not on main), so
+the always-run set (`preflight-prove-rows`, the 33 lanes in `READS_PAST_THE_TREE_TASKS`) and the dependency fixpoint
+are in it.
 
 | | Budgeted lane work |
 |---|---|
@@ -186,30 +187,40 @@ Story 117.50 measures test-level reuse.
 
 ## Auto Run Result
 
-**Status:** done. The story stops at the measurement (operator decision, 2026-12-05): no lane reuse lands. Only AC9's
-test fix lands.
+**Status:** done. The story stops at the measurement (operator decision, 2026-12-05): no lane reuse lands. Of the
+code, only AC9's test fix lands. The rest of the change is this record, three how-to pages re-verified, a
+Surface reconcile line on `spec-pyforge-doctor` and its scoped stamp.
 
 ### What the dispatched run built, and why it does not land
 
 The dispatched run (`pyforge-steward-20261205T172005769Z-da6a31b1`, PR #2505) built the lane reuse this spec
-describes: about 1,900 lines over 20 files, about 900 of them code and tests. Landing was refused for the missing
-`pyforge/preflight-full` receipt, as every dispatch's first landing is, and the run was reviewed before a second try.
+describes: 1,919 added lines over 20 files, about 510 of them source and about 1,250 tests. Landing was refused for
+the missing `pyforge/preflight-full` receipt, because a dispatch never runs the full preflight that posts it, and the
+run was reviewed before a second try.
 
-Its AC8 replay (above) found the story would reuse 2.6% of budgeted lane work, against a 32.7% upper bound. The two
-replay figures are the dispatched run's; its replay script was not committed and was not re-run here. Checked here the
-same day against `docs/governance/preflight-budgets.toml`, each lane weighted by its `[work]` row where it has one,
-else its `[lanes]` seconds. The file budgets 52 lanes, 5,080 in all. The story always runs 34 lanes:
-`preflight-prove-rows` and the 33 it found reading past the tree. The 32 of them with a budget row hold 4,620, or
-90.9%. The other two, `platform-ci-local-test` and `preflight-prove-rows`, have no row, so the true share is higher.
-No follow-up commit, however small, could save more than about 9% of a full run's budgeted work.
+Its AC8 replay (above) found the story would reuse 2.6% of budgeted lane work, against a 32.7% upper bound. Those
+figures are the dispatched run's: its `plan_lane_reuse` is reverted and its replay script was never committed, so no
+code on main reproduces them.
+
+A ceiling was checked here the same day, on main's code. A full run has 53 lanes (`list_preflight_lanes` over
+`pixi.toml`). Each lane is weighted from `docs/governance/preflight-budgets.toml`: its `[work]` row where it has one,
+else its `[lanes]` seconds.
+- `test-ci@cfe` takes the row still keyed `test-ci@local-recipes`, the environment it ran in before steward Story
+  159.2.
+- `platform-ci-local-test` and `preflight-prove-rows` have no row.
+- The other 51 lanes weigh 4,993.
+
+The story always runs 34 of the 53: `preflight-prove-rows` and the 33 lanes it found reading past the tree. Those with
+a row weigh 4,620, or 92.5% of 4,993. The two lanes without a row are both among the 34, so the true share is higher.
+The lanes lane reuse could ever skip weigh at most 373, or 7.5%, whatever the follow-up commit.
 
 The cost against that saving:
 - Lane reuse puts new judging code into the gate that decides whether a commit is green, with a new receipt shape
   and a new way to post a green the lanes did not run.
 - The dispatched review deferred three unverified medium findings in that code's journal handling.
 
-So no reuse code, test, how-to or oracle-map change lands. The three deferred entries are dropped with the code they
-named. The dispatched run's team-memory record described the story, not a rule, and is removed.
+So no reuse code or test lands, and no how-to text or oracle-map row changes. The three deferred entries are dropped
+with the code they named. The dispatched run's team-memory record described the story, not a rule, and is removed.
 
 ### What lands: AC9
 
@@ -221,11 +232,15 @@ fix, all 34 tests of the module pass under the same variable.
 ### Acceptance criteria
 
 - AC1 to AC7: not met. The code that met them in the dispatched run's own tests does not land.
-- AC8: met. The replay above records the 2.6% saving beside the 32.7% upper bound, and the 90.9% ceiling check is
-  recorded here.
+- AC8: met as a record. The replay figures above are the dispatched run's and cannot be re-run from main. The ceiling
+  check here can be: at most 7.5% of a full run's budgeted lane work is in lanes this story could reuse.
 - AC9: met (above).
+
+The status is `done` because the story is closed with its measurement, as Story 117.52 was. It does not claim AC1 to
+AC7.
 
 ### Where the larger share is
 
-The always-run lanes hold nine tenths of the work, so a larger cut has to come from inside them, test by test. That
-is the question Story 117.50 measures. A per-test-file derivation of reads past the tree is the path the replay names.
+The always-run lanes hold more than nine tenths of the budgeted work, so a larger cut has to come from inside them,
+test by test. That is the question Story 117.50 measures. A per-test-file derivation of reads past the tree is the
+path the replay names.
