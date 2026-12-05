@@ -2,7 +2,8 @@
 title: "117.53: The FILE flag provider is ready when it is set, with no polling wait"
 type: 'chore'
 created: '2026-12-05'
-status: 'backlog'
+status: 'in-progress'
+baseline_revision: 'b4f4a85e5749f4fc5650edf9db9f4df3d8b90bc0'
 story: 117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait
 spec: spec-pyforge-steward
 difficulty: 'easy'
