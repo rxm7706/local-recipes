@@ -2809,4 +2809,5 @@ def test_each_worker_starts_on_a_different_job_and_takes_every_job(monkeypatch: 
 
 def test_outside_xdist_the_derivation_is_not_shared(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("PYTEST_XDIST_TESTRUNUID", raising=False)
+    monkeypatch.delenv(_TRIGGER_MAP_SHARED_ENV, raising=False)
     assert _shared_dir() is None
