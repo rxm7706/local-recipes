@@ -8489,7 +8489,7 @@ So that test-level reuse is built only if it would save at least half of the fol
 **When** every lane `list_preflight_lanes` lists runs once at a named `origin/main` commit `R` without a recorder, each in its own cgroup, for its CPU weight; every pytest lane, and each detector of `detectors-ci` alone, runs again at `R` with a recorder from the run's scratch that notes, per test and from every xdist worker, its opened files, checked paths, listed directories, `socket.connect` events, process starts and duration, and each lane's reads and time outside its tests; and twenty pairs from main's first-parent merge history are replayed by commit: a test reruns when a file it read or a directory it listed changed, when it started a process, when it read past the tree (any network connection among it), when its file is new or changed, or when the pair changes `pixi.lock` or `pixi.toml`, and reads outside a test's window count for every test of its lane
 **Then** the story spec reports, per lane, per pair and in total, the follow-up lane work and what test-level reuse would leave (each measured lane leaving its weight times its rerun and outside-test time over its total time, each unmeasured lane its whole weight), the recording overhead, and the counts the recorder cannot see
 **And** the verdict reads go at a total saving of 50% or more over the twenty pairs, and stop below it (operator ruling of 2026-12-04, "50%"); a go leaves Story 117.51 blocked until the operator unblocks it; no tracked file outside the story spec changes
-**Status:** backlog
+**Status:** done
 
 ### Story 117.51: The heaviest preflight lanes rerun only the tests a change can reach
 
