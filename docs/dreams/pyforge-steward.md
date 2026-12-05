@@ -9600,32 +9600,32 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
 ## 2026-12-04 — A preflight lane is judged once per change it can see
 
 - **2026-12-04 (a preflight lane is judged once per change it can see) — Found and ruled:** the last step of a pull
-  request's Detectors job waits for the full preflight's receipt, and on PR #2495 (steward Story 163.1) it waited
-  324 s: the full run (33 of 53 lanes, `--jobs 4`) started as the pull request opened and took 413 s, after a quick
-  pre-push run and the push had taken 125 s. Every follow-up commit runs the full preflight again over every lane its
-  diff from `origin/main` selects, because Story 117.17 reuses a green verdict only for the same tree. A simulation on
-  2026-12-04 took 20 pairs of consecutive green full runs in one worktree and asked `preflight_ci.select_lanes` which
-  lanes CI's own rules select for the diff between the two commits. Reusing every lane it leaves out saves at most 21%
-  of the budgeted lane work (51,380 to 40,463; an upper bound, since lanes whose reads reach past the tree must still
-  run): 84% for a one-path journal commit (53 lanes to 8), none for a story's
-  follow-up commits inside one station. Seven lanes hold 81% of what still runs, because CI's rules select them for
-  almost any diff: `pyforge-herald-live-test`, `pyforge-steward-live-test`, `scripts-lib-test`,
-  `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`, `pyforge-doctor-live-test` and `detectors-ci`.
-  **Ruled** (operator, 2026-12-04): "Yes, mint chain"; a receipt may count lanes reused from an earlier green full run
-  the commit descends from ("Yes, show reused count"); a reused verdict holds for the same local day ("Same local
-  day"); test-level reuse inside the seven lanes is built only if a measuring spike projects at least half of the
-  follow-up lane work saved ("50%"); and CAP-159's amendment is script-rendered into `SPEC.md` ("Approve the render").
-  **For steward:** this entry binds `CAP-159` (amended: a full run reuses a lane's verdict from the newest full run its
-  commit descends from, when that run was green and CI's own rules do not select that lane for the diff since, and
-  the receipt counts the reused lanes) and works with `CAP-175` (the spike measures under it; no text change until its
-  verdict). It
-  decomposes as three Stories under Epic 117: 117.49 (lane reuse), 117.50 (the spike: record what each test of the
-  seven lanes reads, replay the twenty pairs) and 117.51 (test-level reuse, blocked on 117.50's verdict).
-  **Constraints:** no workflow, trigger, path filter or lane moves; reuse never chains (a reused lane is never the
-  proof of another reuse) and a later red withdraws a green; a lane reuses only against the same `origin/main` commit;
-  `preflight-prove-rows`, a lane with no CI counterpart and a lane whose reads reach past the tree (git refs or
-  history, the home directory, GitHub: the reason for Story 117.17's half-hour bound, which stands for a whole tree)
-  always run; a selection CI's rules cannot evaluate reuses nothing; `PYFORGE_PREFLIGHT_REUSE=0` runs every lane; the
-  receipt's new shape stays within GitHub's 140 characters, and the CI step accepts the earlier shape and the new one.
-  117.49 and 117.51 are flag-exempt as 117.17 is (`detector-or-gate`); 117.50 is a spike. Owner
-  `spec-pyforge-steward`.
+  request's Detectors job waits for the full preflight's receipt, and on PR #2495 (steward Story 163.1) it waited 324 s:
+  the full run (33 of 53 lanes, `--jobs 4`) started as the pull request opened and took 413 s, after a quick pre-push
+  run and the push had taken 125 s. Every follow-up commit runs the full preflight again over every lane its diff from
+  `origin/main` selects, because Story 117.17 reuses a green verdict only for the same tree. A simulation on 2026-12-04
+  took 20 pairs of consecutive green full runs in one worktree and asked `preflight_ci.select_lanes` which lanes CI's
+  own rules select for the diff between the two commits. Reusing every lane it leaves out saves at most 21% of the
+  budgeted lane work (51,380 to 40,463; an upper bound, since lanes whose reads reach past the tree must still run): 84%
+  for a one-path journal commit (53 lanes to 8), none for a story's follow-up commits inside one station. The pool is
+  not the limit: on PR #2495's head, three green full runs on the same tree took 406 s and 407 s at the default 16 jobs
+  and 410 s at `--jobs 4`, using 4.0k to 4.8k CPU-seconds at 61% to 73% of the 16 threads. Seven lanes hold 81% of what
+  still runs, because CI's rules select them for almost any diff: `pyforge-herald-live-test`,
+  `pyforge-steward-live-test`, `scripts-lib-test`, `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`,
+  `pyforge-doctor-live-test` and `detectors-ci`. **Ruled** (operator, 2026-12-04): "Yes, mint chain"; a receipt may
+  count lanes reused from an earlier green full run the commit descends from ("Yes, show reused count"); a reused
+  verdict holds for the same local day ("Same local day"); test-level reuse inside the seven lanes is built only if a
+  measuring spike projects at least half of the follow-up lane work saved ("50%"); and CAP-159's amendment is
+  script-rendered into `SPEC.md` ("Approve the render"). **For steward:** this entry binds `CAP-159` (amended: a full
+  run reuses a lane's verdict from the newest full run its commit descends from, when that run was green and CI's own
+  rules do not select that lane for the diff since, and the receipt counts the reused lanes) and works with `CAP-175`
+  (the spike measures under it; no text change until its verdict). It decomposes as three Stories under Epic 117: 117.49
+  (lane reuse), 117.50 (the spike: record what each test of the seven lanes reads, replay the twenty pairs) and 117.51
+  (test-level reuse, blocked on 117.50's verdict). **Constraints:** no workflow, trigger, path filter or lane moves;
+  reuse never chains (a reused lane is never the proof of another reuse) and a later red withdraws a green; a lane
+  reuses only against the same `origin/main` commit; `preflight-prove-rows`, a lane with no CI counterpart and a lane
+  whose reads reach past the tree (git refs or history, the home directory, GitHub: the reason for Story 117.17's
+  half-hour bound, which stands for a whole tree) always run; a selection CI's rules cannot evaluate reuses nothing;
+  `PYFORGE_PREFLIGHT_REUSE=0` runs every lane; the receipt's new shape stays within GitHub's 140 characters, and the CI
+  step accepts the earlier shape and the new one. 117.49 and 117.51 are flag-exempt as 117.17 is (`detector-or-gate`);
+  117.50 is a spike. Owner `spec-pyforge-steward`.
