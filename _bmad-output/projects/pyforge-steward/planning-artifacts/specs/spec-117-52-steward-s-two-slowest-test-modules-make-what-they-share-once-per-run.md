@@ -76,7 +76,8 @@ Ledger key: `117-52-steward-s-two-slowest-test-modules-make-what-they-share-once
 
 **Given** steward's two halves on eight workers
 **When** the trigger-map module and the prove-row module run
-**Then** the derivation is computed once in the run and the prove-row module's larger cost is cut
+**Then** the derivation is computed once in the run and the prove-row module's larger cost is cut, or the story
+stops at the measurement
 **And** every test passes with the same assertions
 
 - **AC1: one derivation per run.** A run of the live half on eight workers computes `real_derivation()` once,

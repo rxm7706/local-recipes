@@ -1140,14 +1140,15 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   head), the largest of any lane. **Ruled** (operator, 2026-12-05: "Yes, mint them", on the profile's recommendation to
   cache identical builds). **For herald:** this entry binds `spec-pyforge-steward:CAP-175` (realized here, no text
   change in this station's Spec) and decomposes as Epic 72, one story: a test build whose key (the child's environment
-  by literal value less a named ignore list, a digest of each named path input, its argv less the output path, and the
-  build tree it reads less the `public/` and `build/` directories builds write, with the worker copy's root a
-  placeholder so two workers share a key) matches a build already made in the run is copied from that build, not made
-  again, and the side effects it left in the worker's copy (`public/`, `build/`) and its exit code and output come back
-  with it; the first build under a key holds a lock the others wait on, the cache lives one run, and each test reads its
-  own copy. **Constraints:** a build whose key cannot be computed builds as before; no assertion is removed or weakened;
-  no test is skipped or re-marked; the coverage reports and floors are the same; the Pages build does not change. No
-  flag (a chore). Owner `spec-pyforge-herald`.
+  less a named ignore list, each value keyed literally except the named path inputs, which are keyed by a digest of
+  their contents and never by their per-test paths, its argv less the output path, and the build tree it reads less the
+  `public/` and `build/` directories builds write, with the worker copy's root a placeholder so two workers share a key)
+  matches a build already made in the run is copied from that build, not made again, and the side effects it left in the
+  worker's copy (`public/`, `build/`) and its exit code and output come back with it; the first build under a key holds
+  a lock the others wait on, the cache lives one run, and each test reads its own copy. **Constraints:** a build whose
+  key cannot be computed builds as before; no assertion is removed or weakened; no test is skipped or re-marked; the
+  coverage reports and floors are the same; the Pages build does not change. No flag (a chore). Owner
+  `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
