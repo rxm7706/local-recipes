@@ -507,7 +507,7 @@
    "docs/how-to/move-vendor-extracts-through-the-corridor.md": "6014dca87535c62aceba11b5f050ce217c1942b9",
    "docs/how-to/ocp-cluster-bringup.md": "3c55d7fc48184382bfb225b6092d0188670a7fdf",
    "docs/how-to/one-chain-station-ops.md": "1eccae925324bcd08a481f6a64a7ec5925c455ce",
-   "docs/how-to/pause-ci.md": "51ace27feb9c6c50c4e22cd945e3a4cc43ddcf8c",
+   "docs/how-to/pause-ci.md": "cfec3ae9eac278224b71ff04bc6da8b8fd2c7136",
    "docs/how-to/pixi-tasks.md": "f9ed5843ecc6ff87e3aa1e744c334df48fc84129",
    "docs/how-to/presentation-deck.md": "ef7f739793c9fb2903608b5cee88c0bbb9cc44c2",
    "docs/how-to/purge-preserved-refs.md": "fe50e52eb55854b53b1bc12f373df2b88d4dcf1f",
@@ -519,8 +519,8 @@
    "docs/how-to/refresh-the-estate.md": "0700bfb0c5e34b8ac260da4538a377a89337102e",
    "docs/how-to/restore-operations.md": "b7738fc956b1d4cc48561c68a5389484401d1ccd",
    "docs/how-to/rotate-platform-secrets.md": "d4b13e9873df356072d4bb37b03de04abc81b830",
-   "docs/how-to/run-a-deferral-burn-down.md": "f9a0c3275a495b1c42f3e8825f95fe60c6c2e1b2",
-   "docs/how-to/run-and-read-pr-preflight.md": "fce5497f3037ebd8a164ae8faf233c9ab31f86ea",
+   "docs/how-to/run-a-deferral-burn-down.md": "38ea324defd20437e38374d9ad3a3fe59ef476bd",
+   "docs/how-to/run-and-read-pr-preflight.md": "768eff33ce80c487dc3b7145586f717efc92cb57",
    "docs/how-to/run-and-understand-detectors.md": "d2463df9076099021b47c1ff984e2f85bdf367e6",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "2d01a1b8d8c495aa3a7c4ebcd6cd405320ff4426",
    "docs/how-to/run-herald-live-backend-locally.md": "338a6bd983bd964afa2fdc282e59853989f6fde8",
@@ -803,7 +803,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "06f541546ba18673139b9f68ad691bfedbe34490"
+  "memlog": "406bec75c6eac581bcdba50a3ef5af00581d17d6"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
