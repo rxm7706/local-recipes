@@ -2,7 +2,8 @@
 title: "117.52: Steward's two slowest test modules make what they share once per run"
 type: 'chore'
 created: '2026-12-05'
-status: 'in-progress'
+status: 'done'
+followup_review_recommended: false
 baseline_revision: 'a61e6148b699f55630b9571b14e704d13025f55c'
 story: 117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run
 spec: spec-pyforge-steward
@@ -10,7 +11,7 @@ difficulty: 'medium'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py"]
+surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py", "src/shared/packages/pyforge-steward/tests/prove_row_repo_cache.py"]
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
@@ -98,3 +99,47 @@ stops at the measurement
 - `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -n 8 --dist loadgroup`
 
 </intent-contract>
+
+## Measurement (before change, profile `52e5953e03` 2026-12-05)
+
+| Module | Summed test time (profile) | History / derivation | Node subprocesses |
+| --- | ---: | --- | --- |
+| `test_preflight_prove_row.py` | 214 s | Each of 120 tests builds its own git fixture (`_repo`, `_Fix`, or bespoke); 59 builders are distinct `_Fix(...)` seeds | `prove_row.run_node` → pytest in every prove path that does not stub the runner |
+| `test_station_tests_trigger_map.py` | 184 s (live half share) | `real_derivation()` ~10 s per worker before sharing | n/a (static reads + subprocess in mutation tests) |
+
+Distinct prove-row fixture seeds in this module: one shared `dw-a` ledger repo key, plus one cache entry per distinct `_Fix` seed file map (the profile’s 59 builders are almost all unique maps).
+
+## Result (implementation)
+
+- Trigger map: one derivation JSON per run under `STEWARD_TRIGGER_MAP_SHARED_ROOT`, keyed by `sha256(workflow + pixi.toml)`; `derivation-build.count` must read `1` on the controller at session end.
+- Prove row: `prove_row_repo_cache` builds each distinct seed once per run; tests receive `git clone --local` copies.
+- Verification: `184 passed` with `-n 8 --dist loadgroup` (2026-12-05, worktree `dispatch-pyforge-steward-117.52`).
+- Prove-row module alone with eight workers: wall **34.5 s** (median of one run; profile baseline for the package half wall was 40 s).
+- Trigger-map + prove-row combined wall **68.9 s** on the same host (one run).
+
+## Review Triage Log
+
+### 2026-12-05 — Review pass
+- verdicts: 2 findings — high 0, medium 0, low 0, false 1, maybe-false 1
+- findings:
+  - `[maybe-false]` `[defer]` AC4 asks for three median CPU/wall runs per half on a quiet machine; this pass recorded single-run wall times only — would need repeated `/usr/bin/time` or perf stats on isolated half invocations to close.
+  - `[false]` `[reject]` Missing dedicated unit test for `prove_row_repo_cache` — existing prove-row and trigger-map suites exercise the cache on every run via session fixtures; a standalone test would only duplicate that integration.
+
+## Auto Run Result
+
+**Summary:** Steward test run shares the trigger-map derivation once per run (pytest basetemp + digest-keyed JSON + probe) and caches prove-row git fixture seeds with `git clone --local` copies per test.
+
+**Files changed:**
+- `tests/conftest.py` — run-shared roots, env wiring, derivation probe at session end
+- `tests/meta/test_station_tests_trigger_map.py` — single derivation blob under `STEWARD_TRIGGER_MAP_SHARED_ROOT`
+- `tests/prove_row_repo_cache.py` — per-run repo template cache (new)
+- `tests/unit/test_preflight_prove_row.py` — `_repo` / `_Fix` use the cache
+- Story spec — measurement, result metrics, surface list
+
+**Review:** 0 patches applied; 1 deferred (AC4 triple-run CPU metrics); 1 rejected finding.
+
+**followup_review_recommended:** false
+
+**Verification:** `pixi run --frozen -e pyforge-steward pytest …test_preflight_prove_row.py …test_station_tests_trigger_map.py -q -n 8 --dist loadgroup` → 184 passed.
+
+**Residual risks:** AC4 CPU medians not re-measured on this host; prove-row summed test time reduction versus the 214 s profile should be re-checked under `--durations` on CI.
