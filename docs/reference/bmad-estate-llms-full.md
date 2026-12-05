@@ -10,15 +10,15 @@
 > from steward's adoption register (AD-2), and a version the sources disagree on is shown
 > as a disagreement, never resolved here.
 >
-> Generated: 2026-12-02. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
+> Generated: 2026-12-04. Regenerate: `pixi run -e pyforge-guild scribe catalog bmad-estate --write`.
 > Drift detector: `pixi run -e pyforge-guild bmad-estate-check` (structured: a section reds when
 > its derived facts move, prose is exempt).
 
 <!-- bmad-estate-digest: installed=2a8aac8d7467 -->
 <!-- bmad-estate-digest: skills=4c7270238d2f -->
 <!-- bmad-estate-digest: phases=b74a30513e46 -->
-<!-- bmad-estate-digest: suite=dbc85dd78eb2 -->
-<!-- bmad-estate-digest: pins=a16daebabc88 -->
+<!-- bmad-estate-digest: suite=f198a4112e64 -->
+<!-- bmad-estate-digest: pins=5144a73e900c -->
 <!-- bmad-estate-digest: harness=c35ae088e6fe -->
 <!-- bmad-estate-digest: cadence=bd38c415273d -->
 
@@ -321,7 +321,7 @@ Deprecated catalog rows (kept for drift completeness, never a metapackage run-de
 | Member | Source | Source | Source |
 |---|---|---|---|
 | `bmad-method` | `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md` → 6.12.0 | `pixi.toml` → 6.12.2 | `recipes/bmad-method/recipe.yaml` → 6.12.1 |
-| `bmad-loop` | `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.12.0 | `recipes/bmad-loop/recipe.yaml` → 0.12.0 |
+| `bmad-loop` | `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md` → 0.11.1 | `pixi.toml` → 0.12.0 / 0.13.2 | `recipes/bmad-loop/recipe.yaml` → 0.12.0 |
 | `bmad-method-test-architecture-enterprise` | `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md` → 1.24.0 | `pixi.toml` → 1.27.2 | `recipes/bmad-method-test-architecture-enterprise/recipe.yaml` → 1.27.2 |
 | `bmad-module-skill-forge` | `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md` → 2.1.0 | `pixi.toml` → 3.0.0 | `recipes/bmad-module-skill-forge/recipe.yaml` → 2.2.0 |
 | `bmad-eval-quality` | `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/adoption-register.md` → 0.2.0.dev0 @3172162f | `pixi.toml` → 4.3.0 | `recipes/bmad-eval-quality/recipe.yaml` → 4.3.0 |
@@ -371,7 +371,7 @@ Source: `pixi.toml` — every dependency table that names a `bmad-*` / `mybmad-*
 | `bmad-eval-quality` | `feature.pyforge-steward.dependencies` | `>=4.3.0` |
 | `bmad-labs-skills` | `feature.local-recipes.dependencies` | `>=1.0.0.dev0` |
 | `bmad-labs-skills` | `feature.pyforge-guild.dependencies` | `>=1.0.0.dev0` |
-| `bmad-loop` | `feature.local-recipes.dependencies` | `>=0.12.0` |
+| `bmad-loop` | `feature.local-recipes.dependencies` | `>=0.13.2` |
 | `bmad-loop` | `feature.pyforge-guild.dependencies` | `>=0.12.0` |
 | `bmad-loop` | `feature.pyforge-marshal.dependencies` | `>=0.12.0` |
 | `bmad-manticore` | `feature.local-recipes.dependencies` | `>=3.1.0.dev0` |

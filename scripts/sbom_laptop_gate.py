@@ -23,8 +23,9 @@ REPO_ROOT = Path(__file__).resolve().parent.parent
 SBOM_ENV = "pyforge-foundry-full"
 FORBIDDEN_ENV = "local-recipes"
 
-# Wheels pinned in pixi.lock with no conda-forge build (documented SBOM exceptions).
-PYPI_WHEEL_ALLOWLIST = frozenset({"sqlite_vec"})
+# Wheels pinned in pixi.lock with no conda-forge build (documented SBOM exceptions). None since
+# 2026-12-04: sqlite-vec, the last one, comes from conda-forge's sqlite-vec-python.
+PYPI_WHEEL_ALLOWLIST: frozenset[str] = frozenset()
 
 # (PyPI/normalized distribution name, import probe). Used for gap naming and live checks.
 STATION_IMPORT_PROBES: tuple[tuple[str, str], ...] = (

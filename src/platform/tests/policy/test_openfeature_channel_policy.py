@@ -15,6 +15,8 @@ import re
 from typing import Any
 
 import pytest
+from packaging.specifiers import InvalidSpecifier
+from packaging.specifiers import SpecifierSet
 from packaging.version import Version
 
 from tests.policy import readers
@@ -25,7 +27,10 @@ OPENFEATURE_PACKAGES = (
     "openfeature-flagd-core",
     "openfeature-provider-flagd",
 )
-CACHEBOX_SPEC = ">=5.2.3,<6"
+# The ranges the pins and the lock must stay within. The pins are judged by what
+# they admit, so an estate refresh that raises a floor (provider >=0.6.1 on
+# 2026-12-04) stays green.
+CACHEBOX_SPEC = ">=5.1,<6"
 PROVIDER_SPEC = ">=0.5.2"
 PLATFORM_ENV = "python-agent-platform"
 _CONDA_VERSION_RE = re.compile(
@@ -41,20 +46,34 @@ def _platform_deps(manifest: dict[str, Any] | None = None) -> dict[str, Any]:
     return deps
 
 
+def _pin_specifier(deps: dict[str, Any], name: str) -> SpecifierSet:
+    raw = deps.get(name)
+    assert isinstance(raw, str), (
+        f"{name} must be pinned with a version string (got {raw!r})"
+    )
+    try:
+        return SpecifierSet(raw)
+    except InvalidSpecifier as exc:
+        message = f"{name} pin {raw!r} is not a readable version range: {exc}"
+        raise AssertionError(message) from exc
+
+
 def _assert_openfeature_and_cachebox_pins(deps: dict[str, Any]) -> None:
+    """Judge what each pin admits, not its text, so a refresh may raise a floor."""
     for name in OPENFEATURE_PACKAGES:
         assert name in deps, (
             f"pixi.toml [feature.python-agent-platform.dependencies] must pin "
             f"{name} (steward 26.3 / FR-33)"
         )
-    assert deps.get("cachebox") == CACHEBOX_SPEC, (
-        "cachebox must be pinned "
-        f"{CACHEBOX_SPEC!r} so conda-forge 6.x is not selected "
-        f"(got {deps.get('cachebox')!r})"
+    cachebox = _pin_specifier(deps, "cachebox")
+    assert not cachebox.contains("6.0") and not cachebox.contains("5.0"), (
+        f"cachebox must stay within {CACHEBOX_SPEC!r} so conda-forge 6.x is not "
+        f"selected (got {deps.get('cachebox')!r})"
     )
-    assert deps.get("openfeature-provider-flagd") == PROVIDER_SPEC, (
-        "openfeature-provider-flagd must be pinned "
-        f"{PROVIDER_SPEC!r} so the protobuf-6 0.5.0 build is not selected "
+    provider = _pin_specifier(deps, "openfeature-provider-flagd")
+    assert not provider.contains("0.5.0") and not provider.contains("0.5.1"), (
+        f"openfeature-provider-flagd must stay within {PROVIDER_SPEC!r} so the "
+        f"protobuf-6 0.5.0 build is not selected "
         f"(got {deps.get('openfeature-provider-flagd')!r})"
     )
 

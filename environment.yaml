@@ -7,12 +7,12 @@ dependencies:
 - python 3.14.10.*
 - nodejs 24.22.3.*
 - pixi >=0.85.0
-- gh >=2.102.0
-- gitpython >=3.2.0
-- pnpm >=12.4.1
+- gh >=2.106.1
+- gitpython >=3.2.1
+- pnpm >=12.26.0
 - bmad-method >=6.12.2
 - truststore >=0.10.5
-- spec-kit >=1.2.0
+- spec-kit >=1.4.7
 - conda >=26.5.0
 - conda-libmamba-solver >=24.9.0
 - conda-build >=25.3.1
@@ -22,6 +22,6 @@ dependencies:
 - frozendict *
 - networkx >=3.0
 - rattler-build-conda-compat >=1.2.0,<2.0.0a0
-- pip >=26.2.1
-- uv >=0.13.0
+- pip >=26.3
+- uv >=0.13.9
 

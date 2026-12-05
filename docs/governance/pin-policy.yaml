@@ -145,13 +145,6 @@ holds:
   authority: platform-dev
   owner: pyforge-steward
   until: estate refresh policy
-- package: coderedcms
-  hold: never-move
-  features: '*'
-  reason: CodeRed CMS extension
-  authority: platform-dev
-  owner: pyforge-steward
-  until: estate refresh policy
 - package: postgresql
   hold: never-move
   features: '*'
@@ -280,15 +273,6 @@ holds:
   authority: spec-100-1
   owner: pyforge-steward
   until: unknown
-- package: coderedcms
-  hold: cap
-  cap: <7.0
-  features:
-  - local-recipes
-  reason: Cap preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
 - package: conda-forge-ci-setup
   hold: cap
   cap: <5.0
@@ -345,13 +329,13 @@ holds:
   until: unknown
 - package: git-pkgs
   hold: cap
-  cap: <0.22
+  cap: <0.23
   features:
   - pyforge-atlas.target.linux-64
-  reason: Cap preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
+  reason: Atlas refuses a git-pkgs outside its tested range (dependency_history GIT_PKGS_MIN_VERSION/GIT_PKGS_MAX_VERSION, >=0.22.0,<0.23); the pin mirrors it
+  authority: Story 25.1 (CAP-61); operator ruling 2026-12-04 (git-pkgs from conda-forge)
+  owner: pyforge-atlas
+  until: atlas re-tests the next git-pkgs minor and widens its tested range
 - package: libpq
   hold: cap
   cap: <18
@@ -445,17 +429,6 @@ holds:
   authority: spec-100-1
   owner: pyforge-steward
   until: unknown
-- package: wagtail
-  hold: cap
-  cap: <8.0
-  features:
-  - local-recipes
-  - platform-ci-test
-  - python-agent-platform
-  reason: Cap preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
 - package: liquibase-postgresql
   hold: channel
   channel: conda-forge
@@ -476,16 +449,6 @@ holds:
   owner: pyforge-steward
   until: unknown
   cap: "<1.31"
-- package: pptxgenjs-plus
-  hold: channel
-  channel: SelfExplainML
-  features:
-  - pyforge-guild
-  - pyforge-herald
-  reason: Inline channel table preserved across pixi upgrade
-  authority: spec-100-1
-  owner: pyforge-steward
-  until: unknown
 - package: python
   hold: exact
   exact: 3.14.10.*
@@ -495,21 +458,50 @@ holds:
   authority: spec-148-1
   owner: pyforge-steward
   until: estate refresh policy
-- package: pptxgenjs-plus
-  hold: exact
-  exact: 4.2.1.*
-  features:
-  - pyforge-guild
-  reason: Exact pin (pyforge-guild)
-  authority: spec-100-1
+- package: bmad-method
+  hold: never-move
+  features: '*'
+  reason: BMAD core 7 is a major release; the core moves through docs/how-to/upgrade-bmad-core.md and the operator's realize --yes, not a library refresh
+  authority: operator ruling 2026-12-04 (estate plan held 6.12.2 -> 7.2.0)
   owner: pyforge-steward
-  until: unknown
-- package: pptxgenjs-plus
-  hold: exact
-  exact: 4.2.1.*
-  features:
-  - pyforge-herald
-  reason: Exact pin (pyforge-herald)
-  authority: spec-100-1
+  until: the BMAD core 7 upgrade lands through docs/how-to/upgrade-bmad-core.md
+- package: bmad-module-skill-forge
+  hold: never-move
+  features: '*'
+  reason: The refresh would move skill-forge 3.0.0 -> 12.0.0, the same unreviewed major jump held back in PR #2415 (team memory diff-the-lock-per-environment-after-every-solve)
+  authority: operator ruling 2026-12-04 (estate plan held 3.0.0 -> 12.0.0)
   owner: pyforge-steward
-  until: unknown
+  until: the operator reviews skill-forge 12 against the installed skf module
+- package: hatchling
+  hold: never-move
+  features:
+  - pyforge-doctor
+  reason: Doctor's one hatchling floor (DW-1-1-3) spans pyproject.toml [build-system], the package pixi.toml host
+    dependency and this feature; a refresh that raises the feature alone reds test_hatchling_floor_agrees, and
+    raising the package sites dates doctor's code stage past its retro. The rendered --exclude is package-wide,
+    so refreshes leave every feature's hatchling floor where it is; the lock still takes the newest hatchling.
+  authority: operator ruling 2026-12-04 (estate refresh, doctor chain currency)
+  owner: pyforge-doctor
+  until: doctor moves all three hatchling sites together in a story of its own
+- package: cocoindex
+  hold: never-move
+  features:
+  - pyforge-scribe
+  reason: pyforge-scribe's `cocoindex` extra in pyproject.toml asks for the estate pin (cocoindex >=1.0.25),
+    held equal by test_package_metadata_matches_estate (spec-pyforge-scribe:CAP-28); a refresh that raises the
+    feature alone reds it, and raising the extra dates scribe's code stage past its retro. The rendered
+    --exclude is package-wide, so refreshes leave every feature's floor; the lock still takes the newest.
+  authority: operator ruling 2026-12-04 (estate refresh; the doctor hatchling precedent, "Rewrite, then hold")
+  owner: pyforge-scribe
+  until: scribe moves the extra and this feature together in a story of its own
+- package: graphifyy
+  hold: never-move
+  features:
+  - pyforge-scribe
+  reason: pyforge-scribe's `graphify` extra in pyproject.toml asks for the estate pin (graphifyy >=0.9.89),
+    held equal by test_package_metadata_matches_estate (spec-pyforge-scribe:CAP-28); a refresh that raises the
+    feature alone reds it, and raising the extra dates scribe's code stage past its retro. The rendered
+    --exclude is package-wide, so refreshes leave every feature's floor; the lock still takes the newest.
+  authority: operator ruling 2026-12-04 (estate refresh; the doctor hatchling precedent, "Rewrite, then hold")
+  owner: pyforge-scribe
+  until: scribe moves the extra and this feature together in a story of its own
