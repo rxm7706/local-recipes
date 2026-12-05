@@ -9649,21 +9649,22 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   re-marked; a test that writes into its history still gets its own copy; the coverage reports and floors are the same.
   No flag (a chore). Owner `spec-pyforge-steward`.
 
-## 2026-12-05 — The FILE flag provider is built again only when its source changed
+## 2026-12-05 — The FILE flag provider is ready when it is set, with no polling wait
 
-- **2026-12-05 (the FILE flag provider is built again only when its source changed) — Found and ruled:** a profile of
-  `platform-ci-local-test` alone on `3cc9e99816` (2026-12-05, sixteen threads) took 144 s of wall and 299 CPU-seconds;
-  its full-suite step took 92 s at `-n 4`, the worker count Platform CI's test job uses. More workers barely shorten it
-  (75 s at `-n 8`, 74 s at `-n 16`) and add about 46 CPU-seconds each. `src/platform/tests/test_openfeature_file_flags.py`
-  alone, without xdist, took 70 s of wall and 21 CPU-seconds: it calls `django_pyforge.flags.configure_file_provider`
-  1,356 times, and each call builds a new flagd FILE provider and waits until it reads READY (twenty calls in a row took
-  1.00 s), although the file it names and that file's bytes are what the previous call configured. An evaluation through
-  a ready provider takes about 20 µs, and a replaced provider's watcher thread exits within its 5 s poll, so nothing
-  leaks. The module's six shipped-tree tests take 9.0 to 9.5 s each in the `-n 4` suite. **Ruled** (operator,
-  2026-12-05: "mint stories for the flagd provider fix"). **For steward:** this entry binds `CAP-175` (realized, no text
-  change) and decomposes as one Story under Epic 117 (117.53): `configure_file_provider` builds and waits for a new
-  provider only when the file's path or bytes changed since the provider it last set, the registered provider is no
-  longer that one, or that provider is not READY. **Constraints:** a changed file, another environment's rendering and
-  a provider set elsewhere each still get a new provider; production's first call is unchanged; no assertion is removed
-  or weakened; no test is skipped or re-marked. No flag (a chore). Owner `spec-pyforge-steward`; the code is governed by
-  `spec-pyforge-unifying-strategy`.
+- **2026-12-05 (the FILE flag provider is ready when it is set, with no polling wait) — Found and ruled:** a profile
+  of `platform-ci-local-test` alone on `3cc9e99816` (2026-12-05, sixteen threads) took 144 s of wall and 299
+  CPU-seconds; its full-suite step took 92 s at `-n 4`, the worker count Platform CI's test job uses. More workers
+  barely shorten it (75 s at `-n 8`, 74 s at `-n 16`) and add about 46 CPU-seconds each.
+  `src/platform/tests/test_openfeature_file_flags.py` alone, without xdist, took 70 s of wall and 21 CPU-seconds: it
+  calls `django_pyforge.flags.configure_file_provider` 1,356 times, and each call registers a new flagd FILE provider
+  with `api.set_provider`, then sleeps in `wait_until_ready`'s 50 ms polling loop until the provider reads READY
+  (twenty calls in a row took 1.00 s). Registering through the SDK's synchronous `api.set_provider_and_wait` took
+  0.019 s for twenty calls, with the provider READY and serving the same values. The module's six shipped-tree tests
+  take 9.0 to 9.5 s each in the `-n 4` suite. **Ruled** (operator, 2026-12-05: "mint stories for the flagd provider
+  fix"). **For steward:** this entry binds `CAP-175` (realized, no text change) and decomposes as one Story under Epic
+  117 (117.53): `configure_file_provider` registers its provider with `api.set_provider_and_wait`, so it returns with
+  the provider READY and never sleeps, and still raises `RuntimeError` for a file the provider cannot load. A first
+  design that kept an unchanged provider between calls was dropped at review: the wait, not the build, is the cost, and
+  a cache would have had to prove that the file had not changed under it. **Constraints:** callers see the same values
+  and environment variables; `wait_until_ready` stays; no assertion is removed or weakened; no test is skipped or
+  re-marked. No flag (a chore). Owner `spec-pyforge-steward`; the code is governed by `spec-pyforge-unifying-strategy`.

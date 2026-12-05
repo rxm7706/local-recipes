@@ -8507,20 +8507,20 @@ So that the two modules that hold most of steward's test time stop repeating the
 **And** no assertion is removed or weakened, no test is skipped or re-marked, a test that writes into its history works on its own copy, and the coverage reports and floors are the same
 **Status:** done
 
-### Story 117.53: The FILE flag provider is built again only when its source changed
+### Story 117.53: The FILE flag provider is ready when it is set, with no polling wait
 
 As the operator whose PR waits on Platform CI's test job and its local twin,
-I want `configure_file_provider` to keep the provider it set while the file that provider reads is unchanged,
-So that the flag tests stop building a provider, and waiting for it, for every key they read.
+I want `configure_file_provider` to register its provider synchronously instead of polling until it is ready,
+So that the flag tests stop sleeping 50 ms for every provider they set.
 
 **Type:** chore • **Effort:** S • **Deps:** none • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/flags.py` (`configure_file_provider` keeps an unchanged provider), `src/platform/tests/test_openfeature_file_flags.py` (the reuse and its limits, tested)
-**Spec:** `planning-artifacts/specs/spec-117-53-the-file-flag-provider-is-built-again-only-when-its-source-changed.md`
-**Given** a profile on `3cc9e99816`: `platform-ci-local-test` alone took 144 s and 299 CPU-seconds, its full-suite step 92 s at `-n 4`; `test_openfeature_file_flags.py` alone took 70 s of wall and 21 CPU-seconds, building and waiting for a new FILE provider on each of 1,356 `configure_file_provider` calls (about 50 ms each) for a file that had not changed
-**When** `configure_file_provider` is called again for the same file, with the same bytes, while the provider it set is still registered and READY
-**Then** it returns without building a provider; the module alone takes under 20 s; and the lane's full-suite step, median of three runs alone the same day at `-n 4`, is shorter than on main's files, with no step's median more than 10% longer
-**And** a changed file, another environment's rendering and a provider set elsewhere each get a new provider; production's first call builds and waits as before; no assertion is removed or weakened, and no test is skipped or re-marked
+**Surface:** `src/shared/packages/django-pyforge/src/django_pyforge/flags.py` (`configure_file_provider` registers through `api.set_provider_and_wait`), `src/platform/tests/test_openfeature_file_flags.py` (no sleep, and the failure cases, tested)
+**Spec:** `planning-artifacts/specs/spec-117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait.md`
+**Given** a profile on `3cc9e99816`: `platform-ci-local-test` alone took 144 s and 299 CPU-seconds, its full-suite step 92 s at `-n 4`; `test_openfeature_file_flags.py` alone took 70 s of wall and 21 CPU-seconds, each of its 1,356 `configure_file_provider` calls sleeping in `wait_until_ready`'s 50 ms loop, while twenty synchronous registrations took 0.019 s
+**When** `configure_file_provider` registers its provider with `api.set_provider_and_wait`
+**Then** it returns with the provider READY without sleeping; the module alone takes under 20 s; and the lane's full-suite step, median of three runs alone the same day at `-n 4`, is shorter than on main's files, with no step's median longer by more than 10% and 2 s
+**And** a file the provider cannot load still raises `RuntimeError`; callers see the same values and environment variables; no assertion is removed or weakened, and no test is skipped or re-marked
 **Status:** backlog
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)

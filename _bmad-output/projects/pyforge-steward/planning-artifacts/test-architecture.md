@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: e7da285ba9c126ff
+source_fingerprint: 12dd0a0cbf187d62
 story_count: 614
 test_file_count: 190
 coverage_target_unit: ">=80%"
@@ -24,7 +24,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Test files inventoried:** 190 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e7da285ba9c126ff`
+- **Source fingerprint:** `12dd0a0cbf187d62`
 
 ## Risk Assessment
 
@@ -873,7 +873,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.50 | The seven heaviest preflight lanes are measured for test-level reuse | none observed |
 | 117.51 | The heaviest preflight lanes rerun only the tests a change can reach | none observed |
 | 117.52 | Steward's two slowest test modules make what they share once per run | none observed |
-| 117.53 | The FILE flag provider is built again only when its source changed | none observed |
+| 117.53 | The FILE flag provider is ready when it is set, with no polling wait | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |
