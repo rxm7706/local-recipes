@@ -74,7 +74,9 @@ unblock
 
 - **AC1: the saving holds.** Replayed on 117.50's pairs, the follow-up lane work falls by at least the projected
   share, less the stated tolerance.
-- **AC2: any doubt reruns every test.** Each condition of the Always list reruns every test of the seven lanes.
+- **AC2: any doubt reruns every test.** Each doubt in the Always list's first item reruns every test of the seven
+  lanes; a test whose reads reach past the tree always reruns, alone, and its lane's other tests may still be
+  reused.
 - **AC3: a reused test names its source.** The journal names the run each reused test came from.
 
 ## Verification

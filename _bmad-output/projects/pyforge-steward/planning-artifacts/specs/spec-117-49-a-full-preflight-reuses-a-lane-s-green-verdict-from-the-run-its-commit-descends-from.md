@@ -16,6 +16,8 @@ surface:
   - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_receipt.py'
   - 'scripts/preflight_receipt_check.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py'
+  - 'src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py'
+  - 'src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py'
   - 'src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py'
   - 'tests/scripts/test_preflight_receipt_check.py'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md'
@@ -39,7 +41,10 @@ green full run pays for every lane again. On PR #2495 (steward Story 163.1) the 
 324 s for that run. A simulation on 2026-12-04 took 20 past pairs of consecutive green full runs in one worktree and
 asked `preflight_ci.select_lanes` which lanes CI's own rules select for the diff between the two commits: 21% of the
 budgeted lane work (51,380 to 40,463) sat in lanes those rules leave out. The share runs from 84% for a one-path journal
-commit (53 lanes to 8) down to none for a story's follow-up commits inside one station.
+commit (53 lanes to 8) down to none for a story's follow-up commits inside one station. These are upper bounds: the
+simulation did not take out the lanes whose reads reach past the tree, which always run here, and test files that read
+`origin/main` or the branch's diff sit in every station's test tree, `tests/scripts` and `src/platform`. AC8 measures
+the share this story actually saves.
 
 **Approach:** judge each lane once per change it can see, by the same rules that choose it.
 - At full scope, on a clean tree, `pr-preflight` takes the newest journaled full run whose commit `HEAD` descends
@@ -53,10 +58,14 @@ commit (53 lanes to 8) down to none for a story's follow-up commits inside one s
 - The journal records a reused lane with status `reused` and `reused_from` (the source run's id). Story 117.17's
   whole-tree reuse counts `reused` as passed, so the pre-push run after a lane-reusing full run still reuses the tree.
   A `reused` lane is never the source of another lane reuse.
-- Some lanes read more than the tree: git refs or history (tests that read the branch's diff through
-  `changed_paths_since`, `git` subprocesses), the home directory (loop homes), GitHub. Story 117.17 bounds its reuse to
-  half an hour for that reason. Those lanes always run here, from a set derived from their tests and held by a
-  meta-test; the operator's "Same local day" bounds the rest. Story 117.17's half-hour bound for a whole tree stands.
+- Some lanes read more than the tree. A lane reads past the tree when a test in it reads the checkout's own git refs
+  or history (`origin/main`, the branch's diff through `changed_paths_since`, the checkout's log; a temporary
+  repository the test makes does not count), a path under the home directory outside the checkout (loop homes), or the
+  network (GitHub). Story 117.17 bounds its reuse to half an hour for that reason. Those lanes always run here. The set
+  is derived from the lanes' tests by extending Story 98.1's read derivation
+  (`tests/meta/test_station_tests_trigger_map.py`), and `tests/meta/test_preflight_lanes_reading_past_the_tree.py`
+  (new) holds it. The operator's "Same local day" bounds the rest; Story 117.17's half-hour bound for a whole tree
+  stands.
 - `preflight-prove-rows`, a lane with no CI counterpart, a lane the source run itself reused, and a lane a later
   journaled run (full or touched) ran red or left unfinished always run, so reuse never chains and a red withdraws a
   green. A selection CI's rules cannot evaluate reuses nothing.
@@ -115,23 +124,28 @@ Ledger key: `117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-
   cannot be evaluated and `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing.
 - **AC4: reuse never chains, and a red withdraws a green.** `preflight-prove-rows`, a lane R itself reused, and a lane
   a later journaled run ran red or left unfinished always run.
-- **AC5: a lane that reads past the tree always runs.** A meta-test derives, from the lanes' tests, the lanes whose
-  reads reach git refs or history, the home directory or GitHub, and fails by name when a lane in that set is
-  reusable; a fixture follow-up commit outside such a lane's path filter still runs it.
+- **AC5: a lane that reads past the tree always runs.** `tests/meta/test_preflight_lanes_reading_past_the_tree.py`
+  derives, from the lanes' tests, the lanes whose reads reach the checkout's git refs or history, a path under the home
+  directory outside the checkout, or the network, and fails by name when a lane in that set is reusable or a planted
+  test that reads `origin/main` leaves its lane out; a test reading a temporary repository it made does not count; a
+  fixture follow-up commit outside such a lane's path filter still runs it.
 - **AC6: the journal says what was reused.** A reused lane is journaled with status `reused` and `reused_from`; a
   whole-tree reuse counts it as passed; a lane reuse never takes a `reused` lane as its source.
 - **AC7: the receipt counts what it reused, within GitHub's limit.** A green full run that reused lanes posts
   `full run <run uuid> head <sha> lanes <n> reused <r> proved <k> unjudged <m>`, at most 140 characters with every
-  count at three digits; the CI step's script exits 0 on that shape and on the 2026-11-30 shape, and non-zero on a
+  count at three digits, and a run that reused nothing posts the same shape with `reused 0`, so from this story on one
+  shape is posted; the CI step's script exits 0 on that shape and on the 2026-11-30 shape, and non-zero on a
   reused count above the lane count or a count that is not a number; `receipt post` exits 2 on a record whose reused
   lane names no green full run of that journal, on a commit the receipt's SHA descends from, that ran it green.
-- **AC8: the receipt tests own their environment.** `test_receipt_after_run_never_raises` clears
+- **AC8: the saving is measured.** The twenty pairs of the evidence below are replayed with the always-run lanes
+  taken out, and this spec records the share of follow-up lane work this story saves beside the 21% upper bound.
+- **AC9: the receipt tests own their environment.** `test_receipt_after_run_never_raises` clears
   `PYFORGE_PREFLIGHT_SKIP`, as its siblings do. Found 2026-12-04: a measurement run whose lanes inherited
   `PYFORGE_PREFLIGHT_SKIP=1` turned that test red, because `after_run` returned before the failing `gh`.
 
 ## Verification
 
-- `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py -q`
+- `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/unit/test_preflight_lane_reuse.py src/shared/packages/pyforge-steward/tests/unit/test_preflight_receipt.py src/shared/packages/pyforge-steward/tests/unit/test_preflight_verdict_reuse.py src/shared/packages/pyforge-steward/tests/meta/test_preflight_lanes_reading_past_the_tree.py src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q`
 - `pixi run --frozen -e pyforge-ci pytest tests/scripts/test_preflight_receipt_check.py -q`
 
 </intent-contract>

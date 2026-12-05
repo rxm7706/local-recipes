@@ -35,11 +35,14 @@ follow-up lane work.
 
 **Approach:** measure before building.
 - On one green full run on `origin/main`, record for each test of the six pytest lanes, and for each detector of
-  `detectors-ci`: the source files it executed (coverage contexts per test), the files it opened (a `sys.addaudithook`
-  recorder of `open` events) and whether it started a subprocess.
+  `detectors-ci`: the source files it executed (coverage contexts per test), the files it opened and the network
+  connections it made (a `sys.addaudithook` recorder of `open` and `socket.connect` events), and whether it started a
+  subprocess.
 - Replay the twenty pairs of the station Dream's entry of 2026-12-04 (listed in Story 117.49's evidence) against
-  those records. A test reruns when what it read meets the diff since, when it started a subprocess, or when it or its
-  file is new or changed. Weight each test by its recorded duration and workers.
+  those records. A test reruns when what it read meets the diff since, when it started a subprocess, when it read past
+  the tree (the checkout's git refs or history, a path under the home directory outside the checkout, the network:
+  the rule Story 117.49 applies to lanes), or when it or its file is new or changed. Weight each test by its recorded
+  duration and workers.
 - The recorder and the replay script live in the run's scratch. No tracked file changes except this story spec.
 
 Ledger key: `117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse`.
@@ -67,7 +70,8 @@ Ledger key: `117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-lev
 **And** its verdict reads go at 50% or more and stop below it
 
 - **AC1: the record.** Each test of the six pytest lanes, and each detector of `detectors-ci`, has its executed source
-  files, opened files, subprocess flag and duration recorded from one green full run on a named `origin/main` commit.
+  files, opened files, network connections, subprocess flag and duration recorded from one green full run on a named
+  `origin/main` commit.
 - **AC2: the replay.** Each of the twenty pairs reports the lane work a full run selects, what lane reuse leaves, and
   what test-level reuse would leave, per lane and in total.
 - **AC3: the cost.** The report states the recording run's overhead over an unrecorded run of the same lanes, and the

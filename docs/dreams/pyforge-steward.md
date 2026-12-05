@@ -9605,8 +9605,9 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   pre-push run and the push had taken 125 s. Every follow-up commit runs the full preflight again over every lane its
   diff from `origin/main` selects, because Story 117.17 reuses a green verdict only for the same tree. A simulation on
   2026-12-04 took 20 pairs of consecutive green full runs in one worktree and asked `preflight_ci.select_lanes` which
-  lanes CI's own rules select for the diff between the two commits. Reusing every lane it leaves out saves 21% of the
-  budgeted lane work (51,380 to 40,463): 84% for a one-path journal commit (53 lanes to 8), none for a story's
+  lanes CI's own rules select for the diff between the two commits. Reusing every lane it leaves out saves at most 21%
+  of the budgeted lane work (51,380 to 40,463; an upper bound, since lanes whose reads reach past the tree must still
+  run): 84% for a one-path journal commit (53 lanes to 8), none for a story's
   follow-up commits inside one station. Seven lanes hold 81% of what still runs, because CI's rules select them for
   almost any diff: `pyforge-herald-live-test`, `pyforge-steward-live-test`, `scripts-lib-test`,
   `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`, `pyforge-doctor-live-test` and `detectors-ci`.
@@ -9614,9 +9615,10 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   the commit descends from ("Yes, show reused count"); a reused verdict holds for the same local day ("Same local
   day"); test-level reuse inside the seven lanes is built only if a measuring spike projects at least half of the
   follow-up lane work saved ("50%"); and CAP-159's amendment is script-rendered into `SPEC.md` ("Approve the render").
-  **For steward:** this entry binds `CAP-159` (amended: a full run reuses a lane's verdict from the newest green full
-  run its commit descends from when CI's own rules do not select that lane for the diff since, and the receipt counts
-  the reused lanes) and works with `CAP-175` (the spike measures under it; no text change until its verdict). It
+  **For steward:** this entry binds `CAP-159` (amended: a full run reuses a lane's verdict from the newest full run its
+  commit descends from, when that run was green and CI's own rules do not select that lane for the diff since, and
+  the receipt counts the reused lanes) and works with `CAP-175` (the spike measures under it; no text change until its
+  verdict). It
   decomposes as three Stories under Epic 117: 117.49 (lane reuse), 117.50 (the spike: record what each test of the
   seven lanes reads, replay the twenty pairs) and 117.51 (test-level reuse, blocked on 117.50's verdict).
   **Constraints:** no workflow, trigger, path filter or lane moves; reuse never chains (a reused lane is never the
