@@ -11331,7 +11331,7 @@ So that a refresh can move a library such as headroom-ai as far as its upstream 
 **When** marshal asks `tomlkit >=0.13,!=0.13.3,<1` in its `pyproject.toml` and package `pixi.toml`, and `pixi update tomlkit` re-solves the lock
 **Then** every environment that held tomlkit 0.13.2 resolves 0.15.2, no other package version moves, and `pixi lock --check` passes
 **And** both halves of marshal's suite pass in `pyforge-marshal` on tomlkit 0.15.2
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

@@ -2,7 +2,7 @@
 title: '162.1: marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 story: 162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2
 spec: spec-pyforge-steward
 difficulty: 'easy'
@@ -16,6 +16,8 @@ surface:
   - 'pixi.toml'
   - 'docs/reference/library-llms-full.md'
   - '_bmad-output/projects/pyforge-marshal/planning-artifacts/architecture/architecture-pyforge-marshal-2026-07-25/ARCHITECTURE-SPINE.md'
+  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/prds/prd-pyforge-marshal-2026-07-25/prd.md'
+  - '_bmad-output/projects/pyforge-marshal/planning-artifacts/retros/retro-pyforge-marshal-2026-12-04.md'
   - '_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-162-1-marshal-asks-tomlkit-below-1-0-and-the-estate-resolves-tomlkit-0-15-2.md'
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
@@ -107,3 +109,9 @@ pyforge-doctor. `pixi lock --check` exits 0.
 
 `docs/reference/library-llms-full.md`'s check (`scripts/llms_full_check.py`) reads clean. `environment.yaml`,
 regenerated with `pixi project export conda-environment -e build`, is unchanged.
+
+**Retro.** marshal's `pyproject.toml` moved, so marshal's retro `retro-pyforge-marshal-2026-12-04.md` covers its work
+since 2026-11-26, this story included. It was written by a separate agent, headless. Its verdict is
+`accepted-with-open-items`. Two of its findings on this story were fixed here: `pixi.toml`'s `[feature.guild-tasks]`
+header comment dates the old range, and this spec's `surface:` names marshal's PRD and the retro.
+`chain_currency_sweep_check.py --project pyforge-marshal` reads `{"findings": [], "errors": []}`.

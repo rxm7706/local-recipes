@@ -1345,7 +1345,8 @@ cmd = "python .claude/scripts/conda-forge-expert/my_feedstocks.py"
 # factory env: station packages range-pin their engines to the empirically-verified minor
 # (pyforge-marshal `tomlkit >=0.13,<0.13.3`, pyforge-warden `osv-scanner >=2.4,<2.5`) while the
 # factory floats (`tomlkit >=0.15.1`, `osv-scanner >=2.5.1`) -- both found at the first solve,
-# 2026-09-16. One name, one feature: never re-add a copy under another feature (steward Story 159.2 test).
+# 2026-09-16 (marshal's tomlkit range widened to `>=0.13,!=0.13.3,<1` on 2026-12-04, steward Story 162.1).
+# One name, one feature: never re-add a copy under another feature (steward Story 159.2 test).
 # Interleaved with the factory tasks on purpose -- the move is a header rename, so
 # `git blame` on every description survives.
 [feature.guild-tasks.tasks.bmad-preflight]
