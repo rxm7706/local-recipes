@@ -25,7 +25,6 @@ import shlex
 import tomllib
 from collections.abc import Mapping, Sequence
 from dataclasses import dataclass
-from datetime import UTC, datetime, timedelta
 from pathlib import Path
 from typing import Any
 
@@ -69,6 +68,12 @@ _GIT_HISTORY_COMMANDS = frozenset(
 _GIT_REF_NAMES = ("origin/main", "refs/remotes", "origin/HEAD")
 _GIT_REF_IDENTIFIERS = frozenset({"changed_paths_since", "BASE_REF"})
 _HTTP_VERBS = frozenset({"get", "post", "request", "put", "delete", "head", "patch"})
+#: A script a lane runs that runs pytest over a tree of its own: the lane's tests are that tree's. Read from the script
+#: by hand, since no static reading of a shell script finds it; ``test_a_script_test_tree_is_still_what_the_script_runs``
+#: fails when the script stops running pytest or the tree is gone.
+SCRIPT_TEST_TREES: Mapping[str, tuple[str, ...]] = {
+    "scripts/platform-ci-local.sh": ("src/platform/tests",),
+}
 
 
 def _dotted(node: ast.AST) -> str:
@@ -230,6 +235,7 @@ def lane_test_files(command: str, sources: Mapping[str, str] | None = None) -> l
         tokens = command.split()
     targets: list[str] = []
     for token in tokens:
+        targets.extend(SCRIPT_TEST_TREES.get(token, ()))
         if token.startswith("@"):
             listing = REPO_ROOT / token[1:]
             if listing.is_file():
@@ -313,7 +319,15 @@ def test_the_derivation_is_not_blind() -> None:
     assert GIT_REFS in derived["pyforge-steward-test"]
     assert COMMAND in derived["pyforge-steward-coverage-gate"], "a gate that is told --base origin/main reads refs"
     assert "ruff" not in derived and "mypy" not in derived
-    assert preflight.PROVE_ROWS_TASK not in derived or True  # the always-run list below names it by itself
+
+
+def test_a_script_test_tree_is_still_what_the_script_runs() -> None:
+    for script, trees in SCRIPT_TEST_TREES.items():
+        assert "pytest" in (REPO_ROOT / script).read_text(encoding="utf-8"), f"{script} no longer runs pytest"
+        for tree in trees:
+            assert (REPO_ROOT / tree).is_dir(), f"{script} names {tree}, which is gone"
+    derived = derive(_pixi())
+    assert "platform-ci-local-test" in derived, "the platform tests read origin/main; the lane that runs them always runs"
 
 
 def test_every_lane_in_the_set_is_a_lane_of_the_graph() -> None:
@@ -435,5 +449,3 @@ def test_no_lane_in_the_set_is_ever_reused() -> None:
     assert not named, f"lane(s) {named} read past the tree and must always run, but are reusable"
     assert reused_tasks, "non-vacuity: some lane outside the set is reused when the change since selects none"
     assert preflight.PROVE_ROWS_TASK not in reused_tasks
-    now = datetime.now(tz=UTC)
-    assert now - timedelta(seconds=1) < now  # the plan is pure: it reads no clock

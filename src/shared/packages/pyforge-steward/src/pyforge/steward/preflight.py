@@ -542,7 +542,43 @@ PROVE_ROWS_TASK = "preflight-prove-rows"
 #: the network (GitHub), or take ``origin/main`` as an argument: no path filter can name those reads, so they always
 #: run. Declared once, here; ``tests/meta/test_preflight_lanes_reading_past_the_tree.py`` derives the same set from
 #: the lanes' tests and fails by name when the two differ.
-READS_PAST_THE_TREE_TASKS: frozenset[str] = frozenset()
+READS_PAST_THE_TREE_TASKS: frozenset[str] = frozenset(
+    {
+        "platform-ci-local-test",
+        "pyforge-atlas-coverage-gate",
+        "pyforge-atlas-live-test",
+        "pyforge-atlas-test",
+        "pyforge-deps-test",
+        "pyforge-doctor-coverage-gate",
+        "pyforge-doctor-live-test",
+        "pyforge-doctor-scripts-test",
+        "pyforge-doctor-test",
+        "pyforge-herald-coverage-gate",
+        "pyforge-herald-live-test",
+        "pyforge-herald-test",
+        "pyforge-marshal-coverage-gate",
+        "pyforge-marshal-live-test",
+        "pyforge-marshal-test",
+        "pyforge-mason-coverage-gate",
+        "pyforge-mason-live-test",
+        "pyforge-mason-test",
+        "pyforge-scribe-coverage-gate",
+        "pyforge-scribe-live-test",
+        "pyforge-scribe-test",
+        "pyforge-steward-coverage-gate",
+        "pyforge-steward-live-test",
+        "pyforge-steward-test",
+        "pyforge-testing-kit-live-test",
+        "pyforge-testing-kit-package-test",
+        "pyforge-warden-coverage-gate",
+        "pyforge-warden-live-test",
+        "pyforge-warden-test",
+        "scribe-plane-and-portal-test",
+        "scripts-lib-test",
+        "test-ci",
+        "test-ci-meta",
+    }
+)
 
 
 def always_run_tasks() -> frozenset[str]:
