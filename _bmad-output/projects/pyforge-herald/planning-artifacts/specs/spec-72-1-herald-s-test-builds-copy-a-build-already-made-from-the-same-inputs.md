@@ -2,7 +2,7 @@
 title: '72.1: Herald''s test builds copy a build already made from the same inputs'
 type: 'chore'
 created: '2026-12-05'
-status: 'in-review'
+status: 'done'
 followup_review_recommended: false
 baseline_revision: '3784db5881b6ade36915f5d6c319c157c4539f0a'
 story: 72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs
@@ -17,7 +17,18 @@ context:
   - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-59-1-herald-s-site-builds-run-side-by-side-each-worker-in-its-own-copy-of-docs-site.md
   - _bmad-output/projects/pyforge-herald/planning-artifacts/specs/spec-61-1-herald-s-test-builds-keep-the-docs-pages-they-already-rendered.md
 warnings: []
-deferred: []
+deferred:
+  - summary: >-
+      test_one_generator.py::test_51_1_the_stories_epics_tiles_the_hero_and_the_scale_table_equal_the_planted_counts
+      failed once on main's files, without the cache: the counted fixture's build showed the real repository's
+      counts (2,105 / 618) instead of the planted 52 / 36.
+    evidence: |-
+      2026-12-05, herald's live half alone on eight workers with main's test files (Story 72.1's same-day baseline).
+      Not reproduced: a build without a root and then the fixture's build, in one copy, showed 52 / 36, and the three
+      cache runs passed it. A build whose output depends on what ran before it in its copy (Story 61.1's cacheDir,
+      node_modules/.astro-<hash>/, or a race) would, through Story 72.1's cache, reach every test sharing its key.
+    location: src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py:509
+    severity: medium
 ---
 
 <intent-contract>
@@ -124,7 +135,7 @@ Ledger key: `72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-i
 
 ## Auto Run Result
 
-**Status:** in-review
+**Status:** done
 
 ### Summary
 
@@ -141,8 +152,8 @@ as the cached build left them, and caches no failed build. `tests/conftest.py` s
 controller's base temporary directory under xdist, the process's own without it. A helper or caller that hands a
 build an unregistered path-valued variable fails (`UnregisteredPathInputError`), and
 `test_every_variable_the_build_helpers_set_is_classified` fails when a helper sets a variable neither
-`PATH_VALUED_BUILD_ENV` nor `LITERAL_BUILD_ENV` names. `test_build_cache.py` (21 tests, marked `live_tree`) judges the
-cache with a stand-in build and once over Astro; each of eleven mutations of the cache turns its test red.
+`PATH_VALUED_BUILD_ENV` nor `LITERAL_BUILD_ENV` names. `test_build_cache.py` (23 tests, marked `live_tree`) judges the
+cache with a stand-in build and once over Astro; each of thirteen mutations of the cache turns its test red.
 
 ### Repair after the refused landing (2026-12-05)
 
@@ -153,6 +164,9 @@ The dispatched run (`pyforge-herald-20261205T072647778Z-5dec918d`) was refused a
 - The unmarked module also ran Astro builds under the dispatch's tmpfs `TMPDIR`, where they fail (Story 117.13). The
   verify-fix session had moved build trees onto the repository's disk (`_herald_site_mkdtemp`, `_astro_out_dir`) and
   rewritten `test_site_builders_share_a_worker.py`, dropping its non-vacuity assertion. Both are reverted to main.
+- An unreadable or non-regular file under a named path input leaves the build uncached; a hit's streams name the
+  asker's own path inputs; `astro_build` writes `.pages-build-site-url` after the cache returns; the controller
+  removes the run's cache at session end (review nits N1 to N5).
 - The cache directory was each worker's own base temporary directory, so no build was shared across workers (AC4).
 - The herald memlog line was a decision line; it is now a Surface reconcile line.
 - AC1 and AC5 were not measured; they are below.
@@ -187,3 +201,17 @@ alone on 2026-12-05 in a systemd scope with a `/proc` sampler counting `astro bu
 - `HERALD_DOCS_SITE_REQUIRED=1 pixi run --frozen -e pyforge-herald pytest src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py -q -n 4 --dist loadgroup`: 21 passed.
 - `pixi run --frozen -e pyforge-steward pytest src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py -q -n 8 --dist loadgroup`: 64 passed.
 - `pixi run --frozen -e pyforge-scribe pytest src/shared/packages/pyforge-scribe/tests/meta/test_spec_not_behind_memlog.py -q`: 10 passed.
+- `HERALD_DOCS_SITE_REQUIRED=1 pixi run --frozen -e pyforge-herald pyforge-herald-test` and `pyforge-herald-live-test`:
+  1185 passed and 3 skipped; 857 passed and 5 passed.
+- `test_build_cache.py` after the review fixes: 23 passed.
+
+### Review
+
+An independent review (a separate session) of the repaired branch found nothing blocking. It confirmed that no
+assertion is removed or re-marked, that xdist gives each worker `<controller>/popen-gwN`, and that the lock, failed-build
+and restore tests fail with their mechanism removed. Its should-fix, the unexplained `test_51_1` failure on main's
+files, is the deferred entry above. Its nits N1 to N5 are fixed. Not fixed: N6, the path-variable guard reads only
+variables whose value differs from this process's own (a test that `monkeypatch.setenv`s a directory and edits it
+between two builds would get a stale hit; no test does); N7, the real-build test compares a hit with its own entry,
+and the cross-copy identity is the one-off experiment recorded above; N8, the marshal landing line in the herald
+memlog names the refused run, as marshal wrote it.

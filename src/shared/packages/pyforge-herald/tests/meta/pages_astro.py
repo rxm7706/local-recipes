@@ -447,7 +447,7 @@ def astro_build(
         env["PAGES_BUILD_INPUTS_DIR"] = str(inputs)
 
     def build() -> subprocess.CompletedProcess[str]:
-        done = subprocess.run(
+        return subprocess.run(
             [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
             cwd=build_site_dir(),
             env=env,
@@ -455,12 +455,12 @@ def astro_build(
             text=True,
             check=False,
         )
-        if done.returncode == 0:
-            write(out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
-        return done
 
     argv = [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)]
-    return run_cached_build(build, env=env, argv=argv, out=out)
+    done = run_cached_build(build, env=env, argv=argv, out=out)
+    if done.returncode == 0:
+        write(out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
+    return done
 
 
 class Page(HTMLParser):

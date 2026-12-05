@@ -111,8 +111,13 @@ def test_the_run_cache_is_one_directory_for_every_worker(
     directory's parent), so every worker reads one cache; without xdist it is the process's own base temporary
     directory, never ``pytest-of-<user>/``."""
     basetemp = tmp_path_factory.getbasetemp()
-    run_dir = basetemp.parent if os.environ.get("PYTEST_XDIST_WORKER") else basetemp
-    assert herald_build_cache_root == run_dir / "herald-build-cache"
+    worker = os.environ.get("PYTEST_XDIST_WORKER")
+    if worker:
+        assert basetemp.name == f"popen-{worker}", "xdist no longer gives each worker <controller>/popen-<id>"
+        assert herald_build_cache_root == basetemp.parent / "herald-build-cache"
+    else:
+        assert herald_build_cache_root == basetemp / "herald-build-cache"
+    assert not herald_build_cache_root.parent.name.startswith("pytest-of-")
     assert herald_build_cache_root.is_dir()
 
 
@@ -231,6 +236,22 @@ def test_a_value_the_key_cannot_read_builds_without_the_cache(site: Path, tmp_pa
     assert log_counts()["uncached"] == 2
 
 
+def test_an_input_the_key_cannot_read_builds_without_the_cache(site: Path, tmp_path: Path, cache: Path) -> None:
+    """AC3: a file under a named path input that cannot be read, or that is not a regular file, leaves the build
+    uncached instead of failing it or blocking on it."""
+    inputs = _inputs(tmp_path / "in")
+    secret = inputs / "unreadable.json"
+    secret.write_text("{}", encoding="utf-8")
+    secret.chmod(0)
+    try:
+        assert build_key(_env(inputs), _argv(site, tmp_path / "out")) is None
+    finally:
+        secret.chmod(0o644)
+    secret.unlink()
+    os.mkfifo(inputs / "pipe")
+    assert build_key(_env(inputs), _argv(site, tmp_path / "out")) is None
+
+
 def test_a_path_input_the_registry_lacks_fails_the_build(site: Path, tmp_path: Path) -> None:
     """A helper or a caller that hands the build a path the key would read only as a string fails, so the variable is
     added to ``PATH_VALUED_BUILD_ENV`` and keyed by its contents."""
@@ -335,6 +356,28 @@ def test_a_hit_in_another_copy_names_that_copy(site: Path, tmp_path: Path, monke
     second = run_cached_build(run, env=env, argv=argv, out=tmp_path / "second")
     assert second.returncode == 0 and second.stdout == f"built {tmp_path / 'second'} in {other.parent}\n"
     assert (other / "public" / "logo.svg").is_file()
+
+
+def test_a_hit_names_the_askers_own_inputs(site: Path, tmp_path: Path) -> None:
+    """AC3a: a named path input's value in the cached streams is the asker's, not the first builder's."""
+    first_inputs, second_inputs = _inputs(tmp_path / "in-a"), _inputs(tmp_path / "in-b")
+
+    def build(out: Path, inputs: Path) -> Build:
+        run, argv = _build(site, out)
+
+        def with_inputs() -> subprocess.CompletedProcess[str]:
+            done = run()
+            done.stdout += f"read {inputs}\n"
+            return done
+
+        return with_inputs, argv
+
+    run, argv = build(tmp_path / "first", first_inputs)
+    run_cached_build(run, env=_env(first_inputs), argv=argv, out=tmp_path / "first")
+    run, argv = build(tmp_path / "second", second_inputs)
+    second = run_cached_build(run, env=_env(second_inputs), argv=argv, out=tmp_path / "second")
+    assert log_counts()["hit"] == 1
+    assert second.stdout.endswith(f"read {second_inputs}\n")
 
 
 def test_a_failed_build_caches_nothing_and_the_next_asker_builds(site: Path, tmp_path: Path, cache: Path) -> None:

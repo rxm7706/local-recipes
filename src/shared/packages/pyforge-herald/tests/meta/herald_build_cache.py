@@ -98,14 +98,28 @@ def _copy_root() -> Path:
     return build_site_dir().parent
 
 
-def _neutral(text: str, *, out: Path | None = None) -> str:
-    if out is not None:
-        text = text.replace(str(out), _OUT)
+def _neutral(text: str) -> str:
     return text.replace(str(_copy_root()), _COPY)
 
 
-def _restore(text: str, *, out: Path) -> str:
-    return text.replace(_OUT, str(out)).replace(_COPY, str(_copy_root()))
+def _stream_paths(env: Mapping[str, str], out: Path) -> list[tuple[str, str]]:
+    """The asker's own paths a build's streams may name, each with its placeholder: the output, the named path inputs,
+    then the copy's root."""
+    pairs = [(_OUT, str(out))]
+    pairs += [("{" + name + "}", env[name]) for name in sorted(PATH_VALUED_BUILD_ENV) if env.get(name)]
+    return [*pairs, (_COPY, str(_copy_root()))]
+
+
+def _neutral_stream(text: str, env: Mapping[str, str], out: Path) -> str:
+    for placeholder, path in _stream_paths(env, out):
+        text = text.replace(path, placeholder)
+    return text
+
+
+def _restore_stream(text: str, env: Mapping[str, str], out: Path) -> str:
+    for placeholder, path in _stream_paths(env, out):
+        text = text.replace(placeholder, path)
+    return text
 
 
 def _digest_file(path: Path) -> str:
@@ -122,7 +136,15 @@ def _link_target(link: Path, root: Path) -> str:
 
 def digest_tree(root: Path, *, skip: frozenset[str] = frozenset()) -> str | None:
     """A digest of ``root``: each directory's name, each file's name and contents, and each link's name and where it
-    resolves (a linked directory is not walked). ``skip`` names top-level entries left out."""
+    resolves (a linked directory is not walked). ``skip`` names top-level entries left out. ``None`` when an entry
+    cannot be read or is neither a directory, a regular file nor a link (a pipe or a socket): when in doubt, build."""
+    try:
+        return _digest_tree(root, skip=skip)
+    except OSError:
+        return None
+
+
+def _digest_tree(root: Path, *, skip: frozenset[str]) -> str | None:
     if not root.is_dir():
         return None
     digest = hashlib.sha256()
@@ -139,15 +161,20 @@ def digest_tree(root: Path, *, skip: frozenset[str] = frozenset()) -> str | None
                 entry = f"L {rel} {_link_target(path, root)}"
             elif path.is_dir():
                 entry = f"D {rel}"
-            else:
+            elif path.is_file():
                 entry = f"F {rel} {_digest_file(path)}"
+            else:
+                return None
             digest.update(entry.encode("utf-8") + b"\0")
     return digest.hexdigest()
 
 
 def _digest_path_input(path: Path) -> str | None:
     if path.is_file():
-        return _digest_file(path)
+        try:
+            return _digest_file(path)
+        except OSError:
+            return None
     return digest_tree(path)
 
 
@@ -157,9 +184,10 @@ def _node_options(value: str) -> str | None:
     for match in _IMPORT.finditer(value):
         raw = match.group(1)
         path = Path(unquote(urlparse(raw).path)) if raw.startswith("file://") else Path(raw)
-        if not path.is_file():
+        digest = _digest_path_input(path) if path.is_file() else None
+        if digest is None:
             return None
-        parts.append(_digest_file(path))
+        parts.append(digest)
     return _neutral(_IMPORT.sub("--import=<file>", value)) + "|" + ",".join(parts)
 
 
@@ -218,7 +246,7 @@ def _replace_tree(dest: Path, source: Path) -> None:
     shutil.copytree(source, dest, symlinks=True)
 
 
-def _store(entry: Path, *, out: Path, done: subprocess.CompletedProcess[str]) -> None:
+def _store(entry: Path, *, out: Path, env: Mapping[str, str], done: subprocess.CompletedProcess[str]) -> None:
     """Writes the entry; ``meta.json`` last, by rename, so an entry with one is whole."""
     if entry.exists():
         shutil.rmtree(entry)
@@ -232,14 +260,14 @@ def _store(entry: Path, *, out: Path, done: subprocess.CompletedProcess[str]) ->
             (entry / (name + _ABSENT)).touch()
     meta = {
         "returncode": done.returncode,
-        "stdout": _neutral(done.stdout, out=out),
-        "stderr": _neutral(done.stderr, out=out),
+        "stdout": _neutral_stream(done.stdout, env, out),
+        "stderr": _neutral_stream(done.stderr, env, out),
     }
     (entry / (_META + ".tmp")).write_text(json.dumps(meta), encoding="utf-8")
     os.replace(entry / (_META + ".tmp"), entry / _META)
 
 
-def _hit(entry: Path, *, out: Path, argv: Sequence[str]) -> subprocess.CompletedProcess[str]:
+def _hit(entry: Path, *, out: Path, env: Mapping[str, str], argv: Sequence[str]) -> subprocess.CompletedProcess[str]:
     meta = json.loads((entry / _META).read_text(encoding="utf-8"))
     _replace_tree(out, entry / "out")
     site = build_site_dir()
@@ -252,8 +280,8 @@ def _hit(entry: Path, *, out: Path, argv: Sequence[str]) -> subprocess.Completed
     return subprocess.CompletedProcess(
         args=list(argv),
         returncode=int(meta["returncode"]),
-        stdout=_restore(meta["stdout"], out=out),
-        stderr=_restore(meta["stderr"], out=out),
+        stdout=_restore_stream(meta["stdout"], env, out),
+        stderr=_restore_stream(meta["stderr"], env, out),
     )
 
 
@@ -279,17 +307,17 @@ def run_cached_build(
     entry = root / key
     if (entry / _META).is_file():
         _log("hit", key)
-        return _hit(entry, out=out, argv=argv)
+        return _hit(entry, out=out, env=env, argv=argv)
     with (root / f"{key}.lock").open("wb") as lock:
         fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
         if (entry / _META).is_file():
             _log("hit", key)
-            return _hit(entry, out=out, argv=argv)
+            return _hit(entry, out=out, env=env, argv=argv)
         done = _checked(run(), argv)
         if done.returncode != 0:
             _log("failed", key)
             return done
-        _store(entry, out=out, done=done)
+        _store(entry, out=out, env=env, done=done)
         _log("build", key)
         return done
 

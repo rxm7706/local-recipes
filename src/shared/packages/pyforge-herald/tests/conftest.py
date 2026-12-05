@@ -37,6 +37,7 @@ from __future__ import annotations
 import functools
 import os
 import re
+import shutil
 import socket
 from collections.abc import Iterator
 from pathlib import Path
@@ -120,6 +121,16 @@ def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> Iterato
     with pytest.MonkeyPatch.context() as patch:
         patch.setenv("HERALD_BUILD_CACHE_ROOT", str(root))
         yield root
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    """Story 72.1: the run's build cache goes with the run. The controller (or the lone process) removes it once every
+    worker is done, so pytest's kept base temporary directories do not keep a cache no later run reads."""
+    if hasattr(session.config, "workerinput"):
+        return
+    factory = getattr(session.config, "_tmp_path_factory", None)
+    if factory is not None:
+        shutil.rmtree(build_cache_root(factory.getbasetemp(), xdist_worker=None), ignore_errors=True)
 
 
 @pytest.fixture(autouse=True)
