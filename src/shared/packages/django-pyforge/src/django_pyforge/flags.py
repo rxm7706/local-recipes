@@ -144,7 +144,7 @@ def configure_file_provider(path: Path | str) -> None:
     """In-process FILE resolver.
 
     Registers with ``set_provider_and_wait`` so the provider is READY before this
-    returns.     The flagd FILE watcher polls the rendered file on a background thread every
+    returns. The flagd FILE watcher polls the rendered file on a background thread every
     ``deadline_ms`` (500 ms by default).
     """
     from openfeature import api
@@ -162,7 +162,7 @@ def configure_file_provider(path: Path | str) -> None:
     try:
         api.set_provider_and_wait(provider)
     except OpenFeatureError as exc:
-        msg = f"FILE provider not ready: {exc}"
+        msg = f"FILE provider not ready for {source}: {exc}"
         raise RuntimeError(msg) from exc
 
 
