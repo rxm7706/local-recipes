@@ -156,6 +156,28 @@ extraction and the full suite. The test stage is what exercises these four packa
 - PostgreSQL and Redis: the ephemeral services the stage boots;
 - silo: the object-store tests.
 
+## Independent review (2026-12-04)
+
+A separate reviewer read the diff at 8b0f4072c5 and found no blocker. These findings were taken:
+
+- **The scratch.** It was deleted after every run. Its name was not one `platform-ci-local` recognises, and that script
+  keeps its `WORK` logs under `$TMPDIR`. A red row's "logs under …" therefore pointed at a removed directory, and an
+  interrupted run's PostgreSQL could not be reclaimed. The verify now makes its scratch with the preflight's own
+  helpers (`_mk_scratch_root`, prefix `pyforge-preflight-`). It removes the scratch after a green run, keeps it after a
+  red run or a crash, and adds the path to the summary.
+- **The second run of the test stage.** `platform-ci-local-test` is both a preflight lane and the platform rows'
+  register test, so a full verify ran it twice. A register test that is the same task in the same environment as a lane
+  this run ran now reuses the lane's verdict; its row says `reused`.
+- **The fake child.** It now requires `FAKE_FASTMCP3_STDIO_JOURNAL`, so it never writes into the source tree.
+- **The how-to.** It no longer says the container stage exercises none of the platform packages.
+- **Tests.** Four tests were added: a red run keeps its scratch, a crashed run restores `TMPDIR` and releases the lock,
+  the default parent comes from the preflight's rule, and a register test reuses a lane's verdict. Each was proven by
+  a mutation that turned it red.
+
+One finding was not taken here. Every `xdist_group` in the estate is now ignored. That is decision 2 below, and it is
+the operator's. The herald `test_site_shell` errors do not come from it: with pytest 9.2.0 still in place, the herald
+lane is green once `TMPDIR` is on disk.
+
 ## Decisions for the operator (open)
 
 1. **The Guild bound (CAP-5; Story 161.2 once ruled).** `du -sm .pixi/envs/pyforge-guild`, measured on the env alone as

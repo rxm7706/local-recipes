@@ -3,14 +3,13 @@
 from __future__ import annotations
 
 import contextlib
+import dataclasses
 import fcntl
 import hashlib
 import json
 import os
 import shlex
-import shutil
 import sys
-import tempfile
 import time
 import tomllib
 from collections.abc import Iterator
@@ -33,7 +32,14 @@ from .estate import (
 )
 from .estate_realize import RealizeDeps, run_probe
 from .interfaces import DutyResult
-from .preflight import Lane, _scratch_parent, list_preflight_lanes
+from .preflight import (
+    Lane,
+    _announce_scratch_kept,
+    _mk_scratch_root,
+    _remove_scratch,
+    _scratch_parent,
+    list_preflight_lanes,
+)
 from .preflight_ci import select_lanes_for_paths
 from .provision import load_pixi_environments
 
@@ -338,24 +344,21 @@ def _verify_lock(root: Path) -> Iterator[str | None]:
 
 
 @contextlib.contextmanager
-def _children_tmpdir(parent: Path) -> Iterator[Path]:
-    """Every child of the run sees ``TMPDIR`` in a fresh directory under ``parent``, removed afterwards (Story 161.1).
+def _children_tmpdir(scratch: Path) -> Iterator[None]:
+    """Every child of the run sees ``TMPDIR=scratch`` (Story 161.1); the caller's value comes back afterwards.
 
     herald's built-site tests fail with their scratch on tmpfs (2026-12-04: ``No cached compile metadata found``), the
     trap the preflight's own scratch avoids (``preflight._scratch_parent``). The runner passes no environment, so the
     children inherit this process's, which is set for the run and restored after it."""
-    parent.mkdir(parents=True, exist_ok=True)
-    scratch = Path(tempfile.mkdtemp(prefix="estate-verify-", dir=str(parent)))
     prior = os.environ.get("TMPDIR")
     os.environ["TMPDIR"] = str(scratch)
     try:
-        yield scratch
+        yield
     finally:
         if prior is None:
             os.environ.pop("TMPDIR", None)
         else:
             os.environ["TMPDIR"] = prior
-        shutil.rmtree(scratch, ignore_errors=True)
 
 
 def run_verify(
@@ -386,17 +389,32 @@ def run_verify(
         parent = (
             deps.scratch_parent() if deps.scratch_parent is not None else _scratch_parent(os.environ, Path.home(), None)
         )
-        with _children_tmpdir(parent):
-            return _run_verify_locked(
-                deps,
-                env_filter=env_filter,
-                lane_filter=lane_filter,
-                probe_filter=probe_filter,
-                all_envs=all_envs,
-                keep=keep,
-                ignore_ci_pauses=ignore_ci_pauses,
-                budget_minutes=budget_minutes,
-            )
+        # The preflight's own scratch maker, so the name is one platform-ci-local recognises when it reclaims a
+        # Postgres an interrupted run left (``_is_leftover_preflight_postgres``); kept after a red run, like the
+        # preflight's, since a red row's log (``platform-ci-local``'s ``WORK``) lives in it.
+        scratch = _mk_scratch_root(parent)
+        result: DutyResult | None = None
+        try:
+            with _children_tmpdir(scratch):
+                result = _run_verify_locked(
+                    deps,
+                    env_filter=env_filter,
+                    lane_filter=lane_filter,
+                    probe_filter=probe_filter,
+                    all_envs=all_envs,
+                    keep=keep,
+                    ignore_ci_pauses=ignore_ci_pauses,
+                    budget_minutes=budget_minutes,
+                )
+        finally:
+            if result is not None and result.ok:
+                _remove_scratch(scratch)
+            else:
+                _announce_scratch_kept(scratch)
+        assert result is not None  # the try block returned or raised
+        if not result.ok:
+            result = dataclasses.replace(result, summary=f"{result.summary}\nscratch kept at {scratch}")
+        return result
 
 
 def _run_verify_locked(
@@ -538,6 +556,9 @@ def _run_verify_locked(
 
     pixi_data = document
     pauses = _load_ci_pauses(deps)
+    #: (task, environment) -> the row of each lane this run ran, so a register test that is the same task in the same
+    #: environment reuses its verdict instead of running it again (Story 161.1: ``platform-ci-local-test``).
+    lane_rows: dict[tuple[str, str], dict[str, Any]] = {}
     if run_full or lane_filter:
         try:
             # pr-preflight runs from -e pyforge-guild (the pre-push hook); a lane with no
@@ -585,19 +606,19 @@ def _run_verify_locked(
             verdict_s = _row_verdict(proc.returncode, special=special)
             if verdict_s not in ("ok", "lock-solved"):
                 any_red = True
-            rows.append(
-                {
-                    "kind": "lane",
-                    "name": lane.task,
-                    "environment": lane.environment,
-                    "platform": run_platform,
-                    "verdict": verdict_s,
-                    "exit": proc.returncode,
-                    "seconds": round(seconds, 3),
-                    "argv": argv,
-                    "output_tail": _output_tail(proc) if proc.returncode != 0 else None,
-                }
-            )
+            lane_row: dict[str, Any] = {
+                "kind": "lane",
+                "name": lane.task,
+                "environment": lane.environment,
+                "platform": run_platform,
+                "verdict": verdict_s,
+                "exit": proc.returncode,
+                "seconds": round(seconds, 3),
+                "argv": argv,
+                "output_tail": _output_tail(proc) if proc.returncode != 0 else None,
+            }
+            rows.append(lane_row)
+            lane_rows[(lane.task, lane.environment)] = lane_row
 
     if run_full and (lane_filter is None or lane_filter == "sbom-laptop-gate"):
         argv = ["pixi", "run", "--frozen", "-e", "pyforge-foundry-full", "sbom-laptop-gate"]
@@ -760,6 +781,23 @@ def _run_verify_locked(
             argv = ["pixi", "run", "--frozen", "-e", test_env or row_env, *words]
             # Kit items (caveman skill, codegraph index) live in the real checkout, as their probes do.
             test_cwd = deps.root if row.get("class") == "kit" else wt
+            ran = lane_rows.get((words[0], test_env or row_env)) if len(words) == 1 and test_cwd == wt else None
+            if ran is not None:
+                rows.append(
+                    {
+                        "kind": "register-test",
+                        "name": t,
+                        "package": pkg,
+                        "platform": run_platform,
+                        "verdict": ran["verdict"],
+                        "exit": ran["exit"],
+                        "seconds": 0.0,
+                        "argv": argv,
+                        "output_tail": ran["output_tail"],
+                        "reused": f"lane {ran['name']} in {ran['environment']}",
+                    }
+                )
+                continue
             proc, seconds, special = _run_timed(
                 deps, argv, test_cwd, budget_seconds=budget_seconds, started=install_started
             )

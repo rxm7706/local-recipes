@@ -8,11 +8,12 @@ import os
 import sys
 from pathlib import Path
 
-#: Where the child journals each message it reads. The tests name a file per test through this variable (steward Story
-#: 161.1): with one shared file the tests raced as soon as pytest-xdist ran them on more than one worker, which pytest
-#: 9.2.0's node ids made it do although the module asks for one xdist_group.
+#: Where the child journals each message it reads: a file per test, named by the test (steward Story 161.1). The tests
+#: once shared one file beside this script and raced as soon as pytest-xdist ran them on more than one worker, which
+#: pytest 9.2.0's node ids made it do although the module asked for one xdist_group. Required, so the child never
+#: writes into the source tree.
 JOURNAL_ENV = "FAKE_FASTMCP3_STDIO_JOURNAL"
-JOURNAL = Path(os.environ.get(JOURNAL_ENV) or Path(__file__).with_suffix(".journal"))
+JOURNAL = Path(os.environ[JOURNAL_ENV])
 
 
 def _log(message: dict) -> None:

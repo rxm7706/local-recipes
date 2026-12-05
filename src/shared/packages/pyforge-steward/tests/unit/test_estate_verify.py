@@ -21,6 +21,7 @@ from pyforge.steward.estate_verify import (
     VerifyDeps,
     run_verify,
 )
+from pyforge.steward.preflight import SCRATCH_DIR_PREFIX
 from pyforge.steward.preflight_ci import LaneVerdict, Selection
 
 FIXTURE_PIXI = """
@@ -872,8 +873,129 @@ def test_every_child_sees_a_tmpdir_on_disk(tmp_path: Path, monkeypatch: pytest.M
     assert result.ok, result.summary
     assert seen
     assert all(t is not None and Path(t).parent == scratch_parent for t in seen), seen
+    # The preflight's scratch name, which platform-ci-local reclaims a left-over Postgres from.
+    assert all(Path(t).name.startswith(SCRATCH_DIR_PREFIX) for t in seen if t), seen
     assert os.environ["TMPDIR"] == "/memory/tmp", "the caller's TMPDIR comes back after the run"
-    assert not any(scratch_parent.iterdir()), "the run's scratch is removed"
+    assert not any(scratch_parent.iterdir()), "a green run's scratch is removed"
+
+
+def _one_lane_selection(task: str) -> object:
+    return lambda *_a, **_k: Selection(
+        base_ref="refs/remotes/origin/main",
+        all_reason=None,
+        changed_paths=("pixi.toml",),
+        dirty_paths=(),
+        verdicts=(LaneVerdict(task, "pyforge-guild", True, "fixture"),),
+    )
+
+
+def test_a_red_run_keeps_its_scratch_and_names_it(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """platform-ci-local writes its logs under $TMPDIR; a red row's log must survive the run, as the preflight's does."""
+    import pyforge.steward.estate_verify as ev
+
+    root = _fixture_root(tmp_path)
+    runner = RecordingRunner(
+        root=root, responses={"pixi run --frozen --skip-deps -e pyforge-guild lint-types": FakeProc([], 1, "red", "")}
+    )
+    monkeypatch.setattr(ev, "select_lanes_for_paths", _one_lane_selection("lint-types"))
+    scratch_parent = tmp_path / "on-disk"
+    result = run_verify(
+        _deps(root, runner, scratch_parent=lambda: scratch_parent),
+        env_filter=None,
+        lane_filter="lint-types",
+        probe_filter=None,
+        all_envs=False,
+        keep=False,
+        ignore_ci_pauses=False,
+        budget_minutes=None,
+    )
+    assert not result.ok
+    kept = list(scratch_parent.iterdir())
+    assert len(kept) == 1, kept
+    assert f"scratch kept at {kept[0]}" in result.summary
+
+
+def test_a_run_that_raises_restores_tmpdir_releases_the_lock_and_keeps_its_scratch(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os
+
+    root = _fixture_root(tmp_path)
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setenv("TMPDIR", "/memory/tmp")
+
+    class Boom(RecordingRunner):
+        def __call__(self, argv: list[str], cwd: Path) -> FakeProc:
+            if argv[:3] == ["pixi", "lock", "--check"]:
+                raise RuntimeError("runner crashed")
+            return super().__call__(argv, cwd)
+
+    scratch_parent = tmp_path / "on-disk"
+    with pytest.raises(RuntimeError, match="runner crashed"):
+        run_verify(
+            _deps(root, Boom(root=root), scratch_parent=lambda: scratch_parent),
+            env_filter=None,
+            lane_filter=None,
+            probe_filter=None,
+            all_envs=False,
+            keep=False,
+            ignore_ci_pauses=False,
+            budget_minutes=None,
+        )
+    assert os.environ["TMPDIR"] == "/memory/tmp"
+    assert len(list(scratch_parent.iterdir())) == 1, "a crashed run keeps its scratch"
+    assert _verify(root, RecordingRunner(root=root)).ok, "the lock was released"
+
+
+def test_without_a_scratch_parent_the_preflight_rule_chooses_it(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    import os
+
+    import pyforge.steward.estate_verify as ev
+
+    root = _fixture_root(tmp_path)
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    chosen = tmp_path / "preflight-rule"
+    asked: list[object] = []
+
+    def _rule(environ: object, home: Path, mounts: object) -> Path:
+        asked.append((environ is os.environ, home, mounts))
+        return chosen
+
+    monkeypatch.setattr(ev, "_scratch_parent", _rule)
+    result = run_verify(
+        _deps(root, RecordingRunner(root=root), scratch_parent=None),
+        env_filter=None,
+        lane_filter=None,
+        probe_filter=None,
+        all_envs=False,
+        keep=False,
+        ignore_ci_pauses=False,
+        budget_minutes=None,
+    )
+    assert result.ok, result.summary
+    assert asked == [(True, Path.home(), None)]
+    assert chosen.is_dir()
+
+
+def test_a_register_test_that_ran_as_a_lane_reuses_its_verdict(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """platform-ci-local-test is a preflight lane and the platform rows' register test: it runs once."""
+    import pyforge.steward.estate_verify as ev
+
+    root = _fixture_root(tmp_path)
+    reg = root / "docs/governance/realization-register.yaml"
+    reg.write_text(reg.read_text(encoding="utf-8").replace("test: [bmad-drift-check]", "test: lint-types"))
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setattr(ev, "select_lanes_for_paths", _one_lane_selection("lint-types"))
+    runner = RecordingRunner(root=root)
+    result = _verify(root, runner)
+    assert result.ok, result.summary
+    runs = [argv for argv, _cwd in runner.calls if argv[:2] == ["pixi", "run"] and argv[-1] == "lint-types"]
+    assert runs == [["pixi", "run", "--frozen", "--skip-deps", "-e", "pyforge-guild", "lint-types"]], runs
+    row = next(r for r in result.details["verify"]["rows"] if r["kind"] == "register-test")
+    assert row["verdict"] == "ok"
+    assert row["reused"] == "lane lint-types in pyforge-guild"
 
 
 def test_a_red_row_tail_drops_pixi_task_banners(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
