@@ -123,7 +123,7 @@ development_status:
   117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main: done
   117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from: done
   117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget: done
-  117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse: backlog
+  117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse: done
   117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach: blocked
   117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run: done
   117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait: done
