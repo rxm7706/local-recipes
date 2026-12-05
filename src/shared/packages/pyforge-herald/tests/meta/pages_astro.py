@@ -430,7 +430,10 @@ def astro_build(
     records it, so ``pages_check`` reads the same base path), over ``root`` when given, with
     ``pyforge.herald.status_pages`` (``status``), ``pyforge.herald.ci_surfaces_tile`` (``tile``) and
     ``pyforge.herald.deck_history`` (``history``, Story 69.2) as the Guild step would export them, and the build inputs
-    from ``inputs`` when given."""
+    from ``inputs`` when given. Story 72.1: when the run's build cache is present, a matching key copies a prior build
+    into ``out`` and this process's ``public/`` and ``build/`` instead of running Astro again."""
+    from herald_build_cache import PATH_VALUED_BUILD_ENV, run_cached_build
+
     require_astro()
     env = {k: v for k, v in node_env().items() if k not in BUILT_FROM_ENV}
     env.update({"PYFORGE_STATUS_PAGES": "1" if status else "0", "PYFORGE_CI_SURFACES_TILE": "1" if tile else "0"})
@@ -438,21 +441,30 @@ def astro_build(
     env["SITE_URL"] = SITE_URL
     env[REUSE_RENDERED_ENV] = "1"
     env.update(extra_env or {})
+    path_set = set()
     if root is not None:
         env["HERALD_PAGES_REPO_ROOT"] = str(root)
+        path_set.add("HERALD_PAGES_REPO_ROOT")
     if inputs is not None:
         env["PAGES_BUILD_INPUTS_DIR"] = str(inputs)
-    done = subprocess.run(
-        [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
-        cwd=build_site_dir(),
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
-    if done.returncode == 0:
-        write(out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
-    return done
+        path_set.add("PAGES_BUILD_INPUTS_DIR")
+    assert path_set <= PATH_VALUED_BUILD_ENV, f"path-valued env not in registry: {sorted(path_set - PATH_VALUED_BUILD_ENV)}"
+    argv = [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)]
+
+    def _run() -> subprocess.CompletedProcess[str]:
+        done = subprocess.run(
+            argv,
+            cwd=build_site_dir(),
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+        if done.returncode == 0:
+            write(out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
+        return done
+
+    return run_cached_build(_run, env=env, argv=argv, out=out)
 
 
 class Page(HTMLParser):

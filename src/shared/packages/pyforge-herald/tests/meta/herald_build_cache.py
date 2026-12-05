@@ -30,7 +30,7 @@ _CONTENT_KEYED_ENV = frozenset({"HERALD_PAGES_REPO_ROOT", "PAGES_BUILD_INPUTS_DI
 #: ``test_build_helpers_path_env_registry`` in ``test_build_cache.py``.
 PATH_VALUED_BUILD_ENV = frozenset({"HERALD_PAGES_REPO_ROOT", "PAGES_BUILD_INPUTS_DIR"})
 
-_NODE_IMPORT = re.compile(r"(--import=)(?:file://)?([^\\s]+)")
+_NODE_IMPORT = re.compile(r"--import=(\S+)")
 
 #: Directories omitted from the build-tree digest (written by builds or install).
 _TREE_SKIP = frozenset({"node_modules", "dist", ".astro", "public", "build"})
@@ -112,18 +112,29 @@ def _digest_path_input(path: Path) -> str | None:
     return _digest_tree(path)
 
 
-def _node_options_key(value: str) -> str | None:
+def _import_path_from_options(value: str) -> Path | None:
     match = _NODE_IMPORT.search(value)
     if not match:
+        return None
+    raw = match.group(1)
+    if raw.startswith("file://"):
+        from urllib.parse import unquote, urlparse
+
+        parsed = urlparse(raw)
+        return Path(unquote(parsed.path))
+    return Path(raw)
+
+
+def _node_options_key(value: str) -> str | None:
+    import_path = _import_path_from_options(value)
+    if import_path is None:
         return value
-    import_path = Path(match.group(2))
     if import_path.is_file():
-        file_digest = _digest_file(import_path)
-        return f"{match.group(1)}{file_digest}"
+        return f"--import={_digest_file(import_path)}"
     return None
 
 
-def _env_part(env: dict[str, str]) -> dict[str, str] | None:
+def _env_part(env: dict[str, str], *, out: Path) -> dict[str, str] | None:
     tree = _tree_root()
     keyed: dict[str, str] = {}
     for name in sorted(env):
@@ -142,16 +153,14 @@ def _env_part(env: dict[str, str]) -> dict[str, str] | None:
                 return None
             keyed[name] = normalized
             continue
-        keyed[name] = _neutralize_text(value, tree, Path(env.get("_HERALD_OUT_FOR_KEY", "")))
-    keyed.pop("_HERALD_OUT_FOR_KEY", None)
+        keyed[name] = _neutralize_text(value, tree, out)
     return keyed
 
 
 def build_key(env: dict[str, str], argv: list[str], *, out: Path) -> str | None:
     """The cache key for a build, or ``None`` when the key cannot be computed."""
     tree = _tree_root()
-    env_with_out = {**env, "_HERALD_OUT_FOR_KEY": str(out)}
-    env_slice = _env_part(env_with_out)
+    env_slice = _env_part(env, out=out)
     if env_slice is None:
         return None
     argv_key = [_neutralize_text(part, tree, out) for part in argv]

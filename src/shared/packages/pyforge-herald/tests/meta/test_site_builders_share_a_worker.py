@@ -101,14 +101,14 @@ def test_no_test_module_starts_a_build_without_the_helper() -> None:
 
 
 def test_every_astro_build_runs_in_the_process_s_copy() -> None:
-    """Story 59.1: each ``astro build`` a test module or the helper starts has the process's copy as its working
-    directory, never the real ``docs-site/``. Non-vacuous: the helper and the agent-surface module each start one."""
+    """Story 59.1: each ``astro build`` starts with the process's copy as its working directory, never the real
+    ``docs-site/``. Story 72.1: only ``pages_astro.astro_build`` starts Astro; builder modules call it."""
     builders = {}
     for path in [BUILD_HELPER, *_test_modules()]:
         calls = [call for call in _subprocess_calls(path) if _is_astro_build(call)]
         if calls:
             builders[path.name] = all(_cwd_is_the_copy(call) for call in calls)
-    assert {"pages_astro.py", "test_agent_surface_and_changes.py"} <= set(builders)
+    assert "pages_astro.py" in builders
     assert [name for name, in_copy in builders.items() if not in_copy] == []
 
 

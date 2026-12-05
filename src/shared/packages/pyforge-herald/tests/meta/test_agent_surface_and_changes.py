@@ -307,25 +307,10 @@ def _write_inputs(directory: Path, names: tuple[str, ...]) -> Path:
 
 
 def _astro(out: Path, *, status: bool, inputs: Path) -> None:
-    require_astro()
-    env = {k: v for k, v in os.environ.items() if k not in ("PYTEST_ADDOPTS", "HERALD_PAGES_REPO_ROOT")}
-    env.update(
-        {
-            "SITE_URL": SITE_URL,
-            "PAGES_BUILD_INPUTS_DIR": str(inputs),
-            "PYFORGE_STATUS_PAGES": "1" if status else "0",
-            "PYFORGE_CI_SURFACES_TILE": "0",
-            REUSE_RENDERED_ENV: "1",  # Story 61.1: as pages_astro.astro_build does
-        }
-    )
-    done = subprocess.run(
-        [_NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
-        cwd=build_site_dir(),  # Story 59.1: this process's own copy, never the real docs-site/
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+    """Story 72.1: same cache as :func:`pages_astro.astro_build`."""
+    from pages_astro import astro_build
+
+    done = astro_build(out, status=status, inputs=inputs)
     assert done.returncode == 0, done.stdout[-3000:] + done.stderr[-3000:]
 
 

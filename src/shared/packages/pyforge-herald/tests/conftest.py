@@ -35,6 +35,7 @@ transport (spec-pyforge-herald CAP-4, CAP-25; herald Story 67.3).
 from __future__ import annotations
 
 import functools
+import os
 import re
 import socket
 from pathlib import Path
@@ -100,6 +101,15 @@ def deny_network(
     # never read the developer's real `~/.herald/config` -- point the
     # module-level default at a tmp_path location that does not exist.
     monkeypatch.setattr(auth, "DEFAULT_CONFIG_PATH", tmp_path / "no-herald-config")
+
+
+@pytest.fixture(scope="session", autouse=True)
+def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> None:
+    """Story 72.1: the build cache lives one run under the session temporary directory (the parent of each worker's
+    base temporary directory under xdist)."""
+    root = tmp_path_factory.getbasetemp().parent / "herald-build-cache"
+    root.mkdir(parents=True, exist_ok=True)
+    os.environ["HERALD_BUILD_CACHE_ROOT"] = str(root)
 
 
 @pytest.fixture(autouse=True)
