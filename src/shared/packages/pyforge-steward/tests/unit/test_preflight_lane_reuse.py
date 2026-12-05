@@ -289,7 +289,13 @@ def test_another_origin_main_commit_reuses_nothing(repo: Path) -> None:
     runs = Runs()
     _first_full_run(repo, runs)
     _follow_up(repo, "docs/dreams/seed.txt")
-    _git(repo, "update-ref", "refs/remotes/origin/main", "HEAD~1")
+    # Another base commit, one the branch shares no history with: the full run reads its diff as unreadable and selects
+    # every lane, and the source run was judged against another base.
+    empty = subprocess.run(
+        ["git", "mktree"], cwd=repo, input="", check=True, capture_output=True, text=True
+    ).stdout.strip()
+    other = _git(repo, "-c", "user.name=t", "-c", "user.email=t@example.invalid", "commit-tree", empty, "-m", "other")
+    _git(repo, "update-ref", "refs/remotes/origin/main", other)
     _assert_runs_every_lane(repo, runs)
 
 
@@ -344,9 +350,33 @@ def test_an_interrupted_newest_run_reuses_nothing(repo: Path) -> None:
 def test_a_run_of_a_commit_head_does_not_descend_from_reuses_nothing(repo: Path) -> None:
     runs = Runs()
     _first_full_run(repo, runs)
-    _git(repo, "reset", "-q", "--hard", "HEAD~1")  # HEAD is now the first run's parent: the run is of a descendant
-    _follow_up(repo, "docs/dreams/seed.txt")
+    _git(repo, "reset", "-q", "--hard", "HEAD~1")  # a sibling of the first run's commit, not its descendant
+    for lane, path in WORKFLOWS.items():
+        _write(repo, path.removesuffix("/**") + "/seed.txt", "sibling\n")
+    _commit(repo, "sibling: touch every lane's path")
     _assert_runs_every_lane(repo, runs)
+
+
+def test_the_source_run_must_be_a_commit_head_descends_from_and_a_lock_head_still_has(tmp_path: Path) -> None:
+    """The two git questions, alone: the same journal serves a descendant and refuses a sibling or another lock."""
+    head = "a" * 40
+    state = preflight.TreeState("t" * 40, "c" * 40, "b" * 40, "digest", "2026-12-04", clean=True)
+    record = {
+        "run_id": "r1",
+        "mode": "full",
+        "verdict": "ok",
+        "head_sha": head,
+        "tree": {**state.to_journal(), "head_sha": head},
+        "lanes": [],
+    }
+    journal = tmp_path / "journal.jsonl"
+    journal.write_text(json.dumps(record) + "\n", encoding="utf-8")
+    yes, no = (lambda _commit: True), (lambda _commit: False)
+
+    found = preflight.lane_reuse_source(journal, state, tmp_path, ancestor=yes, lock_same=yes)
+    assert found is not None and found.record["run_id"] == "r1"
+    assert preflight.lane_reuse_source(journal, state, tmp_path, ancestor=no, lock_same=yes) is None
+    assert preflight.lane_reuse_source(journal, state, tmp_path, ancestor=yes, lock_same=no) is None
 
 
 def test_a_dirty_source_run_reuses_nothing(repo: Path) -> None:
