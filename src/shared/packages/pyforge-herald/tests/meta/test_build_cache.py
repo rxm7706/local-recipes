@@ -21,6 +21,14 @@ FIXTURES = Path(__file__).resolve().parents[1] / "fixtures"
 _META = "meta.json"
 
 
+@pytest.fixture(autouse=True)
+def _build_cache_root_per_test(monkeypatch: pytest.MonkeyPatch, tmp_path: Path) -> None:
+    """Each test in this module gets its own cache directory (safe under xdist)."""
+    root = tmp_path / "herald-build-cache"
+    root.mkdir()
+    monkeypatch.setenv("HERALD_BUILD_CACHE_ROOT", str(root))
+
+
 def _cache_root() -> Path:
     return Path(os.environ["HERALD_BUILD_CACHE_ROOT"])
 
