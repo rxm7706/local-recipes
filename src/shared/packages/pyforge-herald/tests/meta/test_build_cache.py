@@ -133,7 +133,9 @@ def test_build_helpers_path_env_registry() -> None:
 def test_concurrent_same_key_one_build(tmp_path: Path) -> None:
     """AC4: two threads asking for one key at once make one build."""
     inputs = _inputs(tmp_path / "inputs")
-    log_before = build_log_counts()[0]
+    marker = inputs / "fleet-status.json"
+    marker.write_text(marker.read_text(encoding="utf-8").replace("2026-10-14", "2099-01-01", 1), encoding="utf-8")
+    builds_before, hits_before = build_log_counts()
 
     def _one_build(n: int) -> subprocess.CompletedProcess[str]:
         out = tmp_path / f"parallel-{n}"
@@ -141,5 +143,7 @@ def test_concurrent_same_key_one_build(tmp_path: Path) -> None:
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
         results = list(pool.map(_one_build, (0, 1)))
+    builds_after, hits_after = build_log_counts()
     assert all(r.returncode == 0 for r in results)
-    assert build_log_counts()[0] - log_before == 1
+    assert builds_after - builds_before == 1
+    assert hits_after - hits_before == 1
