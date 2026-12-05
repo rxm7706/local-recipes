@@ -11331,7 +11331,7 @@ So that a refresh lands on a verify I can trust instead of a list of reds to exp
 **When** the verify sets `TMPDIR` for its children by the preflight's rule, holds a lock for its run, drops pixi's task banners from a red row's tail, and runs `platform-ci-local-test` for kubernetes-helm; the translator tests keep a journal per test; and the how-to has the operator re-sync the kit after committing the realize journal
 **Then** a second verify started while one runs exits 3 and touches no worktree; every child of a verify sees a `TMPDIR` on disk; a red row's tail ends with the command's own output
 **And** the translator module passes under `-n 4 --dist loadgroup` with pytest 9.2.0, and the herald live lane passes in a nested verify worktree with `TMPDIR` on disk
-**Status:** in-progress
+**Status:** done
 
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 

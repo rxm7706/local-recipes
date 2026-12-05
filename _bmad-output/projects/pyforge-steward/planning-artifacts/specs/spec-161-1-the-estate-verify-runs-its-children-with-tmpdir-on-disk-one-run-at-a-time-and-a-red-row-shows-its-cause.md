@@ -2,7 +2,7 @@
 title: '161.1: the estate verify runs its children with TMPDIR on disk, one run at a time, and a red row shows its cause'
 type: 'chore'
 created: '2026-12-04'
-status: 'in-progress'
+status: 'done'
 story: 161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause
 spec: spec-pyforge-steward
 difficulty: 'medium'
