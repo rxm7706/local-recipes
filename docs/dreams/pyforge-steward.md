@@ -9488,3 +9488,58 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
 
 - **2026-12-04** — Captured as a seed at the operator's ask, after the estate refresh's full preflight found the
   doctor and scribe pairs red. Not yet specced; no CAP minted.
+
+## 2026-12-04 — The estate verify after a refresh reads true
+
+- **2026-12-04 (the estate verify after a refresh reads true) — Found:** after the estate refresh of 2026-12-04 (PR
+  #2491), the operator ran `estate realize --yes` and `estate verify`. The verify confirmed the lock on linux-64 and
+  read it as solvable for osx-arm64 and win-64. It went red on the Guild size bound and on five rows. The operator
+  ruled "Merge, file follow-up". Each red, measured on 2026-12-04:
+  - **The Guild bound.** `du -sm` of the Guild env alone reads 2,749 MiB against CAP-5's 2,560 MiB. On `origin/main`
+    before the refresh (893ded44f3) it read 2,412 MiB. The 337 MiB of growth is mostly litellm, at 240 MiB. litellm
+    is new, and only headroom-ai pulls it: every conda-forge headroom-ai build from 0.40.0 on depends on
+    `litellm >=1.96.2,<2.0`, and 0.37.0 is the last build without it. The rest is version growth: pnpm +25 MiB,
+    age +22, codegraph +15, headroom-ai +12, botocore +10 and dulwich +9, against onnxruntime -25.
+  - **`pyforge-doctor-scripts-test`.** The refresh moved pytest from 9.1.1 to 9.2.0. pytest 9.2.0 reads a node's id
+    from `_id`. pytest-xdist 3.8.0, the latest on conda-forge, puts a test in its `xdist_group` by rewriting
+    `_nodeid`, which pytest no longer reads. `--dist loadgroup` therefore acts as `--dist load` across the estate.
+    Under `-n 4`, the stdio translator module's one group ran on four workers with pytest 9.2.0 and on one with pytest
+    9.1.1. Its tests share one journal file, so they raced. The lane was red twice at the worktree root with the
+    refreshed environment and green twice with the old one. The preflight passed because its per-lane worker share
+    is small.
+  - **`pyforge-herald-live-test`.** This was the tmpfs trap, not a missing docs-site install: `docs-site-install` ran
+    green in the verify worktree. With `TMPDIR` on `/tmp` (tmpfs), the built-site tests fail with `No cached compile
+    metadata found`. With `TMPDIR` on disk, the same lane in the same worktree exits 0. The preflight moves its
+    scratch off tmpfs (Story 155.2, ruling D19). The verify did not.
+  - **`sbom-laptop-gate`.** It depends on `pyforge-station-tests`, which stops at the herald red. Its journal tail
+    held only pixi's task banners from stderr, so it did not show the cause.
+  - **`platform-ci-local`, kubernetes-helm's register test.** The images, container and promotion stages failed
+    because the active Docker Desktop context's daemon was not running. Helm is exercised only by the platform test
+    stage (`helm template` and `helm lint` under `src/platform/tests`), and that stage passed. That stage is the
+    preflight lane `platform-ci-local-test`.
+  - **The codegraph probe read `stale`.** This is expected under CAP-167's rule that `verify` reds on `stale`. Realize
+    built the index at 18:39. The realize-journal commit `604cc53ab7` moved HEAD at 18:47, and marshal's kit rule calls
+    the index fresh only when its mtime is at or after HEAD's commit time.
+  - **Two concurrent verify runs collide.** Every run uses one worktree path. The second run's `git worktree remove
+    --force` removes the first run's worktree.
+
+  **For steward:** this entry binds `CAP-167` (realized; no text change) and decomposes as Epic 161, Story 161.1. The
+  changes:
+  - The verify runs every child with `TMPDIR` on disk, by the preflight's rule.
+  - A second verify is refused while one runs.
+  - A red row's tail drops pixi's task banners.
+  - kubernetes-helm's register test is the platform test stage.
+  - The translator tests keep one journal per test, so they pass however xdist distributes them.
+  - The how-to tells the operator to re-sync the kit after committing the realize journal.
+
+  **Open for the operator:**
+  - (1) The Guild bound. Three options: amend CAP-5's bound with this rationale; move headroom-ai out of the Guild
+    (alone it frees 347 MiB, with its `[proxy]` extra pins 587 MiB, but marshal's wire `auto` needs its binary,
+    MRS-DISP-033); or hold headroom-ai at 0.37.0, which leaves about 2,500 MiB and lowers a floor the refresh
+    raised. The ruling becomes Story 161.2.
+  - (2) Hold pytest below 9.2 until pytest-xdist follows, which lowers a floor (`floors_never_lower`), or accept
+    `loadgroup` as `load` until then. The groups it costs are herald's site builders and the flag-inventory live
+    reports (time only) and the container-volume round trip (it skips without its image).
+
+  **Constraints:** no capability text moves; no pin moves without a ruling; the lanes and register tests the verify
+  runs stay the ones CAP-167 names. No flag (a chore). Owner `spec-pyforge-steward`.

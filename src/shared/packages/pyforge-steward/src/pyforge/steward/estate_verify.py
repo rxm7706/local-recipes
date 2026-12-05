@@ -2,12 +2,18 @@
 
 from __future__ import annotations
 
+import contextlib
+import fcntl
 import hashlib
 import json
+import os
 import shlex
+import shutil
 import sys
+import tempfile
 import time
 import tomllib
+from collections.abc import Iterator
 from dataclasses import dataclass, field
 from datetime import date
 from pathlib import Path
@@ -22,11 +28,12 @@ from .estate import (
     _load_journal,
     _next_journal_path,
     _production_deps,
+    _refusal,
     _write_journal,
 )
 from .estate_realize import RealizeDeps, run_probe
 from .interfaces import DutyResult
-from .preflight import Lane, list_preflight_lanes
+from .preflight import Lane, _scratch_parent, list_preflight_lanes
 from .preflight_ci import select_lanes_for_paths
 from .provision import load_pixi_environments
 
@@ -36,6 +43,9 @@ from .provision import load_pixi_environments
 GUILD_SIZE_BOUND_MIB = 2560
 OTHER_PLATFORMS = ("osx-arm64", "win-64")
 WORKTREE_REL = Path(".steward/estate-verify/worktree")
+#: Story 161.1: one verify at a time. Every run uses ``WORKTREE_REL``, so a second run's ``git worktree remove --force``
+#: removed the first one's worktree (seen 2026-12-04). The file is a flock sentinel and holds the holder's pid.
+LOCK_REL = Path(".steward/estate-verify/lock")
 VERIFY_CHANGED_PATHS = ("pixi.toml", "pixi.lock")
 CI_SURFACES_REL = Path("docs/governance/ci-surfaces.yaml")
 
@@ -91,6 +101,9 @@ class VerifyDeps:
     enforce_require: bool = True
     ci_surfaces_path: Path | None = None
     pause_overrides: dict[str, tuple[str, str]] | None = None  # lane task -> (switch, since)
+    #: Story 161.1: where the children's ``TMPDIR`` goes; ``None`` is the preflight's rule (``TMPDIR`` when it is on
+    #: disk, else ``~/.cache/pyforge-preflight-tmp``; Story 155.2, ruling D19).
+    scratch_parent: Callable[[], Path] | None = None
 
 
 def _lock_sha(root: Path) -> str:
@@ -241,14 +254,21 @@ class _FakeCompleted:
 
 
 _TAIL_LINES = 15
+#: Lines pixi itself prints on stderr: a task's banner and the nested-manifest warning. A task with dependencies prints a
+#: banner per task, and its whole tail was banners (``sbom-laptop-gate``, 2026-12-04), so they never enter a tail.
+_PIXI_NOISE_PREFIXES = ("\N{SPARKLES} Pixi task (", "WARN Using local manifest")
 
 
 def _output_tail(proc: object) -> str:
-    """The last lines a red step printed, so a journal row says why it failed."""
-    text = "\n".join(
-        part for part in (getattr(proc, "stdout", "") or "", getattr(proc, "stderr", "") or "") if part.strip()
-    )
-    return "\n".join(text.strip().splitlines()[-_TAIL_LINES:])
+    """The last lines a red step printed, so a journal row says why it failed (Story 161.1: pixi's own banners and
+    blank lines left out)."""
+    lines = [
+        line.rstrip()
+        for part in (getattr(proc, "stdout", "") or "", getattr(proc, "stderr", "") or "")
+        for line in part.splitlines()
+        if line.strip() and not line.strip().startswith(_PIXI_NOISE_PREFIXES)
+    ]
+    return "\n".join(lines[-_TAIL_LINES:])
 
 
 def _row_verdict(exit_code: int, *, special: str | None = None) -> str:
@@ -295,6 +315,49 @@ def _with_dependencies(chosen: list[tuple[str, str]], lanes: list[Lane]) -> list
     return ordered + [key for key in dict.fromkeys(chosen) if key not in by_key]
 
 
+@contextlib.contextmanager
+def _verify_lock(root: Path) -> Iterator[str | None]:
+    """Hold ``LOCK_REL`` for one verify: yields ``None`` when this run holds it, else what the file says of the holder."""
+    path = root / LOCK_REL
+    path.parent.mkdir(parents=True, exist_ok=True)
+    with path.open("a+", encoding="utf-8") as handle:
+        try:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            handle.seek(0)
+            yield handle.read().strip() or "unknown"
+            return
+        try:
+            handle.seek(0)
+            handle.truncate()
+            handle.write(f"pid {os.getpid()}\n")
+            handle.flush()
+            yield None
+        finally:
+            fcntl.flock(handle.fileno(), fcntl.LOCK_UN)
+
+
+@contextlib.contextmanager
+def _children_tmpdir(parent: Path) -> Iterator[Path]:
+    """Every child of the run sees ``TMPDIR`` in a fresh directory under ``parent``, removed afterwards (Story 161.1).
+
+    herald's built-site tests fail with their scratch on tmpfs (2026-12-04: ``No cached compile metadata found``), the
+    trap the preflight's own scratch avoids (``preflight._scratch_parent``). The runner passes no environment, so the
+    children inherit this process's, which is set for the run and restored after it."""
+    parent.mkdir(parents=True, exist_ok=True)
+    scratch = Path(tempfile.mkdtemp(prefix="estate-verify-", dir=str(parent)))
+    prior = os.environ.get("TMPDIR")
+    os.environ["TMPDIR"] = str(scratch)
+    try:
+        yield scratch
+    finally:
+        if prior is None:
+            os.environ.pop("TMPDIR", None)
+        else:
+            os.environ["TMPDIR"] = prior
+        shutil.rmtree(scratch, ignore_errors=True)
+
+
 def run_verify(
     deps: VerifyDeps,
     *,
@@ -317,7 +380,36 @@ def run_verify(
     refused = _ensure_flag(estate)
     if refused is not None:
         return refused
+    with _verify_lock(deps.root) as holder:
+        if holder is not None:
+            return _refusal(f"estate verify: refused — another estate verify holds {LOCK_REL} ({holder})")
+        parent = (
+            deps.scratch_parent() if deps.scratch_parent is not None else _scratch_parent(os.environ, Path.home(), None)
+        )
+        with _children_tmpdir(parent):
+            return _run_verify_locked(
+                deps,
+                env_filter=env_filter,
+                lane_filter=lane_filter,
+                probe_filter=probe_filter,
+                all_envs=all_envs,
+                keep=keep,
+                ignore_ci_pauses=ignore_ci_pauses,
+                budget_minutes=budget_minutes,
+            )
 
+
+def _run_verify_locked(
+    deps: VerifyDeps,
+    *,
+    env_filter: str | None,
+    lane_filter: str | None,
+    probe_filter: str | None,
+    all_envs: bool,
+    keep: bool,
+    ignore_ci_pauses: bool,
+    budget_minutes: float | None,
+) -> DutyResult:
     run_platform = deps.platform()
     document = _load_pixi_document(deps.root)
     budget_seconds = budget_minutes * 60.0 if budget_minutes is not None else None

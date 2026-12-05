@@ -11309,6 +11309,30 @@ So that the station jobs stop running on half their runner.
 **And** each job where no four-worker sample beat its two-worker median keeps two through a job-level override and is named in the story spec, with its median and both samples
 **Status:** done
 
+## Epic 161: The estate verify after a refresh reads true (spec-pyforge-steward CAP-167)
+
+Minted 2026-12-04 from the station Dream's entry of the same date ("The estate verify after a refresh reads true"). The operator's `estate verify` after the 2026-12-04 refresh (PR #2491) went red on the Guild bound and on five rows that the full `pr-preflight` showed green, and the operator ruled "Merge, file follow-up". Four of the five rows came from the verify's harness or from tests that depended on xdist grouping. The fifth, the codegraph probe, is expected.
+**HARD boundaries:**
+- No capability text of `spec-pyforge-steward` moves, and no pin moves without an operator ruling.
+- The Guild bound and the pytest hold are the operator's decisions. They wait for a ruling, and the bound becomes Story 161.2.
+- No flag (a chore).
+
+### Story 161.1: the estate verify runs its children with TMPDIR on disk, one run at a time, and a red row shows its cause
+
+As the operator reading an estate verify after a refresh,
+I want each red row to be a real red, with its cause in the journal,
+So that a refresh lands on a verify I can trust instead of a list of reds to explain by hand.
+
+**Type:** chore • **Effort:** M • **Deps:** none • **FR/AD:** spec-pyforge-steward CAP-167 (realized; no text change); no AD moves
+**Flag:** none (`type: chore`; the flag rule binds `type: feature` only)
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/estate_verify.py`, `src/shared/packages/pyforge-steward/tests/unit/test_estate_verify.py`, `docs/governance/realization-register.yaml`, `tests/scripts/test_mcp_factory_stdio_translator.py`, `tests/scripts/fake_fastmcp3_stdio_child.py`, `docs/how-to/refresh-the-estate.md`
+**Spec:** `planning-artifacts/specs/spec-161-1-the-estate-verify-runs-its-children-with-tmpdir-on-disk-one-run-at-a-time-and-a-red-row-shows-its-cause.md`
+**Given** the 2026-12-04 verify went red on `pyforge-herald-live-test` (tmpfs scratch), `sbom-laptop-gate` (the same red inside it, its tail hidden by pixi's banners), `pyforge-doctor-scripts-test` (the translator tests sharing one journal while pytest 9.2.0 no longer honors `xdist_group`), kubernetes-helm's `platform-ci-local` (no container daemon) and the codegraph probe (HEAD moved after realize)
+**When** the verify sets `TMPDIR` for its children by the preflight's rule, holds a lock for its run, drops pixi's task banners from a red row's tail, and runs `platform-ci-local-test` for kubernetes-helm; the translator tests keep a journal per test; and the how-to has the operator re-sync the kit after committing the realize journal
+**Then** a second verify started while one runs exits 3 and touches no worktree; every child of a verify sees a `TMPDIR` on disk; a red row's tail ends with the command's own output
+**And** the translator module passes under `-n 4 --dist loadgroup` with pytest 9.2.0, and the herald live lane passes in a nested verify worktree with `TMPDIR` on disk
+**Status:** in-progress
+
 ## Currency reconciliation — 2026-11-26 (unifying CAP-18)
 
 *Chain-currency cascade (arch -> epics), CAP-18 of `spec-pyforge-unifying-strategy` amended.* 2026-11-26: Epic 146 and Story 146.1 are minted (canopy:FR-43); marshal Epic 125 and mason Epic 45 carry the other renames. No AD moves. The keys go through the Tier-3 feed and `sprint-ledger-sync`. **Content changed:** Epic 146 and this section.

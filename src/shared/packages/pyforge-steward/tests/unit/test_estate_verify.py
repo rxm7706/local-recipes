@@ -149,6 +149,8 @@ def _deps(root: Path, runner: RecordingRunner, **kwargs: object) -> VerifyDeps:
         "platform": lambda: "linux-64",
         "flag_on": lambda: True,
         "enforce_require": False,
+        # Story 161.1: the children's TMPDIR stays inside the test's tmp_path, never the user's cache.
+        "scratch_parent": lambda: root.parent / "verify-scratch",
     }
     fields.update(kwargs)
     return VerifyDeps(**fields)  # type: ignore[arg-type]
@@ -633,8 +635,9 @@ def test_the_verify_journal_records_relative_argv_and_output_tails(
     runner = RecordingRunner(
         root=root,
         responses={
+            # Story 161.1 drops pixi's own WARN line from a tail, so the sample is a line the command printed.
             "pixi run --frozen --skip-deps -e pyforge-guild lint-types": FakeProc(
-                [], 1, f"WARN Using local manifest {wt}/pixi.toml rather than {root}/pixi.toml", ""
+                [], 1, f"error: {wt}/pixi.toml shadows {root}/pixi.toml", ""
             )
         },
     )
@@ -666,10 +669,7 @@ def test_the_verify_journal_records_relative_argv_and_output_tails(
         "abc123",
     ]
     lane = next(r for r in rows if r.get("name") == "lint-types")
-    assert (
-        lane["output_tail"]
-        == "WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml"
-    )
+    assert lane["output_tail"] == "error: .steward/estate-verify/worktree/pixi.toml shadows pixi.toml"
 
 
 def test_probe_for_an_env_this_verify_did_not_install_is_skipped(
@@ -817,3 +817,98 @@ def test_a_filtered_lane_runs_the_lanes_it_depends_on_first(tmp_path: Path, monk
     assert ran == ["prep", "guild-container"]
     lane_rows = [row["name"] for row in result.details["verify"]["rows"] if row.get("kind") == "lane"]
     assert lane_rows[:2] == ["prep", "guild-container"]
+
+
+# --- Story 161.1: the verify runs its children with TMPDIR on disk, one run at a time, and a red row shows its cause ----
+
+
+def test_a_second_verify_is_refused_while_one_holds_the_lock(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """Two runs share one worktree path; the second must not `git worktree remove --force` the first one's."""
+    import fcntl
+
+    from pyforge.steward.estate import EXIT_ESTATE_REFUSAL
+
+    root = _fixture_root(tmp_path)
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    lock = root / ".steward/estate-verify/lock"
+    lock.parent.mkdir(parents=True, exist_ok=True)
+    with lock.open("a+") as held:
+        fcntl.flock(held.fileno(), fcntl.LOCK_EX | fcntl.LOCK_NB)
+        runner = RecordingRunner(root=root)
+        result = _verify(root, runner)
+    assert not result.ok
+    assert result.details["exit_code"] == EXIT_ESTATE_REFUSAL
+    assert ".steward/estate-verify/lock" in result.summary
+    assert not runner.calls, "a refused verify runs nothing, so it removes no worktree"
+    # Released, the next run takes the lock.
+    assert _verify(root, RecordingRunner(root=root)).ok
+
+
+def test_every_child_sees_a_tmpdir_on_disk(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """herald's built-site tests fail with their scratch on tmpfs; the verify's children get the preflight's rule."""
+    import os
+
+    root = _fixture_root(tmp_path)
+    monkeypatch.setattr("pyforge.steward.estate_realize._locked_version", lambda *a, **k: "6.12.0")
+    monkeypatch.setenv("TMPDIR", "/memory/tmp")
+    seen: list[str | None] = []
+
+    class TmpdirRunner(RecordingRunner):
+        def __call__(self, argv: list[str], cwd: Path) -> FakeProc:
+            seen.append(os.environ.get("TMPDIR"))
+            return super().__call__(argv, cwd)
+
+    scratch_parent = tmp_path / "on-disk"
+    result = run_verify(
+        _deps(root, TmpdirRunner(root=root), scratch_parent=lambda: scratch_parent),
+        env_filter=None,
+        lane_filter=None,
+        probe_filter=None,
+        all_envs=False,
+        keep=False,
+        ignore_ci_pauses=False,
+        budget_minutes=None,
+    )
+    assert result.ok, result.summary
+    assert seen
+    assert all(t is not None and Path(t).parent == scratch_parent for t in seen), seen
+    assert os.environ["TMPDIR"] == "/memory/tmp", "the caller's TMPDIR comes back after the run"
+    assert not any(scratch_parent.iterdir()), "the run's scratch is removed"
+
+
+def test_a_red_row_tail_drops_pixi_task_banners(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    """sbom-laptop-gate's tail held only pixi's stderr banners; the row must end with the command's own output."""
+    root = _fixture_root(tmp_path)
+    banners = "\n".join(
+        [
+            "✨ Pixi task (pyforge-herald-test in pyforge-herald): pytest src -q: (a long description)",
+            "",
+            " WARN Using local manifest .steward/estate-verify/worktree/pixi.toml rather than pixi.toml",
+            "✨ Pixi task (pyforge-herald-live-test in pyforge-herald): pytest src -q: (another long description)",
+        ]
+        * 5
+    )
+    runner = RecordingRunner(
+        root=root,
+        responses={
+            "pixi run --frozen --skip-deps -e pyforge-guild lint-types": FakeProc(
+                [], 1, "FAILED tests/test_site_shell.py::test_one\n1 failed, 9 passed\n", banners
+            )
+        },
+    )
+    import pyforge.steward.estate_verify as ev
+
+    monkeypatch.setattr(
+        ev,
+        "select_lanes_for_paths",
+        lambda *_a, **_k: Selection(
+            base_ref="refs/remotes/origin/main",
+            all_reason=None,
+            changed_paths=("pixi.toml",),
+            dirty_paths=(),
+            verdicts=(LaneVerdict("lint-types", "pyforge-guild", True, "fixture"),),
+        ),
+    )
+    result = _verify(root, runner, lane_filter="lint-types")
+    lane = next(r for r in result.details["verify"]["rows"] if r.get("name") == "lint-types")
+    assert lane["output_tail"] == "FAILED tests/test_site_shell.py::test_one\n1 failed, 9 passed"

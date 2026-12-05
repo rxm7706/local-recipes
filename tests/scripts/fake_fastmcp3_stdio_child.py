@@ -4,10 +4,15 @@
 from __future__ import annotations
 
 import json
+import os
 import sys
 from pathlib import Path
 
-JOURNAL = Path(__file__).with_suffix(".journal")
+#: Where the child journals each message it reads. The tests name a file per test through this variable (steward Story
+#: 161.1): with one shared file the tests raced as soon as pytest-xdist ran them on more than one worker, which pytest
+#: 9.2.0's node ids made it do although the module asks for one xdist_group.
+JOURNAL_ENV = "FAKE_FASTMCP3_STDIO_JOURNAL"
+JOURNAL = Path(os.environ.get(JOURNAL_ENV) or Path(__file__).with_suffix(".journal"))
 
 
 def _log(message: dict) -> None:
@@ -33,7 +38,11 @@ def main() -> int:
             reply = {
                 "jsonrpc": "2.0",
                 "id": message.get("id"),
-                "result": {"protocolVersion": rev, "capabilities": {}, "serverInfo": {"name": "fake"}},
+                "result": {
+                    "protocolVersion": rev,
+                    "capabilities": {},
+                    "serverInfo": {"name": "fake"},
+                },
             }
         elif method == "tools/list":
             reply = {
