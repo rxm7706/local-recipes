@@ -2,7 +2,8 @@
 title: '72.1: Herald''s test builds copy a build already made from the same inputs'
 type: 'chore'
 created: '2026-12-05'
-status: 'backlog'
+status: 'in-progress'
+baseline_revision: '3784db5881b6ade36915f5d6c319c157c4539f0a'
 story: 72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs
 spec: spec-pyforge-herald
 difficulty: 'medium'
