@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: ab2aeba3d3c05d0e
-story_count: 608
+source_fingerprint: 0d8336af88a62047
+story_count: 609
 test_file_count: 190
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 608
-- **Epics parsed:** 162
+- **Stories parsed:** 609
+- **Epics parsed:** 163
 - **Test files inventoried:** 190 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `ab2aeba3d3c05d0e`
+- **Source fingerprint:** `0d8336af88a62047`
 
 ## Risk Assessment
 
@@ -183,6 +183,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 160: Every station CI job takes one pytest worker per vCPU (spec-pyforge-steward CAP-175)
 - Epic 161: The estate verify after a refresh reads true (spec-pyforge-steward CAP-167)
 - Epic 162: marshal's tomlkit cap stops holding the estate back (spec-pyforge-steward CAP-167)
+- Epic 163: The Guild's size bound is 3 GiB (spec-pyforge-steward CAP-5 amended)
 
 ### Low-risk epics
 
@@ -1006,6 +1007,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 160.1 | the station suites, the scripts suite and the CFE meta lane run four workers ... | none observed |
 | 161.1 | the estate verify runs its children with TMPDIR on disk, one run at a time, a... | none observed |
 | 162.1 | marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2 | none observed |
+| 163.1 | estate verify holds the Guild to 3 GiB | none observed |
 
 ## Quality Gates
 
