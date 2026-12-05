@@ -159,3 +159,26 @@ the fork point; one pair was skipped as not a descendant.
 The lanes the diff since still selected in all twenty pairs: `detectors-ci`, `docs-gen-test`, `docs-map-render-test`,
 `preflight-prove-rows`, `pyforge-deps-test`, `pyforge-doctor-aggregate-scripts-test`, `pyforge-doctor-scripts-test`
 and `scripts-lib-test`. Story 117.50 measures what test-level reuse would save inside the heaviest of them.
+
+### AC8 replay (2026-12-05)
+
+The twenty worktrees of the evidence above no longer exist (their journals are gone), so the replay could not re-run
+those exact pairs. It ran the same question over the twenty most recent merged pull-request branches of `main` that
+carry two or more commits: the pair is the branch's last two commits, the full run's base is the branch's fork point,
+the diff since is the earlier commit, the lanes are those `list_preflight_lanes` and `select_lanes` give at the later
+commit, and the weights are `docs/governance/preflight-budgets.toml` (`[work]` where a lane has a row, else `[lanes]`,
+else the full-run default). The plan is the shipped `preflight.plan_lane_reuse` itself, so the always-run set
+(`preflight-prove-rows`, the 33 lanes in `READS_PAST_THE_TREE_TASKS`) and the dependency fixpoint are in it.
+
+| | Budgeted lane work |
+|---|---|
+| Full-run lanes, twenty pairs | 61,198 |
+| Left out by CI's rules for the change since (the upper bound, no always-run lane taken out) | 19,988 (32.7%) |
+| Reused by this story | 1,570 (2.6%) |
+
+The saving is small because the lanes whose tests read `origin/main`, the branch's diff or the home directory include
+every station's test and live-test lane, `tests/scripts`, `src/platform` and the coverage gates: the lanes that
+dominate the work. What it spares are the lint, type and tool lanes and the lanes with no reads past the tree.
+Reuse does not chain, so a second follow-up commit after a lane-reusing run runs those lanes again. A narrower
+derivation (a lane's reads past the tree taken per test file rather than per lane) is the open way to a larger share;
+Story 117.50 measures test-level reuse.
