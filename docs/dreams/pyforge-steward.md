@@ -9760,6 +9760,6 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   under it; no text change) and decomposes as one Story under Epic 117 (117.55, a spike). For each subprocess it
   records the command, its CPU with its reaped descendants, and the test that started it. It then ranks the spawner
   kinds by their share of the six lanes' CPU and of 117.50's follow-up lane work, keeping nested test runs out of
-  every ceiling. **Constraints:** no tracked file but the story
-  spec and marshal's own bookkeeping changes; no workflow, trigger, path filter, lane or budget moves; the report states each category's ceiling
-  before any cut story is proposed. Owner `spec-pyforge-steward`.
+  every ceiling. **Constraints:** no tracked file changes but the story spec and marshal's own bookkeeping; no
+  workflow, trigger, path filter, lane or budget moves; the report states each category's ceiling before any cut story
+  is proposed. Owner `spec-pyforge-steward`.
