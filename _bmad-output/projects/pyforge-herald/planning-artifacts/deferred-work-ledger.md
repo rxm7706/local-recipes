@@ -1968,3 +1968,14 @@ deployment.
   owner: herald
   severity: low
   status: open
+
+### DW-herald-72-1: test_one_generator.py::test_51_1_the_stories_epics_tiles_the_hero_and_the_scale_table_equal_the_planted_counts failed once on main's files, without the cache: the counted fixture's build showed the real repository's counts (2,105 / 618) instead of the planted 52 / 36.
+
+- source_spec: `planning-artifacts/specs/spec-72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs.md`
+  summary: test_one_generator.py::test_51_1_the_stories_epics_tiles_the_hero_and_the_scale_table_equal_the_planted_counts failed once on main's files, without the cache: the counted fixture's build showed the real repository's counts (2,105 / 618) instead of the planted 52 / 36.
+  evidence: 2026-12-05, herald's live half alone on eight workers with main's test files (Story 72.1's same-day baseline). Not reproduced: a build without a root and then the fixture's build, in one copy, showed 52 / 36, and the three cache runs passed it. A build whose output depends on what ran before it in its copy (Story 61.1's cacheDir, node_modules/.astro-<hash>/, or a race) would, through Story 72.1's cache, reach every test sharing its key.
+  location: src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py:509
+  origin: spec-deferred 64588cc498e3 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

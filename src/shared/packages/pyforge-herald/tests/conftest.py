@@ -35,8 +35,11 @@ transport (spec-pyforge-herald CAP-4, CAP-25; herald Story 67.3).
 from __future__ import annotations
 
 import functools
+import os
 import re
+import shutil
 import socket
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -100,6 +103,34 @@ def deny_network(
     # never read the developer's real `~/.herald/config` -- point the
     # module-level default at a tmp_path location that does not exist.
     monkeypatch.setattr(auth, "DEFAULT_CONFIG_PATH", tmp_path / "no-herald-config")
+
+
+def build_cache_root(basetemp: Path, *, xdist_worker: str | None) -> Path:
+    """Story 72.1: the directory a run's test builds share. Under xdist it is the controller's base temporary directory
+    (each worker's is ``<controller>/popen-gwN``), so every worker reads one cache; without xdist it is the process's
+    own. Never ``pytest-of-<user>/``, which outlives the run and concurrent runs share."""
+    return (basetemp.parent if xdist_worker else basetemp) / "herald-build-cache"
+
+
+@pytest.fixture(scope="session", autouse=True)
+def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """Story 72.1: hands the run's build cache to ``tests/meta/herald_build_cache.py`` through the environment, so this
+    conftest imports nothing that reads ``docs-site/`` (the package half runs it too)."""
+    root = build_cache_root(tmp_path_factory.getbasetemp(), xdist_worker=os.environ.get("PYTEST_XDIST_WORKER"))
+    root.mkdir(parents=True, exist_ok=True)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("HERALD_BUILD_CACHE_ROOT", str(root))
+        yield root
+
+
+def pytest_sessionfinish(session: pytest.Session) -> None:
+    """Story 72.1: the run's build cache goes with the run. The controller (or the lone process) removes it once every
+    worker is done, so pytest's kept base temporary directories do not keep a cache no later run reads."""
+    if hasattr(session.config, "workerinput"):
+        return
+    factory = getattr(session.config, "_tmp_path_factory", None)
+    if factory is not None:
+        shutil.rmtree(build_cache_root(factory.getbasetemp(), xdist_worker=None), ignore_errors=True)
 
 
 @pytest.fixture(autouse=True)

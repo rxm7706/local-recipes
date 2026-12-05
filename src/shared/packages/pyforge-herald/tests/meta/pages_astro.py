@@ -430,7 +430,10 @@ def astro_build(
     records it, so ``pages_check`` reads the same base path), over ``root`` when given, with
     ``pyforge.herald.status_pages`` (``status``), ``pyforge.herald.ci_surfaces_tile`` (``tile``) and
     ``pyforge.herald.deck_history`` (``history``, Story 69.2) as the Guild step would export them, and the build inputs
-    from ``inputs`` when given."""
+    from ``inputs`` when given. Story 72.1: a build another test in the run made under the same key is copied
+    (``herald_build_cache``), so Astro runs once per key."""
+    from herald_build_cache import run_cached_build
+
     require_astro()
     env = {k: v for k, v in node_env().items() if k not in BUILT_FROM_ENV}
     env.update({"PYFORGE_STATUS_PAGES": "1" if status else "0", "PYFORGE_CI_SURFACES_TILE": "1" if tile else "0"})
@@ -442,14 +445,19 @@ def astro_build(
         env["HERALD_PAGES_REPO_ROOT"] = str(root)
     if inputs is not None:
         env["PAGES_BUILD_INPUTS_DIR"] = str(inputs)
-    done = subprocess.run(
-        [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
-        cwd=build_site_dir(),
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+
+    def build() -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
+            cwd=build_site_dir(),
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    argv = [NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)]
+    done = run_cached_build(build, env=env, argv=argv, out=out)
     if done.returncode == 0:
         write(out / ".pages-build-site-url", f"{env['SITE_URL']}\n")
     return done

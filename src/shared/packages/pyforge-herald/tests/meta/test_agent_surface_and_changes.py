@@ -28,6 +28,7 @@ from pathlib import Path
 
 import pytest
 import yaml
+from herald_build_cache import run_cached_build
 from pages_astro import REUSE_RENDERED_ENV, build_astro_bin, build_site_dir, needs_astro, require_astro
 
 # Story 52.1 (spec-pyforge-steward:CAP-175): this module reads the live tree outside its package, so it runs in the
@@ -318,14 +319,20 @@ def _astro(out: Path, *, status: bool, inputs: Path) -> None:
             REUSE_RENDERED_ENV: "1",  # Story 61.1: as pages_astro.astro_build does
         }
     )
-    done = subprocess.run(
-        [_NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
-        cwd=build_site_dir(),  # Story 59.1: this process's own copy, never the real docs-site/
-        env=env,
-        capture_output=True,
-        text=True,
-        check=False,
-    )
+
+    def build() -> subprocess.CompletedProcess[str]:
+        return subprocess.run(
+            [_NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)],
+            cwd=build_site_dir(),  # Story 59.1: this process's own copy, never the real docs-site/
+            env=env,
+            capture_output=True,
+            text=True,
+            check=False,
+        )
+
+    # Story 72.1: a build another test in the run made under the same key is copied, as pages_astro.astro_build's are.
+    argv = [_NODE or "node", str(build_astro_bin()), "build", "--outDir", str(out)]
+    done = run_cached_build(build, env=env, argv=argv, out=out)
     assert done.returncode == 0, done.stdout[-3000:] + done.stderr[-3000:]
 
 
