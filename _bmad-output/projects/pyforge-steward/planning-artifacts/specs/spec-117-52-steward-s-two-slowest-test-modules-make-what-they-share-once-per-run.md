@@ -10,14 +10,25 @@ spec: spec-pyforge-steward
 difficulty: 'medium'
 review_loop_iteration: 0
 declared_low_risk: false
-surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py", "src/shared/packages/pyforge-steward/tests/prove_row_repo_cache.py"]
+surface: ["src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py", "src/shared/packages/pyforge-steward/tests/unit/test_preflight_prove_row.py", "src/shared/packages/pyforge-steward/tests/conftest.py"]
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
   - docs/dreams/pyforge-steward.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-98-1-station-tests-run-when-what-they-read-changes.md
 warnings: []
-deferred: []
+deferred:
+  - summary: >-
+      Each xdist worker of steward's live half repeats test_station_tests_trigger_map.py's setup before it derives
+      its share of the jobs; deriving everything once per run cut the half's CPU from 451 to 388 CPU-seconds but
+      made the other workers wait, so its wall grew from 73 to 85 s.
+    evidence: |-
+      2026-12-05, Story 117.52's dispatched branch against main's files, steward-live-test's first segment alone on
+      eight workers, median of three runs each. Story 117.26 already derives each job once per run, workers taking
+      different jobs at once, so the 63 CPU-seconds are the per-worker work around the derivation. A cut that keeps
+      the workers deriving side by side and does that work once would keep the saving without the wait.
+    location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1467
+    severity: low
 ---
 
 <intent-contract>
@@ -99,46 +110,47 @@ stops at the measurement
 
 </intent-contract>
 
-## Measurement (before change, profile `52e5953e03` 2026-12-05)
-
-| Module | Summed test time (profile) | History / derivation | Node subprocesses |
-| --- | ---: | --- | --- |
-| `test_preflight_prove_row.py` | 214 s | Each of 120 tests builds its own git fixture (`_repo`, `_Fix`, or bespoke); 59 builders are distinct `_Fix(...)` seeds | `prove_row.run_node` → pytest in every prove path that does not stub the runner |
-| `test_station_tests_trigger_map.py` | 184 s (live half share) | `real_derivation()` ~10 s per worker before sharing | n/a (static reads + subprocess in mutation tests) |
-
-Distinct prove-row fixture seeds in this module: one shared `dw-a` ledger repo key, plus one cache entry per distinct `_Fix` seed file map (the profile’s 59 builders are almost all unique maps).
-
-## Result (implementation)
-
-- Trigger map: one derivation JSON per run under `STEWARD_TRIGGER_MAP_SHARED_ROOT`, keyed by `sha256(workflow + pixi.toml)`; `derivation-build.count` must read `1` on the controller at session end.
-- Prove row: `prove_row_repo_cache` builds each distinct seed once per run; tests receive `git clone --local` copies.
-- Verification: `184 passed` with `-n 8 --dist loadgroup` (2026-12-05, worktree `dispatch-pyforge-steward-117.52`).
-- Prove-row module alone with eight workers: wall **34.5 s** (median of one run; profile baseline for the package half wall was 40 s).
-- Trigger-map + prove-row combined wall **68.9 s** on the same host (one run).
-
-## Review Triage Log
-
-### 2026-12-05 — Review pass
-- verdicts: 2 findings — high 0, medium 0, low 0, false 1, maybe-false 1
-- findings:
-  - `[maybe-false]` `[defer]` AC4 asks for three median CPU/wall runs per half on a quiet machine; this pass recorded single-run wall times only — would need repeated `/usr/bin/time` or perf stats on isolated half invocations to close.
-  - `[false]` `[reject]` Missing dedicated unit test for `prove_row_repo_cache` — existing prove-row and trigger-map suites exercise the cache on every run via session fixtures; a standalone test would only duplicate that integration.
-
 ## Auto Run Result
 
-**Summary:** Steward test run shares the trigger-map derivation once per run (pytest basetemp + digest-keyed JSON + probe) and caches prove-row git fixture seeds with `git clone --local` copies per test.
+**Status:** done. The story stops at the measurement (operator decision, 2026-12-05): no code change lands.
 
-**Files changed:**
-- `tests/conftest.py` — run-shared roots, env wiring, derivation probe at session end
-- `tests/meta/test_station_tests_trigger_map.py` — single derivation blob under `STEWARD_TRIGGER_MAP_SHARED_ROOT`
-- `tests/prove_row_repo_cache.py` — per-run repo template cache (new)
-- `tests/unit/test_preflight_prove_row.py` — `_repo` / `_Fix` use the cache
-- Story spec — measurement, result metrics, surface list
+### What the dispatched run changed, and why none of it lands
 
-**Review:** 0 patches applied; 1 deferred (AC4 triple-run CPU metrics); 1 rejected finding.
+The dispatched run (`pyforge-steward-20261205T131716246Z-6880250d`) was refused at landing: `steward-test (1)` failed
+in CI with `git commit ... returned non-zero exit status 128`. Its two cuts were measured against main's files on the
+same machine, each run alone on eight workers:
+- **Prove-row: a history cache.** Each distinct fixture history was built once per run, and each test got a
+  `git clone --local` copy. A clone drops the repository's `user.*`, `commit.gpgsign` and `core.hooksPath` and has no
+  local `main`, so a test that commits in it needs a global git identity; CI has none. The cache also saves almost
+  nothing (below).
+- **Trigger-map: one derivation per run behind one lock.** Story 117.26 already derives each job once per run, with
+  the workers deriving different jobs side by side. One worker now derived every job while the others waited: the
+  live half's median CPU fell from 451 to 388 CPU-seconds and its median wall grew from 73.1 to 84.6 s (+16%), past
+  AC4's 10%. The deferred entry above records the lever.
+- A team-memory record that described the story, not a rule, is removed.
 
-**followup_review_recommended:** false
+### AC2: the prove-row module's cost, split
 
-**Verification:** `pixi run --frozen -e pyforge-steward pytest …test_preflight_prove_row.py …test_station_tests_trigger_map.py -q -n 8 --dist loadgroup` → 184 passed.
+`tests/unit/test_preflight_prove_row.py` alone (`-n auto` with `PYTEST_XDIST_AUTO_NUM_WORKERS=8`, `TMPDIR` on disk,
+`GIT_TRACE2_EVENT` for every `git` process, a `/proc` sampler for the rest), 2026-12-05:
 
-**Residual risks:** AC4 CPU medians not re-measured on this host; prove-row summed test time reduction versus the 214 s profile should be re-checked under `--durations` on CI.
+| Files | Wall | CPU (user + sys) | `git` processes, summed wall | `git init` (histories built) | Node pytest subprocesses |
+|---|---|---|---|---|---|
+| main's | 17.0 s | 116.0 s | 6,863, 10.6 s | 80 | 306, at least 43.5 CPU-s |
+| the dispatched cache | 16.7 s | 114.0 s | 6,713, 11.0 s | 66 (and 74 clones) | 300, at least 40.8 CPU-s |
+
+- History building is the smaller part. All `git` processes together take 10.6 s, and most of them are the code under
+  test (`show` 1,789, `worktree` 418, `reset` 307), not the fixtures (`init` 80, `commit` 252, `add` 335).
+- 66 of the 80 histories are distinct, so a history cache saves 14 builds, about one second.
+- The node subprocesses `prove_row.run_node` starts are the larger part: at least 43.5 of the module's 116
+  CPU-seconds. Cutting them where a test does not judge the real runner would save at most about 40 CPU-seconds of
+  a full preflight's 4,759 (under 1%), and risks what those tests prove; the story stops here.
+
+### AC1, AC3 and AC4
+
+- AC1: Story 117.26 already derives each job once per run; the one-derivation variant met the probe but failed AC4,
+  so it does not land.
+- AC3: does not apply; the story stops at the measurement.
+- AC4: no code changes, so no wall grows. The steward halves on main's files, median of three runs alone on eight
+  workers: package half 43.0 s and 289 CPU-seconds (runs 39.6 to 44.4 s, 260 to 301 CPU-seconds); live half 73.1 s and
+  451 CPU-seconds.

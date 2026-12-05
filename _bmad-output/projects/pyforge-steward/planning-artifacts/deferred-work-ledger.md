@@ -8615,3 +8615,14 @@ Source: `sprint-change-proposal-2026-09-04-foundry-cutover.md`. Bound to Story 4
   promoted: 2026-12-03 - steward Story 158.7
   reason: named blocker: a new `session_denials` id is a governance act Story 158.7 may not make (its Never list).
   status: open
+
+### DW-steward-117-52: Each xdist worker of steward's live half repeats test_station_tests_trigger_map.py's setup before it derives its share of the jobs; deriving everything once per run cut the half's CPU from 451 to 388 CPU-seconds but made the other workers wait, so its wall grew from 73 to 85 s.
+
+- source_spec: `planning-artifacts/specs/spec-117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run.md`
+  summary: Each xdist worker of steward's live half repeats test_station_tests_trigger_map.py's setup before it derives its share of the jobs; deriving everything once per run cut the half's CPU from 451 to 388 CPU-seconds but made the other workers wait, so its wall grew from 73 to 85 s.
+  evidence: 2026-12-05, Story 117.52's dispatched branch against main's files, steward-live-test's first segment alone on eight workers, median of three runs each. Story 117.26 already derives each job once per run, workers taking different jobs at once, so the 63 CPU-seconds are the per-worker work around the derivation. A cut that keeps the workers deriving side by side and does that work once would keep the saving without the wait.
+  location: src/shared/packages/pyforge-steward/tests/meta/test_station_tests_trigger_map.py:1467
+  origin: spec-deferred 04dc1e3ec7e8 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-05 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

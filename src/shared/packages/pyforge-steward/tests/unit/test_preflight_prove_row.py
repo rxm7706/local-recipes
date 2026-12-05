@@ -18,7 +18,6 @@ import sys
 from collections.abc import Callable
 from pathlib import Path, PurePosixPath
 
-import prove_row_repo_cache
 import pytest
 
 from pyforge.steward import prove_row
@@ -80,17 +79,16 @@ def _ledger(rows: dict[str, tuple[str, list[str]]]) -> str:
     return "\n".join(out)
 
 
-_DW_A_ROW_IDS = tuple(f"DW-a-{n}" for n in ("good", "vacuous", "main", "nonode", "planning", "tested"))
-_DW_A_REPO_SEED: dict[str, str] = {"kind": "dw-a-standard"}
-
-
-def _build_dw_a_repo(repo: Path) -> dict[str, str]:
-    repo.mkdir(parents=True, exist_ok=True)
+def _repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
+    repo = tmp_path / "repo"
+    repo.mkdir()
     _git(repo, "init", "-q", "--initial-branch=main")
     for key, value in (("user.email", "t@example.com"), ("user.name", "T"), ("commit.gpgsign", "false")):
         _git(repo, "config", key, value)
     _git(repo, "config", "core.hooksPath", "/dev/null")
-    rows: dict[str, tuple[str, list[str]]] = {ident: ("open", []) for ident in _DW_A_ROW_IDS}
+    rows: dict[str, tuple[str, list[str]]] = {
+        f"DW-a-{n}": ("open", []) for n in ("good", "vacuous", "main", "nonode", "planning", "tested")
+    }
     _write(repo, f"{_PKG}/src/alpha/__init__.py", "")
     _write(repo, f"{_PKG}/src/alpha/core.py", _CORE.format(answer=1, helper="ok"))
     _write(repo, f"{_PKG}/tests/test_core.py", _TESTS)
@@ -119,22 +117,7 @@ def _build_dw_a_repo(repo: Path) -> dict[str, str]:
     rows["DW-a-tested"] = ("resolved", [f"2026-11-30 — fixed: see {shas['fix']}; `tests/test_core.py::test_answer`"])
     _write(repo, _LEDGER, _ledger(rows))
     shas["recite"] = _commit(repo, "a line naming the fix commit")
-    return shas
-
-
-def _repo(tmp_path: Path) -> tuple[Path, dict[str, str]]:
-    def build() -> tuple[Path, dict]:
-        slot = tmp_path / "_repo-cache-build"
-        slot.mkdir(parents=True, exist_ok=True)
-        at = slot / "repo"
-        return at, {"shas": _build_dw_a_repo(at)}
-
-    template, meta = prove_row_repo_cache.fetch_or_build(
-        files=_DW_A_REPO_SEED, rows=_DW_A_ROW_IDS, location="core.py", build=build
-    )
-    repo = tmp_path / "repo"
-    prove_row_repo_cache.clone_for_test(template, repo)
-    return repo, meta["shas"]
+    return repo, shas
 
 
 def _fake_runner(worktree: Path, station: str, node: str) -> int:
@@ -540,54 +523,25 @@ def _blocks(*blocks: str) -> str:
     return '"""alpha.core."""\n\n' + f"\n\n{_PAD}\n\n".join(blocks) + "\n"
 
 
-def _fix_ledger(rows: dict[str, list[str]], status: dict[str, str], location: str) -> str:
-    out = ["# Deferred work", ""]
-    for ident, lines in rows.items():
-        out += [
-            f"## {ident}: a finding",
-            f"- location: `{_ALPHA}/{location}`",
-            f"  status: {status[ident]}",
-        ]
-        out += [f"  resolution: {line}" for line in lines]
-        out.append("")
-    return "\n".join(out)
-
-
 class _Fix:
     """A fixture repository for --per-hunk: ``origin/main`` at its seed, a branch on top, a ledger with open rows."""
 
     def __init__(self, tmp_path: Path, files: dict[str, str], rows: tuple[str, ...], location: str = "core.py") -> None:
         self.tmp_path = tmp_path
         self.path = tmp_path / "repo"
+        self.path.mkdir()
+        _git(self.path, "init", "-q", "--initial-branch=main")
+        for key, value in (("user.email", "t@example.com"), ("user.name", "T"), ("commit.gpgsign", "false")):
+            _git(self.path, "config", key, value)
+        _git(self.path, "config", "core.hooksPath", "/dev/null")
+        self.rows: dict[str, list[str]] = {ident: [] for ident in rows}
+        self.status: dict[str, str] = {ident: "open" for ident in rows}
         self.location = location
-        seed_files = {**files, f"{_ALPHA}/__init__.py": ""}
-
-        def build() -> tuple[Path, dict]:
-            slot = tmp_path / "_fix-cache-build"
-            slot.mkdir(parents=True, exist_ok=True)
-            at = slot / "repo"
-            rows_map: dict[str, list[str]] = {ident: [] for ident in rows}
-            status_map: dict[str, str] = {ident: "open" for ident in rows}
-            at.mkdir()
-            _git(at, "init", "-q", "--initial-branch=main")
-            for key, value in (("user.email", "t@example.com"), ("user.name", "T"), ("commit.gpgsign", "false")):
-                _git(at, "config", key, value)
-            _git(at, "config", "core.hooksPath", "/dev/null")
-            for rel, text in seed_files.items():
-                _write(at, rel, text)
-            _write(at, _LEDGER, _fix_ledger(rows_map, status_map, location))
-            base = _commit(at, "seed")
-            _git(at, "update-ref", "refs/remotes/origin/main", base)
-            _git(at, "checkout", "-q", "-b", "burn-down")
-            return at, {"rows": rows_map, "status": status_map, "base": base}
-
-        template, meta = prove_row_repo_cache.fetch_or_build(
-            files=seed_files, rows=rows, location=location, build=build
-        )
-        prove_row_repo_cache.clone_for_test(template, self.path)
-        self.rows = {key: list(value) for key, value in meta["rows"].items()}
-        self.status = dict(meta["status"])
-        self.base = meta["base"]
+        _write(self.path, f"{_ALPHA}/__init__.py", "")
+        self.put(files)
+        self.base = self.commit("seed")
+        _git(self.path, "update-ref", "refs/remotes/origin/main", self.base)
+        _git(self.path, "checkout", "-q", "-b", "burn-down")
 
     def put(self, files: dict[str, str | None]) -> None:
         for rel, text in files.items():
@@ -598,7 +552,16 @@ class _Fix:
                 _write(self.path, rel, text)
 
     def ledger(self) -> str:
-        return _fix_ledger(self.rows, self.status, self.location)
+        out = ["# Deferred work", ""]
+        for ident, lines in self.rows.items():
+            out += [
+                f"## {ident}: a finding",
+                f"- location: `{_ALPHA}/{self.location}`",
+                f"  status: {self.status[ident]}",
+            ]
+            out += [f"  resolution: {line}" for line in lines]
+            out.append("")
+        return "\n".join(out)
 
     def commit(self, message: str) -> str:
         _write(self.path, _LEDGER, self.ledger())

@@ -35,7 +35,6 @@ from __future__ import annotations
 import ast
 import fnmatch
 import functools
-import hashlib
 import json
 import os
 import re
@@ -64,9 +63,10 @@ except ImportError:  # Windows: no shared derivation; each process derives in-pr
 # runs in steward's live-tree half (pyforge-steward-live-test), whose job fires on what it reads: a station PR that adds
 # an outside read to its package half runs this guard in that PR. A live_tree module derives no repository path at
 # import time, so the root and the files under it are functions.
-# Story 117.26 / 117.52: the run's xdist workers share ``real_derivation()`` (Story 117.52: one write keyed by what it
-# reads, under the run's pytest base temp). So the module needs no xdist group, which Story 117.14 gave it when the
-# cache was per process: one worker then ran every test, 37.6 s alone, and that worker set the length of a CI shard.
+# Story 117.26: the run's xdist workers share ``real_derivation()``: each job's reads are derived once, by the first
+# worker to claim the job, and read by the others (``_derive_shared``). So the module needs no xdist group, which Story
+# 117.14 gave it when the cache was per process: one worker then ran every test, 37.6 s alone, and that worker set the
+# length of a CI shard.
 pytestmark = [pytest.mark.live_tree]
 
 WORKFLOW_REL = ".github/workflows/pyforge-station-tests.yml"
@@ -1422,53 +1422,18 @@ def reads_from_json(text: str) -> JobReads:
     return JobReads({tuple(key): set(files) for key, files in data["reads"]}, set(data["handoffs"]))
 
 
-_TRIGGER_MAP_SHARED_ENV = "STEWARD_TRIGGER_MAP_SHARED_ROOT"
-DERIVATION_BUILD_PROBE = "derivation-build.count"
-
-
 def _shared_dir() -> Path | None:
-    """Story 117.52: the directory the run's xdist workers share, or None outside xdist / without ``fcntl``.
+    """Story 117.26: the directory the run's xdist workers share the derivation in, or None outside xdist.
 
-    ``tests/conftest.py`` sets ``STEWARD_TRIGGER_MAP_SHARED_ROOT`` to the controller's base temporary directory (never
-    ``pytest-of-<user>/``). Without it, Story 117.26's ``$TMPDIR/station-tests-trigger-map-<PYTEST_XDIST_TESTRUNUID>``
-    remains for unit tests of ``derive_shared``.
+    ``PYTEST_XDIST_TESTRUNUID`` is one value for every worker of a run and a new one for each run, so two runs never
+    read each other's derivation. The workers inherit one ``TMPDIR``.
     """
-    raw = os.environ.get(_TRIGGER_MAP_SHARED_ENV)
-    if raw and fcntl is not None:
-        shared = Path(raw)
-        shared.mkdir(parents=True, exist_ok=True)
-        return shared
     run = os.environ.get("PYTEST_XDIST_TESTRUNUID")
     if not run or fcntl is None:
         return None
     shared = Path(tempfile.gettempdir()) / f"station-tests-trigger-map-{run}"
     shared.mkdir(exist_ok=True)
     return shared
-
-
-def _derivation_inputs_digest() -> str:
-    return hashlib.sha256(workflow_file().read_bytes() + pixi_toml_file().read_bytes()).hexdigest()[:32]
-
-
-def _serialize_derivation(by_output: Mapping[str, JobReads]) -> dict[str, object]:
-    return {
-        name: {
-            "reads": [[list(key), sorted(files)] for key, files in reads.reads.items()],
-            "handoffs": sorted(reads.handoffs),
-        }
-        for name, reads in by_output.items()
-    }
-
-
-def _deserialize_derivation(payload: Mapping[str, object]) -> dict[str, JobReads]:
-    out: dict[str, JobReads] = {}
-    for name, entry in payload.items():
-        data = entry  # type: ignore[assignment]
-        out[name] = JobReads(
-            {tuple(key): set(files) for key, files in data["reads"]},  # type: ignore[index]
-            set(data["handoffs"]),  # type: ignore[index]
-        )
-    return out
 
 
 def _worker_order(jobs: Sequence[Job]) -> list[Job]:
@@ -1500,27 +1465,11 @@ def derive_shared(job: Job, pixi: Mapping, shared: Path, *, wait: bool = True) -
 
 
 def derive_all(jobs: Sequence[Job], pixi: Mapping) -> dict[str, JobReads]:
-    """Every job's reads: shared by the run's xdist workers when there are any, else derived here."""
+    """Every job's reads: shared by the run's xdist workers when there are any (Story 117.26), else derived here."""
     shared = _shared_dir()
     if shared is None:
         return {job.output: derive_reads(job, pixi) for job in jobs}
-    if os.environ.get(_TRIGGER_MAP_SHARED_ENV) and fcntl is not None:
-        digest = _derivation_inputs_digest()
-        target = shared / f"derivation-{digest}.json"
-        with (shared / "derivation.lock").open("w", encoding="utf-8") as lock:
-            fcntl.flock(lock, fcntl.LOCK_EX)
-            if target.is_file():
-                return _deserialize_derivation(json.loads(target.read_text(encoding="utf-8")))
-            by_output = {job.output: derive_reads(job, pixi) for job in jobs}
-            staging = target.with_name(f"{target.name}.{os.getpid()}.tmp")
-            staging.write_text(json.dumps(_serialize_derivation(by_output)), encoding="utf-8")
-            staging.replace(target)
-            probe = shared / DERIVATION_BUILD_PROBE
-            probe.write_text(
-                str(int(probe.read_text(encoding="utf-8")) + 1 if probe.is_file() else 1), encoding="utf-8"
-            )
-            return by_output
-    # Story 117.26: per-job locks when the run shares ``$TMPDIR`` only (unit tests of ``derive_shared``).
+    # A first pass derives every job no other worker holds and skips the rest; a second waits for those to be written.
     order = _worker_order(jobs)
     by_output: dict[str, JobReads] = {}
     for job in order:
@@ -2811,5 +2760,4 @@ def test_each_worker_starts_on_a_different_job_and_takes_every_job(monkeypatch: 
 
 def test_outside_xdist_the_derivation_is_not_shared(monkeypatch: pytest.MonkeyPatch) -> None:
     monkeypatch.delenv("PYTEST_XDIST_TESTRUNUID", raising=False)
-    monkeypatch.delenv(_TRIGGER_MAP_SHARED_ENV, raising=False)
     assert _shared_dir() is None
