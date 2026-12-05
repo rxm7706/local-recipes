@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 1f6df7b4bcca7c88
-story_count: 609
+source_fingerprint: 6bc6169a16ba5430
+story_count: 612
 test_file_count: 190
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 609
+- **Stories parsed:** 612
 - **Epics parsed:** 163
 - **Test files inventoried:** 190 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `1f6df7b4bcca7c88`
+- **Source fingerprint:** `6bc6169a16ba5430`
 
 ## Risk Assessment
 
@@ -869,6 +869,9 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 117.46 | The golden-path promotion runs beside the container smokes, and a gate publis... | none observed |
 | 117.47 | The golden-path promotion builds its three images at once | none observed |
 | 117.48 | A green full preflight answers for every job that runs only on main | none observed |
+| 117.49 | A full preflight reuses a lane's green verdict from the run its commit descen... | none observed |
+| 117.50 | The seven heaviest preflight lanes are measured for test-level reuse | none observed |
+| 117.51 | The heaviest preflight lanes rerun only the tests a change can reach | none observed |
 | 118.1 | steward deploy nic brings up and tears down an NKP cluster on local kind | none observed |
 | 118.2 | nebi-pack and the data-science pack reach Healthy on kind and a notebook spawns | none observed |
 | 118.3 | The gitops branch of the monorepo is the GitOps source and a Hetzner cluster ... | none observed |
