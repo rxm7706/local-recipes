@@ -28,7 +28,7 @@ def _cached_keys(root: Path) -> set[str]:
     return {p.name for p in root.iterdir() if p.is_dir() and (p / _META).is_file()}
 
 
-def _inputs(directory: Path) -> Path:
+def _inputs(directory: Path, *, token: str = "") -> Path:
     sources = {
         "fleet-status.json": FIXTURES / "fleet-status-2026-10-14.json",
         "changes.json": FIXTURES / "changes-five-merges.json",
@@ -38,6 +38,9 @@ def _inputs(directory: Path) -> Path:
     directory.mkdir(parents=True, exist_ok=True)
     for name, source in sources.items():
         shutil.copyfile(source, directory / name)
+    if token:
+        fleet = directory / "fleet-status.json"
+        fleet.write_text(f"{fleet.read_text(encoding='utf-8')}\n# herald-build-cache {token}\n", encoding="utf-8")
     return directory
 
 
@@ -69,7 +72,7 @@ def test_same_inputs_same_key(tmp_path: Path) -> None:
 @needs_astro
 def test_a_hit_copies_out_public_and_build(tmp_path: Path) -> None:
     """AC2 and AC3a: a hit copies ``out``, restores ``public/`` and ``build/``, and returns cached streams."""
-    inputs = _inputs(tmp_path / "inputs")
+    inputs = _inputs(tmp_path / "inputs", token="hit")
     out = tmp_path / "site"
     done = astro_build(out, status=True, inputs=inputs, extra_env=_CI)
     assert done.returncode == 0
@@ -92,10 +95,8 @@ def test_a_hit_copies_out_public_and_build(tmp_path: Path) -> None:
 @needs_astro
 def test_changed_input_is_a_new_key(tmp_path: Path) -> None:
     """AC3: changing an inputs file gives a new key and a new build."""
-    inputs_a = _inputs(tmp_path / "inputs-a")
-    inputs_b = _inputs(tmp_path / "inputs-b")
-    fleet = (inputs_b / "fleet-status.json").read_text(encoding="utf-8")
-    (inputs_b / "fleet-status.json").write_text(fleet.replace("2026-10-14", "2026-10-15", 1), encoding="utf-8")
+    inputs_a = _inputs(tmp_path / "inputs-a", token="changed-a")
+    inputs_b = _inputs(tmp_path / "inputs-b", token="changed-b")
     root = _cache_root()
     before = _cached_keys(root)
     astro_build(tmp_path / "a", status=True, inputs=inputs_a, extra_env=_CI)
@@ -116,9 +117,7 @@ def test_failed_build_is_not_cached(tmp_path: Path) -> None:
     )
     assert failed.returncode != 0
     assert _cached_keys(root) == before
-    good = _inputs(tmp_path / "good")
-    fleet = good / "fleet-status.json"
-    fleet.write_text(fleet.read_text(encoding="utf-8").replace("2026-10-14", "2096-05-05", 1), encoding="utf-8")
+    good = _inputs(tmp_path / "good", token="after-fail")
     astro_build(tmp_path / "good-out", status=True, inputs=good, extra_env=_CI)
     assert len(_cached_keys(root) - before) == 1
 
@@ -148,7 +147,7 @@ def test_build_helpers_path_env_registry() -> None:
 @needs_astro
 def test_concurrent_same_key_one_build(tmp_path: Path) -> None:
     """AC4: two threads asking for one key at once make one build."""
-    inputs = _inputs(tmp_path / "inputs")
+    inputs = _inputs(tmp_path / "inputs", token="hit")
     root = _cache_root()
     before = _cached_keys(root)
 
