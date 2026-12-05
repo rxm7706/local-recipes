@@ -287,7 +287,13 @@ def test_receipt_after_run_posts_nothing_for_a_dirty_tree_or_a_missing_journal(
     assert gh.calls == []
 
 
-def test_receipt_after_run_never_raises(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_receipt_after_run_never_raises(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Story 117.49 (AC9): a lane run under PYFORGE_PREFLIGHT_SKIP=1 would inherit it, and `after_run` would return
+    # before the failing `gh`, so the warning this test asserts would never print.
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+
     class Boom:
         def __call__(self, argv: list[str]) -> tuple[int, str]:
             raise RuntimeError("gh exploded")
