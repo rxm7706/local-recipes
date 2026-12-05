@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import ast
 import concurrent.futures
+import json
 import os
 import shutil
 import subprocess
@@ -40,7 +41,9 @@ def _inputs(directory: Path, *, token: str = "") -> Path:
         shutil.copyfile(source, directory / name)
     if token:
         fleet = directory / "fleet-status.json"
-        fleet.write_text(f"{fleet.read_text(encoding='utf-8')}\n# herald-build-cache {token}\n", encoding="utf-8")
+        payload = json.loads(fleet.read_text(encoding="utf-8"))
+        payload["_cache_test_token"] = token
+        fleet.write_text(json.dumps(payload) + "\n", encoding="utf-8")
     return directory
 
 
@@ -147,7 +150,7 @@ def test_build_helpers_path_env_registry() -> None:
 @needs_astro
 def test_concurrent_same_key_one_build(tmp_path: Path) -> None:
     """AC4: two threads asking for one key at once make one build."""
-    inputs = _inputs(tmp_path / "inputs", token="hit")
+    inputs = _inputs(tmp_path / "inputs", token="concurrent")
     root = _cache_root()
     before = _cached_keys(root)
 
