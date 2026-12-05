@@ -584,3 +584,147 @@ def test_157_3_a_genuine_record_posted_from_another_worktree_is_judged_by_its_ow
     assert code == preflight_receipt.EXIT_POSTED
     (post,) = gh.posts()
     assert _description(post) == f"full run {RUN} head {SHA} lanes 2 reused 0 proved 2 unjudged 1"
+
+
+# --- Story 117.49 (CAP-159): the receipt counts the lanes a run reused, and only a journal-backed reuse posts --------
+
+SOURCE_RUN = "7a1c9e2b-4d3f-4a5b-9c6d-1e2f3a4b5c6d"
+
+
+def _reusing_worktree(
+    tmp_path: Path,
+    *,
+    reused: int = 3,
+    source: dict[str, object] | None = None,
+    lane_extra: dict[str, object] | None = None,
+    name: str = "wt",
+) -> tuple[Path, str]:
+    """A git worktree whose journal holds a green full run (``SOURCE_RUN``) and, after it, a green full run (``RUN``) on
+    ``HEAD`` that reused ``reused`` lanes from it; the prove-rows report for ``RUN`` is green."""
+    import subprocess
+
+    base = tmp_path / name
+    base.mkdir(parents=True, exist_ok=True)
+    repo, head = _git_repo(base)
+    names = [f"lane-{n}" for n in range(reused)]
+    earlier = {
+        **_green(head, run_id=SOURCE_RUN),
+        "lanes": [{"task": task, "environment": "pyforge-guild", "status": "ok"} for task in names],
+        **(source or {}),
+    }
+    later = {
+        **_green(head, run_id=RUN),
+        "lanes": [
+            *({"task": task, "environment": "pyforge-guild", "status": "reused", "reused_from": SOURCE_RUN,
+               **(lane_extra or {})} for task in names),  # fmt: skip
+            _PROVE_ROWS_LANE,
+        ],
+    }
+    _journal(repo, earlier, later)
+    _prove_rows_report(repo, RUN, rows=2, not_judged=1)
+    del subprocess
+    return repo, head
+
+
+def test_117_49_the_receipt_counts_the_reused_lanes(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _reusing_worktree(tmp_path)
+    gh = FakeGh(pushed_after=0)
+
+    assert _after_run_guarded(repo, _deps(tmp_path, gh), capsys) == "posted"
+
+    (post,) = gh.posts()
+    assert _description(post) == f"full run {RUN} head {head} lanes 4 reused 3 proved 2 unjudged 1"
+    recorded = json.loads((tmp_path / "receipts" / f"{head}.json").read_text(encoding="utf-8"))
+    assert recorded["reused"] == 3
+
+
+def test_117_49_the_longest_receipt_description_with_reused_lanes_fits_githubs_140_characters(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _reusing_worktree(tmp_path, reused=998)
+    _prove_rows_report(repo, RUN, rows=999, not_judged=999)
+    gh = FakeGh(pushed_after=0)
+
+    assert _after_run_guarded(repo, _deps(tmp_path, gh), capsys) == "posted"
+
+    description = _description(gh.posts()[0])
+    assert description == f"full run {RUN} head {head} lanes 999 reused 998 proved 999 unjudged 999"
+    assert len(description) <= 136 < 140
+
+
+@pytest.mark.parametrize(
+    ("source", "lane_extra", "why"),
+    [
+        pytest.param({"verdict": "red"}, {}, "a red source", id="red-source"),
+        pytest.param({"mode": preflight.SCOPE_TOUCHED}, {}, "a touched source", id="touched-source"),
+        pytest.param({"run_id": "someone-else"}, {}, "a source that is not the named run", id="no-such-run"),
+        pytest.param({}, {"reused_from": "0" * 8 + RUN[8:]}, "a lane that names no run", id="unknown-run"),
+        pytest.param({}, {"reused_from": None}, "a lane that names no source", id="no-source"),
+        pytest.param({"head_sha": "f" * 40}, {}, "a source on a commit HEAD does not descend from", id="not-ancestor"),
+        pytest.param(
+            {"lanes": [{"task": f"lane-{n}", "environment": "pyforge-guild", "status": "reused"} for n in range(3)]},
+            {},
+            "a source that itself reused the lane: reuse never chains",
+            id="chain",
+        ),
+        pytest.param({"lanes": []}, {}, "a source that never ran the lane", id="lane-missing"),
+    ],
+)
+def test_117_49_receipt_post_refuses_a_record_whose_reused_lane_no_green_full_run_ran(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+    capsys: pytest.CaptureFixture[str],
+    source: dict[str, object],
+    lane_extra: dict[str, object],
+    why: str,
+) -> None:
+    repo, head = _reusing_worktree(tmp_path, source=source, lane_extra=lane_extra)
+    _write_record(tmp_path, head, run_id=RUN, repo_root=str(repo), reused=3)
+    gh = FakeGh(pushed_after=0)
+
+    code, err = _receipt_main(head, _deps(tmp_path, gh), monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_NO_RECEIPT, why
+    assert gh.calls == [], why
+    assert "was reused from run" in err, why
+
+
+def test_117_49_receipt_post_posts_a_record_whose_reused_lanes_the_journal_backs(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo, head = _reusing_worktree(tmp_path)
+    # The record's own `reused` is not trusted: the description is rebuilt from the journal.
+    _write_record(tmp_path, head, run_id=RUN, repo_root=str(repo), reused=0)
+    gh = FakeGh(pushed_after=0)
+
+    code, _err = _receipt_main(head, _deps(tmp_path, gh), monkeypatch, capsys)
+
+    assert code == preflight_receipt.EXIT_POSTED
+    assert _description(gh.posts()[0]) == f"full run {RUN} head {head} lanes 4 reused 3 proved 2 unjudged 1"
+
+
+def test_117_49_a_reuse_record_counts_only_the_reused_lanes_it_covers(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+    repo, head = _reusing_worktree(tmp_path)
+    covered = ["lane-0@pyforge-guild", "lane-1@pyforge-guild", "preflight-prove-rows@pyforge-guild"]
+    path = repo / preflight.JOURNAL_RELATIVE
+    path.write_text(
+        path.read_text(encoding="utf-8")
+        + json.dumps(
+            {"phase": "reuse", "run_id": "run-3", "reused_run_id": RUN, "head_sha": head, "verdict": "ok",
+             "mode": preflight.SCOPE_FULL, "tree": {"head": head}, "lanes_covered": covered}  # fmt: skip
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    gh = FakeGh(pushed_after=0)
+
+    assert _after_run_guarded(repo, _deps(tmp_path, gh), capsys) == "posted"
+
+    assert _description(gh.posts()[0]) == f"full run run-3 head {head} lanes 3 reused 2 proved 2 unjudged 1"

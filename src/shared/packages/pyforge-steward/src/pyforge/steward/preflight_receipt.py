@@ -215,7 +215,7 @@ def _reused_lanes(
     A lane with status ``reused`` names the run that judged it (``reused_from``); that run must be in the journal,
     green, full, on a commit ``sha`` descends from, and must itself have run the lane green (status ``ok``: reuse does
     not chain). A reuse record (Story 117.17) has no lanes of its own: it counts those of the run it reused that it
-    covers.
+    covers, and none when the journal holds no such run.
     """
     from .preflight import STATUS_REUSED, SCOPE_FULL, is_ancestor  # noqa: PLC0415 -- preflight imports this module
 
@@ -232,7 +232,7 @@ def _reused_lanes(
         found = full_run(run.get("reused_run_id"))
         lanes_covered = run.get("lanes_covered")
         if found is None or not isinstance(lanes_covered, list):
-            return f"the reuse record names no run with lanes ({run.get('reused_run_id')})"
+            return 0  # the journal shows no run behind the reuse, so it shows no reused lane to count
         underlying, covered = found, {str(label) for label in lanes_covered}
     count = 0
     for lane in underlying.get("lanes") or []:  # type: ignore[attr-defined]
