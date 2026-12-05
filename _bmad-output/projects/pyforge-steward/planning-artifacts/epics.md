@@ -8505,7 +8505,7 @@ So that the two modules that hold most of steward's test time stop repeating the
 **When** the derivation is computed once per run, under a lock in a directory that lives one run, and read by every worker; and the prove-row module's cost is first split between building histories and the node subprocesses `prove_row.run_node` starts, then the larger part is cut (a history built once and copied per test as a directory, or fewer node subprocesses where a test does not judge them)
 **Then** the trigger-map module computes the derivation once in a run on eight workers, the prove-row module's summed test time falls by at least a quarter (or its spec records why not and the story stops at the measurement), and each half's median of three runs takes less CPU than the profile and a wall within 10% of it
 **And** no assertion is removed or weakened, no test is skipped or re-marked, a test that writes into its history works on its own copy, and the coverage reports and floors are the same
-**Status:** backlog
+**Status:** done
 
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
