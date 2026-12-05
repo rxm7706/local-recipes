@@ -74,7 +74,7 @@ def test_receipt_posts_once_on_the_exact_head_when_it_is_on_origin(tmp_path: Pat
     (post,) = gh.posts()
     assert f"repos/rxm7706/local-recipes/statuses/{SHA}" in post
     assert "state=success" in post and "context=pyforge/preflight-full" in post
-    assert any(arg.endswith(" lanes 42 proved 0 unjudged 0") for arg in post)
+    assert any(arg.endswith(" lanes 42 reused 0 proved 0 unjudged 0") for arg in post)
     recorded = json.loads((tmp_path / "receipts" / f"{SHA}.json").read_text(encoding="utf-8"))
     assert recorded["sha"] == SHA and recorded["lanes"] == 42 and recorded["posted"] is True
 
@@ -287,7 +287,13 @@ def test_receipt_after_run_posts_nothing_for_a_dirty_tree_or_a_missing_journal(
     assert gh.calls == []
 
 
-def test_receipt_after_run_never_raises(tmp_path: Path, capsys: pytest.CaptureFixture[str]) -> None:
+def test_receipt_after_run_never_raises(
+    tmp_path: Path, capsys: pytest.CaptureFixture[str], monkeypatch: pytest.MonkeyPatch
+) -> None:
+    # Story 117.49 (AC9): a lane run under PYFORGE_PREFLIGHT_SKIP=1 would inherit it, and `after_run` would return
+    # before the failing `gh` this test needs; its siblings clear it, and so does this.
+    monkeypatch.delenv("PYFORGE_PREFLIGHT_SKIP", raising=False)
+
     class Boom:
         def __call__(self, argv: list[str]) -> tuple[int, str]:
             raise RuntimeError("gh exploded")
@@ -482,7 +488,7 @@ def test_157_3_the_waiter_posts_a_receipt_naming_the_journal_run_through_main(
 
     assert code == preflight_receipt.EXIT_POSTED
     (post,) = gh.posts()
-    assert _description(post) == f"pr-preflight full run {RUN} head {head} lanes 2 proved 2 unjudged 1"
+    assert _description(post) == f"full run {RUN} head {head} lanes 2 reused 0 proved 2 unjudged 1"
 
 
 def test_157_3_the_longest_receipt_description_fits_githubs_140_characters(
@@ -499,8 +505,8 @@ def test_157_3_the_longest_receipt_description_fits_githubs_140_characters(
     assert code == preflight_receipt.EXIT_POSTED
     (post,) = gh.posts()
     description = _description(post)
-    assert description == f"pr-preflight full run {RUN} head {SHA} lanes 999 proved 999 unjudged 999"
-    assert len(description) == 138 <= 140
+    assert description == f"full run {RUN} head {SHA} lanes 999 reused 0 proved 999 unjudged 999"
+    assert len(description) == 134 <= 140
 
 
 def test_157_3_receipt_post_refuses_an_old_shape_record_and_posts_nothing(
@@ -577,4 +583,4 @@ def test_157_3_a_genuine_record_posted_from_another_worktree_is_judged_by_its_ow
 
     assert code == preflight_receipt.EXIT_POSTED
     (post,) = gh.posts()
-    assert _description(post) == f"pr-preflight full run {RUN} head {SHA} lanes 2 proved 2 unjudged 1"
+    assert _description(post) == f"full run {RUN} head {SHA} lanes 2 reused 0 proved 2 unjudged 1"
