@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 783c52f7e960d420
-story_count: 615
+source_fingerprint: 95615a15258403d3
+story_count: 616
 test_file_count: 191
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 615
+- **Stories parsed:** 616
 - **Epics parsed:** 163
 - **Test files inventoried:** 191 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `783c52f7e960d420`
+- **Source fingerprint:** `95615a15258403d3`
 
 ## Risk Assessment
 
@@ -687,6 +687,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 65.2 | The ledger query answers done / running / next in one call | none observed |
 | 66.1 | Lint and types gate the ten packages, locally and on the runners alike | none observed |
 | 66.2 | The pre-commit set — attribution lines and un-preflighted pushes are refused ... | none observed |
+| 66.3 | A pipeline into grep -q never decides a check under pipefail | none observed |
 | 67.1 | The SBOM composes the laptop bill of materials on three platforms, with Postg... | none observed |
 | 67.2 | One laptop gate proves the laptop needs nothing beyond the SBOM | none observed |
 | 67.3 | Every gap and every fat-only pin has a disposition and an owner | none observed |

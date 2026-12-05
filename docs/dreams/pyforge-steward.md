@@ -9699,8 +9699,8 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
 
 - **2026-12-05 (the preflight budget rows match the lanes a full run runs) — Found:** steward Story 117.49's ceiling
   check weighed each of a full run's 53 lanes (`preflight.list_preflight_lanes` over `pixi.toml`, invoked from
-  `pyforge-guild`) by its row in `docs/governance/preflight-budgets.toml`, and five keys did not match. Two rows name
-  no lane: `test-ci@local-recipes` (986 s), the CFE net's lane until Story 117.8 took it off the pull-request path
+  `pyforge-guild`) by its row in `docs/governance/preflight-budgets.toml`, and five keys did not match. Two rows name no
+  lane: `test-ci@local-recipes` (986 s), the CFE net's lane until Story 117.8 took it off the pull-request path
   (2026-10-27), kept since with its old value, and `lint-types@pyforge-guild` (87 s), an aggregate whose tasks run as
   lanes of their own. Three lanes have no row in either table: `test-ci@cfe`, which Story 117.48 brought back on
   2026-12-04 in the environment Story 159.2 made; `platform-ci-local-test@pyforge-guild`; and
@@ -9709,11 +9709,32 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   `UNKNOWN_LANE_SECONDS` in a fresh worktree (an xdist lane among them sized from those seconds), and judged by
   `preflight-budget` against the 240 s full-run default. A measured full run on `bd879d4d63` (every workflow that
   watches `pixi.toml` fired, 48 of 53 lanes, 435 s) gave the three lanes 103 s and 171 CPU-seconds (`test-ci@cfe`, on
-  two xdist workers), 124 s and
-  270 CPU-seconds (`platform-ci-local-test`), and 1 s (`preflight-prove-rows`, with no fixed row to prove). **Asked**
-  (the 2026-12-05 preflight-speed session, after Story 117.49's ceiling check: fix the lane keys that no longer match
-  the lanes a full `pr-preflight` runs, with a test that fails by name). **For steward:** this entry binds `CAP-175`
-  (realized, no text change) and decomposes as one Story under Epic 117 (117.54): the two dead rows go, the three lanes
-  get rows in both tables from that run, and a live-tree meta-test fails, naming each key, when a row names no lane of
-  a full run (a fast-core lane excepted) or a lane of a full run is missing from either table. **Constraints:** no other row's value
-  moves; the budgets stay advisory and never move a verdict. No flag (a chore). Owner `spec-pyforge-steward`.
+  two xdist workers), 124 s and 270 CPU-seconds (`platform-ci-local-test`), and 1 s (`preflight-prove-rows`, with no
+  fixed row to prove). **Asked** (the 2026-12-05 preflight-speed session, after Story 117.49's ceiling check: fix the
+  lane keys that no longer match the lanes a full `pr-preflight` runs, with a test that fails by name). **For steward:**
+  this entry binds `CAP-175` (realized, no text change) and decomposes as one Story under Epic 117 (117.54): the two
+  dead rows go, the three lanes get rows in both tables from that run, and a live-tree meta-test fails, naming each key,
+  when a row names no lane of a full run (a fast-core lane excepted) or a lane of a full run is missing from either
+  table. **Constraints:** no other row's value moves; the budgets stay advisory and never move a verdict. No flag (a
+  chore). Owner `spec-pyforge-steward`.
+
+## 2026-12-05 — A pipeline into grep -q never decides a check under pipefail
+
+- **2026-12-05 (a pipeline into grep -q never decides a check under pipefail) — Found:** a full `pr-preflight` on
+  steward Story 117.54's branch went red on `scripts-lib-test`:
+  `test_pre_push_hook_skips_stdin_tag_only_preserve_archive[preserve-and-archive]` read the `dispatch/*` skip for a push
+  of two tags. `scripts/pre_push_preflight.sh` runs under `set -euo pipefail`, and two of its skip checks were `! printf
+  '%s\n' $refs | grep -qvE ...`: the branch-delete check over the local shas and the `dispatch/*` check over the remote
+  refs. `grep -q` exits at its first match; when `printf` is still writing, it takes SIGPIPE, the pipeline exits 141,
+  and `!` reads that as "every ref matched". So a push of branches can be skipped as a delete or as a `dispatch/*` push:
+  journaled, but with no preflight. With the test's two tag refs, 16 loops of 1,500 runs each under load fired the
+  `dispatch/*` condition 10 times in 24,000 (0 of 3,000 idle); with 3,000 refs, more than a pipe's 64 KiB buffer, it
+  fired on all 200 of 200 runs. The same shape is in `scripts/platform-ci-local.sh`'s `_port_is_bound`, `ss -ltn | grep
+  -q ":<port> "` under `set -uo pipefail`, where it reads a bound port as free. **Asked** (the operator, 2026-12-05, "Do
+  this task here" on the follow-up card that names the race). **For steward:** this entry binds `CAP-154` (realized, no
+  text change: a push whose preflight did not run is refused unless it is a journaled skip it qualifies for) and
+  decomposes as one Story under Epic 66 (66.3): the two hook checks judge every word in a bash loop with no pipeline,
+  `_port_is_bound` matches `ss`'s whole listing in bash, and three tests with inputs longer than a pipe's buffer fail on
+  the old scripts every run. **Constraints:** no skip rule, message or journal line moves; the single-line `printf
+  '%s\n' "$1" | grep -q` helpers stay, since one write cannot outlast its reader. No flag (a chore). Owner
+  `spec-pyforge-steward`.

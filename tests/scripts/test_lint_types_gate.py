@@ -316,6 +316,37 @@ def test_pre_push_hook_stdin_mixed_branch_runs_preflight(tmp_path: Path) -> None
     assert _journal(repo) == []
 
 
+# Story 66.3 (spec-pyforge-steward CAP-154): the hook runs under `set -o pipefail`. A skip check written as
+# `! printf '%s\n' $refs | grep -qvE ...` exits 141 when grep stops at its first match while printf is still
+# writing, and `!` reads that as "every ref matched", so a push of branches was skipped as a delete or as a
+# `dispatch/*` push. Under load it happened with two refs (a full preflight, 2026-12-05); a list longer than a pipe's
+# 64 KiB buffer leaves printf writing when grep exits on every run, so these tests need no load.
+_MANY_REFS = 3000
+
+
+def test_pre_push_hook_judges_every_pushed_ref_before_a_delete_or_dispatch_skip(tmp_path: Path) -> None:
+    repo, env, _ = _hook_repo(tmp_path)
+    stdin = "".join(
+        f"refs/heads/x\t{'c' * 40}\trefs/heads/feature/story-66-3-ref-{i:06d}\t{'0' * 40}\n" for i in range(_MANY_REFS)
+    )
+    proc = _run_hook(repo, env, stdin=stdin)
+    assert "branch delete" not in proc.stderr
+    assert "dispatch/* branch" not in proc.stderr
+    assert proc.returncode == 1
+    assert "PREFLIGHT-RAN" in proc.stderr
+    assert _journal(repo) == []
+
+
+def test_pre_push_hook_judges_every_remote_ref_before_a_dispatch_skip(tmp_path: Path) -> None:
+    repo, env, sha = _hook_repo(tmp_path)
+    refs = " ".join(f"refs/heads/feature/story-66-3-ref-{i:06d}" for i in range(_MANY_REFS))
+    proc = _run_hook(repo, env, extra={"PRE_COMMIT_REMOTE_BRANCH": refs, "PRE_COMMIT_TO_REF": sha})
+    assert "dispatch/* branch" not in proc.stderr
+    assert proc.returncode == 1
+    assert "PREFLIGHT-RAN" in proc.stderr
+    assert _journal(repo) == []
+
+
 def test_pre_push_hook_stdin_other_tag_prefix_runs_preflight(tmp_path: Path) -> None:
     repo, env, _ = _hook_repo(tmp_path)
     stdin = f"HEAD\t{_TAG_SHA}\trefs/tags/v1.0.0\t{'0' * 40}\n"
