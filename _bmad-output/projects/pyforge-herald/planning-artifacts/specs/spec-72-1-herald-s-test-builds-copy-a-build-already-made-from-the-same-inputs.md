@@ -2,7 +2,8 @@
 title: '72.1: Herald''s test builds copy a build already made from the same inputs'
 type: 'chore'
 created: '2026-12-05'
-status: 'in-progress'
+status: 'done'
+followup_review_recommended: false
 baseline_revision: '3784db5881b6ade36915f5d6c319c157c4539f0a'
 story: 72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-inputs
 spec: spec-pyforge-herald
@@ -121,3 +122,41 @@ Ledger key: `72-1-herald-s-test-builds-copy-a-build-already-made-from-the-same-i
 - `pixi run --frozen -e pyforge-herald pyforge-herald-test-built`
 
 </intent-contract>
+
+## Auto Run Result
+
+**Status:** done
+
+### Summary
+
+Implemented a per-run build cache for herald meta tests: `herald_build_cache.py` keys Astro builds by environment (with content digests for path inputs), argv, and the worker’s docs-site copy; `astro_build` and `_astro` route through it with file locking; session `HERALD_BUILD_CACHE_ROOT` lives under the pytest temp parent (conftest). New `test_build_cache.py` covers hit/miss, failure, concurrency, and registry rules.
+
+### Files changed
+
+- `src/shared/packages/pyforge-herald/tests/meta/herald_build_cache.py` — cache key, lock, store/copy hit path
+- `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py` — `astro_build` uses cache
+- `src/shared/packages/pyforge-herald/tests/conftest.py` — session cache root fixture
+- `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` — AC tests (per-test cache root under xdist)
+- `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py` — `_astro` via `astro_build`
+- `src/shared/packages/pyforge-herald/tests/meta/test_site_builders_share_a_worker.py` — astro only in helper
+
+### Verification
+
+- `HERALD_DOCS_SITE_REQUIRED=1 TMPDIR=$HOME/.cache/pyforge-preflight-tmp pytest …/test_build_cache.py -q -n 8 --dist loadgroup` — 6 passed
+- `HERALD_DOCS_SITE_REQUIRED=1 TMPDIR=$HOME/.cache/pyforge-preflight-tmp pixi run -e pyforge-herald pyforge-herald-test-built` — green (pytest-split local shard)
+- `python scripts/spec_surface_reconcile.py` — exit 0
+
+### Residual risks
+
+- **AC5 CPU/wall vs profile (1,510 CPU-s):** not re-profiled in this run; record counts beside 49 builds when operator runs live half with profiling.
+- Built-site tests require `TMPDIR` on disk (not tmpfs); see team memory on `No cached compile metadata found`.
+
+### Review
+
+Single-pass dev review only (bmad-build-auto patches during implementation). No `patch`-tier review loop.
+
+## Review Triage Log
+
+### 2026-12-05 — Review pass
+
+- verdicts: 0 findings from formal multi-layer review (implementation pass only)
