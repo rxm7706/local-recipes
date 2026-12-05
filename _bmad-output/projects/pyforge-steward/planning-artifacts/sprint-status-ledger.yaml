@@ -12,7 +12,7 @@
 # reads both, so there is no second parser to drift.
 #
 # project: steward
-# stories: 934
+# stories: 937
 development_status:
   1-1-steward-exists-as-an-installable-cli: done
   1-2-credentials-never-attach-outside-their-declared-host-and-the-jfrog-leak-can-never-recur-silently: done
@@ -121,7 +121,10 @@ development_status:
   117-46-the-golden-path-promotion-runs-beside-the-container-smokes-and-a-gate-publishes-its-record-once-they-pass: done
   117-47-the-golden-path-promotion-builds-its-three-images-at-once: done
   117-48-a-green-full-preflight-answers-for-every-job-that-runs-only-on-main: done
+  117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from: backlog
   117-5-preflight-budget-names-every-lane-over-its-journal-derived-budget: done
+  117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse: backlog
+  117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach: blocked
   117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary: done
   117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors: done
   117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite: done

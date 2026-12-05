@@ -8443,6 +8443,54 @@ So that a merge never meets a failure on main that no local run could have shown
 **And** pull requests still run only `test-ci-meta` from the CFE net (D1 holds), no workflow, trigger, path filter or `if:` moves, no container build joins the preflight, and the `test-ci` task and the CFE suite do not change
 **Status:** done
 
+### Story 117.49: A full preflight reuses a lane's green verdict from the run its commit descends from
+
+As the operator who pushes a story's follow-up commits,
+I want a full preflight to reuse each lane's green verdict from the newest full run its commit descends from, when that run was green and CI's own rules would not run that lane for the change since,
+So that a follow-up commit pays only for the lanes its change can reach, and the receipt says how many it reused.
+
+**Type:** feature • **Effort:** M • **Deps:** 117.17, 157.3 • **FR/AD:** spec-pyforge-steward CAP-159 (amended 2026-12-04: a full run reuses a lane's verdict across commits, and the receipt counts the reused lanes) and CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** exempt, `detector-or-gate` (the preflight is a check that judges; a gated gate is a silent green). Opt-out: `PYFORGE_PREFLIGHT_REUSE=0` runs every lane
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py` (lane reuse beside Story 117.17's tree reuse), `preflight_ci.py` (`select_lanes` read over a scratch git dir whose base ref names the source run's commit), `preflight_receipt.py` (the `reused <r>` count; `receipt post` checks each reused lane's source run), `scripts/preflight_receipt_check.py` (both shapes), steward's `tests/unit/test_preflight_lane_reuse.py` (new), `tests/meta/test_preflight_lanes_reading_past_the_tree.py` (new), `tests/meta/test_station_tests_trigger_map.py` and `tests/unit/test_preflight_receipt.py`, `tests/scripts/test_preflight_receipt_check.py`, `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md`, `docs/how-to/run-and-read-pr-preflight.md`
+**Spec:** `planning-artifacts/specs/spec-117-49-a-full-preflight-reuses-a-lane-s-green-verdict-from-the-run-its-commit-descends-from.md`
+**Given** a follow-up commit runs the full preflight again over every lane its diff from `origin/main` selects, because Story 117.17 reuses a verdict only for the same tree; on PR #2495 the receipt step waited 324 s for that run; and a simulation over 20 past pairs of consecutive green full runs found at most 21% of the budgeted lane work in lanes CI's rules do not select for the diff between the two commits (84% for a one-path journal commit, none for a story's follow-ups inside one station), an upper bound before the lanes that read past the tree are taken out
+**When** `pr-preflight` at full scope starts on a clean tree whose commit descends from the newest journaled full run, that run was green on a clean tree the same local day against the same `origin/main` commit with the same gate variables and `pixi.lock`, and `preflight_ci.select_lanes`, read over a scratch git dir whose base ref names that run's commit, says which lanes the diff since selects
+**Then** each lane this run selects that the diff since does not select, and that ran green in that run, is reused and not run; the journal records it as `reused` with its source run, which a whole-tree reuse (117.17) counts as passed; and the receipt reads `full run <run uuid> head <sha> lanes <n> reused <r> proved <k> unjudged <m>`, at most 136 characters with three-digit counts
+**And** `preflight-prove-rows`, a lane whose reads reach past the tree (git refs or history, the home directory, GitHub; a derived set a meta-test holds), a lane with no CI counterpart, a lane the source run reused and a lane a later run ran red always run; a selection CI's rules cannot evaluate, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, a red or interrupted newest run and `PYFORGE_PREFLIGHT_REUSE=0` reuse nothing; the CI step accepts the 2026-11-30 shape and the new one; and `receipt post` exits 2 on a record whose reused lane names no green full run of that journal, on a commit the receipt's SHA descends from, that ran it green
+**Status:** backlog
+
+### Story 117.50: The seven heaviest preflight lanes are measured for test-level reuse
+
+As the operator deciding whether to build test-level reuse,
+I want each test of the seven lanes lane reuse cannot skip to record what it reads in one green run, and twenty past pairs of full runs replayed against those records,
+So that test-level reuse is built only if it would save at least half of the follow-up lane work.
+
+**Type:** spike • **Effort:** S • **Deps:** — • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (measured, no text change); no AD moves
+**Flag:** none (`type: spike`; no product code ships)
+**Surface:** the story spec's own report; the recorder and the replay script live in the run's scratch, never in a tracked file
+**Spec:** `planning-artifacts/specs/spec-117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse.md`
+**Given** seven lanes hold 81% of the lane work CI's rules still select on a follow-up commit (the station Dream's entry of 2026-12-04): `pyforge-herald-live-test`, `pyforge-steward-live-test`, `scripts-lib-test`, `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`, `pyforge-doctor-live-test` and `detectors-ci`
+**When** one green full run on `origin/main` records, for each test of the six pytest lanes and each detector of `detectors-ci`, the source files it executed, the files it opened (a `sys.addaudithook` recorder of `open` and `socket.connect` events) and whether it started a subprocess, and the Dream entry's twenty pairs are replayed: a test reruns when what it read meets the diff, when it started a subprocess, when it read past the tree (the checkout's git refs, a path under the home directory outside the checkout, the network), or when it or its file is new or changed
+**Then** the story spec reports, per lane and in total, the follow-up lane work a test-level reuse would save, the share of work in tests that started a subprocess, and the recording run's overhead
+**And** the verdict reads go (Story 117.51 unblocks) at a projected saving of 50% or more of the follow-up lane work, and stop below it (operator ruling of 2026-12-04, "50%"); no tracked file outside the story spec changes
+**Status:** backlog
+
+### Story 117.51: The heaviest preflight lanes rerun only the tests a change can reach
+
+As the operator who pushes a story's follow-up commits,
+I want the lanes lane reuse cannot skip to rerun only the tests whose recorded reads the change since meets,
+So that a follow-up commit's full preflight saves at least half of its lane work.
+
+**Type:** feature • **Effort:** L • **Deps:** 117.49, 117.50 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (amended at this Story's unblock, and only on 117.50's go); no AD moves
+**Flag:** exempt, `detector-or-gate` (as Story 117.49). Opt-out: `PYFORGE_PREFLIGHT_REUSE=0` reruns every test
+**Surface:** `src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py`, `src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/` (the recorder's home), `pixi.toml` (the seven lanes' tasks); the rest is named at unblock from 117.50's report
+**Spec:** `planning-artifacts/specs/spec-117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach.md`
+**Given** Story 117.50's verdict is go: test-level reuse in the seven heaviest lanes is projected to save at least half of the follow-up lane work
+**When** a green full run records what each test of those lanes read, and a later full run on a commit that descends from it, on the same local day against the same `origin/main` commit with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the tests that started a subprocess, and the new and changed tests
+**Then** the follow-up run's lane work falls by at least the share 117.50 projected, less a tolerance its story spec states, measured on the same pairs
+**And** a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or gate variable, and `PYFORGE_PREFLIGHT_REUSE=0` rerun every test, as does a test whose reads reach past the tree; CI still runs every test; and no lane, workflow, trigger or path filter moves
+**Status:** blocked (on Story 117.50's verdict; operator ruling of 2026-12-04, "50%")
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,

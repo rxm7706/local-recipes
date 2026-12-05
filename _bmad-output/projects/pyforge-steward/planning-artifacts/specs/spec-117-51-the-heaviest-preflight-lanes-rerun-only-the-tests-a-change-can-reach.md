@@ -1,0 +1,86 @@
+---
+title: '117.51: The heaviest preflight lanes rerun only the tests a change can reach'
+type: 'feature'
+created: '2026-12-04'
+status: 'blocked'
+story: 117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach
+spec: spec-pyforge-steward
+difficulty: 'heavy'
+flag-exempt: detector-or-gate   # the preflight is a check that judges; a gated gate reports a silent green (spec-feature-flag-governance Q2)
+review_loop_iteration: 0
+followup_review_recommended: false
+declared_low_risk: false
+surface:
+  - 'src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py'
+  - 'src/shared/packages/pyforge-testing-kit/src/pyforge/testing_kit/'
+  - 'pixi.toml'
+context:
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
+  - docs/dreams/pyforge-steward.md
+  - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse.md
+warnings: []
+deferred: []
+---
+
+<intent-contract>
+
+## Intent
+
+**Blocked** on Story 117.50's verdict (operator ruling of 2026-12-04, "50%"). It unblocks only on a go: a projected
+saving of at least half of the follow-up lane work. On unblock, this spec takes 117.50's numbers, names its full
+surface, and CAP-175 takes its amendment through a memlog decision and a render.
+
+**Problem:** after lane reuse (Story 117.49), seven lanes still hold most of a follow-up commit's lane work, because
+CI's rules select them for almost any diff: `pyforge-herald-live-test`, `pyforge-steward-live-test`,
+`scripts-lib-test`, `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`, `pyforge-doctor-live-test` and
+`detectors-ci`.
+
+**Approach:** rerun only the tests a change can reach, from what each test recorded reading.
+- A green full run records, for each test of those lanes, the source files it executed, the files it opened and
+  whether it started a subprocess (the recorder 117.50 measured, in `pyforge-testing-kit`).
+- A later full run, on a commit that descends from that run, the same local day, against the same `origin/main`
+  commit, with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the
+  tests that started a subprocess, and the new and changed tests. It reuses the rest, and the journal names the run
+  each reused test came from.
+
+Ledger key: `117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach`.
+
+### Living CAP citations
+
+- spec-pyforge-steward CAP-175 / FR-49 (amended at this Story's unblock, and only on 117.50's go).
+- No AD moves.
+
+## Boundaries & Constraints
+
+**Always:**
+- Rerun every test on any doubt: a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or
+  gate variable, and `PYFORGE_PREFLIGHT_REUSE=0`.
+- Rerun every test whose reads reach past the tree (git refs or history, the home directory, GitHub), as Story
+  117.49 runs such lanes.
+- CI still runs every test.
+
+**Never:**
+- Never move a lane, workflow, trigger or path filter.
+- Never reuse a test that started a subprocess.
+
+## Acceptance Criteria
+
+**Given** Story 117.50's verdict is go
+**When** a follow-up commit's full preflight runs
+**Then** the seven lanes rerun only the tests a change can reach
+**And** the follow-up lane work falls by at least the share 117.50 projected, less a tolerance this spec states at
+unblock
+
+- **AC1: the saving holds.** Replayed on 117.50's pairs, the follow-up lane work falls by at least the projected
+  share, less the stated tolerance.
+- **AC2: any doubt reruns every test.** Each doubt in the Always list's first item reruns every test of the seven
+  lanes; a test whose reads reach past the tree always reruns, alone, and its lane's other tests may still be
+  reused.
+- **AC3: a reused test names its source.** The journal names the run each reused test came from.
+
+## Verification
+
+- Named at unblock, from 117.50's report.
+
+</intent-contract>

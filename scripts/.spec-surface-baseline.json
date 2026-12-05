@@ -534,7 +534,7 @@
    "docs/how-to/upgrade-bmad-core.md": "5b1251f22dccb1d455059638b2170b233cadadbf",
    "docs/how-to/use-marshal-in-an-air-gapped-site.md": "77b9443a25ad337b5bcd50a5373667cb3382277f",
    "docs/how-to/use-steward-duties-that-need-operator-consent.md": "1841a72db23e7b843158b18e9a6408180ca17f41",
-   "docs/map.yaml": "e0c990a7a00c9c57957cb3825b37dbb80847e4b1",
+   "docs/map.yaml": "72ed2b5ae7290ebe2fc2f155e5f91410a12567c2",
    "docs/tutorials/README.md": "86e06be35f14e42696e998bb9cc113b5a4da47fb",
    "docs/tutorials/getting-started.md": "f8f4225640953b9ba3c35c7c1326580fb039353d",
    "docs/tutorials/local-platform-development.md": "0add09f91f6d234326d70951b68aea8bf45d25a2",
@@ -803,7 +803,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "eb009f1cbc287906afa2087312d41327a0024bfd"
+  "memlog": "bceb9a6e5e2b08846d3816e432cf5f408af03d73"
  },
  "pyforge-herald/spec-pyforge-herald": {
   "files": {
