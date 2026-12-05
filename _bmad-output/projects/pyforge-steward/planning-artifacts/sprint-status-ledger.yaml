@@ -126,7 +126,7 @@ development_status:
   117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse: backlog
   117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-can-reach: blocked
   117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run: done
-  117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait: backlog
+  117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait: done
   117-6-image-builds-leave-the-pull-request-path-for-main-and-the-nightly-canary: done
   117-7-the-ci-workflows-run-what-the-diff-touches-with-pinned-tools-and-parallel-detectors: done
   117-8-the-cfe-regression-net-leaves-the-pull-request-path-and-the-pr-keeps-its-meta-suite: done
