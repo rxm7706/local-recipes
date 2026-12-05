@@ -141,21 +141,29 @@ def fetch_flag_tree(url: str, token: str, opener: _Fetch | None = None) -> bytes
 
 
 def configure_file_provider(path: Path | str) -> None:
-    """In-process FILE resolver. Polls every 5s (unconfigurable in 0.5.0)."""
+    """In-process FILE resolver.
+
+    Registers with ``set_provider_and_wait`` so the provider is READY before this
+    returns. The flagd FILE watcher polls the rendered file on a background thread every
+    ``deadline_ms`` (500 ms by default).
+    """
     from openfeature import api
     from openfeature.contrib.provider.flagd import FlagdProvider
     from openfeature.contrib.provider.flagd.config import ResolverType
+    from openfeature.exception import OpenFeatureError
 
     source = str(Path(path))
     os.environ[ENV_FLAGD_PATH] = source
     os.environ.setdefault(ENV_FLAGS_PATH, source)
-    api.set_provider(
-        FlagdProvider(
-            resolver_type=ResolverType.FILE,
-            offline_flag_source_path=source,
-        ),
+    provider = FlagdProvider(
+        resolver_type=ResolverType.FILE,
+        offline_flag_source_path=source,
     )
-    wait_until_ready()
+    try:
+        api.set_provider_and_wait(provider)
+    except OpenFeatureError as exc:
+        msg = f"FILE provider not ready for {source}: {exc}"
+        raise RuntimeError(msg) from exc
 
 
 def wait_until_ready(*, timeout_s: float = 8.0) -> None:

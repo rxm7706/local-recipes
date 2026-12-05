@@ -12,8 +12,10 @@ agree for every key in every environment.
 from __future__ import annotations
 
 import json
+import os
 import subprocess
 import sys
+import threading
 import time
 from datetime import date
 from datetime import timedelta
@@ -25,6 +27,8 @@ import pytest
 from django.contrib.auth.models import AnonymousUser
 from django.test import RequestFactory
 from django_pyforge.assertion.crypto import mint_assertion
+from django_pyforge.flags import ENV_FLAGD_PATH
+from django_pyforge.flags import ENV_FLAGS_PATH
 from django_pyforge.flags import configure_file_provider
 from django_pyforge.flags import eval_view
 from django_pyforge.flags import evaluate_boolean
@@ -277,6 +281,43 @@ def test_cli_refuses_without_a_key() -> None:
     with pytest.raises(SystemExit) as exc:
         flags_main([])
     assert exc.value.code == _ARGPARSE_USAGE_EXIT
+
+
+def test_configure_file_provider_never_sleeps_in_caller_thread(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from openfeature import api  # noqa: PLC0415 -- after the importorskip above
+    from openfeature.provider import ProviderStatus  # noqa: PLC0415
+
+    real_sleep = time.sleep
+    caller = threading.current_thread()
+
+    def _sleep(seconds: float) -> None:
+        if threading.current_thread() is caller:
+            pytest.fail(
+                f"configure_file_provider slept {seconds}s in the caller thread",
+            )
+        real_sleep(seconds)
+
+    monkeypatch.setattr(time, "sleep", _sleep)
+    path = tmp_path / "flags.json"
+    path.write_bytes(_flagd_tree("on"))
+    configure_file_provider(path)
+    assert api.get_client().get_provider_status() == ProviderStatus.READY
+
+
+def test_missing_flag_file_raises_runtime_error(
+    tmp_path: Path,
+    monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    monkeypatch.delenv(ENV_FLAGD_PATH, raising=False)
+    monkeypatch.delenv(ENV_FLAGS_PATH, raising=False)
+    path = tmp_path / "does-not-exist.json"
+    with pytest.raises(RuntimeError, match="FILE provider not ready"):
+        configure_file_provider(path)
+    assert os.environ[ENV_FLAGD_PATH] == str(path)
+    assert os.environ[ENV_FLAGS_PATH] == str(path)
 
 
 def test_unreadable_tree_raises_after_timeout(tmp_path: Path) -> None:
