@@ -2,7 +2,8 @@
 title: '117.50: Every pytest preflight lane is measured for test-level reuse'
 type: 'spike'
 created: '2026-12-04'
-status: 'ready-for-dev'
+status: 'in-progress'
+baseline_revision: 'f7f6f9a55b9b60c4b400270c448f56f9605802d5'
 story: 117-50-the-seven-heaviest-preflight-lanes-are-measured-for-test-level-reuse
 spec: spec-pyforge-steward
 difficulty: 'medium'
