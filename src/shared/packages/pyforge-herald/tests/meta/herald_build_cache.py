@@ -1,7 +1,21 @@
-"""Story 72.1: one Astro build per key per test run; each test reads its own copy of the output.
+"""Story 72.1: herald's test builds, cached for one run by everything a build reads; each test reads its own copy.
 
-Not a test module. ``pages_astro.astro_build`` and ``test_agent_surface_and_changes``'s builds go through
-:func:`run_cached_build`."""
+Not a test module. ``pages_astro.astro_build`` and ``test_agent_surface_and_changes._astro`` hand their build to
+:func:`run_cached_build`. The run's cache directory comes from ``HERALD_BUILD_CACHE_ROOT``, which ``tests/conftest.py``
+sets (one directory for every xdist worker); without it every build runs.
+
+A build's key is a digest of three parts:
+
+- the child's environment, less :data:`ENV_IGNORE`. The named path inputs (:data:`PATH_VALUED_BUILD_ENV`) are keyed by
+  a digest of what they name, and a ``NODE_OPTIONS`` ``--import=`` file by a digest of the file, never by the path, so
+  two tests with the same inputs share a key; every other value is keyed literally. No other path is walked;
+- the argv, less the ``--outDir`` value;
+- a digest of this process's copy of ``docs-site/``, less what an install or a build writes there
+  (:data:`SITE_SKIP`), so a key never depends on what ran before.
+
+In every literal value, in the argv and in the stored streams, the root of this process's copy is a placeholder, so two
+workers making the same build share a key. A value the key cannot read leaves the build uncached.
+"""
 
 from __future__ import annotations
 
@@ -12,252 +26,275 @@ import os
 import re
 import shutil
 import subprocess
-from collections.abc import Callable
+from collections.abc import Callable, Mapping, Sequence
 from pathlib import Path
+from urllib.parse import unquote, urlparse
 
 from pages_astro import build_site_dir
 
-#: Substituted for this worker's repository-copy root in keys, so two workers with the same inputs share a key.
-_TREE_PLACEHOLDER = "{HERALD_BUILD_TREE}"
-#: Substituted for the ``--outDir`` path in the argv part of a key.
-_OUT_PLACEHOLDER = "{HERALD_BUILD_OUT}"
-
-#: Environment names dropped from the key (pytest / coverage worker state).
-_ENV_IGNORE = frozenset({"PYTEST_CURRENT_TEST", "PYTEST_XDIST_WORKER"})
-#: Named path inputs: keyed by a digest of what they name, never by the per-test path string.
-_CONTENT_KEYED_ENV = frozenset({"HERALD_PAGES_REPO_ROOT", "PAGES_BUILD_INPUTS_DIR"})
-#: Every path-valued variable the build helpers may set. A helper that sets another fails
-#: ``test_build_helpers_path_env_registry`` in ``test_build_cache.py``.
+CACHE_ROOT_ENV = "HERALD_BUILD_CACHE_ROOT"
+#: Left out of a key: pytest's and pytest-cov's per-worker and per-test state, and the cache's own location.
+ENV_IGNORE = frozenset({"PYTEST_CURRENT_TEST", "PYTEST_XDIST_WORKER", CACHE_ROOT_ENV})
+ENV_IGNORE_PREFIXES = ("COV_CORE_",)
+#: Every path-valued variable the build helpers set; keyed by a digest of what it names.
 PATH_VALUED_BUILD_ENV = frozenset({"HERALD_PAGES_REPO_ROOT", "PAGES_BUILD_INPUTS_DIR"})
+#: Every other variable the build helpers set; keyed by its value.
+LITERAL_BUILD_ENV = frozenset(
+    {
+        "PYFORGE_STATUS_PAGES",
+        "PYFORGE_CI_SURFACES_TILE",
+        "PYFORGE_DECK_HISTORY",
+        "SITE_URL",
+        "PAGES_REUSE_RENDERED_DOCS",
+    }
+)
+#: Top-level entries of the copy's ``docs-site/`` left out of the key: the install, and what builds write.
+SITE_SKIP = frozenset({"node_modules", "dist", ".astro", "public", "build"})
+#: The directories a build writes into this process's copy; a hit restores them as the build left them.
+WRITTEN_DIRS = ("public", "build")
+LOG_NAME = "build-cache.log"
 
-_NODE_IMPORT = re.compile(r"--import=(\S+)")
-
-#: Directories omitted from the build-tree digest (written by builds or install).
-_TREE_SKIP = frozenset({"node_modules", "dist", ".astro", "public", "build"})
-
-_CACHE_ROOT_ENV = "HERALD_BUILD_CACHE_ROOT"
-_LOG_NAME = "build-cache.log"
-_META_NAME = "meta.json"
+_COPY = "{HERALD_BUILD_COPY}"
+_OUT = "{HERALD_BUILD_OUT}"
+_IMPORT = re.compile(r"--import=(\S+)")
+_META = "meta.json"
+_ABSENT = ".absent"
 
 
-def _cov_ignored(name: str) -> bool:
-    return name in _ENV_IGNORE or name.startswith("COV_CORE_")
+class UnregisteredPathInputError(AssertionError):
+    """A build was handed a path the key would read only as a string (add it to ``PATH_VALUED_BUILD_ENV``)."""
 
 
-def _cache_root() -> Path | None:
-    raw = os.environ.get(_CACHE_ROOT_ENV)
+def cache_root() -> Path | None:
+    raw = os.environ.get(CACHE_ROOT_ENV)
     return Path(raw) if raw else None
 
 
-def _log_line(kind: str, key: str) -> None:
-    root = _cache_root()
+def _log(kind: str, detail: str) -> None:
+    root = cache_root()
     if root is None:
         return
-    with (_log_path(root)).open("a", encoding="utf-8") as log:
-        log.write(f"{kind} key={key}\n")
+    fd = os.open(root / LOG_NAME, os.O_WRONLY | os.O_APPEND | os.O_CREAT, 0o644)
+    try:
+        os.write(fd, f"{kind} {detail}\n".encode())
+    finally:
+        os.close(fd)
 
 
-def _log_path(root: Path) -> Path:
-    return root / _LOG_NAME
+def log_counts(root: Path | None = None) -> dict[str, int]:
+    """The cache log's lines by kind: ``build`` (Astro ran and its output is cached), ``hit`` (copied, Astro did not
+    run), ``failed`` (Astro ran and failed; nothing cached) and ``uncached`` (Astro ran without the cache)."""
+    root = root or cache_root()
+    counts = {"build": 0, "hit": 0, "failed": 0, "uncached": 0}
+    if root is None or not (root / LOG_NAME).is_file():
+        return counts
+    for line in (root / LOG_NAME).read_text(encoding="utf-8").splitlines():
+        kind = line.split(" ", 1)[0]
+        counts[kind] = counts.get(kind, 0) + 1
+    return counts
 
 
-def build_log_counts() -> tuple[int, int]:
-    """How many ``build`` and ``hit`` lines the cache logged this run."""
-    root = _cache_root()
-    if root is None or not _log_path(root).is_file():
-        return 0, 0
-    builds = hits = 0
-    for line in _log_path(root).read_text(encoding="utf-8").splitlines():
-        if line.startswith("build key="):
-            builds += 1
-        elif line.startswith("hit key="):
-            hits += 1
-    return builds, hits
-
-
-def _tree_root() -> Path:
+def _copy_root() -> Path:
     return build_site_dir().parent
 
 
-def _neutralize_text(text: str, tree: Path, out: Path) -> str:
-    text = text.replace(str(tree), _TREE_PLACEHOLDER)
-    text = text.replace(str(out), _OUT_PLACEHOLDER)
-    return text
+def _neutral(text: str, *, out: Path | None = None) -> str:
+    if out is not None:
+        text = text.replace(str(out), _OUT)
+    return text.replace(str(_copy_root()), _COPY)
+
+
+def _restore(text: str, *, out: Path) -> str:
+    return text.replace(_OUT, str(out)).replace(_COPY, str(_copy_root()))
 
 
 def _digest_file(path: Path) -> str:
     return hashlib.sha256(path.read_bytes()).hexdigest()
 
 
-def _digest_tree(root: Path) -> str | None:
+def _link_target(link: Path, root: Path) -> str:
+    """A link is keyed by where it resolves: relative to ``root`` inside it, else the resolved path."""
+    target = Path(os.path.realpath(link))
+    if target.is_relative_to(root.resolve()):
+        return "root:" + target.relative_to(root.resolve()).as_posix()
+    return _neutral(str(target))
+
+
+def digest_tree(root: Path, *, skip: frozenset[str] = frozenset()) -> str | None:
+    """A digest of ``root``: each directory's name, each file's name and contents, and each link's name and where it
+    resolves (a linked directory is not walked). ``skip`` names top-level entries left out."""
     if not root.is_dir():
         return None
     digest = hashlib.sha256()
-    for path in sorted(p for p in root.rglob("*") if p.is_file()):
-        rel = path.relative_to(root)
-        if _TREE_SKIP.intersection(rel.parts):
-            continue
-        digest.update(rel.as_posix().encode("utf-8"))
-        digest.update(b"\0")
-        digest.update(path.read_bytes())
-        digest.update(b"\0")
+    for dirpath, dirnames, filenames in os.walk(root):
+        here = Path(dirpath)
+        if here == root:
+            dirnames[:] = [name for name in dirnames if name not in skip]
+            filenames = [name for name in filenames if name not in skip]
+        dirnames.sort()
+        for name in sorted([*dirnames, *filenames]):
+            path = here / name
+            rel = path.relative_to(root).as_posix()
+            if path.is_symlink():
+                entry = f"L {rel} {_link_target(path, root)}"
+            elif path.is_dir():
+                entry = f"D {rel}"
+            else:
+                entry = f"F {rel} {_digest_file(path)}"
+            digest.update(entry.encode("utf-8") + b"\0")
     return digest.hexdigest()
 
 
 def _digest_path_input(path: Path) -> str | None:
-    if not path.exists():
-        return None
     if path.is_file():
         return _digest_file(path)
-    return _digest_tree(path)
+    return digest_tree(path)
 
 
-def _import_path_from_options(value: str) -> Path | None:
-    match = _NODE_IMPORT.search(value)
-    if not match:
-        return None
-    raw = match.group(1)
-    if raw.startswith("file://"):
-        from urllib.parse import unquote, urlparse
-
-        parsed = urlparse(raw)
-        return Path(unquote(parsed.path))
-    return Path(raw)
-
-
-def _node_options_key(value: str) -> str | None:
-    import_path = _import_path_from_options(value)
-    if import_path is None:
-        return value
-    if import_path.is_file():
-        return f"--import={_digest_file(import_path)}"
-    return None
+def _node_options(value: str) -> str | None:
+    """``NODE_OPTIONS`` with each ``--import=`` file replaced by its digest; ``None`` when a file cannot be read."""
+    parts = []
+    for match in _IMPORT.finditer(value):
+        raw = match.group(1)
+        path = Path(unquote(urlparse(raw).path)) if raw.startswith("file://") else Path(raw)
+        if not path.is_file():
+            return None
+        parts.append(_digest_file(path))
+    return _neutral(_IMPORT.sub("--import=<file>", value)) + "|" + ",".join(parts)
 
 
-def _env_part(env: dict[str, str], *, out: Path) -> dict[str, str] | None:
-    tree = _tree_root()
-    keyed: dict[str, str] = {}
-    for name in sorted(env):
-        if _cov_ignored(name):
-            continue
-        value = env[name]
-        if name in _CONTENT_KEYED_ENV:
-            digest = _digest_path_input(Path(value))
-            if digest is None:
-                return None
-            keyed[name] = digest
-            continue
-        if name == "NODE_OPTIONS":
-            normalized = _node_options_key(value)
-            if normalized is None:
-                return None
-            keyed[name] = normalized
-            continue
-        keyed[name] = _neutralize_text(value, tree, out)
-    return keyed
+def _ignored(name: str) -> bool:
+    return name in ENV_IGNORE or name.startswith(ENV_IGNORE_PREFIXES)
 
 
-def build_key(env: dict[str, str], argv: list[str], *, out: Path) -> str | None:
-    """The cache key for a build, or ``None`` when the key cannot be computed."""
-    tree = _tree_root()
-    env_slice = _env_part(env, out=out)
-    if env_slice is None:
-        return None
-    argv_key: list[str] = []
-    skip_next = False
-    for part in argv:
-        if skip_next:
-            argv_key.append(_OUT_PLACEHOLDER)
-            skip_next = False
-            continue
-        if part == "--outDir":
-            argv_key.append(part)
-            skip_next = True
-            continue
-        argv_key.append(_neutralize_text(part, tree, out))
-    tree_digest = _digest_tree(build_site_dir())
-    if tree_digest is None:
-        return None
-    payload = json.dumps({"env": env_slice, "argv": argv_key, "tree": tree_digest}, sort_keys=True)
-    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
-
-
-def _entry_dir(root: Path, key: str) -> Path:
-    return root / key
-
-
-def _replace_dir(dest: Path, source: Path) -> None:
-    if dest.exists():
-        shutil.rmtree(dest)
-    shutil.copytree(source, dest)
-
-
-def _apply_hit(entry: Path, out: Path) -> subprocess.CompletedProcess[str]:
-    meta = json.loads((entry / _META_NAME).read_text(encoding="utf-8"))
-    site = build_site_dir()
-    if out.exists():
-        shutil.rmtree(out)
-    shutil.copytree(entry / "out", out)
-    for name in ("public", "build"):
-        _replace_dir(site / name, entry / name)
-    return subprocess.CompletedProcess(
-        args=meta.get("argv", []),
-        returncode=int(meta["returncode"]),
-        stdout=meta.get("stdout", ""),
-        stderr=meta.get("stderr", ""),
+def unregistered_path_inputs(env: Mapping[str, str]) -> list[str]:
+    """Variables a helper or a caller set (their value is not this process's own) that name an existing path but are
+    not in :data:`PATH_VALUED_BUILD_ENV`: the key would read them as a string, so a file changed under one between
+    two builds would give a stale hit."""
+    return sorted(
+        name
+        for name, value in env.items()
+        if not _ignored(name)
+        and name not in PATH_VALUED_BUILD_ENV
+        and name != "NODE_OPTIONS"
+        and os.environ.get(name) != value
+        and os.path.isabs(value)
+        and os.path.exists(value)
     )
 
 
-def _store_hit(entry: Path, out: Path, done: subprocess.CompletedProcess[str], argv: list[str]) -> None:
-    site = build_site_dir()
-    entry.mkdir(parents=True, exist_ok=True)
-    if (entry / "out").exists():
-        shutil.rmtree(entry / "out")
-    shutil.copytree(out, entry / "out")
-    for name in ("public", "build"):
-        src = site / name
-        if src.is_dir():
-            _replace_dir(entry / name, src)
+def build_key(env: Mapping[str, str], argv: Sequence[str]) -> str | None:
+    """The cache key for a build, or ``None`` when a value it names cannot be read."""
+    keyed: dict[str, str] = {}
+    for name in sorted(env):
+        if _ignored(name):
+            continue
+        value = env[name]
+        if name in PATH_VALUED_BUILD_ENV:
+            digest = _digest_path_input(Path(value))
+        elif name == "NODE_OPTIONS":
+            digest = _node_options(value)
         else:
-            (entry / name).mkdir(exist_ok=True)
-    (entry / _META_NAME).write_text(
-        json.dumps(
-            {
-                "returncode": done.returncode,
-                "stdout": done.stdout,
-                "stderr": done.stderr,
-                "argv": argv,
-            },
-            sort_keys=True,
-        ),
-        encoding="utf-8",
+            digest = _neutral(value)
+        if digest is None:
+            return None
+        keyed[name] = digest
+    args = list(argv)
+    if "--outDir" in args:
+        at = args.index("--outDir")
+        args[at + 1 : at + 2] = [_OUT]
+    tree = digest_tree(build_site_dir(), skip=SITE_SKIP)
+    if tree is None:
+        return None
+    payload = json.dumps({"env": keyed, "argv": [_neutral(a) for a in args], "tree": tree}, sort_keys=True)
+    return hashlib.sha256(payload.encode("utf-8")).hexdigest()
+
+
+def _replace_tree(dest: Path, source: Path) -> None:
+    if dest.is_symlink() or dest.is_file():
+        dest.unlink()
+    elif dest.exists():
+        shutil.rmtree(dest)
+    shutil.copytree(source, dest, symlinks=True)
+
+
+def _store(entry: Path, *, out: Path, done: subprocess.CompletedProcess[str]) -> None:
+    """Writes the entry; ``meta.json`` last, by rename, so an entry with one is whole."""
+    if entry.exists():
+        shutil.rmtree(entry)
+    entry.mkdir(parents=True)
+    shutil.copytree(out, entry / "out", symlinks=True)
+    site = build_site_dir()
+    for name in WRITTEN_DIRS:
+        if (site / name).exists():
+            shutil.copytree(site / name, entry / name, symlinks=True)
+        else:
+            (entry / (name + _ABSENT)).touch()
+    meta = {
+        "returncode": done.returncode,
+        "stdout": _neutral(done.stdout, out=out),
+        "stderr": _neutral(done.stderr, out=out),
+    }
+    (entry / (_META + ".tmp")).write_text(json.dumps(meta), encoding="utf-8")
+    os.replace(entry / (_META + ".tmp"), entry / _META)
+
+
+def _hit(entry: Path, *, out: Path, argv: Sequence[str]) -> subprocess.CompletedProcess[str]:
+    meta = json.loads((entry / _META).read_text(encoding="utf-8"))
+    _replace_tree(out, entry / "out")
+    site = build_site_dir()
+    for name in WRITTEN_DIRS:
+        if (entry / (name + _ABSENT)).exists():
+            if (site / name).exists():
+                shutil.rmtree(site / name)
+        else:
+            _replace_tree(site / name, entry / name)
+    return subprocess.CompletedProcess(
+        args=list(argv),
+        returncode=int(meta["returncode"]),
+        stdout=_restore(meta["stdout"], out=out),
+        stderr=_restore(meta["stderr"], out=out),
     )
 
 
 def run_cached_build(
     run: Callable[[], subprocess.CompletedProcess[str]],
     *,
-    env: dict[str, str],
-    argv: list[str],
+    env: Mapping[str, str],
+    argv: Sequence[str],
     out: Path,
 ) -> subprocess.CompletedProcess[str]:
-    """Run ``run()`` once per key, copying stored output (and ``public/`` / ``build/`` side effects) on later hits."""
-    root = _cache_root()
-    key = build_key(env, argv, out=out)
+    """``run()`` (the build of ``argv`` under ``env`` into ``out``) once per key in the run; a later build under the
+    key copies the cached ``out`` into its own ``out``, restores this copy's ``public/`` and ``build/`` as the build
+    left them, and returns the cached exit code and streams. The first build under a key holds a file lock until it is
+    cached, so another asker waits and copies; a failed build caches nothing."""
+    unregistered = unregistered_path_inputs(env)
+    if unregistered:
+        raise UnregisteredPathInputError(f"path-valued build variables not in PATH_VALUED_BUILD_ENV: {unregistered}")
+    root = cache_root()
+    key = build_key(env, argv) if root is not None else None
     if root is None or key is None:
-        return run()
-
-    entry = _entry_dir(root, key)
-    lock_path = root / f"{key}.lock"
-    lock_path.parent.mkdir(parents=True, exist_ok=True)
-    with lock_path.open("wb") as lock_file:
-        fcntl.flock(lock_file.fileno(), fcntl.LOCK_EX)
-        if (entry / _META_NAME).is_file():
-            _log_line("hit", key)
-            return _apply_hit(entry, out)
-        done = run()
+        _log("uncached", "no-cache" if root is None else "unreadable-input")
+        return _checked(run(), argv)
+    entry = root / key
+    if (entry / _META).is_file():
+        _log("hit", key)
+        return _hit(entry, out=out, argv=argv)
+    with (root / f"{key}.lock").open("wb") as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        if (entry / _META).is_file():
+            _log("hit", key)
+            return _hit(entry, out=out, argv=argv)
+        done = _checked(run(), argv)
         if done.returncode != 0:
+            _log("failed", key)
             return done
-        _store_hit(entry, out, done, argv)
-        _log_line("build", key)
+        _store(entry, out=out, done=done)
+        _log("build", key)
         return done
+
+
+def _checked(done: subprocess.CompletedProcess[str], argv: Sequence[str]) -> subprocess.CompletedProcess[str]:
+    if [str(a) for a in done.args] != [str(a) for a in argv]:
+        raise AssertionError(f"the build ran {done.args!r}, not the argv its key names ({list(argv)!r})")
+    return done

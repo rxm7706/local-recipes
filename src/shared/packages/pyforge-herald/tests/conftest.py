@@ -38,6 +38,7 @@ import functools
 import os
 import re
 import socket
+from collections.abc import Iterator
 from pathlib import Path
 
 import pytest
@@ -103,14 +104,22 @@ def deny_network(
     monkeypatch.setattr(auth, "DEFAULT_CONFIG_PATH", tmp_path / "no-herald-config")
 
 
+def build_cache_root(basetemp: Path, *, xdist_worker: str | None) -> Path:
+    """Story 72.1: the directory a run's test builds share. Under xdist it is the controller's base temporary directory
+    (each worker's is ``<controller>/popen-gwN``), so every worker reads one cache; without xdist it is the process's
+    own. Never ``pytest-of-<user>/``, which outlives the run and concurrent runs share."""
+    return (basetemp.parent if xdist_worker else basetemp) / "herald-build-cache"
+
+
 @pytest.fixture(scope="session", autouse=True)
-def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> None:
-    """Story 72.1: the build cache lives one run under the session temporary directory (the parent of each worker's
-    base temporary directory under xdist)."""
-    # Co-locate with this process's pytest basetemp: ``parent`` landed in ``pytest-of-<user>/``, which outlives the run.
-    root = tmp_path_factory.getbasetemp() / "herald-build-cache"
+def herald_build_cache_root(tmp_path_factory: pytest.TempPathFactory) -> Iterator[Path]:
+    """Story 72.1: hands the run's build cache to ``tests/meta/herald_build_cache.py`` through the environment, so this
+    conftest imports nothing that reads ``docs-site/`` (the package half runs it too)."""
+    root = build_cache_root(tmp_path_factory.getbasetemp(), xdist_worker=os.environ.get("PYTEST_XDIST_WORKER"))
     root.mkdir(parents=True, exist_ok=True)
-    os.environ["HERALD_BUILD_CACHE_ROOT"] = str(root)
+    with pytest.MonkeyPatch.context() as patch:
+        patch.setenv("HERALD_BUILD_CACHE_ROOT", str(root))
+        yield root
 
 
 @pytest.fixture(autouse=True)
