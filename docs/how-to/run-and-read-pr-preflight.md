@@ -103,6 +103,8 @@ Anything else runs the lanes again: a dirty tree, a new or reworded commit, a mo
 PYFORGE_PREFLIGHT_REUSE=0 PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight
 ```
 
+A full run on a clean tree also reuses single lanes. When the whole tree differs but an earlier full run of a commit your `HEAD` descends from was green on a clean tree, on the same local day, against the same `origin/main` commit, with the same gate variables and the same `pixi.lock`, the run asks CI's own rules which lanes they select for the change since that commit. A lane they leave out, and that passed in that run, is not run again: the journal gives it status `reused` and `reused_from`, the earlier run's id, and the run prints how many lanes it reused. These always run: `preflight-prove-rows`, every lane a later run left red or unfinished, a lane CI's rules select for the change since, and the lanes whose tests read past the tree (git refs and history, your home directory outside the checkout, the network; `tests/meta/test_preflight_lanes_reading_past_the_tree.py` derives them). A lane that was itself `reused` is never a source: reuse does not chain. A run that cannot read the change since reuses nothing, and neither does `PYFORGE_PREFLIGHT_REUSE=0`.
+
 ### 3. Read the verdict
 
 | Exit | Meaning |
@@ -151,7 +153,7 @@ Run this before a landing when any push since the last full run used the `touche
 
 | File | Content |
 | --- | --- |
-| `.steward/preflight-runs.jsonl` | One JSON line per lane and run: wall time, exit code, the workers an xdist lane ran on, the tree the run judged, and the deferred lanes of a `touched` run. A run that reused a green verdict writes one `reuse` line that names the run it reused. |
+| `.steward/preflight-runs.jsonl` | One JSON line per lane and run: wall time, exit code, the workers an xdist lane ran on, the tree the run judged, and the deferred lanes of a `touched` run. A run that reused a green verdict writes one `reuse` line that names the run it reused; a lane it took from an earlier run has status `reused` and a `reused_from` run id. |
 | `.steward/preflight-skips.log` | One line per skipped push: time, refs, commits, reason. |
 
 Both are gitignored and local to the checkout.
