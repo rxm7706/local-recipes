@@ -29,13 +29,14 @@ saving of at least half of the follow-up lane work. On unblock, this spec takes 
 surface, and CAP-175 takes its amendment through a memlog decision and a render.
 
 **Problem:** a follow-up commit's full preflight reruns every lane CI's rules select for its diff from `origin/main`.
-Lane reuse (Story 117.49) stopped at its measurement: the 34 lanes it would always run, because their tests read
-`origin/main`, the branch's diff or the home directory, hold 92.5% of a full run's budgeted lane work (the station
-Dream's entry of 2026-12-05). The lanes this story would change are the pytest lanes Story 117.50 measures; that
-story's first scope, seven lanes, was widened by the operator's ruling of 2026-12-05.
+Lane reuse (Story 117.49) stopped at its measurement: 34 lanes would always run, because their tests read
+`origin/main`, the branch's diff or the home directory (or, for `preflight-prove-rows`, because it has no CI
+counterpart), and the 32 of them with a budget row hold 92.5% of the budgeted lane work (the station Dream's entry of
+2026-12-05). The lanes this story would change are the pytest lanes and detectors Story 117.50 measures; that story's
+first scope, seven lanes, was widened by the operator's ruling of 2026-12-05.
 
 **Approach:** rerun only the tests a change can reach, from what each test recorded reading.
-- A green full run records, for each test of the lanes 117.50 measured, the source files it executed, the files it
+- A green full run records, for each test and detector 117.50 measured, the source files it executed, the files it
   opened and whether it started a subprocess (the recorder 117.50 measured from its run's scratch; this story moves it
   into `pyforge-testing-kit`).
 - A later full run, on a commit that descends from that run, the same local day, against the same `origin/main`

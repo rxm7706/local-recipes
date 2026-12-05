@@ -9675,8 +9675,8 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   (lane reuse) stopped at its measurement (PR #2505, merge `727fabc34a`). Its replay reused 2.6% of the budgeted lane
   work. A full run has 53 lanes, and 117.49's dispatched run (commit `b551dbaf3b`, not landed) would always run 34 of
   them: 33 whose tests read `origin/main`, the branch's diff or the home directory, and `preflight-prove-rows`, which
-  has no CI counterpart. Of the 51 lanes with a row in `docs/governance/preflight-budgets.toml`, those 34 hold 4,620 of
-  4,993 (92.5%). A follow-up commit therefore still runs every lane CI's rules select. Story 117.50 was scoped to seven
+  has no CI counterpart. Counted by the rows of `docs/governance/preflight-budgets.toml`, the 32 of those 34 that have
+  a row hold 4,620 of the 4,993 budgeted across the 51 lanes with a row (92.5%). A follow-up commit therefore still runs every lane CI's rules select. Story 117.50 was scoped to seven
   lanes on the 2026-12-04 estimate that they held 81% of what lane reuse would leave. 117.49's measurement superseded
   that estimate: the seven hold 1,994 of the 4,993 (40%). The heaviest lane, `test-ci@cfe` (986), and the third,
   `pyforge-marshal-test` (566), are not among them. Even perfect reuse inside the seven could save at most about 40%,
@@ -9690,6 +9690,6 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   weights, pairs, baseline; its ledger key keeps its minted slug) and 117.51 (its premise and lane set follow
   117.50's verdict). An independent review of the first amendment found that the recorder could not see modules
   imported at collection, so a diff to one would never rerun the tests that use it. The amended spec counts reads
-  outside a test's window for every test of the lane, and counts process starts, reads past the tree and unmeasured
-  lanes as rerun. **Constraints:** no workflow, trigger, path filter, lane or budget moves; nothing but the story
+  outside a test's window for every test of the lane, records paths a test checks without opening them, and counts
+  process starts, any network connection, other reads past the tree and unmeasured lanes as rerun. **Constraints:** no workflow, trigger, path filter, lane or budget moves; nothing but the story
   spec is committed by the spike. Owner `spec-pyforge-steward`.
