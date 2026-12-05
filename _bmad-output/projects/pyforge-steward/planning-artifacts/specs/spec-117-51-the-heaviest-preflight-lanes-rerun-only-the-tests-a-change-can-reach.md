@@ -28,14 +28,17 @@ deferred: []
 saving of at least half of the follow-up lane work. On unblock, this spec takes 117.50's numbers, names its full
 surface, and CAP-175 takes its amendment through a memlog decision and a render.
 
-**Problem:** after lane reuse (Story 117.49), seven lanes still hold most of a follow-up commit's lane work, because
-CI's rules select them for almost any diff: `pyforge-herald-live-test`, `pyforge-steward-live-test`,
-`scripts-lib-test`, `pyforge-doctor-scripts-test`, `pyforge-marshal-live-test`, `pyforge-doctor-live-test` and
-`detectors-ci`.
+**Problem:** a follow-up commit's full preflight reruns every lane CI's rules select for its diff from `origin/main`.
+Lane reuse (Story 117.49) stopped at its measurement: 34 lanes would always run, because their tests read
+`origin/main`, the branch's diff or the home directory (or, for `preflight-prove-rows`, because it has no CI
+counterpart), and the 32 of them with a budget row hold 92.5% of the budgeted lane work (the station Dream's entry of
+2026-12-05). The lanes this story would change are the pytest lanes and detectors Story 117.50 measures; that story's
+first scope, seven lanes, was widened by the operator's ruling of 2026-12-05.
 
 **Approach:** rerun only the tests a change can reach, from what each test recorded reading.
-- A green full run records, for each test of those lanes, the source files it executed, the files it opened and
-  whether it started a subprocess (the recorder 117.50 measured, in `pyforge-testing-kit`).
+- A green full run records, for each test and detector 117.50 measured, the source files it executed, the files it
+  opened and whether it started a subprocess (the recorder 117.50 measured from its run's scratch; this story moves it
+  into `pyforge-testing-kit`).
 - A later full run, on a commit that descends from that run, the same local day, against the same `origin/main`
   commit, with the same gate variables and `pixi.lock`, reruns only the tests whose reads the diff since meets, the
   tests that started a subprocess, and the new and changed tests. It reuses the rest, and the journal names the run
@@ -54,7 +57,7 @@ Ledger key: `117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-c
 - Rerun every test on any doubt: a red test, a dirty tree, another local day, `origin/main` commit, `pixi.lock` or
   gate variable, and `PYFORGE_PREFLIGHT_REUSE=0`.
 - Rerun every test whose reads reach past the tree (git refs or history, the home directory, GitHub), as Story
-  117.49 runs such lanes.
+  117.49 would have run such lanes.
 - CI still runs every test.
 
 **Never:**
@@ -65,13 +68,13 @@ Ledger key: `117-51-the-heaviest-preflight-lanes-rerun-only-the-tests-a-change-c
 
 **Given** Story 117.50's verdict is go
 **When** a follow-up commit's full preflight runs
-**Then** the seven lanes rerun only the tests a change can reach
+**Then** the lanes 117.50 measured rerun only the tests a change can reach
 **And** the follow-up lane work falls by at least the share 117.50 projected, less a tolerance this spec states at
 unblock
 
 - **AC1: the saving holds.** Replayed on 117.50's pairs, the follow-up lane work falls by at least the projected
   share, less the stated tolerance.
-- **AC2: any doubt reruns every test.** Each doubt in the Always list's first item reruns every test of the seven
+- **AC2: any doubt reruns every test.** Each doubt in the Always list's first item reruns every test of those
   lanes; a test whose reads reach past the tree always reruns, alone, and its lane's other tests may still be
   reused.
 - **AC3: a reused test names its source.** The journal names the run each reused test came from.
