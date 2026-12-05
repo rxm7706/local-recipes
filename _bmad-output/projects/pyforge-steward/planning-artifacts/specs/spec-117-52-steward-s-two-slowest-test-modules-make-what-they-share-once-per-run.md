@@ -2,7 +2,8 @@
 title: "117.52: Steward's two slowest test modules make what they share once per run"
 type: 'chore'
 created: '2026-12-05'
-status: 'backlog'
+status: 'in-progress'
+baseline_revision: 'a61e6148b699f55630b9571b14e704d13025f55c'
 story: 117-52-steward-s-two-slowest-test-modules-make-what-they-share-once-per-run
 spec: spec-pyforge-steward
 difficulty: 'medium'
