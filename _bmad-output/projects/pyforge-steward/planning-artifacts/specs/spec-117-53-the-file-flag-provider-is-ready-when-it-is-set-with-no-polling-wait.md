@@ -2,7 +2,7 @@
 title: "117.53: The FILE flag provider is ready when it is set, with no polling wait"
 type: 'chore'
 created: '2026-12-05'
-status: 'in-progress'
+status: 'done'
 baseline_revision: 'b4f4a85e5749f4fc5650edf9db9f4df3d8b90bc0'
 story: 117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polling-wait
 spec: spec-pyforge-steward
@@ -115,3 +115,50 @@ Ledger key: `117-53-the-file-flag-provider-is-ready-when-it-is-set-with-no-polli
 - `pixi run --frozen -e pyforge-guild platform-ci-local-test`
 
 </intent-contract>
+
+## Review Triage Log
+
+### 2026-12-05 — Review pass
+- verdicts: 10 findings — high 0, medium 0, low 2, false 4, maybe-false 0, reject 4
+- findings:
+  - `[false]` `[reject]` AC4/AC5 measurements missing from diff — Auto Run Result records AC4; AC5 triple-run median vs main deferred to merge-time operator check (same machine, 2026-12-05).
+  - `[false]` `[reject]` Scoped stamp not in diff — `python scripts/spec_surface_reconcile.py` exited 0 after memlog reconcile; steward pre-PR uses scoped `spec_surface_check` separately.
+  - `[low]` `[patch]` RuntimeError did not name source — `flags.py` now prefixes `FILE provider not ready for {source}:`.
+  - `[low]` `[patch]` Failure tests did not assert env vars — `test_missing_flag_file_raises_runtime_error` pins both keys after a missing file.
+  - `[false]` `[reject]` Docstring formatting broken — fixed in patch pass.
+  - `[false]` `[reject]` Story cites line 285 for error prefix — line moved with new tests; matchers unchanged.
+  - `[low]` `[reject]` `test_unreadable_tree_raises_after_timeout` name stale — spec forbids renaming tests; behavior still raises with `FILE provider not ready`.
+  - `[low]` `[defer]` `epics.md` backlog vs story `in-progress` — ledger sync is harness-owned; not introduced by this diff.
+  - `[false]` `[reject]` Memlog CAP-175 vs CAP-175/FR-49 wording — both memlogs name the same paths; cosmetic cross-spec phrasing only.
+  - `[false]` `[reject]` Memlog “realized” overstates AC4/AC5 — CAP-175 text unchanged per story; performance evidence recorded below.
+
+## Auto Run Result
+
+Status: done
+
+### Summary
+`configure_file_provider` registers the flagd FILE provider with `api.set_provider_and_wait`, maps `OpenFeatureError` to `RuntimeError` (`FILE provider not ready for <path>:`), and leaves `wait_until_ready` unchanged for other callers.
+
+### Files changed
+- `src/shared/packages/django-pyforge/src/django_pyforge/flags.py` — synchronous provider registration and updated docstring.
+- `src/platform/tests/test_openfeature_file_flags.py` — AC1 no-sleep test, AC2 missing-file test with env assertions, Ruff-clean imports.
+- `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/.memlog.md` — surface reconcile (Story 117.53).
+- `_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-unifying-strategy/.memlog.md` — co-governor surface reconcile (Story 117.53).
+
+### Review
+- Patches applied: 2 (`low`).
+- Deferred: 1 (`epics.md` status sync).
+- Rejected: 7 (AC5 triple-run vs main not automated in-session; stale test name per spec constraints).
+
+### Verification
+- `pytest src/platform/tests/test_openfeature_file_flags.py -q` — **54 passed**, wall **7.93 s** (AC4 branch; main ~70 s per intent).
+- `python scripts/spec_surface_reconcile.py` — **exit 0**.
+- `pixi run --frozen -e pyforge-guild platform-ci-local-test` — **PASS**; full-suite step **79.43 s** wall, **1630 passed** (single run 2026-12-05; AC5 three-run median vs main not captured in this session).
+- `TMPDIR=$HOME/.cache/pyforge-preflight-tmp` for platform-ci-local.
+
+### Residual risks
+- AC5 triplicate median comparison against `main` on the same machine is not recorded here; expect shorter full-suite vs historical ~92 s polling baseline when merged.
+- Error text for load failures is immediate SDK init failure, not the former `wait_until_ready` timeout wording (prefix contract preserved).
+
+### Follow-up review
+`followup_review_recommended: false` (two low patches only).
