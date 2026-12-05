@@ -30,3 +30,4 @@ Read when: writing a memlog line, minting a CAP, Epic or Story, or rendering a S
 - [parallel-mint-agents-brief](../feedback/parallel-mint-agents-brief.md) — A parallel chain-mint brief pre-assigns CAP and Epic numbers, an owner per shared file and each shared helper's home
 - [verify-bmad-ownership-against-current-docs](../feedback/verify-bmad-ownership-against-current-docs.md) — Before moving a BMAD artifact that looks misfiled, check the current Dream, Spec and script docs; frontmatter goes stale
 - [a-story-spec-s-deferred-entry-fails-detectors-ci-s-deferred](../feedback/a-story-spec-s-deferred-entry-fails-detectors-ci-s-deferred.md) — Ingest a story spec's deferred entry with deferred_work_intake --fix; editing its summary orphans the twin
+- [when-an-amendment-changes-a-story-s-scope-change-its-title-i](../feedback/when-an-amendment-changes-a-story-s-scope-change-its-title-i.md) — Retitle a story without re-keying it; its ledger key may keep the minted slug
