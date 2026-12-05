@@ -483,3 +483,25 @@ holds:
   authority: operator ruling 2026-12-04 (estate refresh, doctor chain currency)
   owner: pyforge-doctor
   until: doctor moves all three hatchling sites together in a story of its own
+- package: cocoindex
+  hold: never-move
+  features:
+  - pyforge-scribe
+  reason: pyforge-scribe's `cocoindex` extra in pyproject.toml asks for the estate pin (cocoindex >=1.0.25),
+    held equal by test_package_metadata_matches_estate (spec-pyforge-scribe:CAP-28); a refresh that raises the
+    feature alone reds it, and raising the extra dates scribe's code stage past its retro. The rendered
+    --exclude is package-wide, so refreshes leave every feature's floor; the lock still takes the newest.
+  authority: operator ruling 2026-12-04 (estate refresh; the doctor hatchling precedent, "Rewrite, then hold")
+  owner: pyforge-scribe
+  until: scribe moves the extra and this feature together in a story of its own
+- package: graphifyy
+  hold: never-move
+  features:
+  - pyforge-scribe
+  reason: pyforge-scribe's `graphify` extra in pyproject.toml asks for the estate pin (graphifyy >=0.9.89),
+    held equal by test_package_metadata_matches_estate (spec-pyforge-scribe:CAP-28); a refresh that raises the
+    feature alone reds it, and raising the extra dates scribe's code stage past its retro. The rendered
+    --exclude is package-wide, so refreshes leave every feature's floor; the lock still takes the newest.
+  authority: operator ruling 2026-12-04 (estate refresh; the doctor hatchling precedent, "Rewrite, then hold")
+  owner: pyforge-scribe
+  until: scribe moves the extra and this feature together in a story of its own
