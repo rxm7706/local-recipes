@@ -9,7 +9,7 @@ difficulty: 'easy'
 review_loop_iteration: 0
 followup_review_recommended: false
 declared_low_risk: false
-surface: ["docs/governance/preflight-budgets.toml", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py"]
+surface: ["docs/governance/preflight-budgets.toml", "src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py", "_bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/oracle-map.md"]
 context:
   - _bmad-output/projects/pyforge-steward/planning-artifacts/specs/spec-pyforge-steward/SPEC.md
   - _bmad-output/projects/pyforge-steward/planning-artifacts/epics.md
@@ -147,6 +147,9 @@ was done:
 
 ## Auto Run Result
 
-**Status:** done. Built in one session with the chain, not dispatched. The budgets file drops the two dead rows and
+**Status:** done. Built in one session with the chain, not dispatched. The first full preflight of the branch
+(`fb2d3e183d`, 28 lanes) was red on `pyforge-steward-live-test`: `test_oracle_map.py` found the new module named by no
+row of `spec-pyforge-steward/oracle-map.md`. CAP-175's row now names it, and both steward halves pass (2,697 and
+2,096 passed). The budgets file drops the two dead rows and
 the header sentence about them, adds the three lanes' six rows and names the measured run; `[defaults]` and every
 other row are unchanged (AC4). AC1 to AC4 are met.

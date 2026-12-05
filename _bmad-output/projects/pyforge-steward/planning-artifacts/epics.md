@@ -8531,7 +8531,7 @@ So that the CFE net and the other lanes the file missed are ordered, sized and j
 
 **Type:** chore • **Effort:** S • **Deps:** 117.15, 117.48, 153.2, 157.2 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `docs/governance/preflight-budgets.toml` (two dead rows dropped, three lanes given rows in both tables), `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` (new)
+**Surface:** `docs/governance/preflight-budgets.toml` (two dead rows dropped, three lanes given rows in both tables), `src/shared/packages/pyforge-steward/tests/meta/test_preflight_budget_keys.py` (new), `planning-artifacts/specs/spec-pyforge-steward/oracle-map.md` (CAP-175's row names it)
 **Spec:** `planning-artifacts/specs/spec-117-54-the-preflight-budget-rows-match-the-lanes-a-full-run-runs.md`
 **Given** a full run's 53 lanes (`list_preflight_lanes` over `pixi.toml`, invoked from `pyforge-guild`), where the budgets carry rows for `test-ci@local-recipes` and `lint-types@pyforge-guild`, which name no lane, and none for `test-ci@cfe`, `platform-ci-local-test@pyforge-guild` and `preflight-prove-rows@pyforge-guild`
 **When** the two dead rows go and the three lanes get `[lanes]` and `[work]` rows from a measured full run
