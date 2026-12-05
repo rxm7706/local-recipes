@@ -5,8 +5,8 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: b0c41b5054516183
-story_count: 607
+source_fingerprint: ab2aeba3d3c05d0e
+story_count: 608
 test_file_count: 190
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-steward`
-- **Stories parsed:** 607
-- **Epics parsed:** 161
+- **Stories parsed:** 608
+- **Epics parsed:** 162
 - **Test files inventoried:** 190 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `b0c41b5054516183`
+- **Source fingerprint:** `ab2aeba3d3c05d0e`
 
 ## Risk Assessment
 
@@ -181,6 +181,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 157: The pilot's four steward gate gaps close (spec-pyforge-steward CAP-159, CAP-165 and CAP-186, amended)
 - Epic 159: Nothing the estate runs needs the recipe factory's environment, and the estate's environments solve as one (spec-pyforge-steward CAP-187, CAP-188, CAP-189 and CAP-190)
 - Epic 160: Every station CI job takes one pytest worker per vCPU (spec-pyforge-steward CAP-175)
+- Epic 161: The estate verify after a refresh reads true (spec-pyforge-steward CAP-167)
 - Epic 162: marshal's tomlkit cap stops holding the estate back (spec-pyforge-steward CAP-167)
 
 ### Low-risk epics
@@ -1003,6 +1004,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 159.5 | the environments that can share a solve do, with pyarrow 25, and a parity che... | none observed |
 | 159.6 | the rollback window closes and the factory environment composes no task feature | none observed |
 | 160.1 | the station suites, the scripts suite and the CFE meta lane run four workers ... | none observed |
+| 161.1 | the estate verify runs its children with TMPDIR on disk, one run at a time, a... | none observed |
 | 162.1 | marshal asks tomlkit below 1.0, and the estate resolves tomlkit 0.15.2 | none observed |
 
 ## Quality Gates

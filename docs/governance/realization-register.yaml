@@ -447,7 +447,7 @@ rows:
     - helm
     - version
     - --short
-  test: platform-ci-local
+  test: platform-ci-local-test
   owner: platform
   authority: fnd:CAP-12
   class: cli
@@ -460,7 +460,7 @@ rows:
     command:
     - postgres
     - --version
-  test: platform-ci-local
+  test: platform-ci-local-test
   owner: platform
   authority: pap:AD-1
   class: service
@@ -473,7 +473,7 @@ rows:
     command:
     - redis-server
     - --version
-  test: platform-ci-local
+  test: platform-ci-local-test
   owner: platform
   authority: pap:AD-1
   class: service
@@ -488,7 +488,7 @@ rows:
     command:
     - silo
     - --version
-  test: platform-ci-local
+  test: platform-ci-local-test
   owner: platform
   authority: pap:AD-1
   class: service

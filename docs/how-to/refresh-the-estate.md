@@ -182,7 +182,28 @@ pixi run -e pyforge-steward pyforge steward estate verify --env pyforge-guild --
 
 `--lane` runs that lane plus every lane it depends on, dependencies first. A register probe whose
 env this run did not install reads `skipped`, never red (`--all` installs every env). A red row in the
-journal carries the last lines the step printed.
+journal carries the last lines the step printed, without pixi's task banners.
+
+One verify runs at a time: a second run started while one holds `.steward/estate-verify/lock` exits 3
+and touches no worktree. Every step the verify starts sees `TMPDIR` on disk, by the preflight's rule
+(your `TMPDIR` when it is on disk, else `~/.cache/pyforge-preflight-tmp`): with it on a tmpfs `/tmp`,
+herald's built-site tests fail with `No cached compile metadata found`.
+
+The `codegraph` probe reads `stale` whenever HEAD moved after its index was built, so committing the
+realize journal makes it stale. After that commit, re-sync the kit, then verify:
+
+```bash
+pixi run -e pyforge-guild pyforge marshal seed kit --apply
+```
+
+The platform register rows (`kubernetes-helm`, `postgresql`, `redis-server`, `silo`) run
+`platform-ci-local-test`, the test stage that boots PostgreSQL and Redis, migrates against them and
+runs the chart tests. When that task already ran as a lane, the row reuses the lane's verdict. The
+image, container and promotion stages need a running container engine; run them by hand with
+`pixi run -e pyforge-guild platform-ci-local`.
+
+After a red run the verify keeps its scratch directory, where a step such as `platform-ci-local`
+leaves its logs, and prints its path.
 
 Use `--budget-minutes` to cap long `pixi install --frozen` rows; `--keep` leaves the worktree path
 in the summary.
