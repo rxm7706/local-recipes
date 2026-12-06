@@ -5,7 +5,7 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: steward
-source_fingerprint: 9b19e5ecc4044e7a
+source_fingerprint: bc3ca8f55ec485a4
 story_count: 618
 test_file_count: 191
 coverage_target_unit: ">=80%"
@@ -24,7 +24,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - **Test files inventoried:** 191 under `src/shared/packages/pyforge-steward/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `9b19e5ecc4044e7a`
+- **Source fingerprint:** `bc3ca8f55ec485a4`
 
 ## Risk Assessment
 

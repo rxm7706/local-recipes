@@ -3647,27 +3647,27 @@ So that herald's live half stops spending most of its CPU on repeated Astro buil
 **And** a build whose key cannot be computed builds as before, the cache lives one run (the controller's base temporary directory under xdist, the process's own otherwise), every test passes with the same assertions, and herald's live half takes less CPU than before, measured the same way
 **Status:** done
 
-## Epic 73: Herald's tests evaluate a docs-site module's cases in one node process (spec-pyforge-steward:CAP-175)
+## Epic 73: Herald's tests stop recompiling what node loads (spec-pyforge-steward:CAP-175)
 
-Minted 2026-12-05 from the station Dream's entry of the same date, "herald's tests evaluate a docs-site module's cases in one node process", on the operator ruling of that day ("Yes, mint both"). Steward Story 117.55's profile found 516 short `node --experimental-strip-types` calls in `pyforge-herald-live-test` using 109.9 of its 328.1 recorded CPU-seconds, most through one helper, `ts()` in `tests/meta/pages_astro.py`, which starts a fresh node process per case.
+Minted 2026-12-05 from the station Dream's entry of the same date, "herald's tests start node with a compile cache", on the operator ruling of that day ("Yes, mint both"). Steward Story 117.55's profile found `node` subprocesses using 268.1 of `pyforge-herald-live-test`'s 328.1 recorded CPU-seconds: 516 short module evaluations (109.9) and the Astro builds (about 158). Timed by hand, loading and type-stripping a module is most of a call's cost, and node's own compile cache cuts a `pages.mts` call from 0.183 to 0.083 CPU-seconds while each case keeps its own fresh process.
 
 **HARD boundaries:**
-- Each case gets a fresh instance of the module it evaluates, and the value or error `ts()` returns today.
-- A case the evaluator cannot answer runs in a fresh process, as today; the Pages build and the Astro builds do not change.
+- Each case still runs in a fresh node process; no module state is shared between cases.
+- The cache lives one run; the Pages build, the docs-site modules and every call site's arguments do not change.
 - No assertion is removed or weakened; no test is skipped or re-marked. No flag, and no capability text of `spec-pyforge-herald` moves.
 
-### Story 73.1: Herald's tests evaluate a docs-site module's cases in one node process
+### Story 73.1: Herald's tests start node with a compile cache
 
 As the operator whose PR waits on herald's live half,
-I want `ts()` to send its cases to one node evaluator per test process instead of starting node for each case,
-So that herald's live half stops paying a node start for each of 484 module evaluations.
+I want every node process herald's tests start to share one compile cache for the run,
+So that herald's live half stops compiling the same docs-site modules and Astro code again in each process.
 
-**Type:** chore • **Effort:** M • **Deps:** herald 72.1, steward 117.55 • **FR/AD:** spec-pyforge-steward:CAP-175 (realized here; no text change in this station's Spec); no AD moves
+**Type:** chore • **Effort:** S • **Deps:** herald 72.1, steward 117.55 • **FR/AD:** spec-pyforge-steward:CAP-175 (realized here; no text change in this station's Spec); no AD moves
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
-**Surface:** `src/shared/packages/pyforge-herald/tests/meta/pages_astro.py` (`ts()` and its evaluator), `src/shared/packages/pyforge-herald/tests/meta/test_ts_evaluator.py` (new)
-**Spec:** `planning-artifacts/specs/spec-73-1-herald-s-tests-evaluate-a-docs-site-module-s-cases-in-one-node-process.md`
-**Given** 117.55's profile: 516 short `node --experimental-strip-types` calls used 109.9 of `pyforge-herald-live-test`'s 328.1 recorded CPU-seconds, about 0.21 CPU-seconds each; 484 of them (105.8 CPU-seconds) go through `ts()`, which imports one docs-site module and evaluates one expression in a fresh node process (`docs-site/scripts/pages.mts` 167 calls, `src/lib/marketplace.ts` 88, `src/lib/artifact.ts` 46)
-**When** `ts()` sends each case to one long-lived node evaluator per test process, started with the same environment and working directory, which imports the module under a URL unique to the case and returns the value or the `{"error", "message"}` shape `ts()` returns today
-**Then** every case of the live half returns what it returns from a fresh process, checked once over the whole suite with a switch that forces the fresh-process path, and a case the evaluator cannot answer (it crashed, timed out or replied with no parseable result) runs in a fresh process as today
-**And** `pyforge-herald-live-test`'s median CPU, three runs each on main's files and the branch the same day, falls by at least 50 CPU-seconds, its node process count falls to the evaluators plus the 32 calls outside `ts()`, and no step grows by more than 10% and 2 seconds
+**Surface:** `src/shared/packages/pyforge-herald/tests/conftest.py` (the session fixture sets `NODE_COMPILE_CACHE`), `src/shared/packages/pyforge-herald/tests/meta/herald_build_cache.py` (`ENV_IGNORE` leaves it out of the build key), `src/shared/packages/pyforge-herald/tests/meta/test_node_compile_cache.py` (new)
+**Spec:** `planning-artifacts/specs/spec-73-1-herald-s-tests-start-node-with-a-compile-cache.md`
+**Given** 117.55's profile: 516 short `node --experimental-strip-types` calls (109.9 CPU-seconds, 484 of them through `ts()`) and the Astro builds (about 158) in `pyforge-herald-live-test`; and a hand timing of a `pages.mts` case at 0.183 CPU-seconds in a fresh process, 0.058 for a bare node start, 0.120 in a Worker and 0.083 in a fresh process with a warm `NODE_COMPILE_CACHE`
+**When** herald's session fixture sets `NODE_COMPILE_CACHE` to a directory under the controller's base temporary directory, shared by every worker for the run, and Story 72.1's build-cache key leaves that variable out
+**Then** every node child the tests start sees the cache, builds keep sharing their keys, and a whole-suite run with `HERALD_NODE_COMPILE_CACHE=0` gives every `ts()` result and test outcome the default run gives
+**And** `pyforge-herald-live-test`'s median CPU, three runs each on main's files and the branch the same day, falls by at least 30 CPU-seconds, and no median grows by more than 10% and 2 seconds
 **Status:** backlog
