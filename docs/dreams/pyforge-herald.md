@@ -1149,6 +1149,28 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   key cannot be computed builds as before; no assertion is removed or weakened; no test is skipped or re-marked; the
   coverage reports and floors are the same; the Pages build does not change. No flag (a chore). Owner
   `spec-pyforge-herald`.
+- **2026-12-05 (herald's tests start node with a compile cache) — Found and ruled:** steward Story 117.55 profiled the
+  subprocesses the tests of the six heaviest preflight lanes start, at `b5d5fb5a76` (2026-12-05).
+  - In `pyforge-herald-live-test`, `node` subprocesses used 268.1 of the recorded run's 328.1 CPU-seconds.
+  - 516 of them were short `node --experimental-strip-types` calls that each import one docs-site module and evaluate
+    one expression, using 109.9 CPU-seconds. 453 of them (101.2) go through `ts()` in `tests/meta/pages_astro.py`, a
+    fresh node process per case.
+  - The Astro builds in module fixtures used about 158 CPU-seconds with Story 72.1's run-wide build cache in place.
+    73.1's compile cache reaches them too; what it saves there is measured, not projected.
+  - Timed by hand the same day, a `pages.mts` case costs 0.183 CPU-seconds in a fresh process, of which a bare node
+    start is 0.058. A `worker_threads` Worker per case costs 0.120. A fresh process with a warm `NODE_COMPILE_CACHE`
+    costs 0.083. Loading and type-stripping the module is most of the cost, and node's compile cache removes most of
+    it while each case keeps its own process.
+  - A design that shares one evaluator across cases was dropped: modules such as `herald-pages-loader.ts` keep memos
+    at module scope, so a shared module graph could carry one case's state into the next.
+
+  **Ruled** (operator, 2026-12-05: "Yes, mint both", on 117.55's recommendation to cut the `node` and `python`
+  candidates). **For herald:** this entry binds `spec-pyforge-steward:CAP-175` (realized here, no text change in this
+  station's Spec) and decomposes as Epic 73, one story (73.1). Herald's session fixture sets `NODE_COMPILE_CACHE` to a
+  directory of each xdist worker's own, which every node process that worker's tests start uses, Astro builds included,
+  and Story 72.1's build-cache key leaves that variable out. **Constraints:** each case still runs in a fresh node
+  process; each worker's cache lives one run; every assertion stays as it is; no test is skipped or re-marked; the
+  Pages build does not change. No flag (a chore). Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 

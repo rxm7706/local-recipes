@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 2.1.0
 status: generated
 station: herald
-source_fingerprint: e4a909f5a17c553e
-story_count: 203
-test_file_count: 102
+source_fingerprint: c63563396de0cd1f
+story_count: 204
+test_file_count: 103
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -19,12 +19,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 ## Executive Summary
 
 - **Station:** `pyforge-herald`
-- **Stories parsed:** 203
-- **Epics parsed:** 72
-- **Test files inventoried:** 102 under `src/shared/packages/pyforge-herald/tests/`
+- **Stories parsed:** 204
+- **Epics parsed:** 73
+- **Test files inventoried:** 103 under `src/shared/packages/pyforge-herald/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `e4a909f5a17c553e`
+- **Source fingerprint:** `c63563396de0cd1f`
 
 ## Risk Assessment
 
@@ -92,6 +92,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 - Epic 70: The deferral burn-down closes what is done and fixes what is small
 - Epic 71: A stale bytecode directory does not fail the retired-transport test (spec-pyforge-herald CAP-4 and CAP-25, retired 2026-11-28; no capability text moves)
 - Epic 72: Herald's test builds stop repeating a build they already made (spec-pyforge-steward:CAP-175)
+- Epic 73: Herald's tests stop recompiling what node loads (spec-pyforge-steward:CAP-175)
 
 ### Low-risk epics
 
@@ -115,6 +116,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 |---------------|-------|----------------|
 | `src/shared/packages/pyforge-herald/tests/integration/test_pptx_native_render.py` | integration | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_agent_surface_and_changes.py` | meta | none observed |
+| `src/shared/packages/pyforge-herald/tests/meta/test_build_cache.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_built_site_tests_install_first.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_lockfiles_current.py` | meta | none observed |
 | `src/shared/packages/pyforge-herald/tests/meta/test_deck_qa_pixi_task.py` | meta | none observed |
@@ -423,6 +425,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v2.1.0). Do 
 | 70.2 | the burn-down's quick fixes | none observed |
 | 71.1 | the retired-transport test judges importable source, not leftover bytecode | none observed |
 | 72.1 | Herald's test builds copy a build already made from the same inputs | none observed |
+| 73.1 | Herald's tests start node with a compile cache | none observed |
 
 ## Quality Gates
 

@@ -9763,3 +9763,31 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   every ceiling. **Constraints:** no tracked file changes but the story spec and marshal's own bookkeeping; no
   workflow, trigger, path filter, lane or budget moves; the report states each category's ceiling before any cut story
   is proposed. Owner `spec-pyforge-steward`.
+
+## 2026-12-05 — The hook's receipt, push and tool tests run the hook in-process, as the rest of its tests do
+
+- **2026-12-05 (the hook's receipt, push and tool tests run the hook in-process, as the rest of its tests do) — Found
+  and ruled:** Story 117.55 profiled the subprocesses the tests of the six heaviest preflight lanes start, at
+  `b5d5fb5a76` (2026-12-05).
+  - In `pyforge-doctor-scripts-test`, 717 launches of `.claude/hooks/pre-shell.py` from 61 test ids in
+    `tests/scripts/test_pre_shell_hook.py` used 53.1 of the recorded run's 140.1 CPU-seconds, about 74 ms each.
+  - 708 of them come from `_hook_child`, which 38 test functions of Stories 157.3, 157.4, 158.1, 158.2 and 158.6
+    reach. It runs each payload (Claude, Cursor shell, Cursor captured, MCP or Antigravity) in a real interpreter, and
+    asserts first that the child left no traceback (ruling D49, "a crash is never proof"). The other 9 are the parity
+    test, the failed-import test and one 158.1 test, which run a real interpreter on purpose.
+  - The rest of the file already runs the hook in-process. Story 117.37's `_run` compiles the script once and
+    executes it as a fresh `__main__`, at about 4 ms a call. `test_in_process_runs_match_the_real_process` holds the
+    two paths to each other.
+  - The hook's own `__main__` guard prints the traceback of any exception raised in `main()` to stderr, which `_run`
+    captures, so the crash check holds in-process for those. An exception raised while the module loads escapes
+    `_run` as the test's own error, which still fails the node.
+  - Removing that cost entirely projects at most 3.0% of the follow-up lane work Story 117.50 measured over twenty
+    pairs.
+
+  **Ruled** (operator, 2026-12-05: "Yes, mint both", on 117.55's recommendation to cut the `node` and `python`
+  candidates). **For steward:** this entry works with `CAP-175` (realized, no text change) and decomposes as one Story
+  under Epic 117 (117.56). `_hook_child` runs the hook through `_run` under a 15-second watchdog, keeping its crash
+  check. The parity test gains a denied command for each roster rule those tests judge, one allowed command and each
+  payload shape, run both ways. **Constraints:**
+  every assertion stays as it is; no test is skipped or re-marked; D49's crash check still fails a node whose hook
+  raised; the hook itself does not change. No flag (a chore). Owner `spec-pyforge-steward`.

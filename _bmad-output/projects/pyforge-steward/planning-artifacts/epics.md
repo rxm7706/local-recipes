@@ -8571,6 +8571,22 @@ So that a cut is minted only for a kind of subprocess whose cost is known.
 **And** it states each top-level category's ceiling over the six lanes as a share of 117.50's follow-up lane work (46,259.2 CPU-seconds), nested test runs excluded, and names every category at 5% or more as a candidate for a cut story, which the operator mints; no tracked file changes but the story spec and marshal's own bookkeeping (team memory, the steward memlog, the deferred-work ledger, the spec-surface baseline)
 **Status:** done
 
+### Story 117.56: The hook's receipt, push and tool tests run the hook in-process
+
+As the operator waiting on a follow-up commit's preflight,
+I want the hook tests that run `pre-shell.py` once per payload in a fresh interpreter to run it in-process, as the rest of the file does,
+So that `pyforge-doctor-scripts-test` stops paying about 74 ms of interpreter start for each of 708 payloads.
+
+**Type:** chore • **Effort:** S • **Deps:** 117.37, 117.55, 157.3 • **FR/AD:** spec-pyforge-steward CAP-175 / FR-49 (realized, no text change); no AD moves
+**Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
+**Surface:** `tests/scripts/test_pre_shell_hook.py` (`_hook_child` runs through `_run` under a 15-second watchdog and takes a `hook_path`; the parity test gains a case per rule and payload shape; a new test that `_hook_child` starts no `pre-shell.py` process)
+**Spec:** `planning-artifacts/specs/spec-117-56-the-hook-s-receipt-push-and-tool-tests-run-the-hook-in-process.md`
+**Given** 117.55's profile: 717 launches of `.claude/hooks/pre-shell.py` used 53.1 of `pyforge-doctor-scripts-test`'s 140.1 recorded CPU-seconds, 708 of them through `_hook_child`, which 38 test functions of Stories 157.3, 157.4, 158.1, 158.2 and 158.6 reach; and Story 117.37's `_run` already runs the hook in-process at about 4 ms a call (the station Dream's entry of 2026-12-05; operator ruling "Yes, mint both")
+**When** `_hook_child` runs the hook through `_run`
+**Then** each payload's verdict, reason, exit code and crash check is the one a real interpreter gives, held by the parity test for every roster rule and payload shape those tests judge, and `_hook_child` starts no `pre-shell.py` process
+**And** the module's median CPU, three runs each on main's file and the branch the same day, falls by at least 40 CPU-seconds, `pyforge-doctor-scripts-test`'s median CPU is lower with no median growing by more than 10% and 2 seconds, and the hook, the roster and every assertion stay as they are
+**Status:** backlog
+
 ## Currency reconciliation — 2026-09-20 (fleet consistency pass)
 
 *Operator ruling 2026-09-20: every station's PRD, spine and epics are re-stamped in the same pass,
