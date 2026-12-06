@@ -1169,8 +1169,8 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   station's Spec) and decomposes as Epic 73, one story (73.1). Herald's session fixture sets `NODE_COMPILE_CACHE` to a
   directory of each xdist worker's own, which every node process that worker's tests start uses, Astro builds included,
   and Story 72.1's build-cache key leaves that variable out. **Constraints:** each case still runs in a fresh node
-  process; each worker's cache lives one run; every assertion stays as it is; no test is skipped or re-marked; the Pages build does not change. No
-  flag (a chore). Owner `spec-pyforge-herald`.
+  process; each worker's cache lives one run; every assertion stays as it is; no test is skipped or re-marked; the
+  Pages build does not change. No flag (a chore). Owner `spec-pyforge-herald`.
 
 ## 2026-10-26 — The deck family stays current — infographics re-derived from the ledgers, not remembered (folded from deck-family-currency)
 
