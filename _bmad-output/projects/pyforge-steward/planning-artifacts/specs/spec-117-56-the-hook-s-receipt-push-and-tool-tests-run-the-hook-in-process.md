@@ -48,8 +48,9 @@ deferred: []
 - **The crash check stays:** a traceback on the result's stderr still raises `crash: <its last line>`.
 - **A hook path:** `_hook_child` gains a `hook_path` keyword, passed on to `_run`, so a test can run a hook copy.
 - **A watchdog:** `_run_process` stops a call after 15 seconds, and the in-process path has no timeout. Each in-process
-  `_hook_child` call therefore runs under a 15-second watchdog that fails the test instead of hanging the worker, for
-  example `faulthandler.dump_traceback_later(15, exit=True)`, cancelled when the call returns.
+  `_hook_child` call therefore runs under a 15-second watchdog that raises in the test, failing that test only and
+  never the xdist worker. For example, a `signal.setitimer(signal.ITIMER_REAL, 15)` handler raising `TimeoutError`
+  (tests run on the worker's main thread), cancelled when the call returns.
 - **Parity:** `test_in_process_runs_match_the_real_process` gains cases, each run both ways with equal exit code,
   stdout and stderr:
   - one denied command for each roster rule id that the tests through `_hook_child` judge: `git-push-to-main`,

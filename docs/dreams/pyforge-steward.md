@@ -9778,8 +9778,9 @@ the package `version` field stays out. Owner `spec-pyforge-steward`; each floor 
   - The rest of the file already runs the hook in-process. Story 117.37's `_run` compiles the script once and
     executes it as a fresh `__main__`, at about 4 ms a call. `test_in_process_runs_match_the_real_process` holds the
     two paths to each other.
-  - The hook's own `__main__` guard prints any traceback to stderr, which `_run` captures, so the crash check holds
-    in-process.
+  - The hook's own `__main__` guard prints the traceback of any exception raised in `main()` to stderr, which `_run`
+    captures, so the crash check holds in-process for those. An exception raised while the module loads escapes
+    `_run` as the test's own error, which still fails the node.
   - Removing that cost entirely projects at most 3.0% of the follow-up lane work Story 117.50 measured over twenty
     pairs.
 

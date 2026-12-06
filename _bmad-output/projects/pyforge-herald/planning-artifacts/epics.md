@@ -3653,7 +3653,7 @@ Minted 2026-12-05 from the station Dream's entry of the same date, "herald's tes
 
 **HARD boundaries:**
 - Each case still runs in a fresh node process; no module state is shared between cases.
-- The cache lives one run; the Pages build, the docs-site modules and every call site's arguments do not change.
+- Each worker's cache lives one run; the Pages build, the docs-site modules and every call site's arguments do not change.
 - No assertion is removed or weakened; no test is skipped or re-marked. No flag, and no capability text of `spec-pyforge-herald` moves.
 
 ### Story 73.1: Herald's tests start node with a compile cache
@@ -3666,8 +3666,8 @@ So that herald's live half stops compiling the same docs-site modules and Astro 
 **Flag:** none (`type: chore`, `spec-feature-flag-governance` Q1)
 **Surface:** `src/shared/packages/pyforge-herald/tests/conftest.py` (the session fixture sets `NODE_COMPILE_CACHE`), `src/shared/packages/pyforge-herald/tests/meta/herald_build_cache.py` (`ENV_IGNORE` leaves it out of the build key), `src/shared/packages/pyforge-herald/tests/meta/test_node_compile_cache.py` (new)
 **Spec:** `planning-artifacts/specs/spec-73-1-herald-s-tests-start-node-with-a-compile-cache.md`
-**Given** 117.55's profile: 516 short `node --experimental-strip-types` calls (109.9 CPU-seconds, 484 of them through `ts()`) and the Astro builds (about 158) in `pyforge-herald-live-test`; and a hand timing of a `pages.mts` case at 0.183 CPU-seconds in a fresh process, 0.058 for a bare node start, 0.120 in a Worker and 0.083 in a fresh process with a warm `NODE_COMPILE_CACHE`
-**When** herald's session fixture sets `NODE_COMPILE_CACHE` to a directory under the controller's base temporary directory, shared by every worker for the run, and Story 72.1's build-cache key leaves that variable out
+**Given** 117.55's profile: 516 short `node --experimental-strip-types` calls (109.9 CPU-seconds, 453 of them through `ts()`) and the Astro builds (about 158) in `pyforge-herald-live-test`; and a hand timing of a `pages.mts` case at 0.183 CPU-seconds in a fresh process, 0.058 for a bare node start, 0.120 in a Worker and 0.083 in a fresh process with a warm `NODE_COMPILE_CACHE`
+**When** herald's session fixture sets `NODE_COMPILE_CACHE` to a directory under each worker's own base temporary directory, removed when the session finishes, and Story 72.1's build-cache key leaves that variable out
 **Then** every node child the tests start sees the cache, builds keep sharing their keys, and a whole-suite run with `HERALD_NODE_COMPILE_CACHE=0` gives every `ts()` result and test outcome the default run gives
-**And** `pyforge-herald-live-test`'s median CPU, three runs each on main's files and the branch the same day, falls by at least 30 CPU-seconds, and no median grows by more than 10% and 2 seconds
+**And** `pyforge-herald-live-test`'s median CPU, three runs each on main's files and the branch the same day, falls by at least 20 CPU-seconds (the low end of a 31 to 52 CPU-second estimate for the module calls, less each worker's cold compiles), and no median grows by more than 10% and 2 seconds
 **Status:** backlog

@@ -26,13 +26,14 @@ deferred: []
 **Problem:** steward Story 117.55 profiled the subprocesses the tests of the six heaviest preflight lanes start
 (2026-12-05, `b5d5fb5a76`). In `pyforge-herald-live-test`, `node` subprocesses used 268.1 of the recorded run's 328.1
 CPU-seconds:
-- 516 short `node --experimental-strip-types` calls used 109.9 CPU-seconds. 484 of them (105.8) go through `ts()` in
+- 516 short `node --experimental-strip-types` calls used 109.9 CPU-seconds. 453 of them (101.2) go through `ts()` in
   `tests/meta/pages_astro.py`, which starts node for each case, imports one docs-site module, evaluates one expression
-  and prints the result. The other 32 come from three other call sites: `test_dossier_golden.py` (29),
-  `test_docsite_zero_origin.py` (2) and `test_agent_surface_and_changes.py` (1).
+  and prints the result. The other 63 (8.7) come from three other call sites: `_ts` in
+  `test_agent_surface_and_changes.py` (32), `test_dossier_golden.py` (29) and `test_docsite_zero_origin.py` (2).
 - The Astro builds in module fixtures used about 158 CPU-seconds, with Story 72.1's run-wide build cache already in
   place.
-- Counted from the recorded run's raw records, the modules `ts()` loads most are `docs-site/scripts/pages.mts` (167
+- Counted from each call's argv (the module URL it imports) in the recorded run's raw records, the modules loaded most
+  are `docs-site/scripts/pages.mts` (167
   calls, 57.1 CPU-seconds), `src/lib/marketplace.ts` (88, 12.3) and `src/lib/artifact.ts` (46, 8.8).
 
 Timed by hand the same day (node 24.22.3, ten calls each):
@@ -51,13 +52,21 @@ scope.
 
 **Approach:** every node process herald's tests start uses one compile cache for the run.
 - **The cache:** herald's session fixture in `tests/conftest.py`, the one that sets `HERALD_BUILD_CACHE_ROOT`, also sets
-  `NODE_COMPILE_CACHE` to a directory under the controller's base temporary directory. Every xdist worker shares it, and
-  it lives one run.
+  `NODE_COMPILE_CACHE` to a directory under the worker's own base temporary directory.
+  - Each xdist worker has its own directory, so no two processes write one directory at once. Node's behaviour with
+    concurrent writers was not checked, and this avoids the question. The cost is one cold compile of each module per
+    worker.
+  - `pytest_sessionfinish` removes the directory, so the cache lives one run.
   - `node_env()` and the call sites that inherit the environment pass it on.
   - It reaches the Astro builds, `ts()` and the three other call sites alike.
 - **The build cache:** Story 72.1's build-cache key leaves `NODE_COMPILE_CACHE` out of the child's environment
   (`ENV_IGNORE` in `tests/meta/herald_build_cache.py`), since it changes no build output. Builds keep sharing a key.
-- **The switch:** `HERALD_NODE_COMPILE_CACHE=0` leaves the variable unset, for the parity check.
+- **The switch:** `HERALD_NODE_COMPILE_CACHE=0` removes `NODE_COMPILE_CACHE` from the environment, whether set by the
+  fixture or inherited, for the parity check.
+- **The expected saving:** module calls save about 0.06 to 0.10 CPU-seconds each. That is the load share the cache
+  removes: 0.100 measured for `pages.mts`; less for lighter modules. Over 516 calls, that is about 31 to 52
+  CPU-seconds, less one cold compile per module per worker. What the builds save is measured, not projected. The
+  gate in AC4 is the low end.
 
 Ledger key: `73-1-herald-s-tests-start-node-with-a-compile-cache`.
 
@@ -70,7 +79,7 @@ Ledger key: `73-1-herald-s-tests-start-node-with-a-compile-cache`.
 
 **Always:**
 - Start a fresh node process for each case, as today.
-- Keep the cache to one run, under the controller's base temporary directory.
+- Keep each worker's cache to one run, under that worker's base temporary directory.
 
 **Never:**
 - Never change a docs-site module, the Pages build, `ts()`'s result shape or any node call site's arguments.
@@ -84,16 +93,18 @@ Ledger key: `73-1-herald-s-tests-start-node-with-a-compile-cache`.
 **And** the live half spends less CPU, with no step longer
 
 - **AC1: the cache is set.** A new test calls `ts()` twice on one module and reads the child's environment. Both
-  children see `NODE_COMPILE_CACHE` naming the run's directory, and the directory holds cache entries after the
-  calls. On main's files the variable is unset, which is the red first.
+  children see `NODE_COMPILE_CACHE` naming the worker's directory, and the directory holds cache entries after the
+  calls. On main's files the variable is unset, which is the red first. A second test checks that the session's finish
+  removes the directory.
 - **AC2: builds keep their key.** A new test computes the build-cache key for one build twice, with two different
   `NODE_COMPILE_CACHE` values, and gets the same key. On main's files the keys differ.
 - **AC3: whole-suite parity.** Run the live half twice: once as shipped, once with `HERALD_NODE_COMPILE_CACHE=0`.
-  Record every `ts()` result keyed by test id and call index, and every test's outcome. Every result and outcome is
-  equal. This spec records the count and any difference.
+  Record every `ts()` result keyed by test id and call index, and every test's outcome. The other three call sites
+  are covered through their tests' outcomes. Every result and outcome is equal. This spec records the counts and any
+  difference.
 - **AC4: the lane is faster.** Run `pyforge-herald-live-test` three times on main's files and three times on the
   branch, the same day and machine, and record each run's wall and CPU. The branch's median CPU is lower by at least
-  30 CPU-seconds, and no median grows by more than 10% and 2 seconds.
+  20 CPU-seconds, and no median grows by more than 10% and 2 seconds.
 
 ## Verification
 
