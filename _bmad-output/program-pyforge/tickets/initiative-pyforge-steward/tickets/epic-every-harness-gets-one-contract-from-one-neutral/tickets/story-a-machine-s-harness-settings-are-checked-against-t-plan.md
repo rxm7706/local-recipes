@@ -80,6 +80,7 @@ Ledger key: `168-2-a-machine-s-harness-settings-are-checked-against-the-repo`. T
 - `pixi run --frozen -e pyforge-steward pyforge-steward-test` -- expected: exit 0
 - `pixi run --frozen -e pyforge-steward pyforge-steward-live-test` -- expected: exit 0
 - `pixi run --frozen -e pyforge-guild python -m pytest src/shared/packages/pyforge-core/tests/unit/test_flags.py -q` -- expected: exit 0
+- `pixi run --frozen -e pyforge-steward python -m pytest src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py -q` -- expected: exit 0 (runs the flag `pyforge.steward.machine_baseline` in both states through flagd trees)
 - `pixi run --frozen -e pyforge-scribe python -m pytest src/shared/packages/pyforge-scribe/tests/meta/test_instruction_surface_parity.py -q` -- expected: exit 0
 
 **Manual checks:**

@@ -45,7 +45,7 @@ every completed run -- an unavailable instrument skips its layer with a
 named finding and never blocks.
 
 **Factory dispatch** (`marshal factory dispatch <slug> <story>`)
-[AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2947]: provisions a fresh
+[AST:src/pyforge/marshal/cli/dispatch.py:L272] [AST:src/pyforge/marshal/cli/dispatch.py:L2953]: provisions a fresh
 isolated worktree from `origin/main` and launches exactly one detached
 `bmad-build-auto` session on one ticket of the station's initiative (v7's build contract), with
 `BMAD_ACTIVE_PROJECT` set per invocation, journals the launch and returns promptly. The measured
@@ -54,25 +54,25 @@ feed must list it as startable: a reference `tickets.py find` cannot resolve is 
 and one the feed does not list is `MRS-DISP-070`, naming why (a prerequisite that is not `done`, a
 `needs:` line waiting on another station's ticket that is not `done`, a story file that declares
 no `surface`, or a ticket the tree lists as ready to refine); a key written before the move
-resolves through the initiative's `v6_key` [AST:src/pyforge/marshal/cli/dispatch.py:L5712]
-[AST:src/pyforge/marshal/cli/dispatch.py:L5666]. The session's result is the worktree plan's frontmatter: marshal writes no
+resolves through the initiative's `v6_key` [AST:src/pyforge/marshal/cli/dispatch.py:L5718]
+[AST:src/pyforge/marshal/cli/dispatch.py:L5672]. The session's result is the worktree plan's frontmatter: marshal writes no
 status into it, a plan the build leaves `built` goes to verification and a landing, and a landing
 marks the plan `done` through the ticket tree (one commit by marshal on `origin/main` that changes
 only that plan) and writes no feed or ledger; a plan the landing could not mark is `MRS-DISP-071`
-[SRC:src/pyforge/marshal/cli/dispatch.py:L3604-L3640].
+[SRC:src/pyforge/marshal/cli/dispatch.py:L3610-L3646].
 `--stories K1,K2,…` chains an ordered sequence on one station through `factory drain`'s
 campaign machinery (every key must already be eligible on the station's backlog, or the whole
 sequence is refused before any worktree); pass exactly one of the `story` argument or
 `--stories` (`MRS-DISP-032`); `--harness` overrides the session-harness preference for this
 invocation; `--hold-landing` opens the PR as a draft and keeps the landing for the operator.
 
-**Factory drain** (`marshal factory drain --mode …`) [AST:src/pyforge/marshal/cli/dispatch.py:L4574]
-[AST:src/pyforge/marshal/cli/dispatch.py:L6743]: reads each station's ordered backlog from its initiative in the ticket
+**Factory drain** (`marshal factory drain --mode …`) [AST:src/pyforge/marshal/cli/dispatch.py:L4580]
+[AST:src/pyforge/marshal/cli/dispatch.py:L6749]: reads each station's ordered backlog from its initiative in the ticket
 tree (plus optional in-repo order overrides), applies the named campaign mode (`--mode` is required:
 `drain_to_zero`, `leave_one` or `skip_on_blocked`), and launches one story per station, detached;
 a detached campaign supervisor re-runs the cycle, so a station's next story is chained once its
 predecessor's landing marks its plan done. A station whose initiative holds no ticket breakdown
-is reported, and no v6 ledger is read in its place [AST:src/pyforge/marshal/cli/dispatch.py:L5550]. `--plan` reports each
+is reported, and no v6 ledger is read in its place [AST:src/pyforge/marshal/cli/dispatch.py:L5556]. `--plan` reports each
 station's next story and every refusal decidable before launch, and launches nothing (exit 4 when a
 station's next story would not dispatch cleanly, 1 when a plan cannot be computed, 0 otherwise);
 `--all-stories` and `--check-env` extend it.
@@ -117,7 +117,7 @@ covers it (`decompose`), each with the Dream entry the slice cites — never a w
 ticket, `tickets.toml` or Dream (`--force` re-runs a station whose report exists)
 [AST:src/pyforge/marshal/cli/challenge.py:L953]. Dispatch runs the `readiness` stage, when its switches are on, on the file the ticket declares its
 `surface` in (its story file, or its plan where the story file declares none) before its harness
-launches [AST:src/pyforge/marshal/cli/challenge.py:L1315] [AST:src/pyforge/marshal/cli/dispatch.py:L5593]. `challenge resolve --project P --report R --accept
+launches [AST:src/pyforge/marshal/cli/challenge.py:L1315] [AST:src/pyforge/marshal/cli/dispatch.py:L5599]. `challenge resolve --project P --report R --accept
 ID[:NOTE] --reject ID[:REASON]` writes the report and nothing else: it prints each accepted
 finding with its hand-off to `bmad-agent-po` and appends no memlog line [AST:src/pyforge/marshal/cli/challenge.py:L1096]. Off
 unless the flag `pyforge.marshal.egm_challenge` is on [SRC:src/pyforge/marshal/cli/challenge.py:L66];
