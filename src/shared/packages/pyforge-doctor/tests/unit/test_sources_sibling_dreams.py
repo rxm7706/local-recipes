@@ -505,9 +505,7 @@ def test_non_archived_dream_without_ack_omits_archived_from_message(tmp_path: Pa
 
 def test_sibling_owner_points_to_ot_ai():
     assert sibling_dreams._SIBLING_OWNER == "ot-ai"
-    assert sibling_dreams._API_BASE == (
-        "https://api.github.com/repos/ot-ai/mgmt-wf-python-modernization/contents"
-    )
+    assert sibling_dreams._API_BASE == ("https://api.github.com/repos/ot-ai/mgmt-wf-python-modernization/contents")
 
 
 # --- HTTP status surfaced on an unreachable sibling (Story 29.1) ---------

@@ -334,9 +334,7 @@ def test_a_source_touched_only_by_the_root_commit_is_current(tmp_path: Path, mon
     _write_map_yaml(tmp_path, pages)
     _write_map_md(tmp_path, docs_currency.render_map_registry(pages))
     (tmp_path / "tracked.txt").write_text("v1\n", encoding="utf-8")
-    _write_authored_page(
-        tmp_path, "how-to/example.md", frontmatter="sources:\n  - tracked.txt\nverified: 2021-06-01\n"
-    )
+    _write_authored_page(tmp_path, "how-to/example.md", frontmatter="sources:\n  - tracked.txt\nverified: 2021-06-01\n")
     _commit_on(tmp_path, "the snapshot after a history reset", "2021-06-15", monkeypatch)
 
     assert _only(docs_currency.gather(tmp_path)).status == DoctorStatus.OK

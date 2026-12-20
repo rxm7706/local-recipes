@@ -122,13 +122,10 @@ def build_httpx_opener(*, timeout: float = 30.0) -> Opener:
 
     def _opener(request: Request) -> Response:
         try:
-            resp = client.request(
-                request.method, request.url, headers=request.headers, json=request.json
-            )
+            resp = client.request(request.method, request.url, headers=request.headers, json=request.json)
         except (httpx.HTTPError, httpx.InvalidURL, UnicodeError) as exc:
             raise LaSuiteError(
-                f"{request.method} {request.url} -> transport error: "
-                f"{type(exc).__name__}: {exc}"
+                f"{request.method} {request.url} -> transport error: {type(exc).__name__}: {exc}"
             ) from exc
         if resp.history and request.method.upper() != "GET":
             # httpx rewrites POST/PATCH to GET on 301/302/303 and drops the body, so the write
@@ -167,8 +164,7 @@ def main() -> int:
     config = resolve_lasuite_config()
     if config is None:
         print(
-            f"lasuite_bringup: not configured -- export {LASUITE_BASE_URL_ENV} and "
-            f"{LASUITE_TOKEN_ENV} first.",
+            f"lasuite_bringup: not configured -- export {LASUITE_BASE_URL_ENV} and {LASUITE_TOKEN_ENV} first.",
             file=sys.stderr,
         )
         return 1
@@ -232,10 +228,7 @@ def main() -> int:
         return 2
 
     print(f"lasuite_bringup: base_url={config.base_url} wiki_root={root}")
-    print(
-        f"created={len(report.created)} updated={len(report.updated)} "
-        f"skipped={len(report.skipped)}"
-    )
+    print(f"created={len(report.created)} updated={len(report.updated)} skipped={len(report.skipped)}")
     return 0
 
 

@@ -36,9 +36,7 @@ NODE_BIN = "/opt/node22/bin"
 # The extension repo lays out artifacts as <version>/wasm_mvp/<name>.duckdb_extension.wasm.
 # Kept in lockstep with the package.json pin; a drift makes the vendor step below 404.
 DUCKDB_VERSION = "v1.5.4"
-EXT_URL = (
-    f"https://extensions.duckdb.org/{DUCKDB_VERSION}/wasm_mvp/parquet.duckdb_extension.wasm"
-)
+EXT_URL = f"https://extensions.duckdb.org/{DUCKDB_VERSION}/wasm_mvp/parquet.duckdb_extension.wasm"
 
 # Files copied out of node_modules into the served artifact.
 DIST = "node_modules/@duckdb/duckdb-wasm/dist"
