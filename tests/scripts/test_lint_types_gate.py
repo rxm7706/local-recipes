@@ -95,7 +95,7 @@ def test_precommit_config_secret_scan_hook_must_run_at_pre_commit(tmp_path: Path
     # secret scan is a required hook, held at the pre-commit stage.
     mod = _load("precommit_config_check")
     live = (ROOT / ".pre-commit-config.yaml").read_text(encoding="utf-8")
-    moved = live.replace("stages: [pre-commit]", "stages: [manual]")
+    moved = live.replace("stages: [pre-commit]", "stages: [manual]", 1)  # the secret scan is the first pre-commit hook
     assert moved != live
     cfg = tmp_path / ".pre-commit-config.yaml"
     cfg.write_text(moved, encoding="utf-8")
