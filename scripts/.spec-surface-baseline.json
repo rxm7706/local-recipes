@@ -1889,7 +1889,7 @@
    "src/shared/packages/pyforge-herald/tests/meta/test_marketplace_mount.py": "6defd34e2829c848c792f8cf082207f47a89401b",
    "src/shared/packages/pyforge-herald/tests/meta/test_no_store_path_literals.py": "4f127d675cc7d00da9dde6d263eda21d50d78bef",
    "src/shared/packages/pyforge-herald/tests/meta/test_node_compile_cache.py": "ced4fe1d92ffe8465f146aaea0202b5853ada3d7",
-   "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py": "ceeb209f1e0e01211ed0507f3644582e0e4e6145",
+   "src/shared/packages/pyforge-herald/tests/meta/test_one_generator.py": "cbc9c922af936039c61d5ea591ac0c9d1b25e319",
    "src/shared/packages/pyforge-herald/tests/meta/test_pages_artifact.py": "31190550c61b25a2447605021c120a964827d84d",
    "src/shared/packages/pyforge-herald/tests/meta/test_pages_site_url.py": "42002e76504df38ea1d61bf3d263e5a83e58e694",
    "src/shared/packages/pyforge-herald/tests/meta/test_portal_deck_status.py": "cee502d5b05bc6a5a16c9b11bee8ffb9f76bda83",
@@ -2007,7 +2007,7 @@
    "src/shared/packages/pyforge-herald/web/vite.config.js": "bcd53f517a2d51fe2992404dd852b2599b15d84f",
    "tests/scripts/test_deck_currency.py": "3bb4d33d1f30973e949880bd38cdf7eb7663e0ff"
   },
-  "memlog": "b5b684f71377ec598bafe09c8a749e5c5d60973c"
+  "memlog": "7893c8d688bde3fd8932ee0ba59928e116beb7e2"
  },
  "marshal/pyforge-core": {
   "files": {

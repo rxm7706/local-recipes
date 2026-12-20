@@ -8,7 +8,7 @@ sources:
   - docs/governance/machine-baseline.toml
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md
-verified: 2026-12-19
+verified: 2026-12-20
 ---
 
 # How to bootstrap a machine with steward
