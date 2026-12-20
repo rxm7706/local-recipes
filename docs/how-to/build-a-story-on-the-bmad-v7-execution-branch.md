@@ -8,7 +8,7 @@ sources:
   - src/shared/packages/pyforge-steward/src/pyforge/steward/cli.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight.py
   - src/shared/packages/pyforge-steward/src/pyforge/steward/preflight_ci.py
-verified: 2026-12-19
+verified: 2026-12-20
 ---
 
 # Build a Story on the BMAD v7 execution branch
