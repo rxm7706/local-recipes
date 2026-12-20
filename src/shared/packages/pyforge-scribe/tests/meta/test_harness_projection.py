@@ -412,25 +412,43 @@ def test_the_generator_replaces_the_copilot_block_in_place_and_keeps_the_hand_wr
     assert _run_generator(root).returncode == 0
 
 
+#: A folder no live file names: the one the re-pointed copy of the script must carry every rendered link and import
+#: line to. Substituting the live value would prove nothing, since the copy would be the script itself.
+_OTHER_HOME = ".agents/team-memory"
+
+
 def test_one_constant_re_points_every_copy(tmp_path: Path) -> None:
-    """Story 46.5 moves team memory to a neutral home: changing the one folder constant in a copy of the script is the
-    whole of the generator's change. The copy then renders its links, and names its import lines, under the new
-    folder, and judges a tree laid out there."""
+    """Story 46.5 moved team memory to a neutral home: changing the one folder constant in a copy of the script is the
+    whole of the generator's change. The copy, given a different folder from the live one, then renders its links, and
+    names its import lines, under that folder, and judges a tree laid out there; no link, import line or table row of
+    it still names the live folder."""
+    live = _projection().TEAM_MEMORY_DIR
+    assert live != _OTHER_HOME
     source = _script().read_text(encoding="utf-8")
-    old = f'TEAM_MEMORY_DIR = "{_projection().TEAM_MEMORY_DIR}"'
+    old = f'TEAM_MEMORY_DIR = "{live}"'
     assert source.count(old) == 1, "the folder is named by one assignment"
     moved = tmp_path / "moved_projection.py"
-    moved.write_text(source.replace(old, 'TEAM_MEMORY_DIR = ".agents/memory"'), encoding="utf-8")
+    moved.write_text(source.replace(old, f'TEAM_MEMORY_DIR = "{_OTHER_HOME}"'), encoding="utf-8")
     module = _projection(moved)
-    assert module.TEAM_MEMORY_INDEX == ".agents/memory/MEMORY.md"
+    assert module.TEAM_MEMORY_DIR == _OTHER_HOME
+    assert module.TEAM_MEMORY_INDEX == f"{_OTHER_HOME}/MEMORY.md"
+    assert {row.line for row in module.INDEX_ROWS if row.kind == "import"}, "the table names import lines"
+    for row in module.INDEX_ROWS:
+        assert live not in row.line, row
     root = _card_tree(tmp_path / "moved", module=module)
+    assert (root / module.TEAM_MEMORY_INDEX).is_file() and not (root / live).exists()
     assert _run_generator(root, script=moved).returncode == 1, "the copies are not rendered yet"
     assert _run_generator(root, "--write", script=moved).returncode == 0
     assert _run_generator(root, script=moved).returncode == 0
     for rel in (INDEX_RULE, COPILOT):
         links = _links((root / rel).read_text(encoding="utf-8").removeprefix(_COPILOT_TEXT))
-        assert links == [".agents/memory/hubs/topic.md", ".agents/memory/README.md"], rel
-    assert ".agents/memory/MEMORY.md" in (root / "CLAUDE.md").read_text(encoding="utf-8")
+        assert links == [f"{_OTHER_HOME}/hubs/topic.md", f"{_OTHER_HOME}/README.md"], rel
+    for rel in ("CLAUDE.md", "GEMINI.md"):
+        text = (root / rel).read_text(encoding="utf-8")
+        assert f"{_OTHER_HOME}/MEMORY.md" in text, rel
+        assert f"{live}/" not in text, rel
+    # The live script, run on the same tree, no longer finds the copies where it looks for them.
+    assert _run_generator(root).returncode != 0
 
 
 _LINE = "@./memory/MEMORY.md"

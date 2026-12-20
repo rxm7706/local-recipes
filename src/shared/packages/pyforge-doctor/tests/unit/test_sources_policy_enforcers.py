@@ -67,6 +67,7 @@ def _tree(
     hook_ids: tuple[str, ...] = ("a-hook",),
     detectors_py: str | None = _DETECTORS_PY,
     check_scripts: tuple[str, ...] = (),
+    runtime_check_scripts: tuple[str, ...] = (),
     tests: dict[str, str] | None = None,
     agents_text: str | None = None,
     map_text: str | None = None,
@@ -97,6 +98,8 @@ def _tree(
         (tree / "scripts" / "detectors.py").write_text(detectors_py, encoding="utf-8")
     for name in check_scripts:
         (tree / "scripts" / f"{name}.py").write_text('DETECTOR = {"scope": "repo"}\n', encoding="utf-8")
+    for name in runtime_check_scripts:
+        (tree / "scripts" / f"{name}.py").write_text('DETECTOR = {"scope": "runtime"}\n', encoding="utf-8")
     for rel, text in (tests or {}).items():
         path = tree / rel
         path.parent.mkdir(parents=True, exist_ok=True)
@@ -301,6 +304,69 @@ def test_a_check_script_with_no_detector_declaration_is_not_registered(tmp_path:
     assert [f.check for f in fails] == ["policy-enforcer-missing"]
 
 
+def test_a_check_script_of_runtime_scope_is_not_a_merge_bar_enforcer(tmp_path: Path) -> None:
+    tree = _tree(
+        tmp_path,
+        rows=(_row(_BULLET_A, detectors=("host_check",)), _row(_BULLET_B, prose_only="none")),
+        runtime_check_scripts=("host_check",),
+    )
+
+    fails = _fails(policy_enforcers.gather(tree))
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert fails[0].evidence["ref"] == "host_check"
+    assert "runtime" in fails[0].message
+    assert "detectors-ci" in fails[0].message
+
+
+def test_a_check_script_with_an_unreadable_scope_is_not_registered(tmp_path: Path) -> None:
+    tree = _tree(tmp_path, rows=(_row(_BULLET_A, detectors=("odd_check",)), _row(_BULLET_B, prose_only="none")))
+    (tree / "scripts" / "odd_check.py").write_text('DETECTOR = {"scope": "somewhere"}\n', encoding="utf-8")
+
+    assert _checks(policy_enforcers.gather(tree)) == ["policy-enforcer-missing"]
+
+
+def test_a_doctor_source_of_runtime_scope_is_not_a_merge_bar_enforcer(tmp_path: Path) -> None:
+    tasks = _DETECTORS_PY.replace(
+        '    ("writer-lock", "writer-lock-check"),\n', '    ("pages-liveness", "pages-liveness-check"),\n'
+    )
+    tree = _tree(
+        tmp_path,
+        rows=(_row(_BULLET_A, detectors=("pages-liveness",)), _row(_BULLET_B, prose_only="none")),
+        detectors_py=tasks,
+    )
+
+    fails = _fails(policy_enforcers.gather(tree))
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "runtime" in fails[0].message
+
+
+def test_an_advisory_doctor_source_is_not_a_merge_bar_enforcer(tmp_path: Path) -> None:
+    advisory = _DETECTORS_PY + '_ADVISORY_SOURCES: dict[str, str] = {"writer-lock": "until its count is zero"}\n'
+    tree = _tree(
+        tmp_path,
+        rows=(_row(_BULLET_A, detectors=("writer-lock",)), _row(_BULLET_B, prose_only="none")),
+        detectors_py=advisory,
+    )
+
+    fails = _fails(policy_enforcers.gather(tree))
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "advisory" in fails[0].message
+
+
+def test_a_doctor_source_that_names_no_source_is_not_an_enforcer(tmp_path: Path) -> None:
+    tasks = _DETECTORS_PY.replace('"writer-lock", "writer-lock-check"', '"not-a-source", "not-a-source-check"')
+    tree = _tree(
+        tmp_path,
+        rows=(_row(_BULLET_A, detectors=("not-a-source",)), _row(_BULLET_B, prose_only="none")),
+        detectors_py=tasks,
+    )
+
+    assert _checks(policy_enforcers.gather(tree)) == ["policy-enforcer-missing"]
+
+
 def test_a_test_node_found_as_a_function_or_a_method(tmp_path: Path) -> None:
     tree = _tree(
         tmp_path,
@@ -315,6 +381,71 @@ def test_a_test_node_found_as_a_function_or_a_method(tmp_path: Path) -> None:
     )
 
     assert _fails(policy_enforcers.gather(tree)) == []
+
+
+def _node_fails(tmp_path: Path, node: str, *, tests: dict[str, str] | None = None) -> list[Finding]:
+    tree = _tree(
+        tmp_path,
+        rows=(_row(_BULLET_A, tests=(node,)), _row(_BULLET_B, prose_only="none")),
+        tests=tests if tests is not None else {"tests/test_rule.py": _TEST_PY},
+    )
+    return _fails(policy_enforcers.gather(tree))
+
+
+def test_a_test_node_outside_the_tree_fails(tmp_path: Path) -> None:
+    (tmp_path / "outside.py").write_text(_TEST_PY, encoding="utf-8")
+
+    fails = _node_fails(tmp_path, "../outside.py::test_the_rule_holds")
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "outside the tree" in fails[0].message
+
+
+@pytest.mark.parametrize(
+    "node", ["tests/test_rule.py", "tests/test_rule.py::", "::test_the_rule_holds", "a.py::B::c::d"]
+)
+def test_a_malformed_test_node_fails(tmp_path: Path, node: str) -> None:
+    fails = _node_fails(tmp_path, node)
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "not <file>::<function>" in fails[0].message
+
+
+def test_a_test_node_naming_a_class_the_file_lacks_fails(tmp_path: Path) -> None:
+    fails = _node_fails(tmp_path, "tests/test_rule.py::TestMissing::test_in_a_class")
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "no class TestMissing" in fails[0].message
+
+
+def test_a_test_file_that_does_not_parse_fails(tmp_path: Path) -> None:
+    fails = _node_fails(tmp_path, "tests/test_broken.py::test_x", tests={"tests/test_broken.py": "def test_x(:\n"})
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "does not parse" in fails[0].message
+
+
+def test_a_method_is_not_a_module_level_function(tmp_path: Path) -> None:
+    fails = _node_fails(tmp_path, "tests/test_rule.py::test_in_a_class")
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+    assert "no function test_in_a_class" in fails[0].message
+
+
+def test_a_function_nested_in_a_test_is_not_a_test_node(tmp_path: Path) -> None:
+    nested = "def test_outer():\n    def test_inner():\n        assert True\n    test_inner()\n"
+
+    fails = _node_fails(tmp_path, "tests/test_nested.py::test_inner", tests={"tests/test_nested.py": nested})
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
+
+
+def test_a_method_of_another_class_is_not_this_classs_method(tmp_path: Path) -> None:
+    two = "class TestA:\n    def test_a(self):\n        assert True\n\n\nclass TestB:\n    def test_b(self):\n        assert True\n"
+
+    fails = _node_fails(tmp_path, "tests/test_two.py::TestA::test_b", tests={"tests/test_two.py": two})
+
+    assert [f.check for f in fails] == ["policy-enforcer-missing"]
 
 
 def test_a_continued_bullet_is_one_bullet(tmp_path: Path) -> None:
@@ -342,14 +473,28 @@ def test_only_the_policy_section_is_read(tmp_path: Path) -> None:
 # --- cannot evaluate, and a map that does not load -------------------------------------------------------------------
 
 
-def test_no_policy_section_is_one_cannot_evaluate_warn(tmp_path: Path) -> None:
-    tree = _tree(tmp_path, agents_text="# Guide\n\nNo policy here.\n")
+def test_no_policy_heading_is_one_fail_not_a_warn(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    tree = _tree(tmp_path, agents_text="# Guide\n\n## Rules\n\n- " + _BULLET_A + "\n")
 
     findings = policy_enforcers.gather(tree)
 
-    assert [f.check for f in findings] == ["policy-enforcers-unevaluable"]
-    assert findings[0].status is DoctorStatus.WARN
-    assert findings[0].evidence[UNEVALUABLE_EVIDENCE_KEY] is True
+    assert [f.check for f in findings] == ["policy-section-missing"]
+    assert findings[0].status is DoctorStatus.FAIL
+    assert UNEVALUABLE_EVIDENCE_KEY not in findings[0].evidence
+    monkeypatch.chdir(tree)
+    assert dispatch.main(["policy-enforcers"]) == 2
+    assert "[policy-enforcers] policy-section-missing: fail" in capsys.readouterr().out
+
+
+def test_a_policy_heading_with_no_dash_bullet_is_one_fail(tmp_path: Path) -> None:
+    tree = _tree(tmp_path, agents_text="# Guide\n\n## Policy\n\n* " + _BULLET_A + "\n* " + _BULLET_B + "\n")
+
+    findings = policy_enforcers.gather(tree)
+
+    assert [f.check for f in findings] == ["policy-section-missing"]
+    assert findings[0].status is DoctorStatus.FAIL
 
 
 def test_no_agents_md_is_one_cannot_evaluate_warn(tmp_path: Path) -> None:

@@ -9,7 +9,7 @@ sources:
   - scripts/pre_push_preflight.sh
   - CLAUDE.md
   - src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py
-verified: 2026-12-19
+verified: 2026-12-20
 ---
 
 # Agent Memory Lifecycle
@@ -24,7 +24,7 @@ PyForge adds a **team** layer on top of it, not in place of it. The checked-in `
 ## The `.agents/memory/` Schema
 Team-relevant architectural decisions, failure-mode traps, and reference facts are recorded in the shared team memory at `.agents/memory/`, curated by the Scribe station.
 
-Each entry is one markdown file at `.agents/memory/<type>/<slug>.md` with YAML frontmatter (`name`, `description`, and `type` nested under `metadata:`, mirroring the live auto-memory shape). The index has two tiers (SCRIBE-CAP-36): `MEMORY.md` lists one line per hub, each saying when to read it, and each hub at `.agents/memory/hubs/<name>.md` lists one line per record under `## Entries`. Every record is linked from exactly one hub. `MEMORY.md` stays within 60 lines because every session pays for it in tokens; Claude Code truncates only its own auto-memory `MEMORY.md` (200 lines or 25 KB), never an `@` import. A landing receipt or a "traps met" episode is not a record: git, the ledger and the story spec hold it. Pruning moves a record with `git mv` to `archive/.claude/memory/<type>/` under git review. A live rule never sends a session to an artifact the move to BMAD v7 retired (SCRIBE-CAP-38): `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` reads every `MEMORY.md` and hub line and each record's description and *How to apply* against a closed list of retired names, beside a kept list that only shrinks and, since Story 44.9, holds only records kept as written (a ruling, or a rule held until the Tier-3 feed retires), each with its reason.
+Each entry is one markdown file at `.agents/memory/<type>/<slug>.md` with YAML frontmatter (`name`, `description`, and `type` nested under `metadata:`, mirroring the live auto-memory shape). The index has two tiers (SCRIBE-CAP-36): `MEMORY.md` lists one line per hub, each saying when to read it, and each hub at `.agents/memory/hubs/<name>.md` lists one line per record under `## Entries`. Every record is linked from exactly one hub. `MEMORY.md` stays within 60 lines because every session pays for it in tokens; Claude Code truncates only its own auto-memory `MEMORY.md` (200 lines or 25 KB), never an `@` import. A landing receipt or a "traps met" episode is not a record: git, the ledger and the story spec hold it. Pruning moves a record with `git mv` to `archive/.agents/memory/<type>/` under git review. A live rule never sends a session to an artifact the move to BMAD v7 retired (SCRIBE-CAP-38): `src/shared/packages/pyforge-scribe/tests/meta/test_team_memory_retired_names.py` reads every `MEMORY.md` and hub line and each record's description and *How to apply* against a closed list of retired names, beside a kept list that only shrinks and, since Story 44.9, holds only records kept as written (a ruling, or a rule held until the Tier-3 feed retires), each with its reason.
 
 ### Fact Categories
 - **`feedback/`**: Lessons learned from failures (e.g., "Read a detector's exit code directly, never through a pipe").

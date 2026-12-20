@@ -114,7 +114,7 @@ before the source existed: exit 2 (`ImportError: cannot import name 'policy_enfo
 | Never raise a `postgresql`/`libpq` pin to 18 | detector `pin_policy_check` | `docs/governance/pin-policy.yaml:169` (`libpq`, `never-move`, CUTOVR-CAP-12) and `:339` (`libpq` `cap: <18`); `scripts/pin_policy_lib.py:333` and `:402-425` (a changed never-move expression is a finding); `scripts/pin_policy_check.py:8` declares it a repo-scope detector |
 | New paths fit the foundry target tree | `prose_only` | `docs/foundry/frames/pyforge.frame.md:23` states the rule; no hook, detector or test judges a new path or a package under `src/shared/packages/` |
 
-Found beyond the seven: the implementation-artifacts bullet is also held by detector `bmad-drift` (`sources/factory.py:1592`,
+Found beyond the seven: the implementation-artifacts bullet is also held by detector `bmad-drift` (`sources/factory.py:1623`,
 `check_tier_alignment`, FAIL `tracked-impl-artifact`), beside the hook; ruling (er)'s line maps to the hook rows that Story 168.4 landed
 (`outside-model-session`, `child-session-spawn`, with `outward-github-write` and `outward-git-push`), so it is not `prose_only`; the merge
 bullet's `gap` says `--rebase` is not denied; the ledger bullet's `gap` says no enforcer denies flipping a `blocked` key.
@@ -139,3 +139,19 @@ bullet's `gap` says `--rebase` is not denied; the ledger bullet's `gap` says no 
   registration files need a `Surface reconcile` line on the doctor memlog and a scoped stamp by the lead; no stamp was run here).
 - `pyforge-doctor-test`, `pyforge-doctor-live-test`, `pyforge-doctor-aggregate-scripts-test`, `lint-types` (ruff and mypy were clean on the new source and tests when run by hand),
   `docs-currency-check` and the full `pr-preflight`.
+
+### Review fixes 2026-12-20
+
+An independent review of the first-pass build found two rows that overclaimed their enforcer; the fixes, each under a test that was red first:
+
+- The `postgresql`/`libpq` row and the `implementation-artifacts/` row now carry a `gap` that says what the merge bar does and does not catch:
+  `pin_policy_check --check` reds a raised upper bound and passes `>=18` and `18.*` (the never-move diff runs under `estate refresh` only), and
+  `bmad-drift` judges the marshal station's `implementation-artifacts/` only (a file force-added under another station's passes).
+- A `detector` enforcer must run at the merge bar: a `runtime`-scope `scripts/*_check.py`, a doctor source whose registered scope is not `repo`,
+  a source in `_ADVISORY_SOURCES` and a name that is no doctor `Source` each FAIL `policy-enforcer-missing`.
+- An AGENTS.md that holds no `- ` bullet under `## Policy` is one FAIL `policy-section-missing` (it was the cannot-evaluate WARN); only an
+  AGENTS.md that cannot be read stays that WARN.
+- A test node is a module-level function, or a method written directly in a module-level class (it matched any nested function before).
+- The capability-crossing row is `prose_only` (the capability-ledger source judges a row's mode, never a crossing); the commit-message row also names
+  `tests/scripts/test_commit_msg_hook.py` for the git `commit-msg` hook; the `blocked` row's `gap` says the sync guard reads archived v6 twins.
+- The citation above now reads `factory.py:1623`. The live test counts the Policy bullets afresh instead of a typed floor of 16.
