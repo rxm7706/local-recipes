@@ -333,6 +333,7 @@ def test_head_contains_base_falls_back_to_the_local_ref_only_when_origin_cannot_
 
     no_ref = preflight_ci.head_contains_base(clone, "no-such-branch")
     assert (no_ref.contained, no_ref.source) == (None, preflight_ci.SOURCE_LOCAL)
+    assert no_ref.note("no-such-branch") is None and "does not resolve" in no_ref.why  # nothing was judged: no warning
 
 
 def test_a_full_run_that_cannot_read_origin_says_it_judged_against_the_local_ref(

@@ -190,8 +190,9 @@ class Containment:
     why: str = ""
 
     def note(self, branch: str) -> str | None:
-        """What a verdict read from the local ref must say, so nobody reads it as ``origin``'s word."""
-        if self.source != SOURCE_LOCAL:
+        """What a verdict read from the local ref must say, so nobody reads it as ``origin``'s word; ``None`` when
+        origin was read, or when the local ref judged nothing (``contained`` is ``None``: ``why`` says so)."""
+        if self.source != SOURCE_LOCAL or self.contained is None:
             return None
         return (
             f"origin could not be read, so this was judged against the local {base_ref(branch)}, which may be stale "
