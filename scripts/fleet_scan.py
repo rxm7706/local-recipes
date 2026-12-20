@@ -1500,10 +1500,16 @@ def _commit_patches(log: str) -> list[tuple[str, str, list[tuple[list[str], list
     `kind` is `new` for a file the commit adds, `move` for one it only renames, else `edit`. `hunks` holds the
     `(removed, added)` lines of each hunk, in the order the diff has them: a line moved or reordered shows as lines in
     different hunks, or in a different order, and a flat list per commit would hide it.
+
+    A log whose header carries the parents (`--format=%x01%ad%x02%P`) names a root commit by an empty date: with no
+    parent it changed nothing, it only holds the tree (a repository reset to one commit holds all of it), so it dates
+    no file.
     """
     out: list[tuple[str, str, list[tuple[list[str], list[str]]]]] = []
     for block in log.split("\x01")[1:]:
         head, _, patch = block.partition("\n")
+        when, has_parents_field, parents = head.partition("\x02")
+        head = "" if has_parents_field and not parents.strip() else when
         hunks: list[tuple[list[str], list[str]]] = []
         removed: list[str] = []
         added: list[str] = []
@@ -1549,14 +1555,14 @@ def _content_touched_uncached(rel: str) -> str:
     limit = 8
     while True:
         r = subprocess.run(
-            ["git", "log", "--follow", "-p", "-U0", "--no-ext-diff", "--no-textconv", "--format=%x01%ad",
+            ["git", "log", "--follow", "-p", "-U0", "--no-ext-diff", "--no-textconv", "--format=%x01%ad%x02%P",
              "--date=short", "-n", str(limit), "--", rel],
             capture_output=True, text=True, cwd=REPO_ROOT)
         if r.returncode != 0:
             return ""
         patches = _commit_patches(r.stdout)
         for when, kind, hunks in patches:
-            if kind == "move" or (kind == "edit" and _is_citation_rewrite_commit(hunks)):
+            if not when or kind == "move" or (kind == "edit" and _is_citation_rewrite_commit(hunks)):
                 continue
             return when
         if len(patches) < limit:
@@ -1607,7 +1613,9 @@ def _artifact_dates(rel: str, *, content: bool = False) -> tuple[str, str]:
     # staleness. If an artifact declares a date, that date IS its currency.
     git_last = _GIT_LAST.get(rel, "")
     if content and not (fm.get("updated") or path_date or fm.get("date")):
-        git_last = _content_touched(rel) or git_last
+        # Undated when no commit changed it but a root commit: that commit holds the tree and dates nothing, and
+        # the day of a sweep (git's last-touched) or of the first sighting (`created`) is no answer either.
+        return created, _content_touched(rel)
     updated = (fm.get("updated") or path_date or fm.get("date")
                or git_last or created)
     return created, updated
