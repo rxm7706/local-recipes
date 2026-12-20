@@ -1,5 +1,7 @@
 # Version History
 
+Recorded 2026-12-20. `MANIFEST.yaml`'s `install_behavior` names the folder `install.py` writes the wrappers to, `.agents/scripts/conda-forge-expert/` (steward Story 168.5, review fix F3): it still said `.claude/scripts/`, and counted about 22 wrappers where there are 64. No version number moved.
+
 Recorded 2026-12-20. The planted wrapper of `tests/meta/test_one_data_directory.py` now sits where the wrappers moved (`.agents/scripts/conda-forge-expert/`, steward Story 168.5) and runs its script through the harness link `.claude/skills/conda-forge-expert`: it climbed three folders to `.claude/skills`, which from the new folder reached `.agents/skills`, the real path, so the planted test found no wrapper that runs through the link. Test-only; no script changed. No version number moved.
 
 Recorded 2026-12-19. The rules the skill linked in an agent's private memory, and the memory and home-directory paths its history named, are stated in place (doctor Story 86.2, DOCTOR-CAP-111): the three links and the wiki-link of `SKILL.md` (G2, G32 and the v8.54.3 history line), two history lines of `CHANGELOG.md` and the systemd timer's path in `automation/README.md`. The `home-path-citations` source of `detectors-ci` now fails such a citation. G32's restated rules lose one clause the skill carried nowhere else (a green build on the Python the recipe sets), and the line counts its links as the review found them. `config/failure-catalog.yaml` is regenerated for the edited `SKILL.md`: its source hash only, no row changed. No version number moved.
