@@ -245,7 +245,8 @@ _EXPECTED_UNSANCTIONED = {
     "changelog-without-retro-subject": ["Bump the CFE changelog"],
     "scripts-and-tool": ["Touch the CFE MCP server", "Touch the CFE scripts tree"],
     "retro-with-the-pre-move-changelog": [],
-    "uncommitted": [f"uncommitted: {_CFE_TEST}, {_CFE_SCRIPT}"],
+    # git lists the dirty paths in byte order: the wrappers' folder (`.agents/scripts`) sorts before the skill's (`.agents/skills`).
+    "uncommitted": [f"uncommitted: {_CFE_SCRIPT}, {_CFE_TEST}"],
     "sanctioned-retro-through-a-merge": [],
 }
 
