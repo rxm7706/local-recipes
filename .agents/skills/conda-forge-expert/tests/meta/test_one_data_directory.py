@@ -281,9 +281,11 @@ PLANTED = '''from pathlib import Path
 DATA_DIR = Path(__file__).parent.parent.parent.parent / "data" / "conda-forge-expert"
 '''
 
+# A wrapper in ``.agents/scripts/conda-forge-expert/`` (steward Story 168.5) that runs the script through the
+# harness link, ``.claude/skills/conda-forge-expert``, and not by its real path under ``.agents/skills``.
 PLANTED_WRAPPER = '''from pathlib import Path
 
-_SKILL_SCRIPT = Path(__file__).parent.parent.parent / "skills" / "conda-forge-expert" / "scripts" / "planted.py"
+_SKILL_SCRIPT = Path(__file__).resolve().parents[3] / ".claude" / "skills" / "conda-forge-expert" / "scripts" / "planted.py"
 '''
 
 
