@@ -523,7 +523,7 @@
    "docs/how-to/rotate-platform-secrets.md": "2ca4133491cb219f167aa7a003f6329c2eeb15c2",
    "docs/how-to/run-a-deferral-burn-down.md": "447b72898253759fe5d7f68e69a410987cddf55f",
    "docs/how-to/run-and-read-pr-preflight.md": "782ff6871fd479dbc2210aa6555ed7847c11bb83",
-   "docs/how-to/run-and-understand-detectors.md": "877f8e41893190269a7dfefbbec36eb00019dd3d",
+   "docs/how-to/run-and-understand-detectors.md": "1e996f751ccb1a58fdb61e90b1120d2989cb1083",
    "docs/how-to/run-atlas-pipelines-and-read-datasets.md": "e30f905193b2a2c6b6e3bf9d9720e163f09c5550",
    "docs/how-to/run-herald-live-backend-locally.md": "5ed15e71e3afacd3b164d2ddf5a2b2e03f0defd0",
    "docs/how-to/scan-for-compliance-with-warden.md": "b097a0ecefa295efa38028854ad609d57d46ae52",
@@ -842,7 +842,7 @@
    "src/shared/packages/pyforge-doctor/tests/unit/test_testing_kit_import.py": "3c7d63b2e480144e056fb2d92076ffac9f9b69c1",
    "src/shared/packages/pyforge-doctor/tests/unit/test_verdict.py": "73e7ee1878a3c435be9213d6bb7c3004f8d03101"
   },
-  "memlog": "5abefac9516cde9a6e1023a6012247448a81520a"
+  "memlog": "9010011ff082ba18b80d66d7a83ece26789bf4ba"
  },
  "guild/coverage-gate-independence": {
   "files": {
