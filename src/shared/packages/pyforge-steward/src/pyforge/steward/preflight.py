@@ -139,11 +139,12 @@ DOCS_SITE_TASKS = frozenset(
 # tests/meta/test_preflight_alone_tail_tasks.py holds each named task to a command with a serial tail.
 ALONE_TAIL_TASKS = frozenset({"pyforge-doctor-live-test"})
 
-# Story 169.1 (STEWRD-CAP-208): CI runs lint-types.yml on every pull request, so the lanes of the `lint-types` closure
-# (`preflight_ci.lint_types_tasks`), in every environment pr-preflight-lanes names one, are never skipped by path: a
-# full run selects them whatever the workflow's `changes` job says, and a touched run keeps them whatever the diff
-# touches. A CI pause still holds one.
-LINT_ALWAYS_REASON = "lint and types: never skipped by path (CI runs lint-types.yml on every pull request)"
+# Story 169.1 (STEWRD-CAP-208): lint-types.yml reports on every pull request, but its `changes` job can still skip the
+# lint job when no listed path changed; the merge CI tests can touch what the branch tip does not, and ruff and mypy are
+# cheap. So the lanes of the `lint-types` closure (`preflight_ci.lint_types_tasks`), in every environment
+# pr-preflight-lanes names one, are never skipped by path: a full run selects them whatever the workflow's `changes` job
+# says, and a touched run keeps them whatever the diff touches (stricter than CI by design). A CI pause still holds one.
+LINT_ALWAYS_REASON = "lint and types: never skipped by path (stricter than CI's `changes` job, which can skip the job)"
 
 
 @dataclass(frozen=True)
@@ -972,9 +973,10 @@ def never_skipped_by_path(selection: preflight_ci.Selection, pixi_data: dict[str
     """``selection`` with every lane of the ``lint-types`` closure selected (Story 169.1, STEWRD-CAP-208).
 
     ``preflight_ci.select_lanes`` reads ``lint-types.yml`` as CI does, and that workflow's ``changes`` job runs the lint
-    job only when the diff touches its path list; CI reports the workflow on every pull request, and the merge commit it
-    tests can touch what the branch tip does not. So the run never skips a lint lane by path: an unselected one is
-    selected, its reason :data:`LINT_ALWAYS_REASON`. Every other verdict is returned as it is.
+    job only when the diff touches its path list; the workflow reports on every pull request, but that job can be skipped,
+    and the merge commit CI tests can touch what the branch tip does not. So the run is stricter than CI by design and
+    never skips a lint lane by path: an unselected one is selected, its reason :data:`LINT_ALWAYS_REASON`. Every other
+    verdict is returned as it is.
     """
     lint = preflight_ci.lint_types_tasks(pixi_data)
     verdicts = tuple(
@@ -1022,15 +1024,22 @@ def with_ci_lane_setup(
 
 def _print_parity_warnings(repo_root: Path, scope: str, base: str) -> None:
     """Story 169.1: say before any lane starts what makes this run's verdict differ from CI's. A full run on a head
-    that does not contain ``origin/<base>`` earns no receipt (``preflight_receipt.after_run``), since CI tests the
-    pull request's merge; and branches or tags ``origin`` lacks are seen here by history-reading checks, never in
-    CI's checkout. Both lines are warnings: neither changes what runs or the exit code."""
-    if scope == SCOPE_FULL and preflight_ci.head_contains_base(repo_root, base) is False:
-        print(
-            f"preflight: WARN HEAD does not contain origin/{base}, and CI tests the pull request's merge into {base}: "
-            f"a green run posts no receipt; merge it first (git fetch origin {base} && git merge origin/{base})",
-            file=sys.stderr,
-        )
+    that does not contain ``origin/<base>`` (the tip ``origin`` serves now) earns no receipt
+    (``preflight_receipt.after_run``), since CI tests the pull request's merge; when ``origin`` cannot be read the
+    local ref stands in, and the run says so. Branches or tags ``origin`` lacks are seen here by history-reading
+    checks, never in CI's checkout. Each line is a warning: none changes what runs or the exit code."""
+    if scope == SCOPE_FULL:
+        containment = preflight_ci.head_contains_base(repo_root, base)
+        note = containment.note(base)
+        if note is not None:
+            print(f"preflight: WARN {note}", file=sys.stderr)
+        if containment.contained is False:
+            print(
+                f"preflight: WARN HEAD does not contain origin/{base}, and CI tests the pull request's merge into "
+                f"{base}: a green run posts no receipt; merge it first (git fetch origin {base} && git merge "
+                f"origin/{base})",
+                file=sys.stderr,
+            )
     refs = preflight_ci.local_only_refs(repo_root)
     if refs:
         what = "local branches or tags are" if len(refs) > 1 else "local branch or tag is"

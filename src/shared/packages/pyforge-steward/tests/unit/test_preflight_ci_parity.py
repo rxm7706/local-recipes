@@ -8,7 +8,9 @@ Four rules, each against a fixture checkout under ``tmp_path``:
 * ``--fix`` runs the commit hook's script (``scripts/precommit_ruff_fix.py``, copied into the fixture with the lint
   runner it reads) on the branch's changed Python files, stages nothing, and exits 1 naming each file it changed;
 * a green full run on a head that does not contain ``origin/main`` posts no receipt and names the merge to make, and
-  the run says so when it starts;
+  the run says so when it starts; the tip it compares against is the one ``origin`` serves now (``git ls-remote``),
+  never a local ``refs/remotes/origin/main`` that a fetch has not moved, and a run that cannot reach ``origin`` says
+  it judged against the local ref;
 * a lane takes what its CI job installs and sets before it (:data:`preflight.CI_LANE_SETUP`), and a run warns, with a
   count, when the checkout holds branches or tags ``origin`` lacks.
 
@@ -268,24 +270,85 @@ def test_no_ref_is_named_when_origin_has_every_ref_or_cannot_be_read(tmp_path: P
 # ---- (c) a head that does not contain origin/main earns no receipt -------------------------------------------
 
 
+def _advance_origin(tmp_path: Path, clone: Path) -> str:
+    """Push a commit to ``clone``'s ``origin`` from another clone: ``origin/main`` moves, and the clone's own
+    ``refs/remotes/origin/main`` is stale (no fetch has run), as it is on a machine that has not fetched in a while."""
+    _git(tmp_path, "clone", "-q", _git(clone, "remote", "get-url", "origin").strip(), "pusher")
+    pusher = tmp_path / "pusher"
+    (pusher / "main-moved.txt").write_text("moved\n", encoding="utf-8")
+    _git(pusher, "add", "-A")
+    _git(pusher, "commit", "-q", "-m", "main moved")
+    _git(pusher, "push", "-q", "origin", "main")
+    return _git(pusher, "rev-parse", "HEAD").strip()
+
+
 def _diverged(tmp_path: Path) -> tuple[Path, str]:
-    """A checkout whose ``refs/remotes/origin/main`` moved past the commit its branch was cut from."""
+    """A branch whose ``origin/main`` moved past the commit it was cut from, with a local ``refs/remotes/origin/main``
+    that is stale: it still names the old tip, which the branch contains."""
     clone = _clone_with_origin(tmp_path)
     _git(clone, "checkout", "-q", "-b", "work")
     (clone / "b.txt").write_text("b\n", encoding="utf-8")
     _git(clone, "add", "-A")
     _git(clone, "commit", "-q", "-m", "work")
-    main_tip = _git(clone, "commit-tree", "-p", "refs/remotes/origin/main", "-m", "main moved", "HEAD^{tree}")
-    _git(clone, "update-ref", "refs/remotes/origin/main", main_tip)
-    return clone, _git(clone, "rev-parse", "HEAD")
+    _advance_origin(tmp_path, clone)
+    return clone, _git(clone, "rev-parse", "HEAD").strip()
 
 
-def test_head_contains_base_reads_merge_base_is_ancestor(tmp_path: Path) -> None:
+def _local_ref_contained(clone: Path) -> bool:
+    probe = subprocess.run(
+        ["git", "merge-base", "--is-ancestor", "refs/remotes/origin/main", "HEAD"], cwd=clone, check=False
+    )
+    return probe.returncode == 0
+
+
+def test_head_contains_base_reads_the_tip_origin_serves_not_the_local_ref(tmp_path: Path) -> None:
     clone = _clone_with_origin(tmp_path)
-    assert preflight_ci.head_contains_base(clone, "main") is True
+    now = preflight_ci.head_contains_base(clone, "main")
+    assert (now.contained, now.source) == (True, preflight_ci.SOURCE_ORIGIN)
+    assert now.note("main") is None
+
     diverged, _ = _diverged(tmp_path / "second")
-    assert preflight_ci.head_contains_base(diverged, "main") is False
-    assert preflight_ci.head_contains_base(diverged, "no-such-branch") is None
+    assert _local_ref_contained(diverged)  # the local ref is stale: it still says HEAD holds main
+    stale = preflight_ci.head_contains_base(diverged, "main")
+    assert (stale.contained, stale.source) == (False, preflight_ci.SOURCE_ORIGIN)  # the tip origin serves is not here
+    assert stale.tip and stale.note("main") is None
+
+    _git(diverged, "fetch", "-q", "origin")
+    assert preflight_ci.head_contains_base(diverged, "main").contained is False  # fetched, still not merged
+    _git(diverged, "merge", "-q", "--no-edit", "origin/main")
+    assert preflight_ci.head_contains_base(diverged, "main").contained is True
+
+    unknown = preflight_ci.head_contains_base(diverged, "no-such-branch")
+    assert (unknown.contained, unknown.source) == (None, preflight_ci.SOURCE_ORIGIN)  # origin has no such branch
+
+
+def test_head_contains_base_falls_back_to_the_local_ref_only_when_origin_cannot_be_read(tmp_path: Path) -> None:
+    clone = _clone_with_origin(tmp_path)
+    _git(clone, "remote", "set-url", "origin", str(tmp_path / "gone.git"))  # offline: nothing to read
+    offline = preflight_ci.head_contains_base(clone, "main")
+    assert (offline.contained, offline.source) == (True, preflight_ci.SOURCE_LOCAL)
+    note = offline.note("main")
+    assert note is not None and "origin could not be read" in note and "refs/remotes/origin/main" in note
+    assert "may be stale" in note
+
+    no_ref = preflight_ci.head_contains_base(clone, "no-such-branch")
+    assert (no_ref.contained, no_ref.source) == (None, preflight_ci.SOURCE_LOCAL)
+
+
+def test_a_full_run_that_cannot_read_origin_says_it_judged_against_the_local_ref(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    repo = _repo(tmp_path)
+    _quiet_ci(monkeypatch, _selection({B_TEST}))
+    monkeypatch.setattr(
+        preflight_ci,
+        "head_contains_base",
+        lambda _root, _base: preflight_ci.Containment(True, preflight_ci.SOURCE_LOCAL),
+    )
+    preflight.run_preflight(repo, invoking_env=INV, jobs=1, install_environment=_NOOP_INSTALL, run_lane=lambda _l: 0)
+    err = capsys.readouterr().err
+    assert "preflight: WARN origin could not be read" in err and "may be stale" in err
+    assert "does not contain origin/main" not in err
 
 
 class _Gh:
@@ -326,7 +389,11 @@ def test_a_full_run_on_a_head_without_origin_main_says_so_when_it_starts(
 ) -> None:
     repo = _repo(tmp_path)
     _quiet_ci(monkeypatch, _selection({B_TEST}))
-    monkeypatch.setattr(preflight_ci, "head_contains_base", lambda _root, _base: False)
+    monkeypatch.setattr(
+        preflight_ci,
+        "head_contains_base",
+        lambda _root, _base: preflight_ci.Containment(False, preflight_ci.SOURCE_ORIGIN),
+    )
     preflight.run_preflight(repo, invoking_env=INV, jobs=1, install_environment=_NOOP_INSTALL, run_lane=lambda _l: 0)
     err = capsys.readouterr().err
     assert "preflight: WARN HEAD does not contain origin/main" in err and "git merge origin/main" in err
@@ -337,7 +404,11 @@ def test_a_touched_run_does_not_warn_of_the_merge(
 ) -> None:
     repo = _repo(tmp_path)
     _quiet_ci(monkeypatch, _selection({B_TEST}))
-    monkeypatch.setattr(preflight_ci, "head_contains_base", lambda _root, _base: False)
+    monkeypatch.setattr(
+        preflight_ci,
+        "head_contains_base",
+        lambda _root, _base: preflight_ci.Containment(False, preflight_ci.SOURCE_ORIGIN),
+    )
     preflight.run_preflight(
         repo,
         invoking_env=INV,
