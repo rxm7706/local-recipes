@@ -5,9 +5,9 @@ generator: bmad_tea_playwright.py
 generator_version: 3.0.0
 status: generated
 station: doctor
-source_fingerprint: 6fbddda89282e81e
-story_count: 255
-test_file_count: 153
+source_fingerprint: 9e91ccffa2071d48
+story_count: 256
+test_file_count: 155
 coverage_target_unit: ">=80%"
 coverage_target_integration: ">=70%"
 ---
@@ -20,12 +20,12 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 
 - **Station:** `pyforge-doctor`
 - **Source:** the initiative's ticket tree (`pyforge.core.ticket_tree`), and each ticket's declared surface
-- **Stories parsed:** 255
+- **Stories parsed:** 256
 - **Epics parsed:** 85
-- **Test files inventoried:** 153 under `src/shared/packages/pyforge-doctor/tests/`
+- **Test files inventoried:** 155 under `src/shared/packages/pyforge-doctor/tests/`
 - **Frameworks:** pytest (unit/integration/meta) + Playwright where present
 - **Coverage targets:** unit ≥80%, integration ≥70% (gated by Story 19.3)
-- **Source fingerprint:** `6fbddda89282e81e`
+- **Source fingerprint:** `9e91ccffa2071d48`
 
 ## Risk Assessment
 
@@ -200,6 +200,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fold_complete.py` | unit | 58.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_one_chain_fr_arrows.py` | unit | 58.1, 83.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_pages_liveness.py` | unit | 58.2 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_policy_enforcers.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_consistency.py` | unit | 58.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_open_questions.py` | unit | 58.1, 83.13 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_live_sources_status_body_promissory.py` | unit | 58.1 |
@@ -241,7 +242,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_deck_currency.py` | unit | 75.1 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_deps_forward_dependency.py` | unit | 56.4, 83.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_dispatch.py` | unit | 21.17, 56.4, 56.5, 78.2, 83.11 |
-| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` | unit | 21.17, 30.6, 58.2, 74.2, 83.12, 84.5 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` | unit | 21.17, 30.6, 58.2, 59.9, 74.2, 83.12, 84.5 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_map_hygiene.py` | unit | 58.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_shelf.py` | unit | 56.4, 58.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_factory.py` | unit | 58.2, 82.1 |
@@ -266,6 +267,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_pages_liveness.py` | unit | 58.2 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_plan_status.py` | unit | 83.5 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_platform_policy.py` | unit | 56.4 |
+| `src/shared/packages/pyforge-doctor/tests/unit/test_sources_policy_enforcers.py` | unit | 86.3 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_registry.py` | unit | 21.17, 56.5, 69.1, 83.11 |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_sibling_dreams.py` | unit | none observed |
 | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_spec_lint.py` | unit | 83.11, 83.12, 84.4 |
@@ -481,6 +483,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 59.6 | The front doors describe the tree as it is | none observed |
 | 59.7 | docs-currency fails a page that is unstamped, stale or dead-referenced | none observed |
 | 59.8 | The registry, the baselines and the chain close once, after every unit's last... | none observed |
+| 59.9 | docs-currency reads a source last touched by the root commit as current | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_docs_currency.py` |
 | 60.1 | doctor monitor, diagnose and check say only what is true | none observed |
 | 60.2 | docs-currency measures before it trusts git, and the generators stamp what th... | none observed |
 | 60.3 | The shelf follows its own style guide, and the manticore and antigravity page... | none observed |
@@ -539,7 +542,7 @@ This document is **machine-generated** by `bmad_tea_playwright.py` (v3.0.0). Do 
 | 85.1 | The live writer-lock proof runs on a pull request into another base | none observed |
 | 86.1 | an id two branches mint with different text fails at the merge bar | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_id_mint_collision.py` |
 | 86.2 | no repo document cites a home-directory or private-memory file | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_home_path_citations.py` |
-| 86.3 | each AGENTS.md Policy line names its enforcer | none observed |
+| 86.3 | each AGENTS.md Policy line names its enforcer | `src/shared/packages/pyforge-doctor/tests/unit/test_sources_policy_enforcers.py` |
 
 ## Quality Gates
 
