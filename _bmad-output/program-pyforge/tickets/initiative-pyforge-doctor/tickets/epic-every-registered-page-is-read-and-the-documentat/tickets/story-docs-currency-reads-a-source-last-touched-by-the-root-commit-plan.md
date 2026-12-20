@@ -3,7 +3,7 @@ title: "59.9: docs-currency reads a source last touched by the root commit as cu
 type: feature
 ticket: 9
 created: '2026-12-20'
-status: built
+status: done
 story: 59-9-docs-currency-reads-a-source-last-touched-by-the-root-commit
 spec: spec-pyforge-doctor
 difficulty: 'easy'
