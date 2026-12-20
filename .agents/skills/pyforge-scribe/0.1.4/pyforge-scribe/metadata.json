@@ -6,7 +6,7 @@
   "source_authority": "internal",
   "source_repo": "src/shared/packages/pyforge-scribe",
   "source_root": "src/shared/packages/pyforge-scribe",
-  "source_commit": "29b1fd70cd241343aa3a3877aedb5a9ea38b814a",
+  "source_commit": "75c30616f47777fcbf25e57f57bd3849132a7c35",
   "source_ref": "local",
   "confidence_tier": "Forge",
   "spec_version": "1.3",

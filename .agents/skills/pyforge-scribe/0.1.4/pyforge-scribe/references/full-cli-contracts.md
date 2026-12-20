@@ -65,7 +65,7 @@ graphify target list (`src/shared/packages/`, `src/platform/`, `scripts/` — St
 default (air-gap). Never `recipes/` or the repo root.
 
 **Staleness** (Story 6.3 and 8.4, spec-pyforge-scribe:CAP-11 and CAP-26)
-[SRC:src/pyforge/scribe/models.py:L152-L165] [SRC:src/pyforge/scribe/compile.py:L61-L73]:
+[SRC:src/pyforge/scribe/models.py:L159-L172] [SRC:src/pyforge/scribe/compile.py:L61-L73]:
 the compile clock is the store's `compiled_at`, the moment the compile started —
 never a node's `valid_from`. `scribe graph compile` sets `stale: true` on a current
 node whose citation's source file has a git commit authored after `compiled_at`, with
@@ -77,7 +77,7 @@ between nightlies is never served before the next compile flags it
 time: the flat file as the `compiled_at` key of its JSON document, the PostgreSQL and
 plane stores as one reserved row of the node relation they already have (id
 `COMPILED_AT_ROW_ID`, `scribe:compiled_at`; never a column, never a node: a store
-refuses a `GraphNode` under that id) [SRC:src/pyforge/scribe/models.py:L125-L130]. A
+refuses a `GraphNode` under that id) [SRC:src/pyforge/scribe/models.py:L132-L137]. A
 third-party store with no `compiled_at` degrades to the stored `stale` bit alone. That
 recall-time withhold does not set `GraphNode.stale`; a consumer gets fresh answers by
 calling `scribe recall`, never by reading the compiled graph's `stale` bits.

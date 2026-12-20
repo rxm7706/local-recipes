@@ -56,6 +56,12 @@ the v7 sources through the readers `read_lock`, `read_skf`, `read_skills`, `read
 `read_installed(records, lock)` and `read_help(records, skills)` and the records `LockEntry`,
 `Module`, `LockedSource`, `Skill`, `PhaseRow` and `Estate` (§ *Catalog*, § *Full API Reference*,
 § *Full Type Definitions*), never a v6 manifest or help table.
+Re-anchored in place at 0.1.4 on 2026-12-20 after scribe Story 46.5 (SCRIBE-CAP-43), from the source at
+`75c30616f4` and the tree as it stands: 3 exports moved in `models.py` (by 7 lines: `CaptureRecord`,
+`GraphNode` and `parse_capture_file`), none added or removed, and every citation into that file follows
+them (`skf-update-skill`'s moved-export path); `models.py` gains `TEAM_MEMORY_DIR` and `TEAM_MEMORY_ROOT`,
+the one declared home of checked-in team memory, `.agents/memory`, which capture, compile, promote and
+the CLI read.
 62 exports documented (42 functions, 20 classes; T1 by ast-grep, with `GraphSchemaMissing`
 read by eye at T1-low): the nine CLI functions
 (`capture_cmd`, `graph_compile`, `recall_cmd`, `index_build`, `index_report`,
@@ -241,7 +247,7 @@ plugin, the kill switch off).
 
 ## Key Types
 
-**`CaptureType`** [SRC:src/pyforge/scribe/models.py:L34-L37] — `feedback` |
+**`CaptureType`** [SRC:src/pyforge/scribe/models.py:L34-L44] — `feedback` |
 `project` | `reference` (`CAPTURE_TYPES`).
 
 **`CaptureResult`** [AST:src/pyforge/scribe/capture.py:L57] — `record`, `path`,
@@ -251,7 +257,7 @@ plugin, the kill switch off).
 `citation`, `node_id`. `grounded=False` is the explicit miss, never fabricated
 prose.
 
-**`GraphNode`** [AST:src/pyforge/scribe/models.py:L133] — `id`, `kind`, `title`,
+**`GraphNode`** [AST:src/pyforge/scribe/models.py:L140] — `id`, `kind`, `title`,
 `text`, `citation`, `valid_from`, `valid_until`, `superseded_by`, `stale`
 (Story 6.3). `is_current` is `valid_until is None`. `stale` is set by the compile
 against the store's `compiled_at`, only on a current node; recall's own withhold
@@ -399,11 +405,11 @@ The 20 classes. A line lists the class's fields and methods as the source declar
   `description: str`, `text: str`, `supersedes: Optional[str] = None`, `captured_at: datetime =
   Field(default_factory=lambda: datetime.now(timezone.utc))`, `source: str = 'scribe capture'`,
   `def to_frontmatter(self) -> str`, `def from_frontmatter(cls, frontmatter: str, *, text:
-  str='') -> 'CaptureRecord'`. [AST:src/pyforge/scribe/models.py:L40]
+  str='') -> 'CaptureRecord'`. [AST:src/pyforge/scribe/models.py:L47]
 - `class GraphNode(BaseModel)` — One compiled knowledge-graph fact (Story 2.1/2.2, AD-1/AD-5):
   `id: str`, `kind: GraphNodeKind`, `title: str`, `text: str`, `citation: str`, `valid_from:
   datetime`, `valid_until: Optional[datetime] = None`, `superseded_by: Optional[str] = None`,
-  `stale: bool = False`, `def is_current(self) -> bool`. [AST:src/pyforge/scribe/models.py:L133]
+  `stale: bool = False`, `def is_current(self) -> bool`. [AST:src/pyforge/scribe/models.py:L140]
 
 ### `recall.py`
 

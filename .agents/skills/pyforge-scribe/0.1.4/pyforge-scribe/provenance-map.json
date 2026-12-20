@@ -3,16 +3,16 @@
   "skill_name": "pyforge-scribe",
   "skill_type": "single",
   "source_repo": "src/shared/packages/pyforge-scribe",
-  "source_commit": "29b1fd70cd241343aa3a3877aedb5a9ea38b814a",
+  "source_commit": "75c30616f47777fcbf25e57f57bd3849132a7c35",
   "source_ref": "local",
   "generated_at": "2026-11-28T00:00:00Z",
   "grounding": {
-    "date": "2026-12-17",
-    "commit_short": "29b1fd70cd",
+    "date": "2026-12-20",
+    "commit_short": "75c30616f4",
     "station": "scribe",
     "spec": "_bmad-output/program-pyforge/tickets/initiative-pyforge-scribe/contract.md",
     "path_base": "repository root; the tool's own map (gitignored forge data) is relative to source_repo, and this tracked copy is that map with source_repo prefixed to each source_file",
-    "source_tree": "the tree at 29b1fd70cd (scribe Story 44.11, which rebuilt the skill on the v7 store); scope unchanged since the re-anchor of 2026-12-12"
+    "source_tree": "the tree at 75c30616f4 (scribe Story 46.5, which moved team memory to .agents/memory and added TEAM_MEMORY_DIR and TEAM_MEMORY_ROOT to models.py); the skill itself was rebuilt on the v7 store by scribe Story 44.11 at 29b1fd70cd"
   },
   "entries": [
     {
@@ -670,7 +670,7 @@
       "export_type": "class",
       "source_library": "pyforge-scribe",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py",
-      "source_line": 40,
+      "source_line": 47,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "class_definition",
@@ -681,7 +681,7 @@
       "export_type": "class",
       "source_library": "pyforge-scribe",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py",
-      "source_line": 133,
+      "source_line": 140,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "class_definition",
@@ -696,7 +696,7 @@
       ],
       "return_type": "\"CaptureRecord\"",
       "source_file": "src/shared/packages/pyforge-scribe/src/pyforge/scribe/models.py",
-      "source_line": 183,
+      "source_line": 190,
       "confidence": "T1",
       "extraction_method": "ast-grep",
       "ast_node_type": "function_definition",
