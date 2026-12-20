@@ -52,8 +52,9 @@ ran (the steward Dream entry of 2026-12-20). Four gaps let that happen:
   `django-*` package's `src/` or `tests/`, read from inside the package; a listed `_bmad/scripts/` file with
   `pyforge-marshal`'s config; `src/platform/` from inside it) and leaves every other file alone, as `lint-types`
   does. Per group it runs `ruff check --fix`, `ruff format`, then `ruff check --output-format json`, all with
-  `--force-exclude` so an explicit path keeps its config's excludes; it re-stages what changed (`git add`), and on
-  lint ruff cannot fix prints `path:line:col: CODE message` and exits 1. ruff comes from the checkout's
+  `--force-exclude` so an explicit path keeps its config's excludes; it writes the fixes to the working tree, stages
+  nothing and exits 1 naming each file it changed (operator ruling 2026-12-20 (fe)), and on lint ruff cannot fix
+  prints `path:line:col: CODE message` and exits 1. ruff comes from the checkout's
   `.pixi/envs/pyforge-guild/bin/ruff`, else the primary checkout's (the parent of `git rev-parse --git-common-dir`,
   so a worktree with no environments of its own works), else `PATH`; the hook never starts pixi.
   `precommit-config-check` holds the hook as a fourth policy hook.
@@ -96,7 +97,9 @@ and STEWRD-CAP-159 (`pr-preflight` runs the lanes CI selects).
 ## Acceptance Criteria
 
 1. Given a staged file with fixable lint or bad formatting in a package, when `git commit` runs the hook (from the
-   primary checkout or a worktree), then the commit holds the fixed file and the hook exits 0.
+   primary checkout or a worktree), then the hook fixes the file in the working tree, stages nothing, and stops the
+   commit naming the file (operator ruling 2026-12-20 (fe), 'Unstaged, stop commit'); an unstaged edit of that file
+   stays in the working tree, and the next commit, after `git add`, holds the fixed file.
 2. Given a staged file with lint ruff cannot fix, when the hook runs, then it prints `path:line:col: CODE message`
    and exits 1, and the commit is refused.
 3. Given a file `lint-types` does not lint (`scripts/x.py`), the hook leaves it as staged.
@@ -122,7 +125,8 @@ and STEWRD-CAP-159 (`pr-preflight` runs the lanes CI selects).
 **Manual checks:**
 - `pixi run --frozen -e pyforge-guild spec-surface-check`, `docs-currency-check` and `capability-ledger-check` each
   exit 0.
-- A commit of a file with fixable lint from a worktree, through the installed hook, holds the fixed file.
+- A commit of a file with fixable lint from a worktree, through the installed hook, stops with the file named and fixed in
+  the working tree and nothing staged by the hook; after `git add`, the next commit holds the fixed file.
 
 ## Result
 

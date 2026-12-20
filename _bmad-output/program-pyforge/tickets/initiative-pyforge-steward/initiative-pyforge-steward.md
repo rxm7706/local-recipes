@@ -116,7 +116,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-REQ-72 (FR-73): Steward shall give the cutover one tracked runbook that orders the merge and runs the way back before it is needed. ← STEWRD-CAP-199
 - STEWRD-REQ-73 (FR-74): Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline. ← STEWRD-CAP-200
 - STEWRD-REQ-74 (FR-75): The PRD shall hold FR-75 as the next free functional-requirement id.
-- STEWRD-REQ-75 (FR-76): Steward's local gates shall fix ruff's fixable lint before each commit and run the lint, tests and installs CI runs. ← STEWRD-CAP-208
+- STEWRD-REQ-75 (FR-76): Steward's local gates shall fix ruff's fixable lint in the working tree, stage nothing and stop the commit, and run what CI runs. ← STEWRD-CAP-208
 - STEWRD-CAP-1: `steward keys` shall let an operator issue, scope, rotate, audit, inventory and revoke credentials, with the `JFROG_API_KEY` leak closed by a named regression test.
 - STEWRD-CAP-2: `steward pages build|deploy|status` shall let an operator build and publish the Pages dashboard through one reconciled command (replaces `steward deploy dashboard`, removed by Story 102.3).
 - STEWRD-CAP-3: `steward provision` shall let an operator or an unattended bmad-loop session materialize and list any named pixi environment or runner and verify the `environment.yaml` sync gate.
@@ -319,7 +319,7 @@ pyforge-steward, converted from its v6 planning folder.
 - STEWRD-CAP-200: Steward shall rewrite converted history until every converted plan, entry and requirement line passes v7's own rules, clearing no finding by baseline.
 - STEWRD-CAP-201: A capability minted after the fold shall keep an id that resolves, the fold script appending its id-map row from its initiative's capability line.
 - STEWRD-CAP-202: Steward shall generate every harness's MCP configuration from one manifest, a parity test holding each tracked copy to a fresh render.
-- STEWRD-CAP-203: Steward shall compare each machine's harness settings with the repo's policy and install its baseline: git hooks, folder trust, attribution off.
+- STEWRD-CAP-203: Steward shall compare each machine's harness settings with the repo's policy, install its baseline of git hooks and attribution off, and report missing folder trust.
 - STEWRD-CAP-204: Every session and subagent brief shall follow one checked-in template that pre-assigns ids, bars further sessions and gives each agent its own scratch folder.
 - STEWRD-CAP-205: The session hook shall read every `mcp__*` call and deny outside-model tools, edits to its own guard, a `;`-chained finalize and grandchild sessions.
 - STEWRD-CAP-206: Steward shall keep the session guard, cross-tool scripts and hooks under neutral paths outside `.claude/`, every harness configuration pointing there.

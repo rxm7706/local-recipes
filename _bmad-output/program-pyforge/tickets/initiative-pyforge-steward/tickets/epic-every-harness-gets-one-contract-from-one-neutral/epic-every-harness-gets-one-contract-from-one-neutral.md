@@ -28,7 +28,7 @@ Every harness reads its instructions, its MCP configuration and its session guar
 ## Requirements
 
 - STEWRD-CAP-202: Steward shall generate every harness's MCP configuration from one manifest, a parity test holding each tracked copy to a fresh render.
-- STEWRD-CAP-203: Steward shall compare each machine's harness settings with the repo's policy and install its baseline: git hooks, folder trust, attribution off.
+- STEWRD-CAP-203: Steward shall compare each machine's harness settings with the repo's policy, install its baseline of git hooks and attribution off, and report missing folder trust.
 - STEWRD-CAP-204: Every session and subagent brief shall follow one checked-in template that pre-assigns ids, bars further sessions and gives each agent its own scratch folder.
 - STEWRD-CAP-205: The session hook shall read every `mcp__*` call and deny outside-model tools, edits to its own guard, a `;`-chained finalize and grandchild sessions.
 - STEWRD-CAP-206: Steward shall keep the session guard, cross-tool scripts and hooks under neutral paths outside `.claude/`, every harness configuration pointing there.
@@ -50,6 +50,6 @@ Every harness reads its instructions, its MCP configuration and its session guar
 - Waits on scribe Story 46.5 because: Story 168.5 moves the guard and the command-line wrappers after team memory has moved, and Story 168.6 proves the final layout.
 - Source conflict: ruling (ek)'s principle P1 names a `.mcp.json` for Claude Code, while rulings D10, D29 and D40 (steward Story 158.1, `test_tracked_mcp_configs.py`) keep `.mcp.json` untracked until the Copilot CLI's and Devin's MCP deny hooks are live-verified (Stories 158.4 and 158.5), since both read it; marshal's `marshal init` also renders a loop home's own untracked `.mcp.json`. Story 168.1 renders the file and holds it back; whether to track it sooner is the operator's question.
 - Open question: whether `.claude/tools/gemini_server.py`, a server whose tools call another vendor's model, moves with the conda-forge server or retires under ruling (er); the operator's.
-- Open question: writing a harness's folder-trust state turns a security prompt off; Story 168.2 reports a missing trust with the operator's step and writes it only where the harness documents a supported way. The operator's.
+- Decision: 2026-12-20 (operator ruling (eu) of 2026-12-19, 'Report only (Recommended)', on the steward Dream; the planning pass on the review of Story 168.2): writing a harness's folder-trust state turns a security prompt off, so `steward session check` reports a missing folder-trust grant with the operator's step and `steward setup` never writes it. STEWRD-CAP-203's line says so.
 - Assumption: the neutral paths `.agents/mcp/`, `.agents/hooks/` and `.agents/scripts/` are this plan's proposal (ruling (ek) names the principle, not the paths); `.gitignore` ignores `/.agents/*` but `/.agents/skills/`, so each gains its exception.
 - Assumption: three patches the operator lands touch `.claude/settings.json` (Story 168.2's attribution setting, Story 168.4's matchers, Story 168.5's re-pointed hook command); the operator applies them in Story order.
