@@ -21,12 +21,13 @@ nothing in the orchestrator can see it:
 Live cost 2026-07-31: scribe story 1.3 sat **74 minutes** on
 
     Allow external CLAUDE.md file imports?
-      /home/rxm7706/.bmad-loops/pyforge-scribe/.agents/memory/MEMORY.md
+      <loop home>/.claude/memory/MEMORY.md
 
 — seven times its 600 s grace — while five sibling stations wrote every second.
 Cleared by hand with `tmux send-keys`. The folder-trust dialog cost ~1 h the same
 way earlier (warden 6.3). The trigger is self-inflicted and recurring: scribe's
-own story 1.2 added `@.agents/memory/MEMORY.md` to CLAUDE.md, so every station
+own story 1.2 added `@.claude/memory/MEMORY.md` to CLAUDE.md (the folder is
+`.agents/memory/` since scribe Story 46.5), so every station
 whose CLAUDE.md imports team memory is exposed on every fresh home, forever.
 
 WHAT THIS DOES *NOT* CHANGE

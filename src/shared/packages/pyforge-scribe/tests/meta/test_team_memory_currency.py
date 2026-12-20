@@ -1020,9 +1020,11 @@ def test_a_retired_name_in_a_span_the_retired_names_test_judges_is_its_to_judge(
     assert twin == [f"{kind}/{slug}.md cites `docs/SPEC.md`, which does not exist in the tree"]
 
 
-def test_a_folder_the_archive_holds_is_never_read(tmp_path: Path) -> None:
+@pytest.mark.parametrize("former_home", [".claude", ".agents"])
+def test_a_folder_the_archive_holds_is_never_read(tmp_path: Path, former_home: str) -> None:
+    """``.claude`` is the folder before scribe Story 46.5, ``.agents`` the prune destination since."""
     _plant_clean_tree(tmp_path)
-    archive = tmp_path / "archive" / ".claude" / "memory" / "feedback"
+    archive = tmp_path / "archive" / former_home / "memory" / "feedback"
     archive.mkdir(parents=True)
     (archive / "old.md").write_text(_record("feedback", "old", body="Read `docs/gone.md`.", line=""), "utf-8")
     assert _findings(tmp_path) == []
