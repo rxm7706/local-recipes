@@ -208,12 +208,27 @@ def _strings(value: object) -> list[str]:
     return [item for item in value if isinstance(item, str)] if isinstance(value, list) else []
 
 
-def _label(spec: SettingsFile) -> str:
-    return f"~/{spec.path}" if spec.layer == "user" else spec.path
+def _locations(spec: SettingsFile, root: Path, home: Path, checkouts: list[str]) -> list[tuple[Path, str]]:
+    """Each place a harness reads this settings file from, with the label a report prints for it (never an absolute path).
 
-
-def _path_of(spec: SettingsFile, root: Path, home: Path) -> Path:
-    return (home if spec.layer == "user" else root) / spec.path
+    The user layer is under the home folder, the project layer in the checkout. The local layer is the checkout's own file
+    and, in a worktree, the main checkout's: Claude Code keeps ``.claude/settings.local.json`` at the main checkout's root
+    (resolved through a worktree), still reads one left in the starting directory, and combines the rules of both. The main
+    checkout's file comes first, because it applies when both set the same single-value key. ``checkouts`` is
+    :func:`_checkout_roots` of ``root``, so a file reached twice is read once."""
+    if spec.layer == "user":
+        return [(home / spec.path, f"~/{spec.path}")]
+    own = root / spec.path
+    if spec.layer == "project":
+        return [(own, spec.path)]
+    places = [(own, spec.path)]
+    seen = {own.resolve()}
+    for checkout in checkouts:
+        path = Path(checkout) / spec.path
+        if path.resolve() not in seen:
+            seen.add(path.resolve())
+            places.insert(0, (path, f"{spec.path} (main checkout)"))
+    return places
 
 
 _CODEX_RULE_RE = re.compile(
@@ -222,13 +237,12 @@ _CODEX_RULE_RE = re.compile(
 _QUOTED_RE = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
 
-def _read_one(spec: SettingsFile, root: Path, home: Path) -> _Read | None:
+def _read_one(spec: SettingsFile, path: Path, label: str) -> _Read | None:
     """The file's allow and deny entries, or ``None`` when it is absent. A file that cannot be read raises ``ValueError``
     naming the file and the kind of failure, never its text."""
-    path = _path_of(spec, root, home)
     if not path.is_file():
         return None
-    read = _Read(spec=spec, label=_label(spec))
+    read = _Read(spec=spec, label=label)
     try:
         text = path.read_text(encoding="utf-8")
         if spec.fmt == "codex-rules":
@@ -264,14 +278,16 @@ def _read_one(spec: SettingsFile, root: Path, home: Path) -> _Read | None:
 def _read_all(policy: Policy, root: Path, home: Path) -> tuple[list[_Read], list[str]]:
     reads: list[_Read] = []
     unreadable: list[str] = []
+    checkouts = _checkout_roots(root) if any(spec.layer == "local" for spec in policy.files) else []
     for spec in policy.files:
-        try:
-            read = _read_one(spec, root, home)
-        except ValueError as exc:
-            unreadable.append(str(exc))
-            continue
-        if read is not None:
-            reads.append(read)
+        for path, label in _locations(spec, root, home, checkouts):
+            try:
+                read = _read_one(spec, path, label)
+            except ValueError as exc:
+                unreadable.append(str(exc))
+                continue
+            if read is not None:
+                reads.append(read)
     return reads, unreadable
 
 

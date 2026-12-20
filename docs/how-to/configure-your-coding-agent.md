@@ -118,7 +118,7 @@ A file is tracked only when every harness that reads it has a live-verified MCP 
 
 | Row | Reports |
 | --- | --- |
-| `machine-allows` | each allow entry, in a harness's user-level settings or in the checkout's local settings, that permits a command the policy forbids: an allow of `git push origin main`, of `pkill` or of the retired `scripts/bmad-switch` |
+| `machine-allows` | each allow entry, in a harness's user-level settings or in the checkout's local settings (from a worktree also the main checkout's, where Claude Code keeps that file), that permits a command the policy forbids, whether written plainly or behind `sudo`, `git -C <dir>` or `gh api --method`: an allow of `git push origin main`, of `pkill` or of the retired `scripts/bmad-switch` |
 | `machine-guards` | each guard the machine lacks: the git hooks, a harness's folder trust for the checkout, a harness's own commit attribution switched off |
 | `machine-only-denials` | each denial the machine holds that the checked-in settings lack, as a candidate for the repository |
 

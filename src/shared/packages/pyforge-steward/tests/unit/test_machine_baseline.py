@@ -22,6 +22,7 @@ from machine_baseline_testkit import (
     _rows,
     _snapshot,
     _trust,
+    _worktree,
 )
 
 from pyforge.steward import machine_baseline
@@ -322,6 +323,64 @@ def test_an_allow_is_judged_by_the_command_it_runs_not_by_the_wrapper_or_spellin
     assert len(items) == len(forbidden)
     for entry in forbidden:
         assert any(f": {entry} -- " in item for item in items), entry
+
+
+def test_a_worktree_also_reads_the_main_checkouts_local_settings_file(tmp_path: Path) -> None:
+    """Claude Code keeps ``.claude/settings.local.json`` at the main checkout's root, resolved through a worktree, and
+    still reads one in the starting directory: both files' rules combine. The 2026-12-20 review found the allows a
+    machine keeps there (``pkill``, ``scripts/bmad-switch``) invisible from a worktree, where sessions work."""
+    root, home = _checkout(tmp_path), tmp_path / "home"
+    _clean_home(home, root)
+    _json(
+        root / ".claude" / "settings.local.json",
+        {"permissions": {"allow": ['Bash(pkill -f "tail -f")', "Bash(scripts/bmad-switch pyforge-herald *)"]}},
+    )
+    worktree = _worktree(root, tmp_path)
+    _trust(home, root)
+
+    primary = _rows(root, home)["machine-allows"].items
+    from_worktree = _rows(worktree, home)["machine-allows"].items
+
+    assert len(primary) == 2 and all(item.startswith("Claude Code .claude/settings.local.json: ") for item in primary)
+    assert len(from_worktree) == 2
+    assert all(item.startswith("Claude Code .claude/settings.local.json (main checkout): ") for item in from_worktree)
+    assert any("pkill" in item for item in from_worktree)
+    assert any("bmad-switch" in item for item in from_worktree)
+
+    # The worktree's own file is read too, and a file read once is not reported twice.
+    _json(worktree / ".claude" / "settings.local.json", {"permissions": {"allow": ["Bash(git push origin main)"]}})
+    both = _rows(worktree, home)["machine-allows"].items
+    assert len(both) == 3
+    assert sum("(main checkout)" in item for item in both) == 2
+    assert any(item.startswith("Claude Code .claude/settings.local.json: Bash(git push origin main)") for item in both)
+
+
+def test_a_worktree_reads_a_main_checkout_local_file_that_cannot_be_read_by_name_only(tmp_path: Path) -> None:
+    root, home = _checkout(tmp_path), tmp_path / "home"
+    _clean_home(home, root)
+    (root / ".claude").mkdir()
+    (root / ".claude" / "settings.local.json").write_text("{not json", encoding="utf-8")
+    worktree = _worktree(root, tmp_path)
+
+    row = _rows(worktree, home)["machine-allows"]
+
+    assert ".claude/settings.local.json (main checkout) cannot be read (JSONDecodeError)" in row.detail
+    assert "not json" not in row.detail
+
+
+def test_the_main_checkouts_local_attribution_decides_before_the_worktrees_own(tmp_path: Path) -> None:
+    """When both local files set the same key, the main checkout's root file applies (Claude Code's documented rule)."""
+    root, home = _checkout(tmp_path), tmp_path / "home"
+    _clean_home(home, root)
+    _json(home / ".claude" / "settings.json", {"attribution": {"commit": "x", "pr": "y"}})
+    worktree = _worktree(root, tmp_path)
+    _trust(home, root)
+    _json(worktree / ".claude" / "settings.local.json", {"attribution": {"commit": "on", "pr": "on"}})
+    assert any("attribution (Claude Code)" in item for item in _rows(worktree, home)["machine-guards"].items)
+
+    _json(root / ".claude" / "settings.local.json", {"attribution": {"commit": "", "pr": ""}})
+
+    assert [i for i in _rows(worktree, home)["machine-guards"].items if "attribution" in i] == []
 
 
 def test_a_machine_without_git_on_the_path_still_judges_trust_by_the_checkouts_own_path(
