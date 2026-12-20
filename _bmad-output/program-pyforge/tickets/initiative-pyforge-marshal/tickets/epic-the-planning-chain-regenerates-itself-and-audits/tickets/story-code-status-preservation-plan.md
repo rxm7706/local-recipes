@@ -56,7 +56,7 @@ Files changed:
 
 Verification: `pixi run -e pyforge-marshal pyforge-marshal-test` → 6268 passed, 12 deselected.
 
-Admin merge: PR https://github.com/rxm7706/local-recipes/pull/708 merge SHA `765497a06bbece166315db908a9a5aa83ebc7677` via `gh pr merge --merge --admin` (GitHub Actions billing blocks CI; local tests green).
+Admin merge: PR old PR 708 merge SHA `765497a06bbece166315db908a9a5aa83ebc7677` via `gh pr merge --merge --admin` (GitHub Actions billing blocks CI; local tests green).
 
 ## Criteria from v6 epics.md (Story 21.3)
 

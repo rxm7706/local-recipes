@@ -116,7 +116,7 @@ Render surface = timing-strip class labels (not a second velocity series). Veloc
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/714
+PR: old PR 714
 Merge: 6488062c317909e9b69c869f0b347ccb49b9600d
 Merge policy: admin merge () — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: MARSHL-CAP-85 metric-class separation — wall-clock stays off velocity.bars; perStoryClass + chip/legend styling; split totalLabel; unblended epicMin / epicMinWallClock; data.js regenerated. Warden/atlas curated timing byte-identical.

@@ -50,7 +50,7 @@ baseline_revision: 9b488aee70
 
 Status: done
 Reconciled 2026-09-20: `shipped` is the Spec-level word; a story's terminal state is `done` (ledger row `16-5-identity-is-oidc-delegated-no-local-passwords: done`).
-PR: https://github.com/rxm7706/local-recipes/pull/696
+PR: old PR 696
 Merge SHA: eb3ab8c95dcb562e2ce0b1e25170acbaa4c73b2b
 CI: GitHub Actions billing blocked — admin merge after local tests green
 Tests: 57 passed (OIDC + policy + startup + health); 107 passed full `tests/` (langflow mount excluded)

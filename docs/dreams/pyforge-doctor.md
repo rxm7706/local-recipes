@@ -4347,3 +4347,7 @@ Operator ruling, 2026-12-19, on the choice between keeping both Dreams `status: 
 The exemption is scoped to the boundary `fold-complete` already checks, and no wider. A paragraph is exempt only when it sits under a dated `(folded from X)` heading, X's archive file exists, and the paragraph is verbatim in that archive file. Own text is never exempt, including a dated entry after a fold, and no whole Dream is. Herald's three own-text rewordings land in the same change.
 
 The requirement line and the Story follow on doctor's initiative ticket in the same change. Both Dreams flip to `realized`, with their README rows, once the checks pass.
+
+## 2026-12-20 — A history reset to one commit does not make every page stale
+
+The repository was reset on 2026-12-20 to one orphan commit. `docs-currency` dates a page's sources by their last commit, so every source now dates to the reset day, and 80 authored pages read stale though none of their sources changed. A root commit has no parent and therefore carries no change date: it is the start of the history git holds. A real first commit predates every `verified:` stamp, and a reset's one commit says nothing about when a file last moved. So `docs-currency` reads a source whose last touch is a root commit as current, and dates only the commits after it. A source edited after the reset dates from that edit, as before. The operator's rulings (fc) and (fd) on the steward Dream, which govern the old SHAs and the old PR links, frame the same change.

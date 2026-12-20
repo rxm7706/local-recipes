@@ -46,7 +46,7 @@ final_revision: e47efc11e19c5b53f04d673b8a15d9e9902ab0dd
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/716
+PR: old PR 716
 Merge: e47efc11e19c5b53f04d673b8a15d9e9902ab0dd
 Merge policy: admin merge — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: MARSHL-CAP-86 coverage caption partitions velocity.sub by true absence class (journal-measured / wall-clock-derived / spec-without-revision-fields / no-spec-at-all); never "predates instrumentation" for revision-bearing specs. Epic 23 complete.

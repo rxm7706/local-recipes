@@ -47,7 +47,7 @@ baseline_revision: e76e1818de6
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/706
+PR: old PR 706
 Merge: b38604e61d48e54a8eb9111b16e328d166566a7d
 Merge policy: admin merge (`gh pr merge 706 --merge --admin --repo rxm7706/local-recipes`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: Story 22.6 (FR-193 MARSHL-CAP-164) adds `marshal factory dispatch-attach` / `dispatch-resume` to re-spawn dead completion supervisors, journals per-story timing (`dispatch-timing` with baseline→final revisions for Epic 23), preserves failed dispatch work under `failed/<story>/changes.patch`, and extends `marshal status` with supervision/timing/preserve fields from journal + process facts alone. Completes Epic 22 dispatch slice (MARSHL-CAP-159..MARSHL-CAP-164).

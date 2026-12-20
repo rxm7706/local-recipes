@@ -106,7 +106,7 @@ deferred:
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/671
+PR: old PR 671
 Merge SHA: d6f562df4b42a945117eb9e975131f734dc88177
 Tests: `pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/meta src/shared/packages/pyforge-marshal/tests/unit/test_mcp_tools.py src/shared/packages/pyforge-marshal/tests/unit/test_mcp_registration.py -q` — 1514 passed
 

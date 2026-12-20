@@ -161,7 +161,7 @@ is the same story re-entered as a “fresh review.”
 
 **Motivating incidents (2026-09-02):**
 
-- Steward **41.2** ([#1017](https://github.com/rxm7706/local-recipes/pull/1017)):
+- Steward **41.2** (old PR 1017):
   implementation done by review pass 4; passes 5–27 were 0-patch spec
   write-backs. Merge was `DIRTY` vs `main`. Fleet kept re-dispatching.
 - Mason **13.2**: implementation + three real patches landed on the worktree;

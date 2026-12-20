@@ -48,7 +48,7 @@ baseline_revision: e163eb9216
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/673
+PR: old PR 673
 Merge SHA: 48423b19b790ff1a068ec882fcbda85f9d0167ad
 Tests: `pixi run -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests/meta/test_tea_architecture_generator.py -q` — 6 passed; CI green on PR #673.
 

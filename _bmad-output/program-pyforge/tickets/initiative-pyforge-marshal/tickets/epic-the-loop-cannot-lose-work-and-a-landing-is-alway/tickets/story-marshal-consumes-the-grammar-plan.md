@@ -51,7 +51,7 @@ baseline_revision: 2f9346b291
 
 Status: done
 
-PR: https://github.com/rxm7706/local-recipes/pull/698
+PR: old PR 698
 Merge SHA: 1bd21964395403cf44e98246713eacdf35733a16
 Finalize SHA: d188560d2f
 Note: merged with `--admin` (Actions billing blocked CI; local verification green).

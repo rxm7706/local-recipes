@@ -1084,7 +1084,7 @@ Herald rebases to one Dream, one Spec, one PRD, one spine, one epic chain. Folde
   **Non-goals:** byte-identical derivation across machines; migrating the Design deck projects into Claude; a
   hand-kept roadmap. Owner `spec-pyforge-herald`.
 - **2026-11-29 (the posters are published and a weekly check keeps watch) — Ruled:** the herald currency PR
-  (rxm7706/local-recipes#2457) landed the repeatable loop, and left the operator's publish and the weekly check
+  (old PR 2457) landed the repeatable loop, and left the operator's publish and the weekly check
   undone. **Ruled** (operator, 2026-11-29: "complete remaining in one pr"; "Posters only"; "Sun 20:00 Chicago"): the
   ten station posters are published as private Claude Artifacts on the operator's account, the session carrying out
   the operator's act on that instruction, and each is recorded with `herald deck record-publish` in

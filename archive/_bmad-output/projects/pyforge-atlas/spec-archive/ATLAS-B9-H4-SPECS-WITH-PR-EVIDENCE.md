@@ -41,7 +41,7 @@ So that packaging velocity is measurable without the false "47% behind" failure 
 
 ### Implementation evidence (PR #82)
 
-Merged PR: `rxm7706/local-recipes#82`. Commits:
+Merged PR: `old PR 82`. Commits:
 
 - `73e477f 2026-07-18 story(B9): release-to-availability velocity columns (FR-20)`
 
@@ -106,7 +106,7 @@ So that migration readiness (e.g. python314) is a queryable four-way split with 
 
 ### Implementation evidence (PR #83)
 
-Merged PR: `rxm7706/local-recipes#83`. Commits:
+Merged PR: `old PR 83`. Commits:
 
 - `ecc161a 2026-07-18 story(B10): migration-readiness datasets + classification node (FR-21)`
 - `520a75b 2026-07-18 story(B10): harden inferred-label test with a confirmed-pending row (reviewer F1)`
@@ -196,7 +196,7 @@ So that I watch runs in the Dagster UI and the 1800 s silent-phase-drop defect i
 
 ### Implementation evidence (PR #84)
 
-Merged PR: `rxm7706/local-recipes#84`. Commits:
+Merged PR: `old PR 84`. Commits:
 
 - `166eb42 2026-07-18 story(C1): kedro-dagster orchestration glue + dagster-dryrun gate (FR-6)`
 
@@ -265,7 +265,7 @@ So that I inspect dataset schemas and lineage in the browser instead of reading 
 
 ### Implementation evidence (PR #85)
 
-Merged PR: `rxm7706/local-recipes#85`. Commits:
+Merged PR: `old PR 85`. Commits:
 
 - `d4d7372 2026-07-18 story(C2): integrate kedro-viz behind a pixi 'viz' task (FR-6 / AC-3)`
 
@@ -316,7 +316,7 @@ So that every read surface translates through one semantic interface with proven
 
 ### Implementation evidence (PR #86)
 
-Merged PR: `rxm7706/local-recipes#86`. Commits:
+Merged PR: `old PR 86`. Commits:
 
 - `580e5ba 2026-07-18 story(D1): Boring Semantic Layer models for the core atlas metrics (FR-8)`
 
@@ -407,7 +407,7 @@ So that every read-only question is answerable from a page meeting the agent-leg
 
 ### Implementation evidence (PR #87)
 
-Merged PR: `rxm7706/local-recipes#87`. Commits:
+Merged PR: `old PR 87`. Commits:
 
 - `7b6b3ca 2026-07-18 story(D2): BSL-driven Vizro dashboard + core CLI-port pages (FR-9)`
 
@@ -501,7 +501,7 @@ So that ad-hoc questions need no SQL and are callable from Claude Code.
 
 ### Implementation evidence (PR #88)
 
-Merged PR: `rxm7706/local-recipes#88`. Commits:
+Merged PR: `old PR 88`. Commits:
 
 - `d58a4bd 2026-07-18 story(D3): Vizro-AI NL interface + query_vizro_ai MCP tool (FR-9)`
 
@@ -585,7 +585,7 @@ So that insights, contract violations, and policy breaches arrive as structured 
 
 ### Implementation evidence (PR #90)
 
-Merged PR: `rxm7706/local-recipes#90`. Commits:
+Merged PR: `old PR 90`. Commits:
 
 - `210b3a3 2026-07-18 story(E1): A2A structured-payload surface between the two agents (FR-11)`
 - `01f8f82 2026-07-18 story(E1): harden AD-20 guard + enforce schema_version + close model_construct bypass (review)`
@@ -667,7 +667,7 @@ So that lineage, per-node metrics, and end-to-end traces are observable down to 
 
 ### Implementation evidence (PR #91)
 
-Merged PR: `rxm7706/local-recipes#91`. Commits:
+Merged PR: `old PR 91`. Commits:
 
 - `153a5ad 2026-07-18 story(E2): OpenLineage + OpenTelemetry instrumentation via the hook layer (FR-12)`
 
@@ -756,7 +756,7 @@ So that DuckDB/Parquet is the sole store and AC-7's claims are evidence, not pro
 
 ### Implementation evidence (PR #92)
 
-Merged PR: `rxm7706/local-recipes#92`. Commits:
+Merged PR: `old PR 92`. Commits:
 
 - `13a5ce3 2026-07-18 story(F1): the DuckDB-singularity gate + attended-benchmark deferral (FR-5)`
 
@@ -832,7 +832,7 @@ So that bad data halts the pipeline before persisting, with an A2A alert.
 
 ### Implementation evidence (PR #93)
 
-Merged PR: `rxm7706/local-recipes#93`. Commits:
+Merged PR: `old PR 93`. Commits:
 
 - `1e122c8 2026-07-18 story(F2): data-validation hook + inline Pandera contracts (FR-10)`
 
@@ -928,7 +928,7 @@ So that semantic retrieval over embedded artifacts runs in the same single engin
 
 ### Implementation evidence (PR #94)
 
-Merged PR: `rxm7706/local-recipes#94`. Commits:
+Merged PR: `old PR 94`. Commits:
 
 - `df58bfc 2026-07-18 story(F3): DuckDB vss vector similarity search (RAG) (FR-5)`
 - `2acfeaa 2026-07-18 story(F3): tighten identifier regex $ -> \\Z (independent review, LOW defense-in-depth)`
@@ -997,7 +997,7 @@ So that one schema-validated `ComplianceReport` and one frozen exit code replace
 
 ### Implementation evidence (PR #95)
 
-Merged PR: `rxm7706/local-recipes#95`. Commits:
+Merged PR: `old PR 95`. Commits:
 
 - `fd8e1c9 2026-07-18 story(F4): dependency-hygiene node + unified CI policy gate (FR-16/18/10)`
 
@@ -1099,7 +1099,7 @@ So that the intelligence surface needs no backend at all.
 
 ### Implementation evidence (PR #96)
 
-Merged PR: `rxm7706/local-recipes#96`. Commits:
+Merged PR: `old PR 96`. Commits:
 
 - `203be0c 2026-07-18 story(G1): DuckDB-WASM in-browser read surface + wasm-smoke gate (FR-14)`
 
@@ -1216,7 +1216,7 @@ So that the WASM runtime reads live data with zero backend.
 
 ### Implementation evidence (PR #97)
 
-Merged PR: `rxm7706/local-recipes#97`. Commits:
+Merged PR: `old PR 97`. Commits:
 
 - `6146f83 2026-07-18 story(G2): host-agnostic static-host Parquet emitter + HTTP-Range gate (FR-14)`
 - `33b3fd8 2026-07-18 story(G2): reject over-long dataset names up front (independent review, LOW)`
@@ -1315,7 +1315,7 @@ So that ingestion is near-real-time and incremental instead of purely scheduled.
 
 ### Implementation evidence (PR #98)
 
-Merged PR: `rxm7706/local-recipes#98`. Commits:
+Merged PR: `old PR 98`. Commits:
 
 - `40b9eae 2026-07-18 G3: Dagster sensors for near-real-time upstream ingestion (FR-6) (#98)`
 
@@ -1413,7 +1413,7 @@ So that the knowledge-base factory has its storage shape and workforce.
 
 ### Implementation evidence (PR #99)
 
-Merged PR: `rxm7706/local-recipes#99`. Commits:
+Merged PR: `old PR 99`. Commits:
 
 - `fe52bbd 2026-07-18 H1: scaffold the Karpathy wiki + the 5 factory personas (FR-22(a)) (#99)`
 
@@ -1515,7 +1515,7 @@ So that the wiki maintains itself with agent labor.
 
 ### Implementation evidence (PR #100)
 
-Merged PR: `rxm7706/local-recipes#100`. Commits:
+Merged PR: `old PR 100`. Commits:
 
 - `2f4240f 2026-07-18 H2: agno compile/lint/Q&A wiki crews (FR-22(b)) (#100)`
 
@@ -1624,7 +1624,7 @@ So that humans read the factory's knowledge in the presentation layer.
 
 ### Implementation evidence (PR #101)
 
-Merged PR: `rxm7706/local-recipes#101`. Commits:
+Merged PR: `old PR 101`. Commits:
 
 - `4e95efb 2026-07-18 H3: La Suite / Wagtail REST wiki sync (FR-22(c)) (#101)`
 
@@ -1740,7 +1740,7 @@ So that the factory layer runs itself.
 
 ### Implementation evidence (PR #102)
 
-Merged PR: `rxm7706/local-recipes#102`. Commits:
+Merged PR: `old PR 102`. Commits:
 
 - `6cc2dbf 2026-07-18 H4: orchestrate the Wave-H wiki crews via Dagster (FR-22(d)/FR-6) (#102)`
 

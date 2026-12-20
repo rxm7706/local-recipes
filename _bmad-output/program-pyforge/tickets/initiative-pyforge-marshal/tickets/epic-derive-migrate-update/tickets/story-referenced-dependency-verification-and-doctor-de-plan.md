@@ -60,7 +60,7 @@ findings only — never blocks apply.
 - `src/shared/packages/pyforge-marshal/tests/unit/test_seed_verbs_check.py` — DRIFT finding test
 - `src/shared/packages/pyforge-marshal/pyproject.toml` + member `pixi.toml` — `packaging>=24.0`
 
-**PR:** https://github.com/rxm7706/local-recipes/pull/639 — merged `899bdda78b4` (merge commit), feature `756657c60e`.
+**PR:** old PR 639 — merged `899bdda78b4` (merge commit), feature `756657c60e`.
 
 ## Criteria from v6 epics.md (Story 11.5)
 

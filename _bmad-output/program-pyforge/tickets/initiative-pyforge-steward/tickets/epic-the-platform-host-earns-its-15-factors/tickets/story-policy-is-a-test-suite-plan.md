@@ -48,7 +48,7 @@ baseline_revision: 0e1a41be0f
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/693
+PR: old PR 693
 Merge SHA: b439626af427d784ae398728dfd2da34b161ea45
 Note: merged with `--admin` (Actions billing blocked CI; local verification green).
 Tests: `pytest tests/policy` → 28 passed
