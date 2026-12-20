@@ -292,7 +292,7 @@ def test_gh_failure_for_one_name_does_not_abort_the_run(monkeypatch):
         if cmd[1] == "issue" and "bad-pkg" in cmd[cmd.index("--title") + 1]:
             raise subprocess.CalledProcessError(1, cmd, stderr="failed")
         stdout = (
-            "OT-FT-CDO/mgmt-wf-python-modernization"
+            "OT-FT-CDO/mgmt-wf-python-modernization/issues/999"
             if cmd[1] == "issue"
             else ""
         )
@@ -1509,7 +1509,7 @@ def test_main_labels_filed_but_not_added_apart_from_could_not_file(monkeypatch, 
     monkeypatch.setattr(identity, "identity_complete_export_parquet_path", lambda: path)
     monkeypatch.setattr(identity, "REPO_ROOT", tmp_path)
     monkeypatch.setattr(identity.time, "sleep", lambda _s: None)
-    issue_base = "OT-FT-CDO/mgmt-wf-python-modernization"
+    issue_base = "OT-FT-CDO/mgmt-wf-python-modernization/issues/"
     numbers = {"pkg-ok": 1, "pkg-noadd": 2}
 
     def fake_run(cmd, **kwargs):

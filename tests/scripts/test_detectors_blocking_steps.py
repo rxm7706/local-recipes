@@ -7,16 +7,16 @@ directly. No ``act``:
 
 * the citation step (``deferred-work``, doctor Story 77.1) exits 2 on a tree whose tracked ledger holds a bare
   ``resolution:`` line dated on the cutoff, naming ``resolution-line-uncited``;
-* the hunk-survival step (doctor Story 77.2) exits 2 on a clone of this repository whose ``origin/main`` is
-  ``29ed526669`` and whose ``HEAD`` is ``870b8c6437``, the burn-down of PR #2460, naming the three reverted fixes and the
-  out-of-scope test-only row;
+* the hunk-survival step (doctor Story 77.2) exits 2 on a small repository the test builds, whose ``origin/main`` is its
+  seed commit and whose ``HEAD`` is a "clear the red lanes" commit that reverts two resolved rows' fixes, naming the two
+  reverted fixes and the test-only row whose commit also changed production code;
 * the hunk-survival step also exits 2 on the Cursor pilot audit's probes (doctor Story 78.1, row
-  ``DW-doctor-cursor-pilot-2026-11-30-1``): commits on ``39eade43aa``, dated on ``RESOLUTION_EVIDENCE_CUTOFF``, whose
-  resolution lines cite a path, a test node and a SHA that do not exist, naming ``hunk-survival-citation`` for each and
-  ``hunk-survival-unbacked-fix`` for the ``fixed:`` line committed alone;
+  ``DW-doctor-cursor-pilot-2026-11-30-1``): commits on a seed commit of the test's repository, dated on
+  ``RESOLUTION_EVIDENCE_CUTOFF``, whose resolution lines cite a path, a test node and a SHA that do not exist, naming
+  ``hunk-survival-citation`` for each and ``hunk-survival-unbacked-fix`` for the ``fixed:`` line committed alone;
 * the hunk-survival step exits 2 on the same audit's repeated-line probes (doctor Story 78.2, row
-  ``DW-doctor-cursor-pilot-2026-11-30-2``): commits on ``61a9c63eeb`` that revert only the ``OsvEngine`` site of
-  ``03a5cff7a6`` or only the ``cli.py:1857`` line of ``6469e67443``, each line still standing elsewhere in its file;
+  ``DW-doctor-cursor-pilot-2026-11-30-2``): commits that revert only one site of a line two fixes added in a file that
+  repeats it, the line still standing at the other site;
 * the hunk-survival step runs with ``--fail-unevaluable`` and exits 2 on a clone with no ``refs/remotes/origin/main``,
   naming ``hunk-survival-unevaluable`` (doctor Story 78.2, row ``DW-doctor-cursor-pilot-2026-11-30-3``);
 * the burn-down-audit step (doctor Story 78.3, row ``DW-doctor-cursor-pilot-2026-11-30-4``) exits 2 on a tree whose
@@ -28,13 +28,13 @@ directly. No ``act``:
   whole planning tree, whose count is not zero while another station's rewrite is unmerged.)
 
 The move to BMAD v7 put each deferred-work ledger in its initiative folder, and both sources read it only there (doctor
-Story 83.7). So the citation case writes its ledger into a store the testing kit builds, and each hunk-survival replay
-first gives its pre-move commits replacements whose trees hold every ledger at its v7 home (``_ledgers_at_v7_homes``);
-the commits, the cases and their verdicts are unchanged.
+Story 83.7). So the citation case writes its ledger into a store the testing kit builds, and each hunk-survival case
+builds its own small repository with the ledger at that home.
 
-The hunk-survival case needs this repository's history (the Detectors scripts-suite job checks out with
-``fetch-depth: 0``). Doctor's sources must be importable, so the module skips in the stdlib-only ``pyforge-ci``
-environment and runs in ``scripts-lib-test`` (``pyforge-guild``).
+The hunk-survival cases once replayed this repository's own commits (the burn-down of PR #2460 and the Cursor pilot
+audit's range); the repository's history is now one root commit, so none of those SHAs can exist in a clone, and each
+case builds the same shape of history in a repository under ``tmp_path`` instead. Doctor's sources must be importable,
+so the module skips in the stdlib-only ``pyforge-ci`` environment and runs in ``scripts-lib-test`` (``pyforge-guild``).
 """
 
 from __future__ import annotations
@@ -43,7 +43,7 @@ import json
 import os
 import subprocess
 import sys
-from pathlib import Path, PurePosixPath
+from pathlib import Path
 
 import pytest
 
@@ -55,29 +55,24 @@ yaml = pytest.importorskip("yaml")
 _ROOT = Path(__file__).resolve().parents[2]
 _WORKFLOW = _ROOT / ".github" / "workflows" / "detectors.yml"
 _INTERPRETER = "${{ steps.py.outputs.cmd }}"
-_BURN_DOWN_BASE = "29ed526669"
-_BURN_DOWN_HEAD = "870b8c6437"
-_BURN_DOWN_ROWS = ("DW-atlas-egm-2026-11-1", "DW-FU-53-3", "DW-2-9-1", "DW-marshal-87-14")
-#: Every row whose fix the burn-down range undid (doctor Story 77.2's 15, which Story 78.2's count rule keeps by id).
-_BURN_DOWN_SURVIVAL = frozenset(
-    {
-        "DW-2-2-10", "DW-2-2-6", "DW-2-2-7", "DW-2-3-3", "DW-2-9-1", "DW-3-7-3", "DW-3-8-1", "DW-5-5-4", "DW-5-9-1",
-        "DW-FU-4-10", "DW-FU-53-3", "DW-atlas-egm-2026-11-1", "DW-mason-25-4-2", "DW-mason-25-4-4",
-        "DW-mason-egm-2026-11-2",
-    }
-)  # fmt: skip
-#: The Cursor pilot audit's base (warden Story 38.1, § Audit, finding D1) and the two warden rows its probes close, in
-#: warden's ledger where the move to BMAD v7 put it.
-_PILOT_BASE = "39eade43aa"
-_PILOT_LEDGER = store.deferred_work_ledger_rel("warden")
-_PILOT_FIXED_ROW = "DW-warden-cutover-2026-11-10-12"
-_PILOT_ALREADY_ROW = "DW-warden-cutover-2026-11-10-13"
-#: The Cursor pilot's range and the two fixes whose line repeats in its file (warden Story 38.1, § Audit, finding D2;
-#: doctor Story 78.2, row ``DW-doctor-cursor-pilot-2026-11-30-2``).
-_REPEAT_BASE = "71ddb7d220"
-_REPEAT_HEAD = "61a9c63eeb"
-_REPEAT_FIXES = ("03a5cff7a6", "6469e67443")
-_WARDEN = "src/shared/packages/pyforge-warden/src/pyforge/warden"
+#: The warden ledger where the move to BMAD v7 put it; the repositories the cases build keep their ledger there.
+_LEDGER = store.deferred_work_ledger_rel("warden")
+#: The days the built repositories' commits carry: before ``RESOLUTION_EVIDENCE_CUTOFF`` the citation pass counts a line
+#: as grandfathered (the survival cases read nothing else), and on it the citation probes are judged.
+_BEFORE_CUTOFF = "2026-11-20"
+_ON_CUTOFF = chain.RESOLUTION_EVIDENCE_CUTOFF
+#: The rows of the cases below: the burn-down's two reverted fixes and its test-only row, the pilot's two probes, and the
+#: two fixes whose line repeats in its file.
+_BURN_DOWN_REVERTED = ("DW-b-1", "DW-b-2")
+_BURN_DOWN_TEST_ONLY = "DW-b-3"
+_PILOT_FIXED_ROW = "DW-w-12"
+_PILOT_ALREADY_ROW = "DW-w-13"
+_REPEAT_ENGINE_ROW = "DW-r-1"
+_REPEAT_CLI_ROW = "DW-r-2"
+_ENGINES = "src/app/engines.py"
+_CLI = "src/app/cli.py"
+_KEYS = "src/app/keys.py"
+_TESTS = "tests/test_engines.py"
 
 
 def _step_argv(source: str) -> list[str]:
@@ -101,49 +96,60 @@ def _git(cwd: Path, *args: str, stdin: str | None = None, env: dict[str, str] | 
     ).stdout
 
 
-def _ledgers_at_v7_homes(clone: Path, base: str, head: str) -> None:
-    """Give ``base`` and every commit of ``base..head`` in ``clone`` a replacement (``git replace``) whose tree holds
-    each station's deferred-work ledger where the move to BMAD v7 put it, its initiative folder: the project folder's
-    one ledger (the v6 home ``hunk_survival`` reads a moved ledger's lines from) leaves the tree and the same blob
-    sits at ``store.deferred_work_ledger_rel``. Each replacement keeps every other file, the parents, the authors,
-    the dates and the message, so each commit keeps its SHA: the replay's refs, the commits a ledger line cites and
-    the probes built on them read as before. Plumbing only: no work tree is touched."""
-    homes = {
-        f"{hunk_survival._PROJECTS_PREFIX}/{store.project_slug(name)}/": store.deferred_work_ledger_rel(name)
-        for name in store.initiative_names()
+def _dated_env(day: str) -> dict[str, str]:
+    stamp = f"{day}T12:00:00+00:00"
+    return {
+        **os.environ,
+        "GIT_AUTHOR_NAME": "Probe",
+        "GIT_AUTHOR_EMAIL": "probe@example.com",
+        "GIT_COMMITTER_NAME": "Probe",
+        "GIT_COMMITTER_EMAIL": "probe@example.com",
+        "GIT_AUTHOR_DATE": stamp,
+        "GIT_COMMITTER_DATE": stamp,
     }
-    top = PurePosixPath(hunk_survival._PROJECTS_PREFIX).parts[0]
-    assert {PurePosixPath(home).parts[0] for home in homes.values()} == {top}, homes
-    ledger = PurePosixPath(store.deferred_work_ledger_rel("warden")).name
-    index = clone / "v7-homes-index"
-    env = {**os.environ, "GIT_INDEX_FILE": str(index)}
-    base_sha = _git(clone, "rev-parse", f"{base}^{{commit}}").strip()
-    commits = [base_sha, *_git(clone, "rev-list", "--reverse", "--topo-order", f"{base_sha}..{head}").split()]
-    for commit in commits:
-        moves: list[str] = []
-        moved: set[str] = set()
-        for line in _git(clone, "ls-tree", "-r", commit, "--", hunk_survival._PROJECTS_PREFIX).splitlines():
-            meta, path = line.split("\t", 1)
-            mode, _kind, blob = meta.split()
-            folder = next((f for f in homes if path.startswith(f)), None)
-            if folder is not None and PurePosixPath(path).name == ledger:
-                assert folder not in moved, f"{commit[:10]}: two ledgers under {folder}"
-                moved.add(folder)
-                moves += [f"0 {'0' * 40}\t{path}\n", f"{mode} {blob}\t{homes[folder]}\n"]
-        # Only the top folder is read into the index: the replacement's root tree is the commit's with that one entry
-        # swapped, so the cost is the planning tree's, not the repository's.
-        index.unlink(missing_ok=True)
-        _git(clone, "read-tree", f"--prefix={top}/", f"{commit}:{top}", env=env)
-        _git(clone, "update-index", "--index-info", stdin="".join(moves), env=env)
-        subtree = _git(clone, "write-tree", f"--prefix={top}/", env=env).strip()
-        entries = _git(clone, "ls-tree", commit).splitlines()
-        swapped = [entry if entry.split("\t", 1)[1] != top else f"040000 tree {subtree}\t{top}" for entry in entries]
-        tree = _git(clone, "mktree", stdin="".join(f"{entry}\n" for entry in swapped)).strip()
-        old_tree, rest = _git(clone, "cat-file", "commit", commit).split("\n", 1)
-        assert old_tree.startswith("tree "), old_tree
-        replacement = _git(clone, "hash-object", "-t", "commit", "-w", "--stdin", stdin=f"tree {tree}\n{rest}")
-        _git(clone, "replace", "-f", commit, replacement.strip())
-    index.unlink(missing_ok=True)
+
+
+def _ledger(rows: dict[str, tuple[str, str | None]]) -> str:
+    """A deferred-work ledger: each ``ident`` maps to its ``location:`` and, once resolved, its ``resolution:`` line."""
+    lines = ["# Deferred work", ""]
+    for ident, (location, resolution) in rows.items():
+        status = "resolved" if resolution else "open"
+        lines += [f"### {ident}: a finding", f"- location: `{location}`", f"  status: {status}"]
+        if resolution:
+            lines.append(f"  resolution: {resolution}")
+        lines.append("")
+    return "\n".join(lines)
+
+
+class _Repo:
+    """A small repository under ``tmp_path`` with its deferred-work ledger at the warden home: the cases that read git
+    history build the history they need instead of replaying this repository's, which is one root commit."""
+
+    def __init__(self, path: Path) -> None:
+        self.path = path
+        path.mkdir(parents=True)
+        for args in (
+            ("init", "-q", "--initial-branch=main"),
+            ("config", "user.email", "probe@example.com"),
+            ("config", "user.name", "Probe"),
+            ("config", "commit.gpgsign", "false"),
+            ("config", "core.hooksPath", "/dev/null"),
+        ):
+            _git(path, *args)
+
+    def commit(self, message: str, files: dict[str, str], rows: dict[str, tuple[str, str | None]], day: str) -> str:
+        """A commit of ``files`` and a ledger of ``rows``, dated ``day``; the work tree and the branch move with it."""
+        for rel, text in {**files, _LEDGER: _ledger(rows)}.items():
+            target = self.path.joinpath(*rel.split("/"))
+            target.parent.mkdir(parents=True, exist_ok=True)
+            target.write_text(text, encoding="utf-8")
+        _git(self.path, "add", "-A")
+        _git(self.path, "commit", "-q", "-m", message, env=_dated_env(day))
+        return _git(self.path, "rev-parse", "HEAD").strip()
+
+    def step(self, *args: str) -> subprocess.CompletedProcess[str]:
+        """The blocking hunk-survival step's own command, with ``args`` after it and the findings as JSON."""
+        return _run([*_step_argv("hunk-survival"), *args, "--json"], self.path)
 
 
 def test_detectors_blocking_citation_step_reds_a_bare_post_cutoff_closure(tmp_path: Path) -> None:
@@ -166,25 +172,55 @@ def test_detectors_blocking_citation_step_reds_a_bare_post_cutoff_closure(tmp_pa
 
 
 def test_detectors_blocking_hunk_survival_step_reds_the_burn_down_range(tmp_path: Path) -> None:
-    for sha in (_BURN_DOWN_BASE, _BURN_DOWN_HEAD):
-        assert _git(_ROOT, "cat-file", "-t", sha).strip() == "commit", f"{sha} is not in this clone's history"
-    clone = tmp_path / "clone"
-    common = Path(_git(_ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
-    _git(tmp_path, "clone", "--quiet", "--shared", "--no-checkout", str(common), str(clone))
-    _ledgers_at_v7_homes(clone, _BURN_DOWN_BASE, _BURN_DOWN_HEAD)
-    _git(clone, "update-ref", "refs/remotes/origin/main", _BURN_DOWN_BASE)
-    _git(clone, "update-ref", "--no-deref", "HEAD", _BURN_DOWN_HEAD)
+    """The burn-down of PR #2460 in miniature: two rows resolved with a fix, a test-only row resolved in a commit that
+    also changed production code, then one later commit that puts the two fixes' old lines back."""
+    repo = _Repo(tmp_path / "repo")
+    old = {
+        _ENGINES: "def run():\n    engine = OldEngine()\n    return engine.go()\n",
+        _CLI: "def main():\n    parser = OldParser()\n    return parser.parse()\n",
+        _KEYS: "KEY = 1\n",
+        _TESTS: "def test_run():\n    assert True\n",
+    }
+    rows: dict[str, tuple[str, str | None]] = {
+        "DW-b-1": (_ENGINES, None),
+        "DW-b-2": (_CLI, None),
+        _BURN_DOWN_TEST_ONLY: (_TESTS, None),
+    }
+    base = repo.commit("seed", old, rows, _BEFORE_CUTOFF)
+    _git(repo.path, "update-ref", "refs/remotes/origin/main", base)
 
-    result = _run([*_step_argv("hunk-survival"), "--json"], clone)
+    def fixed(path: str) -> str:
+        return f"{_BEFORE_CUTOFF} — fixed: `{path}`"
+
+    new_engines = "def run():\n    engine = NewEngine(timeout=30)\n    return engine.go()\n"
+    rows["DW-b-1"] = (_ENGINES, fixed(_ENGINES))
+    repo.commit("fix the engine row", {**old, _ENGINES: new_engines}, rows, _BEFORE_CUTOFF)
+    new_cli = "def main():\n    parser = NewParser(strict=True)\n    return parser.parse()\n"
+    rows["DW-b-2"] = (_CLI, fixed(_CLI))
+    repo.commit("fix the cli row", {**old, _ENGINES: new_engines, _CLI: new_cli}, rows, _BEFORE_CUTOFF)
+    fixed_files = {
+        _ENGINES: new_engines,
+        _CLI: new_cli,
+        _KEYS: "KEY = 2\n",
+        _TESTS: "def test_run():\n    assert run() is None\n",
+    }
+    rows[_BURN_DOWN_TEST_ONLY] = (_TESTS, fixed(_TESTS))
+    repo.commit("fix the test-only row, and a key beside it", fixed_files, rows, _BEFORE_CUTOFF)
+    reverted = {**fixed_files, _ENGINES: old[_ENGINES], _CLI: old[_CLI]}
+    repo.commit("clear the red lanes", reverted, rows, _BEFORE_CUTOFF)
+
+    result = repo.step()
 
     assert result.returncode == 2, result.stdout[-2000:] + result.stderr[-2000:]
     findings = json.loads(result.stdout)
     failed = {f["evidence"]["id"] for f in findings if f["status"] == "fail"}
-    assert set(_BURN_DOWN_ROWS) <= failed, sorted(set(_BURN_DOWN_ROWS) - failed)
-    # Doctor Story 78.2's review, M1: the exact set Story 77.2's rule reads there, so a count rule that drifts toward
-    # reading refinements as reverts reds here, not only in the one-off replay.
+    assert {*_BURN_DOWN_REVERTED, _BURN_DOWN_TEST_ONLY} <= failed, sorted(failed)
+    # Doctor Story 78.2's review, M1: the exact set of reverted fixes, so a count rule that drifts toward reading
+    # refinements as reverts reds here, not only in the one-off replay.
     survival = {f["evidence"]["id"] for f in findings if f["check"] == "hunk-survival" and f["status"] == "fail"}
-    assert survival == _BURN_DOWN_SURVIVAL, (sorted(survival - _BURN_DOWN_SURVIVAL), sorted(_BURN_DOWN_SURVIVAL - survival))
+    assert survival == set(_BURN_DOWN_REVERTED), sorted(survival)
+    scope = {f["evidence"]["id"] for f in findings if f["check"] == "hunk-survival-scope" and f["status"] == "fail"}
+    assert scope == {_BURN_DOWN_TEST_ONLY}, sorted(scope)
 
 
 def test_detectors_blocking_hunk_survival_step_reds_a_lost_base(tmp_path: Path) -> None:
@@ -318,17 +354,16 @@ def _close_row(text: str, ident: str, line: str) -> str:
     return f"{text[:status]}  status: resolved\n  resolution: {line}{text[end:]}"
 
 
-def _probe_commit(clone: Path, ident: str, line: str, day: str) -> str:
-    """A commit on ``_PILOT_BASE`` (its ledgers at their v7 homes, ``_ledgers_at_v7_homes``) that changes only the warden
-    ledger, closing ``ident`` with ``line``; built with plumbing in the clone, so no work tree and no checkout is
-    touched."""
-    ledger = _git(clone, "show", f"{_PILOT_BASE}:{_PILOT_LEDGER}")
-    return _commit_file(clone, _PILOT_BASE, _PILOT_LEDGER, _close_row(ledger, ident, line), day, f"probe: close {ident}")
+def _probe_commit(repo: _Repo, base: str, ident: str, line: str, day: str) -> str:
+    """A commit on ``base`` that changes only the warden ledger, closing ``ident`` with ``line``; built with plumbing in
+    the repository, so no work tree and no checkout is touched."""
+    ledger = _git(repo.path, "show", f"{base}:{_LEDGER}")
+    return _commit_file(repo.path, base, _LEDGER, _close_row(ledger, ident, line), day, f"probe: close {ident}")
 
 
 def _commit_file(clone: Path, parent: str, path: str, text: str, day: str, message: str) -> str:
-    """A commit on ``parent`` whose only change is ``path`` holding ``text``; built with plumbing in the clone, so no
-    work tree and no checkout is touched."""
+    """A commit on ``parent`` whose only change is ``path`` holding ``text``; built with plumbing in the repository, so
+    no work tree and no checkout is touched."""
     blob = subprocess.run(
         ["git", "hash-object", "-w", "--stdin"],
         cwd=clone,
@@ -345,20 +380,10 @@ def _commit_file(clone: Path, parent: str, path: str, text: str, day: str, messa
         ["git", "write-tree"], cwd=clone, env=env, capture_output=True, text=True, check=True
     ).stdout.strip()
     index.unlink()
-    stamp = f"{day}T12:00:00+00:00"
-    dated = {
-        **os.environ,
-        "GIT_AUTHOR_NAME": "Probe",
-        "GIT_AUTHOR_EMAIL": "probe@example.com",
-        "GIT_COMMITTER_NAME": "Probe",
-        "GIT_COMMITTER_EMAIL": "probe@example.com",
-        "GIT_AUTHOR_DATE": stamp,
-        "GIT_COMMITTER_DATE": stamp,
-    }
     return subprocess.run(
         ["git", "commit-tree", tree, "-p", parent, "-m", message],
         cwd=clone,
-        env=dated,
+        env=_dated_env(day),
         capture_output=True,
         text=True,
         check=True,
@@ -366,26 +391,27 @@ def _commit_file(clone: Path, parent: str, path: str, text: str, day: str, messa
 
 
 def test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes(tmp_path: Path) -> None:
-    assert _git(_ROOT, "cat-file", "-t", _PILOT_BASE).strip() == "commit", f"{_PILOT_BASE} is not in this clone"
-    clone = tmp_path / "clone"
-    common = Path(_git(_ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
-    _git(tmp_path, "clone", "--quiet", "--shared", "--no-checkout", str(common), str(clone))
-    _ledgers_at_v7_homes(clone, _PILOT_BASE, _PILOT_BASE)
-    day = chain.RESOLUTION_EVIDENCE_CUTOFF
+    repo = _Repo(tmp_path / "repo")
+    open_rows: dict[str, tuple[str, str | None]] = {
+        _PILOT_FIXED_ROW: (_ENGINES, None),
+        _PILOT_ALREADY_ROW: (_ENGINES, None),
+    }
+    base = repo.commit("seed", {_ENGINES: "def run():\n    return 1\n"}, open_rows, _BEFORE_CUTOFF)
     probes = {
         # The audit's lines keep its date, 2026-11-30; the probe commits are dated on the cutoff, which judges them.
         "fixed": _probe_commit(
-            clone,
+            repo,
+            base,
             _PILOT_FIXED_ROW,
             "2026-11-30 — fixed: `warden/nonexistent.py:9999`; "
             "`src/shared/packages/pyforge-warden/tests/unit/test_nonexistent.py::test_fabricated_node`",
-            day,
+            _ON_CUTOFF,
         ),
-        "already": _probe_commit(clone, _PILOT_ALREADY_ROW, "2026-11-30 — already fixed: deadbeef12", day),
+        "already": _probe_commit(repo, base, _PILOT_ALREADY_ROW, "2026-11-30 — already fixed: deadbeef12", _ON_CUTOFF),
     }
     seen: dict[str, set[str]] = {}
     for name, probe in probes.items():
-        result = _run([*_step_argv("hunk-survival"), "--base", _PILOT_BASE, "--head", probe, "--json"], clone)
+        result = repo.step("--base", base, "--head", probe)
         assert result.returncode == 2, (name, result.stdout[-2000:] + result.stderr[-2000:])
         findings = json.loads(result.stdout)
         for finding in findings:
@@ -402,39 +428,76 @@ def test_detectors_blocking_hunk_survival_step_reds_the_pilot_citation_probes(tm
     assert seen.get("hunk-survival-unbacked-fix") == {_PILOT_FIXED_ROW}, seen
 
 
-def _revert_osv_engine_site(text: str) -> str:
-    """``engines.py`` with only the ``OsvEngine`` pre-flight site of ``03a5cff7a6`` reverted; the same argv line stays in
-    ``run_doctor_checks``."""
-    head, sep, tail = text.partition("class OsvEngine")
-    assert sep and head.count("argv=OSV_SCANNER_VERSION_ARGV,") == 1, "the probe's two sites moved"
-    assert tail.count("argv=OSV_SCANNER_VERSION_ARGV,") == 1, "the probe's OsvEngine site moved"
-    return head + sep + tail.replace("argv=OSV_SCANNER_VERSION_ARGV,", 'argv=["osv-scanner", "--version"],')
+#: Two files that each repeat a line: the fix gives ``preflight``'s call ``run_checks``'s argv line, and gives
+#: ``run_scan``'s call the keyword line ``scan_one``'s call carries.
+_REPEAT_ENGINES_OLD = """\
+def preflight():
+    return run(
+        argv=["osv-scanner", "--version"],
+        timeout=5,
+    )
 
 
-def _revert_cli_nudge_line(text: str) -> str:
-    """``cli.py`` without the ``warn_as_error=config.warn_as_error,`` line ``6469e67443`` added to ``_run_scan``'s
-    report call; the same keyword line stays in the earlier call."""
-    line = "                    warn_as_error=config.warn_as_error,\n"
-    assert text.count(line) == 1 and text.count("warn_as_error=config.warn_as_error,") == 2, "the probe's line moved"
-    return text.replace(line, "")
+def run_checks():
+    return run(
+        argv=VERSION_ARGV,
+        timeout=5,
+    )
+"""
+_REPEAT_ENGINES_FIXED = _REPEAT_ENGINES_OLD.replace('argv=["osv-scanner", "--version"],', "argv=VERSION_ARGV,")
+_REPEAT_CLI_OLD = """\
+def scan_one(config, data):
+    report(
+        data,
+        warn_as_error=config.warn_as_error,
+    )
+
+
+def run_scan(config, data):
+    report(
+        data,
+    )
+"""
+_REPEAT_CLI_FIXED = _REPEAT_CLI_OLD.replace(
+    "        data,\n    )\n", "        data,\n        warn_as_error=config.warn_as_error,\n    )\n"
+)
+
+
+def _revert_engines_site(text: str) -> str:
+    """``engines.py`` with only ``preflight``'s site reverted; the same argv line stays in ``run_checks``."""
+    assert text == _REPEAT_ENGINES_FIXED and text.count("argv=VERSION_ARGV,") == 2, "the probe's two sites moved"
+    return text.replace("argv=VERSION_ARGV,", 'argv=["osv-scanner", "--version"],', 1)
+
+
+def _revert_cli_line(text: str) -> str:
+    """``cli.py`` without the keyword line the fix added to ``run_scan``'s report call; the same keyword line stays in
+    ``scan_one``'s call."""
+    line = "        warn_as_error=config.warn_as_error,\n"
+    assert text == _REPEAT_CLI_FIXED and text.count(line) == 2, "the probe's line moved"
+    head, _, tail = text.rpartition(line)
+    return head + tail
 
 
 def test_detectors_blocking_hunk_survival_step_reds_the_pilot_repeated_line_probes(tmp_path: Path) -> None:
-    for sha in (_REPEAT_BASE, _REPEAT_HEAD, *_REPEAT_FIXES):
-        assert _git(_ROOT, "cat-file", "-t", sha).strip() == "commit", f"{sha} is not in this clone's history"
-    clone = tmp_path / "clone"
-    common = Path(_git(_ROOT, "rev-parse", "--path-format=absolute", "--git-common-dir").strip())
-    _git(tmp_path, "clone", "--quiet", "--shared", "--no-checkout", str(common), str(clone))
-    _ledgers_at_v7_homes(clone, _REPEAT_BASE, _REPEAT_HEAD)
+    repo = _Repo(tmp_path / "repo")
+    files = {_ENGINES: _REPEAT_ENGINES_OLD, _CLI: _REPEAT_CLI_OLD}
+    rows: dict[str, tuple[str, str | None]] = {_REPEAT_ENGINE_ROW: (_ENGINES, None), _REPEAT_CLI_ROW: (_CLI, None)}
+    base = repo.commit("seed", files, rows, _BEFORE_CUTOFF)
+    rows[_REPEAT_ENGINE_ROW] = (_ENGINES, f"{_BEFORE_CUTOFF} — fixed: `{_ENGINES}`")
+    files[_ENGINES] = _REPEAT_ENGINES_FIXED
+    repo.commit("fix the engine row", files, rows, _BEFORE_CUTOFF)
+    rows[_REPEAT_CLI_ROW] = (_CLI, f"{_BEFORE_CUTOFF} — fixed: `{_CLI}`")
+    files[_CLI] = _REPEAT_CLI_FIXED
+    head = repo.commit("fix the cli row", files, rows, _BEFORE_CUTOFF)
     probes = {
-        "DW-5-1-5": (f"{_WARDEN}/engines.py", _revert_osv_engine_site),
-        "DW-6-5-2": (f"{_WARDEN}/cli.py", _revert_cli_nudge_line),
+        _REPEAT_ENGINE_ROW: (_ENGINES, _revert_engines_site),
+        _REPEAT_CLI_ROW: (_CLI, _revert_cli_line),
     }
     for ident, (path, revert) in probes.items():
-        text = revert(_git(clone, "show", f"{_REPEAT_HEAD}:{path}"))
-        probe = _commit_file(clone, _REPEAT_HEAD, path, text, "2026-11-30", f"probe: revert one site of {ident}")
+        text = revert(_git(repo.path, "show", f"{head}:{path}"))
+        probe = _commit_file(repo.path, head, path, text, _BEFORE_CUTOFF, f"probe: revert one site of {ident}")
 
-        result = _run([*_step_argv("hunk-survival"), "--base", _REPEAT_BASE, "--head", probe, "--json"], clone)
+        result = repo.step("--base", base, "--head", probe)
 
         assert result.returncode == 2, (ident, result.stdout[-2000:] + result.stderr[-2000:])
         failed = {
@@ -445,6 +508,6 @@ def test_detectors_blocking_hunk_survival_step_reds_the_pilot_repeated_line_prob
         assert set(failed) == {ident}, (ident, sorted(failed))
         assert failed[ident]["evidence"]["files"] == [path], failed[ident]
 
-    unreverted = _run([*_step_argv("hunk-survival"), "--base", _REPEAT_BASE, "--head", _REPEAT_HEAD, "--json"], clone)
+    unreverted = repo.step("--base", base, "--head", head)
 
     assert unreverted.returncode == 0, unreverted.stdout[-2000:] + unreverted.stderr[-2000:]
