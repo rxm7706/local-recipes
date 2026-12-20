@@ -75,16 +75,23 @@ def _git(root: Path, *args: str, when: str | None = None) -> None:
     )
 
 
+def _init(root: Path) -> None:
+    """A repository that starts with an empty first commit: a root commit carries no change date, so the commit a
+    fixture dates a file by must come after it."""
+    _git(root, "init", "-q")
+    _git(root, "commit", "-q", "--allow-empty", "-m", "the repository's first commit", when="2026-07-01T10:00:00")
+
+
 def _commit(root: Path, when: str, message: str) -> None:
     _git(root, "add", "-A")
     _git(root, "commit", "-q", "-m", message, when=when)
 
 
-def _rows(monkeypatch: pytest.MonkeyPatch, root: Path) -> dict[str, dict]:
+def _rows(monkeypatch: pytest.MonkeyPatch, root: Path, *, dream_status: str = "realized") -> dict[str, dict]:
     """``scan_fleet``'s rows by chain slug, the scan pointed at ``root``, which holds atlas's Dream."""
     dream = root / "docs" / "dreams" / "pyforge-atlas.md"
     dream.parent.mkdir(parents=True, exist_ok=True)
-    dream.write_text("---\ntitle: atlas\ntype: dream\nowner: atlas\nstatus: realized\n---\n", encoding="utf-8")
+    dream.write_text(f"---\ntitle: atlas\ntype: dream\nowner: atlas\nstatus: {dream_status}\n---\n", encoding="utf-8")
     fs = _load(monkeypatch)
     monkeypatch.setattr(fs, "REPO_ROOT", root)
     monkeypatch.setattr(fs, "DREAMS_DIR", root / "docs" / "dreams")
@@ -246,7 +253,7 @@ def _research_station(
     v6 = root / _V6_RESEARCH
     v6.parent.mkdir(parents=True)
     v6.write_text(_TEXT, encoding="utf-8")
-    _git(root, "init", "-q")
+    _init(root)
     _commit(root, "2026-08-08T10:00:00", "the research file, written")
     kit.build_store(
         root,
@@ -381,6 +388,20 @@ def test_the_patches_of_a_commit_keep_each_hunk_apart_and_in_order(monkeypatch: 
     ]
 
 
+def test_a_root_commit_in_a_log_that_names_the_parents_has_no_date(monkeypatch: pytest.MonkeyPatch) -> None:
+    fs = _load(monkeypatch)
+    log = (
+        "\x012026-12-21\x02aaaaaaa\n"
+        "diff --git a/f b/f\n--- a/f\n+++ b/f\n@@ -1 +1 @@\n-first\n+second\n"
+        "\x012026-12-20\x02\n"
+        "diff --git a/f b/f\nnew file mode 100644\n--- /dev/null\n+++ b/f\n@@ -0,0 +1 @@\n+first\n"
+    )
+    assert fs._commit_patches(log) == [
+        ("2026-12-21", "edit", [(["first"], ["second"])]),
+        ("", "new", [([], ["first"])]),
+    ]
+
+
 @pytest.mark.parametrize(
     ("hunks", "mechanical"),
     [
@@ -427,7 +448,7 @@ def _code_station(
     pyproject = root / _PYPROJECT
     pyproject.parent.mkdir(parents=True)
     pyproject.write_text(_PYPROJECT_TEXT, encoding="utf-8")
-    _git(root, "init", "-q")
+    _init(root)
     _commit(root, "2026-11-11T10:00:00", "the station package, last edited")
     kit.build_store(
         root,
@@ -483,3 +504,42 @@ def test_a_commit_that_only_moves_lines_of_the_package_is_code_motion_for_the_re
     row = _code_station(tmp_path, monkeypatch, reshape_after_rewrite=("2026-12-18", reshape))
     assert row["updatedAt"]["code"] == "2026-12-18"
     assert [f["at"] for f in _feeds(row, "code", "retro")] == ["2026-12-18"]
+
+
+def test_a_package_whose_only_commit_is_the_root_commit_has_no_change_date(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    """The repository was reset to one orphan commit (2026-12-20): every undated file reads as touched that day, and
+    every contract dated before it as behind the code. A root commit has no parent to change a file from, so it dates
+    nothing: the code stage is undated and no contract is behind it."""
+    pyproject = tmp_path / _PYPROJECT
+    pyproject.parent.mkdir(parents=True)
+    pyproject.write_text(_PYPROJECT_TEXT, encoding="utf-8")
+    kit.build_store(
+        tmp_path,
+        [kit.Initiative("atlas", epics=[kit.Epic(1, "First", frontmatter={"created": "2026-11-01", "updated": "2026-11-01"})])],
+    )
+    _git(tmp_path, "init", "-q")
+    _commit(tmp_path, "2026-12-20T01:00:00", "the whole tree, one snapshot")
+    row = _rows(monkeypatch, tmp_path, dream_status="specified")["pyforge-atlas"]
+    assert row["updatedAt"]["code"] == ""
+    assert [f for f in row["staleBy"] if f["kind"] == "behind-code"] == []
+
+
+def test_a_commit_after_the_root_commit_dates_the_package_again(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch
+) -> None:
+    pyproject = tmp_path / _PYPROJECT
+    pyproject.parent.mkdir(parents=True)
+    pyproject.write_text(_PYPROJECT_TEXT, encoding="utf-8")
+    kit.build_store(
+        tmp_path,
+        [kit.Initiative("atlas", epics=[kit.Epic(1, "First", frontmatter={"created": "2026-11-01", "updated": "2026-11-01"})])],
+    )
+    _git(tmp_path, "init", "-q")
+    _commit(tmp_path, "2026-12-20T01:00:00", "the whole tree, one snapshot")
+    pyproject.write_text(_PYPROJECT_TEXT + 'pin = "psycopg<3.2.11"\n', encoding="utf-8")
+    _commit(tmp_path, "2026-12-21T10:00:00", "a real edit")
+    row = _rows(monkeypatch, tmp_path, dream_status="specified")["pyforge-atlas"]
+    assert row["updatedAt"]["code"] == "2026-12-21"
+    assert [f["stage"] for f in row["staleBy"] if f["kind"] == "behind-code"] != []
