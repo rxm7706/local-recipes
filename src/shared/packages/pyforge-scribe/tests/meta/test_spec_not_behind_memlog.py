@@ -104,6 +104,19 @@ def fingerprint(line: str) -> str:
     return hashlib.sha256(line.strip().encode("utf-8")).hexdigest()[:16]
 
 
+#: Ruling (fd) of 2026-12-20: a full link to an old pull request or issue of this repository became plain text, `old PR N`
+#: or `old issue N`. The rewording of an entry's reference is no new entry.
+_OLD_REFERENCE = re.compile(
+    r"(?:(?:https?://)?github\.com/)?rxm7706/local-recipes(?:/pull/|/issues/|#)(\d+)|old (?:PR|issue) (\d+)"
+)
+
+
+def same_entry(line: str) -> str:
+    """The line as the memlog at the ticket's last change would hold it: an old pull request or issue reference reads
+    the same before and after ruling (fd)."""
+    return _OLD_REFERENCE.sub(lambda match: f"<old reference {match.group(1) or match.group(2)}>", line.strip())
+
+
 def entry_kind(tag: str) -> str:
     """The tag normalised as fleet_scan's classifier reads it: the kind is the text before `` by ``."""
     return tag.split(" by ", 1)[0].strip()
@@ -180,10 +193,10 @@ def behind_entries(root: Path, name: str) -> list[Behind]:
     rendered = ""
     if _git(root, "ls-tree", "--name-only", commit, "--", memlog_rel).strip():
         rendered = _git(root, "show", f"{commit}:{memlog_rel}")
-    old = {line.strip() for line, _tag, _text in _parse_memlog_body(rendered)}
+    old = {same_entry(line) for line, _tag, _text in _parse_memlog_body(rendered)}
     behind: list[Behind] = []
     for line, tag, text in _parse_memlog_body(memlog.read_text(encoding="utf-8")):
-        if line.strip() in old or _memlog_entry_is_bookkeeping(tag, text):
+        if same_entry(line) in old or _memlog_entry_is_bookkeeping(tag, text):
             continue
         behind.append(Behind(name, fingerprint(line), entry_kind(tag), line.strip()))
     return behind
@@ -336,6 +349,13 @@ class _Store:
         self.initiatives[name] = replace(current, body=current.body.replace(old, new))
         self.build()
 
+    def rewrite_memlog(self, old: str, new: str, name: str = SCRIBE) -> None:
+        """Change the text of one memlog entry in place."""
+        current = self.initiatives[name]
+        assert old in (current.memlog or ""), f"{old!r} is not in the memlog"
+        self.initiatives[name] = replace(current, memlog=(current.memlog or "").replace(old, new))
+        self.build()
+
     def commit(self, message: str) -> None:
         _run(self.repo, "add", "-A")
         _run(self.repo, "commit", "-q", "-m", message)
@@ -430,6 +450,33 @@ def test_fixture_typed_tag_is_judged_as_its_kind(tmp_path: Path) -> None:
     assert [entry.kind for entry in behind_entries(store.repo, SCRIBE)] == ["decision"]
     problems = judge(store.repo, {}, names=(SCRIBE,))
     assert len(problems) == 1 and "this decision entry" in problems[0], problems
+
+
+def test_fixture_an_entry_reworded_only_by_the_old_reference_ruling_is_the_same_entry(tmp_path: Path) -> None:
+    """Ruling (fd) of 2026-12-20 turns a full link to an old pull request or issue of this repository into plain text
+    (`old PR N`, `old issue N`): that rewording of an entry is no new entry, and an entry added beside it still is."""
+    store = _plant(
+        tmp_path,
+        _CAP_1,
+        "- (decision by operator) 2026-01-02 (found landing rxm7706/local-recipes#1605): the rule holds",
+        "- (finding) 2026-01-03 see https://github.com/rxm7706/local-recipes/pull/2236 and "
+        "https://github.com/rxm7706/local-recipes/issues/77",
+    )
+    store.rewrite_memlog("rxm7706/local-recipes#1605", "old PR 1605")
+    store.rewrite_memlog("https://github.com/rxm7706/local-recipes/pull/2236", "old PR 2236")
+    store.rewrite_memlog("https://github.com/rxm7706/local-recipes/issues/77", "old issue 77")
+    store.commit("the entries' old links become text")
+    assert judge(store.repo, {}, names=(SCRIBE,)) == []
+
+    other = "- (decision by operator) 2026-01-04 (found landing old PR 1606): the rule moves"
+    store.append(other)
+    store.commit("a new entry beside the reworded ones")
+    problems = judge(store.repo, {}, names=(SCRIBE,))
+    assert len(problems) == 1 and problems[0].endswith(other), problems
+
+    store.rewrite_memlog("old PR 1605", "old PR 1999")
+    store.commit("another PR number is another entry")
+    assert len(judge(store.repo, {}, names=(SCRIBE,))) == 2
 
 
 def test_fixture_the_guild_ticket_is_judged_like_a_station_ticket(tmp_path: Path) -> None:

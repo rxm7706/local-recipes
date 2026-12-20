@@ -5,8 +5,12 @@
 # reds this file going missing or losing any policy hook. Every hook is `language: script` on
 # purpose: pre-commit stashes unstaged changes while a hook runs, so a hook that invoked pixi
 # could re-sync an env against a momentarily reverted pixi.lock (seen 2026-09-20).
-# The pre-commit stage carries one hook (steward Story 118.9, STEWRD-CAP-178): no
-# secret-shaped value enters a tracked NIC config under src/platform/deploy/nic/.
+# The pre-commit stage carries two hooks: no secret-shaped value enters a tracked NIC config
+# under src/platform/deploy/nic/ (steward Story 118.9, STEWRD-CAP-178), and the staged Python
+# files `lint-types` lints are ruff-fixed with their own package's config and staged again,
+# lint ruff cannot fix refusing the commit (steward Story 169.1, STEWRD-CAP-208). The ruff hook
+# finds ruff in the pyforge-guild environment itself, the primary checkout's from a worktree,
+# and runs serially, so two of its `git add` calls never contend for the index lock.
 default_install_hook_types: [pre-commit, commit-msg, pre-push]
 repos:
   - repo: local
@@ -25,6 +29,14 @@ repos:
         stages: [pre-commit]
         files: ^src/platform/deploy/nic/
         pass_filenames: true
+      - id: ruff-fix-staged
+        name: "staged Python is ruff-fixed with its package's own config, as lint-types reads it (fixes staged again)"
+        entry: scripts/precommit_ruff_fix.py
+        language: script
+        stages: [pre-commit]
+        files: '\.pyi?$'
+        pass_filenames: true
+        require_serial: true
       - id: pre-push-preflight
         name: "pr-preflight is green before a push leaves the machine (PYFORGE_PREFLIGHT_SKIP=1 to opt out, journaled)"
         entry: scripts/pre_push_preflight.sh

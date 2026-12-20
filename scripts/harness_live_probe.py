@@ -9,7 +9,7 @@ them, the grade of a transcript against them and the record a Story's Result kee
 surface            what the session must quote
 =================  ==========================================================================================
 ``agents_md``      the first and the last non-empty line of ``AGENTS.md`` (HTML comment lines aside)
-``memory_index``   the first hub line (the first ``- [`` bullet) of ``.claude/memory/MEMORY.md``
+``memory_index``   the first hub line (the first ``- [`` bullet) of ``.agents/memory/MEMORY.md``
 ``invariants_card``  the first clause of ``.agents/rules/invariants-card.md`` (item 1, up to its first ``;``)
 ``mcp_servers``    each server name of the one manifest, ``.agents/mcp/servers.toml``
 =================  ==========================================================================================
@@ -50,7 +50,7 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 AGENTS_MD = "AGENTS.md"
-MEMORY_INDEX = ".claude/memory/MEMORY.md"
+MEMORY_INDEX = ".agents/memory/MEMORY.md"
 INVARIANTS_CARD = ".agents/rules/invariants-card.md"
 MANIFEST = ".agents/mcp/servers.toml"
 SURFACES = ("agents_md", "memory_index", "invariants_card", "mcp_servers")

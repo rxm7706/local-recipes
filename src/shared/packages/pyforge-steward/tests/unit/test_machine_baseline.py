@@ -298,7 +298,7 @@ def test_a_machine_without_git_on_the_path_still_judges_trust_by_the_checkouts_o
             raise FileNotFoundError("git")
         return real_run(argv, *args, **kwargs)  # type: ignore[call-overload, no-any-return]
 
-    monkeypatch.setattr(machine_baseline.subprocess, "run", no_git)
+    monkeypatch.setattr(subprocess, "run", no_git)
     monkeypatch.setattr("pyforge.steward.session._git_hooks_finding", lambda _root: type("F", (), {"ok": True})())
 
     assert _rows(root, home)["machine-guards"].items == ()

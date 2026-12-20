@@ -1214,3 +1214,10 @@ slug = "epic-every-harness-gets-one-contract-from-one-neutral"
 title = "Every harness gets one contract from one neutral source (STEWRD-CAP-202 to STEWRD-CAP-207)"
 description = "Minted 2026-12-19 from the steward Dream's entry of that day (\"Every rule an agent learns reaches every machine and every harness, and binds where it bites\"), on operator rulings (ek), (el), (eq) and (er) of that day."
 covers = ["STEWRD-CAP-202", "STEWRD-CAP-203", "STEWRD-CAP-204", "STEWRD-CAP-205", "STEWRD-CAP-206", "STEWRD-CAP-207"]
+
+[[epic]]
+id = 169
+slug = "epic-the-local-preflight-catches-what-ci-catches"
+title = "The local preflight catches what CI catches, and fixes what a machine can fix (STEWRD-CAP-208)"
+description = "Minted 2026-12-20 from the steward Dream's entry of that day (\"The local preflight catches what CI catches, and fixes what a machine can fix\"), after PR #2 went red in CI on ten jobs that the local checks had passed."
+covers = ["STEWRD-REQ-75", "STEWRD-CAP-208"]

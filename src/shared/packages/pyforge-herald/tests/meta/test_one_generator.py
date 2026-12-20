@@ -930,7 +930,8 @@ def _download_links(path: Path) -> list[tuple[str, str]]:
 @needs_astro
 def test_69_2_the_genesis_history_lists_every_committed_version_newest_first(built_with_history: Path) -> None:
     log = _genesis_log()
-    assert len(log) >= 2, log
+    # One is enough: the history was reset to a single orphan commit (2026-12-20), and the page counts it in the singular.
+    assert len(log) >= 1, log
     index = built_with_history / HISTORY / "pyforge-genesis" / "index.html"
     text = index.read_text(encoding="utf-8")
     listed = re.findall(r'<a href="(\d{4}-\d\d-\d\d-[0-9a-f]{10})\.html">', text)
@@ -938,7 +939,7 @@ def test_69_2_the_genesis_history_lists_every_committed_version_newest_first(bui
     shown = html.unescape(text)
     for sha, _, subject in log:
         assert f">{sha[:10]}</code>" in text and subject in shown, sha
-    assert f"{len(log)} committed versions" in shown
+    assert f"{len(log)} committed version{'' if len(log) == 1 else 's'}" in shown
     downloads = _download_links(index)
     assert [href for href, _ in downloads] == [
         f"../../../twins/infographics/history/pyforge-genesis/{date}-{sha[:10]}.html" for sha, date, _ in log

@@ -46,7 +46,7 @@ def probe_fixture() -> ModuleType:
 def tree_fixture(tmp_path: Path) -> Path:
     for rel, text in (
         ("AGENTS.md", _AGENTS),
-        (".claude/memory/MEMORY.md", _MEMORY),
+        (".agents/memory/MEMORY.md", _MEMORY),
         (".agents/rules/invariants-card.md", _CARD),
         (".agents/mcp/servers.toml", _MANIFEST),
     ):

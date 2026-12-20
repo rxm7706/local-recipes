@@ -5,7 +5,7 @@ metadata:
   type: feedback
 ---
 
-`scripts/mason_cfe_surface_check.py` (in `detectors-ci`) judges each commit's authored diff, not the branch's net diff. Any non-sanctioned commit that touches `src/shared/packages/pyforge-mason/` and the CFE surface (`.agents/skills/conda-forge-expert/`, `.claude/scripts/conda-forge-expert/`, `.agents/mcp/conda_forge_server.py`) is an `unsanctioned-cfe-touch`, and once merged it stays in main's history.
+`scripts/mason_cfe_surface_check.py` (in `detectors-ci`) judges each commit's authored diff, not the branch's net diff. Any non-sanctioned commit that touches `src/shared/packages/pyforge-mason/` and the CFE surface (`.agents/skills/conda-forge-expert/`, `.agents/scripts/conda-forge-expert/`, `.agents/mcp/conda_forge_server.py`) is an `unsanctioned-cfe-touch`, and once merged it stays in main's history.
 
 **Why:** on 2026-09-19 (PR #1529, doctor Story 30.1) a branch whose first commit added a CFE file beside a mason README, and whose review commit removed it, had no net CFE diff yet two findings.
 

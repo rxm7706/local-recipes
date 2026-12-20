@@ -32,9 +32,13 @@ description keeps its one shape, so the 140-character bound holds. The Detectors
 request's base, so a base-qualified receipt never satisfies a pull request into ``main``. The detached waiter inherits
 the run's environment, so it posts under the run's base; by hand, set the same variable for ``receipt post``.
 
+**The head CI tests (Story 169.1, STEWRD-CAP-208).** CI tests a pull request's merge into its base, never the branch
+tip alone, so a green full run on a head that does not contain ``origin/<base>`` (``git merge-base --is-ancestor``)
+records and posts nothing and names the merge to make first; a base ref that does not resolve posts nothing either.
+
 **Never a verdict.** A failed post is a warning on stderr; the run's exit code is the preflight's own. Nothing is
-posted for a touched-scope run, a red run, a dirty tree or ``PYFORGE_PREFLIGHT_SKIP=1``, and nothing to any repository
-but this one (``root_layout.CI_DEFAULT_REPOSITORY``).
+posted for a touched-scope run, a red run, a dirty tree, a head without its base's tip or ``PYFORGE_PREFLIGHT_SKIP=1``,
+and nothing to any repository but this one (``root_layout.CI_DEFAULT_REPOSITORY``).
 """
 
 from __future__ import annotations
@@ -364,6 +368,19 @@ def after_run(repo_root: Path, scope: str, exit_code: int, deps: ReceiptDeps | N
         if not head or last.get("head_sha") != head or last.get("verdict") != "ok" or last.get("mode") != scope:
             return None
         if last.get("tree") is None or last.get("base", preflight_ci.BASE_BRANCH) != base:
+            return None
+        # Story 169.1 (STEWRD-CAP-208): CI tests the pull request's merge into its base, so a head without the base's
+        # tip earns no receipt; the run's verdict, and its exit code, stay the preflight's own.
+        contained = preflight_ci.head_contains_base(repo_root, base)
+        if contained is not True:
+            why = (
+                f"HEAD does not contain origin/{base}, and CI tests the pull request's merge into {base}: merge it "
+                f"first (git fetch origin {base} && git merge origin/{base}), then run the full preflight again"
+                if contained is False
+                else f"{preflight_ci.base_ref(base)} does not resolve, so whether HEAD contains it cannot be told: "
+                f"fetch it (git fetch origin {base}), then run the full preflight again"
+            )
+            print(f"preflight: {context} receipt for {head[:12]}: not posted, {why}", file=sys.stderr)
             return None
         lanes_run = last.get("lanes") or last.get("lanes_covered") or []
         # Story 157.2 (ruling D35): no receipt unless the run proved the branch's fixed rows -- the lane green in the

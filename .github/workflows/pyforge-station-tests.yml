@@ -408,6 +408,7 @@ jobs:
           )
           marshal_live_paths=(
             src/shared/packages/pyforge-marshal
+            .agents/memory
             .agents/skills
             .claude
             .cursor
@@ -629,6 +630,7 @@ jobs:
             scripts/pixi_env_matrix.py
             scripts/platform-ci-local.sh
             scripts/precommit_config_check.py
+            scripts/precommit_ruff_fix.py
             scripts/skill_lock_check.py
             scripts/target_version_check.py
             scripts/v6_planning_path_check.py

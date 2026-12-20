@@ -709,9 +709,7 @@ def build_identity_complete_export_model(table: Any, *, gist_columns: tuple[str,
     feedstock_col = "Conda-Forge_FeedStock_URL"
     measures: dict[str, Measure] = {
         "identity_row_count": Measure(expr=lambda t: t.Core_Python_Package_Name.count()),
-        "has_issue_count": Measure(
-            expr=lambda t: (t.OT_Issue_URL.fill_null("") != "").ifelse(1, 0).sum().fill_null(0)
-        ),
+        "has_issue_count": Measure(expr=lambda t: (t.OT_Issue_URL.fill_null("") != "").ifelse(1, 0).sum().fill_null(0)),
         "feedstock_count": Measure(
             expr=lambda t: (t[feedstock_col].fill_null("") != "").ifelse(1, 0).sum().fill_null(0)
         ),
@@ -749,9 +747,7 @@ def build_identity_complete_export_model(table: Any, *, gist_columns: tuple[str,
             "Work": Dimension(expr=lambda t: t.Work.fill_null("?")),
             "identity_source": Dimension(expr=lambda t: t.identity_source.fill_null("")),
             "Local_Build_Status": Dimension(expr=_identity_status),
-            "has_ot_issue": Dimension(
-                expr=lambda t: (t.OT_Issue_URL.fill_null("") != "").ifelse("yes", "no")
-            ),
+            "has_ot_issue": Dimension(expr=lambda t: (t.OT_Issue_URL.fill_null("") != "").ifelse("yes", "no")),
             "has_feedstock": Dimension(expr=lambda t: (t[feedstock_col].fill_null("") != "").ifelse("yes", "no")),
             "has_local_recipe": Dimension(expr=lambda t: (t.Local_Recipes_URL.fill_null("") != "").ifelse("yes", "no")),
             "has_staged_pr": Dimension(

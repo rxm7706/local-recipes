@@ -128,7 +128,7 @@ stations and `src/platform/` do not import them: the CLI is the contract (§ *Us
 
 - `parse_capture_file(path: Path) -> "CaptureRecord"` — Parse a whole
   `.agents/memory/<type>/*.md` file written by `to_frontmatter()`.
-  [AST:src/pyforge/scribe/models.py:L183]
+  [AST:src/pyforge/scribe/models.py:L190]
 
 ### `recall.py`
 

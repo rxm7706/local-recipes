@@ -5701,3 +5701,168 @@ Also excluded: `forge-data/` (Skill-Forge outputs for the `cf-atlas-legacy` cont
   severity: low
   promoted: 2026-12-17 — ingested from spec frontmatter by scripts/deferred_work_intake.py
   status: open
+
+### DW-atlas-20-7: Verification_Timestamp_UTC diverges between the persisted xlsx tab/CSV and the published gist on every non-`--skip-gist` run.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: Verification_Timestamp_UTC diverges between the persisted xlsx tab/CSV and the published gist on every non-`--skip-gist` run.
+  evidence: write_gist_markdown has always unconditionally re-stamped Verification_Timestamp_UTC to a fresh datetime.now(...) for the gist -- confirmed unchanged at baseline commit 07da273ba7, so this pre-dates Story 21.7 and is not caused by it. main()/write_xlsx_tab/write_csv persist whatever the Parquet (or, before this story, the single per-run construction-time timestamp) carried instead.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:672-674
+  origin: spec-deferred f4754e3304f6 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-2: read_identity_export_records() has no try/except around pd.read_parquet, so a corrupt or unreadable Parquet crashes uncaught instead of producing a hard, named error.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: read_identity_export_records() has no try/except around pd.read_parquet, so a corrupt or unreadable Parquet crashes uncaught instead of producing a hard, named error.
+  evidence: The I/O & Edge-Case Matrix only enumerates "Parquet present" and "Parquet missing"; a present-but-corrupt Parquet is an unstated edge case. The missing-file path already returns a clean, named stderr error + None -- a malformed-but-present file should plausibly follow the same pattern, but that's an inference, not something the matrix states.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:read_identity_export_records
+  origin: spec-deferred fa8bdb04bb38 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-3: RANKING_MERGE_COLUMNS (this script) and the Atlas-side gist-export column list are two independently hand-maintained copies of the same GIST_SCHEMA contract, with no test enforcing they stay aligned.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: RANKING_MERGE_COLUMNS (this script) and the Atlas-side gist-export column list are two independently hand-maintained copies of the same GIST_SCHEMA contract, with no test enforcing they stay aligned.
+  evidence: RANKING_MERGE_COLUMNS is derived from GIST_COLUMNS, so it self-updates on this side when GIST_SCHEMA changes -- but the pyforge-atlas upstream_discovery pipeline that produces identity_export_parquet lists its own export columns separately. Touching that file is out of this story's scope (Never: "Implement identity_export_parquet or the Atlas Phase D node").
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:132 vs. src/shared/packages/pyforge-atlas/src/pyforge/atlas/pipelines/upstream_discovery/nodes.py
+  origin: spec-deferred f92afd5e3e46 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-4: No test exercises the real, Atlas-pipeline-produced identity_export_parquet -- every test builds its own hand-authored, already-conforming fixture.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: No test exercises the real, Atlas-pipeline-produced identity_export_parquet -- every test builds its own hand-authored, already-conforming fixture.
+  evidence: A genuine schema-parity check between this script's COLUMNS/GIST_SCHEMA expectations and what the real Story 21.6 Phase D join actually emits doesn't exist on either side of the contract. This is a cross-cutting testing-strategy gap, not something one story should absorb -- a fixture captured from a real pipeline run (matching pyforge-atlas's own Wave B parity-diff pattern) would be the natural shape for it.
+  location: tests/packaging/test_ot_handoffs.py
+  origin: spec-deferred 5b99152de8df — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-5: merge_ranking_columns merges ~12 secondary ranking/JFROG columns with a bare membership check and no warning if one is absent from the ranked tab.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: merge_ranking_columns merges ~12 secondary ranking/JFROG columns with a bare membership check and no warning if one is absent from the ranked tab.
+  evidence: Only the primary P/Rank/Score/Work columns get an explicit missing-columns error in publish_gist_from_tab; the remaining RANKING_MERGE_COLUMNS entries (Platforms, Downloads, JFROG fields, etc.) are copied with `if col in ranking_row`, so an older or hand-edited ranked tab missing one silently produces a blank cell with no observability.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:merge_ranking_columns
+  origin: spec-deferred 3b3553623f84 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-6: A Parquet column holding a list/array value crashes pd.isna() in read_identity_export_records with an ambiguous-truth-value ValueError.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: A Parquet column holding a list/array value crashes pd.isna() in read_identity_export_records with an ambiguous-truth-value ValueError.
+  evidence: read_identity_export_records's per-cell stringify does `"" if pd.isna(v) else str(v).strip()` without first checking for a non-scalar value; pandas raises ValueError on pd.isna() for an array/list input rather than returning a scalar boolean.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:read_identity_export_records
+  origin: spec-deferred 7b55fcdfdc80 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-7: Two ranked-tab rows normalizing to the same pep503 name silently discard the earlier row in merge_ranking_columns, with no warning (unlike the miss case).
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: Two ranked-tab rows normalizing to the same pep503 name silently discard the earlier row in merge_ranking_columns, with no warning (unlike the miss case).
+  evidence: ranking_by_name is built as a dict keyed by pep503_name(Core_Python_Package_Name); a later duplicate overwrites an earlier one with no diagnostic, asymmetric with the explicit stderr warning merge_ranking_columns emits on a no-match miss.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:merge_ranking_columns
+  origin: spec-deferred 455bfc2f8e97 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-20-7-8: PYFORGE_ATLAS_DATA_ROOT="" (empty string) is falsy and silently resolves to the default path instead of being treated as an explicit-but-invalid override.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-kedro-catalog-expansion-self-contained-inventory/tickets/story-quartet-thin-out-and-gist-wrapper-plan.md`
+  summary: PYFORGE_ATLAS_DATA_ROOT="" (empty string) is falsy and silently resolves to the default path instead of being treated as an explicit-but-invalid override.
+  evidence: identity_export_parquet_path() does `os.environ.get(PYFORGE_ATLAS_DATA_ROOT_ENV, "data")`, so an explicitly-set-but-empty env var (as opposed to unset) is indistinguishable from the unset default -- a narrow operator-error edge case, not currently triggered by any documented invocation.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:identity_export_parquet_path
+  origin: spec-deferred 357967cd59c8 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2: No rate-limiting/backoff for bulk gh issue create / gh project item-add calls when --create-issues runs live against many missing names.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: No rate-limiting/backoff for bulk gh issue create / gh project item-add calls when --create-issues runs live against many missing names.
+  evidence: This repo has already hit GitHub secondary rate limits under lighter concurrent load (Phase K, 8 workers -> 15% 403s). create_missing_issues fires one issue-create + one project item-add per missing name in a tight loop with no backoff. Gated behind an opt-in flag that requires deliberate attended execution with real credentials -- defer to the first real attended --create-issues run.
+  location: scripts/conda-forge-packaging-inventory-operations_ot_identity.py:create_missing_issues
+  origin: spec-deferred b3138001da0c — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: medium
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2-2: CANVAS_DIR is a hardcoded absolute path under the operator's home directory, so the canvas writers only work on this machine/account.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: CANVAS_DIR is a hardcoded absolute path under the operator's home directory, so the canvas writers only work on this machine/account.
+  evidence: Pre-existing convention, not introduced by this story: priority.py's own --canvas argparse default already hardcodes the identical "/home/rxm7706/.cursor/projects/.../canvases" path for the Catalog canvas. This story's two new canvas writers follow that same established (if machine-specific) pattern rather than inventing a new one.
+  location: scripts/ot_identity_dashboards.py:CANVAS_DIR
+  origin: spec-deferred 7e4275d49560 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2-3: write_ops_canvas: records whose P/Work falls back to the "?" sentinel are counted in the total but invisible in every per-bucket breakdown table; build_by_type silently drops recipe types outside the fixed RECIPE_TYPE_ORDER list.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: write_ops_canvas: records whose P/Work falls back to the "?" sentinel are counted in the total but invisible in every per-bucket breakdown table; build_by_type silently drops recipe types outside the fixed RECIPE_TYPE_ORDER list.
+  evidence: Mirrors a pre-existing pattern already present in this same file's render() function (verified against the live file, not just the diff). Cosmetic, dashboard-only impact; neither this canvas nor its sibling has any live-rendering verification yet in this environment.
+  location: scripts/ot_identity_dashboards.py:write_ops_canvas
+  origin: spec-deferred c16f45319f0d — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2-4: write_workbook_canvas: a pep503-name dict collision keeps only the last matching record, and jfrog_by.setdefault drops duplicate JFrog rows without counting them toward the skip total.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: write_workbook_canvas: a pep503-name dict collision keeps only the last matching record, and jfrog_by.setdefault drops duplicate JFrog rows without counting them toward the skip total.
+  evidence: Same pre-existing-pattern, cosmetic-dashboard rationale as the write_ops_canvas sentinel/order-filtering item above.
+  location: scripts/ot_identity_dashboards.py:write_workbook_canvas
+  origin: spec-deferred dd31a9730da4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2-5: write_workbook_canvas's "Needs a staged-recipes PR" bucket excludes JFrog names with no identity match at all, inconsistent with the neither_rows bucket in the same function which does include them.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: write_workbook_canvas's "Needs a staged-recipes PR" bucket excludes JFrog names with no identity match at all, inconsistent with the neither_rows bucket in the same function which does include them.
+  evidence: `if ident_row and not on_cf and not has_pr` requires a truthy ident_row, so a JFrog name with zero identity-tab match -- arguably the strongest "needs packaging" signal -- never appears in need_pr, while neither_rows counts exactly that case.
+  location: scripts/ot_identity_dashboards.py:write_workbook_canvas
+  origin: spec-deferred a3cf2966f7e0 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2-6: No try/finally around the second load_workbook() call in write_workbook_canvas -- a mid-loop exception skips wb.close() and leaks the file handle.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: No try/finally around the second load_workbook() call in write_workbook_canvas -- a mid-loop exception skips wb.close() and leaks the file handle.
+  evidence: Minor resource leak in a short-lived CLI process; real but low real-world impact.
+  location: scripts/ot_identity_dashboards.py:write_workbook_canvas
+  origin: spec-deferred a2f22cdb51f9 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open
+
+### DW-atlas-16-2-7: _CANVAS_PREFIX is duplicated as a separate string literal in ot_identity_dashboards.py instead of being imported from priority.py, where the original copy lives.
+
+- source_spec: `_bmad-output/program-pyforge/tickets/initiative-pyforge-atlas/tickets/epic-the-packaging-inventory-intake-engine-governed/tickets/story-handoffs-are-execution-ready-plan.md`
+  summary: _CANVAS_PREFIX is duplicated as a separate string literal in ot_identity_dashboards.py instead of being imported from priority.py, where the original copy lives.
+  evidence: Drift risk between the two copies; mitigated but not eliminated by a new test (test_write_ops_canvas_empty_records_is_valid_and_schema_shaped) that asserts the two are byte-identical.
+  location: scripts/ot_identity_dashboards.py:_CANVAS_PREFIX
+  origin: spec-deferred 44b3bfd83ae4 — ingested from spec frontmatter `deferred:` (hand-driven build-auto; marshal Story 25.6)
+  severity: low
+  promoted: 2026-12-20 — ingested from spec frontmatter by scripts/deferred_work_intake.py
+  status: open

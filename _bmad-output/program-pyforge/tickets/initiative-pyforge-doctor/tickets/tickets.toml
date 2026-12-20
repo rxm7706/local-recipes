@@ -409,7 +409,7 @@ id = 59
 slug = "epic-every-registered-page-is-read-and-the-documentat"
 title = "Every registered page is read, and the documentation currency checks fail (spec-pyforge-doctor CAP-84)"
 description = "Minted 2026-11-17 from the station Dream's entry of the same date, *the full documentation refresh*, on the operator's ruling (\"one PR, fold into docs, do all phases - do in parallel\")."
-covers = ["DOCTOR-CAP-84"]
+covers = ["DOCTOR-CAP-84", "DOCTOR-CAP-113", "DOCTOR-REQ-42"]
 
 [[epic]]
 id = 60

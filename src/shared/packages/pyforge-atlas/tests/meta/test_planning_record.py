@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import dataclasses
+import os
 import re
 import subprocess
 import sys
@@ -297,6 +298,26 @@ def _cited_line_count(root: Path, rel: str) -> int | None:
     return len(before.stdout.splitlines()) if before.returncode == 0 else None
 
 
+def _history_begins(root: Path) -> str | None:
+    """The committer date (``YYYY-MM-DD``) of the oldest root commit reachable from ``HEAD``, or ``None`` outside git.
+    The repository was reset to one orphan commit on 2026-12-20, so its history starts there, not where the record
+    does."""
+    proc = subprocess.run(
+        ["git", "log", "--max-parents=0", "--format=%cs", "HEAD"], cwd=root, capture_output=True, text=True, check=False
+    )
+    dates = sorted(line for line in proc.stdout.split() if line) if proc.returncode == 0 else []
+    return dates[0] if dates else None
+
+
+def _verified_before_history(root: Path, raw: str) -> bool:
+    """True when the ``verified:`` line is dated before the history begins: a file it cites that is gone from the
+    tree went before the history's first commit, so no commit here holds it and the line cannot be judged. A line dated
+    on or after the history's start is judged as ever."""
+    stamped = re.match(r"\s*(\d{4}-\d\d-\d\d)", raw)
+    begins = _history_begins(root)
+    return bool(stamped and begins and stamped.group(1) < begins)
+
+
 def _closed_entries_with_verified(ledger_text: str) -> list[tuple[str, str]]:
     entries: list[tuple[str, str]] = []
     for block in re.split(r"(?=^### DW-)", ledger_text, flags=re.M):
@@ -343,7 +364,8 @@ def test_closed_deferred_verified_citations_resolve_to_real_lines() -> None:
         for rel, line_no in cites:
             count = _cited_line_count(root, rel)
             if count is None:
-                offenders.append(f"{ident}: missing file {rel}")
+                if not _verified_before_history(root, raw):
+                    offenders.append(f"{ident}: missing file {rel}")
                 continue
             if count < line_no:
                 offenders.append(f"{ident}: {rel}:{line_no} past EOF")
@@ -355,6 +377,40 @@ def test_a_citation_of_a_file_never_tracked_is_missing() -> None:
         _cited_line_count(_repo_root(), "src/shared/packages/pyforge-atlas/tests/meta/never_tracked_synthetic.py")
         is None
     )
+
+
+def _one_commit_repo(path: Path, committed: str) -> Path:
+    env = {
+        "GIT_AUTHOR_NAME": "t",
+        "GIT_AUTHOR_EMAIL": "t@example.com",
+        "GIT_COMMITTER_NAME": "t",
+        "GIT_COMMITTER_EMAIL": "t@example.com",
+        "GIT_AUTHOR_DATE": f"{committed}T12:00:00+00:00",
+        "GIT_COMMITTER_DATE": f"{committed}T12:00:00+00:00",
+        "PATH": os.environ["PATH"],
+        "HOME": str(path),
+    }
+    path.mkdir(parents=True, exist_ok=True)
+    (path / "kept.md").write_text("one\n", encoding="utf-8")
+    for args in (["init", "-q"], ["add", "-A"], ["commit", "-q", "-m", "the only commit"]):
+        subprocess.run(["git", *args], cwd=path, env=env, check=True, capture_output=True)
+    return path
+
+
+def test_a_line_verified_before_the_history_began_cannot_be_judged_on_a_missing_file(tmp_path: Path) -> None:
+    """The 2026-12-20 reset left one commit, so the commits that removed a cited file are gone: a closed entry
+    verified before that date is left alone, one verified on or after it is held to its citation."""
+    root = _one_commit_repo(tmp_path / "reset", "2026-12-20")
+    assert _history_begins(root) == "2026-12-20"
+    assert _verified_before_history(root, "2026-10-04 — closed — Story 27.4; verified: gone.toml:7")
+    assert not _verified_before_history(root, "2026-12-20 — closed — verified: gone.toml:7")
+    assert not _verified_before_history(root, "2026-12-21 — closed — verified: gone.toml:7")
+    assert not _verified_before_history(root, "closed with no date")
+
+
+def test_a_directory_outside_git_has_no_history_to_excuse_a_missing_file(tmp_path: Path) -> None:
+    assert _history_begins(tmp_path) is None
+    assert not _verified_before_history(tmp_path, "2026-10-04 — closed — verified: gone.toml:7")
 
 
 def test_fabricated_verified_citation_fails_resolution() -> None:

@@ -2,11 +2,11 @@
 type: epic
 title: "Every registered page is read, and the documentation currency checks fail (spec-pyforge-doctor CAP-84)"
 parent: initiative-pyforge-doctor
-covers: [DOCTOR-CAP-84]
+covers: [DOCTOR-CAP-84, DOCTOR-CAP-113, DOCTOR-REQ-42]
 sources: []
 companions: []
 after: []
-status: done
+status: in-progress
 risk: low
 ---
 
@@ -27,11 +27,13 @@ Minted 2026-11-17 from the station Dream's entry of the same date, *the full doc
 
 ## Requirements
 
-- DOCTOR-CAP-84: documentation currency: every mapped page is generated, authored-and-verified, or a pointer, and the change that invalidates a page reds the PR that made it
+- DOCTOR-CAP-84: Doctor shall judge every mapped page generated, authored-and-verified or a pointer, and red the pull request whose change invalidates a page.
+- DOCTOR-CAP-113: WHEN a source's last touch is a root commit, Doctor's docs-currency source shall read the source as current.
+- DOCTOR-REQ-42: Doctor's docs-currency source shall read a source touched only by a root commit as current.
 
 ## Done when
 
-- Every story of this epic is done and requirements DOCTOR-CAP-84 hold.
+- Every story of this epic is done and requirements DOCTOR-CAP-84, DOCTOR-CAP-113, DOCTOR-REQ-42 hold.
 
 ## References
 
@@ -40,3 +42,4 @@ Minted 2026-11-17 from the station Dream's entry of the same date, *the full doc
 ## Notes
 
 - Converted from v6 `## Epic 59` (ledger key `epic-59`: done).
+- Decision: 2026-12-20: Story 59.9 (DOCTOR-CAP-113, DOCTOR-REQ-42) joins this epic, the epic of the documentation-currency checks, as a fix-forward Story of a done epic (operator ruling 2026-10-04); the epic reads in-progress until Story 59.9 reads done, and its CAP-84 line is restated from the initiative's own text so the linter, which skipped it while done, passes it.

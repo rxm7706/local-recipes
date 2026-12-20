@@ -15,7 +15,7 @@ scan entirely (it is the one module allowed to hold this knowledge):
     filesystem path), OR the same path **assembled from segments** --
     `root / ".agents" / "scripts" / "conda-forge-expert" / ...` or
     `os.path.join(...)`/`.joinpath(...)`/`Path(a, b, c)`, including segments
-    passed as a list/tuple literal or unpacked with `*` (`"/".join([".claude",
+    passed as a list/tuple literal or unpacked with `*` (`"/".join([".agents",
     ...])`, `os.path.join(*SEGMENTS_LITERAL)`) -- whose string-constant parts
     join to that substring. The segment form is not an exotic evasion: it is
     `cfe.py`'s own house idiom (`cfe.py:730`), so before the review pass that
@@ -25,7 +25,7 @@ scan entirely (it is the one module allowed to hold this knowledge):
     reported the tree clean. Spellings are folded together by
     `_normalized_path_text` before matching -- separators, doubled
     separators, `.` components and CASE (review pass: macOS/Windows
-    filesystems are case-insensitive, so `".Claude\\Scripts\\
+    filesystems are case-insensitive, so `".Agents\\Scripts\\
     conda-forge-expert"` names the same directory and scanned clean while
     this very paragraph already claimed the Windows spelling was covered).
     Allowlisted for exactly two files, matched by
@@ -102,7 +102,7 @@ otherwise independent.
 Known, accepted residual limitations (not attempted here -- open-ended,
 belongs to a dedicated static-analysis effort, not a meta-test): a CFE path
 or script name assembled via string concatenation (`"a" + "b"`), segments
-routed through an intermediate variable (`base = root / ".claude"; base /
+routed through an intermediate variable (`base = root / ".agents"; base /
 "scripts" / ...`, which the segment-join detector above sees as two unrelated
 expressions), a dynamically-constructed call target (`getattr(subprocess,
 "run")(...)`), or indirect rebinding (`spawn = subprocess.run; spawn(...)`)
@@ -354,12 +354,12 @@ def _normalized_path_text(text: str) -> str:
     * backslashes -- `_CFE_PATH_SUBSTRING` is POSIX-spelled, so the identical
       path written Windows-style missed (review pass);
     * doubled separators -- a segment carrying its own trailing separator
-      (`Path(".claude/") / "scripts" / ...`) assembles to `.claude//scripts/
+      (`Path(".agents/") / "scripts" / ...`) assembles to `.agents//scripts/
       ...` (review pass);
-    * `.` components -- `".claude/./scripts/conda-forge-expert"` names the
+    * `.` components -- `".agents/./scripts/conda-forge-expert"` names the
       same directory (review pass);
     * case -- macOS and Windows filesystems are case-insensitive, so
-      `".Claude\\Scripts\\conda-forge-expert"` resolves to the CFE wrapper
+      `".Agents\\Scripts\\conda-forge-expert"` resolves to the CFE wrapper
       directory on the platforms Mason supports, yet scanned clean while this
       module's docstring already claimed the Windows spelling was covered
       (review pass).
@@ -420,18 +420,18 @@ def _is_join_call(node: ast.expr) -> bool:
 def _segment_text(node: ast.expr) -> str | None:
     """The literal path text one segment of a join expression contributes:
     a string/bytes constant, a nested join, the elements of a list/tuple
-    literal or a `*`-unpacked one (`"/".join([".claude", ...])`,
+    literal or a `*`-unpacked one (`"/".join([".agents", ...])`,
     `os.path.join(*SEGMENTS)`, review pass), or the constant arguments of a
-    wrapping call (`Path(".claude")`). `None` for a segment carrying no
+    wrapping call (`Path(".agents")`). `None` for a segment carrying no
     literal at all -- a `Name` (`root`), a `Subscript`
     (`_CFE_SCRIPTS[key]`) -- which is simply skipped.
 
     Skipping deliberately errs toward over-detection: the assembled text CAN
-    span a skipped segment, so `base / ".claude" / plugin / "scripts" /
+    span a skipped segment, so `base / ".agents" / plugin / "scripts" /
     "conda-forge-expert"` is reported as the CFE path (review pass corrected
     the earlier claim here that this could not happen). That is the safer
     direction for a guard whose whole value is that it cannot be evaded --
-    substituting a placeholder instead would let `root / ".claude" /
+    substituting a placeholder instead would let `root / ".agents" /
     SCRIPTS_DIRNAME / "conda-forge-expert"` walk straight through, and the
     failure message names the assembled path, so a false positive is one
     glance to dismiss.
@@ -472,7 +472,7 @@ def _joined_segment_text(node: ast.expr) -> str | None:
 
     if _is_join_call(node):
         # `.joinpath(...)`'s RECEIVER carries the leading segment
-        # (`Path(".claude").joinpath("scripts", ...)`), unlike `join`'s,
+        # (`Path(".agents").joinpath("scripts", ...)`), unlike `join`'s,
         # which is a separator string or the `os.path` module.
         parts = list(node.args)  # type: ignore[attr-defined]
         if isinstance(node.func, ast.Attribute) and node.func.attr == "joinpath":  # type: ignore[attr-defined]
@@ -637,7 +637,7 @@ def test_cfe_path_allowlist_is_exactly_ad3s_two_live_carve_outs():
         # bypassed, NOT by raw text (review pass): a raw-text check sees only
         # a literal spelling, so the moment a carve-out file adopted the
         # segment-join form this very file's own fixtures bless
-        # (`Path('.claude') / 'scripts' / 'conda-forge-expert'`) the guard
+        # (`Path('.agents') / 'scripts' / 'conda-forge-expert'`) the guard
         # would have reported its still-live exemption dead -- and the
         # obvious repair to that failure is deleting a live carve-out.
         held_paths = [v for v in _scan_file(path, False, frozenset()) if v.category == CATEGORY_CFE_PATH]
@@ -849,13 +849,13 @@ def test_segment_join_detection_honours_the_two_entry_allowlist(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
     (root / "resolve.py").write_text(
-        "from pathlib import Path\n\n_CFE_MARKER = Path('.claude') / 'scripts' / 'conda-forge-expert'\n",
+        "from pathlib import Path\n\n_CFE_MARKER = Path('.agents') / 'scripts' / 'conda-forge-expert'\n",
         encoding="utf-8",
     )
     nested = root / "engines"
     nested.mkdir()
     (nested / "resolve.py").write_text(
-        "from pathlib import Path\n\n_MARKER = Path('.claude') / 'scripts' / 'conda-forge-expert'\n",
+        "from pathlib import Path\n\n_MARKER = Path('.agents') / 'scripts' / 'conda-forge-expert'\n",
         encoding="utf-8",
     )
 
@@ -909,7 +909,7 @@ def test_detector_fires_on_a_joinpath_call(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
     (root / "sneaky.py").write_text(
-        'from pathlib import Path\n\nMARKER = Path(".claude").joinpath("scripts", "conda-forge-expert")\n',
+        'from pathlib import Path\n\nMARKER = Path(".agents").joinpath("scripts", "conda-forge-expert")\n',
         encoding="utf-8",
     )
 
@@ -981,7 +981,7 @@ def test_detector_fires_on_a_case_variant_cfe_path(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
     (root / "sneaky.py").write_text(
-        'MARKER = ".Claude\\\\Scripts\\\\conda-forge-expert"\n',
+        'MARKER = ".Agents\\\\Scripts\\\\conda-forge-expert"\n',
         encoding="utf-8",
     )
 
@@ -991,11 +991,11 @@ def test_detector_fires_on_a_case_variant_cfe_path(tmp_path):
 
 
 def test_detector_fires_on_a_dot_segment_cfe_path(tmp_path):
-    """`.claude/./scripts/...` names the same directory (review pass)."""
+    """`.agents/./scripts/...` names the same directory (review pass)."""
     root = tmp_path / "mason"
     root.mkdir()
     (root / "sneaky.py").write_text(
-        'MARKER = ".claude/./scripts/conda-forge-expert"\n',
+        'MARKER = ".agents/./scripts/conda-forge-expert"\n',
         encoding="utf-8",
     )
 
@@ -1078,11 +1078,11 @@ def test_ordinary_division_is_not_collected_as_a_path_build():
 
 def test_detector_fires_on_a_doubled_separator_cfe_path(tmp_path):
     """A segment carrying its own trailing separator assembles to
-    `.claude//scripts/...`, which the raw substring test missed."""
+    `.agents//scripts/...`, which the raw substring test missed."""
     root = tmp_path / "mason"
     root.mkdir()
     (root / "sneaky.py").write_text(
-        'from pathlib import Path\n\nMARKER = Path(".claude/") / "scripts" / "conda-forge-expert"\n',
+        'from pathlib import Path\n\nMARKER = Path(".agents/") / "scripts" / "conda-forge-expert"\n',
         encoding="utf-8",
     )
 
@@ -1172,7 +1172,7 @@ def test_detector_fires_on_a_backslash_spelled_cfe_path(tmp_path):
     root = tmp_path / "mason"
     root.mkdir()
     (root / "sneaky.py").write_text(
-        'MARKER = ".claude\\\\scripts\\\\conda-forge-expert"\n',
+        'MARKER = ".agents\\\\scripts\\\\conda-forge-expert"\n',
         encoding="utf-8",
     )
 

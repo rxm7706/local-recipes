@@ -27,7 +27,9 @@ def _scaffold(root: Path) -> Path:
     for capture_type in ("feedback", "project", "reference"):
         (memory / capture_type).mkdir(parents=True)
         (memory / "hubs").mkdir(exist_ok=True)
-        (memory / "hubs" / f"{capture_type}.md").write_text(f"# {capture_type.title()}\n\n## Entries\n", encoding="utf-8")
+        (memory / "hubs" / f"{capture_type}.md").write_text(
+            f"# {capture_type.title()}\n\n## Entries\n", encoding="utf-8"
+        )
     (memory / "MEMORY.md").write_text(_INDEX, encoding="utf-8")
     return memory
 
