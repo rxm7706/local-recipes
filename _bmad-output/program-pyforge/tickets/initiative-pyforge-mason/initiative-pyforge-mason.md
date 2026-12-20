@@ -8,7 +8,7 @@ after: []
 status: in-progress
 risk: low
 surface:
-  pyforge-mason: [src/shared/packages/pyforge-mason/**, scripts/failure_catalog_check.py, .agents/skills/conda-forge-expert/**, .claude/scripts/conda-forge-expert/**, .agents/mcp/conda_forge_server.py, .agents/skills/mason-*/**, scripts/cfe_rebuild_guard_check.py]
+  pyforge-mason: [src/shared/packages/pyforge-mason/**, scripts/failure_catalog_check.py, .agents/skills/conda-forge-expert/**, .agents/scripts/conda-forge-expert/**, .agents/mcp/conda_forge_server.py, .agents/skills/mason-*/**, scripts/cfe_rebuild_guard_check.py]
 owner-dream:
   pyforge-mason: docs/dreams/pyforge-mason.md
 covers-dreams:
