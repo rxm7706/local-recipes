@@ -672,13 +672,19 @@ def _session_report_payload(stdout: str | None, stderr: str | None) -> dict[str,
     return None
 
 
+def _failing_rows(rows: list[object]) -> list[Mapping[str, object]]:
+    """The rows that failed the check: an advisory row (steward's machine-baseline rows, Story 168.2) is ``ok`` false
+    yet informs and never fails it, so it is not counted here."""
+    return [row for row in rows if isinstance(row, Mapping) and not row.get("ok", True) and not row.get("advisory")]
+
+
 def _session_check_only_stale_codegraph(payload: Mapping[str, object]) -> bool:
-    """True when every non-ok steward finding is the kit/codegraph stale pair."""
+    """True when every non-ok steward finding is the kit/codegraph stale pair (an advisory row is not a non-ok one)."""
     try:
         rows = payload.get("findings", [])
         if not isinstance(rows, list):
             return False
-        non_ok = [row for row in rows if isinstance(row, Mapping) and not row.get("ok", True)]
+        non_ok = _failing_rows(rows)
     except AttributeError, TypeError:
         return False
     if not non_ok:
@@ -719,7 +725,7 @@ def _finding_from_session_check_result(result: ProcessResult) -> Finding | None:
     payload = _session_report_payload(result.stdout, result.stderr)
     if payload is not None:
         try:
-            non_ok = [row.get("name", "?") for row in payload.get("findings", []) if not row.get("ok", True)]
+            non_ok = [row.get("name", "?") for row in _failing_rows(payload.get("findings", []))]
             detail = f"non-ok findings: {', '.join(non_ok)}" if non_ok else "reported findings"
         except AttributeError, TypeError:
             detail = None
