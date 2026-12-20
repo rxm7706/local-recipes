@@ -210,6 +210,10 @@ def _git_repo(tmp_path: Path) -> tuple[Path, str]:
     subprocess.run(["git", "add", "-A"], cwd=repo, check=True, capture_output=True)
     subprocess.run(["git", "commit", "-q", "-m", "seed"], cwd=repo, check=True, capture_output=True)
     head = subprocess.run(["git", "rev-parse", "HEAD"], cwd=repo, check=True, capture_output=True, text=True)
+    # Story 169.1 (STEWRD-CAP-208): a head earns a receipt only when it contains its base's tip, as the pull request's
+    # merge CI tests does; here each base's remote-tracking ref is the seed commit itself.
+    for base in ("main", EXECUTION):
+        subprocess.run(["git", "update-ref", f"refs/remotes/origin/{base}", "HEAD"], cwd=repo, check=True)
     return repo, head.stdout.strip()
 
 

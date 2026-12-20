@@ -2307,6 +2307,18 @@ ROOT_HANDOFF_INPUTS: dict[str, dict[str, tuple[tuple[str, ...], str]]] = {
             "rows and the --list listing read the machine-readiness data file from the root; each row is held to "
             "its schema, pixi.toml, the realization register and the file its floor or list is declared in",
         ),
+        # Story 169.1 (STEWRD-CAP-208): the cases run the commit hook from the root, which loads the lint runner beside
+        # it, run the config check there, and read the tracked hook config.
+        "src/shared/packages/pyforge-steward/tests/unit/test_precommit_ruff_fix.py": (
+            (
+                "scripts/precommit_ruff_fix.py",
+                "scripts/lint_types.py",
+                "scripts/precommit_config_check.py",
+                ".pre-commit-config.yaml",
+            ),
+            "Story 169.1: the cases run scripts/precommit_ruff_fix.py, which loads scripts/lint_types.py from beside "
+            "it, and scripts/precommit_config_check.py at the root, and read the tracked .pre-commit-config.yaml",
+        ),
         "src/shared/packages/pyforge-steward/tests/meta/test_oracle_map.py": (
             (
                 "_bmad-output/program-pyforge/tickets/initiative-pyforge-steward/**",

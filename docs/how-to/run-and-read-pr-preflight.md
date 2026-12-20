@@ -11,7 +11,9 @@ sources:
   - _bmad-output/program-pyforge/tickets/initiative-pyforge-steward/pyforge-steward/contract.md
   - docs/governance/ci-surfaces.yaml
   - scripts/platform-ci-local.sh
-verified: 2026-12-19
+  - scripts/precommit_ruff_fix.py
+  - .pre-commit-config.yaml
+verified: 2026-12-20
 ---
 
 # How to run and read the pre-push preflight
@@ -67,6 +69,7 @@ The second command must exit 0 in the clean clone. A check in your working check
 | Piece | What it is |
 | --- | --- |
 | `pr-preflight` | A pixi task in `pyforge-guild`. It selects the lanes CI would run for the diff, runs them, and journals each lane. |
+| The commit hook | `scripts/precommit_ruff_fix.py`, the `ruff-fix-staged` hook in `.pre-commit-config.yaml` (steward Story 169.1). On every commit it runs `ruff check --fix` and `ruff format` on the staged Python files that `lint-types` lints, each with its own package's configuration, and stages the fixes again. Lint ruff cannot fix refuses the commit and names `path:line:col`. It finds ruff in the `pyforge-guild` environment, the primary checkout's when you commit from a worktree, and never starts pixi. |
 | The pre-push hook | `scripts/pre_push_preflight.sh`, wired in `.pre-commit-config.yaml`. It runs `pr-preflight` before a push leaves the machine and refuses the push when it is red. After a green run it prints two advisory reports, `preflight-budget` and `scribe-promotion-lag`, and ignores their exit codes. |
 | `steward preflight verify-deferred` | The catch-up. It lists what earlier runs deferred or skipped, then runs the full preflight on `HEAD`. |
 
@@ -78,8 +81,10 @@ A run has one of two scopes, chosen by the variable `PYFORGE_PREFLIGHT_SCOPE`:
 
 | Scope | What runs |
 | --- | --- |
-| `full` | Every lane CI selects for the diff, and `preflight-prove-rows`, which proves every fixed deferred-work row the branch resolves, hunk by hunk, in the station environments the run installs first (steward Story 157.2). It has no CI counterpart, so the full scope always runs it, and the `pyforge/preflight-full` receipt requires it green. This is the merge bar. |
-| `touched` | Only the lanes the diff changes, five fast detectors in place of `detectors-ci` (`spec-surface-check`, `flag-gate-check`, `story-status-check`, `ledger-regression-check` and `chain-completeness-check`; `ticket-trace` and `spec-lint` also fail a pull request, but neither is among the five, so they run only in `detectors-ci`), and lint and types when Python under `src/` changed. Every other lane is journaled as deferred: CI arbitrates it. |
+| `full` | Every lane CI selects for the diff, the `lint-types` lanes whatever the diff touches, and `preflight-prove-rows`, which proves every fixed deferred-work row the branch resolves, hunk by hunk, in the station environments the run installs first (steward Story 157.2). It has no CI counterpart, so the full scope always runs it, and the `pyforge/preflight-full` receipt requires it green. This is the merge bar. |
+| `touched` | Only the lanes the diff changes, five fast detectors in place of `detectors-ci` (`spec-surface-check`, `flag-gate-check`, `story-status-check`, `ledger-regression-check` and `chain-completeness-check`; `ticket-trace` and `spec-lint` also fail a pull request, but neither is among the five, so they run only in `detectors-ci`), and the `lint-types` lanes whatever the diff touches. Every other lane is journaled as deferred: CI arbitrates it. |
+
+CI runs `lint-types.yml` on every pull request, and the merge it tests can touch what your branch tip does not, so neither scope skips the `lint-types` lanes (`ruff`, `ruff-format`, both `mypy` lanes, `target-version-check`, `precommit-config-check`) by path (steward Story 169.1). A lane paused in CI stays paused.
 
 When the variable is unset, the feature flag `pyforge.steward.preflight_ci_arbitrates` decides: on means `touched`. The flag is on in the `dev` environment, so a bare run on a laptop is a `touched` run.
 
@@ -97,12 +102,15 @@ The run prints its scope, what chose it, and one line for each deferred lane. Op
 | `--jobs JOBS` | The most lanes to run at once (default: the logical CPU count). |
 | `--keep-going` | Run every selected lane even when one fails. |
 | `--ignore-ci-pauses` | Run lanes that are paused in CI anyway. |
+| `--fix` | Run no lane. Apply the commit hook's ruff fixes to every Python file the branch changes against `origin/main` (committed, staged, unstaged or untracked) and stop. It stages nothing and names each file it changed: review them and commit. |
 
 A run reads its diff against `origin/main` unless `PYFORGE_PREFLIGHT_BASE` names another branch (steward Story 71.15). Set it to the branch your pull request targets when that is not `main`, and the run selects the lanes CI selects for a pull request into that branch: the diff against `refs/remotes/origin/<branch>`, and the workflows' rules read for that branch. The run prints the base it used and journals it as `base`. A value that is not a branch name, or a branch whose `refs/remotes/origin/<branch>` does not exist here (run `git fetch origin <branch>`), refuses the run with exit `2`; it never falls back to `main`.
 
 ```bash
 PYFORGE_PREFLIGHT_BASE=<branch> PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild pr-preflight
 ```
+
+CI tests your pull request's merge into its base, never the branch tip alone. A full run on a head that does not contain `origin/main` (`git merge-base --is-ancestor`), or the base's tip for another base, warns when it starts, and even when green it posts no receipt and says to merge first: `git fetch origin main && git merge origin/main`, then run it again (steward Story 169.1).
 
 A green full run posts its receipt as a commit status on `HEAD`: `pyforge/preflight-full` for a run against `main`, `pyforge/preflight-full:<branch>` for a run against another branch. The Detectors job reads the pull request's own base. A pull request into `main` accepts only `pyforge/preflight-full`, so a run against another branch never clears a pull request into `main`. A pull request retargeted from another branch to `main` needs a fresh full run against `main` (`PYFORGE_PREFLIGHT_BASE` unset) on its head: the retarget starts no new Detectors run, and a re-run of the old one still reads the old base. A pull request into another branch accepts that branch's receipt or the `main` one. `pyforge steward preflight receipt post --sha <sha>` posts a recorded receipt by hand; for a run against another branch, set the same `PYFORGE_PREFLIGHT_BASE` for it.
 
@@ -118,9 +126,9 @@ PYFORGE_PREFLIGHT_REUSE=0 PYFORGE_PREFLIGHT_SCOPE=full pixi run -e pyforge-guild
 
 | Exit | Meaning |
 | --- | --- |
-| `0` | Every selected lane passed. |
-| `1` | A lane failed. |
-| `2` | The lane graph, the scope or the base could not be read. |
+| `0` | Every selected lane passed. With `--fix`: nothing needed a fix. |
+| `1` | A lane failed. With `--fix`: it changed a file, or left lint ruff cannot fix; each is named. |
+| `2` | The lane graph, the scope or the base could not be read. With `--fix`: the fixes could not run (no ruff, no base ref). |
 | `130` | Interrupted; running lanes are stopped. |
 
 Read the exit code directly (`echo $?`), or write the output to a file and read it back. Never read it through a pipe such as `| tail`: a pipe reports the last command's status and turns a red run green.
@@ -176,7 +184,9 @@ Both are gitignored and local to the checkout.
 - `pr-preflight` does not cover the container lanes, atlas's browser gate, herald's browser check or scribe's Postgres bring-up. Run those by hand when your diff touches them.
 - A lane that `docs/governance/ci-surfaces.yaml` names as a CI job's `local_twin` runs, in a full run, whenever CI's own rules would run that job for your diff. Platform CI's `checks` and `test` jobs name `platform-ci-local-test` (`platform-ci-local --test`), so a full run covers them for a `src/platform`, `pixi.toml`, steward, core or django-* diff, and you need not run the twin by hand beside it.
 - Some CI jobs run on the push to `main` after a merge and never on a pull request: the full CFE net, the image builds, the golden-path jobs, `pages.deploy` and the `kedro-viz-publish` jobs. Their registry rows say `trigger: main`, and a steward meta-test holds those marks to the workflows. A twin of such a job is judged as that push: it runs, in a full run and a `touched` run alike, whenever the diff fires the workflow's `on.push` paths. The full net's twin is `test-ci` in `cfe`, so a CFE, `pixi.toml` or `pixi.lock` diff runs the full net locally beside `test-ci-meta`, the pull request's own CFE lane. Each other main-only job's row gives a `local_twin_waived` reason no lane runs it: a container engine it needs, or something it publishes.
-- A `touched` run keeps a twin only when the diff touches its CI job's working directory (the job's `defaults.run.working-directory`, `src/platform` for Platform CI), and keeps the `lint-types` legs when the diff touches `src/platform`, which their ruff verbs check. A steward, core or django-* diff leaves the twin to CI there; `verify-deferred` runs it before a landing.
+- A `touched` run keeps a twin only when the diff touches its CI job's working directory (the job's `defaults.run.working-directory`, `src/platform` for Platform CI). A steward, core or django-* diff leaves the twin to CI there; `verify-deferred` runs it before a landing.
+- A lane gets what its CI job installs and sets before it: herald's live-tree half (`pyforge-herald-live-test`) runs after `docs-site-install` in the `site` environment and with `HERALD_DOCS_SITE_REQUIRED=1`, as CI's `herald-live-test` job runs it, so a built-site test whose install is missing fails here as it would in CI instead of skipping. The table is `CI_LANE_SETUP` in `preflight.py`, and a steward meta-test holds it to the workflows.
+- A run prints one `WARN` line, with a count and the first few names, when your checkout holds branches or tags `origin` lacks (`git for-each-ref` against `git ls-remote origin`; the branch you have checked out is not counted). A check that reads git history sees them here and never in CI's checkout, so a lane can pass here on history CI does not have. It changes neither what runs nor the exit code.
 - The twin's own environments (`platform-ci-test`, `platform-dev`: its rows' `local_twin_environments`) install with the others, one at a time, before any lane starts. It starts its own PostgreSQL and Redis on ports 15432 and 16379 under one lock for the whole machine (`/tmp/platform-ci-local.lock`, whatever `TMPDIR` a lane has; `PLATFORM_CI_LOCAL_LOCK` overrides it), so a second run waits for the first. It needs no container engine.
 - When a scribe lane is red while another preflight is running, rerun it alone before you treat it as a real failure: `pixi run -e pyforge-scribe pyforge-scribe-live-test`, the half that holds the Postgres tests, after `pixi run -e pyforge-scribe-pg scribe-pg-up`.
 - Every lane writes Python bytecode into `__pycache__/` beside its sources, which git ignores, even when the shell that starts the run sets `PYTHONDONTWRITEBYTECODE` (an agent session does). Without it, every test worker compiled every module again on every run.
