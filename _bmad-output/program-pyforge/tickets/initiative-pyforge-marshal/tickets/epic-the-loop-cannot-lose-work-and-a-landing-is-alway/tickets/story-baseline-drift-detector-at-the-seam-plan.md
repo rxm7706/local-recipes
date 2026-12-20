@@ -50,7 +50,7 @@ baseline_revision: 8c28d4ce8a
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/680
+PR: old PR 680
 Merge SHA: 3a4a7bd8540a3deda68a77de5a9429fdac63649e
 Placement: `scripts/bmad_loop_baseline_drift_check.py` (loop-stall-check precedent; not `pyforge.doctor.sources`)
 Tests: `pixi run --frozen -e local-recipes pytest tests/scripts/test_bmad_loop_baseline_drift_check.py -q` → 5 passed

@@ -48,7 +48,7 @@ baseline_revision: b2c47f209a
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/704
+PR: old PR 704
 Merge: b4c32b80df3b52fecf2b46b8d3fe6368dae5aeb0
 Merge policy: admin merge (`gh pr merge 704 --merge --admin --repo rxm7706/local-recipes`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: Story 22.4 (FR-193 MARSHL-CAP-162) wires verified dispatch landing through existing Epic 4 composition: `dispatch_land` opens/merges PR with FR-187 `render_merge_subject`, `dispatch_land_finalize` subprocess runs `deploy promote` + `_promote_sprint_ledger` (AD-9: supervisor never imports cli). Unverified verification refuses land (`MRS-DISP-014`); marshal-native classification pinned via `marshal_native_merged_keys`.

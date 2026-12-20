@@ -46,7 +46,7 @@ baseline_revision: 39cee7530c
 
 Status: done
 Reconciled 2026-09-20: `shipped` is the Spec-level word; a story's terminal state is `done` (ledger row `24-3-an-unsupervised-row-has-a-cheap-documented-double-check: done`).
-PR: https://github.com/rxm7706/local-recipes/pull/720 (admin merge — GitHub Actions billing blocker; local tests green: meta 13 passed)
+PR: old PR 720 (admin merge — GitHub Actions billing blocker; local tests green: meta 13 passed)
 Merge SHA: `39cee7530c16ac3d17aeb031e726c4a877097e4b`
 Implementation: MARSHL-CAP-66 UNSUPERVISED section in `fleet-landing-pass-liveness.md`; fleet-picture ATTENTION split for unsupervised vs stopped; `marshal status --help` cites follow-up; 3 new meta tests in `test_operator_liveness_instructions.py`. `derive_home_state` unchanged.
 Completes Epic 24 (FR-195 MARSHL-CAP-64/MARSHL-CAP-65/MARSHL-CAP-66 all shipped via Stories 24.1–24.3).

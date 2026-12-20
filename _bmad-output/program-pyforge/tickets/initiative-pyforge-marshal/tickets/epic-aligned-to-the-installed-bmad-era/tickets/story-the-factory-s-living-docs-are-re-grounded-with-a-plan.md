@@ -147,7 +147,7 @@ Status: `done`
 
 **Review.** Patches applied: 4 medium + 2 low (score 14 → `followup_review_recommended: true`). Deferred: 5. Rejected: 4. No intent_gap / bad_spec.
 
-**PR:** https://github.com/rxm7706/local-recipes/pull/722 — merged with `--merge --admin` (GitHub Actions billing blocker; docs-only verification green). **`maintenance` label applied.**
+**PR:** old PR 722 — merged with `--merge --admin` (GitHub Actions billing blocker; docs-only verification green). **`maintenance` label applied.**
 
 **Merge SHA:** `ac6c223c54502be026398159ca24273cd93f4663` (implementation commit `be983f9a3e` on branch `marshal/25-7-the-factorys-living-docs-are-re-grounded-with-a-named-owner`).
 

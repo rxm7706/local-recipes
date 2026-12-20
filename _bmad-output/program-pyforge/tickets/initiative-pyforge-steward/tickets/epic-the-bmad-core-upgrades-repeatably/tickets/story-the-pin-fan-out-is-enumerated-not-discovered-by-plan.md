@@ -48,7 +48,7 @@ baseline_revision: ed2b1fe6c05d1ef870d452b757f82fd53ae39aed
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/670
+PR: old PR 670
 Merge SHA: b9f1000a671c94266a72d487b2b10ae0935752d1
 Tests: 33 upgrade unit tests passed; CI green on #670
 

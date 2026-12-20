@@ -66,7 +66,7 @@ final_revision: a16e8686f0687f946be2f319d5ca09e5eaf48af6
 - `helm lint` on core + overlay charts — pass
 - CI platform-ci on PR #640 — test, linter, detectors, container, container-dbgpt all green
 
-**PR:** [#640](https://github.com/rxm7706/local-recipes/pull/640) — merge `a16e8686f0687f946be2f319d5ca09e5eaf48af6`
+**PR:** old PR 640 — merge `a16e8686f0687f946be2f319d5ca09e5eaf48af6`
 
 ## Criteria from v6 epics.md (Story 12.5)
 

@@ -50,7 +50,7 @@ shipped_ref: 'fa1436585c06e6750f1cdeffba78cb41b2c5a6e4'
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/648
+PR: old PR 648
 Merge SHA: fa1436585c06e6750f1cdeffba78cb41b2c5a6e4
 Verification: helm lint (0 errors), workflow YAML parse; first green ocp-portability-smoke deferred to operator (CRC_PULL_SECRET + opt-in)
 Story 12-7: skipped per operator directive (attended OCP verification deferred)

@@ -98,7 +98,7 @@ combined with the pluggable-backend pattern already built this session for
   verified live for both backends: idempotent up/re-up/status/down/re-down, real
   S3 traffic (403 on unsigned root GET), Garage's clean Windows refusal exercised
   via a `platform.system()` mock for all three verbs. Landed via
-  `rxm7706/local-recipes#1184` (merged `c3ba172ecc`, `maintenance` label, local
+  `old PR 1184` (merged `c3ba172ecc`, `maintenance` label, local
   verification per the confirmed CI billing outage).
 
 ## Review Triage Log

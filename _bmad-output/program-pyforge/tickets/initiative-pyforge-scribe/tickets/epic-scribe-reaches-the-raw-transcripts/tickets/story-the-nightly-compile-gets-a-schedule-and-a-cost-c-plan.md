@@ -55,7 +55,7 @@ and the `.claude/data/` graph store are all operator-local.
 
 Merged via PR #881 (`Frontier reconcile: 4 specs truth-checked, 15 stories
 minted, scribe SM-4 shipped`), merge commit `cc8b3b2b1c`, 2026-08-27T09:41:20Z.
-https://github.com/rxm7706/local-recipes/pull/881
+old PR 881
 
 Implementation commit: `f0267f5c03` (`feat(scribe): story 3.3 -- nightly compile
 bounded, locked, scheduled`). Close notes (deferred-work ledger): file-count

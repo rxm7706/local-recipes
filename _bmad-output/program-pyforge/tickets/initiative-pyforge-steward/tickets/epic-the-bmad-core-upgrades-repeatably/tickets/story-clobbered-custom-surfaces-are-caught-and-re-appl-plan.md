@@ -59,7 +59,7 @@ baseline_revision: 0c9c17ecb5
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/669
+PR: old PR 669
 Merge SHA: e7d2ead159c59e974f44d600da2312d431433063
 Finalize: 10d6c1149324ec6cf6324acc667bb6862fe1fc9f
 Tests: 27 passed locally (reconcile+apply+preflight); CI green

@@ -290,7 +290,7 @@ filter and the stub-credentials step unchanged, and a job `if:` carrying `PAUSE_
   `deploy.py`'s marker), Platform CI `test` (`test_generator_gone_kedro_viz_kept`), and `atlas-test` (AC4's `git show`
   of the baseline on a shallow checkout). Marshal refused a separate 42.2 dispatch (`MRS-DISP-034`, surface overlap
   with herald 43.1); the operator ruled "bring herald 42.2 forward" and then "combine 2236 - to include - Held: atlas
-  30.1 (rxm7706/local-recipes#2236). Its removal of the Kedro-Viz export breaks four consumers, so its spec needs
+  30.1 (old PR 2236). Its removal of the Kedro-Viz export breaks four consumers, so its spec needs
   amending first, together with herald 42.2." Boundaries now name the four consumers and their fixes. Two `Never`
   items stand for this story's own diff but not for the PR: the combined PR edits `docsite/` and `docs-site/` (herald
   42.2's half) and steward's `deploy.py` marker (a consumer fix, not a change to any `deploy` duty's behaviour); this

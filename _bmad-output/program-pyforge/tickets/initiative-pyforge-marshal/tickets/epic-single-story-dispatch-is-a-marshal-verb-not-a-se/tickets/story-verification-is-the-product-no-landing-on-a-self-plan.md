@@ -47,7 +47,7 @@ baseline_revision: c23116e064
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/703
+PR: old PR 703
 Merge: dc56f55e6b8c8958fe9a7953cace6a86b9760d9e
 Merge policy: admin merge (`gh pr merge 703 --merge --admin --repo rxm7706/local-recipes`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: Story 22.3 (FR-193 MARSHL-CAP-161) wires independent Epic 2 gate verification into the dispatch supervisor before any landing: verify commands run in the dispatch worktree, frozen-surface scope check reads diff against policy seed, and session self-report is never the verdict. Doctor-12.3 refusal fixture regression-pinned (self-reported shipped + MRS-GATE-001 gate fail + MRS-GATE-007 out-of-surface).

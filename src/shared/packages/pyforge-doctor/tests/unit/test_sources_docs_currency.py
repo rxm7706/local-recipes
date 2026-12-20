@@ -323,6 +323,25 @@ def test_a_source_touched_on_the_verified_date_is_current(
         ]
 
 
+def test_a_source_touched_only_by_the_root_commit_is_current(tmp_path: Path, monkeypatch: pytest.MonkeyPatch):
+    """A history reset to one orphan commit (2026-12-20) dates every path to the reset day: the root commit carries no
+    change date, so a source only it touches is never read as moved past ``verified:``."""
+    _init_repo(tmp_path)
+    pages = [
+        _POINTER_PAGE,
+        {"path": "how-to/example.md", "quadrant": "how-to", "owner": "fleet", "kind": "authored"},
+    ]
+    _write_map_yaml(tmp_path, pages)
+    _write_map_md(tmp_path, docs_currency.render_map_registry(pages))
+    (tmp_path / "tracked.txt").write_text("v1\n", encoding="utf-8")
+    _write_authored_page(
+        tmp_path, "how-to/example.md", frontmatter="sources:\n  - tracked.txt\nverified: 2021-06-01\n"
+    )
+    _commit_on(tmp_path, "the snapshot after a history reset", "2021-06-15", monkeypatch)
+
+    assert _only(docs_currency.gather(tmp_path)).status == DoctorStatus.OK
+
+
 def test_git_that_cannot_be_read_degrades_to_one_warn(tmp_path: Path):
     """No git history to read is could-not-measure: one WARN for the gather, never a FAIL per source."""
     pages = [
@@ -1336,6 +1355,10 @@ def _herald_page_tree(tmp_path: Path, *, body: str, verified: str) -> None:
         body=body,
     )
     _commit_all(tmp_path, "seed")
+    # A second commit dates the sources: a root commit carries no change date (a reset history's one commit).
+    for rel in (_HERALD_CONTRACT, _DECK_CHECK):
+        (tmp_path / rel).write_text("v2\n", encoding="utf-8")
+    _commit_all(tmp_path, "the contract and the deck check move")
 
 
 @pytest.mark.parametrize("cites_removed", [True, False])

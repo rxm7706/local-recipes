@@ -79,7 +79,7 @@ baseline_revision: 4d9c58ae85
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/682
+PR: old PR 682
 Merge SHA: bec9707bf87aed6a8c4c763e5390e9793d3ab0ff
 Notes: pixi is sole platform dependency authority; requirements txts retired; CI/Containerfile/docs retargeted; suites green.
 

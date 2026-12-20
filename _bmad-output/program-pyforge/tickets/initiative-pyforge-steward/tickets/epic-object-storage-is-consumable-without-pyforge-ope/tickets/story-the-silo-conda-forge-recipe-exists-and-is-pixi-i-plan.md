@@ -96,7 +96,7 @@ follow-up, not part of this story's own scope.
   `RELEASE.2026-09-03T13-18-01Z`, conda version `20260903131801.0.0`), full CFE gate green
   (validate/optimize/scan/build all clean, linux-64 build + test), published to
   `https://anaconda.org/SelfExplainML/silo`. Landed via PR
-  `rxm7706/local-recipes#1183` (merged `af704b562a`), based on local verification per the
+  `old PR 1183` (merged `af704b562a`), based on local verification per the
   confirmed CI billing outage. `staged-recipes` submission deliberately NOT done — named
   follow-up per this story's own scope, and per an explicit operator instruction (no
   conda-forge PRs without confirmation).

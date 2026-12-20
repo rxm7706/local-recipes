@@ -13086,3 +13086,9 @@ With the session's budget nearly spent, the operator rules (2026-12-19) on the l
 The operator keeps a session-hook change that lets a session fork, and open a pull request to, a conda-forge `*-feedstock` repository. The operator rules (2026-12-19) that only a session the operator explicitly allows may do it:
 
 - **(fa)** 'A per-session switch': the hook cannot read the chat, so the operator's explicit ask is `PYFORGE_ALLOW_FEEDSTOCK_PR=1`, set when the session starts. Without it the outward GitHub write rows deny a feedstock pull request as before. With it, a conda-forge feedstock passes, and staged-recipes and every other foreign repository stay denied. AGENTS.md's rule against a feedstock pull request without an explicit ask stands.
+
+The operator asks (2026-12-19) to combine the name sanitize with the shared-rules follow-up, and then (2026-12-20) to sanitize the identifiers, scan for secrets and reset the GitHub repository to one commit before going public:
+
+- **(fb)** 'combine Sanitize names into Machine-independent harness + BMAD v7 close-out': one effort and one pull request, the sanitize first, the lanes cut from its head. It landed as a first pass, with tests, reviews and fixes deferred.
+- **(fc)** 'Leave as history (Recommended)': a commit SHA cited before the 2026-12-20 reset stays as written. It is a dated record of history that the operator's local backup holds, and a check that resolves a SHA against git treats one it cannot find as pre-reset history rather than red.
+- **(fd)** 'Unlink and mark (Recommended)': a full link to an old pull request or issue of this repository (`github.com/rxm7706/local-recipes/pull/N`, `.../issues/N`, `rxm7706/local-recipes#N`) becomes plain text, `old PR N` or `old issue N`, so that nothing links to an unrelated future PR. A bare `#N` mention stays as written. Test fixtures and duration files keep their URLs as data.

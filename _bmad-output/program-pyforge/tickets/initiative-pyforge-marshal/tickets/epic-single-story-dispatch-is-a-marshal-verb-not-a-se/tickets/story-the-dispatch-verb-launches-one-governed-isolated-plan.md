@@ -49,7 +49,7 @@ baseline_revision: 7d1e1e1a30
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/701
+PR: old PR 701
 Merge: 94708563fd9d3d4fea867a67b6aac428506ff7a3
 Merge policy: admin merge (`gh pr merge 701 --merge --admin --repo rxm7706/local-recipes`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: Added `marshal factory dispatch` (Story 22.1, FR-193 MARSHL-CAP-159): provisions an isolated worktree from `origin/main`, launches one detached `cursor agent` session via `BuildHarnessPort`/`BmadBuildHarness` with per-invocation `BMAD_ACTIVE_PROJECT` and physical artifact paths, journals `dispatch-launch` intent/outcome under Tier-3 `dispatch-runs/`, and surfaces live dispatch in `marshal status` / fleet-picture via dispatch overlay on `FleetHomeFacts`.

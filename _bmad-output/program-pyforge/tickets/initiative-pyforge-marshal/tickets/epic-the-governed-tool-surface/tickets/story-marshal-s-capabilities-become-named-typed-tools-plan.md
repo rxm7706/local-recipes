@@ -46,7 +46,7 @@ baseline_revision: 0c9c17ecb5
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/668
+PR: old PR 668
 Merge SHA: 657c6bbe1ea80539805633808057a67b48d62968
 Tests: `pixi run --frozen -e pyforge-marshal pytest src/shared/packages/pyforge-marshal/tests -q -m "not slow"` — 5840 passed, 12 deselected
 

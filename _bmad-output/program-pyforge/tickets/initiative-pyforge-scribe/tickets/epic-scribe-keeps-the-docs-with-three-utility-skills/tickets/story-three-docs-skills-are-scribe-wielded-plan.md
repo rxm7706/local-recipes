@@ -35,7 +35,7 @@ is not edited.
 Merged via PR #1079 (`bmad(all 8 stations): adoption/readiness batch -- 32
 stories, Epic 44 cutover unblocked`), merge commit `1965e4189b`,
 2026-09-07T20:33:05Z.
-https://github.com/rxm7706/local-recipes/pull/1079
+old PR 1079
 
 Implementation commit: `2df4fa7d46` (`scribe: Story 7.1 -- audit-file-refs pass
 over docs/reference/, capture landed`). Routing lines on

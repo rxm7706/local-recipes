@@ -351,12 +351,21 @@ def _real_rel(target: Path, rel: str) -> str:
         return rel
 
 
+# A path whose last touch is a root commit has no change date: the repository was reset to one orphan commit on
+# 2026-12-20, which dates every path to the reset day, and a real first commit predates every ``verified:`` stamp.
+ROOT_COMMIT_TOUCH = "root-commit"
+
+
 def _git_last_touch_date(target: Path, rel: str) -> str | None:
     """The committer date (``YYYY-MM-DD``) of the last commit touching ``rel`` (its real path when a link runs along
-    it), or ``None`` when git has no history for it. Raises :class:`CliBridgeError` when git cannot answer at all (not a
-    repository, no commits, a timeout): that is could-not-measure, and :class:`_SourceDating` holds it as one WARN."""
-    output = run_git(target, ["log", "-1", "--format=%cs", "--", _real_rel(target, rel)])
-    return output.strip() or None
+    it), :data:`ROOT_COMMIT_TOUCH` when that commit is a root commit (no parent), or ``None`` when git has no history
+    for it. Raises :class:`CliBridgeError` when git cannot answer at all (not a repository, no commits, a timeout):
+    that is could-not-measure, and :class:`_SourceDating` holds it as one WARN."""
+    output = run_git(target, ["log", "-1", "--format=%cs %P", "--", _real_rel(target, rel)]).strip()
+    if not output:
+        return None
+    date, _, parents = output.partition(" ")
+    return date if parents.strip() else ROOT_COMMIT_TOUCH
 
 
 class _SourceDating:
@@ -432,6 +441,8 @@ def _stale_sources(target: Path, sources: list[str], verified: str, dating: _Sou
         measured, touched = dating.last_touch(source)
         if not measured:
             continue  # could-not-measure: one WARN for the run (`dating.problem`), never a finding per source
+        if touched == ROOT_COMMIT_TOUCH:
+            continue  # a root commit carries no change date: the source has not moved past the stamp
         if touched is None:
             # On disk but untracked or ignored: git can never say it moved past the stamp, so it is flagged
             # rather than "we cannot prove it's stale" being read as "it's current".

@@ -46,7 +46,7 @@ baseline_revision: 66b551be10
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/702
+PR: old PR 702
 Merge: 91c4e5244a05959f7540822b5b2901e961c17ee5
 Merge policy: admin merge (`gh pr merge 702 --merge --admin --repo rxm7706/local-recipes`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: Story 22.2 (FR-193 MARSHL-CAP-160) adds detached `dispatch_supervisor` spawned by `marshal factory dispatch` to judge completion from git facts (branch progress, merge refs per AD-33) plus process liveness — never harness notifications or foreground busy-wait. Zombie redispatch refused (`MRS-DISP-011`) when git shows live progress despite dead session. `FleetHomeFacts`/`marshal status` overlay extended with `dispatch_completion_verdict`.

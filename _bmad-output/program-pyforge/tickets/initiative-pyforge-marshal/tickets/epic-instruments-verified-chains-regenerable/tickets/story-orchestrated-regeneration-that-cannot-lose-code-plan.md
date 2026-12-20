@@ -97,7 +97,7 @@ baseline_revision: a38a2dbdfb
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/667
+PR: old PR 667
 Merge SHA: 7aa120fe86084d5590366ce5b8538636dae403c0
 Tests: `pixi run --frozen -e pyforge-marshal pyforge-marshal-test` — 5786 passed, 12 deselected
 Layers audit: Story 17.3 `chain-completeness --layers` unchanged / still runnable

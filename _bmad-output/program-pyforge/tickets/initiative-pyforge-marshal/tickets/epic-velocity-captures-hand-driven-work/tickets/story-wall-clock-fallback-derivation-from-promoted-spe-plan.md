@@ -127,7 +127,7 @@ deferred:
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/711
+PR: old PR 711
 Merge: fbe1bc935af445da8c9aa9742d98980a4a7514a2
 Merge policy: admin merge (`gh pr merge 711 --merge --admin --repo rxm7706/local-recipes`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: MARSHL-CAP-84 wall-clock ceiling fallback in scan_timing from promoted-spec baseline_revision/final_revision via local git timestamps; doctor 8.1–8.4 timing marks (111/48/49/47); wall-clock never on velocity.bars; metric/note name the final−baseline ceiling; derived:true refreshes on re-run.

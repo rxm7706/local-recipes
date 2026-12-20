@@ -14,7 +14,7 @@ risk: low
 
 ## Description
 
-Minted 2026-11-29 from the station Dream's entry of the same date on the operator's rulings of 2026-11-29: "complete remaining in one pr", "Posters only" and "Sun 20:00 Chicago". Epic 67 landed the repeatable loop (rxm7706/local-recipes#2457) and left the operator's publish and the weekly check undone; this epic does both on the operator's instruction.
+Minted 2026-11-29 from the station Dream's entry of the same date on the operator's rulings of 2026-11-29: "complete remaining in one pr", "Posters only" and "Sun 20:00 Chicago". Epic 67 landed the repeatable loop (old PR 2457) and left the operator's publish and the weekly check undone; this epic does both on the operator's instruction.
 **HARD boundaries:**
 - The publish is the operator's act, carried out by the session on the operator's explicit instruction; each artifact is private on the operator's account and its sharing is the operator's.
 - Nothing in the repository installs the routine: it is a cloud routine on the operator's account, and the repository records only what was published.

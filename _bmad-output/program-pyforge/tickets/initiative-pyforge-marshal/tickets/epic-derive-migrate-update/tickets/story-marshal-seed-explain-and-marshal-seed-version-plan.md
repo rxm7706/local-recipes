@@ -68,7 +68,7 @@ Status: done
 - `pixi run --frozen -e pyforge-ci pytest tests/packaging/test_dependency_completeness.py -k pyforge-marshal` — 8 passed
 - PR #641 CI: linter pass, detectors pass
 
-**PR:** https://github.com/rxm7706/local-recipes/pull/641 (merge commit `e48ea1292d3`)
+**PR:** old PR 641 (merge commit `e48ea1292d3`)
 
 **followup_review_recommended:** false
 

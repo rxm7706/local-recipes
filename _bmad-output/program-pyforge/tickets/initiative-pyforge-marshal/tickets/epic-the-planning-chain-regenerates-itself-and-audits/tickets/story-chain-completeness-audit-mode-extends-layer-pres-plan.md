@@ -47,7 +47,7 @@ baseline_revision: a9ed21a903
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/699
+PR: old PR 699
 Merge: 2a854b86c7e25e3be013cec52dbfccb1005ad81f
 Merge policy: admin merge (`gh pr merge --merge --admin`) — GitHub Actions billing blocks CI; local tests green before merge.
 Summary: Extended Story 17.3 `chain-completeness --layers` with MARSHL-CAP-104 pass/fail checkpoints (layers, coherence, staleness, orphan-freedom) seeded live from `generate.py` `_chain_audit_verdict` + `chain.dream_chain_orphan_index`. Fleet dashboard rows carry `chainAudit` verdict; index.html shows audit pass/fail marks.

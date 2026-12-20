@@ -112,7 +112,7 @@ forward-dep failures: 0
 ## Delivery Record
 
 Merged via PR #353, merge commit `81c9364e3b`, 2026-08-09.
-https://github.com/rxm7706/local-recipes/pull/353
+old PR 353
 
 Gates: `pyforge-doctor-test` **739 passed** / 1 skipped · meta-suite **2386 passed** (was 3
 failed) · `detectors` **13/13 pass, exit 0** · `spec_surface_check` clean.

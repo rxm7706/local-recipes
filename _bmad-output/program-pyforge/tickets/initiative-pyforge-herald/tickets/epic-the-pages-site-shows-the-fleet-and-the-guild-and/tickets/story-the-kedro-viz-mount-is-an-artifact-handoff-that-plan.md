@@ -121,7 +121,7 @@ Type / Effort / Deps: feature / S / steward 102.4 (downloads `kedro-viz-export` 
 - Do not hand-keep a list of redirects (AD-21 rule 1); the `/kedro-viz/` redirect is written from the mount's presence.
 - Do not hand-edit `sprint-status-ledger.yaml` or any `SPEC.md`.
 
-**Landed with atlas 30.1 in one PR, operator 2026-10-15** (rxm7706/local-recipes#2236): marshal refused this
+**Landed with atlas 30.1 in one PR, operator 2026-10-15** (old PR 2236): marshal refused this
 story's own dispatch (`MRS-DISP-034`, surface overlap with herald 43.1), and atlas 30.1's removal of the tracked
 export reds the Pages build without this story, so the two land together with the fixes for 30.1's other consumers
 (steward's class-path proof and `deploy.py` marker, Platform CI's and steward's "Kedro-Viz kept" invariants, atlas's

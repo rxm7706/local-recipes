@@ -50,7 +50,7 @@ baseline_revision: 6503b15991
 
 Status: done
 
-PR: https://github.com/rxm7706/local-recipes/pull/695
+PR: old PR 695
 Merge SHA: 047eadf4b285a59c708354a3318fab8242b9d972
 Note: merged with `--admin` (Actions billing blocked CI; local verification green).
 

@@ -99,7 +99,7 @@ baseline_revision: 3f4b28838bdbca05c7f425450c19d2d8240358f9
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/665
+PR: old PR 665
 Merge: f318609126250b40f41e82ecb20f2f9819faf6e7
 CLI spelling: `chain-completeness --layers --project <slug>` (seeded from generate.py FLEET_STAGES).
 Summary: Added read-only `chain-completeness --layers --project <slug>` audit mode on pyforge-doctor board sources. Layer presence/absence is seeded from `pyforge.doctor.sources.fleet_scan` (`FLEET_STAGES` / `_stage_globs` / `_resolve`) — no second derivation. Distinct from INV-A..D and `--dreams`.

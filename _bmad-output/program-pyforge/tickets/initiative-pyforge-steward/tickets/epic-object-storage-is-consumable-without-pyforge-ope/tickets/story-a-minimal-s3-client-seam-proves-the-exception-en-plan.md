@@ -87,7 +87,7 @@ against Story 50.2's local backend. No existing feature is migrated onto it.
   the typed-error path. `boto3` added to `python-agent-platform` + `platform-ci-test` (already
   transitively resolvable; `pixi.lock` unchanged). `pixi run -e local-recipes platform-ci-local
   -- --test` full green (868 passed, 6 skipped, 0 new mypy/ruff findings). Landed via
-  `rxm7706/local-recipes#1185` (merged `371361da1b`, `maintenance` label, local verification per
+  `old PR 1185` (merged `371361da1b`, `maintenance` label, local verification per
   the confirmed CI billing outage). Epic 50 is now fully drained (50.1/50.2/50.3 all `done`); the
   owner Spec (`spec-platform-object-storage-kind`) and its Dream both close as
   `shipped`/`realized`.

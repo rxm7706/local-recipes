@@ -75,7 +75,7 @@ shipped_ref: '797d64517f31c4df8c41e71ba27d7bd429720921'
 ## Auto Run Result
 
 Status: done
-PR: https://github.com/rxm7706/local-recipes/pull/646
+PR: old PR 646
 Merge SHA: 797d64517f31c4df8c41e71ba27d7bd429720921
 Verification: github-metrics-dlt-test (5 passed), pyforge-steward-test (730 passed)
 
