@@ -286,6 +286,44 @@ def test_claude_code_trusts_a_checkout_by_its_own_path_or_by_the_main_checkouts(
     assert any("folder trust (Claude Code)" in i for i in _rows(worktree, home)["machine-guards"].items)
 
 
+_GH_DELETE_RULE = """
+[[forbidden_allow]]
+id = "gh-api-delete"
+command = "gh api -X DELETE"
+source = "team-memory:never-delete-an-object-of-this-repository-through-gh-api-x-d"
+why = "never delete a GitHub object of this repository through gh api"
+"""
+
+
+def test_an_allow_is_judged_by_the_command_it_runs_not_by_the_wrapper_or_spelling_around_it(tmp_path: Path) -> None:
+    """The 2026-12-20 review: a prefix match missed ``git -C <dir> push origin main``, ``sudo pkill`` and
+    ``gh api --method DELETE``, each the forbidden command in another spelling."""
+    root, home = _checkout(tmp_path, policy=_POLICY + _GH_DELETE_RULE), tmp_path / "home"
+    forbidden = [
+        "Bash(git -C /some/dir push origin main)",
+        "Bash(git -c core.editor=true -C /some/dir push -f)",
+        "Bash(sudo pkill -f tail)",
+        "Bash(sudo -u root pkill:*)",
+        "Bash(gh api --method DELETE:*)",
+        "Bash(gh api --method=DELETE:*)",
+        "Bash(gh api -X DELETE:*)",
+    ]
+    fine = [
+        "Bash(git -C /some/dir push origin feature)",
+        "Bash(git -C /some/dir status)",
+        "Bash(sudo ls /root)",
+        "Bash(gh api --method GET repos/x/y)",
+        "Bash(gh api repos/x/y)",
+    ]
+    _json(home / ".claude" / "settings.json", {"permissions": {"allow": [*forbidden, *fine]}})
+
+    items = _rows(root, home)["machine-allows"].items
+
+    assert len(items) == len(forbidden)
+    for entry in forbidden:
+        assert any(f": {entry} -- " in item for item in items), entry
+
+
 def test_a_machine_without_git_on_the_path_still_judges_trust_by_the_checkouts_own_path(
     tmp_path: Path, monkeypatch: pytest.MonkeyPatch
 ) -> None:

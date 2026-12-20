@@ -302,10 +302,39 @@ def entry_words(entry: str, *, wrapped: bool = True) -> list[str]:
     return words
 
 
+_SUDO_OPTIONS_WITH_A_VALUE = ("-u", "-g", "--user", "--group")
+_GIT_OPTIONS_WITH_A_VALUE = ("-C", "-c")
+
+
+def _command_run(words: list[str]) -> list[str]:
+    """The command an entry runs, once the words that do not change what it runs are taken off: a leading ``sudo`` and
+    its options, git's ``-C <dir>`` and ``-c <key=value>``, and ``gh api``'s ``--method`` spelling of ``-X``."""
+    words = list(words)
+    if words[:1] == ["sudo"]:
+        del words[0]
+        while words and words[0].startswith("-"):
+            del words[: 2 if words[0] in _SUDO_OPTIONS_WITH_A_VALUE else 1]
+    if words[:1] == ["git"]:
+        rest = words[1:]
+        while len(rest) >= 2 and rest[0] in _GIT_OPTIONS_WITH_A_VALUE:
+            del rest[:2]
+        words = ["git", *rest]
+    if words[:2] == ["gh", "api"]:
+        spelled: list[str] = []
+        for word in words:
+            if word.startswith("--method="):
+                spelled += ["-X", word.partition("=")[2]]
+            else:
+                spelled.append("-X" if word == "--method" else word)
+        words = spelled
+    return words
+
+
 def _forbids(rule: ForbiddenAllow, words: list[str]) -> bool:
     command = list(rule.command)
     if rule.match == "word":
         return any(word == command[0] or word.endswith(f"/{command[0]}") for word in words)
+    words = _command_run(words)
     return bool(words) and words[: len(command)] == command
 
 

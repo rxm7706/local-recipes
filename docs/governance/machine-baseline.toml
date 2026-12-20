@@ -21,7 +21,8 @@
 #
 # [[forbidden_allow]] a command an allow entry must not name, because the repository forbids it
 #   id, command       the forbidden command's words
-#   match             prefix (default): the entry's command starts with these words, after any VAR=value words;
+#   match             prefix (default): the entry's command starts with these words, after any VAR=value words, a
+#                     leading `sudo`, git's `-C <dir>` and `-c <key=value>`, and `gh api --method` read as `-X`;
 #                     word: the single word, or a path ending in it, appears anywhere in the entry
 #   source            where the repository forbids it, one of
 #                       session-denial:<id>   a row of docs/governance/guild-roster.json session_denials
