@@ -6743,7 +6743,7 @@
    "src/shared/packages/pyforge-steward/tests/unit/test_retrofit_flags.py": "f96ec15bba735b6c1cdfd3d4910ff0a83dd9e528",
    "src/shared/packages/pyforge-steward/tests/unit/test_revoke_duty.py": "5357f4cc7957c111b9f38b4b2a9daa313d09e087",
    "src/shared/packages/pyforge-steward/tests/unit/test_session.py": "6e62430d057c7cd136e4dae134807150a6f78164",
-   "src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py": "b5c7508d4370b2c3841966f16e68cc39201f3ec6",
+   "src/shared/packages/pyforge-steward/tests/unit/test_session_machine_baseline.py": "6c4c59f5ad0afa7e83b328ab66e84a36526c290e",
    "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_beside_v7.py": "20a51e7b6b1b854d06cfe1dbec5231d2bf2582ce",
    "src/shared/packages/pyforge-steward/tests/unit/test_skill_forge_writes_the_one_tree.py": "5e24c85fffb6cf8dc7be485daa2045ac4a6236d1",
    "src/shared/packages/pyforge-steward/tests/unit/test_skill_writers_keep_one_tree.py": "764970d96f4048bcd72a3b6e8c604ee37b336d90",
@@ -6793,7 +6793,7 @@
    "tests/scripts/test_solve_group_edge_check.py": "e81c9175119a7a7342eac1dce6507fa37bdf1ee2",
    "tests/scripts/test_upstream_todos_check.py": "8240b5199d8799ff828c0de3ec1a9b83e8df0ccf"
   },
-  "memlog": "a900337f34703baa71e25a62d4c1ef37c227047b"
+  "memlog": "b02e804fcf6e9e8eb84f756f7aa8f0986a76ab1f"
  },
  "steward/pyforge-unifying-strategy": {
   "files": {
